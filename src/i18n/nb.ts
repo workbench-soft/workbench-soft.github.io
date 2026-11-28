@@ -1821,6 +1821,10 @@ const nb: Catalog = {
               'Brødsmuler og ett nivå opp eller ned',
               'En rad med knapper over hver liste viser stien til nivået du er på, og et trykk på en knapp hopper dit. «Opp», Tilbake på fjernkontrollen eller Escape går ett nivå opp, og raden du kom fra får fokus.',
             ],
+            [
+              'Lumiere som standardspiller',
+              'Velg Lumiere én gang under «Åpne med», så spilles en film eller en sang fra en filbehandler, Nedlastinger, en chat eller Utforsker med en gang i Lumiere, uten at biblioteket skannes. På telefonen, Google TV, Windows og Mac. LG-TV-en gir ingen app filtyper.',
+            ],
           ],
         },
       ],

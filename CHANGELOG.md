@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Lumiere as the default player** the project lists Lumiere as the default player: a film or a song opened from another app plays at once, on the phone, the Google TV, Windows and the Mac, in the 9 languages.
+
 - **Workbench Games ships to Google Play each night** a new `Games Play bundle` workflow builds the signed bundle at 19:00 Sydney when the games changed and sends it to production with What's New in 9 languages. The Play listing now reads in 9 languages too.
 
 - **Shuttrix shows what's in focus** the project lists Focus peaking: thin green lines mark the sharp edges of the preview, and photos and videos come out without them, in the 9 languages.

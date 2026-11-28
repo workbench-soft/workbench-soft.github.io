@@ -1956,6 +1956,10 @@ const de: Catalog = {
               'Brotkrumen und eine Ebene hoch oder runter',
               'Eine Reihe von Schaltflächen über jeder Liste zeigt den Pfad zur aktuellen Ebene, und ein Druck auf eine springt dorthin. „Hoch“, Zurück auf der Fernbedienung oder Escape geht eine Ebene höher, und die Zeile, von der du kamst, bekommt den Fokus.',
             ],
+            [
+              'Lumiere als Standardplayer',
+              'Wähle Lumiere einmal unter „Öffnen mit“, und ein Film oder Song aus einem Dateimanager, den Downloads, einem Chat oder dem Explorer spielt sofort in Lumiere, ohne Scan der Mediathek. Auf dem Handy, dem Google TV, Windows und dem Mac. Der LG-Fernseher gibt Apps keine Dateitypen.',
+            ],
           ],
         },
       ],

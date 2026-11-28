@@ -142,6 +142,8 @@ const arch: Arch = {
       'FolderPlay.kt on Android and folder-play.ts on webOS walk the folder and each folder inside it, depth first, in the order of the tree. Songs go to the music queue and videos to the video queue, with shuffle set first.',
     'Breadcrumbs and one level up or down':
       'CrumbTrail.kt on Android and crumbs.ts on webOS pick the crumbs to show: each one up to 4, else the first, an ellipsis and the last two. Each screen keeps the row to focus when it goes one level up.',
+    'Lumiere as the default player':
+      'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder.',
   },
 };
 

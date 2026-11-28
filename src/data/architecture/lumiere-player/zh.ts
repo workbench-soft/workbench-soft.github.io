@@ -122,6 +122,8 @@ const arch: Arch = {
       'Android 上的 FolderPlay.kt 和 webOS 上的 folder-play.ts 按树的顺序深度优先遍历文件夹及其每个子文件夹。歌曲进入音乐队列，视频进入视频队列，随机模式会先设置好。',
     'Breadcrumbs and one level up or down':
       'Android 上的 CrumbTrail.kt 和 webOS 上的 crumbs.ts 决定显示哪些面包屑：不超过 4 个时全部显示，否则显示第一个、省略号和最后两个。每个界面都会记住上移一级时要聚焦的行。',
+    'Lumiere as the default player':
+      'Android 上的 OpenActivity 接收每个视频和音乐文件，并把读取权限交给播放器。在桌面上，安装程序注册这些类型，页面通过 /luna/opened 取一次文件，并从它所在的文件夹播放。',
   },
 };
 

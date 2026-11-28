@@ -1935,6 +1935,10 @@ const es: Catalog = {
               'Migas de pan y un nivel arriba o abajo',
               'Una fila de botones sobre cada lista muestra la ruta hasta el nivel actual, y al pulsar uno saltas allí. «Subir», Atrás en el mando o Escape suben un nivel, y la fila de la que venías recibe el foco.',
             ],
+            [
+              'Lumiere como reproductor predeterminado',
+              'Elige Lumiere una vez en «Abrir con», y una película o una canción de un gestor de archivos, las descargas, un chat o el Explorador se reproduce en Lumiere al momento, sin escanear la biblioteca. En el móvil, el Google TV, Windows y el Mac. El televisor LG no da tipos de archivo a las apps.',
+            ],
           ],
         },
       ],

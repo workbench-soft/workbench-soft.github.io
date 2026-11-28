@@ -135,6 +135,8 @@ const arch: Arch = {
       'Android의 FolderPlay.kt와 webOS의 folder-play.ts가 폴더와 그 안의 각 폴더를 트리 순서대로 깊이 우선으로 훑습니다. 노래는 음악 대기열로, 동영상은 동영상 대기열로 가며 무작위 재생은 먼저 설정합니다.',
     'Breadcrumbs and one level up or down':
       'Android의 CrumbTrail.kt와 webOS의 crumbs.ts가 보여 줄 경로 항목을 고릅니다. 4개까지는 모두, 그보다 많으면 첫 항목, 줄임표, 마지막 두 항목입니다. 각 화면은 한 단계 위로 갈 때 포커스할 행을 기억합니다.',
+    'Lumiere as the default player':
+      'Android의 OpenActivity가 동영상과 음악 파일을 받아 읽기 권한을 플레이어에 넘깁니다. 데스크톱에서는 설치 프로그램이 형식을 등록하고, 페이지가 /luna/opened에서 파일을 한 번 받아 그 폴더에서 재생합니다.',
   },
 };
 
