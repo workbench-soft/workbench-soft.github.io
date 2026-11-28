@@ -139,6 +139,8 @@ const arch: Arch = {
       'FolderPlay.kt på Android og folder-play.ts på webOS går gjennom mappen og hver mappe inni den, dybde først, i treets rekkefølge. Sanger går til musikkøen og videoer til videokøen, med stokking satt først.',
     'Breadcrumbs and one level up or down':
       'CrumbTrail.kt på Android og crumbs.ts på webOS velger hvilke brødsmuler som vises: hver av dem opp til 4, ellers den første, en ellipse og de to siste. Hver skjerm husker raden som får fokus når den går ett nivå opp.',
+    'Lumiere as the default player':
+      'OpenActivity på Android tar imot hver video- og musikkfil og gir lesetillatelsen videre til spilleren. På datamaskinen registrerer installasjonsprogrammet typene, og siden henter filen én gang fra /luna/opened og spiller den fra mappen dens.',
   },
 };
 

@@ -1993,6 +1993,10 @@ const fr: Catalog = {
               'Fil d’Ariane et un niveau plus haut ou plus bas',
               'Une rangée de boutons au-dessus de chaque liste montre le chemin jusqu’au niveau courant, et un appui sur l’un d’eux y mène. « Remonter », Retour sur la télécommande ou Échap remonte d’un niveau, et la ligne d’où vous venez prend le focus.',
             ],
+            [
+              'Lumiere comme lecteur par défaut',
+              'Choisissez Lumiere une fois dans « Ouvrir avec », et un film ou une chanson venant d’un gestionnaire de fichiers, des téléchargements, d’une messagerie ou de l’Explorateur se lit tout de suite dans Lumiere, sans analyse de la bibliothèque. Sur le téléphone, le Google TV, Windows et le Mac. Le téléviseur LG ne donne aucun type de fichier aux applications.',
+            ],
           ],
         },
       ],

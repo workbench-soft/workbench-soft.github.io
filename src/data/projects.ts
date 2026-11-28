@@ -1117,6 +1117,10 @@ export const projects: Project[] = [
             name: 'Breadcrumbs and one level up or down',
             text: 'A row of buttons above each list shows the path to the level you are in, and a press on one jumps there. Up, Back on the remote or Escape goes one level up, and the row you came from takes the focus.',
           },
+          {
+            name: 'Lumiere as the default player',
+            text: 'Pick Lumiere once in Open with, and a film or a song from a file manager, Downloads, a chat or Explorer plays in Lumiere at once, with no library scan. On the phone, the Google TV, Windows and the Mac. The LG TV gives no app a file type.',
+          },
         ],
       },
     ],

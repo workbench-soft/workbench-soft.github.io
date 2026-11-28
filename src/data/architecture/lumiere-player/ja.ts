@@ -136,6 +136,8 @@ const arch: Arch = {
       'Android の FolderPlay.kt と webOS の folder-play.ts が、フォルダーとその中の各フォルダーをツリーの順に深さ優先でたどります。曲は音楽のキューへ、動画は動画のキューへ送り、シャッフルは先に設定します。',
     'Breadcrumbs and one level up or down':
       'Android の CrumbTrail.kt と webOS の crumbs.ts が、表示するパンくずを選びます。4 個までは全部、それを超えると最初の 1 個、省略記号、最後の 2 個です。各画面は、1 階層上がるときにフォーカスする行を覚えています。',
+    'Lumiere as the default player':
+      'Android の OpenActivity が動画と音楽のファイルを受け取り、読み取り権限をプレーヤーに渡します。デスクトップではインストーラーが種類を登録し、ページが /luna/opened からファイルを一度受け取って、そのフォルダーから再生します。',
   },
 };
 

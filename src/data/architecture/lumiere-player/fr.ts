@@ -154,6 +154,8 @@ const arch: Arch = {
       'FolderPlay.kt sur Android et folder-play.ts sur webOS parcourent le dossier et chaque sous-dossier en profondeur, dans l’ordre de l’arborescence. Les chansons vont dans la file musicale et les vidéos dans la file vidéo, l’aléatoire étant réglé avant.',
     'Breadcrumbs and one level up or down':
       'CrumbTrail.kt sur Android et crumbs.ts sur webOS choisissent les éléments du fil à montrer : chacun jusqu’à 4, sinon le premier, des points de suspension et les deux derniers. Chaque écran garde la ligne à mettre au focus quand il remonte d’un niveau.',
+    'Lumiere as the default player':
+      'Sur Android, OpenActivity reçoit chaque fichier vidéo ou audio et passe le droit de lecture au lecteur. Sur ordinateur, l’installateur enregistre les types, puis la page prend le fichier une fois via /luna/opened et le lit depuis son dossier.',
   },
 };
 
