@@ -78,6 +78,12 @@ const arch: Arch = {
       'tkinter のウィンドウが選んだファイルにクリーンアップか強化のコマンドを実行します。名前の確認で 2 つの出力がぶつかる前に処理を止めます。',
     'Tile pipeline':
       '各プロジェクトは 10 個のタイルとその設定を JSON ファイルに持ちます。ランナーは前のタイルの出力を次に渡し、Archon がタイルを描きます。',
+    'Song catalog':
+      'Starlette のサーバーが各曲を songs リポジトリのフォルダーとして持ち、書き込みごとに git がコミットします。ページは 1 つの audio 要素にテイクを並べ、曲の次の手順を割り出します。',
+    'Albums and the refrain mix video':
+      'アルバムは songs リポジトリのフォルダーで、曲順を JSON ファイルに持ちます。モジュールが Suno か Whisper の単語の時刻からサビに印を付け、ffmpeg がサビを切り出してクロスフェードでつなぎます。',
+    'Streaming release':
+      'Pillow がタイトルとアーティスト名入りの 3000 px のカバーを描きます。ブラウザーのセッションが rumedia.io にサインインし、リリースのフォームを埋めて審査に送ります。',
     'Per-song videos':
       'クリップのモジュールがテーマ、クリーンアップ、エンコーダーを使い回して曲ごとのループ動画を作ります。求めれば ffmpeg がカットでつなぎます。',
     'Install and check the setup':

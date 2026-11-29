@@ -78,6 +78,12 @@ const arch: Arch = {
       'A tkinter window runs the clean or enhance command over the picked files. A name check stops the batch before two outputs collide.',
     'Tile pipeline':
       'Each project keeps its 10 tiles and their settings in a JSON file. A runner feeds each tile the output of the one before, and Archon draws the tiles.',
+    'Song catalog':
+      'A Starlette server keeps each song as a folder in the songs repo, and git commits each write. The page holds one audio element with the takes as its queue and works out which step of a song is next.',
+    'Albums and the refrain mix video':
+      'An album is a folder in the songs repo with its order in a JSON file. A module marks each chorus from the word times of Suno or Whisper, and ffmpeg cuts the refrains and joins them with crossfades.',
+    'Streaming release':
+      'Pillow draws a 3000 px cover with the title and the artist. A browser session signs in to rumedia.io, fills the release form and sends it to moderation.',
     'Per-song videos':
       'The clips module reuses the theme, cleanup and encoder to make one looping video per song. ffmpeg joins them with straight cuts on request.',
     'Install and check the setup':

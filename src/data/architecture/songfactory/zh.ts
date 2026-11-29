@@ -77,6 +77,12 @@ const arch: Arch = {
     'Audio workbench': 'tkinter 窗口对所选文件运行清理或增强命令。名称检查会在两个输出撞名之前停下这一批。',
     'Tile pipeline':
       '每个项目把 10 个方块和它们的设置存在一个 JSON 文件里。运行器把上一个方块的输出交给下一个，Archon 负责画出方块。',
+    'Song catalog':
+      'Starlette 服务器把每首歌存成 songs 仓库里的一个文件夹，每次写入都由 git 提交。页面只用一个 audio 元素，把各个版本排成队列，并算出歌曲的下一步。',
+    'Albums and the refrain mix video':
+      '专辑是 songs 仓库里的一个文件夹，歌曲顺序存在 JSON 文件里。模块根据 Suno 或 Whisper 的逐词时间标出每段副歌，ffmpeg 把副歌剪出来并用淡入淡出接起来。',
+    'Streaming release':
+      'Pillow 画出 3000 px 的封面，带标题和艺人名。浏览器会话登录 rumedia.io，填好发行表单并送去审核。',
     'Per-song videos': '片段模块沿用主题、清理和编码器，为每首歌做一个循环视频。需要时 ffmpeg 用硬切把它们接起来。',
     'Install and check the setup':
       '一个 PowerShell 脚本安装 mise、固定版本的工具和依赖包。检查模块核对每项前提并说明怎么修。',

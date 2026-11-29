@@ -2123,6 +2123,18 @@ const de: Catalog = {
               'Kachel-Pipeline',
               'Zehn Kacheln machen aus einem Thema ein YouTube-Video: Themen, Geschichten, Songtexte, Songs in Suno, Bereinigung, Video und Upload. Jede läuft auch einzeln mit eigenen Einstellungen.',
             ],
+            [
+              'Songkatalog',
+              'Jeder Suno-Song liegt in einem Ordner mit seinen Takes, dem Text und dem Cover. Ein Player spielt jeden Take. Die Songseite zeigt die Schritte Takes, Text, Cover und Video, Release und markiert den nächsten. Aufträge zeigen ihre Schritte und die Restzeit.',
+            ],
+            [
+              'Alben und das Refrain-Video',
+              'Ein Album hat seine Songs in Reihenfolge, eine Beschreibung und ein eigenes Cover. Das Video schneidet den Refrain jedes Songs aus und verbindet sie mit Überblendungen und Kapiteln.',
+            ],
+            [
+              'Streaming-Release',
+              'Die Songs gehen über den Distributor RUMEDIA zu Spotify, Yandex Music, VK und weiteren Diensten, als Alben oder Singles. Jeder bekommt ein Cover und erscheint unter dem Künstler seines Stils.',
+            ],
             ['Video pro Song', 'Ein Loop-Video pro Song erstellen und auf Wunsch zu einem Video verbinden.'],
             ['Installieren und prüfen', 'Ein Skript installiert die Werkzeuge, eine Prüfung testet sie.'],
             [

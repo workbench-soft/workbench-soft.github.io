@@ -1982,6 +1982,18 @@ const nb: Catalog = {
               'Flis-pipeline',
               'Ti fliser gjør et tema til en YouTube-video: emner, historier, sangtekster, sanger i Suno, rensing, video og opplasting. Hver flis kan kjøres alene med egne innstillinger.',
             ],
+            [
+              'Sangkatalog',
+              'Hver Suno-sang har en mappe med opptakene, teksten og omslaget. Én spiller spiller hvilket som helst opptak. Sangsiden viser stegene Opptak, Tekst, Bilder og video og Utgivelse, og merker det neste. Jobber viser stegene sine og tiden som er igjen.',
+            ],
+            [
+              'Album og refrengvideoen',
+              'Et album har sangene i rekkefølge, en beskrivelse og egne bilder. Videoen klipper ut refrenget i hver sang og setter dem sammen med overganger og kapitler.',
+            ],
+            [
+              'Utgivelse på strømmetjenester',
+              'Sangene går til Spotify, Yandex Music, VK og flere gjennom distributøren RUMEDIA, som album eller singler. Hver sang får et omslag og gis ut under artisten for stilen sin.',
+            ],
             ['Video per sang', 'Lag en video i loop for hver sang, og en samlet video hvis du ønsker det.'],
             ['Installer og sjekk', 'Ett skript installerer verktøyene, og en sjekk tester dem.'],
             ['Lang video fra en spilleliste', 'Sangene i en temamappe glir over i hverandre over et klipp i loop.'],
