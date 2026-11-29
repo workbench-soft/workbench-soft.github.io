@@ -1926,7 +1926,7 @@ const de: Catalog = {
             ],
             [
               'App für Windows und Mac',
-              'Die LG-TV-App als Desktop-App für Windows und Mac. Sie zeigt den persönlichen Ordner, jedes Laufwerk und jedes NAS und spielt mit Tastatur oder Maus. Unter Windows aktualisiert sie sich selbst.',
+              'Die LG-TV-App als Desktop-App für Windows und Mac. Sie zeigt den persönlichen Ordner, jedes Laufwerk und jedes NAS und spielt mit Tastatur oder Maus. Unter Windows aktualisiert sie sich selbst. Sie startet mit „Dateien öffnen“ und „Ordner öffnen“, die sofort abspielen, und nimmt Mediathek-Ordner je Medientyp über den Systemdialog.',
             ],
             [
               'Weiterschauen',

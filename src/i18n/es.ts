@@ -1905,7 +1905,7 @@ const es: Catalog = {
             ],
             [
               'App para Windows y Mac',
-              'La app de LG TV como app de escritorio para Windows y Mac. Muestra la carpeta personal, cada disco y cada NAS, y se maneja con el teclado o el ratón. En Windows se actualiza sola.',
+              'La app de LG TV como app de escritorio para Windows y Mac. Muestra la carpeta personal, cada disco y cada NAS, y se maneja con el teclado o el ratón. En Windows se actualiza sola. Empieza con «Abrir archivos» y «Abrir una carpeta», que reproducen al momento, y toma las carpetas de la biblioteca por tipo con el diálogo del sistema.',
             ],
             [
               'Seguir viendo',

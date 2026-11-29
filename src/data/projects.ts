@@ -1087,7 +1087,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Windows and Mac app',
-            text: 'The LG TV app as a desktop app for Windows and Mac. It lists the home folder, each drive and each NAS, and plays with the keyboard or the mouse. Windows updates itself.',
+            text: 'The LG TV app as a desktop app for Windows and Mac. It lists the home folder, each drive and each NAS, and plays with the keyboard or the mouse. Windows updates itself. It opens with Open files and Open a folder, which play at once, and takes library folders per media type through the system dialog.',
           },
           {
             name: 'Continue Watching',

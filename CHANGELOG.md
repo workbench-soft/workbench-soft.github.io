@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Lumiere desktop opens files first** the Windows and Mac line of Lumiere says the app opens with Open files and Open a folder and takes library folders per media type, in the 9 languages.
 - **Lumiere as the default player** the project lists Lumiere as the default player: a film or a song opened from another app plays at once, on the phone, the Google TV, Windows and the Mac, in the 9 languages.
 
 - **Workbench Games ships to Google Play each night** a new `Games Play bundle` workflow builds the signed bundle at 19:00 Sydney when the games changed and sends it to production with What's New in 9 languages. The Play listing now reads in 9 languages too.
