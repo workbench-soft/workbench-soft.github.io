@@ -1791,7 +1791,7 @@ const nb: Catalog = {
             ],
             [
               'App for Windows og Mac',
-              'LG TV-appen som skrivebordsapp for Windows og Mac. Den viser hjemmemappen, hver disk og hver NAS, og spilles av med tastatur eller mus. På Windows oppdaterer den seg selv.',
+              'LG TV-appen som skrivebordsapp for Windows og Mac. Den viser hjemmemappen, hver disk og hver NAS, og spilles av med tastatur eller mus. På Windows oppdaterer den seg selv. Den starter med «Åpne filer» og «Åpne en mappe», som spiller med en gang, og tar bibliotekmapper per medietype gjennom systemdialogen.',
             ],
             [
               'Fortsett å se',

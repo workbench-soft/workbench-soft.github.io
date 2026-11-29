@@ -1963,7 +1963,7 @@ const fr: Catalog = {
             ],
             [
               'Application Windows et Mac',
-              "L'application LG TV en application de bureau pour Windows et Mac. Elle affiche le dossier personnel, chaque disque et chaque NAS, et se pilote au clavier ou à la souris. Sous Windows, elle se met à jour toute seule.",
+              "L'application LG TV en application de bureau pour Windows et Mac. Elle affiche le dossier personnel, chaque disque et chaque NAS, et se pilote au clavier ou à la souris. Sous Windows, elle se met à jour toute seule. Elle s’ouvre sur « Ouvrir des fichiers » et « Ouvrir un dossier », qui lisent tout de suite, et prend les dossiers de la bibliothèque par type via la fenêtre du système.",
             ],
             [
               'Reprendre la lecture',
