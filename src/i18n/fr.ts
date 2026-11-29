@@ -2158,6 +2158,18 @@ const fr: Catalog = {
               "Dix tuiles mènent d'un thème à une vidéo YouTube : sujets, histoires, paroles, chansons sur Suno, nettoyage, vidéo et mise en ligne. Chacune se lance seule avec ses réglages.",
             ],
             [
+              'Catalogue des chansons',
+              "Chaque chanson Suno a son dossier avec ses prises, ses paroles et sa couverture. Un seul lecteur joue n'importe quelle prise. La page d'une chanson montre ses étapes, Prises, Paroles, Visuels et vidéo, Sortie, et marque la suivante. Les tâches montrent leurs étapes et le temps restant.",
+            ],
+            [
+              'Albums et la vidéo des refrains',
+              "Un album a ses chansons dans l'ordre, une description et ses propres visuels. La vidéo coupe le refrain de chaque chanson et les enchaîne en fondu, avec des chapitres.",
+            ],
+            [
+              'Sortie en streaming',
+              "Les chansons partent vers Spotify, Yandex Music, VK et d'autres services via le distributeur RUMEDIA, en albums ou en singles. Chacune a sa couverture et sort sous l'artiste de son style.",
+            ],
+            [
               'Une vidéo par chanson',
               'Créer une vidéo en boucle par chanson et, au choix, une vidéo réunissant les chansons.',
             ],

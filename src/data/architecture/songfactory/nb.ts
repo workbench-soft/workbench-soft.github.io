@@ -78,6 +78,12 @@ const arch: Arch = {
       'Et vindu i tkinter kjører kommandoen for rensing eller forbedring på de valgte filene. En navnesjekk stopper bunken før to resultater kolliderer.',
     'Tile pipeline':
       'Hvert prosjekt lagrer de 10 flisene og innstillingene deres i en JSON-fil. En kjører gir hver flis resultatet fra den forrige, og Archon tegner flisene.',
+    'Song catalog':
+      'En Starlette-server lagrer hver sang som en mappe i songs-repoet, og git committer hver skriving. Siden har ett audio-element med opptakene i kø og regner ut hvilket steg som er det neste for sangen.',
+    'Albums and the refrain mix video':
+      'Et album er en mappe i songs-repoet med rekkefølgen i en JSON-fil. En modul merker hvert refreng ut fra ordtidene til Suno eller Whisper, og ffmpeg klipper ut refrengene og setter dem sammen med overtoning.',
+    'Streaming release':
+      'Pillow tegner et omslag på 3000 px med tittelen og artisten. En nettleserøkt logger inn på rumedia.io, fyller ut utgivelsesskjemaet og sender det til moderering.',
     'Per-song videos':
       'Klippmodulen gjenbruker temaet, rensingen og koderen til en video i loop per sang. Ved behov setter ffmpeg dem sammen med rene kutt.',
     'Install and check the setup':

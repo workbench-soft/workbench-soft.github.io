@@ -2102,6 +2102,18 @@ const es: Catalog = {
               'Pipeline de bloques',
               'Diez bloques llevan un tema a un vídeo de YouTube: temas, historias, letras, canciones en Suno, limpieza, vídeo y subida. Cada uno se ejecuta solo con sus ajustes.',
             ],
+            [
+              'Catálogo de canciones',
+              'Cada canción de Suno tiene su carpeta con las tomas, la letra y la portada. Un solo reproductor toca cualquier toma. La página de la canción muestra sus pasos, Tomas, Letra, Arte y vídeo y Lanzamiento, y marca el siguiente. Las tareas muestran sus pasos y el tiempo que falta.',
+            ],
+            [
+              'Álbumes y el vídeo de estribillos',
+              'Un álbum tiene sus canciones en orden, una descripción y su propio arte. El vídeo corta el estribillo de cada canción y los une con fundidos y capítulos.',
+            ],
+            [
+              'Lanzamiento en streaming',
+              'Las canciones llegan a Spotify, Yandex Music, VK y más servicios a través de la distribuidora RUMEDIA, como álbumes o sencillos. Cada una lleva su portada y sale con el artista de su estilo.',
+            ],
             ['Un vídeo por canción', 'Crea un vídeo en bucle por canción y, si quieres, un vídeo combinado.'],
             ['Instalar y comprobar', 'Un script instala las herramientas y una revisión las comprueba.'],
             ['Vídeo largo de una lista', 'Las canciones de una carpeta se unen con fundido sobre un clip en bucle.'],

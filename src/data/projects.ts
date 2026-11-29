@@ -2220,6 +2220,18 @@ export const projects: Project[] = [
             name: 'Tile pipeline',
             text: 'Ten tiles take a theme to a YouTube video: topics, stories, lyrics, Suno songs, cleanup, video and upload. Each runs alone with its settings.',
           },
+          {
+            name: 'Song catalog',
+            text: 'Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left.',
+          },
+          {
+            name: 'Albums and the refrain mix video',
+            text: 'An album has its songs in order, a description and its own art. The video cuts the refrain of each song and joins them with crossfades and chapters.',
+          },
+          {
+            name: 'Streaming release',
+            text: 'The songs go to Spotify, Yandex Music, VK and the rest through the RUMEDIA distributor, as albums or singles. Each gets a cover and goes out under the artist of its style.',
+          },
           { name: 'Per-song videos', text: 'Make a looping video for each song, with an optional combined video.' },
           { name: 'Install and check the setup', text: 'One script installs the tools, and a doctor checks them.' },
           {
