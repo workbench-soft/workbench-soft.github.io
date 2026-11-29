@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Nightly Play bundle from the workspace** the bundle no longer starts on its own cron lines. The Store release job of the workspace starts it by hand once the app changed and Checks passed, 2 apps at a time.
 - **Lumiere desktop opens files first** the Windows and Mac line of Lumiere says the app opens with Open files and Open a folder and takes library folders per media type, in the 9 languages.
 - **Lumiere as the default player** the project lists Lumiere as the default player: a film or a song opened from another app plays at once, on the phone, the Google TV, Windows and the Mac, in the 9 languages.
 
