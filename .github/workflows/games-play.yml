@@ -5,10 +5,6 @@ name: Games Play bundle
 # The repo is public, so each job runs on a GitHub runner: a self-hosted one would run code from any fork.
 on:
   workflow_dispatch:
-  # Cron runs in UTC, so one line is 19:00 in summer time and one in winter time. play-due.sh cancels the other.
-  schedule:
-    - cron: '0 8 * * *'
-    - cron: '0 9 * * *'
 
 # Each cron line has a group of its own: on 2026-11-27 GitHub started both lines late in keeppad, and the 0 9 run
 # cancelled the waiting 0 8 bundle. An upload runs to the end, so a newer run waits instead of cancelling it.
