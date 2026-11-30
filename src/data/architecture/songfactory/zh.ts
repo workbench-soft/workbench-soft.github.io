@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       '状态就是主题文件夹里的文件：theme.toml 存设置，out/upload.json 标记主题已完成，out/claude.json 保存 Claude 写的文字。',
-      '项目把十个模块的设置放在 pipeline.json 中，每个都有 kind、enabled 和 params。',
+      '项目把十二个模块的设置放在 pipeline.json 中，每个都有 kind、enabled 和 params。',
       '清理后的歌曲以 FLAC 存入 out/clean/，原文件保留。密钥放在仓库之外的文件夹。',
     ],
     interfaces: [
@@ -76,7 +76,7 @@ const arch: Arch = {
   features: {
     'Audio workbench': 'tkinter 窗口对所选文件运行清理或增强命令。名称检查会在两个输出撞名之前停下这一批。',
     'Tile pipeline':
-      '每个项目把 10 个方块和它们的设置存在一个 JSON 文件里。运行器把上一个方块的输出交给下一个，Archon 负责画出方块。',
+      '每个项目把 12 个方块和它们的设置存在一个 JSON 文件里。运行器把上一个方块的输出交给下一个，Archon 负责画出方块。',
     'Song catalog':
       'Starlette 服务器把每首歌存成 songs 仓库里的一个文件夹，每次写入都由 git 提交。页面只用一个 audio 元素，把各个版本排成队列，并算出歌曲的下一步。',
     'Albums and the refrain mix video':

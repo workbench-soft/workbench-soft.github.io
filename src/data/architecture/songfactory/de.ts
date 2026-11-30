@@ -43,7 +43,7 @@ const arch: Arch = {
     ],
     data: [
       'Der Zustand sind Dateien im Themenordner: theme.toml hält die Einstellungen, out/upload.json markiert ein Thema als erledigt, und out/claude.json bewahrt den von Claude geschriebenen Text.',
-      'Ein Projekt hält seine zehn Kacheln in pipeline.json, jede mit kind, enabled und params.',
+      'Ein Projekt hält seine zwölf Kacheln in pipeline.json, jede mit kind, enabled und params.',
       'Bereinigte Songs gehen als FLAC nach out/clean/, die Originale bleiben. Geheimnisse liegen in einem Ordner außerhalb des Repos.',
     ],
     interfaces: [
@@ -86,7 +86,7 @@ const arch: Arch = {
     'Audio workbench':
       'Ein Fenster mit tkinter startet den Befehl zum Reinigen oder Verbessern für die gewählten Dateien. Eine Namensprüfung stoppt den Stapel, bevor zwei Ergebnisse kollidieren.',
     'Tile pipeline':
-      'Jedes Projekt hält seine 10 Kacheln und deren Einstellungen in einer JSON-Datei. Ein Runner gibt jeder Kachel das Ergebnis der vorigen, und Archon zeichnet die Kacheln.',
+      'Jedes Projekt hält seine 12 Kacheln und deren Einstellungen in einer JSON-Datei. Ein Runner gibt jeder Kachel das Ergebnis der vorigen, und Archon zeichnet die Kacheln.',
     'Song catalog':
       'Ein Starlette-Server hält jeden Song als Ordner im Repo songs, und git speichert jeden Schreibvorgang als Commit. Die Seite hat ein audio-Element mit den Takes als Warteschlange und ermittelt den nächsten Schritt eines Songs.',
     'Albums and the refrain mix video':

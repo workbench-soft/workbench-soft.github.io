@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Songfactory has 12 tiles** the Tile pipeline line and the architecture page of Songfactory count 12 tiles, with the cover and release tiles, in the 9 languages. They said 10.
 - **Songfactory catalog, albums and streaming** the project lists Song catalog, Albums and the refrain mix video, and Streaming release: one player plays any take, a song page marks its next step, and the songs go out through RUMEDIA, in the 9 languages.
 - **Nightly Play bundle from the workspace** the bundle no longer starts on its own cron lines. The Store release job of the workspace starts it by hand once the app changed and Checks passed, 2 apps at a time.
 - **Lumiere desktop opens files first** the Windows and Mac line of Lumiere says the app opens with Open files and Open a folder and takes library folders per media type, in the 9 languages.

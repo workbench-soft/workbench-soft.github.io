@@ -2100,7 +2100,7 @@ const es: Catalog = {
             ],
             [
               'Pipeline de bloques',
-              'Diez bloques llevan un tema a un vídeo de YouTube: temas, historias, letras, canciones en Suno, limpieza, vídeo y subida. Cada uno se ejecuta solo con sus ajustes.',
+              'Doce bloques llevan un tema a un vídeo de YouTube y a los servicios de streaming: temas, historias, letras, canciones en Suno, limpieza, vídeo, subida, portadas y lanzamiento. Cada uno se ejecuta solo con sus ajustes.',
             ],
             [
               'Catálogo de canciones',

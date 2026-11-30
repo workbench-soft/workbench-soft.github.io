@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       'State is files in the theme folder: theme.toml holds the settings, out/upload.json marks a theme as done, and out/claude.json keeps the text Claude wrote.',
-      'A project keeps its ten tiles in pipeline.json, each with kind, enabled and params.',
+      'A project keeps its twelve tiles in pipeline.json, each with kind, enabled and params.',
       'Cleaned songs go to out/clean/ as FLAC, and the originals stay. Secrets sit in a folder outside the repo.',
     ],
     interfaces: [
@@ -77,7 +77,7 @@ const arch: Arch = {
     'Audio workbench':
       'A tkinter window runs the clean or enhance command over the picked files. A name check stops the batch before two outputs collide.',
     'Tile pipeline':
-      'Each project keeps its 10 tiles and their settings in a JSON file. A runner feeds each tile the output of the one before, and Archon draws the tiles.',
+      'Each project keeps its 12 tiles and their settings in a JSON file. A runner feeds each tile the output of the one before, and Archon draws the tiles.',
     'Song catalog':
       'A Starlette server keeps each song as a folder in the songs repo, and git commits each write. The page holds one audio element with the takes as its queue and works out which step of a song is next.',
     'Albums and the refrain mix video':

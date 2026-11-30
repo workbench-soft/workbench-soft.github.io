@@ -1980,7 +1980,7 @@ const nb: Catalog = {
             ],
             [
               'Flis-pipeline',
-              'Ti fliser gjør et tema til en YouTube-video: emner, historier, sangtekster, sanger i Suno, rensing, video og opplasting. Hver flis kan kjøres alene med egne innstillinger.',
+              'Tolv fliser gjør et tema til en YouTube-video og en utgivelse på strømmetjenester: emner, historier, sangtekster, sanger i Suno, rensing, video, opplasting, omslag og utgivelse. Hver flis kan kjøres alene med egne innstillinger.',
             ],
             [
               'Sangkatalog',

@@ -2155,7 +2155,7 @@ const fr: Catalog = {
             ],
             [
               'Pipeline en tuiles',
-              "Dix tuiles mènent d'un thème à une vidéo YouTube : sujets, histoires, paroles, chansons sur Suno, nettoyage, vidéo et mise en ligne. Chacune se lance seule avec ses réglages.",
+              "Douze tuiles mènent d'un thème à une vidéo YouTube et aux services de streaming : sujets, histoires, paroles, chansons sur Suno, nettoyage, vidéo, mise en ligne, couvertures et sortie. Chacune se lance seule avec ses réglages.",
             ],
             [
               'Catalogue des chansons',
