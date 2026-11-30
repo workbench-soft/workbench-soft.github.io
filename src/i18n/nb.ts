@@ -1521,6 +1521,10 @@ const nb: Catalog = {
               'Én person laster opp et bilde eller en video på opptil 100 MB. Alle ser det og tegner oppå.',
             ],
             [
+              'Musikk på tavla',
+              'En musikkfil viser spektrogrammet sitt med logaritmisk frekvensakse, med bitrate, samplingsfrekvens og kodek over. Spilleren til den som deler, spiller den for alle.',
+            ],
+            [
               'Undervisning',
               'Et undervisningsrom: lysbilder klare før samtalen, låst penn, tidtaker, og elevene følger siden og zoomen. Lysbildene beholder strekene til neste time, kan eksporteres til en annen enhet, og eleven får bare nye filer.',
             ],

@@ -1619,6 +1619,10 @@ const es: Catalog = {
               'Una persona carga una imagen o un vídeo de hasta 100 MB. Los demás lo ven y dibujan encima.',
             ],
             [
+              'Música en la pizarra',
+              'Un archivo de música muestra su espectrograma en escala de frecuencia logarítmica, con la tasa de bits, la frecuencia de muestreo y el códec encima. El reproductor de quien comparte la suena para todos.',
+            ],
+            [
               'Clases',
               'Una sala de clase: diapositivas preparadas antes de la llamada, lápiz bloqueado, temporizador, y los alumnos siguen la página y el zoom. Las diapositivas guardan sus trazos para la próxima clase, se exportan a otro dispositivo, y el alumno solo recibe los archivos nuevos.',
             ],

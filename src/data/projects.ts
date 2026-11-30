@@ -792,6 +792,10 @@ export const projects: Project[] = [
             text: 'One person loads an image or video up to 100 MB. Everyone sees it and draws over it.',
           },
           {
+            name: 'Music on the board',
+            text: "A music file shows its spectrogram on a log frequency scale, with the bitrate, sample rate and codec above it. The sharer's player plays it for everyone.",
+          },
+          {
             name: 'Lessons',
             text: 'A lesson room for a teacher: slides prepared before the call, a pen lock, a timer, and students who follow the page and zoom. The slides keep their lines for the next lesson, export to another device, and the student gets only new files.',
           },
