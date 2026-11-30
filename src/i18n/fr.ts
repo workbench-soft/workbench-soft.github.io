@@ -389,6 +389,10 @@ const fr: Catalog = {
               'Alertes fortes',
               'Volume maximal sur le haut-parleur du téléphone, même en silencieux ou avec le Bluetooth. Chaque partie a son interrupteur.',
             ],
+            [
+              'Discret sur la musique',
+              'Pendant la musique ou un podcast, la voix se tait, n’annonce que les vrais radars ou annonce tout. Les emplacements de radars ont leur propre interrupteur.',
+            ],
             ['Voix de l’auteur', 'Une voix Pro enregistrée avec la propre voix du créateur de l’app.'],
             [
               'Les rues avec la voix choisie',

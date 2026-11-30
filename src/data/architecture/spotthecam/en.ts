@@ -114,6 +114,8 @@ const arch: Arch = {
       'The timed limits in OpenStreetMap give the zone hours. A list of the published NSW school terms inside the app gives the school days.',
     'Loud warnings':
       'Each sound plays as an alarm on the built-in speaker, and the app raises the volume until the words end. The switches in Settings hand the output back.',
+    'Quiet over music':
+      'Before each call the app asks Android or iOS whether another app plays sound. A shared rule in Kotlin and Swift then lets every call, real cameras only, or none through.',
     'Streets in the recorded voice':
       'The PC speaks each named road of Australia and New Zealand with edge-tts and puts the clips in Cloudflare R2. The phone fetches the clips of the streets around it and keeps them in its cache.',
     "Author's voice":

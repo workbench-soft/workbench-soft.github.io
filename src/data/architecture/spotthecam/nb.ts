@@ -116,6 +116,8 @@ const arch: Arch = {
       'De tidsstyrte grensene i OpenStreetMap gir tidene for sonen. En liste over de publiserte skoleterminene i NSW inne i appen gir skoledagene.',
     'Loud warnings':
       'Hver lyd spilles som alarm i den innebygde høyttaleren, og appen skrur opp volumet til ordene er ferdige. Bryterne i Innstillinger gir utgangen tilbake.',
+    'Quiet over music':
+      'Før hver melding spør appen Android eller iOS om en annen app spiller lyd. En felles regel i Kotlin og Swift slipper så gjennom alt, bare ekte fotobokser eller ingenting.',
     'Streets in the recorded voice':
       'PC-en leser hver navngitte vei i Australia og New Zealand med edge-tts og legger opptakene i Cloudflare R2. Telefonen henter opptakene av gatene rundt seg og holder dem i hurtigbufferen.',
     "Author's voice":

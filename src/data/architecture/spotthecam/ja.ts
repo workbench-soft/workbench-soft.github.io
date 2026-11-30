@@ -120,6 +120,8 @@ const arch: Arch = {
       'OpenStreetMap の時間帯別の制限がゾーンの時間を示します。アプリ内の NSW の公表済み学期の一覧が登校日を示します。',
     'Loud warnings':
       '各音は内蔵スピーカーからアラームとして鳴り、言葉が終わるまでアプリが音量を上げます。設定のスイッチで出力をスマホに戻せます。',
+    'Quiet over music':
+      '音声を流す前に、ほかのアプリが音を再生しているかを Android または iOS に確認します。Kotlin と Swift の共通ルールが、すべて、実在のカメラだけ、または何も通さないかを決めます。',
     'Streets in the recorded voice':
       'PC が edge-tts でオーストラリアとニュージーランドの名前のある道路をすべて読み上げ、音声を Cloudflare R2 に置きます。スマホは周りの通りの音声を取ってきてキャッシュに残します。',
     "Author's voice":

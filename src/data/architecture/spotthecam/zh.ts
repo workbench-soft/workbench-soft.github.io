@@ -105,6 +105,8 @@ const arch: Arch = {
       '道路限速经 Overpass 来自 OpenStreetMap，在手机上保留 60 天。超速 5 秒后，Kotlin 检查会发出语音。',
     'School zones': 'OpenStreetMap 的分时限速给出区域时段。应用内一份已公布的 NSW 学期表给出上学日。',
     'Loud warnings': '每个声音都以闹钟方式从内置扬声器播放，应用在语音结束前调高音量。设置里的开关把输出交还手机。',
+    'Quiet over music':
+      '每次播报前，应用会询问 Android 或 iOS 是否有其他应用在播放声音。Kotlin 和 Swift 中的同一条规则决定放行全部、仅真实摄像头或全不放行。',
     'Streets in the recorded voice':
       'PC 用 edge-tts 读出澳大利亚和新西兰每条有名字的道路，并把录音放进 Cloudflare R2。手机下载附近街道的录音，存在缓存里。',
     "Author's voice": 'PC 上的开源语音模型用作者本人的声音生成提醒词。这些录音随应用一起发布，Pro 解锁它们。',
