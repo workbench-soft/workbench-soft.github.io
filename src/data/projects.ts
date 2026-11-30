@@ -302,6 +302,10 @@ export const projects: Project[] = [
             name: 'Loud warnings',
             text: 'Full volume from the phone speaker, also in silent mode or with Bluetooth on. Each part has a switch.',
           },
+          {
+            name: 'Quiet over music',
+            text: 'While music or a podcast plays, the voice stays silent, says real cameras only, or says everything. Camera sites have a switch of their own.',
+          },
           { name: "Author's voice", text: 'A Pro voice recorded from the app maker’s own voice.' },
           {
             name: 'Streets in the recorded voice',

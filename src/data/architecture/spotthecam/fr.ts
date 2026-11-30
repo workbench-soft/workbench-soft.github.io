@@ -129,6 +129,8 @@ const arch: Arch = {
       'Les limites horaires d’OpenStreetMap donnent les heures de la zone. Une liste des trimestres scolaires publiés de NSW dans l’app donne les jours d’école.',
     'Loud warnings':
       'Chaque son joue comme une alarme sur le haut-parleur intégré, et l’app monte le volume jusqu’à la fin des mots. Les interrupteurs des réglages rendent la sortie au téléphone.',
+    'Quiet over music':
+      'Avant chaque annonce, l’app demande à Android ou iOS si une autre app joue du son. Une règle commune en Kotlin et Swift laisse alors tout passer, seulement les vrais radars, ou rien.',
     'Streets in the recorded voice':
       'Le PC prononce chaque rue d’Australie et de Nouvelle-Zélande avec edge-tts et met les clips dans Cloudflare R2. Le téléphone télécharge les clips des rues autour de lui et les garde en cache.',
     "Author's voice":

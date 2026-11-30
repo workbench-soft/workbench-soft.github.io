@@ -382,6 +382,10 @@ const es: Catalog = {
               'Avisos fuertes',
               'Volumen máximo por el altavoz del teléfono, también en silencio o con Bluetooth. Cada parte tiene su interruptor.',
             ],
+            [
+              'Discreto sobre la música',
+              'Mientras suena música o un pódcast, la voz calla, avisa solo de radares reales o lo dice todo. Los puntos de radar tienen su propio interruptor.',
+            ],
             ['Voz del autor', 'Una voz Pro grabada con la voz del propio creador de la app.'],
             [
               'Calles con la voz elegida',

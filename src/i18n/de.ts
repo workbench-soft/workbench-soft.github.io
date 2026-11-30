@@ -388,6 +388,10 @@ const de: Catalog = {
               'Laute Warnungen',
               'Volle Lautstärke aus dem Handylautsprecher, auch lautlos oder mit Bluetooth. Jeder Teil hat einen Schalter.',
             ],
+            [
+              'Leise über Musik',
+              'Während Musik oder ein Podcast läuft, schweigt die Stimme, nennt nur echte Blitzer oder sagt alles. Messstellen haben einen eigenen Schalter.',
+            ],
             ['Stimme des Autors', 'Eine Pro-Stimme, aufgenommen mit der eigenen Stimme des App-Machers.'],
             [
               'Straßen in der gewählten Stimme',

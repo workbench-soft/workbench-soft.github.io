@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SpotTheCam quiet over music** the Android app lists Quiet over music: while music or a podcast plays, the voice stays silent, says real cameras only, or says everything, with its architecture line in the 9 languages.
+
 - **10 iPhone apps on the App Store** Memories, SpotTheCam, Shuttrix, Tick-a-Lot, KeepPad, Farnear, Memoire, Sky Altar, ServoHop and Tripforge each get an App Store link, and iOS joins their platforms where it was missing. The iPhone lines of SpotTheCam, Shuttrix and Farnear now say the app is on the App Store, in the 9 languages.
 - **Reddit Desk reads as a queue** the project lists Log, Queue, Drafts, Runs and errors, Keys and Help, as the app's `docs/features.md` now does. Steps on top, Cards, Info button and Activity are gone, and the intro says the draft shows beside the thread, in the 9 languages.
 - **Songfactory has 12 tiles** the Tile pipeline line and the architecture page of Songfactory count 12 tiles, with the cover and release tiles, in the 9 languages. They said 10.

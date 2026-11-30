@@ -361,6 +361,10 @@ const nb: Catalog = {
               'Høye varsler',
               'Full lydstyrke fra telefonhøyttaleren, også i lydløs modus eller med Bluetooth. Hver del har en bryter.',
             ],
+            [
+              'Stille over musikk',
+              'Mens musikk eller en podkast spiller, tier stemmen, sier bare ekte fotobokser eller sier alt. Kameraplasser har sin egen bryter.',
+            ],
             ['Forfatterens stemme', 'En Pro-stemme spilt inn med appskaperens egen stemme.'],
             [
               'Gater med den valgte stemmen',

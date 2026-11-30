@@ -120,6 +120,8 @@ const arch: Arch = {
       'OpenStreetMap의 시간대별 제한이 구역의 시간을 줍니다. 앱 안의 NSW 공개 학기 목록이 등교일을 줍니다.',
     'Loud warnings':
       '소리마다 내장 스피커에서 알람으로 울리고, 앱은 말이 끝날 때까지 볼륨을 올립니다. 설정의 스위치로 출력을 휴대폰에 돌려줍니다.',
+    'Quiet over music':
+      '말하기 전에 다른 앱이 소리를 재생하는지 Android나 iOS에 묻습니다. Kotlin과 Swift의 같은 규칙이 모두, 실제 카메라만, 또는 아무것도 통과시키지 않을지 정합니다.',
     'Streets in the recorded voice':
       'PC가 edge-tts로 호주와 뉴질랜드의 이름 있는 도로를 모두 읽고 녹음을 Cloudflare R2에 올립니다. 휴대폰은 주변 거리의 녹음을 받아 캐시에 둡니다.',
     "Author's voice":
