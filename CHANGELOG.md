@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Farnear music** the project lists Music on the board, the spectrogram and bitrate of a shared music file, in all 9 languages.
 - **Farnear installation** the project describes its install button and family setup link in all 9 languages.
 
 - **SpotTheCam quiet over music** the Android app lists Quiet over music: while music or a podcast plays, the voice stays silent, says real cameras only, or says everything, with its architecture line in the 9 languages.

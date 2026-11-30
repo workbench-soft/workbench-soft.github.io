@@ -1674,6 +1674,10 @@ const fr: Catalog = {
               'Une personne charge une image ou une vidéo de 100 Mo maximum. Les autres la voient et dessinent dessus.',
             ],
             [
+              'Musique sur le tableau',
+              'Un fichier audio affiche son spectrogramme sur une échelle de fréquences logarithmique, avec le débit, la fréquence d’échantillonnage et le codec au-dessus. Le lecteur de la personne qui partage la joue chez tous.',
+            ],
+            [
               'Cours',
               'Une salle de cours : diapos préparées avant l’appel, crayon bloqué, minuteur, et les élèves suivent la page et le zoom. Les diapos gardent leurs traits pour le cours suivant, s’exportent vers un autre appareil, et l’élève ne reçoit que les nouveaux fichiers.',
             ],

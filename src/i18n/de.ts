@@ -1646,6 +1646,10 @@ const de: Catalog = {
               'Eine Person lädt ein Bild oder Video bis 100 MB hoch. Alle sehen es und zeichnen darauf.',
             ],
             [
+              'Musik auf der Tafel',
+              'Eine Musikdatei zeigt ihr Spektrogramm mit logarithmischer Frequenzachse, darüber Bitrate, Abtastrate und Codec. Der Player der teilenden Person spielt sie bei allen ab.',
+            ],
+            [
               'Unterricht',
               'Ein Unterrichtsraum: Folien vor dem Anruf vorbereiten, Stift sperren, Timer, und die Schüler folgen Seite und Zoom. Die Folien behalten ihre Linien für die nächste Stunde, lassen sich auf ein anderes Gerät exportieren, und der Schüler lädt nur neue Dateien.',
             ],

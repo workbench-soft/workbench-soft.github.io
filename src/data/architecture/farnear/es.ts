@@ -107,6 +107,8 @@ const arch: Arch = {
       'Módulos puros guardan los trazos y los trazos borrados como 2 conjuntos, enviados por canales de datos WebRTC. Un canvas los dibuja fuera de React.',
     'Share an image or video':
       'El archivo va a trozos por su propio canal de datos a cada persona. Reproducir, pausar y saltar de quien comparte van por el canal de control.',
+    'Music on the board':
+      'Cada dispositivo lee la tasa de bits con music-metadata y calcula una FFT por columna del archivo decodificado. El archivo va por el canal de archivos de la pizarra como un vídeo, y el reproductor compartido usa la sincronización de vídeo.',
     Lessons:
       'El dispositivo del dueño envía el bloqueo, el tiempo restante y su zoom por el canal de control. La pizarra guarda las líneas de cada página, y las diapositivas esperan en IndexedDB.',
     'Lesson tasks':

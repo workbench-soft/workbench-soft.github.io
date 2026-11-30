@@ -104,6 +104,8 @@ const arch: Arch = {
       'Des modules purs gardent les traits et les traits effacés en 2 ensembles, envoyés par les canaux de données WebRTC. Un canvas les dessine hors de React.',
     'Share an image or video':
       'Le fichier part en morceaux par son propre canal de données vers chaque personne. Lecture, pause et saut de la personne qui partage passent par le canal de contrôle.',
+    'Music on the board':
+      'Chaque appareil lit le débit avec music-metadata et calcule une FFT par colonne du fichier décodé. Le fichier passe par le canal de fichiers du tableau comme une vidéo, et le lecteur partagé utilise la synchro vidéo.',
     Lessons:
       'L’appareil du propriétaire envoie le blocage, le temps restant et son zoom sur le canal de contrôle. Le tableau garde les traits de chaque page, et les diapos attendent dans IndexedDB.',
     'Lesson tasks':

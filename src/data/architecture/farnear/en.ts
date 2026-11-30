@@ -95,6 +95,8 @@ const arch: Arch = {
       'Plain modules hold the lines and the erased lines as 2 sets, sent over WebRTC data channels. A canvas draws them outside React.',
     'Share an image or video':
       'The file goes in chunks over its own data channel to each person. The play, pause and seek of the sharer go over the control channel.',
+    'Music on the board':
+      'Each device reads the bitrate with music-metadata and runs one FFT per column of the decoded file. The file goes over the board file channel like a video, and the shared player uses the video sync.',
     Lessons:
       'The owner device of a lesson room sends the lock, the time left and its zoom over the control channel. The board keeps the lines of each page, and the slides wait in IndexedDB.',
     'Lesson tasks':

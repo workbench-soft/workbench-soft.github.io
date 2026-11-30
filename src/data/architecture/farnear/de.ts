@@ -101,6 +101,8 @@ const arch: Arch = {
       'Reine Module halten Linien und gelöschte Linien als 2 Mengen und senden sie über WebRTC-Datenkanäle. Ein Canvas zeichnet sie außerhalb von React.',
     'Share an image or video':
       'Die Datei geht in Stücken über einen eigenen Datenkanal an jede Person. Abspielen, Pause und Springen der teilenden Person laufen über den Steuerkanal.',
+    'Music on the board':
+      'Jedes Gerät liest die Bitrate mit music-metadata und rechnet eine FFT pro Spalte der dekodierten Datei. Die Datei geht wie ein Video über den Dateikanal der Tafel, und der gemeinsame Player nutzt die Videosynchronisation.',
     Lessons:
       'Das Gerät des Besitzers sendet Sperre, Restzeit und Zoom über den Steuerkanal. Die Tafel hält die Linien jeder Seite, und die Folien warten in IndexedDB.',
     'Lesson tasks':

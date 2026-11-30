@@ -98,6 +98,8 @@ const arch: Arch = {
       'Rene moduler holder strekene og de slettede strekene som 2 mengder og sender dem over WebRTC-datakanaler. Et lerret tegner dem utenfor React.',
     'Share an image or video':
       'Filen går i biter over sin egen datakanal til hver person. Avspilling, pause og hopp fra den som deler går over kontrollkanalen.',
+    'Music on the board':
+      'Hver enhet leser bitraten med music-metadata og regner én FFT per kolonne av den dekodede fila. Fila går over tavlas filkanal som en video, og den delte spilleren bruker videosynkroniseringen.',
     Lessons:
       'Eierens enhet sender låsen, tiden som er igjen og zoomen over kontrollkanalen. Tavlen holder strekene for hver side, og lysbildene venter i IndexedDB.',
     'Lesson tasks':
