@@ -75,6 +75,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      '言語の読み込み前にブラウザのインストールイベントを保持します。クリックで一度限りの確認画面を開き、マニフェストが既存のホーム画面とブラウザの保存データを使います。',
     'Calls through a link':
       'リンクの末尾がルームの鍵を持つので、Worker に見えるのは封をしたメッセージだけです。そのあと WebRTC が最大 4 台を網の目状につなぎます。',
     'Recover a dropped call':

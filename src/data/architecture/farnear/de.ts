@@ -81,6 +81,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      'Die Seite hält das Installationsereignis vor dem Laden der Sprache fest. Ein Klick öffnet den einmaligen Dialog; das Manifest startet die vorhandene Startseite mit dem Browserspeicher.',
     'Calls through a link':
       'Das Ende des Links trägt den Raumschlüssel, also sieht der Worker nur versiegelte Nachrichten. WebRTC verbindet dann bis zu 4 Geräte im Mesh.',
     'Recover a dropped call':

@@ -69,6 +69,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      '页面在加载语言前保留浏览器的安装事件。点击后打开一次性安装确认；应用清单启动现有首页并使用该浏览器的数据。',
     'Calls through a link': '链接末尾带着房间密钥，所以 Worker 只能看到加密消息。随后 WebRTC 把最多 4 台设备连成网状。',
     'Recover a dropped call': '断线后，一方发出 ICE 重启请求，最多 3 次。每个对端一条队列，旧的应答不会覆盖新的。',
     'Return to a call':

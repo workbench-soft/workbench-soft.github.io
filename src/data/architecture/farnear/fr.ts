@@ -84,6 +84,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      'La page conserve l’événement d’installation avant le chargement de la langue. Un clic ouvre sa confirmation à usage unique ; le manifeste lance l’accueil avec les données du navigateur.',
     'Calls through a link':
       'La fin du lien porte la clé de la salle, donc le Worker ne voit que des messages scellés. WebRTC relie ensuite jusqu’à 4 appareils en maillage.',
     'Recover a dropped call':

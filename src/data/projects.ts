@@ -758,6 +758,10 @@ export const projects: Project[] = [
       {
         features: [
           {
+            name: 'Install Farnear',
+            text: 'An install button and a setup link to send to family. The icon opens saved rooms, new calls and joining.',
+          },
+          {
             name: 'Calls through a link',
             text: 'A link is the room. The host joins at once; guests choose their mic, camera and speaker, then connect.',
           },

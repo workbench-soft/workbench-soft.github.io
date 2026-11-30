@@ -75,6 +75,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      "The page retains the browser's install event before language loading. A click opens its one-use prompt; the manifest launches the existing home page and browser storage.",
     'Calls through a link':
       'The end of the link holds the room key, so the Worker sees only sealed messages. WebRTC then joins up to 4 devices in a mesh.',
     'Recover a dropped call':

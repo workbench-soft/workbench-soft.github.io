@@ -87,6 +87,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      'La página guarda el evento de instalación antes de cargar el idioma. Un clic abre su confirmación de un solo uso; el manifiesto abre la portada con los datos del navegador.',
     'Calls through a link':
       'El final del enlace lleva la clave de la sala, así que el Worker solo ve mensajes sellados. Luego WebRTC une hasta 4 dispositivos en malla.',
     'Recover a dropped call':

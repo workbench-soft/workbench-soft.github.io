@@ -1588,6 +1588,10 @@ const es: Catalog = {
         {
           features: [
             [
+              'Instalar Farnear',
+              'Un botón de instalación y un enlace para la familia. El icono abre salas guardadas y permite iniciar o unirse a una llamada.',
+            ],
+            [
               'Llamadas por enlace',
               'Un enlace es la sala. Quien la crea entra al momento. Las visitas eligen micrófono, cámara y altavoz.',
             ],

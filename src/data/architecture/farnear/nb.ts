@@ -78,6 +78,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      'Siden beholder nettleserens installasjonshendelse før språket lastes. Et klikk åpner bekreftelsen som kan brukes én gang; manifestet åpner forsiden med nettleserens lagrede data.',
     'Calls through a link':
       'Slutten av lenken bærer romnøkkelen, så Workeren ser bare forseglede meldinger. WebRTC kobler så opptil 4 enheter i et nett.',
     'Recover a dropped call':

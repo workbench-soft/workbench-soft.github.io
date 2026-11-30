@@ -72,6 +72,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Install Farnear':
+      '언어를 불러오기 전에 브라우저의 설치 이벤트를 보관합니다. 클릭하면 일회성 설치 확인 창을 열고, 매니페스트는 기존 홈 화면과 브라우저의 저장 데이터를 사용합니다.',
     'Calls through a link':
       '링크 끝에 방 열쇠가 있어서 Worker는 봉인된 메시지만 봅니다. 그다음 WebRTC가 최대 4대의 기기를 그물처럼 잇습니다.',
     'Recover a dropped call':

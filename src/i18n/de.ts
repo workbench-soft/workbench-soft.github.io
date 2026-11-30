@@ -1609,6 +1609,10 @@ const de: Catalog = {
         {
           features: [
             [
+              'Farnear installieren',
+              'Ein Installationsknopf und ein Link für die Familie. Das Symbol öffnet gespeicherte Räume, neue Anrufe und den Beitritt.',
+            ],
+            [
               'Anrufe per Link',
               'Ein Link ist der Raum. Der Ersteller tritt sofort bei. Gäste wählen Mikrofon, Kamera und Lautsprecher.',
             ],

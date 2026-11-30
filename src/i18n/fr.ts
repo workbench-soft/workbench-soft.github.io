@@ -1637,6 +1637,10 @@ const fr: Catalog = {
         {
           features: [
             [
+              'Installer Farnear',
+              'Un bouton d’installation et un lien à envoyer à la famille. L’icône ouvre les salles enregistrées et permet de lancer ou rejoindre un appel.',
+            ],
+            [
               'Appels par lien',
               'Un lien est la salle. La personne qui crée l’appel rejoint tout de suite. Les invités choisissent le micro, la caméra et la sortie audio.',
             ],

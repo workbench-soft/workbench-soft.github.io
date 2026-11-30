@@ -1490,6 +1490,10 @@ const nb: Catalog = {
         {
           features: [
             [
+              'Installer Farnear',
+              'En installasjonsknapp og en lenke til familien. Ikonet åpner lagrede rom og lar deg starte eller bli med i en samtale.',
+            ],
+            [
               'Samtaler via lenke',
               'En lenke er rommet. Oppretteren kobles til med en gang. Gjestene velger mikrofon, kamera og høyttaler.',
             ],
