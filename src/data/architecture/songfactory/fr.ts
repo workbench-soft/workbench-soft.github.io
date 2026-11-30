@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       "L'état tient dans des fichiers du dossier de thème : theme.toml garde les réglages, out/upload.json marque un thème comme fait, et out/claude.json garde le texte écrit par Claude.",
-      'Un projet garde ses dix tuiles dans pipeline.json, chacune avec kind, enabled et params.',
+      'Un projet garde ses douze tuiles dans pipeline.json, chacune avec kind, enabled et params.',
       'Les chansons nettoyées vont dans out/clean/ en FLAC, et les originaux restent. Les secrets sont dans un dossier hors du dépôt.',
     ],
     interfaces: [
@@ -77,7 +77,7 @@ const arch: Arch = {
     'Audio workbench':
       'Une fenêtre tkinter lance la commande de nettoyage ou d’amélioration sur les fichiers choisis. Un contrôle des noms arrête le lot avant que deux sorties se heurtent.',
     'Tile pipeline':
-      'Chaque projet garde ses 10 tuiles et leurs réglages dans un fichier JSON. Un lanceur donne à chaque tuile la sortie de la précédente, et Archon dessine les tuiles.',
+      'Chaque projet garde ses 12 tuiles et leurs réglages dans un fichier JSON. Un lanceur donne à chaque tuile la sortie de la précédente, et Archon dessine les tuiles.',
     'Song catalog':
       'Un serveur Starlette garde chaque morceau comme un dossier du dépôt songs, et git enregistre chaque écriture. La page tient un seul élément audio avec les prises en file et calcule la prochaine étape du morceau.',
     'Albums and the refrain mix video':

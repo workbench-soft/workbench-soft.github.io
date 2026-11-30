@@ -2121,7 +2121,7 @@ const de: Catalog = {
             ],
             [
               'Kachel-Pipeline',
-              'Zehn Kacheln machen aus einem Thema ein YouTube-Video: Themen, Geschichten, Songtexte, Songs in Suno, Bereinigung, Video und Upload. Jede läuft auch einzeln mit eigenen Einstellungen.',
+              'Zwölf Kacheln machen aus einem Thema ein YouTube-Video und ein Streaming-Release: Themen, Geschichten, Songtexte, Songs in Suno, Bereinigung, Video, Upload, Cover und Release. Jede läuft auch einzeln mit eigenen Einstellungen.',
             ],
             [
               'Songkatalog',

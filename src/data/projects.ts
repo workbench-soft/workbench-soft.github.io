@@ -2218,7 +2218,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Tile pipeline',
-            text: 'Ten tiles take a theme to a YouTube video: topics, stories, lyrics, Suno songs, cleanup, video and upload. Each runs alone with its settings.',
+            text: 'Twelve tiles take a theme to a YouTube video and the streaming services: topics, stories, lyrics, Suno songs, cleanup, video, upload, covers and the release. Each runs alone with its settings.',
           },
           {
             name: 'Song catalog',

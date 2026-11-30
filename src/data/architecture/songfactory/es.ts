@@ -37,7 +37,7 @@ const arch: Arch = {
     ],
     data: [
       'El estado son archivos en la carpeta del tema: theme.toml guarda los ajustes, out/upload.json marca un tema como hecho, y out/claude.json guarda el texto que escribió Claude.',
-      'Un proyecto guarda sus diez fichas en pipeline.json, cada una con kind, enabled y params.',
+      'Un proyecto guarda sus doce fichas en pipeline.json, cada una con kind, enabled y params.',
       'Las canciones limpiadas van a out/clean/ como FLAC, y los originales se quedan. Los secretos están en una carpeta fuera del repositorio.',
     ],
     interfaces: [
@@ -80,7 +80,7 @@ const arch: Arch = {
     'Audio workbench':
       'Una ventana con tkinter lanza el comando de limpieza o mejora sobre los archivos elegidos. Un control de nombres para el lote antes de que dos salidas choquen.',
     'Tile pipeline':
-      'Cada proyecto guarda sus 10 bloques y sus ajustes en un archivo JSON. Un ejecutor pasa a cada bloque la salida del anterior, y Archon dibuja los bloques.',
+      'Cada proyecto guarda sus 12 bloques y sus ajustes en un archivo JSON. Un ejecutor pasa a cada bloque la salida del anterior, y Archon dibuja los bloques.',
     'Song catalog':
       'Un servidor Starlette guarda cada canción como una carpeta en el repositorio songs, y git confirma cada escritura. La página tiene un solo elemento audio con las tomas en cola y calcula cuál es el paso siguiente de la canción.',
     'Albums and the refrain mix video':

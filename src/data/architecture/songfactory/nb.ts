@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       'Tilstanden er filer i temamappen: theme.toml holder innstillingene, out/upload.json markerer et tema som ferdig, og out/claude.json beholder teksten Claude skrev.',
-      'Et prosjekt har de ti flisene sine i pipeline.json, hver med kind, enabled og params.',
+      'Et prosjekt har de tolv flisene sine i pipeline.json, hver med kind, enabled og params.',
       'Rensede sanger går til out/clean/ som FLAC, og originalene blir. Hemmeligheter ligger i en mappe utenfor repoet.',
     ],
     interfaces: [
@@ -77,7 +77,7 @@ const arch: Arch = {
     'Audio workbench':
       'Et vindu i tkinter kjører kommandoen for rensing eller forbedring på de valgte filene. En navnesjekk stopper bunken før to resultater kolliderer.',
     'Tile pipeline':
-      'Hvert prosjekt lagrer de 10 flisene og innstillingene deres i en JSON-fil. En kjører gir hver flis resultatet fra den forrige, og Archon tegner flisene.',
+      'Hvert prosjekt lagrer de 12 flisene og innstillingene deres i en JSON-fil. En kjører gir hver flis resultatet fra den forrige, og Archon tegner flisene.',
     'Song catalog':
       'En Starlette-server lagrer hver sang som en mappe i songs-repoet, og git committer hver skriving. Siden har ett audio-element med opptakene i kø og regner ut hvilket steg som er det neste for sangen.',
     'Albums and the refrain mix video':

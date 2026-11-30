@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       '状態はテーマフォルダのファイルです。theme.toml が設定を持ち、out/upload.json がテーマの完了を示し、out/claude.json が Claude の書いた文章を保存します。',
-      'プロジェクトは 10 個のタイルを pipeline.json に持ち、それぞれ kind、enabled、params があります。',
+      'プロジェクトは 12 個のタイルを pipeline.json に持ち、それぞれ kind、enabled、params があります。',
       '整えた曲は FLAC で out/clean/ に入り、元のファイルは残ります。秘密情報はリポジトリの外のフォルダにあります。',
     ],
     interfaces: [
@@ -77,7 +77,7 @@ const arch: Arch = {
     'Audio workbench':
       'tkinter のウィンドウが選んだファイルにクリーンアップか強化のコマンドを実行します。名前の確認で 2 つの出力がぶつかる前に処理を止めます。',
     'Tile pipeline':
-      '各プロジェクトは 10 個のタイルとその設定を JSON ファイルに持ちます。ランナーは前のタイルの出力を次に渡し、Archon がタイルを描きます。',
+      '各プロジェクトは 12 個のタイルとその設定を JSON ファイルに持ちます。ランナーは前のタイルの出力を次に渡し、Archon がタイルを描きます。',
     'Song catalog':
       'Starlette のサーバーが各曲を songs リポジトリのフォルダーとして持ち、書き込みごとに git がコミットします。ページは 1 つの audio 要素にテイクを並べ、曲の次の手順を割り出します。',
     'Albums and the refrain mix video':

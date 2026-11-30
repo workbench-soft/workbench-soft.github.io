@@ -34,7 +34,7 @@ const arch: Arch = {
     ],
     data: [
       '상태는 테마 폴더의 파일입니다. theme.toml이 설정을 담고, out/upload.json이 테마가 끝났음을 표시하고, out/claude.json이 Claude가 쓴 글을 보관합니다.',
-      '프로젝트는 타일 10개를 pipeline.json에 두며, 각각 kind, enabled, params가 있습니다.',
+      '프로젝트는 타일 12개를 pipeline.json에 두며, 각각 kind, enabled, params가 있습니다.',
       '정리한 곡은 FLAC으로 out/clean/에 들어가고 원본은 그대로 남습니다. 비밀 정보는 저장소 밖 폴더에 있습니다.',
     ],
     interfaces: [
@@ -77,7 +77,7 @@ const arch: Arch = {
     'Audio workbench':
       'tkinter 창이 고른 파일에 정리나 개선 명령을 실행합니다. 이름 검사가 두 결과가 겹치기 전에 작업을 멈춥니다.',
     'Tile pipeline':
-      '각 프로젝트는 타일 10개와 그 설정을 JSON 파일에 둡니다. 러너가 앞 타일의 결과를 다음 타일에 넘기고 Archon이 타일을 그립니다.',
+      '각 프로젝트는 타일 12개와 그 설정을 JSON 파일에 둡니다. 러너가 앞 타일의 결과를 다음 타일에 넘기고 Archon이 타일을 그립니다.',
     'Song catalog':
       'Starlette 서버가 각 곡을 songs 저장소의 폴더로 두고 git이 쓰기마다 커밋합니다. 페이지는 audio 요소 하나에 테이크를 줄 세우고 곡의 다음 단계를 계산합니다.',
     'Albums and the refrain mix video':
