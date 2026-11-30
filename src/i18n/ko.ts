@@ -190,7 +190,7 @@ const ko: Catalog = {
     memories: {
       tagline: '내 NAS에서 보는 "그날의 사진".',
       lede: 'Memories는 집에 있는 NAS의 사진과 동영상으로 지난해들의 오늘을 보여 줍니다. Google 포토의 추억 기능처럼 작동하며, 사진은 집에 둔 하드웨어에 그대로 남습니다.',
-      links: ['사이트 열기'],
+      links: ['사이트 열기', 'App Store'],
       groups: [
         {
           features: [
@@ -297,7 +297,7 @@ const ko: Catalog = {
     spotthecam: {
       tagline: '호주와 뉴질랜드의 과속 단속 카메라를 한 지도에.',
       lede: 'SpotTheCam은 호주 각 주와 뉴질랜드가 공개한 공식 과속 단속 카메라 위치를 한 지도에 모읍니다. 각 표시에는 지금 적용되는 제한 속도가 나옵니다. Android 앱에는 음성 경고, 주행 기록, 턴바이턴 경로 안내가 더해집니다.',
-      links: ['spotthecam.com'],
+      links: ['spotthecam.com', 'App Store'],
       groups: [
         {
           title: '지도에서, 어떤 브라우저든',
@@ -374,10 +374,7 @@ const ko: Catalog = {
         {
           title: 'iPhone 앱',
           features: [
-            [
-              'iPhone에서도 같은 앱',
-              '지도, 주행 기록, 음성 경고, 경로, Pro를 App Store에서 판매합니다. Apple 계정을 기다리는 중입니다.',
-            ],
+            ['iPhone에서도 같은 앱', '지도, 주행 기록, 음성 경고, 경로, Pro를 App Store에서 만날 수 있습니다.'],
           ],
         },
       ],
@@ -449,7 +446,7 @@ const ko: Catalog = {
     tickalot: {
       tagline: '링크로 공유하는 장보기, 짐 싸기, 관광 목록.',
       lede: '상대가 링크를 열고 항목에 체크하면, 체크가 두 휴대폰에 동시에 나타납니다. 가입은 필요 없습니다. 목록은 휴대폰에 저장되고, 공유한 목록은 클라우드에도 저장됩니다.',
-      links: ['tickalot.web.app'],
+      links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
           features: [
@@ -496,7 +493,7 @@ const ko: Catalog = {
     keeppad: {
       tagline: '"Hey Keep" 한마디로 시작하는 음성 메모.',
       lede: '"Hey Keep"이라고 말하면 앱이 "녹음 중"이라고 답합니다. 이어서 말한 내용을 받아 적고 메모를 알맞은 그룹에 넣습니다. 앱이 닫혀 있고 화면이 꺼져 있어도 됩니다.',
-      links: ['keeppad.com'],
+      links: ['keeppad.com', 'App Store'],
       groups: [
         {
           features: [
@@ -557,7 +554,7 @@ const ko: Catalog = {
     servohop: {
       tagline: '호주 연료 가격을 지도에, 주유소별 가격 기록과 함께.',
       lede: 'ServoHop은 각 주의 연료 가격 자료를 읽어 주유소마다 가격에 따라 색을 입혀 지도에 놓습니다. 날마다 기록을 남기고 전기차 충전기도 보여 줍니다. 무료이고 계정이 필요 없습니다.',
-      links: ['servohop.com'],
+      links: ['servohop.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1221,7 +1218,7 @@ const ko: Catalog = {
     shuttrix: {
       tagline: 'DSLR 다이얼을 갖춘 카메라, 큰 슬라이더의 간단 모드도 있습니다.',
       lede: 'Shuttrix는 2가지 모드의 Android 카메라입니다. 간단 모드는 큰 슬라이더와 야간, 인물, 장노출, 파노라마를, Pro는 렌즈, 초점, 화이트 밸런스, ISO, 셔터를 다이얼에 둡니다.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1303,7 +1300,7 @@ const ko: Catalog = {
             ],
             [
               'iPhone 앱',
-              '같은 카메라를 iPhone에서도 써요. 다이얼, RAW와 ProRAW, 합성 모드, App Store 구매. Apple 계정이 생기면 App Store에 올라가요. 전원 버튼과 잠금 화면 실행은 Android에만 있어요.',
+              '같은 카메라를 iPhone에서도 써요. 다이얼, RAW와 ProRAW, 합성 모드, App Store 구매. App Store에 나와 있어요. 전원 버튼과 잠금 화면 실행은 Android에만 있어요.',
             ],
           ],
         },
@@ -1312,7 +1309,7 @@ const ko: Catalog = {
     farnear: {
       tagline: '국경을 넘어 영상 통화하고, 이미지와 동영상을 함께 그리는 보드도 있어요.',
       lede: 'Farnear는 계정 없이 링크로 가족을 연결해요. 만든 사람은 바로 통화에 들어가고, 초대받은 사람은 기기를 골라요.',
-      links: ['farnear.workbench-soft.com'],
+      links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1360,7 +1357,7 @@ const ko: Catalog = {
             ['Android 앱', '웹 앱을 Android 래퍼에 담아, 서명된 APK와 AAB 릴리스를 날짜 버전으로 냅니다.'],
             [
               'iPhone 앱',
-              'iPhone에서도 같은 앱으로, App Store 구매와 iPhone 공유 시트를 씁니다. Apple 계정이 생기면 App Store에 올라갑니다.',
+              'iPhone에서도 같은 앱으로, App Store 구매와 iPhone 공유 시트를 씁니다. App Store에 나와 있습니다.',
             ],
             ['언어', '9개 언어로, 휴대폰이나 브라우저를 따릅니다.'],
             ['앱 아이콘', '네온 전화 포털, Android와 웹 공통.'],
@@ -1429,7 +1426,7 @@ const ko: Catalog = {
     skyaltar: {
       tagline: '휴대폰으로 보는 밤하늘, 고대 문명의 화풍으로.',
       lede: '휴대폰을 들면 Sky Altar가 그 뒤의 별, 달, 행성, 별자리를 보여 줍니다. 테마마다 그리스, 바이킹, 마야, 고대 중국이 그렸을 법한 모습으로 그리고, 잔잔한 앰비언트 음악이 흐릅니다.',
-      links: ['점성술 가이드'],
+      links: ['점성술 가이드', 'App Store'],
       groups: [
         {
           features: [
@@ -1474,7 +1471,7 @@ const ko: Catalog = {
     memoire: {
       tagline: '잊기 직전에 짧은 묶음으로 영어나 러시아어 단어를 익힙니다.',
       lede: 'Memoire는 러시아어 사용자에게 영어를, 영어 사용자에게 러시아어를 가르칩니다. 하루 몇 번, 단어를 잊기 직전에 짧은 카드 묶음을 보여 줍니다.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1686,7 +1683,7 @@ const ko: Catalog = {
     tripforge: {
       tagline: '몇 마디로 여행 전체를: 항공, 경로, 호텔, 차량을 가격과 함께.',
       lede: 'Tripforge는 장소, 대략적인 날짜, 일행으로 여행을 짭니다. 답은 항공, 경로, 호텔, 차량의 가격이 붙은 계획과 근처의 더 싼 날짜입니다.',
-      links: ['tripforge.workbench-soft.com'],
+      links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
