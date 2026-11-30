@@ -2054,7 +2054,7 @@ const es: Catalog = {
     },
     'reddit-desk': {
       tagline: 'Redacta comentarios de Reddit sobre un repo y los escribe en Chrome.',
-      lede: 'Una app de Windows para la barra de tareas. Elige un repo, pulsa Buscar y Claude Code redacta un comentario para cada hilo que el repo puede responder. Abre una tarjeta y Chrome recibe el borrador, listo para publicar a mano.',
+      lede: 'Una app de Windows para la barra de tareas. Elige un repo, pulsa Buscar y Claude Code redacta un comentario para cada hilo que el repo puede responder. Lee el borrador junto al hilo, luego pulsa Publicarlo por mí y la app lo publica, o abre Chrome con el borrador en el portapapeles.',
       links: [],
       groups: [
         {
@@ -2062,8 +2062,20 @@ const es: Catalog = {
             ['Selector de repo', 'Una lista de cada carpeta git bajo la raíz.'],
             ['Subreddits', 'Claude lee el repo y rellena los subs que encajan.'],
             ['Buscar hilos', 'Claude Code encuentra hilos que el repo puede responder y redacta un comentario.'],
-            ['Pasos arriba', 'Tres pasos arriba dicen quién hace qué, y el que espera se ilumina.'],
-            ['Tarjetas', 'Cada tarjeta muestra el sub, el título del hilo y el borrador editable.'],
+            [
+              'Registro',
+              'Una barra al pie registra cada pulsación, cada paso y cada línea de Claude, con la hora y el resultado.',
+            ],
+            [
+              'Cola',
+              'Los hilos están en una lista, y el borrador del elegido se muestra al lado con un botón principal.',
+            ],
+            ['Borradores', 'El texto del cuadro es el texto que se publica. Cada cambio se guarda solo.'],
+            [
+              'Ejecuciones y errores',
+              'Cada ejecución muestra su paso, una barra y el tiempo que queda. Un error ofrece su arreglo como botón.',
+            ],
+            ['Atajos', 'Cada acción principal tiene su atajo, como Ctrl+Intro para el botón principal.'],
             ['Abrir en Chrome', 'Chrome abre el hilo con el comentario escrito, listo para publicar.'],
             ['Publicarlo por mí', 'La app escribe el comentario en su propia ventana de Chrome y pulsa Save.'],
             ['Pestaña de posts', 'Redacta posts sobre los repos elegidos en los subs adecuados.'],
@@ -2072,17 +2084,13 @@ const es: Catalog = {
             ['Riesgo de baneo', 'Una línea valora el próximo post y cada tarjeta su sub.'],
             ['Post de testers', 'Un post que pide testers para una app Android de una lista.'],
             ['Dentro de Archon', 'La pestaña Reddit de Archon muestra esta ventana en un marco.'],
-            ['Botón de info', 'El botón i explica la configuración de Reddit.'],
+            ['Ayuda', 'El botón ? explica la app, los atajos, el riesgo de baneo y la configuración.'],
             [
               'Actualizaciones',
               'La app se actualiza sola desde GitHub. Al arrancar y una vez al día ofrece Actualizar o Más tarde, y solo instala builds firmados.',
             ],
             ['Idioma', 'Los ajustes tienen una lista: el del sistema o uno de 9.'],
             ['Lista de hechos', 'Cada hilo publicado u omitido, con su fecha.'],
-            [
-              'Actividad',
-              'Un panel abajo registra cada pulsación, cada paso y cada línea de Claude, con la hora y el resultado.',
-            ],
           ],
         },
       ],
