@@ -189,7 +189,7 @@ const ja: Catalog = {
     memories: {
       tagline: '自宅の NAS から「あの日の写真」を。',
       lede: 'Memories は自宅の NAS にある写真と動画から、過去の年の今日を表示します。Google フォトの思い出機能のように動き、写真は自宅に置いたハードウェアに残ります。',
-      links: ['サイトを開く'],
+      links: ['サイトを開く', 'App Store'],
       groups: [
         {
           features: [
@@ -308,7 +308,7 @@ const ja: Catalog = {
     spotthecam: {
       tagline: 'オーストラリアとニュージーランドの速度取締カメラを 1 枚の地図に。',
       lede: 'SpotTheCam は、オーストラリア各州とニュージーランドが公開する速度取締カメラの位置を 1 枚の地図にまとめます。各マーカーには今この瞬間の制限速度が表示されます。Android アプリでは音声警告、走行記録、ターンバイターンのルート案内が加わります。',
-      links: ['spotthecam.com'],
+      links: ['spotthecam.com', 'App Store'],
       groups: [
         {
           title: '地図で、どのブラウザでも',
@@ -390,12 +390,7 @@ const ja: Catalog = {
         },
         {
           title: 'iPhone アプリ',
-          features: [
-            [
-              'iPhone でも同じアプリ',
-              '地図、ドライブ記録、音声警告、ルート、Pro を App Store で販売。Apple アカウント待ちです。',
-            ],
-          ],
+          features: [['iPhone でも同じアプリ', '地図、ドライブ記録、音声警告、ルート、Pro。App Store で配信中です。']],
         },
       ],
     },
@@ -478,7 +473,7 @@ const ja: Catalog = {
     tickalot: {
       tagline: 'リンクで共有する買い物、持ち物、観光のリスト。',
       lede: '相手がリンクを開いて項目にチェックを入れると、そのチェックが両方のスマホに同時に表示されます。登録は不要です。リストはスマホに保存され、共有したリストはクラウドにも保存されます。',
-      links: ['tickalot.web.app'],
+      links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
           features: [
@@ -522,7 +517,7 @@ const ja: Catalog = {
     keeppad: {
       tagline: '「Hey Keep」のひと言で始まるボイスメモ。',
       lede: '「Hey Keep」と言うと、アプリが「録音中」と答えます。続けて話した内容を文字にし、正しいグループに保存します。アプリを閉じていても、画面が消えていても動きます。',
-      links: ['keeppad.com'],
+      links: ['keeppad.com', 'App Store'],
       groups: [
         {
           features: [
@@ -580,7 +575,7 @@ const ja: Catalog = {
     servohop: {
       tagline: 'オーストラリアの燃料価格を地図で。給油所ごとの価格履歴付き。',
       lede: 'ServoHop は州の燃料価格データを読み込み、各給油所を価格で色分けして地図に置きます。毎日の履歴を保存し、EV 充電器も表示します。無料で、アカウントは不要です。',
-      links: ['servohop.com'],
+      links: ['servohop.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1280,7 +1275,7 @@ const ja: Catalog = {
     shuttrix: {
       tagline: '一眼レフのダイヤルを持つカメラ。大きなスライダーの簡単モードも。',
       lede: 'Shuttrix は 2 つのモードを持つ Android カメラです。簡単モードは大きなスライダーと夜景・ポートレート・長時間露光・パノラマ、Pro はレンズ・フォーカス・ホワイトバランス・ISO・シャッターをダイヤルに置きます。',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1368,7 +1363,7 @@ const ja: Catalog = {
             ],
             [
               'iPhone アプリ',
-              '同じカメラを iPhone でも。ダイヤル、RAW と ProRAW、合成モード、App Store での購入。Apple アカウントができ次第 App Store に並びます。電源ボタンとロック画面からの起動は Android だけです。',
+              '同じカメラを iPhone でも。ダイヤル、RAW と ProRAW、合成モード、App Store での購入。App Store で配信中です。電源ボタンとロック画面からの起動は Android だけです。',
             ],
           ],
         },
@@ -1377,7 +1372,7 @@ const ja: Catalog = {
     farnear: {
       tagline: '国を越えたビデオ通話。画像や動画を共有して描けるボードつき。',
       lede: 'Farnear はリンクで家族とつながります。アカウントは不要です。作成者はすぐ通話に入り、招待された人は機器を選びます。',
-      links: ['farnear.workbench-soft.com'],
+      links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1434,7 +1429,7 @@ const ja: Catalog = {
             ],
             [
               'iPhone アプリ',
-              'iPhone でも同じアプリ。App Store で購入でき、iPhone の共有シートを使います。Apple アカウントができたら App Store に並びます。',
+              'iPhone でも同じアプリ。App Store で購入でき、iPhone の共有シートを使います。App Store で配信中です。',
             ],
             ['言語', '9 言語で、スマホやブラウザに合わせます。'],
             ['アプリアイコン', 'ネオンの電話ポータル。Android とウェブで同じです。'],
@@ -1506,7 +1501,7 @@ const ja: Catalog = {
     skyaltar: {
       tagline: 'スマホ越しの夜空を、古代文明の画風で。',
       lede: 'スマホをかざすと、Sky Altar がその先の星、月、惑星、星座を映します。テーマごとに、ギリシャ、ヴァイキング、マヤ、古代中国が描いたような姿になり、静かなアンビエント音楽が流れます。',
-      links: ['占星術ガイド'],
+      links: ['占星術ガイド', 'App Store'],
       groups: [
         {
           features: [
@@ -1551,7 +1546,7 @@ const ja: Catalog = {
     memoire: {
       tagline: '忘れる直前に、英単語やロシア語の単語を短いセットで覚えます。',
       lede: 'Memoire はロシア語話者に英語を、英語話者にロシア語を教えます。1 日に数回、単語を忘れる直前に短いカードのセットを出します。',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1775,7 +1770,7 @@ const ja: Catalog = {
     tripforge: {
       tagline: '数語で旅全体を：航空券、ルート、ホテル、車、すべて値段つき。',
       lede: 'Tripforge は場所、だいたいの日付、メンバーから旅を組みます。答えは航空券・ルート・ホテル・車の値段つきプランと、近くの安い日付です。',
-      links: ['tripforge.workbench-soft.com'],
+      links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [

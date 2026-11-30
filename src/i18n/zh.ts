@@ -173,7 +173,7 @@ const zh: Catalog = {
     memories: {
       tagline: '来自你自己 NAS 的“那年今日”照片。',
       lede: 'Memories 用家中 NAS 上的照片和视频，展示往年的今天。它像 Google 相册的回忆功能，而照片留在主人放在家里的硬件上。',
-      links: ['打开网站'],
+      links: ['打开网站', 'App Store'],
       groups: [
         {
           features: [
@@ -247,7 +247,7 @@ const zh: Catalog = {
     spotthecam: {
       tagline: '澳大利亚和新西兰的测速摄像头，尽在一张地图上。',
       lede: 'SpotTheCam 把澳大利亚各州和新西兰官方公布的测速摄像头放到同一张地图上。每个标记都显示此刻生效的限速。Android 应用还提供语音提醒、行程记录和逐向导航。',
-      links: ['spotthecam.com'],
+      links: ['spotthecam.com', 'App Store'],
       groups: [
         {
           title: '在地图上，任何浏览器都能用',
@@ -311,9 +311,7 @@ const zh: Catalog = {
         },
         {
           title: 'iPhone 应用',
-          features: [
-            ['iPhone 上的同一款应用', '地图、行程、语音提醒、路线和 Pro，通过 App Store 购买。正在等待 Apple 账号。'],
-          ],
+          features: [['iPhone 上的同一款应用', '地图、行程、语音提醒、路线和 Pro，已在 App Store 上架。']],
         },
       ],
     },
@@ -369,7 +367,7 @@ const zh: Catalog = {
     tickalot: {
       tagline: '通过链接共享的购物、行李和观光清单。',
       lede: '对方打开链接就能勾选条目，每次勾选都会同时出现在两部手机上。无需注册。清单保存在手机上，共享的清单也会同步到云端。',
-      links: ['tickalot.web.app'],
+      links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
           features: [
@@ -404,7 +402,7 @@ const zh: Catalog = {
     keeppad: {
       tagline: '说一声“Hey Keep”就开始的语音笔记。',
       lede: '说“Hey Keep”，应用会回应“正在录音”。它把你接下来说的话转成文字，并把笔记放进正确的分组，即使应用已关闭、屏幕已熄灭。',
-      links: ['keeppad.com'],
+      links: ['keeppad.com', 'App Store'],
       groups: [
         {
           features: [
@@ -447,7 +445,7 @@ const zh: Catalog = {
     servohop: {
       tagline: '澳大利亚油价地图，附每个加油站的价格历史。',
       lede: 'ServoHop 读取各州的油价数据，把每个加油站按价格着色放到地图上。它保存每日历史，也显示电动车充电桩。免费使用，无需账号。',
-      links: ['servohop.com'],
+      links: ['servohop.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1030,7 +1028,7 @@ const zh: Catalog = {
     shuttrix: {
       tagline: '拥有单反拨盘的相机，还有大滑块的简单模式。',
       lede: 'Shuttrix 是有 2 种模式的 Android 相机。简单模式有大滑块和夜景、人像、长曝光、全景，Pro 模式把镜头、对焦、白平衡、ISO 和快门放到拨盘上。',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1091,7 +1089,7 @@ const zh: Catalog = {
             ],
             [
               'iPhone 应用',
-              'iPhone 上的同一款相机：拨盘、RAW 和 ProRAW、合成模式以及 App Store 购买。有了 Apple 账户后就会上架 App Store。电源键和锁屏启动仍只在 Android 上。',
+              'iPhone 上的同一款相机：拨盘、RAW 和 ProRAW、合成模式以及 App Store 购买。已在 App Store 上架。电源键和锁屏启动仍只在 Android 上。',
             ],
           ],
         },
@@ -1100,7 +1098,7 @@ const zh: Catalog = {
     farnear: {
       tagline: '跨国视频通话，白板可共同展示图片和视频。',
       lede: 'Farnear 通过链接联系家人，无需账号。创建者立即加入，受邀者先选择设备。',
-      links: ['farnear.workbench-soft.com'],
+      links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1133,7 +1131,7 @@ const zh: Catalog = {
             ['Android 应用', '把网页应用包装成 Android 应用，提供签名的 APK 和 AAB 发布，版本号按日期。'],
             [
               'iPhone 应用',
-              'iPhone 上的同一个应用，通过 App Store 购买，并使用 iPhone 的分享面板。有了 Apple 账户后就会上架 App Store。',
+              'iPhone 上的同一个应用，通过 App Store 购买，并使用 iPhone 的分享面板。已在 App Store 上架。',
             ],
             ['语言', '9 种语言，跟随手机或浏览器。'],
             ['应用图标', '霓虹电话传送门，Android 和网页版通用。'],
@@ -1175,7 +1173,7 @@ const zh: Catalog = {
     skyaltar: {
       tagline: '透过手机看夜空，以古老文明的风格绘制。',
       lede: '举起手机，Sky Altar 会显示手机后方的星星、月亮、行星和星座。每个主题都以古希腊、维京、玛雅或古代中国可能的方式描绘它们，并配有舒缓的氛围音乐。',
-      links: ['占星指南'],
+      links: ['占星指南', 'App Store'],
       groups: [
         {
           features: [
@@ -1214,7 +1212,7 @@ const zh: Catalog = {
     memoire: {
       tagline: '在快要忘记之前，用短小批次学英语或俄语单词。',
       lede: 'Memoire 教说俄语的人学英语，教说英语的人学俄语。每天几次在单词快要忘记前推出一小批卡片。',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1390,7 +1388,7 @@ const zh: Catalog = {
     tripforge: {
       tagline: '几句话规划整趟旅行：机票、路线、酒店和租车，都有价格。',
       lede: 'Tripforge 根据地点、大致日期和同行人员规划旅行，给出带价格的方案：机票、路线、酒店和租车，还有附近更便宜的日期。',
-      links: ['tripforge.workbench-soft.com'],
+      links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [

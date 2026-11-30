@@ -190,7 +190,7 @@ const nb: Catalog = {
     memories: {
       tagline: 'Bilder fra denne dagen, fra din egen NAS.',
       lede: 'Memories viser denne dagen i tidligere år, fra bildene og videoene på en NAS hjemme. Den fungerer som minnene i Google Foto, og bildene blir på maskinvare eieren har hjemme.',
-      links: ['Åpne nettstedet'],
+      links: ['Åpne nettstedet', 'App Store'],
       groups: [
         {
           features: [
@@ -318,7 +318,7 @@ const nb: Catalog = {
     spotthecam: {
       tagline: 'Fartskameraer i Australia og New Zealand på ett kart.',
       lede: 'SpotTheCam samler de offisielle fartskameraene i de australske delstatene og New Zealand på ett kart. Hver markør viser fartsgrensen som gjelder akkurat nå. Android-appen legger til talevarsler, en kjørelogg og sving-for-sving-ruter.',
-      links: ['spotthecam.com'],
+      links: ['spotthecam.com', 'App Store'],
       groups: [
         {
           title: 'På kartet, i hvilken som helst nettleser',
@@ -409,12 +409,7 @@ const nb: Catalog = {
         },
         {
           title: 'iPhone-app',
-          features: [
-            [
-              'Samme app på iPhone',
-              'Kartet, turene, talevarslene, rutene og Pro, solgt gjennom App Store. Den venter på en Apple-konto.',
-            ],
-          ],
+          features: [['Samme app på iPhone', 'Kartet, turene, talevarslene, rutene og Pro, nå i App Store.']],
         },
       ],
     },
@@ -497,7 +492,7 @@ const nb: Catalog = {
     tickalot: {
       tagline: 'Handle-, pakke- og severdighetslister du deler med en lenke.',
       lede: 'Den andre personen åpner lenken og krysser av, og hvert kryss vises på begge mobilene samtidig. Ingen registrering. Listene blir på mobilen, og en delt liste går også til skyen.',
-      links: ['tickalot.web.app'],
+      links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
           features: [
@@ -547,7 +542,7 @@ const nb: Catalog = {
     keeppad: {
       tagline: 'Talenotater du starter ved å si «Hey Keep».',
       lede: 'Si «Hey Keep», og appen svarer «Tar opp». Den skriver ned det du sier videre og legger notatet i riktig gruppe, med appen lukket og skjermen av.',
-      links: ['keeppad.com'],
+      links: ['keeppad.com', 'App Store'],
       groups: [
         {
           features: [
@@ -617,7 +612,7 @@ const nb: Catalog = {
     servohop: {
       tagline: 'Drivstoffpriser i Australia på et kart, med historikken til hver stasjon.',
       lede: 'ServoHop leser delstatenes prisdata for drivstoff og setter hver stasjon på et kart, farget etter pris. Den lagrer den daglige historikken og viser også ladere for elbil. Den er gratis og krever ingen konto.',
-      links: ['servohop.com'],
+      links: ['servohop.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1377,7 +1372,7 @@ const nb: Catalog = {
     shuttrix: {
       tagline: 'Et kamera med hjulene til et speilrefleks, og en enkel modus med store glidebrytere.',
       lede: 'Shuttrix er et Android-kamera med 2 moduser. Enkel modus har store glidebrytere med Natt, Portrett, Lang eksponering og Panorama, og Pro legger objektiv, fokus, hvitbalanse, ISO og lukker på hjul.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1477,7 +1472,7 @@ const nb: Catalog = {
             ],
             [
               'iPhone-app',
-              'Det samme kameraet på iPhone: hjulene, RAW og ProRAW, de sammensatte modusene og kjøp via App Store. Det kommer i App Store når det finnes en Apple-konto. Av/på-knappen og låseskjermen blir på Android.',
+              'Det samme kameraet på iPhone: hjulene, RAW og ProRAW, de sammensatte modusene og kjøp via App Store. Det er i App Store. Av/på-knappen og låseskjermen blir på Android.',
             ],
           ],
         },
@@ -1486,7 +1481,7 @@ const nb: Catalog = {
     farnear: {
       tagline: 'Videosamtaler over landegrenser, med en tavle for delte bilder og videoer.',
       lede: 'Farnear kobler familien sammen via en lenke, uten konto. Den som oppretter rommet kobles til med en gang; gjestene velger enheter.',
-      links: ['farnear.workbench-soft.com'],
+      links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1540,7 +1535,7 @@ const nb: Catalog = {
             ['Android-app', 'Nettappen i et Android-skall, med signerte APK- og AAB-releaser og daterte versjoner.'],
             [
               'iPhone-app',
-              'Den samme appen på iPhone, med kjøp gjennom App Store og delingsarket på iPhone. Den kommer i App Store når en Apple-konto finnes.',
+              'Den samme appen på iPhone, med kjøp gjennom App Store og delingsarket på iPhone. Den er i App Store.',
             ],
             ['Språk', 'På 9 språk, etter telefonen eller nettleseren.'],
             ['Appikon', 'En neonportal formet som en telefon, på Android og nettet.'],
@@ -1624,7 +1619,7 @@ const nb: Catalog = {
     skyaltar: {
       tagline: 'Nattehimmelen gjennom telefonen, tegnet i stilen til gamle kulturer.',
       lede: 'Løft telefonen, og Sky Altar viser stjernene, månen, planetene og stjernebildene bak den. Hvert tema tegner dem slik Hellas, vikingene, mayaene eller det gamle Kina kunne ha gjort, med rolig ambient-musikk.',
-      links: ['Astrologiguide'],
+      links: ['Astrologiguide', 'App Store'],
       groups: [
         {
           features: [
@@ -1678,7 +1673,7 @@ const nb: Catalog = {
     memoire: {
       tagline: 'Lær engelske eller russiske ord i korte runder, rett før du glemmer dem.',
       lede: 'Memoire lærer russisktalende engelsk og engelsktalende russisk. Noen ganger om dagen viser den korte runder med kort, rett før et ord glipper.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1903,7 +1898,7 @@ const nb: Catalog = {
     tripforge: {
       tagline: 'En hel reise fra noen få ord: fly, rute, hotell og bil, med priser.',
       lede: 'Tripforge planlegger en reise ut fra stedene, en omtrentlig dato og gruppen. Svaret er en priset plan med fly, rute, hotell og bil, og billigere datoer rundt.',
-      links: ['tripforge.workbench-soft.com'],
+      links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [

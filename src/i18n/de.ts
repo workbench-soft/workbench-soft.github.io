@@ -190,7 +190,7 @@ const de: Catalog = {
     memories: {
       tagline: 'Fotos von diesem Tag, von Ihrem eigenen NAS.',
       lede: 'Memories zeigt diesen Tag in früheren Jahren, aus den Fotos und Videos auf einem NAS zu Hause. Es funktioniert wie die Rückblicke in Google Fotos, und die Fotos bleiben auf Hardware, die zu Hause steht.',
-      links: ['Website öffnen'],
+      links: ['Website öffnen', 'App Store'],
       groups: [
         {
           features: [
@@ -336,7 +336,7 @@ const de: Catalog = {
     spotthecam: {
       tagline: 'Blitzer in Australien und Neuseeland auf einer Karte.',
       lede: 'SpotTheCam zeigt die offiziellen Blitzerstandorte der australischen Bundesstaaten und Neuseelands auf einer Karte. Jede Markierung trägt das Tempolimit, das gerade gilt. Die Android-App bringt Sprachwarnungen, ein Fahrtenbuch und Routen Schritt für Schritt.',
-      links: ['spotthecam.com'],
+      links: ['spotthecam.com', 'App Store'],
       groups: [
         {
           title: 'Auf der Karte, in jedem Browser',
@@ -434,10 +434,7 @@ const de: Catalog = {
         {
           title: 'iPhone App',
           features: [
-            [
-              'Dieselbe App auf dem iPhone',
-              'Karte, Fahrten, Sprachwarnungen, Routen und Pro, verkauft über den App Store. Sie wartet auf ein Apple-Konto.',
-            ],
+            ['Dieselbe App auf dem iPhone', 'Karte, Fahrten, Sprachwarnungen, Routen und Pro, jetzt im App Store.'],
           ],
         },
       ],
@@ -533,7 +530,7 @@ const de: Catalog = {
     tickalot: {
       tagline: 'Einkaufs-, Pack- und Sightseeinglisten, die Sie per Link teilen.',
       lede: 'Die andere Person öffnet den Link und hakt ab, und jeder Haken erscheint sofort auf beiden Handys. Keine Registrierung. Listen bleiben auf dem Handy, und eine geteilte Liste geht auch in die Cloud.',
-      links: ['tickalot.web.app'],
+      links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
           features: [
@@ -586,7 +583,7 @@ const de: Catalog = {
     keeppad: {
       tagline: 'Sprachnotizen, die Sie mit „Hey Keep“ starten.',
       lede: 'Sagen Sie „Hey Keep“, und die App antwortet „Aufnahme“. Sie schreibt mit, was Sie als Nächstes sagen, und legt die Notiz in die richtige Gruppe, bei geschlossener App und ausgeschaltetem Bildschirm.',
-      links: ['keeppad.com'],
+      links: ['keeppad.com', 'App Store'],
       groups: [
         {
           features: [
@@ -650,7 +647,7 @@ const de: Catalog = {
     servohop: {
       tagline: 'Spritpreise in Australien auf einer Karte, mit dem Verlauf jeder Tankstelle.',
       lede: 'ServoHop liest die staatlichen Spritpreisdaten und setzt jede Tankstelle nach Preis gefärbt auf eine Karte. Es speichert den täglichen Verlauf und zeigt auch Ladesäulen. Es ist kostenlos und braucht kein Konto.',
-      links: ['servohop.com'],
+      links: ['servohop.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1488,7 +1485,7 @@ const de: Catalog = {
     shuttrix: {
       tagline: 'Eine Kamera mit den Rädern einer DSLR und einem einfachen Modus mit großen Reglern.',
       lede: 'Shuttrix ist eine Android-Kamera mit 2 Modi. Der einfache Modus hat große Regler mit Nacht, Porträt, Langzeitbelichtung und Panorama, Pro legt Objektiv, Fokus, Weißabgleich, ISO und Verschluss auf Räder.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -1594,7 +1591,7 @@ const de: Catalog = {
             ],
             [
               'iPhone-App',
-              'Dieselbe Kamera auf dem iPhone: die Räder, RAW und ProRAW, die gebauten Modi und Käufe im App Store. Sie kommt in den App Store, sobald es ein Apple-Konto gibt. Ein-Taste und Sperrbildschirm bleiben auf Android.',
+              'Dieselbe Kamera auf dem iPhone: die Räder, RAW und ProRAW, die gebauten Modi und Käufe im App Store. Sie ist im App Store. Ein-Taste und Sperrbildschirm bleiben auf Android.',
             ],
           ],
         },
@@ -1603,7 +1600,7 @@ const de: Catalog = {
     farnear: {
       tagline: 'Videoanrufe über Grenzen hinweg, mit einer Tafel für gemeinsame Bilder und Videos.',
       lede: 'Farnear verbindet Familien per Link und ohne Konto. Ersteller treten sofort bei; Gäste wählen ihre Geräte.',
-      links: ['farnear.workbench-soft.com'],
+      links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [
@@ -1666,7 +1663,7 @@ const de: Catalog = {
             ],
             [
               'iPhone-App',
-              'Dieselbe App auf dem iPhone, mit Käufen über den App Store und dem iPhone-Teilen-Menü. Sie kommt in den App Store, sobald es ein Apple-Konto gibt.',
+              'Dieselbe App auf dem iPhone, mit Käufen über den App Store und dem iPhone-Teilen-Menü. Sie ist im App Store.',
             ],
             ['Sprachen', 'In 9 Sprachen, nach der Sprache von Telefon oder Browser.'],
             ['App-Symbol', 'Ein Neon-Telefonportal, unter Android und im Web.'],
@@ -1759,7 +1756,7 @@ const de: Catalog = {
     skyaltar: {
       tagline: 'Der Nachthimmel durchs Telefon, gezeichnet im Stil alter Kulturen.',
       lede: 'Halte das Telefon hoch, und Sky Altar zeigt die Sterne, den Mond, die Planeten und die Sternbilder dahinter. Jedes Thema zeichnet sie, wie Griechenland, die Wikinger, die Maya oder das alte China es hätten tun können, mit ruhiger Ambient-Musik.',
-      links: ['Astrologie-Ratgeber'],
+      links: ['Astrologie-Ratgeber', 'App Store'],
       groups: [
         {
           features: [
@@ -1813,7 +1810,7 @@ const de: Catalog = {
     memoire: {
       tagline: 'Englische oder russische Wörter in kurzen Runden lernen, kurz bevor man sie vergisst.',
       lede: 'Memoire bringt Russischsprachigen Englisch und Englischsprachigen Russisch bei. Ein paar Mal am Tag zeigt es kurze Kartenrunden, kurz bevor ein Wort verloren geht.',
-      links: [],
+      links: ['App Store'],
       groups: [
         {
           features: [
@@ -2038,7 +2035,7 @@ const de: Catalog = {
     tripforge: {
       tagline: 'Eine ganze Reise aus ein paar Worten: Flüge, Route, Hotels und Auto, mit Preisen.',
       lede: 'Tripforge plant eine Reise aus den Orten, einem groben Datum und der Gruppe. Heraus kommt ein Plan mit Preisen für Flüge, Route, Hotels und Auto, dazu günstigere Daten in der Nähe.',
-      links: ['tripforge.workbench-soft.com'],
+      links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
           features: [

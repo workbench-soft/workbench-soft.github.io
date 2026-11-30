@@ -76,9 +76,12 @@ export const projects: Project[] = [
     name: 'Memories',
     tagline: 'On this day photos from your own NAS.',
     lede: 'Memories shows this day in earlier years, from the photos and videos on a home NAS. It works like the reminders in Google Photos, and the photos stay on hardware the owner keeps at home.',
-    platforms: ['Android', 'Web', 'Windows', 'macOS', 'NAS'],
+    platforms: ['Android', 'Web', 'Windows', 'macOS', 'NAS', 'iOS'],
     stack: ['Expo', 'React Native', 'Rust', 'Tauri', 'WebDAV', 'Tailscale'],
-    links: [{ href: '/memories-mobile/', label: 'Open the site' }],
+    links: [
+      { href: '/memories-mobile/', label: 'Open the site' },
+      { href: 'https://apps.apple.com/app/memories-nas-photo-flashback/id6839151640', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -242,9 +245,12 @@ export const projects: Project[] = [
     name: 'SpotTheCam',
     tagline: 'Speed cameras of Australia and New Zealand on one map.',
     lede: 'SpotTheCam puts the official speed camera sites of the Australian states and New Zealand on one map. Each marker carries the limit that applies right now. The Android app adds voice warnings, a trip log and turn by turn routes.',
-    platforms: ['Web', 'Android'],
+    platforms: ['Web', 'Android', 'iOS'],
     stack: ['Next.js', 'Capacitor', 'MapLibre', 'Cloudflare Workers'],
-    links: [{ href: 'https://spotthecam.com', label: 'spotthecam.com' }],
+    links: [
+      { href: 'https://spotthecam.com', label: 'spotthecam.com' },
+      { href: 'https://apps.apple.com/app/spotthecam-speed-cameras/id6839152661', label: 'App Store' },
+    ],
     groups: [
       {
         title: 'On the map, in any browser',
@@ -347,7 +353,7 @@ export const projects: Project[] = [
         features: [
           {
             name: 'Same app on the iPhone',
-            text: 'The map, trips, voice warnings, routes and Pro, sold through the App Store. It waits for an Apple account.',
+            text: 'The map, trips, voice warnings, routes and Pro, now on the App Store.',
           },
         ],
       },
@@ -362,9 +368,9 @@ export const projects: Project[] = [
     name: 'Shuttrix',
     tagline: 'A camera with the dials of a DSLR, and a Simple mode with big sliders.',
     lede: 'Shuttrix is an Android camera in 2 modes. Simple mode has big sliders with Night, Portrait, Long exposure, Panorama, Slow motion and Time lapse, and Pro mode puts lens, focus, white balance, ISO and shutter on dials.',
-    platforms: ['Android'],
+    platforms: ['Android', 'iOS'],
     stack: ['Expo', 'React Native', 'Kotlin', 'CameraX'],
-    links: [],
+    links: [{ href: 'https://apps.apple.com/app/shuttrix-pro-camera/id6839152414', label: 'App Store' }],
     groups: [
       {
         features: [
@@ -470,7 +476,7 @@ export const projects: Project[] = [
           },
           {
             name: 'iPhone app',
-            text: 'The same camera on the iPhone: the dials, RAW and ProRAW, the built modes and App Store purchases. It reaches the App Store once an Apple account exists. The power button and the lock screen stay on Android.',
+            text: 'The same camera on the iPhone: the dials, RAW and ProRAW, the built modes and App Store purchases. It is on the App Store. The power button and the lock screen stay on Android.',
           },
         ],
       },
@@ -590,9 +596,12 @@ export const projects: Project[] = [
     name: 'Tick-a-Lot',
     tagline: 'Shopping, packing and sightseeing lists you share by link.',
     lede: 'The other person opens the link and ticks items, and each tick shows on both phones at once. There is no sign up. Lists stay on the phone, and a shared list also goes to the cloud.',
-    platforms: ['Android', 'Web'],
+    platforms: ['Android', 'Web', 'iOS'],
     stack: ['Expo', 'React Native', 'Firebase', 'OpenStreetMap', 'Wikipedia'],
-    links: [{ href: 'https://tickalot.web.app', label: 'tickalot.web.app' }],
+    links: [
+      { href: 'https://tickalot.web.app', label: 'tickalot.web.app' },
+      { href: 'https://apps.apple.com/app/tick-a-lot-shared-lists/id6839151104', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -659,7 +668,10 @@ export const projects: Project[] = [
     lede: 'Say "Hey Keep" and the app replies "Recording". It types out what you say next and files the note in the right group, with the app closed and the screen off.',
     platforms: ['Android', 'iPhone', 'Web'],
     stack: ['Expo', 'React Native', 'Firebase', 'On-device speech', 'Gemini Nano'],
-    links: [{ href: 'https://keeppad.com', label: 'keeppad.com' }],
+    links: [
+      { href: 'https://keeppad.com', label: 'keeppad.com' },
+      { href: 'https://apps.apple.com/app/keeppad/id6839150357', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -734,7 +746,10 @@ export const projects: Project[] = [
     lede: 'Farnear calls family through a link, with no account. Hosts connect at once; guests choose their devices, then connect.',
     platforms: ['Web', 'Android', 'iOS'],
     stack: ['React', 'Vite', 'WebRTC', 'Cloudflare Workers', 'Kotlin', 'Swift', 'Capacitor'],
-    links: [{ href: 'https://farnear.workbench-soft.com', label: 'farnear.workbench-soft.com' }],
+    links: [
+      { href: 'https://farnear.workbench-soft.com', label: 'farnear.workbench-soft.com' },
+      { href: 'https://apps.apple.com/app/farnear-family-video-calls/id6839152757', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -794,7 +809,7 @@ export const projects: Project[] = [
           },
           {
             name: 'iPhone app',
-            text: 'The same app on the iPhone, with App Store purchases and the iPhone share sheet. It reaches the App Store once an Apple account exists.',
+            text: 'The same app on the iPhone, with App Store purchases and the iPhone share sheet. It is on the App Store.',
           },
           { name: 'Languages', text: 'The app in 9 languages, following the phone or browser.' },
           { name: 'App icon', text: 'A neon phone portal, on Android and the web.' },
@@ -892,7 +907,7 @@ export const projects: Project[] = [
     lede: 'Memoire teaches English to Russian speakers and Russian to English speakers. It shows short batches of word cards a few times a day, right before a word slips away.',
     platforms: ['Android', 'iOS', 'Web'],
     stack: ['Expo', 'React Native', 'Firebase'],
-    links: [],
+    links: [{ href: 'https://apps.apple.com/app/memoire-english-russian/id6839150494', label: 'App Store' }],
     groups: [
       {
         features: [
@@ -941,9 +956,12 @@ export const projects: Project[] = [
     name: 'Sky Altar',
     tagline: 'The night sky through the phone, drawn in the style of old cultures.',
     lede: 'Hold the phone up and Sky Altar shows the stars, the Moon, the planets and the constellations behind it. Each theme draws them the way Greece, the Vikings, the Maya or Ancient China might have, with slow ambient music under it.',
-    platforms: ['Android', 'Web'],
+    platforms: ['Android', 'Web', 'iOS'],
     stack: ['Expo', 'React Native', 'Skia', 'Astronomy Engine'],
-    links: [{ href: '/skyaltar/astrology/', label: 'Astrology guide' }],
+    links: [
+      { href: '/skyaltar/astrology/', label: 'Astrology guide' },
+      { href: 'https://apps.apple.com/app/sky-altar-star-map/id6839151243', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -1136,7 +1154,10 @@ export const projects: Project[] = [
     lede: 'ServoHop reads the state fuel price schemes and puts each servo on a map, coloured by price. It keeps the daily history and shows EV chargers too. It is free and needs no account.',
     platforms: ['Web', 'Android', 'iPhone'],
     stack: ['Expo', 'React Native', 'MapLibre', 'Cloudflare Workers'],
-    links: [{ href: 'https://servohop.com', label: 'servohop.com' }],
+    links: [
+      { href: 'https://servohop.com', label: 'servohop.com' },
+      { href: 'https://apps.apple.com/au/app/servohop/id6839149061', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
@@ -1504,9 +1525,12 @@ export const projects: Project[] = [
     name: 'Tripforge',
     tagline: 'A whole trip from a few words: flights, route, hotels and car, priced.',
     lede: 'Tripforge plans a trip from the places, a rough date and the group. The answer is a priced plan with flights, a route, hotels and a car, and cheaper dates nearby.',
-    platforms: ['Web', 'Android'],
+    platforms: ['Web', 'Android', 'iOS'],
     stack: ['Expo', 'React Native', 'Cloudflare Workers'],
-    links: [{ href: 'https://tripforge.workbench-soft.com', label: 'tripforge.workbench-soft.com' }],
+    links: [
+      { href: 'https://tripforge.workbench-soft.com', label: 'tripforge.workbench-soft.com' },
+      { href: 'https://apps.apple.com/app/tripforge-trip-planner/id6839150816', label: 'App Store' },
+    ],
     groups: [
       {
         features: [
