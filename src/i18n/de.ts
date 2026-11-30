@@ -1885,7 +1885,10 @@ const de: Catalog = {
               'Touch am Telefon',
               'Tippen für die Leiste, Doppeltipp an der Seite springt, Ziehen spult, Wischen für Helligkeit und Lautstärke, dazu eine Touch-Sperre.',
             ],
-            ['Player-Tasten', 'Die Tasten des Players selbst wählen, auch das Seitenverhältnis.'],
+            [
+              'Player-Tasten',
+              'Kompakte Tasten lassen mehr vom Film sichtbar. Weitere Aktionen liegen unter …, angeheftete Tasten und ihre Reihenfolge bleiben gespeichert. Nach unten wechselt zur nächsten Reihe und blendet die Leiste erst aus der untersten Reihe aus.',
+            ],
             ['Sponsoren überspringen', 'Mit yt-dlp gespeicherte Videos überspringen ihre SponsorBlock-Abschnitte.'],
             [
               'Telefonlautsprecher',

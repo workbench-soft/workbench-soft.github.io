@@ -1916,7 +1916,10 @@ const fr: Catalog = {
               'Tactile sur téléphone',
               'Touchez pour le panneau, double touche sur un côté pour sauter, glissez pour avancer, balayez pour la luminosité et le volume, et un verrou tactile.',
             ],
-            ['Boutons du lecteur', "Choisissez les boutons du lecteur, format d'image compris."],
+            [
+              'Boutons du lecteur',
+              'Les commandes compactes laissent plus de place au film. Les actions secondaires sont dans …, avec les boutons épinglés et leur ordre enregistrés. Bas passe à la rangée suivante et masque le panneau depuis la dernière rangée.',
+            ],
             [
               'Ignorer les sponsors',
               'Les vidéos enregistrées avec yt-dlp sautent leurs segments sponsorisés SponsorBlock.',

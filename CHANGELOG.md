@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Lumiere playback controls** the feature page describes compact controls, overflow, saved button order and navigation between wrapped rows in all 9 languages.
+
 - **Farnear music** the project lists Music on the board, the spectrogram and bitrate of a shared music file, in all 9 languages.
 - **Farnear installation** the project describes its install button and family setup link in all 9 languages.
 

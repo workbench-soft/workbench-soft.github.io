@@ -1858,7 +1858,10 @@ const es: Catalog = {
               'Táctil en el móvil',
               'Toca para el panel, doble toque en un lado para saltar, arrastra para avanzar, desliza para brillo y volumen, y un bloqueo táctil.',
             ],
-            ['Botones del reproductor', 'Elige qué botones muestra el reproductor, también la relación de aspecto.'],
+            [
+              'Botones del reproductor',
+              'Los controles compactos dejan más espacio para la película. Las acciones secundarias están en … y se guardan los botones fijados y su orden. Abajo pasa a la siguiente fila y oculta el panel desde la última.',
+            ],
             [
               'Omitir patrocinios',
               'Los vídeos guardados con yt-dlp omiten sus segmentos patrocinados de SponsorBlock.',

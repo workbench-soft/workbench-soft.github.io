@@ -1748,7 +1748,10 @@ const nb: Catalog = {
               'Berøring på telefonen',
               'Trykk for panelet, dobbelttrykk på en side for å hoppe, dra for å spole, sveip for lysstyrke og volum, og en berøringslås.',
             ],
-            ['Spillerknapper', 'Velg hvilke knapper spilleren viser, også bildeforhold.'],
+            [
+              'Spillerknapper',
+              'Kompakte knapper gir mer plass til filmen. Ekstra handlinger ligger under …, og festede knapper og rekkefølgen lagres. Ned går til neste rad og skjuler panelet fra nederste rad.',
+            ],
             ['Hopp over sponsorer', 'Videoer lagret med yt-dlp hopper over SponsorBlock-sponsordelene.'],
             [
               'Telefonhøyttaler',

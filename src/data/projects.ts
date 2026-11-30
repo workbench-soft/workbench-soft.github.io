@@ -1061,7 +1061,10 @@ export const projects: Project[] = [
             name: 'Touch on a phone',
             text: 'Tap for the panel, double tap a side to skip, drag to scrub, swipe for brightness and volume, and a touch lock.',
           },
-          { name: 'Panel buttons', text: 'Pick the buttons the player shows, aspect ratio included.' },
+          {
+            name: 'Panel buttons',
+            text: 'Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row.',
+          },
           { name: 'Sponsor skip', text: 'Videos saved with yt-dlp skip their SponsorBlock sponsor segments.' },
           {
             name: 'Phone speaker',
