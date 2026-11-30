@@ -84,9 +84,14 @@ const arch: Arch = {
       'Le cœur lance Claude Code sans serveur MCP et avec des outils de lecture seulement. Claude nomme les subs à partir du dépôt, et la liste est gardée par dépôt.',
     'Find threads':
       'Le cœur lance Claude Code dans le dépôt avec le skill reddit-comments et un serveur MCP Reddit. Claude écrit les fils et les brouillons dans un fichier, et le cœur en garde 6.',
-    'Steps on top': "La fenêtre React allume l'étape qui attend, selon l'état de la recherche et des cartes.",
-    Cards:
-      "Les cartes viennent d'un fichier de file que le cœur écrit. Les modifications y sont gardées quand la zone de texte perd le focus.",
+    Log: 'Le côté Rust envoie à la fenêtre chaque étape et chaque ligne de sortie de Claude Code sous forme d’événements. La barre garde les 500 dernières en mémoire.',
+    Queue:
+      'Les lignes viennent d’un fichier de file que le cœur écrit. La fenêtre React montre le brouillon choisi à côté de la liste et ouvre le fil suivant dès qu’un fil est publié ou ignoré.',
+    Drafts:
+      'La fenêtre envoie une modification au cœur une demi-seconde après la dernière touche, et le cœur l’enregistre dans le fichier de file. Le même texte va dans le presse-papiers et dans le formulaire Reddit.',
+    'Runs and errors':
+      'La fenêtre garde la durée des 5 dernières exécutions de chaque type et prend leur médiane comme estimation. Le cœur envoie une erreur sous forme de clé, et la fenêtre choisit les boutons de solution d’après elle.',
+    Keys: 'Un hook dans la fenêtre React relie chaque touche à son action. Les raccourcis sont en pause tant qu’une boîte de dialogue est ouverte.',
     'Open in Chrome':
       'Le cœur met le brouillon dans le presse-papiers et lance Chrome dans le profil choisi. Une limite tient le rythme à 3 commentaires publiés par heure.',
     'Post it for me':
@@ -103,16 +108,13 @@ const arch: Arch = {
       "Le cœur remplit un modèle avec le lien du Google Group et les lignes d'apps du panneau. Aucun passage de Claude n'est nécessaire.",
     'Inside Archon':
       "Le cœur sert la même fenêtre et les mêmes commandes en HTTP local avec axum. Archon l'encadre, et l'app se ferme 2 minutes après la fermeture de l'onglet.",
-    'Info button':
-      'Une boîte de dialogue liste ce dont Find a besoin et les règles de risque de bannissement. Elle montre aussi la version et une vérification des mises à jour.',
+    Help: 'Une boîte de dialogue liste les raccourcis, les règles de risque de bannissement et la configuration. Elle montre aussi la version et une vérification des mises à jour.',
     Updates:
       "Le plugin de mise à jour Tauri lit un fichier signé dans une release GitHub au démarrage et toutes les 24 heures. Il vérifie la signature avant de lancer l'installeur.",
     Language:
       'i18next tient les 9 catalogues dans la fenêtre. Le choix est gardé dans le fichier de réglages, donc la fenêtre Tauri et le cadre Archon le partagent.',
     'Done list':
       "Les fils publiés et ignorés passent dans un fichier d'historique avec la date. La recherche suivante les donne à Claude pour qu'il les saute.",
-    Activity:
-      'Le côté Rust envoie à la fenêtre chaque étape et chaque ligne de sortie de Claude Code sous forme d’événements. Le panneau garde les 500 dernières en mémoire.',
   },
 };
 

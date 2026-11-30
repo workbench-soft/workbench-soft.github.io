@@ -78,8 +78,14 @@ const arch: Arch = {
       'The core runs Claude Code with no MCP server and read tools only. Claude names the subs from the repo, and the list is kept per repo.',
     'Find threads':
       'The core runs Claude Code in the repo with the reddit-comments skill and a Reddit MCP server. Claude writes the threads and drafts to a file, and the core keeps 6.',
-    'Steps on top': 'The React window lights the step that waits, from the state of the Find run and the cards.',
-    Cards: 'The cards come from a queue file the core writes. Edits save to it when the text box loses focus.',
+    Log: 'The Rust side streams each step and each stdout line of Claude Code to the window as events. The bar keeps the last 500 in memory.',
+    Queue:
+      'The rows come from a queue file the core writes. The React window shows the picked draft beside the list and opens the next thread once one is posted or skipped.',
+    Drafts:
+      'The window sends an edit to the core half a second after the last key, and the core saves it to the queue file. The same text goes to the clipboard and to the Reddit form.',
+    'Runs and errors':
+      'The window keeps the length of the last 5 runs of each kind and takes their median as the estimate. The core sends an error as a key, and the window picks the fix buttons by it.',
+    Keys: 'One hook in the React window maps each key to its action. The keys rest while a dialog is open.',
     'Open in Chrome':
       'The core puts the draft on the clipboard and starts Chrome in the profile the person picked. A cap holds the pace at 3 posted comments an hour.',
     'Post it for me':
@@ -96,16 +102,13 @@ const arch: Arch = {
       'The core fills a template from the Google Group link and the app lines in the panel. No Claude run is needed.',
     'Inside Archon':
       'The core serves the same window and commands over local HTTP with axum. Archon frames it, and the app quits 2 minutes after the tab closes.',
-    'Info button':
-      'A dialog in the window lists what Find needs and the ban risk rules. It also shows the version and a check for updates.',
+    Help: 'A dialog in the window lists the keys, the ban risk rules and the setup. It also shows the version and a check for updates.',
     Updates:
       'The Tauri updater plugin reads a signed update file from a GitHub release at start and every 24 hours. It checks the signature before it runs the installer.',
     Language:
       'i18next holds the 9 catalogs in the window. The pick saves in the settings file, so the Tauri window and the Archon frame share it.',
     'Done list':
       'Posted and skipped threads move to a history file with the date. The next Find passes them to Claude to skip.',
-    Activity:
-      'The Rust side streams each step and each stdout line of Claude Code to the window as events. The panel keeps the last 500 in memory.',
   },
 };
 

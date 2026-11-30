@@ -2075,7 +2075,7 @@ const de: Catalog = {
     },
     'reddit-desk': {
       tagline: 'Entwirft Reddit-Kommentare zu einem Repo und tippt sie in Chrome.',
-      lede: 'Eine Windows-App für die Taskleiste. Repo wählen, Finden drücken, und Claude Code entwirft für jeden passenden Thread einen Kommentar. Eine Karte öffnen, und Chrome bekommt den Entwurf zum Posten von Hand.',
+      lede: 'Eine Windows-App für die Taskleiste. Repo wählen, Finden drücken, und Claude Code entwirft für jeden passenden Thread einen Kommentar. Den Entwurf neben dem Thread lesen, dann Für mich posten drücken, und die App postet ihn. Oder Chrome mit dem Entwurf in der Zwischenablage öffnen.',
       links: [],
       groups: [
         {
@@ -2083,8 +2083,20 @@ const de: Catalog = {
             ['Repo-Auswahl', 'Eine Liste jedes Git-Ordners unter der Wurzel.'],
             ['Subreddits', 'Claude liest das Repo und trägt passende Subs ein.'],
             ['Threads finden', 'Claude Code findet passende Threads und entwirft einen Kommentar.'],
-            ['Schritte oben', 'Drei Schritte oben sagen, wer was tut, und der wartende leuchtet.'],
-            ['Karten', 'Jede Karte zeigt Sub, Threadtitel und den Entwurf zum Bearbeiten.'],
+            [
+              'Protokoll',
+              'Eine Leiste am unteren Rand protokolliert jeden Klick, jeden Schritt und jede Zeile von Claude, mit Uhrzeit und Ergebnis.',
+            ],
+            [
+              'Warteschlange',
+              'Die Threads stehen in einer Liste. Der Entwurf des gewählten Threads steht daneben, mit einem Hauptknopf.',
+            ],
+            ['Entwürfe', 'Der Text im Feld ist der Text, der gepostet wird. Jede Änderung speichert sich von selbst.'],
+            [
+              'Läufe und Fehler',
+              'Jeder Lauf zeigt seinen Schritt, einen Balken und die Restzeit. Ein Fehler bietet seine Lösung als Knopf an.',
+            ],
+            ['Tasten', 'Jede Hauptaktion hat eine Taste, etwa Strg+Enter für den Hauptknopf.'],
             ['In Chrome öffnen', 'Chrome öffnet den Thread mit eingetipptem Kommentar, bereit zum Posten.'],
             ['Für mich posten', 'Die App tippt den Kommentar in ihr eigenes Chrome-Fenster und drückt Save.'],
             ['Beiträge-Tab', 'Entwirft Beiträge über die gewählten Repos in passenden Subs.'],
@@ -2093,17 +2105,13 @@ const de: Catalog = {
             ['Sperrrisiko', 'Eine Zeile bewertet den nächsten Beitrag, jede Karte ihren Sub.'],
             ['Tester-Beitrag', 'Ein Beitrag, der Tester für eine Android-App aus einer Liste sucht.'],
             ['In Archon', 'Der Reddit-Tab von Archon zeigt dieses Fenster in einem Rahmen.'],
-            ['Info-Knopf', 'Der i-Knopf erklärt die Reddit-Einrichtung.'],
+            ['Hilfe', 'Der ?-Knopf erklärt die App, die Tasten, das Sperrrisiko und die Einrichtung.'],
             [
               'Updates',
               'Die App aktualisiert sich selbst von GitHub. Beim Start und einmal am Tag bietet sie Aktualisieren oder Später an und installiert nur signierte Builds.',
             ],
             ['Sprache', 'Die Einstellungen haben eine Sprachliste: die des Systems oder eine von 9.'],
             ['Erledigt-Liste', 'Jeder gepostete und übersprungene Thread mit Datum.'],
-            [
-              'Aktivität',
-              'Ein Bereich unten protokolliert jeden Klick, jeden Schritt und jede Zeile von Claude, mit Uhrzeit und Ergebnis.',
-            ],
           ],
         },
       ],

@@ -87,9 +87,14 @@ const arch: Arch = {
       'El núcleo ejecuta Claude Code sin servidor MCP y solo con herramientas de lectura. Claude nombra los subs a partir del repo, y la lista se guarda por repo.',
     'Find threads':
       'El núcleo ejecuta Claude Code en el repo con el skill reddit-comments y un servidor MCP de Reddit. Claude escribe los hilos y borradores en un archivo, y el núcleo se queda con 6.',
-    'Steps on top': 'La ventana de React ilumina el paso que espera según el estado de la búsqueda y de las tarjetas.',
-    Cards:
-      'Las tarjetas salen de un archivo de cola que escribe el núcleo. Los cambios se guardan ahí cuando el cuadro de texto pierde el foco.',
+    Log: 'La parte en Rust envía a la ventana como eventos cada paso y cada línea de salida de Claude Code. La barra guarda en memoria las últimas 500.',
+    Queue:
+      'Las filas salen de un archivo de cola que escribe el núcleo. La ventana de React muestra el borrador elegido junto a la lista y abre el hilo siguiente cuando uno queda publicado o saltado.',
+    Drafts:
+      'La ventana envía un cambio al núcleo medio segundo después de la última tecla, y el núcleo lo guarda en el archivo de cola. El mismo texto va al portapapeles y al formulario de Reddit.',
+    'Runs and errors':
+      'La ventana guarda la duración de las últimas 5 ejecuciones de cada tipo y toma su mediana como estimación. El núcleo envía un error como clave, y la ventana elige con ella los botones de arreglo.',
+    Keys: 'Un hook en la ventana de React une cada tecla con su acción. Los atajos descansan mientras hay un diálogo abierto.',
     'Open in Chrome':
       'El núcleo pone el borrador en el portapapeles y abre Chrome en el perfil elegido. Un límite fija el ritmo en 3 comentarios publicados por hora.',
     'Post it for me':
@@ -106,16 +111,13 @@ const arch: Arch = {
       'El núcleo rellena una plantilla con el enlace del Google Group y las líneas de apps del panel. No hace falta ejecutar Claude.',
     'Inside Archon':
       'El núcleo sirve la misma ventana y los mismos comandos por HTTP local con axum. Archon la enmarca, y la app se cierra 2 minutos después de cerrar la pestaña.',
-    'Info button':
-      'Un diálogo en la ventana lista lo que necesita Find y las reglas de riesgo de baneo. También muestra la versión y una comprobación de actualizaciones.',
+    Help: 'Un diálogo en la ventana lista los atajos, las reglas de riesgo de baneo y la configuración. También muestra la versión y una comprobación de actualizaciones.',
     Updates:
       'El plugin de actualización de Tauri lee un archivo firmado de una release de GitHub al arrancar y cada 24 horas. Comprueba la firma antes de ejecutar el instalador.',
     Language:
       'i18next guarda los 9 catálogos en la ventana. La elección queda en el archivo de ajustes, así que la ventana de Tauri y el marco de Archon la comparten.',
     'Done list':
       'Los hilos publicados y saltados pasan a un archivo de historial con la fecha. La siguiente búsqueda se los pasa a Claude para que los salte.',
-    Activity:
-      'La parte en Rust envía a la ventana como eventos cada paso y cada línea de salida de Claude Code. El panel guarda en memoria las últimas 500.',
   },
 };
 

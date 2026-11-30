@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Reddit Desk reads as a queue** the project lists Log, Queue, Drafts, Runs and errors, Keys and Help, as the app's `docs/features.md` now does. Steps on top, Cards, Info button and Activity are gone, and the intro says the draft shows beside the thread, in the 9 languages.
 - **Songfactory has 12 tiles** the Tile pipeline line and the architecture page of Songfactory count 12 tiles, with the cover and release tiles, in the 9 languages. They said 10.
 - **Songfactory catalog, albums and streaming** the project lists Song catalog, Albums and the refrain mix video, and Streaming release: one player plays any take, a song page marks its next step, and the songs go out through RUMEDIA, in the 9 languages.
 - **Nightly Play bundle from the workspace** the bundle no longer starts on its own cron lines. The Store release job of the workspace starts it by hand once the app changed and Checks passed, 2 apps at a time.

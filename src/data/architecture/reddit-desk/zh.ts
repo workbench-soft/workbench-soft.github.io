@@ -74,8 +74,12 @@ const arch: Arch = {
       '核心在不带 MCP 服务器、只有读取工具的情况下运行 Claude Code。Claude 根据仓库给出子版块，列表按仓库保存。',
     'Find threads':
       '核心在仓库里运行 Claude Code，带上 reddit-comments 技能和 Reddit MCP 服务器。Claude 把帖子和草稿写进文件，核心保留 6 份。',
-    'Steps on top': 'React 窗口根据搜索和卡片的状态，点亮正在等待的那一步。',
-    Cards: '卡片来自核心写的队列文件。文本框失去焦点时，修改会存回这个文件。',
+    Log: 'Rust 端把 Claude Code 的每个步骤和每行输出作为事件发到窗口。底栏在内存里保留最近 500 行。',
+    Queue: '列表的行来自核心写的队列文件。React 窗口在列表旁显示选中的草稿，一个帖子发布或跳过后就打开下一个。',
+    Drafts: '最后一次按键半秒后，窗口把修改发给核心，核心存进队列文件。同一份文字会进剪贴板和 Reddit 的表单。',
+    'Runs and errors':
+      '窗口记下每类运行最近 5 次的时长，取中位数作为估计。核心把错误作为键发来，窗口按键选出修复按钮。',
+    Keys: 'React 窗口里的一个 hook 把每个快捷键对应到它的操作。对话框打开时，快捷键暂停。',
     'Open in Chrome': '核心把草稿放进剪贴板，并在用户选的配置文件里打开 Chrome。上限把节奏控制在每小时 3 条已发评论。',
     'Post it for me':
       '核心启动自己的 Chrome 并打开调试端口，通过 chromiumoxide 操控它。它填好旧版 Reddit 的表单，按下 Save，再确认评论已出现。',
@@ -89,11 +93,10 @@ const arch: Arch = {
     'Tester post': '核心用 Google Group 链接和面板里的应用行填写模板。不需要运行 Claude。',
     'Inside Archon':
       '核心用 axum 通过本地 HTTP 提供同一个窗口和命令。Archon 把它嵌入进来，标签页关闭 2 分钟后应用退出。',
-    'Info button': '窗口里的对话框列出 Find 需要的条件和封号风险规则。它还显示版本号和检查更新。',
+    Help: '窗口里的对话框列出快捷键、封号风险规则和设置方法。它还显示版本号和检查更新。',
     Updates: 'Tauri 更新插件在启动时和每 24 小时从 GitHub 发布读取已签名的更新文件。运行安装程序前它会校验签名。',
     Language: 'i18next 在窗口里保存 9 个目录。选择存在设置文件里，所以 Tauri 窗口和 Archon 框架共用它。',
     'Done list': '已发和跳过的帖子连同日期移进历史文件。下一次 Find 会把它们交给 Claude 跳过。',
-    Activity: 'Rust 端把 Claude Code 的每个步骤和每行输出作为事件发到窗口。面板在内存里保留最近 500 行。',
   },
 };
 

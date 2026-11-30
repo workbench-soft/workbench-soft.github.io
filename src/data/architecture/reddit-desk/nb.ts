@@ -78,8 +78,14 @@ const arch: Arch = {
       'Kjernen kjører Claude Code uten MCP-server og bare med leseverktøy. Claude navngir subs ut fra repoet, og listen lagres per repo.',
     'Find threads':
       'Kjernen kjører Claude Code i repoet med ferdigheten reddit-comments og en Reddit-MCP-server. Claude skriver tråder og utkast til en fil, og kjernen beholder 6.',
-    'Steps on top': 'React-vinduet lyser opp steget som venter, ut fra tilstanden til søket og kortene.',
-    Cards: 'Kortene kommer fra en køfil som kjernen skriver. Endringer lagres der når tekstfeltet mister fokus.',
+    Log: 'Rust-siden strømmer hvert steg og hver utdatalinje fra Claude Code til vinduet som hendelser. Stripen holder de siste 500 i minnet.',
+    Queue:
+      'Radene kommer fra en køfil som kjernen skriver. React-vinduet viser det valgte utkastet ved siden av listen og åpner neste tråd når en er publisert eller hoppet over.',
+    Drafts:
+      'Vinduet sender en endring til kjernen et halvt sekund etter siste tastetrykk, og kjernen lagrer den i køfilen. Den samme teksten går til utklippstavlen og til Reddit-skjemaet.',
+    'Runs and errors':
+      'Vinduet husker varigheten av de siste 5 kjøringene av hver type og bruker medianen som anslag. Kjernen sender en feil som en nøkkel, og vinduet velger knappene for løsningen ut fra den.',
+    Keys: 'Én hook i React-vinduet knytter hver tast til handlingen sin. Tastene hviler mens en dialog er åpen.',
     'Open in Chrome':
       'Kjernen legger utkastet på utklippstavlen og starter Chrome i profilen personen valgte. En grense holder tempoet på 3 publiserte kommentarer i timen.',
     'Post it for me':
@@ -96,16 +102,13 @@ const arch: Arch = {
       'Kjernen fyller ut en mal fra Google Group-lenken og applinjene i panelet. Det trengs ingen kjøring av Claude.',
     'Inside Archon':
       'Kjernen serverer det samme vinduet og de samme kommandoene over lokal HTTP med axum. Archon viser det i en ramme, og appen avslutter 2 minutter etter at fanen lukkes.',
-    'Info button':
-      'En dialog i vinduet viser hva Find trenger og reglene for utestengelsesrisiko. Den viser også versjonen og en sjekk etter oppdateringer.',
+    Help: 'En dialog i vinduet viser tastene, reglene for utestengelsesrisiko og oppsettet. Den viser også versjonen og en sjekk etter oppdateringer.',
     Updates:
       'Tauri-oppdateringstillegget leser en signert oppdateringsfil fra en GitHub-release ved oppstart og hver 24. time. Det sjekker signaturen før det kjører installasjonsprogrammet.',
     Language:
       'i18next holder de 9 katalogene i vinduet. Valget lagres i innstillingsfilen, så Tauri-vinduet og Archon-rammen deler det.',
     'Done list':
       'Publiserte og hoppede tråder flyttes til en historikkfil med datoen. Neste søk gir dem til Claude så de hoppes over.',
-    Activity:
-      'Rust-siden strømmer hvert steg og hver utdatalinje fra Claude Code til vinduet som hendelser. Panelet holder de siste 500 i minnet.',
   },
 };
 

@@ -1934,7 +1934,7 @@ const nb: Catalog = {
     },
     'reddit-desk': {
       tagline: 'Lager utkast til Reddit-kommentarer om et repo og skriver dem inn i Chrome.',
-      lede: 'En Windows-app for oppgavelinjen. Velg et repo, trykk Finn, og Claude Code lager et utkast for hver tråd repoet kan svare på. Åpne et kort, og Chrome får utkastet, klart til å postes for hånd.',
+      lede: 'En Windows-app for oppgavelinjen. Velg et repo, trykk Finn, og Claude Code lager et utkast for hver tråd repoet kan svare på. Les utkastet ved siden av tråden, trykk så Publiser for meg, og appen publiserer det. Eller åpne Chrome med utkastet på utklippstavlen.',
       links: [],
       groups: [
         {
@@ -1942,8 +1942,17 @@ const nb: Catalog = {
             ['Repovelger', 'En nedtrekksliste med hver git-mappe under roten.'],
             ['Subreddits', 'Claude leser repoet og fyller inn passende subs.'],
             ['Finn tråder', 'Claude Code finner tråder repoet kan svare på og lager et utkast.'],
-            ['Steg øverst', 'Tre steg øverst sier hvem som gjør hva, og steget som venter lyser.'],
-            ['Kort', 'Hvert kort viser sub, trådtittel og utkastet som kan redigeres.'],
+            [
+              'Logg',
+              'En stripe nederst i vinduet logger hvert trykk, hvert steg og hver linje Claude skriver, med tid og resultat.',
+            ],
+            ['Kø', 'Trådene står i en liste, og utkastet til den valgte vises ved siden av med én hovedknapp.'],
+            ['Utkast', 'Teksten i feltet er teksten som sendes. Hver endring lagres av seg selv.'],
+            [
+              'Kjøringer og feil',
+              'Hver kjøring viser steget sitt, en fremdriftslinje og tiden som er igjen. En feil tilbyr løsningen sin som en knapp.',
+            ],
+            ['Taster', 'Hver hovedhandling har en tast, for eksempel Ctrl+Enter for hovedknappen.'],
             ['Åpne i Chrome', 'Chrome åpner tråden med kommentaren skrevet inn, klar til å postes.'],
             ['Publiser for meg', 'Appen skriver kommentaren i sitt eget Chrome-vindu og trykker Save.'],
             ['Innlegg-fanen', 'Lager utkast til innlegg om valgte repoer i passende subs.'],
@@ -1952,17 +1961,13 @@ const nb: Catalog = {
             ['Utestengelsesrisiko', 'En linje vurderer neste innlegg, og hvert kort sin sub.'],
             ['Testerinnlegg', 'Et innlegg som søker testere for en Android-app fra en liste.'],
             ['Inne i Archon', 'Reddit-fanen i Archon viser dette vinduet i en ramme.'],
-            ['Infoknapp', 'i-knappen forklarer Reddit-oppsettet.'],
+            ['Hjelp', '?-knappen forklarer appen, tastene, utestengelsesrisikoen og oppsettet.'],
             [
               'Oppdateringer',
               'Appen oppdaterer seg selv fra GitHub. Ved oppstart og én gang om dagen tilbyr den Oppdater eller Senere, og installerer bare signerte bygg.',
             ],
             ['Språk', 'Innstillingene har en språkliste: systemets eller ett av 9.'],
             ['Ferdigliste', 'Hver postet og hoppet over tråd med dato.'],
-            [
-              'Aktivitet',
-              'Et panel nederst logger hvert trykk, hvert steg og hver linje Claude skriver, med tid og resultat.',
-            ],
           ],
         },
       ],

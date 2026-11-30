@@ -2109,7 +2109,7 @@ const fr: Catalog = {
     },
     'reddit-desk': {
       tagline: 'Rédige des commentaires Reddit sur un dépôt et les tape dans Chrome.',
-      lede: 'Une app Windows pour la barre des tâches. Choisissez un dépôt, appuyez sur Trouver, et Claude Code rédige un commentaire pour chaque fil auquel le dépôt répond. Ouvrez une carte et Chrome reçoit le brouillon, prêt à publier à la main.',
+      lede: 'Une app Windows pour la barre des tâches. Choisissez un dépôt, appuyez sur Trouver, et Claude Code rédige un commentaire pour chaque fil auquel le dépôt répond. Lisez le brouillon à côté du fil, puis appuyez sur Le publier pour moi et l’app le publie, ou ouvrez Chrome avec le brouillon dans le presse-papiers.',
       links: [],
       groups: [
         {
@@ -2117,8 +2117,23 @@ const fr: Catalog = {
             ['Choix du dépôt', 'Une liste de chaque dossier git sous la racine.'],
             ['Subreddits', 'Claude lit le dépôt et remplit les subs qui lui vont.'],
             ['Trouver des fils', 'Claude Code trouve les fils auxquels le dépôt répond et rédige un commentaire.'],
-            ['Étapes en haut', 'Trois étapes en haut disent qui fait quoi, et celle qui attend s’allume.'],
-            ['Cartes', 'Chaque carte montre le sub, le titre du fil et le brouillon à modifier.'],
+            [
+              'Journal',
+              'Une barre en bas note chaque clic, chaque étape et chaque ligne de Claude, avec l’heure et le résultat.',
+            ],
+            [
+              'File',
+              'Les fils sont dans une liste, et le brouillon du fil choisi s’affiche à côté avec un bouton principal.',
+            ],
+            [
+              'Brouillons',
+              'Le texte dans la zone est le texte qui part. Chaque modification s’enregistre toute seule.',
+            ],
+            [
+              'Exécutions et erreurs',
+              'Chaque exécution montre son étape, une barre et le temps restant. Une erreur propose sa solution sous forme de bouton.',
+            ],
+            ['Raccourcis', 'Chaque action principale a son raccourci, comme Ctrl+Entrée pour le bouton principal.'],
             ['Ouvrir dans Chrome', 'Chrome ouvre le fil avec le commentaire saisi, prêt à publier.'],
             ['Le publier pour moi', "L'app tape le commentaire dans sa propre fenêtre Chrome et appuie sur Save."],
             ['Onglet publications', 'Rédige des posts sur les dépôts choisis dans les subs qui conviennent.'],
@@ -2127,17 +2142,13 @@ const fr: Catalog = {
             ['Risque de ban', 'Une ligne évalue le prochain post, et chaque carte son sub.'],
             ['Post pour testeurs', "Un post qui cherche des testeurs pour une app Android d'une liste."],
             ['Dans Archon', "L'onglet Reddit d'Archon affiche cette fenêtre dans un cadre."],
-            ['Bouton info', 'Le bouton i explique la configuration de Reddit.'],
+            ['Aide', 'Le bouton ? explique l’app, les raccourcis, le risque de ban et la configuration.'],
             [
               'Mises à jour',
               'L’app se met à jour seule depuis GitHub. Au démarrage et une fois par jour, elle propose Mettre à jour ou Plus tard, et n’installe que des builds signés.',
             ],
             ['Langue', "Les réglages ont une liste : la langue du système ou l'une des 9."],
             ['Liste des faits', 'Chaque fil publié ou ignoré, avec sa date.'],
-            [
-              'Activité',
-              'Un panneau en bas note chaque clic, chaque étape et chaque ligne de Claude, avec l’heure et le résultat.',
-            ],
           ],
         },
       ],

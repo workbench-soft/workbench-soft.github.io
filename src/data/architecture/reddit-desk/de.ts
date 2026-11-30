@@ -84,9 +84,14 @@ const arch: Arch = {
       'Der Kern startet Claude Code ohne MCP-Server und nur mit Lesewerkzeugen. Claude nennt die Subs anhand des Repos, und die Liste bleibt pro Repo gespeichert.',
     'Find threads':
       'Der Kern startet Claude Code im Repo mit dem Skill reddit-comments und einem Reddit-MCP-Server. Claude schreibt Threads und Entwürfe in eine Datei, und der Kern behält 6.',
-    'Steps on top': 'Das React-Fenster hebt den wartenden Schritt hervor, je nach Stand der Suche und der Karten.',
-    Cards:
-      'Die Karten kommen aus einer Warteschlangendatei, die der Kern schreibt. Änderungen landen dort, wenn das Textfeld den Fokus verliert.',
+    Log: 'Die Rust-Seite streamt jeden Schritt und jede Ausgabezeile von Claude Code als Ereignis ins Fenster. Die Leiste hält die letzten 500 im Speicher.',
+    Queue:
+      'Die Zeilen kommen aus einer Warteschlangendatei, die der Kern schreibt. Das React-Fenster zeigt den gewählten Entwurf neben der Liste und öffnet den nächsten Thread, sobald einer gepostet oder übersprungen ist.',
+    Drafts:
+      'Das Fenster schickt eine Änderung eine halbe Sekunde nach dem letzten Tastendruck an den Kern, und der Kern speichert sie in der Warteschlangendatei. Derselbe Text geht in die Zwischenablage und ins Reddit-Formular.',
+    'Runs and errors':
+      'Das Fenster merkt sich die Dauer der letzten 5 Läufe jeder Art und nimmt ihren Median als Schätzung. Der Kern schickt einen Fehler als Schlüssel, und das Fenster wählt danach die Knöpfe zur Lösung.',
+    Keys: 'Ein Hook im React-Fenster ordnet jeder Taste ihre Aktion zu. Solange ein Dialog offen ist, ruhen die Tasten.',
     'Open in Chrome':
       'Der Kern legt den Entwurf in die Zwischenablage und startet Chrome im gewählten Profil. Ein Limit hält das Tempo bei 3 geposteten Kommentaren pro Stunde.',
     'Post it for me':
@@ -103,16 +108,13 @@ const arch: Arch = {
       'Der Kern füllt eine Vorlage aus dem Google-Group-Link und den App-Zeilen im Panel. Ein Lauf von Claude ist nicht nötig.',
     'Inside Archon':
       'Der Kern liefert dasselbe Fenster und dieselben Befehle über lokales HTTP mit axum. Archon rahmt es ein, und die App beendet sich 2 Minuten nach dem Schließen des Tabs.',
-    'Info button':
-      'Ein Dialog im Fenster nennt, was Find braucht, und die Regeln zum Sperrrisiko. Er zeigt auch die Version und eine Update-Prüfung.',
+    Help: 'Ein Dialog im Fenster nennt die Tasten, die Regeln zum Sperrrisiko und die Einrichtung. Er zeigt auch die Version und eine Update-Prüfung.',
     Updates:
       'Das Tauri-Updater-Plugin liest beim Start und alle 24 Stunden eine signierte Update-Datei aus einem GitHub-Release. Vor dem Installer prüft es die Signatur.',
     Language:
       'i18next hält die 9 Kataloge im Fenster. Die Wahl steht in der Einstellungsdatei, also teilen sich Tauri-Fenster und Archon-Rahmen sie.',
     'Done list':
       'Gepostete und übersprungene Threads wandern mit Datum in eine Verlaufsdatei. Die nächste Suche gibt sie Claude zum Überspringen mit.',
-    Activity:
-      'Die Rust-Seite streamt jeden Schritt und jede Ausgabezeile von Claude Code als Ereignis ins Fenster. Der Bereich hält die letzten 500 im Speicher.',
   },
 };
 
