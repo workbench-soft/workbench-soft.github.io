@@ -152,8 +152,8 @@ const zh: Catalog = {
   ],
   projects: {
     baristep: {
-      tagline: '一步一步做好咖啡。',
-      lede: '适用于办公室意式咖啡机的指南，支持 Android、iOS 和网页。',
+      tagline: '一步步做出咖啡馆品质的咖啡。',
+      lede: '跟随图解、计时器、杯子角度和注奶视频，轻松掌握一杯或两杯浓缩咖啡与拉花的制作。',
       links: ['下载'],
       groups: [
         {
@@ -171,8 +171,8 @@ const zh: Catalog = {
       ],
     },
     memories: {
-      tagline: '来自你自己 NAS 的“那年今日”照片。',
-      lede: 'Memories 用家中 NAS 上的照片和视频，展示往年的今天。它像 Google 相册的回忆功能，而照片留在主人放在家里的硬件上。',
+      tagline: '重温人生美好瞬间，不必牺牲隐私。',
+      lede: '从自己的 NAS 获取每日往年照片回忆，按人物和画面内容搜索，在地图上浏览旅行，编辑并分享相册，原始照片始终留在家中。',
       links: ['打开网站', 'App Store'],
       groups: [
         {
@@ -245,8 +245,8 @@ const zh: Catalog = {
       ],
     },
     spotthecam: {
-      tagline: '澳大利亚和新西兰的测速摄像头，尽在一张地图上。',
-      lede: 'SpotTheCam 把澳大利亚各州和新西兰官方公布的测速摄像头放到同一张地图上。每个标记都显示此刻生效的限速。Android 应用还提供语音提醒、行程记录和逐向导航。',
+      tagline: '手机不用掏出口袋，也能听到测速摄像头预警。',
+      lede: 'Android 开启后台预警后，即使锁屏也能播报测速摄像头和限速，无需每次开车前启动应用。查看澳大利亚和新西兰官方摄像头地图，使用语音导航和行程记录。',
       links: ['spotthecam.com', 'App Store'],
       groups: [
         {
@@ -320,8 +320,8 @@ const zh: Catalog = {
       ],
     },
     'guitar-upscale': {
-      tagline: '一把在浏览器里弹的吉他。',
-      lede: 'Guitar Upscale 在虚拟指板上显示音阶和和弦，录制循环并保存为 MIDI。它能逐音符编辑歌曲，以六线谱显示，并可安装到主屏幕。 在触摸屏的和弦面板上向左滑动跳到下一个和弦，向右滑动回到上一个和弦。 播放时，每个和弦名称上方的小型指法图会根据当前音阶、调弦、变调夹和弦数显示舒适的按法。',
+      tagline: '说出歌名，跟着吉他谱、和弦和歌词演奏。',
+      lede: '语音搜索自动加载可用的吉他谱、和弦和同步歌词。演奏虚拟乐器，探索音阶和和弦指法、调音、制作多轨循环并导出 MIDI。',
       links: ['guitar-upscale.com'],
       groups: [
         {
@@ -369,8 +369,8 @@ const zh: Catalog = {
       ],
     },
     tickalot: {
-      tagline: '通过链接共享的购物、行李和观光清单。',
-      lede: '对方打开链接就能勾选条目，每次勾选都会同时出现在两部手机上。无需注册。清单保存在手机上，共享的清单也会同步到云端。',
+      tagline: '无需注册，一起购物、收拾行李和制定计划。',
+      lede: '通过链接共享清单，实时同步勾选。语音输入购物项、比较 Coles 和 Woolworths 价格、按货架顺序购物并规划旅行。',
       links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
@@ -404,8 +404,8 @@ const zh: Catalog = {
       ],
     },
     keeppad: {
-      tagline: '说一声“Hey Keep”就开始的语音笔记。',
-      lede: '说“Hey Keep”，应用会回应“正在录音”。它把你接下来说的话转成文字，并把笔记放进正确的分组，即使应用已关闭、屏幕已熄灭。',
+      tagline: '无需解锁手机，随时记录灵感。',
+      lede: '在 Android 上说出“Hey Keep”即可在熄屏时口述笔记。长录音可跨越停顿，自动整理笔记，分享链接或发送到 Memories。',
       links: ['keeppad.com', 'App Store'],
       groups: [
         {
@@ -447,8 +447,8 @@ const zh: Catalog = {
       ],
     },
     servohop: {
-      tagline: '澳大利亚油价地图，附每个加油站的价格历史。',
-      lede: 'ServoHop 读取各州的油价数据，把每个加油站按价格着色放到地图上。它保存每日历史，也显示电动车充电桩。免费使用，无需账号。',
+      tagline: '在澳大利亚各地寻找低价燃油和电动汽车充电站。',
+      lede: '在地图上比较官方燃油价格，查看历史走势、设置价格提醒并寻找附近的电动汽车充电站。免费，无需注册。',
       links: ['servohop.com', 'App Store'],
       groups: [
         {
@@ -496,8 +496,8 @@ const zh: Catalog = {
       ],
     },
     songcatcher: {
-      tagline: '说“Shazam”，歌曲就进了你喜欢的歌。',
-      lede: 'SongCatcher 是一款只等一个词的 Android 应用。手机锁着也行，说“Shazam”，身边正在放的歌就会进入 Spotify 的已点赞歌曲和 Lumiere。它与其他唤醒词应用共用麦克风。',
+      tagline: '听到喜欢的歌？无需触碰手机，只要说“Shazam”。',
+      lede: 'Android 锁屏时也能识别音乐，自动添加到 Spotify 收藏和 Lumiere，并在 Guitar Upscale 中查找歌词与吉他谱。',
       links: [],
       groups: [
         {
@@ -545,8 +545,8 @@ const zh: Catalog = {
       ],
     },
     consdr: {
-      tagline: '租赁、贷款还是全款：在澳大利亚买车要花多少钱。',
-      lede: 'Consdr 显示同一辆车在同样期限内，通过 novated lease 租赁、汽车贷款和全款购买的总成本。计算中的每个固定数字都链接到出处。',
+      tagline: '哪种购车方式更省钱：薪资打包租赁、贷款还是现金？',
+      lede: '比较澳大利亚购车的总成本，包括税费、FBT、用车费用和损失的利息。比较租期，分享附有来源的透明计算结果。',
       links: ['consdr.com'],
       groups: [
         {
@@ -578,8 +578,8 @@ const zh: Catalog = {
       ],
     },
     games: {
-      tagline: '浏览器里的聚会游戏：画画、猜词、给提示。',
-      lede: 'Workbench Games 是三款朋友聚会游戏。一个人创建房间并发出链接，其他人在浏览器里直接加入，无需注册。',
+      tagline: '无需注册，和亲友即刻开启派对游戏。',
+      lede: '分享房间链接，在手机或浏览器中画画、猜图或提供线索，还有儿童模式。',
       links: ['全部游戏', '你画我猜', '画画传话', '提示对决'],
       groups: [
         {
@@ -599,8 +599,8 @@ const zh: Catalog = {
       ],
     },
     langflip: {
-      tagline: '修正用错键盘布局打出的单词。',
-      lede: '在错误的布局下打出 ghbdtn，Langflip 会改成 «привет» 并切换布局。英语也一样。它离线运行，不记录你输入的内容。',
+      tagline: '不再因为键盘布局错误而重新输入。',
+      lede: '自动纠正误用键盘布局输入的英文和俄文单词并切换布局。支持撤销、排除应用和输入框，离线运行。',
       links: ['下载'],
       groups: [
         {
@@ -628,8 +628,8 @@ const zh: Catalog = {
       ],
     },
     'media-organizer': {
-      tagline: '按日期和地点把照片和视频整理进文件夹。',
-      lede: '一款桌面应用，读取每张照片的拍摄时间和地点，然后把它移到按年份、地点和日期命名的文件夹。它与 Memories 共用文件夹规则，所以手机和电脑的整理方式一致。',
+      tagline: '整理多年散落的照片和视频。',
+      lede: '即使离线也能按拍摄日期和地点整理文件，预览移动计划、撤销或重做，并沿用 Memories 的文件夹结构。',
       links: ['安装'],
       groups: [
         {
@@ -1035,8 +1035,8 @@ const zh: Catalog = {
       ],
     },
     shuttrix: {
-      tagline: '拥有单反拨盘的相机，还有大滑块的简单模式。',
-      lede: 'Shuttrix 是有 2 种模式的 Android 相机。简单模式有大滑块和夜景、人像、长曝光、全景，Pro 模式把镜头、对焦、白平衡、ISO 和快门放到拨盘上。',
+      tagline: '将手机变成可手动操控的创意相机。',
+      lede: '拍摄星空、月亮、人像、微距和长曝光照片。使用简洁滑杆或手动调节对焦、ISO、快门及白平衡，拍摄 RAW 并直接编辑。',
       links: ['App Store'],
       groups: [
         {
@@ -1105,8 +1105,8 @@ const zh: Catalog = {
       ],
     },
     farnear: {
-      tagline: '跨国视频通话，白板可共同展示图片和视频。',
-      lede: 'Farnear 通过链接联系家人，无需账号。创建者立即加入，受邀者先选择设备。',
+      tagline: '不只是视频通话，更是相聚时光。',
+      lede: '通过链接邀请亲友，无需注册。一边视频聊天，一边在共享画板上绘画、看视频、分享照片和文档、玩游戏或上课。',
       links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
@@ -1185,8 +1185,8 @@ const zh: Catalog = {
       ],
     },
     skyaltar: {
-      tagline: '透过手机看夜空，以古老文明的风格绘制。',
-      lede: '举起手机，Sky Altar 会显示手机后方的星星、月亮、行星和星座。每个主题都以古希腊、维京、玛雅或古代中国可能的方式描绘它们，并配有舒缓的氛围音乐。',
+      tagline: '透过古老文明的视角探索星空。',
+      lede: '举起手机识别星星、行星和星座，了解星座传说，切换不同文明的精美插画主题，聆听氛围音乐。',
       links: ['占星指南', 'App Store'],
       groups: [
         {
@@ -1224,8 +1224,8 @@ const zh: Catalog = {
       ],
     },
     memoire: {
-      tagline: '在快要忘记之前，用短小批次学英语或俄语单词。',
-      lede: 'Memoire 教说俄语的人学英语，教说英语的人学俄语。每天几次在单词快要忘记前推出一小批卡片。',
+      tagline: '每天几分钟，让单词记得更牢。',
+      lede: '通过间隔复习、图片、音频和对话学习英语或俄语，添加自己的单词并同步学习进度。',
       links: ['App Store'],
       groups: [
         {
@@ -1255,8 +1255,8 @@ const zh: Catalog = {
       ],
     },
     'lumiere-player': {
-      tagline: '支持语音控制的 Android 播放器，播放视频、音乐和有声书，也能装在 Google TV 上。',
-      lede: 'Lumiere Player 用 libVLC 播放手机、U 盘或 SMB 共享上的文件，VLC 能开的它都能开。每个视频、歌曲和有声书都记住进度，语音命令按名称就能找到它们。',
+      tagline: '一个播放器，畅享自己的电影、音乐和有声书。',
+      lede: '无需先建立媒体库即可浏览本地文件夹、USB 和网络共享。在支持的设备上语音搜索，在手机、电视和电脑上继续播放。',
       links: [],
       groups: [
         {
@@ -1350,8 +1350,8 @@ const zh: Catalog = {
       ],
     },
     'property-trends': {
-      tagline: '按房价中位数上色的澳大利亚郊区，附历史走势。',
-      lede: '澳大利亚郊区地图，按成交价中位数上色，并有走势图。数据来自政府开放数据。',
+      tagline: '找到买得起的社区，了解房价走势。',
+      lede: '在澳大利亚地图上比较房价和租金，按预算和房产类型筛选，查看历史价格并打开当前房源。',
       links: ['打开地图'],
       groups: [
         {
@@ -1406,8 +1406,8 @@ const zh: Catalog = {
       ],
     },
     tripforge: {
-      tagline: '几句话规划整趟旅行：机票、路线、酒店和租车，都有价格。',
-      lede: 'Tripforge 根据地点、大致日期和同行人员规划旅行，给出带价格的方案：机票、路线、酒店和租车，还有附近更便宜的日期。',
+      tagline: '几句话生成带价格的旅行计划。',
+      lede: '告诉应用目的地、日期和同行者，查看航班、路线、酒店、租车及附近更便宜的日期，并将景点发送到 Tick-a-Lot。',
       links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
