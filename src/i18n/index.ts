@@ -51,9 +51,10 @@ function withPlayLinks(project: Project): Project {
 }
 
 export function projectsIn(lang: Lang): Project[] {
-  if (lang === 'en') return projects.map(withPlayLinks);
+  const sorted = [...projects].sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'));
+  if (lang === 'en') return sorted.map(withPlayLinks);
   const texts = catalogs[lang].projects;
-  return projects.map((p) => {
+  return sorted.map((p) => {
     const t = texts[p.id];
     return withPlayLinks({
       ...p,

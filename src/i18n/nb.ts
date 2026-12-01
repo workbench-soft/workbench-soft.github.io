@@ -169,8 +169,8 @@ const nb: Catalog = {
   ],
   projects: {
     baristep: {
-      tagline: 'Kaffe, steg for steg.',
-      lede: 'En guide til espressomaskinen på kontoret, på Android, iOS og nett.',
+      tagline: 'Kaffe som på kafé, steg for steg.',
+      lede: 'Lær espresso og lattekunst med illustrasjoner, tidtakere, koppvinkler og videoer av hellingen for én eller to kopper.',
       links: ['Nedlastinger'],
       groups: [
         {
@@ -188,8 +188,8 @@ const nb: Catalog = {
       ],
     },
     memories: {
-      tagline: 'Bilder fra denne dagen, fra din egen NAS.',
-      lede: 'Memories viser denne dagen i tidligere år, fra bildene og videoene på en NAS hjemme. Den fungerer som minnene i Google Foto, og bildene blir på maskinvare eieren har hjemme.',
+      tagline: 'Gjenoppdag gode minner uten å gi opp personvernet.',
+      lede: 'Få daglige tilbakeblikk fra din egen NAS, søk etter personer og bildeinnhold, utforsk reiser på kart, rediger og del album. Originalene blir hjemme hos deg.',
       links: ['Åpne nettstedet', 'App Store'],
       groups: [
         {
@@ -316,8 +316,8 @@ const nb: Catalog = {
       ],
     },
     spotthecam: {
-      tagline: 'Fartskameraer i Australia og New Zealand på ett kart.',
-      lede: 'SpotTheCam samler de offisielle fartskameraene i de australske delstatene og New Zealand på ett kart. Hver markør viser fartsgrensen som gjelder akkurat nå. Android-appen legger til talevarsler, en kjørelogg og sving-for-sving-ruter.',
+      tagline: 'Hør fotoboksvarsler uten å ta mobilen opp av lomma.',
+      lede: 'På Android gir aktiverte bakgrunnsvarsler talebeskjed om fartskameraer og fartsgrenser også med låst skjerm, uten å åpne appen før hver tur. Offisielt kart for Australia og New Zealand, talenavigasjon og kjørelogg.',
       links: ['spotthecam.com', 'App Store'],
       groups: [
         {
@@ -418,8 +418,8 @@ const nb: Catalog = {
       ],
     },
     'guitar-upscale': {
-      tagline: 'En gitar du spiller i nettleseren.',
-      lede: 'Guitar Upscale viser skalaer og akkorder på et virtuelt gripebrett, tar opp looper og lagrer dem som MIDI. Den redigerer sanger tone for tone, viser dem som tabulatur og installeres på startskjermen. Sveip til venstre på akkordpanelet på berøringsskjermen for neste akkord, eller til høyre for forrige. Under avspilling viser et lite grepdiagram over hvert akkordnavn et behagelig grep for valgt skala, stemming, capo og antall strenger.',
+      tagline: 'Si navnet på en låt og spill med tabulatur, akkorder og tekst.',
+      lede: 'Talesøk laster automatisk tilgjengelig tabulatur, akkorder og synkroniserte sangtekster. Spill et virtuelt instrument, utforsk skalaer og akkordgrep, stem gitaren, lag flersporslooper og eksporter MIDI.',
       links: ['guitar-upscale.com'],
       groups: [
         {
@@ -494,8 +494,8 @@ const nb: Catalog = {
       ],
     },
     tickalot: {
-      tagline: 'Handle-, pakke- og severdighetslister du deler med en lenke.',
-      lede: 'Den andre personen åpner lenken og krysser av, og hvert kryss vises på begge mobilene samtidig. Ingen registrering. Listene blir på mobilen, og en delt liste går også til skyen.',
+      tagline: 'Handle, pakk og planlegg sammen, uten konto.',
+      lede: 'Del lister via lenke og kryss av i sanntid. Dikter varer, sammenlign Coles- og Woolworths-priser, følg butikkens rekkefølge og planlegg reiser.',
       links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
@@ -544,8 +544,8 @@ const nb: Catalog = {
       ],
     },
     keeppad: {
-      tagline: 'Talenotater du starter ved å si «Hey Keep».',
-      lede: 'Si «Hey Keep», og appen svarer «Tar opp». Den skriver ned det du sier videre og legger notatet i riktig gruppe, med appen lukket og skjermen av.',
+      tagline: 'Fang en tanke uten å låse opp mobilen.',
+      lede: 'Si «Hey Keep» på Android for å diktere med skjermen av. Ta opp gjennom pauser, organiser notater automatisk og del dem eller send dem til Memories.',
       links: ['keeppad.com', 'App Store'],
       groups: [
         {
@@ -614,8 +614,8 @@ const nb: Catalog = {
       ],
     },
     servohop: {
-      tagline: 'Drivstoffpriser i Australia på et kart, med historikken til hver stasjon.',
-      lede: 'ServoHop leser delstatenes prisdata for drivstoff og setter hver stasjon på et kart, farget etter pris. Den lagrer den daglige historikken og viser også ladere for elbil. Den er gratis og krever ingen konto.',
+      tagline: 'Finn billig drivstoff og elbilladere i hele Australia.',
+      lede: 'Sammenlign offisielle drivstoffpriser på kart, se prishistorikk, sett prisvarsler og finn ladestasjoner i nærheten. Gratis og uten konto.',
       links: ['servohop.com', 'App Store'],
       groups: [
         {
@@ -684,8 +684,8 @@ const nb: Catalog = {
       ],
     },
     songcatcher: {
-      tagline: 'Si «Shazam», så havner sangen i likte sanger.',
-      lede: 'SongCatcher er en Android app som lytter etter ett ord. Si «Shazam» med låst telefon, så havner sangen som spilles rundt deg i Likte sanger i Spotify og i Lumiere. Mikrofonen deler den med de andre appene med vekkeord.',
+      tagline: 'Hører du en god låt? Si «Shazam» uten å røre mobilen.',
+      lede: 'På Android kan du gjenkjenne musikk med låst skjerm og automatisk legge den i Spotify-favoritter og Lumiere. Finn tekster og tabulatur i Guitar Upscale.',
       links: [],
       groups: [
         {
@@ -739,8 +739,8 @@ const nb: Catalog = {
       ],
     },
     consdr: {
-      tagline: 'Leasing, lån eller kontant: hva en bil koster i Australia.',
-      lede: 'Consdr viser totalkostnaden for den samme bilen over den samme perioden som novated lease, billån og kontantkjøp. Hvert faste tall i utregningen lenker til kilden sin.',
+      tagline: 'Hva koster minst: novated lease, billån eller kontantkjøp?',
+      lede: 'Sammenlign totalkostnader i Australia, inkludert skatt, FBT, driftskostnader og tapte renter. Utforsk avtaleperioder og del beregninger med kilder.',
       links: ['consdr.com'],
       groups: [
         {
@@ -796,8 +796,8 @@ const nb: Catalog = {
       ],
     },
     games: {
-      tagline: 'Selskapsspill i nettleseren: tegn, gjett og gi hint.',
-      lede: 'Workbench Games er tre selskapsspill for venner. Én lager et rom og sender lenken, og de andre blir med i nettleseren uten konto.',
+      tagline: 'Festspill for familie og venner, uten registrering.',
+      lede: 'Del en romlenke og tegn, gjett eller gi ledetråder på mobil og i nettleser. Barnemodus er inkludert.',
       links: ['Alle spillene', 'Gjett tegningen', 'Tegnetelefon', 'Hintduell'],
       groups: [
         {
@@ -823,8 +823,8 @@ const nb: Catalog = {
       ],
     },
     langflip: {
-      tagline: 'Retter ord skrevet med feil tastaturoppsett.',
-      lede: 'Skriv ghbdtn med feil oppsett på, og Langflip skriver «привет» i stedet og bytter oppsett. Engelsk fungerer på samme måte. Den kjører uten nett og logger ikke det du skriver.',
+      tagline: 'Slipp å skrive ord på nytt på grunn av feil tastaturoppsett.',
+      lede: 'Rett engelske og russiske ord automatisk og bytt tastaturoppsett. Angre rettelser, utelat apper og felt, og jobb uten nett.',
       links: ['Last ned'],
       groups: [
         {
@@ -864,8 +864,8 @@ const nb: Catalog = {
       ],
     },
     'media-organizer': {
-      tagline: 'Sorterer bilder og videoer i mapper etter dato og sted.',
-      lede: 'En skrivebordsapp som leser når og hvor hvert bilde ble tatt, og flytter det til en mappe for år, sted og dag. Den deler mappereglene med Memories, så mobilen og datamaskinen sorterer likt.',
+      tagline: 'Få orden på år med spredte bilder og videoer.',
+      lede: 'Sorter etter opptaksdato og sted også uten nett. Forhåndsvis flytting, angre eller gjenta og bruk samme mappestruktur som Memories.',
       links: ['Installer'],
       groups: [
         {
@@ -1382,8 +1382,8 @@ const nb: Catalog = {
       ],
     },
     shuttrix: {
-      tagline: 'Et kamera med hjulene til et speilrefleks, og en enkel modus med store glidebrytere.',
-      lede: 'Shuttrix er et Android-kamera med 2 moduser. Enkel modus har store glidebrytere med Natt, Portrett, Lang eksponering og Panorama, og Pro legger objektiv, fokus, hvitbalanse, ISO og lukker på hjul.',
+      tagline: 'Gjør mobilen til et kreativt kamera med manuell kontroll.',
+      lede: 'Fotografer stjerner, månen, portretter, makro og lange eksponeringer. Bruk enkle skyveknapper eller manuell fokus, ISO, lukker og hvitbalanse, RAW og bilderedigering.',
       links: ['App Store'],
       groups: [
         {
@@ -1491,8 +1491,8 @@ const nb: Catalog = {
       ],
     },
     farnear: {
-      tagline: 'Videosamtaler over landegrenser, med en tavle for delte bilder og videoer.',
-      lede: 'Farnear kobler familien sammen via en lenke, uten konto. Den som oppretter rommet kobles til med en gang; gjestene velger enheter.',
+      tagline: 'Mer enn en videosamtale: tilbring tid sammen.',
+      lede: 'Inviter familie og venner via lenke uten konto. Tegn på en felles tavle, se videoer, del bilder og dokumenter, spill eller hold undervisning.',
       links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
@@ -1637,8 +1637,8 @@ const nb: Catalog = {
       ],
     },
     skyaltar: {
-      tagline: 'Nattehimmelen gjennom telefonen, tegnet i stilen til gamle kulturer.',
-      lede: 'Løft telefonen, og Sky Altar viser stjernene, månen, planetene og stjernebildene bak den. Hvert tema tegner dem slik Hellas, vikingene, mayaene eller det gamle Kina kunne ha gjort, med rolig ambient-musikk.',
+      tagline: 'Oppdag stjernehimmelen gjennom gamle kulturer.',
+      lede: 'Pek mobilen mot himmelen for å finne stjerner, planeter og stjernebilder. Utforsk legender og illustrerte kulturtemaer med stemningsmusikk.',
       links: ['Astrologiguide', 'App Store'],
       groups: [
         {
@@ -1691,8 +1691,8 @@ const nb: Catalog = {
       ],
     },
     memoire: {
-      tagline: 'Lær engelske eller russiske ord i korte runder, rett før du glemmer dem.',
-      lede: 'Memoire lærer russisktalende engelsk og engelsktalende russisk. Noen ganger om dagen viser den korte runder med kort, rett før et ord glipper.',
+      tagline: 'Lær ord som sitter, på noen minutter om dagen.',
+      lede: 'Lær engelsk eller russisk med repetisjon over tid, bilder, lyd og samtale. Legg til egne ord og synkroniser fremgangen.',
       links: ['App Store'],
       groups: [
         {
@@ -1731,9 +1731,8 @@ const nb: Catalog = {
       ],
     },
     'lumiere-player': {
-      tagline:
-        'En Android-spiller med talestyring for video, musikk og lydbøker, som også kan installeres på en Google TV.',
-      lede: 'Lumiere Player spiller filene dine fra mobilen, en USB-pinne eller en SMB-deling med libVLC, så den åpner det VLC åpner. Hver video, sang og bok husker stedet, og talekommandoer finner dem ved navn.',
+      tagline: 'Film, musikk og lydbøker fra egne filer i én spiller.',
+      lede: 'Bla i mapper, USB og nettverksdisker uten å sette opp bibliotek. Søk med stemmen på støttede enheter og fortsett avspillingen på mobil, TV eller datamaskin.',
       links: [],
       groups: [
         {
@@ -1848,8 +1847,8 @@ const nb: Catalog = {
       ],
     },
     'property-trends': {
-      tagline: 'Australske forsteder farget etter medianprisen på bolig, med historikk.',
-      lede: 'Et kart over australske forsteder, hver farget etter medianprisen, med et diagram over utviklingen. Det bygger på åpne offentlige data.',
+      tagline: 'Finn boligområder du har råd til, og følg prisutviklingen.',
+      lede: 'Sammenlign salgspriser og leie på et Australia-kart, filtrer etter budsjett og boligtype, se prishistorikk og åpne aktuelle annonser.',
       links: ['Åpne kartet'],
       groups: [
         {
@@ -1919,8 +1918,8 @@ const nb: Catalog = {
       ],
     },
     tripforge: {
-      tagline: 'En hel reise fra noen få ord: fly, rute, hotell og bil, med priser.',
-      lede: 'Tripforge planlegger en reise ut fra stedene, en omtrentlig dato og gruppen. Svaret er en priset plan med fly, rute, hotell og bil, og billigere datoer rundt.',
+      tagline: 'Gjør noen få ord til en reiseplan med priser.',
+      lede: 'Oppgi mål, datoer og reisefølge. Utforsk fly, ruter, hotell, leiebil og billigere datoer, og send steder til Tick-a-Lot.',
       links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
