@@ -46,8 +46,7 @@ export const projects: Project[] = [
     code: 'BAR',
     name: 'Baristep',
     tagline: 'Make café-quality coffee, one guided pour at a time.',
-    lede:
-      'Master espresso drinks and latte art with illustrated steps, timers, cup angles, jug heights and looping pour videos. Follow recipes for one or two cups without guessing what comes next.',
+    lede: 'Master espresso drinks and latte art with illustrated steps, timers, cup angles, jug heights and looping pour videos. Follow recipes for one or two cups without guessing what comes next.',
     platforms: ['Android', 'iOS', 'Web'],
     stack: ['Expo', 'React Native', 'TypeScript', 'Cloudflare R2'],
     links: [
@@ -76,8 +75,7 @@ export const projects: Project[] = [
     code: 'MEM',
     name: 'Memories',
     tagline: 'Rediscover your life in photos without giving up your privacy.',
-    lede:
-      'Get daily photo flashbacks from your own NAS, explore trips on a map, find people and search by what a photo shows. Organize, edit and share albums while keeping your original library on your own hardware.',
+    lede: 'Get daily photo flashbacks from your own NAS, explore trips on a map, find people and search by what a photo shows. Organize, edit and share albums while keeping your original library on your own hardware.',
     platforms: ['Android', 'Web', 'Windows', 'macOS', 'NAS', 'iOS'],
     stack: ['Expo', 'React Native', 'Rust', 'Tauri', 'WebDAV', 'Tailscale'],
     links: [
@@ -246,8 +244,7 @@ export const projects: Project[] = [
     code: 'STC',
     name: 'SpotTheCam',
     tagline: 'Hear speed camera warnings without taking your phone out of your pocket.',
-    lede:
-      'On Android, once background alerts are enabled, spoken speed camera and speed-limit warnings stay ready even with the screen locked, without opening the app for each drive. Explore official camera locations across Australia and New Zealand, get voice-guided routes and review your recorded trips.',
+    lede: 'On Android, once background alerts are enabled, spoken speed camera and speed-limit warnings stay ready even with the screen locked, without opening the app for each drive. Explore official camera locations across Australia and New Zealand, get voice-guided routes and review your recorded trips.',
     platforms: ['Web', 'Android', 'iOS'],
     stack: ['Next.js', 'Capacitor', 'MapLibre', 'Cloudflare Workers'],
     links: [
@@ -374,8 +371,7 @@ export const projects: Project[] = [
     code: 'SHX',
     name: 'Shuttrix',
     tagline: 'Turn your phone into a creative camera with real manual controls.',
-    lede:
-      'Shoot the stars, the Moon, silky long exposures, portraits and macro shots. Switch between intuitive sliders and DSLR-style controls for focus, ISO, shutter and white balance; capture RAW and fine-tune your photos in the built-in editor.',
+    lede: 'Shoot the stars, the Moon, silky long exposures, portraits and macro shots. Switch between intuitive sliders and DSLR-style controls for focus, ISO, shutter and white balance; capture RAW and fine-tune your photos in the built-in editor.',
     platforms: ['Android', 'iOS'],
     stack: ['Expo', 'React Native', 'Kotlin', 'CameraX'],
     links: [{ href: 'https://apps.apple.com/app/shuttrix-pro-camera/id6839152414', label: 'App Store' }],
@@ -498,8 +494,7 @@ export const projects: Project[] = [
     code: 'GUP',
     name: 'Guitar Upscale',
     tagline: 'Say a song name. Get the tabs, chords and lyrics. Play along.',
-    lede:
-      'Ask by voice to find a song and automatically load available tabs, chords and synchronized lyrics for playback. Play a live virtual instrument, explore scales and chord fingerings, tune your guitar, build multitrack loops, edit notes and export MIDI.',
+    lede: 'Ask by voice to find a song and automatically load available tabs, chords and synchronized lyrics for playback. Play a live virtual instrument, explore scales and chord fingerings, tune your guitar, build multitrack loops, edit notes and export MIDI.',
     platforms: ['Web', 'Android', 'iOS'],
     stack: ['Next.js', 'React', 'Web Audio', 'MIDI', 'Capacitor', 'Cloudflare'],
     links: [{ href: 'https://guitar-upscale.com', label: 'guitar-upscale.com' }],
@@ -604,8 +599,7 @@ export const projects: Project[] = [
     code: 'TCK',
     name: 'Tick-a-Lot',
     tagline: 'Shop, pack and plan together in real time, without an account.',
-    lede:
-      'Share a list by link and watch every tick sync instantly. Dictate groceries, compare Coles and Woolworths prices, follow your store\'s aisle order and reuse packing lists or build sightseeing plans.',
+    lede: "Share a list by link and watch every tick sync instantly. Dictate groceries, compare Coles and Woolworths prices, follow your store's aisle order and reuse packing lists or build sightseeing plans.",
     platforms: ['Android', 'Web', 'iOS'],
     stack: ['Expo', 'React Native', 'Firebase', 'OpenStreetMap', 'Wikipedia'],
     links: [
@@ -675,8 +669,7 @@ export const projects: Project[] = [
     code: 'KPD',
     name: 'KeepPad',
     tagline: 'Capture a thought without unlocking your phone.',
-    lede:
-      'On Android, say “Hey Keep” to dictate a note even with the screen off. Keep recording through pauses, resume by voice, automatically organize notes and share them by link or send personal memories to Memories.',
+    lede: 'On Android, say “Hey Keep” to dictate a note even with the screen off. Keep recording through pauses, resume by voice, automatically organize notes and share them by link or send personal memories to Memories.',
     platforms: ['Android', 'iPhone', 'Web'],
     stack: ['Expo', 'React Native', 'Firebase', 'On-device speech', 'Gemini Nano'],
     links: [
@@ -754,8 +747,7 @@ export const projects: Project[] = [
     code: 'FNR',
     name: 'Farnear',
     tagline: 'More than a video call: spend time together, wherever you are.',
-    lede:
-      'Invite family and friends with a link, no account required. Draw on a shared board, watch videos together, share photos and documents, play games or teach a lesson while staying face to face.',
+    lede: 'Invite family and friends with a link, no account required. Draw on a shared board, watch videos together, share photos and documents, play games or teach a lesson while staying face to face.',
     platforms: ['Web', 'Android', 'iOS'],
     stack: ['React', 'Vite', 'WebRTC', 'Cloudflare Workers', 'Kotlin', 'Swift', 'Capacitor'],
     links: [
@@ -924,8 +916,7 @@ export const projects: Project[] = [
     code: 'MMR',
     name: 'Memoire',
     tagline: 'Learn words that stick, in minutes a day.',
-    lede:
-      'Learn English or Russian with spaced repetition that brings words back just before you forget them. Practice with pictures, sound and conversation, add your own vocabulary and sync progress across devices.',
+    lede: 'Learn English or Russian with spaced repetition that brings words back just before you forget them. Practice with pictures, sound and conversation, add your own vocabulary and sync progress across devices.',
     platforms: ['Android', 'iOS', 'Web'],
     stack: ['Expo', 'React Native', 'Firebase'],
     links: [{ href: 'https://apps.apple.com/app/memoire-english-russian/id6839150494', label: 'App Store' }],
@@ -976,8 +967,7 @@ export const projects: Project[] = [
     code: 'SKY',
     name: 'Sky Altar',
     tagline: 'Point your phone at the sky and discover the universe through ancient cultures.',
-    lede:
-      'Identify stars, planets and constellations in a live sky view, explore constellation legends and find objects by name. Switch between beautifully illustrated cultural themes, from Greece and the Vikings to the Maya and Ancient China, with ambient music.',
+    lede: 'Identify stars, planets and constellations in a live sky view, explore constellation legends and find objects by name. Switch between beautifully illustrated cultural themes, from Greece and the Vikings to the Maya and Ancient China, with ambient music.',
     platforms: ['Android', 'Web', 'iOS'],
     stack: ['Expo', 'React Native', 'Skia', 'Astronomy Engine'],
     links: [
@@ -1045,8 +1035,7 @@ export const projects: Project[] = [
     code: 'LUM',
     name: 'Lumiere Player',
     tagline: 'Your films, music and audiobooks, in one player built for your own files.',
-    lede:
-      'Browse local folders, USB drives or network shares without setting up a library first. Find and play titles by voice on supported devices, resume films and audiobooks where you left off, and enjoy your collection on phones, TVs and computers.',
+    lede: 'Browse local folders, USB drives or network shares without setting up a library first. Find and play titles by voice on supported devices, resume films and audiobooks where you left off, and enjoy your collection on phones, TVs and computers.',
     platforms: ['Android', 'Google TV', 'Android TV', 'LG webOS', 'Windows', 'macOS'],
     stack: ['Kotlin', 'Android Views', 'libVLC', 'TypeScript', 'Electron'],
     links: [],
@@ -1176,8 +1165,7 @@ export const projects: Project[] = [
     code: 'SVH',
     name: 'ServoHop',
     tagline: 'Find cheaper fuel and nearby EV charging stations across Australia.',
-    lede:
-      'Compare official fuel prices on a live map, check price history, set price alerts and find electric vehicle chargers nearby. Free to use without an account.',
+    lede: 'Compare official fuel prices on a live map, check price history, set price alerts and find electric vehicle chargers nearby. Free to use without an account.',
     platforms: ['Web', 'Android', 'iPhone'],
     stack: ['Expo', 'React Native', 'MapLibre', 'Cloudflare Workers'],
     links: [
@@ -1261,8 +1249,7 @@ export const projects: Project[] = [
     code: 'SNG',
     name: 'SongCatcher',
     tagline: 'Hear a song you love? Say “Shazam” without touching your phone.',
-    lede:
-      'On Android, identify music even with your screen locked and automatically add recognized tracks to Spotify Liked Songs and Lumiere. Revisit your catches, find lyrics and open tabs in Guitar Upscale.',
+    lede: 'On Android, identify music even with your screen locked and automatically add recognized tracks to Spotify Liked Songs and Lumiere. Revisit your catches, find lyrics and open tabs in Guitar Upscale.',
     platforms: ['Android'],
     stack: ['Kotlin', 'Jetpack Compose', 'sherpa-onnx', 'Shazam', 'Spotify Web API', 'LRCLIB'],
     links: [],
@@ -1328,8 +1315,7 @@ export const projects: Project[] = [
     code: 'CNS',
     name: 'Consdr',
     tagline: 'Find out whether a novated lease, car loan or cash purchase costs you less.',
-    lede:
-      'Compare the true cost of all three options in Australia, including tax, FBT, running costs and lost interest. Explore lease terms, see where every dollar goes and share a transparent, source-backed comparison.',
+    lede: 'Compare the true cost of all three options in Australia, including tax, FBT, running costs and lost interest. Explore lease terms, see where every dollar goes and share a transparent, source-backed comparison.',
     platforms: ['Web', 'Android'],
     stack: ['React', 'Vite', 'Cloudflare Workers', 'Service worker'],
     links: [{ href: 'https://consdr.com', label: 'consdr.com' }],
@@ -1409,8 +1395,7 @@ export const projects: Project[] = [
     code: 'PRT',
     name: 'Property Trends',
     tagline: 'Find the suburbs you can afford and see how their prices have changed.',
-    lede:
-      'Explore Australian property prices and rents on an interactive map, filter by budget and property type, and compare suburb price histories using open data. Jump straight to current listings when a suburb catches your eye.',
+    lede: 'Explore Australian property prices and rents on an interactive map, filter by budget and property type, and compare suburb price histories using open data. Jump straight to current listings when a suburb catches your eye.',
     platforms: ['Web'],
     stack: ['React', 'MapLibre', 'Open data'],
     links: [{ href: '/property-trends/', label: 'Open the map' }],
@@ -1456,8 +1441,7 @@ export const projects: Project[] = [
     code: 'GAM',
     name: 'Workbench Games',
     tagline: 'Instant party games for friends and family, no sign-up required.',
-    lede:
-      'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games.',
+    lede: 'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games.',
     platforms: ['Web'],
     stack: ['Astro', 'Preact', 'Cloudflare Workers', 'Durable Objects'],
     links: [
@@ -1554,8 +1538,7 @@ export const projects: Project[] = [
     code: 'TRF',
     name: 'Tripforge',
     tagline: 'Turn a few words into a priced travel plan.',
-    lede:
-      'Describe where you want to go, when and with whom. Explore flights, routes, accommodation, car options and cheaper nearby dates in one plan, then send places to Tick-a-Lot for sightseeing.',
+    lede: 'Describe where you want to go, when and with whom. Explore flights, routes, accommodation, car options and cheaper nearby dates in one plan, then send places to Tick-a-Lot for sightseeing.',
     platforms: ['Web', 'Android', 'iOS'],
     stack: ['Expo', 'React Native', 'Cloudflare Workers'],
     links: [
@@ -1599,8 +1582,7 @@ export const projects: Project[] = [
     code: 'LFP',
     name: 'Langflip',
     tagline: 'Never retype a word just because your keyboard was in the wrong language.',
-    lede:
-      'Langflip automatically corrects English and Russian words typed in the wrong layout and switches the keyboard for you. Undo instantly, exclude sensitive apps and fields, and keep the processing offline.',
+    lede: 'Langflip automatically corrects English and Russian words typed in the wrong layout and switches the keyboard for you. Undo instantly, exclude sensitive apps and fields, and keep the processing offline.',
     platforms: ['Windows', 'macOS'],
     stack: ['Rust', 'Win32', 'Dictionaries'],
     links: [{ href: '/langflip/', label: 'Download' }],
@@ -1658,8 +1640,7 @@ export const projects: Project[] = [
     code: 'MOR',
     name: 'Media Organizer',
     tagline: 'Turn years of scattered photos into an organized, searchable folder library.',
-    lede:
-      'Automatically sort photos and videos by capture date and location, even offline. Preview the planned moves, undo or redo changes and use the same folder structure as Memories on your NAS.',
+    lede: 'Automatically sort photos and videos by capture date and location, even offline. Preview the planned moves, undo or redo changes and use the same folder structure as Memories on your NAS.',
     platforms: ['Windows', 'macOS', 'Android'],
     stack: ['Tauri', 'Rust', 'React', 'ExifTool', 'Leaflet'],
     links: [{ href: 'https://github.com/workbench-soft/workbench-soft.github.io#media-organizer', label: 'Install' }],
