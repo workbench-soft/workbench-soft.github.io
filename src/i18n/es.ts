@@ -1846,7 +1846,7 @@ const es: Catalog = {
           features: [
             [
               'Carpetas y reproducción al momento',
-              'Abre directamente un árbol de carpetas del teléfono, memorias USB y NAS, y reproduce un archivo sin configurar ni escanear.',
+              'Abre directamente un árbol de carpetas del teléfono, memorias USB y NAS, y reproduce un archivo sin configurar ni escanear. El archivo actual sigue resaltado mientras navegas. Al abrir un archivo desde el Explorador o Finder, despliega sus carpetas y desplaza la lista hasta el archivo.',
             ],
             [
               'Biblioteca opcional y búsqueda de NAS',

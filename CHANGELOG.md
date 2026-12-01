@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Lumiere playing file** the folder feature describes the persistent highlight and scrolling to files opened from Explorer or Finder in all 9 languages.
+
 - **WBS Updater filter** the feature page describes filtering by app name or
   package ID with autocomplete in all 9 languages.
 

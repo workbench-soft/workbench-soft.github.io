@@ -1045,7 +1045,7 @@ export const projects: Project[] = [
         features: [
           {
             name: 'Direct folder browsing and playback',
-            text: 'Opens straight into a tree of the phone, USB and NAS folders, and plays a file with no setup or scan.',
+            text: 'Opens straight into a tree of the phone, USB and NAS folders, and plays a file with no setup or scan. The current file stays highlighted as you browse. Opening a file from Explorer or Finder expands its folders and scrolls to it.',
           },
           {
             name: 'Optional library setup and NAS finder',

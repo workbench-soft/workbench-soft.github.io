@@ -1904,7 +1904,7 @@ const fr: Catalog = {
           features: [
             [
               'Dossiers et lecture directe',
-              'S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse.',
+              'S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse. Le fichier en cours reste surligné pendant la navigation. Un fichier ouvert depuis l’Explorateur ou le Finder déplie ses dossiers et fait défiler la liste jusqu’au fichier.',
             ],
             [
               'Bibliothèque facultative et recherche du NAS',
