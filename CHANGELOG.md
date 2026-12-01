@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Song Catalog audio tools** the Songfactory feature listing describes the embedded MP3 Upscaler, tempo correction, reference mastering, batch jobs and A/B exports in all 9 languages.
+
 - **Lumiere playing file** the folder feature describes the persistent highlight and scrolling to files opened from Explorer or Finder in all 9 languages.
 
 - **WBS Updater filter** the feature page describes filtering by app name or

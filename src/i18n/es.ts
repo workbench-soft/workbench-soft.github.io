@@ -2131,7 +2131,7 @@ const es: Catalog = {
             ],
             [
               'Catálogo de canciones',
-              'Cada canción de Suno tiene su carpeta con las tomas, la letra y la portada. Un solo reproductor toca cualquier toma. La página de la canción muestra sus pasos, Tomas, Letra, Arte y vídeo y Lanzamiento, y marca el siguiente. Las tareas muestran sus pasos y el tiempo que falta.',
+              'Cada canción de Suno tiene su carpeta con las tomas, la letra y la portada. Un solo reproductor toca cualquier toma. La página de la canción muestra sus pasos, Tomas, Letra, Arte y vídeo y Lanzamiento, y marca el siguiente. Las tareas muestran sus pasos y el tiempo que falta. MP3 Upscaler está integrado en las tomas: restauración y limpieza por lotes, masterización, referencia de sonido, tempo estable, progreso y parada, exportaciones FLAC y MP3 y reproductor A/B.',
             ],
             [
               'Álbumes y el vídeo de estribillos',

@@ -2273,7 +2273,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Song catalog',
-            text: 'Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left.',
+            text: 'Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left. MP3 Upscaler is embedded in Takes: batch restoration and cleanup, mastering, reference matching, steady tempo, progress and Stop, with FLAC and MP3 exports and an A/B player.',
           },
           {
             name: 'Albums and the refrain mix video',

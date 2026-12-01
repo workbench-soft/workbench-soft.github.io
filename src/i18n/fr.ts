@@ -2189,7 +2189,7 @@ const fr: Catalog = {
             ],
             [
               'Catalogue des chansons',
-              "Chaque chanson Suno a son dossier avec ses prises, ses paroles et sa couverture. Un seul lecteur joue n'importe quelle prise. La page d'une chanson montre ses étapes, Prises, Paroles, Visuels et vidéo, Sortie, et marque la suivante. Les tâches montrent leurs étapes et le temps restant.",
+              "Chaque chanson Suno a son dossier avec ses prises, ses paroles et sa couverture. Un seul lecteur joue n'importe quelle prise. La page d'une chanson montre ses étapes, Prises, Paroles, Visuels et vidéo, Sortie, et marque la suivante. Les tâches montrent leurs étapes et le temps restant. MP3 Upscaler est intégré aux prises : restauration et nettoyage par lots, mastering, référence sonore, tempo régulier, progression et arrêt, exports FLAC et MP3 et lecteur A/B.",
             ],
             [
               'Albums et la vidéo des refrains',

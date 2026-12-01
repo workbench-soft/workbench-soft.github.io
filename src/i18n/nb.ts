@@ -2003,7 +2003,7 @@ const nb: Catalog = {
             ],
             [
               'Sangkatalog',
-              'Hver Suno-sang har en mappe med opptakene, teksten og omslaget. Én spiller spiller hvilket som helst opptak. Sangsiden viser stegene Opptak, Tekst, Bilder og video og Utgivelse, og merker det neste. Jobber viser stegene sine og tiden som er igjen.',
+              'Hver Suno-sang har en mappe med opptakene, teksten og omslaget. Én spiller spiller hvilket som helst opptak. Sangsiden viser stegene Opptak, Tekst, Bilder og video og Utgivelse, og merker det neste. Jobber viser stegene sine og tiden som er igjen. MP3 Upscaler er innebygd i opptakene: gjenoppretting og opprydding av flere opptak, mastring, referanselyd, jevnt tempo, fremdrift og stopp, FLAC- og MP3-eksport og A/B-spiller.',
             ],
             [
               'Album og refrengvideoen',

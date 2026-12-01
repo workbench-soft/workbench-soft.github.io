@@ -2149,7 +2149,7 @@ const de: Catalog = {
             ],
             [
               'Songkatalog',
-              'Jeder Suno-Song liegt in einem Ordner mit seinen Takes, dem Text und dem Cover. Ein Player spielt jeden Take. Die Songseite zeigt die Schritte Takes, Text, Cover und Video, Release und markiert den nächsten. Aufträge zeigen ihre Schritte und die Restzeit.',
+              'Jeder Suno-Song liegt in einem Ordner mit seinen Takes, dem Text und dem Cover. Ein Player spielt jeden Take. Die Songseite zeigt die Schritte Takes, Text, Cover und Video, Release und markiert den nächsten. Aufträge zeigen ihre Schritte und die Restzeit. MP3 Upscaler ist in Takes integriert: Stapelverarbeitung zur Wiederherstellung und Bereinigung, Mastering, Referenzabgleich, gleichmäßiges Tempo, Fortschritt und Stopp, FLAC- und MP3-Export und A/B-Player.',
             ],
             [
               'Alben und das Refrain-Video',
