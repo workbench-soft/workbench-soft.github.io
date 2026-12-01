@@ -87,6 +87,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'App filter':
+      'La saisie automatique Android cherche localement parmi les noms et identifiants de paquets chargés. L’activité filtre les cartes avant le regroupement et garde la saisie lors de la rotation. La file de mises à jour conserve la liste complète.',
     'Update all':
       'La tournée met en file chaque app en retard et la télécharge par morceaux de 64 Ko. Shizuku installe chacune en tant qu’utilisateur shell, et Annuler arrête avant le morceau suivant.',
     'Self update':

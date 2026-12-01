@@ -81,6 +81,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'App filter':
+      'El autocompletado de Android busca localmente en los nombres e ID de paquetes cargados. La actividad filtra las tarjetas antes de agruparlas y conserva la consulta al girar la pantalla. La cola de actualizaciones usa la lista completa.',
     'Update all':
       'La ronda pone en cola cada app atrasada y la descarga en partes de 64 KB. Shizuku instala cada una como el usuario shell, y Cancelar para antes de la parte siguiente.',
     'Self update':

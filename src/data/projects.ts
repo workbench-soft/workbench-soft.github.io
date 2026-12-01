@@ -2096,6 +2096,10 @@ export const projects: Project[] = [
       {
         features: [
           {
+            name: 'App filter',
+            text: 'Filter by name or package ID and pick an autocomplete suggestion. Clear restores the list. Update all includes hidden apps.',
+          },
+          {
             name: 'Update all',
             text: 'One tap updates each installed Workbench Soft app in silence through Shizuku, with a bar per app. Cancel stops it.',
           },

@@ -1132,6 +1132,10 @@ const nb: Catalog = {
         {
           features: [
             [
+              'Appfilter',
+              'Filtrer etter navn eller pakke-ID og velg et foreslått navn. Tøm viser hele listen igjen. Oppdater alle tar med skjulte apper.',
+            ],
+            [
               'Oppdater alle',
               'Ett trykk oppdaterer hver installerte Workbench Soft-app stille via Shizuku, med en linje per app. Avbryt stopper det.',
             ],

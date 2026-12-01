@@ -1224,6 +1224,10 @@ const de: Catalog = {
         {
           features: [
             [
+              'App-Filter',
+              'Nach Namen oder Paket-ID filtern und einen Namen aus den Vorschlägen wählen. Leeren zeigt die ganze Liste. Alle aktualisieren schließt ausgeblendete Apps ein.',
+            ],
+            [
               'Alle aktualisieren',
               'Ein Tippen aktualisiert jede installierte Workbench-Soft-App still über Shizuku, mit einem Balken pro App. Abbrechen stoppt es.',
             ],

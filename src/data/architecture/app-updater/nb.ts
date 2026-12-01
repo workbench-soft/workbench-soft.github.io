@@ -72,6 +72,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'App filter':
+      'Android-autofullføring søker lokalt i innlastede appnavn og pakke-ID-er. Aktiviteten filtrerer kort før gruppering og beholder søket ved skjermrotasjon. Oppdateringskøen bruker hele listen.',
     'Update all':
       'Oppdateringsrunden setter hver app som henger etter i kø og laster den ned i biter på 64 KB. Shizuku installerer hver som shell-brukeren, og Avbryt stopper før neste bit.',
     'Self update':

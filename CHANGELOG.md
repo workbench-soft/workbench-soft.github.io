@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **WBS Updater filter** the feature page describes filtering by app name or
+  package ID with autocomplete in all 9 languages.
+
 - **Lumiere folder buttons** the feature page describes the Play all and Shuffle all icons on each folder row in all 9 languages.
 
 - **Lumiere playback controls** the feature page describes compact controls, overflow, saved button order and navigation between wrapped rows in all 9 languages.

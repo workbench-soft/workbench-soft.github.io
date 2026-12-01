@@ -1203,6 +1203,10 @@ const es: Catalog = {
         {
           features: [
             [
+              'Filtro de apps',
+              'Filtra por nombre o ID de paquete y elige un nombre sugerido. Borrar restaura la lista. Actualizar todas incluye las apps ocultas.',
+            ],
+            [
               'Actualizar todo',
               'Un toque actualiza en silencio cada app de Workbench Soft instalada mediante Shizuku, con una barra por app. Cancelar lo detiene.',
             ],

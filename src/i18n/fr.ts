@@ -1240,6 +1240,10 @@ const fr: Catalog = {
         {
           features: [
             [
+              'Filtre des apps',
+              'Filtrez par nom ou identifiant de paquet et choisissez un nom suggéré. Effacer rétablit la liste. Tout mettre à jour inclut les apps masquées.',
+            ],
+            [
               'Tout mettre à jour',
               'Un appui met à jour en silence chaque app Workbench Soft installée via Shizuku, avec une barre par app. Annuler l’arrête.',
             ],
