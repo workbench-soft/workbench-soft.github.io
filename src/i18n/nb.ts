@@ -1825,7 +1825,7 @@ const nb: Catalog = {
             ],
             [
               '«Spill alle» og «Stokk alle» på en mappe',
-              'En åpen mappe i starttreet begynner med 2 rader. «Spill alle» spiller hver film eller sang i mappen og i mappene inni den, i treets rekkefølge. «Stokk alle» spiller de samme filene i tilfeldig rekkefølge.',
+              '«Spill alle» og «Stokk alle» er ikonknapper til høyre på hver mapperad, enten mappen er åpen eller lukket. «Spill alle» spiller hver film eller sang i mappen og i mappene inni den, i treets rekkefølge. «Stokk alle» spiller de samme filene i tilfeldig rekkefølge.',
             ],
             [
               'Brødsmuler og ett nivå opp eller ned',

@@ -1944,7 +1944,7 @@ const es: Catalog = {
             ],
             [
               '«Reproducir todo» y «Todo aleatorio» en una carpeta',
-              'Una carpeta abierta del árbol de inicio empieza con 2 filas. «Reproducir todo» pone cada película o canción de la carpeta y de sus subcarpetas, en el orden del árbol. «Todo aleatorio» pone los mismos archivos en orden aleatorio.',
+              '«Reproducir todo» y «Todo aleatorio» son botones con iconos a la derecha de cada fila de carpeta, abierta o cerrada. «Reproducir todo» pone cada película o canción de la carpeta y de sus subcarpetas, en el orden del árbol. «Todo aleatorio» pone los mismos archivos en orden aleatorio.',
             ],
             [
               'Migas de pan y un nivel arriba o abajo',

@@ -2002,7 +2002,7 @@ const fr: Catalog = {
             ],
             [
               '« Tout lire » et « Tout en aléatoire » sur un dossier',
-              'Un dossier ouvert de l’arborescence d’accueil commence par 2 lignes. « Tout lire » lit chaque film ou chanson du dossier et de ses sous-dossiers, dans l’ordre de l’arborescence. « Tout en aléatoire » lit les mêmes fichiers dans un ordre aléatoire.',
+              '« Tout lire » et « Tout en aléatoire » sont des boutons à icône à droite de chaque ligne de dossier, ouvert ou fermé. « Tout lire » lit chaque film ou chanson du dossier et de ses sous-dossiers, dans l’ordre de l’arborescence. « Tout en aléatoire » lit les mêmes fichiers dans un ordre aléatoire.',
             ],
             [
               'Fil d’Ariane et un niveau plus haut ou plus bas',

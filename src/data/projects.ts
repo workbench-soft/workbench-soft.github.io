@@ -1144,7 +1144,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Play all and Shuffle all on a folder',
-            text: 'An open folder of the home tree starts with 2 rows. Play all plays each film or song in the folder and the folders inside it, in the order of the tree. Shuffle all plays the same files in random order.',
+            text: 'Play all and Shuffle all are icon buttons on the right of each folder row, open or closed. Play all plays each film or song in the folder and the folders inside it, in the order of the tree. Shuffle all plays the same files in random order.',
           },
           {
             name: 'Breadcrumbs and one level up or down',

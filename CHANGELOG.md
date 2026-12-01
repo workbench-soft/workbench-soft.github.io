@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Lumiere folder buttons** the feature page describes the Play all and Shuffle all icons on each folder row in all 9 languages.
+
 - **Lumiere playback controls** the feature page describes compact controls, overflow, saved button order and navigation between wrapped rows in all 9 languages.
 
 - **Farnear music** the project lists Music on the board, the spectrogram and bitrate of a shared music file, in all 9 languages.

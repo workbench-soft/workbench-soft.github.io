@@ -1962,7 +1962,7 @@ const de: Catalog = {
             ],
             [
               '„Alle abspielen“ und „Alle zufällig“ für einen Ordner',
-              'Ein offener Ordner im Startbaum beginnt mit 2 Zeilen. „Alle abspielen“ spielt jeden Film oder Song im Ordner und in seinen Unterordnern, in der Reihenfolge des Baums. „Alle zufällig“ spielt dieselben Dateien in zufälliger Reihenfolge.',
+              '„Alle abspielen“ und „Alle zufällig“ sind Symbolschaltflächen rechts in jeder Ordnerzeile, ob geöffnet oder geschlossen. „Alle abspielen“ spielt jeden Film oder Song im Ordner und in seinen Unterordnern, in der Reihenfolge des Baums. „Alle zufällig“ spielt dieselben Dateien in zufälliger Reihenfolge.',
             ],
             [
               'Brotkrumen und eine Ebene hoch oder runter',
