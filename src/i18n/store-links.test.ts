@@ -3,6 +3,11 @@ import { projectsIn } from './index';
 import { locales } from './locales';
 
 describe.each(locales)('%s public store links', (lang) => {
+  it('automatically sorts projects alphabetically by display name', () => {
+    const names = projectsIn(lang).map((project) => project.name);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
+  });
+
   it('shows verified listings without duplicates and preserves existing Apple links', () => {
     const projects = projectsIn(lang);
     const storeLinks = projects.flatMap((project) => project.links);
