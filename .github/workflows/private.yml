@@ -27,6 +27,10 @@ jobs:
         with:
           working_directory: apps/private
       - run: mise x -- pnpm install --frozen-lockfile
+      # Private tests import the shared root locale catalog, which inherits Astro's tsconfig.
+      - name: Install shared root dependencies
+        working-directory: .
+        run: mise x -- pnpm install --frozen-lockfile
       - run: mise run check
 
   deploy:
