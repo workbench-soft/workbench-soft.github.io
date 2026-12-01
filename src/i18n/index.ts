@@ -16,12 +16,46 @@ export const catalogs: Record<Exclude<Lang, 'en'>, Catalog> = { ru, de, fr, es, 
 
 export const ui = (lang: Lang): Ui => (lang === 'en' ? en : catalogs[lang].ui);
 
+// Public listings verified against the Workbench Soft Google Play developer catalog.
+// Keep testing-only apps out of this list. Store names are shared across languages.
+const playPackages: Record<string, string[]> = {
+  spotthecam: ['spotthecam'],
+  shuttrix: ['shuttrix'],
+  'guitar-upscale': ['guitarupscale', 'guitartuner'],
+  tickalot: ['tickalot'],
+  keeppad: ['keeppad'],
+  farnear: ['farnear'],
+  memoire: ['memoire'],
+  skyaltar: ['skyaltar'],
+  servohop: ['servohop'],
+  consdr: ['consdr'],
+  'property-trends': ['propertytrends'],
+  games: ['games'],
+  neurohop: ['neurohop'],
+  tripforge: ['tripforge'],
+  medpoisk: ['medpoisk'],
+};
+
+function withPlayLinks(project: Project): Project {
+  const packages = playPackages[project.id];
+  if (!packages) return project;
+  const links = packages.map((id) => ({
+    href: `https://play.google.com/store/apps/details?id=com.workbenchsoft.${id}`,
+    label: id === 'guitartuner' ? 'GuitarUp Tuner · Google Play' : 'Google Play',
+  }));
+  return {
+    ...project,
+    platforms: project.platforms.includes('Android') ? project.platforms : [...project.platforms, 'Android'],
+    links: [...project.links, ...links.filter((link) => !project.links.some((existing) => existing.href === link.href))],
+  };
+}
+
 export function projectsIn(lang: Lang): Project[] {
-  if (lang === 'en') return projects;
+  if (lang === 'en') return projects.map(withPlayLinks);
   const texts = catalogs[lang].projects;
   return projects.map((p) => {
     const t = texts[p.id];
-    return {
+    return withPlayLinks({
       ...p,
       tagline: t.tagline,
       lede: t.lede,
@@ -34,7 +68,7 @@ export function projectsIn(lang: Lang): Project[] {
         title: g.title,
         features: g.features.map(([name, text], fi) => ({ name, text, key: p.groups[gi].features[fi].name })),
       })),
-    };
+    });
   });
 }
 
