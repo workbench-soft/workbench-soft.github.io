@@ -100,6 +100,8 @@ const arch: Arch = {
     Keys: 'rotate-secrets 스크립트가 각 CI 시크릿을 사용 기간과 함께 나열합니다. 갱신하면 콘솔이 열리고 Claude Code가 rotate-secrets 스킬을 실행합니다.',
     'Archon on the phone':
       'Tailscale serve가 로컬 서버를 tailnet 안에 공개합니다. 휴대폰은 페이지를 홈 화면에 추가해 앱처럼 씁니다.',
+    'Install Lumiere across devices':
+      '실행기가 Windows, webOS, Android 설치 프로그램을 차례로 호출합니다. 최종 종료 코드는 각 결과를 반영합니다.',
     'Restore a PC':
       'PowerShell 스크립트가 JSON 목록에 있는 각 항목을 되살립니다. PC에는 있는데 목록에 없는 항목이 있으면 점검 작업이 실패합니다.',
     'Move the workspace':

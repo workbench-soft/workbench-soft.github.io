@@ -1355,6 +1355,10 @@ const es: Catalog = {
         {
           title: 'Cada día',
           features: [
+            [
+              'Instalar Lumiere en varios dispositivos',
+              'Un acceso directo de Windows actualiza el PC, los televisores LG y los dispositivos Android conectados. Al terminar, muestra el resultado de cada plataforma.',
+            ],
             ['Apps', 'Instalar, actualizar y abrir cada app en el teléfono, la TV o el PC.'],
             [
               'Anuncios en este teléfono',

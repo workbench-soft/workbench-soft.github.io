@@ -104,6 +104,8 @@ const arch: Arch = {
     Keys: 'rotate-secrets のスクリプトが CI の各シークレットを経過日数とともに並べます。更新するとコンソールが開き、Claude Code が rotate-secrets スキルを実行します。',
     'Archon on the phone':
       'Tailscale serve がローカルのサーバーを tailnet の中に公開します。スマホはページをホーム画面に置き、アプリとして使います。',
+    'Install Lumiere across devices':
+      'ランチャーは Windows、webOS、Android のインストーラーを順に呼び出します。最後の終了コードには各結果が反映されます。',
     'Restore a PC':
       'PowerShell のスクリプトが、JSON の一覧にある各項目を戻します。PC にあって一覧にない項目があると、チェックのタスクが失敗します。',
     'Move the workspace':

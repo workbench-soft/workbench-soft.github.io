@@ -1404,6 +1404,10 @@ const fr: Catalog = {
         {
           title: 'Chaque jour',
           features: [
+            [
+              'Installer Lumiere sur plusieurs appareils',
+              'Un raccourci Windows met à jour le PC, les téléviseurs LG et les appareils Android connectés. Il affiche ensuite le résultat pour chaque plateforme.',
+            ],
             ['Apps', 'Installer, mettre à jour et ouvrir chaque app sur le téléphone, la TV ou le PC.'],
             ['Pubs sur ce téléphone', 'Cache les pubs ou montre des pubs de test, dans toutes les apps ou une seule.'],
             ['À faire', 'Les points ouverts de chaque TODO.md partent vers un agent en un clic.'],

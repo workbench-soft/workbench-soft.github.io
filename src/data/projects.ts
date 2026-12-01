@@ -2339,6 +2339,10 @@ export const projects: Project[] = [
       {
         title: 'Every day',
         features: [
+          {
+            name: 'Install Lumiere across devices',
+            text: 'One Windows shortcut updates the PC, LG TVs and connected Android devices. It shows the result for each platform.',
+          },
           { name: 'Apps', text: 'Install, update and open each app on the phone, the TV or the PC.' },
           { name: 'Ads on this phone', text: 'Hides the ads or shows test ads, in every app or one.' },
           { name: 'To do', text: 'The open items of each TODO.md, sent to an agent in one press.' },

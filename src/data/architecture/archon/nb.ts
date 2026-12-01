@@ -101,6 +101,8 @@ const arch: Arch = {
     Keys: 'Skriptet rotate-secrets lister hver CI-hemmelighet med alderen. En fornyelse åpner en konsoll der Claude Code kjører ferdigheten rotate-secrets.',
     'Archon on the phone':
       'Tailscale serve publiserer den lokale serveren i tailnettet. Telefonen legger siden på startskjermen som en app.',
+    'Install Lumiere across devices':
+      'Snarveien kjører installasjonsprogrammene for Windows, webOS og Android i rekkefølge. Alle resultatene teller med i den endelige avslutningskoden.',
     'Restore a PC':
       'Et PowerShell-skript henter tilbake hvert element en JSON-liste nevner. En sjekkoppgave feiler på et element PC-en har og listen mangler.',
     'Move the workspace':
