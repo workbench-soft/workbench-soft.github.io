@@ -170,8 +170,8 @@ const fr: Catalog = {
   ],
   projects: {
     baristep: {
-      tagline: 'Le café, pas à pas.',
-      lede: 'Un guide pour la machine à espresso du bureau, sur Android, iOS et le Web.',
+      tagline: 'Un café digne d’un barista, étape par étape.',
+      lede: 'Maîtrisez l’espresso et le latte art grâce aux illustrations, minuteurs, angles de tasse et vidéos de versement pour une ou deux tasses.',
       links: ['Téléchargements'],
       groups: [
         {
@@ -189,8 +189,8 @@ const fr: Catalog = {
       ],
     },
     memories: {
-      tagline: 'Les photos de ce jour, depuis votre propre NAS.',
-      lede: 'Memories montre ce jour dans les années passées, à partir des photos et vidéos d’un NAS à la maison. Il fonctionne comme les souvenirs de Google Photos, et les photos restent sur un matériel gardé chez soi.',
+      tagline: 'Redécouvrez vos souvenirs sans renoncer à votre vie privée.',
+      lede: 'Retrouvez chaque jour les photos de votre NAS, recherchez des personnes et le contenu des images, explorez les voyages sur une carte, retouchez et partagez des albums. Les originaux restent chez vous.',
       links: ['Ouvrir le site', 'App Store'],
       groups: [
         {
@@ -335,8 +335,8 @@ const fr: Catalog = {
       ],
     },
     spotthecam: {
-      tagline: 'Les radars d’Australie et de Nouvelle-Zélande sur une seule carte.',
-      lede: 'SpotTheCam place les radars officiels des États australiens et de la Nouvelle-Zélande sur une seule carte. Chaque repère affiche la limite en vigueur à cet instant. L’app Android ajoute des alertes vocales, un journal de trajets et un guidage pas à pas.',
+      tagline: 'Entendez les alertes radar sans sortir votre téléphone de votre poche.',
+      lede: 'Sur Android, après activation des alertes en arrière-plan, les radars et limitations sont annoncés même écran verrouillé, sans ouvrir l’app avant chaque trajet. Carte officielle d’Australie et de Nouvelle-Zélande, guidage vocal et journal de trajets.',
       links: ['spotthecam.com', 'App Store'],
       groups: [
         {
@@ -451,8 +451,8 @@ const fr: Catalog = {
       ],
     },
     'guitar-upscale': {
-      tagline: 'Une guitare qui se joue dans le navigateur.',
-      lede: 'Guitar Upscale montre gammes et accords sur un manche virtuel, enregistre des boucles et les sauve en MIDI. Il édite les morceaux note par note, les affiche en tablature et s’installe sur l’écran d’accueil. Sur écran tactile, balayez le panneau des accords vers la gauche pour passer au suivant, ou vers la droite pour revenir au précédent. Pendant la lecture, un petit diagramme au-dessus de chaque accord montre un doigté confortable pour la gamme, l’accordage, le capodastre et le nombre de cordes choisis.',
+      tagline: 'Dites le titre d’un morceau et jouez avec ses tablatures, accords et paroles.',
+      lede: 'La recherche vocale charge automatiquement les tablatures, accords et paroles synchronisées disponibles. Jouez d’un instrument virtuel, explorez gammes et doigtés, accordez votre guitare, créez des boucles multipistes et exportez en MIDI.',
       links: ['guitar-upscale.com'],
       groups: [
         {
@@ -542,8 +542,8 @@ const fr: Catalog = {
       ],
     },
     tickalot: {
-      tagline: 'Listes de courses, de bagages et de visites partagées par lien.',
-      lede: 'L’autre personne ouvre le lien et coche des éléments, et chaque coche apparaît aussitôt sur les deux téléphones. Aucune inscription. Les listes restent sur le téléphone, et une liste partagée va aussi dans le cloud.',
+      tagline: 'Faites les courses, préparez vos bagages et planifiez ensemble, sans compte.',
+      lede: 'Partagez une liste par lien et cochez en temps réel. Dictez les courses, comparez les prix de Coles et Woolworths, suivez l’ordre des rayons et préparez vos voyages.',
       links: ['tickalot.web.app', 'App Store'],
       groups: [
         {
@@ -604,8 +604,8 @@ const fr: Catalog = {
       ],
     },
     keeppad: {
-      tagline: 'Des notes vocales qui démarrent quand vous dites « Hey Keep ».',
-      lede: 'Dites « Hey Keep » et l’app répond « Enregistrement ». Elle transcrit ce que vous dites ensuite et range la note dans le bon groupe, app fermée et écran éteint.',
+      tagline: 'Capturez une idée sans déverrouiller votre téléphone.',
+      lede: 'Sur Android, dites « Hey Keep » pour dicter écran éteint. Enregistrez malgré les pauses, classez automatiquement vos notes et partagez-les ou envoyez-les à Memories.',
       links: ['keeppad.com', 'App Store'],
       groups: [
         {
@@ -674,8 +674,8 @@ const fr: Catalog = {
       ],
     },
     servohop: {
-      tagline: 'Les prix du carburant en Australie sur une carte, avec l’historique de chaque station.',
-      lede: 'ServoHop lit les relevés de prix des États et place chaque station sur une carte, colorée selon son prix. Il garde l’historique jour par jour et montre aussi les bornes de recharge. Il est gratuit et sans compte.',
+      tagline: 'Trouvez du carburant moins cher et des bornes électriques dans toute l’Australie.',
+      lede: 'Comparez les prix officiels sur une carte, consultez leur historique, créez des alertes et trouvez des bornes de recharge à proximité. Gratuit, sans compte.',
       links: ['servohop.com', 'App Store'],
       groups: [
         {
@@ -744,8 +744,8 @@ const fr: Catalog = {
       ],
     },
     songcatcher: {
-      tagline: 'Dites « Shazam » et le morceau rejoint vos titres likés.',
-      lede: 'SongCatcher est une app Android qui écoute un seul mot. Dites « Shazam », téléphone verrouillé, et le morceau qui passe autour de vous rejoint les titres likés de Spotify et Lumiere. Il partage le micro avec les autres apps à mot de réveil.',
+      tagline: 'Vous aimez une chanson ? Dites « Shazam » sans toucher au téléphone.',
+      lede: 'Sur Android, identifiez la musique même écran verrouillé et ajoutez-la automatiquement aux titres favoris de Spotify et à Lumiere. Retrouvez paroles et tablatures dans Guitar Upscale.',
       links: [],
       groups: [
         {
@@ -802,8 +802,8 @@ const fr: Catalog = {
       ],
     },
     consdr: {
-      tagline: 'Leasing, crédit ou comptant : ce que coûte une voiture en Australie.',
-      lede: 'Consdr montre le coût total d’une même voiture sur une même durée en novated lease, en crédit auto et au comptant. Chaque chiffre fixe du calcul renvoie à sa source.',
+      tagline: 'Quelle solution coûte le moins cher : novated lease, crédit auto ou paiement comptant ?',
+      lede: 'Comparez le coût total en Australie, taxes, FBT, dépenses et intérêts perdus compris. Explorez les durées et partagez un calcul transparent avec ses sources.',
       links: ['consdr.com'],
       groups: [
         {
@@ -874,8 +874,8 @@ const fr: Catalog = {
       ],
     },
     games: {
-      tagline: 'Jeux de soirée dans le navigateur : dessiner, deviner, donner des indices.',
-      lede: 'Workbench Games, ce sont trois jeux de soirée entre amis. Une personne crée un salon et envoie le lien, les autres rejoignent dans le navigateur, sans compte.',
+      tagline: 'Des jeux de société pour amis et famille, sans inscription.',
+      lede: 'Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus.',
       links: ['Tous les jeux', 'Devine le dessin', 'Téléphone dessiné', "Duel d'indices"],
       groups: [
         {
@@ -904,8 +904,8 @@ const fr: Catalog = {
       ],
     },
     langflip: {
-      tagline: 'Corrige les mots tapés dans la mauvaise disposition de clavier.',
-      lede: 'Tapez ghbdtn avec la mauvaise disposition, et Langflip tape « привет » à la place puis change la disposition. L’anglais marche pareil. Il tourne hors ligne et ne garde aucune trace de ce que vous tapez.',
+      tagline: 'Ne retapez plus vos mots à cause d’un mauvais clavier.',
+      lede: 'Corrigez automatiquement les mots anglais et russes et changez de disposition. Annulez les corrections, excluez des applications et champs, le tout hors ligne.',
       links: ['Télécharger'],
       groups: [
         {
@@ -954,8 +954,8 @@ const fr: Catalog = {
       ],
     },
     'media-organizer': {
-      tagline: 'Range photos et vidéos dans des dossiers par date et par lieu.',
-      lede: 'Une app de bureau qui lit quand et où chaque photo a été prise, puis la déplace dans un dossier d’année, de lieu et de jour. Elle partage les règles de dossiers de Memories, si bien que le téléphone et l’ordinateur trient pareil.',
+      tagline: 'Organisez des années de photos et vidéos dispersées.',
+      lede: 'Triez par date de prise de vue et lieu, même hors ligne. Vérifiez les déplacements prévus, annulez-les et utilisez la structure de dossiers de Memories.',
       links: ['Installer'],
       groups: [
         {
@@ -1523,8 +1523,8 @@ const fr: Catalog = {
       ],
     },
     shuttrix: {
-      tagline: 'Un appareil photo aux molettes de reflex, avec un mode simple à grands curseurs.',
-      lede: 'Shuttrix est un appareil photo Android en 2 modes. Le mode simple a de grands curseurs avec Nuit, Portrait, Pose longue et Panorama, et Pro met objectif, mise au point, balance des blancs, ISO et vitesse sur des molettes.',
+      tagline: 'Transformez votre téléphone en appareil photo créatif à réglages manuels.',
+      lede: 'Photographiez les étoiles, la Lune, les portraits, les macros et les poses longues. Réglez facilement la mise au point, les ISO, l’obturateur et la balance des blancs, capturez en RAW et retouchez vos photos.',
       links: ['App Store'],
       groups: [
         {
@@ -1638,8 +1638,8 @@ const fr: Catalog = {
       ],
     },
     farnear: {
-      tagline: 'Des appels vidéo par-delà les frontières, avec un tableau pour les images et vidéos partagées.',
-      lede: 'Farnear relie la famille par un lien, sans compte. La personne qui crée l’appel rejoint tout de suite ; les invités choisissent leurs appareils.',
+      tagline: 'Plus qu’un appel vidéo : passez du temps ensemble.',
+      lede: 'Invitez vos proches par lien sans compte. Dessinez sur un tableau partagé, regardez des vidéos, échangez photos et documents, jouez ou donnez un cours.',
       links: ['farnear.workbench-soft.com', 'App Store'],
       groups: [
         {
@@ -1802,8 +1802,8 @@ const fr: Catalog = {
       ],
     },
     skyaltar: {
-      tagline: 'Le ciel nocturne à travers le téléphone, dessiné dans le style des cultures anciennes.',
-      lede: 'Levez le téléphone et Sky Altar montre les étoiles, la Lune, les planètes et les constellations derrière lui. Chaque thème les dessine comme la Grèce, les Vikings, les Mayas ou la Chine ancienne auraient pu le faire, sur une musique ambient lente.',
+      tagline: 'Découvrez le ciel à travers les cultures anciennes.',
+      lede: 'Pointez votre téléphone vers le ciel pour identifier étoiles, planètes et constellations. Explorez leurs légendes et des thèmes illustrés accompagnés de musique d’ambiance.',
       links: ['Guide d’astrologie', 'App Store'],
       groups: [
         {
@@ -1859,8 +1859,8 @@ const fr: Catalog = {
       ],
     },
     memoire: {
-      tagline: 'Apprendre des mots anglais ou russes par petites séries, juste avant de les oublier.',
-      lede: "Memoire apprend l'anglais aux russophones et le russe aux anglophones. Quelques fois par jour, il montre de courtes séries de cartes, juste avant qu'un mot s'échappe.",
+      tagline: 'Retenez durablement du vocabulaire en quelques minutes par jour.',
+      lede: 'Apprenez l’anglais ou le russe par répétition espacée, avec images, audio et conversation. Ajoutez vos mots et synchronisez vos progrès.',
       links: ['App Store'],
       groups: [
         {
@@ -1899,9 +1899,8 @@ const fr: Catalog = {
       ],
     },
     'lumiere-player': {
-      tagline:
-        "Un lecteur Android à commande vocale pour la vidéo, la musique et les livres audio, qui s'installe aussi sur un Google TV.",
-      lede: "Lumiere Player lit vos fichiers du téléphone, d'une clé USB ou d'un partage SMB avec libVLC, donc il ouvre ce qu'ouvre VLC. Chaque vidéo, titre et livre garde sa position, et les commandes vocales les trouvent par leur nom.",
+      tagline: 'Films, musique et livres audio de vos propres fichiers dans un seul lecteur.',
+      lede: 'Parcourez dossiers, clés USB et partages réseau sans configurer de bibliothèque. Recherchez à la voix sur les appareils compatibles et reprenez la lecture sur téléphone, TV ou ordinateur.',
       links: [],
       groups: [
         {
@@ -2025,8 +2024,8 @@ const fr: Catalog = {
       ],
     },
     'property-trends': {
-      tagline: "Les banlieues australiennes colorées selon le prix médian, avec l'historique.",
-      lede: 'Une carte des banlieues australiennes, chacune colorée selon son prix de vente médian, avec un graphique de son évolution. Elle repose sur des données publiques ouvertes.',
+      tagline: 'Trouvez des quartiers abordables et suivez l’évolution des prix immobiliers.',
+      lede: 'Comparez les prix de vente et loyers sur une carte d’Australie, filtrez par budget et type de bien, consultez les historiques et ouvrez les annonces.',
       links: ['Ouvrir la carte'],
       groups: [
         {
@@ -2096,8 +2095,8 @@ const fr: Catalog = {
       ],
     },
     tripforge: {
-      tagline: 'Tout un voyage en quelques mots : vols, itinéraire, hôtels et voiture, avec les prix.',
-      lede: "Tripforge planifie un voyage à partir des lieux, d'une date approximative et du groupe. La réponse est un plan chiffré avec vols, itinéraire, hôtels et voiture, et des dates moins chères autour.",
+      tagline: 'Transformez quelques mots en itinéraire de voyage chiffré.',
+      lede: 'Indiquez destinations, dates et voyageurs. Explorez vols, itinéraire, hôtels, voiture et dates moins chères, puis envoyez les lieux à Tick-a-Lot.',
       links: ['tripforge.workbench-soft.com', 'App Store'],
       groups: [
         {
