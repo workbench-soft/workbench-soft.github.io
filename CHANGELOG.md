@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Install Lumiere across devices** the Archon page lists the shared Windows launcher in all 9 languages.
+
 - **Lumiere Playing button** the music bar returns to the current song, and the tree follows each different song automatically. The feature description covers this in all 9 languages.
 
 - **Song Catalog audio tools** the Songfactory feature listing describes the embedded MP3 Upscaler, tempo correction, reference mastering, batch jobs and A/B exports in all 9 languages.

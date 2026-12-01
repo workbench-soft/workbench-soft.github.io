@@ -1278,6 +1278,10 @@ const nb: Catalog = {
         {
           title: 'Hver dag',
           features: [
+            [
+              'Installer Lumiere på flere enheter',
+              'Én Windows-snarvei oppdaterer PC-en, LG-TV-ene og tilkoblede Android-enheter. Deretter vises resultatet for hver plattform.',
+            ],
             ['Apper', 'Installer, oppdater og åpne hver app på telefonen, TV-en eller PC-en.'],
             ['Reklame på denne telefonen', 'Skjuler reklamen eller viser testreklame, i alle apper eller én.'],
             ['Gjøremål', 'De åpne punktene i hver TODO.md går til en agent med ett trykk.'],

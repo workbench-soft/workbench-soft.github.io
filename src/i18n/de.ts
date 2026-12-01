@@ -1382,6 +1382,10 @@ const de: Catalog = {
         {
           title: 'Jeden Tag',
           features: [
+            [
+              'Lumiere auf mehreren Geräten installieren',
+              'Eine Windows-Verknüpfung aktualisiert den PC, LG-Fernseher und verbundene Android-Geräte. Danach zeigt sie das Ergebnis für jede Plattform.',
+            ],
             ['Apps', 'Jede App auf Handy, TV oder PC installieren, aktualisieren und öffnen.'],
             ['Werbung auf diesem Handy', 'Blendet Werbung aus oder zeigt Testwerbung, in allen Apps oder einer.'],
             ['Aufgaben', 'Die offenen Punkte jeder TODO.md gehen mit einem Druck an einen Agenten.'],

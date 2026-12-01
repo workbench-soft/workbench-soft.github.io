@@ -87,6 +87,7 @@ const arch: Arch = {
     Voices: '标签页列出 edge-tts 的声音并可试听。Use for the agents 会用所选声音重跑 turn-voice 钩子的安装脚本。',
     Keys: 'rotate-secrets 脚本列出每个 CI 密钥及其使用时长。更新时会打开控制台，由 Claude Code 运行 rotate-secrets 技能。',
     'Archon on the phone': 'Tailscale serve 在 tailnet 内发布本地服务器。手机把页面添加到主屏幕，当作应用使用。',
+    'Install Lumiere across devices': '启动器依次调用 Windows、webOS 和 Android 安装程序，最终退出码反映各平台的结果。',
     'Restore a PC': 'PowerShell 脚本恢复 JSON 列表里的每一项。PC 上有而列表里缺的项会让检查任务失败。',
     'Move the workspace':
       'PowerShell 脚本从临时副本运行并移动文件夹。然后它修正每个写着旧路径的地方，从 worktree 链接到计划任务。',
