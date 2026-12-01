@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { projectsIn } from './index';
+import { locales } from './locales';
+
+describe.each(locales)('%s public store links', (lang) => {
+  it('shows verified listings without duplicates and preserves existing Apple links', () => {
+    const projects = projectsIn(lang);
+    const storeLinks = projects.flatMap((project) => project.links);
+    const play = storeLinks.filter((link) => link.href.startsWith('https://play.google.com/store/apps/details?id='));
+    const apple = storeLinks.filter((link) => link.href.startsWith('https://apps.apple.com/'));
+    expect(play).toHaveLength(16);
+    expect(apple).toHaveLength(10);
+    expect(new Set(play.map((link) => link.href)).size).toBe(play.length);
+    expect(play.every((link) => link.label.includes('Google Play'))).toBe(true);
+    for (const project of projects) {
+      if (project.links.some((link) => play.includes(link))) {
+        expect(project.platforms).toContain('Android');
+      }
+    }
+    expect(projects.find((project) => project.id === 'guitar-upscale')?.links).toEqual(
+      expect.arrayContaining([
+        { href: 'https://play.google.com/store/apps/details?id=com.workbenchsoft.guitarupscale', label: 'Google Play' },
+        {
+          href: 'https://play.google.com/store/apps/details?id=com.workbenchsoft.guitartuner',
+          label: 'GuitarUp Tuner · Google Play',
+        },
+      ]),
+    );
+    expect(projects.find((project) => project.id === 'lumiere-player')?.links).toEqual([]);
+  });
+});
