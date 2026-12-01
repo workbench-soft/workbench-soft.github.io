@@ -1736,7 +1736,7 @@ const nb: Catalog = {
           features: [
             [
               'Mapper og avspilling med en gang',
-              'Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen.',
+              'Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen. Spilles nå i musikkfeltet går tilbake til gjeldende sang. Når en annen sang starter, åpnes mappene og listen ruller til sangen. Pause og fortsett beholder rulleposisjonen.',
             ],
             [
               'Valgfritt bibliotek og NAS-søk',

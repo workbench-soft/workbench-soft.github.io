@@ -1904,7 +1904,7 @@ const fr: Catalog = {
           features: [
             [
               'Dossiers et lecture directe',
-              'S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse. Le fichier en cours reste surligné pendant la navigation. Un fichier ouvert depuis l’Explorateur ou le Finder déplie ses dossiers et fait défiler la liste jusqu’au fichier.',
+              'S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse. Le fichier en cours reste surligné pendant la navigation. Un fichier ouvert depuis l’Explorateur ou le Finder déplie ses dossiers et fait défiler la liste jusqu’au fichier. En cours dans la barre de lecture ramène au morceau actuel. Chaque nouveau morceau ouvre ses dossiers et fait défiler la liste jusqu’à sa ligne. La pause et la reprise gardent la position de défilement.',
             ],
             [
               'Bibliothèque facultative et recherche du NAS',

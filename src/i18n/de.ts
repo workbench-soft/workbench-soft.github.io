@@ -1873,7 +1873,7 @@ const de: Catalog = {
           features: [
             [
               'Ordner direkt öffnen und abspielen',
-              'Öffnet sofort einen Ordnerbaum von Handy, USB-Sticks und NAS und spielt eine Datei ohne Einrichtung oder Scan. Die aktuelle Datei bleibt beim Blättern hervorgehoben. Eine Datei aus Explorer oder Finder öffnet ihre Ordner und scrollt zur Datei.',
+              'Öffnet sofort einen Ordnerbaum von Handy, USB-Sticks und NAS und spielt eine Datei ohne Einrichtung oder Scan. Die aktuelle Datei bleibt beim Blättern hervorgehoben. Eine Datei aus Explorer oder Finder öffnet ihre Ordner und scrollt zur Datei. Aktueller Titel in der Musikleiste führt zum laufenden Song. Bei jedem neuen Song öffnen sich seine Ordner und die Liste scrollt zu seiner Zeile. Pause und Fortsetzen behalten die Scrollposition.',
             ],
             [
               'Optionale Bibliothek und NAS-Suche',
