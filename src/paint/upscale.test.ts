@@ -3,7 +3,10 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const source = html.slice(html.indexOf('      const upscaleModels ='), html.indexOf('      async function upscaleWorker('));
+const source = html.slice(
+  html.indexOf('      const upscaleModels ='),
+  html.indexOf('      async function upscaleWorker('),
+);
 const { upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles } = runInNewContext(
   source + '({ upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles });',
 );
@@ -74,8 +77,16 @@ describe('Paint AI upscale', () => {
 
   it('rejects a model with incompatible output rather than silently resizing', async () => {
     await expect(
-      upscaleTiles(new Uint8ClampedArray([0, 0, 0, 255]), 1, 1, 4, 2, 1,
-        async () => ({ data: new Float32Array(3), dims: [1, 3, 1, 1] }), () => {}),
+      upscaleTiles(
+        new Uint8ClampedArray([0, 0, 0, 255]),
+        1,
+        1,
+        4,
+        2,
+        1,
+        async () => ({ data: new Float32Array(3), dims: [1, 3, 1, 1] }),
+        () => {},
+      ),
     ).rejects.toThrow('Unexpected neural model output dimensions');
   });
 });
