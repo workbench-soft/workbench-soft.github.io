@@ -1,0 +1,88 @@
+.clone-indicators {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.clone-indicator {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #111;
+}
+#modifierHints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+#modifierHints span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+#modifierHints span[data-active='true'] {
+  border-color: #ffda83;
+  color: #ffda83;
+}
+#modifierHints kbd {
+  flex: none;
+  font: inherit;
+  font-weight: 700;
+}
+#axisCursor {
+  z-index: 6;
+}
+#axisCursor,
+#cloneCursor[data-sampling='true'],
+#cloneAnchor {
+  border-color: #ffda83;
+  box-shadow: 0 0 0 1px #111;
+}
+#axisCursor::before,
+#axisCursor::after,
+#cloneCursor[data-sampling='true']::before,
+#cloneCursor[data-sampling='true']::after,
+#cloneAnchor::before,
+#cloneAnchor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  background: #ffda83;
+  box-shadow: 0 0 0 1px #111;
+  transform: translate(-50%, -50%);
+}
+#axisCursor::after,
+#cloneCursor[data-sampling='true']::after,
+#cloneAnchor::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+#cloneAnchor {
+  animation: clone-pulse 1.6s ease-in-out infinite;
+}
+@keyframes clone-pulse {
+  50% {
+    box-shadow:
+      0 0 0 1px #111,
+      0 0 0 5px #ffda8380;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cloneAnchor {
+    animation: none;
+  }
+}
