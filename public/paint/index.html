@@ -498,6 +498,9 @@
             >32</output
           ></label
         >
+        <label id="moveAutoSelectOption" hidden>
+          <input id="moveAutoSelect" type="checkbox" checked /> Auto-select layer
+        </label>
         <div id="smartControls" hidden>
           <label>
             Recognition
@@ -720,7 +723,7 @@
       import { createModelStore } from './modules/model-store.js';
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { validText } from './modules/text-metadata.js';
-      import { layerAtPoint, rotationDelta, transformText } from './modules/layer-transform.js';
+      import { pickMoveLayer, moveLayerBounds, rotationDelta, transformText } from './modules/layer-transform.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
@@ -1747,7 +1750,7 @@
               : tool === 'smart'
                 ? 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.'
                 : tool === 'transform'
-                  ? 'Click a visible object to select its layer. Drag to move, corners to resize, or the round handle to rotate. Shift constrains transforms.'
+                  ? 'Drag the selected layer to move it, corners to resize, or the round handle to rotate. Alt-click picks a different layer; Shift constrains.'
                   : tool === 'wand'
                     ? 'Click a color to select similar pixels. Adjust tolerance to refine. Choose a selection mode or use the shortcuts below.'
                     : selections.has(tool)
@@ -1777,6 +1780,7 @@
         $('textOptions').hidden = tool !== 'text';
         $('selectionModeOption').hidden = !selections.has(tool) && !['wand', 'smart'].includes(tool);
         $('smartControls').hidden = tool !== 'smart';
+        $('moveAutoSelectOption').hidden = tool !== 'transform';
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
         stage.setAttribute(
@@ -1808,8 +1812,10 @@
         say(
           t === 'clone'
             ? altKey + '-click or Set clone source, then paint to copy pixels.'
-            : t === 'smart'
-              ? 'Click an object to select it. Fast mode needs no model download.'
+            : t === 'transform'
+              ? 'Click or drag a layer. Turn off Auto-select to keep the current layer.'
+              : t === 'smart'
+                ? 'Click an object to select it. Fast mode needs no model download.'
               : t === 'wand'
                 ? 'Click a color to select similar pixels.'
                 : selections.has(t)
@@ -1992,7 +1998,7 @@
       }
       function renderOverlay() {
         oc.clearRect(0, 0, overlay.width, overlay.height);
-        if (selected) {
+        if (selected && tool !== 'transform') {
           oc.drawImage(mask, 0, 0);
           oc.globalCompositeOperation = 'source-in';
           oc.fillStyle = 'rgba(50,130,255,.22)';
@@ -2307,7 +2313,9 @@
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
         if (explicitCorner === undefined && !rotate) {
-          const hit = layerAtPoint(layers, p.x, p.y);
+          const hit = pickMoveLayer(
+            layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked, e.altKey,
+          );
           if (!hit) {
             say('Click a visible layer to select it.');
             return;
@@ -2320,9 +2328,11 @@
         }
         const b = transformBounds || pixelBounds(activeLayer().canvas);
         if (!b) return;
+        e.preventDefault();
         gesture = {
           kind: 'transform',
           pointerId: e.pointerId,
+          layerId: activeId,
           start: p,
           original: b,
           bounds: b,
@@ -2335,6 +2345,7 @@
         stage.setPointerCapture(e.pointerId);
       }
       function moveTransform(g, p, preserve) {
+        if (g.layerId !== activeId) return;
         const b = g.original;
         const dx = p.x - g.start.x;
         const dy = p.y - g.start.y;
@@ -2351,8 +2362,7 @@
           matrix = [cos, sin, -sin, cos, cx - cos * cx + sin * cy, cy - sin * cx - cos * cy];
         } else {
           if (g.handle < 0) {
-            next.x += dx;
-            next.y += dy;
+            next = moveLayerBounds(b, dx, dy, image.width, image.height);
           } else {
             const left = g.handle % 2 === 0;
             const top = g.handle < 2;
@@ -2366,11 +2376,11 @@
             }
             if (left) next.x = b.x + b.w - next.w;
             if (top) next.y = b.y + b.h - next.h;
+            next.w = Math.min(image.width, next.w);
+            next.h = Math.min(image.height, next.h);
+            next.x = Math.max(0, Math.min(image.width - next.w, next.x));
+            next.y = Math.max(0, Math.min(image.height - next.h, next.y));
           }
-          next.w = Math.min(image.width, next.w);
-          next.h = Math.min(image.height, next.h);
-          next.x = Math.max(0, Math.min(image.width - next.w, next.x));
-          next.y = Math.max(0, Math.min(image.height - next.h, next.y));
           const sx = next.w / b.w;
           const sy = next.h / b.h;
           matrix = [sx, 0, 0, sy, next.x - b.x * sx, next.y - b.y * sy];
@@ -2383,8 +2393,9 @@
           const text = transformText(originalText, ...matrix);
           replaceActive({ canvas: textCanvas(text), text });
         } else {
-          ctx.clearRect(0, 0, image.width, image.height);
           ctx.save();
+          ctx.resetTransform();
+          ctx.clearRect(0, 0, image.width, image.height);
           ctx.transform(...matrix);
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
@@ -2836,7 +2847,7 @@
               renderLayers();
             }
           }
-          transformBounds = pixelBounds(activeLayer().canvas);
+          if (g.documentBefore) transformBounds = pixelBounds(activeLayer().canvas);
           renderOverlay();
           resizeViewport();
           return;
