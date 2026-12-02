@@ -1816,11 +1816,11 @@
               ? 'Click or drag a layer. Turn off Auto-select to keep the current layer.'
               : t === 'smart'
                 ? 'Click an object to select it. Fast mode needs no model download.'
-              : t === 'wand'
-                ? 'Click a color to select similar pixels.'
-                : selections.has(t)
-                  ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
-                  : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
+                : t === 'wand'
+                  ? 'Click a color to select similar pixels.'
+                  : selections.has(t)
+                    ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
+                    : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
         updateGuide();
         renderOverlay();
@@ -2314,7 +2314,13 @@
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
         if (explicitCorner === undefined && !rotate) {
           const hit = pickMoveLayer(
-            layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked, e.altKey,
+            layers,
+            activeId,
+            transformBounds,
+            p.x,
+            p.y,
+            $('moveAutoSelect').checked,
+            e.altKey,
           );
           if (!hit) {
             say('Click a visible layer to select it.');
@@ -2844,7 +2850,9 @@
             if (cancel || !g.changed) restore(g.documentBefore);
             else {
               remember(g.documentBefore);
+              clearMask();
               renderLayers();
+              say('Layer transformed. Undo restores the previous position.');
             }
           }
           if (g.documentBefore) transformBounds = pixelBounds(activeLayer().canvas);
