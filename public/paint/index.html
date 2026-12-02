@@ -382,11 +382,14 @@
         border-radius: 50%;
         box-shadow: 0 0 0 1px #111;
       }
+      #axisCursor,
       #cloneCursor[data-sampling='true'],
       #cloneAnchor {
         border-color: #ffda83;
         box-shadow: 0 0 0 1px #111;
       }
+      #axisCursor::before,
+      #axisCursor::after,
       #cloneCursor[data-sampling='true']::before,
       #cloneCursor[data-sampling='true']::after,
       #cloneAnchor::before,
@@ -401,6 +404,7 @@
         box-shadow: 0 0 0 1px #111;
         transform: translate(-50%, -50%);
       }
+      #axisCursor::after,
       #cloneCursor[data-sampling='true']::after,
       #cloneAnchor::after {
         transform: translate(-50%, -50%) rotate(90deg);
@@ -864,6 +868,7 @@
             <div class="resize-handle" data-corner="se"></div>
           </div>
           <div class="clone-indicators" aria-hidden="true">
+            <div id="axisCursor" class="clone-indicator" hidden></div>
             <div id="cloneCursor" class="clone-indicator" hidden></div>
             <div id="cloneAnchor" class="clone-indicator" hidden></div>
           </div>
@@ -1061,6 +1066,7 @@
         future = [],
         space = false;
       const touches = new Map();
+      const resizeHistory = new WeakSet();
       let pinch = null;
       let touchNavigation = false;
       let pendingTouch = null;
@@ -1116,17 +1122,21 @@
       function undo() {
         if (gesture || !history.length) return;
         const data = history.pop();
-        future.push(capture());
+        const current = capture();
+        if (resizeHistory.has(data)) resizeHistory.add(current);
+        future.push(current);
         restore(data);
-        clearMask();
+        if (resizeHistory.has(data)) clearMask();
         refreshHistory();
       }
       function redo() {
         if (gesture || !future.length) return;
         const data = future.pop();
-        history.push(capture());
+        const current = capture();
+        if (resizeHistory.has(data)) resizeHistory.add(current);
+        history.push(current);
         restore(data);
-        clearMask();
+        if (resizeHistory.has(data)) clearMask();
         refreshHistory();
       }
       function localPoint(e) {
@@ -1256,11 +1266,16 @@
             p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
           placeCloneIndicator(anchor, sample, diameter);
         }
+        const axisCursor = $('axisCursor');
+        const constrained = gesture?.kind !== 'clone' && gesture?.kind !== 'resize' && gesture?.constrained;
+        axisCursor.hidden = !constrained || panning;
+        if (!axisCursor.hidden) placeCloneIndicator(axisCursor, gesture.last, Math.max(1, gesture.width));
         const moving = gesture?.kind === 'pan' || touchNavigation;
         viewport.style.cursor = moving ? 'grabbing' : 'grab';
         if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-        else stage.style.cursor = tool === 'text' ? 'text' : cursor.hidden ? 'crosshair' : 'none';
+        else if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
+        else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
       }
       function setAltHeld(held) {
         if (altHeld === held) return;
@@ -1689,6 +1704,7 @@
           previewResize(g, p, e);
           return;
         }
+        g.constrained = e.shiftKey;
         const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
         if (box || shapes.has(g.kind)) {
           const geometry = dragGeometry(g.start, p, e.shiftKey, e.ctrlKey || e.metaKey, box);
@@ -1724,7 +1740,7 @@
           composite(g.before, g.kind === 'eraser', g.opacity);
         }
         g.last = p;
-        if (g.kind === 'clone') refreshCloneIndicators();
+        refreshCloneIndicators();
       }
       function finish(e, cancel = false) {
         const g = gesture;
@@ -1747,6 +1763,7 @@
             g.target.w !== g.bounds.w ||
             g.target.h !== g.bounds.h
           ) {
+            resizeHistory.add(g.before);
             remember(g.before);
           } else {
             ctx.putImageData(g.before, 0, 0);
@@ -1792,7 +1809,11 @@
             return;
           }
           // Click-only tools must not sample or select before a possible pinch.
-          if (stage.contains(e.target) && !space && (tool === 'text' || tool === 'wand' || (tool === 'clone' && sampling))) {
+          if (
+            stage.contains(e.target) &&
+            !space &&
+            (tool === 'text' || tool === 'wand' || (tool === 'clone' && sampling))
+          ) {
             pendingTouch = e;
             viewport.setPointerCapture(e.pointerId);
             return;
@@ -2096,6 +2117,11 @@
         if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key)) return;
         if (g.kind === 'resize' || (selections.has(g.kind) && g.kind !== 'lasso') || shapes.has(g.kind))
           move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
+        else if (e.key === 'Shift' && !e.shiftKey) {
+          g.axis = null;
+          g.constrained = false;
+          refreshCloneIndicators();
+        }
       }
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
@@ -2134,6 +2160,10 @@
           return;
         }
         if (key === 'escape') {
+          if (gesture) {
+            finish({ pointerId: gesture.pointerId }, true);
+            return;
+          }
           clearMask();
           sampling = false;
           updateGuide();
