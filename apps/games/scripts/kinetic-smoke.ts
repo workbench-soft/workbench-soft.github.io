@@ -16,11 +16,12 @@ try {
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
-  await a.locator('[data-kind="ramp"]').click();
+  assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
+  await a.locator('[data-kind="hamster"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
-  assert.equal(await a.locator('[data-kind="ramp"]').isDisabled(), true);
+  assert.equal(await a.locator('[data-kind="hamster"]').isDisabled(), true);
   assert.equal(await b.locator('[data-kind="ball"]').isVisible(), false);
   const partId = await a.locator('#part-picker').inputValue();
   assert.ok(partId, 'Keyboard placement selects the new object');

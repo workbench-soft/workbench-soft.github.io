@@ -13,6 +13,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
   s.running = msg.running;
+  if (s.level !== msg.level) el<HTMLDetailsElement>('mission-hint').open = false;
   s.level = msg.level;
   s.won = msg.won;
   updateCampaign(s);

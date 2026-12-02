@@ -6,10 +6,11 @@ import { shape } from './shape.ts';
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
   if (mission?.inventory) {
-    const source = mission.parts[0];
     s.g.fillStyle = '#ffdc9b';
     s.g.font = 'bold 12px system-ui';
-    s.g.fillText('A / START', source.x - 30, source.y - 35);
+    for (const source of mission.parts.filter((p) => p.id.startsWith('challenge-ball'))) {
+      s.g.fillText('A / START', source.x - 30, source.y - 35);
+    }
   }
   for (const goal of mission?.goals ?? []) {
     s.g.save();
