@@ -1,25 +1,25 @@
 import { DurableObject } from 'cloudflare:workers';
 import { bodies, seed, type Blueprint } from '../src/shared/machine.ts';
-import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
+import { FIRST_CAMPAIGN, isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { MachinePeers } from './machine-peers.ts';
 
 export class MachineRoom extends DurableObject<Env> {
-  private design: Blueprint = levelBlueprint(0);
+  private design: Blueprint = levelBlueprint(FIRST_CAMPAIGN);
   private readonly sim = new MachineSimulation();
   private readonly peers: MachinePeers;
   private rev = 0;
-  private level = 0;
+  private level = FIRST_CAMPAIGN;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.peers = new MachinePeers(ctx);
     void ctx.blockConcurrencyWhile(async () => {
-      this.design = (await ctx.storage.get<Blueprint>('design')) ?? levelBlueprint(0);
+      this.design = (await ctx.storage.get<Blueprint>('design')) ?? levelBlueprint(FIRST_CAMPAIGN);
       this.sim.live = bodies(this.design);
       this.rev = (await ctx.storage.get<number>('rev')) ?? 0;
-      this.level = (await ctx.storage.get<number>('level')) ?? 0;
+      this.level = (await ctx.storage.get<number>('level')) ?? FIRST_CAMPAIGN;
       this.sim.won = (await ctx.storage.get<boolean>('won')) ?? false;
     });
   }

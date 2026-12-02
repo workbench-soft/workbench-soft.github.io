@@ -1,13 +1,6 @@
-export const PARTS = {
-  ball: { w: 44, h: 44, fixed: false, color: '#f6b85b', round: true },
-  crate: { w: 48, h: 48, fixed: false, color: '#d99160', round: false },
-  domino: { w: 16, h: 64, fixed: false, color: '#e4d0a0', round: false },
-  beam: { w: 150, h: 16, fixed: true, color: '#a4b9ca', round: false },
-  ramp: { w: 150, h: 16, fixed: true, color: '#8cbfb0', round: false },
-  bumper: { w: 80, h: 18, fixed: true, color: '#f18a9b', round: false },
-  wheel: { w: 76, h: 76, fixed: true, color: '#81a8f5', round: true },
-  paddle: { w: 124, h: 18, fixed: true, color: '#bca4f8', round: false },
-} as const;
+import { PARTS } from './machine-catalog.ts';
+
+export { PARTS };
 
 export type Kind = keyof typeof PARTS;
 export type Part = { id: string; kind: Kind; x: number; y: number; a: number };

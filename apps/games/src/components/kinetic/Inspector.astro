@@ -19,6 +19,12 @@
   <button id="duplicate">Duplicate</button>
   <button id="delete" class="danger">Delete part</button>
   <hr />
+  <form id="mission-jump">
+    <label for="mission-number">Go to campaign mission</label>
+    <input id="mission-number" type="number" min="1" max="9007199254740989" step="1" value="1" required />
+    <button type="submit">Open mission</button>
+  </form>
+  <p id="campaign-progress" role="status"></p>
   <div class="eyebrow">ROOM DETAILS</div>
   <div class="field">Parts <output id="count">0</output></div>
   <div class="field">Physics <output>60 Hz</output></div>

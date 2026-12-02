@@ -1,0 +1,42 @@
+export type PartSpec = {
+  w: number;
+  h: number;
+  fixed: boolean;
+  color: string;
+  round: boolean;
+  name: string;
+  category: 'Payload' | 'Structure' | 'Power';
+  density?: number;
+  friction?: number;
+  restitution?: number;
+  motor?: number;
+  sphere?: boolean;
+};
+
+export function payload(
+  name: string,
+  w: number,
+  h: number,
+  color: string,
+  sphere = false,
+  density = 1,
+  restitution = 0.18,
+): PartSpec {
+  return { name, w, h, color, round: sphere, sphere, fixed: false, category: 'Payload', density, restitution };
+}
+
+export function structure(
+  name: string,
+  w: number,
+  h: number,
+  color: string,
+  friction = 0.45,
+  restitution = 0.18,
+  round = false,
+): PartSpec {
+  return { name, w, h, color, round, fixed: true, category: 'Structure', friction, restitution };
+}
+
+export function motor(name: string, w: number, h: number, color: string, speed: number, round = true): PartSpec {
+  return { name, w, h, color, round, fixed: true, category: 'Power', motor: speed, friction: 0.85 };
+}

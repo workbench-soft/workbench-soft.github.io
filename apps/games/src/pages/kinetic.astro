@@ -2,7 +2,8 @@
 import PartsLibrary from '../components/kinetic/PartsLibrary.astro';
 import Workbench from '../components/kinetic/Workbench.astro';
 import Inspector from '../components/kinetic/Inspector.astro';
-import { LEVELS } from '../shared/machine-levels.ts';
+import { LEVELS, FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
+import { CAMPAIGN_COUNT } from '../shared/machine-campaign.ts';
 import '../styles/kinetic.css';
 ---
 
@@ -18,7 +19,7 @@ import '../styles/kinetic.css';
   <body>
     <header>
       <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
-      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option>{LEVELS.map((level, i) => <option value={i}>{String(i + 1).padStart(2, '0')} / {level.title}</option>)}</select></div>
+      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option><optgroup label="Campaign">{Array.from({ length: CAMPAIGN_COUNT }, (_, i) => <option value={FIRST_CAMPAIGN + i}>Mission {i + 1}</option>)}</optgroup><optgroup label="Classic challenges">{LEVELS.map((level, i) => <option value={i}>{level.title}</option>)}</optgroup></select></div>
       <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>

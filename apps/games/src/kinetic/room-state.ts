@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
-import { LEVELS } from '../shared/machine-levels.ts';
+import { getLevel } from '../shared/machine-levels.ts';
+import { updateCampaign } from './campaign-ui.ts';
 import { type Part } from '../shared/machine.ts';
 import { el, text } from './dom.ts';
 import { inspector } from './inspector.ts';
@@ -14,10 +15,10 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.running = msg.running;
   s.level = msg.level;
   s.won = msg.won;
-  el<HTMLSelectElement>('level').value = String(s.level);
+  updateCampaign(s);
   el('objective').hidden = s.level < 0;
   el('victory').hidden = !s.won;
-  const mission = LEVELS[s.level];
+  const mission = getLevel(s.level);
   if (mission) {
     text('objective-title', mission.title);
     text('objective-copy', mission.description);

@@ -39,7 +39,7 @@ export function shape(s: EditorState, p: Part, alpha = 1) {
   else s.g.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 3);
   s.g.fill();
   s.g.stroke();
-  if (p.kind === 'ball') {
+  if (d.sphere) {
     s.g.fillStyle = '#fff9';
     s.g.beginPath();
     s.g.ellipse(-d.w * 0.15, -d.h * 0.17, 6, 3, -0.7, 0, Math.PI * 2);
@@ -70,7 +70,7 @@ export function shape(s: EditorState, p: Part, alpha = 1) {
     s.g.fillStyle = '#ffe2da';
     s.g.fillRect(-30, -5, 60, 3);
   }
-  if (p.kind === 'wheel' || p.kind === 'paddle') {
+  if (d.motor !== undefined) {
     s.g.fillStyle = '#182b40';
     s.g.beginPath();
     s.g.arc(0, 0, 5, 0, 7);

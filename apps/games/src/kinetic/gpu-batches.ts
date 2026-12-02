@@ -23,9 +23,9 @@ export class PartBatches {
   constructor(private readonly scene: Scene) {
     for (const kind of Object.keys(PARTS) as Kind[]) {
       const part = PARTS[kind];
-      const depth = kind === 'ball' ? part.w : 15;
+      const depth = part.sphere ? part.w : 15;
       let geometry: BufferGeometry;
-      if (kind === 'ball') geometry = new SphereGeometry(part.w / 2, 20, 12);
+      if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
       else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
       else geometry = new BoxGeometry(part.w, part.h, depth);
       const material = new MeshStandardMaterial({
@@ -35,9 +35,7 @@ export class PartBatches {
       });
       const mesh = this.batch(geometry, material);
       const detail =
-        kind === 'wheel' || kind === 'paddle'
-          ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal)
-          : undefined;
+        part.motor !== undefined ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal) : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
   }
@@ -58,7 +56,7 @@ export class PartBatches {
       const batch = this.batches.get(part.kind);
       if (!batch || batch.count >= CAPACITY) continue;
       const index = batch.count++;
-      this.transform.position.set(part.x, -part.y, part.kind === 'ball' ? 0 : -batch.depth / 2);
+      this.transform.position.set(part.x, -part.y, PARTS[part.kind].sphere ? 0 : -batch.depth / 2);
       this.transform.rotation.set(0, 0, -part.a);
       this.transform.updateMatrix();
       batch.mesh.setMatrixAt(index, this.transform.matrix);
