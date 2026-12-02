@@ -1,4 +1,6 @@
-import type { Lang } from '../i18n/locales';
+import { locales, pathOf, tags, type Lang } from '../i18n/locales';
+
+export const guideLocales = locales;
 
 const guidePaths: Partial<Record<string, string>> = {
   'guitar-upscale': '/docs/guitarup-tuner/',
@@ -10,19 +12,19 @@ const guidePaths: Partial<Record<string, string>> = {
   paint: '/docs/paint/',
 };
 
-const labels: Record<Lang, string> = {
+export const guideLabels: Record<Lang, string> = {
   en: 'Documentation',
-  ru: 'Документация (английский)',
-  de: 'Dokumentation (Englisch)',
-  fr: 'Documentation (anglais)',
-  es: 'Documentación (inglés)',
-  zh: '文档（英语）',
-  ja: 'ドキュメント（英語）',
-  ko: '문서 (영어)',
-  nb: 'Dokumentasjon (engelsk)',
+  ru: 'Документация',
+  de: 'Dokumentation',
+  fr: 'Documentation',
+  es: 'Documentación',
+  zh: '文档',
+  ja: 'ドキュメント',
+  ko: '문서',
+  nb: 'Dokumentasjon',
 };
 
 export function guideLinkFor(id: string, lang: Lang = 'en') {
   const href = guidePaths[id];
-  return href ? { href, label: labels[lang] } : undefined;
+  return href ? { href: `${pathOf(lang)}${href.slice(1)}`, label: guideLabels[lang], hreflang: tags[lang] } : undefined;
 }

@@ -33,7 +33,7 @@ const title = `${t.tools.title} | Workbench Soft`;
         <h2>Workbench Paint</h2>
         <p>{t.tools.paintDescription}</p>
         <a class="btn pri" href="/paint/">{t.tools.openPaint}</a>
-        {guide && <p><a href={guide.href} hreflang="en">{guide.label}</a></p>}
+        {guide && <p><a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a></p>}
       </article>
     </section>
   </main>

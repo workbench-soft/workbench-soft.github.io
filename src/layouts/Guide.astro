@@ -1,12 +1,26 @@
 ---
 import Base from "./Base.astro";
+import { guideLabels, guideLocales } from "../data/guide-links";
+import { langOf, names, pathOf, tags } from "../i18n/locales";
+import { ui } from "../i18n";
 
 const { frontmatter } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const path = lang === "en" ? Astro.url.pathname : Astro.url.pathname.slice(lang.length + 1);
+const href = (l: typeof lang) => `${pathOf(l)}${path.slice(1)}`;
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description} path={Astro.url.pathname} langs={["en"]} type="article">
+<Base title={frontmatter.title} description={frontmatter.description} path={path} langs={guideLocales} type="article">
   <main class="wrap guide">
-    <nav aria-label="Breadcrumb"><a href="/">Workbench Soft</a> / <a href="/docs/">Documentation</a></nav>
+    <header class="guide-header">
+      <nav aria-label={guideLabels[lang]}><a href={pathOf(lang)}>Workbench Soft</a> / <a href={`${pathOf(lang)}docs/`}>{guideLabels[lang]}</a></nav>
+      <details class="languages">
+        <summary>{ui(lang).nav.language}: {names[lang]}</summary>
+        <ul>
+          {guideLocales.map((l) => <li><a href={href(l)} hreflang={tags[l]} lang={tags[l]} aria-current={l === lang ? "page" : undefined}>{names[l]}</a></li>)}
+        </ul>
+      </details>
+    </header>
     <h1>{frontmatter.title}</h1>
     <p class="intro">{frontmatter.description}</p>
     <slot />
@@ -15,6 +29,12 @@ const { frontmatter } = Astro.props;
 
 <style>
   .guide { max-width: 860px; padding-top: 32px; padding-bottom: 64px; }
+  .guide-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .languages { position: relative; }
+  .languages summary { cursor: pointer; }
+  .languages ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px; }
+  .languages a { display: block; padding: 4px 8px; }
+  .languages a[aria-current] { font-weight: 700; }
   .guide nav { color: var(--muted); font-size: 14px; }
   .guide a, .guide :global(a) { color: var(--cyan); }
   .guide h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 24px 0 12px; }
