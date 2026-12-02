@@ -1,131 +1,905 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free private online paint: draw, retouch, select and clone images directly in your browser.">
-<link rel="canonical" href="https://workbench-soft.com/paint/">
-<title>Paint — Workbench Soft</title>
-<style>
-:root{color-scheme:dark;font:14px system-ui,sans-serif;background:#16191f;color:#f3f4f6}
-*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-header,.options,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#22262e;border-bottom:1px solid #3d4350}
-header strong{font-size:18px;margin-right:8px}header a{color:#a9c5ff;text-decoration:none}
-button,input,select{font:inherit}button,select{color:inherit;background:#323844;border:1px solid #4a5261;border-radius:6px;padding:8px;cursor:pointer}
-button:hover{background:#424b5b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8bb5ff;outline-offset:2px}
-button[aria-pressed=true]{background:#335991;border-color:#9bc2ff}button:disabled{opacity:.4;cursor:default}
-label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}input[type=range]{width:95px;accent-color:#8ab4ff}input[type=color]{width:36px;height:32px;border:0;background:none}input[type=number]{width:66px;padding:5px}
-main{display:flex;flex:1;min-height:0}.tools{width:112px;flex:none;overflow:auto;background:#22262e;border-right:1px solid #3d4350;padding:8px;display:flex;flex-direction:column;gap:5px}
-.tools button{text-align:left;padding:8px 6px}.tools small{color:#aeb6c4;margin:8px 0 0}.viewport{overflow:auto;flex:1;min-width:0;overscroll-behavior:contain;background:#111318;display:flex;align-items:safe center;justify-content:safe center}
-.stage{position:relative;flex:none;box-shadow:0 3px 22px #0008;background-color:white;background-image:conic-gradient(#d3d3d3 25%,white 0 50%,#d3d3d3 0 75%,white 0);background-size:20px 20px;touch-action:none}
-canvas{display:block;width:100%;height:100%;image-rendering:auto}.stage canvas+canvas{position:absolute;inset:0;pointer-events:none}
-footer{border-top:1px solid #3d4350;border-bottom:0;font-size:12px;color:#c5cbd4;justify-content:space-between}
-[hidden]{display:none!important}
-@media(max-width:660px){.tools{width:86px;padding:4px}.tools button{font-size:12px}.options{gap:6px;padding:6px}.options input[type=range]{width:70px}header button{padding:6px}header a{display:none}}
-</style>
-</head>
-<body>
-<header><strong>Paint</strong><a href="/">Workbench Soft</a><button id="new">New</button><button id="open">Open image</button><input id="file" type="file" accept="image/*" hidden><button id="save">Download PNG</button><button id="undo" title="Ctrl/⌘+Z">Undo</button><button id="redo" title="Ctrl/⌘+Shift+Z">Redo</button><button id="fit">Fit</button><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button></header>
-<div class="options" aria-label="Tool options">
-<label>Color <input id="color" type="color" value="#20232a"></label>
-<label>Size <input id="size" type="range" min="1" max="200" value="16"><output id="sizeValue">16 px</output></label>
-<label>Opacity <input id="opacity" type="range" min="1" max="100" value="100"><output id="opacityValue">100%</output></label>
-<label id="featherOption" hidden>Feather <input id="feather" type="range" min="0" max="100" value="50"><output id="featherValue">50%</output></label>
-<label id="toleranceOption" hidden>Tolerance <input id="tolerance" type="range" min="0" max="255" value="32"><output id="toleranceValue">32</output></label>
-<label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked>Contiguous</label>
-<label id="filledOption" hidden><input id="filled" type="checkbox">Fill shape</label>
-<button id="sample" hidden>Set clone source</button>
-<button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button><button id="clear">Delete selection</button>
-</div>
-<main>
-<nav class="tools" aria-label="Painting tools">
-<small>Draw</small>
-<button data-tool="brush" aria-pressed="true">Brush · B</button>
-<button data-tool="pencil" aria-pressed="false">Pencil · P</button>
-<button data-tool="eraser" aria-pressed="false">Eraser · E</button>
-<button data-tool="clone" aria-pressed="false">Clone · C</button>
-<small>Select</small>
-<button data-tool="rectSelect" aria-pressed="false">Rectangle · M</button>
-<button data-tool="ellipseSelect" aria-pressed="false">Ellipse</button>
-<button data-tool="lasso" aria-pressed="false">Lasso · L</button>
-<button data-tool="wand" aria-pressed="false">Magic wand · W</button>
-<small>Shapes</small>
-<button data-tool="rect" aria-pressed="false">Rectangle</button>
-<button data-tool="ellipse" aria-pressed="false">Ellipse</button>
-<button data-tool="line" aria-pressed="false">Line</button>
-<button data-tool="arrow" aria-pressed="false">Arrow</button>
-<small>View</small>
-<button data-tool="hand" aria-pressed="false">Hand · H</button>
-</nav>
-<div class="viewport" id="viewport"><div class="stage" id="stage" tabindex="0" aria-label="Image editing area"><canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas><canvas id="overlay" aria-hidden="true"></canvas></div></div>
-</main>
-<footer><span id="status" role="status">Draw with the brush. Images stay on your device.</span><span id="dimensions"></span></footer>
-<script type="module">
-import { shapePoints } from './drawing-core.js';
-'use strict';
-function flood(data,w,h,x,y,tolerance,contiguous) {
-  const result=new Uint8Array(w*h);
-  if(x<0||x>=w||y<0||y>=h)return result;
-  const seed=y*w+x,offset=seed*4;
-  const matches=i=>{const p=i*4;return Math.max(Math.abs(data[p]-data[offset]),Math.abs(data[p+1]-data[offset+1]),Math.abs(data[p+2]-data[offset+2]),Math.abs(data[p+3]-data[offset+3]))<=tolerance};
-  if(!contiguous){for(let i=0;i<result.length;i++)if(matches(i))result[i]=255;return result}
-  const queue=new Int32Array(w*h);let head=0,tail=0;
-  const visit=i=>{if(!result[i]&&matches(i)){result[i]=255;queue[tail++]=i}};
-  visit(seed);
-  while(head<tail){const i=queue[head++];if(i%w>0)visit(i-1);if(i%w<w-1)visit(i+1);if(i>=w)visit(i-w);if(i+w<w*h)visit(i+w)}
-  return result;
-}
-const $=id=>document.getElementById(id);
-const image=$('image'),ctx=image.getContext('2d',{willReadFrequently:true}),overlay=$('overlay'),oc=overlay.getContext('2d'),stage=$('stage'),viewport=$('viewport');
-const makeCanvas=()=>document.createElement('canvas');
-const layer=makeCanvas(),lc=layer.getContext('2d'),mask=makeCanvas(),mc=mask.getContext('2d'),snapshot=makeCanvas(),sc=snapshot.getContext('2d'),dab=makeCanvas();
-let tool='brush',zoom=1,selected=false,source=null,sampling=false,gesture=null,history=[],future=[],space=false;
-const shapes=new Set(['rect','ellipse','line','arrow']),selections=new Set(['rectSelect','ellipseSelect','lasso']);
-const value=id=>Number($(id).value),say=message=>{$('status').textContent=message};
-const maxPixels=8000000;
-function refreshHistory(){ $('undo').disabled=!history.length; $('redo').disabled=!future.length; }
-function capture(){return ctx.getImageData(0,0,image.width,image.height)}
-function remember(before){history.push(before);while(history.length>25||history.reduce((n,x)=>n+x.data.byteLength,0)>96*1024*1024&&history.length>1)history.shift();future=[];refreshHistory()}
-function resetCanvas(w,h){for(const c of [image,overlay,layer,mask,snapshot]){c.width=w;c.height=h}selected=false;source=null;sampling=false;history=[];future=[];refreshHistory();renderOverlay();fit()}
-function restore(data){if(image.width!==data.width||image.height!==data.height)resetCanvas(data.width,data.height);ctx.putImageData(data,0,0)}
-function undo(){if(gesture||!history.length)return;const data=history.pop();future.push(capture());restore(data);refreshHistory()}
-function redo(){if(gesture||!future.length)return;const data=future.pop();history.push(capture());restore(data);refreshHistory()}
-function setZoom(z){zoom=Math.max(.1,Math.min(8,z));stage.style.width=image.width*zoom+'px';stage.style.height=image.height*zoom+'px';$('zoom').textContent=Math.round(zoom*100)+'%';$('dimensions').textContent=image.width+' × '+image.height+' px'}
-function fit(){setZoom(Math.min(1,(viewport.clientWidth-24)/image.width,(viewport.clientHeight-24)/image.height))}
-function point(e){const r=image.getBoundingClientRect();return {x:(e.clientX-r.left)*image.width/r.width,y:(e.clientY-r.top)*image.height/r.height}}
-function choose(t){if(gesture)return;tool=t;sampling=false;for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',String(b.dataset.tool===t));$('featherOption').hidden=t!=='clone';$('sample').hidden=t!=='clone';$('toleranceOption').hidden=t!=='wand';$('contiguousOption').hidden=t!=='wand';$('filledOption').hidden=!['rect','ellipse'].includes(t);stage.style.cursor=t==='hand'?'grab':'crosshair';say(t==='clone'?'Alt-click or Set clone source, then paint to copy pixels.':t==='wand'?'Click a color to select similar pixels.':selections.has(t)?'Drag to select. Hold Shift to add, Alt to subtract.':'Drag to '+(shapes.has(t)?'draw a shape.':'paint.'));renderOverlay()}
-function clearMask(){mc.clearRect(0,0,mask.width,mask.height);selected=false;renderOverlay()}
-function applySelection(draw,mode){mc.save();if(mode==='replace')mc.clearRect(0,0,mask.width,mask.height);mc.globalCompositeOperation=mode==='subtract'?'destination-out':'source-over';draw(mc);mc.restore();selected=true;renderOverlay()}
-function maskMode(e){return e.altKey?'subtract':e.shiftKey?'add':'replace'}
-function renderOverlay(){oc.clearRect(0,0,overlay.width,overlay.height);if(selected){oc.drawImage(mask,0,0);oc.globalCompositeOperation='source-in';oc.fillStyle='rgba(50,130,255,.22)';oc.fillRect(0,0,overlay.width,overlay.height);oc.globalCompositeOperation='source-over'}if(tool==='clone'&&source){oc.strokeStyle='#fff';oc.lineWidth=3/zoom;oc.beginPath();oc.moveTo(source.x-8/zoom,source.y);oc.lineTo(source.x+8/zoom,source.y);oc.moveTo(source.x,source.y-8/zoom);oc.lineTo(source.x,source.y+8/zoom);oc.stroke();oc.strokeStyle='#111';oc.lineWidth=1/zoom;oc.stroke()}}
-function selectionPath(c,t,a,b,points){c.beginPath();if(t==='lasso'){c.moveTo(a.x,a.y);for(const p of points)c.lineTo(p.x,p.y);c.closePath()}else if(t==='ellipseSelect'){c.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2)}else c.rect(a.x,a.y,b.x-a.x,b.y-a.y)}
-function wand(p,mode){const w=image.width,h=image.height;const bits=flood(capture().data,w,h,Math.floor(p.x),Math.floor(p.y),value('tolerance'),$('contiguous').checked);const tmp=makeCanvas();tmp.width=w;tmp.height=h;const tc=tmp.getContext('2d'),pixels=tc.createImageData(w,h);for(let i=0;i<bits.length;i++)pixels.data[i*4+3]=bits[i];tc.putImageData(pixels,0,0);applySelection(c=>c.drawImage(tmp,0,0),mode);say('Magic selection active. Shift adds; Alt subtracts.')}
-function clearLayer(){lc.clearRect(0,0,layer.width,layer.height)}
-function composite(before,erase,opacity){ctx.putImageData(before,0,0);if(selected){lc.globalCompositeOperation='destination-in';lc.drawImage(mask,0,0);lc.globalCompositeOperation='source-over'}ctx.save();ctx.globalAlpha=opacity;ctx.globalCompositeOperation=erase?'destination-out':'source-over';ctx.drawImage(layer,0,0);ctx.restore()}
-function stroke(c,a,b,width,color){c.strokeStyle=color;c.fillStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();if(a.x===b.x&&a.y===b.y){c.beginPath();c.arc(a.x,a.y,width/2,0,Math.PI*2);c.fill()}}
-function cloneDab(p,g){const r=g.width/2,d=Math.ceil(g.width)+2;if(dab.width!==d||dab.height!==d){dab.width=d;dab.height=d}const dc=dab.getContext('2d');dc.clearRect(0,0,d,d);const center=d/2;dc.drawImage(snapshot,-(p.x+g.offset.x-center),-(p.y+g.offset.y-center));dc.globalCompositeOperation='destination-in';const inner=r*(1-g.feather);if(inner<r){const gradient=dc.createRadialGradient(center,center,inner,center,center,r);gradient.addColorStop(0,'#fff');gradient.addColorStop(1,'#ffffff00');dc.fillStyle=gradient;dc.fillRect(0,0,d,d)}else{dc.fillStyle='#fff';dc.beginPath();dc.arc(center,center,r,0,Math.PI*2);dc.fill();}dc.globalCompositeOperation='source-over';lc.drawImage(dab,p.x-center,p.y-center)}
-function cloneLine(a,b,g){const distance=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.ceil(distance/Math.max(1,g.width*.12)));for(let i=1;i<=steps;i++){const t=i/steps;cloneDab({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t},g)}}
-function shape(c,t,a,b,g){c.strokeStyle=g.color;c.fillStyle=g.color;c.lineWidth=g.width;c.lineCap='round';c.lineJoin='round';const w=layer.width,h=layer.height,kind=t==='rect'?'rectangle':t==='ellipse'?'circle':t;const normalize=p=>({x:p.x/w,y:p.y/h});const points=shapePoints(kind,normalize(a),normalize(b),w/h,{clamp:false,circleSteps:256,headShare:1,headMax:Math.max(10,g.width*3)/h});c.beginPath();for(const [i,p] of points.entries()){if(i===0)c.moveTo(p.x*w,p.y*h);else c.lineTo(p.x*w,p.y*h)}if(t==='rect'||t==='ellipse')c.closePath();if(g.filled&&(t==='rect'||t==='ellipse'))c.fill();else c.stroke()}
-function start(e){if(gesture||e.button!==0&&e.button!==1)return;stage.focus({preventScroll:true});const p=point(e);if(tool==='hand'||space||e.button===1){gesture={kind:'pan',x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};stage.setPointerCapture(e.pointerId);return}if(tool==='clone'&&(e.altKey||sampling)){source=p;sampling=false;say('Clone source set. Drag to copy from the sampled area.');renderOverlay();return}if(tool==='wand'){wand(p,maskMode(e));return}if(tool==='clone'&&!source){say('Set a clone source first: Alt-click or press Set clone source.');return}const g={kind:tool,start:p,last:p,points:[p],mode:maskMode(e),width:tool==='pencil'?Math.min(3,value('size')):value('size'),color:$('color').value,opacity:value('opacity')/100,feather:value('feather')/100,filled:$('filled').checked,pointerId:e.pointerId};gesture=g;stage.setPointerCapture(e.pointerId);if(selections.has(tool))return;g.before=capture();clearLayer();if(tool==='clone'){sc.clearRect(0,0,snapshot.width,snapshot.height);sc.drawImage(image,0,0);g.offset={x:source.x-p.x,y:source.y-p.y};cloneDab(p,g)}else if(!shapes.has(tool))stroke(lc,p,p,g.width,g.color);composite(g.before,tool==='eraser',g.opacity)}
-function move(e){const g=gesture;if(!g)return;if(g.kind==='pan'){viewport.scrollLeft=g.left+g.x-e.clientX;viewport.scrollTop=g.top+g.y-e.clientY;return}if(g.pointerId!==e.pointerId)return;const p=point(e);if(selections.has(g.kind)){if(g.kind==='lasso')g.points.push(p);renderOverlay();oc.save();oc.strokeStyle='#fff';oc.lineWidth=2/zoom;selectionPath(oc,g.kind,g.start,p,g.points);oc.stroke();oc.strokeStyle='#111';oc.lineWidth=1/zoom;oc.setLineDash([5/zoom,4/zoom]);oc.stroke();oc.restore()}else{if(shapes.has(g.kind)){clearLayer();shape(lc,g.kind,g.start,p,g)}else if(g.kind==='clone')cloneLine(g.last,p,g);else stroke(lc,g.last,p,g.width,g.color);composite(g.before,g.kind==='eraser',g.opacity)}g.last=p}
-function finish(e,cancel=false){const g=gesture;if(!g||g.kind!=='pan'&&g.pointerId!==e.pointerId)return;if(!cancel&&g.kind!=='pan')move(e);gesture=null;if(g.kind==='pan')return;if(selections.has(g.kind)){if(!cancel)applySelection(c=>{selectionPath(c,g.kind,g.start,g.last,g.points);c.fillStyle='#fff';c.fill()},g.mode);else renderOverlay()}else if(cancel){ctx.putImageData(g.before,0,0)}else remember(g.before);clearLayer();renderOverlay()}
-stage.addEventListener('pointerdown',start);stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',e=>finish(e));stage.addEventListener('pointercancel',e=>finish(e,true));stage.addEventListener('lostpointercapture',e=>finish(e,true));
-stage.addEventListener('contextmenu',e=>e.preventDefault());
-function deleteSelection(){if(gesture||!selected){say('Select an area before deleting.');return}remember(capture());ctx.save();ctx.globalCompositeOperation='destination-out';ctx.drawImage(mask,0,0);ctx.restore()}
-function selectAll(){applySelection(c=>{c.fillStyle='#fff';c.fillRect(0,0,mask.width,mask.height)},'replace')}
-function invert(){if(!selected){selectAll();return}mc.save();mc.globalCompositeOperation='xor';mc.fillStyle='#fff';mc.fillRect(0,0,mask.width,mask.height);mc.restore();renderOverlay()}
-function openFile(file){if(!file||!file.type.startsWith('image/'))return;if(gesture)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{try{const w=img.naturalWidth,h=img.naturalHeight;if(w*h>maxPixels||w>8192||h>8192){say('Image too large. Maximum 8 megapixels and 8192 px per side.');return}if(!confirm('Replace the current image? Unsaved changes will be lost.'))return;resetCanvas(w,h);ctx.drawImage(img,0,0);say('Image opened locally.')}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);say('Could not open that image.')};img.src=url}
-function newImage(){if(gesture)return;const w=Number(prompt('Canvas width in pixels','960')),h=Number(prompt('Canvas height in pixels','600'));if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>maxPixels||w>8192||h>8192){say('Enter a valid size, up to 8 megapixels.');return}if(!confirm('Create a blank image? Unsaved changes will be lost.'))return;resetCanvas(w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
-function download(){if(gesture)return;image.toBlob(blob=>{if(!blob){say('Could not export image.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='paint.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')}
-for(const b of document.querySelectorAll('[data-tool]'))b.addEventListener('click',()=>choose(b.dataset.tool));
-for(const [id,suffix] of [['size',' px'],['opacity','%'],['feather','%'],['tolerance','']])$(id).addEventListener('input',()=>{$(id+'Value').textContent=$(id).value+suffix});
-$('new').onclick=newImage;$('open').onclick=()=>$('file').click();$('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};$('save').onclick=download;$('undo').onclick=undo;$('redo').onclick=redo;$('fit').onclick=fit;$('minus').onclick=()=>setZoom(zoom/1.25);$('plus').onclick=()=>setZoom(zoom*1.25);$('sample').onclick=()=>{sampling=true;say('Click the image to set the clone source.')};$('all').onclick=selectAll;$('invert').onclick=invert;$('deselect').onclick=clearMask;$('clear').onclick=deleteSelection;
-viewport.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.15:1/1.15))}},{passive:false});
-viewport.addEventListener('dragover',e=>e.preventDefault());viewport.addEventListener('drop',e=>{e.preventDefault();openFile(e.dataTransfer.files[0])});
-document.addEventListener('paste',e=>{const file=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(file){e.preventDefault();openFile(file)}});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.target.matches('button')&&e.code==='Space')return;const key=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;if(mod){if(key==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}else if(key==='y'){e.preventDefault();redo()}else if(key==='a'){e.preventDefault();selectAll()}else if(key==='d'){e.preventDefault();clearMask()}else if(key==='s'){e.preventDefault();download()}return}if(e.code==='Space'){e.preventDefault();space=true;return}if(key==='escape'){clearMask();sampling=false}else if(key==='delete'||key==='backspace'){e.preventDefault();deleteSelection()}else{const keys={b:'brush',p:'pencil',e:'eraser',c:'clone',m:'rectSelect',l:'lasso',w:'wand',h:'hand'};if(keys[key])choose(keys[key])}});
-document.addEventListener('keyup',e=>{if(e.code==='Space')space=false});window.addEventListener('blur',()=>{space=false});
-resetCanvas(960,600);ctx.fillStyle='#fff';ctx.fillRect(0,0,image.width,image.height);choose('brush');
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free private online paint: draw, retouch, select and clone images directly in your browser."
+    />
+    <link rel="canonical" href="https://workbench-soft.com/paint/" />
+    <title>Paint — Workbench Soft</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          14px system-ui,
+          sans-serif;
+        background: #16191f;
+        color: #f3f4f6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header,
+      .options,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #22262e;
+        border-bottom: 1px solid #3d4350;
+      }
+      header strong {
+        font-size: 18px;
+        margin-right: 8px;
+      }
+      header a {
+        color: #a9c5ff;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        color: inherit;
+        background: #323844;
+        border: 1px solid #4a5261;
+        border-radius: 6px;
+        padding: 8px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #424b5b;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #8bb5ff;
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'] {
+        background: #335991;
+        border-color: #9bc2ff;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      input[type='range'] {
+        width: 95px;
+        accent-color: #8ab4ff;
+      }
+      input[type='color'] {
+        width: 36px;
+        height: 32px;
+        border: 0;
+        background: none;
+      }
+      input[type='number'] {
+        width: 66px;
+        padding: 5px;
+      }
+      main {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+      }
+      .tools {
+        width: 112px;
+        flex: none;
+        overflow: auto;
+        background: #22262e;
+        border-right: 1px solid #3d4350;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .tools button {
+        text-align: left;
+        padding: 8px 6px;
+      }
+      .tools small {
+        color: #aeb6c4;
+        margin: 8px 0 0;
+      }
+      .viewport {
+        overflow: auto;
+        flex: 1;
+        min-width: 0;
+        overscroll-behavior: contain;
+        background: #111318;
+        display: flex;
+        align-items: safe center;
+        justify-content: safe center;
+      }
+      .stage {
+        position: relative;
+        flex: none;
+        box-shadow: 0 3px 22px #0008;
+        background-color: white;
+        background-image: conic-gradient(#d3d3d3 25%, white 0 50%, #d3d3d3 0 75%, white 0);
+        background-size: 20px 20px;
+        touch-action: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        image-rendering: auto;
+      }
+      .stage canvas + canvas {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      footer {
+        border-top: 1px solid #3d4350;
+        border-bottom: 0;
+        font-size: 12px;
+        color: #c5cbd4;
+        justify-content: space-between;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 660px) {
+        .tools {
+          width: 86px;
+          padding: 4px;
+        }
+        .tools button {
+          font-size: 12px;
+        }
+        .options {
+          gap: 6px;
+          padding: 6px;
+        }
+        .options input[type='range'] {
+          width: 70px;
+        }
+        header button {
+          padding: 6px;
+        }
+        header a {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Paint</strong><a href="/">Workbench Soft</a><button id="new">New</button
+      ><button id="open">Open image</button><input id="file" type="file" accept="image/*" hidden /><button id="save">
+        Download PNG</button
+      ><button id="undo" title="Ctrl/⌘+Z">Undo</button><button id="redo" title="Ctrl/⌘+Shift+Z">Redo</button
+      ><button id="fit">Fit</button><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span
+      ><button id="plus" aria-label="Zoom in">+</button>
+    </header>
+    <div class="options" aria-label="Tool options">
+      <label>Color <input id="color" type="color" value="#20232a" /></label>
+      <label
+        >Size <input id="size" type="range" min="1" max="200" value="16" /><output id="sizeValue">16 px</output></label
+      >
+      <label
+        >Opacity <input id="opacity" type="range" min="1" max="100" value="100" /><output id="opacityValue"
+          >100%</output
+        ></label
+      >
+      <label id="featherOption" hidden
+        >Feather <input id="feather" type="range" min="0" max="100" value="50" /><output id="featherValue"
+          >50%</output
+        ></label
+      >
+      <label id="toleranceOption" hidden
+        >Tolerance <input id="tolerance" type="range" min="0" max="255" value="32" /><output id="toleranceValue"
+          >32</output
+        ></label
+      >
+      <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
+      <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
+      <button id="sample" hidden>Set clone source</button>
+      <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
+      ><button id="clear">Delete selection</button>
+    </div>
+    <main>
+      <nav class="tools" aria-label="Painting tools">
+        <small>Draw</small>
+        <button data-tool="brush" aria-pressed="true">Brush · B</button>
+        <button data-tool="pencil" aria-pressed="false">Pencil · P</button>
+        <button data-tool="eraser" aria-pressed="false">Eraser · E</button>
+        <button data-tool="clone" aria-pressed="false">Clone · C</button>
+        <small>Select</small>
+        <button data-tool="rectSelect" aria-pressed="false">Rectangle · M</button>
+        <button data-tool="ellipseSelect" aria-pressed="false">Ellipse</button>
+        <button data-tool="lasso" aria-pressed="false">Lasso · L</button>
+        <button data-tool="wand" aria-pressed="false">Magic wand · W</button>
+        <small>Shapes</small>
+        <button data-tool="rect" aria-pressed="false">Rectangle</button>
+        <button data-tool="ellipse" aria-pressed="false">Ellipse</button>
+        <button data-tool="line" aria-pressed="false">Line</button>
+        <button data-tool="arrow" aria-pressed="false">Arrow</button>
+        <small>View</small>
+        <button data-tool="hand" aria-pressed="false">Hand · H</button>
+      </nav>
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
+          <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
+          ><canvas id="overlay" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span id="status" role="status">Draw with the brush. Images stay on your device.</span
+      ><span id="dimensions"></span>
+    </footer>
+    <script type="module">
+      import { shapePoints } from './drawing-core.js';
+      ('use strict');
+      function flood(data, w, h, x, y, tolerance, contiguous) {
+        const result = new Uint8Array(w * h);
+        if (x < 0 || x >= w || y < 0 || y >= h) return result;
+        const seed = y * w + x,
+          offset = seed * 4;
+        const matches = (i) => {
+          const p = i * 4;
+          return (
+            Math.max(
+              Math.abs(data[p] - data[offset]),
+              Math.abs(data[p + 1] - data[offset + 1]),
+              Math.abs(data[p + 2] - data[offset + 2]),
+              Math.abs(data[p + 3] - data[offset + 3]),
+            ) <= tolerance
+          );
+        };
+        if (!contiguous) {
+          for (let i = 0; i < result.length; i++) if (matches(i)) result[i] = 255;
+          return result;
+        }
+        const queue = new Int32Array(w * h);
+        let head = 0,
+          tail = 0;
+        const visit = (i) => {
+          if (!result[i] && matches(i)) {
+            result[i] = 255;
+            queue[tail++] = i;
+          }
+        };
+        visit(seed);
+        while (head < tail) {
+          const i = queue[head++];
+          if (i % w > 0) visit(i - 1);
+          if (i % w < w - 1) visit(i + 1);
+          if (i >= w) visit(i - w);
+          if (i + w < w * h) visit(i + w);
+        }
+        return result;
+      }
+      const $ = (id) => document.getElementById(id);
+      const image = $('image'),
+        ctx = image.getContext('2d', { willReadFrequently: true }),
+        overlay = $('overlay'),
+        oc = overlay.getContext('2d'),
+        stage = $('stage'),
+        viewport = $('viewport');
+      const makeCanvas = () => document.createElement('canvas');
+      const layer = makeCanvas(),
+        lc = layer.getContext('2d'),
+        mask = makeCanvas(),
+        mc = mask.getContext('2d'),
+        snapshot = makeCanvas(),
+        sc = snapshot.getContext('2d'),
+        dab = makeCanvas();
+      let tool = 'brush',
+        zoom = 1,
+        selected = false,
+        source = null,
+        sampling = false,
+        gesture = null,
+        history = [],
+        future = [],
+        space = false;
+      const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']),
+        selections = new Set(['rectSelect', 'ellipseSelect', 'lasso']);
+      const value = (id) => Number($(id).value),
+        say = (message) => {
+          $('status').textContent = message;
+        };
+      const maxPixels = 8000000;
+      function refreshHistory() {
+        $('undo').disabled = !history.length;
+        $('redo').disabled = !future.length;
+      }
+      function capture() {
+        return ctx.getImageData(0, 0, image.width, image.height);
+      }
+      function remember(before) {
+        history.push(before);
+        while (
+          history.length > 25 ||
+          (history.reduce((n, x) => n + x.data.byteLength, 0) > 96 * 1024 * 1024 && history.length > 1)
+        )
+          history.shift();
+        future = [];
+        refreshHistory();
+      }
+      function resetCanvas(w, h) {
+        for (const c of [image, overlay, layer, mask, snapshot]) {
+          c.width = w;
+          c.height = h;
+        }
+        selected = false;
+        source = null;
+        sampling = false;
+        history = [];
+        future = [];
+        refreshHistory();
+        renderOverlay();
+        fit();
+      }
+      function restore(data) {
+        if (image.width !== data.width || image.height !== data.height) resetCanvas(data.width, data.height);
+        ctx.putImageData(data, 0, 0);
+      }
+      function undo() {
+        if (gesture || !history.length) return;
+        const data = history.pop();
+        future.push(capture());
+        restore(data);
+        refreshHistory();
+      }
+      function redo() {
+        if (gesture || !future.length) return;
+        const data = future.pop();
+        history.push(capture());
+        restore(data);
+        refreshHistory();
+      }
+      function setZoom(z) {
+        zoom = Math.max(0.1, Math.min(8, z));
+        stage.style.width = image.width * zoom + 'px';
+        stage.style.height = image.height * zoom + 'px';
+        $('zoom').textContent = Math.round(zoom * 100) + '%';
+        $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+      }
+      function fit() {
+        setZoom(Math.min(1, (viewport.clientWidth - 24) / image.width, (viewport.clientHeight - 24) / image.height));
+      }
+      function point(e) {
+        const r = image.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) * image.width) / r.width,
+          y: ((e.clientY - r.top) * image.height) / r.height,
+        };
+      }
+      function choose(t) {
+        if (gesture) return;
+        tool = t;
+        sampling = false;
+        for (const b of document.querySelectorAll('[data-tool]'))
+          b.setAttribute('aria-pressed', String(b.dataset.tool === t));
+        $('featherOption').hidden = t !== 'clone';
+        $('sample').hidden = t !== 'clone';
+        $('toleranceOption').hidden = t !== 'wand';
+        $('contiguousOption').hidden = t !== 'wand';
+        $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
+        stage.style.cursor = t === 'hand' ? 'grab' : 'crosshair';
+        say(
+          t === 'clone'
+            ? 'Alt-click or Set clone source, then paint to copy pixels.'
+            : t === 'wand'
+              ? 'Click a color to select similar pixels.'
+              : selections.has(t)
+                ? 'Drag to select. Hold Shift to add, Alt to subtract.'
+                : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
+        );
+        renderOverlay();
+      }
+      function clearMask() {
+        mc.clearRect(0, 0, mask.width, mask.height);
+        selected = false;
+        renderOverlay();
+      }
+      function applySelection(draw, mode) {
+        mc.save();
+        if (mode === 'replace') mc.clearRect(0, 0, mask.width, mask.height);
+        mc.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
+        draw(mc);
+        mc.restore();
+        selected = true;
+        renderOverlay();
+      }
+      function maskMode(e) {
+        return e.altKey ? 'subtract' : e.shiftKey ? 'add' : 'replace';
+      }
+      function renderOverlay() {
+        oc.clearRect(0, 0, overlay.width, overlay.height);
+        if (selected) {
+          oc.drawImage(mask, 0, 0);
+          oc.globalCompositeOperation = 'source-in';
+          oc.fillStyle = 'rgba(50,130,255,.22)';
+          oc.fillRect(0, 0, overlay.width, overlay.height);
+          oc.globalCompositeOperation = 'source-over';
+        }
+        if (tool === 'clone' && source) {
+          oc.strokeStyle = '#fff';
+          oc.lineWidth = 3 / zoom;
+          oc.beginPath();
+          oc.moveTo(source.x - 8 / zoom, source.y);
+          oc.lineTo(source.x + 8 / zoom, source.y);
+          oc.moveTo(source.x, source.y - 8 / zoom);
+          oc.lineTo(source.x, source.y + 8 / zoom);
+          oc.stroke();
+          oc.strokeStyle = '#111';
+          oc.lineWidth = 1 / zoom;
+          oc.stroke();
+        }
+      }
+      function selectionPath(c, t, a, b, points) {
+        c.beginPath();
+        if (t === 'lasso') {
+          c.moveTo(a.x, a.y);
+          for (const p of points) c.lineTo(p.x, p.y);
+          c.closePath();
+        } else if (t === 'ellipseSelect') {
+          c.ellipse(
+            (a.x + b.x) / 2,
+            (a.y + b.y) / 2,
+            Math.abs(b.x - a.x) / 2,
+            Math.abs(b.y - a.y) / 2,
+            0,
+            0,
+            Math.PI * 2,
+          );
+        } else c.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+      }
+      function wand(p, mode) {
+        const w = image.width,
+          h = image.height;
+        const bits = flood(
+          capture().data,
+          w,
+          h,
+          Math.floor(p.x),
+          Math.floor(p.y),
+          value('tolerance'),
+          $('contiguous').checked,
+        );
+        const tmp = makeCanvas();
+        tmp.width = w;
+        tmp.height = h;
+        const tc = tmp.getContext('2d'),
+          pixels = tc.createImageData(w, h);
+        for (let i = 0; i < bits.length; i++) pixels.data[i * 4 + 3] = bits[i];
+        tc.putImageData(pixels, 0, 0);
+        applySelection((c) => c.drawImage(tmp, 0, 0), mode);
+        say('Magic selection active. Shift adds; Alt subtracts.');
+      }
+      function clearLayer() {
+        lc.clearRect(0, 0, layer.width, layer.height);
+      }
+      function composite(before, erase, opacity) {
+        ctx.putImageData(before, 0, 0);
+        if (selected) {
+          lc.globalCompositeOperation = 'destination-in';
+          lc.drawImage(mask, 0, 0);
+          lc.globalCompositeOperation = 'source-over';
+        }
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+        ctx.drawImage(layer, 0, 0);
+        ctx.restore();
+      }
+      function stroke(c, a, b, width, color) {
+        c.strokeStyle = color;
+        c.fillStyle = color;
+        c.lineWidth = width;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(a.x, a.y);
+        c.lineTo(b.x, b.y);
+        c.stroke();
+        if (a.x === b.x && a.y === b.y) {
+          c.beginPath();
+          c.arc(a.x, a.y, width / 2, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      function cloneDab(p, g) {
+        const r = g.width / 2,
+          d = Math.ceil(g.width) + 2;
+        if (dab.width !== d || dab.height !== d) {
+          dab.width = d;
+          dab.height = d;
+        }
+        const dc = dab.getContext('2d');
+        dc.clearRect(0, 0, d, d);
+        const center = d / 2;
+        dc.drawImage(snapshot, -(p.x + g.offset.x - center), -(p.y + g.offset.y - center));
+        dc.globalCompositeOperation = 'destination-in';
+        const inner = r * (1 - g.feather);
+        if (inner < r) {
+          const gradient = dc.createRadialGradient(center, center, inner, center, center, r);
+          gradient.addColorStop(0, '#fff');
+          gradient.addColorStop(1, '#ffffff00');
+          dc.fillStyle = gradient;
+          dc.fillRect(0, 0, d, d);
+        } else {
+          dc.fillStyle = '#fff';
+          dc.beginPath();
+          dc.arc(center, center, r, 0, Math.PI * 2);
+          dc.fill();
+        }
+        dc.globalCompositeOperation = 'source-over';
+        lc.drawImage(dab, p.x - center, p.y - center);
+      }
+      function cloneLine(a, b, g) {
+        const distance = Math.hypot(b.x - a.x, b.y - a.y),
+          steps = Math.max(1, Math.ceil(distance / Math.max(1, g.width * 0.12)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          cloneDab({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, g);
+        }
+      }
+      function shape(c, t, a, b, g) {
+        c.strokeStyle = g.color;
+        c.fillStyle = g.color;
+        c.lineWidth = g.width;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        const w = layer.width,
+          h = layer.height,
+          kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
+        const normalize = (p) => ({ x: p.x / w, y: p.y / h });
+        const points = shapePoints(kind, normalize(a), normalize(b), w / h, {
+          clamp: false,
+          circleSteps: 256,
+          headShare: 1,
+          headMax: Math.max(10, g.width * 3) / h,
+        });
+        c.beginPath();
+        for (const [i, p] of points.entries()) {
+          if (i === 0) c.moveTo(p.x * w, p.y * h);
+          else c.lineTo(p.x * w, p.y * h);
+        }
+        if (t === 'rect' || t === 'ellipse') c.closePath();
+        if (g.filled && (t === 'rect' || t === 'ellipse')) c.fill();
+        else c.stroke();
+      }
+      function start(e) {
+        if (gesture || (e.button !== 0 && e.button !== 1)) return;
+        stage.focus({ preventScroll: true });
+        const p = point(e);
+        if (tool === 'hand' || space || e.button === 1) {
+          gesture = { kind: 'pan', x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+          stage.setPointerCapture(e.pointerId);
+          return;
+        }
+        if (tool === 'clone' && (e.altKey || sampling)) {
+          source = p;
+          sampling = false;
+          say('Clone source set. Drag to copy from the sampled area.');
+          renderOverlay();
+          return;
+        }
+        if (tool === 'wand') {
+          wand(p, maskMode(e));
+          return;
+        }
+        if (tool === 'clone' && !source) {
+          say('Set a clone source first: Alt-click or press Set clone source.');
+          return;
+        }
+        const g = {
+          kind: tool,
+          start: p,
+          last: p,
+          points: [p],
+          mode: maskMode(e),
+          width: tool === 'pencil' ? Math.min(3, value('size')) : value('size'),
+          color: $('color').value,
+          opacity: value('opacity') / 100,
+          feather: value('feather') / 100,
+          filled: $('filled').checked,
+          pointerId: e.pointerId,
+        };
+        gesture = g;
+        stage.setPointerCapture(e.pointerId);
+        if (selections.has(tool)) return;
+        g.before = capture();
+        clearLayer();
+        if (tool === 'clone') {
+          sc.clearRect(0, 0, snapshot.width, snapshot.height);
+          sc.drawImage(image, 0, 0);
+          g.offset = { x: source.x - p.x, y: source.y - p.y };
+          cloneDab(p, g);
+        } else if (!shapes.has(tool)) stroke(lc, p, p, g.width, g.color);
+        composite(g.before, tool === 'eraser', g.opacity);
+      }
+      function move(e) {
+        const g = gesture;
+        if (!g) return;
+        if (g.kind === 'pan') {
+          viewport.scrollLeft = g.left + g.x - e.clientX;
+          viewport.scrollTop = g.top + g.y - e.clientY;
+          return;
+        }
+        if (g.pointerId !== e.pointerId) return;
+        const p = point(e);
+        if (selections.has(g.kind)) {
+          if (g.kind === 'lasso') g.points.push(p);
+          renderOverlay();
+          oc.save();
+          oc.strokeStyle = '#fff';
+          oc.lineWidth = 2 / zoom;
+          selectionPath(oc, g.kind, g.start, p, g.points);
+          oc.stroke();
+          oc.strokeStyle = '#111';
+          oc.lineWidth = 1 / zoom;
+          oc.setLineDash([5 / zoom, 4 / zoom]);
+          oc.stroke();
+          oc.restore();
+        } else {
+          if (shapes.has(g.kind)) {
+            clearLayer();
+            shape(lc, g.kind, g.start, p, g);
+          } else if (g.kind === 'clone') cloneLine(g.last, p, g);
+          else stroke(lc, g.last, p, g.width, g.color);
+          composite(g.before, g.kind === 'eraser', g.opacity);
+        }
+        g.last = p;
+      }
+      function finish(e, cancel = false) {
+        const g = gesture;
+        if (!g || (g.kind !== 'pan' && g.pointerId !== e.pointerId)) return;
+        if (!cancel && g.kind !== 'pan') move(e);
+        gesture = null;
+        if (g.kind === 'pan') return;
+        if (selections.has(g.kind)) {
+          if (!cancel)
+            applySelection((c) => {
+              selectionPath(c, g.kind, g.start, g.last, g.points);
+              c.fillStyle = '#fff';
+              c.fill();
+            }, g.mode);
+          else renderOverlay();
+        } else if (cancel) {
+          ctx.putImageData(g.before, 0, 0);
+        } else remember(g.before);
+        clearLayer();
+        renderOverlay();
+      }
+      stage.addEventListener('pointerdown', start);
+      stage.addEventListener('pointermove', move);
+      stage.addEventListener('pointerup', (e) => finish(e));
+      stage.addEventListener('pointercancel', (e) => finish(e, true));
+      stage.addEventListener('lostpointercapture', (e) => finish(e, true));
+      stage.addEventListener('contextmenu', (e) => e.preventDefault());
+      function deleteSelection() {
+        if (gesture || !selected) {
+          say('Select an area before deleting.');
+          return;
+        }
+        remember(capture());
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(mask, 0, 0);
+        ctx.restore();
+      }
+      function selectAll() {
+        applySelection((c) => {
+          c.fillStyle = '#fff';
+          c.fillRect(0, 0, mask.width, mask.height);
+        }, 'replace');
+      }
+      function invert() {
+        if (!selected) {
+          selectAll();
+          return;
+        }
+        mc.save();
+        mc.globalCompositeOperation = 'xor';
+        mc.fillStyle = '#fff';
+        mc.fillRect(0, 0, mask.width, mask.height);
+        mc.restore();
+        renderOverlay();
+      }
+      function openFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        if (gesture) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth,
+              h = img.naturalHeight;
+            if (w * h > maxPixels || w > 8192 || h > 8192) {
+              say('Image too large. Maximum 8 megapixels and 8192 px per side.');
+              return;
+            }
+            if (!confirm('Replace the current image? Unsaved changes will be lost.')) return;
+            resetCanvas(w, h);
+            ctx.drawImage(img, 0, 0);
+            say('Image opened locally.');
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          say('Could not open that image.');
+        };
+        img.src = url;
+      }
+      function newImage() {
+        if (gesture) return;
+        const w = Number(prompt('Canvas width in pixels', '960')),
+          h = Number(prompt('Canvas height in pixels', '600'));
+        if (
+          !Number.isInteger(w) ||
+          !Number.isInteger(h) ||
+          w < 1 ||
+          h < 1 ||
+          w * h > maxPixels ||
+          w > 8192 ||
+          h > 8192
+        ) {
+          say('Enter a valid size, up to 8 megapixels.');
+          return;
+        }
+        if (!confirm('Create a blank image? Unsaved changes will be lost.')) return;
+        resetCanvas(w, h);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      function download() {
+        if (gesture) return;
+        image.toBlob((blob) => {
+          if (!blob) {
+            say('Could not export image.');
+            return;
+          }
+          const url = URL.createObjectURL(blob),
+            a = document.createElement('a');
+          a.href = url;
+          a.download = 'paint.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+      }
+      for (const b of document.querySelectorAll('[data-tool]'))
+        b.addEventListener('click', () => choose(b.dataset.tool));
+      for (const [id, suffix] of [
+        ['size', ' px'],
+        ['opacity', '%'],
+        ['feather', '%'],
+        ['tolerance', ''],
+      ])
+        $(id).addEventListener('input', () => {
+          $(id + 'Value').textContent = $(id).value + suffix;
+        });
+      $('new').onclick = newImage;
+      $('open').onclick = () => $('file').click();
+      $('file').onchange = (e) => {
+        openFile(e.target.files[0]);
+        e.target.value = '';
+      };
+      $('save').onclick = download;
+      $('undo').onclick = undo;
+      $('redo').onclick = redo;
+      $('fit').onclick = fit;
+      $('minus').onclick = () => setZoom(zoom / 1.25);
+      $('plus').onclick = () => setZoom(zoom * 1.25);
+      $('sample').onclick = () => {
+        sampling = true;
+        say('Click the image to set the clone source.');
+      };
+      $('all').onclick = selectAll;
+      $('invert').onclick = invert;
+      $('deselect').onclick = clearMask;
+      $('clear').onclick = deleteSelection;
+      viewport.addEventListener(
+        'wheel',
+        (e) => {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+          }
+        },
+        { passive: false },
+      );
+      viewport.addEventListener('dragover', (e) => e.preventDefault());
+      viewport.addEventListener('drop', (e) => {
+        e.preventDefault();
+        openFile(e.dataTransfer.files[0]);
+      });
+      document.addEventListener('paste', (e) => {
+        const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
+        if (file) {
+          e.preventDefault();
+          openFile(file);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
+        const key = e.key.toLowerCase(),
+          mod = e.ctrlKey || e.metaKey;
+        if (mod) {
+          if (key === 'z') {
+            e.preventDefault();
+            if (e.shiftKey) redo();
+            else undo();
+          } else if (key === 'y') {
+            e.preventDefault();
+            redo();
+          } else if (key === 'a') {
+            e.preventDefault();
+            selectAll();
+          } else if (key === 'd') {
+            e.preventDefault();
+            clearMask();
+          } else if (key === 's') {
+            e.preventDefault();
+            download();
+          }
+          return;
+        }
+        if (e.code === 'Space') {
+          e.preventDefault();
+          space = true;
+          return;
+        }
+        if (key === 'escape') {
+          clearMask();
+          sampling = false;
+        } else if (key === 'delete' || key === 'backspace') {
+          e.preventDefault();
+          deleteSelection();
+        } else {
+          const keys = {
+            b: 'brush',
+            p: 'pencil',
+            e: 'eraser',
+            c: 'clone',
+            m: 'rectSelect',
+            l: 'lasso',
+            w: 'wand',
+            h: 'hand',
+          };
+          if (keys[key]) choose(keys[key]);
+        }
+      });
+      document.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') space = false;
+      });
+      window.addEventListener('blur', () => {
+        space = false;
+      });
+      resetCanvas(960, 600);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, image.width, image.height);
+      choose('brush');
+    </script>
+  </body>
 </html>

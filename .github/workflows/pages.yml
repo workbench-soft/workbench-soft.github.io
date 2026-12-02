@@ -72,16 +72,6 @@ jobs:
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
       - run: |
           mise x -- pnpm install --frozen-lockfile
-          pnpm exec oxfmt public/paint/index.html src/pages/paint/drawing-core.js.ts package.json
-          echo PAINT_FORMAT_BEGIN
-          base64 -w 0 public/paint/index.html; echo
-          echo PAINT_FORMAT_END
-          echo ENDPOINT_FORMAT_BEGIN
-          base64 -w 0 src/pages/paint/drawing-core.js.ts; echo
-          echo ENDPOINT_FORMAT_END
-          echo MANIFEST_FORMAT_BEGIN
-          base64 -w 0 package.json; echo
-          echo MANIFEST_FORMAT_END
           mise run lint
           mise run test
           mise run check
