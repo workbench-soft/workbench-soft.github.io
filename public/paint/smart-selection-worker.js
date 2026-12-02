@@ -1,5 +1,6 @@
 // Point-prompted object segmentation. Images never leave this worker.
 import { bestObjectMask } from './smart-selection-mask.js';
+import { fastObjectMask } from './modules/smart-fast-selection.js';
 
 const modelId = 'Xenova/slimsam-77-uniform';
 let runtime;
@@ -33,7 +34,14 @@ async function loadRuntime() {
   return runtime;
 }
 
-async function segment({ id, key, rgba, w, h, x, y }) {
+async function segment({ id, key, rgba, w, h, x, y, method }) {
+  if (method !== 'ai') {
+    if (!rgba || rgba.length !== w * h * 4) throw new Error('Image data unavailable. Please retry.');
+    const mask = fastObjectMask(rgba, w, h, x, y);
+    if (!mask) throw new Error('No clear foreground found. Click a contrasting stroke or choose AI mode.');
+    if (id === latestRequest) self.postMessage({ id, w, h, mask }, [mask.buffer]);
+    return;
+  }
   const { model, processor, RawImage, Tensor } = await loadRuntime();
   if (cached?.key !== key) {
     if (!rgba || rgba.length !== w * h * 4) throw new Error('Image data unavailable. Please retry.');
@@ -76,7 +84,7 @@ async function segment({ id, key, rgba, w, h, x, y }) {
 self.onmessage = ({ data }) => {
   latestRequest = data.id;
   if (data.rgba) latestFrame = { key: data.key, rgba: data.rgba };
-  const prompt = { id: data.id, key: data.key, w: data.w, h: data.h, x: data.x, y: data.y };
+  const prompt = { id: data.id, key: data.key, w: data.w, h: data.h, x: data.x, y: data.y, method: data.method };
   queue = queue
     .then(() => {
       if (prompt.id === latestRequest) {
