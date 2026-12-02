@@ -380,10 +380,22 @@
       #transformFrame [data-transform-corner='2'] {
         cursor: nesw-resize;
       }
-      #transformFrame [data-transform-corner='0'] { top: 0; left: 0; }
-      #transformFrame [data-transform-corner='1'] { top: 0; left: 100%; }
-      #transformFrame [data-transform-corner='2'] { top: 100%; left: 0; }
-      #transformFrame [data-transform-corner='3'] { top: 100%; left: 100%; }
+      #transformFrame [data-transform-corner='0'] {
+        top: 0;
+        left: 0;
+      }
+      #transformFrame [data-transform-corner='1'] {
+        top: 0;
+        left: 100%;
+      }
+      #transformFrame [data-transform-corner='2'] {
+        top: 100%;
+        left: 0;
+      }
+      #transformFrame [data-transform-corner='3'] {
+        top: 100%;
+        left: 100%;
+      }
       .resize-handle {
         position: absolute;
         width: 12px;
@@ -2396,9 +2408,10 @@
           return;
         }
         const explicitCorner = e.target.closest('[data-transform-corner]')?.dataset.transformCorner;
-        const handle = explicitCorner === undefined
-          ? corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom)
-          : Number(explicitCorner);
+        const handle =
+          explicitCorner === undefined
+            ? corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom)
+            : Number(explicitCorner);
         if (handle < 0 && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)) return;
         const before = prepareEdit();
         gesture = {
@@ -2758,8 +2771,12 @@
         resizeViewport();
       }
       function shouldDeferTouch(e) {
-        return stage.contains(e.target) && !e.target.closest('[data-corner], [data-transform-corner]') &&
-          !space && (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && (sampling || e.altKey)));
+        return (
+          stage.contains(e.target) &&
+          !e.target.closest('[data-corner], [data-transform-corner]') &&
+          !space &&
+          (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && (sampling || e.altKey)))
+        );
       }
       function pinchMetrics() {
         const [a, b] = [...touches.values()];
@@ -2787,9 +2804,7 @@
             return;
           }
           // Click-only tools must not sample or select before a possible pinch.
-          if (
-            shouldDeferTouch(e)
-          ) {
+          if (shouldDeferTouch(e)) {
             pendingTouch = e;
             viewport.setPointerCapture(e.pointerId);
             return;

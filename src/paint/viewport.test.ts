@@ -140,7 +140,10 @@ describe('Paint viewport', () => {
 describe('Paint viewport overlays and touch routing', () => {
   it('positions transform controls in screen coordinates without repainting a canvas', () => {
     const frame = { hidden: true, style: {} };
-    const code = html.slice(html.indexOf('      function refreshTransformFrame()'), html.indexOf('      function renderOverlay()'));
+    const code = html.slice(
+      html.indexOf('      function refreshTransformFrame()'),
+      html.indexOf('      function renderOverlay()'),
+    );
     const api = runInNewContext(
       `
       let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false;
@@ -155,14 +158,20 @@ describe('Paint viewport overlays and touch routing', () => {
     expect(frame).toMatchObject({ hidden: false, style: { left: '10px', top: '20px', width: '60px', height: '30px' } });
     api.setZoom(8);
     api.refreshTransformFrame();
-    expect(frame).toMatchObject({ hidden: false, style: { left: '80px', top: '160px', width: '480px', height: '240px' } });
+    expect(frame).toMatchObject({
+      hidden: false,
+      style: { left: '80px', top: '160px', width: '480px', height: '240px' },
+    });
     api.setNavigation(true);
     api.refreshTransformFrame();
     expect(frame.hidden).toBe(true);
   });
 
   it('starts corner drags immediately instead of treating them as deferred taps', () => {
-    const code = html.slice(html.indexOf('      function shouldDeferTouch(e)'), html.indexOf('      function pinchMetrics()'));
+    const code = html.slice(
+      html.indexOf('      function shouldDeferTouch(e)'),
+      html.indexOf('      function pinchMetrics()'),
+    );
     const api = runInNewContext(
       `
       let tool = 'wand', space = false, sampling = false;
