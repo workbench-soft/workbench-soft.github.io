@@ -507,8 +507,8 @@
           background: var(--gold);
         }
         .tools button:nth-of-type(6),
-        .tools button:nth-of-type(10),
-        .tools button:nth-of-type(14) {
+        .tools button:nth-of-type(12),
+        .tools button:nth-of-type(16) {
           margin-top: 8px;
         }
         .options {
@@ -572,6 +572,19 @@
           display: none;
         }
       }
+      .layer-panel { display: flex; flex-direction: column; gap: 8px; }
+      .layer-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+      .layer-actions button { flex: 1; min-height: 30px; padding: 4px 7px; font-size: 12px; }
+      .layer-list { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+      .layer-row { display: flex; align-items: center; gap: 3px; border: 1px solid var(--rule); border-radius: 5px; padding: 3px; }
+      .layer-row[data-active="true"] { border-color: var(--gold); background: #413726; }
+      .layer-row[data-drop="true"] { outline: 2px solid var(--gold); outline-offset: -2px; }
+      .layer-row button { min-height: 30px; padding: 4px; flex: none; font-size: 12px; }
+      .layer-row .layer-select { min-width: 0; flex: 1; justify-content: flex-start; border: 0; background: transparent; }
+      .layer-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .layer-thumb { width: 36px; height: 30px; object-fit: contain; flex: none; background: repeating-conic-gradient(#888 0% 25%, #ccc 0% 50%) 50% / 10px 10px; border-radius: 2px; }
+      #layerBlend { min-width: 0; max-width: 140px; }
+      .layer-panel .guide { margin: 0; font-size: 11px; }
     </style>
   </head>
   <body>
@@ -782,6 +795,12 @@
             <path d="m3 21 13-13 3 3L6 24m7-13 3 3M5 3v4M3 5h4m12-4v4m-2-2h4m0 13v4m-2-2h4" /></svg
           ><span>Magic wand</span><kbd>W</kbd>
         </button>
+        <button data-tool="smart" aria-pressed="false" aria-label="Smart selection · Q" title="Smart selection · Q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3 3"/><path d="m9 12 3-5 3 5-3 5z"/></svg><span>Smart select</span><kbd>Q</kbd>
+        </button>
+        <button data-tool="transform" aria-pressed="false" aria-label="Move and resize · V" title="Move and resize · V">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg><span>Transform</span><kbd>V</kbd>
+        </button>
         <small>Shapes</small>
         <button data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle">
           <svg
@@ -875,7 +894,47 @@
         </div>
       </div>
       <aside class="options" aria-label="Tool options">
-        <div class="eyebrow">Instrument</div>
+        <section class="layer-panel" aria-label="Layers">
+          <div class="eyebrow">Layers</div>
+          <label>Blend <select id="layerBlend">
+            <option value="source-over">Normal</option>
+            <option value="multiply">Multiply</option>
+            <option value="screen">Screen</option>
+            <option value="overlay">Overlay</option>
+            <option value="darken">Darken</option>
+            <option value="lighten">Lighten</option>
+            <option value="color-dodge">Color dodge</option>
+            <option value="color-burn">Color burn</option>
+            <option value="hard-light">Hard light</option>
+            <option value="soft-light">Soft light</option>
+            <option value="difference">Difference</option>
+            <option value="exclusion">Exclusion</option>
+            <option value="hue">Hue</option>
+            <option value="saturation">Saturation</option>
+            <option value="color">Color</option>
+            <option value="luminosity">Luminosity</option>
+          </select></label>
+          <label>Layer opacity <output id="layerOpacityValue">100%</output>
+            <input id="layerOpacity" type="range" min="0" max="100" value="100" /></label>
+          <div class="layer-list" id="layerList" aria-label="Layer stack"></div>
+          <div class="layer-actions">
+            <button id="layerAdd" title="New transparent layer">+ New</button>
+            <button id="layerDuplicate">Duplicate</button>
+            <button id="layerRename">Rename</button>
+            <button id="layerDelete">Delete</button>
+            <button id="layerUp" title="Move layer up" aria-label="Move layer up">↑</button>
+            <button id="layerDown" title="Move layer down" aria-label="Move layer down">↓</button>
+          </div>
+          <div class="layer-actions">
+            <button id="layerImport">Import layer</button>
+            <button id="projectSave">Save project</button>
+            <button id="projectOpen">Open project</button>
+          </div>
+          <input id="layerFile" type="file" accept="image/*" hidden />
+          <input id="projectFile" type="file" accept=".paint.json,application/json" hidden />
+          <p class="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
+        </section>
+        <div class="eyebrow section-label">Instrument</div>
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
         <div id="cloneState" hidden role="status"></div>
@@ -895,11 +954,10 @@
           <label for="textContent">Text</label>
           <textarea id="textContent" rows="3" placeholder="Type your text, then click the image"></textarea>
           <label>Font
-            <select id="textFont">
-              <option value="sans-serif">Sans serif</option>
-              <option value="serif">Serif</option>
-              <option value="monospace">Monospace</option>
-            </select>
+            <input id="textFont" type="text" list="textFonts" value="sans-serif" />
+            <datalist id="textFonts">
+              <option value="sans-serif"></option><option value="serif"></option><option value="monospace"></option>
+            </datalist>
           </label>
           <label><input id="textBold" type="checkbox" /> Bold</label>
           <label><input id="textItalic" type="checkbox" /> Italic</label>
@@ -922,10 +980,14 @@
             >32</output
           ></label
         >
+        <label id="smartOption" hidden>Smart select <select id="smartMode"><option value="foreground">Similar foreground</option><option value="background">Exclude sampled background</option></select></label>
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
         <button id="sample" hidden>Set clone source</button>
         <div class="eyebrow section-label">Selection</div>
+        <button id="liftCopy">Copy selection to layer</button>
+        <button id="liftCut">Move selection to layer</button>
+        <button id="editText" disabled>Edit text layer</button>
         <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
         ><button id="clear">Delete selection</button>
       </aside>
@@ -1036,7 +1098,7 @@
       }
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
-        ctx = image.getContext('2d', { willReadFrequently: true }),
+        displayCtx = image.getContext('2d'),
         overlay = $('overlay'),
         oc = overlay.getContext('2d'),
         stage = $('stage'),
@@ -1082,6 +1144,278 @@
           $('status').textContent = message;
         };
       const maxPixels = 8000000;
+      const maxLayerPixels = 32000000;
+      const maxLayers = 32;
+      let layers = [], activeId = 0, nextLayerId = 1, ctx, draggedLayer = null;
+      let opacityEdit = null, loadingProject = false;
+      const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
+      const activeLayer = () => layers.find((item) => item.id === activeId);
+      const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
+      function newLayer(name, w = image.width, h = image.height) {
+        const canvas = makeCanvas();
+        canvas.width = w;
+        canvas.height = h;
+        return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
+      }
+      function documentState() {
+        return { layers: layers.slice(), activeId };
+      }
+      function bindActive() {
+        ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
+      }
+      function renderDocument() {
+        displayCtx.clearRect(0, 0, image.width, image.height);
+        displayCtx.save();
+        for (const item of layers) {
+          if (!item.visible) continue;
+          displayCtx.globalAlpha = item.opacity;
+          displayCtx.globalCompositeOperation = item.blend;
+          displayCtx.drawImage(item.canvas, 0, 0);
+        }
+        displayCtx.restore();
+      }
+      function replaceActive(patch) {
+        layers = layers.map((item) => item.id === activeId ? { ...item, ...patch } : item);
+        bindActive();
+      }
+      // Copy on write: undo snapshots share unchanged layer canvases.
+      function prepareEdit() {
+        const before = documentState();
+        const canvas = makeCanvas();
+        canvas.width = image.width;
+        canvas.height = image.height;
+        canvas.getContext('2d', { willReadFrequently: true }).drawImage(activeLayer().canvas, 0, 0);
+        replaceActive({ canvas });
+        return before;
+      }
+      function layerRoom() {
+        if (layers.length >= maxLayers || (layers.length + 1) * image.width * image.height > maxLayerPixels) {
+          say('Layer limit reached for this canvas size.');
+          return false;
+        }
+        return true;
+      }
+      function settleOpacity() {
+        if (!opacityEdit) return;
+        const before = opacityEdit;
+        opacityEdit = null;
+        const previous = before.layers.find((item) => item.id === activeId);
+        if (previous && previous.opacity !== activeLayer().opacity) remember(before);
+      }
+      function changeLayers(action) {
+        if (gesture || loadingProject) return;
+        settleOpacity();
+        const before = documentState();
+        if (action() === false) return;
+        if (before.activeId !== activeId) { source = null; sampling = false; updateGuide(); }
+        bindActive();
+        remember(before);
+        renderDocument();
+        renderLayers();
+      }
+      function selectLayer(id) {
+        if (gesture || loadingProject || !layers.some((item) => item.id === id)) return;
+        settleOpacity();
+        if (activeId === id) return;
+        activeId = id;
+        bindActive();
+        source = null;
+        sampling = false;
+        updateGuide();
+        renderLayers();
+      }
+      function moveLayer(id, targetId) {
+        changeLayers(() => {
+          const from = layers.findIndex((item) => item.id === id);
+          const to = layers.findIndex((item) => item.id === targetId);
+          if (from < 0 || to < 0 || from === to) return false;
+          layers = layers.slice();
+          const [item] = layers.splice(from, 1);
+          layers.splice(to, 0, item);
+        });
+      }
+      function renameLayer() {
+        if (gesture || loadingProject) return;
+        const name = prompt('Layer name', activeLayer().name);
+        if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
+      }
+      function layerButton(label, title, action) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.title = title;
+        button.setAttribute('aria-label', title);
+        button.onclick = action;
+        return button;
+      }
+      function renderLayers() {
+        const list = $('layerList');
+        const scroll = list.scrollTop;
+        const focusKey = document.activeElement?.dataset.layerFocus;
+        list.replaceChildren();
+        for (const item of [...layers].reverse()) {
+          const row = document.createElement('div');
+          row.className = 'layer-row';
+          row.dataset.active = String(item.id === activeId);
+          row.draggable = true;
+          row.ondragstart = (e) => {
+            if (gesture || loadingProject) { e.preventDefault(); return; }
+            draggedLayer = item.id;
+            e.dataTransfer.setData('text/plain', String(item.id));
+            e.dataTransfer.effectAllowed = 'move';
+          };
+          row.ondragend = () => { draggedLayer = null; delete row.dataset.drop; };
+          row.ondragover = (e) => {
+            if (draggedLayer !== null) { e.preventDefault(); row.dataset.drop = 'true'; }
+          };
+          row.ondragleave = () => { delete row.dataset.drop; };
+          row.ondrop = (e) => {
+            if (draggedLayer === null) return;
+            e.preventDefault();
+            const id = draggedLayer;
+            draggedLayer = null;
+            moveLayer(id, item.id);
+          };
+          const visibility = layerButton(item.visible ? '◉' : '○', (item.visible ? 'Hide ' : 'Show ') + item.name,
+            () => changeLayers(() => { layers = layers.map((l) => l.id === item.id ? { ...l, visible: !l.visible } : l); }));
+          visibility.setAttribute('aria-pressed', String(item.visible));
+          visibility.dataset.layerFocus = item.id + '-visibility';
+          const lock = layerButton(item.locked ? '🔒' : '🔓', (item.locked ? 'Unlock ' : 'Lock ') + item.name,
+            () => changeLayers(() => { layers = layers.map((l) => l.id === item.id ? { ...l, locked: !l.locked } : l); }));
+          lock.setAttribute('aria-pressed', String(item.locked));
+          lock.dataset.layerFocus = item.id + '-lock';
+          const name = layerButton('', 'Select ' + item.name, () => selectLayer(item.id));
+          name.className = 'layer-select';
+          name.dataset.layerFocus = item.id + '-select';
+          name.setAttribute('aria-pressed', String(item.id === activeId));
+          name.ondblclick = () => { selectLayer(item.id); renameLayer(); };
+          const thumbnail = makeCanvas();
+          thumbnail.width = 36;
+          thumbnail.height = 30;
+          thumbnail.className = 'layer-thumb';
+          const scale = Math.min(36 / image.width, 30 / image.height);
+          const w = image.width * scale, h = image.height * scale;
+          thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
+          const text = document.createElement('span');
+          text.textContent = item.name;
+          name.append(thumbnail, text);
+          row.append(visibility, name, lock);
+          list.append(row);
+        }
+        list.scrollTop = scroll;
+        if (focusKey) Array.from(list.querySelectorAll('button')).find((b) => b.dataset.layerFocus === focusKey)?.focus({ preventScroll: true });
+        const item = activeLayer();
+        $('layerBlend').value = item.blend;
+        $('layerOpacity').value = Math.round(item.opacity * 100);
+        $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
+        $('editText').disabled = !item.text || !canEdit();
+        if (tool === 'transform') { transformBounds = pixelBounds(item.canvas); renderOverlay(); }
+        $('layerDelete').disabled = layers.length === 1 || item.locked;
+        $('layerUp').disabled = layers.at(-1).id === activeId;
+        $('layerDown').disabled = layers[0].id === activeId;
+      }
+      function addLayer(canvas, name) {
+        changeLayers(() => {
+          if (!layerRoom()) return false;
+          const item = newLayer(name || 'Layer ' + nextLayerId);
+          if (canvas) item.canvas.getContext('2d').drawImage(canvas, 0, 0);
+          layers = layers.slice();
+          layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+          activeId = item.id;
+        });
+      }
+      $('layerAdd').onclick = () => addLayer();
+      $('layerDuplicate').onclick = () => changeLayers(() => {
+        if (!layerRoom()) return false;
+        const original = activeLayer();
+        const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
+        layers = layers.slice();
+        layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+        activeId = item.id;
+      });
+      $('layerRename').onclick = renameLayer;
+      $('layerDelete').onclick = () => changeLayers(() => {
+        if (layers.length === 1 || activeLayer().locked) return false;
+        const index = layers.findIndex((item) => item.id === activeId);
+        layers = layers.filter((item) => item.id !== activeId);
+        activeId = layers[Math.min(index, layers.length - 1)].id;
+      });
+      $('layerUp').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id);
+      $('layerDown').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id);
+      $('layerBlend').onchange = () => changeLayers(() => replaceActive({ blend: $('layerBlend').value }));
+      $('layerOpacity').oninput = () => {
+        if (gesture || loadingProject) return;
+        opacityEdit ||= documentState();
+        replaceActive({ opacity: value('layerOpacity') / 100 });
+        $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
+        renderDocument();
+      };
+      $('layerOpacity').onchange = settleOpacity;
+      $('layerOpacity').onblur = settleOpacity;
+      $('layerImport').onclick = () => $('layerFile').click();
+      $('layerFile').onchange = (e) => {
+        openFile(e.target.files[0], true);
+        e.target.value = '';
+      };
+      $('projectOpen').onclick = () => $('projectFile').click();
+      $('projectFile').onchange = (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (file) openProject(file);
+      };
+      $('projectSave').onclick = () => {
+        if (gesture || loadingProject) return;
+        settleOpacity();
+        try {
+          const payload = { format: 'workbench-paint', version: 1, width: image.width, height: image.height,
+            active: layers.findIndex((l) => l.id === activeId),
+            layers: layers.map(({ canvas, id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })) };
+          const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'artwork.paint.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          say('Layered project saved.');
+        } catch { say('Could not save the layered project.'); }
+      };
+      async function openProject(file) {
+        if (gesture || loadingProject) return;
+        loadingProject = true;
+        try {
+          if (file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
+          const p = JSON.parse(await file.text());
+          const w = p.width, h = p.height;
+          if (p.format !== 'workbench-paint' || p.version !== 1 || !Number.isInteger(w) || !Number.isInteger(h) ||
+            w < 1 || h < 1 || w > 8192 || h > 8192 || w * h > maxPixels || !Array.isArray(p.layers) ||
+            p.layers.length < 1 || p.layers.length > maxLayers || w * h * p.layers.length > maxLayerPixels)
+            throw Error('Invalid project dimensions or layer count.');
+          const restored = [];
+          for (const m of p.layers) {
+            if (typeof m.name !== 'string' || typeof m.visible !== 'boolean' || typeof m.locked !== 'boolean' ||
+              typeof m.opacity !== 'number' || m.opacity < 0 || m.opacity > 1 || !blendModes.has(m.blend) ||
+              typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
+              throw Error('Invalid layer data.');
+            const bitmap = new Image();
+            bitmap.src = m.png;
+            await bitmap.decode();
+            if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
+            const item = newLayer(m.name.slice(0, 120), w, h);
+            item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            restored.push({ ...item, visible: m.visible, locked: m.locked, opacity: m.opacity, blend: m.blend,
+              text: validText(m.text) ? m.text : null });
+          }
+          if (!confirm('Open project? Unsaved changes will be lost.')) return;
+          resetCanvas(w, h);
+          layers = restored;
+          activeId = restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id;
+          bindActive();
+          renderDocument();
+          renderLayers();
+          say('Layered project opened.');
+        } catch (err) { say(err.message || 'Could not open project.'); }
+        finally { loadingProject = false; }
+      }
       function refreshHistory() {
         $('undo').disabled = !history.length;
         $('redo').disabled = !future.length;
@@ -1091,12 +1425,13 @@
       }
       function remember(before) {
         history.push(before);
-        while (
-          history.length > 25 ||
-          (history.reduce((n, x) => n + x.data.byteLength, 0) > 96 * 1024 * 1024 && history.length > 1)
-        )
-          history.shift();
         future = [];
+        const bytes = () => {
+          const current = new Set(layers.map((l) => l.canvas));
+          const old = new Set(history.flatMap((state) => state.layers.map((l) => l.canvas)));
+          return [...old].reduce((n, c) => n + (current.has(c) ? 0 : c.width * c.height * 4), 0);
+        };
+        while (history.length > 25 || (bytes() > 96 * 1024 * 1024 && history.length > 1)) history.shift();
         refreshHistory();
       }
       function resetCanvas(w, h) {
@@ -1104,6 +1439,10 @@
           c.width = w;
           c.height = h;
         }
+        opacityEdit = null;
+        layers = [newLayer('Background')];
+        activeId = layers[0].id;
+        bindActive();
         selected = false;
         selectionBounds = null;
         source = null;
@@ -1112,31 +1451,43 @@
         history = [];
         future = [];
         refreshHistory();
+        renderDocument();
+        renderLayers();
         renderOverlay();
         fit();
       }
-      function restore(data) {
-        if (image.width !== data.width || image.height !== data.height) resetCanvas(data.width, data.height);
-        ctx.putImageData(data, 0, 0);
+      function restore(state) {
+        layers = state.layers.slice();
+        activeId = state.activeId;
+        bindActive();
+        source = null;
+        sampling = false;
+        updateGuide();
+        renderDocument();
+        renderLayers();
       }
       function undo() {
-        if (gesture || !history.length) return;
-        const data = history.pop();
-        const current = capture();
-        if (resizeHistory.has(data)) resizeHistory.add(current);
+        if (gesture || loadingProject) return;
+        settleOpacity();
+        if (!history.length) return;
+        const state = history.pop();
+        const current = documentState();
+        if (resizeHistory.has(state)) resizeHistory.add(current);
         future.push(current);
-        restore(data);
-        if (resizeHistory.has(data)) clearMask();
+        restore(state);
+        if (resizeHistory.has(state)) clearMask();
         refreshHistory();
       }
       function redo() {
-        if (gesture || !future.length) return;
-        const data = future.pop();
-        const current = capture();
-        if (resizeHistory.has(data)) resizeHistory.add(current);
+        if (gesture || loadingProject) return;
+        settleOpacity();
+        if (!future.length) return;
+        const state = future.pop();
+        const current = documentState();
+        if (resizeHistory.has(state)) resizeHistory.add(current);
         history.push(current);
-        restore(data);
-        if (resizeHistory.has(data)) clearMask();
+        restore(state);
+        if (resizeHistory.has(state)) clearMask();
         refreshHistory();
       }
       function localPoint(e) {
@@ -1165,7 +1516,6 @@
         }
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
         refreshCloneIndicators();
-        refreshSelectionHandles();
       }
       function scheduleView() {
         if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
@@ -1234,6 +1584,8 @@
         line: 'Line',
         arrow: 'Arrow',
         hand: 'Hand',
+        smart: 'Smart selection',
+        transform: 'Move and resize',
       };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
       const cloneButton = document.querySelector('[data-tool="clone"]');
@@ -1274,8 +1626,11 @@
         viewport.style.cursor = moving ? 'grabbing' : 'grab';
         if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
+        else if (tool === 'transform') stage.style.cursor = 'move';
         else if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
+        if (tool === 'transform') renderOverlay();
+        else refreshSelectionHandles();
       }
       function setAltHeld(held) {
         if (altHeld === held) return;
@@ -1285,40 +1640,43 @@
       function trackClonePointer(e) {
         clonePointer = { clientX: e.clientX, clientY: e.clientY };
         setAltHeld(e.altKey);
-        if (tool === 'clone' && !gesture) refreshCloneIndicators();
+        if (tool === 'clone') refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         $('toolGuide').textContent =
           tool === 'text'
-            ? 'Type text, choose font, size and color, then click the image to place it. Undo removes the text.'
+            ? 'Type text, choose font, size and color, then click the image to create an editable text layer.'
             : tool === 'clone'
             ? '1. Hold ' +
               altKey +
               ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges. Shift locks stroke direction.'
+            : tool === 'smart'
+              ? 'Click the object color, or choose Exclude sampled background and click its background. First draw a rectangle or lasso to limit the search. Lift the selection into a layer.'
+            : tool === 'transform'
+              ? 'Drag the active layer to move it. Drag a corner to resize; hold Shift to preserve proportions.'
             : tool === 'wand'
               ? 'Click a color to select similar pixels. Shift + click adds; ' +
                 altKey +
                 ' + click subtracts. Adjust tolerance to refine.'
               : selections.has(tool)
-                ? 'Drag to select. Shift constrains the shape or direction; Ctrl draws from center. Drag a gold corner to resize selected pixels (Shift preserves ratio, Ctrl centers). Choose Add/Subtract in Mode.'
+                ? 'Drag to select. Shift constrains the shape; Ctrl draws from center. Gold corners resize selected pixels; choose Add or Subtract in Mode.'
                 : tool === 'hand'
                   ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Scroll to zoom around the pointer; pinch on touchscreens.'
                   : shapes.has(tool)
                     ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
                     : tool === 'eraser'
-                      ? 'Drag to erase pixels. Hold Shift to lock to an axis or diagonal.'
-                      : 'Drag to draw. Shift locks direction; Space pans.';
+                      ? 'Drag to erase pixels to transparency.'
+                      : 'Drag on the canvas to draw. Hold Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent =
-          sampling || altHeld
-            ? 'Sampling mode · click the source on the image'
-            : source
-              ? 'Source set · drag to clone, or sample again'
-              : 'No source yet · sample a point first';
+        $('cloneState').textContent = sampling || altHeld
+          ? 'Sampling mode · click the source on the image'
+          : source
+            ? 'Source set · drag to clone, or sample again'
+            : 'No source yet · sample a point first';
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
-        const drawing = !selections.has(tool) && tool !== 'wand' && tool !== 'hand';
+        const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
         $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
         $('sizeOption').hidden = !drawing;
         $('opacityOption').hidden = !drawing;
@@ -1330,12 +1688,14 @@
       function choose(t) {
         if (gesture) return;
         tool = t;
+        transformBounds = t === 'transform' ? pixelBounds(activeLayer().canvas) : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
         $('featherOption').hidden = t !== 'clone';
         $('sample').hidden = t !== 'clone';
-        $('toleranceOption').hidden = t !== 'wand';
+        $('toleranceOption').hidden = !['wand', 'smart'].includes(t);
+        $('smartOption').hidden = t !== 'smart';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
         say(
@@ -1367,7 +1727,7 @@
         renderOverlay();
       }
       function maskMode(e) {
-        return e.altKey ? 'subtract' : tool === 'wand' ? (e.shiftKey ? 'add' : 'replace') : $('selectionMode').value;
+        return e.altKey ? 'subtract' : ['wand', 'smart'].includes(tool) ? (e.shiftKey ? 'add' : 'replace') : $('selectionMode').value;
       }
       // Selection bounds use image pixels; zoom is applied only to the DOM handles.
       function updateSelectionBounds() {
@@ -1395,7 +1755,7 @@
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
         const b = gesture?.kind === 'resize' ? gesture.target : selectionBounds;
-        handles.hidden = !b || !(selections.has(tool) || tool === 'wand') || (!!gesture && gesture.kind !== 'resize');
+        handles.hidden = !b || !(selections.has(tool) || ['wand', 'smart'].includes(tool)) || (!!gesture && gesture.kind !== 'resize');
         if (handles.hidden) return;
         for (const handle of handles.querySelectorAll('[data-corner]')) {
           const corner = handle.dataset.corner;
@@ -1404,7 +1764,7 @@
         }
       }
       function startResize(e, p, corner) {
-        if (!selectionBounds) return;
+        if (!selectionBounds || !canEdit()) return;
         const b = selectionBounds;
         const pixels = makeCanvas();
         const stencil = makeCanvas();
@@ -1414,9 +1774,11 @@
         }
         stencil.getContext('2d').drawImage(mask, -b.x, -b.y);
         const pc = pixels.getContext('2d');
-        pc.drawImage(image, -b.x, -b.y);
+        pc.drawImage(activeLayer().canvas, -b.x, -b.y);
         pc.globalCompositeOperation = 'destination-in';
         pc.drawImage(stencil, 0, 0);
+        const documentBefore = prepareEdit();
+        replaceActive({ text: null });
         const before = capture();
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
@@ -1434,6 +1796,7 @@
           pixels,
           stencil,
           before,
+          documentBefore,
           base,
         };
         stage.setPointerCapture(e.pointerId);
@@ -1451,6 +1814,7 @@
         ctx.drawImage(g.pixels, b.x, b.y, b.w, b.h);
         mc.clearRect(0, 0, mask.width, mask.height);
         mc.drawImage(g.stencil, b.x, b.y, b.w, b.h);
+        renderDocument();
         renderOverlay();
       }
       function placeText(p) {
@@ -1460,21 +1824,19 @@
           say('Type text in the properties panel first.');
           return;
         }
-        const size = value('size');
-        const style = $('textItalic').checked ? 'italic ' : '';
-        const weight = $('textBold').checked ? 'bold ' : '';
-        const before = capture();
-        clearLayer();
-        lc.save();
-        lc.font = style + weight + size + 'px ' + $('textFont').value;
-        lc.fillStyle = $('color').value;
-        lc.textBaseline = 'top';
-        message.split('\n').forEach((line, i) => lc.fillText(line, p.x, p.y + i * size * 1.2));
-        lc.restore();
-        composite(before, false, value('opacity') / 100);
-        remember(before);
-        clearLayer();
-        say('Text placed. Undo to remove it.');
+        const metadata = { value: message, font: $('textFont').value.trim() || 'sans-serif',
+          color: $('color').value, x: p.x, y: p.y, sx: 1, sy: 1, size: value('size'),
+          bold: $('textBold').checked, italic: $('textItalic').checked };
+        if (!validText(metadata) || !layerRoom()) return;
+        changeLayers(() => {
+          const item = { ...newLayer(message.trim().slice(0, 40)), canvas: textCanvas(metadata),
+            text: metadata, opacity: value('opacity') / 100 };
+          layers = layers.slice();
+          layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+          activeId = item.id;
+        });
+        clearMask();
+        say('Editable text layer created.');
       }
       function renderOverlay() {
         oc.clearRect(0, 0, overlay.width, overlay.height);
@@ -1486,6 +1848,17 @@
           oc.globalCompositeOperation = 'source-over';
         }
         refreshSelectionHandles();
+        if (tool === 'transform') {
+          const b = gesture?.kind === 'transform' ? gesture.bounds : transformBounds;
+          if (!b) return;
+          oc.save();
+          oc.strokeStyle = '#ffda83';
+          oc.lineWidth = 1.5 / zoom;
+          oc.strokeRect(b.x, b.y, b.w, b.h);
+          oc.fillStyle = '#ffda83';
+          for (const p of corners(b)) oc.fillRect(p.x - 4 / zoom, p.y - 4 / zoom, 8 / zoom, 8 / zoom);
+          oc.restore();
+        }
       }
       function selectionPath(c, t, a, b, points) {
         c.beginPath();
@@ -1527,6 +1900,168 @@
         applySelection((c) => c.drawImage(tmp, 0, 0), mode);
         say('Magic selection active. Shift adds; Alt subtracts.');
       }
+      let transformBounds = null;
+      function pixelBounds(canvas) {
+        const w = canvas.width, h = canvas.height, data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+        let left = w, right = -1, top = h, bottom = -1;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          if (!data[(y * w + x) * 4 + 3]) continue;
+          left = Math.min(left, x); right = Math.max(right, x);
+          top = Math.min(top, y); bottom = Math.max(bottom, y);
+        }
+        return right < left ? null : { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
+      }
+      const corners = (b) => [
+        { x: b.x, y: b.y }, { x: b.x + b.w, y: b.y },
+        { x: b.x, y: b.y + b.h }, { x: b.x + b.w, y: b.y + b.h },
+      ];
+      function smartSelect(p, mode) {
+        const w = image.width, h = image.height;
+        const x = Math.floor(p.x), y = Math.floor(p.y);
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        const bits = flood(capture().data, w, h, x, y, value('tolerance'), false);
+        const scope = selected && mode === 'replace' ? mc.getImageData(0, 0, w, h).data : null;
+        const exclude = $('smartMode').value === 'background';
+        const pixels = mc.createImageData(w, h);
+        for (let i = 0; i < bits.length; i++) {
+          const a = exclude ? 255 - bits[i] : bits[i];
+          pixels.data[i * 4 + 3] = scope ? Math.min(a, scope[i * 4 + 3]) : a;
+        }
+        const tmp = makeCanvas();
+        tmp.width = w; tmp.height = h;
+        tmp.getContext('2d').putImageData(pixels, 0, 0);
+        applySelection((c) => c.drawImage(tmp, 0, 0), mode);
+        say('Smart selection ready. Copy or move it to a new layer.');
+      }
+      function liftSelection(cut) {
+        if (gesture || loadingProject || !selected || !canEdit() || !layerRoom()) {
+          say('Select pixels on a visible, unlocked layer first.');
+          return;
+        }
+        settleOpacity();
+        const before = cut ? prepareEdit() : documentState();
+        const item = newLayer(activeLayer().name + ' selection');
+        const c = item.canvas.getContext('2d');
+        c.drawImage(activeLayer().canvas, 0, 0);
+        c.globalCompositeOperation = 'destination-in';
+        c.drawImage(mask, 0, 0);
+        c.globalCompositeOperation = 'source-over';
+        if (!pixelBounds(item.canvas)) {
+          if (cut) restore(before);
+          say('Selection contains no visible pixels.');
+          return;
+        }
+        if (cut) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.drawImage(mask, 0, 0);
+          ctx.restore();
+          replaceActive({ text: null });
+        }
+        layers = layers.slice();
+        layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+        activeId = item.id;
+        bindActive();
+        source = null;
+        sampling = false;
+        remember(before);
+        clearMask();
+        renderDocument();
+        renderLayers();
+        choose('transform');
+        say('Object lifted to its own layer. Drag to move or resize.');
+      }
+      $('liftCopy').onclick = () => liftSelection(false);
+      $('liftCut').onclick = () => liftSelection(true);
+      function textCanvas(metadata) {
+        const canvas = makeCanvas();
+        canvas.width = image.width; canvas.height = image.height;
+        const c = canvas.getContext('2d');
+        c.translate(metadata.x, metadata.y);
+        c.scale(metadata.sx, metadata.sy);
+        c.font = (metadata.italic ? 'italic ' : '') + (metadata.bold ? 'bold ' : '') + metadata.size + 'px ' + metadata.font;
+        c.fillStyle = metadata.color;
+        c.textBaseline = 'top';
+        metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
+        return canvas;
+      }
+      function validText(t) {
+        return t && typeof t.value === 'string' && t.value.length <= 4000 && typeof t.font === 'string' &&
+          t.font.length <= 200 && typeof t.color === 'string' && /^#[0-9a-f]{6}$/i.test(t.color) &&
+          ['x', 'y', 'sx', 'sy', 'size'].every((k) => Number.isFinite(t[k])) &&
+          t.size > 0 && t.size <= 2048 && t.sx > 0 && t.sy > 0;
+      }
+      function editText(create) {
+        if (gesture || loadingProject || (!create && (!canEdit() || !activeLayer().text))) return;
+        if (create && !layerRoom()) return;
+        const previous = create ? { value: '', font: 'sans-serif', size: 48, color: $('color').value,
+          x: image.width / 4, y: image.height / 4, sx: 1, sy: 1 } : activeLayer().text;
+        const value = prompt('Text (for a raster object, enter the text manually)', previous.value);
+        if (value === null || !value.trim()) return;
+        const font = prompt('Font family (use an installed custom font or a CSS font family)', previous.font);
+        if (font === null) return;
+        const size = Number(prompt('Font size in pixels', String(previous.size)));
+        const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size };
+        if (!validText(metadata)) { say('Invalid text or font size.'); return; }
+        changeLayers(() => {
+          const canvas = textCanvas(metadata);
+          if (create) {
+            const item = { ...newLayer(value.trim().slice(0, 40)), canvas, text: metadata };
+            layers = layers.slice();
+            layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+            activeId = item.id;
+          } else replaceActive({ canvas, text: metadata });
+        });
+        choose('transform');
+        say('Editable text layer. Use Edit text layer to change the wording or font.');
+      }
+      $('editText').onclick = () => editText(false);
+      function startTransform(e, p) {
+        if (!canEdit()) { say('Select a visible, unlocked layer to transform.'); return; }
+        const b = pixelBounds(activeLayer().canvas);
+        if (!b) { say('This layer has no pixels to transform.'); return; }
+        const handle = corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom);
+        if (handle < 0 && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)) return;
+        const before = prepareEdit();
+        gesture = { kind: 'transform', pointerId: e.pointerId, start: p, original: b, bounds: b, handle,
+          documentBefore: before, sourceCanvas: before.layers.find((l) => l.id === activeId).canvas };
+        stage.setPointerCapture(e.pointerId);
+      }
+      function moveTransform(g, p, preserve) {
+        const b = g.original;
+        let next = { ...b };
+        if (g.handle < 0) {
+          next.x += p.x - g.start.x; next.y += p.y - g.start.y;
+        } else {
+          const left = g.handle % 2 === 0, top = g.handle < 2;
+          const dx = p.x - g.start.x, dy = p.y - g.start.y;
+          next.w = Math.max(1, b.w + (left ? -dx : dx));
+          next.h = Math.max(1, b.h + (top ? -dy : dy));
+          if (preserve) {
+            const scale = Math.abs(next.w / b.w - 1) > Math.abs(next.h / b.h - 1) ? next.w / b.w : next.h / b.h;
+            const safe = Math.min(scale, image.width / b.w, image.height / b.h);
+            next.w = b.w * safe; next.h = b.h * safe;
+          }
+          if (left) next.x = b.x + b.w - next.w;
+          if (top) next.y = b.y + b.h - next.h;
+        }
+        next.w = Math.min(image.width, next.w); next.h = Math.min(image.height, next.h);
+        next.x = Math.max(0, Math.min(image.width - next.w, next.x));
+        next.y = Math.max(0, Math.min(image.height - next.h, next.y));
+        const originalText = g.documentBefore.layers.find((l) => l.id === activeId).text;
+        if (originalText) {
+          const sx = next.w / b.w, sy = next.h / b.h;
+          const text = { ...originalText, x: next.x + (originalText.x - b.x) * sx,
+            y: next.y + (originalText.y - b.y) * sy, sx: originalText.sx * sx, sy: originalText.sy * sy };
+          replaceActive({ canvas: textCanvas(text), text });
+        } else {
+          ctx.clearRect(0, 0, image.width, image.height);
+          ctx.drawImage(g.sourceCanvas, b.x, b.y, b.w, b.h, next.x, next.y, next.w, next.h);
+        }
+        g.bounds = next;
+        renderDocument();
+        renderOverlay();
+      }
       function clearLayer() {
         lc.clearRect(0, 0, layer.width, layer.height);
       }
@@ -1542,6 +2077,7 @@
         ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
         ctx.drawImage(layer, 0, 0);
         ctx.restore();
+        renderDocument();
       }
       function stroke(c, a, b, width, color) {
         c.strokeStyle = color;
@@ -1621,7 +2157,8 @@
         else c.stroke();
       }
       function start(e) {
-        if (gesture || (e.button !== 0 && e.button !== 1)) return;
+        if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
+        settleOpacity();
         flushView();
         trackClonePointer(e);
         stage.focus({ preventScroll: true });
@@ -1650,12 +2187,18 @@
           renderOverlay();
           return;
         }
+        if (tool === 'transform') { startTransform(e, p); return; }
+        if (tool === 'smart') { smartSelect(p, maskMode(e)); return; }
         if (tool === 'wand') {
           wand(p, maskMode(e));
           return;
         }
         if (tool === 'clone' && !source) {
           say('Set a clone source first: ' + altKey + '-click or press Set source.');
+          return;
+        }
+        if (!selections.has(tool) && !canEdit()) {
+          say('Select a visible, unlocked layer to edit.');
           return;
         }
         const g = {
@@ -1673,15 +2216,14 @@
         };
         gesture = g;
         stage.setPointerCapture(e.pointerId);
-        if (selections.has(tool)) {
-          refreshSelectionHandles();
-          return;
-        }
+        if (selections.has(tool)) { refreshSelectionHandles(); return; }
+        g.documentBefore = prepareEdit();
+        replaceActive({ text: null });
         g.before = capture();
         clearLayer();
         if (tool === 'clone') {
           sc.clearRect(0, 0, snapshot.width, snapshot.height);
-          sc.drawImage(image, 0, 0);
+          sc.drawImage(activeLayer().canvas, 0, 0);
           g.offset = { x: source.x - p.x, y: source.y - p.y };
           refreshCloneIndicators();
           cloneDab(p, g);
@@ -1700,6 +2242,7 @@
         }
         g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
         let p = point(e);
+        if (g.kind === 'transform') { moveTransform(g, p, e.shiftKey); return; }
         if (g.kind === 'resize') {
           previewResize(g, p, e);
           return;
@@ -1753,24 +2296,26 @@
         }
         refreshCloneIndicators();
         if (g.kind === 'resize') {
-          if (cancel) {
-            ctx.putImageData(g.before, 0, 0);
+          const changed = g.target.x !== g.bounds.x || g.target.y !== g.bounds.y ||
+            g.target.w !== g.bounds.w || g.target.h !== g.bounds.h;
+          if (cancel || !changed) {
+            restore(g.documentBefore);
             mc.clearRect(0, 0, mask.width, mask.height);
             mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
-          } else if (
-            g.target.x !== g.bounds.x ||
-            g.target.y !== g.bounds.y ||
-            g.target.w !== g.bounds.w ||
-            g.target.h !== g.bounds.h
-          ) {
-            resizeHistory.add(g.before);
-            remember(g.before);
           } else {
-            ctx.putImageData(g.before, 0, 0);
-            mc.clearRect(0, 0, mask.width, mask.height);
-            mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+            resizeHistory.add(g.documentBefore);
+            remember(g.documentBefore);
+            renderLayers();
           }
           updateSelectionBounds();
+          renderDocument();
+          renderOverlay();
+          return;
+        }
+        if (g.kind === 'transform') {
+          if (cancel) restore(g.documentBefore);
+          else { remember(g.documentBefore); renderLayers(); }
+          transformBounds = pixelBounds(activeLayer().canvas);
           renderOverlay();
           return;
         }
@@ -1783,8 +2328,11 @@
             }, g.mode);
           else renderOverlay();
         } else if (cancel) {
-          ctx.putImageData(g.before, 0, 0);
-        } else remember(g.before);
+          restore(g.documentBefore);
+        } else {
+          remember(g.documentBefore);
+          renderLayers();
+        }
         clearLayer();
         renderOverlay();
       }
@@ -1809,11 +2357,7 @@
             return;
           }
           // Click-only tools must not sample or select before a possible pinch.
-          if (
-            stage.contains(e.target) &&
-            !space &&
-            (tool === 'text' || tool === 'wand' || (tool === 'clone' && sampling))
-          ) {
+          if (stage.contains(e.target) && !space && (['wand', 'smart', 'text'].includes(tool) || (tool === 'clone' && sampling))) {
             pendingTouch = e;
             viewport.setPointerCapture(e.pointerId);
             return;
@@ -1874,11 +2418,17 @@
           say('Select an area before deleting.');
           return;
         }
-        remember(capture());
+        if (!canEdit() || loadingProject) { say('Select a visible, unlocked layer to edit.'); return; }
+        settleOpacity();
+        const before = prepareEdit();
+        replaceActive({ text: null });
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
         ctx.drawImage(mask, 0, 0);
         ctx.restore();
+        remember(before);
+        renderDocument();
+        renderLayers();
       }
       function selectAll() {
         applySelection((c) => {
@@ -1899,9 +2449,9 @@
         updateSelectionBounds();
         renderOverlay();
       }
-      function openFile(file) {
+      function openFile(file, asLayer = false) {
         if (!file || !file.type.startsWith('image/')) return;
-        if (gesture) return;
+        if (gesture || loadingProject) return;
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
@@ -1912,9 +2462,20 @@
               say('Image too large. Maximum 8 megapixels and 8192 px per side.');
               return;
             }
+            if (gesture || loadingProject) return;
+            if (asLayer) {
+              const canvas = makeCanvas();
+              canvas.width = image.width; canvas.height = image.height;
+              const scale = Math.min(1, image.width / w, image.height / h);
+              canvas.getContext('2d').drawImage(img, (image.width - w * scale) / 2, (image.height - h * scale) / 2, w * scale, h * scale);
+              addLayer(canvas, file.name || 'Imported image');
+              return;
+            }
             if (!confirm('Replace the current image? Unsaved changes will be lost.')) return;
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
+            renderDocument();
+            renderLayers();
             say('Image opened locally.');
           } finally {
             URL.revokeObjectURL(url);
@@ -1927,7 +2488,7 @@
         img.src = url;
       }
       function newImage() {
-        if (gesture) return;
+        if (gesture || loadingProject) return;
         const w = Number(prompt('Canvas width in pixels', '960')),
           h = Number(prompt('Canvas height in pixels', '600'));
         if (
@@ -1946,6 +2507,8 @@
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
+        renderDocument();
+        renderLayers();
       }
       const exportDialog = $('exportDialog');
       let exporting = false;
@@ -1960,7 +2523,7 @@
         $('exportHeight').value = Math.max(1, Math.round(image.height * scale));
       }
       function download() {
-        if (gesture || exporting || exportDialog.open) return;
+        if (gesture || loadingProject || exporting || exportDialog.open) return;
         exportSize(1);
         $('exportError').textContent = '';
         exportOptions();
@@ -2102,20 +2665,20 @@
       viewport.addEventListener('dragover', (e) => e.preventDefault());
       viewport.addEventListener('drop', (e) => {
         e.preventDefault();
-        openFile(e.dataTransfer.files[0]);
+        openFile(e.dataTransfer.files[0], true);
       });
       document.addEventListener('paste', (e) => {
         if ($('exportDialog').open) return;
         const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
         if (file) {
           e.preventDefault();
-          openFile(file);
+          openFile(file, true);
         }
       });
       function refreshDragModifiers(e) {
         const g = gesture;
         if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key)) return;
-        if (g.kind === 'resize' || (selections.has(g.kind) && g.kind !== 'lasso') || shapes.has(g.kind))
+        if (g.kind === 'resize' || g.kind === 'transform' || (selections.has(g.kind) && g.kind !== 'lasso') || shapes.has(g.kind))
           move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
         else if (e.key === 'Shift' && !e.shiftKey) {
           g.axis = null;
@@ -2181,6 +2744,8 @@
             l: 'lasso',
             w: 'wand',
             h: 'hand',
+            q: 'smart',
+            v: 'transform',
           };
           if (keys[key]) choose(keys[key]);
         }
@@ -2207,6 +2772,8 @@
       resetCanvas(960, 600);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, image.width, image.height);
+      renderDocument();
+      renderLayers();
       choose('brush');
     </script>
   </body>
