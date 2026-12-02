@@ -1,0 +1,11 @@
+.zoom-controls {
+  flex: none;
+}
+.zoom-controls button {
+  min-height: 36px;
+  padding: 4px 8px;
+}
+#zoom {
+  min-width: 44px;
+  text-align: center;
+}
