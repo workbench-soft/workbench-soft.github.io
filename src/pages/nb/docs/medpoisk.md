@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "МедПоиск – produsentsøk"
-description: "Søk etter medisinske produkter fra produsenten, ikke selgeren."
+title: МедПоиск – produsentsøk
+description: Søk etter medisinske produkter fra produsenten, ikke selgeren.
 ---
 
 ## Søk

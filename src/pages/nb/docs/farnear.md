@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear – fargelegg sammen"
-description: "Fargelegg delte bilder eller gjør egne bilder om til konturer på tavlen."
+title: Farnear – fargelegg sammen
+description: Fargelegg delte bilder eller gjør egne bilder om til konturer på tavlen.
 ---
 
 ## Velg bilde

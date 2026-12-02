@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner – strenger og stemming"
-description: "Stem seks-, sju- eller åttestrengsgitar med fast antall strenger."
+title: GuitarUp Tuner – strenger og stemming
+description: Stem seks-, sju- eller åttestrengsgitar med fast antall strenger.
 ---
 
 ## Oppsett
