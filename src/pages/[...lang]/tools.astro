@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { ui } from "../../i18n";
+import { guideLinkFor } from "../../data/guide-links";
 import { defaultLang, langOf, locales, names, pathOf, tags } from "../../i18n/locales";
 
 export function getStaticPaths() {
@@ -9,6 +10,7 @@ export function getStaticPaths() {
 
 const lang = langOf(Astro.currentLocale);
 const t = ui(lang);
+const guide = guideLinkFor("paint", lang);
 const title = `${t.tools.title} | Workbench Soft`;
 ---
 
@@ -31,6 +33,7 @@ const title = `${t.tools.title} | Workbench Soft`;
         <h2>Workbench Paint</h2>
         <p>{t.tools.paintDescription}</p>
         <a class="btn pri" href="/paint/">{t.tools.openPaint}</a>
+        {guide && <p><a href={guide.href} hreflang="en">{guide.label}</a></p>}
       </article>
     </section>
   </main>
