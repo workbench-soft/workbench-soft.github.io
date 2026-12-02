@@ -1,0 +1,36 @@
+import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { PARTS, type Kind } from '../shared/machine.ts';
+
+export function detailGeometry(kind: Kind): BufferGeometry | undefined {
+  const spec = PARTS[kind];
+  if (spec.belt !== undefined) {
+    const bars = Array.from({ length: 9 }, (_, i) => new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0));
+    const detail = mergeGeometries(bars);
+    for (const bar of bars) bar.dispose();
+    return detail;
+  }
+  if (spec.pivot) return new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
+  if (spec.field === 'fan') {
+    const ring = new TorusGeometry(17, 2.5, 8, 24);
+    const blades = Array.from({ length: 3 }, (_, i) =>
+      new BoxGeometry(5, 13, 4).translate(0, 8, 0).rotateZ(i * Math.PI * 2 / 3),
+    );
+    const hub = new CylinderGeometry(4, 4, 5, 12).rotateX(Math.PI / 2);
+    const pieces = [ring, hub, ...blades];
+    const detail = mergeGeometries(pieces);
+    for (const piece of pieces) piece.dispose();
+    return detail;
+  }
+  if (spec.field === 'magnet') {
+    const pieces = [
+      new BoxGeometry(10, 32, 5).translate(-12, 0, 0),
+      new BoxGeometry(10, 32, 5).translate(12, 0, 0),
+      new BoxGeometry(24, 8, 5).translate(0, -12, 0),
+    ];
+    const detail = mergeGeometries(pieces);
+    for (const piece of pieces) piece.dispose();
+    return detail;
+  }
+  return spec.motor !== undefined ? new BoxGeometry(spec.w * 0.65, 6, 3) : undefined;
+}
