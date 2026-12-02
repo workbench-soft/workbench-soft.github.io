@@ -1277,9 +1277,10 @@
             <option value="photo">Photo — Real-ESRGAN x4plus (high quality)</option>
             <option value="video">Video / artwork — AnimeVideo v3</option>
             <option value="general">General — Real-ESRGAN v3 (fast)</option>
+            <option id="seedvr2Option" value="seedvr2" hidden disabled>SeedVR2 3B (private ComfyUI, highest detail)</option>
           </select>
         </label>
-        <label>
+        <label id="upscaleFactorField">
           Enlargement
           <select id="upscaleFactor">
             <option value="2">2×</option>
@@ -1299,6 +1300,16 @@
           <progress id="modelDownloadProgress" max="1" hidden></progress>
           <p class="guide" id="modelDownloadStatus" role="status" aria-live="polite"></p>
         </details>
+        <div id="seedvr2Settings" hidden>
+          <label>Target short edge (px)
+            <input id="seedvr2Resolution" type="number" min="16" max="4096" value="2560" />
+          </label>
+          <label>Maximum long edge (px)
+            <input id="seedvr2Maximum" type="number" min="16" max="4096" value="4096" />
+          </label>
+          <label><input id="seedvr2Half" type="checkbox" checked /> Pre-resize to 50% with Lanczos (reference workflow)</label>
+          <p class="guide">Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance. SeedVR2 outputs RGB; transparent inputs will be flattened on white.</p>
+        </div>
         <p class="guide" id="upscaleDimensions"></p>
         <p class="guide" id="upscaleStatus" role="status" aria-live="polite"></p>
         <progress id="upscaleProgress" max="1" value="0" hidden></progress>
@@ -3957,6 +3968,23 @@
       const modelHeaders = { 'X-Paint-Model-Cache': '1' };
       const modelLabels = { photo: 'Photo (x4plus)', video: 'AnimeVideo v3', general: 'General v3' };
       let localModelStorage = null;
+      let seedvr2Available = false;
+      async function refreshSeedVR2() {
+        if (location.hostname !== '127.0.0.1') return;
+        const option = $('seedvr2Option');
+        try {
+          const response = await fetch('/paint/seedvr2/status', { headers: modelHeaders, cache: 'no-store' });
+          seedvr2Available = response.ok && (await response.json()).available === true;
+        } catch {
+          seedvr2Available = false;
+        }
+        option.hidden = !seedvr2Available;
+        option.disabled = !seedvr2Available;
+        if (!seedvr2Available && $('upscaleModel').value === 'seedvr2' && !upscaleJob) {
+          $('upscaleModel').value = 'photo';
+          upscaleOptions();
+        }
+      }
       let modelDownload = null;
       function modelKey(model) {
         return location.origin + '/paint/model-cache/' + model.hash + '.onnx';
@@ -4388,6 +4416,18 @@
       function upscaleOptions() {
         if (upscaleJob || modelDownload) return;
         discardUpscaleResult();
+        const seed = $('upscaleModel').value === 'seedvr2';
+        $('seedvr2Settings').hidden = !seed;
+        $('upscaleFactorField').hidden = seed;
+        if (seed) {
+          const short = Number($('seedvr2Resolution').value);
+          const max = Number($('seedvr2Maximum').value);
+          const valid = Number.isInteger(short) && Number.isInteger(max) && short >= 16 && max >= short && max <= 4096;
+          $('upscaleStart').disabled = !seedvr2Available || !valid;
+          $('upscaleDimensions').textContent = valid ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px' : 'Choose valid edges from 16 to 4096 px.';
+          $('upscaleStatus').textContent = 'Private SeedVR2 · installed ComfyUI models are reused.';
+          return;
+        }
         $('upscaleStatus').textContent = 'Models and runtime are downloaded once and saved on this device. Large images may take time.';
         try {
           const plan = upscalePlan(image.width, image.height, Number($('upscaleFactor').value));
@@ -4408,6 +4448,7 @@
         job.worker?.terminate();
         if (job.url) URL.revokeObjectURL(job.url);
         $('upscaleModel').disabled = $('upscaleFactor').disabled = false;
+        $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = false;
         $('upscaleStart').disabled = false;
         $('upscaleClose').textContent = 'Close';
         $('upscaleProgress').hidden = true;
@@ -4444,7 +4485,11 @@
         upscaleOptions();
         upscaleDialog.showModal();
         void refreshModelManager();
+        void refreshSeedVR2();
       };
+      $('seedvr2Resolution').oninput = upscaleOptions;
+      $('seedvr2Maximum').oninput = upscaleOptions;
+      $('seedvr2Half').onchange = upscaleOptions;
       $('modelDownloadAll').onclick = () => prepareModels(Object.keys(upscaleModels));
       $('modelDownloadCancel').onclick = () => modelDownload?.abort();
       $('modelPersist').onclick = requestModelPersistence;
@@ -4503,9 +4548,76 @@
         closeUpscale();
         say('Opened upscaled image.');
       };
+      async function upscaleWithSeedVR2() {
+        if (!seedvr2Available || location.hostname !== '127.0.0.1') return;
+        const controller = new AbortController();
+        const job = { controller, worker: null, url: null };
+        try {
+          discardUpscaleResult();
+          upscaleJob = job;
+          $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
+          $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = true;
+          $('upscaleClose').textContent = 'Cancel';
+          $('upscaleProgress').hidden = false;
+          $('upscaleProgress').removeAttribute('value');
+          $('upscaleStatus').textContent = 'Sending image to your ComfyUI SeedVR2 workflow…';
+          upscaleBefore = makeCanvas();
+          upscaleBefore.width = image.width;
+          upscaleBefore.height = image.height;
+          const context = upscaleBefore.getContext('2d');
+          context.drawImage(image, 0, 0);
+          const opaque = makeCanvas();
+          opaque.width = image.width;
+          opaque.height = image.height;
+          const oc = opaque.getContext('2d');
+          oc.fillStyle = '#fff';
+          oc.fillRect(0, 0, opaque.width, opaque.height);
+          oc.drawImage(image, 0, 0);
+          const png = await new Promise((resolve) => opaque.toBlob(resolve, 'image/png'));
+          if (!png) throw new Error('Could not prepare the SeedVR2 input.');
+          if (upscaleJob !== job) return;
+          const query = new URLSearchParams({
+            resolution: $('seedvr2Resolution').value,
+            max: $('seedvr2Maximum').value,
+            half: $('seedvr2Half').checked ? '1' : '0',
+          });
+          $('upscaleStatus').textContent = 'SeedVR2 is processing in ComfyUI…';
+          const response = await fetch('/paint/seedvr2/upscale?' + query, {
+            method: 'POST', headers: { ...modelHeaders, 'Content-Type': 'image/png' },
+            body: png, signal: controller.signal,
+          });
+          if (!response.ok) throw new Error((await response.json()).error || 'SeedVR2 failed.');
+          const bitmap = await createImageBitmap(await response.blob());
+          try {
+            if (upscaleJob !== job) return;
+            const canvas = makeCanvas();
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            upscaleResult = canvas;
+            stopUpscale();
+            previewUpscale();
+            $('upscaleSave').hidden = false;
+            $('upscaleCompare').hidden = false;
+            $('upscaleUse').hidden = canvas.width * canvas.height > maxPixels;
+            $('upscaleStatus').textContent = 'SeedVR2 ready: ' + canvas.width + ' × ' + canvas.height + ' px.';
+          } finally {
+            bitmap.close();
+          }
+        } catch (error) {
+          if (upscaleJob !== job) return;
+          stopUpscale();
+          discardUpscaleResult();
+          $('upscaleStatus').textContent = error.message;
+        }
+      }
       $('upscaleForm').onsubmit = async (event) => {
         event.preventDefault();
         if (upscaleJob || modelDownload || $('upscaleStart').disabled) return;
+        if ($('upscaleModel').value === 'seedvr2') {
+          await upscaleWithSeedVR2();
+          return;
+        }
         const scale = Number($('upscaleFactor').value);
         const id = $('upscaleModel').value;
         const model = upscaleModels[id];
