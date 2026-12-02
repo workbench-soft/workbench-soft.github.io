@@ -1642,6 +1642,8 @@
       function bindActive() {
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
       }
+      // Copy-on-write canvases allow unchanged layer thumbnails to be reused.
+      const layerThumbnails = new WeakMap();
       function renderDocument(region = null) {
         smartImageVersion++;
         if (smartPending) finishSmart('Image changed. Select an object again.');
@@ -3178,6 +3180,22 @@
       function clearLayer() {
         lc.clearRect(0, 0, layer.width, layer.height);
       }
+      function strokeRegion(a, b, width, w, h) {
+        const pad = Math.ceil(width / 2) + 3;
+        const x = Math.max(0, Math.min(w, Math.floor(Math.min(a.x, b.x)) - pad));
+        const y = Math.max(0, Math.min(h, Math.floor(Math.min(a.y, b.y)) - pad));
+        const right = Math.max(x, Math.min(w, Math.ceil(Math.max(a.x, b.x)) + pad));
+        const bottom = Math.max(y, Math.min(h, Math.ceil(Math.max(a.y, b.y)) + pad));
+        return { x, y, w: right - x, h: bottom - y };
+      }
+      function unionRegion(a, b) {
+        if (!a) return b;
+        if (!b) return a;
+        const x = Math.min(a.x, b.x);
+        const y = Math.min(a.y, b.y);
+        return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
+      }
+      const maskedStroke = makeCanvas();
       function composite(before, erase, opacity, region = null) {
         const { x, y, w, h } = region || { x: 0, y: 0, w: image.width, h: image.height };
         if (!w || !h) return;
