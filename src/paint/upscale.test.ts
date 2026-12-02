@@ -7,9 +7,11 @@ const source = html.slice(
   html.indexOf('      const upscaleModels ='),
   html.indexOf('      async function upscaleWorker('),
 );
-const { upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles } = runInNewContext(
-  source + '({ upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles });',
-);
+const { upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles, upscaleAttempts } =
+  runInNewContext(
+    source +
+      '({ upscaleModels, upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles, upscaleAttempts });',
+  );
 
 // Simulate a native 4× planar RGB model. This exercises tile overlap, tensor layout,
 // cropping and output scale without downloading weights during the normal unit tests.
@@ -33,6 +35,15 @@ describe('Paint AI upscale', () => {
       expect(model.hash).toMatch(/^[a-f0-9]{64}$/);
       expect(model.tile).toBeGreaterThan(model.pad);
     }
+  });
+
+  it('tries a smaller GPU tile before falling back to CPU', () => {
+    expect(upscaleAttempts({ tile: 96, pad: 32 }, true)).toEqual([
+      { provider: 'webgpu', tile: 96 },
+      { provider: 'webgpu', tile: 48 },
+      { provider: 'wasm', tile: 48 },
+    ]);
+    expect(upscaleAttempts({ tile: 192, pad: 24 }, false)).toEqual([{ provider: 'wasm', tile: 96 }]);
   });
 
   it('checks output size before allocating an image', () => {
