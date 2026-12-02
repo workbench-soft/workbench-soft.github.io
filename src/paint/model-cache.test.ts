@@ -12,21 +12,29 @@ function setup(hostname = 'workbench-soft.com') {
   const store = new Map<string, Response>();
   const cache = {
     match: async (key: string) => store.get(key)?.clone(),
-    put: async (key: string, response: Response) => { store.set(key, response.clone()); },
+    put: async (key: string, response: Response) => {
+      store.set(key, response.clone());
+    },
     delete: async (key: string) => store.delete(key),
   };
-  const fetch = vi.fn(async (_url: string, _init?: RequestInit) => new Response(payload, {
-    headers: { 'Content-Length': String(payload.length) },
-  }));
-  const api = runInNewContext(code + '({ modelKey, getModelBytes, detectModelStorage, getRuntimeFiles, downloadBytes });', {
-    caches: { open: async () => cache },
-    crypto: webcrypto,
-    location: { hostname, origin: 'https://' + hostname },
-    fetch,
-    Response,
-    DOMException,
-    Uint8Array,
-  });
+  const fetch = vi.fn(
+    async (_url: string, _init?: RequestInit) =>
+      new Response(payload, {
+        headers: { 'Content-Length': String(payload.length) },
+      }),
+  );
+  const api = runInNewContext(
+    code + '({ modelKey, getModelBytes, detectModelStorage, getRuntimeFiles, downloadBytes });',
+    {
+      caches: { open: async () => cache },
+      crypto: webcrypto,
+      location: { hostname, origin: 'https://' + hostname },
+      fetch,
+      Response,
+      DOMException,
+      Uint8Array,
+    },
+  );
   return { api, store, fetch, cache };
 }
 
@@ -96,6 +104,8 @@ describe('Persistent AI model storage', () => {
     await api.downloadBytes('https://example.test/model', undefined, progress);
     expect(progress).toHaveBeenLastCalledWith(payload.length, payload.length);
     fetch.mockResolvedValue(new Response(payload, { headers: { 'Content-Length': '100' } }));
-    await expect(api.downloadBytes('https://example.test/model', undefined, progress, 20)).rejects.toThrow('size limit');
+    await expect(api.downloadBytes('https://example.test/model', undefined, progress, 20)).rejects.toThrow(
+      'size limit',
+    );
   });
 });
