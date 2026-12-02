@@ -2316,8 +2316,7 @@
           hints.push(['shift', 'Shift', 'Equal sides']);
         else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep resize ratio']);
         else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45°']);
-        if (selections.has(t) || ['wand', 'smart'].includes(t))
-          hints.push(['alt', altKey, 'Subtract from selection']);
+        if (selections.has(t) || ['wand', 'smart'].includes(t)) hints.push(['alt', altKey, 'Subtract from selection']);
         if (t === 'clone') hints.push(['alt', altKey, 'Pick clone source']);
         if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['command', commandKey, 'Draw from center']);
@@ -2333,8 +2332,7 @@
       }
       function refreshModifierHints() {
         const active = { shift: shiftHeld, alt: altHeld, command: commandHeld, space };
-        for (const hint of $('modifierHints').children)
-          hint.dataset.active = String(active[hint.dataset.modifier]);
+        for (const hint of $('modifierHints').children) hint.dataset.active = String(active[hint.dataset.modifier]);
       }
       function renderModifierHints() {
         const hints = modifierHints(tool).map(([modifier, key, label]) => {
