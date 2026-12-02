@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear — coloriage partagé"
-description: "Colorier ensemble ou convertir ses images en contours sur le tableau Farnear."
+title: Farnear — coloriage partagé
+description: Colorier ensemble ou convertir ses images en contours sur le tableau Farnear.
 ---
 
 ## Choisir un dessin

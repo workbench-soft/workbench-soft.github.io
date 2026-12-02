@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Outils Workspace — Paint local et impression"
-description: "Lancer l’éditeur local et imprimer épreuves et lots séparément sous Windows."
+title: Outils Workspace — Paint local et impression
+description: Lancer l’éditeur local et imprimer épreuves et lots séparément sous Windows.
 ---
 
 ## Paint local
