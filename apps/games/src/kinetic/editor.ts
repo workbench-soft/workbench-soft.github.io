@@ -13,7 +13,9 @@ type Incoming =
   | { t: 'leave' | 'welcome'; id: string };
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const text = (id: string, value: string) => { el(id).textContent = value; };
+const text = (id: string, value: string) => {
+  el(id).textContent = value;
+};
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -67,8 +69,11 @@ export function start() {
   }
 
   function connect() {
-    const host = location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
-    socket = new WebSocket((location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + '/games/ws/machine/' + room);
+    const host =
+      location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
+    socket = new WebSocket(
+      (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + '/games/ws/machine/' + room,
+    );
     socket.addEventListener('open', () => {
       retry = 0;
       connected = true;
@@ -129,8 +134,8 @@ export function start() {
     text('selection', p ? p.kind : 'No part selected');
     text('pos-x', p ? String(Math.round(p.x)) : '—');
     text('pos-y', p ? String(Math.round(p.y)) : '—');
-    text('angle', p ? Math.round(p.a * 180 / Math.PI) + '°' : '—');
-    text('count', level < 0 ? design.parts.length + ' / 240' : (design.parts.length - 2) + ' / ' + LEVELS[level].budget);
+    text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
+    text('count', level < 0 ? design.parts.length + ' / 240' : design.parts.length - 2 + ' / ' + LEVELS[level].budget);
     text('mode', running ? 'RUNNING' : 'EDIT');
     for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete']) {
       el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || running || !connected;
@@ -150,7 +155,16 @@ export function start() {
       button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
     }
     for (const id of ['select', 'pan', 'link']) el(id).setAttribute('aria-pressed', String(id === next && !kind));
-    text('notice', kind ? 'Click the workbench to place a ' + kind + '.' : next === 'link' ? 'Select two parts to connect.' : next === 'pan' ? 'Drag to pan.' : 'Drag parts to move them. Run to see what happens.');
+    text(
+      'notice',
+      kind
+        ? 'Click the workbench to place a ' + kind + '.'
+        : next === 'link'
+          ? 'Select two parts to connect.'
+          : next === 'pan'
+            ? 'Drag to pan.'
+            : 'Drag parts to move them. Run to see what happens.',
+    );
     dirty = true;
   }
 
@@ -167,14 +181,17 @@ export function start() {
     height = Math.max(1, board.clientHeight);
     board.width = Math.round(width * dpr);
     board.height = Math.round(height * dpr);
-    if (initial) { initial = false; fit(); }
+    if (initial) {
+      initial = false;
+      fit();
+    }
     dirty = true;
   }).observe(board);
 
   function zoom(amount: number, x = width / 2, y = height / 2) {
     const next = Math.max(0.15, Math.min(3, scale * amount));
-    ox = x - (x - ox) / scale * next;
-    oy = y - (y - oy) / scale * next;
+    ox = x - ((x - ox) / scale) * next;
+    oy = y - ((y - oy) / scale) * next;
     scale = next;
     dirty = true;
   }
@@ -193,7 +210,9 @@ export function start() {
       const dy = y - p.y;
       const c = Math.cos(p.a);
       const s = Math.sin(p.a);
-      return d.round ? Math.hypot(dx, dy) < d.w / 2 + 5 / scale : Math.abs(dx * c + dy * s) < d.w / 2 + 5 / scale && Math.abs(-dx * s + dy * c) < d.h / 2 + 5 / scale;
+      return d.round
+        ? Math.hypot(dx, dy) < d.w / 2 + 5 / scale
+        : Math.abs(dx * c + dy * s) < d.w / 2 + 5 / scale && Math.abs(-dx * s + dy * c) < d.h / 2 + 5 / scale;
     });
   }
   board.addEventListener('pointerdown', (e) => {
@@ -251,7 +270,8 @@ export function start() {
   function finish(commit: boolean) {
     if (drag) {
       const part = current.get(drag.id);
-      if (part && commit && (part.x !== drag.x || part.y !== drag.y)) send({ t: 'put', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
+      if (part && commit && (part.x !== drag.x || part.y !== drag.y))
+        send({ t: 'put', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
       if (part && !commit) Object.assign(part, { x: drag.x, y: drag.y });
     }
     drag = null;
@@ -262,16 +282,23 @@ export function start() {
   board.addEventListener('pointerup', () => finish(true));
   board.addEventListener('pointercancel', () => finish(false));
   board.addEventListener('contextmenu', (e) => e.preventDefault());
-  board.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const r = board.getBoundingClientRect();
-    zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
-  board.addEventListener('pointerleave', () => { ghost = null; dirty = true; });
+  board.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      const r = board.getBoundingClientRect();
+      zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+    },
+    { passive: false },
+  );
+  board.addEventListener('pointerleave', () => {
+    ghost = null;
+    dirty = true;
+  });
 
   function rotate(direction: number) {
     const p = design.parts.find((item) => item.id === selected);
-    if (p && !locked(p.id) && !running) send({ t: 'put', part: { ...p, a: p.a + direction * Math.PI / 12 } });
+    if (p && !locked(p.id) && !running) send({ t: 'put', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
   }
   function remove() {
     if (selected && !locked(selected) && !running) send({ t: 'delete', id: selected });
@@ -294,7 +321,9 @@ export function start() {
     }
     send({ t: 'level', level: next });
   }
-  el<HTMLSelectElement>('level').addEventListener('change', () => chooseLevel(Number(el<HTMLSelectElement>('level').value)));
+  el<HTMLSelectElement>('level').addEventListener('change', () =>
+    chooseLevel(Number(el<HTMLSelectElement>('level').value)),
+  );
   el('next-level').addEventListener('click', () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1));
   el('orbit').addEventListener('click', () => {
     orbit = !orbit;
@@ -306,7 +335,11 @@ export function start() {
   el('select').addEventListener('click', () => setTool('select'));
   el('pan').addEventListener('click', () => setTool('pan'));
   el('link').addEventListener('click', () => setTool('link'));
-  el('play').addEventListener('click', () => { finish(false); setTool('select'); send({ t: 'play' }); });
+  el('play').addEventListener('click', () => {
+    finish(false);
+    setTool('select');
+    send({ t: 'play' });
+  });
   el('pause').addEventListener('click', () => send({ t: 'pause' }));
   el('reset').addEventListener('click', () => send({ t: 'reset' }));
   el('rotate-left').addEventListener('click', () => rotate(-1));
@@ -327,12 +360,24 @@ export function start() {
     }
   });
   window.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === ' ') { e.preventDefault(); send({ t: running ? 'pause' : 'play' }); }
-    else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool('select');
+    if (
+      e.target instanceof HTMLButtonElement ||
+      e.target instanceof HTMLInputElement ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey
+    )
+      return;
+    if (e.key === ' ') {
+      e.preventDefault();
+      send({ t: running ? 'pause' : 'play' });
+    } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool('select');
     else if (e.key.toLowerCase() === 'h') setTool('pan');
     else if (e.key.toLowerCase() === 'r') rotate(1);
-    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      remove();
+    }
   });
 
   function shape(p: Part, alpha = 1) {
@@ -345,12 +390,12 @@ export function start() {
       // Extruded sides follow the camera's projected depth axis.
       const m = projection(yaw, pitch);
       const dx = (m.zx / m.a) * 13;
-      const dy = (m.zy - m.b * m.zx / m.a) / m.d * 13;
+      const dy = ((m.zy - (m.b * m.zx) / m.a) / m.d) * 13;
       const c = Math.cos(p.a);
       const s = Math.sin(p.a);
       for (let i = 12; i > 0; i--) {
         g.save();
-        g.translate((dx * c + dy * s) * i / 12, (-dx * s + dy * c) * i / 12);
+        g.translate(((dx * c + dy * s) * i) / 12, ((-dx * s + dy * c) * i) / 12);
         g.fillStyle = '#101722';
         g.beginPath();
         if (d.round) g.arc(0, 0, d.w / 2, 0, Math.PI * 2);
@@ -391,7 +436,10 @@ export function start() {
   function draw(now: number) {
     requestAnimationFrame(draw);
     for (const [id, cursor] of cursors) {
-      if (now - cursor.at > 3000) { cursors.delete(id); dirty = true; }
+      if (now - cursor.at > 3000) {
+        cursors.delete(id);
+        dirty = true;
+      }
     }
     if (!dirty && !running) return;
     dirty = false;
@@ -432,7 +480,11 @@ export function start() {
     if (running) {
       for (const [id, p] of current) {
         const t = targets.get(id);
-        if (t) { p.x += (t.x - p.x) * 0.38; p.y += (t.y - p.y) * 0.38; p.a += (t.a - p.a) * 0.38; }
+        if (t) {
+          p.x += (t.x - p.x) * 0.38;
+          p.y += (t.y - p.y) * 0.38;
+          p.a += (t.a - p.a) * 0.38;
+        }
       }
     }
     g.strokeStyle = '#a1b8d0';
@@ -449,10 +501,18 @@ export function start() {
     for (const p of current.values()) {
       const d = PARTS[p.kind];
       const r = Math.hypot(d.w, d.h) / 2;
-      if (!orbit && (p.x * scale + ox + r * scale < 0 || p.y * scale + oy + r * scale < 0 || p.x * scale + ox - r * scale > width || p.y * scale + oy - r * scale > height)) continue;
+      if (
+        !orbit &&
+        (p.x * scale + ox + r * scale < 0 ||
+          p.y * scale + oy + r * scale < 0 ||
+          p.x * scale + ox - r * scale > width ||
+          p.y * scale + oy - r * scale > height)
+      )
+        continue;
       shape(p);
     }
-    if (ghost && placement && !running) shape({ id: '', kind: placement, ...ghost, a: placement === 'ramp' ? 0.3 : 0 }, 0.55);
+    if (ghost && placement && !running)
+      shape({ id: '', kind: placement, ...ghost, a: placement === 'ramp' ? 0.3 : 0 }, 0.55);
     for (const [id, p] of cursors) {
       g.fillStyle = 'hsl(' + (parseInt(id.slice(0, 4), 16) % 360) + ' 85% 70%)';
       g.beginPath();

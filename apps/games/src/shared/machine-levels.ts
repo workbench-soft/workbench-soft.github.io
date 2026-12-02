@@ -1,9 +1,30 @@
 import type { Blueprint, Part } from './machine.ts';
 
 export const LEVELS = [
-  { title: 'The first spark', description: 'Guide the brass ball into the green receiver. Build a sloping route.', x: 650, y: 400, start: [230, 115], budget: 8 },
-  { title: 'Across the void', description: 'Carry the ball over the gap to the distant receiver. Use platforms and powered parts.', x: 810, y: 300, start: [150, 125], budget: 12 },
-  { title: 'The long way down', description: 'Build a multi-stage cascade to deliver the ball to the lower receiver.', x: 780, y: 520, start: [125, 105], budget: 16 },
+  {
+    title: 'The first spark',
+    description: 'Guide the brass ball into the green receiver. Build a sloping route.',
+    x: 650,
+    y: 400,
+    start: [230, 115],
+    budget: 8,
+  },
+  {
+    title: 'Across the void',
+    description: 'Carry the ball over the gap to the distant receiver. Use platforms and powered parts.',
+    x: 810,
+    y: 300,
+    start: [150, 125],
+    budget: 12,
+  },
+  {
+    title: 'The long way down',
+    description: 'Build a multi-stage cascade to deliver the ball to the lower receiver.',
+    x: 780,
+    y: 520,
+    start: [125, 105],
+    budget: 16,
+  },
 ] as const;
 
 export const SOURCE = 'challenge-ball';

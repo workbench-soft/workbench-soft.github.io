@@ -21,10 +21,13 @@ describe('Kinetic workshop', () => {
   });
 
   it('keeps a resting ball above a platform', () => {
-    const live = bodies({ parts: [
-      { id: 'ball', kind: 'ball', x: 100, y: 20, a: 0 },
-      { id: 'beam', kind: 'beam', x: 100, y: 150, a: 0 },
-    ], links: [] });
+    const live = bodies({
+      parts: [
+        { id: 'ball', kind: 'ball', x: 100, y: 20, a: 0 },
+        { id: 'beam', kind: 'beam', x: 100, y: 150, a: 0 },
+      ],
+      links: [],
+    });
     for (let i = 0; i < 180; i++) step(live, []);
     expect(live[0].y).toBeLessThan(145);
     expect(live[1].y).toBe(150);

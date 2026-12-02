@@ -1,10 +1,29 @@
 import { DurableObject } from 'cloudflare:workers';
-import { bodies, isPart, LIMIT, PARTS, seed, type Blueprint, type Body, type Link, type Part } from '../src/shared/machine.ts';
+import {
+  bodies,
+  isPart,
+  LIMIT,
+  PARTS,
+  seed,
+  type Blueprint,
+  type Body,
+  type Link,
+  type Part,
+} from '../src/shared/machine.ts';
 import { LEVELS, locked, levelBlueprint, reached } from '../src/shared/machine-levels.ts';
 import { step } from '../src/shared/machine-physics.ts';
 
 type Peer = { id: string; last: number; cursor: number };
-type Command = { t: string; part?: Part; id?: string; from?: string; to?: string; x?: number; y?: number; level?: number };
+type Command = {
+  t: string;
+  part?: Part;
+  id?: string;
+  from?: string;
+  to?: string;
+  x?: number;
+  y?: number;
+  level?: number;
+};
 
 export class MachineRoom extends DurableObject<Env> {
   private design: Blueprint = levelBlueprint(0);
@@ -20,11 +39,11 @@ export class MachineRoom extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     void ctx.blockConcurrencyWhile(async () => {
-      this.design = await ctx.storage.get<Blueprint>('design') ?? levelBlueprint(0);
+      this.design = (await ctx.storage.get<Blueprint>('design')) ?? levelBlueprint(0);
       this.live = bodies(this.design);
-      this.rev = await ctx.storage.get<number>('rev') ?? 0;
-      this.level = await ctx.storage.get<number>('level') ?? 0;
-      this.won = await ctx.storage.get<boolean>('won') ?? false;
+      this.rev = (await ctx.storage.get<number>('rev')) ?? 0;
+      this.level = (await ctx.storage.get<number>('level')) ?? 0;
+      this.won = (await ctx.storage.get<boolean>('won')) ?? false;
     });
   }
 
@@ -52,7 +71,14 @@ export class MachineRoom extends DurableObject<Env> {
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
     if (msg.t === 'cursor') {
-      if (now - peer.cursor < 80 || !Number.isFinite(msg.x) || !Number.isFinite(msg.y) || Math.abs(msg.x ?? 0) > 16384 || Math.abs(msg.y ?? 0) > 16384) return;
+      if (
+        now - peer.cursor < 80 ||
+        !Number.isFinite(msg.x) ||
+        !Number.isFinite(msg.y) ||
+        Math.abs(msg.x ?? 0) > 16384 ||
+        Math.abs(msg.y ?? 0) > 16384
+      )
+        return;
       peer.cursor = now;
       ws.serializeAttachment(peer);
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
@@ -61,7 +87,13 @@ export class MachineRoom extends DurableObject<Env> {
     if (now - peer.last < 35) return;
     peer.last = now;
     ws.serializeAttachment(peer);
-    if (msg.t === 'level' && typeof msg.level === 'number' && Number.isInteger(msg.level) && msg.level >= -1 && msg.level < LEVELS.length) {
+    if (
+      msg.t === 'level' &&
+      typeof msg.level === 'number' &&
+      Number.isInteger(msg.level) &&
+      msg.level >= -1 &&
+      msg.level < LEVELS.length
+    ) {
       this.stop();
       this.level = msg.level;
       this.won = false;
@@ -114,8 +146,18 @@ export class MachineRoom extends DurableObject<Env> {
     } else if (msg.t === 'link' && links.length < LIMIT) {
       const a = parts.find((p) => p.id === msg.from);
       const b = parts.find((p) => p.id === msg.to);
-      if (a && b && a !== b && !links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))) {
-        const link: Link = { id: crypto.randomUUID(), from: a.id, to: b.id, length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)) };
+      if (
+        a &&
+        b &&
+        a !== b &&
+        !links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))
+      ) {
+        const link: Link = {
+          id: crypto.randomUUID(),
+          from: a.id,
+          to: b.id,
+          length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)),
+        };
         links.push(link);
         changed = true;
       }
@@ -159,7 +201,16 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private sendState(ws?: WebSocket) {
-    const value = { t: 'state', design: this.design, live: this.live, rev: this.rev, level: this.level, won: this.won, running: this.running, count: this.ctx.getWebSockets().length };
+    const value = {
+      t: 'state',
+      design: this.design,
+      live: this.live,
+      rev: this.rev,
+      level: this.level,
+      won: this.won,
+      running: this.running,
+      count: this.ctx.getWebSockets().length,
+    };
     if (ws) ws.send(JSON.stringify(value));
     else this.broadcast(value);
   }
@@ -185,7 +236,13 @@ export class MachineRoom extends DurableObject<Env> {
           return;
         }
       }
-      this.broadcast({ t: 'frame', frame: ++this.frame, live: this.live.filter((b) => !PARTS[b.kind].fixed || b.kind === 'wheel' || b.kind === 'paddle').map((b) => [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10, Math.round(b.a * 1000) / 1000]) });
+      this.broadcast({
+        t: 'frame',
+        frame: ++this.frame,
+        live: this.live
+          .filter((b) => !PARTS[b.kind].fixed || b.kind === 'wheel' || b.kind === 'paddle')
+          .map((b) => [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10, Math.round(b.a * 1000) / 1000]),
+      });
     }, 1000 / 15);
   }
 

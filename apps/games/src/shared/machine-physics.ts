@@ -3,15 +3,23 @@ import { PARTS, STEP, WORLD, type Body, type Link } from './machine.ts';
 type Vec = { x: number; y: number };
 const dot = (a: Vec, b: Vec) => a.x * b.x + a.y * b.y;
 const cross = (a: Vec, b: Vec) => a.x * b.y - a.y * b.x;
-const invMass = (b: Body) => PARTS[b.kind].fixed ? 0 : 1600 / (PARTS[b.kind].w * PARTS[b.kind].h);
-const invInertia = (b: Body) => 12 * invMass(b) / (PARTS[b.kind].w ** 2 + PARTS[b.kind].h ** 2);
+const invMass = (b: Body) => (PARTS[b.kind].fixed ? 0 : 1600 / (PARTS[b.kind].w * PARTS[b.kind].h));
+const invInertia = (b: Body) => (12 * invMass(b)) / (PARTS[b.kind].w ** 2 + PARTS[b.kind].h ** 2);
 const clamp = (v: number, n: number) => Math.max(-n, Math.min(n, v));
 
 function vertices(b: Body): Vec[] {
   const p = PARTS[b.kind];
   const points = p.round
-    ? Array.from({ length: 12 }, (_, i) => [Math.cos(i * Math.PI / 6) * p.w / 2, Math.sin(i * Math.PI / 6) * p.h / 2])
-    : [[-p.w / 2, -p.h / 2], [p.w / 2, -p.h / 2], [p.w / 2, p.h / 2], [-p.w / 2, p.h / 2]];
+    ? Array.from({ length: 12 }, (_, i) => [
+        (Math.cos((i * Math.PI) / 6) * p.w) / 2,
+        (Math.sin((i * Math.PI) / 6) * p.h) / 2,
+      ])
+    : [
+        [-p.w / 2, -p.h / 2],
+        [p.w / 2, -p.h / 2],
+        [p.w / 2, p.h / 2],
+        [-p.w / 2, p.h / 2],
+      ];
   const c = Math.cos(b.a);
   const s = Math.sin(b.a);
   return points.map(([x, y]) => ({ x: b.x + x * c - y * s, y: b.y + x * s + y * c }));
@@ -62,7 +70,7 @@ function collide(a: Body, b: Body) {
   const rv = { x: b.vx - b.spin * rb.y - a.vx + a.spin * ra.y, y: b.vy + b.spin * rb.x - a.vy - a.spin * ra.x };
   const speed = dot(rv, n);
   const restitution = a.kind === 'bumper' || b.kind === 'bumper' ? 1.12 : 0.18;
-  const j = Math.max(0, -(1 + restitution) * speed / (ma + mb + cross(ra, n) ** 2 * ia + cross(rb, n) ** 2 * ib));
+  const j = Math.max(0, (-(1 + restitution) * speed) / (ma + mb + cross(ra, n) ** 2 * ia + cross(rb, n) ** 2 * ib));
   const t = { x: -n.y, y: n.x };
   const friction = clamp(-dot(rv, t) / (ma + mb + cross(ra, t) ** 2 * ia + cross(rb, t) ** 2 * ib), j * 0.5);
   const impulse = { x: n.x * j + t.x * friction, y: n.y * j + t.y * friction };
@@ -72,7 +80,7 @@ function collide(a: Body, b: Body) {
   b.vx += impulse.x * mb;
   b.vy += impulse.y * mb;
   b.spin += cross(rb, impulse) * ib;
-  const correction = Math.max(0, hit.depth - 0.3) * 0.72 / (ma + mb);
+  const correction = (Math.max(0, hit.depth - 0.3) * 0.72) / (ma + mb);
   a.x -= n.x * correction * ma;
   a.y -= n.y * correction * ma;
   b.x += n.x * correction * mb;
@@ -88,11 +96,11 @@ function solveLinks(items: Body[], links: Link[]) {
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const len = Math.max(0.01, Math.hypot(dx, dy));
-    const force = clamp((len - link.length) * 0.12 + ((b.vx - a.vx) * dx + (b.vy - a.vy) * dy) / len * 0.025, 18);
-    a.vx += force * dx / len * invMass(a);
-    a.vy += force * dy / len * invMass(a);
-    b.vx -= force * dx / len * invMass(b);
-    b.vy -= force * dy / len * invMass(b);
+    const force = clamp((len - link.length) * 0.12 + (((b.vx - a.vx) * dx + (b.vy - a.vy) * dy) / len) * 0.025, 18);
+    a.vx += ((force * dx) / len) * invMass(a);
+    a.vy += ((force * dy) / len) * invMass(a);
+    b.vx -= ((force * dx) / len) * invMass(b);
+    b.vy -= ((force * dy) / len) * invMass(b);
   }
 }
 

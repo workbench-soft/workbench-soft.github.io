@@ -21,10 +21,18 @@ export const STEP = 1 / 60;
 export function isPart(value: unknown): value is Part {
   if (!value || typeof value !== 'object') return false;
   const p = value as Part;
-  return typeof p.id === 'string' && /^[a-zA-Z0-9-]{1,48}$/.test(p.id)
-    && typeof p.kind === 'string' && Object.hasOwn(PARTS, p.kind)
-    && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.a)
-    && Math.abs(p.x) <= WORLD && Math.abs(p.y) <= WORLD && Math.abs(p.a) <= 10000;
+  return (
+    typeof p.id === 'string' &&
+    /^[a-zA-Z0-9-]{1,48}$/.test(p.id) &&
+    typeof p.kind === 'string' &&
+    Object.hasOwn(PARTS, p.kind) &&
+    Number.isFinite(p.x) &&
+    Number.isFinite(p.y) &&
+    Number.isFinite(p.a) &&
+    Math.abs(p.x) <= WORLD &&
+    Math.abs(p.y) <= WORLD &&
+    Math.abs(p.a) <= 10000
+  );
 }
 
 export function seed(): Blueprint {
@@ -35,7 +43,13 @@ export function seed(): Blueprint {
       { id: 'ramp-2', kind: 'ramp', x: 433, y: 278, a: 0.3 },
       { id: 'paddle-1', kind: 'paddle', x: 565, y: 360, a: 0 },
       { id: 'beam-1', kind: 'beam', x: 697, y: 460, a: 0 },
-      ...Array.from({ length: 4 }, (_, i): Part => ({ id: 'domino-' + i, kind: 'domino', x: 650 + i * 29, y: 418, a: 0 })),
+      ...Array.from({ length: 4 }, (_, i): Part => ({
+        id: 'domino-' + i,
+        kind: 'domino',
+        x: 650 + i * 29,
+        y: 418,
+        a: 0,
+      })),
     ],
     links: [],
   };
