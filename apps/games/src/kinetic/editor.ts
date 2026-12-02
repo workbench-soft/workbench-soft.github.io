@@ -135,13 +135,7 @@ export function start() {
           targets.set(b.id, { ...b });
         }
         if (!design.parts.some((p) => p.id === selected)) selected = '';
-        if (
-          drag &&
-          oldDrag &&
-          previousPart &&
-          !running &&
-          design.parts.some((p) => samePose(p, previousPart))
-        ) {
+        if (drag && oldDrag && previousPart && !running && design.parts.some((p) => samePose(p, previousPart))) {
           current.set(oldDrag.id, oldDrag);
         } else if (drag) {
           drag = null;
