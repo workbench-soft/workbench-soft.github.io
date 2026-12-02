@@ -1,0 +1,58 @@
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.options select,
+.options input[type='text'] {
+  min-width: 0;
+  max-width: 100%;
+}
+.options label:has(select),
+.options label:has(input[type='text']) {
+  flex-wrap: wrap;
+}
+.options label > select,
+.options label > input[type='text'],
+#recoveryDraft {
+  width: 100%;
+  max-width: 100%;
+}
+.options .guide {
+  overflow-wrap: anywhere;
+}
+.options label:has(input[type='range']) {
+  flex-wrap: wrap;
+}
+.options input[type='range'] {
+  order: 3;
+  width: 100%;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--gold);
+}
+input[type='color'] {
+  width: 42px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+input[type='number'] {
+  width: 100%;
+  min-width: 0;
+}
+output {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+#cloneState {
+  padding: 10px;
+  border: 1px solid var(--rule);
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 1.4;
+}
