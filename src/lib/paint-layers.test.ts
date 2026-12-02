@@ -21,8 +21,21 @@ describe('Paint smart object selection', () => {
     expect(Array.from(bestObjectMask(candidates, [0.6, 0.9, 0.99], 3, 1, 2, 0))).toEqual([0, 0, 255]);
   });
 
+  it('rejects malformed masks and out-of-range points', () => {
+    expect(bestObjectMask(new Uint8Array([1, 0]), [0.9], 3, 1, 0, 0)).toBeNull();
+    expect(bestObjectMask(new Uint8Array([1, 0, 0]), [0.9], 3, 1, -1, 0)).toBeNull();
+  });
+
   it('rejects masks that do not contain the clicked object', () => {
     expect(bestObjectMask(new Uint8Array([1, 0, 0]), [0.9], 3, 1, 1, 0)).toBeNull();
+  });
+
+  it('offers keyboard selection with explicit cancellation and labeled coordinates', () => {
+    expect(html).toContain('for="smartX"');
+    expect(html).toContain('for="smartY"');
+    expect(html).toContain('id="smartCancel"');
+    expect(html).toContain('if (smartKeyboard(e)) return;');
+    expect(html).toContain("if (key === 'escape' && smartPending)");
   });
 
   it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {
@@ -69,6 +82,7 @@ describe('Paint selection interaction', () => {
       layers: [{ id: 1 }, { id: 2 }],
       activeId: 1,
       smartRequest: 7,
+      smartPending: false,
       source: null,
       sampling: false,
       settleOpacity: () => {},
@@ -84,12 +98,30 @@ describe('Paint selection interaction', () => {
     expect(context.smartRequest).toBe(9);
   });
 
+  it('reuses the newest transferred image even when the first queued click is superseded', async () => {
+    const requests: { id: number; rgba?: Uint8Array }[] = [];
+    type Request = { id: number; key: string; rgba?: Uint8Array };
+    const self = { onmessage: (_event: { data: Request }) => {}, postMessage: () => {} };
+    const handler = worker.slice(worker.indexOf('self.onmessage ='));
+    const { drain } = runInNewContext(
+      'let latestRequest = 0; let latestFrame; let queue = Promise.resolve();' + handler + '({ drain: () => queue });',
+      { self, segment: (request: Request) => requests.push(request) },
+    );
+    const rgba = new Uint8Array([255, 0, 0, 255]);
+    self.onmessage({ data: { id: 1, key: 'a', rgba } });
+    self.onmessage({ data: { id: 2, key: 'a' } });
+    await drain();
+    expect(requests).toHaveLength(1);
+    expect(requests[0].id).toBe(2);
+    expect(requests[0].rgba).toBe(rgba);
+  });
+
   it('skips superseded queued AI inference requests', async () => {
     const requests: number[] = [];
     const self = { onmessage: (_event: { data: { id: number } }) => {}, postMessage: () => {} };
     const handler = worker.slice(worker.indexOf('self.onmessage ='));
     const { drain } = runInNewContext(
-      'let latestRequest = 0; let queue = Promise.resolve();' + handler + '({ drain: () => queue });',
+      'let latestRequest = 0; let latestFrame; let queue = Promise.resolve();' + handler + '({ drain: () => queue });',
       { self, segment: ({ id }: { id: number }) => requests.push(id) },
     );
     self.onmessage({ data: { id: 1 } });
