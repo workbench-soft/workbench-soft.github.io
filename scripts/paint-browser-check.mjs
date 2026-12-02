@@ -14,7 +14,10 @@ const routes = {
   '/paint/smart-selection-worker.js': ['public/paint/smart-selection-worker.js', 'text/javascript'],
 };
 const server = createServer(async (req, res) => {
-  const route = routes[req.url];
+  const path = new URL(req.url, 'http://localhost').pathname;
+  const route =
+    routes[path] ??
+    (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path) ? ['public' + path, 'text/javascript'] : null);
   if (!route) {
     res.writeHead(404).end();
     return;
@@ -43,8 +46,11 @@ try {
     };
   });
   await page.goto(url);
-  await page.locator('#stage').waitFor();
-  await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+  await page
+    .waitForFunction(() => document.querySelector('#layerList .layer-row'), undefined, { timeout: 10000 })
+    .catch((error) => {
+      throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
+    });
   await page.addScriptTag({ path: axe });
   async function audit(label) {
     const violations = await page.evaluate(async () => {

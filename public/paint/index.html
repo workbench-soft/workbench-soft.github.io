@@ -1505,46 +1505,16 @@
     </dialog>
     <script type="module">
       import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
-      ('use strict');
-      function flood(data, w, h, x, y, tolerance, contiguous) {
-        const result = new Uint8Array(w * h);
-        if (x < 0 || x >= w || y < 0 || y >= h) return result;
-        const seed = y * w + x,
-          offset = seed * 4;
-        const matches = (i) => {
-          const p = i * 4;
-          return (
-            Math.max(
-              Math.abs(data[p] - data[offset]),
-              Math.abs(data[p + 1] - data[offset + 1]),
-              Math.abs(data[p + 2] - data[offset + 2]),
-              Math.abs(data[p + 3] - data[offset + 3]),
-            ) <= tolerance
-          );
-        };
-        if (!contiguous) {
-          for (let i = 0; i < result.length; i++) if (matches(i)) result[i] = 255;
-          return result;
-        }
-        const queue = new Int32Array(w * h);
-        let head = 0,
-          tail = 0;
-        const visit = (i) => {
-          if (!result[i] && matches(i)) {
-            result[i] = 255;
-            queue[tail++] = i;
-          }
-        };
-        visit(seed);
-        while (head < tail) {
-          const i = queue[head++];
-          if (i % w > 0) visit(i - 1);
-          if (i % w < w - 1) visit(i + 1);
-          if (i >= w) visit(i - w);
-          if (i + w < w * h) visit(i + w);
-        }
-        return result;
-      }
+      import { openRecoveryDatabase, runRecoveryTransaction, listRecoveryDrafts } from './modules/recovery-store.js';
+      import { flood } from './modules/flood-fill.js';
+      import { pixelBounds } from './modules/pixel-bounds.js';
+      import { validText } from './modules/text-metadata.js';
+      import { strokeRegion, unionRegion } from './modules/dirty-region.js';
+      import { createGestureQueue } from './modules/gesture-queue.js';
+      import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
+      import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
+      import { upscalePlan } from './modules/upscale-plan.js';
+      import { extendTransparentRgb } from './modules/upscale-alpha.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -1951,25 +1921,8 @@
         }
       };
       // Drafts are separate per editor tab. Only the current tab's draft is removed on save or discard.
-      function openRecoveryDatabase() {
-        return new Promise((resolve, reject) => {
-          const request = indexedDB.open('workbench-paint-recovery', 1);
-          request.onupgradeneeded = () => {
-            const store = request.result.createObjectStore('drafts', { keyPath: 'id' });
-            store.createIndex('updated', 'updated');
-          };
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error);
-          request.onblocked = () => reject(new Error('Browser storage is blocked.'));
-        });
-      }
       function recoveryRequest(mode, action) {
-        return new Promise((resolve, reject) => {
-          const tx = recoveryDb.transaction('drafts', mode);
-          const request = action(tx.objectStore('drafts'));
-          tx.oncomplete = () => resolve(request.result);
-          tx.onabort = tx.onerror = () => reject(tx.error || request.error);
-        });
+        return runRecoveryTransaction(recoveryDb, mode, action);
       }
       function recoveryStatus(message) {
         $('recoveryStatus').textContent = message;
@@ -1977,30 +1930,15 @@
       function recoveryError() {
         recoveryStatus('Local recovery unavailable. Save a project file to keep your work.');
       }
-      function refreshRecoveryDrafts() {
-        if (!recoveryReady) return Promise.resolve();
-        return new Promise((resolve, reject) => {
-          const entries = [];
-          const tx = recoveryDb.transaction('drafts', 'readonly');
-          const request = tx.objectStore('drafts').index('updated').openKeyCursor(null, 'prev');
-          request.onsuccess = () => {
-            const cursor = request.result;
-            if (!cursor) return;
-            if (cursor.primaryKey !== recoveryId) entries.push({ id: cursor.primaryKey, updated: cursor.key });
-            cursor.continue();
-          };
-          tx.onabort = tx.onerror = () => reject(tx.error);
-          tx.oncomplete = () => {
-            const select = $('recoveryDraft');
-            const selectedId = select.value;
-            select.replaceChildren(
-              ...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)),
-            );
-            if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
-            select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
-            resolve(entries.length);
-          };
-        });
+      async function refreshRecoveryDrafts() {
+        if (!recoveryReady) return 0;
+        const entries = await listRecoveryDrafts(recoveryDb, recoveryId);
+        const select = $('recoveryDraft');
+        const selectedId = select.value;
+        select.replaceChildren(...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)));
+        if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
+        select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
+        return entries.length;
       }
       // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
       // Weak keys release cached PNGs when the document and undo history release their canvases.
@@ -2098,12 +2036,10 @@
           // Browser preferences may be blocked while IndexedDB is available.
         }
         try {
-          recoveryDb = await openRecoveryDatabase();
-          recoveryDb.onversionchange = () => {
-            recoveryDb.close();
+          recoveryDb = await openRecoveryDatabase(() => {
             recoveryReady = false;
             recoveryError();
-          };
+          });
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
           if (count) $('recoveryPanel').open = true;
@@ -2841,24 +2777,6 @@
         say('Magic selection active. Shift adds; Alt subtracts.');
       }
       let transformBounds = null;
-      function pixelBounds(canvas) {
-        const w = canvas.width,
-          h = canvas.height,
-          data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
-        let left = w,
-          right = -1,
-          top = h,
-          bottom = -1;
-        for (let y = 0; y < h; y++)
-          for (let x = 0; x < w; x++) {
-            if (!data[(y * w + x) * 4 + 3]) continue;
-            left = Math.min(left, x);
-            right = Math.max(right, x);
-            top = Math.min(top, y);
-            bottom = Math.max(bottom, y);
-          }
-        return right < left ? null : { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
-      }
       const corners = (b) => [
         { x: b.x, y: b.y },
         { x: b.x + b.w, y: b.y },
@@ -3071,22 +2989,6 @@
         metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
         return canvas;
       }
-      function validText(t) {
-        return (
-          t &&
-          typeof t.value === 'string' &&
-          t.value.length <= 4000 &&
-          typeof t.font === 'string' &&
-          t.font.length <= 200 &&
-          typeof t.color === 'string' &&
-          /^#[0-9a-f]{6}$/i.test(t.color) &&
-          ['x', 'y', 'sx', 'sy', 'size'].every((k) => Number.isFinite(t[k])) &&
-          t.size > 0 &&
-          t.size <= 2048 &&
-          t.sx > 0 &&
-          t.sy > 0
-        );
-      }
       function editText(create) {
         if (gesture || loadingProject || (!create && (!canEdit() || !activeLayer().text))) return;
         if (create && !layerRoom()) return;
@@ -3205,20 +3107,6 @@
       }
       // Reuse the immutable undo canvas, avoiding a full ImageData copy per gesture.
       // Mask only a temporary surface, not the accumulating stroke (soft edges must not fade).
-      function strokeRegion(a, b, width, w, h) {
-        const pad = Math.ceil(width / 2) + 3;
-        const x = Math.max(0, Math.min(w, Math.floor(Math.min(a.x, b.x)) - pad));
-        const y = Math.max(0, Math.min(h, Math.floor(Math.min(a.y, b.y)) - pad));
-        const right = Math.max(x, Math.min(w, Math.ceil(Math.max(a.x, b.x)) + pad));
-        const bottom = Math.max(y, Math.min(h, Math.ceil(Math.max(a.y, b.y)) + pad));
-        return { x, y, w: right - x, h: bottom - y };
-      }
-      function unionRegion(a, b) {
-        if (!a) return b;
-        const x = Math.min(a.x, b.x);
-        const y = Math.min(a.y, b.y);
-        return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
-      }
       const maskedStroke = makeCanvas();
       function composite(before, erase, opacity, region = null) {
         if (region) {
@@ -3556,28 +3444,6 @@
         refreshCloneIndicators();
       }
       // Preserve every freehand sample while limiting expensive previews to one per frame.
-      function createGestureQueue(request, cancel, consume) {
-        let frame = null;
-        let pending = [];
-        function flush() {
-          if (frame !== null) cancel(frame);
-          frame = null;
-          const batch = pending;
-          pending = [];
-          if (batch.length) consume(batch);
-        }
-        function discard() {
-          if (frame !== null) cancel(frame);
-          frame = null;
-          pending = [];
-        }
-        function enqueue(events, keepAll) {
-          if (keepAll) pending.push(...events);
-          else pending = events.slice(-1);
-          if (frame === null) frame = request(flush);
-        }
-        return { enqueue, flush, discard };
-      }
       const gestureQueue = createGestureQueue(requestAnimationFrame, cancelAnimationFrame, (batch) => {
         const g = gesture;
         if (!g) return;
@@ -3927,317 +3793,6 @@
       function aiStatus(message) {
         $('aiStatus').textContent = message;
       }
-      function aiSelectionBounds(data, w, h) {
-        let left = w,
-          top = h,
-          right = -1,
-          bottom = -1;
-        for (let y = 0; y < h; y++)
-          for (let x = 0; x < w; x++)
-            if (data[(y * w + x) * 4 + 3]) {
-              left = Math.min(left, x);
-              top = Math.min(top, y);
-              right = Math.max(right, x);
-              bottom = Math.max(bottom, y);
-            }
-        return right < 0 ? null : { left, top, width: right - left + 1, height: bottom - top + 1 };
-      }
-      function samePixels(a, b) {
-        return a.length === b.length && a.every((value, i) => value === b[i]);
-      }
-      function blendMaskedPixel(target, ti, generated, gi, coverage) {
-        if (!coverage) return;
-        const oldAlpha = target[ti + 3] / 255,
-          newAlpha = generated[gi + 3] / 255,
-          a = oldAlpha * (1 - coverage) + newAlpha * coverage;
-        for (let channel = 0; channel < 3; channel++)
-          target[ti + channel] = a
-            ? (target[ti + channel] * oldAlpha * (1 - coverage) + generated[gi + channel] * newAlpha * coverage) / a
-            : 0;
-        target[ti + 3] = a * 255;
-      }
-      function seamRadius(shortSide, mode = 'auto') {
-        if (mode === 'off') return 0;
-        const scale = mode === 'gentle' ? 0.075 : mode === 'strong' ? 0.3 : 0.15;
-        return Math.max(2, Math.min(mode === 'strong' ? 32 : 16, Math.round(shortSide * scale)));
-      }
-      function matchInpaintSeam(w, h, original, generated, coverage, radius, soften = false) {
-        // Match the new patch to the real exterior, never mix the old object back in.
-        // Propagate exterior color differences a short distance inside the selection.
-        const n = w * h;
-        const result = new Uint8ClampedArray(original);
-        if (radius <= 0) {
-          for (let p = 0; p < n; p++) {
-            const i = p * 4;
-            if (coverage[i + 3]) result.set(generated.subarray(i, i + 4), i);
-          }
-          return result;
-        }
-        const distance = new Uint8Array(n);
-        const corrections = new Float32Array(n * 3);
-        const queue = new Int32Array(n);
-        let head = 0,
-          tail = 0;
-        const adjacent = (p, visit) => {
-          if (p % w) visit(p - 1);
-          if (p % w !== w - 1) visit(p + 1);
-          if (p >= w) visit(p - w);
-          if (p + w < n) visit(p + w);
-        };
-        radius = Math.max(1, Math.min(32, Math.round(radius)));
-        for (let p = 0; p < n; p++) {
-          const i = p * 4;
-          if (!coverage[i + 3]) continue;
-          result.set(generated.subarray(i, i + 4), i);
-          let count = 0;
-          adjacent(p, (q) => {
-            const j = q * 4;
-            if (coverage[j + 3] || original[j + 3] < 128 || generated[j + 3] < 128) return;
-            count++;
-            for (let k = 0; k < 3; k++) {
-              let delta = original[j + k] - generated[j + k];
-              if (soften && generated[i + 3] >= 128) delta += (original[j + k] - generated[i + k] - delta) * 0.25;
-              corrections[p * 3 + k] += Math.max(-96, Math.min(96, delta));
-            }
-          });
-          if (!count) continue;
-          for (let k = 0; k < 3; k++) corrections[p * 3 + k] /= count;
-          distance[p] = 1;
-          queue[tail++] = p;
-        }
-        while (head < tail) {
-          const p = queue[head++];
-          if (distance[p] >= radius) continue;
-          adjacent(p, (q) => {
-            if (distance[q] || !coverage[q * 4 + 3]) return;
-            distance[q] = distance[p] + 1;
-            for (let k = 0; k < 3; k++) corrections[q * 3 + k] = corrections[p * 3 + k];
-            queue[tail++] = q;
-          });
-        }
-        // Smooth propagated offsets across neighboring bands without blurring the image itself.
-        for (let pass = 0; pass < 2; pass++) {
-          for (let i = 0; i < tail; i++) {
-            const p = queue[pass ? tail - 1 - i : i];
-            if (distance[p] === 1) continue;
-            let count = 1;
-            const sums = [corrections[p * 3], corrections[p * 3 + 1], corrections[p * 3 + 2]];
-            adjacent(p, (q) => {
-              if (!distance[q]) return;
-              count++;
-              for (let k = 0; k < 3; k++) sums[k] += corrections[q * 3 + k];
-            });
-            for (let k = 0; k < 3; k++) corrections[p * 3 + k] = sums[k] / count;
-          }
-        }
-        for (let i = 0; i < tail; i++) {
-          const p = queue[i],
-            t = radius === 1 ? 1 : (radius - distance[p]) / (radius - 1);
-          const weight = t * t * (3 - 2 * t);
-          if (!result[p * 4 + 3]) continue;
-          for (let k = 0; k < 3; k++) result[p * 4 + k] += corrections[p * 3 + k] * weight;
-        }
-        return result;
-      }
-      // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
-      // surrounding colors into large holes; fine levels relax the original boundaries.
-      function localInpaint(w, h, rgba, coverage, texture = false, blend = 'auto') {
-        const n = w * h;
-        if (
-          !Number.isInteger(w) ||
-          !Number.isInteger(h) ||
-          w < 1 ||
-          h < 1 ||
-          n > 1048576 ||
-          rgba.length !== n * 4 ||
-          coverage.length !== n * 4
-        )
-          throw new Error('Invalid repair region.');
-        const known = new Uint8Array(n);
-        const values = new Float32Array(n * 4);
-        let count = 0;
-        for (let p = 0; p < n; p++) {
-          const i = p * 4;
-          if (coverage[i + 3]) continue;
-          known[p] = 1;
-          count++;
-          const a = rgba[i + 3] / 255;
-          for (let k = 0; k < 3; k++) values[i + k] = rgba[i + k] * a;
-          values[i + 3] = rgba[i + 3];
-        }
-        if (!count) throw new Error('Keep some unselected surrounding pixels on this layer to repair from.');
-        if (count === n) return new Uint8ClampedArray(rgba);
-        if (texture) {
-          // Search for an intact translated patch whose surrounding colors match the hole.
-          // Reject poor matches instead of copying unrelated objects into the selection.
-          const bounds = { left: w, top: h, right: -1, bottom: -1 };
-          const stride = w + 1;
-          const integral = new Uint32Array(stride * (h + 1));
-          for (let y = 0; y < h; y++) {
-            let row = 0;
-            for (let x = 0; x < w; x++) {
-              if (!known[y * w + x]) {
-                row++;
-                bounds.left = Math.min(bounds.left, x);
-                bounds.top = Math.min(bounds.top, y);
-                bounds.right = Math.max(bounds.right, x);
-                bounds.bottom = Math.max(bounds.bottom, y);
-              }
-              integral[(y + 1) * stride + x + 1] = integral[y * stride + x + 1] + row;
-            }
-          }
-          const bw = bounds.right - bounds.left + 1;
-          const bh = bounds.bottom - bounds.top + 1;
-          const ring = Math.max(2, Math.min(8, Math.ceil(Math.min(bw, bh) / 4)));
-          const samples = [];
-          const left = Math.max(0, bounds.left - ring);
-          const top = Math.max(0, bounds.top - ring);
-          const right = Math.min(w - 1, bounds.right + ring);
-          const bottom = Math.min(h - 1, bounds.bottom + ring);
-          const step = Math.max(1, Math.ceil((right - left + bottom - top) / 96));
-          for (let y = top; y <= bottom; y += step)
-            for (let x = left; x <= right; x += step) {
-              if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) continue;
-              if (known[y * w + x]) samples.push([x, y]);
-            }
-          const sampleStep = Math.max(1, Math.ceil(samples.length / 256));
-          const offsets = [];
-          for (let k = 1; k <= 12; k++) offsets.push(k);
-          for (let k = 16; k <= Math.max(w, h); k = Math.ceil(k * 1.35)) offsets.push(k);
-          const candidates = new Set();
-          for (const distance of offsets)
-            for (const dy of [-distance, 0, distance])
-              for (const dx of [-distance, 0, distance]) {
-                if (dx || dy) candidates.add(dx + ',' + dy);
-              }
-          let best = null;
-          let bestScore = Infinity;
-          const evaluate = (dx, dy) => {
-            const x0 = bounds.left + dx,
-              y0 = bounds.top + dy;
-            const x1 = x0 + bw,
-              y1 = y0 + bh;
-            if (x0 < 0 || y0 < 0 || x1 > w || y1 > h) return;
-            if (
-              integral[y1 * stride + x1] -
-              integral[y0 * stride + x1] -
-              integral[y1 * stride + x0] +
-              integral[y0 * stride + x0]
-            )
-              return;
-            let error = 0,
-              used = 0;
-            for (let s = 0; s < samples.length; s += sampleStep) {
-              const [x, y] = samples[s],
-                xx = x + dx,
-                yy = y + dy;
-              if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
-              const p = (y * w + x) * 4,
-                q = (yy * w + xx) * 4;
-              for (let k = 0; k < 4; k++) error += (values[p + k] - values[q + k]) ** 2;
-              used++;
-            }
-            const expected = Math.ceil(samples.length / sampleStep);
-            if (used < Math.min(8, expected) || used < expected * 0.6) return;
-            const score = error / (4 * used) + Math.hypot(dx, dy) * 0.01;
-            if (score < bestScore) {
-              bestScore = score;
-              best = { dx, dy };
-            }
-          };
-          if (samples.length >= 4) {
-            for (const key of candidates) evaluate(...key.split(',').map(Number));
-            if (best) {
-              const { dx, dy } = best;
-              for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) evaluate(dx + x, dy + y);
-            }
-          }
-          if (best && bestScore <= 625) {
-            const donor = new Uint8ClampedArray(rgba);
-            for (let y = top; y <= bottom; y++)
-              for (let x = left; x <= right; x++) {
-                const xx = x + best.dx,
-                  yy = y + best.dy;
-                if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
-                const q = (yy * w + xx) * 4;
-                donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
-              }
-            const radius = seamRadius(Math.min(bw, bh), blend);
-            return matchInpaintSeam(w, h, rgba, donor, coverage, radius);
-          }
-        }
-        const levels = [{ w, h, known, values }];
-        while (levels.at(-1).w > 1 || levels.at(-1).h > 1) {
-          const fine = levels.at(-1);
-          const cw = Math.ceil(fine.w / 2),
-            ch = Math.ceil(fine.h / 2);
-          const coarse = { w: cw, h: ch, known: new Uint8Array(cw * ch), values: new Float32Array(cw * ch * 4) };
-          for (let y = 0; y < ch; y++)
-            for (let x = 0; x < cw; x++) {
-              const p = y * cw + x;
-              let samples = 0;
-              for (let dy = 0; dy < 2; dy++)
-                for (let dx = 0; dx < 2; dx++) {
-                  const fx = x * 2 + dx,
-                    fy = y * 2 + dy;
-                  if (fx >= fine.w || fy >= fine.h) continue;
-                  const q = fy * fine.w + fx;
-                  if (!fine.known[q]) continue;
-                  samples++;
-                  for (let k = 0; k < 4; k++) coarse.values[p * 4 + k] += fine.values[q * 4 + k];
-                }
-              if (samples) {
-                coarse.known[p] = 1;
-                for (let k = 0; k < 4; k++) coarse.values[p * 4 + k] /= samples;
-              }
-            }
-          levels.push(coarse);
-        }
-        for (let level = levels.length - 2; level >= 0; level--) {
-          const fine = levels[level],
-            coarse = levels[level + 1];
-          const fw = fine.w,
-            fh = fine.h,
-            v = fine.values;
-          const holes = [];
-          for (let p = 0; p < fw * fh; p++) {
-            if (fine.known[p]) continue;
-            holes.push(p);
-            const x = p % fw,
-              y = Math.floor(p / fw);
-            const q = Math.floor(y / 2) * coarse.w + Math.floor(x / 2);
-            for (let k = 0; k < 4; k++) v[p * 4 + k] = coarse.values[q * 4 + k];
-          }
-          for (let pass = 0; pass < 32; pass++)
-            for (let i = 0; i < holes.length; i++) {
-              const p = holes[pass % 2 ? holes.length - 1 - i : i],
-                x = p % fw;
-              const left = x > 0,
-                right = x + 1 < fw,
-                up = p >= fw,
-                down = p + fw < fw * fh;
-              const weight = Number(left) + Number(right) + Number(up) + Number(down);
-              for (let k = 0; k < 4; k++) {
-                const j = p * 4 + k;
-                v[j] =
-                  ((left ? v[j - 4] : 0) +
-                    (right ? v[j + 4] : 0) +
-                    (up ? v[j - fw * 4] : 0) +
-                    (down ? v[j + fw * 4] : 0)) /
-                  weight;
-              }
-            }
-        }
-        const result = new Uint8ClampedArray(rgba);
-        for (let p = 0; p < n; p++) {
-          if (known[p]) continue;
-          const i = p * 4,
-            a = values[i + 3];
-          for (let k = 0; k < 3; k++) result[i + k] = a > 0 ? (values[i + k] * 255) / a : 0;
-          result[i + 3] = a;
-        }
-        return result;
-      }
       function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
         return new Promise((resolve, reject) => {
           if (signal.aborted) {
@@ -4248,18 +3803,9 @@
             h = crop.height;
           const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
           const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
-          const source =
-            seamRadius.toString() +
-            ';' +
-            matchInpaintSeam.toString() +
-            ';' +
-            localInpaint.toString() +
-            ';self.onmessage = ({data}) => { try { const result = localInpaint(data.w, data.h, data.pixels, data.coverage, data.texture, data.blend); self.postMessage({result}, [result.buffer]); } catch (error) { self.postMessage({error: error.message}); } };';
-          const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
           let worker;
           const cleanup = () => {
             worker?.terminate();
-            URL.revokeObjectURL(url);
             signal.removeEventListener('abort', cancel);
           };
           const cancel = () => {
@@ -4267,7 +3813,7 @@
             reject(new Error('Repair cancelled.'));
           };
           try {
-            worker = new Worker(url);
+            worker = new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' });
             signal.addEventListener('abort', cancel, { once: true });
             worker.onmessage = ({ data }) => {
               cleanup();
@@ -4858,182 +4404,6 @@
           await refreshModelManager();
         }
       }
-      function upscalePlan(w, h, scale) {
-        if (![2, 4].includes(scale) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1)
-          throw new Error('Invalid upscale dimensions.');
-        const width = w * scale,
-          height = h * scale;
-        if (width > 8192 || height > 8192 || width * height > 24000000)
-          throw new Error('Choose a smaller image or 2×. AI export supports up to 24 megapixels and 8192 px per side.');
-        return { width, height };
-      }
-      // Extend opaque colors into hidden RGB pixels to avoid black halos around transparent artwork.
-      function extendTransparentRgb(rgba, w, h) {
-        const n = w * h;
-        let invisible = 0,
-          opaque = true;
-        for (let p = 0; p < n; p++) {
-          const a = rgba[p * 4 + 3];
-          if (!a) invisible++;
-          if (a !== 255) opaque = false;
-        }
-        if (!invisible || invisible === n) return opaque;
-        const queue = new Int32Array(n);
-        const filled = new Uint8Array(n);
-        let head = 0,
-          tail = 0;
-        for (let p = 0; p < n; p++) {
-          if (!rgba[p * 4 + 3]) continue;
-          filled[p] = 1;
-          queue[tail++] = p;
-        }
-        const copy = (p, q) => {
-          if (filled[q]) return;
-          filled[q] = 1;
-          for (let k = 0; k < 3; k++) rgba[q * 4 + k] = rgba[p * 4 + k];
-          queue[tail++] = q;
-        };
-        while (head < tail) {
-          const p = queue[head++];
-          if (p % w) copy(p, p - 1);
-          if (p % w !== w - 1) copy(p, p + 1);
-          if (p >= w) copy(p, p - w);
-          if (p + w < n) copy(p, p + w);
-        }
-        return opaque;
-      }
-      function sampleUpscaleAlpha(rgba, w, h, x, y, scale) {
-        const sx = Math.max(0, Math.min(w - 1, (x + 0.5) / scale - 0.5));
-        const sy = Math.max(0, Math.min(h - 1, (y + 0.5) / scale - 0.5));
-        const x0 = Math.floor(sx),
-          y0 = Math.floor(sy);
-        const x1 = Math.min(w - 1, x0 + 1),
-          y1 = Math.min(h - 1, y0 + 1);
-        const tx = sx - x0,
-          ty = sy - y0;
-        const at = (xx, yy) => rgba[(yy * w + xx) * 4 + 3];
-        return (at(x0, y0) * (1 - tx) + at(x1, y0) * tx) * (1 - ty) + (at(x0, y1) * (1 - tx) + at(x1, y1) * tx) * ty;
-      }
-      async function upscaleTiles(rgba, w, h, scale, tile, pad, infer, progress) {
-        const { width, height } = upscalePlan(w, h, scale);
-        const result = new Uint8ClampedArray(width * height * 4);
-        const opaque = extendTransparentRgb(rgba, w, h);
-        const total = Math.ceil(w / tile) * Math.ceil(h / tile);
-        let done = 0;
-        const down = 4 / scale;
-        for (let y = 0; y < h; y += tile)
-          for (let x = 0; x < w; x += tile) {
-            const right = Math.min(w, x + tile),
-              bottom = Math.min(h, y + tile);
-            const left = Math.max(0, x - pad),
-              top = Math.max(0, y - pad);
-            const tw = Math.min(w, right + pad) - left,
-              th = Math.min(h, bottom + pad) - top;
-            const plane = tw * th;
-            const input = new Float32Array(plane * 3);
-            for (let yy = 0; yy < th; yy++)
-              for (let xx = 0; xx < tw; xx++) {
-                const p = yy * tw + xx,
-                  q = ((top + yy) * w + left + xx) * 4;
-                for (let k = 0; k < 3; k++) input[k * plane + p] = rgba[q + k] / 255;
-              }
-            const prediction = await infer(input, tw, th);
-            try {
-              const ow = tw * 4,
-                oh = th * 4,
-                outPlane = ow * oh;
-              if (prediction.dims.join(',') !== [1, 3, oh, ow].join(',') || prediction.data.length !== outPlane * 3)
-                throw new Error('Unexpected neural model output dimensions.');
-              // Discard padded borders. At 2×, area-average the native 4× output.
-              for (let yy = y * scale; yy < bottom * scale; yy++)
-                for (let xx = x * scale; xx < right * scale; xx++) {
-                  const sy = (yy - top * scale) * down,
-                    sx = (xx - left * scale) * down;
-                  const q = (yy * width + xx) * 4;
-                  for (let k = 0; k < 3; k++) {
-                    let sum = 0;
-                    for (let dy = 0; dy < down; dy++)
-                      for (let dx = 0; dx < down; dx++)
-                        sum += Math.max(0, Math.min(1, prediction.data[k * outPlane + (sy + dy) * ow + sx + dx]));
-                    result[q + k] = (sum * 255) / (down * down);
-                  }
-                  result[q + 3] = opaque ? 255 : sampleUpscaleAlpha(rgba, w, h, xx, yy, scale);
-                }
-            } finally {
-              prediction.dispose?.();
-            }
-            progress(++done, total);
-          }
-        return { width, height, pixels: result };
-      }
-      function upscaleAttempts(model, gpu) {
-        const tile = model.tile;
-        const reduced = Math.max(model.pad + 1, Math.floor(tile / 2));
-        return [
-          ...(gpu
-            ? [{ provider: 'webgpu', tile }, ...(reduced < tile ? [{ provider: 'webgpu', tile: reduced }] : [])]
-            : []),
-          { provider: 'wasm', tile: reduced },
-        ];
-      }
-      async function upscaleWorker({ data }) {
-        const report = (message, value) => self.postMessage({ message, value });
-        try {
-          const model = data.model;
-          report('Loading saved neural runtime…');
-          const assets = data.runtime;
-          const urls = {};
-          for (const [name, bytes] of Object.entries(assets)) {
-            urls[name] = URL.createObjectURL(
-              new Blob([bytes], { type: name.endsWith('.wasm') ? 'application/wasm' : 'text/javascript' }),
-            );
-          }
-          const ort = await import(urls['ort.webgpu.min.mjs']);
-          ort.env.wasm.wasmPaths = {
-            mjs: urls['ort-wasm-simd-threaded.jsep.mjs'],
-            wasm: urls['ort-wasm-simd-threaded.jsep.wasm'],
-          };
-          ort.env.wasm.numThreads = 1;
-          const bytes = data.bytes;
-          let lastError;
-          for (const { provider, tile } of upscaleAttempts(model, Boolean(navigator.gpu))) {
-            let session;
-            try {
-              report('Preparing ' + (provider === 'webgpu' ? 'GPU' : 'CPU') + ' inference · ' + tile + ' px tiles…', 0);
-              session = await ort.InferenceSession.create(bytes, { executionProviders: [provider] });
-              const result = await upscaleTiles(
-                data.pixels,
-                data.w,
-                data.h,
-                data.scale,
-                tile,
-                model.pad,
-                async (input, w, h) => {
-                  const tensor = new ort.Tensor('float32', input, [1, 3, h, w]);
-                  try {
-                    const output = await session.run({ input: tensor });
-                    return output.output;
-                  } finally {
-                    tensor.dispose();
-                  }
-                },
-                (done, total) =>
-                  report((provider === 'webgpu' ? 'GPU' : 'CPU') + ' · tile ' + done + ' / ' + total, done / total),
-              );
-              self.postMessage({ result }, [result.pixels.buffer]);
-              return;
-            } catch (error) {
-              lastError = error;
-              if (provider === 'webgpu') report('GPU inference failed. Trying a smaller tile or CPU…', 0);
-            } finally {
-              await session?.release();
-            }
-          }
-          throw lastError || new Error('Neural inference unavailable.');
-        } catch (error) {
-          self.postMessage({ error: error instanceof Error ? error.message : 'AI upscaling failed.' });
-        }
-      }
       let upscaleJob = null;
       let upscaleResult = null;
       let upscaleBefore = null;
@@ -5085,7 +4455,6 @@
         upscaleJob = null;
         job.controller?.abort();
         job.worker?.terminate();
-        if (job.url) URL.revokeObjectURL(job.url);
         $('upscaleModel').disabled = $('upscaleFactor').disabled = false;
         $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = false;
         $('upscaleStart').disabled = false;
@@ -5279,7 +4648,7 @@
         void navigator.storage?.persist?.().catch(() => false);
         const controller = new AbortController();
         const job = { controller, worker: null, url: null };
-        let url, worker;
+        let worker;
         try {
           upscalePlan(image.width, image.height, scale);
           discardUpscaleResult();
@@ -5303,14 +4672,8 @@
           const context = upscaleBefore.getContext('2d', { willReadFrequently: true });
           context.drawImage(image, 0, 0);
           const pixels = context.getImageData(0, 0, image.width, image.height).data;
-          const source =
-            [upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles, upscaleAttempts, upscaleWorker]
-              .map((fn) => fn.toString())
-              .join('\n') + '\nself.onmessage = upscaleWorker;';
-          url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
-          worker = new Worker(url, { type: 'module' });
+          worker = new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' });
           job.worker = worker;
-          job.url = url;
           $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
           $('upscaleClose').textContent = 'Cancel';
           $('upscaleProgress').hidden = false;
@@ -5363,7 +4726,6 @@
         } catch (error) {
           if (upscaleJob !== job) return;
           if (worker && !job.worker) worker.terminate();
-          if (url && !job.url) URL.revokeObjectURL(url);
           stopUpscale();
           discardUpscaleResult();
           $('upscaleStatus').textContent = error.message;

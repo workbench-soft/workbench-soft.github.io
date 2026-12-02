@@ -3,6 +3,7 @@
   "printWidth": 120,
   // Generated types, icon drafts, the Jekyll folders and the static pages copied from other repos.
   "ignorePatterns": [
+    "public/paint/vendor/**",
     "**/pnpm-lock.yaml",
     "apps/games/worker/worker-configuration.d.ts",
     "/design/",
