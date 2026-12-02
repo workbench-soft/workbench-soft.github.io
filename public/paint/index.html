@@ -430,6 +430,33 @@
         border-radius: 50%;
         box-shadow: 0 0 0 1px #111;
       }
+      #modifierHints {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 8px 0 12px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      #modifierHints span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 5px;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+      }
+      #modifierHints span[data-active='true'] {
+        border-color: #ffda83;
+        color: #ffda83;
+      }
+      #modifierHints kbd {
+        font: inherit;
+        font-weight: 700;
+      }
+      #axisCursor {
+        z-index: 6;
+      }
       #axisCursor,
       #cloneCursor[data-sampling='true'],
       #cloneAnchor {
@@ -1066,11 +1093,11 @@
             <div class="resize-handle" data-transform-corner="3"></div>
           </div>
           <div class="clone-indicators" aria-hidden="true">
-            <div id="axisCursor" class="clone-indicator" hidden></div>
             <div id="cloneCursor" class="clone-indicator" hidden></div>
             <div id="cloneAnchor" class="clone-indicator" hidden></div>
           </div>
         </div>
+        <div id="axisCursor" class="clone-indicator" aria-hidden="true" hidden></div>
       </div>
       <aside class="options" aria-label="Tool options">
         <section class="layer-panel" aria-label="Layers">
@@ -1131,6 +1158,7 @@
         <div class="eyebrow section-label">Instrument</div>
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
+        <div id="modifierHints" aria-label="Keyboard modifiers"></div>
         <div id="cloneState" hidden role="status"></div>
         <div class="eyebrow section-label">Properties</div>
         <label id="colorOption">Color <input id="color" type="color" value="#20232a" /></label>
@@ -1442,6 +1470,8 @@
         source = null,
         sampling = false,
         altHeld = false,
+        shiftHeld = false,
+        commandHeld = false,
         clonePointer = null,
         gesture = null,
         history = [],
@@ -2278,6 +2308,51 @@
       cloneButton.querySelector('.clone-key').textContent = altKey === 'Option' ? '⌥' : 'Alt';
       cloneButton.title = 'Clone stamp (C) · ' + altKey + '-click to set source';
       cloneButton.setAttribute('aria-label', cloneButton.title);
+      const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
+      function modifierHints(t) {
+        const hints = [];
+        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift', 'Add to selection']);
+        else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
+          hints.push(['shift', 'Shift', 'Equal sides']);
+        else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep resize ratio']);
+        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45°']);
+        if (selections.has(t) || ['wand', 'smart'].includes(t)) hints.push(['alt', altKey, 'Subtract from selection']);
+        if (t === 'clone') hints.push(['alt', altKey, 'Pick clone source']);
+        if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
+          hints.push(['command', commandKey, 'Draw from center']);
+        if (selections.has(t) || ['wand', 'smart'].includes(t)) {
+          hints.push(['shift', 'Shift', 'Resize proportionally']);
+          hints.push(['command', commandKey, 'Resize from center']);
+        }
+        hints.push(['space', 'Space', 'Pan']);
+        hints.push(['shift', 'Shift + wheel', 'Horizontal pan']);
+        hints.push(['command', commandKey + ' + wheel', 'Zoom']);
+        if (t === 'hand') hints.push(['shift', 'Shift + arrows', 'Pan faster']);
+        return hints;
+      }
+      function refreshModifierHints() {
+        const active = { shift: shiftHeld, alt: altHeld, command: commandHeld, space };
+        for (const hint of $('modifierHints').children) hint.dataset.active = String(active[hint.dataset.modifier]);
+      }
+      function renderModifierHints() {
+        const hints = modifierHints(tool).map(([modifier, key, label]) => {
+          const hint = document.createElement('span');
+          hint.dataset.modifier = modifier;
+          const kbd = document.createElement('kbd');
+          kbd.textContent = key;
+          hint.append(kbd, document.createTextNode(label));
+          return hint;
+        });
+        $('modifierHints').replaceChildren(...hints);
+        refreshModifierHints();
+      }
+      function syncModifiers(e) {
+        const changed = shiftHeld !== !!e.shiftKey || commandHeld !== !!(e.ctrlKey || e.metaKey);
+        shiftHeld = !!e.shiftKey;
+        commandHeld = !!(e.ctrlKey || e.metaKey);
+        setAltHeld(!!e.altKey);
+        if (changed) refreshModifierHints();
+      }
       function placeCloneIndicator(el, p, diameter) {
         el.style.left = p.x * zoom + 'px';
         el.style.top = p.y * zoom + 'px';
@@ -2305,15 +2380,25 @@
           placeCloneIndicator(anchor, sample, diameter);
         }
         const axisCursor = $('axisCursor');
-        const constrained = gesture?.kind !== 'clone' && gesture?.kind !== 'resize' && gesture?.constrained;
-        axisCursor.hidden = !constrained || panning;
-        if (!axisCursor.hidden) placeCloneIndicator(axisCursor, gesture.last, Math.max(1, gesture.width));
+        const constrained = gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden);
+        axisCursor.hidden = !constrained;
+        if (!axisCursor.hidden) {
+          const p =
+            gesture.kind === 'pan'
+              ? localPoint({ clientX: gesture.last.x, clientY: gesture.last.y })
+              : { x: viewX + gesture.last.x * zoom, y: viewY + gesture.last.y * zoom };
+          const diameter = Math.max(12, (gesture.width || 0) * zoom);
+          axisCursor.style.left = p.x + 'px';
+          axisCursor.style.top = p.y + 'px';
+          axisCursor.style.width = diameter + 'px';
+          axisCursor.style.height = diameter + 'px';
+        }
         const moving = gesture?.kind === 'pan' || touchNavigation;
-        viewport.style.cursor = moving ? 'grabbing' : 'grab';
-        if (moving) stage.style.cursor = 'grabbing';
+        viewport.style.cursor = !axisCursor.hidden ? 'none' : moving ? 'grabbing' : 'grab';
+        if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
+        else if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
         else if (tool === 'transform') stage.style.cursor = 'move';
-        else if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
         if (tool === 'transform') renderOverlay();
         else refreshSelectionHandles();
@@ -2322,14 +2407,16 @@
         if (altHeld === held) return;
         altHeld = held;
         if (tool === 'clone') updateGuide();
+        else refreshModifierHints();
       }
       function trackClonePointer(e) {
         clonePointer = { clientX: e.clientX, clientY: e.clientY };
-        setAltHeld(e.altKey);
+        syncModifiers(e);
         if (tool === 'clone') refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
+        renderModifierHints();
         $('toolGuide').textContent =
           tool === 'text'
             ? 'Type text, choose font, size and color, then click the image to create an editable text layer.'
@@ -2340,7 +2427,7 @@
               : tool === 'smart'
                 ? 'Click the object color, or choose Exclude sampled background and click its background. First draw a rectangle or lasso to limit the search. Lift the selection into a layer.'
                 : tool === 'transform'
-                  ? 'Drag the active layer to move it. Drag a corner to resize; hold Shift to preserve proportions.'
+                  ? 'Drag the active layer to move it. Shift locks the direction. Drag a corner to resize; Shift preserves proportions.'
                   : tool === 'wand'
                     ? 'Click a color to select similar pixels. Shift + click adds; ' +
                       altKey +
@@ -2352,8 +2439,8 @@
                         : shapes.has(tool)
                           ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
                           : tool === 'eraser'
-                            ? 'Drag to erase pixels to transparency.'
-                            : 'Drag on the canvas to draw. Hold Space to pan.';
+                            ? 'Drag to erase pixels to transparency. Hold Shift to lock direction.'
+                            : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent =
           sampling || altHeld
@@ -3016,40 +3103,94 @@
         } else if (!shapes.has(tool)) stroke(lc, p, p, g.width, g.color);
         composite(g.before, tool === 'eraser', g.opacity);
       }
+      function directionalPoint(g, p, held, origin) {
+        if (!held) {
+          g.axis = null;
+          return p;
+        }
+        if (!g.axis) g.axis = { origin, angle: null };
+        const dx = p.x - g.axis.origin.x;
+        const dy = p.y - g.axis.origin.y;
+        if (g.axis.angle === null && Math.hypot(dx, dy) > 0.5)
+          g.axis.angle = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
+        return snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
+      }
+      function incrementalDrag(g) {
+        return ['brush', 'pencil', 'eraser', 'clone', 'lasso', 'pan'].includes(g.kind);
+      }
+      function initializeDragModifiers(e) {
+        const g = gesture;
+        if (!g || g.pointerId !== e.pointerId) return;
+        g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
+        g.last ??= g.kind === 'pan' ? { x: e.clientX, y: e.clientY } : g.start;
+        g.constrained = e.shiftKey;
+        if (e.shiftKey && incrementalDrag(g)) g.axis = { origin: g.last, angle: null };
+        refreshCloneIndicators();
+      }
       function move(e) {
         const g = gesture;
         if (!g) return;
         if (g.pointerId !== e.pointerId) return;
+        const previousEvent = g.lastEvent;
+        g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
+        const wasConstrained = g.constrained;
+        g.constrained = e.shiftKey;
         if (g.kind === 'pan') {
-          panTo(viewX + e.clientX - g.x, viewY + e.clientY - g.y);
-          g.x = e.clientX;
-          g.y = e.clientY;
+          const raw = { x: e.clientX, y: e.clientY };
+          if (wasConstrained && !e.shiftKey && previousEvent) {
+            g.x = previousEvent.clientX;
+            g.y = previousEvent.clientY;
+          }
+          const p = directionalPoint(g, raw, e.shiftKey, g.last);
+          panTo(viewX + p.x - g.x, viewY + p.y - g.y);
+          g.x = p.x;
+          g.y = p.y;
+          g.last = p;
           return;
         }
-        g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
         let p = point(e);
         if (g.kind === 'transform') {
+          if (g.handle < 0) p = directionalPoint(g, p, e.shiftKey, g.start);
           moveTransform(g, p, e.shiftKey);
+          if (g.handle >= 0 && e.shiftKey) {
+            const b = g.original;
+            const next = g.bounds;
+            p = {
+              x: g.start.x + next.x - b.x + (g.handle % 2 ? next.w - b.w : 0),
+              y: g.start.y + next.y - b.y + (g.handle >= 2 ? next.h - b.h : 0),
+            };
+          }
+          g.last = p;
+          refreshCloneIndicators();
           return;
         }
         if (g.kind === 'resize') {
           previewResize(g, p, e);
+          if (e.shiftKey) {
+            const b = g.bounds;
+            const next = g.target;
+            p = {
+              x: g.start.x + next.x - b.x + (g.corner.endsWith('e') ? next.w - b.w : 0),
+              y: g.start.y + next.y - b.y + (g.corner.startsWith('s') ? next.h - b.h : 0),
+            };
+          }
+          g.last = p;
+          refreshCloneIndicators();
           return;
         }
-        g.constrained = e.shiftKey;
         const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
         if (box || shapes.has(g.kind)) {
-          const geometry = dragGeometry(g.start, p, e.shiftKey, e.ctrlKey || e.metaKey, box);
+          if (!box) p = directionalPoint(g, p, e.shiftKey, g.start);
+          const geometry = dragGeometry(g.start, p, box && e.shiftKey, e.ctrlKey || e.metaKey, box);
           g.from = geometry.from;
           p = geometry.to;
-        } else if (e.shiftKey) {
-          if (!g.axis) g.axis = { origin: g.last, angle: null };
-          const dx = p.x - g.axis.origin.x;
-          const dy = p.y - g.axis.origin.y;
-          if (g.axis.angle === null && Math.hypot(dx, dy) > 0.5)
-            g.axis.angle = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
-          p = snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
-        } else g.axis = null;
+        } else {
+          if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY) {
+            refreshCloneIndicators();
+            return;
+          }
+          p = directionalPoint(g, p, e.shiftKey, g.last);
+        }
         if (selections.has(g.kind)) {
           if (g.kind === 'lasso') g.points.push(p);
           renderOverlay();
@@ -3178,6 +3319,7 @@
           }
         }
         start(e);
+        initializeDragModifiers(e);
       });
       stage.addEventListener('pointerenter', trackClonePointer);
       viewport.addEventListener('pointermove', (e) => {
@@ -3209,6 +3351,7 @@
         } else if (touches.size || (e.pointerType === 'touch' && !gesture)) return;
         if (gesture && gesture.pointerId !== e.pointerId) return;
         if (gesture?.kind === 'pan') {
+          syncModifiers(e);
           move(e);
           return;
         }
@@ -4972,19 +5115,20 @@
       });
       function refreshDragModifiers(e) {
         const g = gesture;
-        if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key)) return;
-        if (
-          g.kind === 'resize' ||
-          g.kind === 'transform' ||
-          (selections.has(g.kind) && g.kind !== 'lasso') ||
-          shapes.has(g.kind)
-        )
-          move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
-        else if (e.key === 'Shift' && !e.shiftKey) {
-          g.axis = null;
-          g.constrained = false;
+        if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key) || e.repeat) return;
+        if (incrementalDrag(g)) {
+          if (e.key !== 'Shift' || g.constrained === e.shiftKey) return;
+          g.constrained = e.shiftKey;
+          g.axis = e.shiftKey ? { origin: g.last, angle: null } : null;
+          if (!e.shiftKey && g.kind === 'pan') {
+            g.x = g.lastEvent.clientX;
+            g.y = g.lastEvent.clientY;
+            g.last = { x: g.x, y: g.y };
+          }
           refreshCloneIndicators();
+          return;
         }
+        move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
       }
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
@@ -4996,7 +5140,7 @@
           return;
         }
         if (exportDialog.open) return;
-        setAltHeld(e.altKey);
+        syncModifiers(e);
         refreshDragModifiers(e);
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
         if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
@@ -5026,6 +5170,7 @@
         if (e.code === 'Space') {
           e.preventDefault();
           space = true;
+          refreshModifierHints();
           refreshCloneIndicators();
           return;
         }
@@ -5067,18 +5212,22 @@
         }
       });
       document.addEventListener('keyup', (e) => {
-        setAltHeld(e.altKey);
+        syncModifiers(e);
         refreshDragModifiers(e);
         if (e.code === 'Space') {
           space = false;
+          refreshModifierHints();
           refreshCloneIndicators();
         }
       });
       window.addEventListener('blur', () => {
         cancelNavigation();
         space = false;
+        shiftHeld = false;
+        commandHeld = false;
         clonePointer = null;
         setAltHeld(false);
+        refreshModifierHints();
         refreshCloneIndicators();
       });
       document.addEventListener('visibilitychange', () => {
