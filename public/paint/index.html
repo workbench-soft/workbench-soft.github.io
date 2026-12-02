@@ -911,7 +911,9 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22zM5 3v4M3 5h4M19 17v4m-2-2h4" /></svg
+            <path
+              d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22zM5 3v4M3 5h4M19 17v4m-2-2h4"
+            /></svg
           ><span>AI fill</span>
         </button>
         <small>Shapes</small>
@@ -1153,9 +1155,17 @@
         <p class="guide">Describe what should appear inside the selection. Only the selected pixels will change.</p>
         <label
           >Prompt
-          <textarea id="aiPrompt" required maxlength="2000" placeholder="Replace the selected object with a red rose…"></textarea>
+          <textarea
+            id="aiPrompt"
+            required
+            maxlength="2000"
+            placeholder="Replace the selected object with a red rose…"
+          ></textarea>
         </label>
-        <p class="guide">The selected region and surrounding context are sent to Gemini for processing. Uses the shared Workbench Gemini account pool.</p>
+        <p class="guide">
+          The selected region and surrounding context are sent to Gemini for processing. Uses the shared Workbench
+          Gemini account pool.
+        </p>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>
@@ -2994,7 +3004,9 @@
         setAltHeld(false);
         aiDialog.showModal();
         if (location.hostname !== '127.0.0.1') {
-          aiStatus('AI fill is currently available in the local !Paint launcher. The public site has no authenticated AI backend.');
+          aiStatus(
+            'AI fill is currently available in the local !Paint launcher. The public site has no authenticated AI backend.',
+          );
           return;
         }
         fetch('/paint/ai/status', { cache: 'no-store' })
