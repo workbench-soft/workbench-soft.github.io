@@ -1,0 +1,66 @@
+main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.tools {
+  width: 178px;
+  flex: none;
+  overflow: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--rule);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tools small,
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tools small {
+  margin: 12px 6px 4px;
+}
+.tools small:first-child {
+  margin-top: 2px;
+}
+.tools button {
+  justify-content: flex-start;
+  padding: 8px;
+  border-color: transparent;
+  background: transparent;
+}
+.tools button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #413726;
+}
+.tools button span {
+  flex: 1;
+  text-align: left;
+  font-size: 12px;
+}
+kbd {
+  font:
+    11px system-ui,
+    sans-serif;
+  color: var(--muted);
+  padding: 2px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.tools [data-tool='clone'] {
+  position: relative;
+  gap: 4px;
+}
+.tools [data-tool='clone'] .clone-key {
+  color: var(--gold);
+  white-space: nowrap;
+}
+.tools [data-tool='clone'][data-sampling='true'] .clone-key {
+  background: var(--gold);
+  color: #211b11;
+}
