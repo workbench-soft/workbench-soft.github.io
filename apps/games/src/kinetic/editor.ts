@@ -87,22 +87,22 @@ export function start() {
     dirty = true;
     scheduleFrame();
   }
+  function disableScene() {
+    sceneUnavailable = true;
+    scene?.dispose();
+    scene = null;
+    text('notice', '3D acceleration unavailable. Using compatible orbit view.');
+    invalidate();
+  }
   async function enableScene() {
     if (scene || scenePending || sceneUnavailable) return;
     scenePending = true;
     try {
       const { WorkshopScene } = await import('./scene.ts');
-      scene = new WorkshopScene(board.parentElement!, () => {
-        sceneUnavailable = true;
-        scene?.dispose();
-        scene = null;
-        text('notice', '3D acceleration unavailable. Using compatible orbit view.');
-        invalidate();
-      });
-      scene.canvas.hidden = !orbit;
+      scene = new WorkshopScene(board.parentElement!, disableScene);
+      scene.setVisible(orbit);
     } catch {
-      sceneUnavailable = true;
-      text('notice', '3D acceleration unavailable. Using compatible orbit view.');
+      disableScene();
     } finally {
       scenePending = false;
       invalidate();
@@ -477,7 +477,7 @@ export function start() {
   el('next-level').addEventListener('click', () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1));
   el('orbit').addEventListener('click', () => {
     orbit = !orbit;
-    if (scene) scene.canvas.hidden = !orbit;
+    scene?.setVisible(orbit);
     if (orbit) void enableScene();
     velocity = { x: 0, y: 0 };
     el('orbit').setAttribute('aria-pressed', String(orbit));
@@ -725,7 +725,15 @@ export function start() {
         }
       }
     }
-    if (accelerated) scene?.render(current.values(), { width, height, scale, ox, oy, yaw, pitch });
+    if (accelerated) {
+      try {
+        scene?.render(current.values(), { width, height, scale, ox, oy, yaw, pitch });
+      } catch {
+        g.restore();
+        disableScene();
+        return;
+      }
+    }
     g.strokeStyle = '#a1b8d0';
     g.lineWidth = 1.7 / scale;
     for (const l of design.links) {

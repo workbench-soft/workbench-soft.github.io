@@ -44,7 +44,6 @@ export function configureCamera(camera: OrthographicCamera, view: View) {
 }
 
 type Batch = { mesh: InstancedMesh; detail?: InstancedMesh; count: number; depth: number };
-const METAL = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
 
 export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
@@ -53,6 +52,8 @@ export class WorkshopScene {
   private readonly batches = new Map<Kind, Batch>();
   private readonly transform = new Object3D();
   private readonly tint = new Color();
+  private readonly metal = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
+  private readonly grid = new GridHelper(16384, 512, '#365267', '#263b4d');
   private width = 0;
   private height = 0;
   private ratio = 0;
@@ -63,7 +64,7 @@ export class WorkshopScene {
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');
-    this.canvas.hidden = true;
+    this.setVisible(false);
     this.canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       onLoss();
@@ -78,10 +79,9 @@ export class WorkshopScene {
     rim.position.set(500, -300, 200);
     this.scene.add(rim);
 
-    const grid = new GridHelper(16384, 512, '#365267', '#263b4d');
-    grid.rotation.x = Math.PI / 2;
-    grid.position.z = -40;
-    this.scene.add(grid);
+    this.grid.rotation.x = Math.PI / 2;
+    this.grid.position.z = -40;
+    this.scene.add(this.grid);
 
     for (const kind of Object.keys(PARTS) as Kind[]) {
       const part = PARTS[kind];
@@ -97,9 +97,14 @@ export class WorkshopScene {
       });
       const mesh = this.batch(geometry, material);
       const detail =
-        kind === 'wheel' || kind === 'paddle' ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), METAL) : undefined;
+        kind === 'wheel' || kind === 'paddle' ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal) : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
+  }
+
+  setVisible(visible: boolean) {
+    this.canvas.hidden = !visible;
+    this.canvas.style.display = visible ? 'block' : 'none';
   }
 
   private batch(geometry: BufferGeometry, material: MeshStandardMaterial) {
@@ -159,7 +164,8 @@ export class WorkshopScene {
       detail?.geometry.dispose();
       detail?.dispose();
     }
-    METAL.dispose();
+    this.metal.dispose();
+    this.grid.dispose();
     this.renderer.dispose();
     this.canvas.remove();
   }

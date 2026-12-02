@@ -34,6 +34,21 @@ try {
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  const idleFrames = await a.evaluate(async () => {
+    let count = 0;
+    const original = window.requestAnimationFrame;
+    window.requestAnimationFrame = (callback) => {
+      count++;
+      return original.call(window, callback);
+    };
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return count;
+    } finally {
+      window.requestAnimationFrame = original;
+    }
+  });
+  assert.ok(idleFrames <= 2, 'Idle editor does not schedule continuous frames: ' + idleFrames);
   for (const page of [a, b]) {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     assert.deepEqual(
