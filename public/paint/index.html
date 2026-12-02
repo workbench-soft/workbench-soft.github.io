@@ -586,6 +586,32 @@
       }
       .dialog-actions {
         justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      dialog input,
+      dialog select,
+      dialog textarea {
+        max-width: 100%;
+        min-width: 0;
+      }
+      progress {
+        width: 100%;
+        accent-color: var(--gold);
+      }
+      .stage:focus-visible {
+        outline-offset: -3px;
+      }
+      @media (pointer: coarse) {
+        button,
+        .layer-row button,
+        .layer-actions button {
+          min-height: 44px;
+        }
+        .resize-handle::after {
+          content: '';
+          position: absolute;
+          inset: -10px;
+        }
       }
       #aiStatus,
       #exportError {
@@ -691,8 +717,15 @@
           border-left: 0;
           border-top: 1px solid var(--rule);
         }
+        header {
+          flex-wrap: wrap;
+        }
         .brand strong {
           font-size: 20px;
+        }
+        .zoom-controls {
+          flex-wrap: wrap;
+          justify-content: flex-end;
         }
         .brand img {
           width: 22px;
@@ -803,7 +836,7 @@
           ><small>WORKBENCH SOFT</small><strong>Paint<span class="edition"> / Studio</span></strong></span
         ></a
       >
-      <div class="commands" aria-label="File actions">
+      <div class="commands" role="group" aria-label="File actions">
         <button id="new" aria-label="New" title="New">
           <svg
             viewBox="0 0 24 24"
@@ -833,7 +866,7 @@
         </button>
         <input id="file" type="file" accept="image/*" hidden />
       </div>
-      <div class="commands history" aria-label="History">
+      <div class="commands history" role="group" aria-label="History">
         <button id="undo" aria-label="Undo · Ctrl/⌘+Z" title="Undo · Ctrl/⌘+Z">
           <svg
             viewBox="0 0 24 24"
@@ -1128,7 +1161,7 @@
           aria-describedby="canvasHelp toolGuide"
         >
           <div class="raster-surface" id="rasterSurface">
-            <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
+            <canvas id="image" width="960" height="600" role="img" aria-label="Paint canvas"></canvas
             ><canvas id="overlay" aria-hidden="true"></canvas>
           </div>
           <div id="selectionHandles" aria-hidden="true" hidden>
@@ -1179,7 +1212,7 @@
             >Layer opacity <output id="layerOpacityValue">100%</output>
             <input id="layerOpacity" type="range" min="0" max="100" value="100"
           /></label>
-          <div class="layer-list" id="layerList" aria-label="Layer stack"></div>
+          <div class="layer-list" id="layerList" role="list" aria-label="Layer stack"></div>
           <div class="layer-actions">
             <button id="layerAdd" title="New transparent layer">+ New</button>
             <button id="layerDuplicate">Duplicate</button>
@@ -1210,7 +1243,7 @@
         <div class="eyebrow section-label">Instrument</div>
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
-        <div id="modifierHints" aria-label="Keyboard modifiers"></div>
+        <div id="modifierHints" role="group" aria-label="Keyboard modifiers"></div>
         <details>
           <summary>Keyboard shortcuts</summary>
           <p id="canvasHelp" class="guide">
@@ -1395,7 +1428,7 @@
             <button id="runtimeDelete" type="button">Delete runtime</button>
             <button id="modelDownloadCancel" type="button" hidden>Cancel download</button>
           </div>
-          <progress id="modelDownloadProgress" max="1" hidden></progress>
+          <progress id="modelDownloadProgress" max="1" aria-label="Model download progress" hidden></progress>
           <p class="guide" id="modelDownloadStatus" role="status" aria-live="polite"></p>
         </details>
         <p id="seedvr2Availability" class="guide" hidden></p>
@@ -1419,8 +1452,8 @@
         </div>
         <p class="guide" id="upscaleDimensions"></p>
         <p class="guide" id="upscaleStatus" role="status" aria-live="polite"></p>
-        <progress id="upscaleProgress" max="1" value="0" hidden></progress>
-        <canvas id="upscalePreview" aria-label="Upscaling result preview" hidden></canvas>
+        <progress id="upscaleProgress" max="1" value="0" aria-label="Upscaling progress" hidden></progress>
+        <canvas id="upscalePreview" role="img" aria-label="Upscaling result preview" hidden></canvas>
         <p id="upscalePreviewLabel" class="guide" hidden>Preview: enhanced image</p>
         <div class="dialog-actions">
           <button id="upscaleClose" type="button">Close</button>
@@ -1636,17 +1669,25 @@
       function bindActive() {
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
       }
-      function renderDocument() {
+      function renderDocument(region = null) {
         smartImageVersion++;
         layerThumbnailCache.delete(activeLayer()?.canvas);
         if (smartPending) finishSmart('Image changed. Select an object again.');
-        displayCtx.clearRect(0, 0, image.width, image.height);
         displayCtx.save();
+        if (region) {
+          displayCtx.beginPath();
+          displayCtx.rect(region.x, region.y, region.w, region.h);
+          displayCtx.clip();
+          displayCtx.clearRect(region.x, region.y, region.w, region.h);
+        } else displayCtx.clearRect(0, 0, image.width, image.height);
         for (const item of layers) {
           if (!item.visible) continue;
           displayCtx.globalAlpha = item.opacity;
           displayCtx.globalCompositeOperation = item.blend;
-          displayCtx.drawImage(item.canvas, 0, 0);
+          if (region) {
+            const { x, y, w, h } = region;
+            displayCtx.drawImage(item.canvas, x, y, w, h, x, y, w, h);
+          } else displayCtx.drawImage(item.canvas, 0, 0);
         }
         displayCtx.restore();
       }
@@ -1740,6 +1781,7 @@
         for (const item of [...layers].reverse()) {
           const row = document.createElement('div');
           row.className = 'layer-row';
+          row.setAttribute('role', 'listitem');
           row.dataset.active = String(item.id === activeId);
           row.draggable = true;
           row.ondragstart = (e) => {
@@ -1776,6 +1818,7 @@
               layers = layers.map((l) => (l.id === item.id ? { ...l, visible: !l.visible } : l));
             }),
           );
+          visibility.setAttribute('aria-label', 'Visibility of ' + item.name);
           visibility.setAttribute('aria-pressed', String(item.visible));
           visibility.dataset.layerFocus = item.id + '-visibility';
           const lock = layerButton(item.locked ? '🔒' : '🔓', (item.locked ? 'Unlock ' : 'Lock ') + item.name, () =>
@@ -1783,6 +1826,7 @@
               layers = layers.map((l) => (l.id === item.id ? { ...l, locked: !l.locked } : l));
             }),
           );
+          lock.setAttribute('aria-label', 'Lock ' + item.name);
           lock.setAttribute('aria-pressed', String(item.locked));
           lock.dataset.layerFocus = item.id + '-lock';
           const name = layerButton('', 'Select ' + item.name, () => selectLayer(item.id));
@@ -3161,8 +3205,50 @@
       }
       // Reuse the immutable undo canvas, avoiding a full ImageData copy per gesture.
       // Mask only a temporary surface, not the accumulating stroke (soft edges must not fade).
+      function strokeRegion(a, b, width, w, h) {
+        const pad = Math.ceil(width / 2) + 3;
+        const x = Math.max(0, Math.min(w, Math.floor(Math.min(a.x, b.x)) - pad));
+        const y = Math.max(0, Math.min(h, Math.floor(Math.min(a.y, b.y)) - pad));
+        const right = Math.max(x, Math.min(w, Math.ceil(Math.max(a.x, b.x)) + pad));
+        const bottom = Math.max(y, Math.min(h, Math.ceil(Math.max(a.y, b.y)) + pad));
+        return { x, y, w: right - x, h: bottom - y };
+      }
+      function unionRegion(a, b) {
+        if (!a) return b;
+        const x = Math.min(a.x, b.x);
+        const y = Math.min(a.y, b.y);
+        return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
+      }
       const maskedStroke = makeCanvas();
-      function composite(before, erase, opacity) {
+      function composite(before, erase, opacity, region = null) {
+        if (region) {
+          const { x, y, w, h } = region;
+          if (!w || !h) return;
+          ctx.clearRect(x, y, w, h);
+          ctx.drawImage(before, x, y, w, h, x, y, w, h);
+          let patch = layer;
+          if (selected) {
+            if (maskedStroke.width !== w || maskedStroke.height !== h) {
+              maskedStroke.width = w;
+              maskedStroke.height = h;
+            }
+            const scratch = maskedStroke.getContext('2d');
+            scratch.clearRect(0, 0, w, h);
+            scratch.drawImage(layer, x, y, w, h, 0, 0, w, h);
+            scratch.globalCompositeOperation = 'destination-in';
+            scratch.drawImage(mask, x, y, w, h, 0, 0, w, h);
+            scratch.globalCompositeOperation = 'source-over';
+            patch = maskedStroke;
+          }
+          ctx.save();
+          ctx.globalAlpha = opacity;
+          ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+          if (selected) ctx.drawImage(patch, x, y);
+          else ctx.drawImage(patch, x, y, w, h, x, y, w, h);
+          ctx.restore();
+          renderDocument(region);
+          return;
+        }
         ctx.clearRect(0, 0, image.width, image.height);
         ctx.drawImage(before, 0, 0);
         let strokeCanvas = layer;
@@ -3346,7 +3432,7 @@
           refreshCloneIndicators();
           cloneDab(p, g);
         } else if (!shapes.has(tool)) stroke(lc, p, p, g.width, g.color);
-        composite(g.before, tool === 'eraser', g.opacity);
+        composite(g.before, tool === 'eraser', g.opacity, strokeRegion(p, p, g.width, image.width, image.height));
       }
       function directionalPoint(g, p, held, origin) {
         if (!held) {
@@ -3441,8 +3527,11 @@
         } else if (shapes.has(g.kind)) {
           clearLayer();
           shape(lc, g.kind, g.from ?? g.start, p, g);
-        } else if (g.kind === 'clone') cloneLine(g.last, p, g);
-        else stroke(lc, g.last, p, g.width, g.color);
+        } else {
+          g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, p, g.width, image.width, image.height));
+          if (g.kind === 'clone') cloneLine(g.last, p, g);
+          else stroke(lc, g.last, p, g.width, g.color);
+        }
         g.last = p;
         if (!deferPreview) paintGesture(g);
       }
@@ -3459,7 +3548,11 @@
           oc.setLineDash([5 / zoom, 4 / zoom]);
           oc.stroke();
           oc.restore();
-        } else composite(g.before, g.kind === 'eraser', g.opacity);
+        } else if (shapes.has(g.kind)) composite(g.before, g.kind === 'eraser', g.opacity);
+        else if (g.dirtyRegion) {
+          composite(g.before, g.kind === 'eraser', g.opacity, g.dirtyRegion);
+          g.dirtyRegion = null;
+        }
         refreshCloneIndicators();
       }
       // Preserve every freehand sample while limiting expensive previews to one per frame.
@@ -4180,11 +4273,15 @@
               cleanup();
               if (data.error) reject(new Error(data.error));
               else {
-                crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
-                resolve(crop);
+                try {
+                  crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
+                  resolve(crop);
+                } catch (error) {
+                  reject(error);
+                }
               }
             };
-            worker.onerror = () => {
+            worker.onerror = worker.onmessageerror = () => {
               cleanup();
               reject(new Error('Local repair worker failed.'));
             };
@@ -5503,7 +5600,8 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
-        if (aiDialog.open || upscaleDialog.open) return;
+        if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (mod && key === 's') {
           e.preventDefault();
           if (!exportDialog.open) download();
