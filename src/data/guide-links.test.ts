@@ -30,7 +30,10 @@ it('publishes the same guide set and index in every supported language', () => {
   const english = readdirSync('src/pages/docs').filter((file) => file.endsWith('.md')).sort();
   for (const lang of locales) {
     const directory = `src/pages${pathOf(lang)}docs`;
-    expect(readdirSync(directory).filter((file) => file.endsWith('.md')).sort()).toEqual(english);
+    const localized = readdirSync(directory)
+      .filter((file) => file.endsWith('.md'))
+      .sort();
+    expect(localized).toEqual(english);
     const index = readFileSync(`${directory}/index.md`, 'utf8');
     for (const file of english.filter((file) => file !== 'index.md')) {
       expect(index).toContain(`(${pathOf(lang)}docs/${file.slice(0, -3)}/)`);
