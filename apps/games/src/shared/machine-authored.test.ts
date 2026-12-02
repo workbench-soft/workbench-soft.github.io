@@ -39,7 +39,7 @@ describe('Authored engineering challenges', () => {
           break;
         }
       }
-      expect(won, 'Closest after contact: ' + pose).toBe(true);
+      expect({ won, closest: won ? '' : pose }).toEqual({ won: true, closest: '' });
       expect(reached(id, live)).toBe(false);
     });
   }
