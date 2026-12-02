@@ -51,6 +51,10 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md). How it is built: [
 
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
+## Tools menu and Paint Studio
+
+The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files and local-only AI generative fill. Public guide: <https://workbench-soft.com/docs/paint/>.
+
 ## Sites menu
 
 - **What it does** opens any site the studio hosts, ours and our clients'.
