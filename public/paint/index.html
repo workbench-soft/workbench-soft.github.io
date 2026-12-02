@@ -327,6 +327,12 @@
         inset: 0;
         pointer-events: none;
       }
+      .clone-indicators {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
       .clone-indicator {
         position: absolute;
         z-index: 2;
@@ -791,8 +797,10 @@
         <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
-          <div id="cloneCursor" class="clone-indicator" aria-hidden="true" hidden></div>
-          <div id="cloneAnchor" class="clone-indicator" aria-hidden="true" hidden></div>
+          <div class="clone-indicators" aria-hidden="true">
+            <div id="cloneCursor" class="clone-indicator" hidden></div>
+            <div id="cloneAnchor" class="clone-indicator" hidden></div>
+          </div>
         </div>
       </div>
       <aside class="options" aria-label="Tool options">
