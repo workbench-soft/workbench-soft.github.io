@@ -1,7 +1,16 @@
 import type { Body, Blueprint } from '../shared/machine.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
-  | { t: 'state'; design: Blueprint; live: Body[]; running: boolean; count: number; level: number; won: boolean; progress?: number[] }
+  | {
+      t: 'state';
+      design: Blueprint;
+      live: Body[];
+      running: boolean;
+      count: number;
+      level: number;
+      won: boolean;
+      progress?: number[];
+    }
   | { t: 'frame'; live: Pose[]; progress?: number[] }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
