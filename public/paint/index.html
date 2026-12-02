@@ -446,7 +446,7 @@
         border: 1px solid var(--rule);
         border-radius: 4px;
       }
-      #modifierHints span[data-active="true"] {
+      #modifierHints span[data-active='true'] {
         border-color: #ffda83;
         color: #ffda83;
       }
@@ -2312,12 +2312,10 @@
       function modifierHints(t) {
         const hints = [];
         if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift', 'Add to selection']);
-        else if (t === 'text') {
-          // Text placement is a click, not a directional drag.
-        } else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
+        else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['shift', 'Shift', 'Equal sides']);
         else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep resize ratio']);
-        else hints.push(['shift', 'Shift', 'Lock to 45°']);
+        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45°']);
         if (selections.has(t) || ['wand', 'smart'].includes(t))
           hints.push(['alt', altKey, 'Subtract from selection']);
         if (t === 'clone') hints.push(['alt', altKey, 'Pick clone source']);
@@ -2351,7 +2349,7 @@
         refreshModifierHints();
       }
       function syncModifiers(e) {
-        const changed = shiftHeld !== e.shiftKey || commandHeld !== (e.ctrlKey || e.metaKey);
+        const changed = shiftHeld !== !!e.shiftKey || commandHeld !== !!(e.ctrlKey || e.metaKey);
         shiftHeld = !!e.shiftKey;
         commandHeld = !!(e.ctrlKey || e.metaKey);
         setAltHeld(!!e.altKey);
@@ -2384,7 +2382,7 @@
           placeCloneIndicator(anchor, sample, diameter);
         }
         const axisCursor = $('axisCursor');
-        const constrained = gesture?.constrained && gesture.last && gesture.kind !== 'clone';
+        const constrained = gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden);
         axisCursor.hidden = !constrained;
         if (!axisCursor.hidden) {
           const p =
@@ -3137,15 +3135,19 @@
         if (g.pointerId !== e.pointerId) return;
         const previousEvent = g.lastEvent;
         g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
+        const wasConstrained = g.constrained;
         g.constrained = e.shiftKey;
         if (g.kind === 'pan') {
           const raw = { x: e.clientX, y: e.clientY };
+          if (wasConstrained && !e.shiftKey && previousEvent) {
+            g.x = previousEvent.clientX;
+            g.y = previousEvent.clientY;
+          }
           const p = directionalPoint(g, raw, e.shiftKey, g.last);
           panTo(viewX + p.x - g.x, viewY + p.y - g.y);
           g.x = p.x;
           g.y = p.y;
           g.last = p;
-          refreshCloneIndicators();
           return;
         }
         let p = point(e);
