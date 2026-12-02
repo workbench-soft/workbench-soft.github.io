@@ -2394,9 +2394,9 @@
               ? 'Click an object to select it. First use downloads the local AI model.'
               : t === 'wand'
                 ? 'Click a color to select similar pixels.'
-              : selections.has(t)
-                ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
-                : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
+                : selections.has(t)
+                  ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
+                  : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
         updateGuide();
         renderOverlay();
@@ -2652,7 +2652,8 @@
         const id = ++smartRequest;
         const version = smartImageVersion;
         const layerId = activeId;
-        const valid = () => id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart';
+        const valid = () =>
+          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart';
         const scale = Math.min(1, 1024 / Math.max(w, h));
         const preview = makeCanvas();
         preview.width = Math.max(1, Math.round(w * scale));
