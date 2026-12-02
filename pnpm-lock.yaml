@@ -169,6 +169,9 @@ importers:
       '@astrojs/sitemap':
         specifier: 3.7.6
         version: 3.7.6
+      '@workbench-soft/drawing-core':
+        specifier: file:vendor/workbench-soft-drawing-core-0.1.0.tgz
+        version: file:vendor/workbench-soft-drawing-core-0.1.0.tgz
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1472,6 +1475,10 @@ packages:
 
   '@vscode/l10n@0.0.18':
     resolution: {integrity: sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ==}
+
+  '@workbench-soft/drawing-core@file:vendor/workbench-soft-drawing-core-0.1.0.tgz':
+    resolution: {integrity: sha512-JgyuwFy0K5wCGlqvcuV2LOM42i7l2AFNWpfrN+cI3GIkiXnLtogZysSQCXhtP+q9AB2WywP2wmIvZd262jC2ow==, tarball: file:vendor/workbench-soft-drawing-core-0.1.0.tgz}
+    version: 0.1.0
 
   ajv-draft-04@1.0.0:
     resolution: {integrity: sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw==}
@@ -3460,6 +3467,8 @@ snapshots:
       vscode-uri: 3.2.0
 
   '@vscode/l10n@0.0.18': {}
+
+  '@workbench-soft/drawing-core@file:vendor/workbench-soft-drawing-core-0.1.0.tgz': {}
 
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
