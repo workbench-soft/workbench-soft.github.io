@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const code = html.slice(html.indexOf('      const upscaleModels ='), html.indexOf('      function upscalePlan('));
+const code = html.slice(html.indexOf('      const upscaleModels ='), html.indexOf('      let upscaleJob'));
 const payload = new Uint8Array([5, 9, 20, 1]);
 const model = { repo: 'test-model', hash: createHash('sha256').update(payload).digest('hex') };
 

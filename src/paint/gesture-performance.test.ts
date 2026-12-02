@@ -1,19 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
+import { createGestureQueue } from '../../public/paint/modules/gesture-queue.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 
 function setupQueue() {
-  const code = html.slice(
-    html.indexOf('      function createGestureQueue('),
-    html.indexOf('      const gestureQueue ='),
-  );
-  const create = runInNewContext(code + '\ncreateGestureQueue;');
   const frames = new Map<number, () => void>();
   const batches: number[][] = [];
   let id = 0;
-  const queue = create(
+  const queue = createGestureQueue(
     (callback: () => void) => {
       frames.set(++id, callback);
       return id;
