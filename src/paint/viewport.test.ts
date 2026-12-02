@@ -35,6 +35,7 @@ function setup() {
       stage,
       $: (key: keyof typeof labels) => labels[key],
       refreshCloneIndicators: () => {},
+      refreshSmartCursor: () => {},
       refreshSelectionHandles: () => {},
       refreshTransformFrame: () => {},
       requestAnimationFrame: (callback: () => void) => {
