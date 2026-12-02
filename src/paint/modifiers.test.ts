@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(html.indexOf('      function directionalPoint('), html.indexOf('      function move(e)'));
+const helpers = html.slice(html.indexOf('      function directionalPoint('), html.indexOf('      function move('));
 const keyboard = html.slice(
   html.indexOf('      function refreshDragModifiers('),
   html.indexOf("      document.addEventListener('keydown'"),
