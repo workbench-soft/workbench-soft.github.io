@@ -538,3 +538,58 @@ kbd {
     transform: none;
   }
 }
+
+.picker-label {
+  display: block;
+  color: #b8c9d9;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#part-picker {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: #263544;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  padding: 6px;
+}
+select:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.nudge {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  gap: 4px;
+  margin: 8px 0;
+}
+.nudge button,
+.tools button,
+#share {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .inspector #part-picker {
+    width: 130px;
+  }
+  .picker-label {
+    display: none;
+  }
+  .nudge {
+    margin: 0;
+  }
+}
+@media (max-width: 560px) {
+  .session #status {
+    display: inline;
+    max-width: 65px;
+    overflow-wrap: anywhere;
+  }
+  .tools {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}

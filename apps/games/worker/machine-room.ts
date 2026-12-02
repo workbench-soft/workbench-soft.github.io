@@ -84,7 +84,10 @@ export class MachineRoom extends DurableObject<Env> {
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
-    if (now - peer.last < 35) return;
+    if (now - peer.last < 35) {
+      ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
+      return;
+    }
     peer.last = now;
     ws.serializeAttachment(peer);
     if (
@@ -130,19 +133,19 @@ export class MachineRoom extends DurableObject<Env> {
     const parts = this.design.parts;
     const links = this.design.links;
     let changed = false;
-    if (msg.t === 'put' && isPart(msg.part) && !locked(msg.part.id)) {
+    if ((msg.t === 'put' || msg.t === 'edit') && isPart(msg.part) && !locked(msg.part.id)) {
       const index = parts.findIndex((p) => p.id === msg.part?.id);
-      if (index >= 0) {
+      if (index >= 0 && (msg.t === 'put' || parts[index].kind === msg.part.kind)) {
         parts[index] = { id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a };
         changed = true;
-      } else if (usedParts(parts) < partBudget(this.level)) {
+      } else if (index < 0 && msg.t === 'put' && usedParts(parts) < partBudget(this.level)) {
         parts.push({ id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a });
         changed = true;
       }
     } else if (msg.t === 'delete' && typeof msg.id === 'string' && !locked(msg.id)) {
       this.design.parts = parts.filter((p) => p.id !== msg.id);
       this.design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id && l.id !== msg.id);
-      changed = true;
+      changed = this.design.parts.length !== parts.length || this.design.links.length !== links.length;
     } else if (msg.t === 'link' && links.length < LIMIT) {
       const a = parts.find((p) => p.id === msg.from);
       const b = parts.find((p) => p.id === msg.to);
@@ -150,6 +153,7 @@ export class MachineRoom extends DurableObject<Env> {
         a &&
         b &&
         a !== b &&
+        (!PARTS[a.kind].fixed || !PARTS[b.kind].fixed) &&
         !links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))
       ) {
         const link: Link = {
@@ -167,8 +171,13 @@ export class MachineRoom extends DurableObject<Env> {
       this.rev++;
       this.won = false;
       await this.ctx.storage.put({ design: this.design, rev: this.rev, won: false });
+      this.sendState();
+    } else {
+      ws.send(
+        JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }),
+      );
+      this.sendState(ws);
     }
-    this.sendState();
   }
 
   webSocketClose(ws: WebSocket): void {
