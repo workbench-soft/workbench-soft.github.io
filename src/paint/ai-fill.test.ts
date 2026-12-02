@@ -147,13 +147,14 @@ describe('Paint AI fill', () => {
     const generated = new Uint8ClampedArray([0, 0, 0, 255, 40, 50, 60, 128, 0, 0, 0, 255]);
     const mask = new Uint8ClampedArray(12);
     mask[7] = 255;
-    expect(Array.from(matchInpaintSeam(3, 1, original, generated, mask, 3, true))).toEqual(
-      [255, 0, 0, 0, 40, 50, 60, 128, 0, 255, 0, 0],
-    );
+    expect(Array.from(matchInpaintSeam(3, 1, original, generated, mask, 3, true))).toEqual([
+      255, 0, 0, 0, 40, 50, 60, 128, 0, 255, 0, 0,
+    ]);
   });
 
   it('copies an intact matching periodic texture instead of blurring it', () => {
-    const w = 40, h = 24;
+    const w = 40,
+      h = 24;
     const expected = new Uint8ClampedArray(w * h * 4);
     const mask = new Uint8ClampedArray(expected.length);
     for (let y = 0; y < h; y++)
@@ -172,7 +173,8 @@ describe('Paint AI fill', () => {
   });
 
   it('falls back to smooth repair when no intact donor patch fits', () => {
-    const w = 5, h = 5;
+    const w = 5,
+      h = 5;
     const pixels = new Uint8ClampedArray(w * h * 4);
     const mask = new Uint8ClampedArray(pixels.length);
     for (let p = 0; p < w * h; p++) {
