@@ -1211,6 +1211,7 @@
             placeholder="Replace the selected object with a red rose…"
           ></textarea>
         </label>
+        <p class="guide">Edges blend automatically into the surroundings. Leave a little background inside the selection for best results.</p>
         <p class="guide">Only selected pixels on the active layer will change.</p>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
@@ -3048,6 +3049,76 @@
       // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
       // surrounding colors into large holes; fine levels relax the original boundaries.
       // Self-contained so it can run inside a worker without any network dependencies.
+      function matchInpaintSeam(w, h, original, generated, coverage, radius, soften = false) {
+        // Match the new patch to the real exterior, never mix the old object back in.
+        // Propagate exterior color differences a short distance inside the selection.
+        const n = w * h;
+        const result = new Uint8ClampedArray(original);
+        const distance = new Uint8Array(n);
+        const corrections = new Float32Array(n * 3);
+        const queue = new Int32Array(n);
+        let head = 0, tail = 0;
+        const adjacent = (p, visit) => {
+          if (p % w) visit(p - 1);
+          if (p % w !== w - 1) visit(p + 1);
+          if (p >= w) visit(p - w);
+          if (p + w < n) visit(p + w);
+        };
+        radius = Math.max(1, Math.min(32, Math.round(radius)));
+        for (let p = 0; p < n; p++) {
+          const i = p * 4;
+          if (!coverage[i + 3]) continue;
+          result.set(generated.subarray(i, i + 4), i);
+          let count = 0;
+          adjacent(p, (q) => {
+            const j = q * 4;
+            if (coverage[j + 3] || original[j + 3] < 128 || generated[j + 3] < 128) return;
+            count++;
+            for (let k = 0; k < 3; k++) {
+              let delta = original[j + k] - generated[j + k];
+              if (soften && generated[i + 3] >= 128)
+                delta += (original[j + k] - generated[i + k] - delta) * 0.25;
+              corrections[p * 3 + k] += Math.max(-96, Math.min(96, delta));
+            }
+          });
+          if (!count) continue;
+          for (let k = 0; k < 3; k++) corrections[p * 3 + k] /= count;
+          distance[p] = 1;
+          queue[tail++] = p;
+        }
+        while (head < tail) {
+          const p = queue[head++];
+          if (distance[p] >= radius) continue;
+          adjacent(p, (q) => {
+            if (distance[q] || !coverage[q * 4 + 3]) return;
+            distance[q] = distance[p] + 1;
+            for (let k = 0; k < 3; k++) corrections[q * 3 + k] = corrections[p * 3 + k];
+            queue[tail++] = q;
+          });
+        }
+        // Smooth propagated offsets across neighboring bands without blurring the image itself.
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < tail; i++) {
+            const p = queue[pass ? tail - 1 - i : i];
+            if (distance[p] === 1) continue;
+            let count = 1;
+            const sums = [corrections[p * 3], corrections[p * 3 + 1], corrections[p * 3 + 2]];
+            adjacent(p, (q) => {
+              if (!distance[q]) return;
+              count++;
+              for (let k = 0; k < 3; k++) sums[k] += corrections[q * 3 + k];
+            });
+            for (let k = 0; k < 3; k++) corrections[p * 3 + k] = sums[k] / count;
+          }
+        }
+        for (let i = 0; i < tail; i++) {
+          const p = queue[i], t = (radius - distance[p] + 1) / radius;
+          const weight = t * t * (3 - 2 * t);
+          if (!result[p * 4 + 3]) continue;
+          for (let k = 0; k < 3; k++) result[p * 4 + k] += corrections[p * 3 + k] * weight;
+        }
+        return result;
+      }
       function localInpaint(w, h, rgba, coverage, texture = false) {
         const n = w * h;
         if (
@@ -3150,15 +3221,16 @@
             }
           }
           if (best && bestScore <= 625) {
-            const result = new Uint8ClampedArray(rgba);
-            for (let y = bounds.top; y <= bounds.bottom; y++)
-              for (let x = bounds.left; x <= bounds.right; x++) {
-                const p = y * w + x;
-                if (known[p]) continue;
-                const q = ((y + best.dy) * w + x + best.dx) * 4;
-                result.set(rgba.subarray(q, q + 4), p * 4);
+            const donor = new Uint8ClampedArray(rgba);
+            for (let y = top; y <= bottom; y++)
+              for (let x = left; x <= right; x++) {
+                const xx = x + best.dx, yy = y + best.dy;
+                if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
+                const q = (yy * w + xx) * 4;
+                donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
               }
-            return result;
+            const radius = Math.max(2, Math.min(16, Math.round(Math.min(bw, bh) * 0.15)));
+            return matchInpaintSeam(w, h, rgba, donor, coverage, radius);
           }
         }
         const levels = [{ w, h, known, values }];
@@ -3244,6 +3316,8 @@
           const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
           const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
           const source =
+            matchInpaintSeam.toString() +
+            ';' +
             localInpaint.toString() +
             ';self.onmessage = ({data}) => { try { const result = localInpaint(data.w, data.h, data.pixels, data.coverage, data.texture); self.postMessage({result}, [result.buffer]); } catch (error) { self.postMessage({error: error.message}); } };';
           const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
@@ -3394,6 +3468,7 @@
           maskContext.drawImage(mask, -x * sx, -y * sy, w * sx, h * sy);
           let generated;
           if (gemini) {
+            const seamMask = maskContext.getImageData(0, 0, crop.width, crop.height);
             maskContext.globalCompositeOperation = 'source-in';
             maskContext.fillStyle = '#fff';
             maskContext.fillRect(0, 0, crop.width, crop.height);
@@ -3418,6 +3493,23 @@
             generated = new Image();
             generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
             await generated.decode();
+            if (aiRequest !== controller || controller.signal.aborted) return;
+            if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
+              throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
+            aiStatus('Matching the generated edges to the image…');
+            const aligned = makeCanvas();
+            aligned.width = crop.width;
+            aligned.height = crop.height;
+            const alignedContext = aligned.getContext('2d');
+            alignedContext.drawImage(generated, 0, 0, aligned.width, aligned.height);
+            const originalPixels = cropContext.getImageData(0, 0, crop.width, crop.height);
+            const generatedPixels = alignedContext.getImageData(0, 0, aligned.width, aligned.height);
+            const radius = Math.max(2, Math.min(16, Math.round(Math.min(bounds.width * sx, bounds.height * sy) * 0.15)));
+            const blended = matchInpaintSeam(
+              crop.width, crop.height, originalPixels.data, generatedPixels.data, seamMask.data, radius, true
+            );
+            alignedContext.putImageData(new ImageData(blended, aligned.width, aligned.height), 0, 0);
+            generated = aligned;
           } else {
             aiStatus('Repairing locally — nothing is uploaded…');
             generated = await runLocalInpaint(crop, cropMask, controller.signal, texture);
@@ -3435,8 +3527,6 @@
             !samePixels(mc.getImageData(0, 0, w, h).data, selection.data)
           )
             throw new Error('The image or selection changed. Generate again.');
-          if (gemini && Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
-            throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
           const patch = makeCanvas();
           patch.width = bounds.width;
           patch.height = bounds.height;
