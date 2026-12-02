@@ -1,0 +1,51 @@
+@media (max-width: 850px) {
+  .tools {
+    width: 56px;
+    padding: 6px;
+  }
+  .tools button {
+    justify-content: center;
+  }
+  .tools button span,
+  .tools kbd,
+  .tools small {
+    display: none;
+  }
+  .tools [data-tool='clone'] .clone-key {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0 2px;
+    font-size: 9px;
+    background: var(--panel);
+  }
+  .tools [data-tool='clone'][data-sampling='true'] .clone-key {
+    background: var(--gold);
+  }
+  .tools button:nth-of-type(6),
+  .tools button:nth-of-type(12),
+  .tools button:nth-of-type(16) {
+    margin-top: 8px;
+  }
+  .options {
+    width: 205px;
+    padding: 12px;
+  }
+  header {
+    padding: 8px;
+    gap: 6px;
+  }
+  .brand {
+    padding-right: 6px;
+  }
+  .edition,
+  .brand small,
+  .history button span {
+    display: none;
+  }
+  footer {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+}

@@ -1,0 +1,70 @@
+.layer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.layer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.layer-actions button {
+  flex: 1;
+  min-height: 30px;
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow: auto;
+}
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 3px;
+}
+.layer-row[data-active='true'] {
+  border-color: var(--gold);
+  background: #413726;
+}
+.layer-row[data-drop='true'] {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.layer-row button {
+  min-height: 30px;
+  padding: 4px;
+  flex: none;
+  font-size: 12px;
+}
+.layer-row .layer-select {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+}
+.layer-select span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layer-thumb {
+  width: 36px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+  background: repeating-conic-gradient(#888 0% 25%, #ccc 0% 50%) 50% / 10px 10px;
+  border-radius: 2px;
+}
+.layer-panel .guide {
+  margin: 0;
+  font-size: 11px;
+}

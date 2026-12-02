@@ -1,17 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { upscalePlan } from '../../public/paint/modules/upscale-plan.js';
 import { extendTransparentRgb, sampleUpscaleAlpha } from '../../public/paint/modules/upscale-alpha.js';
 import { upscaleTiles } from '../../public/paint/modules/upscale-tiles.js';
 import { upscaleAttempts } from '../../public/paint/modules/upscale-attempts.js';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const modelSource = html.slice(
-  html.indexOf('      const upscaleModels ='),
-  html.indexOf('      const modelCacheName ='),
-);
-const { upscaleModels } = runInNewContext(modelSource + '({ upscaleModels });');
+import { upscaleModels } from '../../public/paint/modules/model-config.js';
 
 // Simulate a native 4× planar RGB model. This exercises tile overlap, tensor layout,
 // cropping and output scale without downloading weights during the normal unit tests.

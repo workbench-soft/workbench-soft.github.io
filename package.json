@@ -10,6 +10,7 @@
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "paint:css": "node scripts/sync-paint-css.mjs",
     "test": "vitest run --dir src"
   },
   "dependencies": {

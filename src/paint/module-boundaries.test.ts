@@ -12,6 +12,13 @@ describe('Paint module boundaries', () => {
     }
   });
 
+  it('keeps stylesheet sources within the 100-line budget', () => {
+    const styles = new URL('./styles/', import.meta.url);
+    for (const name of readdirSync(styles).filter((file) => file.endsWith('.css'))) {
+      expect(readFileSync(new URL(name, styles), 'utf8').trimEnd().split('\n').length, name).toBeLessThanOrEqual(100);
+    }
+  });
+
   it('loads actual module workers instead of serializing executable functions', () => {
     const html = readFileSync(new URL('index.html', root), 'utf8');
     for (const name of ['inpaint-worker.js', 'upscale-worker.js']) {
