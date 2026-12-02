@@ -8,7 +8,7 @@ export const REMIX_COUNT = 100;
 const templates = [0, 1, 2, 4, 5, 6] as const;
 
 function random(seed: number) {
-  let state = (seed ^ Math.floor(seed / 4294967296)) >>> 0;
+  let state = Math.imul(seed ^ Math.floor(seed / 4294967296), 0x9e3779b1) >>> 0;
   return () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
