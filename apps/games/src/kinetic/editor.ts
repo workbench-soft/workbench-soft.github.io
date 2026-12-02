@@ -18,6 +18,8 @@ const text = (id: string, value: string) => {
   el(id).textContent = value;
 };
 
+const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
+
 export function start() {
   const board = el<HTMLCanvasElement>('board');
   const context = board.getContext('2d');
@@ -109,6 +111,7 @@ export function start() {
         connected = true;
         text('status', 'Connected');
         const oldDrag = drag && current.get(drag.id);
+        const previousPart = oldDrag && design.parts.find((p) => p.id === oldDrag.id);
         design = msg.design;
         running = msg.running;
         level = msg.level;
@@ -131,8 +134,9 @@ export function start() {
         if (
           drag &&
           oldDrag &&
+          previousPart &&
           !running &&
-          design.parts.some((p) => p.id === drag?.id && p.x === drag.x && p.y === drag.y)
+          design.parts.some((p) => p.id === previousPart.id && p.x === previousPart.x && p.y === previousPart.y && p.a === previousPart.a)
         ) {
           current.set(oldDrag.id, oldDrag);
         } else if (drag) {
@@ -362,7 +366,6 @@ export function start() {
     dirty = true;
   });
 
-  const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
   function place(x: number, y: number) {
     if (!placement || running || !connected || usedParts(design.parts) >= partBudget(level)) return;
     const part = {
