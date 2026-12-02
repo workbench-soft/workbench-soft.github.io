@@ -4,6 +4,8 @@ const guidePaths: Partial<Record<string, string>> = {
   'guitar-upscale': '/docs/guitarup-tuner/',
   'lumiere-player': '/docs/lumiere/',
   songfactory: '/docs/songfactory/',
+  farnear: '/docs/farnear/',
+  medpoisk: '/docs/medpoisk/',
   archon: '/docs/workspace/',
   paint: '/docs/paint/',
 };

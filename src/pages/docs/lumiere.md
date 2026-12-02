@@ -8,7 +8,7 @@ description: Browse series and seasons, resume audiobooks and recognize file typ
 
 ## Series and Continue Watching
 
-Open Series and select a show or season to browse its episodes; selecting a folder does not start playback. Continue Watching groups history by show and opens its last watched season, including after its last episode finishes. Choose an episode explicitly to start or resume it. Android and Google TV open the indexed season list; LG webOS and desktop open the season folder.
+Open Series and select a show or season to browse its episodes; selecting a folder does not start playback. Continue Watching groups history by show and opens its last watched season, including after its last episode finishes. Choose an episode explicitly to start or resume it. Android and Google TV open the indexed season list, or the actual folder for recognized direct-play episodes. LG webOS and desktop open the season folder. Older Android document-provider history with no recorded parent may not be resolvable.
 
 Standalone films and audiobooks retain their normal resume behavior. To remove an item from Continue, choose the X action and confirm; this resets its saved progress.
 
@@ -17,6 +17,14 @@ Standalone films and audiobooks retain their normal resume behavior. To remove a
 Open Audiobooks. The current book appears as a larger resume card. Open a book to see its chapters. Embedded chapter markers are used when available; otherwise the audio files are chapters. Select a chapter to start at its beginning.
 
 The book and chapter timelines are independent: use the book bar to seek across the entire book, and the chapter bar to move within the current chapter. On webOS unknown chapter lengths may be estimated. The paired controls jump backward or forward by 10 or 30 seconds, or move between chapters and books. Chapter and book changes request confirmation; time jumps are immediate.
+
+## Scrub without interrupting the main picture
+
+Drag the timeline or use the remote's seek controls. The main movie stays full-size at its original frame while you choose a new position; a separate preview shows the target frame where supported. LG webOS shows a timestamp instead because the TV's native decoder cannot reliably run a second preview. Release or finish the gesture to commit one seek and restore the previous play or pause state.
+
+## LG webOS audio troubleshooting
+
+If audio distorts while the video continues moving, try Audio → Resync audio. This requests a small seek without changing the selected track, playback rate or intended play state. The player also limits background work during full-screen playback and attempts bounded recovery from a confirmed decoder stall. These changes are not a guarantee of a hardware-specific audio fix.
 
 ## File types
 
