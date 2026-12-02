@@ -17,11 +17,11 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
   <body>
     <header>
       <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
-      <div class="mission"><label for="level">MISSION</label><select id="level" disabled><option value="-1">Free workshop</option>{LEVELS.map((level, i) => <option value={i}>{String(i + 1).padStart(2, '0')} / {level.title}</option>)}</select></div>
+      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option>{LEVELS.map((level, i) => <option value={i}>{String(i + 1).padStart(2, '0')} / {level.title}</option>)}</select></div>
       <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>
-      <aside class="library">
+      <aside class="library" aria-label="Parts library">
         <div class="eyebrow">01 / BUILD</div>
         <h1>Parts library</h1>
         <p>Pick a part and place it anywhere on your workbench.</p>
@@ -45,7 +45,7 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
       <section class="workbench" aria-label="Mechanism workbench">
         <div class="canvas-top">
           <span class="chip">● WORKBENCH · <b id="mode">EDIT</b></span>
-          <div class="tools">
+          <div class="tools" role="group" aria-label="View and editing tools">
             <button id="select" aria-label="Select and move" title="Select (V)" aria-pressed="true">↖</button>
             <button id="pan" aria-label="Pan canvas" title="Pan (H)" aria-pressed="false">✥</button>
             <button id="orbit" aria-pressed="false" aria-label="Toggle 3D orbit view" title="3D — drag to orbit">3D</button>
@@ -58,17 +58,17 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
         <div class="victory" id="victory" role="status" hidden><span class="victory-icon">✦</span><span class="eyebrow">MISSION COMPLETE</span><strong>Beautifully engineered.</strong><p>One machine. One shared victory.</p><button id="next-level" class="primary">Next mission →</button></div>
         <canvas id="board" tabindex="0" aria-label="Shared physics canvas" aria-describedby="keyboard-help"></canvas>
         <div id="notice" role="status">Build something extraordinary, together.</div>
-        <div class="transport">
+        <div class="transport" role="group" aria-label="Simulation controls">
           <button id="reset" aria-label="Reset simulation" title="Reset simulation">↶</button>
           <button id="play" class="primary">▶ Run machine</button>
           <button id="pause" aria-label="Pause simulation">Ⅱ</button>
         </div>
       </section>
-      <aside class="inspector">
+      <aside class="inspector" aria-label="Part inspector">
         <div class="eyebrow">03 / REFINE</div>
         <h2>Inspector</h2>
         <label class="picker-label" for="part-picker">Select a placed part</label>
-        <select id="part-picker"><option value="">Choose a part</option></select>
+        <select id="part-picker" aria-label="Select a placed part"><option value="">Choose a part</option></select>
         <p id="selection" aria-live="polite">No part selected</p>
         <button id="place-center" disabled>Place selected type at centre</button>
         <button id="connect-selected" disabled>Connect selected part</button>

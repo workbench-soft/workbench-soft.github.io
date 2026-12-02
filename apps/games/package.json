@@ -10,7 +10,8 @@
     "types": "wrangler types worker/worker-configuration.d.ts",
     "icons": "node scripts/render-images.ts",
     "cap:sync": "pnpm build && cap sync",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:kinetic-browser": "node scripts/kinetic-smoke.ts"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.4.2",
@@ -23,16 +24,20 @@
     "@preact/signals": "^2.11.4",
     "canvas-confetti": "^1.9.4",
     "planck": "1.5.1",
-    "preact": "^11.2.0"
+    "preact": "^11.2.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.6",
+    "@axe-core/playwright": "4.13.0",
     "@capacitor/cli": "^8.6.2",
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
+    "@types/three": "0.187.0",
     "astro": "^7.4.13",
     "oxlint": "^1.94.0",
+    "playwright": "1.65.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1",
     "wrangler": "^4.166.0"

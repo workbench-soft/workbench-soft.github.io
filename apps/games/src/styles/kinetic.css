@@ -593,3 +593,33 @@ select:focus-visible {
     flex-wrap: wrap;
   }
 }
+
+/* The pointer/keyboard canvas remains the accessible editing surface above the GPU scene. */
+.workbench > .kinetic-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.workbench > .kinetic-3d[hidden] {
+  display: none;
+}
+#board {
+  position: relative;
+  z-index: 1;
+}
+.canvas-top, .transport, #notice {
+  z-index: 2;
+}
+.objective {
+  z-index: 2;
+}
+.victory {
+  z-index: 3;
+}
+@media (max-width: 560px) {
+  .session #status {
+    max-width: 52px;
+    font-size: 9px;
+  }
+}
