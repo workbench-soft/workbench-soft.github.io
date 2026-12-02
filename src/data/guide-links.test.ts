@@ -27,7 +27,9 @@ it('links every published guide from the correct project and the documentation i
 });
 
 it('publishes the same guide set and index in every supported language', () => {
-  const english = readdirSync('src/pages/docs').filter((file) => file.endsWith('.md')).sort();
+  const english = readdirSync('src/pages/docs')
+    .filter((file) => file.endsWith('.md'))
+    .sort();
   for (const lang of locales) {
     const directory = `src/pages${pathOf(lang)}docs`;
     const localized = readdirSync(directory)
