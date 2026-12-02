@@ -1,0 +1,42 @@
+#selection {
+  color: #a9f3ba;
+  font-weight: 700;
+  min-height: 20px;
+}
+.field {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #344351;
+  color: #a8bacb;
+  padding: 10px 0;
+  font-size: 12px;
+}
+output {
+  color: #edf1f7;
+  font-variant-numeric: tabular-nums;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+.danger {
+  color: #ffaaaa;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #344351;
+  margin: 23px 0;
+}
+.keys {
+  line-height: 2.3;
+  font-size: 11px;
+}
+kbd {
+  color: #fff;
+  background: #293544;
+  border: 1px solid #405369;
+  padding: 2px 5px;
+  border-radius: 4px;
+}

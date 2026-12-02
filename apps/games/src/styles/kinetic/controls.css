@@ -1,0 +1,40 @@
+button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #3b4a5b;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #293544;
+  cursor: pointer;
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+button:hover {
+  background: #3b4c60;
+  border-color: #7b91a8;
+}
+button:focus-visible,
+a:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button[aria-pressed='true'] {
+  border-color: #a9f3ba;
+  color: #c6fbd1;
+  background: #314a40;
+}
+.primary {
+  background: #a9f3ba;
+  color: #172c20;
+  border-color: #a9f3ba;
+  font-weight: 750;
+}
+.primary:hover {
+  background: #d0ffda;
+}

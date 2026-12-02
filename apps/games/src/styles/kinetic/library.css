@@ -1,0 +1,65 @@
+main {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 225px;
+  min-height: 0;
+}
+aside {
+  background: #1a2430;
+  overflow: auto;
+  padding: 18px 14px;
+  min-height: 0;
+}
+.library {
+  border-right: 1px solid #354353;
+}
+.inspector {
+  border-left: 1px solid #354353;
+}
+.eyebrow {
+  color: #9fb5ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+h1,
+h2 {
+  font-size: 20px;
+  margin: 7px 0 10px;
+  letter-spacing: -0.045em;
+}
+p {
+  color: #a9b9ca;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  text-align: left;
+  font-size: 11px;
+}
+.part svg {
+  width: 100%;
+  background: #17222f;
+  border-radius: 5px;
+}
+.part small {
+  font-size: 8px;
+  color: #b0c1d1;
+  letter-spacing: 0.06em;
+}
+.connect {
+  margin-top: 22px;
+}
+.connect button,
+.inspector > button {
+  width: 100%;
+  margin-top: 8px;
+}

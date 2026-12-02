@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { applyEdit } from './machine-commands.ts';
+import { levelBlueprint } from './machine-levels.ts';
+import type { Part } from './machine.ts';
+
+const part: Part = { id: 'builder-ball', kind: 'ball', x: 100, y: 100, a: 0 };
+
+describe('Machine edits', () => {
+  it('protects mission fixtures and rejects resurrection of a deleted part', () => {
+    const design = levelBlueprint(0);
+    expect(applyEdit(design, 0, { t: 'delete', id: design.parts[0].id })).toBe(false);
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'delete', id: part.id })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'edit', part })).toBe(false);
+  });
+
+  it('prevents duplicate springs, and cleans up links when deleting a part', () => {
+    const design = levelBlueprint(0);
+    const other = design.parts[0].id;
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'link', from: part.id, to: other }, () => 'spring')).toBe(true);
+    expect(applyEdit(design, 0, { t: 'link', from: other, to: part.id }, () => 'duplicate')).toBe(false);
+    expect(applyEdit(design, 0, { t: 'delete', id: part.id })).toBe(true);
+    expect(design.links).toEqual([]);
+  });
+
+  it('enforces the mission budget and preserves part types on edits', () => {
+    const design = levelBlueprint(0);
+    for (let i = 0; i < 8; i++)
+      expect(applyEdit(design, 0, { t: 'put', part: { ...part, id: 'part-' + i } })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(false);
+    expect(applyEdit(design, 0, { t: 'edit', part: { ...part, id: 'part-0', kind: 'beam' } })).toBe(false);
+  });
+});

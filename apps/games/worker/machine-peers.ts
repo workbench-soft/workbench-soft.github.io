@@ -1,0 +1,82 @@
+import type { Command } from '../src/shared/machine-commands.ts';
+
+export type Peer = { id: string; last: number; cursor: number };
+
+export class MachinePeers {
+  constructor(private readonly ctx: DurableObjectState) {}
+
+  sockets() {
+    return this.ctx.getWebSockets().filter((ws) => ws.readyState === 1);
+  }
+
+  accept(server: WebSocket) {
+    this.ctx.acceptWebSocket(server);
+    const id = crypto.randomUUID();
+    server.serializeAttachment({ id, last: 0, cursor: 0 } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id }));
+  }
+
+  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
+    if (typeof raw !== 'string' || raw.length > 4096) return;
+    let msg: Command;
+    try {
+      msg = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
+    const peer = ws.deserializeAttachment() as Peer;
+    const now = Date.now();
+    if (msg.t === 'cursor') {
+      if (
+        now - peer.cursor < 80 ||
+        !Number.isFinite(msg.x) ||
+        !Number.isFinite(msg.y) ||
+        Math.abs(msg.x ?? 0) > 16384 ||
+        Math.abs(msg.y ?? 0) > 16384
+      )
+        return;
+      peer.cursor = now;
+      ws.serializeAttachment(peer);
+      this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
+      return;
+    }
+    if (now - peer.last < 35) {
+      ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
+      return;
+    }
+    peer.last = now;
+    ws.serializeAttachment(peer);
+    return msg;
+  }
+
+  announce() {
+    this.broadcast({ t: 'peers', count: this.sockets().length });
+  }
+
+  send(value: unknown, ws?: WebSocket) {
+    if (ws) ws.send(JSON.stringify(value));
+    else this.broadcast(value);
+  }
+
+  disconnect(ws: WebSocket) {
+    const peer = ws.deserializeAttachment() as Peer;
+    const others = this.sockets().filter((s) => s !== ws);
+    this.broadcast({ t: 'leave', id: peer.id }, ws);
+    this.broadcast({ t: 'peers', count: others.length }, ws);
+    return others.length;
+  }
+
+  broadcast(value: unknown, except?: WebSocket) {
+    const text = JSON.stringify(value);
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws !== except && ws.readyState === 1) {
+        try {
+          ws.send(text);
+        } catch {
+          ws.close(1011, 'Socket unavailable');
+        }
+      }
+    }
+  }
+}

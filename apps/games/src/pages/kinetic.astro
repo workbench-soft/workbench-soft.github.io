@@ -1,8 +1,9 @@
 ---
+import PartsLibrary from '../components/kinetic/PartsLibrary.astro';
+import Workbench from '../components/kinetic/Workbench.astro';
+import Inspector from '../components/kinetic/Inspector.astro';
 import { LEVELS } from '../shared/machine-levels.ts';
-import { PARTS } from '../shared/machine.ts';
 import '../styles/kinetic.css';
-const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform', ramp: 'Ramp', bumper: 'Bouncer', wheel: 'Motor wheel', paddle: 'Motor arm' };
 ---
 
 <!doctype html>
@@ -21,79 +22,9 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
       <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>
-      <aside class="library" aria-label="Parts library">
-        <div class="eyebrow">01 / BUILD</div>
-        <h1>Parts library</h1>
-        <p>Pick a part and place it anywhere on your workbench.</p>
-        <div class="parts">
-          {Object.entries(PARTS).map(([kind, p]) => (
-            <button class="part" data-kind={kind} aria-pressed="false">
-              <svg viewBox="0 0 100 64" aria-hidden="true">
-                {p.round ? <circle cx="50" cy="32" r={kind === 'wheel' ? 24 : 17} fill={p.color} /> :
-                  <rect x={50 - Math.min(76, p.w / 2) / 2} y={32 - Math.min(48, p.h / 2) / 2}
-                    width={Math.min(76, p.w / 2)} height={Math.min(48, p.h / 2)} rx="3" fill={p.color}
-                    transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''} />}
-                {kind === 'wheel' || kind === 'paddle' ? <circle cx="50" cy="32" r="5" fill="#111923" /> : null}
-              </svg>
-              <span>{names[kind as keyof typeof names]}</span>
-              <small>{kind === 'wheel' || kind === 'paddle' ? 'POWER' : p.fixed ? 'STRUCTURE' : 'MOVING'}</small>
-            </button>
-          ))}
-        </div>
-        <div class="connect"><span class="eyebrow">02 / CONNECT</span><button id="link" aria-pressed="false">＋ Spring connector</button><p>Pick two parts to connect them.</p></div>
-      </aside>
-      <section class="workbench" aria-label="Mechanism workbench">
-        <div class="canvas-top">
-          <span class="chip">● WORKBENCH · <b id="mode">EDIT</b></span>
-          <div class="tools" role="group" aria-label="View and editing tools">
-            <button id="select" aria-label="Select and move" title="Select (V)" aria-pressed="true">↖</button>
-            <button id="pan" aria-label="Pan canvas" title="Pan (H)" aria-pressed="false">✥</button>
-            <button id="orbit" aria-pressed="false" aria-label="Toggle 3D orbit view" title="3D — drag to orbit">3D</button>
-            <button id="zoom-out" aria-label="Zoom out">−</button>
-            <button id="zoom-reset" aria-label="Fit view">Fit</button>
-            <button id="zoom-in" aria-label="Zoom in">+</button>
-          </div>
-        </div>
-        <div class="objective" id="objective" hidden><span class="eyebrow">MISSION OBJECTIVE</span><strong id="objective-title"></strong><p id="objective-copy"></p></div>
-        <div class="victory" id="victory" role="status" hidden><span class="victory-icon">✦</span><span class="eyebrow">MISSION COMPLETE</span><strong>Beautifully engineered.</strong><p>One machine. One shared victory.</p><button id="next-level" class="primary">Next mission →</button></div>
-        <canvas id="board" tabindex="0" aria-label="Shared physics canvas" aria-describedby="keyboard-help"></canvas>
-        <div id="notice" role="status">Build something extraordinary, together.</div>
-        <div class="transport" role="group" aria-label="Simulation controls">
-          <button id="reset" aria-label="Reset simulation" title="Reset simulation">↶</button>
-          <button id="play" class="primary">▶ Run machine</button>
-          <button id="pause" aria-label="Pause simulation">Ⅱ</button>
-        </div>
-      </section>
-      <aside class="inspector" aria-label="Part inspector">
-        <div class="eyebrow">03 / REFINE</div>
-        <h2>Inspector</h2>
-        <label class="picker-label" for="part-picker">Select a placed part</label>
-        <select id="part-picker" aria-label="Select a placed part"><option value="">Choose a part</option></select>
-        <p id="selection" aria-live="polite">No part selected</p>
-        <button id="place-center" disabled>Place selected type at centre</button>
-        <button id="connect-selected" disabled>Connect selected part</button>
-        <div class="nudge" role="group" aria-label="Move selected part">
-          <button id="move-left" aria-label="Move left" disabled>←</button>
-          <button id="move-up" aria-label="Move up" disabled>↑</button>
-          <button id="move-down" aria-label="Move down" disabled>↓</button>
-          <button id="move-right" aria-label="Move right" disabled>→</button>
-        </div>
-        <div class="field">Position X <output id="pos-x">—</output></div>
-        <div class="field">Position Y <output id="pos-y">—</output></div>
-        <div class="field">Rotation <output id="angle">—</output></div>
-        <div class="two"><button id="rotate-left" aria-label="Rotate left">↶ 15°</button><button id="rotate-right" aria-label="Rotate right">↷ 15°</button></div>
-        <button id="duplicate">Duplicate</button>
-        <button id="delete" class="danger">Delete part</button>
-        <hr />
-        <div class="eyebrow">ROOM DETAILS</div>
-        <div class="field">Parts <output id="count">0</output></div>
-        <div class="field">Physics <output>60 Hz</output></div>
-        <p>Your blueprint is saved automatically in the shared room.</p>
-        <a href="/games/kinetic/">New workshop ↗</a>
-        <hr />
-        <div class="eyebrow">SHORTCUTS</div>
-        <p class="keys" id="keyboard-help"><kbd>V</kbd> Select <kbd>H</kbd> Pan<br /><kbd>R</kbd> Rotate <kbd>Del</kbd> Delete<br /><kbd>Space</kbd> Run / pause<br /><kbd>Enter</kbd> Place at centre<br /><kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> Move (Shift: 1 px)</p>
-      </aside>
+      <PartsLibrary />
+      <Workbench />
+      <Inspector />
     </main>
     <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
     <script>

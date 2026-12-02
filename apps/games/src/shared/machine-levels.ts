@@ -46,6 +46,10 @@ export const LEVELS: Level[] = [
   },
 ];
 
+export function isLevel(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= -1 && value < LEVELS.length;
+}
+
 export function levelBlueprint(index: number): Blueprint {
   const level = LEVELS[index];
   if (!level) throw new Error('Invalid level');

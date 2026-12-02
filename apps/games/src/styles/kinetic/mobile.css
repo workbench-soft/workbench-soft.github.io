@@ -1,0 +1,67 @@
+@media (max-width: 560px) {
+  body {
+    grid-template-rows: 52px minmax(0, 1fr) 22px;
+  }
+  header,
+  footer {
+    padding: 0 8px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+  .mark {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+  .session {
+    gap: 5px;
+    font-size: 10px;
+  }
+  #people {
+    display: none;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 108px auto;
+  }
+  .workbench {
+    grid-row: 1;
+  }
+  .library {
+    grid-row: 2;
+    padding: 6px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .library > .eyebrow,
+  .library > h1,
+  .library > p,
+  .connect > .eyebrow,
+  .connect > p {
+    display: none;
+  }
+  .parts {
+    display: flex;
+    gap: 6px;
+  }
+  .part {
+    width: 78px;
+    flex: none;
+  }
+  .connect {
+    width: 100px;
+    margin: 0;
+    flex: none;
+  }
+  .chip {
+    display: none;
+  }
+  .canvas-top {
+    justify-content: flex-end;
+  }
+  footer {
+    font-size: 8px;
+  }
+}
