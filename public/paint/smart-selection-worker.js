@@ -21,9 +21,8 @@ function bestObjectMask(data, scores, w, h, x, y) {
 async function loadRuntime() {
   if (!runtime) {
     runtime = (async () => {
-      const { env, SamModel, AutoProcessor, RawImage, Tensor } = await import(
-        'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'
-      );
+      const { env, SamModel, AutoProcessor, RawImage, Tensor } =
+        await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
       env.allowLocalModels = false;
       const [model, processor] = await Promise.all([
         SamModel.from_pretrained(modelId, { device: 'wasm', dtype: 'q8' }),

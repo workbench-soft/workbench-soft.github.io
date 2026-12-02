@@ -11,7 +11,10 @@ const { flood, pixelBounds, validText } = runInNewContext(
 );
 
 const worker = readFileSync(new URL('../../public/paint/smart-selection-worker.js', import.meta.url), 'utf8');
-const maskCode = worker.slice(worker.indexOf('function bestObjectMask('), worker.indexOf('async function loadRuntime('));
+const maskCode = worker.slice(
+  worker.indexOf('function bestObjectMask('),
+  worker.indexOf('async function loadRuntime('),
+);
 const { bestObjectMask } = runInNewContext(maskCode + '({ bestObjectMask });');
 
 describe('Paint smart object selection', () => {
@@ -26,7 +29,10 @@ describe('Paint smart object selection', () => {
   });
 
   it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {
-    const smart = html.slice(html.indexOf('      function smartSelect('), html.indexOf('      function liftSelection('));
+    const smart = html.slice(
+      html.indexOf('      function smartSelect('),
+      html.indexOf('      function liftSelection('),
+    );
     expect(smart).toContain('smart-selection-worker.js');
     expect(smart).not.toContain('flood(');
     expect(smart).not.toContain('scope');
