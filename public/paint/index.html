@@ -1277,7 +1277,9 @@
             <option value="photo">Photo — Real-ESRGAN x4plus (high quality)</option>
             <option value="video">Video / artwork — AnimeVideo v3</option>
             <option value="general">General — Real-ESRGAN v3 (fast)</option>
-            <option id="seedvr2Option" value="seedvr2" hidden disabled>SeedVR2 3B (private ComfyUI, highest detail)</option>
+            <option id="seedvr2Option" value="seedvr2" hidden disabled>
+              SeedVR2 3B (private ComfyUI, highest detail)
+            </option>
           </select>
         </label>
         <label id="upscaleFactorField">
@@ -1301,14 +1303,22 @@
           <p class="guide" id="modelDownloadStatus" role="status" aria-live="polite"></p>
         </details>
         <div id="seedvr2Settings" hidden>
-          <label>Target short edge (px)
+          <label
+            >Target short edge (px)
             <input id="seedvr2Resolution" type="number" min="16" max="4096" value="2560" />
           </label>
-          <label>Maximum long edge (px)
+          <label
+            >Maximum long edge (px)
             <input id="seedvr2Maximum" type="number" min="16" max="4096" value="4096" />
           </label>
-          <label><input id="seedvr2Half" type="checkbox" checked /> Pre-resize to 50% with Lanczos (reference workflow)</label>
-          <p class="guide">Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance. SeedVR2 outputs RGB; transparent inputs will be flattened on white.</p>
+          <label
+            ><input id="seedvr2Half" type="checkbox" checked /> Pre-resize to 50% with Lanczos (reference
+            workflow)</label
+          >
+          <p class="guide">
+            Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance. SeedVR2
+            outputs RGB; transparent inputs will be flattened on white.
+          </p>
         </div>
         <p class="guide" id="upscaleDimensions"></p>
         <p class="guide" id="upscaleStatus" role="status" aria-live="polite"></p>
@@ -3963,7 +3973,11 @@
         },
       };
       const modelCacheName = 'workbench-paint-models-v1';
-      const runtimeFiles = ['ort.webgpu.min.mjs', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm'];
+      const runtimeFiles = [
+        'ort.webgpu.min.mjs',
+        'ort-wasm-simd-threaded.jsep.mjs',
+        'ort-wasm-simd-threaded.jsep.wasm',
+      ];
       const runtimeBase = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
       const modelHeaders = { 'X-Paint-Model-Cache': '1' };
       const modelLabels = { photo: 'Photo (x4plus)', video: 'AnimeVideo v3', general: 'General v3' };
@@ -4091,7 +4105,12 @@
         } else {
           if (!cache) throw new Error('Browser storage is unavailable. Allow site storage to save AI models.');
           try {
-            await cache.put(key, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.byteLength) } }));
+            await cache.put(
+              key,
+              new Response(bytes, {
+                headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.byteLength) },
+              }),
+            );
           } catch {
             throw new Error('Could not save model. Free some browser storage and try again.');
           }
@@ -4138,12 +4157,13 @@
             const row = document.createElement('div');
             row.className = 'layer-actions';
             const label = document.createElement('span');
-            label.textContent = modelLabels[id] + ' · ' + (size ? formatModelSize(size) + ' saved' : model.size + ' not downloaded');
+            label.textContent =
+              modelLabels[id] + ' · ' + (size ? formatModelSize(size) + ' saved' : model.size + ' not downloaded');
             const button = document.createElement('button');
             button.type = 'button';
             button.textContent = size ? 'Delete' : 'Download';
             button.disabled = Boolean(modelDownload || upscaleJob);
-            button.onclick = () => size ? removeCachedModel(id) : prepareModels([id]);
+            button.onclick = () => (size ? removeCachedModel(id) : prepareModels([id]));
             row.append(label, button);
             list.append(row);
           }
@@ -4156,8 +4176,16 @@
               runtimeSize += Number(stored.headers.get('content-length') || 0);
             }
           }
-          $('modelStorageInfo').textContent = (disk ? 'Shared disk: ' + disk.directory : persisted ? 'Persistent browser storage' : 'Browser storage (may be cleared by the browser)') +
-            ' · models ' + formatModelSize(total) + ' · runtime ' + formatModelSize(runtimeSize) +
+          $('modelStorageInfo').textContent =
+            (disk
+              ? 'Shared disk: ' + disk.directory
+              : persisted
+                ? 'Persistent browser storage'
+                : 'Browser storage (may be cleared by the browser)') +
+            ' · models ' +
+            formatModelSize(total) +
+            ' · runtime ' +
+            formatModelSize(runtimeSize) +
             (runtimeCount === runtimeFiles.length ? ' ready' : ' not fully downloaded');
           $('modelPersist').disabled = Boolean(persisted || modelDownload || upscaleJob || !navigator.storage?.persist);
           $('modelDownloadAll').disabled = Boolean(modelDownload || upscaleJob);
@@ -4169,7 +4197,9 @@
       async function requestModelPersistence() {
         try {
           const saved = await navigator.storage?.persist?.();
-          $('modelDownloadStatus').textContent = saved ? 'Browser granted persistent storage.' : 'Browser did not grant persistence. Downloads still use the device cache.';
+          $('modelDownloadStatus').textContent = saved
+            ? 'Browser granted persistent storage.'
+            : 'Browser did not grant persistence. Downloads still use the device cache.';
         } catch {
           $('modelDownloadStatus').textContent = 'Persistent storage is unavailable in this browser.';
         }
@@ -4196,11 +4226,14 @@
           await refreshModelManager();
           for (const id of ids) {
             status.textContent = 'Preparing ' + modelLabels[id] + '…';
-            await getModelBytes(id, upscaleModels[id], localModelStorage, controller.signal,
-              (bytes, total) => reportModelDownload(modelLabels[id], bytes, total, status, progress));
+            await getModelBytes(id, upscaleModels[id], localModelStorage, controller.signal, (bytes, total) =>
+              reportModelDownload(modelLabels[id], bytes, total, status, progress),
+            );
           }
           status.textContent = 'Preparing shared neural runtime…';
-          await getRuntimeFiles(controller.signal, (bytes, total) => reportModelDownload('Neural runtime', bytes, total, status, progress));
+          await getRuntimeFiles(controller.signal, (bytes, total) =>
+            reportModelDownload('Neural runtime', bytes, total, status, progress),
+          );
           status.textContent = 'Selected models and runtime are saved on this device.';
         } catch (error) {
           status.textContent = controller.signal.aborted ? 'Download cancelled.' : error.message;
@@ -4350,7 +4383,9 @@
           const assets = data.runtime;
           const urls = {};
           for (const [name, bytes] of Object.entries(assets)) {
-            urls[name] = URL.createObjectURL(new Blob([bytes], { type: name.endsWith('.wasm') ? 'application/wasm' : 'text/javascript' }));
+            urls[name] = URL.createObjectURL(
+              new Blob([bytes], { type: name.endsWith('.wasm') ? 'application/wasm' : 'text/javascript' }),
+            );
           }
           const ort = await import(urls['ort.webgpu.min.mjs']);
           ort.env.wasm.wasmPaths = {
@@ -4424,11 +4459,14 @@
           const max = Number($('seedvr2Maximum').value);
           const valid = Number.isInteger(short) && Number.isInteger(max) && short >= 16 && max >= short && max <= 4096;
           $('upscaleStart').disabled = !seedvr2Available || !valid;
-          $('upscaleDimensions').textContent = valid ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px' : 'Choose valid edges from 16 to 4096 px.';
+          $('upscaleDimensions').textContent = valid
+            ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px'
+            : 'Choose valid edges from 16 to 4096 px.';
           $('upscaleStatus').textContent = 'Private SeedVR2 · installed ComfyUI models are reused.';
           return;
         }
-        $('upscaleStatus').textContent = 'Models and runtime are downloaded once and saved on this device. Large images may take time.';
+        $('upscaleStatus').textContent =
+          'Models and runtime are downloaded once and saved on this device. Large images may take time.';
         try {
           const plan = upscalePlan(image.width, image.height, Number($('upscaleFactor').value));
           const model = upscaleModels[$('upscaleModel').value];
@@ -4583,8 +4621,10 @@
           });
           $('upscaleStatus').textContent = 'SeedVR2 is processing in ComfyUI…';
           const response = await fetch('/paint/seedvr2/upscale?' + query, {
-            method: 'POST', headers: { ...modelHeaders, 'Content-Type': 'image/png' },
-            body: png, signal: controller.signal,
+            method: 'POST',
+            headers: { ...modelHeaders, 'Content-Type': 'image/png' },
+            body: png,
+            signal: controller.signal,
           });
           if (!response.ok) throw new Error((await response.json()).error || 'SeedVR2 failed.');
           const bitmap = await createImageBitmap(await response.blob());
@@ -4700,7 +4740,11 @@
             $('upscaleStatus').textContent =
               'The neural runtime could not start. Try another browser or smaller image.';
           };
-          worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [pixels.buffer, bytes, ...Object.values(runtime)]);
+          worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
+            pixels.buffer,
+            bytes,
+            ...Object.values(runtime),
+          ]);
         } catch (error) {
           if (upscaleJob !== job) return;
           if (worker && !job.worker) worker.terminate();
