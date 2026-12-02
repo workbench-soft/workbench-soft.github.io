@@ -1616,7 +1616,14 @@
           hoverLock.axis = null;
           return null;
         }
-        return directionalPoint(hoverLock, p, true, p);
+        const projected = directionalPoint(hoverLock, p, true, p);
+        const origin = hoverLock.axis.origin;
+        const dx = projected.x - origin.x;
+        const dy = projected.y - origin.y;
+        const edge = (start, delta, limit) =>
+          delta > 0 ? (limit - 0.000001 - start) / delta : delta < 0 ? -start / delta : Infinity;
+        const t = Math.max(0, Math.min(1, edge(origin.x, dx, image.width), edge(origin.y, dy, image.height)));
+        return { x: origin.x + dx * t, y: origin.y + dy * t };
       }
       function placeCloneIndicator(el, p, diameter) {
         el.style.left = p.x * zoom + 'px';
@@ -1646,16 +1653,20 @@
           placeCloneIndicator(anchor, sample, diameter);
         }
         const axisCursor = $('axisCursor');
-        const constrained = hover || (gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden));
+        const constrained =
+          hover || (gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden));
         axisCursor.hidden = !constrained;
         if (!axisCursor.hidden) {
           const p =
             gesture?.kind === 'pan'
               ? localPoint({ clientX: gesture.last.x, clientY: gesture.last.y })
               : { x: viewX + (hover ?? gesture.last).x * zoom, y: viewY + (hover ?? gesture.last).y * zoom };
-          const width = hover && ['brush', 'pencil', 'eraser', 'clone'].includes(tool)
-            ? (tool === 'pencil' ? Math.min(3, value('size')) : value('size'))
-            : (gesture?.width || 0);
+          const width =
+            hover && ['brush', 'pencil', 'eraser', 'clone'].includes(tool)
+              ? tool === 'pencil'
+                ? Math.min(3, value('size'))
+                : value('size')
+              : gesture?.width || 0;
           const diameter = Math.max(12, width * zoom);
           axisCursor.style.left = p.x + 'px';
           axisCursor.style.top = p.y + 'px';
@@ -2457,7 +2468,7 @@
         const hover = hoverPoint();
         const p = hover ?? raw;
         const target = hover
-          ? (document.elementFromPoint(e.clientX + (p.x - raw.x) * zoom, e.clientY + (p.y - raw.y) * zoom) ?? stage)
+          ? document.elementFromPoint(e.clientX + (p.x - raw.x) * zoom, e.clientY + (p.y - raw.y) * zoom) ?? stage
           : e.target;
         if (hover && !stage.contains(target)) return;
         const handle = target.closest('[data-corner]');
@@ -2865,6 +2876,7 @@
         pendingTouch = null;
         touchNavigation = false;
         clonePointer = null;
+        hoverLock.axis = null;
         refreshCloneIndicators();
         refreshSelectionHandles();
         refreshTransformFrame();
