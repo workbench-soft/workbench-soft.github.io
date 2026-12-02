@@ -3,7 +3,10 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(html.indexOf('      function aiSelectionBounds('), html.indexOf('      function runLocalInpaint('));
+const helpers = html.slice(
+  html.indexOf('      function aiSelectionBounds('),
+  html.indexOf('      function runLocalInpaint('),
+);
 const { aiSelectionBounds, samePixels, blendMaskedPixel, localInpaint } = runInNewContext(
   helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel, localInpaint });',
 );
@@ -90,7 +93,8 @@ describe('Paint AI fill', () => {
   });
 
   it('repairs a flat opaque background and does not modify the known pixels', () => {
-    const w = 7, h = 5;
+    const w = 7,
+      h = 5;
     const pixels = new Uint8ClampedArray(w * h * 4);
     const mask = new Uint8ClampedArray(pixels.length);
     for (let p = 0; p < w * h; p++) pixels.set([20, 70, 160, 255], p * 4);
@@ -116,7 +120,12 @@ describe('Paint AI fill', () => {
 
   it('opens public repair without any private runner request', () => {
     const fields = {
-      aiDialog: { open: false, showModal() { this.open = true; } },
+      aiDialog: {
+        open: false,
+        showModal() {
+          this.open = true;
+        },
+      },
       aiStatus: { textContent: '' },
       aiGenerate: { disabled: false, textContent: '' },
       aiPrompt: { disabled: false, required: false },
@@ -137,7 +146,9 @@ describe('Paint AI fill', () => {
       setAltHeld: () => {},
       space: false,
       location: { hostname: 'workbench-soft.com' },
-      fetch: () => { throw new Error('Public repair must not request the runner'); },
+      fetch: () => {
+        throw new Error('Public repair must not request the runner');
+      },
     });
     api.openAi();
     expect(fields.aiMode.value).toBe('local');
