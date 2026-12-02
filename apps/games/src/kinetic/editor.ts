@@ -418,7 +418,7 @@ export function start() {
     const material = g.createLinearGradient(-d.w / 2, -d.h / 2, d.w / 2, d.h / 2);
     material.addColorStop(0, '#e7f0fc');
     material.addColorStop(0.22, p.id.startsWith('challenge-receiver') ? '#a9f3ba' : d.color);
-    material.addColorStop(0.8, p.id === RECEIVER ? '#68dca0' : d.color);
+    material.addColorStop(0.8, p.id.startsWith('challenge-receiver') ? '#68dca0' : d.color);
     material.addColorStop(1, '#536273');
     g.fillStyle = material;
     g.strokeStyle = '#0c1420';
