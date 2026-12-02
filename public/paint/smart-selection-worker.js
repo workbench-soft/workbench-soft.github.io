@@ -80,7 +80,7 @@ self.onmessage = ({ data }) => {
   queue = queue
     .then(() => {
       if (prompt.id === latestRequest) {
-        return segment({ ...prompt, rgba: latestFrame?.key === prompt.key ? latestFrame.rgba : undefined });
+        return segment({ ...prompt, rgba: latestFrame?.key === prompt.key ? latestFrame?.rgba : undefined });
       }
     })
     .catch((error) => {
