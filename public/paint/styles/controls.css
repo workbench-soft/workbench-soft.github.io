@@ -1,0 +1,64 @@
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+select,
+input[type='number'],
+input[type='text'] {
+  color: inherit;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+}
+button svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+.stage:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button[aria-pressed='true'] {
+  background: #413726;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#save,
+.primary {
+  background: var(--gold);
+  color: #211b11;
+  border-color: var(--gold);
+  font-weight: 650;
+  padding-inline: 17px;
+}
+#save:hover,
+.primary:hover {
+  background: #f7dfa9;
+  color: #211b11;
+}
