@@ -5,7 +5,11 @@ export function createWeightStore(platform, io) {
   async function detectModelStorage(signal) {
     if (platform.location.hostname !== '127.0.0.1') return null;
     try {
-      const response = await platform.fetch('/paint/models/status', { headers: modelHeaders, cache: 'no-store', signal });
+      const response = await platform.fetch('/paint/models/status', {
+        headers: modelHeaders,
+        cache: 'no-store',
+        signal,
+      });
       if (!response.ok) return null;
       const status = await response.json();
       return status.version === 1 && status.sizes ? status : null;
