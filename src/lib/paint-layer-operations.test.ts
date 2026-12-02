@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { canMergeDown, copyThumbnail, fillSelectionPixels, mergeDown } from '../../public/paint/modules/layer-operations.js';
+import {
+  canMergeDown,
+  copyThumbnail,
+  fillSelectionPixels,
+  mergeDown,
+} from '../../public/paint/modules/layer-operations.js';
 
 function layer(id: number, opacity = 1) {
   return { id, visible: true, locked: false, blend: 'source-over', opacity, canvas: { width: 4, height: 3 } };
