@@ -55,6 +55,10 @@ The release jobs push with the `RELEASES_TOKEN` secret of each app repo. It is a
 
 [docs/marketing.md](docs/marketing.md) holds the plan the weekly marketing job reads: the budget, the message, the channels, the calendar and the date each app page was last pushed. The job posts nothing. It leaves Reddit drafts in Reddit Desk and the person posts them.
 
+## Paint
+
+The browser image editor lives in [public/paint/](public/paint/). See the [Paint architecture and dependency policy](docs/paint-architecture.md) for shared libraries, candidate replacements and quality requirements.
+
 ## Langflip
 
 The page sits in [langflip/](langflip/) and is served at <https://workbench-soft.com/langflip/>. Its download link opens the [Langflip releases](https://github.com/workbench-soft/workbench-soft.github.io/releases?q=langflip&expanded=true), where the Langflip CI publishes `Langflip-<version>-windows-x64.exe`.

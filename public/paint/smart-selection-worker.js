@@ -1,4 +1,6 @@
 // Point-prompted object segmentation. Images never leave this worker.
+import { bestObjectMask } from './smart-selection-mask.js';
+
 const modelId = 'Xenova/slimsam-77-uniform';
 let runtime;
 let cached;
@@ -8,22 +10,6 @@ let latestFrame;
 
 function report(phase) {
   self.postMessage({ id: latestRequest, phase });
-}
-
-function bestObjectMask(data, scores, w, h, x, y) {
-  const size = w * h;
-  if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= w || y >= h) return null;
-  if (!size || data.length !== scores.length * size) return null;
-  const point = y * w + x;
-  let best = -1;
-  for (let i = 0; i < scores.length; i++) {
-    if (!Number.isFinite(scores[i]) || !data[i * size + point]) continue;
-    if (best < 0 || scores[i] > scores[best]) best = i;
-  }
-  if (best < 0) return null;
-  const mask = new Uint8Array(size);
-  for (let i = 0; i < size; i++) mask[i] = data[best * size + i] ? 255 : 0;
-  return mask;
 }
 
 async function loadRuntime() {
