@@ -700,6 +700,7 @@
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
+      import { historyShortcut } from './modules/history-shortcut.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -4009,6 +4010,18 @@
           mod = e.ctrlKey || e.metaKey;
         if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
         if (e.key === 'Shift' && !gesture && !exportDialog.open) syncModifiers(e);
+        const editingText = Boolean(
+          e.target.closest(
+            'textarea,[contenteditable]:not([contenteditable="false"]),input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="tel"],input[type="password"],input[type="number"]',
+          ),
+        );
+        const historyAction = historyShortcut(e, editingText);
+        if (!exportDialog.open && historyAction) {
+          e.preventDefault();
+          if (historyAction === 'undo') undo();
+          else redo();
+          return;
+        }
         if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (mod && key === 's') {
           e.preventDefault();
@@ -4035,13 +4048,6 @@
             if (key === '0') fit();
             else if (key === '1') actualSize();
             else setZoom(zoom * (key === '-' ? 0.8 : 1.25));
-          } else if (key === 'z') {
-            e.preventDefault();
-            if (e.shiftKey) redo();
-            else undo();
-          } else if (key === 'y') {
-            e.preventDefault();
-            redo();
           } else if (key === 'a') {
             e.preventDefault();
             selectAll();
