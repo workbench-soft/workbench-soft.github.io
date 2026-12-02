@@ -75,6 +75,11 @@ jobs:
           mise run lint
           mise run test
           mise run check
+      - name: Show formatter suggestions if checks fail
+        if: failure()
+        run: |
+          mise x -- pnpm exec oxfmt
+          git diff --
 
   build:
     needs: affected

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory — 카탈로그와 아트워크"
-description: "로컬 테이크 듣기, 제작 단계 추적 및 커버 버전 관리."
+title: Songfactory — 카탈로그와 아트워크
+description: 로컬 테이크 듣기, 제작 단계 추적 및 커버 버전 관리.
 ---
 
 ## 테이크 듣기

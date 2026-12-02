@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner — cordes et accordage"
-description: "Accorder une guitare à six, sept ou huit cordes avec un nombre fixe de cordes."
+title: GuitarUp Tuner — cordes et accordage
+description: Accorder une guitare à six, sept ou huit cordes avec un nombre fixe de cordes.
 ---
 
 ## Configuration

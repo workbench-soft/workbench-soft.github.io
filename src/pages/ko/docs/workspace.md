@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workspace 도구 — 로컬 Paint 및 인쇄"
-description: "Windows에서 로컬 편집기와 시험 인쇄 및 일괄 인쇄를 사용합니다."
+title: Workspace 도구 — 로컬 Paint 및 인쇄
+description: Windows에서 로컬 편집기와 시험 인쇄 및 일괄 인쇄를 사용합니다.
 ---
 
 ## 로컬 Paint

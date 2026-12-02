@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "МедПоиск – Herstellersuche"
-description: "Medizinprodukte nach Hersteller filtern, getrennt vom Verkäufer."
+title: МедПоиск – Herstellersuche
+description: Medizinprodukte nach Hersteller filtern, getrennt vom Verkäufer.
 ---
 
 ## Hersteller suchen

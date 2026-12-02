@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio — руководство"
-description: "Рисование, ретушь, слои, локальное восстановление и ИИ-увеличение изображений."
+title: Paint Studio — руководство
+description: Рисование, ретушь, слои, локальное восстановление и ИИ-увеличение изображений.
 ---
 
 [Открыть Workbench Paint](/paint/).

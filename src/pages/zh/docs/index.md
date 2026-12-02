@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workbench Soft 文档"
-description: "Workbench Soft 应用与工具的实用指南。"
+title: Workbench Soft 文档
+description: Workbench Soft 应用与工具的实用指南。
 ---
 
 ## 使用指南

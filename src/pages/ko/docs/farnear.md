@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear — 함께 색칠하기"
-description: "공유 보드에서 그림을 색칠하거나 이미지를 윤곽선으로 변환합니다."
+title: Farnear — 함께 색칠하기
+description: 공유 보드에서 그림을 색칠하거나 이미지를 윤곽선으로 변환합니다.
 ---
 
 ## 그림 선택

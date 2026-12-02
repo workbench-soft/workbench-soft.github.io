@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "МедПоиск — 按制造商搜索"
-description: "按制造商筛选医疗产品，区分生产商与销售商。"
+title: МедПоиск — 按制造商搜索
+description: 按制造商筛选医疗产品，区分生产商与销售商。
 ---
 
 ## 搜索

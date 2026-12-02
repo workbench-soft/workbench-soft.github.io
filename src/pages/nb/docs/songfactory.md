@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory – katalog og omslag"
-description: "Lytt til lokale opptak, følg produksjonstrinn og administrer omslagsversjoner."
+title: Songfactory – katalog og omslag
+description: Lytt til lokale opptak, følg produksjonstrinn og administrer omslagsversjoner.
 ---
 
 ## Lytt til opptak

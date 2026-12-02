@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner — 현과 튜닝"
-description: "6현, 7현, 8현 기타의 현 수를 고정하여 조율합니다."
+title: GuitarUp Tuner — 현과 튜닝
+description: 6현, 7현, 8현 기타의 현 수를 고정하여 조율합니다.
 ---
 
 ## 설정

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory — カタログとアートワーク"
-description: "ローカルテイク、制作段階、カバー画像の版管理。"
+title: Songfactory — カタログとアートワーク
+description: ローカルテイク、制作段階、カバー画像の版管理。
 ---
 
 ## 試聴

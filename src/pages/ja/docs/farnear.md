@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear — 一緒にぬり絵"
-description: "共有ボードで色を塗り、自分の画像を線画に変換。"
+title: Farnear — 一緒にぬり絵
+description: 共有ボードで色を塗り、自分の画像を線画に変換。
 ---
 
 ## 絵を選ぶ

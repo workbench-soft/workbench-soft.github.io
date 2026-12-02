@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory – Katalog und Cover"
-description: "Lokale Takes hören, Produktionsschritte verfolgen und Cover versionieren."
+title: Songfactory – Katalog und Cover
+description: Lokale Takes hören, Produktionsschritte verfolgen und Cover versionieren.
 ---
 
 ## Takes hören

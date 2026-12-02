@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player – Navigation und Wiedergabe"
-description: "Serien, Hörbücher, Suchlauf und Dateitypen auf Smartphone, Computer und TV."
+title: Lumiere Player – Navigation und Wiedergabe
+description: Serien, Hörbücher, Suchlauf und Dateitypen auf Smartphone, Computer und TV.
 ---
 
 [App-Katalog](/apps/) · [Lumiere](/de/#lumiere-player)

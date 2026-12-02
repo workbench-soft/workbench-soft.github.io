@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio — guide"
-description: "Dessiner, retoucher, gérer des calques et améliorer des images localement avec l’IA."
+title: Paint Studio — guide
+description: Dessiner, retoucher, gérer des calques et améliorer des images localement avec l’IA.
 ---
 
 [Ouvrir Workbench Paint](/paint/).

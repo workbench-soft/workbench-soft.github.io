@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner – Saiten und Stimmung"
-description: "Sechs-, sieben- oder achtsaitige Gitarre mit fester Saitenzahl stimmen."
+title: GuitarUp Tuner – Saiten und Stimmung
+description: Sechs-, sieben- oder achtsaitige Gitarre mit fester Saitenzahl stimmen.
 ---
 
 ## Einrichten

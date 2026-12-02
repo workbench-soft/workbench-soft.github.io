@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory — catalogue et visuels"
-description: "Écouter les prises locales, suivre la production et gérer les versions des pochettes."
+title: Songfactory — catalogue et visuels
+description: Écouter les prises locales, suivre la production et gérer les versions des pochettes.
 ---
 
 ## Écouter les prises

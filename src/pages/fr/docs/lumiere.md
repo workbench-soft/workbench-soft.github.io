@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — navigation et lecture"
-description: "Séries, livres audio, recherche de position et formats sur téléphone, ordinateur et TV."
+title: Lumiere Player — navigation et lecture
+description: Séries, livres audio, recherche de position et formats sur téléphone, ordinateur et TV.
 ---
 
 [Catalogue](/apps/) · [Lumiere](/fr/#lumiere-player)

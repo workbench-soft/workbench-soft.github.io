@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory — catálogo y arte"
-description: "Escucha tomas locales, sigue la producción y gestiona versiones de portadas."
+title: Songfactory — catálogo y arte
+description: Escucha tomas locales, sigue la producción y gestiona versiones de portadas.
 ---
 
 ## Escuchar tomas

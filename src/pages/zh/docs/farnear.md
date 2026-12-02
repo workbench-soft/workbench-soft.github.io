@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear — 一起涂色"
-description: "在共享白板涂色或将自己的图像转换为线稿。"
+title: Farnear — 一起涂色
+description: 在共享白板涂色或将自己的图像转换为线稿。
 ---
 
 ## 选择图案

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear — colorear juntos"
-description: "Colorea dibujos compartidos o convierte imágenes propias en contornos."
+title: Farnear — colorear juntos
+description: Colorea dibujos compartidos o convierte imágenes propias en contornos.
 ---
 
 ## Elegir dibujo

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workspace ツール — ローカル Paint と印刷"
-description: "Windows でローカルエディター、試し刷り、一括印刷を使用。"
+title: Workspace ツール — ローカル Paint と印刷
+description: Windows でローカルエディター、試し刷り、一括印刷を使用。
 ---
 
 ## ローカル Paint

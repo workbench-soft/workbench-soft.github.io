@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workspace 工具 — 本地 Paint 与打印"
-description: "Windows 本地编辑器、试印与批量打印。"
+title: Workspace 工具 — 本地 Paint 与打印
+description: Windows 本地编辑器、试印与批量打印。
 ---
 
 ## 本地 Paint

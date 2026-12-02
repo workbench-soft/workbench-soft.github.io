@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player – navigering og avspilling"
-description: "Serier, lydbøker, spoling og filtyper på mobil, PC og TV."
+title: Lumiere Player – navigering og avspilling
+description: Serier, lydbøker, spoling og filtyper på mobil, PC og TV.
 ---
 
 [Appkatalog](/apps/) · [Lumiere](/nb/#lumiere-player)

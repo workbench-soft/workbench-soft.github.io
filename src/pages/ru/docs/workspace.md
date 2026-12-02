@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Инструменты Workspace — локальный Paint и печать"
-description: "Локальный редактор и раздельные действия пробной и пакетной печати Windows."
+title: Инструменты Workspace — локальный Paint и печать
+description: Локальный редактор и раздельные действия пробной и пакетной печати Windows.
 ---
 
 ## Локальный Paint

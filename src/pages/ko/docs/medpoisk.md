@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "МедПоиск — 제조업체 검색"
-description: "의료 제품을 제조업체로 검색하고 판매자와 구분합니다."
+title: МедПоиск — 제조업체 검색
+description: 의료 제품을 제조업체로 검색하고 판매자와 구분합니다.
 ---
 
 ## 검색

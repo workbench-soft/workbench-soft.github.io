@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workspace-verktøy – lokal Paint og utskrift"
-description: "Start lokal editor og bruk separate prøve- og batchutskrifter på Windows."
+title: Workspace-verktøy – lokal Paint og utskrift
+description: Start lokal editor og bruk separate prøve- og batchutskrifter på Windows.
 ---
 
 ## Lokal Paint

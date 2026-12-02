@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Herramientas Workspace — Paint local e impresión"
-description: "Inicia el editor local y usa pruebas y lotes de impresión separados en Windows."
+title: Herramientas Workspace — Paint local e impresión
+description: Inicia el editor local y usa pruebas y lotes de impresión separados en Windows.
 ---
 
 ## Paint local

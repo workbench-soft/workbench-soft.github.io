@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Songfactory — 目录与封面"
-description: "试听本地版本，跟踪制作阶段，管理封面版本。"
+title: Songfactory — 目录与封面
+description: 试听本地版本，跟踪制作阶段，管理封面版本。
 ---
 
 ## 试听

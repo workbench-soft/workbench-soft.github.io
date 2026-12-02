@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "МедПоиск — recherche par fabricant"
-description: "Filtrer les produits médicaux par fabricant sans le confondre avec le vendeur."
+title: МедПоиск — recherche par fabricant
+description: Filtrer les produits médicaux par fabricant sans le confondre avec le vendeur.
 ---
 
 ## Rechercher
