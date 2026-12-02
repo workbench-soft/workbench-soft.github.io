@@ -1,4 +1,4 @@
-import { it } from 'vitest';
+import { expect, it } from 'vitest';
 import { bodies, type Part } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { contacted } from './machine-contacts.ts';
@@ -23,5 +23,5 @@ it('calibrate domino geometry', () => {
       }
     }
   }
-  throw Error(JSON.stringify(good));
+  expect(good).toEqual([]);
 });
