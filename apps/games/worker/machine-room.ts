@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { bodies, seed, type Blueprint } from '../src/shared/machine.ts';
-import { LEVELS, levelBlueprint } from '../src/shared/machine-levels.ts';
+import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { MachinePeers } from './machine-peers.ts';
@@ -29,7 +29,7 @@ export class MachineRoom extends DurableObject<Env> {
     const [client, server] = Object.values(new WebSocketPair());
     this.peers.accept(server);
     this.sendState(server);
-    this.peers.broadcast({ t: 'peers', count: this.peers.sockets().length });
+    this.peers.announce();
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -51,13 +51,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private async transport(msg: Command): Promise<boolean> {
-    if (
-      msg.t === 'level' &&
-      typeof msg.level === 'number' &&
-      Number.isInteger(msg.level) &&
-      msg.level >= -1 &&
-      msg.level < LEVELS.length
-    ) {
+    if (msg.t === 'level' && isLevel(msg.level)) {
       this.level = msg.level;
       this.design = this.level < 0 ? seed() : levelBlueprint(this.level);
       this.sim.reset(this.design);
@@ -88,9 +82,7 @@ export class MachineRoom extends DurableObject<Env> {
     if (!this.peers.disconnect(ws)) this.sim.stop();
   }
 
-  webSocketError(ws: WebSocket): void {
-    this.webSocketClose(ws);
-  }
+  webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
 
   private sendState(ws?: WebSocket) {
     const value = {
@@ -103,7 +95,6 @@ export class MachineRoom extends DurableObject<Env> {
       running: this.sim.running,
       count: this.peers.sockets().length,
     };
-    if (ws) ws.send(JSON.stringify(value));
-    else this.peers.broadcast(value);
+    this.peers.send(value, ws);
   }
 }

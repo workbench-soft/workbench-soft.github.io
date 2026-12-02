@@ -50,6 +50,15 @@ export class MachinePeers {
     return msg;
   }
 
+  announce() {
+    this.broadcast({ t: 'peers', count: this.sockets().length });
+  }
+
+  send(value: unknown, ws?: WebSocket) {
+    if (ws) ws.send(JSON.stringify(value));
+    else this.broadcast(value);
+  }
+
   disconnect(ws: WebSocket) {
     const peer = ws.deserializeAttachment() as Peer;
     const others = this.sockets().filter((s) => s !== ws);

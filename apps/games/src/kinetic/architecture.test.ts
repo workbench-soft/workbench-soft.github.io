@@ -1,0 +1,28 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = new URL('../../', import.meta.url);
+const sourceFolders = ['src/kinetic', 'src/components/kinetic', 'src/styles/kinetic'];
+const specificFiles = ['src/pages/kinetic.astro', 'src/styles/kinetic.css', 'scripts/kinetic-smoke.ts'];
+
+function sources() {
+  const paths = sourceFolders.flatMap((folder) =>
+    readdirSync(new URL(folder + '/', root)).map((name) => join(folder, name)),
+  );
+  for (const folder of ['src/shared', 'worker']) {
+    const names = readdirSync(new URL(folder + '/', root));
+    paths.push(...names.filter((name) => /^machine[-.]/.test(name)).map((name) => join(folder, name)));
+  }
+  return [...paths, ...specificFiles].filter((path) => /\.(?:ts|astro|css)$/.test(path));
+}
+
+describe('Kinetic architecture', () => {
+  it('keeps focused source modules at or below 100 lines', () => {
+    const oversized = sources().flatMap((path) => {
+      const lines = readFileSync(new URL(path.replaceAll('\\', '/'), root), 'utf8').trimEnd().split('\n').length;
+      return lines > 100 ? [path + ': ' + lines] : [];
+    });
+    expect(oversized).toEqual([]);
+  });
+});
