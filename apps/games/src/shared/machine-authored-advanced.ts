@@ -23,7 +23,7 @@ export const ADVANCED = [
     'The last domino',
     'Use a single ramp to make the brass ball knock over the standing domino.',
     'Send the ball toward the top half of the domino instead of dropping it straight down.',
-    [source(380, 100), part('challenge-domino', 'domino', 550, 330), part('challenge-base', 'beam', 550, 370)],
+    [source(380, 100), part('challenge-domino', 'domino', 550, 270), part('challenge-base', 'beam', 550, 310)],
     [{ kind: 'topple', id: 'challenge-domino', x: 490, y: 330, via: 'ball' }],
     { ramp: 1 },
     [part('solution-ramp', 'ramp', 430, 220, 0.5)],

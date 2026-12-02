@@ -12,10 +12,11 @@ export function paintGoals(s: EditorState) {
       s.g.fillText('A / START', source.x - 30, source.y - 35);
     }
   }
-  for (const goal of mission?.goals ?? []) {
+  for (const [i, goal] of (mission?.goals ?? []).entries()) {
     s.g.save();
-    s.g.strokeStyle = s.won ? '#e8ffbc' : '#a9f3ba';
-    s.g.fillStyle = '#a9f3ba22';
+    const complete = s.won || s.goalProgress.includes(i);
+    s.g.strokeStyle = complete ? '#e8ffbc' : '#a9f3ba';
+    s.g.fillStyle = complete ? '#e8ffbc55' : '#a9f3ba22';
     s.g.lineWidth = 2;
     s.g.setLineDash([5, 4]);
     s.g.beginPath();
@@ -25,7 +26,7 @@ export function paintGoals(s: EditorState) {
     s.g.setLineDash([]);
     s.g.font = '11px system-ui';
     s.g.fillStyle = '#a9f3ba';
-    s.g.fillText(goal.kind === 'topple' ? 'TOPPLE' : 'B / RECEIVER', goal.x - 30, goal.y - 36);
+    s.g.fillText(complete ? 'COMPLETE' : goal.kind === 'topple' ? 'TOPPLE' : 'B / RECEIVER', goal.x - 30, goal.y - 36);
     s.g.restore();
   }
 }

@@ -14,6 +14,7 @@ export class EditorState {
   running = false;
   level = -1;
   won = false;
+  goalProgress: number[] = [];
   orbit = false;
   yaw = 0.32;
   pitch = 0.38;

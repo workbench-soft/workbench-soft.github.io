@@ -18,10 +18,10 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
 export function reached(index: number, parts: Part[], contacted: Contacted = () => false): boolean {
   const level = getLevel(index);
   if (!level) return false;
-  if (level.completion !== 'accumulate') return level.goals.every((goal) => matches(goal, parts, contacted));
+  const accumulate = level.completion === 'accumulate';
   // Only actual simulation arrays can accumulate a win; blueprint previews are pure.
-  if (!parts.every((part) => 'vx' in part)) return false;
-  const done = progress.get(parts) ?? new Set<number>();
+  if (accumulate && !parts.every((part) => 'vx' in part)) return false;
+  const done = (accumulate && progress.get(parts)) || new Set<number>();
   for (const [i, goal] of level.goals.entries()) if (matches(goal, parts, contacted)) done.add(i);
   progress.set(parts, done);
   return done.size === level.goals.length;

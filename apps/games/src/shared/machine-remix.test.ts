@@ -28,6 +28,10 @@ describe('Invention remix', () => {
     }
     expect(failed).toEqual([]);
   }, 30000);
+  it('uses multiple mechanisms even within the first difficulty tier', () => {
+    const titles = Array.from({ length: 20 }, (_, i) => remixLevel(REMIX_START + i).level.title.split(' / ')[1]);
+    expect(new Set(titles).size).toBeGreaterThanOrEqual(3);
+  });
   it('keeps the same deterministic seed and supports distant generated missions', () => {
     const index = REMIX_START + 839201;
     expect(remixLevel(index)).toEqual(remixLevel(index));

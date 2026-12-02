@@ -91,7 +91,7 @@ export class MachineRoom extends DurableObject<Env> {
       live: this.sim.live,
       rev: this.rev,
       level: this.level,
-      won: this.sim.won,
+      ...this.sim.outcome,
       running: this.sim.running,
       count: this.peers.sockets().length,
     };

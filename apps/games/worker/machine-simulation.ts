@@ -2,6 +2,7 @@ import { bodies, PARTS, type Blueprint, type Body } from '../src/shared/machine.
 import { reached } from '../src/shared/machine-levels.ts';
 import { step } from '../src/shared/machine-physics.ts';
 import { contacted } from '../src/shared/machine-contacts.ts';
+import { completedGoals } from '../src/shared/machine-objectives.ts';
 
 export class MachineSimulation {
   live: Body[] = [];
@@ -10,6 +11,10 @@ export class MachineSimulation {
   private timer: ReturnType<typeof setInterval> | null = null;
   private frame = 0;
   private started = 0;
+
+  get outcome() {
+    return { won: this.won, progress: completedGoals(this.live) };
+  }
 
   reset(design: Blueprint) {
     this.stop();
@@ -50,6 +55,7 @@ export class MachineSimulation {
       hooks.broadcast({
         t: 'frame',
         frame: ++this.frame,
+        progress: completedGoals(this.live),
         live: this.live
           .filter((b) => !PARTS[b.kind].fixed || PARTS[b.kind].motor !== undefined)
           .map((b) => [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10, Math.round(b.a * 1000) / 1000]),
