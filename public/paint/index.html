@@ -408,7 +408,9 @@
             <button id="layerDuplicate">Duplicate</button>
             <button id="layerRename">Rename</button>
             <button id="layerDelete">Delete</button>
-            <button id="layerMerge" title="Merge with the visible, unlocked normal-blend layer below">Merge down</button>
+            <button id="layerMerge" title="Merge with the visible, unlocked normal-blend layer below">
+              Merge down
+            </button>
             <button id="layerUp" title="Move layer up" aria-label="Move layer up">↑</button>
             <button id="layerDown" title="Move layer down" aria-label="Move layer down">↓</button>
           </div>
@@ -2240,9 +2242,11 @@
         renderDocument();
         renderLayers();
         choose('transform');
-        say(cut && $('liftFill').checked
-          ? 'Object lifted and source filled. Drag to move or resize.'
-          : 'Object lifted to its own layer. Drag to move or resize.');
+        say(
+          cut && $('liftFill').checked
+            ? 'Object lifted and source filled. Drag to move or resize.'
+            : 'Object lifted to its own layer. Drag to move or resize.',
+        );
       }
       $('liftCopy').onclick = () => liftSelection(false);
       $('liftCut').onclick = () => liftSelection(true);
