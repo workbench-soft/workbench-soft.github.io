@@ -51,7 +51,15 @@ export function draw(s: EditorState, now: number) {
   }
   if (accelerated) {
     try {
-      s.scene?.render(s.current.values(), { width: s.width, height: s.height, scale: s.scale, ox: s.ox, oy: s.oy, yaw: s.yaw, pitch: s.pitch });
+      s.scene?.render(s.current.values(), {
+        width: s.width,
+        height: s.height,
+        scale: s.scale,
+        ox: s.ox,
+        oy: s.oy,
+        yaw: s.yaw,
+        pitch: s.pitch,
+      });
     } catch {
       s.g.restore();
       disableScene(s);

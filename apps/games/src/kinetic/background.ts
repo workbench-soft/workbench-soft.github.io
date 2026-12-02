@@ -1,6 +1,5 @@
 import type { EditorState } from './state.ts';
 
-
 export function paintBackground(s: EditorState) {
   const key = [s.board.width, s.board.height, s.ox, s.oy, s.scale].join('/');
   if (s.backgroundContext && key === s.backgroundKey) {

@@ -18,7 +18,8 @@ export function bindShortcuts(s: EditorState) {
       e.preventDefault();
       if (e.repeat) return;
       const delta = e.shiftKey ? 1 : 10;
-      nudge(s, 
+      nudge(
+        s,
         e.key === 'ArrowLeft' ? -delta : e.key === 'ArrowRight' ? delta : 0,
         e.key === 'ArrowUp' ? -delta : e.key === 'ArrowDown' ? delta : 0,
       );

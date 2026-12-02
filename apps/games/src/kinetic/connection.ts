@@ -39,7 +39,6 @@ export function connect(s: EditorState) {
     if (!msg || typeof msg !== 'object') return;
     if (msg.t === 'welcome') s.own = msg.id;
     if (msg.t === 'state') {
-
     } else if (msg.t === 'frame') {
       for (const [id, x, y, a] of msg.live) {
         const p = s.targets.get(id);

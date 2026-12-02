@@ -51,7 +51,11 @@ export class EditorState {
   readonly cursors = new Map<string, Cursor>();
   requestFrame?: () => void;
 
-  constructor(readonly board: HTMLCanvasElement, readonly g: CanvasRenderingContext2D, readonly room: string) {}
+  constructor(
+    readonly board: HTMLCanvasElement,
+    readonly g: CanvasRenderingContext2D,
+    readonly room: string,
+  ) {}
 
   invalidate = () => {
     this.dirty = true;
