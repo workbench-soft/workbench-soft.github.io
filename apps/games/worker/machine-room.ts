@@ -173,7 +173,9 @@ export class MachineRoom extends DurableObject<Env> {
       await this.ctx.storage.put({ design: this.design, rev: this.rev, won: false });
       this.sendState();
     } else {
-      ws.send(JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }));
+      ws.send(
+        JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }),
+      );
       this.sendState(ws);
     }
   }

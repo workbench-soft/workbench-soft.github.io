@@ -128,7 +128,12 @@ export function start() {
           targets.set(b.id, { ...b });
         }
         if (!design.parts.some((p) => p.id === selected)) selected = '';
-        if (drag && oldDrag && !running && design.parts.some((p) => p.id === drag?.id && p.x === drag.x && p.y === drag.y)) {
+        if (
+          drag &&
+          oldDrag &&
+          !running &&
+          design.parts.some((p) => p.id === drag?.id && p.x === drag.x && p.y === drag.y)
+        ) {
           current.set(oldDrag.id, oldDrag);
         } else if (drag) {
           drag = null;
@@ -160,7 +165,12 @@ export function start() {
     const key = JSON.stringify(design.parts.map(({ id, kind }) => [id, kind]));
     if (key !== partListKey) {
       partListKey = key;
-      picker.replaceChildren(new Option('Choose a part', ''), ...design.parts.map((item, i) => new Option(`${i + 1}. ${item.kind}${locked(item.id) ? ' (locked)' : ''}`, item.id)));
+      picker.replaceChildren(
+        new Option('Choose a part', ''),
+        ...design.parts.map(
+          (item, i) => new Option(`${i + 1}. ${item.kind}${locked(item.id) ? ' (locked)' : ''}`, item.id),
+        ),
+      );
     }
     picker.value = selected;
     const canEdit = connected && !running;
@@ -174,7 +184,16 @@ export function start() {
     text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
     text('count', usedParts(design.parts) + ' / ' + partBudget(level));
     text('mode', running ? 'RUNNING' : 'EDIT');
-    for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete', 'move-up', 'move-down', 'move-left', 'move-right']) {
+    for (const id of [
+      'rotate-left',
+      'rotate-right',
+      'duplicate',
+      'delete',
+      'move-up',
+      'move-down',
+      'move-left',
+      'move-right',
+    ]) {
       el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || running || !connected;
     }
     el<HTMLButtonElement>('duplicate').disabled ||= !canAdd;
@@ -346,7 +365,13 @@ export function start() {
   const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
   function place(x: number, y: number) {
     if (!placement || running || !connected || usedParts(design.parts) >= partBudget(level)) return;
-    const part = { id: crypto.randomUUID(), kind: placement, x: bound(x), y: bound(y), a: placement === 'ramp' ? 0.3 : 0 };
+    const part = {
+      id: crypto.randomUUID(),
+      kind: placement,
+      x: bound(x),
+      y: bound(y),
+      a: placement === 'ramp' ? 0.3 : 0,
+    };
     if (send({ t: 'put', part })) selected = part.id;
   }
   function connectPart(id: string) {
@@ -362,8 +387,7 @@ export function start() {
   }
   function nudge(x: number, y: number) {
     const p = design.parts.find((item) => item.id === selected);
-    if (p && !locked(p.id) && !running)
-      send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+    if (p && !locked(p.id) && !running) send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
   }
   el<HTMLSelectElement>('part-picker').addEventListener('change', (e) => {
     selected = (e.target as HTMLSelectElement).value;
@@ -458,7 +482,10 @@ export function start() {
       e.preventDefault();
       if (e.repeat) return;
       const delta = e.shiftKey ? 1 : 10;
-      nudge(e.key === 'ArrowLeft' ? -delta : e.key === 'ArrowRight' ? delta : 0, e.key === 'ArrowUp' ? -delta : e.key === 'ArrowDown' ? delta : 0);
+      nudge(
+        e.key === 'ArrowLeft' ? -delta : e.key === 'ArrowRight' ? delta : 0,
+        e.key === 'ArrowUp' ? -delta : e.key === 'ArrowDown' ? delta : 0,
+      );
     } else if (e.key === 'Enter' && e.target === board && placement) {
       e.preventDefault();
       el('place-center').click();

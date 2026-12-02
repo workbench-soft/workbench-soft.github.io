@@ -565,7 +565,9 @@ select:focus-visible {
   gap: 4px;
   margin: 8px 0;
 }
-.nudge button, .tools button, #share {
+.nudge button,
+.tools button,
+#share {
   min-width: 44px;
   min-height: 44px;
 }
