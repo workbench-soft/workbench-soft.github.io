@@ -50,7 +50,7 @@ export class MachineSimulation {
         t: 'frame',
         frame: ++this.frame,
         live: this.live
-          .filter((b) => !PARTS[b.kind].fixed || b.kind === 'wheel' || b.kind === 'paddle')
+          .filter((b) => !PARTS[b.kind].fixed || PARTS[b.kind].motor !== undefined)
           .map((b) => [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10, Math.round(b.a * 1000) / 1000]),
       });
     }, 1000 / 15);

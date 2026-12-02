@@ -12,21 +12,21 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
   const entries = items.map((model) => {
     const part = PARTS[model.kind];
-    const motor = model.kind === 'wheel' || model.kind === 'paddle';
+    const motor = part.motor !== undefined;
     const body = world.createBody({
       type: motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },
-      angularVelocity: motor ? (model.kind === 'wheel' ? -2.4 : 1.6) : model.spin,
+      angularVelocity: part.motor ?? model.spin,
       bullet: !part.fixed,
       linearDamping: 0.06,
       angularDamping: 0.12,
     });
     body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
-      density: 1,
-      friction: motor ? 0.85 : 0.45,
-      restitution: model.kind === 'bumper' ? 1 : 0.18,
+      density: part.density ?? 1,
+      friction: part.friction ?? 0.45,
+      restitution: part.restitution ?? 0.18,
     });
     return { model, body };
   });
