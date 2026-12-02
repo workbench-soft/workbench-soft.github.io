@@ -2,6 +2,7 @@ import { PARTS, WORLD, type Body, type Blueprint, type Kind, type Part } from '.
 
 import { LEVELS, locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { projection, unproject, releaseVelocity, coast, type Sample, type Velocity } from './camera.ts';
+import type { WorkshopScene } from './scene.ts';
 
 type Pose = [string, number, number, number];
 type Cursor = { x: number; y: number; at: number };
@@ -61,6 +62,14 @@ export function start() {
   let ghost: { x: number; y: number } | null = null;
   let lastCursor = 0;
   let dirty = true;
+  let frameRequest: number | null = null;
+  let cursorExpiry: ReturnType<typeof setTimeout> | undefined;
+  let scene: WorkshopScene | null = null;
+  let scenePending = false;
+  let sceneUnavailable = false;
+  const backgroundCanvas = document.createElement('canvas');
+  const backgroundContext = backgroundCanvas.getContext('2d');
+  let backgroundKey = '';
   let scale = 1;
   let ox = 0;
   let oy = 0;
@@ -70,6 +79,35 @@ export function start() {
   const current = new Map<string, Part>();
   const targets = new Map<string, Part>();
   const cursors = new Map<string, Cursor>();
+
+  function scheduleFrame() {
+    if (frameRequest === null) frameRequest = requestAnimationFrame(draw);
+  }
+  function invalidate() {
+    dirty = true;
+    scheduleFrame();
+  }
+  function disableScene() {
+    sceneUnavailable = true;
+    scene?.dispose();
+    scene = null;
+    text('notice', '3D acceleration unavailable. Using compatible orbit view.');
+    invalidate();
+  }
+  async function enableScene() {
+    if (scene || scenePending || sceneUnavailable) return;
+    scenePending = true;
+    try {
+      const { WorkshopScene } = await import('./scene.ts');
+      scene = new WorkshopScene(board.parentElement!, disableScene);
+      scene.setVisible(orbit);
+    } catch {
+      disableScene();
+    } finally {
+      scenePending = false;
+      invalidate();
+    }
+  }
 
   function send(value: object) {
     if (!connected || socket.readyState !== WebSocket.OPEN) {
@@ -97,6 +135,7 @@ export function start() {
       activePointer = null;
       finish(false);
       cursors.clear();
+      clearTimeout(cursorExpiry);
       inspector();
       text('status', 'Reconnecting…');
       setTimeout(connect, Math.min(10000, 700 * 2 ** Math.min(retry++, 4)));
@@ -149,6 +188,8 @@ export function start() {
         }
       } else if (msg.t === 'cursor' && msg.id !== own) {
         cursors.set(msg.id, { x: msg.x, y: msg.y, at: performance.now() });
+        clearTimeout(cursorExpiry);
+        cursorExpiry = setTimeout(invalidate, 3050);
       } else if (msg.t === 'leave') {
         cursors.delete(msg.id);
       } else if (msg.t === 'notice') {
@@ -156,7 +197,7 @@ export function start() {
       } else if (msg.t === 'peers') {
         text('people', msg.count + ' online');
       }
-      dirty = true;
+      invalidate();
     });
   }
 
@@ -202,7 +243,7 @@ export function start() {
     el<HTMLButtonElement>('play').disabled = running || !connected;
     el<HTMLButtonElement>('pause').disabled = !running || !connected;
     el<HTMLButtonElement>('reset').disabled = !connected;
-    dirty = true;
+    invalidate();
   }
 
   function setTool(next: typeof tool, kind: Kind | null = null) {
@@ -231,20 +272,20 @@ export function start() {
     scale = Math.min(1, width / 960, height / 620);
     ox = (width - 960 * scale) / 2;
     oy = (height - 620 * scale) / 2;
-    dirty = true;
+    invalidate();
   }
   let initial = true;
   new ResizeObserver(() => {
-    const dpr = Math.min(2, devicePixelRatio || 1);
     width = Math.max(1, board.clientWidth);
     height = Math.max(1, board.clientHeight);
+    const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(6_000_000 / (width * height)));
     board.width = Math.round(width * dpr);
     board.height = Math.round(height * dpr);
     if (initial) {
       initial = false;
       fit();
     }
-    dirty = true;
+    invalidate();
   }).observe(board);
 
   function zoom(amount: number, x = width / 2, y = height / 2) {
@@ -252,7 +293,7 @@ export function start() {
     ox = x - ((x - ox) / scale) * next;
     oy = y - ((y - oy) / scale) * next;
     scale = next;
-    dirty = true;
+    invalidate();
   }
   function world(e: PointerEvent | WheelEvent) {
     const r = board.getBoundingClientRect();
@@ -325,7 +366,7 @@ export function start() {
       lastCursor = now;
       send({ t: 'cursor', ...p });
     }
-    dirty = true;
+    invalidate();
   });
   function finish(commit: boolean) {
     if (drag) {
@@ -339,7 +380,7 @@ export function start() {
     drag = null;
     pan = null;
     turning = null;
-    dirty = true;
+    invalidate();
   }
   function endPointer(e: PointerEvent, commit: boolean) {
     if (e.pointerId !== activePointer) return;
@@ -361,7 +402,7 @@ export function start() {
   );
   board.addEventListener('pointerleave', () => {
     ghost = null;
-    dirty = true;
+    invalidate();
   });
 
   function place(x: number, y: number) {
@@ -384,7 +425,7 @@ export function start() {
       firstLink = id;
       text('notice', 'First part selected. Choose the second part.');
     }
-    dirty = true;
+    invalidate();
   }
   function nudge(x: number, y: number) {
     const p = design.parts.find((item) => item.id === selected);
@@ -436,6 +477,8 @@ export function start() {
   el('next-level').addEventListener('click', () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1));
   el('orbit').addEventListener('click', () => {
     orbit = !orbit;
+    scene?.setVisible(orbit);
+    if (orbit) void enableScene();
     velocity = { x: 0, y: 0 };
     el('orbit').setAttribute('aria-pressed', String(orbit));
     setTool(orbit ? 'pan' : 'select');
@@ -586,8 +629,44 @@ export function start() {
     g.restore();
   }
 
+  function paintBackground() {
+    const key = [board.width, board.height, ox, oy, scale].join('/');
+    if (backgroundContext && key === backgroundKey) {
+      g.drawImage(backgroundCanvas, 0, 0, width, height);
+      return;
+    }
+    const ctx = backgroundContext ?? g;
+    if (backgroundContext) {
+      backgroundCanvas.width = board.width;
+      backgroundCanvas.height = board.height;
+      ctx.setTransform(board.width / width, 0, 0, board.height / height, 0, 0);
+    }
+    const background = ctx.createRadialGradient(
+      width / 2,
+      height / 2,
+      0,
+      width / 2,
+      height / 2,
+      Math.max(width, height) * 0.7,
+    );
+    background.addColorStop(0, '#1c3344');
+    background.addColorStop(1, '#0c1621');
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#33485d';
+    const spacing = Math.max(16, 24 * scale);
+    for (let x = ((ox % spacing) + spacing) % spacing; x < width; x += spacing) {
+      for (let y = ((oy % spacing) + spacing) % spacing; y < height; y += spacing) ctx.fillRect(x, y, 1, 1);
+    }
+
+    if (backgroundContext) {
+      backgroundKey = key;
+      g.drawImage(backgroundCanvas, 0, 0, width, height);
+    }
+  }
+
   function draw(now: number) {
-    requestAnimationFrame(draw);
+    frameRequest = null;
     const dt = Math.min(40, Math.max(0, now - previousFrame));
     previousFrame = now;
     if (orbit && !turning && Math.hypot(velocity.x, velocity.y) > 0.02) {
@@ -606,23 +685,9 @@ export function start() {
     if (!dirty && !running) return;
     dirty = false;
     g.setTransform(board.width / width, 0, 0, board.height / height, 0, 0);
-    const background = g.createRadialGradient(
-      width / 2,
-      height / 2,
-      0,
-      width / 2,
-      height / 2,
-      Math.max(width, height) * 0.7,
-    );
-    background.addColorStop(0, '#1c3344');
-    background.addColorStop(1, '#0c1621');
-    g.fillStyle = background;
-    g.fillRect(0, 0, width, height);
-    g.fillStyle = '#33485d';
-    const spacing = Math.max(16, 24 * scale);
-    for (let x = ((ox % spacing) + spacing) % spacing; x < width; x += spacing) {
-      for (let y = ((oy % spacing) + spacing) % spacing; y < height; y += spacing) g.fillRect(x, y, 1, 1);
-    }
+    const accelerated = orbit && scene !== null;
+    if (accelerated) g.clearRect(0, 0, width, height);
+    else paintBackground();
     g.save();
     g.translate(ox, oy);
     g.scale(scale, scale);
@@ -660,6 +725,15 @@ export function start() {
         }
       }
     }
+    if (accelerated) {
+      try {
+        scene?.render(current.values(), { width, height, scale, ox, oy, yaw, pitch });
+      } catch {
+        g.restore();
+        disableScene();
+        return;
+      }
+    }
     g.strokeStyle = '#a1b8d0';
     g.lineWidth = 1.7 / scale;
     for (const l of design.links) {
@@ -682,7 +756,18 @@ export function start() {
           p.y * scale + oy - r * scale > height)
       )
         continue;
-      shape(p);
+      if (accelerated) {
+        if (p.id === selected || p.id === firstLink) {
+          g.save();
+          g.translate(p.x, p.y);
+          g.rotate(p.a);
+          g.strokeStyle = '#a9f3ba';
+          g.lineWidth = 2 / scale;
+          g.setLineDash([4 / scale, 4 / scale]);
+          g.strokeRect(-d.w / 2 - 5, -d.h / 2 - 5, d.w + 10, d.h + 10);
+          g.restore();
+        }
+      } else shape(p);
     }
     if (ghost && placement && !running)
       shape({ id: '', kind: placement, ...ghost, a: placement === 'ramp' ? 0.3 : 0 }, 0.55);
@@ -697,8 +782,9 @@ export function start() {
       g.fillText('Builder ' + id.slice(0, 4), p.x + 21 / scale, p.y + 15 / scale);
     }
     g.restore();
+    if (running || (orbit && Math.hypot(velocity.x, velocity.y) > 0.02)) scheduleFrame();
   }
   inspector();
   connect();
-  requestAnimationFrame(draw);
+  invalidate();
 }
