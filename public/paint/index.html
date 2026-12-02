@@ -357,6 +357,21 @@
         transform-origin: top left;
         pointer-events: none;
       }
+      #smartCursor {
+        position: absolute;
+        z-index: 7;
+        width: 22px;
+        height: 22px;
+        border: 2px solid #ffda83;
+        box-shadow: 0 0 0 2px #111;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      #smartControls input {
+        width: 100%;
+        min-width: 0;
+      }
       .stage[data-enlarged='true'] {
         box-shadow: 0 0 0 1px #85745a;
       }
@@ -1111,6 +1126,7 @@
             <div class="resize-handle" data-transform-corner="2"></div>
             <div class="resize-handle" data-transform-corner="3"></div>
           </div>
+          <div id="smartCursor" aria-hidden="true" hidden></div>
           <div class="clone-indicators" aria-hidden="true">
             <div id="cloneCursor" class="clone-indicator" hidden></div>
             <div id="cloneAnchor" class="clone-indicator" hidden></div>
@@ -1225,11 +1241,11 @@
           ></label
         >
         <div id="smartControls" hidden>
-          <p class="guide">Click an object, or enter a pixel location. Recognition stays on this device.</p>
+          <p class="guide">Click an object, or focus the canvas and use arrows then Enter. Recognition stays on this device.</p>
           <label for="smartX">Object X (px)</label>
-          <input id="smartX" type="number" min="0" step="1" value="0" />
+          <input id="smartX" type="number" min="0" step="1" value="0" required />
           <label for="smartY">Object Y (px)</label>
-          <input id="smartY" type="number" min="0" step="1" value="0" />
+          <input id="smartY" type="number" min="0" step="1" value="0" required />
           <button id="smartSelectPoint" type="button">Select at coordinates</button>
           <button id="smartCancel" type="button" disabled>Cancel recognition</button>
           <p id="smartProgress" class="guide">Ready</p>
@@ -1487,6 +1503,7 @@
       let smartTimeout = 0;
       let smartSentKey = null;
       let smartPending = false;
+      let smartKeyboardPoint = null;
       let tool = 'brush',
         zoom = 1,
         viewX = 0,
@@ -2235,6 +2252,7 @@
           renderedZoom = zoom;
         }
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
+        refreshSmartCursor();
         refreshCloneIndicators();
         refreshSelectionHandles();
         refreshTransformFrame();
@@ -2489,6 +2507,13 @@
         $('smartControls').hidden = tool !== 'smart';
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
+        stage.setAttribute(
+          'aria-label',
+          tool === 'smart'
+            ? 'Image editing area. Smart selection: arrow keys move the target, Enter selects, Escape cancels.'
+            : 'Image editing area. Scroll to zoom; Space or middle mouse drag to pan.',
+        );
+        refreshSmartCursor();
         refreshCloneIndicators();
         refreshSelectionHandles();
       }
@@ -2758,9 +2783,45 @@
         { x: b.x, y: b.y + b.h },
         { x: b.x + b.w, y: b.y + b.h },
       ];
+      function refreshSmartCursor() {
+        const cursor = $('smartCursor');
+        cursor.hidden = tool !== 'smart' || !smartKeyboardPoint || document.activeElement !== stage;
+        if (cursor.hidden) return;
+        cursor.style.left = smartKeyboardPoint.x * zoom + 'px';
+        cursor.style.top = smartKeyboardPoint.y * zoom + 'px';
+      }
+      function smartKeyboard(e) {
+        if (tool !== 'smart' || e.target !== stage || e.ctrlKey || e.metaKey || space || gesture || touches.size) {
+          return false;
+        }
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(e.key)) return false;
+        e.preventDefault();
+        const p = smartKeyboardPoint || { x: Math.floor(image.width / 2), y: Math.floor(image.height / 2) };
+        const step = e.shiftKey ? 1 : Math.max(1, Math.round(12 / zoom));
+        const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
+        const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+        p.x = Math.max(0, Math.min(image.width - 1, p.x + dx));
+        p.y = Math.max(0, Math.min(image.height - 1, p.y + dy));
+        smartKeyboardPoint = p;
+        $('smartX').value = String(p.x);
+        $('smartY').value = String(p.y);
+        refreshSmartCursor();
+        if (e.key === 'Enter') {
+          if (!e.repeat) smartSelect(p, maskMode(e));
+        } else {
+          say('Target: ' + p.x + ', ' + p.y + ' pixels. Enter selects.');
+          const sx = viewX + p.x * zoom,
+            sy = viewY + p.y * zoom;
+          if (sx < 16 || sx > viewportWidth - 16 || sy < 16 || sy > viewportHeight - 16) {
+            panTo(viewportWidth / 2 - p.x * zoom, viewportHeight / 2 - p.y * zoom);
+          }
+        }
+        return true;
+      }
       function finishSmart(message) {
         clearTimeout(smartTimeout);
         smartPending = false;
+        if (document.activeElement === $('smartCancel')) $('smartSelectPoint').focus();
         $('smartCancel').disabled = true;
         $('smartProgress').textContent = message;
       }
@@ -2785,6 +2846,8 @@
         }
         $('smartX').value = String(Math.floor(p.x));
         $('smartY').value = String(Math.floor(p.y));
+        smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
+        refreshSmartCursor();
         const id = ++smartRequest;
         const version = smartImageVersion;
         const layerId = activeId;
@@ -3451,6 +3514,8 @@
         initializeDragModifiers(e);
       });
       stage.addEventListener('pointerenter', trackClonePointer);
+      stage.addEventListener('focus', refreshSmartCursor);
+      stage.addEventListener('blur', refreshSmartCursor);
       viewport.addEventListener('pointermove', (e) => {
         if (touches.has(e.pointerId)) {
           const previous = touches.get(e.pointerId);
@@ -5313,7 +5378,13 @@
         syncModifiers(e);
         refreshDragModifiers(e);
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
+        if (key === 'escape' && smartPending) {
+          e.preventDefault();
+          cancelSmart();
+          return;
+        }
         if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
+        if (smartKeyboard(e)) return;
         if (mod) {
           if (['+', '=', '-', '0', '1'].includes(key)) {
             e.preventDefault();
@@ -5354,10 +5425,6 @@
           return;
         }
         if (key === 'escape') {
-          if (smartPending) {
-            cancelSmart();
-            return;
-          }
           if (gesture || touches.size) {
             cancelNavigation();
             return;
