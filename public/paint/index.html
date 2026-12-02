@@ -226,6 +226,21 @@
         background: var(--gold);
         color: #211b11;
       }
+      .options textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 65px;
+        background: var(--raised);
+        color: inherit;
+        border: 1px solid var(--rule);
+        border-radius: 5px;
+        padding: 8px;
+        font: inherit;
+      }
+      #textOptions {
+        display: grid;
+        gap: 8px;
+      }
       .options {
         width: 252px;
         flex: none;
@@ -327,6 +342,31 @@
         inset: 0;
         pointer-events: none;
       }
+      #selectionHandles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .resize-handle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        transform: translate(-50%, -50%);
+        border: 1px solid #111;
+        background: #ffda83;
+        border-radius: 2px;
+        pointer-events: auto;
+        touch-action: none;
+      }
+      .resize-handle[data-corner='nw'],
+      .resize-handle[data-corner='se'] {
+        cursor: nwse-resize;
+      }
+      .resize-handle[data-corner='ne'],
+      .resize-handle[data-corner='sw'] {
+        cursor: nesw-resize;
+      }
       .clone-indicators {
         position: absolute;
         inset: 0;
@@ -342,11 +382,14 @@
         border-radius: 50%;
         box-shadow: 0 0 0 1px #111;
       }
+      #axisCursor,
       #cloneCursor[data-sampling='true'],
       #cloneAnchor {
         border-color: #ffda83;
         box-shadow: 0 0 0 1px #111;
       }
+      #axisCursor::before,
+      #axisCursor::after,
       #cloneCursor[data-sampling='true']::before,
       #cloneCursor[data-sampling='true']::after,
       #cloneAnchor::before,
@@ -361,6 +404,7 @@
         box-shadow: 0 0 0 1px #111;
         transform: translate(-50%, -50%);
       }
+      #axisCursor::after,
       #cloneCursor[data-sampling='true']::after,
       #cloneAnchor::after {
         transform: translate(-50%, -50%) rotate(90deg);
@@ -462,9 +506,9 @@
         .tools [data-tool='clone'][data-sampling='true'] .clone-key {
           background: var(--gold);
         }
-        .tools button:nth-of-type(5),
-        .tools button:nth-of-type(9),
-        .tools button:nth-of-type(13) {
+        .tools button:nth-of-type(6),
+        .tools button:nth-of-type(10),
+        .tools button:nth-of-type(14) {
           margin-top: 8px;
         }
         .options {
@@ -672,6 +716,19 @@
             /></svg
           ><span>Clone stamp</span><kbd>C</kbd><kbd class="clone-key">Alt</kbd>
         </button>
+        <button data-tool="text" aria-pressed="false" aria-label="Text · T" title="Text · T">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6V3h16v3M12 3v18M8 21h8" /></svg
+          ><span>Text</span><kbd>T</kbd>
+        </button>
         <small>Selection</small>
         <button data-tool="rectSelect" aria-pressed="false" aria-label="Rectangle · M" title="Rectangle · M">
           <svg
@@ -804,7 +861,14 @@
         >
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
+          <div id="selectionHandles" aria-hidden="true" hidden>
+            <div class="resize-handle" data-corner="nw"></div>
+            <div class="resize-handle" data-corner="ne"></div>
+            <div class="resize-handle" data-corner="sw"></div>
+            <div class="resize-handle" data-corner="se"></div>
+          </div>
           <div class="clone-indicators" aria-hidden="true">
+            <div id="axisCursor" class="clone-indicator" hidden></div>
             <div id="cloneCursor" class="clone-indicator" hidden></div>
             <div id="cloneAnchor" class="clone-indicator" hidden></div>
           </div>
@@ -827,6 +891,27 @@
             >100%</output
           ></label
         >
+        <div id="textOptions" hidden>
+          <label for="textContent">Text</label>
+          <textarea id="textContent" rows="3" placeholder="Type your text, then click the image"></textarea>
+          <label>Font
+            <select id="textFont">
+              <option value="sans-serif">Sans serif</option>
+              <option value="serif">Serif</option>
+              <option value="monospace">Monospace</option>
+            </select>
+          </label>
+          <label><input id="textBold" type="checkbox" /> Bold</label>
+          <label><input id="textItalic" type="checkbox" /> Italic</label>
+        </div>
+        <label id="selectionModeOption" hidden>
+          Mode
+          <select id="selectionMode">
+            <option value="replace">Replace</option>
+            <option value="add">Add</option>
+            <option value="subtract">Subtract</option>
+          </select>
+        </label>
         <label id="featherOption" hidden
           >Feather <input id="feather" type="range" min="0" max="100" value="50" /><output id="featherValue"
             >50%</output
@@ -908,7 +993,7 @@
       </form>
     </dialog>
     <script type="module">
-      import { shapePoints } from './drawing-core.js';
+      import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
       ('use strict');
       function flood(data, w, h, x, y, tolerance, contiguous) {
         const result = new Uint8Array(w * h);
@@ -971,6 +1056,7 @@
         viewFrame = 0,
         fitMode = true,
         selected = false,
+        selectionBounds = null,
         source = null,
         sampling = false,
         altHeld = false,
@@ -980,6 +1066,7 @@
         future = [],
         space = false;
       const touches = new Map();
+      const resizeHistory = new WeakSet();
       let pinch = null;
       let touchNavigation = false;
       let pendingTouch = null;
@@ -1018,6 +1105,7 @@
           c.height = h;
         }
         selected = false;
+        selectionBounds = null;
         source = null;
         sampling = false;
         updateGuide();
@@ -1034,15 +1122,21 @@
       function undo() {
         if (gesture || !history.length) return;
         const data = history.pop();
-        future.push(capture());
+        const current = capture();
+        if (resizeHistory.has(data)) resizeHistory.add(current);
+        future.push(current);
         restore(data);
+        if (resizeHistory.has(data)) clearMask();
         refreshHistory();
       }
       function redo() {
         if (gesture || !future.length) return;
         const data = future.pop();
-        history.push(capture());
+        const current = capture();
+        if (resizeHistory.has(data)) resizeHistory.add(current);
+        history.push(current);
         restore(data);
+        if (resizeHistory.has(data)) clearMask();
         refreshHistory();
       }
       function localPoint(e) {
@@ -1071,6 +1165,7 @@
         }
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
         refreshCloneIndicators();
+        refreshSelectionHandles();
       }
       function scheduleView() {
         if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
@@ -1129,6 +1224,7 @@
         pencil: 'Pencil',
         eraser: 'Eraser',
         clone: 'Clone stamp',
+        text: 'Text',
         rectSelect: 'Rectangle selection',
         ellipseSelect: 'Ellipse selection',
         lasso: 'Lasso',
@@ -1157,7 +1253,8 @@
         const anchor = $('cloneAnchor');
         cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
-        const p = clonePointer && active ? point(clonePointer) : null;
+        const raw = clonePointer && active ? point(clonePointer) : null;
+        const p = raw && gesture?.kind === 'clone' ? gesture.last : raw;
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
         const panning = space || gesture?.kind === 'pan' || touchNavigation;
         cursor.hidden = !inside || panning;
@@ -1169,11 +1266,16 @@
             p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
           placeCloneIndicator(anchor, sample, diameter);
         }
+        const axisCursor = $('axisCursor');
+        const constrained = gesture?.kind !== 'clone' && gesture?.kind !== 'resize' && gesture?.constrained;
+        axisCursor.hidden = !constrained || panning;
+        if (!axisCursor.hidden) placeCloneIndicator(axisCursor, gesture.last, Math.max(1, gesture.width));
         const moving = gesture?.kind === 'pan' || touchNavigation;
         viewport.style.cursor = moving ? 'grabbing' : 'grab';
         if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-        else stage.style.cursor = cursor.hidden ? 'crosshair' : 'none';
+        else if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
+        else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
       }
       function setAltHeld(held) {
         if (altHeld === held) return;
@@ -1183,28 +1285,30 @@
       function trackClonePointer(e) {
         clonePointer = { clientX: e.clientX, clientY: e.clientY };
         setAltHeld(e.altKey);
-        if (tool === 'clone') refreshCloneIndicators();
+        if (tool === 'clone' && !gesture) refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         $('toolGuide').textContent =
-          tool === 'clone'
+          tool === 'text'
+            ? 'Type text, choose font, size and color, then click the image to place it. Undo removes the text.'
+            : tool === 'clone'
             ? '1. Hold ' +
               altKey +
-              ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges.'
+              ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges. Shift locks stroke direction.'
             : tool === 'wand'
               ? 'Click a color to select similar pixels. Shift + click adds; ' +
                 altKey +
                 ' + click subtracts. Adjust tolerance to refine.'
               : selections.has(tool)
-                ? 'Drag to select an area. Hold Shift to add or ' + altKey + ' to subtract.'
+                ? 'Drag to select. Shift constrains the shape or direction; Ctrl draws from center. Drag a gold corner to resize selected pixels (Shift preserves ratio, Ctrl centers). Choose Add/Subtract in Mode.'
                 : tool === 'hand'
                   ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Scroll to zoom around the pointer; pinch on touchscreens.'
                   : shapes.has(tool)
-                    ? 'Drag from the starting point to draw a shape.'
+                    ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
                     : tool === 'eraser'
-                      ? 'Drag to erase pixels to transparency.'
-                      : 'Drag on the canvas to draw. Hold Space to pan.';
+                      ? 'Drag to erase pixels. Hold Shift to lock to an axis or diagonal.'
+                      : 'Drag to draw. Shift locks direction; Space pans.';
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent =
           sampling || altHeld
@@ -1218,7 +1322,10 @@
         $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
         $('sizeOption').hidden = !drawing;
         $('opacityOption').hidden = !drawing;
+        $('textOptions').hidden = tool !== 'text';
+        $('selectionModeOption').hidden = !selections.has(tool);
         refreshCloneIndicators();
+        refreshSelectionHandles();
       }
       function choose(t) {
         if (gesture) return;
@@ -1237,7 +1344,7 @@
             : t === 'wand'
               ? 'Click a color to select similar pixels.'
               : selections.has(t)
-                ? 'Drag to select. Hold Shift to add, Alt to subtract.'
+                ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
                 : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
         updateGuide();
@@ -1246,6 +1353,7 @@
       function clearMask() {
         mc.clearRect(0, 0, mask.width, mask.height);
         selected = false;
+        selectionBounds = null;
         renderOverlay();
       }
       function applySelection(draw, mode) {
@@ -1255,10 +1363,118 @@
         draw(mc);
         mc.restore();
         selected = true;
+        updateSelectionBounds();
         renderOverlay();
       }
       function maskMode(e) {
-        return e.altKey ? 'subtract' : e.shiftKey ? 'add' : 'replace';
+        return e.altKey ? 'subtract' : tool === 'wand' ? (e.shiftKey ? 'add' : 'replace') : $('selectionMode').value;
+      }
+      // Selection bounds use image pixels; zoom is applied only to the DOM handles.
+      function updateSelectionBounds() {
+        selectionBounds = null;
+        if (!selected) return;
+        const w = mask.width;
+        const h = mask.height;
+        const data = mc.getImageData(0, 0, w, h).data;
+        let x0 = w,
+          y0 = h,
+          x1 = -1,
+          y1 = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (!data[(y * w + x) * 4 + 3]) continue;
+            x0 = Math.min(x0, x);
+            y0 = Math.min(y0, y);
+            x1 = Math.max(x1, x);
+            y1 = Math.max(y1, y);
+          }
+        }
+        if (x1 >= x0) selectionBounds = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+        else selected = false;
+      }
+      function refreshSelectionHandles() {
+        const handles = $('selectionHandles');
+        const b = gesture?.kind === 'resize' ? gesture.target : selectionBounds;
+        handles.hidden = !b || !(selections.has(tool) || tool === 'wand') || (!!gesture && gesture.kind !== 'resize');
+        if (handles.hidden) return;
+        for (const handle of handles.querySelectorAll('[data-corner]')) {
+          const corner = handle.dataset.corner;
+          handle.style.left = (b.x + (corner.endsWith('e') ? b.w : 0)) * zoom + 'px';
+          handle.style.top = (b.y + (corner.startsWith('s') ? b.h : 0)) * zoom + 'px';
+        }
+      }
+      function startResize(e, p, corner) {
+        if (!selectionBounds) return;
+        const b = selectionBounds;
+        const pixels = makeCanvas();
+        const stencil = makeCanvas();
+        for (const c of [pixels, stencil]) {
+          c.width = b.w;
+          c.height = b.h;
+        }
+        stencil.getContext('2d').drawImage(mask, -b.x, -b.y);
+        const pc = pixels.getContext('2d');
+        pc.drawImage(image, -b.x, -b.y);
+        pc.globalCompositeOperation = 'destination-in';
+        pc.drawImage(stencil, 0, 0);
+        const before = capture();
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(mask, 0, 0);
+        ctx.restore();
+        const base = capture();
+        ctx.putImageData(before, 0, 0);
+        gesture = {
+          kind: 'resize',
+          pointerId: e.pointerId,
+          start: p,
+          bounds: b,
+          target: b,
+          corner,
+          pixels,
+          stencil,
+          before,
+          base,
+        };
+        stage.setPointerCapture(e.pointerId);
+      }
+      function previewResize(g, p, e) {
+        g.target = resizeGeometry(
+          g.bounds,
+          g.corner,
+          { x: p.x - g.start.x, y: p.y - g.start.y },
+          e.shiftKey,
+          e.ctrlKey || e.metaKey,
+        );
+        const b = g.target;
+        ctx.putImageData(g.base, 0, 0);
+        ctx.drawImage(g.pixels, b.x, b.y, b.w, b.h);
+        mc.clearRect(0, 0, mask.width, mask.height);
+        mc.drawImage(g.stencil, b.x, b.y, b.w, b.h);
+        renderOverlay();
+      }
+      function placeText(p) {
+        const message = $('textContent').value;
+        if (!message.trim()) {
+          $('textContent').focus();
+          say('Type text in the properties panel first.');
+          return;
+        }
+        const size = value('size');
+        const style = $('textItalic').checked ? 'italic ' : '';
+        const weight = $('textBold').checked ? 'bold ' : '';
+        const before = capture();
+        clearLayer();
+        lc.save();
+        lc.font = style + weight + size + 'px ' + $('textFont').value;
+        lc.fillStyle = $('color').value;
+        lc.textBaseline = 'top';
+        message.split('\n').forEach((line, i) => lc.fillText(line, p.x, p.y + i * size * 1.2));
+        lc.restore();
+        composite(before, false, value('opacity') / 100);
+        remember(before);
+        clearLayer();
+        say('Text placed. Undo to remove it.');
       }
       function renderOverlay() {
         oc.clearRect(0, 0, overlay.width, overlay.height);
@@ -1269,6 +1485,7 @@
           oc.fillRect(0, 0, overlay.width, overlay.height);
           oc.globalCompositeOperation = 'source-over';
         }
+        refreshSelectionHandles();
       }
       function selectionPath(c, t, a, b, points) {
         c.beginPath();
@@ -1416,6 +1633,15 @@
           viewport.setPointerCapture(e.pointerId);
           return;
         }
+        const handle = e.target.closest('[data-corner]');
+        if (handle && e.button === 0) {
+          startResize(e, p, handle.dataset.corner);
+          return;
+        }
+        if (tool === 'text') {
+          placeText(p);
+          return;
+        }
         if (tool === 'clone' && (e.altKey || sampling)) {
           source = p;
           sampling = false;
@@ -1447,7 +1673,10 @@
         };
         gesture = g;
         stage.setPointerCapture(e.pointerId);
-        if (selections.has(tool)) return;
+        if (selections.has(tool)) {
+          refreshSelectionHandles();
+          return;
+        }
         g.before = capture();
         clearLayer();
         if (tool === 'clone') {
@@ -1469,14 +1698,33 @@
           g.y = e.clientY;
           return;
         }
-        const p = point(e);
+        g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
+        let p = point(e);
+        if (g.kind === 'resize') {
+          previewResize(g, p, e);
+          return;
+        }
+        g.constrained = e.shiftKey;
+        const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
+        if (box || shapes.has(g.kind)) {
+          const geometry = dragGeometry(g.start, p, e.shiftKey, e.ctrlKey || e.metaKey, box);
+          g.from = geometry.from;
+          p = geometry.to;
+        } else if (e.shiftKey) {
+          if (!g.axis) g.axis = { origin: g.last, angle: null };
+          const dx = p.x - g.axis.origin.x;
+          const dy = p.y - g.axis.origin.y;
+          if (g.axis.angle === null && Math.hypot(dx, dy) > 0.5)
+            g.axis.angle = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
+          p = snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
+        } else g.axis = null;
         if (selections.has(g.kind)) {
           if (g.kind === 'lasso') g.points.push(p);
           renderOverlay();
           oc.save();
           oc.strokeStyle = '#fff';
           oc.lineWidth = 2 / zoom;
-          selectionPath(oc, g.kind, g.start, p, g.points);
+          selectionPath(oc, g.kind, g.from ?? g.start, p, g.points);
           oc.stroke();
           oc.strokeStyle = '#111';
           oc.lineWidth = 1 / zoom;
@@ -1486,12 +1734,13 @@
         } else {
           if (shapes.has(g.kind)) {
             clearLayer();
-            shape(lc, g.kind, g.start, p, g);
+            shape(lc, g.kind, g.from ?? g.start, p, g);
           } else if (g.kind === 'clone') cloneLine(g.last, p, g);
           else stroke(lc, g.last, p, g.width, g.color);
           composite(g.before, g.kind === 'eraser', g.opacity);
         }
         g.last = p;
+        refreshCloneIndicators();
       }
       function finish(e, cancel = false) {
         const g = gesture;
@@ -1503,10 +1752,32 @@
           return;
         }
         refreshCloneIndicators();
+        if (g.kind === 'resize') {
+          if (cancel) {
+            ctx.putImageData(g.before, 0, 0);
+            mc.clearRect(0, 0, mask.width, mask.height);
+            mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+          } else if (
+            g.target.x !== g.bounds.x ||
+            g.target.y !== g.bounds.y ||
+            g.target.w !== g.bounds.w ||
+            g.target.h !== g.bounds.h
+          ) {
+            resizeHistory.add(g.before);
+            remember(g.before);
+          } else {
+            ctx.putImageData(g.before, 0, 0);
+            mc.clearRect(0, 0, mask.width, mask.height);
+            mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+          }
+          updateSelectionBounds();
+          renderOverlay();
+          return;
+        }
         if (selections.has(g.kind)) {
           if (!cancel)
             applySelection((c) => {
-              selectionPath(c, g.kind, g.start, g.last, g.points);
+              selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
               c.fillStyle = '#fff';
               c.fill();
             }, g.mode);
@@ -1538,7 +1809,11 @@
             return;
           }
           // Click-only tools must not sample or select before a possible pinch.
-          if (stage.contains(e.target) && !space && (tool === 'wand' || (tool === 'clone' && sampling))) {
+          if (
+            stage.contains(e.target) &&
+            !space &&
+            (tool === 'text' || tool === 'wand' || (tool === 'clone' && sampling))
+          ) {
             pendingTouch = e;
             viewport.setPointerCapture(e.pointerId);
             return;
@@ -1621,6 +1896,7 @@
         mc.fillStyle = '#fff';
         mc.fillRect(0, 0, mask.width, mask.height);
         mc.restore();
+        updateSelectionBounds();
         renderOverlay();
       }
       function openFile(file) {
@@ -1836,6 +2112,17 @@
           openFile(file);
         }
       });
+      function refreshDragModifiers(e) {
+        const g = gesture;
+        if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key)) return;
+        if (g.kind === 'resize' || (selections.has(g.kind) && g.kind !== 'lasso') || shapes.has(g.kind))
+          move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
+        else if (e.key === 'Shift' && !e.shiftKey) {
+          g.axis = null;
+          g.constrained = false;
+          refreshCloneIndicators();
+        }
+      }
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
@@ -1846,6 +2133,7 @@
         }
         if (exportDialog.open) return;
         setAltHeld(e.altKey);
+        refreshDragModifiers(e);
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
         if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
         if (mod) {
@@ -1872,6 +2160,10 @@
           return;
         }
         if (key === 'escape') {
+          if (gesture) {
+            finish({ pointerId: gesture.pointerId }, true);
+            return;
+          }
           clearMask();
           sampling = false;
           updateGuide();
@@ -1884,6 +2176,7 @@
             p: 'pencil',
             e: 'eraser',
             c: 'clone',
+            t: 'text',
             m: 'rectSelect',
             l: 'lasso',
             w: 'wand',
@@ -1894,6 +2187,7 @@
       });
       document.addEventListener('keyup', (e) => {
         setAltHeld(e.altKey);
+        refreshDragModifiers(e);
         if (e.code === 'Space') {
           space = false;
           refreshCloneIndicators();
