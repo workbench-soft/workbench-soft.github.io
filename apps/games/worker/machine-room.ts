@@ -7,23 +7,23 @@ type Peer = { id: string; last: number; cursor: number };
 type Command = { t: string; part?: Part; id?: string; from?: string; to?: string; x?: number; y?: number; level?: number };
 
 export class MachineRoom extends DurableObject<Env> {
-  private design: Blueprint = seed();
+  private design: Blueprint = levelBlueprint(0);
   private live: Body[] = [];
   private running = false;
   private timer: ReturnType<typeof setInterval> | undefined;
   private frame = 0;
   private rev = 0;
   private started = 0;
-  private level = -1;
+  private level = 0;
   private won = false;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     void ctx.blockConcurrencyWhile(async () => {
-      this.design = await ctx.storage.get<Blueprint>('design') ?? seed();
+      this.design = await ctx.storage.get<Blueprint>('design') ?? levelBlueprint(0);
       this.live = bodies(this.design);
       this.rev = await ctx.storage.get<number>('rev') ?? 0;
-      this.level = await ctx.storage.get<number>('level') ?? -1;
+      this.level = await ctx.storage.get<number>('level') ?? 0;
       this.won = await ctx.storage.get<boolean>('won') ?? false;
     });
   }
@@ -48,11 +48,11 @@ export class MachineRoom extends DurableObject<Env> {
     } catch {
       return;
     }
-    if (!msg || typeof msg.t !== 'string') return;
+    if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
     if (msg.t === 'cursor') {
-      if (now - peer.cursor < 80 || !Number.isFinite(msg.x) || !Number.isFinite(msg.y)) return;
+      if (now - peer.cursor < 80 || !Number.isFinite(msg.x) || !Number.isFinite(msg.y) || Math.abs(msg.x ?? 0) > 16384 || Math.abs(msg.y ?? 0) > 16384) return;
       peer.cursor = now;
       ws.serializeAttachment(peer);
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
@@ -101,10 +101,10 @@ export class MachineRoom extends DurableObject<Env> {
     if (msg.t === 'put' && isPart(msg.part) && !locked(msg.part.id)) {
       const index = parts.findIndex((p) => p.id === msg.part?.id);
       if (index >= 0) {
-        parts[index] = msg.part;
+        parts[index] = { id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a };
         changed = true;
       } else if (parts.length < (this.level < 0 ? LIMIT : LEVELS[this.level].budget + 2)) {
-        parts.push(msg.part);
+        parts.push({ id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a });
         changed = true;
       }
     } else if (msg.t === 'delete' && typeof msg.id === 'string' && !locked(msg.id)) {
