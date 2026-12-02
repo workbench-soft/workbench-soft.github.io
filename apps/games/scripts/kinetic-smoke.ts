@@ -5,8 +5,10 @@ import { AxeBuilder } from '@axe-core/playwright';
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
-  const a = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  const b = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const a = await desktop.newPage();
+  const b = await mobile.newPage();
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
