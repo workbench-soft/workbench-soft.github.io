@@ -6,6 +6,7 @@ import { archOf } from "../data/architecture";
 import Architecture from "./Architecture.astro";
 import { langOf } from "../i18n/locales";
 import { ui } from "../i18n";
+import { guideLinkFor } from "../data/guide-links";
 
 interface Props {
   project: Project;
@@ -15,6 +16,7 @@ interface Props {
 const { project: p, number } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const t = ui(lang).projects;
+const guide = guideLinkFor(p.id, lang);
 const arch = archOf(p.id, lang);
 const no = String(number).padStart(2, "0");
 const icon = iconOf(p.id);
@@ -39,7 +41,7 @@ let n = 0;
       <div><dt>{t.stack}</dt><dd>{p.stack.map((x) => <span>{x}</span>)}</dd></div>
     </dl>
     {
-      (p.links.length > 0 || p.source) && (
+      (p.links.length > 0 || p.source || guide) && (
         <div class="links">
           {p.links.map((l) => {
             const apple = l.href.startsWith("https://apps.apple.com/");
@@ -64,6 +66,7 @@ let n = 0;
             ) : <a href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>;
           })}
           {p.source && <a href={p.source}>{t.source} <span aria-hidden="true">↗</span></a>}
+          {guide && <a href={guide.href} hreflang="en">{guide.label}</a>}
         </div>
       )
     }
