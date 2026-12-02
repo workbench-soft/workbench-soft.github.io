@@ -13,7 +13,7 @@ export type Command = {
 };
 
 // Pure game rules apart from the supplied link-id factory; no Worker or WebSocket dependency.
-export function applyEdit(design: Blueprint, level: number, msg: Command, makeId = () => crypto.randomUUID()): boolean {
+export function applyEdit(design: Blueprint, level: number, msg: Command, makeId: () => string = () => crypto.randomUUID()): boolean {
   const parts = design.parts;
   const links = design.links;
   let changed = false;
