@@ -1205,13 +1205,7 @@
             >32</output
           ></label
         >
-        <label id="smartOption" hidden
-          >Smart select
-          <select id="smartMode">
-            <option value="foreground">Similar foreground</option>
-            <option value="background">Exclude sampled background</option>
-          </select></label
-        >
+        <p id="smartOption" hidden>Click an object to select its outline. AI runs locally in your browser.</p>
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
         <button id="sample" hidden>Set clone source</button>
@@ -1459,6 +1453,10 @@
         snapshot = makeCanvas(),
         sc = snapshot.getContext('2d'),
         dab = makeCanvas();
+      let smartWorker = null;
+      let smartRequest = 0;
+      let smartImageVersion = 0;
+      let smartTimeout = 0;
       let tool = 'brush',
         zoom = 1,
         viewX = 0,
@@ -1562,6 +1560,7 @@
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
       }
       function renderDocument() {
+        smartImageVersion++;
         displayCtx.clearRect(0, 0, image.width, image.height);
         displayCtx.save();
         for (const item of layers) {
@@ -2425,7 +2424,9 @@
                 altKey +
                 ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges. Shift locks stroke direction.'
               : tool === 'smart'
-                ? 'Click the object color, or choose Exclude sampled background and click its background. First draw a rectangle or lasso to limit the search. Lift the selection into a layer.'
+                ? 'Click anywhere inside an object. AI detects its outline without a preliminary selection. Shift adds; ' +
+                  altKey +
+                  ' subtracts. Copy or move the result to a layer.'
                 : tool === 'transform'
                   ? 'Drag the active layer to move it. Shift locks the direction. Drag a corner to resize; Shift preserves proportions.'
                   : tool === 'wand'
@@ -2461,6 +2462,7 @@
       }
       function choose(t) {
         if (gesture || touches.size) return;
+        smartRequest++;
         tool = t;
         transformBounds = t === 'transform' ? pixelBounds(activeLayer().canvas) : null;
         sampling = false;
@@ -2468,29 +2470,33 @@
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
         $('featherOption').hidden = t !== 'clone';
         $('sample').hidden = t !== 'clone';
-        $('toleranceOption').hidden = !['wand', 'smart'].includes(t);
+        $('toleranceOption').hidden = t !== 'wand';
         $('smartOption').hidden = t !== 'smart';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
         say(
           t === 'clone'
             ? altKey + '-click or Set clone source, then paint to copy pixels.'
-            : t === 'wand'
-              ? 'Click a color to select similar pixels.'
-              : selections.has(t)
-                ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
-                : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
+            : t === 'smart'
+              ? 'Click an object to select it. First use downloads the local AI model.'
+              : t === 'wand'
+                ? 'Click a color to select similar pixels.'
+                : selections.has(t)
+                  ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
+                  : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
         updateGuide();
         renderOverlay();
       }
       function clearMask() {
+        smartRequest++;
         mc.clearRect(0, 0, mask.width, mask.height);
         selected = false;
         selectionBounds = null;
         renderOverlay();
       }
       function applySelection(draw, mode) {
+        smartRequest++;
         mc.save();
         if (mode === 'replace') mc.clearRect(0, 0, mask.width, mask.height);
         mc.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
@@ -2725,23 +2731,62 @@
       function smartSelect(p, mode) {
         const w = image.width,
           h = image.height;
-        const x = Math.floor(p.x),
-          y = Math.floor(p.y);
-        if (x < 0 || y < 0 || x >= w || y >= h) return;
-        const bits = flood(capture().data, w, h, x, y, value('tolerance'), false);
-        const scope = selected && mode === 'replace' ? mc.getImageData(0, 0, w, h).data : null;
-        const exclude = $('smartMode').value === 'background';
-        const pixels = mc.createImageData(w, h);
-        for (let i = 0; i < bits.length; i++) {
-          const a = exclude ? 255 - bits[i] : bits[i];
-          pixels.data[i * 4 + 3] = scope ? Math.min(a, scope[i * 4 + 3]) : a;
+        if (p.x < 0 || p.y < 0 || p.x >= w || p.y >= h) return;
+        if (!canEdit()) {
+          say('Select a visible, unlocked layer first.');
+          return;
         }
-        const tmp = makeCanvas();
-        tmp.width = w;
-        tmp.height = h;
-        tmp.getContext('2d').putImageData(pixels, 0, 0);
-        applySelection((c) => c.drawImage(tmp, 0, 0), mode);
-        say('Smart selection ready. Copy or move it to a new layer.');
+        const id = ++smartRequest;
+        const version = smartImageVersion;
+        const layerId = activeId;
+        const valid = () =>
+          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart';
+        const scale = Math.min(1, 1024 / Math.max(w, h));
+        const preview = makeCanvas();
+        preview.width = Math.max(1, Math.round(w * scale));
+        preview.height = Math.max(1, Math.round(h * scale));
+        const pw = preview.width,
+          ph = preview.height;
+        const pc = preview.getContext('2d', { willReadFrequently: true });
+        pc.drawImage(activeLayer().canvas, 0, 0, pw, ph);
+        const rgba = pc.getImageData(0, 0, pw, ph).data;
+        const x = Math.min(pw - 1, Math.floor((p.x * pw) / w));
+        const y = Math.min(ph - 1, Math.floor((p.y * ph) / h));
+        function failed(message) {
+          clearTimeout(smartTimeout);
+          smartWorker?.terminate();
+          smartWorker = null;
+          if (valid()) say('Smart selection unavailable: ' + message + ' You can retry or use Magic Wand.');
+        }
+        try {
+          if (!smartWorker) {
+            smartWorker = new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' });
+          }
+          smartWorker.onerror = (event) => {
+            event.preventDefault();
+            failed(event.message || 'Could not load the local AI model.');
+          };
+          smartWorker.onmessage = ({ data }) => {
+            if (data.id !== id) return;
+            clearTimeout(smartTimeout);
+            if (!valid()) return;
+            if (data.error) {
+              say('Smart selection: ' + data.error + ' Try again or use Magic Wand.');
+              return;
+            }
+            const pixels = pc.createImageData(pw, ph);
+            for (let i = 0; i < data.mask.length; i++) pixels.data[i * 4 + 3] = data.mask[i];
+            pc.putImageData(pixels, 0, 0);
+            applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
+            say('Object selected. Copy or move it to a new layer.');
+          };
+          clearTimeout(smartTimeout);
+          smartTimeout = setTimeout(() => failed('The local model did not respond.'), 180000);
+          say('Identifying object locally… First use may download the AI model.');
+          smartWorker.postMessage({ id, key: version + ':' + layerId, rgba, w: pw, h: ph, x, y }, [rgba.buffer]);
+        } catch (error) {
+          failed(error.message || 'Could not start object recognition.');
+        }
       }
       function liftSelection(cut) {
         if (gesture || loadingProject || !selected || !canEdit() || !layerRoom()) {
@@ -3438,6 +3483,7 @@
         }, 'replace');
       }
       function invert() {
+        smartRequest++;
         if (!selected) {
           selectAll();
           return;
