@@ -14,7 +14,11 @@ const routes = {
   '/paint/smart-selection-worker.js': ['public/paint/smart-selection-worker.js', 'text/javascript'],
 };
 const server = createServer(async (req, res) => {
-  const route = routes[req.url];
+  const staticAsset = /^\/paint\/(modules\/[a-z0-9-]+\.js|styles\/[a-z0-9-]+\.css)$/.exec(req.url);
+  const route = routes[req.url] || (staticAsset && [
+    'public/paint/' + staticAsset[1],
+    staticAsset[1].endsWith('.css') ? 'text/css' : 'text/javascript',
+  ]);
   if (!route) {
     res.writeHead(404).end();
     return;
