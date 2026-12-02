@@ -5,7 +5,8 @@ export type Goal = {
   id: string;
   x: number;
   y: number;
-  via?: Kind;
+  via?: Kind | readonly Kind[];
+  maxSpeed?: number;
   motion?: 'up';
 };
 export type Inventory = Partial<Record<Kind, number>>;
@@ -18,4 +19,5 @@ export type Level = {
   inventory?: Inventory;
   difficulty?: string;
   hint?: string;
+  completion?: 'accumulate';
 };
