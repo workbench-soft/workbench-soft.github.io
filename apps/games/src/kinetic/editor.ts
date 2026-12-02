@@ -281,7 +281,8 @@ export function start() {
         send({ t: 'put', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
       if (part && !commit) Object.assign(part, { x: drag.x, y: drag.y });
     }
-    if (turning && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches) velocity = releaseVelocity(samples, performance.now());
+    if (turning && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      velocity = releaseVelocity(samples, performance.now());
     drag = null;
     pan = null;
     turning = null;
@@ -494,7 +495,14 @@ export function start() {
     if (!dirty && !running) return;
     dirty = false;
     g.setTransform(board.width / width, 0, 0, board.height / height, 0, 0);
-    const background = g.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.max(width, height) * 0.7);
+    const background = g.createRadialGradient(
+      width / 2,
+      height / 2,
+      0,
+      width / 2,
+      height / 2,
+      Math.max(width, height) * 0.7,
+    );
     background.addColorStop(0, '#1c3344');
     background.addColorStop(1, '#0c1621');
     g.fillStyle = background;

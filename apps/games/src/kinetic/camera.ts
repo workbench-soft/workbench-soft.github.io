@@ -22,7 +22,10 @@ export function releaseVelocity(samples: Sample[], now: number): Velocity {
   const last = recent[recent.length - 1];
   if (!first || !last || last.t - first.t < 8) return { x: 0, y: 0 };
   const dt = last.t - first.t;
-  return { x: Math.max(-2, Math.min(2, (last.x - first.x) / dt)), y: Math.max(-2, Math.min(2, (last.y - first.y) / dt)) };
+  return {
+    x: Math.max(-2, Math.min(2, (last.x - first.x) / dt)),
+    y: Math.max(-2, Math.min(2, (last.y - first.y) / dt)),
+  };
 }
 
 export function coast(speed: Velocity, dt: number) {
