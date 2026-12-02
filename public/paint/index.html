@@ -12,195 +12,155 @@
     <style>
       :root {
         color-scheme: dark;
-        font:
-          14px system-ui,
-          sans-serif;
-        background: #16191f;
-        color: #f3f4f6;
+        font: 14px system-ui, sans-serif;
+        --ink: #141310;
+        --panel: #201e1b;
+        --raised: #2a2722;
+        --gold: #e5c88b;
+        --muted: #b9b1a4;
+        --rule: #453d30;
+        background: var(--ink);
+        color: #f7f1e6;
       }
-      * {
-        box-sizing: border-box;
+      * { box-sizing: border-box; }
+      body { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+      header, footer { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--panel); }
+      header { border-bottom: 1px solid var(--rule); }
+      footer { border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+      footer #status { flex: 1; min-width: 0; }
+      .brand { display: flex; align-items: center; gap: 10px; color: var(--gold); text-decoration: none; padding-right: 18px; border-right: 1px solid var(--rule); }
+      .brand svg { width: 34px; height: 34px; }
+      .brand small { display: block; font-size: 9px; letter-spacing: 2px; }
+      .brand strong { font: 26px Georgia, serif; white-space: nowrap; }
+      .edition { font-size: 16px; color: var(--muted); }
+      .commands, .zoom-controls, .presets, .dialog-actions { display: flex; align-items: center; gap: 6px; }
+      .history { border-left: 1px solid var(--rule); padding-left: 12px; }
+      .spacer { flex: 1; }
+      button, input, select { font: inherit; }
+      button, select, input[type='number'], input[type='text'] { color: inherit; background: var(--raised); border: 1px solid var(--rule); border-radius: 5px; padding: 8px 10px; }
+      button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; }
+      button svg { width: 19px; height: 19px; flex: none; }
+      button:hover { border-color: var(--gold); color: var(--gold); }
+      button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      button[aria-pressed='true'] { background: #413726; border-color: var(--gold); color: var(--gold); }
+      button:disabled { opacity: .4; cursor: default; }
+      #save, .primary { background: var(--gold); color: #211b11; border-color: var(--gold); font-weight: 650; padding-inline: 17px; }
+      #save:hover, .primary:hover { background: #f7dfa9; color: #211b11; }
+      main { display: flex; flex: 1; min-height: 0; }
+      .tools { width: 178px; flex: none; overflow: auto; background: var(--panel); border-right: 1px solid var(--rule); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+      .tools small, .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 1.7px; text-transform: uppercase; color: var(--gold); }
+      .tools small { margin: 12px 6px 4px; }
+      .tools small:first-child { margin-top: 2px; }
+      .tools button { justify-content: flex-start; padding: 8px; border-color: transparent; background: transparent; }
+      .tools button[aria-pressed='true'] { border-color: var(--gold); background: #413726; }
+      .tools button span { flex: 1; text-align: left; font-size: 12px; }
+      kbd { font: 11px system-ui, sans-serif; color: var(--muted); padding: 2px 4px; border: 1px solid var(--rule); border-radius: 3px; }
+      .options { width: 252px; flex: none; overflow: auto; padding: 20px; background: var(--panel); border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
+      h2 { font: 26px Georgia, serif; margin: 0; font-weight: normal; }
+      .guide { color: var(--muted); line-height: 1.55; font-size: 13px; margin: 0 0 6px; }
+      .section-label { border-top: 1px solid var(--rule); padding-top: 15px; margin-top: 8px; }
+      label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+      .options label:has(input[type='range']) { flex-wrap: wrap; }
+      .options input[type='range'] { order: 3; width: 100%; }
+      input[type='range'], input[type='checkbox'] { accent-color: var(--gold); }
+      input[type='color'] { width: 42px; height: 32px; padding: 0; border: 0; background: none; }
+      input[type='number'] { width: 100%; min-width: 0; }
+      output { color: var(--gold); font-variant-numeric: tabular-nums; }
+      #cloneState { padding: 10px; border: 1px solid var(--rule); color: var(--gold); font-size: 12px; line-height: 1.4; }
+      .viewport { overflow: auto; flex: 1; min-width: 0; overscroll-behavior: contain; background: radial-gradient(ellipse at center, #2b2823, #12110f 75%); display: flex; align-items: safe center; justify-content: safe center; }
+      .stage { position: relative; flex: none; box-shadow: 0 0 0 1px #85745a, 0 12px 48px #000a; background-color: white; background-image: conic-gradient(#d3d3d3 25%, white 0 50%, #d3d3d3 0 75%, white 0); background-size: 20px 20px; touch-action: none; }
+      canvas { display: block; width: 100%; height: 100%; image-rendering: auto; }
+      .stage canvas + canvas { position: absolute; inset: 0; pointer-events: none; }
+      .zoom-controls { flex: none; }
+      .zoom-controls button { min-height: 28px; padding: 4px 8px; }
+      #zoom { min-width: 44px; text-align: center; }
+      dialog { width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 24px; background: var(--panel); color: inherit; border: 1px solid var(--gold); border-radius: 12px; box-shadow: 0 24px 100px #000b; }
+      dialog::backdrop { background: #000a; backdrop-filter: blur(4px); }
+      dialog form { display: flex; flex-direction: column; gap: 14px; }
+      dialog label:not(.check) { flex-direction: column; align-items: stretch; }
+      dialog .check { justify-content: flex-start; }
+      .export-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .presets button { flex: 1; }
+      .dialog-actions { justify-content: flex-end; }
+      #exportError { color: #ffb6a6; margin: 0; font-size: 12px; }
+      [hidden] { display: none !important; }
+      @media (max-width: 850px) {
+        .tools { width: 56px; padding: 6px; }
+        .tools button { justify-content: center; }
+        .tools button span, .tools kbd, .tools small { display: none; }
+        .tools button:nth-of-type(5), .tools button:nth-of-type(9), .tools button:nth-of-type(13) { margin-top: 8px; }
+        .options { width: 205px; padding: 12px; }
+        header { padding: 8px; gap: 6px; }
+        .brand { padding-right: 6px; }
+        .edition, .brand small, .history button span { display: none; }
+        footer { padding: 6px 8px; gap: 6px; }
       }
-      body {
-        margin: 0;
-        height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-      header,
-      .options,
-      footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        background: #22262e;
-        border-bottom: 1px solid #3d4350;
-      }
-      header strong {
-        font-size: 18px;
-        margin-right: 8px;
-      }
-      header a {
-        color: #a9c5ff;
-        text-decoration: none;
-      }
-      button,
-      input,
-      select {
-        font: inherit;
-      }
-      button,
-      select {
-        color: inherit;
-        background: #323844;
-        border: 1px solid #4a5261;
-        border-radius: 6px;
-        padding: 8px;
-        cursor: pointer;
-      }
-      button:hover {
-        background: #424b5b;
-      }
-      button:focus-visible,
-      input:focus-visible,
-      select:focus-visible {
-        outline: 2px solid #8bb5ff;
-        outline-offset: 2px;
-      }
-      button[aria-pressed='true'] {
-        background: #335991;
-        border-color: #9bc2ff;
-      }
-      button:disabled {
-        opacity: 0.4;
-        cursor: default;
-      }
-      label {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        white-space: nowrap;
-      }
-      input[type='range'] {
-        width: 95px;
-        accent-color: #8ab4ff;
-      }
-      input[type='color'] {
-        width: 36px;
-        height: 32px;
-        border: 0;
-        background: none;
-      }
-      input[type='number'] {
-        width: 66px;
-        padding: 5px;
-      }
-      main {
-        display: flex;
-        flex: 1;
-        min-height: 0;
-      }
-      .tools {
-        width: 112px;
-        flex: none;
-        overflow: auto;
-        background: #22262e;
-        border-right: 1px solid #3d4350;
-        padding: 8px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-      }
-      .tools button {
-        text-align: left;
-        padding: 8px 6px;
-      }
-      .tools small {
-        color: #aeb6c4;
-        margin: 8px 0 0;
-      }
-      .viewport {
-        overflow: auto;
-        flex: 1;
-        min-width: 0;
-        overscroll-behavior: contain;
-        background: #111318;
-        display: flex;
-        align-items: safe center;
-        justify-content: safe center;
-      }
-      .stage {
-        position: relative;
-        flex: none;
-        box-shadow: 0 3px 22px #0008;
-        background-color: white;
-        background-image: conic-gradient(#d3d3d3 25%, white 0 50%, #d3d3d3 0 75%, white 0);
-        background-size: 20px 20px;
-        touch-action: none;
-      }
-      canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-        image-rendering: auto;
-      }
-      .stage canvas + canvas {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      footer {
-        border-top: 1px solid #3d4350;
-        border-bottom: 0;
-        font-size: 12px;
-        color: #c5cbd4;
-        justify-content: space-between;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      @media (max-width: 660px) {
-        .tools {
-          width: 86px;
-          padding: 4px;
-        }
-        .tools button {
-          font-size: 12px;
-        }
-        .options {
-          gap: 6px;
-          padding: 6px;
-        }
-        .options input[type='range'] {
-          width: 70px;
-        }
-        header button {
-          padding: 6px;
-        }
-        header a {
-          display: none;
-        }
+      @media (max-width: 580px) {
+        main { flex-wrap: wrap; }
+        .tools, .viewport { height: calc(100% - 180px); }
+        .options { width: 100%; height: 180px; border-left: 0; border-top: 1px solid var(--rule); }
+        .brand strong { font-size: 20px; }
+        .brand svg { width: 22px; height: 22px; }
+        .commands button span, #fit span { display: none; }
+        .commands button { padding: 6px; }
+        #save { padding-inline: 9px; }
+        footer #status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        footer #dimensions { display: none; }
       }
     </style>
   </head>
   <body>
     <header>
-      <strong>Paint</strong><a href="/">Workbench Soft</a><button id="new">New</button
-      ><button id="open">Open image</button><input id="file" type="file" accept="image/*" hidden /><button id="save">
-        Download PNG</button
-      ><button id="undo" title="Ctrl/⌘+Z">Undo</button><button id="redo" title="Ctrl/⌘+Shift+Z">Redo</button
-      ><button id="fit">Fit</button><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span
-      ><button id="plus" aria-label="Zoom in">+</button>
+      <a class="brand" href="/" aria-label="Workbench Soft home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z"/><path d="m8 16 3-8 5 8M9 13h5"/></svg><span><small>WORKBENCH SOFT</small><strong>Paint<span class="edition"> / Studio</span></strong></span></a>
+      <div class="commands" aria-label="File actions">
+        <button id="new" aria-label="New" title="New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6m-8 3v7m-3-3.5h6"/></svg><span>New</span></button>
+        <button id="open" aria-label="Open" title="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-9h16l-3 9Z"/></svg><span>Open</span></button>
+        <input id="file" type="file" accept="image/*" hidden />
+      </div>
+      <div class="commands history" aria-label="History">
+        <button id="undo" aria-label="Undo · Ctrl/⌘+Z" title="Undo · Ctrl/⌘+Z"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 14-5-5 5-5M4 9h10a6 6 0 0 1 0 12"/></svg><span>Undo</span></button>
+        <button id="redo" aria-label="Redo · Ctrl/⌘+Shift+Z" title="Redo · Ctrl/⌘+Shift+Z"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12"/></svg><span>Redo</span></button>
+      </div>
+      <div class="spacer"></div>
+      <button id="save" aria-label="Export · Ctrl/⌘+S" title="Export · Ctrl/⌘+S"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export</span></button>
     </header>
-    <div class="options" aria-label="Tool options">
-      <label>Color <input id="color" type="color" value="#20232a" /></label>
-      <label
+    <main>
+      <nav class="tools" aria-label="Painting tools">
+        <small>Drawing</small>
+        <button data-tool="brush" aria-pressed="true" aria-label="Brush · B" title="Brush · B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7 6-5 2 2-5 6-7 7-3-3 7-7ZM7 14c-5 0-2 6-5 7 6 1 9-2 8-4"/></svg><span>Brush</span><kbd>B</kbd></button>
+        <button data-tool="pencil" aria-pressed="false" aria-label="Pencil · P" title="Pencil · P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M3 21l1-6L17 2l5 5L9 20Z"/></svg><span>Pencil</span><kbd>P</kbd></button>
+        <button data-tool="eraser" aria-pressed="false" aria-label="Eraser · E" title="Eraser · E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-5-5a2 2 0 0 1 0-3L13 2l9 9-10 10H7Zm1-14 9 9M12 21h10"/></svg><span>Eraser</span><kbd>E</kbd></button>
+        <button data-tool="clone" aria-pressed="false" aria-label="Clone stamp · C" title="Clone stamp · C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13c2-3 1-4 1-6a3 3 0 0 1 6 0c0 2-1 3 1 6m-10 0h12a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2ZM4 21h16"/></svg><span>Clone stamp</span><kbd>C</kbd></button>
+        <small>Selection</small>
+        <button data-tool="rectSelect" aria-pressed="false" aria-label="Rectangle · M" title="Rectangle · M"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1" stroke-dasharray="3 3"/></svg><span>Rectangle</span><kbd>M</kbd></button>
+        <button data-tool="ellipseSelect" aria-pressed="false" aria-label="Ellipse" title="Ellipse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="8" stroke-dasharray="3 3"/></svg><span>Ellipse</span></button>
+        <button data-tool="lasso" aria-pressed="false" aria-label="Lasso · L" title="Lasso · L"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17C-1 14 2 3 12 3s14 11 4 14c-5 2-11-2-8-5 3-3 9 3 5 7l-3 3"/></svg><span>Lasso</span><kbd>L</kbd></button>
+        <button data-tool="wand" aria-pressed="false" aria-label="Magic wand · W" title="Magic wand · W"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 13-13 3 3L6 24m7-13 3 3M5 3v4M3 5h4m12-4v4m-2-2h4m0 13v4m-2-2h4"/></svg><span>Magic wand</span><kbd>W</kbd></button>
+        <small>Shapes</small>
+        <button data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/></svg><span>Rectangle</span></button>
+        <button data-tool="ellipse" aria-pressed="false" aria-label="Ellipse" title="Ellipse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="8"/></svg><span>Ellipse</span></button>
+        <button data-tool="line" aria-pressed="false" aria-label="Line" title="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/></svg><span>Line</span></button>
+        <button data-tool="arrow" aria-pressed="false" aria-label="Arrow" title="Arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M10 4h10v10"/></svg><span>Arrow</span></button>
+        <small>Navigation</small>
+        <button data-tool="hand" aria-pressed="false" aria-label="Hand · H" title="Hand · H"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v10a7 7 0 0 1-7 7h-1c-3 0-4-1-6-4l-3-5a2 2 0 0 1 3-2l2 2Z"/></svg><span>Hand</span><kbd>H</kbd></button>
+      </nav>
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
+          <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
+          ><canvas id="overlay" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <aside class="options" aria-label="Tool options">
+        <div class="eyebrow">Instrument</div>
+        <h2 id="toolName">Brush</h2>
+        <p id="toolGuide" class="guide"></p>
+        <div id="cloneState" hidden role="status"></div>
+        <div class="eyebrow section-label">Properties</div>
+      <label id="colorOption">Color <input id="color" type="color" value="#20232a" /></label>
+      <label id="sizeOption"
         >Size <input id="size" type="range" min="1" max="200" value="16" /><output id="sizeValue">16 px</output></label
       >
-      <label
+      <label id="opacityOption"
         >Opacity <input id="opacity" type="range" min="1" max="100" value="100" /><output id="opacityValue"
           >100%</output
         ></label
@@ -218,40 +178,39 @@
       <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
       <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
       <button id="sample" hidden>Set clone source</button>
+      <div class="eyebrow section-label">Selection</div>
       <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
       ><button id="clear">Delete selection</button>
-    </div>
-    <main>
-      <nav class="tools" aria-label="Painting tools">
-        <small>Draw</small>
-        <button data-tool="brush" aria-pressed="true">Brush · B</button>
-        <button data-tool="pencil" aria-pressed="false">Pencil · P</button>
-        <button data-tool="eraser" aria-pressed="false">Eraser · E</button>
-        <button data-tool="clone" aria-pressed="false">Clone · C</button>
-        <small>Select</small>
-        <button data-tool="rectSelect" aria-pressed="false">Rectangle · M</button>
-        <button data-tool="ellipseSelect" aria-pressed="false">Ellipse</button>
-        <button data-tool="lasso" aria-pressed="false">Lasso · L</button>
-        <button data-tool="wand" aria-pressed="false">Magic wand · W</button>
-        <small>Shapes</small>
-        <button data-tool="rect" aria-pressed="false">Rectangle</button>
-        <button data-tool="ellipse" aria-pressed="false">Ellipse</button>
-        <button data-tool="line" aria-pressed="false">Line</button>
-        <button data-tool="arrow" aria-pressed="false">Arrow</button>
-        <small>View</small>
-        <button data-tool="hand" aria-pressed="false">Hand · H</button>
-      </nav>
-      <div class="viewport" id="viewport">
-        <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
-          <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
-          ><canvas id="overlay" aria-hidden="true"></canvas>
-        </div>
-      </div>
+      </aside>
     </main>
     <footer>
-      <span id="status" role="status">Draw with the brush. Images stay on your device.</span
-      ><span id="dimensions"></span>
+      <span id="status" role="status">Images stay on your device.</span>
+      <span id="dimensions"></span>
+      <div class="zoom-controls">
+        <button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button>
+        <button id="fit" aria-label="Fit" title="Fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span>Fit</span></button>
+      </div>
     </footer>
+    <dialog id="exportDialog" aria-labelledby="exportTitle">
+      <form id="exportForm">
+        <div class="eyebrow">Finish your work</div>
+        <h2 id="exportTitle">Export image</h2>
+        <p class="guide">Create a new image file. Your original canvas stays unchanged.</p>
+        <label>Filename <input id="exportName" type="text" value="paint" required maxlength="120" /></label>
+        <label>Format <select id="exportFormat"><option value="image/png">PNG · lossless</option><option value="image/jpeg">JPEG · smaller file</option><option value="image/webp">WebP · efficient</option></select></label>
+        <div class="export-sizes">
+          <label>Width (px) <input id="exportWidth" type="number" min="1" max="8192" required /></label>
+          <label>Height (px) <input id="exportHeight" type="number" min="1" max="8192" required /></label>
+        </div>
+        <label class="check"><input id="exportLock" type="checkbox" checked /> Preserve aspect ratio</label>
+        <div class="presets"><button type="button" data-scale="0.5">50%</button><button type="button" data-scale="1">Original</button><button type="button" data-scale="2">200%</button></div>
+        <label id="exportQualityOption" hidden>Quality <input id="exportQuality" type="range" min="1" max="100" value="92" /><output id="exportQualityValue">92%</output></label>
+        <label class="check"><input id="exportTransparent" type="checkbox" checked /> Preserve transparency</label>
+        <label id="exportBackgroundOption" hidden>Background <input id="exportBackground" type="color" value="#ffffff" /></label>
+        <p id="exportError" role="alert"></p>
+        <div class="dialog-actions"><button id="exportCancel" type="button">Cancel</button><button class="primary" id="exportConfirm" type="submit">Download image</button></div>
+      </form>
+    </dialog>
     <script type="module">
       import { shapePoints } from './drawing-core.js';
       ('use strict');
@@ -350,6 +309,7 @@
         selected = false;
         source = null;
         sampling = false;
+        updateGuide();
         history = [];
         future = [];
         refreshHistory();
@@ -391,6 +351,41 @@
           y: ((e.clientY - r.top) * image.height) / r.height,
         };
       }
+      const toolNames = {
+        brush: 'Brush', pencil: 'Pencil', eraser: 'Eraser', clone: 'Clone stamp',
+        rectSelect: 'Rectangle selection', ellipseSelect: 'Ellipse selection', lasso: 'Lasso',
+        wand: 'Magic wand', rect: 'Rectangle', ellipse: 'Ellipse', line: 'Line', arrow: 'Arrow', hand: 'Hand',
+      };
+      const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
+      function updateGuide() {
+        $('toolName').textContent = toolNames[tool];
+        $('toolGuide').textContent =
+          tool === 'clone'
+            ? '1. Hold ' + altKey + ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges.'
+            : tool === 'wand'
+              ? 'Click a color to select similar pixels. Shift + click adds; ' + altKey + ' + click subtracts. Adjust tolerance to refine.'
+              : selections.has(tool)
+                ? 'Drag to select an area. Hold Shift to add or ' + altKey + ' to subtract.'
+                : tool === 'hand'
+                  ? 'Drag to pan. You can also hold Space and drag with any tool.'
+                  : shapes.has(tool)
+                    ? 'Drag from the starting point to draw a shape.'
+                    : tool === 'eraser'
+                      ? 'Drag to erase pixels to transparency.'
+                      : 'Drag on the canvas to draw. Hold Space to pan.';
+        $('cloneState').hidden = tool !== 'clone';
+        $('cloneState').textContent = sampling
+          ? 'Sampling mode · click the source on the image'
+          : source
+            ? 'Source set · drag to clone, or sample again'
+            : 'No source yet · sample a point first';
+        $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
+        $('sample').setAttribute('aria-pressed', String(sampling));
+        const drawing = !selections.has(tool) && tool !== 'wand' && tool !== 'hand';
+        $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
+        $('sizeOption').hidden = !drawing;
+        $('opacityOption').hidden = !drawing;
+      }
       function choose(t) {
         if (gesture) return;
         tool = t;
@@ -412,6 +407,7 @@
                 ? 'Drag to select. Hold Shift to add, Alt to subtract.'
                 : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
+        updateGuide();
         renderOverlay();
       }
       function clearMask() {
@@ -599,6 +595,7 @@
         if (tool === 'clone' && (e.altKey || sampling)) {
           source = p;
           sampling = false;
+          updateGuide();
           say('Clone source set. Drag to copy from the sampled area.');
           renderOverlay();
           return;
@@ -773,21 +770,88 @@
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
       }
+      const exportDialog = $('exportDialog');
+      let exporting = false;
+      function exportOptions() {
+        const jpeg = $('exportFormat').value === 'image/jpeg';
+        $('exportQualityOption').hidden = $('exportFormat').value === 'image/png';
+        $('exportTransparent').disabled = jpeg;
+        $('exportBackgroundOption').hidden = !jpeg && $('exportTransparent').checked;
+      }
+      function exportSize(scale) {
+        $('exportWidth').value = Math.max(1, Math.round(image.width * scale));
+        $('exportHeight').value = Math.max(1, Math.round(image.height * scale));
+      }
       function download() {
-        if (gesture) return;
-        image.toBlob((blob) => {
-          if (!blob) {
-            say('Could not export image.');
-            return;
+        if (gesture || exporting || exportDialog.open) return;
+        exportSize(1);
+        $('exportError').textContent = '';
+        exportOptions();
+        exportDialog.showModal();
+      }
+      $('exportFormat').onchange = exportOptions;
+      $('exportTransparent').onchange = exportOptions;
+      $('exportQuality').oninput = () => {
+        $('exportQualityValue').textContent = $('exportQuality').value + '%';
+      };
+      $('exportWidth').oninput = () => {
+        if ($('exportLock').checked && value('exportWidth') > 0)
+          $('exportHeight').value = Math.max(1, Math.round(value('exportWidth') * image.height / image.width));
+      };
+      $('exportHeight').oninput = () => {
+        if ($('exportLock').checked && value('exportHeight') > 0)
+          $('exportWidth').value = Math.max(1, Math.round(value('exportHeight') * image.width / image.height));
+      };
+      $('exportLock').onchange = () => {
+        if ($('exportLock').checked) $('exportWidth').oninput();
+      };
+      for (const b of document.querySelectorAll('[data-scale]'))
+        b.onclick = () => exportSize(Number(b.dataset.scale));
+      $('exportCancel').onclick = () => exportDialog.close();
+      $('exportForm').onsubmit = async (e) => {
+        e.preventDefault();
+        if (exporting) return;
+        const w = value('exportWidth'), h = value('exportHeight');
+        const error = $('exportError');
+        error.textContent = '';
+        if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 8192 || h > 8192 || w * h > maxPixels) {
+          error.textContent = 'Choose up to 8 megapixels and 8192 pixels per side.';
+          return;
+        }
+        const mime = $('exportFormat').value;
+        exporting = true;
+        $('exportConfirm').disabled = true;
+        try {
+          const canvas = makeCanvas();
+          canvas.width = w;
+          canvas.height = h;
+          const context = canvas.getContext('2d');
+          if (mime === 'image/jpeg' || !$('exportTransparent').checked) {
+            context.fillStyle = $('exportBackground').value;
+            context.fillRect(0, 0, w, h);
           }
-          const url = URL.createObjectURL(blob),
-            a = document.createElement('a');
+          context.imageSmoothingEnabled = true;
+          context.imageSmoothingQuality = 'high';
+          context.drawImage(image, 0, 0, w, h);
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, value('exportQuality') / 100));
+          if (!blob || blob.type !== mime) throw new Error('This browser cannot export the selected format.');
+          const extension = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[mime];
+          const name = $('exportName').value.trim().replace(/[\\/:*?"<>|]/g, '_').replace(/\.(png|jpe?g|webp)$/i, '') || 'paint';
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
           a.href = url;
-          a.download = 'paint.png';
+          a.download = name + '.' + extension;
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }, 'image/png');
-      }
+          exportDialog.close();
+          say('Exported ' + w + ' × ' + h + ' px · ' + extension.toUpperCase());
+        } catch (err) {
+          error.textContent = err instanceof Error ? err.message : 'Could not export image.';
+        } finally {
+          exporting = false;
+          $('exportConfirm').disabled = false;
+        }
+      };
       for (const b of document.querySelectorAll('[data-tool]'))
         b.addEventListener('click', () => choose(b.dataset.tool));
       for (const [id, suffix] of [
@@ -812,8 +876,9 @@
       $('minus').onclick = () => setZoom(zoom / 1.25);
       $('plus').onclick = () => setZoom(zoom * 1.25);
       $('sample').onclick = () => {
-        sampling = true;
-        say('Click the image to set the clone source.');
+        sampling = !sampling;
+        updateGuide();
+        say(sampling ? 'Click the image to set the clone source.' : 'Sampling cancelled.');
       };
       $('all').onclick = selectAll;
       $('invert').onclick = invert;
@@ -835,6 +900,7 @@
         openFile(e.dataTransfer.files[0]);
       });
       document.addEventListener('paste', (e) => {
+        if ($('exportDialog').open) return;
         const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
         if (file) {
           e.preventDefault();
@@ -842,6 +908,7 @@
         }
       });
       document.addEventListener('keydown', (e) => {
+        if ($('exportDialog').open) return;
         if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
@@ -873,6 +940,7 @@
         if (key === 'escape') {
           clearMask();
           sampling = false;
+          updateGuide();
         } else if (key === 'delete' || key === 'backspace') {
           e.preventDefault();
           deleteSelection();
