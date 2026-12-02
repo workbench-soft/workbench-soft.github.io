@@ -527,6 +527,14 @@
         margin: 0;
         font-size: 12px;
       }
+      #upscalePreview {
+        width: 100%;
+        height: auto;
+        max-height: 42vh;
+        object-fit: contain;
+        background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px;
+        border-radius: 4px;
+      }
       #aiPrompt {
         width: 100%;
         min-height: 100px;
@@ -950,6 +958,20 @@
             /></svg
           ><span>Inpaint</span>
         </button>
+        <button id="upscale" aria-label="AI upscale image" title="AI upscale image">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M13 5h6v6M19 5l-7 7M11 19H5v-6M5 19l7-7" />
+            <path d="M5 5h4M5 5v4M19 19h-4m4 0v-4" /></svg
+          ><span>AI upscale</span>
+        </button>
         <small>Shapes</small>
         <button data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle">
           <svg
@@ -1229,6 +1251,42 @@
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>
           <button class="primary" id="aiGenerate" type="submit">Repair</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="upscaleDialog" aria-labelledby="upscaleTitle">
+      <form id="upscaleForm">
+        <div class="eyebrow">Neural super-resolution</div>
+        <h2 id="upscaleTitle">AI upscale image</h2>
+        <p class="guide">
+          Enlarge the visible image with a neural model on this device. No image uploads or Gemini quota.
+        </p>
+        <label>
+          Model
+          <select id="upscaleModel">
+            <option value="photo">Photo — Real-ESRGAN x4plus (high quality)</option>
+            <option value="video">Video / artwork — AnimeVideo v3</option>
+            <option value="general">General — Real-ESRGAN v3 (fast)</option>
+          </select>
+        </label>
+        <label>
+          Enlargement
+          <select id="upscaleFactor">
+            <option value="2">2×</option>
+            <option value="4" selected>4×</option>
+          </select>
+        </label>
+        <p class="guide" id="upscaleDimensions"></p>
+        <p class="guide" id="upscaleStatus" role="status" aria-live="polite"></p>
+        <progress id="upscaleProgress" max="1" value="0" hidden></progress>
+        <canvas id="upscalePreview" aria-label="Upscaling result preview" hidden></canvas>
+        <p id="upscalePreviewLabel" class="guide" hidden>Preview: enhanced image</p>
+        <div class="dialog-actions">
+          <button id="upscaleClose" type="button">Close</button>
+          <button id="upscaleCompare" type="button" hidden>Show original</button>
+          <button id="upscaleUse" type="button" hidden>Open as new image</button>
+          <button id="upscaleSave" type="button" hidden>Save PNG</button>
+          <button id="upscaleStart" class="primary" type="submit">Upscale</button>
         </div>
       </form>
     </dialog>
@@ -3651,6 +3709,385 @@
           }
         }
       };
+      const upscaleDialog = $('upscaleDialog');
+      const upscaleModels = {
+        photo: {
+          repo: 'realesrgan-x4plus',
+          hash: '4851ec156207d271f5328605d0582eeb851e656227da8aca093ced9e60789291',
+          size: '64 MB',
+          tile: 96,
+          pad: 32,
+        },
+        video: {
+          repo: 'realesr-animevideov3',
+          hash: '78baa685a1a92cac6e14ab2af2a8ad0ef56fa48629563b1414e3a7acc54d86e2',
+          size: '2.4 MB',
+          tile: 192,
+          pad: 24,
+        },
+        general: {
+          repo: 'realesr-general-x4v3',
+          hash: 'a946f7a9397021b9b6b7e71df3d2821b04cc09ff244423b7ca79cb191ce4a00e',
+          size: '4.7 MB',
+          tile: 192,
+          pad: 24,
+        },
+      };
+      function upscalePlan(w, h, scale) {
+        if (![2, 4].includes(scale) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1)
+          throw new Error('Invalid upscale dimensions.');
+        const width = w * scale,
+          height = h * scale;
+        if (width > 8192 || height > 8192 || width * height > 24000000)
+          throw new Error('Choose a smaller image or 2×. AI export supports up to 24 megapixels and 8192 px per side.');
+        return { width, height };
+      }
+      // Extend opaque colors into hidden RGB pixels to avoid black halos around transparent artwork.
+      function extendTransparentRgb(rgba, w, h) {
+        const n = w * h;
+        let invisible = 0,
+          opaque = true;
+        for (let p = 0; p < n; p++) {
+          const a = rgba[p * 4 + 3];
+          if (!a) invisible++;
+          if (a !== 255) opaque = false;
+        }
+        if (!invisible || invisible === n) return opaque;
+        const queue = new Int32Array(n);
+        const filled = new Uint8Array(n);
+        let head = 0,
+          tail = 0;
+        for (let p = 0; p < n; p++) {
+          if (!rgba[p * 4 + 3]) continue;
+          filled[p] = 1;
+          queue[tail++] = p;
+        }
+        const copy = (p, q) => {
+          if (filled[q]) return;
+          filled[q] = 1;
+          for (let k = 0; k < 3; k++) rgba[q * 4 + k] = rgba[p * 4 + k];
+          queue[tail++] = q;
+        };
+        while (head < tail) {
+          const p = queue[head++];
+          if (p % w) copy(p, p - 1);
+          if (p % w !== w - 1) copy(p, p + 1);
+          if (p >= w) copy(p, p - w);
+          if (p + w < n) copy(p, p + w);
+        }
+        return opaque;
+      }
+      function sampleUpscaleAlpha(rgba, w, h, x, y, scale) {
+        const sx = Math.max(0, Math.min(w - 1, (x + 0.5) / scale - 0.5));
+        const sy = Math.max(0, Math.min(h - 1, (y + 0.5) / scale - 0.5));
+        const x0 = Math.floor(sx),
+          y0 = Math.floor(sy);
+        const x1 = Math.min(w - 1, x0 + 1),
+          y1 = Math.min(h - 1, y0 + 1);
+        const tx = sx - x0,
+          ty = sy - y0;
+        const at = (xx, yy) => rgba[(yy * w + xx) * 4 + 3];
+        return (at(x0, y0) * (1 - tx) + at(x1, y0) * tx) * (1 - ty) + (at(x0, y1) * (1 - tx) + at(x1, y1) * tx) * ty;
+      }
+      async function upscaleTiles(rgba, w, h, scale, tile, pad, infer, progress) {
+        const { width, height } = upscalePlan(w, h, scale);
+        const result = new Uint8ClampedArray(width * height * 4);
+        const opaque = extendTransparentRgb(rgba, w, h);
+        const total = Math.ceil(w / tile) * Math.ceil(h / tile);
+        let done = 0;
+        const down = 4 / scale;
+        for (let y = 0; y < h; y += tile)
+          for (let x = 0; x < w; x += tile) {
+            const right = Math.min(w, x + tile),
+              bottom = Math.min(h, y + tile);
+            const left = Math.max(0, x - pad),
+              top = Math.max(0, y - pad);
+            const tw = Math.min(w, right + pad) - left,
+              th = Math.min(h, bottom + pad) - top;
+            const plane = tw * th;
+            const input = new Float32Array(plane * 3);
+            for (let yy = 0; yy < th; yy++)
+              for (let xx = 0; xx < tw; xx++) {
+                const p = yy * tw + xx,
+                  q = ((top + yy) * w + left + xx) * 4;
+                for (let k = 0; k < 3; k++) input[k * plane + p] = rgba[q + k] / 255;
+              }
+            const prediction = await infer(input, tw, th);
+            try {
+              const ow = tw * 4,
+                oh = th * 4,
+                outPlane = ow * oh;
+              if (prediction.dims.join(',') !== [1, 3, oh, ow].join(',') || prediction.data.length !== outPlane * 3)
+                throw new Error('Unexpected neural model output dimensions.');
+              // Discard padded borders. At 2×, area-average the native 4× output.
+              for (let yy = y * scale; yy < bottom * scale; yy++)
+                for (let xx = x * scale; xx < right * scale; xx++) {
+                  const sy = (yy - top * scale) * down,
+                    sx = (xx - left * scale) * down;
+                  const q = (yy * width + xx) * 4;
+                  for (let k = 0; k < 3; k++) {
+                    let sum = 0;
+                    for (let dy = 0; dy < down; dy++)
+                      for (let dx = 0; dx < down; dx++)
+                        sum += Math.max(0, Math.min(1, prediction.data[k * outPlane + (sy + dy) * ow + sx + dx]));
+                    result[q + k] = (sum * 255) / (down * down);
+                  }
+                  result[q + 3] = opaque ? 255 : sampleUpscaleAlpha(rgba, w, h, xx, yy, scale);
+                }
+            } finally {
+              prediction.dispose?.();
+            }
+            progress(++done, total);
+          }
+        return { width, height, pixels: result };
+      }
+      async function upscaleWorker({ data }) {
+        const report = (message, value) => self.postMessage({ message, value });
+        try {
+          const model = data.model;
+          const base = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+          report('Loading neural runtime and model (' + model.size + ')…');
+          const ort = await import(base + 'ort.webgpu.min.mjs');
+          ort.env.wasm.wasmPaths = base;
+          ort.env.wasm.numThreads = 1;
+          const response = await fetch(
+            'https://huggingface.co/skillsafe-ai/' + model.repo + '/resolve/main/model.onnx',
+            {
+              cache: 'force-cache',
+              credentials: 'omit',
+            },
+          );
+          if (!response.ok) throw new Error('Model download failed (' + response.status + ').');
+          const bytes = await response.arrayBuffer();
+          const digest = await crypto.subtle.digest('SHA-256', bytes);
+          const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+          if (hash !== model.hash) throw new Error('Neural model integrity check failed.');
+          let lastError;
+          for (const provider of navigator.gpu ? ['webgpu', 'wasm'] : ['wasm']) {
+            let session;
+            try {
+              report('Preparing ' + (provider === 'webgpu' ? 'GPU' : 'CPU') + ' inference…', 0);
+              session = await ort.InferenceSession.create(bytes, { executionProviders: [provider] });
+              const result = await upscaleTiles(
+                data.pixels,
+                data.w,
+                data.h,
+                data.scale,
+                model.tile,
+                model.pad,
+                async (input, w, h) => {
+                  const tensor = new ort.Tensor('float32', input, [1, 3, h, w]);
+                  try {
+                    const output = await session.run({ input: tensor });
+                    return output.output;
+                  } finally {
+                    tensor.dispose();
+                  }
+                },
+                (done, total) =>
+                  report((provider === 'webgpu' ? 'GPU' : 'CPU') + ' · tile ' + done + ' / ' + total, done / total),
+              );
+              self.postMessage({ result }, [result.pixels.buffer]);
+              return;
+            } catch (error) {
+              lastError = error;
+              if (provider === 'webgpu') report('GPU unavailable for this model. Trying CPU…', 0);
+            } finally {
+              await session?.release();
+            }
+          }
+          throw lastError || new Error('Neural inference unavailable.');
+        } catch (error) {
+          self.postMessage({ error: error instanceof Error ? error.message : 'AI upscaling failed.' });
+        }
+      }
+      let upscaleJob = null;
+      let upscaleResult = null;
+      let upscaleBefore = null;
+      let upscaleShowingOriginal = false;
+      function discardUpscaleResult() {
+        upscaleResult = null;
+        upscaleBefore = null;
+        upscaleShowingOriginal = false;
+        $('upscalePreview').hidden = true;
+        $('upscalePreview').width = $('upscalePreview').height = 1;
+        $('upscalePreviewLabel').hidden = true;
+        $('upscaleSave').hidden = true;
+        $('upscaleUse').hidden = true;
+        $('upscaleCompare').hidden = true;
+      }
+      function upscaleOptions() {
+        if (upscaleJob) return;
+        discardUpscaleResult();
+        $('upscaleStatus').textContent = 'First use downloads the runtime and model; large images may take time.';
+        try {
+          const plan = upscalePlan(image.width, image.height, Number($('upscaleFactor').value));
+          const model = upscaleModels[$('upscaleModel').value];
+          $('upscaleDimensions').textContent =
+            image.width + ' × ' + image.height + ' → ' + plan.width + ' × ' + plan.height + ' px · model ' + model.size;
+          $('upscaleStart').disabled = false;
+        } catch (error) {
+          $('upscaleDimensions').textContent = error.message;
+          $('upscaleStart').disabled = true;
+        }
+      }
+      function stopUpscale() {
+        const job = upscaleJob;
+        if (!job) return;
+        upscaleJob = null;
+        job.worker.terminate();
+        URL.revokeObjectURL(job.url);
+        $('upscaleModel').disabled = $('upscaleFactor').disabled = false;
+        $('upscaleStart').disabled = false;
+        $('upscaleClose').textContent = 'Close';
+        $('upscaleProgress').hidden = true;
+      }
+      function closeUpscale() {
+        stopUpscale();
+        discardUpscaleResult();
+        upscaleDialog.close();
+      }
+      function previewUpscale() {
+        const source = upscaleShowingOriginal ? upscaleBefore : upscaleResult;
+        if (!source) return;
+        const canvas = $('upscalePreview');
+        const scale = Math.min(1, 768 / Math.max(source.width, source.height));
+        canvas.width = Math.max(1, Math.round(source.width * scale));
+        canvas.height = Math.max(1, Math.round(source.height * scale));
+        const context = canvas.getContext('2d');
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(source, 0, 0, canvas.width, canvas.height);
+        canvas.hidden = false;
+        $('upscalePreviewLabel').hidden = false;
+        $('upscalePreviewLabel').textContent = upscaleShowingOriginal
+          ? 'Preview: original image'
+          : 'Preview: enhanced image';
+        $('upscaleCompare').textContent = upscaleShowingOriginal ? 'Show enhanced' : 'Show original';
+      }
+      $('upscale').onclick = () => {
+        if (gesture || touches.size || loadingProject || exporting || aiDialog.open || upscaleDialog.open) return;
+        settleOpacity();
+        space = false;
+        setAltHeld(false);
+        upscaleOptions();
+        upscaleDialog.showModal();
+      };
+      $('upscaleModel').onchange = upscaleOptions;
+      $('upscaleFactor').onchange = upscaleOptions;
+      $('upscaleClose').onclick = closeUpscale;
+      upscaleDialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeUpscale();
+      });
+      $('upscaleCompare').onclick = () => {
+        upscaleShowingOriginal = !upscaleShowingOriginal;
+        previewUpscale();
+      };
+      $('upscaleSave').onclick = () => {
+        const canvas = upscaleResult;
+        if (!canvas) return;
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            $('upscaleStatus').textContent = 'Could not encode the PNG.';
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'paint-upscaled-' + canvas.width + 'x' + canvas.height + '.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+      };
+      $('upscaleUse').onclick = () => {
+        const canvas = upscaleResult;
+        if (!canvas || canvas.width * canvas.height > maxPixels) return;
+        if (!confirm('Open the upscaled flattened image? Save your current layered project first.')) return;
+        resetCanvas(canvas.width, canvas.height);
+        ctx.drawImage(canvas, 0, 0);
+        renderDocument();
+        renderLayers();
+        closeUpscale();
+        say('Opened upscaled image.');
+      };
+      $('upscaleForm').onsubmit = (event) => {
+        event.preventDefault();
+        if (upscaleJob || $('upscaleStart').disabled) return;
+        const scale = Number($('upscaleFactor').value);
+        const model = upscaleModels[$('upscaleModel').value];
+        let url, worker;
+        try {
+          upscalePlan(image.width, image.height, scale);
+          discardUpscaleResult();
+          upscaleBefore = makeCanvas();
+          upscaleBefore.width = image.width;
+          upscaleBefore.height = image.height;
+          const context = upscaleBefore.getContext('2d', { willReadFrequently: true });
+          context.drawImage(image, 0, 0);
+          const pixels = context.getImageData(0, 0, image.width, image.height).data;
+          const source =
+            [upscalePlan, extendTransparentRgb, sampleUpscaleAlpha, upscaleTiles, upscaleWorker]
+              .map((fn) => fn.toString())
+              .join('\n') + '\nself.onmessage = upscaleWorker;';
+          url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+          worker = new Worker(url, { type: 'module' });
+          const job = { worker, url };
+          upscaleJob = job;
+          $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
+          $('upscaleClose').textContent = 'Cancel';
+          $('upscaleProgress').hidden = false;
+          $('upscaleProgress').removeAttribute('value');
+          $('upscaleStatus').textContent = 'Starting local neural upscaler…';
+          worker.onmessage = ({ data }) => {
+            if (upscaleJob !== job) return;
+            if (data.error) {
+              stopUpscale();
+              discardUpscaleResult();
+              $('upscaleStatus').textContent = data.error;
+            } else if (data.result) {
+              try {
+                const { width, height, pixels } = data.result;
+                const canvas = makeCanvas();
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+                upscaleResult = canvas;
+                stopUpscale();
+                previewUpscale();
+                $('upscaleSave').hidden = false;
+                $('upscaleCompare').hidden = false;
+                $('upscaleUse').hidden = width * height > maxPixels;
+                $('upscaleStatus').textContent =
+                  'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.';
+              } catch (error) {
+                stopUpscale();
+                discardUpscaleResult();
+                $('upscaleStatus').textContent = error.message;
+              }
+            } else {
+              $('upscaleStatus').textContent = data.message;
+              if (typeof data.value === 'number') $('upscaleProgress').value = data.value;
+              else $('upscaleProgress').removeAttribute('value');
+            }
+          };
+          worker.onerror = () => {
+            if (upscaleJob !== job) return;
+            stopUpscale();
+            discardUpscaleResult();
+            $('upscaleStatus').textContent =
+              'The neural runtime could not start. Try another browser or smaller image.';
+          };
+          worker.postMessage({ model, pixels, w: image.width, h: image.height, scale }, [pixels.buffer]);
+        } catch (error) {
+          if (upscaleJob) stopUpscale();
+          else {
+            worker?.terminate();
+            if (url) URL.revokeObjectURL(url);
+          }
+          discardUpscaleResult();
+          $('upscaleStatus').textContent = error.message;
+        }
+      };
       const exportDialog = $('exportDialog');
       let exporting = false;
       function exportOptions() {
@@ -3826,7 +4263,7 @@
         openFile(e.dataTransfer.files[0], true);
       });
       document.addEventListener('paste', (e) => {
-        if ($('exportDialog').open || aiDialog.open) return;
+        if ($('exportDialog').open || aiDialog.open || upscaleDialog.open) return;
         const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
         if (file) {
           e.preventDefault();
@@ -3852,7 +4289,7 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
-        if (aiDialog.open) return;
+        if (aiDialog.open || upscaleDialog.open) return;
         if (mod && key === 's') {
           e.preventDefault();
           if (!exportDialog.open) download();
