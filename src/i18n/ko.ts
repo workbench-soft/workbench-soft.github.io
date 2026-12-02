@@ -26,8 +26,17 @@ const ko: Catalog = {
       skip: '프로젝트로 건너뛰기',
       games: '게임',
       gamesPanel: '게임 소개',
+      tools: '도구',
+      toolsPanel: '모든 도구',
       sites: '사이트',
       clients: '고객사',
+    },
+    tools: {
+      title: '무료 온라인 도구',
+      intro: 'Workbench Soft의 편리한 브라우저 도구입니다. 설치가 필요 없습니다.',
+      paintDescription:
+        '브러시, 도형, 선택 영역, 마법봉과 부드러운 복제 도장으로 이미지를 그리고 보정하세요. 이미지는 기기에 남습니다.',
+      openPaint: 'Paint 열기',
     },
     hero: {
       status: '클라이언트 프로젝트 받는 중',

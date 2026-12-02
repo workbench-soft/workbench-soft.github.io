@@ -26,8 +26,17 @@ const fr: Catalog = {
       skip: 'Aller aux projets',
       games: 'Jeux',
       gamesPanel: 'À propos des jeux',
+      tools: 'Outils',
+      toolsPanel: 'Tous les outils',
       sites: 'Sites',
       clients: 'Nos clients',
+    },
+    tools: {
+      title: 'Outils en ligne gratuits',
+      intro: 'Des outils pratiques de Workbench Soft dans votre navigateur. Aucune installation nécessaire.',
+      paintDescription:
+        'Dessinez et retouchez vos images avec des pinceaux, des formes, des sélections, une baguette magique et un tampon de duplication à bords doux. Vos images restent sur votre appareil.',
+      openPaint: 'Ouvrir Paint',
     },
     hero: {
       status: 'Ouvert aux projets clients',

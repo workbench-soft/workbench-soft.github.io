@@ -42,7 +42,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: defaultLang, locales: tags },
-      customPages: ['https://workbench-soft.com/langflip/'],
+      customPages: ['https://workbench-soft.com/langflip/', 'https://workbench-soft.com/paint/'],
     }),
   ],
 });

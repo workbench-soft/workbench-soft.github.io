@@ -26,8 +26,17 @@ const de: Catalog = {
       skip: 'Zu den Projekten springen',
       games: 'Spiele',
       gamesPanel: 'Über die Spiele',
+      tools: 'Tools',
+      toolsPanel: 'Alle Tools',
       sites: 'Websites',
       clients: 'Unsere Kunden',
+    },
+    tools: {
+      title: 'Kostenlose Online-Tools',
+      intro: 'Nützliche Browser-Tools von Workbench Soft. Keine Installation nötig.',
+      paintDescription:
+        'Zeichnen und bearbeiten Sie Bilder mit Pinseln, Formen, Auswahlwerkzeugen, Zauberstab und weichem Kopierstempel. Ihre Bilder bleiben auf Ihrem Gerät.',
+      openPaint: 'Paint öffnen',
     },
     hero: {
       status: 'Offen für Kundenprojekte',
