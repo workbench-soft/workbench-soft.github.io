@@ -29,7 +29,7 @@ export class MachineRoom extends DurableObject<Env> {
   private design: Blueprint = levelBlueprint(0);
   private live: Body[] = [];
   private running = false;
-  private timer: ReturnType<typeof setInterval> | undefined;
+  private timer: ReturnType<typeof setInterval> | null = null;
   private frame = 0;
   private rev = 0;
   private started = 0;
@@ -248,7 +248,7 @@ export class MachineRoom extends DurableObject<Env> {
 
   private stop() {
     clearInterval(this.timer);
-    this.timer = undefined;
+    this.timer = null;
     this.running = false;
   }
 }
