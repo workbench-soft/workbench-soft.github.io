@@ -35,9 +35,7 @@ export class PartBatches {
       });
       const mesh = this.batch(geometry, material);
       const detail =
-        part.motor !== undefined
-          ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal)
-          : undefined;
+        part.motor !== undefined ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal) : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
   }

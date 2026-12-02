@@ -33,7 +33,12 @@ describe('Procedural campaign', () => {
     const index = 9234567;
     expect(campaignLevel(index)).toEqual(campaignLevel(index));
     expect(solves(index, true)).toBe(true);
-    expect(applyEdit(levelBlueprint(index), index, { t: 'put', part: { id: 'extra', kind: 'hamster', x: 100, y: 100, a: 0 } })).toBe(false);
+    expect(
+      applyEdit(levelBlueprint(index), index, {
+        t: 'put',
+        part: { id: 'extra', kind: 'hamster', x: 100, y: 100, a: 0 },
+      }),
+    ).toBe(false);
     expect(Object.keys(PARTS).length).toBeGreaterThanOrEqual(30);
   });
 });

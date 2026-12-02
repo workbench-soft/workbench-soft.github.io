@@ -13,11 +13,27 @@ export type PartSpec = {
   sphere?: boolean;
 };
 
-export function payload(name: string, w: number, h: number, color: string, sphere = false, density = 1, restitution = 0.18): PartSpec {
+export function payload(
+  name: string,
+  w: number,
+  h: number,
+  color: string,
+  sphere = false,
+  density = 1,
+  restitution = 0.18,
+): PartSpec {
   return { name, w, h, color, round: sphere, sphere, fixed: false, category: 'Payload', density, restitution };
 }
 
-export function structure(name: string, w: number, h: number, color: string, friction = 0.45, restitution = 0.18, round = false): PartSpec {
+export function structure(
+  name: string,
+  w: number,
+  h: number,
+  color: string,
+  friction = 0.45,
+  restitution = 0.18,
+  round = false,
+): PartSpec {
   return { name, w, h, color, round, fixed: true, category: 'Structure', friction, restitution };
 }
 

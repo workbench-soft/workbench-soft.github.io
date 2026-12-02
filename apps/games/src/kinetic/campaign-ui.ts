@@ -3,7 +3,9 @@ import type { EditorState } from './state.ts';
 import { el, text } from './dom.ts';
 
 export function bindCampaign(s: EditorState, choose: (state: EditorState, level: number) => void) {
-  el<HTMLSelectElement>('level').addEventListener('change', () => choose(s, Number(el<HTMLSelectElement>('level').value)));
+  el<HTMLSelectElement>('level').addEventListener('change', () =>
+    choose(s, Number(el<HTMLSelectElement>('level').value)),
+  );
   el('next-level').addEventListener('click', () => choose(s, Math.min(MAX_LEVEL, s.level + 1)));
   el('mission-jump').addEventListener('submit', (event) => {
     event.preventDefault();

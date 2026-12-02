@@ -45,7 +45,10 @@ export function campaignLevel(index: number): { level: Level; solution: Part[] }
   return {
     level: {
       title: difficulties[tier] + ' / ' + number,
-      description: 'Deliver the ' + PARTS[kind].name.toLowerCase() + ' from A to B using the supplied track pieces. Rotate and join the slopes.',
+      description:
+        'Deliver the ' +
+        PARTS[kind].name.toLowerCase() +
+        ' from A to B using the supplied track pieces. Rotate and join the slopes.',
       difficulty: difficulties[tier],
       budget: count,
       inventory,
