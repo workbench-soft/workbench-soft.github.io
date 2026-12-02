@@ -36,11 +36,19 @@ try {
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
   for (const page of [a, b]) {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })), []);
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'No page-level horizontal overflow');
+    assert.deepEqual(
+      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
+      [],
+    );
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      'No page-level horizontal overflow',
+    );
   }
   assert.deepEqual(errors, []);
-  console.log('Kinetic browser smoke passed: two clients, keyboard editing, run/pause, GPU orbit, responsive layout and axe.');
+  console.log(
+    'Kinetic browser smoke passed: two clients, keyboard editing, run/pause, GPU orbit, responsive layout and axe.',
+  );
 } finally {
   await browser.close();
 }

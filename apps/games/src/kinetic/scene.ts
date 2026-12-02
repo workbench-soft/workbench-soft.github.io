@@ -1,7 +1,20 @@
 import {
-  BoxGeometry, Color, CylinderGeometry, DirectionalLight, DynamicDrawUsage, GridHelper, HemisphereLight,
-  InstancedMesh, MeshStandardMaterial, Object3D, OrthographicCamera, Scene, SphereGeometry, Vector3,
-  WebGLRenderer, type BufferGeometry,
+  BoxGeometry,
+  Color,
+  CylinderGeometry,
+  DirectionalLight,
+  DynamicDrawUsage,
+  GridHelper,
+  HemisphereLight,
+  InstancedMesh,
+  MeshStandardMaterial,
+  Object3D,
+  OrthographicCamera,
+  Scene,
+  SphereGeometry,
+  Vector3,
+  WebGLRenderer,
+  type BufferGeometry,
 } from 'three';
 import { LIMIT, PARTS, type Kind, type Part } from '../shared/machine.ts';
 
@@ -77,9 +90,14 @@ export class WorkshopScene {
       if (kind === 'ball') geometry = new SphereGeometry(part.w / 2, 20, 12);
       else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
       else geometry = new BoxGeometry(part.w, part.h, depth);
-      const material = new MeshStandardMaterial({ color: '#ffffff', metalness: kind === 'crate' ? 0.05 : 0.32, roughness: 0.42 });
+      const material = new MeshStandardMaterial({
+        color: '#ffffff',
+        metalness: kind === 'crate' ? 0.05 : 0.32,
+        roughness: 0.42,
+      });
       const mesh = this.batch(geometry, material);
-      const detail = kind === 'wheel' || kind === 'paddle' ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), METAL) : undefined;
+      const detail =
+        kind === 'wheel' || kind === 'paddle' ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), METAL) : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
   }

@@ -608,7 +608,9 @@ select:focus-visible {
   position: relative;
   z-index: 1;
 }
-.canvas-top, .transport, #notice {
+.canvas-top,
+.transport,
+#notice {
   z-index: 2;
 }
 .objective {
