@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner — 琴弦与调弦"
-description: "为六、七、八弦吉他设定固定弦数与基准音。"
+title: GuitarUp Tuner — 琴弦与调弦
+description: 为六、七、八弦吉他设定固定弦数与基准音。
 ---
 
 ## 设置

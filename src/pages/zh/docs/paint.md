@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio 使用指南"
-description: "绘图、修图、编辑图层和本地 AI 图像处理。"
+title: Paint Studio 使用指南
+description: 绘图、修图、编辑图层和本地 AI 图像处理。
 ---
 
 [打开 Workbench Paint](/paint/)。

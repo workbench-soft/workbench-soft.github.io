@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — 浏览与播放"
-description: "在手机、电脑和电视上浏览剧集、有声书、定位播放及文件格式。"
+title: Lumiere Player — 浏览与播放
+description: 在手机、电脑和电视上浏览剧集、有声书、定位播放及文件格式。
 ---
 
 [应用目录](/apps/) · [Lumiere](/zh/#lumiere-player)
