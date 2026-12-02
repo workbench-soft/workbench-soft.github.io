@@ -29,3 +29,22 @@ export function transformText(text, a, b, c, d, e, f) {
     matrix: [a * m0 + c * m1, b * m0 + d * m1, a * m2 + c * m3, b * m2 + d * m3],
   };
 }
+
+export function moveLayerBounds(bounds, dx, dy, width, height) {
+  // A document-sized layer must still be movable. Keep at least one pixel in the document.
+  const x = Math.max(1 - bounds.w, Math.min(width - 1, bounds.x + Math.round(dx)));
+  const y = Math.max(1 - bounds.h, Math.min(height - 1, bounds.y + Math.round(dy)));
+  return { ...bounds, x, y };
+}
+
+export function pickMoveLayer(layers, activeId, bounds, x, y, autoSelect = true, forcePick = false) {
+  const active = layers.find((item) => item.id === activeId);
+  if (!autoSelect && !forcePick) return active?.visible ? active : null;
+  const hit = layerAtPoint(layers, x, y);
+  if (forcePick || !active?.visible || active.locked || !bounds) return hit;
+  const inside = x >= bounds.x && x < bounds.x + bounds.w && y >= bounds.y && y < bounds.y + bounds.h;
+  // Transparent gaps within an existing transform frame belong to that selection,
+  // unless a visible layer above it was explicitly hit.
+  if (inside && (!hit || layers.indexOf(hit) <= layers.indexOf(active))) return active;
+  return hit;
+}
