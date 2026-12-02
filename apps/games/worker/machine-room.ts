@@ -53,7 +53,7 @@ export class MachineRoom extends DurableObject<Env> {
   private async transport(msg: Command): Promise<boolean> {
     if (msg.t === 'level' && isLevel(msg.level)) {
       this.level = msg.level;
-      this.design = this.level < 0 ? seed() : levelBlueprint(this.level);
+      this.design = this.level === -1 ? seed() : levelBlueprint(this.level);
       this.sim.reset(this.design);
       await this.ctx.storage.put({ design: this.design, level: this.level, won: false, rev: ++this.rev });
     } else if (msg.t === 'play') {

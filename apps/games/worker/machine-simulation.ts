@@ -1,6 +1,7 @@
 import { bodies, PARTS, type Blueprint, type Body } from '../src/shared/machine.ts';
 import { reached } from '../src/shared/machine-levels.ts';
 import { step } from '../src/shared/machine-physics.ts';
+import { contacted } from '../src/shared/machine-contacts.ts';
 
 export class MachineSimulation {
   live: Body[] = [];
@@ -38,7 +39,7 @@ export class MachineSimulation {
       // Fixed simulation step, independent of client frame rate. Send only transforms, at 15 Hz.
       for (let i = 0; i < 4; i++) {
         step(this.live, design.links);
-        if (reached(level, this.live)) {
+        if (reached(level, this.live, (id, kind) => contacted(this.live, id, kind))) {
           this.won = true;
           this.stop();
           hooks.victory();
