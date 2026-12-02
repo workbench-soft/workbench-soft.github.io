@@ -1,0 +1,26 @@
+---
+import Base from "./Base.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description} path={Astro.url.pathname} langs={["en"]} type="article">
+  <main class="wrap guide">
+    <nav aria-label="Breadcrumb"><a href="/">Workbench Soft</a> / <a href="/docs/">Documentation</a></nav>
+    <h1>{frontmatter.title}</h1>
+    <p class="intro">{frontmatter.description}</p>
+    <slot />
+  </main>
+</Base>
+
+<style>
+  .guide { max-width: 860px; padding-top: 32px; padding-bottom: 64px; }
+  .guide nav { color: var(--muted); font-size: 14px; }
+  .guide a, .guide :global(a) { color: var(--cyan); }
+  .guide h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 24px 0 12px; }
+  .intro { color: var(--soft); }
+  .guide :global(h2) { font-size: 1.5rem; margin: 32px 0 12px; }
+  .guide :global(p), .guide :global(li) { line-height: 1.7; }
+  .guide :global(li) { margin: 6px 0; }
+  .guide :global(code) { overflow-wrap: anywhere; }
+</style>
