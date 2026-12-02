@@ -13,10 +13,10 @@
     "run_worker_first": ["/", "/games/ws/*", "/games/r/*"],
   },
   "durable_objects": {
-    "bindings": [{ "name": "ROOMS", "class_name": "RoomObject" }],
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomObject" }, { "name": "MACHINES", "class_name": "MachineRoom" }],
   },
   // SQLite storage is the kind the Workers Free plan allows.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject"] }, { "tag": "v2", "new_sqlite_classes": ["MachineRoom"] }],
   // Cloudflare makes the DNS record and the certificate on deploy. The apex stays on GitHub Pages.
   "routes": [{ "pattern": "games.workbench-soft.com", "custom_domain": true }],
   "observability": { "enabled": true },
