@@ -7,9 +7,10 @@ const sourceFolders = ['src/kinetic', 'src/components/kinetic', 'src/styles/kine
 const specificFiles = ['src/pages/kinetic.astro', 'src/styles/kinetic.css', 'scripts/kinetic-smoke.ts'];
 
 function sources() {
-  const paths = sourceFolders.flatMap((folder) =>
-    readdirSync(new URL(folder + '/', root)).map((name) => join(folder, name)),
-  );
+  const paths = sourceFolders.flatMap((folder) => {
+    const names = readdirSync(new URL(folder + '/', root));
+    return names.map((name) => join(folder, name));
+  });
   for (const folder of ['src/shared', 'worker']) {
     const names = readdirSync(new URL(folder + '/', root));
     paths.push(...names.filter((name) => /^machine[-.]/.test(name)).map((name) => join(folder, name)));
