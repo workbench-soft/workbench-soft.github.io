@@ -1211,7 +1211,10 @@
             placeholder="Replace the selected object with a red rose…"
           ></textarea>
         </label>
-        <p class="guide">Edges blend automatically into the surroundings. Leave a little background inside the selection for best results.</p>
+        <p class="guide">
+          Edges blend automatically into the surroundings. Leave a little background inside the selection for best
+          results.
+        </p>
         <p class="guide">Only selected pixels on the active layer will change.</p>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
@@ -3054,7 +3057,8 @@
         const distance = new Uint8Array(n);
         const corrections = new Float32Array(n * 3);
         const queue = new Int32Array(n);
-        let head = 0, tail = 0;
+        let head = 0,
+          tail = 0;
         const adjacent = (p, visit) => {
           if (p % w) visit(p - 1);
           if (p % w !== w - 1) visit(p + 1);
@@ -3073,8 +3077,7 @@
             count++;
             for (let k = 0; k < 3; k++) {
               let delta = original[j + k] - generated[j + k];
-              if (soften && generated[i + 3] >= 128)
-                delta += (original[j + k] - generated[i + k] - delta) * 0.25;
+              if (soften && generated[i + 3] >= 128) delta += (original[j + k] - generated[i + k] - delta) * 0.25;
               corrections[p * 3 + k] += Math.max(-96, Math.min(96, delta));
             }
           });
@@ -3109,7 +3112,8 @@
           }
         }
         for (let i = 0; i < tail; i++) {
-          const p = queue[i], t = radius === 1 ? 1 : (radius - distance[p]) / (radius - 1);
+          const p = queue[i],
+            t = radius === 1 ? 1 : (radius - distance[p]) / (radius - 1);
           const weight = t * t * (3 - 2 * t);
           if (!result[p * 4 + 3]) continue;
           for (let k = 0; k < 3; k++) result[p * 4 + k] += corrections[p * 3 + k] * weight;
@@ -3190,16 +3194,27 @@
           let best = null;
           let bestScore = Infinity;
           const evaluate = (dx, dy) => {
-            const x0 = bounds.left + dx, y0 = bounds.top + dy;
-            const x1 = x0 + bw, y1 = y0 + bh;
+            const x0 = bounds.left + dx,
+              y0 = bounds.top + dy;
+            const x1 = x0 + bw,
+              y1 = y0 + bh;
             if (x0 < 0 || y0 < 0 || x1 > w || y1 > h) return;
-            if (integral[y1 * stride + x1] - integral[y0 * stride + x1] -
-                integral[y1 * stride + x0] + integral[y0 * stride + x0]) return;
-            let error = 0, used = 0;
+            if (
+              integral[y1 * stride + x1] -
+              integral[y0 * stride + x1] -
+              integral[y1 * stride + x0] +
+              integral[y0 * stride + x0]
+            )
+              return;
+            let error = 0,
+              used = 0;
             for (let s = 0; s < samples.length; s += sampleStep) {
-              const [x, y] = samples[s], xx = x + dx, yy = y + dy;
+              const [x, y] = samples[s],
+                xx = x + dx,
+                yy = y + dy;
               if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
-              const p = (y * w + x) * 4, q = (yy * w + xx) * 4;
+              const p = (y * w + x) * 4,
+                q = (yy * w + xx) * 4;
               for (let k = 0; k < 4; k++) error += (values[p + k] - values[q + k]) ** 2;
               used++;
             }
@@ -3215,15 +3230,15 @@
             for (const key of candidates) evaluate(...key.split(',').map(Number));
             if (best) {
               const { dx, dy } = best;
-              for (let y = -6; y <= 6; y++)
-                for (let x = -6; x <= 6; x++) evaluate(dx + x, dy + y);
+              for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) evaluate(dx + x, dy + y);
             }
           }
           if (best && bestScore <= 625) {
             const donor = new Uint8ClampedArray(rgba);
             for (let y = top; y <= bottom; y++)
               for (let x = left; x <= right; x++) {
-                const xx = x + best.dx, yy = y + best.dy;
+                const xx = x + best.dx,
+                  yy = y + best.dy;
                 if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
                 const q = (yy * w + xx) * 4;
                 donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
@@ -3503,9 +3518,18 @@
             alignedContext.drawImage(generated, 0, 0, aligned.width, aligned.height);
             const originalPixels = cropContext.getImageData(0, 0, crop.width, crop.height);
             const generatedPixels = alignedContext.getImageData(0, 0, aligned.width, aligned.height);
-            const radius = Math.max(2, Math.min(16, Math.round(Math.min(bounds.width * sx, bounds.height * sy) * 0.15)));
+            const radius = Math.max(
+              2,
+              Math.min(16, Math.round(Math.min(bounds.width * sx, bounds.height * sy) * 0.15)),
+            );
             const blended = matchInpaintSeam(
-              crop.width, crop.height, originalPixels.data, generatedPixels.data, seamMask.data, radius, true
+              crop.width,
+              crop.height,
+              originalPixels.data,
+              generatedPixels.data,
+              seamMask.data,
+              radius,
+              true,
             );
             alignedContext.putImageData(new ImageData(blended, aligned.width, aligned.height), 0, 0);
             generated = aligned;
