@@ -487,10 +487,22 @@
       .dialog-actions {
         justify-content: flex-end;
       }
+      #aiStatus,
       #exportError {
         color: #ffb6a6;
         margin: 0;
         font-size: 12px;
+      }
+      #aiPrompt {
+        width: 100%;
+        min-height: 100px;
+        resize: vertical;
+        padding: 10px;
+        background: var(--panel);
+        color: inherit;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        font: inherit;
       }
       [hidden] {
         display: none !important;
@@ -889,6 +901,21 @@
             <path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3" /></svg
           ><span>Transform</span><kbd>V</kbd>
         </button>
+        <button id="aiInpaint" aria-label="AI generative fill" title="AI generative fill">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22zM5 3v4M3 5h4M19 17v4m-2-2h4"
+            /></svg
+          ><span>AI fill</span>
+        </button>
         <small>Shapes</small>
         <button data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle">
           <svg
@@ -1094,10 +1121,11 @@
         <button id="editText" disabled>Edit text layer</button>
         <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
         ><button id="clear">Delete selection</button>
+        <button id="aiFillSelection">AI generative fill</button>
       </aside>
     </main>
     <footer>
-      <span id="status" role="status">Images stay on your device.</span>
+      <span id="status" role="status">Images stay on your device unless you use AI fill.</span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
         <button id="minus" aria-label="Zoom out">−</button
@@ -1120,6 +1148,31 @@
         </button>
       </div>
     </footer>
+    <dialog id="aiDialog" aria-labelledby="aiTitle">
+      <form id="aiForm">
+        <div class="eyebrow">Intelligent retouching</div>
+        <h2 id="aiTitle">AI generative fill</h2>
+        <p class="guide">Describe what should appear inside the selection. Only the selected pixels will change.</p>
+        <label
+          >Prompt
+          <textarea
+            id="aiPrompt"
+            required
+            maxlength="2000"
+            placeholder="Replace the selected object with a red rose…"
+          ></textarea>
+        </label>
+        <p class="guide">
+          The selected region and surrounding context are sent to Gemini for processing. Uses the shared Workbench
+          Gemini account pool.
+        </p>
+        <p id="aiStatus" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="aiCancel" type="button">Cancel</button>
+          <button class="primary" id="aiGenerate" type="submit">Generate</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="exportDialog" aria-labelledby="exportTitle">
       <form id="exportForm">
         <div class="eyebrow">Finish your work</div>
@@ -2899,6 +2952,192 @@
         renderDocument();
         renderLayers();
       }
+      const aiDialog = $('aiDialog');
+      let aiRequest = null;
+      function aiStatus(message) {
+        $('aiStatus').textContent = message;
+      }
+      function aiSelectionBounds(data, w, h) {
+        let left = w,
+          top = h,
+          right = -1,
+          bottom = -1;
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++)
+            if (data[(y * w + x) * 4 + 3]) {
+              left = Math.min(left, x);
+              top = Math.min(top, y);
+              right = Math.max(right, x);
+              bottom = Math.max(bottom, y);
+            }
+        return right < 0 ? null : { left, top, width: right - left + 1, height: bottom - top + 1 };
+      }
+      function samePixels(a, b) {
+        return a.length === b.length && a.every((value, i) => value === b[i]);
+      }
+      function blendMaskedPixel(target, ti, generated, gi, coverage) {
+        if (!coverage) return;
+        const oldAlpha = target[ti + 3] / 255,
+          newAlpha = generated[gi + 3] / 255,
+          a = oldAlpha * (1 - coverage) + newAlpha * coverage;
+        for (let channel = 0; channel < 3; channel++)
+          target[ti + channel] = a
+            ? (target[ti + channel] * oldAlpha * (1 - coverage) + generated[gi + channel] * newAlpha * coverage) / a
+            : 0;
+        target[ti + 3] = a * 255;
+      }
+      function openAi() {
+        if (gesture || touches.size || loadingProject || aiDialog.open) return;
+        if (!canEdit()) {
+          say('Select a visible, unlocked layer to edit.');
+          return;
+        }
+        if (!selected || !selectionBounds) {
+          say('Select the area to edit first using Rectangle, Ellipse, Lasso or Magic wand.');
+          if (!selections.has(tool) && tool !== 'wand') choose('rectSelect');
+          say('Select an area, then choose AI fill.');
+          return;
+        }
+        aiStatus('');
+        $('aiGenerate').disabled = true;
+        space = false;
+        setAltHeld(false);
+        aiDialog.showModal();
+        if (location.hostname !== '127.0.0.1') {
+          aiStatus(
+            'AI fill is currently available in the local !Paint launcher. The public site has no authenticated AI backend.',
+          );
+          return;
+        }
+        fetch('/paint/ai/status', { cache: 'no-store' })
+          .then(async (response) => {
+            if (!response.ok || !(await response.json()).available)
+              throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
+            if (aiDialog.open && !aiRequest) $('aiGenerate').disabled = false;
+          })
+          .catch((error) => {
+            if (aiDialog.open) aiStatus(error.message || 'Local AI service is unavailable.');
+          });
+      }
+      function cancelAi() {
+        if (aiRequest) aiRequest.abort();
+        aiRequest = null;
+        $('aiPrompt').disabled = false;
+        aiDialog.close();
+      }
+      $('aiInpaint').onclick = openAi;
+      $('aiFillSelection').onclick = openAi;
+      $('aiCancel').onclick = cancelAi;
+      aiDialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        cancelAi();
+      });
+      $('aiForm').onsubmit = async (event) => {
+        event.preventDefault();
+        if (aiRequest || gesture || $('aiGenerate').disabled) return;
+        const prompt = $('aiPrompt').value.trim();
+        if (!prompt) return;
+        const controller = new AbortController();
+        aiRequest = controller;
+        $('aiGenerate').disabled = true;
+        $('aiPrompt').disabled = true;
+        aiStatus('Preparing selected region…');
+        try {
+          settleOpacity();
+          const beforeState = documentState(),
+            before = capture(),
+            w = before.width,
+            h = before.height,
+            selection = mc.getImageData(0, 0, w, h),
+            bounds = aiSelectionBounds(selection.data, w, h);
+          if (!bounds) throw new Error('The selection is empty.');
+          const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * 0.2)),
+            side = Math.max(bounds.width, bounds.height) + pad * 2,
+            x = Math.floor(bounds.left + bounds.width / 2 - side / 2),
+            y = Math.floor(bounds.top + bounds.height / 2 - side / 2),
+            resolution = Math.min(1024, side),
+            crop = makeCanvas(),
+            cropMask = makeCanvas();
+          crop.width = crop.height = cropMask.width = cropMask.height = resolution;
+          const cropContext = crop.getContext('2d'),
+            maskContext = cropMask.getContext('2d'),
+            scale = resolution / side;
+          cropContext.fillStyle = '#fff';
+          cropContext.fillRect(0, 0, resolution, resolution);
+          cropContext.drawImage(activeLayer().canvas, -x * scale, -y * scale, w * scale, h * scale);
+          maskContext.drawImage(mask, -x * scale, -y * scale, w * scale, h * scale);
+          maskContext.globalCompositeOperation = 'source-in';
+          maskContext.fillStyle = '#fff';
+          maskContext.fillRect(0, 0, resolution, resolution);
+          maskContext.globalCompositeOperation = 'destination-over';
+          maskContext.fillStyle = '#000';
+          maskContext.fillRect(0, 0, resolution, resolution);
+          aiStatus('Generating with Workbench Gemini…');
+          const response = await fetch('/paint/ai/inpaint', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              prompt,
+              image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
+              mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'AI generation failed.');
+          if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType))
+            throw new Error('The AI returned an invalid image.');
+          const generated = new Image();
+          generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
+          await generated.decode();
+          if (aiRequest !== controller || controller.signal.aborted) return;
+          if (
+            !canEdit() ||
+            activeId !== beforeState.activeId ||
+            layers.length !== beforeState.layers.length ||
+            layers.some((item, i) => item !== beforeState.layers[i]) ||
+            image.width !== w ||
+            image.height !== h ||
+            !samePixels(capture().data, before.data) ||
+            !selected ||
+            !samePixels(mc.getImageData(0, 0, w, h).data, selection.data)
+          )
+            throw new Error('The image or selection changed. Generate again.');
+          if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
+            throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
+          const patch = makeCanvas();
+          patch.width = bounds.width;
+          patch.height = bounds.height;
+          const patchContext = patch.getContext('2d');
+          patchContext.drawImage(generated, x - bounds.left, y - bounds.top, side, side);
+          const resultPixels = patchContext.getImageData(0, 0, patch.width, patch.height),
+            original = ctx.getImageData(bounds.left, bounds.top, patch.width, patch.height);
+          for (let row = 0; row < patch.height; row++)
+            for (let col = 0; col < patch.width; col++) {
+              const i = (row * patch.width + col) * 4,
+                maskIndex = ((row + bounds.top) * w + col + bounds.left) * 4;
+              blendMaskedPixel(original.data, i, resultPixels.data, i, selection.data[maskIndex + 3] / 255);
+            }
+          prepareEdit();
+          replaceActive({ text: null });
+          ctx.putImageData(original, bounds.left, bounds.top);
+          remember(beforeState);
+          renderDocument();
+          renderLayers();
+          clearMask();
+          aiDialog.close();
+          say('AI fill applied. Undo restores the original.');
+        } catch (error) {
+          if (aiRequest === controller && !controller.signal.aborted)
+            aiStatus(error instanceof Error ? error.message : 'AI generation failed.');
+        } finally {
+          if (aiRequest === controller) {
+            aiRequest = null;
+            $('aiPrompt').disabled = false;
+            $('aiGenerate').disabled = false;
+          }
+        }
+      };
       const exportDialog = $('exportDialog');
       let exporting = false;
       function exportOptions() {
@@ -3074,7 +3313,7 @@
         openFile(e.dataTransfer.files[0], true);
       });
       document.addEventListener('paste', (e) => {
-        if ($('exportDialog').open) return;
+        if ($('exportDialog').open || aiDialog.open) return;
         const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
         if (file) {
           e.preventDefault();
@@ -3100,6 +3339,7 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
+        if (aiDialog.open) return;
         if (mod && key === 's') {
           e.preventDefault();
           if (!exportDialog.open) download();
