@@ -9,7 +9,7 @@ function solves(index: number, withSolution: boolean) {
   const design = levelBlueprint(index);
   if (withSolution) {
     for (const part of campaignLevel(index).solution) {
-      expect(applyEdit(design, index, { t: 'put', part })).toBe(true);
+      if (!applyEdit(design, index, { t: 'put', part })) throw new Error('Invalid reference solution: ' + index);
     }
   }
   const live = bodies(design);
