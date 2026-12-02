@@ -1,4 +1,5 @@
 import { projects } from '../data/projects';
+import { appPath } from '../data/public-apps';
 import { email } from '../data/studio';
 import { en } from '../i18n/en';
 
@@ -6,7 +7,7 @@ export const prerender = true;
 
 const site = 'https://workbench-soft.com';
 const line = (p: (typeof projects)[number]) => {
-  const href = new URL(p.links[0]?.href ?? `/#${p.id}`, site).href;
+  const href = new URL(p.kind === 'app' ? appPath(p) : (p.links[0]?.href ?? `/#${p.id}`), site).href;
   return `- [${p.name}](${href}): ${p.tagline} ${p.platforms.join(', ')}.`;
 };
 

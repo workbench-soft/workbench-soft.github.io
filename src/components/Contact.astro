@@ -16,7 +16,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
       <div class="eyebrow">05 / {ui(lang).nav.contact}</div>
       <h2>{t.title}</h2>
       <p class="intro">{t.intro}</p>
-      <form id="order" data-lang={lang}>
+      <form id="order" data-lang={lang} method="post" action={`https://formsubmit.co/${email}`}>
         <label class="wide">
           <span>{t.message}</span>
           <textarea name="message" rows="5" maxlength="5000" placeholder={t.placeholder} required></textarea>
@@ -79,7 +79,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
 
   // The corner button hides while the form or the footer is on screen, so it covers neither.
   const seen = new Set<Element>();
-  const watch = new IntersectionObserver(
+  const watch = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (e.isIntersecting) seen.add(e.target);
@@ -89,9 +89,9 @@ const [orBefore, orAfter] = t.or.split("{email}");
     },
     { threshold: 0.1 },
   );
-  watch.observe(section);
+  watch?.observe(section);
   const foot = [...document.querySelectorAll("footer")].at(-1);
-  if (foot) watch.observe(foot);
+  if (foot) watch?.observe(foot);
 
   form.message.addEventListener("keydown", (e: KeyboardEvent) => {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) form.requestSubmit();

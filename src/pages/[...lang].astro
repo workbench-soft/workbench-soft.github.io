@@ -39,6 +39,7 @@ const t = ui(lang);
       <span>© {new Date().getFullYear()} Workbench Soft. {t.footer.noAds}</span>
       <ul class="foot-links">
         <li><a href="https://github.com/workbench-soft/workbench-soft.github.io/releases">{t.footer.releases}</a></li>
+        <li><a href="/apps/">{t.projects.kinds.app}</a></li>
         <li><a href={`${pathOf(lang)}about/`}>{t.footer.about}</a></li>
         <li><a href={`${pathOf(lang)}privacy-policy/`}>{t.footer.privacy}</a></li>
         <li><a href={`mailto:${email}`}>{email}</a></li>
@@ -59,8 +60,7 @@ const t = ui(lang);
   });
 
   // Browsers without scroll timelines reveal blocks through an observer.
-  if (!CSS.supports("animation-timeline: view()")) {
-    document.documentElement.classList.add("io");
+  if (typeof IntersectionObserver !== "undefined" && !CSS.supports("animation-timeline: view()")) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -72,6 +72,7 @@ const t = ui(lang);
       { rootMargin: "0px 0px -8% 0px" },
     );
     document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    document.documentElement.classList.add("io");
   }
 </script>
 
