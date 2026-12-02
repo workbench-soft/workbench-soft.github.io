@@ -1,0 +1,51 @@
+.options textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 65px;
+  background: var(--raised);
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+}
+#textOptions {
+  display: grid;
+  gap: 8px;
+}
+.options {
+  width: 252px;
+  flex: none;
+  overflow: auto;
+  padding: 20px;
+  background: var(--panel);
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+h2 {
+  font:
+    26px Georgia,
+    serif;
+  margin: 0;
+  font-weight: normal;
+}
+.guide {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.section-label {
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+  margin-top: 8px;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}

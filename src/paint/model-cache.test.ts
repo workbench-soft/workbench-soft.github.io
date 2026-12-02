@@ -1,10 +1,8 @@
 import { createHash, webcrypto } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const code = html.slice(html.indexOf('      const upscaleModels ='), html.indexOf('      let upscaleJob'));
+import { createModelStore } from '../../public/paint/modules/model-store.js';
+
 const payload = new Uint8Array([5, 9, 20, 1]);
 const model = { repo: 'test-model', hash: createHash('sha256').update(payload).digest('hex') };
 
@@ -23,19 +21,12 @@ function setup(hostname = 'workbench-soft.com') {
         headers: { 'Content-Length': String(payload.length) },
       }),
   );
-  const api = runInNewContext(
-    code + '({ modelKey, getModelBytes, detectModelStorage, getRuntimeFiles, downloadBytes });',
-    {
-      caches: { open: async () => cache },
-      crypto: webcrypto,
-      location: { hostname, origin: 'https://' + hostname },
-      fetch,
-      Response,
-      DOMException,
-      AbortSignal,
-      Uint8Array,
-    },
-  );
+  const api = createModelStore({
+    caches: { open: async () => cache },
+    crypto: webcrypto,
+    location: { hostname, origin: 'https://' + hostname },
+    fetch,
+  });
   return { api, store, fetch, cache };
 }
 

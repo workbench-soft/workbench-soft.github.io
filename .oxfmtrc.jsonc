@@ -4,6 +4,7 @@
   // Generated types, icon drafts, the Jekyll folders and the static pages copied from other repos.
   "ignorePatterns": [
     "public/paint/vendor/**",
+    "public/paint/styles/paint.css",
     "**/pnpm-lock.yaml",
     "apps/games/worker/worker-configuration.d.ts",
     "/design/",

@@ -35,3 +35,8 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 ## Local recovery adapter
 
 Use pinned `idb` 8.0.4 (ISC) for promise-based IndexedDB transactions and cursor enumeration. The database schema remains unchanged; the adapter explicitly awaits transaction completion. Vendor the unmodified npm browser module and license for static/local launch, and verify the copies against the locked dependency in CI.
+
+## Style and model infrastructure
+
+- Edit the ordered CSS source modules in `src/paint/styles/`; run `pnpm paint:css` to regenerate the single locally served stylesheet. CI verifies the generated asset against the sources. This preserves cascade order and avoids many startup requests.
+- The model catalog and model/runtime cache are independent ES modules under `public/paint/modules/`. The store accepts its browser platform dependencies, so tests exercise the actual cache implementation without extracting HTML or requiring model downloads.

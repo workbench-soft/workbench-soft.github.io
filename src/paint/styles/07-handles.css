@@ -1,0 +1,59 @@
+#selectionHandles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+#transformFrame {
+  position: absolute;
+  border: 1.5px solid #ffda83;
+  pointer-events: none;
+  z-index: 4;
+}
+#transformFrame .resize-handle {
+  width: 12px;
+  height: 12px;
+}
+#transformFrame [data-transform-corner='0'],
+#transformFrame [data-transform-corner='3'] {
+  cursor: nwse-resize;
+}
+#transformFrame [data-transform-corner='1'],
+#transformFrame [data-transform-corner='2'] {
+  cursor: nesw-resize;
+}
+#transformFrame [data-transform-corner='0'] {
+  top: 0;
+  left: 0;
+}
+#transformFrame [data-transform-corner='1'] {
+  top: 0;
+  left: 100%;
+}
+#transformFrame [data-transform-corner='2'] {
+  top: 100%;
+  left: 0;
+}
+#transformFrame [data-transform-corner='3'] {
+  top: 100%;
+  left: 100%;
+}
+.resize-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #111;
+  background: #ffda83;
+  border-radius: 2px;
+  pointer-events: auto;
+  touch-action: none;
+}
+.resize-handle[data-corner='nw'],
+.resize-handle[data-corner='se'] {
+  cursor: nwse-resize;
+}
+.resize-handle[data-corner='ne'],
+.resize-handle[data-corner='sw'] {
+  cursor: nesw-resize;
+}
