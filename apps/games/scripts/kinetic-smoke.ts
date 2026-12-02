@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -18,12 +18,12 @@ try {
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 8');
   await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 8');
-  const id = await a.locator('#part-picker').inputValue();
-  assert.ok(id, 'Keyboard placement selects the new object');
+  const partId = await a.locator('#part-picker').inputValue();
+  assert.ok(partId, 'Keyboard placement selects the new object');
   const x = Number(await a.locator('#pos-x').textContent());
   await a.locator('#move-right').click();
   await a.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x + 10);
-  await b.locator('#part-picker').selectOption(id);
+  await b.locator('#part-picker').selectOption(partId);
   assert.equal(Number(await b.locator('#pos-x').textContent()), x + 10);
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
