@@ -60,6 +60,7 @@ export function createAlignmentOverlay(viewport, stage) {
   for (const canvas of [horizontal, vertical]) canvas.setAttribute('aria-hidden', 'true');
   viewport.append(horizontal, vertical);
   return {
+    rulerElements: { x: vertical, y: horizontal },
     rulers(visible, x, y, zoom, width, height) {
       horizontal.hidden = vertical.hidden = !visible;
       if (!visible) return;
@@ -71,7 +72,11 @@ export function createAlignmentOverlay(viewport, stage) {
         const line = lines[i];
         const hit = guides?.[axis];
         line.hidden = !hit;
-        if (hit) line.style[axis === 'x' ? 'left' : 'top'] = hit.target * zoom + 'px';
+        if (hit) {
+          line.style[axis === 'x' ? 'left' : 'top'] = hit.target * zoom + 'px';
+          line.textContent = hit.gap === undefined ? '' : 'Equal gap: ' + hit.gap + ' px';
+          line.classList.toggle('alignment-gap', hit.gap !== undefined);
+        }
       }
     },
   };

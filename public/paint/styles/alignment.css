@@ -1,6 +1,7 @@
 .paint-ruler {
   position: absolute;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
   z-index: 12;
   top: 0;
   left: 0;
@@ -34,4 +35,23 @@
   left: 0;
   right: 0;
   height: 1px;
+}
+
+.paint-ruler-horizontal {
+  cursor: ns-resize;
+}
+
+.paint-ruler-vertical {
+  cursor: ew-resize;
+}
+
+.manual-guide {
+  background: #39c9f5;
+}
+
+.alignment-gap {
+  color: #fff;
+  font: 11px system-ui, sans-serif;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
 }

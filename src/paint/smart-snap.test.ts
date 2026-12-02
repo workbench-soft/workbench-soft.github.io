@@ -14,6 +14,21 @@ describe('Paint smart snapping', () => {
     expect(result.bounds).toEqual({ x: 16, y: 40, w: 10, h: 10 });
   });
 
+  it('snaps to a manually placed guide', () => {
+    const manual = snapTargets(200, 100, 0, [], { x: [83], y: [] });
+    expect(snapBounds({ x: 81, y: 32, w: 10, h: 10 }, manual, 1).bounds.x).toBe(83);
+  });
+
+  it('centers a layer between overlapping neighbors at equal gaps', () => {
+    const neighbors = [
+      { x: 10, y: 10, w: 20, h: 20 },
+      { x: 90, y: 10, w: 20, h: 20 },
+    ];
+    const result = snapBounds({ x: 51, y: 10, w: 20, h: 20 }, snapTargets(200, 100, 0, neighbors), 1);
+    expect(result.bounds.x).toBe(50);
+    expect(result.guides.x?.gap).toBe(20);
+  });
+
   it('keeps the opposite resize corner fixed', () => {
     const result = snapBounds({ x: 13, y: 19, w: 67, h: 31 }, targets, 1, 0);
     expect(result.bounds.x + result.bounds.w).toBe(80);

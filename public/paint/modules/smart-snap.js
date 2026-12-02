@@ -1,13 +1,15 @@
 const anchors = (start, size) => [start, start + size / 2, start + size];
 
-export function snapTargets(width, height, margin, objects) {
+import { equalGap } from './equal-gap.js';
+
+export function snapTargets(width, height, margin, objects, manual = { x: [], y: [] }) {
   const axis = (size, key, length) => {
     const inset = Math.min(Math.max(0, margin), size / 2);
-    const values = [...anchors(0, size), inset, size - inset];
+    const values = [...anchors(0, size), inset, size - inset, ...manual[key]];
     for (const object of objects) values.push(...anchors(object[key], object[length]));
     return [...new Set(values)];
   };
-  return { x: axis(width, 'x', 'w'), y: axis(height, 'y', 'h') };
+  return { x: axis(width, 'x', 'w'), y: axis(height, 'y', 'h'), objects };
 }
 
 function nearest(values, targets, tolerance, previous) {
@@ -34,10 +36,11 @@ export function snapBounds(bounds, targets, zoom, handle = -1, previous = {}) {
     ['x', 'w', handle % 2 === 0],
     ['y', 'h', handle < 2],
   ]) {
-    const values = handle < 0 ? anchors(bounds[axis], bounds[length]) : [
-      bounds[axis] + (leading ? 0 : bounds[length]),
-    ];
-    const hit = nearest(values, targets[axis], 6 / zoom, previous[axis]);
+    const values = handle < 0 ? anchors(bounds[axis], bounds[length]) : [bounds[axis] + (leading ? 0 : bounds[length])];
+    const prior = previous[axis]?.gap === undefined ? previous[axis] : undefined;
+    let hit = nearest(values, targets[axis], 6 / zoom, prior);
+    const gap = handle < 0 ? equalGap(bounds, targets.objects, axis, 6 / zoom) : null;
+    if (gap && (!hit || Math.abs(gap.delta) < Math.abs(hit.delta))) hit = gap;
     if (!hit) continue;
     if (handle < 0) result[axis] += hit.delta;
     else {

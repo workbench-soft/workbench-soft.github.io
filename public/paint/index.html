@@ -527,7 +527,19 @@
         <label>Rulers <input id="rulersEnabled" type="checkbox" checked /></label>
         <label>Smart guides <input id="guidesEnabled" type="checkbox" checked /></label>
         <label>Canvas margin (px) <input id="snapMargin" type="number" min="0" max="10000" value="16" /></label>
-        <p class="guide">Align to canvas edges, centers, margins and visible layers. Hold Alt while dragging to bypass snapping.</p>
+        <p class="guide">
+          Align to canvas edges, centers, margins and visible layers. Hold Alt while dragging to bypass snapping.
+        </p>
+        <label>
+          Guide axis
+          <select id="guideAxis">
+            <option value="x">Vertical (X)</option>
+            <option value="y">Horizontal (Y)</option>
+          </select>
+        </label>
+        <label>Guide position (px) <input id="guidePosition" type="number" min="0" step="1" value="100" /></label>
+        <button id="addGuide" type="button">Add guide</button>
+        <button id="clearGuides" type="button">Clear guides</button>
         <div class="eyebrow section-label">Selection</div>
         <button id="liftCopy">Copy selection to layer</button>
         <label>
@@ -731,6 +743,7 @@
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { snapBounds, snapTargets } from './modules/smart-snap.js';
       import { createAlignmentOverlay } from './modules/alignment-overlay.js';
+      import { createManualGuides } from './modules/manual-guides.js';
       import { validText } from './modules/text-metadata.js';
       import { pickMoveLayer, moveLayerBounds, rotationDelta, transformText } from './modules/layer-transform.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
@@ -751,6 +764,13 @@
         viewport = $('viewport');
       const alignment = createAlignmentOverlay(viewport, stage);
       const alignmentBounds = new WeakMap();
+      const manualGuides = createManualGuides(stage, alignment, () => ({
+        zoom,
+        width: image.width,
+        height: image.height,
+        visible: $('guidesEnabled').checked,
+        busy: !!gesture,
+      }));
       const makeCanvas = () => document.createElement('canvas');
       const layer = makeCanvas(),
         lc = layer.getContext('2d'),
@@ -1515,12 +1535,21 @@
         refreshTransformFrame();
         alignment.rulers($('rulersEnabled').checked, viewX, viewY, zoom, image.width, image.height);
         alignment.guides($('guidesEnabled').checked ? gesture?.snapGuides : null, zoom);
+        manualGuides.render();
       }
       $('rulersEnabled').onchange = () => {
         if (fitMode) fit();
         else scheduleView();
       };
       $('guidesEnabled').onchange = () => scheduleView();
+      $('addGuide').onclick = () => {
+        if (manualGuides.add($('guideAxis').value, value('guidePosition'))) say('Guide added.');
+        else say('Choose a guide position inside the canvas.');
+      };
+      $('clearGuides').onclick = () => {
+        manualGuides.clear();
+        say('Guides cleared.');
+      };
       function scheduleView() {
         if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
       }
@@ -2335,15 +2364,7 @@
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
         if (explicitCorner === undefined && !rotate) {
-          const hit = pickMoveLayer(
-            layers,
-            activeId,
-            transformBounds,
-            p.x,
-            p.y,
-            $('moveAutoSelect').checked,
-            e.altKey,
-          );
+          const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked, e.altKey);
           if (!hit) {
             say('Click a visible layer to select it.');
             return;
@@ -2380,7 +2401,7 @@
           const b = alignmentBounds.get(item.canvas);
           if (b) objects.push(b);
         }
-        return snapTargets(image.width, image.height, value('snapMargin') || 0, objects);
+        return snapTargets(image.width, image.height, value('snapMargin') || 0, objects, manualGuides.values());
       }
       function applyTransformSnap(g, next, bypass) {
         g.snapGuides = null;
@@ -2391,9 +2412,10 @@
         g.snapTargets ??= getSnapTargets();
         const result = snapBounds(next, g.snapTargets, zoom, g.handle, g.previousSnap);
         const b = result.bounds;
-        const outside = g.handle < 0
-          ? b.x + b.w < 1 || b.y + b.h < 1 || b.x > image.width - 1 || b.y > image.height - 1
-          : b.x < 0 || b.y < 0 || b.x + b.w > image.width || b.y + b.h > image.height;
+        const outside =
+          g.handle < 0
+            ? b.x + b.w < 1 || b.y + b.h < 1 || b.x > image.width - 1 || b.y > image.height - 1
+            : b.x < 0 || b.y < 0 || b.x + b.w > image.width || b.y + b.h > image.height;
         if (outside) {
           g.previousSnap = {};
           return next;
