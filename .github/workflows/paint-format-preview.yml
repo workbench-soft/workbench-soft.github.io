@@ -1,0 +1,16 @@
+name: Paint formatter preview
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: |
+          mise x -- pnpm exec oxfmt public/paint/index.html
+          python3 -c 'import json; print("\n".join("PAINT_FORMAT_LINE:" + json.dumps(line) for line in open("public/paint/index.html").read().splitlines()))'
