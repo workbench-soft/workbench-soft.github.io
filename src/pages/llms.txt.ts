@@ -33,6 +33,7 @@ export function GET(): Response {
     '',
     '## Guides',
     '',
+    `- [Documentation](${site}/docs/): practical guides to Paint, Lumiere, Songfactory and workspace tools.`,
     `- [Astrology guide](${site}/skyaltar/astrology/): articles on the signs, planets, houses, aspects, compatibility, the Chinese zodiac and numerology, from the makers of Sky Altar.`,
     `- [Memories guides](${site}/memories-mobile/guides/): photos from a QNAP or Synology NAS on the phone.`,
     `- [Workbench Games](https://games.workbench-soft.com/games/): free drawing and word party games in the browser.`,
