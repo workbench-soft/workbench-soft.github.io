@@ -7,8 +7,8 @@ const helpers = html.slice(
   html.indexOf('      function aiSelectionBounds('),
   html.indexOf('      function runLocalInpaint('),
 );
-const { aiSelectionBounds, samePixels, blendMaskedPixel, matchInpaintSeam, localInpaint } = runInNewContext(
-  helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel, matchInpaintSeam, localInpaint });',
+const { aiSelectionBounds, samePixels, blendMaskedPixel, seamRadius, matchInpaintSeam, localInpaint } = runInNewContext(
+  helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel, seamRadius, matchInpaintSeam, localInpaint });',
 );
 
 describe('Paint AI fill', () => {
@@ -56,6 +56,8 @@ describe('Paint AI fill', () => {
       aiStatus: { textContent: '' },
       aiGenerate: { disabled: false },
       aiPrompt: { disabled: false, required: false },
+      aiBlend: { value: 'auto', disabled: false },
+      aiBlendField: { hidden: true },
       aiMode: { value: 'local', disabled: false },
       aiGeminiOption: { disabled: true, hidden: true, title: '' },
       aiPromptField: { hidden: true },
@@ -116,6 +118,21 @@ describe('Paint AI fill', () => {
     expect(Array.from(localInpaint(3, 1, pixels, mask))).toEqual(Array(12).fill(0));
     mask[3] = mask[11] = 255;
     expect(() => localInpaint(3, 1, pixels, mask)).toThrow('surrounding pixels');
+  });
+
+  it('supports stronger or gentler edge blending and an exact off mode', () => {
+    expect(seamRadius(100, 'gentle')).toBe(8);
+    expect(seamRadius(100, 'auto')).toBe(15);
+    expect(seamRadius(100, 'strong')).toBe(30);
+    expect(seamRadius(100, 'off')).toBe(0);
+    expect(seamRadius(1000, 'strong')).toBe(32);
+    const original = new Uint8ClampedArray([10, 20, 30, 255, 200, 0, 0, 255, 10, 20, 30, 255]);
+    const generated = new Uint8ClampedArray([80, 90, 100, 255, 120, 130, 140, 255, 80, 90, 100, 255]);
+    const mask = new Uint8ClampedArray(12);
+    mask[7] = 255;
+    expect(Array.from(matchInpaintSeam(3, 1, original, generated, mask, 0))).toEqual([
+      10, 20, 30, 255, 120, 130, 140, 255, 10, 20, 30, 255,
+    ]);
   });
 
   it('matches the surrounding colors and tapers inward without restoring the old object', () => {
@@ -197,6 +214,8 @@ describe('Paint AI fill', () => {
       aiStatus: { textContent: '' },
       aiGenerate: { disabled: false, textContent: '' },
       aiPrompt: { disabled: false, required: false },
+      aiBlend: { value: 'auto', disabled: false },
+      aiBlendField: { hidden: true },
       aiMode: { value: 'gemini', disabled: false },
       aiGeminiOption: { disabled: false, hidden: false },
       aiPromptField: { hidden: false },
