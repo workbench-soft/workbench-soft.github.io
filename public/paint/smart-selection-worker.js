@@ -16,9 +16,8 @@ async function loadRuntime() {
   if (!runtime) {
     report('loading');
     runtime = (async () => {
-      const { env, SamModel, AutoProcessor, RawImage, Tensor } = await import(
-        'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'
-      );
+      const { env, SamModel, AutoProcessor, RawImage, Tensor } =
+        await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
       env.allowLocalModels = false;
       env.useBrowserCache = true;
       const [model, processor] = await Promise.all([
@@ -81,7 +80,7 @@ self.onmessage = ({ data }) => {
   queue = queue
     .then(() => {
       if (prompt.id === latestRequest) {
-        return segment({ ...prompt, rgba: latestFrame?.key === prompt.key ? latestFrame.rgba : undefined });
+        return segment({ ...prompt, rgba: latestFrame?.key === prompt.key ? latestFrame?.rgba : undefined });
       }
     })
     .catch((error) => {

@@ -133,6 +133,8 @@
       button:focus-visible,
       input:focus-visible,
       select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible,
       a:focus-visible,
       .stage:focus-visible {
         outline: 2px solid var(--gold);
@@ -540,7 +542,7 @@
         flex: none;
       }
       .zoom-controls button {
-        min-height: 28px;
+        min-height: 36px;
         padding: 4px 8px;
       }
       #zoom {
@@ -665,6 +667,17 @@
         }
       }
       @media (max-width: 580px) {
+        header,
+        footer {
+          flex-wrap: wrap;
+        }
+        footer #status {
+          flex-basis: 100%;
+          overflow-wrap: anywhere;
+        }
+        .zoom-controls {
+          flex-wrap: wrap;
+        }
         main {
           flex-wrap: wrap;
         }
@@ -696,9 +709,7 @@
           padding-inline: 9px;
         }
         footer #status {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
+          white-space: normal;
         }
         footer #dimensions {
           display: none;
@@ -941,7 +952,12 @@
           ><span>Text</span><kbd>T</kbd>
         </button>
         <small>Selection</small>
-        <button data-tool="rectSelect" aria-pressed="false" aria-label="Rectangle · M" title="Rectangle · M">
+        <button
+          data-tool="rectSelect"
+          aria-pressed="false"
+          aria-label="Rectangle selection · M"
+          title="Rectangle selection · M"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -954,7 +970,7 @@
             <rect x="3" y="3" width="18" height="18" rx="1" stroke-dasharray="3 3" /></svg
           ><span>Rectangle</span><kbd>M</kbd>
         </button>
-        <button data-tool="ellipseSelect" aria-pressed="false" aria-label="Ellipse" title="Ellipse">
+        <button data-tool="ellipseSelect" aria-pressed="false" aria-label="Ellipse selection" title="Ellipse selection">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -1108,7 +1124,8 @@
           class="stage"
           id="stage"
           tabindex="0"
-          aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan."
+          aria-label="Image editing area"
+          aria-describedby="canvasHelp toolGuide"
         >
           <div class="raster-surface" id="rasterSurface">
             <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
@@ -1194,6 +1211,17 @@
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
         <div id="modifierHints" aria-label="Keyboard modifiers"></div>
+        <details>
+          <summary>Keyboard shortcuts</summary>
+          <p id="canvasHelp" class="guide">
+            Focus the canvas or tool buttons to use letter shortcuts. Arrow keys pan when the canvas is focused. Space +
+            drag pans; Ctrl/Command + wheel zooms. Escape cancels a gesture or clears selection.
+          </p>
+          <p class="guide">
+            Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
+            Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
+          </p>
+        </details>
         <div id="cloneState" hidden role="status"></div>
         <div class="eyebrow section-label">Properties</div>
         <label id="colorOption">Color <input id="color" type="color" value="#20232a" /></label>
@@ -1241,7 +1269,9 @@
           ></label
         >
         <div id="smartControls" hidden>
-          <p class="guide">Click an object, or focus the canvas and use arrows then Enter. Recognition stays on this device.</p>
+          <p class="guide">
+            Click an object, or focus the canvas and use arrows then Enter. Recognition stays on this device.
+          </p>
           <label for="smartX">Object X (px)</label>
           <input id="smartX" type="number" min="0" step="1" value="0" required />
           <label for="smartY">Object Y (px)</label>
@@ -1608,6 +1638,7 @@
       }
       function renderDocument() {
         smartImageVersion++;
+        layerThumbnailCache.delete(activeLayer()?.canvas);
         if (smartPending) finishSmart('Image changed. Select an object again.');
         displayCtx.clearRect(0, 0, image.width, image.height);
         displayCtx.save();
@@ -1700,6 +1731,7 @@
         button.onclick = action;
         return button;
       }
+      const layerThumbnailCache = new WeakMap();
       function renderLayers() {
         const list = $('layerList');
         const scroll = list.scrollTop;
@@ -1761,14 +1793,19 @@
             selectLayer(item.id);
             renameLayer();
           };
-          const thumbnail = makeCanvas();
-          thumbnail.width = 36;
-          thumbnail.height = 30;
-          thumbnail.className = 'layer-thumb';
-          const scale = Math.min(36 / image.width, 30 / image.height);
-          const w = image.width * scale,
-            h = image.height * scale;
-          thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
+          let thumbnail = layerThumbnailCache.get(item.canvas);
+          if (!thumbnail) {
+            thumbnail = makeCanvas();
+            thumbnail.width = 36;
+            thumbnail.height = 30;
+            thumbnail.className = 'layer-thumb';
+            thumbnail.setAttribute('aria-hidden', 'true');
+            const scale = Math.min(36 / image.width, 30 / image.height);
+            const w = image.width * scale,
+              h = image.height * scale;
+            thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
+            layerThumbnailCache.set(item.canvas, thumbnail);
+          }
           const text = document.createElement('span');
           text.textContent = item.name;
           name.append(thumbnail, text);
@@ -2450,8 +2487,8 @@
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
         else if (tool === 'transform') stage.style.cursor = 'move';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
-        if (tool === 'transform') renderOverlay();
-        else refreshSelectionHandles();
+        refreshSelectionHandles();
+        refreshTransformFrame();
       }
       function setAltHeld(held) {
         if (altHeld === held) return;
@@ -2462,7 +2499,7 @@
       function trackClonePointer(e) {
         clonePointer = { clientX: e.clientX, clientY: e.clientY };
         syncModifiers(e);
-        if (tool === 'clone') refreshCloneIndicators();
+        if (tool === 'clone' && !gesture) refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
@@ -2546,6 +2583,7 @@
         renderOverlay();
       }
       function clearMask() {
+        if (gesture || loadingProject) return;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         mc.clearRect(0, 0, mask.width, mask.height);
@@ -2853,7 +2891,7 @@
         const layerId = activeId;
         const key = version + ':' + layerId;
         const valid = () =>
-          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart';
+          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart' && !gesture;
         const scale = Math.min(1, 1024 / Math.max(w, h));
         const pw = Math.max(1, Math.round(w * scale));
         const ph = Math.max(1, Math.round(h * scale));
@@ -3121,17 +3159,30 @@
       function clearLayer() {
         lc.clearRect(0, 0, layer.width, layer.height);
       }
+      // Reuse the immutable undo canvas, avoiding a full ImageData copy per gesture.
+      // Mask only a temporary surface, not the accumulating stroke (soft edges must not fade).
+      const maskedStroke = makeCanvas();
       function composite(before, erase, opacity) {
-        ctx.putImageData(before, 0, 0);
+        ctx.clearRect(0, 0, image.width, image.height);
+        ctx.drawImage(before, 0, 0);
+        let strokeCanvas = layer;
         if (selected) {
-          lc.globalCompositeOperation = 'destination-in';
-          lc.drawImage(mask, 0, 0);
-          lc.globalCompositeOperation = 'source-over';
+          if (maskedStroke.width !== image.width || maskedStroke.height !== image.height) {
+            maskedStroke.width = image.width;
+            maskedStroke.height = image.height;
+          }
+          const maskContext = maskedStroke.getContext('2d');
+          maskContext.clearRect(0, 0, image.width, image.height);
+          maskContext.drawImage(layer, 0, 0);
+          maskContext.globalCompositeOperation = 'destination-in';
+          maskContext.drawImage(mask, 0, 0);
+          maskContext.globalCompositeOperation = 'source-over';
+          strokeCanvas = maskedStroke;
         }
         ctx.save();
         ctx.globalAlpha = opacity;
         ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-        ctx.drawImage(layer, 0, 0);
+        ctx.drawImage(strokeCanvas, 0, 0);
         ctx.restore();
         renderDocument();
       }
@@ -3228,6 +3279,8 @@
         }
         const handle = e.target.closest('[data-corner]');
         if (handle && e.button === 0) {
+          smartRequest++;
+          if (smartPending) finishSmart('Recognition cancelled.');
           startResize(e, p, handle.dataset.corner);
           return;
         }
@@ -3284,7 +3337,7 @@
         }
         g.documentBefore = prepareEdit();
         replaceActive({ text: null });
-        g.before = capture();
+        g.before = g.documentBefore.layers.find((item) => item.id === activeId).canvas;
         clearLayer();
         if (tool === 'clone') {
           sc.clearRect(0, 0, snapshot.width, snapshot.height);
@@ -3319,7 +3372,7 @@
         if (e.shiftKey && incrementalDrag(g)) g.axis = { origin: g.last, angle: null };
         refreshCloneIndicators();
       }
-      function move(e) {
+      function move(e, deferPreview = false) {
         const g = gesture;
         if (!g) return;
         if (g.pointerId !== e.pointerId) return;
@@ -3378,39 +3431,97 @@
           p = geometry.to;
         } else {
           if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY) {
-            refreshCloneIndicators();
+            if (!deferPreview) refreshCloneIndicators();
             return;
           }
           p = directionalPoint(g, p, e.shiftKey, g.last);
         }
         if (selections.has(g.kind)) {
           if (g.kind === 'lasso') g.points.push(p);
+        } else if (shapes.has(g.kind)) {
+          clearLayer();
+          shape(lc, g.kind, g.from ?? g.start, p, g);
+        } else if (g.kind === 'clone') cloneLine(g.last, p, g);
+        else stroke(lc, g.last, p, g.width, g.color);
+        g.last = p;
+        if (!deferPreview) paintGesture(g);
+      }
+      function paintGesture(g) {
+        if (selections.has(g.kind)) {
           renderOverlay();
           oc.save();
           oc.strokeStyle = '#fff';
           oc.lineWidth = 2 / zoom;
-          selectionPath(oc, g.kind, g.from ?? g.start, p, g.points);
+          selectionPath(oc, g.kind, g.from ?? g.start, g.last, g.points);
           oc.stroke();
           oc.strokeStyle = '#111';
           oc.lineWidth = 1 / zoom;
           oc.setLineDash([5 / zoom, 4 / zoom]);
           oc.stroke();
           oc.restore();
-        } else {
-          if (shapes.has(g.kind)) {
-            clearLayer();
-            shape(lc, g.kind, g.from ?? g.start, p, g);
-          } else if (g.kind === 'clone') cloneLine(g.last, p, g);
-          else stroke(lc, g.last, p, g.width, g.color);
-          composite(g.before, g.kind === 'eraser', g.opacity);
-        }
-        g.last = p;
+        } else composite(g.before, g.kind === 'eraser', g.opacity);
         refreshCloneIndicators();
+      }
+      // Preserve every freehand sample while limiting expensive previews to one per frame.
+      function createGestureQueue(request, cancel, consume) {
+        let frame = null;
+        let pending = [];
+        function flush() {
+          if (frame !== null) cancel(frame);
+          frame = null;
+          const batch = pending;
+          pending = [];
+          if (batch.length) consume(batch);
+        }
+        function discard() {
+          if (frame !== null) cancel(frame);
+          frame = null;
+          pending = [];
+        }
+        function enqueue(events, keepAll) {
+          if (keepAll) pending.push(...events);
+          else pending = events.slice(-1);
+          if (frame === null) frame = request(flush);
+        }
+        return { enqueue, flush, discard };
+      }
+      const gestureQueue = createGestureQueue(requestAnimationFrame, cancelAnimationFrame, (batch) => {
+        const g = gesture;
+        if (!g) return;
+        const freehand = incrementalDrag(g) && g.kind !== 'pan';
+        if (freehand) {
+          for (const event of batch) move(event, true);
+          paintGesture(g);
+        } else move(batch.at(-1));
+      });
+      function queueGestureMove(e) {
+        const g = gesture;
+        if (!g) return;
+        const freehand = incrementalDrag(g) && g.kind !== 'pan';
+        const samples = freehand ? e.getCoalescedEvents?.() : null;
+        const events = samples?.length
+          ? [
+              ...samples.map((sample) => ({
+                clientX: sample.clientX,
+                clientY: sample.clientY,
+                pointerId: e.pointerId,
+                shiftKey: e.shiftKey,
+                ctrlKey: e.ctrlKey,
+                metaKey: e.metaKey,
+              })),
+              e,
+            ]
+          : [e];
+        gestureQueue.enqueue(events, freehand);
       }
       function finish(e, cancel = false) {
         const g = gesture;
         if (!g || g.pointerId !== e.pointerId) return;
-        if (!cancel) move(e);
+        if (cancel) gestureQueue.discard();
+        else {
+          gestureQueue.flush();
+          move(e);
+        }
         gesture = null;
         if (g.kind === 'pan') {
           if (cancel) clonePointer = null;
@@ -3550,7 +3661,7 @@
           return;
         }
         trackClonePointer(e);
-        move(e);
+        queueGestureMove(e);
       });
       stage.addEventListener('pointerleave', () => {
         clonePointer = null;
@@ -3626,12 +3737,14 @@
         renderLayers();
       }
       function selectAll() {
+        if (gesture || loadingProject) return;
         applySelection((c) => {
           c.fillStyle = '#fff';
           c.fillRect(0, 0, mask.width, mask.height);
         }, 'replace');
       }
       function invert() {
+        if (gesture || loadingProject) return;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         if (!selected) {
@@ -5256,11 +5369,27 @@
           $('exportConfirm').disabled = false;
         }
       };
-      for (const b of document.querySelectorAll('[data-tool]'))
+      const toolShortcuts = {
+        b: 'brush',
+        p: 'pencil',
+        e: 'eraser',
+        c: 'clone',
+        t: 'text',
+        m: 'rectSelect',
+        l: 'lasso',
+        w: 'wand',
+        h: 'hand',
+        q: 'smart',
+        v: 'transform',
+      };
+      for (const b of document.querySelectorAll('[data-tool]')) {
+        const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
+        if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
         b.addEventListener('click', (e) => {
           choose(b.dataset.tool);
           if (e.detail > 0) stage.focus({ preventScroll: true });
         });
+      }
       for (const [id, suffix] of [
         ['size', ' px'],
         ['opacity', '%'],
@@ -5341,7 +5470,13 @@
         openFile(e.dataTransfer.files[0], true);
       });
       document.addEventListener('paste', (e) => {
-        if ($('exportDialog').open || aiDialog.open || upscaleDialog.open) return;
+        if (
+          $('exportDialog').open ||
+          aiDialog.open ||
+          upscaleDialog.open ||
+          e.target.closest('input,textarea,[contenteditable]')
+        )
+          return;
         const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
         if (file) {
           e.preventDefault();
@@ -5375,6 +5510,7 @@
           return;
         }
         if (exportDialog.open) return;
+        if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
         syncModifiers(e);
         refreshDragModifiers(e);
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
@@ -5383,7 +5519,8 @@
           cancelSmart();
           return;
         }
-        if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
+        if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
+        if (e.target.closest('button,a') && e.code === 'Space') return;
         if (smartKeyboard(e)) return;
         if (mod) {
           if (['+', '=', '-', '0', '1'].includes(key)) {
@@ -5415,7 +5552,7 @@
           refreshCloneIndicators();
           return;
         }
-        if (!gesture && !touches.size && (tool === 'hand' || space) && key.startsWith('arrow')) {
+        if (!gesture && !touches.size && (e.target === stage || space) && key.startsWith('arrow')) {
           e.preventDefault();
           const step = e.shiftKey ? 120 : 40;
           panTo(
@@ -5436,23 +5573,12 @@
           e.preventDefault();
           deleteSelection();
         } else {
-          const keys = {
-            b: 'brush',
-            p: 'pencil',
-            e: 'eraser',
-            c: 'clone',
-            t: 'text',
-            m: 'rectSelect',
-            l: 'lasso',
-            w: 'wand',
-            h: 'hand',
-            q: 'smart',
-            v: 'transform',
-          };
-          if (keys[key]) choose(keys[key]);
+          if (toolShortcuts[key] && !e.altKey && (e.target === stage || e.target.closest('.tools')))
+            choose(toolShortcuts[key]);
         }
       });
       document.addEventListener('keyup', (e) => {
+        if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
         syncModifiers(e);
         refreshDragModifiers(e);
         if (e.code === 'Space') {

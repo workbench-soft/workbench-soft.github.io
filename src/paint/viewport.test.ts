@@ -37,6 +37,7 @@ function setup() {
       refreshCloneIndicators: () => {},
       refreshSelectionHandles: () => {},
       refreshTransformFrame: () => {},
+      refreshSmartCursor: () => {},
       requestAnimationFrame: (callback: () => void) => {
         frames.set(++frameId, callback);
         return frameId;
