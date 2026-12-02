@@ -35,6 +35,71 @@ describe('Paint smart object selection', () => {
   });
 });
 
+describe('Paint selection interaction', () => {
+  const modeCode = html.slice(html.indexOf('      function maskMode('), html.indexOf('      // Selection bounds'));
+
+  it('honors the visible selection mode on touch and mouse without modifiers', () => {
+    for (const tool of ['smart', 'wand', 'rectSelect']) {
+      for (const value of ['replace', 'add', 'subtract']) {
+        const { maskMode } = runInNewContext(modeCode + '({ maskMode });', {
+          tool,
+          $: () => ({ value }),
+        });
+        expect(maskMode({})).toBe(value);
+      }
+    }
+  });
+
+  it('preserves keyboard overrides for point selection and shape constraints', () => {
+    for (const tool of ['smart', 'wand', 'rectSelect']) {
+      const { maskMode } = runInNewContext(modeCode + '({ maskMode });', {
+        tool,
+        $: () => ({ value: 'replace' }),
+      });
+      expect(maskMode({ altKey: true, shiftKey: true })).toBe('subtract');
+      expect(maskMode({ shiftKey: true })).toBe(tool === 'rectSelect' ? 'replace' : 'add');
+    }
+  });
+
+  it('invalidates pending AI selection when changing layers, including switching back', () => {
+    const layerCode = html.slice(html.indexOf('      function selectLayer('), html.indexOf('      function moveLayer('));
+    const context = {
+      gesture: null,
+      loadingProject: false,
+      layers: [{ id: 1 }, { id: 2 }],
+      activeId: 1,
+      smartRequest: 7,
+      source: null,
+      sampling: false,
+      settleOpacity: () => {},
+      bindActive: () => {},
+      updateGuide: () => {},
+      renderLayers: () => {},
+    };
+    const { selectLayer } = runInNewContext(layerCode + '({ selectLayer });', context);
+    selectLayer(1);
+    expect(context.smartRequest).toBe(7);
+    selectLayer(2);
+    selectLayer(1);
+    expect(context.smartRequest).toBe(9);
+  });
+
+  it('skips superseded queued AI inference requests', async () => {
+    const requests: number[] = [];
+    const self = { onmessage: (_event: { data: { id: number } }) => {}, postMessage: () => {} };
+    const handler = worker.slice(worker.indexOf('self.onmessage ='));
+    const { drain } = runInNewContext(
+      'let latestRequest = 0; let queue = Promise.resolve();' + handler + '({ drain: () => queue });',
+      { self, segment: ({ id }: { id: number }) => requests.push(id) },
+    );
+    self.onmessage({ data: { id: 1 } });
+    self.onmessage({ data: { id: 2 } });
+    self.onmessage({ data: { id: 3 } });
+    await drain();
+    expect(requests).toEqual([3]);
+  });
+});
+
 describe('Paint raster layers', () => {
   it('selects disconnected objects of the same color without selecting the background', () => {
     const rgba = new Uint8Array([255, 255, 255, 255, 0, 0, 0, 255, 255, 255, 255, 255]);

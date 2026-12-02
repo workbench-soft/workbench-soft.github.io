@@ -3,6 +3,7 @@ const modelId = 'Xenova/slimsam-77-uniform';
 let runtime;
 let cached;
 let queue = Promise.resolve();
+let latestRequest = 0;
 
 function bestObjectMask(data, scores, w, h, x, y) {
   const size = w * h;
@@ -60,13 +61,16 @@ async function segment({ id, key, rgba, w, h, x, y }) {
   const [masks] = await processor.post_process_masks(outputs.pred_masks, cached.original, cached.reshaped);
   const mask = bestObjectMask(masks.data, outputs.iou_scores.data, w, h, x, y);
   if (!mask) throw new Error('No object found at that point. Try clicking inside the object.');
-  self.postMessage({ id, w, h, mask }, [mask.buffer]);
+  if (id === latestRequest) self.postMessage({ id, w, h, mask }, [mask.buffer]);
 }
 
 self.onmessage = ({ data }) => {
+  latestRequest = data.id;
   queue = queue
-    .then(() => segment(data))
+    .then(() => {
+      if (data.id === latestRequest) return segment(data);
+    })
     .catch((error) => {
-      self.postMessage({ id: data.id, error: String(error?.message || error) });
+      if (data.id === latestRequest) self.postMessage({ id: data.id, error: String(error?.message || error) });
     });
 };
