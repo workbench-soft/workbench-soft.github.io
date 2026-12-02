@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — ブラウズと再生"
-description: "スマートフォン、PC、TV でシリーズ、オーディオブック、シーク、形式を操作。"
+title: Lumiere Player — ブラウズと再生
+description: スマートフォン、PC、TV でシリーズ、オーディオブック、シーク、形式を操作。
 ---
 
 [アプリ一覧](/apps/) · [Lumiere](/ja/#lumiere-player)

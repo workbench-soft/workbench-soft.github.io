@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workbench Soft ドキュメント"
-description: "Workbench Soft のアプリとツールの実用ガイド。"
+title: Workbench Soft ドキュメント
+description: Workbench Soft のアプリとツールの実用ガイド。
 ---
 
 ## ガイド

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner — 弦とチューニング"
-description: "6弦、7弦、8弦ギターを固定弦数で調律。"
+title: GuitarUp Tuner — 弦とチューニング
+description: 6弦、7弦、8弦ギターを固定弦数で調律。
 ---
 
 ## 設定

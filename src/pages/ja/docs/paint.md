@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio ガイド"
-description: "描画、レタッチ、レイヤー編集、ローカル AI 画像処理。"
+title: Paint Studio ガイド
+description: 描画、レタッチ、レイヤー編集、ローカル AI 画像処理。
 ---
 
 [Workbench Paint を開く](/paint/)。
