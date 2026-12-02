@@ -1293,6 +1293,7 @@
           <div class="dialog-actions">
             <button id="modelDownloadAll" type="button">Download all</button>
             <button id="modelPersist" type="button">Keep on device</button>
+            <button id="runtimeDelete" type="button">Delete runtime</button>
             <button id="modelDownloadCancel" type="button" hidden>Cancel download</button>
           </div>
           <progress id="modelDownloadProgress" max="1" hidden></progress>
@@ -4040,8 +4041,10 @@
         const stored = await cache?.match(key);
         if (stored) {
           const candidate = await stored.arrayBuffer();
-          if (await verifyModel(candidate, model.hash)) bytes = candidate;
-          else await cache.delete(key);
+          if (await verifyModel(candidate, model.hash)) {
+            if (!disk) return candidate;
+            bytes = candidate;
+          } else await cache.delete(key);
         }
         if (!bytes) {
           bytes = await downloadBytes(modelUrl(model), signal, progress);
@@ -4059,7 +4062,11 @@
           await cache?.delete(key);
         } else {
           if (!cache) throw new Error('Browser storage is unavailable. Allow site storage to save AI models.');
-          await cache.put(key, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.byteLength) } }));
+          try {
+            await cache.put(key, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.byteLength) } }));
+          } catch {
+            throw new Error('Could not save model. Free some browser storage and try again.');
+          }
         }
         return bytes;
       }
@@ -4072,8 +4079,13 @@
           const cached = await cache?.match(key);
           const bytes = cached ? await cached.arrayBuffer() : await downloadBytes(url, signal, progress);
           if (!bytes.byteLength) throw new Error('Empty neural runtime file.');
+          if (signal?.aborted) throw new DOMException('Download cancelled.', 'AbortError');
           if (!cached && cache) {
-            await cache.put(key, new Response(bytes, { headers: { 'Content-Length': String(bytes.byteLength) } }));
+            try {
+              await cache.put(key, new Response(bytes, { headers: { 'Content-Length': String(bytes.byteLength) } }));
+            } catch {
+              throw new Error('Could not save the neural runtime. Free some browser storage and try again.');
+            }
           }
           assets[file] = bytes;
         }
@@ -4121,6 +4133,7 @@
             (runtimeCount === runtimeFiles.length ? ' ready' : ' not fully downloaded');
           $('modelPersist').disabled = Boolean(persisted || modelDownload || upscaleJob || !navigator.storage?.persist);
           $('modelDownloadAll').disabled = Boolean(modelDownload || upscaleJob);
+          $('runtimeDelete').disabled = Boolean(modelDownload || upscaleJob || !runtimeCount);
         } catch (error) {
           $('modelStorageInfo').textContent = error.message || 'Could not inspect model storage.';
         }
@@ -4149,6 +4162,8 @@
         progress.removeAttribute('value');
         $('modelDownloadCancel').hidden = false;
         $('upscaleStart').disabled = true;
+        // Request durable browser storage directly from the user's download action.
+        void navigator.storage?.persist?.().catch(() => false);
         try {
           await refreshModelManager();
           for (const id of ids) {
@@ -4173,6 +4188,7 @@
         if (modelDownload || upscaleJob) return;
         const controller = new AbortController();
         modelDownload = controller;
+        $('upscaleStart').disabled = true;
         try {
           await refreshModelManager();
           if (localModelStorage) {
@@ -4432,6 +4448,23 @@
       $('modelDownloadAll').onclick = () => prepareModels(Object.keys(upscaleModels));
       $('modelDownloadCancel').onclick = () => modelDownload?.abort();
       $('modelPersist').onclick = requestModelPersistence;
+      $('runtimeDelete').onclick = async () => {
+        if (modelDownload || upscaleJob) return;
+        modelDownload = new AbortController();
+        $('upscaleStart').disabled = true;
+        try {
+          await refreshModelManager();
+          const cache = await openModelCache();
+          for (const file of runtimeFiles) await cache?.delete(location.origin + '/paint/runtime-cache/1.22.0/' + file);
+          $('modelDownloadStatus').textContent = 'Neural runtime removed. Models are retained.';
+        } catch (error) {
+          $('modelDownloadStatus').textContent = error.message;
+        } finally {
+          modelDownload = null;
+          upscaleOptions();
+          await refreshModelManager();
+        }
+      };
       $('upscaleModel').onchange = upscaleOptions;
       $('upscaleFactor').onchange = upscaleOptions;
       $('upscaleClose').onclick = closeUpscale;
@@ -4476,6 +4509,7 @@
         const scale = Number($('upscaleFactor').value);
         const id = $('upscaleModel').value;
         const model = upscaleModels[id];
+        void navigator.storage?.persist?.().catch(() => false);
         const controller = new AbortController();
         const job = { controller, worker: null, url: null };
         let url, worker;
