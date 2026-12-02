@@ -47,6 +47,7 @@
             <path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-9h16l-3 9Z" /></svg
           ><span>Open</span>
         </button>
+        <button id="recentFiles" aria-label="Recent files" title="Recent files">Recent</button>
         <input id="file" type="file" accept="image/*" hidden />
       </div>
       <div class="commands history" role="group" aria-label="History">
@@ -420,13 +421,14 @@
             <button id="projectOpen">Open project</button>
           </div>
           <details id="recoveryPanel">
-            <summary>Local recovery</summary>
+            <summary>Recent files and autosave</summary>
             <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
-            <label><input id="recoveryEnabled" type="checkbox" checked /> Keep local recovery drafts</label>
-            <select id="recoveryDraft" aria-label="Recovery draft" disabled></select>
+            <label><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects locally</label>
+            <select id="recoveryDraft" aria-label="Recent file" disabled></select>
             <div class="layer-actions">
-              <button id="recoveryOpen" disabled>Recover draft</button>
-              <button id="recoveryDelete" disabled>Delete draft</button>
+              <button id="recoveryOpen" disabled>Open recent</button>
+              <button id="recoveryDelete" disabled>Remove recent</button>
+              <button id="resetOriginal" disabled>Revert to original</button>
             </div>
           </details>
           <input id="layerFile" type="file" accept="image/*" hidden />
@@ -811,7 +813,10 @@
       let revision = Symbol(),
         savedRevision = revision,
         documentGeneration = Symbol();
-      const recoveryId = globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
+      const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
+      let recoveryId = makeProjectId(),
+        projectName = 'Untitled',
+        originalState = null;
       let recoveryDb,
         recoveryTimer = 0,
         recoveryReady = false,
@@ -832,7 +837,7 @@
         return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
       }
       function warnBeforeUnload(event) {
-        if (!hasUnsavedChanges()) return;
+        if (!hasUnsavedChanges() || (recoveryReady && recoverySavedRevision === revision && !opacityEdit)) return;
         event.preventDefault();
         event.returnValue = '';
       }
@@ -848,12 +853,16 @@
         savedRevision = revision;
         refreshDirtyState();
       }
-      function confirmDiscard(message) {
+      async function confirmDiscard(message) {
         settleOpacity();
+        if (originalState && recoveryReady && $('recoveryEnabled').checked) {
+          if (await flushRecovery(true)) return true;
+          return confirm('Local autosave failed. ' + message);
+        }
         return !hasUnsavedChanges() || confirm(message);
       }
       function documentState() {
-        return { layers: layers.slice(), activeId, revision };
+        return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
       }
       function bindActive() {
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
@@ -1149,7 +1158,7 @@
           say('Could not save the layered project.');
         }
       };
-      // Drafts are separate per editor tab. Only the current tab's draft is removed on save or discard.
+      // Local projects keep their original, current state and bounded undo/redo history.
       function recoveryRequest(mode, action) {
         return runRecoveryTransaction(recoveryDb, mode, action);
       }
@@ -1157,20 +1166,23 @@
         $('recoveryStatus').textContent = message;
       }
       function recoveryError() {
-        recoveryStatus('Local recovery unavailable. Save a project file to keep your work.');
+        recoveryStatus('Local autosave failed. Save a project file to keep your work.');
       }
       async function refreshRecoveryDrafts() {
         if (!recoveryReady) return 0;
         const entries = await listRecoveryDrafts(recoveryDb, recoveryId);
         const select = $('recoveryDraft');
         const selectedId = select.value;
-        select.replaceChildren(...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)));
+        select.replaceChildren(
+          ...entries.map(({ id, name, updated }) => new Option(
+            (name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id,
+          )),
+        );
         if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
         select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
         return entries.length;
       }
-      // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
-      // Weak keys release cached PNGs when the document and undo history release their canvases.
+      // Reuse PNG encoding across unchanged copy-on-write layer canvases.
       const recoveryPngs = new WeakMap();
       async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
         let png = recoveryPngs.get(canvas);
@@ -1190,73 +1202,90 @@
           throw error;
         }
       }
+      async function encodeRecoveryState(state, pixels) {
+        const encoded = [];
+        for (const item of state.layers) {
+          if (!pixels.has(item.canvas)) pixels.set(item.canvas, pixels.size);
+          encoded.push({ ...(await encodeRecoveryLayer(item)), pixelId: pixels.get(item.canvas) });
+        }
+        return {
+          format: 'workbench-paint',
+          version: 1,
+          width: state.width,
+          height: state.height,
+          active: state.layers.findIndex((item) => item.id === state.activeId),
+          layers: encoded,
+          resized: resizeHistory.has(state),
+        };
+      }
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
         return recoveryQueue;
       }
-      function scheduleRecovery() {
-        if (!recoveryReady) return;
-        if (!$('recoveryEnabled').checked || !hasUnsavedChanges()) {
-          clearTimeout(recoveryTimer);
-          recoveryTimer = 0;
-          if (recoverySavedRevision !== null || recoverySaving) {
-            recoverySavedRevision = null;
-            queueRecovery(async () => {
-              await recoveryRequest('readwrite', (store) => store.delete(recoveryId));
-              recoverySavedRevision = null;
-              recoveryStatus('Recovery draft cleared.');
-              await refreshRecoveryDrafts();
-            });
-          }
-          return;
-        }
-        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit))
-          recoveryTimer = setTimeout(flushRecovery, 1000);
+      function startRecent(name) {
+        projectName = name || 'Untitled';
+        originalState = documentState();
+        recoverySavedRevision = null;
+        $('resetOriginal').disabled = false;
+        scheduleRecovery();
       }
-      function flushRecovery() {
+      function scheduleRecovery() {
+        if (!recoveryReady || !$('recoveryEnabled').checked || !originalState) return;
+        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit)) {
+          recoveryStatus('Saving ' + projectName + ' locally…');
+          recoveryTimer = setTimeout(flushRecovery, 350);
+        }
+      }
+      async function flushRecovery(force = false) {
         clearTimeout(recoveryTimer);
         recoveryTimer = 0;
-        if (!recoveryReady || !$('recoveryEnabled').checked || !hasUnsavedChanges() || recoverySaving) return;
-        if (gesture || loadingProject || opacityEdit) {
-          scheduleRecovery();
-          return;
+        if (!originalState) return true;
+        if (!recoveryReady || !$('recoveryEnabled').checked) return false;
+        if (recoverySaving) {
+          await recoveryQueue;
+          if (force && revision !== recoverySavedRevision) return flushRecovery(true);
+          return revision === recoverySavedRevision;
         }
-        if (revision === recoverySavedRevision) return;
+        if (gesture || (!force && loadingProject) || opacityEdit) {
+          scheduleRecovery();
+          return false;
+        }
+        if (revision === recoverySavedRevision) return true;
         const state = documentState();
         const generation = documentGeneration;
-        const width = image.width;
-        const height = image.height;
+        const id = recoveryId;
+        const name = projectName;
+        const original = originalState;
+        const past = history.slice();
+        const next = future.slice();
         recoverySaving = true;
-        queueRecovery(async () => {
-          let failed = false;
+        let committed = false;
+        await queueRecovery(async () => {
           try {
-            const encoded = [];
-            for (const item of state.layers) encoded.push(await encodeRecoveryLayer(item));
-            if (generation !== documentGeneration || !hasUnsavedChanges() || !$('recoveryEnabled').checked) return;
+            const pixels = new Map();
+            const project = await encodeRecoveryState(state, pixels);
+            const baseline = await encodeRecoveryState(original, pixels);
+            const undo = [];
+            const redo = [];
+            for (const entry of past) undo.push(await encodeRecoveryState(entry, pixels));
+            for (const entry of next) redo.push(await encodeRecoveryState(entry, pixels));
+            if (generation !== documentGeneration || !$('recoveryEnabled').checked) return;
             await recoveryRequest('readwrite', (store) =>
-              store.put({
-                id: recoveryId,
-                updated: Date.now(),
-                project: {
-                  format: 'workbench-paint',
-                  version: 1,
-                  width,
-                  height,
-                  active: state.layers.findIndex((item) => item.id === state.activeId),
-                  layers: encoded,
-                },
-              }),
+              store.put({ id, name, updated: Date.now(), project, baseline, undo, redo }),
             );
+            if (generation !== documentGeneration) return;
             recoverySavedRevision = state.revision;
-            recoveryStatus('Draft saved locally. Save project to keep a separate file.');
-          } catch (error) {
-            failed = true;
+            committed = true;
+            recoveryStatus('Saved locally: ' + name + '. Original and undo/redo retained.');
+          } catch {
             recoveryError();
           } finally {
             recoverySaving = false;
-            if (!failed) scheduleRecovery();
+            if (committed) scheduleRecovery();
           }
         });
+        if (force && committed && revision !== recoverySavedRevision) return flushRecovery(true);
+        return committed;
       }
       async function initRecovery() {
         try {
@@ -1272,19 +1301,25 @@
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
           if (count) $('recoveryPanel').open = true;
-          recoveryStatus(count ? 'Previous drafts are available in this browser.' : 'Recovery stays in this browser.');
+          recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
           scheduleRecovery();
         } catch {
           recoveryError();
         }
       }
+      $('recentFiles').onclick = () => {
+        $('recoveryPanel').open = true;
+        $('recoveryPanel').scrollIntoView({ block: 'nearest' });
+        $('recoveryDraft').focus();
+      };
       $('recoveryEnabled').onchange = () => {
         try {
           localStorage.setItem('paint-local-recovery', $('recoveryEnabled').checked ? 'on' : 'off');
         } catch {
           // The setting still applies for this tab.
         }
-        scheduleRecovery();
+        if ($('recoveryEnabled').checked) scheduleRecovery();
+        else recoveryStatus('Autosave paused. Existing recent projects are retained.');
       };
       $('recoveryPanel').addEventListener('toggle', () => {
         if ($('recoveryPanel').open) refreshRecoveryDrafts().catch(recoveryError);
@@ -1295,22 +1330,26 @@
       };
       $('recoveryDelete').onclick = () => {
         const id = $('recoveryDraft').value;
-        if (!id || !confirm('Permanently delete this local recovery draft?')) return;
+        if (!id || !confirm('Permanently remove this local project and its edit history?')) return;
         queueRecovery(async () => {
           await recoveryRequest('readwrite', (store) => store.delete(id));
           await refreshRecoveryDrafts();
-          recoveryStatus('Recovery draft deleted.');
+          recoveryStatus('Recent project removed.');
         });
       };
-      async function openProject(file, draftId = null) {
-        if (gesture || loadingProject) return;
-        loadingProject = true;
-        try {
-          if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
-          const p = draftId
-            ? (await recoveryRequest('readonly', (store) => store.get(draftId)))?.project
-            : JSON.parse(await file.text());
-          if (!p) throw Error('Recovery draft is no longer available.');
+      $('resetOriginal').onclick = () => {
+        if (!originalState || gesture || loadingProject) return;
+        settleOpacity();
+        if (!confirm('Revert to the original? You can undo this action.')) return;
+        const before = documentState();
+        restore(originalState);
+        clearMask();
+        remember(before);
+        say('Reverted to original. Undo restores your edits.');
+        void flushRecovery();
+      };
+      async function decodeRecoveryState(p, draftId, pixels = new Map()) {
+          if (!p) throw Error('Project is no longer available.');
           const w = p.width,
             h = p.height;
           if (
@@ -1344,16 +1383,24 @@
                 : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
             )
               throw Error('Invalid layer data.');
-            const bitmap = new Image();
-            const url = draftId ? URL.createObjectURL(m.png) : m.png;
             const item = newLayer(m.name.slice(0, 120), w, h);
-            try {
-              bitmap.src = url;
-              await bitmap.decode();
-              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
-              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-            } finally {
-              if (draftId) URL.revokeObjectURL(url);
+            const key = draftId && Number.isInteger(m.pixelId) ? m.pixelId : null;
+            const shared = key === null ? null : pixels.get(key);
+            if (shared) {
+              if (shared.width !== w || shared.height !== h) throw Error('Incorrect layer size.');
+              item.canvas = shared;
+            } else {
+              const bitmap = new Image();
+              const url = draftId ? URL.createObjectURL(m.png) : m.png;
+              try {
+                bitmap.src = url;
+                await bitmap.decode();
+                if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
+                item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
+                if (key !== null) pixels.set(key, item.canvas);
+              } finally {
+                if (draftId) URL.revokeObjectURL(url);
+              }
             }
             restored.push({
               ...item,
@@ -1364,22 +1411,51 @@
               text: validText(m.text) ? m.text : null,
             });
           }
-          if (!confirmDiscard('Open project? Unsaved changes will be lost.')) return;
-          resetCanvas(w, h);
-          layers = restored;
-          activeId = restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id;
-          bindActive();
-          renderDocument();
-          renderLayers();
+          const state = {
+            width: w,
+            height: h,
+            layers: restored,
+            activeId: restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id,
+            revision: Symbol(),
+          };
+          if (p.resized) resizeHistory.add(state);
+          return state;
+      }
+      async function openProject(file, draftId = null) {
+        if (gesture || loadingProject) return;
+        loadingProject = true;
+        try {
+          if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
+          const record = draftId ? await recoveryRequest('readonly', (store) => store.get(draftId)) : null;
+          const project = draftId ? record?.project : JSON.parse(await file.text());
+          const pixels = new Map();
+          const current = await decodeRecoveryState(project, draftId, pixels);
+          const baseline = record?.baseline ? await decodeRecoveryState(record.baseline, draftId, pixels) : current;
+          const past = [];
+          const next = [];
+          for (const entry of (record?.undo || []).slice(-25)) past.push(await decodeRecoveryState(entry, draftId, pixels));
+          for (const entry of (record?.redo || []).slice(-25)) next.push(await decodeRecoveryState(entry, draftId, pixels));
+          if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+          resetCanvas(current.width, current.height);
+          restore(current);
+          originalState = baseline;
+          history = past;
+          future = next;
+          projectName = record?.name || file?.name || 'Recovered artwork';
           if (draftId) {
-            revision = Symbol();
-            refreshDirtyState();
-            say('Draft recovered. Save project to keep an editable file.');
-          } else say('Layered project opened.');
+            recoveryId = draftId;
+            recoverySavedRevision = current.revision;
+          } else recoverySavedRevision = null;
+          $('resetOriginal').disabled = false;
+          markSaved();
+          refreshHistory();
+          await refreshRecoveryDrafts();
+          say(draftId ? 'Recent project opened with its edit history.' : 'Layered project opened.');
         } catch (err) {
           say(err.message || 'Could not open project.');
         } finally {
           loadingProject = false;
+          scheduleRecovery();
         }
       }
       function refreshHistory() {
@@ -1390,6 +1466,10 @@
         return ctx.getImageData(0, 0, image.width, image.height);
       }
       function remember(before) {
+        if (!originalState) {
+          originalState = before;
+          $('resetOriginal').disabled = false;
+        }
         revision = Symbol();
         history.push(before);
         future = [];
@@ -1403,6 +1483,13 @@
         refreshDirtyState();
       }
       function resetCanvas(w, h) {
+        clearTimeout(recoveryTimer);
+        recoveryTimer = 0;
+        recoveryId = makeProjectId();
+        recoverySavedRevision = null;
+        originalState = null;
+        projectName = 'Untitled';
+        $('resetOriginal').disabled = true;
         documentGeneration = Symbol();
         revision = Symbol();
         for (const c of [image, overlay, layer, mask, snapshot]) {
@@ -1428,6 +1515,15 @@
         fit();
       }
       function restore(state) {
+        const sizeChanged = image.width !== state.width || image.height !== state.height;
+        if (sizeChanged) {
+          for (const c of [image, overlay, layer, mask, snapshot]) {
+            c.width = state.width;
+            c.height = state.height;
+          }
+          selected = false;
+          selectionBounds = null;
+        }
         revision = state.revision;
         layers = state.layers.slice();
         activeId = state.activeId;
@@ -1437,6 +1533,9 @@
         updateGuide();
         renderDocument();
         renderLayers();
+        if (tool === 'transform') transformBounds = pixelBounds(activeLayer().canvas);
+        renderOverlay();
+        if (sizeChanged) fit();
         refreshDirtyState();
       }
       function undo() {
@@ -3056,7 +3155,7 @@
         const generation = documentGeneration;
         const url = URL.createObjectURL(file);
         const img = new Image();
-        img.onload = () => {
+        img.onload = async () => {
           try {
             const w = img.naturalWidth,
               h = img.naturalHeight;
@@ -3076,11 +3175,14 @@
               addLayer(canvas, file.name || 'Imported image');
               return;
             }
-            if (!confirmDiscard('Replace the current image? Unsaved changes will be lost.')) return;
+            if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
+            if (generation !== documentGeneration || gesture || loadingProject) return;
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
             renderDocument();
             renderLayers();
+            startRecent(file.name);
+            void refreshRecoveryDrafts().catch(recoveryError);
             say('Image opened locally.');
           } finally {
             URL.revokeObjectURL(url);
@@ -3092,7 +3194,7 @@
         };
         img.src = url;
       }
-      function newImage() {
+      async function newImage() {
         if (gesture || loadingProject) return;
         const width = prompt('Canvas width in pixels', '960');
         if (width === null) return;
@@ -3112,12 +3214,14 @@
           say('Enter a valid size, up to 8 megapixels.');
           return;
         }
-        if (!confirmDiscard('Create a blank image? Unsaved changes will be lost.')) return;
+        if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
         renderDocument();
         renderLayers();
+        startRecent('Untitled ' + w + ' × ' + h);
+        void refreshRecoveryDrafts().catch(recoveryError);
       }
       const aiDialog = $('aiDialog');
       let aiRequest = null;
@@ -3689,14 +3793,15 @@
       $('upscaleUse').onclick = () => {
         const canvas = upscaleResult;
         if (!canvas || canvas.width * canvas.height > maxPixels) return;
-        if (!confirmDiscard('Open the upscaled flattened image? Unsaved changes will be lost.')) return;
-        resetCanvas(canvas.width, canvas.height);
-        ctx.drawImage(canvas, 0, 0);
-        renderDocument();
-        renderLayers();
+        if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
+        const before = documentState();
+        const item = newLayer('Upscaled image', canvas.width, canvas.height);
+        item.canvas.getContext('2d').drawImage(canvas, 0, 0);
+        restore({
+          width: canvas.width, height: canvas.height, layers: [item], activeId: item.id, revision: Symbol(),
+        });
+        remember(before);
         closeUpscale();
-        revision = Symbol();
-        refreshDirtyState();
         say('Opened upscaled image. Save or export to keep it.');
       };
       async function upscaleWithSeedVR2() {
@@ -4233,7 +4338,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           if (!gesture) settleOpacity();
-          flushRecovery();
+          void flushRecovery();
         } else refreshRecoveryDrafts().catch(recoveryError);
       });
       resetCanvas(960, 600);
