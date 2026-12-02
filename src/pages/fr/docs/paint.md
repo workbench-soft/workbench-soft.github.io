@@ -1,0 +1,39 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Paint Studio — guide"
+description: "Dessiner, retoucher, gérer des calques et améliorer des images localement avec l’IA."
+---
+
+[Ouvrir Workbench Paint](/paint/).
+
+## Dessin et retouche
+
+Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, rectangle, ellipse ou flèche et réglez les propriétés. Pour le tampon de duplication, maintenez Alt (Option sur Mac), cliquez sur la source, puis peignez à destination. Le cercle source suit le décalage ; le contour progressif adoucit les bords. Shift contraint les traits à huit directions, les lignes à 45 degrés et permet carrés et cercles. Ctrl (Command) dessine depuis le centre. Text (T) permet le texte multiligne, la police, la taille, la couleur, l’opacité, le gras et l’italique.
+
+## Sélection et transformation
+
+Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du premier plan/arrière-plan par couleur. Remplacez, ajoutez ou soustrayez la sélection ; Shift ajoute et Alt soustrait avec la baguette. Extrayez les pixels sur un calque séparé, déplacez-les ou redimensionnez-les par les poignées. Shift conserve les proportions ; Ctrl/Command redimensionne autour du centre. La sélection n’est pas une reconnaissance sémantique. Le texte raster reste constitué de pixels ; créez un calque de texte pour saisir des caractères. Pas d’OCR ni d’identification automatique de police.
+
+## Calques et navigation
+
+Choisissez le calque actif, son ordre, sa visibilité, son verrouillage, son opacité et son mode de fusion. Annulation et rétablissement restaurent l’historique. Le projet conserve les calques ; l’export aplatit le rendu visible. Déplacez la toile depuis la zone vide, avec Espace ou le bouton central. La molette zoome autour du pointeur ou déplace selon le réglage. Ajustement, taille réelle, pincement à deux doigts et flèches de l’outil Main modifient la vue, pas la résolution.
+
+## Export
+
+Export ou Ctrl/Command+S ouvre l’export PNG, JPEG ou WebP. Réglez dimensions ou préréglage, proportions, qualité et fond. JPEG ne conserve pas la transparence. Enregistrez le projet séparément pour poursuivre l’édition.
+
+## Retouche locale et suppression d’objets
+
+Sélectionnez la zone sur un calque modifiable et choisissez Inpaint selection. Local repair (smooth, free) reconstruit les fonds lisses ; Local repair (texture, free) cherche une texture proche et revient à la méthode lisse si nécessaire. Réglez la fusion des bords. Les deux modes traitent les pixels dans le navigateur, sans envoi d’image, compte ni téléchargement de modèle. Ils ne comprennent pas les instructions textuelles et ne garantissent pas la reconstruction sémantique. Annulez pour retrouver l’original.
+
+## Agrandissement IA
+
+Choisissez AI upscale, le modèle Real-ESRGAN adapté aux photos, à l’animation ou à la vidéo et le facteur disponible 2× ou 4×. Le modèle est téléchargé à la première utilisation, puis exécuté localement dans un worker via WebGPU ou CPU. Les grandes images demandent temps et mémoire. Show original compare ; Save PNG enregistre ; Open as new image remplace explicitement le document par un résultat aplati. Générer ou exporter la prévisualisation ne modifie pas les calques. Vérifiez les détails que l’IA peut inventer.
+
+## Enregistrement
+
+Save project conserve le document modifiable et marque sa révision enregistrée. Un export ne fait pas de même. Ouvrir, remplacer, créer ou quitter peut afficher un avertissement de modifications non enregistrées.
+
+## Gemini privé (lancement local uniquement)
+
+Dans l’éditeur local, sélectionnez une zone modifiable, décrivez le remplacement dans AI fill et lancez. Le service reçoit le contexte recadré et le masque ; le résultat se fond uniquement dans la sélection et s’annule en une étape. Annulez si nécessaire ; une réponse obsolète ne peut écraser un document modifié. Un exécuteur local authentifié avec quota est requis, inaccessible à l’éditeur public. N’envoyez pas d’images confidentielles sans autorisation.

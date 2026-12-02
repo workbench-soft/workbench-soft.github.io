@@ -1,0 +1,29 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Lumiere Player — navigation et lecture"
+description: "Séries, livres audio, recherche de position et formats sur téléphone, ordinateur et TV."
+---
+
+[Catalogue](/apps/) · [Lumiere](/fr/#lumiere-player)
+
+## Séries et reprise
+
+Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lance pas la lecture. La reprise regroupe l’historique par série et ouvre la dernière saison regardée, même après le dernier épisode. Sélectionnez un épisode explicitement. Android/Google TV ouvre la saison indexée ou le dossier reconnu des épisodes lus directement ; webOS et ordinateur ouvrent le dossier. Un ancien historique Android sans dossier parent peut être irrésolvable. Films et livres audio reprennent normalement. X et confirmation retirent un élément et réinitialisent sa position.
+
+## Livres audio
+
+Le livre courant apparaît dans une grande carte de reprise. Ouvrez-le pour ses chapitres : repères intégrés si disponibles, sinon fichiers. Choisir un chapitre lance son début. Les barres du livre et du chapitre sont indépendantes ; webOS peut estimer les durées inconnues. Les commandes appariées avancent/reculent de 10 ou 30 secondes ou changent de chapitre/livre. Les changements de chapitre/livre exigent confirmation, pas les sauts temporels.
+
+## Recherche de position
+
+Glissez sur la barre ou utilisez la télécommande. L’image principale reste en taille normale sur sa position initiale ; un aperçu séparé montre la cible si possible. LG webOS affiche l’heure cible plutôt que de solliciter un deuxième décodeur natif. Relâcher effectue un seul saut et restaure l’état lecture/pause précédent.
+
+## Son LG webOS
+
+En cas de distorsion tandis que l’image avance, essayez Audio → Resync audio. Ce petit saut préserve piste, vitesse et intention de lecture. Le travail en arrière-plan est limité et une récupération bornée est tentée en cas de blocage confirmé du décodeur. Aucune garantie pour un défaut matériel particulier.
+
+## Formats et fichiers externes
+
+Les badges colorés MP3, MKV, etc. complètent jaquettes et indicateurs sur Android et l’interface commune ordinateur/webOS. Android, Google TV, Windows et macOS ajoutent les fichiers accessibles du même type au dossier lors d’une ouverture externe, à partir du fichier choisi. Si Android n’autorise qu’un fichier, seul celui-ci est lu. LG webOS ne prend pas en charge l’ouverture externe.
+
+Sous Android, changer d’application ou verrouiller l’écran ne met plus automatiquement la vidéo en pause. Pause et sortie restent normales ; l’OS peut terminer l’activité faute de mémoire. Musique et livres audio conservent leur comportement audio.
