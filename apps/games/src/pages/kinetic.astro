@@ -1,0 +1,94 @@
+---
+import { LEVELS } from '../shared/machine-levels.ts';
+import { PARTS } from '../shared/machine.ts';
+import '../styles/kinetic.css';
+const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform', ramp: 'Ramp', bumper: 'Bouncer', wheel: 'Motor wheel', paddle: 'Motor arm' };
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111923" />
+    <meta name="description" content="Build impossible chain reactions together in a shared physics workshop." />
+    <title>Kinetic Studio — Workbench Games</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
+      <div class="mission"><label for="level">MISSION</label><select id="level"><option value="-1">Free workshop</option>{LEVELS.map((level, i) => <option value={i}>{String(i + 1).padStart(2, '0')} / {level.title}</option>)}</select></div>
+      <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
+    </header>
+    <main>
+      <aside class="library">
+        <div class="eyebrow">01 / BUILD</div>
+        <h1>Parts library</h1>
+        <p>Pick a part and place it anywhere on your workbench.</p>
+        <div class="parts">
+          {Object.entries(PARTS).map(([kind, p]) => (
+            <button class="part" data-kind={kind} aria-pressed="false">
+              <svg viewBox="0 0 100 64" aria-hidden="true">
+                {p.round ? <circle cx="50" cy="32" r={kind === 'wheel' ? 24 : 17} fill={p.color} /> :
+                  <rect x={50 - Math.min(76, p.w / 2) / 2} y={32 - Math.min(48, p.h / 2) / 2}
+                    width={Math.min(76, p.w / 2)} height={Math.min(48, p.h / 2)} rx="3" fill={p.color}
+                    transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''} />}
+                {kind === 'wheel' || kind === 'paddle' ? <circle cx="50" cy="32" r="5" fill="#111923" /> : null}
+              </svg>
+              <span>{names[kind as keyof typeof names]}</span>
+              <small>{kind === 'wheel' || kind === 'paddle' ? 'POWER' : p.fixed ? 'STRUCTURE' : 'MOVING'}</small>
+            </button>
+          ))}
+        </div>
+        <div class="connect"><span class="eyebrow">02 / CONNECT</span><button id="link" aria-pressed="false">＋ Spring connector</button><p>Pick two parts to connect them.</p></div>
+      </aside>
+      <section class="workbench" aria-label="Mechanism workbench">
+        <div class="canvas-top">
+          <span class="chip">● WORKBENCH · <b id="mode">EDIT</b></span>
+          <div class="tools">
+            <button id="select" aria-label="Select and move" title="Select (V)" aria-pressed="true">↖</button>
+            <button id="pan" aria-label="Pan canvas" title="Pan (H)" aria-pressed="false">✥</button>
+            <button id="orbit" aria-pressed="false" aria-label="Toggle 3D orbit view" title="3D — drag to orbit">3D</button>
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="zoom-reset" aria-label="Fit view">Fit</button>
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="objective" id="objective" hidden><span class="eyebrow">MISSION OBJECTIVE</span><strong id="objective-title"></strong><p id="objective-copy"></p></div>
+        <div class="victory" id="victory" role="status" hidden><span class="victory-icon">✦</span><span class="eyebrow">MISSION COMPLETE</span><strong>Beautifully engineered.</strong><p>One machine. One shared victory.</p><button id="next-level" class="primary">Next mission →</button></div>
+        <canvas id="board" tabindex="0" aria-label="Shared physics canvas. Select a part to place it."></canvas>
+        <div id="notice" role="status">Build something extraordinary, together.</div>
+        <div class="transport">
+          <button id="reset" aria-label="Reset simulation" title="Reset simulation">↶</button>
+          <button id="play" class="primary">▶ Run machine</button>
+          <button id="pause" aria-label="Pause simulation">Ⅱ</button>
+        </div>
+      </section>
+      <aside class="inspector">
+        <div class="eyebrow">03 / REFINE</div>
+        <h2>Inspector</h2>
+        <p id="selection">No part selected</p>
+        <div class="field">Position X <output id="pos-x">—</output></div>
+        <div class="field">Position Y <output id="pos-y">—</output></div>
+        <div class="field">Rotation <output id="angle">—</output></div>
+        <div class="two"><button id="rotate-left" aria-label="Rotate left">↶ 15°</button><button id="rotate-right" aria-label="Rotate right">↷ 15°</button></div>
+        <button id="duplicate">Duplicate</button>
+        <button id="delete" class="danger">Delete part</button>
+        <hr />
+        <div class="eyebrow">ROOM DETAILS</div>
+        <div class="field">Parts <output id="count">0</output></div>
+        <div class="field">Physics <output>60 Hz</output></div>
+        <p>Your blueprint is saved automatically in the shared room.</p>
+        <a href="/games/kinetic/">New workshop ↗</a>
+        <hr />
+        <div class="eyebrow">SHORTCUTS</div>
+        <p class="keys"><kbd>V</kbd> Select <kbd>H</kbd> Pan<br /><kbd>R</kbd> Rotate <kbd>Del</kbd> Delete<br /><kbd>Space</kbd> Run / pause</p>
+      </aside>
+    </main>
+    <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
+    <script>
+      import { start } from '../kinetic/editor.ts';
+      start();
+    </script>
+  </body>
+</html>

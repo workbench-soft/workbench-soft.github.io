@@ -3,6 +3,7 @@ import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
 
 export { RoomObject } from './room-object.ts';
+export { MachineRoom } from './machine-room.ts';
 
 const ROOM_PATH = new RegExp(`^${BASE}/(ws|r)/([A-Za-z0-9]+)/?$`);
 
@@ -11,6 +12,14 @@ export default {
     const url = new URL(request.url);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
+
+    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})\/?$/);
+    if (machine) {
+      if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+      if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
+      const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
+      return binding.get(binding.idFromName(machine[1])).fetch(request);
+    }
 
     const [, kind, raw] = url.pathname.match(ROOM_PATH) ?? [];
     const code = raw?.toUpperCase();
