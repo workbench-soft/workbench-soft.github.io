@@ -370,7 +370,9 @@
       }
       @keyframes clone-pulse {
         50% {
-          box-shadow: 0 0 0 1px #111, 0 0 0 5px #ffda8380;
+          box-shadow:
+            0 0 0 1px #111,
+            0 0 0 5px #ffda8380;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -794,7 +796,12 @@
         </button>
       </nav>
       <div class="viewport" id="viewport">
-        <div class="stage" id="stage" tabindex="0" aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan.">
+        <div
+          class="stage"
+          id="stage"
+          tabindex="0"
+          aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan."
+        >
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
           <div class="clone-indicators" aria-hidden="true">
@@ -842,7 +849,8 @@
       <span id="status" role="status">Images stay on your device.</span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
-        <button id="minus" aria-label="Zoom out">−</button><button id="zoom" title="Actual size (100%)" aria-label="Actual size">100%</button
+        <button id="minus" aria-label="Zoom out">−</button
+        ><button id="zoom" title="Actual size (100%)" aria-label="Actual size">100%</button
         ><button id="plus" aria-label="Zoom in">+</button>
         <button id="fit" aria-label="Fit" title="Fit">
           <svg
@@ -1158,9 +1166,7 @@
         if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
         if (!anchor.hidden) {
           const sample =
-            p && gesture?.kind === 'clone'
-              ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y }
-              : source;
+            p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
           placeCloneIndicator(anchor, sample, diameter);
         }
         const moving = gesture?.kind === 'pan' || touchNavigation;
@@ -1200,11 +1206,12 @@
                       ? 'Drag to erase pixels to transparency.'
                       : 'Drag on the canvas to draw. Hold Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent = sampling || altHeld
-          ? 'Sampling mode · click the source on the image'
-          : source
-            ? 'Source set · drag to clone, or sample again'
-            : 'No source yet · sample a point first';
+        $('cloneState').textContent =
+          sampling || altHeld
+            ? 'Sampling mode · click the source on the image'
+            : source
+              ? 'Source set · drag to clone, or sample again'
+              : 'No source yet · sample a point first';
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
         const drawing = !selections.has(tool) && tool !== 'wand' && tool !== 'hand';
