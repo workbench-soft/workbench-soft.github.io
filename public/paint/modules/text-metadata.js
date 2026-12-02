@@ -11,6 +11,7 @@ export function validText(t) {
     t.size > 0 &&
     t.size <= 2048 &&
     t.sx > 0 &&
-    t.sy > 0
+    t.sy > 0 &&
+    (t.matrix === undefined || (Array.isArray(t.matrix) && t.matrix.length === 4 && t.matrix.every(Number.isFinite)))
   );
 }
