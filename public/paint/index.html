@@ -296,18 +296,18 @@
         line-height: 1.4;
       }
       .viewport {
-        overflow: auto;
+        position: relative;
+        overflow: hidden;
         flex: 1;
         min-width: 0;
         overscroll-behavior: contain;
+        touch-action: none;
         background: radial-gradient(ellipse at center, #2b2823, #12110f 75%);
-        display: flex;
-        align-items: safe center;
-        justify-content: safe center;
       }
       .stage {
-        position: relative;
-        flex: none;
+        position: absolute;
+        top: 0;
+        left: 0;
         box-shadow:
           0 0 0 1px #85745a,
           0 12px 48px #000a;
@@ -370,7 +370,9 @@
       }
       @keyframes clone-pulse {
         50% {
-          box-shadow: 0 0 0 1px #111, 0 0 0 5px #ffda8380;
+          box-shadow:
+            0 0 0 1px #111,
+            0 0 0 5px #ffda8380;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -794,7 +796,12 @@
         </button>
       </nav>
       <div class="viewport" id="viewport">
-        <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
+        <div
+          class="stage"
+          id="stage"
+          tabindex="0"
+          aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan."
+        >
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
           <div class="clone-indicators" aria-hidden="true">
@@ -842,7 +849,8 @@
       <span id="status" role="status">Images stay on your device.</span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
-        <button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span
+        <button id="minus" aria-label="Zoom out">−</button
+        ><button id="zoom" title="Actual size (100%)" aria-label="Actual size">100%</button
         ><button id="plus" aria-label="Zoom in">+</button>
         <button id="fit" aria-label="Fit" title="Fit">
           <svg
@@ -958,6 +966,10 @@
         dab = makeCanvas();
       let tool = 'brush',
         zoom = 1,
+        viewX = 0,
+        viewY = 0,
+        viewFrame = 0,
+        fitMode = true,
         selected = false,
         source = null,
         sampling = false,
@@ -967,6 +979,15 @@
         history = [],
         future = [],
         space = false;
+      const touches = new Map();
+      let pinch = null;
+      let touchNavigation = false;
+      let pendingTouch = null;
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+      let renderedZoom = 0;
+      let renderedWidth = 0;
+      let renderedHeight = 0;
       const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']),
         selections = new Set(['rectSelect', 'ellipseSelect', 'lasso']);
       const value = (id) => Number($(id).value),
@@ -1024,24 +1045,85 @@
         restore(data);
         refreshHistory();
       }
-      function setZoom(z) {
-        zoom = Math.max(0.1, Math.min(8, z));
-        stage.style.width = image.width * zoom + 'px';
-        stage.style.height = image.height * zoom + 'px';
-        $('zoom').textContent = Math.round(zoom * 100) + '%';
-        $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+      function localPoint(e) {
+        const r = viewport.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      function viewCenter() {
+        return { x: viewportWidth / 2, y: viewportHeight / 2 };
+      }
+      function constrainView() {
+        // Keep a small part of the document reachable even after a long drag.
+        const margin = Math.min(32, viewportWidth / 2, viewportHeight / 2);
+        viewX = Math.max(margin - image.width * zoom, Math.min(viewportWidth - margin, viewX));
+        viewY = Math.max(margin - image.height * zoom, Math.min(viewportHeight - margin, viewY));
+      }
+      function paintView() {
+        viewFrame = 0;
+        if (renderedZoom !== zoom || renderedWidth !== image.width || renderedHeight !== image.height) {
+          stage.style.width = image.width * zoom + 'px';
+          stage.style.height = image.height * zoom + 'px';
+          $('zoom').textContent = Math.round(zoom * 100) + '%';
+          $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+          renderedZoom = zoom;
+          renderedWidth = image.width;
+          renderedHeight = image.height;
+        }
+        stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
         refreshCloneIndicators();
       }
+      function scheduleView() {
+        if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
+      }
+      function flushView() {
+        if (viewFrame) cancelAnimationFrame(viewFrame);
+        paintView();
+      }
+      function setZoom(z, anchor = viewCenter(), destination = anchor) {
+        if (gesture || (touchNavigation && !pinch)) return;
+        const next = Math.max(0.01, Math.min(8, z));
+        const ratio = next / zoom;
+        viewX = destination.x - (anchor.x - viewX) * ratio;
+        viewY = destination.y - (anchor.y - viewY) * ratio;
+        zoom = next;
+        fitMode = false;
+        constrainView();
+        scheduleView();
+      }
+      function panTo(x, y) {
+        viewX = x;
+        viewY = y;
+        fitMode = false;
+        constrainView();
+        scheduleView();
+      }
       function fit() {
-        setZoom(Math.min(1, (viewport.clientWidth - 24) / image.width, (viewport.clientHeight - 24) / image.height));
+        viewportWidth = viewport.clientWidth;
+        viewportHeight = viewport.clientHeight;
+        zoom = Math.max(0.01, Math.min(1, (viewportWidth - 24) / image.width, (viewportHeight - 24) / image.height));
+        viewX = (viewportWidth - image.width * zoom) / 2;
+        viewY = (viewportHeight - image.height * zoom) / 2;
+        fitMode = true;
+        flushView();
       }
       function point(e) {
-        const r = image.getBoundingClientRect();
-        return {
-          x: ((e.clientX - r.left) * image.width) / r.width,
-          y: ((e.clientY - r.top) * image.height) / r.height,
-        };
+        const p = localPoint(e);
+        return { x: (p.x - viewX) / zoom, y: (p.y - viewY) / zoom };
       }
+      new ResizeObserver(() => {
+        const w = viewport.clientWidth,
+          h = viewport.clientHeight;
+        if (w === viewportWidth && h === viewportHeight) return;
+        if (fitMode) fit();
+        else {
+          viewX += (w - viewportWidth) / 2;
+          viewY += (h - viewportHeight) / 2;
+          viewportWidth = w;
+          viewportHeight = h;
+          constrainView();
+          scheduleView();
+        }
+      }).observe(viewport);
       const toolNames = {
         brush: 'Brush',
         pencil: 'Pencil',
@@ -1077,19 +1159,19 @@
         cursor.dataset.sampling = String(picking);
         const p = clonePointer && active ? point(clonePointer) : null;
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
-        const panning = space || gesture?.kind === 'pan';
+        const panning = space || gesture?.kind === 'pan' || touchNavigation;
         cursor.hidden = !inside || panning;
         anchor.hidden = !active || !source;
         const diameter = gesture?.kind === 'clone' ? gesture.width : value('size');
         if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
         if (!anchor.hidden) {
           const sample =
-            p && gesture?.kind === 'clone'
-              ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y }
-              : source;
+            p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
           placeCloneIndicator(anchor, sample, diameter);
         }
-        if (gesture?.kind === 'pan') stage.style.cursor = 'grabbing';
+        const moving = gesture?.kind === 'pan' || touchNavigation;
+        viewport.style.cursor = moving ? 'grabbing' : 'grab';
+        if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
         else stage.style.cursor = cursor.hidden ? 'crosshair' : 'none';
       }
@@ -1117,18 +1199,19 @@
               : selections.has(tool)
                 ? 'Drag to select an area. Hold Shift to add or ' + altKey + ' to subtract.'
                 : tool === 'hand'
-                  ? 'Drag to pan. You can also hold Space and drag with any tool.'
+                  ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Scroll to zoom around the pointer; pinch on touchscreens.'
                   : shapes.has(tool)
                     ? 'Drag from the starting point to draw a shape.'
                     : tool === 'eraser'
                       ? 'Drag to erase pixels to transparency.'
                       : 'Drag on the canvas to draw. Hold Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent = sampling || altHeld
-          ? 'Sampling mode · click the source on the image'
-          : source
-            ? 'Source set · drag to clone, or sample again'
-            : 'No source yet · sample a point first';
+        $('cloneState').textContent =
+          sampling || altHeld
+            ? 'Sampling mode · click the source on the image'
+            : source
+              ? 'Source set · drag to clone, or sample again'
+              : 'No source yet · sample a point first';
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
         const drawing = !selections.has(tool) && tool !== 'wand' && tool !== 'hand';
@@ -1322,13 +1405,15 @@
       }
       function start(e) {
         if (gesture || (e.button !== 0 && e.button !== 1)) return;
+        flushView();
         trackClonePointer(e);
         stage.focus({ preventScroll: true });
         const p = point(e);
-        if (tool === 'hand' || space || e.button === 1) {
-          gesture = { kind: 'pan', x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+        if (tool === 'hand' || space || e.button === 1 || !stage.contains(e.target)) {
+          e.preventDefault();
+          gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
           refreshCloneIndicators();
-          stage.setPointerCapture(e.pointerId);
+          viewport.setPointerCapture(e.pointerId);
           return;
         }
         if (tool === 'clone' && (e.altKey || sampling)) {
@@ -1377,12 +1462,13 @@
       function move(e) {
         const g = gesture;
         if (!g) return;
+        if (g.pointerId !== e.pointerId) return;
         if (g.kind === 'pan') {
-          viewport.scrollLeft = g.left + g.x - e.clientX;
-          viewport.scrollTop = g.top + g.y - e.clientY;
+          panTo(viewX + e.clientX - g.x, viewY + e.clientY - g.y);
+          g.x = e.clientX;
+          g.y = e.clientY;
           return;
         }
-        if (g.pointerId !== e.pointerId) return;
         const p = point(e);
         if (selections.has(g.kind)) {
           if (g.kind === 'lasso') g.points.push(p);
@@ -1409,11 +1495,14 @@
       }
       function finish(e, cancel = false) {
         const g = gesture;
-        if (!g || (g.kind !== 'pan' && g.pointerId !== e.pointerId)) return;
-        if (!cancel && g.kind !== 'pan') move(e);
+        if (!g || g.pointerId !== e.pointerId) return;
+        if (!cancel) move(e);
         gesture = null;
+        if (g.kind === 'pan') {
+          flushView();
+          return;
+        }
         refreshCloneIndicators();
-        if (g.kind === 'pan') return;
         if (selections.has(g.kind)) {
           if (!cancel)
             applySelection((c) => {
@@ -1428,21 +1517,83 @@
         clearLayer();
         renderOverlay();
       }
-      stage.addEventListener('pointerdown', start);
+      function pinchMetrics() {
+        const [a, b] = [...touches.values()];
+        return {
+          center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+          distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        };
+      }
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') {
+          touches.set(e.pointerId, localPoint(e));
+          if (touches.size >= 2 || touchNavigation) {
+            e.preventDefault();
+            pendingTouch = null;
+            if (gesture) finish({ pointerId: gesture.pointerId }, true);
+            touchNavigation = true;
+            if (touches.size === 2) pinch = pinchMetrics();
+            viewport.setPointerCapture(e.pointerId);
+            refreshCloneIndicators();
+            return;
+          }
+          // Click-only tools must not sample or select before a possible pinch.
+          if (stage.contains(e.target) && !space && (tool === 'wand' || (tool === 'clone' && sampling))) {
+            pendingTouch = e;
+            viewport.setPointerCapture(e.pointerId);
+            return;
+          }
+        }
+        start(e);
+      });
       stage.addEventListener('pointerenter', trackClonePointer);
-      stage.addEventListener('pointermove', (e) => {
+      viewport.addEventListener('pointermove', (e) => {
+        if (touches.has(e.pointerId)) {
+          touches.set(e.pointerId, localPoint(e));
+          if (touchNavigation) {
+            if (touches.size >= 2 && pinch) {
+              const next = pinchMetrics();
+              setZoom(zoom * (next.distance / pinch.distance), pinch.center, next.center);
+              pinch = next;
+            }
+            return;
+          }
+        }
+        if (gesture?.kind === 'pan') {
+          move(e);
+          return;
+        }
         trackClonePointer(e);
         move(e);
       });
       stage.addEventListener('pointerleave', () => {
         clonePointer = null;
-        refreshCloneIndicators();
+        if (!viewFrame) refreshCloneIndicators();
       });
-      viewport.addEventListener('scroll', refreshCloneIndicators);
-      stage.addEventListener('pointerup', (e) => finish(e));
-      stage.addEventListener('pointercancel', (e) => finish(e, true));
-      stage.addEventListener('lostpointercapture', (e) => finish(e, true));
-      stage.addEventListener('contextmenu', (e) => e.preventDefault());
+      function endPointer(e, cancel = false) {
+        if (touches.delete(e.pointerId)) {
+          if (touchNavigation) {
+            pinch = touches.size >= 2 ? pinchMetrics() : null;
+            if (!touches.size) {
+              touchNavigation = false;
+              clonePointer = null;
+              flushView();
+            }
+            return;
+          }
+          if (pendingTouch?.pointerId === e.pointerId) {
+            const down = pendingTouch;
+            pendingTouch = null;
+            if (!cancel) start(down);
+            return;
+          }
+        }
+        finish(e, cancel);
+      }
+      viewport.addEventListener('pointerup', (e) => endPointer(e));
+      viewport.addEventListener('pointercancel', (e) => endPointer(e, true));
+      viewport.addEventListener('lostpointercapture', (e) => endPointer(e, true));
+      viewport.addEventListener('contextmenu', (e) => e.preventDefault());
       function deleteSelection() {
         if (gesture || !selected) {
           say('Select an area before deleting.');
@@ -1638,9 +1789,13 @@
       $('save').onclick = download;
       $('undo').onclick = undo;
       $('redo').onclick = redo;
-      $('fit').onclick = fit;
+      $('fit').title = 'Fit canvas to workspace';
+      $('fit').onclick = () => {
+        if (!gesture && !touchNavigation) fit();
+      };
       $('minus').onclick = () => setZoom(zoom / 1.25);
       $('plus').onclick = () => setZoom(zoom * 1.25);
+      $('zoom').onclick = () => setZoom(1);
       $('sample').onclick = () => {
         sampling = !sampling;
         updateGuide();
@@ -1653,9 +1808,17 @@
       viewport.addEventListener(
         'wheel',
         (e) => {
-          if (e.ctrlKey || e.metaKey) {
-            e.preventDefault();
-            setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+          e.preventDefault();
+          if (gesture || touchNavigation) return;
+          const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
+          const dx = e.deltaX * unit,
+            dy = e.deltaY * unit;
+          if (!e.ctrlKey && !e.metaKey && (e.shiftKey || Math.abs(dx) > Math.abs(dy))) {
+            panTo(viewX - (dx || dy), viewY - (e.shiftKey ? 0 : dy));
+          } else {
+            const delta = Math.max(-240, Math.min(240, dy));
+            const sensitivity = e.ctrlKey && Math.abs(dy) < 40 ? 0.006 : 0.002;
+            setZoom(zoom * Math.exp(-delta * sensitivity), localPoint(e));
           }
         },
         { passive: false },
@@ -1737,6 +1900,11 @@
         }
       });
       window.addEventListener('blur', () => {
+        if (gesture) finish({ pointerId: gesture.pointerId }, true);
+        touches.clear();
+        pinch = null;
+        pendingTouch = null;
+        touchNavigation = false;
         space = false;
         clonePointer = null;
         setAltHeld(false);
