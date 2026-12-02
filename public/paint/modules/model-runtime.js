@@ -4,6 +4,7 @@ export function createRuntimeStore(platform, io) {
   const { openModelCache, verifyModel, downloadBytes } = io;
   async function getRuntimeFiles(signal, progress = () => {}) {
     const cache = await openModelCache();
+    /** @type {Record<string, ArrayBuffer>} */
     const assets = {};
     for (const file of runtimeFiles) {
       const url = runtimeBase + file;
