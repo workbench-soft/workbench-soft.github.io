@@ -32,6 +32,7 @@ function setup(hostname = 'workbench-soft.com') {
       fetch,
       Response,
       DOMException,
+      AbortSignal,
       Uint8Array,
     },
   );
@@ -96,6 +97,32 @@ describe('Persistent AI model storage', () => {
     const again = await api.getRuntimeFiles();
     expect(new Uint8Array(again['ort-wasm-simd-threaded.jsep.wasm'])).toEqual(payload);
     expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it('repairs a corrupted cached runtime and saves the corrected file for offline use', async () => {
+    const { api, fetch, store } = setup();
+    await api.getRuntimeFiles();
+    const key = [...store.keys()][0];
+    const original = store.get(key)!;
+    store.set(key, new Response(new Uint8Array([99]), { headers: original.headers }));
+    await api.getRuntimeFiles();
+    expect(fetch).toHaveBeenCalledTimes(4);
+    expect(new Uint8Array(await store.get(key)!.clone().arrayBuffer())).toEqual(payload);
+    fetch.mockRejectedValue(new Error('Offline'));
+    await api.getRuntimeFiles();
+    expect(fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it('passes cancellation to the network and does not save a cancelled download', async () => {
+    const { api, fetch, store } = setup();
+    const controller = new AbortController();
+    controller.abort();
+    fetch.mockImplementation(async (_url, init) => {
+      expect(init?.signal?.aborted).toBe(true);
+      throw new DOMException('Download cancelled.', 'AbortError');
+    });
+    await expect(api.getModelBytes('video', model, null, controller.signal)).rejects.toThrow('cancelled');
+    expect(store.size).toBe(0);
   });
 
   it('reports streamed byte progress and rejects excessive downloads', async () => {
