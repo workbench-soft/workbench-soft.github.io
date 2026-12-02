@@ -1,0 +1,14 @@
+---
+layout: ../../layouts/Guide.astro
+title: Workbench Soft documentation
+description: Practical guides to Workbench Soft apps and tools.
+---
+
+## Guides
+
+- [Paint Studio](/docs/paint/) — selections, raster layers, clone stamp, export and local AI fill.
+- [Lumiere Player](/docs/lumiere/) — series history, chapter navigation and media file badges.
+- [Songfactory](/docs/songfactory/) — local takes, production filters and the artwork studio.
+- [Workspace tools](/docs/workspace/) — local Paint and print workflows.
+
+See also the [app catalog](/apps/) and [online tools](/tools/). These guides describe merged features; an installed version may need updating.

@@ -1123,7 +1123,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Continue Watching',
-            text: 'Up to 20 recent films, episodes and books with their progress. A row resumes where you stopped, and a finished episode offers the next one.',
+            text: 'Up to 20 recent films, series and books with their progress. Films and books resume; a series opens its last watched season for episode selection.',
           },
           {
             name: 'Film look',
