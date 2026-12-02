@@ -18,6 +18,7 @@ function fixture() {
      let layers = [{ id: 1, opacity: 1 }];
      const activeLayer = () => layers[0];
      const settleOpacity = () => {};
+     const scheduleRecovery = () => {};
      ${helpers}
      ({
        hasUnsavedChanges, refreshDirtyState, markSaved, confirmDiscard, documentState, warnBeforeUnload,

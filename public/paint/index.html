@@ -1114,6 +1114,16 @@
             <button id="projectSave">Save project</button>
             <button id="projectOpen">Open project</button>
           </div>
+          <details id="recoveryPanel">
+            <summary>Local recovery</summary>
+            <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
+            <label><input id="recoveryEnabled" type="checkbox" checked /> Keep local recovery drafts</label>
+            <select id="recoveryDraft" aria-label="Recovery draft" disabled></select>
+            <div class="layer-actions">
+              <button id="recoveryOpen" disabled>Recover draft</button>
+              <button id="recoveryDelete" disabled>Delete draft</button>
+            </div>
+          </details>
           <input id="layerFile" type="file" accept="image/*" hidden />
           <input id="projectFile" type="file" accept=".paint.json,application/json" hidden />
           <p class="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
@@ -1439,6 +1449,13 @@
       let revision = Symbol(),
         savedRevision = revision,
         documentGeneration = Symbol();
+      const recoveryId = globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
+      let recoveryDb,
+        recoveryTimer = 0,
+        recoveryReady = false,
+        recoverySaving = false,
+        recoverySavedRevision = null,
+        recoveryQueue = Promise.resolve();
       const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
       const activeLayer = () => layers.find((item) => item.id === activeId);
       const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
@@ -1463,6 +1480,7 @@
         $('projectSave').title = dirty ? 'Save unsaved editable project' : 'Save editable project';
         if (dirty) window.addEventListener('beforeunload', warnBeforeUnload);
         else window.removeEventListener('beforeunload', warnBeforeUnload);
+        scheduleRecovery();
       }
       function markSaved() {
         savedRevision = revision;
@@ -1737,12 +1755,189 @@
           say('Could not save the layered project.');
         }
       };
-      async function openProject(file) {
+      // Drafts are separate per editor tab. Only the current tab's draft is removed on save or discard.
+      function openRecoveryDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open('workbench-paint-recovery', 1);
+          request.onupgradeneeded = () => {
+            const store = request.result.createObjectStore('drafts', { keyPath: 'id' });
+            store.createIndex('updated', 'updated');
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+          request.onblocked = () => reject(new Error('Browser storage is blocked.'));
+        });
+      }
+      function recoveryRequest(mode, action) {
+        return new Promise((resolve, reject) => {
+          const tx = recoveryDb.transaction('drafts', mode);
+          const request = action(tx.objectStore('drafts'));
+          tx.oncomplete = () => resolve(request.result);
+          tx.onabort = tx.onerror = () => reject(tx.error || request.error);
+        });
+      }
+      function recoveryStatus(message) {
+        $('recoveryStatus').textContent = message;
+      }
+      function recoveryError() {
+        recoveryStatus('Local recovery unavailable. Save a project file to keep your work.');
+      }
+      function refreshRecoveryDrafts() {
+        if (!recoveryReady) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const entries = [];
+          const tx = recoveryDb.transaction('drafts', 'readonly');
+          const request = tx.objectStore('drafts').index('updated').openKeyCursor(null, 'prev');
+          request.onsuccess = () => {
+            const cursor = request.result;
+            if (!cursor) return;
+            if (cursor.primaryKey !== recoveryId) entries.push({ id: cursor.primaryKey, updated: cursor.key });
+            cursor.continue();
+          };
+          tx.onabort = tx.onerror = () => reject(tx.error);
+          tx.oncomplete = () => {
+            const select = $('recoveryDraft');
+            const selectedId = select.value;
+            select.replaceChildren(
+              ...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)),
+            );
+            if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
+            select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
+            resolve(entries.length);
+          };
+        });
+      }
+      function encodeRecoveryLayer({ canvas, id, ...metadata }) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((png) => {
+            if (!png) reject(new Error('Could not encode a recovery layer.'));
+            else resolve({ ...metadata, png });
+          }, 'image/png');
+        });
+      }
+      function queueRecovery(action) {
+        recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
+        return recoveryQueue;
+      }
+      function scheduleRecovery() {
+        if (!recoveryReady) return;
+        if (!$('recoveryEnabled').checked || !hasUnsavedChanges()) {
+          clearTimeout(recoveryTimer);
+          recoveryTimer = 0;
+          if (recoverySavedRevision !== null || recoverySaving) {
+            recoverySavedRevision = null;
+            queueRecovery(async () => {
+              await recoveryRequest('readwrite', (store) => store.delete(recoveryId));
+              recoverySavedRevision = null;
+              recoveryStatus('Recovery draft cleared.');
+              await refreshRecoveryDrafts();
+            });
+          }
+          return;
+        }
+        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit))
+          recoveryTimer = setTimeout(flushRecovery, 1000);
+      }
+      function flushRecovery() {
+        clearTimeout(recoveryTimer);
+        recoveryTimer = 0;
+        if (!recoveryReady || !$('recoveryEnabled').checked || !hasUnsavedChanges() || recoverySaving) return;
+        if (gesture || loadingProject || opacityEdit) {
+          scheduleRecovery();
+          return;
+        }
+        if (revision === recoverySavedRevision) return;
+        const state = documentState();
+        const generation = documentGeneration;
+        const width = image.width;
+        const height = image.height;
+        recoverySaving = true;
+        queueRecovery(async () => {
+          let failed = false;
+          try {
+            const encoded = [];
+            for (const item of state.layers) encoded.push(await encodeRecoveryLayer(item));
+            if (generation !== documentGeneration || !hasUnsavedChanges() || !$('recoveryEnabled').checked) return;
+            await recoveryRequest('readwrite', (store) =>
+              store.put({
+                id: recoveryId,
+                updated: Date.now(),
+                project: {
+                  format: 'workbench-paint',
+                  version: 1,
+                  width,
+                  height,
+                  active: state.layers.findIndex((item) => item.id === state.activeId),
+                  layers: encoded,
+                },
+              }),
+            );
+            recoverySavedRevision = state.revision;
+            recoveryStatus('Draft saved locally. Save project to keep a separate file.');
+          } catch (error) {
+            failed = true;
+            recoveryError();
+          } finally {
+            recoverySaving = false;
+            if (!failed) scheduleRecovery();
+          }
+        });
+      }
+      async function initRecovery() {
+        try {
+          $('recoveryEnabled').checked = localStorage.getItem('paint-local-recovery') !== 'off';
+        } catch {
+          // Browser preferences may be blocked while IndexedDB is available.
+        }
+        try {
+          recoveryDb = await openRecoveryDatabase();
+          recoveryDb.onversionchange = () => {
+            recoveryDb.close();
+            recoveryReady = false;
+            recoveryError();
+          };
+          recoveryReady = true;
+          const count = await refreshRecoveryDrafts();
+          if (count) $('recoveryPanel').open = true;
+          recoveryStatus(count ? 'Previous drafts are available in this browser.' : 'Recovery stays in this browser.');
+          scheduleRecovery();
+        } catch {
+          recoveryError();
+        }
+      }
+      $('recoveryEnabled').onchange = () => {
+        try {
+          localStorage.setItem('paint-local-recovery', $('recoveryEnabled').checked ? 'on' : 'off');
+        } catch {
+          // The setting still applies for this tab.
+        }
+        scheduleRecovery();
+      };
+      $('recoveryPanel').addEventListener('toggle', () => {
+        if ($('recoveryPanel').open) refreshRecoveryDrafts().catch(recoveryError);
+      });
+      $('recoveryOpen').onclick = () => {
+        const id = $('recoveryDraft').value;
+        if (id) openProject(null, id);
+      };
+      $('recoveryDelete').onclick = () => {
+        const id = $('recoveryDraft').value;
+        if (!id || !confirm('Permanently delete this local recovery draft?')) return;
+        queueRecovery(async () => {
+          await recoveryRequest('readwrite', (store) => store.delete(id));
+          await refreshRecoveryDrafts();
+          recoveryStatus('Recovery draft deleted.');
+        });
+      };
+      async function openProject(file, draftId = null) {
         if (gesture || loadingProject) return;
         loadingProject = true;
         try {
-          if (file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
-          const p = JSON.parse(await file.text());
+          if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
+          const p = draftId
+            ? (await recoveryRequest('readonly', (store) => store.get(draftId)))?.project
+            : JSON.parse(await file.text());
+          if (!p) throw Error('Recovery draft is no longer available.');
           const w = p.width,
             h = p.height;
           if (
@@ -1771,16 +1966,22 @@
               m.opacity < 0 ||
               m.opacity > 1 ||
               !blendModes.has(m.blend) ||
-              typeof m.png !== 'string' ||
-              !m.png.startsWith('data:image/png;base64,')
+              (draftId
+                ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
+                : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
             )
               throw Error('Invalid layer data.');
             const bitmap = new Image();
-            bitmap.src = m.png;
-            await bitmap.decode();
-            if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
+            const url = draftId ? URL.createObjectURL(m.png) : m.png;
             const item = newLayer(m.name.slice(0, 120), w, h);
-            item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            try {
+              bitmap.src = url;
+              await bitmap.decode();
+              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
+              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            } finally {
+              if (draftId) URL.revokeObjectURL(url);
+            }
             restored.push({
               ...item,
               visible: m.visible,
@@ -1797,7 +1998,11 @@
           bindActive();
           renderDocument();
           renderLayers();
-          say('Layered project opened.');
+          if (draftId) {
+            revision = Symbol();
+            refreshDirtyState();
+            say('Draft recovered. Save project to keep an editable file.');
+          } else say('Layered project opened.');
         } catch (err) {
           say(err.message || 'Could not open project.');
         } finally {
@@ -4381,12 +4586,19 @@
         setAltHeld(false);
         refreshCloneIndicators();
       });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          if (!gesture) settleOpacity();
+          flushRecovery();
+        } else refreshRecoveryDrafts().catch(recoveryError);
+      });
       resetCanvas(960, 600);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, image.width, image.height);
       renderDocument();
       renderLayers();
       choose('brush');
+      initRecovery();
     </script>
   </body>
 </html>
