@@ -1,0 +1,37 @@
+---
+layout: ../../layouts/Guide.astro
+title: Paint Studio guide
+description: Draw, retouch and export images with Workbench Paint, including editable layers and local AI-assisted fill.
+---
+
+[Open Workbench Paint](/paint/).
+
+## Draw and retouch
+
+Open an image or start with a blank canvas. Choose the brush, pencil, eraser, line, rectangle, ellipse or arrow, then adjust the contextual properties. Use the clone stamp to copy pixels: hold Alt (Option on Mac) and click the source, then paint at the destination. The source ring follows the offset as you paint; feathering softens the copied edges.
+
+Hold Shift for eight-direction strokes, 45-degree lines, squares or circles. Hold Ctrl (Command on Mac) to draw shapes around their center. Use the Text tool (T) to type multiline text, set its font, size, color, opacity, bold and italic.
+
+## Select and transform
+
+Select a rectangle or ellipse, or use the magic wand and smart foreground/background selection to isolate a raster object by color. Adjust the selection with Replace, Add or Subtract; the wand also supports Shift-add and Alt-subtract. Lift selected pixels into a separate layer to move them independently. Drag the selected pixels to move them; drag a corner handle to resize. Shift keeps proportions and Ctrl/Command resizes around the center.
+
+Smart selection is color-based, not semantic object recognition. Existing raster lettering is still pixels: use a new editable text layer for typing. Automatic OCR and custom-font identification are not available.
+
+## Work with layers
+
+Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
+
+## Navigate the canvas
+
+Pan from the empty workspace, with Space held, or with the middle mouse button. Zoom around the pointer with the wheel; use the wheel preference to choose zoom or pan. Fit and actual size return to useful views. On touch screens, use a two-finger pinch; the hand tool also supports arrow-key panning. Zoom changes the view, not the image resolution.
+
+## Export
+
+Use Export or Ctrl/Command+S to open the export dialog. Choose PNG, JPEG or WebP, enter the output dimensions or a preset, and keep the aspect ratio locked when desired. Choose quality for lossy formats and the appropriate background or transparency. JPEG does not preserve transparency. Save a layered project separately if you want to keep editing.
+
+## AI generative fill (local launcher only)
+
+Open the local Paint Studio launcher, select the region on an editable layer and open AI fill. Describe the replacement and submit. The tool sends cropped image context and a selection mask to the configured AI service, blends the generated result only inside the selected pixels, and records one undoable edit. Cancel if you no longer want the result; an old request cannot overwrite a changed document.
+
+This feature needs an authenticated local runner with available quota. The public hosted editor does not have that runner access. Ordinary drawing and editing do not need AI. Avoid sending confidential images to the generation service without permission.
