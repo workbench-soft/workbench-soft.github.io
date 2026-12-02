@@ -3,9 +3,12 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(html.indexOf('      function aiSelectionBounds('), html.indexOf('      function openAi('));
-const { aiSelectionBounds, samePixels, blendMaskedPixel } = runInNewContext(
-  helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel });',
+const helpers = html.slice(
+  html.indexOf('      function aiSelectionBounds('),
+  html.indexOf('      function runLocalInpaint('),
+);
+const { aiSelectionBounds, samePixels, blendMaskedPixel, localInpaint } = runInNewContext(
+  helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel, localInpaint });',
 );
 
 describe('Paint AI fill', () => {
@@ -52,10 +55,14 @@ describe('Paint AI fill', () => {
       aiDialog: dialog,
       aiStatus: { textContent: '' },
       aiGenerate: { disabled: false },
-      aiPrompt: { disabled: false },
+      aiPrompt: { disabled: false, required: false },
+      aiMode: { value: 'local', disabled: false },
+      aiGeminiOption: { disabled: true, hidden: true, title: '' },
+      aiPromptField: { hidden: true },
+      aiModeGuide: { textContent: '' },
     };
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
-    const code = html.slice(html.indexOf('      const aiDialog ='), html.indexOf("      $('aiInpaint').onclick"));
+    const code = html.slice(html.indexOf('      const aiDialog ='), html.indexOf("      $('aiMode').onchange"));
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
       gesture: null,
@@ -77,9 +84,77 @@ describe('Paint AI fill', () => {
     api.openAi();
     requests[0].resolve(Response.json({ available: true }));
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(fields.aiGenerate.disabled).toBe(true);
+    expect(fields.aiGeminiOption.disabled).toBe(true);
+    expect(fields.aiGenerate.disabled).toBe(false);
     requests[1].resolve(Response.json({ available: true }));
     await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(fields.aiGeminiOption.disabled).toBe(false);
     expect(fields.aiGenerate.disabled).toBe(false);
+  });
+
+  it('repairs a flat opaque background and does not modify the known pixels', () => {
+    const w = 7,
+      h = 5;
+    const pixels = new Uint8ClampedArray(w * h * 4);
+    const mask = new Uint8ClampedArray(pixels.length);
+    for (let p = 0; p < w * h; p++) pixels.set([20, 70, 160, 255], p * 4);
+    for (let y = 1; y < 4; y++)
+      for (let x = 2; x < 5; x++) {
+        const i = (y * w + x) * 4;
+        pixels.set([250, 10, 10, 255], i);
+        mask[i + 3] = 255;
+      }
+    const result = localInpaint(w, h, pixels, mask);
+    for (let p = 0; p < w * h; p++) expect(Array.from(result.slice(p * 4, p * 4 + 4))).toEqual([20, 70, 160, 255]);
+    expect(pixels[(w + 2) * 4]).toBe(250);
+  });
+
+  it('preserves transparency and rejects a selection with no available surroundings', () => {
+    const pixels = new Uint8ClampedArray([0, 0, 0, 0, 255, 0, 0, 255, 0, 0, 0, 0]);
+    const mask = new Uint8ClampedArray(12);
+    mask[7] = 255;
+    expect(Array.from(localInpaint(3, 1, pixels, mask))).toEqual(Array(12).fill(0));
+    mask[3] = mask[11] = 255;
+    expect(() => localInpaint(3, 1, pixels, mask)).toThrow('surrounding pixels');
+  });
+
+  it('opens public repair without any private runner request', () => {
+    const fields = {
+      aiDialog: {
+        open: false,
+        showModal() {
+          this.open = true;
+        },
+      },
+      aiStatus: { textContent: '' },
+      aiGenerate: { disabled: false, textContent: '' },
+      aiPrompt: { disabled: false, required: false },
+      aiMode: { value: 'gemini', disabled: false },
+      aiGeminiOption: { disabled: false, hidden: false },
+      aiPromptField: { hidden: false },
+      aiModeGuide: { textContent: '' },
+    };
+    const code = html.slice(html.indexOf('      const aiDialog ='), html.indexOf("      $('aiMode').onchange"));
+    const api = runInNewContext(code + '({ openAi });', {
+      $: (key: keyof typeof fields) => fields[key],
+      gesture: null,
+      touches: new Map(),
+      loadingProject: false,
+      selected: true,
+      selectionBounds: {},
+      canEdit: () => true,
+      setAltHeld: () => {},
+      space: false,
+      location: { hostname: 'workbench-soft.com' },
+      fetch: () => {
+        throw new Error('Public repair must not request the runner');
+      },
+    });
+    api.openAi();
+    expect(fields.aiMode.value).toBe('local');
+    expect(fields.aiGeminiOption.disabled).toBe(true);
+    expect(fields.aiGeminiOption.hidden).toBe(true);
+    expect(fields.aiGenerate.disabled).toBe(false);
+    expect(fields.aiPrompt.required).toBe(false);
   });
 });

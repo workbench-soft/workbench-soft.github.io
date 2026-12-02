@@ -935,7 +935,7 @@
             <path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3" /></svg
           ><span>Transform</span><kbd>V</kbd>
         </button>
-        <button id="aiInpaint" aria-label="AI generative fill" title="AI generative fill">
+        <button id="aiInpaint" aria-label="Inpainting and generative fill" title="Inpainting and generative fill">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -948,7 +948,7 @@
             <path
               d="M9.937 15.5A2 2 0 0 0 8.5 14.063L2 12l6.5-2.063A2 2 0 0 0 9.937 8.5L12 2l2.063 6.5A2 2 0 0 0 15.5 9.937L22 12l-6.5 2.063a2 2 0 0 0-1.437 1.437L12 22zM5 3v4M3 5h4M19 17v4m-2-2h4"
             /></svg
-          ><span>AI fill</span>
+          ><span>Inpaint</span>
         </button>
         <small>Shapes</small>
         <button data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle">
@@ -1161,11 +1161,11 @@
         <button id="editText" disabled>Edit text layer</button>
         <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
         ><button id="clear">Delete selection</button>
-        <button id="aiFillSelection">AI generative fill</button>
+        <button id="aiFillSelection">Inpaint selection</button>
       </aside>
     </main>
     <footer>
-      <span id="status" role="status">Images stay on your device unless you use AI fill.</span>
+      <span id="status" role="status">Images stay on your device unless you use private Gemini.</span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
         <button id="minus" aria-label="Zoom out">−</button
@@ -1191,25 +1191,30 @@
     <dialog id="aiDialog" aria-labelledby="aiTitle">
       <form id="aiForm">
         <div class="eyebrow">Intelligent retouching</div>
-        <h2 id="aiTitle">AI generative fill</h2>
-        <p class="guide">Describe what should appear inside the selection. Only the selected pixels will change.</p>
-        <label
+        <h2 id="aiTitle">Inpaint selection</h2>
+        <label>
+          Method
+          <select id="aiMode">
+            <option value="local">Local repair (free, on device)</option>
+            <option id="aiGeminiOption" value="gemini" disabled hidden>Gemini (private)</option>
+          </select>
+        </label>
+        <p class="guide" id="aiModeGuide">
+          Reconstruct simple backgrounds from surrounding pixels. No upload or account required.
+        </p>
+        <label id="aiPromptField" hidden
           >Prompt
           <textarea
             id="aiPrompt"
-            required
             maxlength="2000"
             placeholder="Replace the selected object with a red rose…"
           ></textarea>
         </label>
-        <p class="guide">
-          The selected region and surrounding context are sent to Gemini for processing. Uses the shared Workbench
-          Gemini account pool.
-        </p>
+        <p class="guide">Only selected pixels on the active layer will change.</p>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>
-          <button class="primary" id="aiGenerate" type="submit">Generate</button>
+          <button class="primary" id="aiGenerate" type="submit">Repair</button>
         </div>
       </form>
     </dialog>
@@ -3039,6 +3044,163 @@
             : 0;
         target[ti + 3] = a * 255;
       }
+      // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
+      // surrounding colors into large holes; fine levels relax the original boundaries.
+      // Self-contained so it can run inside a worker without any network dependencies.
+      function localInpaint(w, h, rgba, coverage) {
+        const n = w * h;
+        if (
+          !Number.isInteger(w) ||
+          !Number.isInteger(h) ||
+          w < 1 ||
+          h < 1 ||
+          n > 1048576 ||
+          rgba.length !== n * 4 ||
+          coverage.length !== n * 4
+        )
+          throw new Error('Invalid repair region.');
+        const known = new Uint8Array(n);
+        const values = new Float32Array(n * 4);
+        let count = 0;
+        for (let p = 0; p < n; p++) {
+          const i = p * 4;
+          if (coverage[i + 3]) continue;
+          known[p] = 1;
+          count++;
+          const a = rgba[i + 3] / 255;
+          for (let k = 0; k < 3; k++) values[i + k] = rgba[i + k] * a;
+          values[i + 3] = rgba[i + 3];
+        }
+        if (!count) throw new Error('Keep some unselected surrounding pixels on this layer to repair from.');
+        if (count === n) return new Uint8ClampedArray(rgba);
+        const levels = [{ w, h, known, values }];
+        while (levels.at(-1).w > 1 || levels.at(-1).h > 1) {
+          const fine = levels.at(-1);
+          const cw = Math.ceil(fine.w / 2),
+            ch = Math.ceil(fine.h / 2);
+          const coarse = { w: cw, h: ch, known: new Uint8Array(cw * ch), values: new Float32Array(cw * ch * 4) };
+          for (let y = 0; y < ch; y++)
+            for (let x = 0; x < cw; x++) {
+              const p = y * cw + x;
+              let samples = 0;
+              for (let dy = 0; dy < 2; dy++)
+                for (let dx = 0; dx < 2; dx++) {
+                  const fx = x * 2 + dx,
+                    fy = y * 2 + dy;
+                  if (fx >= fine.w || fy >= fine.h) continue;
+                  const q = fy * fine.w + fx;
+                  if (!fine.known[q]) continue;
+                  samples++;
+                  for (let k = 0; k < 4; k++) coarse.values[p * 4 + k] += fine.values[q * 4 + k];
+                }
+              if (samples) {
+                coarse.known[p] = 1;
+                for (let k = 0; k < 4; k++) coarse.values[p * 4 + k] /= samples;
+              }
+            }
+          levels.push(coarse);
+        }
+        for (let level = levels.length - 2; level >= 0; level--) {
+          const fine = levels[level],
+            coarse = levels[level + 1];
+          const fw = fine.w,
+            fh = fine.h,
+            v = fine.values;
+          const holes = [];
+          for (let p = 0; p < fw * fh; p++) {
+            if (fine.known[p]) continue;
+            holes.push(p);
+            const x = p % fw,
+              y = Math.floor(p / fw);
+            const q = Math.floor(y / 2) * coarse.w + Math.floor(x / 2);
+            for (let k = 0; k < 4; k++) v[p * 4 + k] = coarse.values[q * 4 + k];
+          }
+          for (let pass = 0; pass < 32; pass++)
+            for (let i = 0; i < holes.length; i++) {
+              const p = holes[pass % 2 ? holes.length - 1 - i : i],
+                x = p % fw;
+              const left = x > 0,
+                right = x + 1 < fw,
+                up = p >= fw,
+                down = p + fw < fw * fh;
+              const weight = Number(left) + Number(right) + Number(up) + Number(down);
+              for (let k = 0; k < 4; k++) {
+                const j = p * 4 + k;
+                v[j] =
+                  ((left ? v[j - 4] : 0) +
+                    (right ? v[j + 4] : 0) +
+                    (up ? v[j - fw * 4] : 0) +
+                    (down ? v[j + fw * 4] : 0)) /
+                  weight;
+              }
+            }
+        }
+        const result = new Uint8ClampedArray(rgba);
+        for (let p = 0; p < n; p++) {
+          if (known[p]) continue;
+          const i = p * 4,
+            a = values[i + 3];
+          for (let k = 0; k < 3; k++) result[i + k] = a > 0 ? (values[i + k] * 255) / a : 0;
+          result[i + 3] = a;
+        }
+        return result;
+      }
+      function runLocalInpaint(crop, cropMask, signal) {
+        return new Promise((resolve, reject) => {
+          if (signal.aborted) {
+            reject(new Error('Repair cancelled.'));
+            return;
+          }
+          const w = crop.width,
+            h = crop.height;
+          const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
+          const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
+          const source =
+            localInpaint.toString() +
+            ';self.onmessage = ({data}) => { try { const result = localInpaint(data.w, data.h, data.pixels, data.coverage); self.postMessage({result}, [result.buffer]); } catch (error) { self.postMessage({error: error.message}); } };';
+          const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+          let worker;
+          const cleanup = () => {
+            worker?.terminate();
+            URL.revokeObjectURL(url);
+            signal.removeEventListener('abort', cancel);
+          };
+          const cancel = () => {
+            cleanup();
+            reject(new Error('Repair cancelled.'));
+          };
+          try {
+            worker = new Worker(url);
+            signal.addEventListener('abort', cancel, { once: true });
+            worker.onmessage = ({ data }) => {
+              cleanup();
+              if (data.error) reject(new Error(data.error));
+              else {
+                crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
+                resolve(crop);
+              }
+            };
+            worker.onerror = () => {
+              cleanup();
+              reject(new Error('Local repair worker failed.'));
+            };
+            worker.postMessage({ w, h, pixels, coverage }, [pixels.buffer, coverage.buffer]);
+          } catch (error) {
+            cleanup();
+            reject(error);
+          }
+        });
+      }
+      function updateAiMode() {
+        const gemini = $('aiMode').value === 'gemini';
+        $('aiPromptField').hidden = !gemini;
+        $('aiPrompt').required = gemini;
+        $('aiModeGuide').textContent = gemini
+          ? 'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.'
+          : 'Reconstruct simple backgrounds from surrounding pixels. No upload or account required. Not prompt-based.';
+        $('aiGenerate').textContent = gemini ? 'Generate' : 'Repair';
+        $('aiGenerate').disabled = Boolean(aiRequest) || (gemini && $('aiGeminiOption').disabled);
+      }
       function openAi() {
         if (gesture || touches.size || loadingProject || aiDialog.open) return;
         if (!canEdit()) {
@@ -3052,27 +3214,29 @@
           return;
         }
         aiStatus('');
-        $('aiGenerate').disabled = true;
+        $('aiMode').value = 'local';
+        $('aiMode').disabled = false;
+        $('aiGeminiOption').disabled = true;
+        $('aiGeminiOption').hidden = location.hostname !== '127.0.0.1';
+        updateAiMode();
         space = false;
         setAltHeld(false);
         aiDialog.showModal();
-        if (location.hostname !== '127.0.0.1') {
-          aiStatus(
-            'AI fill is currently available in the local !Paint launcher. The public site has no authenticated AI backend.',
-          );
-          return;
-        }
+        if (location.hostname !== '127.0.0.1') return;
         const controller = new AbortController();
         aiStatusRequest = controller;
         fetch('/paint/ai/status', { cache: 'no-store', signal: controller.signal })
           .then(async (response) => {
             if (!response.ok || !(await response.json()).available)
               throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
-            if (aiStatusRequest === controller && aiDialog.open && !aiRequest) $('aiGenerate').disabled = false;
+            if (aiStatusRequest === controller && aiDialog.open) {
+              $('aiGeminiOption').disabled = false;
+              if (!aiRequest) updateAiMode();
+            }
           })
           .catch((error) => {
             if (aiStatusRequest === controller && aiDialog.open)
-              aiStatus(error.message || 'Local AI service is unavailable.');
+              $('aiGeminiOption').title = error.message || 'Private Gemini is unavailable.';
           })
           .finally(() => {
             if (aiStatusRequest === controller) aiStatusRequest = null;
@@ -3084,8 +3248,10 @@
         if (aiRequest) aiRequest.abort();
         aiRequest = null;
         $('aiPrompt').disabled = false;
+        $('aiMode').disabled = false;
         aiDialog.close();
       }
+      $('aiMode').onchange = updateAiMode;
       $('aiInpaint').onclick = openAi;
       $('aiFillSelection').onclick = openAi;
       $('aiCancel').onclick = cancelAi;
@@ -3096,12 +3262,14 @@
       $('aiForm').onsubmit = async (event) => {
         event.preventDefault();
         if (aiRequest || gesture || $('aiGenerate').disabled) return;
+        const gemini = $('aiMode').value === 'gemini';
         const prompt = $('aiPrompt').value.trim();
-        if (!prompt) return;
+        if (gemini && (!prompt || $('aiGeminiOption').disabled || location.hostname !== '127.0.0.1')) return;
         const controller = new AbortController();
         aiRequest = controller;
         $('aiGenerate').disabled = true;
         $('aiPrompt').disabled = true;
+        $('aiMode').disabled = true;
         aiStatus('Preparing selected region…');
         try {
           settleOpacity();
@@ -3112,45 +3280,57 @@
             selection = mc.getImageData(0, 0, w, h),
             bounds = aiSelectionBounds(selection.data, w, h);
           if (!bounds) throw new Error('The selection is empty.');
-          const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * 0.2)),
-            side = Math.max(bounds.width, bounds.height) + pad * 2,
-            x = Math.floor(bounds.left + bounds.width / 2 - side / 2),
-            y = Math.floor(bounds.top + bounds.height / 2 - side / 2),
-            resolution = Math.min(1024, side),
-            crop = makeCanvas(),
+          const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * 0.2));
+          const side = Math.max(bounds.width, bounds.height) + pad * 2;
+          const x = gemini ? Math.floor(bounds.left + bounds.width / 2 - side / 2) : Math.max(0, bounds.left - pad);
+          const y = gemini ? Math.floor(bounds.top + bounds.height / 2 - side / 2) : Math.max(0, bounds.top - pad);
+          const cropWidth = gemini ? side : Math.min(w, bounds.left + bounds.width + pad) - x;
+          const cropHeight = gemini ? side : Math.min(h, bounds.top + bounds.height + pad) - y;
+          const scale = Math.min(1, 1024 / Math.max(cropWidth, cropHeight));
+          const crop = makeCanvas(),
             cropMask = makeCanvas();
-          crop.width = crop.height = cropMask.width = cropMask.height = resolution;
+          crop.width = cropMask.width = Math.max(1, Math.round(cropWidth * scale));
+          crop.height = cropMask.height = Math.max(1, Math.round(cropHeight * scale));
           const cropContext = crop.getContext('2d'),
-            maskContext = cropMask.getContext('2d'),
-            scale = resolution / side;
-          cropContext.fillStyle = '#fff';
-          cropContext.fillRect(0, 0, resolution, resolution);
-          cropContext.drawImage(activeLayer().canvas, -x * scale, -y * scale, w * scale, h * scale);
-          maskContext.drawImage(mask, -x * scale, -y * scale, w * scale, h * scale);
-          maskContext.globalCompositeOperation = 'source-in';
-          maskContext.fillStyle = '#fff';
-          maskContext.fillRect(0, 0, resolution, resolution);
-          maskContext.globalCompositeOperation = 'destination-over';
-          maskContext.fillStyle = '#000';
-          maskContext.fillRect(0, 0, resolution, resolution);
-          aiStatus('Generating with Workbench Gemini…');
-          const response = await fetch('/paint/ai/inpaint', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              prompt,
-              image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
-              mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
-            }),
-          });
-          const result = await response.json();
-          if (!response.ok) throw new Error(result.error || 'AI generation failed.');
-          if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType))
-            throw new Error('The AI returned an invalid image.');
-          const generated = new Image();
-          generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
-          await generated.decode();
+            maskContext = cropMask.getContext('2d');
+          const sx = crop.width / cropWidth,
+            sy = crop.height / cropHeight;
+          if (gemini) {
+            cropContext.fillStyle = '#fff';
+            cropContext.fillRect(0, 0, crop.width, crop.height);
+          }
+          cropContext.drawImage(activeLayer().canvas, -x * sx, -y * sy, w * sx, h * sy);
+          maskContext.drawImage(mask, -x * sx, -y * sy, w * sx, h * sy);
+          let generated;
+          if (gemini) {
+            maskContext.globalCompositeOperation = 'source-in';
+            maskContext.fillStyle = '#fff';
+            maskContext.fillRect(0, 0, crop.width, crop.height);
+            maskContext.globalCompositeOperation = 'destination-over';
+            maskContext.fillStyle = '#000';
+            maskContext.fillRect(0, 0, crop.width, crop.height);
+            aiStatus('Generating with private Workbench Gemini…');
+            const response = await fetch('/paint/ai/inpaint', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller.signal,
+              body: JSON.stringify({
+                prompt,
+                image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
+                mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
+              }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'AI generation failed.');
+            if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType))
+              throw new Error('The AI returned an invalid image.');
+            generated = new Image();
+            generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
+            await generated.decode();
+          } else {
+            aiStatus('Repairing locally — nothing is uploaded…');
+            generated = await runLocalInpaint(crop, cropMask, controller.signal);
+          }
           if (aiRequest !== controller || controller.signal.aborted) return;
           if (
             !canEdit() ||
@@ -3164,13 +3344,13 @@
             !samePixels(mc.getImageData(0, 0, w, h).data, selection.data)
           )
             throw new Error('The image or selection changed. Generate again.');
-          if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
+          if (gemini && Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
             throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
           const patch = makeCanvas();
           patch.width = bounds.width;
           patch.height = bounds.height;
           const patchContext = patch.getContext('2d');
-          patchContext.drawImage(generated, x - bounds.left, y - bounds.top, side, side);
+          patchContext.drawImage(generated, x - bounds.left, y - bounds.top, cropWidth, cropHeight);
           const resultPixels = patchContext.getImageData(0, 0, patch.width, patch.height),
             original = ctx.getImageData(bounds.left, bounds.top, patch.width, patch.height);
           for (let row = 0; row < patch.height; row++)
@@ -3187,7 +3367,7 @@
           renderLayers();
           clearMask();
           aiDialog.close();
-          say('AI fill applied. Undo restores the original.');
+          say((gemini ? 'Gemini fill' : 'Local repair') + ' applied. Undo restores the original.');
         } catch (error) {
           if (aiRequest === controller && !controller.signal.aborted)
             aiStatus(error instanceof Error ? error.message : 'AI generation failed.');
@@ -3195,7 +3375,8 @@
           if (aiRequest === controller) {
             aiRequest = null;
             $('aiPrompt').disabled = false;
-            $('aiGenerate').disabled = false;
+            $('aiMode').disabled = false;
+            updateAiMode();
           }
         }
       };
