@@ -1,0 +1,39 @@
+name: Paint neural upscale proof
+on:
+  pull_request:
+    branches: [main]
+    paths: [".github/workflows/paint-upscale-proof-temp.yml"]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: |
+          mise x -- pnpm exec oxfmt public/paint/index.html src/paint/upscale.test.ts
+          git diff -- public/paint/index.html src/paint/upscale.test.ts
+      - run: |
+          node --input-type=module -e 'import { readFileSync } from "node:fs"; import { writeFileSync } from "node:fs"; const html = readFileSync("public/paint/index.html", "utf8"); writeFileSync("/tmp/paint-check.mjs", html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]);'
+          node --check /tmp/paint-check.mjs
+      - run: mise run test
+      - name: Verify real video model tensor contract
+        run: |
+          mkdir -p "$RUNNER_TEMP/upscale-proof"
+          npm install --prefix "$RUNNER_TEMP/upscale-proof" --no-audit --no-fund onnxruntime-web@1.22.0
+          curl --fail --location --retry 2 --max-time 120 https://huggingface.co/skillsafe-ai/realesr-animevideov3/resolve/main/model.onnx -o "$RUNNER_TEMP/upscale-proof/model.onnx"
+          cd "$RUNNER_TEMP/upscale-proof"
+          echo '78baa685a1a92cac6e14ab2af2a8ad0ef56fa48629563b1414e3a7acc54d86e2  model.onnx' | sha256sum --check
+          node --input-type=module <<'JS'
+          import * as ort from 'onnxruntime-web';
+          import { readFile } from 'node:fs/promises';
+          ort.env.wasm.numThreads = 1;
+          const session = await ort.InferenceSession.create(await readFile('model.onnx'), { executionProviders: ['wasm'] });
+          const input = new ort.Tensor('float32', new Float32Array(3 * 9 * 11).fill(0.5), [1, 3, 9, 11]);
+          const { output } = await session.run({ input });
+          if (String(output.dims) !== '1,3,36,44' || !output.data.every(Number.isFinite)) throw new Error('Invalid video-model output');
+          console.log('Actual AnimeVideo v3 CPU inference passed:', output.dims);
+          await session.release();
+          JS
