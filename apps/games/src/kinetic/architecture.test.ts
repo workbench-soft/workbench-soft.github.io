@@ -21,7 +21,9 @@ function sources() {
 describe('Kinetic architecture', () => {
   it('keeps focused source modules at or below 100 lines', () => {
     const oversized = sources().flatMap((path) => {
-      const lines = readFileSync(new URL(path.replaceAll('\\', '/'), root), 'utf8').trimEnd().split('\n').length;
+      const lines = readFileSync(new URL(path.replaceAll('\\', '/'), root), 'utf8')
+        .trimEnd()
+        .split('\n').length;
       return lines > 100 ? [path + ': ' + lines] : [];
     });
     expect(oversized).toEqual([]);
