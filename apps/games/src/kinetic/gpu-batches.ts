@@ -12,6 +12,8 @@ import {
 } from 'three';
 import { LIMIT, PARTS, type Kind, type Part } from '../shared/machine.ts';
 
+import { detailGeometry } from './gpu-part-detail.ts';
+
 const CAPACITY = LIMIT + 16;
 type Batch = { mesh: InstancedMesh; detail?: InstancedMesh; count: number; depth: number };
 
@@ -34,8 +36,8 @@ export class PartBatches {
         roughness: 0.42,
       });
       const mesh = this.batch(geometry, material);
-      const detail =
-        part.motor !== undefined ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal) : undefined;
+      const geometryDetail = detailGeometry(kind);
+      const detail = geometryDetail ? this.batch(geometryDetail, this.metal) : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
   }

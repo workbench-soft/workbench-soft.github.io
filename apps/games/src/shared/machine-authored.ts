@@ -1,4 +1,5 @@
 import { mission, part, source, deliver, type Authored } from './machine-puzzle-builder.ts';
+import { POWERED } from './machine-authored-powered.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -43,6 +44,7 @@ export const AUTHORED = [
     [part('solution-left', 'trampoline', 300, 350), part('solution-right', 'trampoline', 660, 350)],
   ),
   ...ADVANCED,
+  ...POWERED,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

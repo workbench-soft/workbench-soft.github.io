@@ -2313,15 +2313,7 @@
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
         if (explicitCorner === undefined && !rotate) {
-          const hit = pickMoveLayer(
-            layers,
-            activeId,
-            transformBounds,
-            p.x,
-            p.y,
-            $('moveAutoSelect').checked,
-            e.altKey,
-          );
+          const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked, e.altKey);
           if (!hit) {
             say('Click a visible layer to select it.');
             return;

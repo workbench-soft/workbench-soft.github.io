@@ -1,36 +1,17 @@
-import { type Body as PhysicsBody, Box, Circle, DistanceJoint, World } from 'planck';
-import { PARTS, STEP, WORLD, type Body, type Link } from './machine.ts';
+import { DistanceJoint, World } from 'planck';
+import { STEP, WORLD, type Body, type Link } from './machine.ts';
 import { trackContacts } from './machine-contacts.ts';
+import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
+import { configureBelts, fieldUpdater } from './machine-forces.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
-const PPM = 40;
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
-type Entry = { model: Body; body: PhysicsBody };
-type Simulation = { world: World; entries: Entry[] };
+type Simulation = { world: World; entries: Entry[]; updateFields: () => void };
 const simulations = new WeakMap<Body[], Simulation>();
 
 function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
-  const entries = items.map((model) => {
-    const part = PARTS[model.kind];
-    const motor = part.motor !== undefined;
-    const body = world.createBody({
-      type: motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
-      position: { x: model.x / PPM, y: model.y / PPM },
-      angle: model.a,
-      linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },
-      angularVelocity: part.motor ?? model.spin,
-      bullet: !part.fixed,
-      linearDamping: 0.06,
-      angularDamping: 0.12,
-    });
-    body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
-      density: part.density ?? 1,
-      friction: part.friction ?? 0.45,
-      restitution: part.restitution ?? 0.18,
-    });
-    return { model, body };
-  });
+  const entries = createEntries(world, items);
   const byId = new Map(entries.map(({ model, body }) => [model.id, body]));
   for (const link of links) {
     const a = byId.get(link.from);
@@ -47,7 +28,8 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     world.createJoint(joint);
   }
   trackContacts(world, items, entries);
-  return { world, entries };
+  configureBelts(world, entries);
+  return { world, entries, updateFields: fieldUpdater(entries, items) };
 }
 
 // Each immutable run owns one persistent world, including contact warm-starts and sleeping bodies.
@@ -58,6 +40,7 @@ export function step(items: Body[], links: Link[]) {
     simulation = createSimulation(items, links);
     simulations.set(items, simulation);
   }
+  simulation.updateFields();
   simulation.world.step(STEP);
   for (const { model, body } of simulation.entries) {
     if (body.isStatic()) continue;

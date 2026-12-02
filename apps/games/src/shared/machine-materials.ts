@@ -11,6 +11,10 @@ export type PartSpec = {
   restitution?: number;
   motor?: number;
   sphere?: boolean;
+  belt?: number;
+  field?: 'magnet' | 'fan';
+  pivot?: boolean;
+  detail?: string;
 };
 
 export function payload(
