@@ -53,10 +53,7 @@ export function fillHarmonic(w, h, known, values) {
         for (let k = 0; k < 4; k++) {
           const j = p * 4 + k;
           v[j] =
-            ((left ? v[j - 4] : 0) +
-              (right ? v[j + 4] : 0) +
-              (up ? v[j - fw * 4] : 0) +
-              (down ? v[j + fw * 4] : 0)) /
+            ((left ? v[j - 4] : 0) + (right ? v[j + 4] : 0) + (up ? v[j - fw * 4] : 0) + (down ? v[j + fw * 4] : 0)) /
             weight;
         }
       }

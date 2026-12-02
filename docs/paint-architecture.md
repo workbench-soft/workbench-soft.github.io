@@ -25,3 +25,9 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 - Test both the published site and the workspace local launcher. Preserve project formats, offline workflows, undo/redo and existing user-visible behavior.
 - Measure interaction latency and memory on representative large images before replacing a hot path. Avoid unnecessary framework migrations.
 - Keep application-specific state and domain logic separate from library adapters. Add behavioral regression tests and require the existing checks and build to pass.
+
+## Module size and organization
+
+- Aim for at most 100 lines per handwritten source module, grouped by one responsibility. Prefer direct imports, pure functions and explicit dependencies.
+- New extracted modules in `public/paint/modules/` have an enforced 100-line budget. Keep workers as regular ES modules, not generated JavaScript strings.
+- Exclude generated assets, lockfiles and third-party code from this guideline. Split larger existing editor controllers and styles incrementally; do not hide complexity behind arbitrary line breaks or cyclic dependencies.

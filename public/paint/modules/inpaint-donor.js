@@ -44,7 +44,20 @@ export function textureRepair(w, h, rgba, coverage, known, values, blend) {
       for (const dx of [-distance, 0, distance]) {
         if (dx || dy) candidates.add(dx + ',' + dy);
       }
-  const { best, bestScore } = findDonor({ w, h, known, values, bounds, bw, bh, stride, integral, samples, sampleStep, candidates });
+  const { best, bestScore } = findDonor({
+    w,
+    h,
+    known,
+    values,
+    bounds,
+    bw,
+    bh,
+    stride,
+    integral,
+    samples,
+    sampleStep,
+    candidates,
+  });
   if (best && bestScore <= 625) {
     const donor = new Uint8ClampedArray(rgba);
     for (let y = top; y <= bottom; y++)

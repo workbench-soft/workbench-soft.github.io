@@ -1,0 +1,24 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const root = new URL('../../public/paint/', import.meta.url);
+
+describe('Paint module boundaries', () => {
+  it('keeps extracted application modules within the 100-line budget', () => {
+    const modules = new URL('modules/', root);
+    for (const name of readdirSync(modules).filter((file) => file.endsWith('.js'))) {
+      const code = readFileSync(new URL(name, modules), 'utf8');
+      expect(code.trimEnd().split('\n').length, name).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it('loads actual module workers instead of serializing executable functions', () => {
+    const html = readFileSync(new URL('index.html', root), 'utf8');
+    for (const name of ['inpaint-worker.js', 'upscale-worker.js']) {
+      expect(html).toContain("new Worker(new URL('./" + name + "', location.href), { type: 'module' })");
+      expect(readFileSync(new URL(name, root), 'utf8')).toContain('self.onmessage');
+    }
+    expect(html).not.toContain('localInpaint.toString()');
+    expect(html).not.toContain('fn.toString()');
+  });
+});

@@ -7,7 +7,10 @@ import { upscaleTiles } from '../../public/paint/modules/upscale-tiles.js';
 import { upscaleAttempts } from '../../public/paint/modules/upscale-attempts.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const modelSource = html.slice(html.indexOf('      const upscaleModels ='), html.indexOf('      const modelCacheName ='));
+const modelSource = html.slice(
+  html.indexOf('      const upscaleModels ='),
+  html.indexOf('      const modelCacheName ='),
+);
 const { upscaleModels } = runInNewContext(modelSource + '({ upscaleModels });');
 
 // Simulate a native 4× planar RGB model. This exercises tile overlap, tensor layout,
