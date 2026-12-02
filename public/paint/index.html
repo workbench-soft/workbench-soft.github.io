@@ -312,7 +312,7 @@
       }
       .viewport {
         position: relative;
-        overflow: hidden;
+        overflow: clip;
         flex: 1;
         min-width: 0;
         overscroll-behavior: contain;
@@ -331,13 +331,23 @@
         background-size: 20px 20px;
         touch-action: none;
       }
+      .raster-surface {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: top left;
+        pointer-events: none;
+      }
+      .raster-surface[data-pixels='true'] canvas {
+        image-rendering: pixelated;
+      }
       canvas {
         display: block;
         width: 100%;
         height: 100%;
         image-rendering: auto;
       }
-      .stage canvas + canvas {
+      .raster-surface canvas + canvas {
         position: absolute;
         inset: 0;
         pointer-events: none;
@@ -859,8 +869,10 @@
           tabindex="0"
           aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan."
         >
-          <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
-          ><canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="raster-surface" id="rasterSurface">
+            <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
+            ><canvas id="overlay" aria-hidden="true"></canvas>
+          </div>
           <div id="selectionHandles" aria-hidden="true" hidden>
             <div class="resize-handle" data-corner="nw"></div>
             <div class="resize-handle" data-corner="ne"></div>
@@ -937,6 +949,7 @@
         <button id="minus" aria-label="Zoom out">−</button
         ><button id="zoom" title="Actual size (100%)" aria-label="Actual size">100%</button
         ><button id="plus" aria-label="Zoom in">+</button>
+        <button id="wheelMode" type="button" title="Change wheel navigation mode">Wheel: Zoom</button>
         <button id="fit" aria-label="Fit" title="Fit">
           <svg
             viewBox="0 0 24 24"
@@ -1075,6 +1088,14 @@
       let renderedZoom = 0;
       let renderedWidth = 0;
       let renderedHeight = 0;
+      let wheelMode = 'zoom';
+      let wheelAxis = null;
+      let lastWheelAt = -Infinity;
+      try {
+        if (localStorage.getItem('paint-wheel-mode') === 'pan') wheelMode = 'pan';
+      } catch {
+        // The editor also works when browser storage is unavailable.
+      }
       const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']),
         selections = new Set(['rectSelect', 'ellipseSelect', 'lasso']);
       const value = (id) => Number($(id).value),
@@ -1154,14 +1175,23 @@
       }
       function paintView() {
         viewFrame = 0;
-        if (renderedZoom !== zoom || renderedWidth !== image.width || renderedHeight !== image.height) {
+        const sizeChanged = renderedWidth !== image.width || renderedHeight !== image.height;
+        if (sizeChanged) {
+          $('rasterSurface').style.width = image.width + 'px';
+          $('rasterSurface').style.height = image.height + 'px';
+          $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+          renderedWidth = image.width;
+          renderedHeight = image.height;
+        }
+        if (renderedZoom !== zoom || sizeChanged) {
           stage.style.width = image.width * zoom + 'px';
           stage.style.height = image.height * zoom + 'px';
           $('zoom').textContent = Math.round(zoom * 100) + '%';
-          $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+          $('rasterSurface').style.transform = 'scale(' + zoom + ')';
+          $('rasterSurface').dataset.pixels = String(zoom >= 4);
+          $('minus').disabled = zoom <= 0.01;
+          $('plus').disabled = zoom >= 8;
           renderedZoom = zoom;
-          renderedWidth = image.width;
-          renderedHeight = image.height;
         }
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
         refreshCloneIndicators();
@@ -1175,8 +1205,9 @@
         paintView();
       }
       function setZoom(z, anchor = viewCenter(), destination = anchor) {
-        if (gesture || (touchNavigation && !pinch)) return;
+        if (gesture || (touchNavigation && !pinch) || !Number.isFinite(z)) return;
         const next = Math.max(0.01, Math.min(8, z));
+        if (next === zoom && anchor.x === destination.x && anchor.y === destination.y) return;
         const ratio = next / zoom;
         viewX = destination.x - (anchor.x - viewX) * ratio;
         viewY = destination.y - (anchor.y - viewY) * ratio;
@@ -1186,6 +1217,7 @@
         scheduleView();
       }
       function panTo(x, y) {
+        if (x === viewX && y === viewY) return;
         viewX = x;
         viewY = y;
         fitMode = false;
@@ -1205,7 +1237,8 @@
         const p = localPoint(e);
         return { x: (p.x - viewX) / zoom, y: (p.y - viewY) / zoom };
       }
-      new ResizeObserver(() => {
+      function resizeViewport() {
+        if (gesture || touches.size) return;
         const w = viewport.clientWidth,
           h = viewport.clientHeight;
         if (w === viewportWidth && h === viewportHeight) return;
@@ -1218,7 +1251,8 @@
           constrainView();
           scheduleView();
         }
-      }).observe(viewport);
+      }
+      new ResizeObserver(resizeViewport).observe(viewport);
       const toolNames = {
         brush: 'Brush',
         pencil: 'Pencil',
@@ -1303,7 +1337,7 @@
               : selections.has(tool)
                 ? 'Drag to select. Shift constrains the shape or direction; Ctrl draws from center. Drag a gold corner to resize selected pixels (Shift preserves ratio, Ctrl centers). Choose Add/Subtract in Mode.'
                 : tool === 'hand'
-                  ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Scroll to zoom around the pointer; pinch on touchscreens.'
+                  ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Use the wheel mode below for mouse or trackpad, pinch to zoom, and Ctrl/Command + 0 to fit.'
                   : shapes.has(tool)
                     ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
                     : tool === 'eraser'
@@ -1748,7 +1782,10 @@
         if (!cancel) move(e);
         gesture = null;
         if (g.kind === 'pan') {
+          if (cancel) clonePointer = null;
+          else if (e.pointerType !== 'touch') clonePointer = { clientX: e.clientX, clientY: e.clientY };
           flushView();
+          resizeViewport();
           return;
         }
         refreshCloneIndicators();
@@ -1772,6 +1809,7 @@
           }
           updateSelectionBounds();
           renderOverlay();
+          resizeViewport();
           return;
         }
         if (selections.has(g.kind)) {
@@ -1787,6 +1825,7 @@
         } else remember(g.before);
         clearLayer();
         renderOverlay();
+        resizeViewport();
       }
       function pinchMetrics() {
         const [a, b] = [...touches.values()];
@@ -1796,13 +1835,16 @@
         };
       }
       viewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch' && touches.size) return;
         if (e.pointerType === 'touch') {
+          if (gesture && !touches.has(gesture.pointerId)) return;
           touches.set(e.pointerId, localPoint(e));
           if (touches.size >= 2 || touchNavigation) {
             e.preventDefault();
             pendingTouch = null;
             if (gesture) finish({ pointerId: gesture.pointerId }, true);
             touchNavigation = true;
+            clonePointer = null;
             if (touches.size === 2) pinch = pinchMetrics();
             viewport.setPointerCapture(e.pointerId);
             refreshCloneIndicators();
@@ -1824,16 +1866,21 @@
       stage.addEventListener('pointerenter', trackClonePointer);
       viewport.addEventListener('pointermove', (e) => {
         if (touches.has(e.pointerId)) {
-          touches.set(e.pointerId, localPoint(e));
+          const previous = touches.get(e.pointerId);
+          const current = localPoint(e);
+          touches.set(e.pointerId, current);
           if (touchNavigation) {
             if (touches.size >= 2 && pinch) {
               const next = pinchMetrics();
               setZoom(zoom * (next.distance / pinch.distance), pinch.center, next.center);
               pinch = next;
+            } else if (touches.size === 1) {
+              panTo(viewX + current.x - previous.x, viewY + current.y - previous.y);
             }
             return;
           }
-        }
+        } else if (touches.size || (e.pointerType === 'touch' && !gesture)) return;
+        if (gesture && gesture.pointerId !== e.pointerId) return;
         if (gesture?.kind === 'pan') {
           move(e);
           return;
@@ -1845,6 +1892,20 @@
         clonePointer = null;
         if (!viewFrame) refreshCloneIndicators();
       });
+      function cancelNavigation() {
+        if (gesture) finish({ pointerId: gesture.pointerId }, true);
+        for (const id of touches.keys()) {
+          if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+          if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+        }
+        touches.clear();
+        pinch = null;
+        pendingTouch = null;
+        touchNavigation = false;
+        clonePointer = null;
+        refreshCloneIndicators();
+        resizeViewport();
+      }
       function endPointer(e, cancel = false) {
         if (touches.delete(e.pointerId)) {
           if (touchNavigation) {
@@ -1853,6 +1914,7 @@
               touchNavigation = false;
               clonePointer = null;
               flushView();
+              resizeViewport();
             }
             return;
           }
@@ -1860,6 +1922,7 @@
             const down = pendingTouch;
             pendingTouch = null;
             if (!cancel) start(down);
+            resizeViewport();
             return;
           }
         }
@@ -1867,7 +1930,10 @@
       }
       viewport.addEventListener('pointerup', (e) => endPointer(e));
       viewport.addEventListener('pointercancel', (e) => endPointer(e, true));
-      viewport.addEventListener('lostpointercapture', (e) => endPointer(e, true));
+      viewport.addEventListener('lostpointercapture', (e) => {
+        if (stage.hasPointerCapture(e.pointerId) || viewport.hasPointerCapture(e.pointerId)) return;
+        endPointer(e, true);
+      });
       viewport.addEventListener('contextmenu', (e) => e.preventDefault());
       function deleteSelection() {
         if (gesture || !selected) {
@@ -2072,6 +2138,25 @@
       $('minus').onclick = () => setZoom(zoom / 1.25);
       $('plus').onclick = () => setZoom(zoom * 1.25);
       $('zoom').onclick = () => setZoom(1);
+      function updateWheelMode() {
+        $('wheelMode').textContent = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
+        $('wheelMode').title =
+          wheelMode === 'zoom'
+            ? 'Mouse wheel zooms. Click for trackpad-style scrolling.'
+            : 'Scroll to pan; Ctrl/Command + scroll zooms. Click for mouse wheel zoom.';
+      }
+      $('wheelMode').onclick = () => {
+        wheelMode = wheelMode === 'zoom' ? 'pan' : 'zoom';
+        wheelAxis = null;
+        lastWheelAt = -Infinity;
+        try {
+          localStorage.setItem('paint-wheel-mode', wheelMode);
+        } catch {
+          // Preference is still applied for this session.
+        }
+        updateWheelMode();
+      };
+      updateWheelMode();
       $('sample').onclick = () => {
         sampling = !sampling;
         updateGuide();
@@ -2085,15 +2170,19 @@
         'wheel',
         (e) => {
           e.preventDefault();
-          if (gesture || touchNavigation) return;
+          if (gesture || touches.size) return;
           const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
           const dx = e.deltaX * unit,
             dy = e.deltaY * unit;
-          if (!e.ctrlKey && !e.metaKey && (e.shiftKey || Math.abs(dx) > Math.abs(dy))) {
-            panTo(viewX - (dx || dy), viewY - (e.shiftKey ? 0 : dy));
+          const modified = e.ctrlKey || e.metaKey;
+          const now = performance.now();
+          if (now - lastWheelAt > 180) wheelAxis = Math.abs(dx) > Math.abs(dy) ? 'pan' : 'zoom';
+          lastWheelAt = now;
+          if (!modified && (wheelMode === 'pan' || e.shiftKey || wheelAxis === 'pan')) {
+            panTo(viewX - (e.shiftKey ? dx || dy : dx), viewY - (e.shiftKey ? 0 : dy));
           } else {
             const delta = Math.max(-240, Math.min(240, dy));
-            const sensitivity = e.ctrlKey && Math.abs(dy) < 40 ? 0.006 : 0.002;
+            const sensitivity = modified ? 0.004 : 0.002;
             setZoom(zoom * Math.exp(-delta * sensitivity), localPoint(e));
           }
         },
@@ -2137,7 +2226,13 @@
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
         if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
         if (mod) {
-          if (key === 'z') {
+          if (['+', '=', '-', '0', '1'].includes(key)) {
+            e.preventDefault();
+            if (gesture || touches.size) return;
+            if (key === '0') fit();
+            else if (key === '1') setZoom(1);
+            else setZoom(zoom * (key === '-' ? 0.8 : 1.25));
+          } else if (key === 'z') {
             e.preventDefault();
             if (e.shiftKey) redo();
             else undo();
@@ -2159,9 +2254,16 @@
           refreshCloneIndicators();
           return;
         }
+        if (!gesture && !touches.size && (tool === 'hand' || space) && key.startsWith('arrow')) {
+          e.preventDefault();
+          const step = e.shiftKey ? 120 : 40;
+          panTo(viewX + (key === 'arrowleft' ? step : key === 'arrowright' ? -step : 0),
+            viewY + (key === 'arrowup' ? step : key === 'arrowdown' ? -step : 0));
+          return;
+        }
         if (key === 'escape') {
-          if (gesture) {
-            finish({ pointerId: gesture.pointerId }, true);
+          if (gesture || touches.size) {
+            cancelNavigation();
             return;
           }
           clearMask();
@@ -2194,11 +2296,7 @@
         }
       });
       window.addEventListener('blur', () => {
-        if (gesture) finish({ pointerId: gesture.pointerId }, true);
-        touches.clear();
-        pinch = null;
-        pendingTouch = null;
-        touchNavigation = false;
+        cancelNavigation();
         space = false;
         clonePointer = null;
         setAltHeld(false);
