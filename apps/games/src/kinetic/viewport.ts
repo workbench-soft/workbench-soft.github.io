@@ -32,7 +32,7 @@ export function hit(s: EditorState, x: number, y: number) {
     const c = Math.cos(p.a);
     const sine = Math.sin(p.a);
     return d.round
-      ? Math.hypot(dx, dy) < d.w / 2 + 5 / scale
+      ? Math.hypot(dx, dy) < d.w / 2 + 5 / s.scale
       : Math.abs(dx * c + dy * sine) < d.w / 2 + 5 / s.scale && Math.abs(-dx * sine + dy * c) < d.h / 2 + 5 / s.scale;
   });
 }

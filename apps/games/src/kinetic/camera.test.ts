@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { projection, unproject } from './camera.ts';
 import { OrthographicCamera, Vector3 } from 'three';
-import { configureCamera } from './scene.ts';
+import { configureCamera } from './gpu-camera.ts';
 
 describe('Orbit camera', () => {
   it('keeps GPU projection aligned with the editing plane at every camera angle', () => {
