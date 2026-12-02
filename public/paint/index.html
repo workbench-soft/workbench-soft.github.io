@@ -3046,9 +3046,6 @@
             : 0;
         target[ti + 3] = a * 255;
       }
-      // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
-      // surrounding colors into large holes; fine levels relax the original boundaries.
-      // Self-contained so it can run inside a worker without any network dependencies.
       function matchInpaintSeam(w, h, original, generated, coverage, radius, soften = false) {
         // Match the new patch to the real exterior, never mix the old object back in.
         // Propagate exterior color differences a short distance inside the selection.
@@ -3112,13 +3109,15 @@
           }
         }
         for (let i = 0; i < tail; i++) {
-          const p = queue[i], t = (radius - distance[p] + 1) / radius;
+          const p = queue[i], t = radius === 1 ? 1 : (radius - distance[p]) / (radius - 1);
           const weight = t * t * (3 - 2 * t);
           if (!result[p * 4 + 3]) continue;
           for (let k = 0; k < 3; k++) result[p * 4 + k] += corrections[p * 3 + k] * weight;
         }
         return result;
       }
+      // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
+      // surrounding colors into large holes; fine levels relax the original boundaries.
       function localInpaint(w, h, rgba, coverage, texture = false) {
         const n = w * h;
         if (
