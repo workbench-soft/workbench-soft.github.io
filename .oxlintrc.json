@@ -6,6 +6,7 @@
   },
   "env": { "browser": true, "node": true },
   "ignorePatterns": [
+    "public/paint/vendor/**",
     "dist/**",
     ".astro/**",
     "apps/**",

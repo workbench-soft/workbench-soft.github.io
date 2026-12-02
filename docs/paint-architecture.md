@@ -31,3 +31,7 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 - Aim for at most 100 lines per handwritten source module, grouped by one responsibility. Prefer direct imports, pure functions and explicit dependencies.
 - New extracted modules in `public/paint/modules/` have an enforced 100-line budget. Keep workers as regular ES modules, not generated JavaScript strings.
 - Exclude generated assets, lockfiles and third-party code from this guideline. Split larger existing editor controllers and styles incrementally; do not hide complexity behind arbitrary line breaks or cyclic dependencies.
+
+## Local recovery adapter
+
+Use pinned `idb` 8.0.4 (ISC) for promise-based IndexedDB transactions and cursor enumeration. The database schema remains unchanged; the adapter explicitly awaits transaction completion. Vendor the unmodified npm browser module and license for static/local launch, and verify the copies against the locked dependency in CI.

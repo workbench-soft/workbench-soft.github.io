@@ -15,7 +15,8 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@workbench-soft/drawing-core": "file:vendor/workbench-soft-drawing-core-0.2.0.tgz",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "idb": "8.0.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

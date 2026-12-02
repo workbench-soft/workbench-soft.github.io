@@ -1505,6 +1505,7 @@
     </dialog>
     <script type="module">
       import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
+      import { openRecoveryDatabase, runRecoveryTransaction, listRecoveryDrafts } from './modules/recovery-store.js';
       import { flood } from './modules/flood-fill.js';
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { validText } from './modules/text-metadata.js';
@@ -1920,25 +1921,8 @@
         }
       };
       // Drafts are separate per editor tab. Only the current tab's draft is removed on save or discard.
-      function openRecoveryDatabase() {
-        return new Promise((resolve, reject) => {
-          const request = indexedDB.open('workbench-paint-recovery', 1);
-          request.onupgradeneeded = () => {
-            const store = request.result.createObjectStore('drafts', { keyPath: 'id' });
-            store.createIndex('updated', 'updated');
-          };
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error);
-          request.onblocked = () => reject(new Error('Browser storage is blocked.'));
-        });
-      }
       function recoveryRequest(mode, action) {
-        return new Promise((resolve, reject) => {
-          const tx = recoveryDb.transaction('drafts', mode);
-          const request = action(tx.objectStore('drafts'));
-          tx.oncomplete = () => resolve(request.result);
-          tx.onabort = tx.onerror = () => reject(tx.error || request.error);
-        });
+        return runRecoveryTransaction(recoveryDb, mode, action);
       }
       function recoveryStatus(message) {
         $('recoveryStatus').textContent = message;
@@ -1946,30 +1930,15 @@
       function recoveryError() {
         recoveryStatus('Local recovery unavailable. Save a project file to keep your work.');
       }
-      function refreshRecoveryDrafts() {
-        if (!recoveryReady) return Promise.resolve();
-        return new Promise((resolve, reject) => {
-          const entries = [];
-          const tx = recoveryDb.transaction('drafts', 'readonly');
-          const request = tx.objectStore('drafts').index('updated').openKeyCursor(null, 'prev');
-          request.onsuccess = () => {
-            const cursor = request.result;
-            if (!cursor) return;
-            if (cursor.primaryKey !== recoveryId) entries.push({ id: cursor.primaryKey, updated: cursor.key });
-            cursor.continue();
-          };
-          tx.onabort = tx.onerror = () => reject(tx.error);
-          tx.oncomplete = () => {
-            const select = $('recoveryDraft');
-            const selectedId = select.value;
-            select.replaceChildren(
-              ...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)),
-            );
-            if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
-            select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
-            resolve(entries.length);
-          };
-        });
+      async function refreshRecoveryDrafts() {
+        if (!recoveryReady) return 0;
+        const entries = await listRecoveryDrafts(recoveryDb, recoveryId);
+        const select = $('recoveryDraft');
+        const selectedId = select.value;
+        select.replaceChildren(...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)));
+        if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
+        select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
+        return entries.length;
       }
       // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
       // Weak keys release cached PNGs when the document and undo history release their canvases.
@@ -2067,12 +2036,10 @@
           // Browser preferences may be blocked while IndexedDB is available.
         }
         try {
-          recoveryDb = await openRecoveryDatabase();
-          recoveryDb.onversionchange = () => {
-            recoveryDb.close();
+          recoveryDb = await openRecoveryDatabase(() => {
             recoveryReady = false;
             recoveryError();
-          };
+          });
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
           if (count) $('recoveryPanel').open = true;
