@@ -42,10 +42,13 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
         if (kind === 'fan' && (dx * ux + dy * uy) / d < 0.65) continue;
         const acceleration = (kind === 'magnet' ? 48 : 35) * (1 - d / RANGE);
         const scale = target.body.getMass() * acceleration;
-        target.body.applyForceToCenter({
-          x: scale * (kind === 'magnet' ? -dx / d : ux),
-          y: scale * (kind === 'magnet' ? -dy / d : uy),
-        }, true);
+        target.body.applyForceToCenter(
+          {
+            x: scale * (kind === 'magnet' ? -dx / d : ux),
+            y: scale * (kind === 'magnet' ? -dy / d : uy),
+          },
+          true,
+        );
         if (acceleration > 1) recordInteraction(items, target.model, emitter.model);
       }
     }

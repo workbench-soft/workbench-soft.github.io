@@ -25,7 +25,14 @@ export function createEntries(world: World, items: Body[]): Entry[] {
     });
     if (part.pivot) {
       const axle = world.createBody({ position: body.getPosition() });
-      world.createJoint(new RevoluteJoint({ enableLimit: true, lowerAngle: -1.25, upperAngle: 1.25 }, axle, body, body.getWorldCenter()));
+      world.createJoint(
+        new RevoluteJoint(
+          { enableLimit: true, lowerAngle: -1.25, upperAngle: 1.25 },
+          axle,
+          body,
+          body.getWorldCenter(),
+        ),
+      );
     }
     return { model, body };
   });
