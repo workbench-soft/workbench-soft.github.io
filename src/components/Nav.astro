@@ -2,6 +2,7 @@
 import { langOf, locales, names, pathOf, tags } from "../i18n/locales";
 import { projectsIn, ui } from "../i18n";
 import { clientSites } from "../data/studio";
+import { guideLabels } from "../data/guide-links";
 
 const lang = langOf(Astro.currentLocale);
 const t = ui(lang).nav;
@@ -49,7 +50,7 @@ const links = [
       <summary>{t.tools}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
       <ul>
         <li><a href="/paint/">Workbench Paint</a></li>
-        <li><a href="/docs/" lang="en">Documentation (EN)</a></li>
+        <li><a href={`${pathOf(lang)}docs/`}>{guideLabels[lang]}</a></li>
         <li class="sep"><a href={`${pathOf(lang)}tools/`}>{t.toolsPanel}</a></li>
       </ul>
     </details>

@@ -1,0 +1,29 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Lumiere Player – Navigation und Wiedergabe"
+description: "Serien, Hörbücher, Suchlauf und Dateitypen auf Smartphone, Computer und TV."
+---
+
+[App-Katalog](/apps/) · [Lumiere](/de/#lumiere-player)
+
+## Serien und Weiterschauen
+
+Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiedergabe. Weiterschauen gruppiert den Verlauf nach Serie und öffnet die zuletzt gesehene Staffel auch nach der letzten Folge. Die Folge ausdrücklich wählen. Android/Google TV öffnet die indizierte Staffel oder den erkannten Ordner direkt abgespielter Folgen, webOS/Desktop den Staffelordner. Alte Android-Dokumentverläufe ohne Elternzuordnung sind eventuell nicht auflösbar. Filme und Hörbücher werden wie gewohnt fortgesetzt. X entfernt einen Eintrag nach Bestätigung und setzt seine Position zurück.
+
+## Hörbücher
+
+Das aktuelle Buch erscheint als große Fortsetzungskarte. Kapitelmarken werden verwendet, sonst die Audiodateien. Kapitelwahl beginnt am Kapitelanfang. Buch- und Kapitelzeitleisten sind unabhängig; webOS kann unbekannte Längen schätzen. Gepaarte Tasten springen 10/30 Sekunden oder zwischen Kapiteln/Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
+
+## Suchlauf mit unverändertem Hauptbild
+
+Zeitleiste oder Fernbedienung verwenden. Das Hauptvideo bleibt groß am ursprünglichen Bild stehen, während eine separate Vorschau das Zielbild anzeigt, sofern unterstützt. LG webOS zeigt wegen der Decoder-Beschränkung nur die Zielzeit. Am Ende erfolgt ein einzelner Sprung mit Wiederherstellung des vorherigen Wiedergabezustands.
+
+## LG webOS – Tonprobleme
+
+Bei verzerrtem Ton und weiterlaufendem Bild Audio → Resync audio versuchen. Ein kleiner Zeitsprung ändert weder Spur noch Geschwindigkeit noch Wiedergabeabsicht. Hintergrundarbeit wird eingeschränkt; bestätigte Decoderstillstände lösen begrenzte Wiederherstellung aus. Eine Behebung jedes Hardwareproblems ist nicht garantiert.
+
+## Dateitypen und externe Dateien
+
+Farbige Erweiterungsmarken wie MP3 oder MKV ergänzen Cover und Status auf Android sowie Desktop/webOS. Android, Google TV, Windows und macOS stellen beim externen Öffnen zugängliche Dateien gleichen Typs aus dem Ordner in die Warteschlange, beginnend mit der gewählten Datei. Gewährt Android nur eine Datei, wird nur diese abgespielt. LG webOS unterstützt kein externes Öffnen mit.
+
+Appwechsel oder Sperren unter Android pausiert Video nicht automatisch. Pause und Beenden bleiben wirksam; Android kann die Aktivität bei Speichermangel beenden. Musik und Hörbücher behalten ihr Audiofokus-Verhalten.

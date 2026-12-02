@@ -1,0 +1,29 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Lumiere Player — navegación y reproducción"
+description: "Series, audiolibros, búsqueda temporal y formatos en móvil, ordenador y TV."
+---
+
+[Catálogo](/apps/) · [Lumiere](/es/#lumiere-player)
+
+## Series y continuar viendo
+
+Abre una serie o temporada para ver episodios; la carpeta no inicia reproducción. Continuar agrupa el historial por serie y abre la última temporada vista, incluso tras acabar el último episodio. Elige un episodio explícitamente. Android/Google TV abre la temporada indexada o la carpeta reconocida de episodios reproducidos directamente; webOS y escritorio abren la carpeta. El historial antiguo de Android sin carpeta padre puede no resolverse. Películas y audiolibros reanudan normalmente. X y confirmación eliminan una entrada y reinician la posición guardada.
+
+## Audiolibros
+
+El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítulos: marcas integradas si existen, archivos en caso contrario. Elegir un capítulo lo inicia desde el principio. Las barras de libro y capítulo son independientes; webOS puede estimar duraciones desconocidas. Los controles emparejados avanzan/retroceden 10 o 30 segundos o cambian capítulo/libro. Cambiar capítulo/libro pide confirmación, saltar tiempo no.
+
+## Búsqueda temporal sin alterar la imagen principal
+
+Arrastra la barra o usa el mando. La película permanece a tamaño completo en su fotograma original; una vista previa independiente muestra el destino donde se admite. LG webOS muestra el tiempo objetivo para evitar un segundo decodificador nativo. Al terminar se realiza un solo salto y se restaura el estado anterior de reproducción o pausa.
+
+## Sonido LG webOS
+
+Si se distorsiona el sonido mientras avanza la imagen, prueba Audio → Resync audio. Solicita un salto pequeño sin cambiar pista, velocidad ni intención de reproducción. Se limita el trabajo de fondo y se intenta recuperación acotada de bloqueos confirmados del decodificador. No garantiza resolver un problema de hardware concreto.
+
+## Formatos y archivos externos
+
+Insignias de colores MP3, MKV, etc. complementan carátulas e indicadores en Android y escritorio/webOS. Android, Google TV, Windows y macOS al abrir desde otra aplicación encolan los archivos accesibles del mismo tipo de la carpeta desde el elegido. Si Android solo concede uno, se reproduce ese. LG webOS no admite apertura externa.
+
+Cambiar aplicaciones o bloquear Android ya no pausa el vídeo automáticamente. Pausa y salida explícitas funcionan normalmente. El sistema puede cerrar la actividad por falta de memoria; música y audiolibros mantienen su gestión de foco de audio.

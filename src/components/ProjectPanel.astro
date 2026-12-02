@@ -66,7 +66,7 @@ let n = 0;
             ) : <a href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>;
           })}
           {p.source && <a href={p.source}>{t.source} <span aria-hidden="true">↗</span></a>}
-          {guide && <a href={guide.href} hreflang="en">{guide.label}</a>}
+          {guide && <a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a>}
         </div>
       )
     }

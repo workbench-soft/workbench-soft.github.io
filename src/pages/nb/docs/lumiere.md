@@ -1,0 +1,29 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Lumiere Player – navigering og avspilling"
+description: "Serier, lydbøker, spoling og filtyper på mobil, PC og TV."
+---
+
+[Appkatalog](/apps/) · [Lumiere](/nb/#lumiere-player)
+
+## Serier og fortsett å se
+
+Åpne serie eller sesong for å se episoder; en mappe starter ikke avspilling. Historikken grupperes etter serie og åpner sist sette sesong også etter siste episode. Velg episoden uttrykkelig. Android/Google TV åpner indeksert sesong eller gjenkjent mappe for direkte avspilte episoder; LG webOS og skrivebord åpner sesongmappen. Eldre Android-dokumenthistorikk uten registrert overordnet mappe kan være uløselig. Filmer og lydbøker fortsetter som vanlig. Velg X og bekreft for å fjerne oppføringen og nullstille posisjonen.
+
+## Lydbøker
+
+Gjeldende bok vises som et stort fortsettelseskort. Åpne boken for kapitler: innebygde markører brukes hvis tilgjengelig, ellers filer. Kapittelvalg starter fra begynnelsen. Bok- og kapittellinjene er uavhengige; webOS kan anslå ukjente lengder. Parvise knapper hopper 10/30 sekunder eller mellom kapitler og bøker. Kapittel- og bokbytte krever bekreftelse; tidshopp er umiddelbare.
+
+## Spoling med uendret hovedbilde
+
+Dra tidslinjen eller bruk fjernkontrollen. Hovedfilmen forblir i full størrelse på originalbildet mens en separat forhåndsvisning viser målet der det støttes. LG webOS viser måltiden på grunn av dekoderbegrensninger. Avslutt bevegelsen for ett hopp og gjenopprett forrige avspillings- eller pausetilstand.
+
+## LG webOS-lyd
+
+Hvis lyden forvrenges mens videoen fortsetter, prøv Audio → Resync audio. Det ber om et lite hopp uten å endre spor, hastighet eller avspillingsintensjon. Bakgrunnsarbeid begrenses i fullskjerm; bekreftede dekoderstopp får avgrensede gjenopprettingsforsøk. En bestemt maskinvarefeil kan ikke garanteres løst.
+
+## Filtyper og eksterne filer
+
+Fargede filendelsesmerker som MP3 og MKV supplerer omslag og status på Android og skrivebord/webOS. Android, Google TV, Windows og macOS køer tilgjengelige filer av samme type i mappen når en fil åpnes eksternt, fra valgt fil. Hvis Android gir tilgang til bare én fil, spilles den. LG webOS støtter ikke ekstern Open with.
+
+Appbytte eller skjermlås på Android pauser ikke video automatisk. Eksplisitt pause og avslutning virker normalt. OS kan avslutte aktiviteten ved minnemangel; musikk og lydbøker beholder eksisterende lydfokus.

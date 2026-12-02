@@ -1,0 +1,39 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Paint Studio — guía"
+description: "Dibuja, retoca, edita capas y mejora imágenes localmente con IA."
+---
+
+[Abrir Workbench Paint](/paint/).
+
+## Dibujo y retoque
+
+Abre una imagen o un lienzo vacío. Elige pincel, lápiz, borrador, línea, rectángulo, elipse o flecha y ajusta las propiedades. Para el tampón de clonar, mantén Alt (Option en Mac), pulsa el origen y pinta en el destino. El círculo de origen sigue el desplazamiento; el suavizado difumina los bordes. Shift limita los trazos a ocho direcciones, líneas a 45 grados y crea cuadrados o círculos. Ctrl (Command) dibuja desde el centro. Text (T) admite varias líneas, fuente, tamaño, color, opacidad, negrita y cursiva.
+
+## Selección y transformación
+
+Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano/fondo por color. Reemplaza, añade o resta; con la varita, Shift añade y Alt resta. Extrae píxeles seleccionados a otra capa, muévelos y redimensiona con los tiradores de esquina. Shift conserva proporciones; Ctrl/Command escala desde el centro. La selección no reconoce objetos semánticamente. El texto rasterizado sigue siendo píxeles; crea una capa de texto para escribir. No hay OCR ni identificación automática de tipografías.
+
+## Capas y navegación
+
+Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.
+
+## Exportación
+
+Export o Ctrl/Command+S abre la exportación PNG, JPEG o WebP. Elige dimensiones o preajuste, proporciones, calidad y fondo. JPEG no conserva transparencia. Guarda aparte el proyecto editable.
+
+## Reparación local y eliminación de objetos
+
+Selecciona la zona en una capa editable y elige Inpaint selection. Local repair (smooth, free) reconstruye fondos lisos; Local repair (texture, free) busca textura cercana y recurre al modo liso si es necesario. Ajusta la mezcla de bordes. Ambos procesan en el navegador sin subir imágenes, cuentas ni descargar modelos. No interpretan instrucciones de texto ni garantizan reconstrucción semántica. Deshacer restaura el original.
+
+## Ampliación con IA
+
+Elige AI upscale, un modelo Real-ESRGAN para fotos, animación o vídeo y el factor disponible 2× o 4×. El modelo se descarga al usarlo por primera vez y se ejecuta localmente en un worker mediante WebGPU o CPU. Las imágenes grandes requieren tiempo y memoria. Show original compara; Save PNG guarda; Open as new image sustituye explícitamente el documento por una imagen aplanada. Generar o guardar la vista previa no cambia las capas originales. La IA puede inventar detalles; comprueba el resultado.
+
+## Guardado
+
+Save project conserva el documento editable y marca su revisión como guardada. Exportar no guarda el proyecto. Al abrir, sustituir, crear o salir pueden aparecer avisos de cambios sin guardar.
+
+## Gemini privado (solo lanzador local)
+
+En el editor local selecciona la zona editable, describe el reemplazo en AI fill y envíalo. El servicio recibe contexto recortado y máscara; mezcla solo en la selección y permite deshacer en un paso. Cancela si es necesario; una respuesta obsoleta no sobrescribe un documento modificado. Hace falta un ejecutor local autenticado con cuota, inaccesible al editor público. No envíes imágenes confidenciales sin permiso.

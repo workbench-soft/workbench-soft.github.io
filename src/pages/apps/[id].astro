@@ -31,7 +31,7 @@ const guide = guideLinkFor(app.id);
         <p>Store availability can vary by country and release status.</p>
       </section>
     )}
-    {guide && <p><a href={guide.href} hreflang="en">{guide.label}</a></p>}
+    {guide && <p><a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a></p>}
     <h2>Features</h2>
     {app.groups.map((group) => (
       <section>

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { locales } from '../i18n/locales';
+import { locales, pathOf, tags } from '../i18n/locales';
 import { projects } from './projects';
 import { guideLinkFor } from './guide-links';
 
@@ -18,9 +18,22 @@ it('links every published guide from the correct project and the documentation i
     const link = guideLinkFor(id);
     if (!link) continue;
     for (const lang of locales) {
-      expect(guideLinkFor(id, lang)?.href).toBe(link.href);
+      expect(guideLinkFor(id, lang)?.href).toBe(`${pathOf(lang)}${link.href.slice(1)}`);
+      expect(guideLinkFor(id, lang)?.hreflang).toBe(tags[lang]);
       expect(guideLinkFor(id, lang)?.label).toBeTruthy();
     }
   }
   expect(guideLinkFor('missing')).toBeUndefined();
+});
+
+it('publishes the same guide set and index in every supported language', () => {
+  const english = readdirSync('src/pages/docs').filter((file) => file.endsWith('.md')).sort();
+  for (const lang of locales) {
+    const directory = `src/pages${pathOf(lang)}docs`;
+    expect(readdirSync(directory).filter((file) => file.endsWith('.md')).sort()).toEqual(english);
+    const index = readFileSync(`${directory}/index.md`, 'utf8');
+    for (const file of english.filter((file) => file !== 'index.md')) {
+      expect(index).toContain(`(${pathOf(lang)}docs/${file.slice(0, -3)}/)`);
+    }
+  }
 });

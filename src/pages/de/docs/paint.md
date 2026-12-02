@@ -1,0 +1,39 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Paint Studio – Anleitung"
+description: "Zeichnen, retuschieren, Ebenen bearbeiten und Bilder lokal mit KI verbessern."
+---
+
+[Workbench Paint öffnen](/paint/).
+
+## Zeichnen und retuschieren
+
+Öffnen Sie ein Bild oder eine leere Leinwand. Wählen Sie Pinsel, Stift, Radierer, Linie, Rechteck, Ellipse oder Pfeil und stellen Sie die Eigenschaften ein. Beim Kopierstempel mit Alt (Option auf dem Mac) die Quelle anklicken, dann am Ziel malen. Der Quellkreis folgt dem Versatz; eine weiche Kante erleichtert die Übergänge. Shift beschränkt Striche auf acht Richtungen und erzeugt 45-Grad-Linien, Quadrate oder Kreise. Ctrl (Command) zeichnet vom Mittelpunkt aus. Text (T) unterstützt mehrere Zeilen, Schrift, Größe, Farbe, Deckkraft, Fett und Kursiv.
+
+## Auswählen und transformieren
+
+Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolieren Pixel anhand ihrer Farbe. Ersetzen, Hinzufügen oder Abziehen ändert die Auswahl; beim Zauberstab fügt Shift hinzu und Alt zieht ab. Ausgewählte Pixel auf eine separate Ebene heben, verschieben oder an Eckgriffen skalieren. Shift erhält die Proportionen, Ctrl/Command skaliert um die Mitte. Die Auswahl erkennt keine semantischen Objekte. Rastertext bleibt ein Pixelbild; zum Tippen eine Textebene erstellen. OCR und automatische Schrifterkennung fehlen.
+
+## Ebenen und Ansicht
+
+Aktive Ebene wählen, Reihenfolge, Sichtbarkeit, Sperre, Deckkraft und Mischmodus ändern. Rückgängig/Wiederholen nutzt den Verlauf. Ein Projekt erhält die Ebenen, ein Bildexport fasst die sichtbaren Ebenen zusammen. Mit leerem Arbeitsbereich, Leertaste oder mittlerer Maustaste verschieben. Das Rad zoomt um den Zeiger oder verschiebt je nach Einstellung. Anpassen, tatsächliche Größe, Zwei-Finger-Geste und Pfeiltasten im Handwerkzeug ändern nur die Ansicht.
+
+## Exportieren
+
+Export oder Ctrl/Command+S öffnet PNG-, JPEG- und WebP-Export. Größe oder Vorgabe, Seitenverhältnis, Qualität und Hintergrund einstellen. JPEG unterstützt keine Transparenz. Zum Weiterbearbeiten das Projekt separat speichern.
+
+## Lokale Retusche und Objektentfernung
+
+Unerwünschten Bereich auf bearbeitbarer Ebene auswählen und Inpaint selection öffnen. Local repair (smooth, free) rekonstruiert glatte Flächen; Local repair (texture, free) sucht passende Texturen und nutzt bei Bedarf die glatte Variante. Kantenübergang anpassen. Beide Modi arbeiten ohne Upload, Konto oder Modell-Download im Browser. Sie verstehen keine Textanweisungen und garantieren keine semantische Rekonstruktion. Rückgängig stellt das Original wieder her.
+
+## KI-Vergrößerung
+
+AI upscale wählen, passendes Real-ESRGAN-Modell für Fotos, Animation oder Video und verfügbare 2×/4×-Skalierung auswählen. Das Modell wird beim ersten Einsatz geladen und lokal im Worker mit WebGPU oder CPU ausgeführt. Große Bilder kosten Zeit und Speicher. Show original ermöglicht den Vergleich; Save PNG speichert das Ergebnis; Open as new image ersetzt das Dokument ausdrücklich durch ein flaches Bild. Vorschau und Export lassen die ursprünglichen Ebenen unverändert. KI kann Details erfinden.
+
+## Speichern
+
+Save project speichert die bearbeitbare aktuelle Revision. Bildexport speichert nicht das Projekt. Beim Öffnen, Ersetzen, Neuerstellen oder Verlassen können Warnungen vor ungespeicherten Änderungen erscheinen.
+
+## Privates Gemini (nur lokaler Start)
+
+Im lokalen Editor einen bearbeitbaren Bereich auswählen, in AI fill den Ersatz beschreiben und absenden. Der konfigurierte Dienst erhält Bildausschnitt und Maske. Das Ergebnis wird nur innerhalb der Auswahl eingefügt und ist als ein Schritt rückgängig zu machen. Abbrechen ist möglich; alte Anfragen überschreiben kein geändertes Dokument. Ein authentifizierter lokaler Runner mit Kontingent ist erforderlich, für öffentliche Besucher nicht zugänglich. Vertrauliche Bilder nicht ohne Erlaubnis senden.
