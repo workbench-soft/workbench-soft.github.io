@@ -822,6 +822,9 @@
         recoveryReady = false,
         recoverySaving = false,
         recoverySavedRevision = null,
+        recoverySavedPast = [],
+        recoverySavedFuture = [],
+        recoverySavedActive = null,
         recoveryQueue = Promise.resolve();
       const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
       const activeLayer = () => layers.find((item) => item.id === activeId);
@@ -837,7 +840,8 @@
         return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
       }
       function warnBeforeUnload(event) {
-        if (!hasUnsavedChanges() || (recoveryReady && recoverySavedRevision === revision && !opacityEdit)) return;
+        if (!hasUnsavedChanges() && !originalState) return;
+        if (recoveryReady && recoveryIsCurrent() && !opacityEdit) return;
         event.preventDefault();
         event.returnValue = '';
       }
@@ -845,7 +849,7 @@
         const dirty = hasUnsavedChanges();
         document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
         $('projectSave').title = dirty ? 'Save unsaved editable project' : 'Save editable project';
-        if (dirty) window.addEventListener('beforeunload', warnBeforeUnload);
+        if (dirty || (originalState && !recoveryIsCurrent())) window.addEventListener('beforeunload', warnBeforeUnload);
         else window.removeEventListener('beforeunload', warnBeforeUnload);
         scheduleRecovery();
       }
@@ -941,6 +945,7 @@
         if (smartPending) finishSmart('Layer changed. Select an object again.');
         activeId = id;
         bindActive();
+        scheduleRecovery();
         source = null;
         sampling = false;
         updateGuide();
@@ -1227,11 +1232,27 @@
         originalState = documentState();
         recoverySavedRevision = null;
         $('resetOriginal').disabled = false;
-        scheduleRecovery();
+        refreshDirtyState();
+      }
+      function recoveryIsCurrent() {
+        const same = (left, right) => left.length === right.length && left.every((item, i) => item === right[i]);
+        return revision === recoverySavedRevision && activeId === recoverySavedActive &&
+          same(history, recoverySavedPast) && same(future, recoverySavedFuture);
+      }
+      function setRecoveryCheckpoint(state, past, next) {
+        recoverySavedRevision = state.revision;
+        recoverySavedActive = state.activeId;
+        recoverySavedPast = past;
+        recoverySavedFuture = next;
+        try {
+          sessionStorage.setItem('paint-recent-project', recoveryId);
+        } catch {
+          // Recent files are still available without session storage.
+        }
       }
       function scheduleRecovery() {
         if (!recoveryReady || !$('recoveryEnabled').checked || !originalState) return;
-        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit)) {
+        if (!recoveryTimer && (!recoveryIsCurrent() || opacityEdit)) {
           recoveryStatus('Saving ' + projectName + ' locally…');
           recoveryTimer = setTimeout(flushRecovery, 350);
         }
@@ -1243,14 +1264,14 @@
         if (!recoveryReady || !$('recoveryEnabled').checked) return false;
         if (recoverySaving) {
           await recoveryQueue;
-          if (force && revision !== recoverySavedRevision) return flushRecovery(true);
-          return revision === recoverySavedRevision;
+          if (force && !recoveryIsCurrent()) return flushRecovery(true);
+          return recoveryIsCurrent();
         }
         if (gesture || (!force && loadingProject) || opacityEdit) {
           scheduleRecovery();
           return false;
         }
-        if (revision === recoverySavedRevision) return true;
+        if (recoveryIsCurrent()) return true;
         const state = documentState();
         const generation = documentGeneration;
         const id = recoveryId;
@@ -1274,8 +1295,9 @@
               store.put({ id, name, updated: Date.now(), project, baseline, undo, redo }),
             );
             if (generation !== documentGeneration) return;
-            recoverySavedRevision = state.revision;
+            setRecoveryCheckpoint(state, past, next);
             committed = true;
+            if (recoveryIsCurrent()) window.removeEventListener('beforeunload', warnBeforeUnload);
             recoveryStatus('Saved locally: ' + name + '. Original and undo/redo retained.');
           } catch {
             recoveryError();
@@ -1284,7 +1306,7 @@
             if (committed) scheduleRecovery();
           }
         });
-        if (force && committed && revision !== recoverySavedRevision) return flushRecovery(true);
+        if (force && committed && !recoveryIsCurrent()) return flushRecovery(true);
         return committed;
       }
       async function initRecovery() {
@@ -1301,6 +1323,16 @@
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
           if (count) $('recoveryPanel').open = true;
+          let previousId;
+          try {
+            previousId = sessionStorage.getItem('paint-recent-project');
+          } catch {
+            // Session restoration is optional.
+          }
+          if (previousId && !originalState && !gesture && !loadingProject &&
+              [...$('recoveryDraft').options].some((option) => option.value === previousId)) {
+            await openProject(null, previousId);
+          }
           recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
           scheduleRecovery();
         } catch {
@@ -1349,77 +1381,81 @@
         void flushRecovery();
       };
       async function decodeRecoveryState(p, draftId, pixels = new Map()) {
-          if (!p) throw Error('Project is no longer available.');
-          const w = p.width,
-            h = p.height;
+        if (!p) throw Error('Project is no longer available.');
+        const w = p.width,
+          h = p.height;
+        if (
+          p.format !== 'workbench-paint' ||
+          p.version !== 1 ||
+          !Number.isInteger(w) ||
+          !Number.isInteger(h) ||
+          w < 1 ||
+          h < 1 ||
+          w > 8192 ||
+          h > 8192 ||
+          w * h > maxPixels ||
+          !Array.isArray(p.layers) ||
+          p.layers.length < 1 ||
+          p.layers.length > maxLayers ||
+          w * h * p.layers.length > maxLayerPixels
+        )
+          throw Error('Invalid project dimensions or layer count.');
+        const restored = [];
+        for (const m of p.layers) {
           if (
-            p.format !== 'workbench-paint' ||
-            p.version !== 1 ||
-            !Number.isInteger(w) ||
-            !Number.isInteger(h) ||
-            w < 1 ||
-            h < 1 ||
-            w > 8192 ||
-            h > 8192 ||
-            w * h > maxPixels ||
-            !Array.isArray(p.layers) ||
-            p.layers.length < 1 ||
-            p.layers.length > maxLayers ||
-            w * h * p.layers.length > maxLayerPixels
+            typeof m.name !== 'string' ||
+            typeof m.visible !== 'boolean' ||
+            typeof m.locked !== 'boolean' ||
+            typeof m.opacity !== 'number' ||
+            m.opacity < 0 ||
+            m.opacity > 1 ||
+            !blendModes.has(m.blend) ||
+            (draftId
+              ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
+              : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
           )
-            throw Error('Invalid project dimensions or layer count.');
-          const restored = [];
-          for (const m of p.layers) {
-            if (
-              typeof m.name !== 'string' ||
-              typeof m.visible !== 'boolean' ||
-              typeof m.locked !== 'boolean' ||
-              typeof m.opacity !== 'number' ||
-              m.opacity < 0 ||
-              m.opacity > 1 ||
-              !blendModes.has(m.blend) ||
-              (draftId
-                ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
-                : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
-            )
-              throw Error('Invalid layer data.');
-            const item = newLayer(m.name.slice(0, 120), w, h);
-            const key = draftId && Number.isInteger(m.pixelId) ? m.pixelId : null;
-            const shared = key === null ? null : pixels.get(key);
-            if (shared) {
-              if (shared.width !== w || shared.height !== h) throw Error('Incorrect layer size.');
-              item.canvas = shared;
-            } else {
-              const bitmap = new Image();
-              const url = draftId ? URL.createObjectURL(m.png) : m.png;
-              try {
-                bitmap.src = url;
-                await bitmap.decode();
-                if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
-                item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-                if (key !== null) pixels.set(key, item.canvas);
-              } finally {
-                if (draftId) URL.revokeObjectURL(url);
+            throw Error('Invalid layer data.');
+          const key = draftId && Number.isInteger(m.pixelId) ? m.pixelId : null;
+          const shared = key === null ? null : pixels.get(key);
+          const item = newLayer(m.name.slice(0, 120), shared ? 1 : w, shared ? 1 : h);
+          if (shared) {
+            if (shared.width !== w || shared.height !== h) throw Error('Incorrect layer size.');
+            item.canvas = shared;
+          } else {
+            const bitmap = new Image();
+            const url = draftId ? URL.createObjectURL(m.png) : m.png;
+            try {
+              bitmap.src = url;
+              await bitmap.decode();
+              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
+              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
+              if (key !== null) {
+                pixels.set(key, item.canvas);
+                const total = [...pixels.values()].reduce((n, c) => n + c.width * c.height * 4, 0);
+                if (total > 320 * 1024 * 1024) throw Error('Project history is too large to restore safely.');
               }
+            } finally {
+              if (draftId) URL.revokeObjectURL(url);
             }
-            restored.push({
-              ...item,
-              visible: m.visible,
-              locked: m.locked,
-              opacity: m.opacity,
-              blend: m.blend,
-              text: validText(m.text) ? m.text : null,
-            });
           }
-          const state = {
-            width: w,
-            height: h,
-            layers: restored,
-            activeId: restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id,
-            revision: Symbol(),
-          };
-          if (p.resized) resizeHistory.add(state);
-          return state;
+          restored.push({
+            ...item,
+            visible: m.visible,
+            locked: m.locked,
+            opacity: m.opacity,
+            blend: m.blend,
+            text: validText(m.text) ? m.text : null,
+          });
+        }
+        const state = {
+          width: w,
+          height: h,
+          layers: restored,
+          activeId: restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id,
+          revision: Symbol(),
+        };
+        if (p.resized) resizeHistory.add(state);
+        return state;
       }
       async function openProject(file, draftId = null) {
         if (gesture || loadingProject) return;
@@ -1444,7 +1480,7 @@
           projectName = record?.name || file?.name || 'Recovered artwork';
           if (draftId) {
             recoveryId = draftId;
-            recoverySavedRevision = current.revision;
+            if (record.baseline) setRecoveryCheckpoint(current, past, next);
           } else recoverySavedRevision = null;
           $('resetOriginal').disabled = false;
           markSaved();
@@ -1487,6 +1523,9 @@
         recoveryTimer = 0;
         recoveryId = makeProjectId();
         recoverySavedRevision = null;
+        recoverySavedPast = [];
+        recoverySavedFuture = [];
+        recoverySavedActive = null;
         originalState = null;
         projectName = 'Untitled';
         $('resetOriginal').disabled = true;
