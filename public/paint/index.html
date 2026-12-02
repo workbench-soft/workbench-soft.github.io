@@ -1203,6 +1203,15 @@
         <p class="guide" id="aiModeGuide">
           Reconstruct simple backgrounds from surrounding pixels. No upload or account required.
         </p>
+        <label id="aiBlendField" hidden>
+          Edge blending
+          <select id="aiBlend">
+            <option value="gentle">Gentle</option>
+            <option value="auto" selected>Automatic</option>
+            <option value="strong">Strong</option>
+            <option value="off">Off (preserve sharp edges)</option>
+          </select>
+        </label>
         <label id="aiPromptField" hidden
           >Prompt
           <textarea
@@ -3049,11 +3058,23 @@
             : 0;
         target[ti + 3] = a * 255;
       }
+      function seamRadius(shortSide, mode = 'auto') {
+        if (mode === 'off') return 0;
+        const scale = mode === 'gentle' ? 0.075 : mode === 'strong' ? 0.3 : 0.15;
+        return Math.max(2, Math.min(mode === 'strong' ? 32 : 16, Math.round(shortSide * scale)));
+      }
       function matchInpaintSeam(w, h, original, generated, coverage, radius, soften = false) {
         // Match the new patch to the real exterior, never mix the old object back in.
         // Propagate exterior color differences a short distance inside the selection.
         const n = w * h;
         const result = new Uint8ClampedArray(original);
+        if (radius <= 0) {
+          for (let p = 0; p < n; p++) {
+            const i = p * 4;
+            if (coverage[i + 3]) result.set(generated.subarray(i, i + 4), i);
+          }
+          return result;
+        }
         const distance = new Uint8Array(n);
         const corrections = new Float32Array(n * 3);
         const queue = new Int32Array(n);
@@ -3122,7 +3143,7 @@
       }
       // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
       // surrounding colors into large holes; fine levels relax the original boundaries.
-      function localInpaint(w, h, rgba, coverage, texture = false) {
+      function localInpaint(w, h, rgba, coverage, texture = false, blend = 'auto') {
         const n = w * h;
         if (
           !Number.isInteger(w) ||
@@ -3243,7 +3264,7 @@
                 const q = (yy * w + xx) * 4;
                 donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
               }
-            const radius = Math.max(2, Math.min(16, Math.round(Math.min(bw, bh) * 0.15)));
+            const radius = seamRadius(Math.min(bw, bh), blend);
             return matchInpaintSeam(w, h, rgba, donor, coverage, radius);
           }
         }
@@ -3319,7 +3340,7 @@
         }
         return result;
       }
-      function runLocalInpaint(crop, cropMask, signal, texture = false) {
+      function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
         return new Promise((resolve, reject) => {
           if (signal.aborted) {
             reject(new Error('Repair cancelled.'));
@@ -3330,10 +3351,12 @@
           const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
           const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
           const source =
+            seamRadius.toString() +
+            ';' +
             matchInpaintSeam.toString() +
             ';' +
             localInpaint.toString() +
-            ';self.onmessage = ({data}) => { try { const result = localInpaint(data.w, data.h, data.pixels, data.coverage, data.texture); self.postMessage({result}, [result.buffer]); } catch (error) { self.postMessage({error: error.message}); } };';
+            ';self.onmessage = ({data}) => { try { const result = localInpaint(data.w, data.h, data.pixels, data.coverage, data.texture, data.blend); self.postMessage({result}, [result.buffer]); } catch (error) { self.postMessage({error: error.message}); } };';
           const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
           let worker;
           const cleanup = () => {
@@ -3360,7 +3383,7 @@
               cleanup();
               reject(new Error('Local repair worker failed.'));
             };
-            worker.postMessage({ w, h, pixels, coverage, texture }, [pixels.buffer, coverage.buffer]);
+            worker.postMessage({ w, h, pixels, coverage, texture, blend }, [pixels.buffer, coverage.buffer]);
           } catch (error) {
             cleanup();
             reject(error);
@@ -3370,6 +3393,7 @@
       function updateAiMode() {
         const gemini = $('aiMode').value === 'gemini';
         $('aiPromptField').hidden = !gemini;
+        $('aiBlendField').hidden = $('aiMode').value === 'local';
         $('aiPrompt').required = gemini;
         $('aiModeGuide').textContent = gemini
           ? 'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.'
@@ -3394,6 +3418,7 @@
         aiStatus('');
         $('aiMode').value = 'local';
         $('aiMode').disabled = false;
+        $('aiBlend').disabled = false;
         $('aiGeminiOption').disabled = true;
         $('aiGeminiOption').hidden = location.hostname !== '127.0.0.1';
         updateAiMode();
@@ -3427,6 +3452,7 @@
         aiRequest = null;
         $('aiPrompt').disabled = false;
         $('aiMode').disabled = false;
+        $('aiBlend').disabled = false;
         aiDialog.close();
       }
       $('aiMode').onchange = updateAiMode;
@@ -3448,6 +3474,8 @@
         $('aiGenerate').disabled = true;
         $('aiPrompt').disabled = true;
         $('aiMode').disabled = true;
+        $('aiBlend').disabled = true;
+        const blend = $('aiBlend').value;
         aiStatus('Preparing selected region…');
         try {
           settleOpacity();
@@ -3474,15 +3502,15 @@
             maskContext = cropMask.getContext('2d');
           const sx = crop.width / cropWidth,
             sy = crop.height / cropHeight;
-          if (gemini) {
-            cropContext.fillStyle = '#fff';
-            cropContext.fillRect(0, 0, crop.width, crop.height);
-          }
           cropContext.drawImage(activeLayer().canvas, -x * sx, -y * sy, w * sx, h * sy);
           maskContext.drawImage(mask, -x * sx, -y * sy, w * sx, h * sy);
           let generated;
           if (gemini) {
             const seamMask = maskContext.getImageData(0, 0, crop.width, crop.height);
+            const originalPixels = cropContext.getImageData(0, 0, crop.width, crop.height);
+            cropContext.globalCompositeOperation = 'destination-over';
+            cropContext.fillStyle = '#fff';
+            cropContext.fillRect(0, 0, crop.width, crop.height);
             maskContext.globalCompositeOperation = 'source-in';
             maskContext.fillStyle = '#fff';
             maskContext.fillRect(0, 0, crop.width, crop.height);
@@ -3516,12 +3544,8 @@
             aligned.height = crop.height;
             const alignedContext = aligned.getContext('2d');
             alignedContext.drawImage(generated, 0, 0, aligned.width, aligned.height);
-            const originalPixels = cropContext.getImageData(0, 0, crop.width, crop.height);
             const generatedPixels = alignedContext.getImageData(0, 0, aligned.width, aligned.height);
-            const radius = Math.max(
-              2,
-              Math.min(16, Math.round(Math.min(bounds.width * sx, bounds.height * sy) * 0.15)),
-            );
+            const radius = seamRadius(Math.min(bounds.width * sx, bounds.height * sy), blend);
             const blended = matchInpaintSeam(
               crop.width,
               crop.height,
@@ -3535,7 +3559,7 @@
             generated = aligned;
           } else {
             aiStatus('Repairing locally — nothing is uploaded…');
-            generated = await runLocalInpaint(crop, cropMask, controller.signal, texture);
+            generated = await runLocalInpaint(crop, cropMask, controller.signal, texture, blend);
           }
           if (aiRequest !== controller || controller.signal.aborted) return;
           if (
@@ -3580,6 +3604,7 @@
             aiRequest = null;
             $('aiPrompt').disabled = false;
             $('aiMode').disabled = false;
+            $('aiBlend').disabled = false;
             updateAiMode();
           }
         }
