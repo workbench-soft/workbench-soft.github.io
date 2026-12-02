@@ -3,6 +3,8 @@ import { type Kind } from '../shared/machine.ts';
 import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
 import { type Tool } from './state.ts';
+import { canAddPart, springBudget } from '../shared/machine-inventory.ts';
+import { updateInventory } from './inventory-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -20,11 +22,13 @@ export function inspector(s: EditorState) {
   }
   picker.value = s.selected;
   const canEdit = s.connected && !s.running;
-  const canAdd = canEdit && usedParts(s.design.parts) < partBudget(s.level);
-  el<HTMLButtonElement>('place-center').disabled = !canAdd || !s.placement;
-  el<HTMLButtonElement>('connect-selected').disabled = !canEdit || !s.selected;
+  const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
+  el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
+  const canLink = canEdit && s.design.links.length < springBudget(s.level);
+  el<HTMLButtonElement>('connect-selected').disabled = !canLink || !s.selected;
+  el<HTMLButtonElement>('link').disabled = !canLink;
   el<HTMLSelectElement>('level').disabled = !s.connected;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) button.disabled = !canAdd;
+  updateInventory(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
@@ -42,7 +46,7 @@ export function inspector(s: EditorState) {
   ]) {
     el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || s.running || !s.connected;
   }
-  el<HTMLButtonElement>('duplicate').disabled ||= !canAdd;
+  el<HTMLButtonElement>('duplicate').disabled ||= !p || !canAdd(p.kind);
   el<HTMLButtonElement>('play').disabled = s.running || !s.connected;
   el<HTMLButtonElement>('pause').disabled = !s.running || !s.connected;
   el<HTMLButtonElement>('reset').disabled = !s.connected;

@@ -1,12 +1,13 @@
 import type { EditorState } from './state.ts';
 import { WORLD } from '../shared/machine.ts';
-import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
+import { locked, isLevel } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
+import { canAddPart, springBudget } from '../shared/machine-inventory.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
 export function place(s: EditorState, x: number, y: number) {
-  if (!s.placement || s.running || !s.connected || usedParts(s.design.parts) >= partBudget(s.level)) return;
+  if (!s.placement || s.running || !s.connected || !canAddPart(s.design.parts, s.level, s.placement)) return;
   const part = {
     id: crypto.randomUUID(),
     kind: s.placement,
@@ -17,7 +18,7 @@ export function place(s: EditorState, x: number, y: number) {
   if (s.send({ t: 'put', part })) s.selected = part.id;
 }
 export function connectPart(s: EditorState, id: string) {
-  if (!id || s.running || !s.connected) return;
+  if (!id || s.running || !s.connected || s.design.links.length >= springBudget(s.level)) return;
   if (s.firstLink && id !== s.firstLink) {
     s.send({ t: 'link', from: s.firstLink, to: id });
     s.firstLink = '';
@@ -41,14 +42,14 @@ export function remove(s: EditorState) {
 }
 export function duplicate(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running) {
+  if (p && !locked(p.id) && !s.running && canAddPart(s.design.parts, s.level, p.kind)) {
     const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
     if (s.send({ t: 'put', part })) s.selected = part.id;
   }
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (next === s.level) return;
+  if (!isLevel(next) || next === s.level) return;
   if (!confirm('Start a new mission? This replaces the shared blueprint for everyone.')) {
     el<HTMLSelectElement>('level').value = String(s.level);
     return;

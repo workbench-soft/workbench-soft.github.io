@@ -1,6 +1,6 @@
 import type { EditorState } from './state.ts';
 import { type Kind } from '../shared/machine.ts';
-import { LEVELS } from '../shared/machine-levels.ts';
+import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
 import { inspector, setTool } from './inspector.ts';
@@ -28,10 +28,7 @@ export function bindControls(s: EditorState) {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) {
     button.addEventListener('click', () => setTool(s, 'select', button.dataset.kind as Kind));
   }
-  el<HTMLSelectElement>('level').addEventListener('change', () =>
-    chooseLevel(s, Number(el<HTMLSelectElement>('level').value)),
-  );
-  el('next-level').addEventListener('click', () => chooseLevel(s, s.level + 1 < LEVELS.length ? s.level + 1 : -1));
+  bindCampaign(s, chooseLevel);
   el('orbit').addEventListener('click', () => {
     s.orbit = !s.orbit;
     s.scene?.setVisible(s.orbit);

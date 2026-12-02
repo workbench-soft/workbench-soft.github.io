@@ -1,10 +1,16 @@
 import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
-import { LEVELS } from '../shared/machine-levels.ts';
+import { getLevel } from '../shared/machine-levels.ts';
 import { shape } from './shape.ts';
 
 export function paintGoals(s: EditorState) {
-  const mission = LEVELS[s.level];
+  const mission = getLevel(s.level);
+  if (mission?.inventory) {
+    const source = mission.parts[0];
+    s.g.fillStyle = '#ffdc9b';
+    s.g.font = 'bold 12px system-ui';
+    s.g.fillText('A / START', source.x - 30, source.y - 35);
+  }
   for (const goal of mission?.goals ?? []) {
     s.g.save();
     s.g.strokeStyle = s.won ? '#e8ffbc' : '#a9f3ba';
@@ -18,7 +24,7 @@ export function paintGoals(s: EditorState) {
     s.g.setLineDash([]);
     s.g.font = '11px system-ui';
     s.g.fillStyle = '#a9f3ba';
-    s.g.fillText(goal.kind === 'topple' ? 'TOPPLE' : 'RECEIVER', goal.x - 30, goal.y - 36);
+    s.g.fillText(goal.kind === 'topple' ? 'TOPPLE' : 'B / RECEIVER', goal.x - 30, goal.y - 36);
     s.g.restore();
   }
 }
