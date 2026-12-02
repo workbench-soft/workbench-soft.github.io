@@ -43,13 +43,21 @@ export class MachineRoom extends DurableObject<Env> {
       await this.ctx.storage.put({ design: this.design, rev: ++this.rev, won: false });
       this.sendState();
     } else {
-      ws.send(JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }));
+      ws.send(
+        JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }),
+      );
       this.sendState(ws);
     }
   }
 
   private async transport(msg: Command): Promise<boolean> {
-    if (msg.t === 'level' && typeof msg.level === 'number' && Number.isInteger(msg.level) && msg.level >= -1 && msg.level < LEVELS.length) {
+    if (
+      msg.t === 'level' &&
+      typeof msg.level === 'number' &&
+      Number.isInteger(msg.level) &&
+      msg.level >= -1 &&
+      msg.level < LEVELS.length
+    ) {
       this.level = msg.level;
       this.design = this.level < 0 ? seed() : levelBlueprint(this.level);
       this.sim.reset(this.design);
@@ -85,8 +93,16 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private sendState(ws?: WebSocket) {
-    const value = { t: 'state', design: this.design, live: this.sim.live, rev: this.rev, level: this.level,
-      won: this.sim.won, running: this.sim.running, count: this.peers.sockets().length };
+    const value = {
+      t: 'state',
+      design: this.design,
+      live: this.sim.live,
+      rev: this.rev,
+      level: this.level,
+      won: this.sim.won,
+      running: this.sim.running,
+      count: this.peers.sockets().length,
+    };
     if (ws) ws.send(JSON.stringify(value));
     else this.peers.broadcast(value);
   }

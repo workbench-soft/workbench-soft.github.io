@@ -26,7 +26,8 @@ describe('Machine edits', () => {
 
   it('enforces the mission budget and preserves part types on edits', () => {
     const design = levelBlueprint(0);
-    for (let i = 0; i < 8; i++) expect(applyEdit(design, 0, { t: 'put', part: { ...part, id: 'part-' + i } })).toBe(true);
+    for (let i = 0; i < 8; i++)
+      expect(applyEdit(design, 0, { t: 'put', part: { ...part, id: 'part-' + i } })).toBe(true);
     expect(applyEdit(design, 0, { t: 'put', part })).toBe(false);
     expect(applyEdit(design, 0, { t: 'edit', part: { ...part, id: 'part-0', kind: 'beam' } })).toBe(false);
   });

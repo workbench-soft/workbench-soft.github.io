@@ -16,12 +16,16 @@ export class MachineSimulation {
     this.won = false;
   }
 
-  play(design: Blueprint, level: number, hooks: {
-    hasPeers: () => boolean;
-    broadcast: (value: unknown) => void;
-    changed: () => void;
-    victory: () => void;
-  }) {
+  play(
+    design: Blueprint,
+    level: number,
+    hooks: {
+      hasPeers: () => boolean;
+      broadcast: (value: unknown) => void;
+      changed: () => void;
+      victory: () => void;
+    },
+  ) {
     if (this.running) return;
     this.running = true;
     this.started = Date.now();
