@@ -1,4 +1,4 @@
-import { motor, payload, structure } from './machine-materials.ts';
+import { motor, payload, structure, type PartSpec } from './machine-materials.ts';
 
 export const PARTS = {
   ball: payload('Brass ball', 44, 44, '#f6b85b', true),
@@ -37,4 +37,10 @@ export const PARTS = {
   reverseArm: motor('Reverse arm', 124, 18, '#e3a8e8', -1.6, false),
   longArm: motor('Crank arm', 180, 20, '#edca88', 0.85, false),
   spinner: motor('Spinner', 90, 12, '#89d5de', 5, false),
+  conveyor: { ...structure('Conveyor belt', 190, 24, '#78c9e0', 1.1), belt: 4, category: 'Power', detail: 'Carries objects along its moving surface.' } as PartSpec,
+  reverseBelt: { ...structure('Reverse conveyor', 190, 24, '#b9a6ef', 1.1), belt: -4, category: 'Power', detail: 'Carries objects in the opposite direction.' } as PartSpec,
+  magnet: { ...structure('Electromagnet', 54, 54, '#e47b85', 0.5), field: 'magnet', category: 'Power', detail: 'Attracts steel bearings and iron weights from nearby.' } as PartSpec,
+  fan: { ...structure('Air blower', 46, 78, '#8cddce'), field: 'fan', category: 'Power', detail: 'Pushes nearby moving objects forward with air.' } as PartSpec,
+  lever: { ...payload('Pivot lever', 170, 18, '#e5c486'), pivot: true, category: 'Structure', detail: 'Turns around its fixed central axle under the weight of objects.' } as PartSpec,
+  seesaw: { ...payload('Long seesaw', 230, 20, '#b7cbe5'), pivot: true, category: 'Structure', detail: 'A longer balanced lever with a central pivot.' } as PartSpec,
 } as const;
