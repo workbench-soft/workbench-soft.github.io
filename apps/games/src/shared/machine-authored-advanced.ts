@@ -33,7 +33,10 @@ export const ADVANCED = [
     'One ball must bounce upward; the other must come gently to rest. Complete both jobs in the same run, in either order.',
     'One surface returns energy, the other absorbs it. Swap them and neither job will work.',
     [source(260, 100), source(700, 100, 'challenge-ball-b')],
-    [deliver('challenge-ball', 260, 175, 'trampoline', 'up'), { ...deliver('challenge-ball-b', 700, 316, 'cushion'), maxSpeed: 35 }],
+    [
+      deliver('challenge-ball', 260, 175, 'trampoline', 'up'),
+      { ...deliver('challenge-ball-b', 700, 316, 'cushion'), maxSpeed: 35 },
+    ],
     { trampoline: 1, cushion: 1 },
     [part('solution-bounce', 'trampoline', 260, 350), part('solution-catch', 'cushion', 700, 350)],
   ),

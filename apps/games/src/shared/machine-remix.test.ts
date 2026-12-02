@@ -8,9 +8,10 @@ import { step } from './machine-physics.ts';
 
 function wins(index: number, solution: boolean) {
   const design = levelBlueprint(index);
-  if (solution) for (const part of remixLevel(index).solution) {
-    if (!applyEdit(design, index, { t: 'put', part })) throw Error('Inventory ' + index);
-  }
+  if (solution)
+    for (const part of remixLevel(index).solution) {
+      if (!applyEdit(design, index, { t: 'put', part })) throw Error('Inventory ' + index);
+    }
   const live = bodies(design);
   for (let i = 0; i < 900; i++) {
     step(live, design.links);

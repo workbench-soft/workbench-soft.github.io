@@ -17,7 +17,10 @@ function random(seed: number) {
 
 function shifted(template: Authored, dx: number, dy: number, suffix: string): Authored {
   const move = <T extends { id: string; x: number; y: number }>(p: T): T => ({
-    ...p, id: p.id + suffix, x: p.x + dx, y: p.y + dy,
+    ...p,
+    id: p.id + suffix,
+    x: p.x + dx,
+    y: p.y + dy,
   });
   return {
     level: {
@@ -51,7 +54,8 @@ export function remixLevel(index: number): Authored {
   return {
     level: {
       title: 'Remix ' + n + ' / ' + levels.map(({ level }) => level.title).join(' + '),
-      description: levels.map(({ level }) => level.description).join(' ') + (combined ? ' Finish both jobs in one run.' : ''),
+      description:
+        levels.map(({ level }) => level.description).join(' ') + (combined ? ' Finish both jobs in one run.' : ''),
       hint: levels.map(({ level }) => level.hint).join(' '),
       difficulty: ['Discovery', 'Workshop', 'Inventor', 'Engineer', 'Master'][tier],
       budget: levels.reduce((sum, { level }) => sum + level.budget, 0),
