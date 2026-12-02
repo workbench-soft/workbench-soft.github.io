@@ -26,8 +26,17 @@ const nb: Catalog = {
       skip: 'Gå til prosjektene',
       games: 'Spill',
       gamesPanel: 'Om spillene',
+      tools: 'Verktøy',
+      toolsPanel: 'Alle verktøy',
       sites: 'Nettsteder',
       clients: 'Våre kunder',
+    },
+    tools: {
+      title: 'Gratis nettverktøy',
+      intro: 'Nyttige nettleserverktøy fra Workbench Soft. Ingen installasjon nødvendig.',
+      paintDescription:
+        'Tegn og retusjer bilder med pensler, former, markeringer, tryllestav og klonestempel med myke kanter. Bildene blir på enheten din.',
+      openPaint: 'Åpne Paint',
     },
     hero: {
       status: 'Åpen for kundeprosjekter',

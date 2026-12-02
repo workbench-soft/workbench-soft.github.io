@@ -26,8 +26,17 @@ const ja: Catalog = {
       skip: 'プロジェクトへ移動',
       games: 'ゲーム',
       gamesPanel: 'ゲームについて',
+      tools: 'ツール',
+      toolsPanel: 'すべてのツール',
       sites: 'サイト',
       clients: 'クライアント',
+    },
+    tools: {
+      title: '無料オンラインツール',
+      intro: 'Workbench Soft の便利なブラウザツール。インストールは不要です。',
+      paintDescription:
+        'ブラシ、図形、選択範囲、マジックワンド、ぼかし付きコピースタンプで画像を描画・編集できます。画像は端末内に保存されます。',
+      openPaint: 'Paint を開く',
     },
     hero: {
       status: 'クライアント案件を受付中',

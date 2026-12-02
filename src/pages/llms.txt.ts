@@ -27,6 +27,8 @@ export function GET(): Response {
     '',
     '## Tools',
     '',
+    `- [Online tools](${site}/tools/): free browser tools from Workbench Soft.`,
+    `- [Workbench Paint](${site}/paint/): draw and retouch images locally in your browser.`,
     ...list('tool'),
     '',
     '## Guides',

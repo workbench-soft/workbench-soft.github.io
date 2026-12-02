@@ -26,8 +26,17 @@ const es: Catalog = {
       skip: 'Ir a los proyectos',
       games: 'Juegos',
       gamesPanel: 'Sobre los juegos',
+      tools: 'Herramientas',
+      toolsPanel: 'Todas las herramientas',
       sites: 'Sitios',
       clients: 'Nuestros clientes',
+    },
+    tools: {
+      title: 'Herramientas gratuitas en línea',
+      intro: 'Herramientas de Workbench Soft para el navegador. No requieren instalación.',
+      paintDescription:
+        'Dibuja y retoca imágenes con pinceles, formas, selecciones, varita mágica y tampón de clonar con bordes suaves. Tus imágenes permanecen en tu dispositivo.',
+      openPaint: 'Abrir Paint',
     },
     hero: {
       status: 'Abiertos a proyectos de clientes',
