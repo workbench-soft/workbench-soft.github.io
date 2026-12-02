@@ -694,6 +694,29 @@
           font-size: 11px;
         }
       }
+      @media (max-width: 400px) {
+        header {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        header .brand {
+          flex: 1 0 100%;
+          border-right: 0;
+        }
+        header .history {
+          padding-left: 4px;
+        }
+        header button {
+          min-width: 36px;
+          min-height: 36px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        footer #status {
+          flex-basis: 100%;
+        }
+      }
       .layer-panel {
         display: flex;
         flex-direction: column;
@@ -1088,7 +1111,9 @@
           class="stage"
           id="stage"
           tabindex="0"
-          aria-label="Image editing area. Scroll to zoom; Space or middle mouse drag to pan."
+          role="region"
+          aria-label="Image editing area"
+          aria-describedby="toolGuide modifierHints"
         >
           <div class="raster-surface" id="rasterSurface">
             <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
@@ -1466,8 +1491,8 @@
         lc = layer.getContext('2d'),
         mask = makeCanvas(),
         mc = mask.getContext('2d'),
-        snapshot = makeCanvas(),
-        sc = snapshot.getContext('2d'),
+        clippedStroke = makeCanvas(),
+        clippedStrokeCtx = clippedStroke.getContext('2d'),
         dab = makeCanvas();
       let smartWorker = null;
       let smartRequest = 0;
@@ -1657,6 +1682,7 @@
         const name = prompt('Layer name', activeLayer().name);
         if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
       }
+      const layerThumbnails = new WeakMap();
       function layerButton(label, title, action) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -1731,10 +1757,18 @@
           thumbnail.width = 36;
           thumbnail.height = 30;
           thumbnail.className = 'layer-thumb';
-          const scale = Math.min(36 / image.width, 30 / image.height);
-          const w = image.width * scale,
-            h = image.height * scale;
-          thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
+          let preview = layerThumbnails.get(item.canvas);
+          if (!preview) {
+            preview = makeCanvas();
+            preview.width = 36;
+            preview.height = 30;
+            const scale = Math.min(36 / item.canvas.width, 30 / item.canvas.height);
+            const w = item.canvas.width * scale,
+              h = item.canvas.height * scale;
+            preview.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
+            layerThumbnails.set(item.canvas, preview);
+          }
+          thumbnail.getContext('2d').drawImage(preview, 0, 0);
           const text = document.createElement('span');
           text.textContent = item.name;
           name.append(thumbnail, text);
@@ -2125,7 +2159,7 @@
       function resetCanvas(w, h) {
         documentGeneration = Symbol();
         revision = Symbol();
-        for (const c of [image, overlay, layer, mask, snapshot]) {
+        for (const c of [image, overlay, layer, mask, clippedStroke]) {
           c.width = w;
           c.height = h;
         }
@@ -2991,18 +3025,39 @@
         lc.clearRect(0, 0, layer.width, layer.height);
       }
       function composite(before, erase, opacity) {
-        ctx.putImageData(before, 0, 0);
+        // Restore the immutable pre-stroke canvas without a synchronous full-image pixel readback.
+        ctx.clearRect(0, 0, image.width, image.height);
+        ctx.drawImage(before, 0, 0);
+        let paint = layer;
         if (selected) {
-          lc.globalCompositeOperation = 'destination-in';
-          lc.drawImage(mask, 0, 0);
-          lc.globalCompositeOperation = 'source-over';
+          // Never repeatedly mask the accumulated stroke: fractional edge coverage must be applied once.
+          clippedStrokeCtx.clearRect(0, 0, image.width, image.height);
+          clippedStrokeCtx.drawImage(layer, 0, 0);
+          clippedStrokeCtx.globalCompositeOperation = 'destination-in';
+          clippedStrokeCtx.drawImage(mask, 0, 0);
+          clippedStrokeCtx.globalCompositeOperation = 'source-over';
+          paint = clippedStroke;
         }
         ctx.save();
         ctx.globalAlpha = opacity;
         ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-        ctx.drawImage(layer, 0, 0);
+        ctx.drawImage(paint, 0, 0);
         ctx.restore();
         renderDocument();
+      }
+      let strokeFrame = 0;
+      function queueStrokeComposite(g) {
+        if (strokeFrame) return;
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (gesture === g) composite(g.before, g.kind === 'eraser', g.opacity);
+        });
+      }
+      function finishStrokeComposite(g, cancel) {
+        if (!strokeFrame) return;
+        cancelAnimationFrame(strokeFrame);
+        strokeFrame = 0;
+        if (!cancel) composite(g.before, g.kind === 'eraser', g.opacity);
       }
       function stroke(c, a, b, width, color) {
         c.strokeStyle = color;
@@ -3030,7 +3085,7 @@
         const dc = dab.getContext('2d');
         dc.clearRect(0, 0, d, d);
         const center = d / 2;
-        dc.drawImage(snapshot, -(p.x + g.offset.x - center), -(p.y + g.offset.y - center));
+        dc.drawImage(g.before, -(p.x + g.offset.x - center), -(p.y + g.offset.y - center));
         dc.globalCompositeOperation = 'destination-in';
         const inner = r * (1 - g.feather);
         if (inner < r) {
@@ -3153,11 +3208,9 @@
         }
         g.documentBefore = prepareEdit();
         replaceActive({ text: null });
-        g.before = capture();
+        g.before = g.documentBefore.layers.find((item) => item.id === activeId).canvas;
         clearLayer();
         if (tool === 'clone') {
-          sc.clearRect(0, 0, snapshot.width, snapshot.height);
-          sc.drawImage(activeLayer().canvas, 0, 0);
           g.offset = { x: source.x - p.x, y: source.y - p.y };
           refreshCloneIndicators();
           cloneDab(p, g);
@@ -3271,7 +3324,7 @@
             shape(lc, g.kind, g.from ?? g.start, p, g);
           } else if (g.kind === 'clone') cloneLine(g.last, p, g);
           else stroke(lc, g.last, p, g.width, g.color);
-          composite(g.before, g.kind === 'eraser', g.opacity);
+          queueStrokeComposite(g);
         }
         g.last = p;
         refreshCloneIndicators();
@@ -3280,6 +3333,7 @@
         const g = gesture;
         if (!g || g.pointerId !== e.pointerId) return;
         if (!cancel) move(e);
+        finishStrokeComposite(g, cancel);
         gesture = null;
         if (g.kind === 'pan') {
           if (cancel) clonePointer = null;
@@ -3541,6 +3595,7 @@
             if (!confirmDiscard('Replace the current image? Unsaved changes will be lost.')) return;
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
+            layerThumbnails.delete(activeLayer().canvas);
             renderDocument();
             renderLayers();
             say('Image opened locally.');
@@ -3578,6 +3633,7 @@
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
+        layerThumbnails.delete(activeLayer().canvas);
         renderDocument();
         renderLayers();
       }
@@ -4838,6 +4894,7 @@
         if (!confirmDiscard('Open the upscaled flattened image? Unsaved changes will be lost.')) return;
         resetCanvas(canvas.width, canvas.height);
         ctx.drawImage(canvas, 0, 0);
+        layerThumbnails.delete(activeLayer().canvas);
         renderDocument();
         renderLayers();
         closeUpscale();
@@ -5237,7 +5294,9 @@
         syncModifiers(e);
         refreshDragModifiers(e);
         if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
-        if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
+        const target = e.target;
+        if (target.closest('input,textarea,select,[contenteditable],dialog') || e.isComposing) return;
+        if (!mod && target.closest('button,a,summary') && (e.code === 'Space' || key === 'enter')) return;
         if (mod) {
           if (['+', '=', '-', '0', '1'].includes(key)) {
             e.preventDefault();
@@ -5268,7 +5327,7 @@
           refreshCloneIndicators();
           return;
         }
-        if (!gesture && !touches.size && (tool === 'hand' || space) && key.startsWith('arrow')) {
+        if (!gesture && !touches.size && stage.contains(document.activeElement) && key.startsWith('arrow')) {
           e.preventDefault();
           const step = e.shiftKey ? 120 : 40;
           panTo(
@@ -5302,7 +5361,8 @@
             q: 'smart',
             v: 'transform',
           };
-          if (keys[key]) choose(keys[key]);
+          // Single-character shortcuts only apply inside the focused editor, not to other controls.
+          if (stage.contains(document.activeElement) && keys[key]) choose(keys[key]);
         }
       });
       document.addEventListener('keyup', (e) => {
@@ -5333,6 +5393,7 @@
       resetCanvas(960, 600);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, image.width, image.height);
+      layerThumbnails.delete(activeLayer().canvas);
       renderDocument();
       renderLayers();
       choose('brush');
