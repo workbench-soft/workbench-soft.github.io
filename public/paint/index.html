@@ -312,6 +312,7 @@
       }
       .viewport {
         position: relative;
+        overflow: hidden;
         overflow: clip;
         flex: 1;
         min-width: 0;
@@ -337,6 +338,9 @@
         left: 0;
         transform-origin: top left;
         pointer-events: none;
+      }
+      .stage[data-enlarged='true'] {
+        box-shadow: 0 0 0 1px #85745a;
       }
       .raster-surface[data-pixels='true'] canvas {
         image-rendering: pixelated;
@@ -580,6 +584,15 @@
         }
         footer #dimensions {
           display: none;
+        }
+        .zoom-controls {
+          gap: 4px;
+        }
+        .zoom-controls button {
+          padding-inline: 5px;
+        }
+        #wheelMode {
+          font-size: 11px;
         }
       }
     </style>
@@ -1189,6 +1202,7 @@
           $('zoom').textContent = Math.round(zoom * 100) + '%';
           $('rasterSurface').style.transform = 'scale(' + zoom + ')';
           $('rasterSurface').dataset.pixels = String(zoom >= 4);
+          stage.dataset.enlarged = String(zoom >= 2);
           $('minus').disabled = zoom <= 0.01;
           $('plus').disabled = zoom >= 8;
           renderedZoom = zoom;
@@ -1224,6 +1238,27 @@
         constrainView();
         scheduleView();
       }
+      function actualSize() {
+        if (gesture || touches.size) return;
+        setZoom(1);
+        fitMode = false;
+      }
+      function wheelNavigation(e, now) {
+        if (gesture || touches.size) return;
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
+        const dx = e.deltaX * unit,
+          dy = e.deltaY * unit;
+        const modified = e.ctrlKey || e.metaKey;
+        if (now - lastWheelAt > 180) wheelAxis = Math.abs(dx) > Math.abs(dy) ? 'pan' : 'zoom';
+        lastWheelAt = now;
+        if (!modified && (wheelMode === 'pan' || e.shiftKey || wheelAxis === 'pan')) {
+          panTo(viewX - (e.shiftKey ? dx || dy : dx), viewY - (e.shiftKey ? 0 : dy));
+        } else {
+          const delta = Math.max(-240, Math.min(240, dy));
+          const sensitivity = modified ? 0.004 : 0.002;
+          setZoom(zoom * Math.exp(-delta * sensitivity), localPoint(e));
+        }
+      }
       function fit() {
         viewportWidth = viewport.clientWidth;
         viewportHeight = viewport.clientHeight;
@@ -1241,7 +1276,7 @@
         if (gesture || touches.size) return;
         const w = viewport.clientWidth,
           h = viewport.clientHeight;
-        if (w === viewportWidth && h === viewportHeight) return;
+        if (!w || !h || (w === viewportWidth && h === viewportHeight)) return;
         if (fitMode) fit();
         else {
           viewX += (w - viewportWidth) / 2;
@@ -1429,7 +1464,8 @@
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
         const b = gesture?.kind === 'resize' ? gesture.target : selectionBounds;
-        handles.hidden = !b || !(selections.has(tool) || tool === 'wand') || (!!gesture && gesture.kind !== 'resize');
+        handles.hidden =
+          !b || !(selections.has(tool) || tool === 'wand') || touchNavigation || (!!gesture && gesture.kind !== 'resize');
         if (handles.hidden) return;
         for (const handle of handles.querySelectorAll('[data-corner]')) {
           const corner = handle.dataset.corner;
@@ -1869,6 +1905,17 @@
           const previous = touches.get(e.pointerId);
           const current = localPoint(e);
           touches.set(e.pointerId, current);
+          if (pendingTouch?.pointerId === e.pointerId) {
+            const origin = localPoint(pendingTouch);
+            if (Math.hypot(current.x - origin.x, current.y - origin.y) > 8) {
+              pendingTouch = null;
+              touchNavigation = true;
+              clonePointer = null;
+              panTo(viewX + current.x - origin.x, viewY + current.y - origin.y);
+              refreshCloneIndicators();
+            }
+            return;
+          }
           if (touchNavigation) {
             if (touches.size >= 2 && pinch) {
               const next = pinchMetrics();
@@ -1893,12 +1940,16 @@
         if (!viewFrame) refreshCloneIndicators();
       });
       function cancelNavigation() {
-        if (gesture) finish({ pointerId: gesture.pointerId }, true);
-        for (const id of touches.keys()) {
+        const captured = new Set(touches.keys());
+        if (gesture) {
+          captured.add(gesture.pointerId);
+          finish({ pointerId: gesture.pointerId }, true);
+        }
+        touches.clear();
+        for (const id of captured) {
           if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
           if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
         }
-        touches.clear();
         pinch = null;
         pendingTouch = null;
         touchNavigation = false;
@@ -2111,7 +2162,10 @@
         }
       };
       for (const b of document.querySelectorAll('[data-tool]'))
-        b.addEventListener('click', () => choose(b.dataset.tool));
+        b.addEventListener('click', (e) => {
+          choose(b.dataset.tool);
+          if (e.detail > 0) stage.focus({ preventScroll: true });
+        });
       for (const [id, suffix] of [
         ['size', ' px'],
         ['opacity', '%'],
@@ -2133,13 +2187,18 @@
       $('redo').onclick = redo;
       $('fit').title = 'Fit canvas to workspace';
       $('fit').onclick = () => {
-        if (!gesture && !touchNavigation) fit();
+        if (!gesture && !touches.size) fit();
       };
-      $('minus').onclick = () => setZoom(zoom / 1.25);
-      $('plus').onclick = () => setZoom(zoom * 1.25);
-      $('zoom').onclick = () => setZoom(1);
+      $('minus').onclick = () => {
+        if (!touches.size) setZoom(zoom / 1.25);
+      };
+      $('plus').onclick = () => {
+        if (!touches.size) setZoom(zoom * 1.25);
+      };
+      $('zoom').onclick = actualSize;
       function updateWheelMode() {
         $('wheelMode').textContent = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
+        $('wheelMode').setAttribute('aria-label', $('wheelMode').textContent + '. Click to change mode.');
         $('wheelMode').title =
           wheelMode === 'zoom'
             ? 'Mouse wheel zooms. Click for trackpad-style scrolling.'
@@ -2170,21 +2229,7 @@
         'wheel',
         (e) => {
           e.preventDefault();
-          if (gesture || touches.size) return;
-          const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
-          const dx = e.deltaX * unit,
-            dy = e.deltaY * unit;
-          const modified = e.ctrlKey || e.metaKey;
-          const now = performance.now();
-          if (now - lastWheelAt > 180) wheelAxis = Math.abs(dx) > Math.abs(dy) ? 'pan' : 'zoom';
-          lastWheelAt = now;
-          if (!modified && (wheelMode === 'pan' || e.shiftKey || wheelAxis === 'pan')) {
-            panTo(viewX - (e.shiftKey ? dx || dy : dx), viewY - (e.shiftKey ? 0 : dy));
-          } else {
-            const delta = Math.max(-240, Math.min(240, dy));
-            const sensitivity = modified ? 0.004 : 0.002;
-            setZoom(zoom * Math.exp(-delta * sensitivity), localPoint(e));
-          }
+          wheelNavigation(e, performance.now());
         },
         { passive: false },
       );
@@ -2230,7 +2275,7 @@
             e.preventDefault();
             if (gesture || touches.size) return;
             if (key === '0') fit();
-            else if (key === '1') setZoom(1);
+            else if (key === '1') actualSize();
             else setZoom(zoom * (key === '-' ? 0.8 : 1.25));
           } else if (key === 'z') {
             e.preventDefault();
