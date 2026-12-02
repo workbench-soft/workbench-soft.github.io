@@ -740,6 +740,7 @@
         history = [],
         future = [],
         space = false;
+      const hoverLock = { axis: null };
       const touches = new Map();
       const resizeHistory = new WeakSet();
       let pinch = null;
@@ -1567,7 +1568,7 @@
         else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['shift', 'Shift', 'Equal sides']);
         else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep resize ratio']);
-        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45°']);
+        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45° before dragging']);
         if (selections.has(t) || ['wand', 'smart'].includes(t)) hints.push(['alt', altKey, 'Subtract from selection']);
         if (t === 'clone') hints.push(['alt', altKey, 'Pick clone source']);
         if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
@@ -1599,11 +1600,23 @@
         refreshModifierHints();
       }
       function syncModifiers(e) {
-        const changed = shiftHeld !== !!e.shiftKey || commandHeld !== !!(e.ctrlKey || e.metaKey);
+        const shiftChanged = shiftHeld !== !!e.shiftKey;
+        const changed = shiftChanged || commandHeld !== !!(e.ctrlKey || e.metaKey);
         shiftHeld = !!e.shiftKey;
+        if (shiftChanged) hoverLock.axis = null;
         commandHeld = !!(e.ctrlKey || e.metaKey);
         setAltHeld(!!e.altKey);
         if (changed) refreshModifierHints();
+        if (shiftChanged && !gesture) refreshCloneIndicators();
+      }
+      function hoverPoint() {
+        if (gesture) return null;
+        const p = clonePointer && shiftHeld && !space && !touches.size && tool !== 'hand' ? point(clonePointer) : null;
+        if (!p || p.x < 0 || p.y < 0 || p.x >= image.width || p.y >= image.height) {
+          hoverLock.axis = null;
+          return null;
+        }
+        return directionalPoint(hoverLock, p, true, p);
       }
       function placeCloneIndicator(el, p, diameter) {
         el.style.left = p.x * zoom + 'px';
@@ -1618,11 +1631,12 @@
         const anchor = $('cloneAnchor');
         cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
+        const hover = hoverPoint();
         const raw = clonePointer && active ? point(clonePointer) : null;
-        const p = raw && gesture?.kind === 'clone' ? gesture.last : raw;
+        const p = raw && gesture?.kind === 'clone' ? gesture.last : (hover ?? raw);
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
         const panning = space || gesture?.kind === 'pan' || touchNavigation;
-        cursor.hidden = !inside || panning;
+        cursor.hidden = !inside || panning || !!hover;
         anchor.hidden = !active || !source;
         const diameter = gesture?.kind === 'clone' ? gesture.width : value('size');
         if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
@@ -1632,14 +1646,17 @@
           placeCloneIndicator(anchor, sample, diameter);
         }
         const axisCursor = $('axisCursor');
-        const constrained = gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden);
+        const constrained = hover || (gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden));
         axisCursor.hidden = !constrained;
         if (!axisCursor.hidden) {
           const p =
-            gesture.kind === 'pan'
+            gesture?.kind === 'pan'
               ? localPoint({ clientX: gesture.last.x, clientY: gesture.last.y })
-              : { x: viewX + gesture.last.x * zoom, y: viewY + gesture.last.y * zoom };
-          const diameter = Math.max(12, (gesture.width || 0) * zoom);
+              : { x: viewX + (hover ?? gesture.last).x * zoom, y: viewY + (hover ?? gesture.last).y * zoom };
+          const width = hover && ['brush', 'pencil', 'eraser', 'clone'].includes(tool)
+            ? (tool === 'pencil' ? Math.min(3, value('size')) : value('size'))
+            : (gesture?.width || 0);
+          const diameter = Math.max(12, width * zoom);
           axisCursor.style.left = p.x + 'px';
           axisCursor.style.top = p.y + 'px';
           axisCursor.style.width = diameter + 'px';
@@ -1662,9 +1679,9 @@
         else refreshModifierHints();
       }
       function trackClonePointer(e) {
-        clonePointer = { clientX: e.clientX, clientY: e.clientY };
+        clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
         syncModifiers(e);
-        if (tool === 'clone' && !gesture) refreshCloneIndicators();
+        if (!gesture && (tool === 'clone' || shiftHeld || hoverLock.axis)) refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
@@ -1723,6 +1740,7 @@
         if (gesture || touches.size) return;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
+        hoverLock.axis = null;
         tool = t;
         transformBounds = t === 'transform' ? pixelBounds(activeLayer().canvas) : null;
         sampling = false;
@@ -2212,7 +2230,7 @@
         say('Editable text layer. Use Edit text layer to change the wording or font.');
       }
       $('editText').onclick = () => editText(false);
-      function startTransform(e, p) {
+      function startTransform(e, p, target = e.target) {
         if (!canEdit()) {
           say('Select a visible, unlocked layer to transform.');
           return;
@@ -2222,7 +2240,7 @@
           say('This layer has no pixels to transform.');
           return;
         }
-        const explicitCorner = e.target.closest('[data-transform-corner]')?.dataset.transformCorner;
+        const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const handle =
           explicitCorner === undefined
             ? corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom)
@@ -2428,7 +2446,7 @@
         flushView();
         trackClonePointer(e);
         stage.focus({ preventScroll: true });
-        const p = point(e);
+        const raw = point(e);
         if (tool === 'hand' || space || e.button === 1 || !stage.contains(e.target)) {
           e.preventDefault();
           gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
@@ -2436,7 +2454,13 @@
           viewport.setPointerCapture(e.pointerId);
           return;
         }
-        const handle = e.target.closest('[data-corner]');
+        const hover = hoverPoint();
+        const p = hover ?? raw;
+        const target = hover
+          ? (document.elementFromPoint(e.clientX + (p.x - raw.x) * zoom, e.clientY + (p.y - raw.y) * zoom) ?? stage)
+          : e.target;
+        if (hover && !stage.contains(target)) return;
+        const handle = target.closest('[data-corner]');
         if (handle && e.button === 0) {
           smartRequest++;
           if (smartPending) finishSmart('Recognition cancelled.');
@@ -2456,7 +2480,8 @@
           return;
         }
         if (tool === 'transform') {
-          startTransform(e, p);
+          startTransform(e, p, target);
+          if (gesture && gesture.handle < 0 && hover) gesture.axis = hoverLock.axis;
           return;
         }
         if (tool === 'smart') {
@@ -2477,6 +2502,7 @@
         }
         const g = {
           kind: tool,
+          axis: hover ? hoverLock.axis : null,
           start: p,
           last: p,
           points: [p],
@@ -2528,7 +2554,11 @@
         g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
         g.last ??= g.kind === 'pan' ? { x: e.clientX, y: e.clientY } : g.start;
         g.constrained = e.shiftKey;
-        if (e.shiftKey && incrementalDrag(g)) g.axis = { origin: g.last, angle: null };
+        if (e.shiftKey && incrementalDrag(g) && !g.axis) g.axis = { origin: g.last, angle: null };
+        if (g.kind !== 'pan') {
+          const raw = point(e);
+          g.pointerOffset = { x: g.start.x - raw.x, y: g.start.y - raw.y };
+        }
         refreshCloneIndicators();
       }
       function move(e, deferPreview = false) {
@@ -2553,6 +2583,7 @@
           return;
         }
         let p = point(e);
+        if (g.pointerOffset) p = { x: p.x + g.pointerOffset.x, y: p.y + g.pointerOffset.y };
         if (g.kind === 'transform') {
           if (g.handle < 0) p = directionalPoint(g, p, e.shiftKey, g.start);
           moveTransform(g, p, e.shiftKey);
@@ -2667,6 +2698,13 @@
           move(e);
         }
         gesture = null;
+        if (cancel || e.pointerType === 'touch') {
+          clonePointer = null;
+          hoverLock.axis = null;
+        } else if (g.kind !== 'pan') {
+          clonePointer = { clientX: e.clientX, clientY: e.clientY };
+          if (e.shiftKey && g.axis) hoverLock.axis = g.axis;
+        }
         if (g.kind === 'pan') {
           if (cancel) clonePointer = null;
           else if (e.pointerType !== 'touch') clonePointer = { clientX: e.clientX, clientY: e.clientY };
@@ -2809,6 +2847,7 @@
       });
       stage.addEventListener('pointerleave', () => {
         clonePointer = null;
+        hoverLock.axis = null;
         if (!viewFrame) refreshCloneIndicators();
       });
       function cancelNavigation() {
@@ -3957,6 +3996,7 @@
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
         if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if (e.key === 'Shift' && !gesture && !exportDialog.open) syncModifiers(e);
         if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (mod && key === 's') {
           e.preventDefault();
@@ -4045,6 +4085,7 @@
         cancelNavigation();
         space = false;
         shiftHeld = false;
+        hoverLock.axis = null;
         commandHeld = false;
         clonePointer = null;
         setAltHeld(false);
