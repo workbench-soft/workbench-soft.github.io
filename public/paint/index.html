@@ -226,6 +226,21 @@
         background: var(--gold);
         color: #211b11;
       }
+      .options textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 65px;
+        background: var(--raised);
+        color: inherit;
+        border: 1px solid var(--rule);
+        border-radius: 5px;
+        padding: 8px;
+        font: inherit;
+      }
+      #textOptions {
+        display: grid;
+        gap: 8px;
+      }
       .options {
         width: 252px;
         flex: none;
@@ -326,6 +341,31 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
+      }
+      #selectionHandles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .resize-handle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        transform: translate(-50%, -50%);
+        border: 1px solid #111;
+        background: #ffda83;
+        border-radius: 2px;
+        pointer-events: auto;
+        touch-action: none;
+      }
+      .resize-handle[data-corner='nw'],
+      .resize-handle[data-corner='se'] {
+        cursor: nwse-resize;
+      }
+      .resize-handle[data-corner='ne'],
+      .resize-handle[data-corner='sw'] {
+        cursor: nesw-resize;
       }
       .clone-indicators {
         position: absolute;
@@ -460,9 +500,9 @@
         .tools [data-tool='clone'][data-sampling='true'] .clone-key {
           background: var(--gold);
         }
-        .tools button:nth-of-type(5),
-        .tools button:nth-of-type(9),
-        .tools button:nth-of-type(13) {
+        .tools button:nth-of-type(6),
+        .tools button:nth-of-type(10),
+        .tools button:nth-of-type(14) {
           margin-top: 8px;
         }
         .options {
@@ -670,6 +710,19 @@
             /></svg
           ><span>Clone stamp</span><kbd>C</kbd><kbd class="clone-key">Alt</kbd>
         </button>
+        <button data-tool="text" aria-pressed="false" aria-label="Text · T" title="Text · T">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6V3h16v3M12 3v18M8 21h8" /></svg
+          ><span>Text</span><kbd>T</kbd>
+        </button>
         <small>Selection</small>
         <button data-tool="rectSelect" aria-pressed="false" aria-label="Rectangle · M" title="Rectangle · M">
           <svg
@@ -797,6 +850,12 @@
         <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
+          <div id="selectionHandles" aria-hidden="true" hidden>
+            <div class="resize-handle" data-corner="nw"></div>
+            <div class="resize-handle" data-corner="ne"></div>
+            <div class="resize-handle" data-corner="sw"></div>
+            <div class="resize-handle" data-corner="se"></div>
+          </div>
           <div class="clone-indicators" aria-hidden="true">
             <div id="cloneCursor" class="clone-indicator" hidden></div>
             <div id="cloneAnchor" class="clone-indicator" hidden></div>
@@ -820,6 +879,27 @@
             >100%</output
           ></label
         >
+        <div id="textOptions" hidden>
+          <label for="textContent">Text</label>
+          <textarea id="textContent" rows="3" placeholder="Type your text, then click the image"></textarea>
+          <label>Font
+            <select id="textFont">
+              <option value="sans-serif">Sans serif</option>
+              <option value="serif">Serif</option>
+              <option value="monospace">Monospace</option>
+            </select>
+          </label>
+          <label><input id="textBold" type="checkbox" /> Bold</label>
+          <label><input id="textItalic" type="checkbox" /> Italic</label>
+        </div>
+        <label id="selectionModeOption" hidden>
+          Mode
+          <select id="selectionMode">
+            <option value="replace">Replace</option>
+            <option value="add">Add</option>
+            <option value="subtract">Subtract</option>
+          </select>
+        </label>
         <label id="featherOption" hidden
           >Feather <input id="feather" type="range" min="0" max="100" value="50" /><output id="featherValue"
             >50%</output
@@ -959,6 +1039,7 @@
       let tool = 'brush',
         zoom = 1,
         selected = false,
+        selectionBounds = null,
         source = null,
         sampling = false,
         altHeld = false,
@@ -997,6 +1078,7 @@
           c.height = h;
         }
         selected = false;
+        selectionBounds = null;
         source = null;
         sampling = false;
         updateGuide();
@@ -1015,6 +1097,7 @@
         const data = history.pop();
         future.push(capture());
         restore(data);
+        clearMask();
         refreshHistory();
       }
       function redo() {
@@ -1022,6 +1105,7 @@
         const data = future.pop();
         history.push(capture());
         restore(data);
+        clearMask();
         refreshHistory();
       }
       function setZoom(z) {
@@ -1031,6 +1115,7 @@
         $('zoom').textContent = Math.round(zoom * 100) + '%';
         $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
         refreshCloneIndicators();
+        refreshSelectionHandles();
       }
       function fit() {
         setZoom(Math.min(1, (viewport.clientWidth - 24) / image.width, (viewport.clientHeight - 24) / image.height));
@@ -1047,6 +1132,7 @@
         pencil: 'Pencil',
         eraser: 'Eraser',
         clone: 'Clone stamp',
+        text: 'Text',
         rectSelect: 'Rectangle selection',
         ellipseSelect: 'Ellipse selection',
         lasso: 'Lasso',
@@ -1075,7 +1161,8 @@
         const anchor = $('cloneAnchor');
         cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
-        const p = clonePointer && active ? point(clonePointer) : null;
+        const raw = clonePointer && active ? point(clonePointer) : null;
+        const p = raw && gesture?.kind === 'clone' ? gesture.last : raw;
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
         const panning = space || gesture?.kind === 'pan';
         cursor.hidden = !inside || panning;
@@ -1091,7 +1178,7 @@
         }
         if (gesture?.kind === 'pan') stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-        else stage.style.cursor = cursor.hidden ? 'crosshair' : 'none';
+        else stage.style.cursor = tool === 'text' ? 'text' : cursor.hidden ? 'crosshair' : 'none';
       }
       function setAltHeld(held) {
         if (altHeld === held) return;
@@ -1101,28 +1188,30 @@
       function trackClonePointer(e) {
         clonePointer = { clientX: e.clientX, clientY: e.clientY };
         setAltHeld(e.altKey);
-        if (tool === 'clone') refreshCloneIndicators();
+        if (tool === 'clone' && !gesture) refreshCloneIndicators();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         $('toolGuide').textContent =
-          tool === 'clone'
+          tool === 'text'
+            ? 'Type text, choose font, size and color, then click the image to place it. Undo removes the text.'
+            : tool === 'clone'
             ? '1. Hold ' +
               altKey +
-              ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges.'
+              ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges. Shift locks stroke direction.'
             : tool === 'wand'
               ? 'Click a color to select similar pixels. Shift + click adds; ' +
                 altKey +
                 ' + click subtracts. Adjust tolerance to refine.'
               : selections.has(tool)
-                ? 'Drag to select an area. Hold Shift to add or ' + altKey + ' to subtract.'
+                ? 'Drag to select. Shift constrains the shape or direction; Ctrl draws from center. Drag a gold corner to resize selected pixels (Shift preserves ratio, Ctrl centers). Choose Add/Subtract in Mode.'
                 : tool === 'hand'
                   ? 'Drag to pan. You can also hold Space and drag with any tool.'
                   : shapes.has(tool)
-                    ? 'Drag from the starting point to draw a shape.'
+                    ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
                     : tool === 'eraser'
-                      ? 'Drag to erase pixels to transparency.'
-                      : 'Drag on the canvas to draw. Hold Space to pan.';
+                      ? 'Drag to erase pixels. Hold Shift to lock to an axis or diagonal.'
+                      : 'Drag to draw. Shift locks direction; Space pans.';
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent = sampling || altHeld
           ? 'Sampling mode · click the source on the image'
@@ -1135,7 +1224,10 @@
         $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
         $('sizeOption').hidden = !drawing;
         $('opacityOption').hidden = !drawing;
+        $('textOptions').hidden = tool !== 'text';
+        $('selectionModeOption').hidden = !selections.has(tool);
         refreshCloneIndicators();
+        refreshSelectionHandles();
       }
       function choose(t) {
         if (gesture) return;
@@ -1154,7 +1246,7 @@
             : t === 'wand'
               ? 'Click a color to select similar pixels.'
               : selections.has(t)
-                ? 'Drag to select. Hold Shift to add, Alt to subtract.'
+                ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
                 : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
         );
         updateGuide();
@@ -1163,6 +1255,7 @@
       function clearMask() {
         mc.clearRect(0, 0, mask.width, mask.height);
         selected = false;
+        selectionBounds = null;
         renderOverlay();
       }
       function applySelection(draw, mode) {
@@ -1172,10 +1265,144 @@
         draw(mc);
         mc.restore();
         selected = true;
+        updateSelectionBounds();
         renderOverlay();
       }
       function maskMode(e) {
-        return e.altKey ? 'subtract' : e.shiftKey ? 'add' : 'replace';
+        return e.altKey ? 'subtract' : tool === 'wand' ? (e.shiftKey ? 'add' : 'replace') : $('selectionMode').value;
+      }
+      // All geometry is in image pixels; zoom is applied only to DOM handles.
+      function snapDirection(a, b, angle) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const radians = angle ?? (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
+        const ux = Math.cos(radians);
+        const uy = Math.sin(radians);
+        const distance = dx * ux + dy * uy;
+        return { x: a.x + distance * ux, y: a.y + distance * uy };
+      }
+      function dragGeometry(a, b, square, centered, box) {
+        let end = b;
+        if (square) {
+          if (box) {
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const extent = Math.max(Math.abs(dx), Math.abs(dy));
+            end = { x: a.x + (dx < 0 ? -extent : extent), y: a.y + (dy < 0 ? -extent : extent) };
+          } else end = snapDirection(a, b);
+        }
+        return {
+          from: centered ? { x: 2 * a.x - end.x, y: 2 * a.y - end.y } : a,
+          to: end,
+        };
+      }
+      function resizeGeometry(bounds, corner, delta, proportional, centered) {
+        const sx = corner.endsWith('e') ? 1 : -1;
+        const sy = corner.startsWith('s') ? 1 : -1;
+        const factor = centered ? 2 : 1;
+        let w = Math.max(1, bounds.w + sx * delta.x * factor);
+        let h = Math.max(1, bounds.h + sy * delta.y * factor);
+        if (proportional) {
+          const scale = Math.abs(w / bounds.w - 1) > Math.abs(h / bounds.h - 1) ? w / bounds.w : h / bounds.h;
+          const safe = Math.max(scale, 1 / bounds.w, 1 / bounds.h);
+          w = bounds.w * safe;
+          h = bounds.h * safe;
+        }
+        return {
+          x: bounds.x + (centered ? (bounds.w - w) / 2 : sx < 0 ? bounds.w - w : 0),
+          y: bounds.y + (centered ? (bounds.h - h) / 2 : sy < 0 ? bounds.h - h : 0),
+          w,
+          h,
+        };
+      }
+      function updateSelectionBounds() {
+        selectionBounds = null;
+        if (!selected) return;
+        const w = mask.width;
+        const h = mask.height;
+        const data = mc.getImageData(0, 0, w, h).data;
+        let x0 = w,
+          y0 = h,
+          x1 = -1,
+          y1 = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (!data[(y * w + x) * 4 + 3]) continue;
+            x0 = Math.min(x0, x);
+            y0 = Math.min(y0, y);
+            x1 = Math.max(x1, x);
+            y1 = Math.max(y1, y);
+          }
+        }
+        if (x1 >= x0) selectionBounds = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+        else selected = false;
+      }
+      function refreshSelectionHandles() {
+        const handles = $('selectionHandles');
+        const b = gesture?.kind === 'resize' ? gesture.target : selectionBounds;
+        handles.hidden = !b || !(selections.has(tool) || tool === 'wand') || (!!gesture && gesture.kind !== 'resize');
+        if (handles.hidden) return;
+        for (const handle of handles.querySelectorAll('[data-corner]')) {
+          const corner = handle.dataset.corner;
+          handle.style.left = (b.x + (corner.endsWith('e') ? b.w : 0)) * zoom + 'px';
+          handle.style.top = (b.y + (corner.startsWith('s') ? b.h : 0)) * zoom + 'px';
+        }
+      }
+      function startResize(e, p, corner) {
+        if (!selectionBounds) return;
+        const b = selectionBounds;
+        const pixels = makeCanvas();
+        const stencil = makeCanvas();
+        for (const c of [pixels, stencil]) {
+          c.width = b.w;
+          c.height = b.h;
+        }
+        stencil.getContext('2d').drawImage(mask, -b.x, -b.y);
+        const pc = pixels.getContext('2d');
+        pc.drawImage(image, -b.x, -b.y);
+        pc.globalCompositeOperation = 'destination-in';
+        pc.drawImage(stencil, 0, 0);
+        const before = capture();
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(mask, 0, 0);
+        ctx.restore();
+        const base = capture();
+        ctx.putImageData(before, 0, 0);
+        gesture = { kind: 'resize', pointerId: e.pointerId, start: p, bounds: b, target: b, corner, pixels, stencil, before, base };
+        stage.setPointerCapture(e.pointerId);
+      }
+      function previewResize(g, p, e) {
+        g.target = resizeGeometry(g.bounds, g.corner, { x: p.x - g.start.x, y: p.y - g.start.y }, e.shiftKey, e.ctrlKey || e.metaKey);
+        const b = g.target;
+        ctx.putImageData(g.base, 0, 0);
+        ctx.drawImage(g.pixels, b.x, b.y, b.w, b.h);
+        mc.clearRect(0, 0, mask.width, mask.height);
+        mc.drawImage(g.stencil, b.x, b.y, b.w, b.h);
+        renderOverlay();
+      }
+      function placeText(p) {
+        const message = $('textContent').value;
+        if (!message.trim()) {
+          $('textContent').focus();
+          say('Type text in the properties panel first.');
+          return;
+        }
+        const size = value('size');
+        const style = $('textItalic').checked ? 'italic ' : '';
+        const weight = $('textBold').checked ? 'bold ' : '';
+        const before = capture();
+        clearLayer();
+        lc.save();
+        lc.font = style + weight + size + 'px ' + $('textFont').value;
+        lc.fillStyle = $('color').value;
+        lc.textBaseline = 'top';
+        message.split('\n').forEach((line, i) => lc.fillText(line, p.x, p.y + i * size * 1.2));
+        lc.restore();
+        composite(before, false, value('opacity') / 100);
+        remember(before);
+        clearLayer();
+        say('Text placed. Undo to remove it.');
       }
       function renderOverlay() {
         oc.clearRect(0, 0, overlay.width, overlay.height);
@@ -1186,6 +1413,7 @@
           oc.fillRect(0, 0, overlay.width, overlay.height);
           oc.globalCompositeOperation = 'source-over';
         }
+        refreshSelectionHandles();
       }
       function selectionPath(c, t, a, b, points) {
         c.beginPath();
@@ -1331,6 +1559,15 @@
           stage.setPointerCapture(e.pointerId);
           return;
         }
+        const handle = e.target.closest('[data-corner]');
+        if (handle && e.button === 0) {
+          startResize(e, p, handle.dataset.corner);
+          return;
+        }
+        if (tool === 'text') {
+          placeText(p);
+          return;
+        }
         if (tool === 'clone' && (e.altKey || sampling)) {
           source = p;
           sampling = false;
@@ -1362,7 +1599,10 @@
         };
         gesture = g;
         stage.setPointerCapture(e.pointerId);
-        if (selections.has(tool)) return;
+        if (selections.has(tool)) {
+          refreshSelectionHandles();
+          return;
+        }
         g.before = capture();
         clearLayer();
         if (tool === 'clone') {
@@ -1383,14 +1623,31 @@
           return;
         }
         if (g.pointerId !== e.pointerId) return;
-        const p = point(e);
+        let p = point(e);
+        if (g.kind === 'resize') {
+          previewResize(g, p, e);
+          return;
+        }
+        const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
+        if (box || shapes.has(g.kind)) {
+          const geometry = dragGeometry(g.start, p, e.shiftKey, e.ctrlKey || e.metaKey, box);
+          g.from = geometry.from;
+          p = geometry.to;
+        } else if (e.shiftKey) {
+          if (!g.axis) g.axis = { origin: g.last, angle: null };
+          const dx = p.x - g.axis.origin.x;
+          const dy = p.y - g.axis.origin.y;
+          if (g.axis.angle === null && Math.hypot(dx, dy) > 0.5)
+            g.axis.angle = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
+          p = snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
+        } else g.axis = null;
         if (selections.has(g.kind)) {
           if (g.kind === 'lasso') g.points.push(p);
           renderOverlay();
           oc.save();
           oc.strokeStyle = '#fff';
           oc.lineWidth = 2 / zoom;
-          selectionPath(oc, g.kind, g.start, p, g.points);
+          selectionPath(oc, g.kind, g.from ?? g.start, p, g.points);
           oc.stroke();
           oc.strokeStyle = '#111';
           oc.lineWidth = 1 / zoom;
@@ -1400,12 +1657,13 @@
         } else {
           if (shapes.has(g.kind)) {
             clearLayer();
-            shape(lc, g.kind, g.start, p, g);
+            shape(lc, g.kind, g.from ?? g.start, p, g);
           } else if (g.kind === 'clone') cloneLine(g.last, p, g);
           else stroke(lc, g.last, p, g.width, g.color);
           composite(g.before, g.kind === 'eraser', g.opacity);
         }
         g.last = p;
+        if (g.kind === 'clone') refreshCloneIndicators();
       }
       function finish(e, cancel = false) {
         const g = gesture;
@@ -1414,10 +1672,26 @@
         gesture = null;
         refreshCloneIndicators();
         if (g.kind === 'pan') return;
+        if (g.kind === 'resize') {
+          if (cancel) {
+            ctx.putImageData(g.before, 0, 0);
+            mc.clearRect(0, 0, mask.width, mask.height);
+            mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+          } else if (g.target.x !== g.bounds.x || g.target.y !== g.bounds.y || g.target.w !== g.bounds.w || g.target.h !== g.bounds.h) {
+            remember(g.before);
+          } else {
+            ctx.putImageData(g.before, 0, 0);
+            mc.clearRect(0, 0, mask.width, mask.height);
+            mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+          }
+          updateSelectionBounds();
+          renderOverlay();
+          return;
+        }
         if (selections.has(g.kind)) {
           if (!cancel)
             applySelection((c) => {
-              selectionPath(c, g.kind, g.start, g.last, g.points);
+              selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
               c.fillStyle = '#fff';
               c.fill();
             }, g.mode);
@@ -1470,6 +1744,7 @@
         mc.fillStyle = '#fff';
         mc.fillRect(0, 0, mask.width, mask.height);
         mc.restore();
+        updateSelectionBounds();
         renderOverlay();
       }
       function openFile(file) {
@@ -1721,6 +1996,7 @@
             p: 'pencil',
             e: 'eraser',
             c: 'clone',
+            t: 'text',
             m: 'rectSelect',
             l: 'lasso',
             w: 'wand',
