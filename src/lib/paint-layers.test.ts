@@ -2,15 +2,11 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { bestObjectMask } from '../../public/paint/smart-selection-mask.js';
+import { flood } from '../../public/paint/modules/flood.js';
+import { pixelBounds } from '../../public/paint/modules/pixel-bounds.js';
+import { validText } from '../../public/paint/modules/text-metadata.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const floodCode = html.slice(html.indexOf('      function flood('), html.indexOf('      const $ ='));
-const boundsCode = html.slice(html.indexOf('      function pixelBounds('), html.indexOf('      const corners ='));
-const textCode = html.slice(html.indexOf('      function validText('), html.indexOf('      function editText('));
-const { flood, pixelBounds, validText } = runInNewContext(
-  floodCode + boundsCode + textCode + '({ flood, pixelBounds, validText });',
-);
-
 const worker = readFileSync(new URL('../../public/paint/smart-selection-worker.js', import.meta.url), 'utf8');
 
 describe('Paint smart object selection', () => {
