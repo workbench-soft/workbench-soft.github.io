@@ -408,6 +408,7 @@
             <button id="layerDuplicate">Duplicate</button>
             <button id="layerRename">Rename</button>
             <button id="layerDelete">Delete</button>
+            <button id="layerMerge" title="Merge with the visible, unlocked normal-blend layer below">Merge down</button>
             <button id="layerUp" title="Move layer up" aria-label="Move layer up">↑</button>
             <button id="layerDown" title="Move layer down" aria-label="Move layer down">↓</button>
           </div>
@@ -517,6 +518,13 @@
         <button id="sample" hidden>Set clone source</button>
         <div class="eyebrow section-label">Selection</div>
         <button id="liftCopy">Copy selection to layer</button>
+        <label>
+          Fill source on move
+          <input id="liftFill" type="checkbox" />
+        </label>
+        <label id="liftColorOption" hidden>
+          Background color <input id="liftColor" type="color" value="#000000" />
+        </label>
         <button id="liftCut">Move selection to layer</button>
         <button id="editText" disabled>Edit text layer</button>
         <button id="all">Select all</button><button id="invert">Invert</button><button id="deselect">Deselect</button
@@ -719,6 +727,7 @@
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
       import { historyShortcut } from './modules/history-shortcut.js';
+      import { canMergeDown, mergeDown, fillSelectionPixels, copyThumbnail } from './modules/layer-operations.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -1027,7 +1036,7 @@
           }
           const text = document.createElement('span');
           text.textContent = item.name;
-          name.append(thumbnail, text);
+          name.append(copyThumbnail(thumbnail, makeCanvas), text);
           row.append(visibility, name, lock);
           list.append(row);
         }
@@ -1046,6 +1055,8 @@
           renderOverlay();
         }
         $('layerDelete').disabled = layers.length === 1 || item.locked;
+        $('layerMerge').disabled = !canMergeDown(layers, activeId);
+        refreshSelectionActions();
         $('layerUp').disabled = layers.at(-1).id === activeId;
         $('layerDown').disabled = layers[0].id === activeId;
       }
@@ -1070,6 +1081,14 @@
           activeId = item.id;
         });
       $('layerRename').onclick = renameLayer;
+      $('layerMerge').onclick = () =>
+        changeLayers(() => {
+          const merged = mergeDown(layers, activeId, makeCanvas);
+          if (!merged) return false;
+          layers = merged.layers;
+          activeId = merged.activeId;
+          say('Layers merged. Undo restores both original layers.');
+        });
       $('layerDelete').onclick = () =>
         changeLayers(() => {
           if (layers.length === 1 || activeLayer().locked) return false;
@@ -1798,6 +1817,14 @@
         updateGuide();
         renderOverlay();
       }
+      function refreshSelectionActions() {
+        const available = Boolean(selected && selectionBounds && canEdit());
+        $('liftCopy').disabled = $('liftCut').disabled = !available;
+        $('liftFill').disabled = !available;
+        $('liftColor').disabled = !available || !$('liftFill').checked;
+        $('liftColorOption').hidden = !$('liftFill').checked;
+      }
+      $('liftFill').onchange = refreshSelectionActions;
       function clearMask() {
         if (gesture || loadingProject) return;
         smartRequest++;
@@ -1972,6 +1999,7 @@
         }
         refreshSelectionHandles();
         refreshTransformFrame();
+        refreshSelectionActions();
       }
       function selectionPath(c, t, a, b, points) {
         c.beginPath();
@@ -2174,7 +2202,8 @@
         }
         settleOpacity();
         const before = cut ? prepareEdit() : documentState();
-        const item = newLayer(activeLayer().name + ' selection');
+        const original = activeLayer();
+        const item = { ...newLayer(original.name + ' selection'), opacity: original.opacity, blend: original.blend };
         const c = item.canvas.getContext('2d');
         c.drawImage(activeLayer().canvas, 0, 0);
         c.globalCompositeOperation = 'destination-in';
@@ -2186,10 +2215,18 @@
           return;
         }
         if (cut) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.drawImage(mask, 0, 0);
-          ctx.restore();
+          if ($('liftFill').checked) {
+            const { x, y, w, h } = selectionBounds;
+            const pixels = ctx.getImageData(x, y, w, h);
+            const coverage = mc.getImageData(x, y, w, h);
+            fillSelectionPixels(pixels.data, coverage.data, $('liftColor').value);
+            ctx.putImageData(pixels, x, y);
+          } else {
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.drawImage(mask, 0, 0);
+            ctx.restore();
+          }
           replaceActive({ text: null });
         }
         layers = layers.slice();
@@ -2203,7 +2240,9 @@
         renderDocument();
         renderLayers();
         choose('transform');
-        say('Object lifted to its own layer. Drag to move or resize.');
+        say(cut && $('liftFill').checked
+          ? 'Object lifted and source filled. Drag to move or resize.'
+          : 'Object lifted to its own layer. Drag to move or resize.');
       }
       $('liftCopy').onclick = () => liftSelection(false);
       $('liftCut').onclick = () => liftSelection(true);
@@ -2343,6 +2382,8 @@
           ctx.clearRect(0, 0, image.width, image.height);
           ctx.save();
           ctx.transform(...matrix);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(g.sourceCanvas, 0, 0);
           ctx.restore();
         }
