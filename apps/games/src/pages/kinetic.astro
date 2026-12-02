@@ -1,4 +1,5 @@
 ---
+import { LEVELS } from '../shared/machine-levels.ts';
 import { PARTS } from '../shared/machine.ts';
 import '../styles/kinetic.css';
 const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform', ramp: 'Ramp', bumper: 'Bouncer', wheel: 'Motor wheel', paddle: 'Motor arm' };
@@ -16,7 +17,7 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
   <body>
     <header>
       <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
-      <span class="project">● &nbsp; Shared workshop</span>
+      <div class="mission"><label for="level">MISSION</label><select id="level"><option value="-1">Free workshop</option>{LEVELS.map((level, i) => <option value={i}>{String(i + 1).padStart(2, '0')} / {level.title}</option>)}</select></div>
       <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>
@@ -47,11 +48,14 @@ const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform'
           <div class="tools">
             <button id="select" aria-label="Select and move" title="Select (V)" aria-pressed="true">↖</button>
             <button id="pan" aria-label="Pan canvas" title="Pan (H)" aria-pressed="false">✥</button>
+            <button id="orbit" aria-pressed="false" aria-label="Toggle 3D orbit view" title="3D — drag to orbit">3D</button>
             <button id="zoom-out" aria-label="Zoom out">−</button>
             <button id="zoom-reset" aria-label="Fit view">Fit</button>
             <button id="zoom-in" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <div class="objective" id="objective" hidden><span class="eyebrow">MISSION OBJECTIVE</span><strong id="objective-title"></strong><p id="objective-copy"></p></div>
+        <div class="victory" id="victory" role="status" hidden><span class="victory-icon">✦</span><span class="eyebrow">MISSION COMPLETE</span><strong>Beautifully engineered.</strong><p>One machine. One shared victory.</p><button id="next-level" class="primary">Next mission →</button></div>
         <canvas id="board" tabindex="0" aria-label="Shared physics canvas. Select a part to place it."></canvas>
         <div id="notice" role="status">Build something extraordinary, together.</div>
         <div class="transport">

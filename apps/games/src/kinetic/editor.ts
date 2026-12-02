@@ -1,9 +1,12 @@
 import { PARTS, type Body, type Blueprint, type Kind, type Part } from '../shared/machine.ts';
 
+import { LEVELS, locked, RECEIVER } from '../shared/machine-levels.ts';
+import { projection, unproject } from './camera.ts';
+
 type Pose = [string, number, number, number];
 type Cursor = { x: number; y: number; at: number };
 type Incoming =
-  | { t: 'state'; design: Blueprint; live: Body[]; running: boolean; count: number }
+  | { t: 'state'; design: Blueprint; live: Body[]; running: boolean; count: number; level: number; won: boolean }
   | { t: 'frame'; live: Pose[] }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
@@ -28,6 +31,12 @@ export function start() {
   let connected = false;
   let retry = 0;
   let running = false;
+  let level = -1;
+  let won = false;
+  let orbit = false;
+  let yaw = 0.32;
+  let pitch = 0.38;
+  let turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
   let design: Blueprint = { parts: [], links: [] };
   let selected = '';
   let placement: Kind | null = null;
@@ -80,6 +89,16 @@ export function start() {
       if (msg.t === 'state') {
         design = msg.design;
         running = msg.running;
+        level = msg.level;
+        won = msg.won;
+        el<HTMLSelectElement>('level').value = String(level);
+        el('objective').hidden = level < 0;
+        el('victory').hidden = !won;
+        const mission = LEVELS[level];
+        if (mission) {
+          text('objective-title', mission.title);
+          text('objective-copy', mission.description);
+        }
         current.clear();
         targets.clear();
         for (const b of msg.live) {
@@ -111,10 +130,10 @@ export function start() {
     text('pos-x', p ? String(Math.round(p.x)) : '—');
     text('pos-y', p ? String(Math.round(p.y)) : '—');
     text('angle', p ? Math.round(p.a * 180 / Math.PI) + '°' : '—');
-    text('count', design.parts.length + ' / 240');
+    text('count', level < 0 ? design.parts.length + ' / 240' : (design.parts.length - 2) + ' / ' + LEVELS[level].budget);
     text('mode', running ? 'RUNNING' : 'EDIT');
     for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete']) {
-      el<HTMLButtonElement>(id).disabled = !p || running || !connected;
+      el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || running || !connected;
     }
     el<HTMLButtonElement>('play').disabled = running || !connected;
     el<HTMLButtonElement>('pause').disabled = !running || !connected;
@@ -161,7 +180,11 @@ export function start() {
   }
   function world(e: PointerEvent | WheelEvent) {
     const r = board.getBoundingClientRect();
-    return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
+    const x = (e.clientX - r.left - ox) / scale;
+    const y = (e.clientY - r.top - oy) / scale;
+    if (!orbit) return { x, y };
+    const p = unproject(x - 480, y - 310, yaw, pitch);
+    return { x: p.x + 480, y: p.y + 310 };
   }
   function hit(x: number, y: number) {
     return [...current.values()].reverse().find((p) => {
@@ -176,6 +199,10 @@ export function start() {
   board.addEventListener('pointerdown', (e) => {
     board.focus();
     board.setPointerCapture(e.pointerId);
+    if (orbit && (tool === 'pan' || e.button === 2 || e.shiftKey)) {
+      turning = { x: e.clientX, y: e.clientY, yaw, pitch };
+      return;
+    }
     if (tool === 'pan' || e.button === 1 || e.button === 2) {
       pan = { x: e.clientX - ox, y: e.clientY - oy };
       return;
@@ -198,12 +225,15 @@ export function start() {
       return;
     }
     selected = item?.id ?? '';
-    if (item) drag = { id: item.id, x: item.x, y: item.y, startX: p.x, startY: p.y };
+    if (item && !locked(item.id)) drag = { id: item.id, x: item.x, y: item.y, startX: p.x, startY: p.y };
     inspector();
   });
   board.addEventListener('pointermove', (e) => {
     const p = world(e);
-    if (pan) {
+    if (turning) {
+      yaw = Math.max(-1.15, Math.min(1.15, turning.yaw + (e.clientX - turning.x) * 0.006));
+      pitch = Math.max(-1.05, Math.min(1.05, turning.pitch + (e.clientY - turning.y) * 0.006));
+    } else if (pan) {
       ox = e.clientX - pan.x;
       oy = e.clientY - pan.y;
     } else if (drag) {
@@ -226,6 +256,7 @@ export function start() {
     }
     drag = null;
     pan = null;
+    turning = null;
     dirty = true;
   }
   board.addEventListener('pointerup', () => finish(true));
@@ -240,10 +271,10 @@ export function start() {
 
   function rotate(direction: number) {
     const p = design.parts.find((item) => item.id === selected);
-    if (p && !running) send({ t: 'put', part: { ...p, a: p.a + direction * Math.PI / 12 } });
+    if (p && !locked(p.id) && !running) send({ t: 'put', part: { ...p, a: p.a + direction * Math.PI / 12 } });
   }
   function remove() {
-    if (selected && !running) send({ t: 'delete', id: selected });
+    if (selected && !locked(selected) && !running) send({ t: 'delete', id: selected });
   }
   function duplicate() {
     const p = design.parts.find((item) => item.id === selected);
@@ -255,6 +286,23 @@ export function start() {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) {
     button.onclick = () => setTool('select', button.dataset.kind as Kind);
   }
+  function chooseLevel(next: number) {
+    if (next === level) return;
+    if (!confirm('Start a new mission? This replaces the shared blueprint for everyone.')) {
+      el<HTMLSelectElement>('level').value = String(level);
+      return;
+    }
+    send({ t: 'level', level: next });
+  }
+  el<HTMLSelectElement>('level').onchange = () => chooseLevel(Number(el<HTMLSelectElement>('level').value));
+  el('next-level').onclick = () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1);
+  el('orbit').onclick = () => {
+    orbit = !orbit;
+    el('orbit').setAttribute('aria-pressed', String(orbit));
+    setTool(orbit ? 'pan' : 'select');
+    fit();
+    text('notice', orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
+  };
   el('select').onclick = () => setTool('select');
   el('pan').onclick = () => setTool('pan');
   el('link').onclick = () => setTool('link');
@@ -291,7 +339,30 @@ export function start() {
     g.translate(p.x, p.y);
     g.rotate(p.a);
     g.globalAlpha = alpha;
-    g.fillStyle = d.color;
+    if (orbit) {
+      // Extruded sides follow the camera's projected depth axis.
+      const m = projection(yaw, pitch);
+      const dx = (m.zx / m.a) * 13;
+      const dy = (m.zy - m.b * m.zx / m.a) / m.d * 13;
+      const c = Math.cos(p.a);
+      const s = Math.sin(p.a);
+      for (let i = 12; i > 0; i--) {
+        g.save();
+        g.translate((dx * c + dy * s) * i / 12, (-dx * s + dy * c) * i / 12);
+        g.fillStyle = '#101722';
+        g.beginPath();
+        if (d.round) g.arc(0, 0, d.w / 2, 0, Math.PI * 2);
+        else g.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 3);
+        g.fill();
+        g.restore();
+      }
+    }
+    const material = g.createLinearGradient(-d.w / 2, -d.h / 2, d.w / 2, d.h / 2);
+    material.addColorStop(0, '#e7f0fc');
+    material.addColorStop(0.22, p.id === RECEIVER ? '#a9f3ba' : d.color);
+    material.addColorStop(0.8, p.id === RECEIVER ? '#68dca0' : d.color);
+    material.addColorStop(1, '#536273');
+    g.fillStyle = material;
     g.strokeStyle = '#0c1420';
     g.lineWidth = 2;
     g.beginPath();
@@ -333,6 +404,29 @@ export function start() {
     g.save();
     g.translate(ox, oy);
     g.scale(scale, scale);
+    if (orbit) {
+      const m = projection(yaw, pitch);
+      g.translate(480, 310);
+      g.transform(m.a, m.b, m.c, m.d, 0, 0);
+      g.translate(-480, -310);
+    }
+    const mission = LEVELS[level];
+    if (mission) {
+      g.save();
+      g.strokeStyle = won ? '#e8ffbc' : '#a9f3ba';
+      g.fillStyle = '#a9f3ba22';
+      g.lineWidth = 2;
+      g.setLineDash([5, 4]);
+      g.beginPath();
+      g.roundRect(mission.x - 46, mission.y - 29, 92, 58, 10);
+      g.fill();
+      g.stroke();
+      g.setLineDash([]);
+      g.font = '11px system-ui';
+      g.fillStyle = '#a9f3ba';
+      g.fillText('RECEIVER', mission.x - 30, mission.y - 36);
+      g.restore();
+    }
     if (running) {
       for (const [id, p] of current) {
         const t = targets.get(id);
@@ -353,7 +447,7 @@ export function start() {
     for (const p of current.values()) {
       const d = PARTS[p.kind];
       const r = Math.hypot(d.w, d.h) / 2;
-      if (p.x * scale + ox + r * scale < 0 || p.y * scale + oy + r * scale < 0 || p.x * scale + ox - r * scale > width || p.y * scale + oy - r * scale > height) continue;
+      if (!orbit && (p.x * scale + ox + r * scale < 0 || p.y * scale + oy + r * scale < 0 || p.x * scale + ox - r * scale > width || p.y * scale + oy - r * scale > height)) continue;
       shape(p);
     }
     if (ghost && placement && !running) shape({ id: '', kind: placement, ...ghost, a: placement === 'ramp' ? 0.3 : 0 }, 0.55);
