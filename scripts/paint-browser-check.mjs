@@ -15,7 +15,9 @@ const routes = {
 };
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
-  const route = routes[path] ?? (/^\/paint\/(?:modules\/)?[a-z0-9-]+\.js$/.test(path) ? ['public' + path, 'text/javascript'] : null);
+  const route =
+    routes[path] ??
+    (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path) ? ['public' + path, 'text/javascript'] : null);
   if (!route) {
     res.writeHead(404).end();
     return;
@@ -44,9 +46,11 @@ try {
     };
   });
   await page.goto(url);
-  await page.waitForFunction(() => document.querySelector('#layerList .layer-row'), undefined, { timeout: 10000 }).catch((error) => {
-    throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
-  });
+  await page
+    .waitForFunction(() => document.querySelector('#layerList .layer-row'), undefined, { timeout: 10000 })
+    .catch((error) => {
+      throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
+    });
   await page.addScriptTag({ path: axe });
   async function audit(label) {
     const violations = await page.evaluate(async () => {
