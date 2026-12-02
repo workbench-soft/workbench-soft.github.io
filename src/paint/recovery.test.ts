@@ -15,6 +15,7 @@ function fixture(defer = false) {
   const remove = vi.fn();
   const status = vi.fn();
   const error = vi.fn();
+  const schedule = vi.fn(() => 1);
   let release = () => {};
   const canvas = {
     toBlob(callback: (value: Blob) => void) {
@@ -44,17 +45,24 @@ function fixture(defer = false) {
       canvas,
       enabled,
       $: () => enabled,
-      setTimeout: () => 1,
+      setTimeout: schedule,
       clearTimeout: () => {},
       recoveryRequest: async (_mode: string, action: (store: object) => unknown) => action({ put, delete: remove }),
       recoveryStatus: status,
       recoveryError: error,
     },
   );
-  return { api, put, remove, blob, status, error, release: () => release() };
+  return { api, put, remove, blob, status, error, schedule, release: () => release() };
 }
 
 describe('Paint local recovery', () => {
+  it('keeps the first checkpoint timer during continuous edits', () => {
+    const { api, schedule } = fixture();
+    api.edit();
+    api.edit();
+    expect(schedule).toHaveBeenCalledTimes(1);
+  });
+
   it('writes editable layers once per completed revision and clears only this tab on save', async () => {
     const { api, put, remove, blob } = fixture();
     api.edit();
