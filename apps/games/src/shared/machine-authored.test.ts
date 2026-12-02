@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { AUTHORED, authoredId } from './machine-authored.ts';
+import { applyEdit } from './machine-commands.ts';
+import { contacted } from './machine-contacts.ts';
+import { levelBlueprint, reached } from './machine-levels.ts';
+import { bodies } from './machine.ts';
+import { step } from './machine-physics.ts';
+
+describe('Authored engineering challenges', () => {
+  for (const [i, puzzle] of AUTHORED.entries()) {
+    it(puzzle.level.title + ' has a valid physical solution and requires the special mechanism', () => {
+      const id = authoredId(i);
+      const design = levelBlueprint(id);
+      const initial = bodies(design);
+      for (let tick = 0; tick < 600; tick++) {
+        step(initial, []);
+        if (reached(id, initial, (part, kind) => contacted(initial, part, kind))) throw Error('Empty scene wins');
+      }
+      for (const part of puzzle.solution) {
+        if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid inventory');
+      }
+      const live = bodies(design);
+      let won = false;
+      let nearest = Infinity;
+      let pose = '';
+      const goal = puzzle.level.goals[0];
+      for (let tick = 0; tick < 900; tick++) {
+        step(live, design.links);
+        const ball = live.find((part) => part.id === goal.id)!;
+        if (goal.via && contacted(live, goal.id, goal.via)) {
+          const d = Math.hypot(ball.x - goal.x, ball.y - goal.y);
+          if (d < nearest) {
+            nearest = d;
+            pose = [ball.x, ball.y, ball.vx, ball.vy].map(Math.round).join(',');
+          }
+        }
+        if (reached(id, live, (part, kind) => contacted(live, part, kind))) {
+          won = true;
+          break;
+        }
+      }
+      expect(won, 'Closest after contact: ' + pose).toBe(true);
+      expect(reached(id, live)).toBe(false);
+    });
+  }
+});

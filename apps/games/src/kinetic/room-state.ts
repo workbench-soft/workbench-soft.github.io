@@ -16,12 +16,14 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.level = msg.level;
   s.won = msg.won;
   updateCampaign(s);
-  el('objective').hidden = s.level < 0;
+  el('objective').hidden = s.level === -1;
   el('victory').hidden = !s.won;
   const mission = getLevel(s.level);
   if (mission) {
     text('objective-title', mission.title);
     text('objective-copy', mission.description);
+    el('mission-hint').hidden = !mission.hint;
+    text('hint-copy', mission.hint ?? '');
   }
   s.current.clear();
   s.targets.clear();

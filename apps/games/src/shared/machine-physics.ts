@@ -1,5 +1,6 @@
 import { type Body as PhysicsBody, Box, Circle, DistanceJoint, World } from 'planck';
 import { PARTS, STEP, WORLD, type Body, type Link } from './machine.ts';
+import { trackContacts } from './machine-contacts.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
 const PPM = 40;
@@ -45,6 +46,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     joint.setLength(Math.max(12, link.length) / PPM);
     world.createJoint(joint);
   }
+  trackContacts(world, items, entries);
   return { world, entries };
 }
 
