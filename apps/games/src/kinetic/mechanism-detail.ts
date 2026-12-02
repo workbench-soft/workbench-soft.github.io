@@ -32,7 +32,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.arc(0, 0, 18, 0, Math.PI * 2);
     g.stroke();
     for (let i = 0; i < 3; i++) {
-      g.rotate(Math.PI * 2 / 3);
+      g.rotate((Math.PI * 2) / 3);
       g.fillRect(-3, -15, 6, 15);
     }
     g.rotate(-Math.PI * 2);

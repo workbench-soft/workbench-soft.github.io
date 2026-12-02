@@ -5,7 +5,9 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
   if (spec.belt !== undefined) {
-    const bars = Array.from({ length: 9 }, (_, i) => new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0));
+    const bars = Array.from({ length: 9 }, (_, i) =>
+      new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0),
+    );
     const detail = mergeGeometries(bars);
     for (const bar of bars) bar.dispose();
     return detail;
@@ -14,7 +16,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.field === 'fan') {
     const ring = new TorusGeometry(17, 2.5, 8, 24);
     const blades = Array.from({ length: 3 }, (_, i) =>
-      new BoxGeometry(5, 13, 4).translate(0, 8, 0).rotateZ(i * Math.PI * 2 / 3),
+      new BoxGeometry(5, 13, 4).translate(0, 8, 0).rotateZ((i * Math.PI * 2) / 3),
     );
     const hub = new CylinderGeometry(4, 4, 5, 12).rotateX(Math.PI / 2);
     const pieces = [ring, hub, ...blades];
