@@ -3006,6 +3006,7 @@
       }
       const aiDialog = $('aiDialog');
       let aiRequest = null;
+      let aiStatusRequest = null;
       function aiStatus(message) {
         $('aiStatus').textContent = message;
       }
@@ -3061,17 +3062,25 @@
           );
           return;
         }
-        fetch('/paint/ai/status', { cache: 'no-store' })
+        const controller = new AbortController();
+        aiStatusRequest = controller;
+        fetch('/paint/ai/status', { cache: 'no-store', signal: controller.signal })
           .then(async (response) => {
             if (!response.ok || !(await response.json()).available)
               throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
-            if (aiDialog.open && !aiRequest) $('aiGenerate').disabled = false;
+            if (aiStatusRequest === controller && aiDialog.open && !aiRequest) $('aiGenerate').disabled = false;
           })
           .catch((error) => {
-            if (aiDialog.open) aiStatus(error.message || 'Local AI service is unavailable.');
+            if (aiStatusRequest === controller && aiDialog.open)
+              aiStatus(error.message || 'Local AI service is unavailable.');
+          })
+          .finally(() => {
+            if (aiStatusRequest === controller) aiStatusRequest = null;
           });
       }
       function cancelAi() {
+        if (aiStatusRequest) aiStatusRequest.abort();
+        aiStatusRequest = null;
         if (aiRequest) aiRequest.abort();
         aiRequest = null;
         $('aiPrompt').disabled = false;
