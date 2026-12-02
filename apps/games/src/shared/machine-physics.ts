@@ -1,4 +1,4 @@
-import { Body as PhysicsBody, Box, Circle, DistanceJoint, World } from 'planck';
+import { type Body as PhysicsBody, Box, Circle, DistanceJoint, World } from 'planck';
 import { PARTS, STEP, WORLD, type Body, type Link } from './machine.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.

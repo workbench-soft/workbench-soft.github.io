@@ -20,6 +20,10 @@ const text = (id: string, value: string) => {
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
+function samePose(a: Part, b: Part) {
+  return a.id === b.id && a.x === b.x && a.y === b.y && a.a === b.a && a.kind === b.kind;
+}
+
 export function start() {
   const board = el<HTMLCanvasElement>('board');
   const context = board.getContext('2d');
@@ -136,7 +140,7 @@ export function start() {
           oldDrag &&
           previousPart &&
           !running &&
-          design.parts.some((p) => p.id === previousPart.id && p.x === previousPart.x && p.y === previousPart.y && p.a === previousPart.a)
+          design.parts.some((p) => samePose(p, previousPart))
         ) {
           current.set(oldDrag.id, oldDrag);
         } else if (drag) {
@@ -652,10 +656,10 @@ export function start() {
       g.restore();
     }
     if (running) {
+      const blend = 1 - Math.exp(-dt / 35);
       for (const [id, p] of current) {
         const t = targets.get(id);
         if (t) {
-          const blend = 1 - Math.exp(-dt / 35);
           p.x += (t.x - p.x) * blend;
           p.y += (t.y - p.y) * blend;
           p.a += (t.a - p.a) * blend;
