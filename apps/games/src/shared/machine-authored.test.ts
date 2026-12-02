@@ -40,7 +40,7 @@ describe('Authored engineering challenges', () => {
         }
       }
       expect({ won, closest: won ? '' : pose }).toEqual({ won: true, closest: '' });
-      expect(reached(id, live)).toBe(false);
+      expect(reached(id, bodies(design))).toBe(false);
     });
   }
 });

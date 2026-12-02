@@ -3,6 +3,7 @@ import { text } from './dom.ts';
 import { inspector } from './inspector.ts';
 import { finish } from './pointer-input.ts';
 import { type Incoming } from './protocol.ts';
+import { updateGoalProgress } from './goal-progress.ts';
 import { applyState } from './room-state.ts';
 
 export function connect(s: EditorState) {
@@ -41,6 +42,7 @@ export function connect(s: EditorState) {
     if (msg.t === 'state') {
       applyState(s, msg);
     } else if (msg.t === 'frame') {
+      updateGoalProgress(s, msg.progress);
       for (const [id, x, y, a] of msg.live) {
         const p = s.targets.get(id);
         if (p) Object.assign(p, { x, y, a });

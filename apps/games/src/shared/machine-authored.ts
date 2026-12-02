@@ -1,39 +1,5 @@
-import type { Kind, Part } from './machine.ts';
-import type { Goal, Inventory, Level } from './machine-level-types.ts';
-
-export type Authored = { level: Level; solution: Part[] };
-const part = (id: string, kind: Kind, x: number, y: number, a = 0): Part => ({ id, kind, x, y, a });
-const source = (x: number, y: number, id = 'challenge-ball') => part(id, 'ball', x, y);
-const deliver = (id: string, x: number, y: number, via: Kind, motion?: Goal['motion']): Goal => ({
-  id,
-  x,
-  y,
-  kind: 'deliver',
-  via,
-  motion,
-});
-function mission(
-  title: string,
-  description: string,
-  hint: string,
-  parts: Part[],
-  goals: Goal[],
-  inventory: Inventory,
-  solution: Part[],
-): Authored {
-  return {
-    level: {
-      title,
-      description,
-      hint,
-      parts,
-      goals,
-      inventory,
-      budget: Object.values(inventory).reduce((a, b) => a + b, 0),
-    },
-    solution,
-  };
-}
+import { mission, part, source, deliver, type Authored } from './machine-puzzle-builder.ts';
+import { ADVANCED } from './machine-authored-advanced.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
@@ -76,6 +42,7 @@ export const AUTHORED = [
     { trampoline: 2 },
     [part('solution-left', 'trampoline', 300, 350), part('solution-right', 'trampoline', 660, 350)],
   ),
+  ...ADVANCED,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

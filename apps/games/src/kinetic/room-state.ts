@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
+import { updateGoalProgress } from './goal-progress.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { type Part } from '../shared/machine.ts';
 import { el, text } from './dom.ts';
@@ -13,8 +14,10 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
   s.running = msg.running;
+  if (s.level !== msg.level) el<HTMLDetailsElement>('mission-hint').open = false;
   s.level = msg.level;
   s.won = msg.won;
+  updateGoalProgress(s, msg.progress);
   updateCampaign(s);
   el('objective').hidden = s.level === -1;
   el('victory').hidden = !s.won;

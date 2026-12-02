@@ -1,0 +1,32 @@
+import type { Body, Kind, Part } from './machine.ts';
+import type { Goal } from './machine-level-types.ts';
+import { getLevel } from './machine-levels.ts';
+
+type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
+const progress = new WeakMap<Part[], Set<number>>();
+
+function matches(goal: Goal, parts: Part[], contacted: Contacted) {
+  const p = parts.find((part) => part.id === goal.id);
+  if (!p || (goal.via && !contacted(goal.id, goal.via))) return false;
+  const body = p as Partial<Body>;
+  if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
+  if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
+  if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
+  return Math.abs(p.x - goal.x) <= 45 && Math.abs(p.y - goal.y) <= 28;
+}
+
+export function reached(index: number, parts: Part[], contacted: Contacted = () => false): boolean {
+  const level = getLevel(index);
+  if (!level) return false;
+  const accumulate = level.completion === 'accumulate';
+  // Only actual simulation arrays can accumulate a win; blueprint previews are pure.
+  if (accumulate && !parts.every((part) => 'vx' in part)) return false;
+  const done = (accumulate && progress.get(parts)) || new Set<number>();
+  for (const [i, goal] of level.goals.entries()) if (matches(goal, parts, contacted)) done.add(i);
+  progress.set(parts, done);
+  return done.size === level.goals.length;
+}
+
+export function completedGoals(parts: Part[]): number[] {
+  return [...(progress.get(parts) ?? [])];
+}
