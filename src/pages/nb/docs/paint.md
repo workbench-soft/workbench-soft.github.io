@@ -1,0 +1,39 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Paint Studio – veiledning"
+description: "Tegn, retusjer, rediger lag og forbedre bilder lokalt med KI."
+---
+
+[Åpne Workbench Paint](/paint/).
+
+## Tegning og retusjering
+
+Åpne et bilde eller et tomt lerret. Velg pensel, blyant, viskelær, linje, rektangel, ellipse eller pil, og juster egenskapene. Med klonestempelet holder du Alt (Option på Mac), klikker kilden og maler på målet. Kildesirkelen følger forskyvningen; myke kanter glatter overgangen. Shift begrenser strøk til åtte retninger, linjer til 45 grader og lager kvadrater eller sirkler. Ctrl (Command) tegner fra sentrum. Text (T) støtter flere linjer, skrifttype, størrelse, farge, opasitet, fet og kursiv.
+
+## Markering og transformasjon
+
+Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunnsmarkering. Erstatt, legg til eller trekk fra; med tryllestaven legger Shift til og Alt trekker fra. Løft valgte piksler til et eget lag, flytt dem eller dra hjørnehåndtakene for å endre størrelse. Shift beholder proporsjonene, Ctrl/Command skalerer fra sentrum. Smart markering er ikke semantisk objektgjenkjenning. Rastertekst er fortsatt piksler; opprett et tekstlag for å skrive. OCR og automatisk skrifttypegjenkjenning støttes ikke.
+
+## Lag og visning
+
+Velg aktivt lag, rekkefølge, synlighet, lås, opasitet og blandingsmodus. Angre og gjør om bruker redigeringshistorikken. Prosjektlagring bevarer lagene; bildeeksport flater ut det synlige resultatet. Flytt fra tomt område, med mellomromstasten eller midtre museknapp. Hjulet zoomer rundt pekeren eller flytter etter innstillingen. Tilpass, faktisk størrelse, klyp med to fingre og piltaster i håndverktøyet endrer bare visningen.
+
+## Eksport
+
+Export eller Ctrl/Command+S åpner PNG-, JPEG- eller WebP-eksport. Velg størrelse eller forhåndsinnstilling, proporsjoner, kvalitet og bakgrunn. JPEG bevarer ikke gjennomsiktighet. Lagre prosjektet separat for videre redigering.
+
+## Lokal reparasjon og objektfjerning
+
+Marker uønsket område på et redigerbart lag og velg Inpaint selection. Local repair (smooth, free) rekonstruerer glatte bakgrunner; Local repair (texture, free) søker nærliggende tekstur og bruker glatt reparasjon ved behov. Juster kantblanding. Begge behandler i nettleseren uten bildeopplasting, konto eller modellnedlasting. De forstår ikke tekstinstruksjoner og garanterer ikke semantisk rekonstruksjon. Angre gjenoppretter originalen.
+
+## KI-oppskalering
+
+Velg AI upscale, Real-ESRGAN-modell for foto, animasjon eller video og tilgjengelig 2×/4× skala. Modellen lastes ned første gang og kjøres lokalt i en worker med WebGPU eller CPU. Store bilder krever tid og minne. Show original sammenligner, Save PNG lagrer, Open as new image erstatter uttrykkelig dokumentet med et flatt bilde. Generering og lagring av forhåndsvisningen endrer ikke originallagene. KI kan dikte opp detaljer; kontroller resultatet.
+
+## Lagring
+
+Save project bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
+
+## Privat Gemini (kun lokal oppstart)
+
+Velg område i lokal editor, beskriv erstatningen i AI fill og send. Tjenesten mottar beskåret bildekontekst og maske; resultatet blandes bare i markeringen og kan angres som ett trinn. Avbryt ved behov; gamle svar overskriver ikke endrede dokumenter. En autentisert lokal runner med kvote kreves, utilgjengelig for offentlige brukere. Ikke send konfidensielle bilder uten tillatelse.

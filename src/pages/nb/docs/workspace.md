@@ -1,0 +1,13 @@
+---
+layout: ../../../layouts/Guide.astro
+title: "Workspace-verktøy – lokal Paint og utskrift"
+description: "Start lokal editor og bruk separate prøve- og batchutskrifter på Windows."
+---
+
+## Lokal Paint
+
+Oppdater konfigurert Windows-workspace for å lage !Paint-snarveien i roten, eller kjør `_run/paint.cmd`. Kun tilgjengelig via loopback. Lukk startkonsollen for å stoppe serveren. `_run/paint.cmd --online` åpner den publiserte editoren. Privat KI-fyll krever autentisert runner; gratis reparasjon kjører i nettleseren. Se [Paint-veiledningen](/nb/docs/paint/).
+
+## Print Mail
+
+Print Test sender og registrerer prøveutskrift. Print Rest sender resterende kopier for registrerte prøver. Print All skriver bevisst alle dagens bestillinger på nytt uten prøve. Fremdrift registreres per vedlegg med ønsket kopiantall. Innsendt jobb er ikke bevis på fysisk utskrift. Sjekk skriveren før gjentakelse, spesielt Print All. E-post og skriver må være konfigurert.
