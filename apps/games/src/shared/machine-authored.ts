@@ -5,11 +5,32 @@ export type Authored = { level: Level; solution: Part[] };
 const part = (id: string, kind: Kind, x: number, y: number, a = 0): Part => ({ id, kind, x, y, a });
 const source = (x: number, y: number, id = 'challenge-ball') => part(id, 'ball', x, y);
 const deliver = (id: string, x: number, y: number, via: Kind, motion?: Goal['motion']): Goal => ({
-  id, x, y, kind: 'deliver', via, motion,
+  id,
+  x,
+  y,
+  kind: 'deliver',
+  via,
+  motion,
 });
-function mission(title: string, description: string, hint: string, parts: Part[], goals: Goal[], inventory: Inventory, solution: Part[]): Authored {
+function mission(
+  title: string,
+  description: string,
+  hint: string,
+  parts: Part[],
+  goals: Goal[],
+  inventory: Inventory,
+  solution: Part[],
+): Authored {
   return {
-    level: { title, description, hint, parts, goals, inventory, budget: Object.values(inventory).reduce((a, b) => a + b, 0) },
+    level: {
+      title,
+      description,
+      hint,
+      parts,
+      goals,
+      inventory,
+      budget: Object.values(inventory).reduce((a, b) => a + b, 0),
+    },
     solution,
   };
 }
@@ -48,7 +69,10 @@ export const AUTHORED = [
     'Bounce both balls back up into their individual receivers at the same time. Only two trampolines are available.',
     'Keep the two bounce paths independent and at the same height.',
     [source(300, 100), source(660, 100, 'challenge-ball-b')],
-    [deliver('challenge-ball', 300, 175, 'trampoline', 'up'), deliver('challenge-ball-b', 660, 175, 'trampoline', 'up')],
+    [
+      deliver('challenge-ball', 300, 175, 'trampoline', 'up'),
+      deliver('challenge-ball-b', 660, 175, 'trampoline', 'up'),
+    ],
     { trampoline: 2 },
     [part('solution-left', 'trampoline', 300, 350), part('solution-right', 'trampoline', 660, 350)],
   ),

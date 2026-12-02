@@ -7,7 +7,12 @@ export function bindCampaign(s: EditorState, choose: (state: EditorState, level:
   el<HTMLSelectElement>('level').addEventListener('change', () =>
     choose(s, Number(el<HTMLSelectElement>('level').value)),
   );
-  el('next-level').addEventListener('click', () => choose(s, s.level < -1 ? (authoredAt(s.level - 1) ? s.level - 1 : FIRST_CAMPAIGN) : Math.min(MAX_LEVEL, s.level + 1)));
+  el('next-level').addEventListener('click', () =>
+    choose(
+      s,
+      s.level < -1 ? (authoredAt(s.level - 1) ? s.level - 1 : FIRST_CAMPAIGN) : Math.min(MAX_LEVEL, s.level + 1),
+    ),
+  );
   el('mission-jump').addEventListener('submit', (event) => {
     event.preventDefault();
     const number = el<HTMLInputElement>('mission-number').valueAsNumber;

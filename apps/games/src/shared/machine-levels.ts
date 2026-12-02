@@ -22,7 +22,9 @@ export function getLevel(index: number): Level | undefined {
 }
 
 export function isLevel(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && (value >= -1 ? value <= MAX_LEVEL : !!authoredAt(value));
+  return (
+    typeof value === 'number' && Number.isSafeInteger(value) && (value >= -1 ? value <= MAX_LEVEL : !!authoredAt(value))
+  );
 }
 
 export function levelBlueprint(index: number): Blueprint {
@@ -43,7 +45,11 @@ export function usedParts(parts: Part[]): number {
   return parts.filter((part) => !locked(part.id)).length;
 }
 
-export function reached(index: number, parts: Part[], contacted: (id: string, kind: Kind) => boolean = () => false): boolean {
+export function reached(
+  index: number,
+  parts: Part[],
+  contacted: (id: string, kind: Kind) => boolean = () => false,
+): boolean {
   const level = getLevel(index);
   return (
     !!level &&
