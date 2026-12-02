@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 
 async function pixel(page, x, y) {
-  return page.locator('#image').evaluate((canvas, point) => [
-    ...canvas.getContext('2d').getImageData(point.x, point.y, 1, 1).data,
-  ], { x, y });
+  return page.locator('#image').evaluate(
+    (canvas, point) => [...canvas.getContext('2d').getImageData(point.x, point.y, 1, 1).data],
+    { x, y },
+  );
 }
 
 async function drag(page, from, to) {
@@ -40,8 +41,20 @@ export async function verifyMoveTool(browser, url) {
         height: 100,
         active: 1,
         layers: [
-          layer('White', png((c) => { c.fillStyle = '#fff'; c.fillRect(0, 0, 100, 100); })),
-          layer('Red', png((c) => { c.fillStyle = '#f00'; c.fillRect(0, 0, 100, 100); })),
+          layer(
+            'White',
+            png((c) => {
+              c.fillStyle = '#fff';
+              c.fillRect(0, 0, 100, 100);
+            }),
+          ),
+          layer(
+            'Red',
+            png((c) => {
+              c.fillStyle = '#f00';
+              c.fillRect(0, 0, 100, 100);
+            }),
+          ),
         ],
       };
     });
