@@ -1302,6 +1302,7 @@
           <progress id="modelDownloadProgress" max="1" hidden></progress>
           <p class="guide" id="modelDownloadStatus" role="status" aria-live="polite"></p>
         </details>
+        <p id="seedvr2Availability" class="guide" hidden></p>
         <div id="seedvr2Settings" hidden>
           <label
             >Target short edge (px)
@@ -1316,8 +1317,8 @@
             workflow)</label
           >
           <p class="guide">
-            Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance. SeedVR2
-            outputs RGB; transparent inputs will be flattened on white.
+            Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance. Transparency
+            is restored from the original image after SeedVR2 processing.
           </p>
         </div>
         <p class="guide" id="upscaleDimensions"></p>
@@ -3999,13 +4000,19 @@
       async function refreshSeedVR2() {
         if (location.hostname !== '127.0.0.1') return;
         const option = $('seedvr2Option');
+        const notice = $('seedvr2Availability');
+        let reason = 'Start ComfyUI with SeedVR2 installed, then reopen AI upscale.';
         try {
           const response = await fetch('/paint/seedvr2/status', { headers: modelHeaders, cache: 'no-store' });
-          seedvr2Available = response.ok && (await response.json()).available === true;
+          const status = response.ok ? await response.json() : {};
+          seedvr2Available = status.available === true;
+          if (typeof status.reason === 'string') reason = status.reason;
         } catch {
           seedvr2Available = false;
         }
-        option.hidden = !seedvr2Available;
+        notice.hidden = seedvr2Available;
+        notice.textContent = seedvr2Available ? '' : 'Private SeedVR2: ' + reason;
+        option.hidden = false;
         option.disabled = !seedvr2Available;
         if (!seedvr2Available && $('upscaleModel').value === 'seedvr2' && !upscaleJob) {
           $('upscaleModel').value = 'photo';
@@ -4623,9 +4630,12 @@
           opaque.width = image.width;
           opaque.height = image.height;
           const oc = opaque.getContext('2d');
-          oc.fillStyle = '#fff';
-          oc.fillRect(0, 0, opaque.width, opaque.height);
-          oc.drawImage(image, 0, 0);
+          const inputPixels = context.getImageData(0, 0, opaque.width, opaque.height);
+          const hasTransparency = !extendTransparentRgb(inputPixels.data, opaque.width, opaque.height);
+          if (hasTransparency) {
+            for (let i = 3; i < inputPixels.data.length; i += 4) inputPixels.data[i] = 255;
+          }
+          oc.putImageData(inputPixels, 0, 0);
           const png = await new Promise((resolve) => opaque.toBlob(resolve, 'image/png'));
           if (!png) throw new Error('Could not prepare the SeedVR2 input.');
           if (upscaleJob !== job) return;
@@ -4645,10 +4655,19 @@
           const bitmap = await createImageBitmap(await response.blob());
           try {
             if (upscaleJob !== job) return;
+            if (!bitmap.width || !bitmap.height || bitmap.width > 4096 || bitmap.height > 4096)
+              throw new Error('SeedVR2 returned an image outside the supported dimensions.');
             const canvas = makeCanvas();
             canvas.width = bitmap.width;
             canvas.height = bitmap.height;
-            canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            const resultContext = canvas.getContext('2d');
+            resultContext.drawImage(bitmap, 0, 0);
+            if (hasTransparency) {
+              resultContext.globalCompositeOperation = 'destination-in';
+              resultContext.imageSmoothingQuality = 'high';
+              resultContext.drawImage(upscaleBefore, 0, 0, canvas.width, canvas.height);
+              resultContext.globalCompositeOperation = 'source-over';
+            }
             upscaleResult = canvas;
             stopUpscale();
             previewUpscale();
