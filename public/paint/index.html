@@ -1763,9 +1763,9 @@
       }
       function scheduleRecovery() {
         if (!recoveryReady) return;
-        clearTimeout(recoveryTimer);
-        recoveryTimer = 0;
         if (!$('recoveryEnabled').checked || !hasUnsavedChanges()) {
+          clearTimeout(recoveryTimer);
+          recoveryTimer = 0;
           if (recoverySavedRevision !== null || recoverySaving) {
             recoverySavedRevision = null;
             queueRecovery(async () => {
@@ -1777,7 +1777,8 @@
           }
           return;
         }
-        if (revision !== recoverySavedRevision || opacityEdit) recoveryTimer = setTimeout(flushRecovery, 1000);
+        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit))
+          recoveryTimer = setTimeout(flushRecovery, 1000);
       }
       function flushRecovery() {
         clearTimeout(recoveryTimer);
