@@ -11,12 +11,12 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 
 ## Candidates for targeted adoption
 
-| Area | Library | Adoption criterion |
-| --- | --- | --- |
-| IndexedDB recovery | [idb](https://github.com/jakearchibald/idb) | Preserve existing database schema, transactional writes, local launcher and offline recovery. |
-| Browser regression tests | [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core) | Exercise real pointer, touch, keyboard and narrow-panel workflows; combine automated accessibility checks with manual testing. |
-| Worker messaging | [Comlink](https://github.com/GoogleChromeLabs/comlink) | Adopt only where typed RPC simplifies the protocol without compromising request coalescing, cancellation, progress or buffer transfer. |
-| Object transforms | [Fabric.js](https://fabricjs.com/) or [Konva](https://konvajs.org/) | Prototype for editable objects only if benchmarks demonstrate a benefit; do not replace the raster compositor or introduce a second source of truth. |
+| Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IndexedDB recovery       | [idb](https://github.com/jakearchibald/idb)                                                 | Preserve existing database schema, transactional writes, local launcher and offline recovery.                                                        |
+| Browser regression tests | [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core) | Exercise real pointer, touch, keyboard and narrow-panel workflows; combine automated accessibility checks with manual testing.                       |
+| Worker messaging         | [Comlink](https://github.com/GoogleChromeLabs/comlink)                                      | Adopt only where typed RPC simplifies the protocol without compromising request coalescing, cancellation, progress or buffer transfer.               |
+| Object transforms        | [Fabric.js](https://fabricjs.com/) or [Konva](https://konvajs.org/)                         | Prototype for editable objects only if benchmarks demonstrate a benefit; do not replace the raster compositor or introduce a second source of truth. |
 
 ## Dependency acceptance
 
