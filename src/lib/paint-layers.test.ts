@@ -118,15 +118,18 @@ describe('Paint selection interaction', () => {
 
   it('skips superseded queued AI inference requests', async () => {
     const requests: number[] = [];
-    const self = { onmessage: (_event: { data: { id: number } }) => {}, postMessage: () => {} };
+    const self = {
+      onmessage: (_event: { data: { id: number; key: string; rgba?: Uint8Array } }) => {},
+      postMessage: () => {},
+    };
     const handler = worker.slice(worker.indexOf('self.onmessage ='));
     const { drain } = runInNewContext(
       'let latestRequest = 0; let latestFrame; let queue = Promise.resolve();' + handler + '({ drain: () => queue });',
       { self, segment: ({ id }: { id: number }) => requests.push(id) },
     );
-    self.onmessage({ data: { id: 1 } });
-    self.onmessage({ data: { id: 2 } });
-    self.onmessage({ data: { id: 3 } });
+    self.onmessage({ data: { id: 1, key: 'a', rgba: new Uint8Array([255, 0, 0, 255]) } });
+    self.onmessage({ data: { id: 2, key: 'a' } });
+    self.onmessage({ data: { id: 3, key: 'a' } });
     await drain();
     expect(requests).toEqual([3]);
   });
