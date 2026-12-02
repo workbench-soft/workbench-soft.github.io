@@ -1,0 +1,28 @@
+#aiStatus,
+#exportError {
+  color: #ffb6a6;
+  margin: 0;
+  font-size: 12px;
+}
+#upscalePreview {
+  width: 100%;
+  height: auto;
+  max-height: 42vh;
+  object-fit: contain;
+  background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px;
+  border-radius: 4px;
+}
+#aiPrompt {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 10px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  font: inherit;
+}
+[hidden] {
+  display: none !important;
+}
