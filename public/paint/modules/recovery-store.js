@@ -51,9 +51,9 @@ export async function runRecoveryTransaction(db, mode, action) {
 export function listRecoveryDrafts(db, ownId) {
   return runRecoveryTransaction(db, 'readonly', async (store) => {
     const entries = [];
-    let cursor = await store.index('updated').openKeyCursor(null, 'prev');
+    let cursor = await store.index('updated').openCursor(null, 'prev');
     while (cursor) {
-      if (cursor.primaryKey !== ownId) entries.push({ id: cursor.primaryKey, updated: cursor.key });
+      if (cursor.primaryKey !== ownId) entries.push({ id: cursor.primaryKey, updated: cursor.key, name: cursor.value.name });
       cursor = await cursor.continue();
     }
     return entries;
