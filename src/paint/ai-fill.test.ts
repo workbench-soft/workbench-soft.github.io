@@ -1,15 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import { aiSelectionBounds, samePixels, blendMaskedPixel } from '../../public/paint/modules/mask-blend.js';
+import { seamRadius, matchInpaintSeam } from '../../public/paint/modules/inpaint-seam.js';
+import { localInpaint } from '../../public/paint/modules/local-inpaint.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(
-  html.indexOf('      function aiSelectionBounds('),
-  html.indexOf('      function runLocalInpaint('),
-);
-const { aiSelectionBounds, samePixels, blendMaskedPixel, seamRadius, matchInpaintSeam, localInpaint } = runInNewContext(
-  helpers + '({ aiSelectionBounds, samePixels, blendMaskedPixel, seamRadius, matchInpaintSeam, localInpaint });',
-);
 
 describe('Paint AI fill', () => {
   it('finds the exact selection including partially covered edge pixels', () => {
