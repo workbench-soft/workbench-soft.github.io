@@ -895,7 +895,7 @@
           >Prompt
           <textarea id="aiPrompt" required maxlength="2000" placeholder="Replace the selected object with a red rose…"></textarea>
         </label>
-        <p class="guide">The selected region and surrounding context are sent to Gemini for processing. API charges may apply.</p>
+        <p class="guide">The selected region and surrounding context are sent to Gemini for processing. Uses the shared Workbench Gemini account pool.</p>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>
@@ -1615,7 +1615,7 @@
         fetch('/paint/ai/status', { cache: 'no-store' })
           .then(async (response) => {
             if (!response.ok || !(await response.json()).available)
-              throw new Error('Set GEMINI_API_KEY and restart the local Paint launcher.');
+              throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
             if (aiDialog.open && !aiRequest) $('aiGenerate').disabled = false;
           })
           .catch((error) => {
@@ -1673,15 +1673,15 @@
           maskContext.globalCompositeOperation = 'destination-over';
           maskContext.fillStyle = '#000';
           maskContext.fillRect(0, 0, resolution, resolution);
-          aiStatus('Generating with Gemini…');
+          aiStatus('Generating with Workbench Gemini…');
           const response = await fetch('/paint/ai/inpaint', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             signal: controller.signal,
             body: JSON.stringify({
               prompt,
-              image: crop.toDataURL('image/png').split(',')[1],
-              mask: cropMask.toDataURL('image/png').split(',')[1],
+              image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
+              mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
             }),
           });
           const result = await response.json();
