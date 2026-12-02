@@ -1807,13 +1807,26 @@
           };
         });
       }
-      function encodeRecoveryLayer({ canvas, id, ...metadata }) {
-        return new Promise((resolve, reject) => {
-          canvas.toBlob((png) => {
-            if (!png) reject(new Error('Could not encode a recovery layer.'));
-            else resolve({ ...metadata, png });
-          }, 'image/png');
-        });
+      // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
+      // Weak keys release cached PNGs when the document and undo history release their canvases.
+      const recoveryPngs = new WeakMap();
+      async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
+        let png = recoveryPngs.get(canvas);
+        if (!png) {
+          png = new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+              if (!blob) reject(new Error('Could not encode a recovery layer.'));
+              else resolve(blob);
+            }, 'image/png');
+          });
+          recoveryPngs.set(canvas, png);
+        }
+        try {
+          return { ...metadata, png: await png };
+        } catch (error) {
+          recoveryPngs.delete(canvas);
+          throw error;
+        }
       }
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
@@ -4207,13 +4220,15 @@
       $('upscaleUse').onclick = () => {
         const canvas = upscaleResult;
         if (!canvas || canvas.width * canvas.height > maxPixels) return;
-        if (!confirm('Open the upscaled flattened image? Save your current layered project first.')) return;
+        if (!confirmDiscard('Open the upscaled flattened image? Unsaved changes will be lost.')) return;
         resetCanvas(canvas.width, canvas.height);
         ctx.drawImage(canvas, 0, 0);
         renderDocument();
         renderLayers();
         closeUpscale();
-        say('Opened upscaled image.');
+        revision = Symbol();
+        refreshDirtyState();
+        say('Opened upscaled image. Save or export to keep it.');
       };
       $('upscaleForm').onsubmit = (event) => {
         event.preventDefault();

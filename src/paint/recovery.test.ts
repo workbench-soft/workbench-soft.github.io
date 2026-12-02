@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 const helpers = html.slice(
-  html.indexOf('      function encodeRecoveryLayer('),
+  html.indexOf('      const recoveryPngs = new WeakMap();'),
   html.indexOf('      async function initRecovery('),
 );
 
@@ -17,24 +17,25 @@ function fixture(defer = false) {
   const error = vi.fn();
   const schedule = vi.fn(() => 1);
   let release = () => {};
-  const canvas = {
-    toBlob(callback: (value: Blob) => void) {
-      if (defer) release = () => callback(blob);
-      else callback(blob);
-    },
-  };
+  const encode = vi.fn((callback: (value: Blob) => void) => {
+    if (defer) release = () => callback(blob);
+    else callback(blob);
+  });
+  const canvas = { toBlob: encode };
   const api = runInNewContext(
     `let revision = Symbol(), savedRevision = revision, documentGeneration = Symbol();
      let recoveryReady = true, recoverySaving = false, recoverySavedRevision = null, recoveryTimer = 0;
      let recoveryQueue = Promise.resolve(), gesture = null, loadingProject = false, opacityEdit = null;
      const recoveryId = 'this-tab', image = { width: 3, height: 2 };
-     const layers = [{ id: 7, canvas, name: 'Ink', opacity: 0.5, visible: true, locked: false, blend: 'source-over' }];
+     let layers = [{ id: 7, canvas, name: 'Ink', opacity: 0.5, visible: true, locked: false, blend: 'source-over' }];
      const documentState = () => ({ layers, activeId: 7, revision });
      const hasUnsavedChanges = () => revision !== savedRevision;
      const refreshRecoveryDrafts = async () => {};
      ${helpers}
      ({
        edit: () => { revision = Symbol(); scheduleRecovery(); },
+       metadata: (opacity) => { layers = [{ ...layers[0], opacity }]; revision = Symbol(); scheduleRecovery(); },
+       pixels: () => { layers = [{ ...layers[0], canvas: { toBlob: canvas.toBlob } }]; revision = Symbol(); scheduleRecovery(); },
        clean: () => { savedRevision = revision; scheduleRecovery(); },
        switchDocument: () => { documentGeneration = Symbol(); revision = Symbol(); savedRevision = revision; scheduleRecovery(); },
        flushRecovery,
@@ -52,7 +53,7 @@ function fixture(defer = false) {
       recoveryError: error,
     },
   );
-  return { api, put, remove, blob, status, error, schedule, release: () => release() };
+  return { api, put, remove, blob, status, error, schedule, encode, release: () => release() };
 }
 
 describe('Paint local recovery', () => {
@@ -87,6 +88,22 @@ describe('Paint local recovery', () => {
     api.clean();
     await api.idle();
     expect(remove).toHaveBeenCalledWith('this-tab');
+  });
+
+  it('reuses compressed pixels for metadata edits and encodes new canvases', async () => {
+    const { api, put, encode, blob } = fixture();
+    api.edit();
+    api.flushRecovery();
+    await api.idle();
+    api.metadata(0.25);
+    api.flushRecovery();
+    await api.idle();
+    expect(encode).toHaveBeenCalledTimes(1);
+    expect(put.mock.calls[1][0].project.layers[0]).toMatchObject({ opacity: 0.25, png: blob });
+    api.pixels();
+    api.flushRecovery();
+    await api.idle();
+    expect(encode).toHaveBeenCalledTimes(2);
   });
 
   it('does not commit a stale encoding after replacing the document', async () => {
