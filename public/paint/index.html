@@ -1378,6 +1378,9 @@
         draggedLayer = null;
       let opacityEdit = null,
         loadingProject = false;
+      let revision = Symbol(),
+        savedRevision = revision,
+        documentGeneration = Symbol();
       const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
       const activeLayer = () => layers.find((item) => item.id === activeId);
       const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
@@ -1387,8 +1390,32 @@
         canvas.height = h;
         return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
       }
+      function hasUnsavedChanges() {
+        const previous = opacityEdit?.layers.find((item) => item.id === activeId);
+        return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
+      }
+      function warnBeforeUnload(event) {
+        if (!hasUnsavedChanges()) return;
+        event.preventDefault();
+        event.returnValue = '';
+      }
+      function refreshDirtyState() {
+        const dirty = hasUnsavedChanges();
+        document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
+        $('projectSave').title = dirty ? 'Save unsaved editable project' : 'Save editable project';
+        if (dirty) window.addEventListener('beforeunload', warnBeforeUnload);
+        else window.removeEventListener('beforeunload', warnBeforeUnload);
+      }
+      function markSaved() {
+        savedRevision = revision;
+        refreshDirtyState();
+      }
+      function confirmDiscard(message) {
+        settleOpacity();
+        return !hasUnsavedChanges() || confirm(message);
+      }
       function documentState() {
-        return { layers: layers.slice(), activeId };
+        return { layers: layers.slice(), activeId, revision };
       }
       function bindActive() {
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
@@ -1431,6 +1458,7 @@
         opacityEdit = null;
         const previous = before.layers.find((item) => item.id === activeId);
         if (previous && previous.opacity !== activeLayer().opacity) remember(before);
+        else refreshDirtyState();
       }
       function changeLayers(action) {
         if (gesture || loadingProject) return;
@@ -1612,6 +1640,7 @@
         replaceActive({ opacity: value('layerOpacity') / 100 });
         $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
         renderDocument();
+        refreshDirtyState();
       };
       $('layerOpacity').onchange = settleOpacity;
       $('layerOpacity').onblur = settleOpacity;
@@ -1644,6 +1673,7 @@
           a.download = 'artwork.paint.json';
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
+          markSaved();
           say('Layered project saved.');
         } catch {
           say('Could not save the layered project.');
@@ -1702,7 +1732,7 @@
               text: validText(m.text) ? m.text : null,
             });
           }
-          if (!confirm('Open project? Unsaved changes will be lost.')) return;
+          if (!confirmDiscard('Open project? Unsaved changes will be lost.')) return;
           resetCanvas(w, h);
           layers = restored;
           activeId = restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id;
@@ -1724,6 +1754,7 @@
         return ctx.getImageData(0, 0, image.width, image.height);
       }
       function remember(before) {
+        revision = Symbol();
         history.push(before);
         future = [];
         const bytes = () => {
@@ -1733,8 +1764,11 @@
         };
         while (history.length > 25 || (bytes() > 96 * 1024 * 1024 && history.length > 1)) history.shift();
         refreshHistory();
+        refreshDirtyState();
       }
       function resetCanvas(w, h) {
+        documentGeneration = Symbol();
+        revision = Symbol();
         for (const c of [image, overlay, layer, mask, snapshot]) {
           c.width = w;
           c.height = h;
@@ -1751,12 +1785,14 @@
         history = [];
         future = [];
         refreshHistory();
+        markSaved();
         renderDocument();
         renderLayers();
         renderOverlay();
         fit();
       }
       function restore(state) {
+        revision = state.revision;
         layers = state.layers.slice();
         activeId = state.activeId;
         bindActive();
@@ -1765,6 +1801,7 @@
         updateGuide();
         renderDocument();
         renderLayers();
+        refreshDirtyState();
       }
       function undo() {
         if (gesture || loadingProject) return;
@@ -2962,6 +2999,7 @@
       function openFile(file, asLayer = false) {
         if (!file || !file.type.startsWith('image/')) return;
         if (gesture || loadingProject) return;
+        const generation = documentGeneration;
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
@@ -2972,7 +3010,7 @@
               say('Image too large. Maximum 8 megapixels and 8192 px per side.');
               return;
             }
-            if (gesture || loadingProject) return;
+            if (gesture || loadingProject || generation !== documentGeneration) return;
             if (asLayer) {
               const canvas = makeCanvas();
               canvas.width = image.width;
@@ -2984,7 +3022,7 @@
               addLayer(canvas, file.name || 'Imported image');
               return;
             }
-            if (!confirm('Replace the current image? Unsaved changes will be lost.')) return;
+            if (!confirmDiscard('Replace the current image? Unsaved changes will be lost.')) return;
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
             renderDocument();
@@ -3002,8 +3040,12 @@
       }
       function newImage() {
         if (gesture || loadingProject) return;
-        const w = Number(prompt('Canvas width in pixels', '960')),
-          h = Number(prompt('Canvas height in pixels', '600'));
+        const width = prompt('Canvas width in pixels', '960');
+        if (width === null) return;
+        const height = prompt('Canvas height in pixels', '600');
+        if (height === null) return;
+        const w = Number(width),
+          h = Number(height);
         if (
           !Number.isInteger(w) ||
           !Number.isInteger(h) ||
@@ -3016,7 +3058,7 @@
           say('Enter a valid size, up to 8 megapixels.');
           return;
         }
-        if (!confirm('Create a blank image? Unsaved changes will be lost.')) return;
+        if (!confirmDiscard('Create a blank image? Unsaved changes will be lost.')) return;
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
