@@ -67,23 +67,23 @@ export function start() {
   }
 
   function connect() {
-    const host = location.protocol === 'http:' || location.protocol === 'https:' ? location.host : 'games.workbench-soft.com';
+    const host = location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
     socket = new WebSocket((location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + '/games/ws/machine/' + room);
-    socket.onopen = () => {
+    socket.addEventListener('open', () => {
       retry = 0;
       connected = true;
       text('status', 'Connected');
       inspector();
-    };
-    socket.onclose = () => {
+    });
+    socket.addEventListener('close', () => {
       connected = false;
       running = false;
       inspector();
       text('status', 'Reconnecting…');
       setTimeout(connect, Math.min(10000, 700 * 2 ** Math.min(retry++, 4)));
-    };
-    socket.onerror = () => socket.close();
-    socket.onmessage = (event) => {
+    });
+    socket.addEventListener('error', () => socket.close());
+    socket.addEventListener('message', (event) => {
       const msg = JSON.parse(String(event.data)) as Incoming;
       if (msg.t === 'welcome') own = msg.id;
       if (msg.t === 'state') {
@@ -121,7 +121,7 @@ export function start() {
         text('people', msg.count + ' online');
       }
       dirty = true;
-    };
+    });
   }
 
   function inspector() {
@@ -187,7 +187,7 @@ export function start() {
     return { x: p.x + 480, y: p.y + 310 };
   }
   function hit(x: number, y: number) {
-    return [...current.values()].reverse().find((p) => {
+    return [...current.values()].toReversed().find((p) => {
       const d = PARTS[p.kind];
       const dx = x - p.x;
       const dy = y - p.y;
@@ -284,7 +284,7 @@ export function start() {
     }
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) {
-    button.onclick = () => setTool('select', button.dataset.kind as Kind);
+    button.addEventListener('click', () => setTool('select', button.dataset.kind as Kind));
   }
   function chooseLevel(next: number) {
     if (next === level) return;
@@ -294,36 +294,38 @@ export function start() {
     }
     send({ t: 'level', level: next });
   }
-  el<HTMLSelectElement>('level').onchange = () => chooseLevel(Number(el<HTMLSelectElement>('level').value));
-  el('next-level').onclick = () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1);
-  el('orbit').onclick = () => {
+  el<HTMLSelectElement>('level').addEventListener('change', () => chooseLevel(Number(el<HTMLSelectElement>('level').value)));
+  el('next-level').addEventListener('click', () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1));
+  el('orbit').addEventListener('click', () => {
     orbit = !orbit;
     el('orbit').setAttribute('aria-pressed', String(orbit));
     setTool(orbit ? 'pan' : 'select');
     fit();
     text('notice', orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
-  };
-  el('select').onclick = () => setTool('select');
-  el('pan').onclick = () => setTool('pan');
-  el('link').onclick = () => setTool('link');
-  el('play').onclick = () => { finish(false); setTool('select'); send({ t: 'play' }); };
-  el('pause').onclick = () => send({ t: 'pause' });
-  el('reset').onclick = () => send({ t: 'reset' });
-  el('rotate-left').onclick = () => rotate(-1);
-  el('rotate-right').onclick = () => rotate(1);
-  el('duplicate').onclick = duplicate;
-  el('delete').onclick = remove;
-  el('zoom-in').onclick = () => zoom(1.25);
-  el('zoom-out').onclick = () => zoom(0.8);
-  el('zoom-reset').onclick = fit;
-  el('share').onclick = async () => {
+  });
+  el('select').addEventListener('click', () => setTool('select'));
+  el('pan').addEventListener('click', () => setTool('pan'));
+  el('link').addEventListener('click', () => setTool('link'));
+  el('play').addEventListener('click', () => { finish(false); setTool('select'); send({ t: 'play' }); });
+  el('pause').addEventListener('click', () => send({ t: 'pause' }));
+  el('reset').addEventListener('click', () => send({ t: 'reset' }));
+  el('rotate-left').addEventListener('click', () => rotate(-1));
+  el('rotate-right').addEventListener('click', () => rotate(1));
+  el('duplicate').addEventListener('click', duplicate);
+  el('delete').addEventListener('click', remove);
+  el('zoom-in').addEventListener('click', () => zoom(1.25));
+  el('zoom-out').addEventListener('click', () => zoom(0.8));
+  el('zoom-reset').addEventListener('click', fit);
+  el('share').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      const invite = new URL('/games/kinetic/', 'https://games.workbench-soft.com');
+      invite.searchParams.set('room', room);
+      await navigator.clipboard.writeText(invite.href);
       text('notice', 'Invite copied. Anyone with the link can edit.');
     } catch {
       prompt('Copy invite link', location.href);
     }
-  };
+  });
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') { e.preventDefault(); send({ t: running ? 'pause' : 'play' }); }
