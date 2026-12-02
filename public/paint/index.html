@@ -474,6 +474,10 @@
             <option value="subtract">Subtract</option>
           </select>
         </label>
+        <label id="brushFeatherOption">
+          Feather
+          <input id="brushFeather" type="range" min="0" max="100" value="0" /><output id="brushFeatherValue">0%</output>
+        </label>
         <label id="featherOption" hidden
           >Feather <input id="feather" type="range" min="0" max="100" value="50" /><output id="featherValue"
             >50%</output
@@ -695,6 +699,7 @@
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { validText } from './modules/text-metadata.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
+      import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
       import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
@@ -1729,6 +1734,7 @@
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
         $('featherOption').hidden = t !== 'clone';
+        $('brushFeatherOption').hidden = t !== 'brush';
         $('sample').hidden = t !== 'clone';
         $('toleranceOption').hidden = t !== 'wand';
         $('contiguousOption').hidden = t !== 'wand';
@@ -2361,6 +2367,10 @@
           c.fill();
         }
       }
+      function freehandStroke(a, b, g) {
+        if (g.kind === 'brush' && g.feather > 0) paintFeatheredSegment(lc, a, b, g.width, g.color, g.feather);
+        else stroke(lc, a, b, g.width, g.color);
+      }
       function cloneDab(p, g) {
         const r = g.width / 2,
           d = Math.ceil(g.width) + 2;
@@ -2484,7 +2494,7 @@
           width: tool === 'pencil' ? Math.min(3, value('size')) : value('size'),
           color: $('color').value,
           opacity: value('opacity') / 100,
-          feather: value('feather') / 100,
+          feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
           filled: $('filled').checked,
           pointerId: e.pointerId,
         };
@@ -2504,7 +2514,7 @@
           g.offset = { x: source.x - p.x, y: source.y - p.y };
           refreshCloneIndicators();
           cloneDab(p, g);
-        } else if (!shapes.has(tool)) stroke(lc, p, p, g.width, g.color);
+        } else if (!shapes.has(tool)) freehandStroke(p, p, g);
         composite(g.before, tool === 'eraser', g.opacity, strokeRegion(p, p, g.width, image.width, image.height));
       }
       function directionalPoint(g, p, held, origin) {
@@ -2603,7 +2613,7 @@
         } else {
           g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, p, g.width, image.width, image.height));
           if (g.kind === 'clone') cloneLine(g.last, p, g);
-          else stroke(lc, g.last, p, g.width, g.color);
+          else freehandStroke(g.last, p, g);
         }
         g.last = p;
         if (!deferPreview) paintGesture(g);
@@ -3843,15 +3853,29 @@
           if (e.detail > 0) stage.focus({ preventScroll: true });
         });
       }
+      try {
+        $('brushFeather').value = localStorage.getItem('paint-brush-feather') ?? '0';
+        $('brushFeatherValue').textContent = $('brushFeather').value + '%';
+      } catch {
+        // Private browsing can disable storage; the control still works.
+      }
       for (const [id, suffix] of [
         ['size', ' px'],
         ['opacity', '%'],
         ['feather', '%'],
+        ['brushFeather', '%'],
         ['tolerance', ''],
       ])
         $(id).addEventListener('input', () => {
           $(id + 'Value').textContent = $(id).value + suffix;
           if (id === 'size') refreshCloneIndicators();
+          if (id === 'brushFeather') {
+            try {
+              localStorage.setItem('paint-brush-feather', $(id).value);
+            } catch {
+              // Storage is optional.
+            }
+          }
         });
       $('new').onclick = newImage;
       $('open').onclick = () => $('file').click();
