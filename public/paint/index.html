@@ -277,6 +277,24 @@
         gap: 8px;
         font-size: 12px;
       }
+      .options select,
+      .options input[type='text'] {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .options label:has(select),
+      .options label:has(input[type='text']) {
+        flex-wrap: wrap;
+      }
+      .options label > select,
+      .options label > input[type='text'],
+      #recoveryDraft {
+        width: 100%;
+        max-width: 100%;
+      }
+      .options .guide {
+        overflow-wrap: anywhere;
+      }
       .options label:has(input[type='range']) {
         flex-wrap: wrap;
       }
@@ -741,10 +759,6 @@
         background: repeating-conic-gradient(#888 0% 25%, #ccc 0% 50%) 50% / 10px 10px;
         border-radius: 2px;
       }
-      #layerBlend {
-        min-width: 0;
-        max-width: 140px;
-      }
       .layer-panel .guide {
         margin: 0;
         font-size: 11px;
@@ -1205,7 +1219,7 @@
             >32</output
           ></label
         >
-        <p id="smartOption" hidden>Click an object to select its outline. AI runs locally in your browser.</p>
+        <p id="smartOption" class="guide" hidden>Click an object to select its outline. AI runs locally in your browser.</p>
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
         <button id="sample" hidden>Set clone source</button>
