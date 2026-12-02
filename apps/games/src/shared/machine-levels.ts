@@ -1,53 +1,70 @@
 import type { Blueprint, Part } from './machine.ts';
 
-export const LEVELS = [
+type Goal = { kind: 'deliver' | 'topple'; id: string; x: number; y: number };
+type Level = { title: string; description: string; budget: number; parts: Part[]; goals: Goal[] };
+
+const ball = (id: string, x: number, y: number): Part => ({ id, kind: 'ball', x, y, a: 0 });
+const receiver = (id: string, x: number, y: number): Part => ({ id, kind: 'beam', x, y: y + 30, a: 0 });
+export const SOURCE = 'challenge-ball';
+export const RECEIVER = 'challenge-receiver';
+const SECOND = 'challenge-ball-b';
+const TARGET = 'challenge-domino';
+
+export const LEVELS: Level[] = [
   {
     title: 'The first spark',
     description: 'Guide the brass ball into the green receiver. Build a sloping route.',
-    x: 650,
-    y: 400,
-    start: [230, 115],
     budget: 8,
+    parts: [ball(SOURCE, 230, 115), receiver(RECEIVER, 650, 400)],
+    goals: [{ kind: 'deliver', id: SOURCE, x: 650, y: 400 }],
   },
   {
-    title: 'Across the void',
-    description: 'Carry the ball over the gap to the distant receiver. Use platforms and powered parts.',
-    x: 810,
-    y: 300,
-    start: [150, 125],
+    title: 'Domino effect',
+    description: 'Build a chain reaction to topple the marked domino. The starting pieces are locked.',
     budget: 12,
+    parts: [
+      ball(SOURCE, 150, 125),
+      { id: TARGET, kind: 'domino', x: 700, y: 360, a: 0 },
+      { id: RECEIVER, kind: 'beam', x: 700, y: 400, a: 0 },
+    ],
+    goals: [{ kind: 'topple', id: TARGET, x: 700, y: 360 }],
   },
   {
-    title: 'The long way down',
-    description: 'Build a multi-stage cascade to deliver the ball to the lower receiver.',
-    x: 780,
-    y: 520,
-    start: [125, 105],
+    title: 'Double delivery',
+    description: 'Build two paths to deliver both balls into their own green receivers at the same time.',
     budget: 16,
+    parts: [ball(SOURCE, 120, 100), ball(SECOND, 440, 100), receiver(RECEIVER, 380, 450), receiver('challenge-receiver-b', 790, 450)],
+    goals: [
+      { kind: 'deliver', id: SOURCE, x: 380, y: 450 },
+      { kind: 'deliver', id: SECOND, x: 790, y: 450 },
+    ],
   },
-] as const;
-
-export const SOURCE = 'challenge-ball';
-export const RECEIVER = 'challenge-receiver';
+];
 
 export function levelBlueprint(index: number): Blueprint {
   const level = LEVELS[index];
   if (!level) throw new Error('Invalid level');
-  return {
-    parts: [
-      { id: SOURCE, kind: 'ball', x: level.start[0], y: level.start[1], a: 0 },
-      { id: RECEIVER, kind: 'beam', x: level.x, y: level.y + 30, a: 0 },
-    ],
-    links: [],
-  };
+  return { parts: level.parts.map((part) => ({ ...part })), links: [] };
 }
 
 export function locked(id: string): boolean {
-  return id === SOURCE || id === RECEIVER;
+  return id.startsWith('challenge-');
+}
+
+export function partBudget(index: number): number {
+  return LEVELS[index]?.budget ?? 240;
+}
+
+export function usedParts(parts: Part[]): number {
+  return parts.filter((part) => !locked(part.id)).length;
 }
 
 export function reached(index: number, parts: Part[]): boolean {
   const level = LEVELS[index];
-  const ball = parts.find((p) => p.id === SOURCE);
-  return !!level && !!ball && Math.abs(ball.x - level.x) <= 45 && Math.abs(ball.y - level.y) <= 28;
+  return !!level && level.goals.every((goal) => {
+    const p = parts.find((part) => part.id === goal.id);
+    if (!p) return false;
+    if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
+    return Math.abs(p.x - goal.x) <= 45 && Math.abs(p.y - goal.y) <= 28;
+  });
 }

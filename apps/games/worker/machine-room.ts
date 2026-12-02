@@ -10,7 +10,7 @@ import {
   type Link,
   type Part,
 } from '../src/shared/machine.ts';
-import { LEVELS, locked, levelBlueprint, reached } from '../src/shared/machine-levels.ts';
+import { LEVELS, locked, levelBlueprint, partBudget, reached, usedParts } from '../src/shared/machine-levels.ts';
 import { step } from '../src/shared/machine-physics.ts';
 
 type Peer = { id: string; last: number; cursor: number };
@@ -135,7 +135,7 @@ export class MachineRoom extends DurableObject<Env> {
       if (index >= 0) {
         parts[index] = { id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a };
         changed = true;
-      } else if (parts.length < (this.level < 0 ? LIMIT : LEVELS[this.level].budget + 2)) {
+      } else if (usedParts(parts) < partBudget(this.level)) {
         parts.push({ id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a });
         changed = true;
       }

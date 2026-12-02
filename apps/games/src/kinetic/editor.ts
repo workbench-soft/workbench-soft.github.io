@@ -1,7 +1,7 @@
 import { PARTS, type Body, type Blueprint, type Kind, type Part } from '../shared/machine.ts';
 
-import { LEVELS, locked, RECEIVER } from '../shared/machine-levels.ts';
-import { projection, unproject } from './camera.ts';
+import { LEVELS, locked, usedParts, partBudget } from '../shared/machine-levels.ts';
+import { projection, unproject, releaseVelocity, coast, type Sample, type Velocity } from './camera.ts';
 
 type Pose = [string, number, number, number];
 type Cursor = { x: number; y: number; at: number };
@@ -38,6 +38,9 @@ export function start() {
   let orbit = false;
   let yaw = 0.32;
   let pitch = 0.38;
+  let samples: Sample[] = [];
+  let velocity: Velocity = { x: 0, y: 0 };
+  let previousFrame = 0;
   let turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
   let design: Blueprint = { parts: [], links: [] };
   let selected = '';
@@ -135,7 +138,7 @@ export function start() {
     text('pos-x', p ? String(Math.round(p.x)) : '—');
     text('pos-y', p ? String(Math.round(p.y)) : '—');
     text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
-    text('count', level < 0 ? design.parts.length + ' / 240' : design.parts.length - 2 + ' / ' + LEVELS[level].budget);
+    text('count', usedParts(design.parts) + ' / ' + partBudget(level));
     text('mode', running ? 'RUNNING' : 'EDIT');
     for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete']) {
       el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || running || !connected;
@@ -216,10 +219,12 @@ export function start() {
     });
   }
   board.addEventListener('pointerdown', (e) => {
+    velocity = { x: 0, y: 0 };
     board.focus();
     board.setPointerCapture(e.pointerId);
     if (orbit && (tool === 'pan' || e.button === 2 || e.shiftKey)) {
       turning = { x: e.clientX, y: e.clientY, yaw, pitch };
+      samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
       return;
     }
     if (tool === 'pan' || e.button === 1 || e.button === 2) {
@@ -250,6 +255,8 @@ export function start() {
   board.addEventListener('pointermove', (e) => {
     const p = world(e);
     if (turning) {
+      samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (samples.length > 20) samples.shift();
       yaw = Math.max(-1.15, Math.min(1.15, turning.yaw + (e.clientX - turning.x) * 0.006));
       pitch = Math.max(-1.05, Math.min(1.05, turning.pitch + (e.clientY - turning.y) * 0.006));
     } else if (pan) {
@@ -274,6 +281,7 @@ export function start() {
         send({ t: 'put', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
       if (part && !commit) Object.assign(part, { x: drag.x, y: drag.y });
     }
+    if (turning && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches) velocity = releaseVelocity(samples, performance.now());
     drag = null;
     pan = null;
     turning = null;
@@ -305,7 +313,7 @@ export function start() {
   }
   function duplicate() {
     const p = design.parts.find((item) => item.id === selected);
-    if (p && !running) {
+    if (p && !locked(p.id) && !running) {
       const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
       if (send({ t: 'put', part })) selected = part.id;
     }
@@ -327,6 +335,7 @@ export function start() {
   el('next-level').addEventListener('click', () => chooseLevel(level + 1 < LEVELS.length ? level + 1 : -1));
   el('orbit').addEventListener('click', () => {
     orbit = !orbit;
+    velocity = { x: 0, y: 0 };
     el('orbit').setAttribute('aria-pressed', String(orbit));
     setTool(orbit ? 'pan' : 'select');
     fit();
@@ -363,6 +372,7 @@ export function start() {
     if (
       e.target instanceof HTMLButtonElement ||
       e.target instanceof HTMLInputElement ||
+      e.target instanceof HTMLSelectElement ||
       e.metaKey ||
       e.ctrlKey ||
       e.altKey
@@ -393,9 +403,9 @@ export function start() {
       const dy = ((m.zy - (m.b * m.zx) / m.a) / m.d) * 13;
       const c = Math.cos(p.a);
       const s = Math.sin(p.a);
-      for (let i = 12; i > 0; i--) {
+      for (let i = 4; i > 0; i--) {
         g.save();
-        g.translate(((dx * c + dy * s) * i) / 12, ((-dx * s + dy * c) * i) / 12);
+        g.translate(((dx * c + dy * s) * i) / 4, ((-dx * s + dy * c) * i) / 4);
         g.fillStyle = '#101722';
         g.beginPath();
         if (d.round) g.arc(0, 0, d.w / 2, 0, Math.PI * 2);
@@ -406,7 +416,7 @@ export function start() {
     }
     const material = g.createLinearGradient(-d.w / 2, -d.h / 2, d.w / 2, d.h / 2);
     material.addColorStop(0, '#e7f0fc');
-    material.addColorStop(0.22, p.id === RECEIVER ? '#a9f3ba' : d.color);
+    material.addColorStop(0.22, p.id.startsWith('challenge-receiver') ? '#a9f3ba' : d.color);
     material.addColorStop(0.8, p.id === RECEIVER ? '#68dca0' : d.color);
     material.addColorStop(1, '#536273');
     g.fillStyle = material;
@@ -417,6 +427,37 @@ export function start() {
     else g.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 3);
     g.fill();
     g.stroke();
+    if (p.kind === 'ball') {
+      g.fillStyle = '#fff9';
+      g.beginPath();
+      g.ellipse(-d.w * 0.15, -d.h * 0.17, 6, 3, -0.7, 0, Math.PI * 2);
+      g.fill();
+    } else if (p.kind === 'crate') {
+      g.strokeStyle = '#633e2e';
+      g.lineWidth = 3;
+      g.strokeRect(-18, -18, 36, 36);
+      g.beginPath();
+      g.moveTo(-16, -16);
+      g.lineTo(16, 16);
+      g.moveTo(16, -16);
+      g.lineTo(-16, 16);
+      g.stroke();
+    } else if (p.kind === 'domino') {
+      g.strokeStyle = '#685947';
+      g.beginPath();
+      g.moveTo(-7, 0);
+      g.lineTo(7, 0);
+      g.stroke();
+      g.fillStyle = '#51473b';
+      for (const y of [-19, 19]) {
+        g.beginPath();
+        g.arc(0, y, 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    } else if (p.kind === 'bumper') {
+      g.fillStyle = '#ffe2da';
+      g.fillRect(-30, -5, 60, 3);
+    }
     if (p.kind === 'wheel' || p.kind === 'paddle') {
       g.fillStyle = '#182b40';
       g.beginPath();
@@ -435,6 +476,15 @@ export function start() {
 
   function draw(now: number) {
     requestAnimationFrame(draw);
+    const dt = Math.min(40, Math.max(0, now - previousFrame));
+    previousFrame = now;
+    if (orbit && !turning && Math.hypot(velocity.x, velocity.y) > 0.02) {
+      const glide = coast(velocity, dt);
+      yaw = Math.max(-1.15, Math.min(1.15, yaw + glide.dx * 0.006));
+      pitch = Math.max(-1.05, Math.min(1.05, pitch + glide.dy * 0.006));
+      velocity = glide.speed;
+      dirty = true;
+    }
     for (const [id, cursor] of cursors) {
       if (now - cursor.at > 3000) {
         cursors.delete(id);
@@ -444,7 +494,10 @@ export function start() {
     if (!dirty && !running) return;
     dirty = false;
     g.setTransform(board.width / width, 0, 0, board.height / height, 0, 0);
-    g.fillStyle = '#121c28';
+    const background = g.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.max(width, height) * 0.7);
+    background.addColorStop(0, '#1c3344');
+    background.addColorStop(1, '#0c1621');
+    g.fillStyle = background;
     g.fillRect(0, 0, width, height);
     g.fillStyle = '#33485d';
     const spacing = Math.max(16, 24 * scale);
@@ -461,20 +514,20 @@ export function start() {
       g.translate(-480, -310);
     }
     const mission = LEVELS[level];
-    if (mission) {
+    for (const goal of mission?.goals ?? []) {
       g.save();
       g.strokeStyle = won ? '#e8ffbc' : '#a9f3ba';
       g.fillStyle = '#a9f3ba22';
       g.lineWidth = 2;
       g.setLineDash([5, 4]);
       g.beginPath();
-      g.roundRect(mission.x - 46, mission.y - 29, 92, 58, 10);
+      g.roundRect(goal.x - 46, goal.y - 29, 92, 58, 10);
       g.fill();
       g.stroke();
       g.setLineDash([]);
       g.font = '11px system-ui';
       g.fillStyle = '#a9f3ba';
-      g.fillText('RECEIVER', mission.x - 30, mission.y - 36);
+      g.fillText(goal.kind === 'topple' ? 'TOPPLE' : 'RECEIVER', goal.x - 30, goal.y - 36);
       g.restore();
     }
     if (running) {
