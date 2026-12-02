@@ -33,7 +33,7 @@ export const POWERED = [
     'Use a freely pivoting lever to redirect the ball as it falls. The lever must physically interact with the ball.',
     'Drop the ball on the right half so its weight tilts the beam.',
     [source(530, 110)],
-    [deliver('challenge-ball', 600, 380, 'lever')],
+    [deliver('challenge-ball', 580, 393, 'lever')],
     { lever: 1 },
     [part('solution-lever', 'lever', 480, 285)],
   ),
