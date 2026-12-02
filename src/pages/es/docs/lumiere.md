@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — navegación y reproducción"
-description: "Series, audiolibros, búsqueda temporal y formatos en móvil, ordenador y TV."
+title: Lumiere Player — navegación y reproducción
+description: Series, audiolibros, búsqueda temporal y formatos en móvil, ordenador y TV.
 ---
 
 [Catálogo](/apps/) · [Lumiere](/es/#lumiere-player)

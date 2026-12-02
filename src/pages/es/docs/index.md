@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Documentación de Workbench Soft"
-description: "Guías prácticas de las aplicaciones y herramientas de Workbench Soft."
+title: Documentación de Workbench Soft
+description: Guías prácticas de las aplicaciones y herramientas de Workbench Soft.
 ---
 
 ## Guías

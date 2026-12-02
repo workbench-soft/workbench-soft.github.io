@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "GuitarUp Tuner — cuerdas y afinación"
-description: "Afina una guitarra de seis, siete u ocho cuerdas con cantidad fija."
+title: GuitarUp Tuner — cuerdas y afinación
+description: Afina una guitarra de seis, siete u ocho cuerdas con cantidad fija.
 ---
 
 ## Configuración
