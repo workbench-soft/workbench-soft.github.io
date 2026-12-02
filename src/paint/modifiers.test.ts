@@ -67,8 +67,14 @@ describe('Paint modifier gestures', () => {
 
 describe('Paint Shift hover cursor', () => {
   function setupHover() {
-    const hover = html.slice(html.indexOf('      function hoverPoint('), html.indexOf('      function placeCloneIndicator('));
-    const direction = html.slice(html.indexOf('      function directionalPoint('), html.indexOf('      function incrementalDrag('));
+    const hover = html.slice(
+      html.indexOf('      function hoverPoint('),
+      html.indexOf('      function placeCloneIndicator('),
+    );
+    const direction = html.slice(
+      html.indexOf('      function directionalPoint('),
+      html.indexOf('      function incrementalDrag('),
+    );
     return runInNewContext(`
       let gesture = null, shiftHeld = false, space = false, tool = 'brush';
       let clonePointer = { x: 20, y: 30 };
@@ -114,6 +120,19 @@ describe('Paint Shift hover cursor', () => {
     api.setSpace(true);
     expect(api.hoverPoint()).toBeNull();
     expect(api.hoverLock.axis).toBeNull();
+  });
+
+  it('keeps a projected diagonal cursor within the canvas at its edge', () => {
+    const api = setupHover();
+    api.move(180, 30);
+    api.setShift(true);
+    api.hoverPoint();
+    api.move(190, 40);
+    api.hoverPoint();
+    api.move(190, 180);
+    const p = api.hoverPoint();
+    expect(p.x).toBeLessThan(200);
+    expect(p.y - 30).toBeCloseTo(p.x - 180);
   });
 
   it('passes the hover axis and projected start into the gesture rather than resetting it', () => {
