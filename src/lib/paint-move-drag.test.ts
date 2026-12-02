@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
+import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const source = html.slice(html.indexOf('      function moveTransform('), html.indexOf('      function clearLayer('));
+const source = html.slice(html.indexOf('      function getSnapTargets('), html.indexOf('      function clearLayer('));
 
 function layer(id: number, alpha: number) {
   return {
@@ -55,6 +56,10 @@ describe('Move tool drag regression', () => {
       image: { width: 100, height: 100 },
       zoom: 1,
       moveLayerBounds,
+      snapBounds,
+      snapTargets,
+      $: () => ({ checked: false }),
+      alignment: { guides: vi.fn() },
       prepareEdit,
       ctx,
       renderDocument,

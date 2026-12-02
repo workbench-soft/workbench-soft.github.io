@@ -14,6 +14,10 @@ function setup() {
     rasterSurface: { style: {}, dataset: {} },
     minus: { disabled: false },
     plus: { disabled: false },
+    rulersEnabled: { checked: false },
+    guidesEnabled: { checked: false },
+    addGuide: {},
+    clearGuides: {},
   };
   const viewport = { clientWidth: 1200, clientHeight: 800, getBoundingClientRect: () => ({ left: 100, top: 50 }) };
   let frameId = 0;
@@ -38,6 +42,8 @@ function setup() {
       refreshSelectionHandles: () => {},
       refreshTransformFrame: () => {},
       refreshSmartCursor: () => {},
+      alignment: { rulers: () => {}, guides: () => {} },
+      manualGuides: { render: () => {} },
       requestAnimationFrame: (callback: () => void) => {
         frames.set(++frameId, callback);
         return frameId;
@@ -59,6 +65,13 @@ describe('Paint viewport', () => {
     expect(api.state()).toEqual({ zoom: 1, viewX: 200, viewY: 180, fitMode: false });
     api.fit();
     expect(api.state().viewX).toBe(120);
+  });
+
+  it('reserves ruler space when fitting and centers the document in the remaining area', () => {
+    const { api, labels } = setup();
+    labels.rulersEnabled.checked = true;
+    api.fit();
+    expect(api.state()).toEqual({ zoom: 1, viewX: 132, viewY: 112, fitMode: true });
   });
 
   it('keeps the same image pixel under the pointer through zoom and pinch translation', () => {

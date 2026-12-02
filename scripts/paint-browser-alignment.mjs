@@ -16,8 +16,9 @@ export async function verifyAlignment(page) {
   await vertical.waitFor({ state: 'hidden' });
   await page.locator('#guidesEnabled').check();
   await vertical.waitFor({ state: 'visible' });
+  const previousZoom = await page.locator('#zoom').textContent();
   await page.locator('#plus').click();
-  await page.waitForFunction(() => document.getElementById('zoom').textContent !== '100%');
+  await page.waitForFunction((previous) => document.getElementById('zoom').textContent !== previous, previousZoom);
   assert.ok(Math.abs((await position()) - 100) < 1, 'guide follows zoom');
   await page.locator('#fit').click();
   const box = await stage.boundingBox();
