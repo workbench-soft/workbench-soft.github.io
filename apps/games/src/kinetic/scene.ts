@@ -97,7 +97,9 @@ export class WorkshopScene {
       });
       const mesh = this.batch(geometry, material);
       const detail =
-        kind === 'wheel' || kind === 'paddle' ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal) : undefined;
+        kind === 'wheel' || kind === 'paddle'
+          ? this.batch(new BoxGeometry(part.w * 0.65, 6, 3), this.metal)
+          : undefined;
       this.batches.set(kind, { mesh, detail, count: 0, depth });
     }
   }
