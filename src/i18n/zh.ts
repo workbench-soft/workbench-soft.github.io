@@ -34,8 +34,7 @@ const zh: Catalog = {
     tools: {
       title: '免费在线工具',
       intro: 'Workbench Soft 提供的实用浏览器工具，无需安装。',
-      paintDescription:
-        '使用画笔、形状、选区、魔棒和羽化仿制图章绘制及修饰图像。图像始终保存在您的设备上。',
+      paintDescription: '使用画笔、形状、选区、魔棒和羽化仿制图章绘制及修饰图像。图像始终保存在您的设备上。',
       openPaint: '打开 Paint',
     },
     hero: {
