@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — 탐색과 재생"
-description: "휴대폰, 컴퓨터, TV에서 시리즈, 오디오북, 탐색 및 파일 형식을 사용하는 방법."
+title: Lumiere Player — 탐색과 재생
+description: 휴대폰, 컴퓨터, TV에서 시리즈, 오디오북, 탐색 및 파일 형식을 사용하는 방법.
 ---
 
 [앱 목록](/apps/) · [Lumiere](/ko/#lumiere-player)

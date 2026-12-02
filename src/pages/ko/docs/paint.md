@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio 가이드"
-description: "그리기, 보정, 레이어 편집 및 로컬 AI 이미지 처리."
+title: Paint Studio 가이드
+description: 그리기, 보정, 레이어 편집 및 로컬 AI 이미지 처리.
 ---
 
 [Workbench Paint 열기](/paint/).
