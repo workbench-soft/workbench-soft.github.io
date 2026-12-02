@@ -18,6 +18,10 @@ Open Art & Video on a song or album. Choose a generation provider, model and sou
 
 Choose a logo band separately from the release artist. Upload a reusable logo, preview it and confirm a replacement if required. A logo can be a lettering reference; generated lettering is approximate and is not automatic font identification.
 
+## AI text providers
+
+In Catalog Settings choose Claude Code (default), the signed-in OpenAI Codex CLI, or OpenRouter for supported structured AI jobs. OpenRouter needs configured server-side credentials and supports model overrides. Codex needs a working local sign-in. The browser remembers your choice and jobs do not silently fall back to another provider. Image generation has its own provider controls.
+
 ## Account selection
 
 Settings → Google accounts opens the shared-browser sign-in flow. Refresh the list, select a linked account and choose Gemini or Flow. Disconnect removes the local link. Explicit generation stops when the selected account is unavailable or disconnected rather than silently switching identity. This requires the compatible authenticated generation service; no accounts are linked automatically.
