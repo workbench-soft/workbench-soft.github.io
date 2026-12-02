@@ -3,7 +3,10 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(html.indexOf('      function hasUnsavedChanges('), html.indexOf('      function bindActive('));
+const helpers = html.slice(
+  html.indexOf('      function hasUnsavedChanges('),
+  html.indexOf('      function bindActive('),
+);
 
 function fixture() {
   const doc = { title: '' };
