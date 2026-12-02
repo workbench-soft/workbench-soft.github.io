@@ -30,7 +30,21 @@ Pan from the empty workspace, with Space held, or with the middle mouse button. 
 
 Use Export or Ctrl/Command+S to open the export dialog. Choose PNG, JPEG or WebP, enter the output dimensions or a preset, and keep the aspect ratio locked when desired. Choose quality for lossy formats and the appropriate background or transparency. JPEG does not preserve transparency. Save a layered project separately if you want to keep editing.
 
-## AI generative fill (local launcher only)
+## Local inpainting and object removal
+
+Select the unwanted region on an editable layer and choose Inpaint selection. Local repair (smooth, free) reconstructs smooth backgrounds; Local repair (texture, free) searches nearby texture and falls back to smooth repair when appropriate. Adjust edge blending for the selected area. Both options process pixels in the browser without image uploads, accounts or model downloads. They do not interpret text prompts or guarantee semantic reconstruction. Undo restores the original.
+
+## AI upscaling
+
+Choose AI upscale to enlarge the visible image. Select the Real-ESRGAN model appropriate to photographs, animation or general video imagery and the available 2× or 4× scale. The browser downloads the selected model on first use, then runs it locally in a worker, using WebGPU when supported and CPU otherwise. Large images may take time and memory.
+
+Compare the result with Show original, save it as PNG, or explicitly choose Open as new image to replace the document with a flattened result. The original editable layers are not changed simply by generating or saving the preview. Neural upscaling can invent details; inspect the result before use.
+
+## Saving and unsaved changes
+
+Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
+
+## Private Gemini generative fill (local launcher only)
 
 Open the local Paint Studio launcher, select the region on an editable layer and open AI fill. Describe the replacement and submit. The tool sends cropped image context and a selection mask to the configured AI service, blends the generated result only inside the selected pixels, and records one undoable edit. Cancel if you no longer want the result; an old request cannot overwrite a changed document.
 
