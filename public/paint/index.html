@@ -214,6 +214,18 @@
         border: 1px solid var(--rule);
         border-radius: 3px;
       }
+      .tools [data-tool='clone'] {
+        position: relative;
+        gap: 4px;
+      }
+      .tools [data-tool='clone'] .clone-key {
+        color: var(--gold);
+        white-space: nowrap;
+      }
+      .tools [data-tool='clone'][data-sampling='true'] .clone-key {
+        background: var(--gold);
+        color: #211b11;
+      }
       .options {
         width: 252px;
         flex: none;
@@ -315,6 +327,57 @@
         inset: 0;
         pointer-events: none;
       }
+      .clone-indicators {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .clone-indicator {
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        border: 1px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px #111;
+      }
+      #cloneCursor[data-sampling='true'],
+      #cloneAnchor {
+        border-color: #ffda83;
+        box-shadow: 0 0 0 1px #111;
+      }
+      #cloneCursor[data-sampling='true']::before,
+      #cloneCursor[data-sampling='true']::after,
+      #cloneAnchor::before,
+      #cloneAnchor::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 18px;
+        height: 2px;
+        background: #ffda83;
+        box-shadow: 0 0 0 1px #111;
+        transform: translate(-50%, -50%);
+      }
+      #cloneCursor[data-sampling='true']::after,
+      #cloneAnchor::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      #cloneAnchor {
+        animation: clone-pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes clone-pulse {
+        50% {
+          box-shadow: 0 0 0 1px #111, 0 0 0 5px #ffda8380;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #cloneAnchor {
+          animation: none;
+        }
+      }
       .zoom-controls {
         flex: none;
       }
@@ -384,6 +447,18 @@
         .tools kbd,
         .tools small {
           display: none;
+        }
+        .tools [data-tool='clone'] .clone-key {
+          display: block;
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          padding: 0 2px;
+          font-size: 9px;
+          background: var(--panel);
+        }
+        .tools [data-tool='clone'][data-sampling='true'] .clone-key {
+          background: var(--gold);
         }
         .tools button:nth-of-type(5),
         .tools button:nth-of-type(9),
@@ -575,7 +650,12 @@
             <path d="m7 21-5-5a2 2 0 0 1 0-3L13 2l9 9-10 10H7Zm1-14 9 9M12 21h10" /></svg
           ><span>Eraser</span><kbd>E</kbd>
         </button>
-        <button data-tool="clone" aria-pressed="false" aria-label="Clone stamp · C" title="Clone stamp · C">
+        <button
+          data-tool="clone"
+          aria-pressed="false"
+          aria-label="Clone stamp · C · Alt-click to set source"
+          title="Clone stamp (C) · Alt-click to set source"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -588,7 +668,7 @@
             <path
               d="M8 13c2-3 1-4 1-6a3 3 0 0 1 6 0c0 2-1 3 1 6m-10 0h12a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2ZM4 21h16"
             /></svg
-          ><span>Clone stamp</span><kbd>C</kbd>
+          ><span>Clone stamp</span><kbd>C</kbd><kbd class="clone-key">Alt</kbd>
         </button>
         <small>Selection</small>
         <button data-tool="rectSelect" aria-pressed="false" aria-label="Rectangle · M" title="Rectangle · M">
@@ -717,6 +797,10 @@
         <div class="stage" id="stage" tabindex="0" aria-label="Image editing area">
           <canvas id="image" width="960" height="600" aria-label="Paint canvas"></canvas
           ><canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="clone-indicators" aria-hidden="true">
+            <div id="cloneCursor" class="clone-indicator" hidden></div>
+            <div id="cloneAnchor" class="clone-indicator" hidden></div>
+          </div>
         </div>
       </div>
       <aside class="options" aria-label="Tool options">
@@ -877,6 +961,8 @@
         selected = false,
         source = null,
         sampling = false,
+        altHeld = false,
+        clonePointer = null,
         gesture = null,
         history = [],
         future = [],
@@ -944,6 +1030,7 @@
         stage.style.height = image.height * zoom + 'px';
         $('zoom').textContent = Math.round(zoom * 100) + '%';
         $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+        refreshCloneIndicators();
       }
       function fit() {
         setZoom(Math.min(1, (viewport.clientWidth - 24) / image.width, (viewport.clientHeight - 24) / image.height));
@@ -971,6 +1058,51 @@
         hand: 'Hand',
       };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
+      const cloneButton = document.querySelector('[data-tool="clone"]');
+      cloneButton.querySelector('.clone-key').textContent = altKey === 'Option' ? '⌥' : 'Alt';
+      cloneButton.title = 'Clone stamp (C) · ' + altKey + '-click to set source';
+      cloneButton.setAttribute('aria-label', cloneButton.title);
+      function placeCloneIndicator(el, p, diameter) {
+        el.style.left = p.x * zoom + 'px';
+        el.style.top = p.y * zoom + 'px';
+        el.style.width = diameter * zoom + 'px';
+        el.style.height = diameter * zoom + 'px';
+      }
+      function refreshCloneIndicators() {
+        const active = tool === 'clone';
+        const picking = active && (sampling || altHeld) && !gesture;
+        const cursor = $('cloneCursor');
+        const anchor = $('cloneAnchor');
+        cloneButton.dataset.sampling = String(picking);
+        cursor.dataset.sampling = String(picking);
+        const p = clonePointer && active ? point(clonePointer) : null;
+        const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
+        const panning = space || gesture?.kind === 'pan';
+        cursor.hidden = !inside || panning;
+        anchor.hidden = !active || !source;
+        const diameter = gesture?.kind === 'clone' ? gesture.width : value('size');
+        if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
+        if (!anchor.hidden) {
+          const sample =
+            p && gesture?.kind === 'clone'
+              ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y }
+              : source;
+          placeCloneIndicator(anchor, sample, diameter);
+        }
+        if (gesture?.kind === 'pan') stage.style.cursor = 'grabbing';
+        else if (panning || tool === 'hand') stage.style.cursor = 'grab';
+        else stage.style.cursor = cursor.hidden ? 'crosshair' : 'none';
+      }
+      function setAltHeld(held) {
+        if (altHeld === held) return;
+        altHeld = held;
+        if (tool === 'clone') updateGuide();
+      }
+      function trackClonePointer(e) {
+        clonePointer = { clientX: e.clientX, clientY: e.clientY };
+        setAltHeld(e.altKey);
+        if (tool === 'clone') refreshCloneIndicators();
+      }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         $('toolGuide').textContent =
@@ -992,7 +1124,7 @@
                       ? 'Drag to erase pixels to transparency.'
                       : 'Drag on the canvas to draw. Hold Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent = sampling
+        $('cloneState').textContent = sampling || altHeld
           ? 'Sampling mode · click the source on the image'
           : source
             ? 'Source set · drag to clone, or sample again'
@@ -1003,6 +1135,7 @@
         $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
         $('sizeOption').hidden = !drawing;
         $('opacityOption').hidden = !drawing;
+        refreshCloneIndicators();
       }
       function choose(t) {
         if (gesture) return;
@@ -1015,10 +1148,9 @@
         $('toleranceOption').hidden = t !== 'wand';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
-        stage.style.cursor = t === 'hand' ? 'grab' : 'crosshair';
         say(
           t === 'clone'
-            ? 'Alt-click or Set clone source, then paint to copy pixels.'
+            ? altKey + '-click or Set clone source, then paint to copy pixels.'
             : t === 'wand'
               ? 'Click a color to select similar pixels.'
               : selections.has(t)
@@ -1053,19 +1185,6 @@
           oc.fillStyle = 'rgba(50,130,255,.22)';
           oc.fillRect(0, 0, overlay.width, overlay.height);
           oc.globalCompositeOperation = 'source-over';
-        }
-        if (tool === 'clone' && source) {
-          oc.strokeStyle = '#fff';
-          oc.lineWidth = 3 / zoom;
-          oc.beginPath();
-          oc.moveTo(source.x - 8 / zoom, source.y);
-          oc.lineTo(source.x + 8 / zoom, source.y);
-          oc.moveTo(source.x, source.y - 8 / zoom);
-          oc.lineTo(source.x, source.y + 8 / zoom);
-          oc.stroke();
-          oc.strokeStyle = '#111';
-          oc.lineWidth = 1 / zoom;
-          oc.stroke();
         }
       }
       function selectionPath(c, t, a, b, points) {
@@ -1203,10 +1322,12 @@
       }
       function start(e) {
         if (gesture || (e.button !== 0 && e.button !== 1)) return;
+        trackClonePointer(e);
         stage.focus({ preventScroll: true });
         const p = point(e);
         if (tool === 'hand' || space || e.button === 1) {
           gesture = { kind: 'pan', x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+          refreshCloneIndicators();
           stage.setPointerCapture(e.pointerId);
           return;
         }
@@ -1223,7 +1344,7 @@
           return;
         }
         if (tool === 'clone' && !source) {
-          say('Set a clone source first: Alt-click or press Set clone source.');
+          say('Set a clone source first: ' + altKey + '-click or press Set source.');
           return;
         }
         const g = {
@@ -1248,6 +1369,7 @@
           sc.clearRect(0, 0, snapshot.width, snapshot.height);
           sc.drawImage(image, 0, 0);
           g.offset = { x: source.x - p.x, y: source.y - p.y };
+          refreshCloneIndicators();
           cloneDab(p, g);
         } else if (!shapes.has(tool)) stroke(lc, p, p, g.width, g.color);
         composite(g.before, tool === 'eraser', g.opacity);
@@ -1290,6 +1412,7 @@
         if (!g || (g.kind !== 'pan' && g.pointerId !== e.pointerId)) return;
         if (!cancel && g.kind !== 'pan') move(e);
         gesture = null;
+        refreshCloneIndicators();
         if (g.kind === 'pan') return;
         if (selections.has(g.kind)) {
           if (!cancel)
@@ -1306,7 +1429,16 @@
         renderOverlay();
       }
       stage.addEventListener('pointerdown', start);
-      stage.addEventListener('pointermove', move);
+      stage.addEventListener('pointerenter', trackClonePointer);
+      stage.addEventListener('pointermove', (e) => {
+        trackClonePointer(e);
+        move(e);
+      });
+      stage.addEventListener('pointerleave', () => {
+        clonePointer = null;
+        refreshCloneIndicators();
+      });
+      viewport.addEventListener('scroll', refreshCloneIndicators);
       stage.addEventListener('pointerup', (e) => finish(e));
       stage.addEventListener('pointercancel', (e) => finish(e, true));
       stage.addEventListener('lostpointercapture', (e) => finish(e, true));
@@ -1405,6 +1537,9 @@
         exportSize(1);
         $('exportError').textContent = '';
         exportOptions();
+        clonePointer = null;
+        setAltHeld(false);
+        refreshCloneIndicators();
         exportDialog.showModal();
       }
       $('exportFormat').onchange = exportOptions;
@@ -1492,6 +1627,7 @@
       ])
         $(id).addEventListener('input', () => {
           $(id + 'Value').textContent = $(id).value + suffix;
+          if (id === 'size') refreshCloneIndicators();
         });
       $('new').onclick = newImage;
       $('open').onclick = () => $('file').click();
@@ -1538,10 +1674,17 @@
         }
       });
       document.addEventListener('keydown', (e) => {
-        if ($('exportDialog').open) return;
-        if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
+        if (mod && key === 's') {
+          e.preventDefault();
+          if (!exportDialog.open) download();
+          return;
+        }
+        if (exportDialog.open) return;
+        setAltHeld(e.altKey);
+        if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
+        if (e.target.matches('input,textarea,select') || (e.target.matches('button') && e.code === 'Space')) return;
         if (mod) {
           if (key === 'z') {
             e.preventDefault();
@@ -1556,15 +1699,13 @@
           } else if (key === 'd') {
             e.preventDefault();
             clearMask();
-          } else if (key === 's') {
-            e.preventDefault();
-            download();
           }
           return;
         }
         if (e.code === 'Space') {
           e.preventDefault();
           space = true;
+          refreshCloneIndicators();
           return;
         }
         if (key === 'escape') {
@@ -1589,10 +1730,17 @@
         }
       });
       document.addEventListener('keyup', (e) => {
-        if (e.code === 'Space') space = false;
+        setAltHeld(e.altKey);
+        if (e.code === 'Space') {
+          space = false;
+          refreshCloneIndicators();
+        }
       });
       window.addEventListener('blur', () => {
         space = false;
+        clonePointer = null;
+        setAltHeld(false);
+        refreshCloneIndicators();
       });
       resetCanvas(960, 600);
       ctx.fillStyle = '#fff';
