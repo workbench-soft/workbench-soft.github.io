@@ -21,7 +21,7 @@ function setup() {
     `
     let zoom = 1, viewX = 0, viewY = 0, viewFrame = 0, fitMode = true;
     let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
-    let gesture = null, touchNavigation = false, pinch = null;
+    let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
     const touches = new Map();
     let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
     ${viewportCode}
@@ -36,6 +36,7 @@ function setup() {
       $: (key: keyof typeof labels) => labels[key],
       refreshCloneIndicators: () => {},
       refreshSelectionHandles: () => {},
+      refreshTransformFrame: () => {},
       requestAnimationFrame: (callback: () => void) => {
         frames.set(++frameId, callback);
         return frameId;
@@ -133,5 +134,55 @@ describe('Paint viewport', () => {
     api.setGesture({ kind: 'brush' });
     api.setZoom(4);
     expect(api.state().zoom).toBe(1);
+  });
+});
+
+describe('Paint viewport overlays and touch routing', () => {
+  it('positions transform controls in screen coordinates without repainting a canvas', () => {
+    const frame = { hidden: true, style: {} };
+    const code = html.slice(html.indexOf('      function refreshTransformFrame()'), html.indexOf('      function renderOverlay()'));
+    const api = runInNewContext(
+      `
+      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false;
+      const transformBounds = { x: 10, y: 20, w: 60, h: 30 };
+      ${code}
+      ({ refreshTransformFrame, setZoom: (value) => { zoom = value; },
+        setNavigation: (value) => { touchNavigation = value; } });
+      `,
+      { $: () => frame },
+    );
+    api.refreshTransformFrame();
+    expect(frame).toMatchObject({ hidden: false, style: { left: '10px', top: '20px', width: '60px', height: '30px' } });
+    api.setZoom(8);
+    api.refreshTransformFrame();
+    expect(frame).toMatchObject({ hidden: false, style: { left: '80px', top: '160px', width: '480px', height: '240px' } });
+    api.setNavigation(true);
+    api.refreshTransformFrame();
+    expect(frame.hidden).toBe(true);
+  });
+
+  it('starts corner drags immediately instead of treating them as deferred taps', () => {
+    const code = html.slice(html.indexOf('      function shouldDeferTouch(e)'), html.indexOf('      function pinchMetrics()'));
+    const api = runInNewContext(
+      `
+      let tool = 'wand', space = false, sampling = false;
+      ${code}
+      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; } });
+      `,
+      { stage: { contains: () => true } },
+    );
+    const tap = { target: { closest: () => null } };
+    const corner = { target: { closest: () => ({}) } };
+    expect(api.shouldDeferTouch(tap)).toBe(true);
+    expect(api.shouldDeferTouch(corner)).toBe(false);
+    api.setTool('smart');
+    expect(api.shouldDeferTouch(corner)).toBe(false);
+    api.setTool('text');
+    expect(api.shouldDeferTouch(tap)).toBe(true);
+    api.setSpace(true);
+    expect(api.shouldDeferTouch(tap)).toBe(false);
+    api.setSpace(false);
+    api.setTool('clone');
+    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(true);
   });
 });
