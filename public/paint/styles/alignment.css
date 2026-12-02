@@ -51,7 +51,9 @@
 
 .alignment-gap {
   color: #fff;
-  font: 11px system-ui, sans-serif;
+  font:
+    11px system-ui,
+    sans-serif;
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
 }
