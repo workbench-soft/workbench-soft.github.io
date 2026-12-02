@@ -43,10 +43,11 @@ function withPlayLinks(project: Project): Project {
     href: `https://play.google.com/store/apps/details?id=com.workbenchsoft.${id}`,
     label: id === 'guitartuner' ? 'GuitarUp Tuner · Google Play' : 'Google Play',
   }));
+  const newLinks = links.filter((link) => !project.links.some((existing) => existing.href === link.href));
   return {
     ...project,
     platforms: project.platforms.includes('Android') ? project.platforms : [...project.platforms, 'Android'],
-    links: [...project.links, ...links.filter((link) => !project.links.some((existing) => existing.href === link.href))],
+    links: [...project.links, ...newLinks],
   };
 }
 
