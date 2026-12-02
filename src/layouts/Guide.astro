@@ -1,17 +1,24 @@
 ---
 import Base from "./Base.astro";
+import { Image } from "astro:assets";
+import { shotsOf } from "../data/media";
+import { guideProject, guideSections, guideUi } from "../data/guide-content";
 import { guideLabels, guideLocales } from "../data/guide-links";
 import { langOf, names, pathOf, tags } from "../i18n/locales";
 import { ui } from "../i18n";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const path = lang === "en" ? Astro.url.pathname : Astro.url.pathname.slice(lang.length + 1);
 const href = (l: typeof lang) => `${pathOf(l)}${path.slice(1)}`;
+const labels = guideUi[lang];
+const sections = guideSections(headings);
+const project = guideProject[path.split("/").filter(Boolean)[1] ?? ""];
+const images = project ? project.shots.map((i) => shotsOf(project.id)[i]).filter(Boolean) : [];
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description} path={path} langs={guideLocales} type="article">
-  <main class="wrap guide">
+  <main class="wrap guide" id="guide-top">
     <header class="guide-header">
       <nav aria-label={guideLabels[lang]}><a href={pathOf(lang)}>Workbench Soft</a> / <a href={`${pathOf(lang)}docs/`}>{guideLabels[lang]}</a></nav>
       <details class="languages">
@@ -23,7 +30,30 @@ const href = (l: typeof lang) => `${pathOf(l)}${path.slice(1)}`;
     </header>
     <h1>{frontmatter.title}</h1>
     <p class="intro">{frontmatter.description}</p>
-    <slot />
+    {sections.length > 1 && (
+      <nav class="contents" aria-label={labels.contents}>
+        <p>{labels.contents}</p>
+        <ul>
+          {sections.map((heading) => <li class:list={[{ nested: heading.depth === 3 }]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <div class="guide-body"><slot /></div>
+    {project && images.length > 0 && (
+      <section class="screenshots" aria-labelledby="guide-screenshots">
+        <h2 id="guide-screenshots">{labels.screenshots}</h2>
+        <p class="note">{labels.note}</p>
+        <div class="shot-grid">
+          {images.map((shot, i) => (
+            <figure>
+              <Image src={shot} alt={`${project.name} — ${labels.screenshot} ${i + 1}`} widths={[360, 640, 960]} sizes="(max-width: 640px) 92vw, 400px" loading="lazy" decoding="async" />
+              <figcaption>{project.name} · {labels.screenshot} {i + 1}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+    <p class="back-top"><a href="#guide-top">{labels.top}</a></p>
   </main>
 </Base>
 
@@ -43,4 +73,16 @@ const href = (l: typeof lang) => `${pathOf(l)}${path.slice(1)}`;
   .guide :global(p), .guide :global(li) { line-height: 1.7; }
   .guide :global(li) { margin: 6px 0; }
   .guide :global(code) { overflow-wrap: anywhere; }
+  .contents { margin: 24px 0 32px; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
+  .contents p { color: var(--text); font-weight: 700; margin: 0 0 8px; }
+  .contents ul { margin: 0; padding-inline-start: 20px; }
+  .contents li.nested { margin-inline-start: 16px; }
+  .guide-body :global(h2), .guide-body :global(h3) { scroll-margin-top: 20px; }
+  .screenshots { margin-top: 40px; }
+  .note, figcaption { color: var(--muted); font-size: 14px; }
+  .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; max-height: 500px; object-fit: contain; background: var(--bg-2); }
+  figcaption { padding: 8px 12px; }
+  .back-top { margin-top: 32px; }
 </style>
