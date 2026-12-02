@@ -1,0 +1,57 @@
+import type { EditorState } from './state.ts';
+import { WORLD } from '../shared/machine.ts';
+import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
+import { el, text } from './dom.ts';
+
+const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
+
+export function place(s: EditorState, x: number, y: number) {
+  if (!s.placement || s.running || !s.connected || usedParts(s.design.parts) >= partBudget(s.level)) return;
+  const part = {
+    id: crypto.randomUUID(),
+    kind: s.placement,
+    x: bound(x),
+    y: bound(y),
+    a: s.placement === 'ramp' ? 0.3 : 0,
+  };
+  if (s.send({ t: 'put', part })) s.selected = part.id;
+}
+export function connectPart(s: EditorState, id: string) {
+  if (!id || s.running || !s.connected) return;
+  if (s.firstLink && id !== s.firstLink) {
+    s.send({ t: 'link', from: s.firstLink, to: id });
+    s.firstLink = '';
+  } else {
+    s.firstLink = id;
+    text('notice', 'First part selected. Choose the second part.');
+  }
+  s.invalidate();
+}
+export function nudge(s: EditorState, x: number, y: number) {
+  const p = s.design.parts.find((item) => item.id === s.selected);
+  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+}
+
+export function rotate(s: EditorState, direction: number) {
+  const p = s.design.parts.find((item) => item.id === s.selected);
+  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
+}
+export function remove(s: EditorState) {
+  if (s.selected && !locked(s.selected) && !s.running) s.send({ t: 'delete', id: s.selected });
+}
+export function duplicate(s: EditorState) {
+  const p = s.design.parts.find((item) => item.id === s.selected);
+  if (p && !locked(p.id) && !s.running) {
+    const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
+    if (s.send({ t: 'put', part })) s.selected = part.id;
+  }
+}
+
+export function chooseLevel(s: EditorState, next: number) {
+  if (next === s.level) return;
+  if (!confirm('Start a new mission? This replaces the shared blueprint for everyone.')) {
+    el<HTMLSelectElement>('level').value = String(s.level);
+    return;
+  }
+  if (!s.send({ t: 'level', level: next })) el<HTMLSelectElement>('level').value = String(s.level);
+}

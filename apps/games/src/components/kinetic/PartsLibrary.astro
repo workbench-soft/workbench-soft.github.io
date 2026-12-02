@@ -1,0 +1,25 @@
+---
+import { PARTS } from '../../shared/machine.ts';
+const names = { ball: 'Ball', crate: 'Crate', domino: 'Domino', beam: 'Platform', ramp: 'Ramp', bumper: 'Bouncer', wheel: 'Motor wheel', paddle: 'Motor arm' };
+---
+<aside class="library" aria-label="Parts library">
+  <div class="eyebrow">01 / BUILD</div>
+  <h1>Parts library</h1>
+  <p>Pick a part and place it anywhere on your workbench.</p>
+  <div class="parts">
+    {Object.entries(PARTS).map(([kind, p]) => (
+      <button class="part" data-kind={kind} aria-pressed="false">
+        <svg viewBox="0 0 100 64" aria-hidden="true">
+          {p.round ? <circle cx="50" cy="32" r={kind === 'wheel' ? 24 : 17} fill={p.color} /> :
+            <rect x={50 - Math.min(76, p.w / 2) / 2} y={32 - Math.min(48, p.h / 2) / 2}
+              width={Math.min(76, p.w / 2)} height={Math.min(48, p.h / 2)} rx="3" fill={p.color}
+              transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''} />}
+          {kind === 'wheel' || kind === 'paddle' ? <circle cx="50" cy="32" r="5" fill="#111923" /> : null}
+        </svg>
+        <span>{names[kind as keyof typeof names]}</span>
+        <small>{kind === 'wheel' || kind === 'paddle' ? 'POWER' : p.fixed ? 'STRUCTURE' : 'MOVING'}</small>
+      </button>
+    ))}
+  </div>
+  <div class="connect"><span class="eyebrow">02 / CONNECT</span><button id="link" aria-pressed="false">＋ Spring connector</button><p>Pick two parts to connect them.</p></div>
+</aside>

@@ -1,0 +1,69 @@
+import type { Blueprint, Kind, Part } from '../shared/machine.ts';
+import type { Sample, Velocity } from './camera.ts';
+import type { WorkshopScene } from './scene.ts';
+import { text } from './dom.ts';
+
+export type Tool = 'select' | 'pan' | 'link';
+export type Cursor = { x: number; y: number; at: number };
+
+export class EditorState {
+  connected = false;
+  activePointer: number | null = null;
+  partListKey = '';
+  retry = 0;
+  running = false;
+  level = -1;
+  won = false;
+  orbit = false;
+  yaw = 0.32;
+  pitch = 0.38;
+  samples: Sample[] = [];
+  velocity: Velocity = { x: 0, y: 0 };
+  previousFrame = 0;
+  turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
+  design: Blueprint = { parts: [], links: [] };
+  selected = '';
+  placement: Kind | null = null;
+  tool: Tool = 'select';
+  firstLink = '';
+  drag: { id: string; x: number; y: number; startX: number; startY: number } | null = null;
+  pan: { x: number; y: number } | null = null;
+  ghost: { x: number; y: number } | null = null;
+  lastCursor = 0;
+  dirty = true;
+  frameRequest: number | null = null;
+  cursorExpiry: ReturnType<typeof setTimeout> | undefined;
+  scene: WorkshopScene | null = null;
+  scenePending = false;
+  sceneUnavailable = false;
+  backgroundKey = '';
+  scale = 1;
+  ox = 0;
+  oy = 0;
+  width = 1;
+  height = 1;
+  own = '';
+  socket?: WebSocket;
+  readonly backgroundCanvas = document.createElement('canvas');
+  readonly backgroundContext = this.backgroundCanvas.getContext('2d');
+  readonly current = new Map<string, Part>();
+  readonly targets = new Map<string, Part>();
+  readonly cursors = new Map<string, Cursor>();
+  requestFrame?: () => void;
+
+  constructor(readonly board: HTMLCanvasElement, readonly g: CanvasRenderingContext2D, readonly room: string) {}
+
+  invalidate = () => {
+    this.dirty = true;
+    this.requestFrame?.();
+  };
+
+  send(value: object) {
+    if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
+      text('notice', 'Connecting to the room. Please try again when connected.');
+      return false;
+    }
+    this.socket.send(JSON.stringify(value));
+    return true;
+  }
+}

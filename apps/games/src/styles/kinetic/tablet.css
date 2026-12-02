@@ -1,0 +1,36 @@
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .inspector {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    overflow: auto;
+  }
+  .inspector > * {
+    flex: none;
+  }
+  .inspector > button {
+    width: auto;
+    margin: 0;
+  }
+  .inspector .eyebrow,
+  .inspector h2,
+  .inspector .field,
+  .inspector hr,
+  .inspector .keys,
+  .inspector p:not(#selection),
+  .inspector a {
+    display: none;
+  }
+  .two {
+    margin: 0;
+  }
+  .project {
+    display: none;
+  }
+}
