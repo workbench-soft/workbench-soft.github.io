@@ -6,7 +6,9 @@ description: Practical guides to Workbench Soft apps and tools.
 
 ## Guides
 
-- [Paint Studio](/docs/paint/) — selections, raster layers, clone stamp, export and local AI fill.
+- [Paint Studio](/docs/paint/) — raster layers, clone stamp, export, local repair and AI upscaling.
+- [Farnear](/docs/farnear/) — shared colouring and custom picture conversion.
+- [МедПоиск](/docs/medpoisk/) — manufacturer search and offer filters.
 - [GuitarUp tuner](/docs/guitarup-tuner/) — fixed string count, base note and alternate-tuning warnings.
 - [Lumiere Player](/docs/lumiere/) — series history, chapter navigation and media file badges.
 - [Songfactory](/docs/songfactory/) — local takes, production filters and the artwork studio.
