@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import { bestObjectMask } from '../../public/paint/smart-selection-mask.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 const floodCode = html.slice(html.indexOf('      function flood('), html.indexOf('      const $ ='));
@@ -11,18 +12,17 @@ const { flood, pixelBounds, validText } = runInNewContext(
 );
 
 const worker = readFileSync(new URL('../../public/paint/smart-selection-worker.js', import.meta.url), 'utf8');
-const maskCode = worker.slice(worker.indexOf('function bestObjectMask('), worker.indexOf('async function loadRuntime('));
-const { bestObjectMask } = runInNewContext(maskCode + '({ bestObjectMask });');
 
 describe('Paint smart object selection', () => {
   it('chooses the highest confidence mask containing the clicked pixel', () => {
     const candidates = new Uint8Array([1, 0, 0, 1, 1, 0, 0, 0, 1]);
-    expect(Array.from(bestObjectMask(candidates, [0.6, 0.9, 0.99], 3, 1, 0, 0))).toEqual([255, 255, 0]);
-    expect(Array.from(bestObjectMask(candidates, [0.6, 0.9, 0.99], 3, 1, 2, 0))).toEqual([0, 0, 255]);
+    expect(Array.from(bestObjectMask(candidates, [0.6, 0.9, 0.99], 3, 1, 0, 0) ?? [])).toEqual([255, 255, 0]);
+    expect(Array.from(bestObjectMask(candidates, [0.6, 0.9, 0.99], 3, 1, 2, 0) ?? [])).toEqual([0, 0, 255]);
   });
 
   it('rejects malformed masks and out-of-range points', () => {
     expect(bestObjectMask(new Uint8Array([1, 0]), [0.9], 3, 1, 0, 0)).toBeNull();
+    expect(bestObjectMask(new Uint8Array([1]), [0.9], 0.5, 2, 0, 0)).toBeNull();
     expect(bestObjectMask(new Uint8Array([1, 0, 0]), [0.9], 3, 1, -1, 0)).toBeNull();
   });
 
