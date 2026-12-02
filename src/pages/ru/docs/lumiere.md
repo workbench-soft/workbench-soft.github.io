@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Lumiere Player — просмотр и воспроизведение"
-description: "Сериалы, аудиокниги, перемотка и типы файлов на телефоне, ПК и ТВ."
+title: Lumiere Player — просмотр и воспроизведение
+description: Сериалы, аудиокниги, перемотка и типы файлов на телефоне, ПК и ТВ.
 ---
 
 [Каталог приложений](/apps/) · [Lumiere](/ru/#lumiere-player)
