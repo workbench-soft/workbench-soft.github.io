@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Farnear – gemeinsam ausmalen"
-description: "Vorlagen ausmalen oder eigene Bilder in Konturen für die gemeinsame Tafel umwandeln."
+title: Farnear – gemeinsam ausmalen
+description: Vorlagen ausmalen oder eigene Bilder in Konturen für die gemeinsame Tafel umwandeln.
 ---
 
 ## Vorlage wählen

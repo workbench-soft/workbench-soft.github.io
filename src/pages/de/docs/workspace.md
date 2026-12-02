@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Workspace-Werkzeuge – lokales Paint und Drucken"
-description: "Lokalen Editor starten und Test- sowie Stapeldruck unter Windows verwenden."
+title: Workspace-Werkzeuge – lokales Paint und Drucken
+description: Lokalen Editor starten und Test- sowie Stapeldruck unter Windows verwenden.
 ---
 
 ## Lokales Paint

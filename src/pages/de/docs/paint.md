@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Paint Studio – Anleitung"
-description: "Zeichnen, retuschieren, Ebenen bearbeiten und Bilder lokal mit KI verbessern."
+title: Paint Studio – Anleitung
+description: Zeichnen, retuschieren, Ebenen bearbeiten und Bilder lokal mit KI verbessern.
 ---
 
 [Workbench Paint öffnen](/paint/).
