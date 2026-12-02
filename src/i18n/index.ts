@@ -36,28 +36,40 @@ const playPackages: Record<string, string[]> = {
   medpoisk: ['medpoisk'],
 };
 
-function withPlayLinks(project: Project): Project {
-  const packages = playPackages[project.id];
-  if (!packages) return project;
+// App Store Connect records documented in each app's docs/features.md.
+// Public availability may vary while Apple reviews or rolls out the listing.
+const appleAppIds: Record<string, string> = {
+  'guitar-upscale': '6839152745',
+  consdr: '6839153175',
+  'property-trends': '6839149962',
+};
+
+function withStoreLinks(project: Project): Project {
+  const packages = playPackages[project.id] ?? [];
+  const appleId = appleAppIds[project.id];
   const links = packages.map((id) => ({
     href: `https://play.google.com/store/apps/details?id=com.workbenchsoft.${id}`,
     label: id === 'guitartuner' ? 'GuitarUp Tuner · Google Play' : 'Google Play',
   }));
+  if (appleId && !project.links.some((link) => link.href.includes(`id${appleId}`))) {
+    links.push({ href: `https://apps.apple.com/app/id${appleId}`, label: 'App Store' });
+  }
   const newLinks = links.filter((link) => !project.links.some((existing) => existing.href === link.href));
   return {
     ...project,
-    platforms: project.platforms.includes('Android') ? project.platforms : [...project.platforms, 'Android'],
+    platforms:
+      packages.length && !project.platforms.includes('Android') ? [...project.platforms, 'Android'] : project.platforms,
     links: [...project.links, ...newLinks],
   };
 }
 
 export function projectsIn(lang: Lang): Project[] {
   const sorted = [...projects].sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'));
-  if (lang === 'en') return sorted.map(withPlayLinks);
+  if (lang === 'en') return sorted.map(withStoreLinks);
   const texts = catalogs[lang].projects;
   return sorted.map((p) => {
     const t = texts[p.id];
-    return withPlayLinks({
+    return withStoreLinks({
       ...p,
       tagline: t.tagline,
       lede: t.lede,
