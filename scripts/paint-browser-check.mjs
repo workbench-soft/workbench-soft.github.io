@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
+import { verifyAlignment } from './paint-browser-alignment.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -41,6 +42,7 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
+  await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
   const stage = page.locator('#stage');
@@ -66,7 +68,6 @@ try {
   });
   assert.notDeepEqual(result.pixel, [255, 255, 255, 255], 'stroke rendered');
   assert.ok(result.writes.length > 0 && Math.max(...result.writes) < (960 * 600) / 4, 'dirty rectangle writes');
-  console.log('Largest brush write:', Math.max(...result.writes), 'of', 960 * 600, 'pixels');
   await page.locator('#undo').click();
   const restored = await page.evaluate(() => [
     ...document.getElementById('image').getContext('2d').getImageData(480, 300, 1, 1).data,
