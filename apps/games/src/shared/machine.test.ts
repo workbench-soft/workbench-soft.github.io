@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bodies, isPart, seed } from './machine.ts';
+import { bodies, isPart, seed, LIMIT, type Blueprint } from './machine.ts';
 import { step } from './machine-physics.ts';
 
 describe('Kinetic workshop', () => {
@@ -17,6 +17,22 @@ describe('Kinetic workshop', () => {
     expect(live[0].y).not.toBe(design.parts[0].y);
     expect(live.find((p) => p.kind === 'paddle')?.a).not.toBe(0);
     expect(design.parts[0].y).toBe(105);
+    expect(live.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.a))).toBe(true);
+  });
+
+  it('handles a full room without invalid transforms', () => {
+    const design: Blueprint = {
+      parts: Array.from({ length: LIMIT }, (_, i) => ({
+        id: 'p-' + i,
+        kind: i % 12 === 0 ? 'beam' : 'ball',
+        x: 100 + (i % 12) * 65,
+        y: 100 + Math.floor(i / 12) * 65,
+        a: 0,
+      })),
+      links: [],
+    };
+    const live = bodies(design);
+    for (let i = 0; i < 120; i++) step(live, design.links);
     expect(live.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.a))).toBe(true);
   });
 

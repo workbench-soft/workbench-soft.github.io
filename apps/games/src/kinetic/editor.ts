@@ -1,4 +1,4 @@
-import { PARTS, type Body, type Blueprint, type Kind, type Part } from '../shared/machine.ts';
+import { PARTS, WORLD, type Body, type Blueprint, type Kind, type Part } from '../shared/machine.ts';
 
 import { LEVELS, locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { projection, unproject, releaseVelocity, coast, type Sample, type Velocity } from './camera.ts';
@@ -10,6 +10,7 @@ type Incoming =
   | { t: 'frame'; live: Pose[] }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
+  | { t: 'notice'; message: string }
   | { t: 'leave' | 'welcome'; id: string };
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -31,6 +32,8 @@ export function start() {
   }
   let socket: WebSocket;
   let connected = false;
+  let activePointer: number | null = null;
+  let partListKey = '';
   let retry = 0;
   let running = false;
   let level = -1;
@@ -79,22 +82,33 @@ export function start() {
     );
     socket.addEventListener('open', () => {
       retry = 0;
-      connected = true;
-      text('status', 'Connected');
+      text('status', 'Synchronizing…');
       inspector();
     });
     socket.addEventListener('close', () => {
       connected = false;
       running = false;
+      activePointer = null;
+      finish(false);
+      cursors.clear();
       inspector();
       text('status', 'Reconnecting…');
       setTimeout(connect, Math.min(10000, 700 * 2 ** Math.min(retry++, 4)));
     });
     socket.addEventListener('error', () => socket.close());
     socket.addEventListener('message', (event) => {
-      const msg = JSON.parse(String(event.data)) as Incoming;
+      let msg: Incoming;
+      try {
+        msg = JSON.parse(String(event.data)) as Incoming;
+      } catch {
+        return;
+      }
+      if (!msg || typeof msg !== 'object') return;
       if (msg.t === 'welcome') own = msg.id;
       if (msg.t === 'state') {
+        connected = true;
+        text('status', 'Connected');
+        const oldDrag = drag && current.get(drag.id);
         design = msg.design;
         running = msg.running;
         level = msg.level;
@@ -114,6 +128,11 @@ export function start() {
           targets.set(b.id, { ...b });
         }
         if (!design.parts.some((p) => p.id === selected)) selected = '';
+        if (drag && oldDrag && !running && design.parts.some((p) => p.id === drag?.id && p.x === drag.x && p.y === drag.y)) {
+          current.set(oldDrag.id, oldDrag);
+        } else if (drag) {
+          drag = null;
+        }
         text('people', msg.count + ' online');
         inspector();
       } else if (msg.t === 'frame') {
@@ -125,6 +144,8 @@ export function start() {
         cursors.set(msg.id, { x: msg.x, y: msg.y, at: performance.now() });
       } else if (msg.t === 'leave') {
         cursors.delete(msg.id);
+      } else if (msg.t === 'notice') {
+        text('notice', msg.message);
       } else if (msg.t === 'peers') {
         text('people', msg.count + ' online');
       }
@@ -134,15 +155,29 @@ export function start() {
 
   function inspector() {
     const p = design.parts.find((item) => item.id === selected);
-    text('selection', p ? p.kind : 'No part selected');
+    text('selection', p ? p.kind + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
+    const picker = el<HTMLSelectElement>('part-picker');
+    const key = JSON.stringify(design.parts.map(({ id, kind }) => [id, kind]));
+    if (key !== partListKey) {
+      partListKey = key;
+      picker.replaceChildren(new Option('Choose a part', ''), ...design.parts.map((item, i) => new Option(`${i + 1}. ${item.kind}${locked(item.id) ? ' (locked)' : ''}`, item.id)));
+    }
+    picker.value = selected;
+    const canEdit = connected && !running;
+    const canAdd = canEdit && usedParts(design.parts) < partBudget(level);
+    el<HTMLButtonElement>('place-center').disabled = !canAdd || !placement;
+    el<HTMLButtonElement>('connect-selected').disabled = !canEdit || !selected;
+    el<HTMLSelectElement>('level').disabled = !connected;
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) button.disabled = !canAdd;
     text('pos-x', p ? String(Math.round(p.x)) : '—');
     text('pos-y', p ? String(Math.round(p.y)) : '—');
     text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
     text('count', usedParts(design.parts) + ' / ' + partBudget(level));
     text('mode', running ? 'RUNNING' : 'EDIT');
-    for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete']) {
+    for (const id of ['rotate-left', 'rotate-right', 'duplicate', 'delete', 'move-up', 'move-down', 'move-left', 'move-right']) {
       el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || running || !connected;
     }
+    el<HTMLButtonElement>('duplicate').disabled ||= !canAdd;
     el<HTMLButtonElement>('play').disabled = running || !connected;
     el<HTMLButtonElement>('pause').disabled = !running || !connected;
     el<HTMLButtonElement>('reset').disabled = !connected;
@@ -168,7 +203,7 @@ export function start() {
             ? 'Drag to pan.'
             : 'Drag parts to move them. Run to see what happens.',
     );
-    dirty = true;
+    inspector();
   }
 
   function fit() {
@@ -219,6 +254,8 @@ export function start() {
     });
   }
   board.addEventListener('pointerdown', (e) => {
+    if (activePointer !== null) return;
+    activePointer = e.pointerId;
     velocity = { x: 0, y: 0 };
     board.focus();
     board.setPointerCapture(e.pointerId);
@@ -234,18 +271,12 @@ export function start() {
     if (running || !connected) return;
     const p = world(e);
     if (placement) {
-      const part = { id: crypto.randomUUID(), kind: placement, ...p, a: placement === 'ramp' ? 0.3 : 0 };
-      if (send({ t: 'put', part })) selected = part.id;
+      place(p.x, p.y);
       return;
     }
     const item = hit(p.x, p.y);
     if (tool === 'link') {
-      if (!item) return;
-      if (firstLink && item.id !== firstLink) {
-        send({ t: 'link', from: firstLink, to: item.id });
-        firstLink = '';
-      } else firstLink = item.id;
-      dirty = true;
+      if (item) connectPart(item.id);
       return;
     }
     selected = item?.id ?? '';
@@ -253,6 +284,7 @@ export function start() {
     inspector();
   });
   board.addEventListener('pointermove', (e) => {
+    if (activePointer !== null && e.pointerId !== activePointer) return;
     const p = world(e);
     if (turning) {
       samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
@@ -278,7 +310,7 @@ export function start() {
     if (drag) {
       const part = current.get(drag.id);
       if (part && commit && (part.x !== drag.x || part.y !== drag.y))
-        send({ t: 'put', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
+        send({ t: 'edit', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
       if (part && !commit) Object.assign(part, { x: drag.x, y: drag.y });
     }
     if (turning && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -288,8 +320,14 @@ export function start() {
     turning = null;
     dirty = true;
   }
-  board.addEventListener('pointerup', () => finish(true));
-  board.addEventListener('pointercancel', () => finish(false));
+  function endPointer(e: PointerEvent, commit: boolean) {
+    if (e.pointerId !== activePointer) return;
+    activePointer = null;
+    finish(commit);
+  }
+  board.addEventListener('pointerup', (e) => endPointer(e, true));
+  board.addEventListener('pointercancel', (e) => endPointer(e, false));
+  board.addEventListener('lostpointercapture', (e) => endPointer(e, false));
   board.addEventListener('contextmenu', (e) => e.preventDefault());
   board.addEventListener(
     'wheel',
@@ -305,9 +343,46 @@ export function start() {
     dirty = true;
   });
 
+  const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
+  function place(x: number, y: number) {
+    if (!placement || running || !connected || usedParts(design.parts) >= partBudget(level)) return;
+    const part = { id: crypto.randomUUID(), kind: placement, x: bound(x), y: bound(y), a: placement === 'ramp' ? 0.3 : 0 };
+    if (send({ t: 'put', part })) selected = part.id;
+  }
+  function connectPart(id: string) {
+    if (!id || running || !connected) return;
+    if (firstLink && id !== firstLink) {
+      send({ t: 'link', from: firstLink, to: id });
+      firstLink = '';
+    } else {
+      firstLink = id;
+      text('notice', 'First part selected. Choose the second part.');
+    }
+    dirty = true;
+  }
+  function nudge(x: number, y: number) {
+    const p = design.parts.find((item) => item.id === selected);
+    if (p && !locked(p.id) && !running)
+      send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+  }
+  el<HTMLSelectElement>('part-picker').addEventListener('change', (e) => {
+    selected = (e.target as HTMLSelectElement).value;
+    inspector();
+  });
+  el('place-center').addEventListener('click', () => {
+    const x = (width / 2 - ox) / scale;
+    const y = (height / 2 - oy) / scale;
+    const point = orbit ? unproject(x - 480, y - 310, yaw, pitch) : { x: x - 480, y: y - 310 };
+    place(point.x + 480, point.y + 310);
+  });
+  el('connect-selected').addEventListener('click', () => connectPart(selected));
+  el('move-up').addEventListener('click', () => nudge(0, -10));
+  el('move-down').addEventListener('click', () => nudge(0, 10));
+  el('move-left').addEventListener('click', () => nudge(-10, 0));
+  el('move-right').addEventListener('click', () => nudge(10, 0));
   function rotate(direction: number) {
     const p = design.parts.find((item) => item.id === selected);
-    if (p && !locked(p.id) && !running) send({ t: 'put', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
+    if (p && !locked(p.id) && !running) send({ t: 'edit', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
   }
   function remove() {
     if (selected && !locked(selected) && !running) send({ t: 'delete', id: selected });
@@ -328,7 +403,7 @@ export function start() {
       el<HTMLSelectElement>('level').value = String(level);
       return;
     }
-    send({ t: 'level', level: next });
+    if (!send({ t: 'level', level: next })) el<HTMLSelectElement>('level').value = String(level);
   }
   el<HTMLSelectElement>('level').addEventListener('change', () =>
     chooseLevel(Number(el<HTMLSelectElement>('level').value)),
@@ -379,7 +454,15 @@ export function start() {
       e.altKey
     )
       return;
-    if (e.key === ' ') {
+    if (e.key.startsWith('Arrow') && e.target === board) {
+      e.preventDefault();
+      if (e.repeat) return;
+      const delta = e.shiftKey ? 1 : 10;
+      nudge(e.key === 'ArrowLeft' ? -delta : e.key === 'ArrowRight' ? delta : 0, e.key === 'ArrowUp' ? -delta : e.key === 'ArrowDown' ? delta : 0);
+    } else if (e.key === 'Enter' && e.target === board && placement) {
+      e.preventDefault();
+      el('place-center').click();
+    } else if (e.key === ' ') {
       e.preventDefault();
       send({ t: running ? 'pause' : 'play' });
     } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool('select');
@@ -542,9 +625,10 @@ export function start() {
       for (const [id, p] of current) {
         const t = targets.get(id);
         if (t) {
-          p.x += (t.x - p.x) * 0.38;
-          p.y += (t.y - p.y) * 0.38;
-          p.a += (t.a - p.a) * 0.38;
+          const blend = 1 - Math.exp(-dt / 35);
+          p.x += (t.x - p.x) * blend;
+          p.y += (t.y - p.y) * blend;
+          p.a += (t.a - p.a) * blend;
         }
       }
     }
