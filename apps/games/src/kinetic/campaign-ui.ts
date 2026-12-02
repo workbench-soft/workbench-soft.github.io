@@ -9,10 +9,7 @@ export function bindCampaign(s: EditorState, choose: (state: EditorState, level:
     choose(s, Number(el<HTMLSelectElement>('level').value)),
   );
   el('next-level').addEventListener('click', () =>
-    choose(
-      s,
-      s.level < -1 ? (authoredAt(s.level - 1) ? s.level - 1 : REMIX_START) : Math.min(MAX_LEVEL, s.level + 1),
-    ),
+    choose(s, s.level < -1 ? (authoredAt(s.level - 1) ? s.level - 1 : REMIX_START) : Math.min(MAX_LEVEL, s.level + 1)),
   );
   el('mission-jump').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -28,7 +25,10 @@ export function updateCampaign(s: EditorState) {
   if (select.value !== current) {
     select.querySelector('[data-generated]')?.remove();
     if (!Array.from(select.options).some((option) => option.value === current)) {
-      const option = new Option(s.level >= REMIX_START ? 'Remix ' + (s.level - REMIX_START + 1) : 'Mission ' + (s.level - FIRST_CAMPAIGN + 1), current);
+      const option = new Option(
+        s.level >= REMIX_START ? 'Remix ' + (s.level - REMIX_START + 1) : 'Mission ' + (s.level - FIRST_CAMPAIGN + 1),
+        current,
+      );
       option.dataset.generated = 'true';
       select.add(option);
     }
