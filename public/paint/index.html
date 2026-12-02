@@ -362,6 +362,40 @@
         pointer-events: none;
         z-index: 4;
       }
+      #transformFrame {
+        position: absolute;
+        border: 1.5px solid #ffda83;
+        pointer-events: none;
+        z-index: 4;
+      }
+      #transformFrame .resize-handle {
+        width: 12px;
+        height: 12px;
+      }
+      #transformFrame [data-transform-corner='0'],
+      #transformFrame [data-transform-corner='3'] {
+        cursor: nwse-resize;
+      }
+      #transformFrame [data-transform-corner='1'],
+      #transformFrame [data-transform-corner='2'] {
+        cursor: nesw-resize;
+      }
+      #transformFrame [data-transform-corner='0'] {
+        top: 0;
+        left: 0;
+      }
+      #transformFrame [data-transform-corner='1'] {
+        top: 0;
+        left: 100%;
+      }
+      #transformFrame [data-transform-corner='2'] {
+        top: 100%;
+        left: 0;
+      }
+      #transformFrame [data-transform-corner='3'] {
+        top: 100%;
+        left: 100%;
+      }
       .resize-handle {
         position: absolute;
         width: 12px;
@@ -1002,6 +1036,12 @@
             <div class="resize-handle" data-corner="ne"></div>
             <div class="resize-handle" data-corner="sw"></div>
             <div class="resize-handle" data-corner="se"></div>
+          </div>
+          <div id="transformFrame" aria-hidden="true" hidden>
+            <div class="resize-handle" data-transform-corner="0"></div>
+            <div class="resize-handle" data-transform-corner="1"></div>
+            <div class="resize-handle" data-transform-corner="2"></div>
+            <div class="resize-handle" data-transform-corner="3"></div>
           </div>
           <div class="clone-indicators" aria-hidden="true">
             <div id="axisCursor" class="clone-indicator" hidden></div>
@@ -1746,7 +1786,6 @@
       }
       function paintView() {
         viewFrame = 0;
-        const zoomChanged = renderedZoom !== zoom;
         const sizeChanged = renderedWidth !== image.width || renderedHeight !== image.height;
         if (sizeChanged) {
           $('rasterSurface').style.width = image.width + 'px';
@@ -1769,7 +1808,7 @@
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
         refreshCloneIndicators();
         refreshSelectionHandles();
-        if (zoomChanged && typeof tool !== 'undefined' && tool === 'transform') renderOverlay();
+        refreshTransformFrame();
       }
       function scheduleView() {
         if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
@@ -1805,6 +1844,7 @@
       }
       function wheelNavigation(e, now) {
         if (gesture || touches.size) return;
+        if (tool === 'clone') clonePointer = { clientX: e.clientX, clientY: e.clientY };
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
         const dx = e.deltaX * unit,
           dy = e.deltaY * unit;
@@ -1966,7 +2006,7 @@
         refreshSelectionHandles();
       }
       function choose(t) {
-        if (gesture) return;
+        if (gesture || touches.size) return;
         tool = t;
         transformBounds = t === 'transform' ? pixelBounds(activeLayer().canvas) : null;
         sampling = false;
@@ -2141,6 +2181,16 @@
         clearMask();
         say('Editable text layer created.');
       }
+      function refreshTransformFrame() {
+        const frame = $('transformFrame');
+        const b = gesture?.kind === 'transform' ? gesture.bounds : transformBounds;
+        frame.hidden = tool !== 'transform' || !b || touchNavigation;
+        if (frame.hidden) return;
+        frame.style.left = b.x * zoom + 'px';
+        frame.style.top = b.y * zoom + 'px';
+        frame.style.width = b.w * zoom + 'px';
+        frame.style.height = b.h * zoom + 'px';
+      }
       function renderOverlay() {
         oc.clearRect(0, 0, overlay.width, overlay.height);
         if (selected) {
@@ -2151,17 +2201,7 @@
           oc.globalCompositeOperation = 'source-over';
         }
         refreshSelectionHandles();
-        if (tool === 'transform') {
-          const b = gesture?.kind === 'transform' ? gesture.bounds : transformBounds;
-          if (!b) return;
-          oc.save();
-          oc.strokeStyle = '#ffda83';
-          oc.lineWidth = 1.5 / zoom;
-          oc.strokeRect(b.x, b.y, b.w, b.h);
-          oc.fillStyle = '#ffda83';
-          for (const p of corners(b)) oc.fillRect(p.x - 4 / zoom, p.y - 4 / zoom, 8 / zoom, 8 / zoom);
-          oc.restore();
-        }
+        refreshTransformFrame();
       }
       function selectionPath(c, t, a, b, points) {
         c.beginPath();
@@ -2367,7 +2407,11 @@
           say('This layer has no pixels to transform.');
           return;
         }
-        const handle = corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom);
+        const explicitCorner = e.target.closest('[data-transform-corner]')?.dataset.transformCorner;
+        const handle =
+          explicitCorner === undefined
+            ? corners(b).findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 12 / zoom)
+            : Number(explicitCorner);
         if (handle < 0 && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)) return;
         const before = prepareEdit();
         gesture = {
@@ -2726,6 +2770,14 @@
         renderOverlay();
         resizeViewport();
       }
+      function shouldDeferTouch(e) {
+        return (
+          stage.contains(e.target) &&
+          !e.target.closest('[data-corner], [data-transform-corner]') &&
+          !space &&
+          (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && (sampling || e.altKey)))
+        );
+      }
       function pinchMetrics() {
         const [a, b] = [...touches.values()];
         return {
@@ -2747,14 +2799,12 @@
             if (touches.size === 2) pinch = pinchMetrics();
             viewport.setPointerCapture(e.pointerId);
             refreshCloneIndicators();
+            refreshSelectionHandles();
+            refreshTransformFrame();
             return;
           }
           // Click-only tools must not sample or select before a possible pinch.
-          if (
-            stage.contains(e.target) &&
-            !space &&
-            (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && sampling))
-          ) {
+          if (shouldDeferTouch(e)) {
             pendingTouch = e;
             viewport.setPointerCapture(e.pointerId);
             return;
@@ -2818,6 +2868,8 @@
         touchNavigation = false;
         clonePointer = null;
         refreshCloneIndicators();
+        refreshSelectionHandles();
+        refreshTransformFrame();
         resizeViewport();
       }
       function endPointer(e, cancel = false) {
