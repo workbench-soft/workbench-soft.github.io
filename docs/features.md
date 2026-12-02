@@ -34,6 +34,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 - **Groups** the panels sit in 5 groups: apps for people, tools for developers, development for clients such as Aspiration Style, the site of Maria Shilova, internal studio tools such as Archon, and the archive. Chips show one group or all.
 - **Folding** a click on a group title folds or opens it. Internal studio tools starts folded, and a chip, an index link or a search pick opens the group of its project.
 - **Open source** a project with a public repo carries an Open source mark and a Source code link to that repo.
+- **Guides** projects with published Markdown guides link to them directly. Non-English pages identify English-only documentation. The documentation index lists every published guide.
 - **Screenshots** a strip under the text scrolls sideways. A click opens the full image.
 - **Features** one line each, the name then the text, in two columns. The first 6 show, and Show all opens the rest.
 - **Source** each project lists the headings of its repo's `docs/features.md`, as a feature or a group title.
@@ -54,6 +55,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 ## Tools menu and Paint Studio
 
 The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files and local-only AI generative fill. Public guide: <https://workbench-soft.com/docs/paint/>.
+
+Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Sites menu
 
