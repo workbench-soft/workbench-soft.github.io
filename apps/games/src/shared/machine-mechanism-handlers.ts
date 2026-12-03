@@ -1,6 +1,7 @@
 import { RevoluteJoint, type Body as PhysicsBody, type World } from 'planck';
 import type { Body } from './machine.ts';
 import type { PartSpec } from './machine-materials.ts';
+import { effectiveSlide } from './machine-linear-settings.ts';
 import { attachSlide } from './machine-linear-physics.ts';
 
 export const MECHANISM_HANDLER_VERSION = 1;
@@ -41,7 +42,7 @@ const rotor: MechanismHandler = {
 const slide: MechanismHandler = {
   supports: (spec) => !!spec.slide,
   prepare: ({ world, body, model, spec, ppm }) => {
-    if (spec.slide) attachSlide(world, body, model.a, spec.slide, ppm);
+    if (spec.slide) attachSlide(world, body, model.a, effectiveSlide(model, spec.slide), ppm);
     return undefined;
   },
 };

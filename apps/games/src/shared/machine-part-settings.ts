@@ -3,7 +3,20 @@ import { instanceParameters, validInstanceParameter } from './machine-instance-p
 export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
 // Append only: these positions are persisted in receipt and checkpoint hashes.
-const keys = ['delayTicks', 'switchOn', 'driveSpeed', 'driveTorque', 'springFrequency', 'springDamping'] as const;
+const keys = [
+  'delayTicks',
+  'switchOn',
+  'driveSpeed',
+  'driveTorque',
+  'springFrequency',
+  'springDamping',
+  'slideSpeed',
+  'slideForce',
+  'slideTravel',
+  'winchSpeed',
+  'winchForce',
+  'winchMinimum',
+] as const;
 
 export function validPartSettings(part: Part): boolean {
   const parameters = instanceParameters(part.kind);
