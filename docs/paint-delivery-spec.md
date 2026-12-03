@@ -69,6 +69,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 ### P10 — Project storage and recovery (P0; partial)
 
 - P10.1: Preserve project format and IndexedDB/idb schema compatibility; version/migrate older projects, save atomically, maintain recent projects and autosave coalescing, protect dirty edits and recover after crash/restart.
+- P10.1a (partial, pending CI/merge): Recovery preference is an explicit engine value, not a checkbox read during autosave or dirty-state checks. React advanced controls send typed values; native controls retain the same commands. Verify preference persistence on reload and preserve existing project data.
 - P10.2: Test quota/failed writes, corrupt/missing assets, cleanup of unused data, explicit export/import and fallback without data loss; preserve layers, text, original object pixels and metadata.
 - P10.3: Distinguish local/shared projects and consent; shared durability belongs to P18. Test reopen after offline startup, unsaved discard confirmations, and restoration across launcher versions.
 

@@ -22,7 +22,12 @@ describe('Paint advanced settings bridge', () => {
     const smart = fields.get('smartMethod')!;
     const effect = vi.fn();
     smart.onchange = effect;
-    const port = bindAdvancedSettings(target);
+    const recovery = fields.get('recoveryEnabled')!;
+    recovery.type = 'checkbox';
+    recovery.tagName = 'INPUT';
+    recovery.checked = true;
+    const setRecovery = vi.fn();
+    const port = bindAdvancedSettings(target, { recoveryEnabled: setRecovery });
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     smart.value = 'ai';
@@ -42,5 +47,11 @@ describe('Paint advanced settings bridge', () => {
     expect(fields.get('smartX')?.max).toBe('99');
     expect(port.getState().smartMethod).toBe(unchanged);
     stop();
+    port.apply('recoveryEnabled', false);
+    expect(setRecovery).toHaveBeenCalledExactlyOnceWith(false);
+    expect(port.getState().recoveryEnabled.value).toBe(false);
+    expect(recovery.checked).toBe(true);
+    recovery.dispatchEvent(new Event('input'));
+    expect(setRecovery).toHaveBeenLastCalledWith(true);
   });
 });
