@@ -4,13 +4,13 @@ export async function verifyAdvancedSettings(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(url);
-    await page.locator('#recentFiles[data-paint-react]').click();
+    await page.locator('#recentFiles').click();
     const recovery = page.locator('#recoveryEnabled[data-paint-react]');
     await recovery.uncheck();
     assert.equal(await page.evaluate(() => localStorage.getItem('paint-local-recovery')), 'off');
     await page.keyboard.press('Escape');
     await page.reload();
-    await page.locator('#recentFiles[data-paint-react]').click();
+    await page.locator('#recentFiles').click();
     assert.equal(await recovery.isChecked(), false);
     await recovery.check();
     assert.equal(await page.evaluate(() => localStorage.getItem('paint-local-recovery')), 'on');
