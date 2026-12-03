@@ -28,12 +28,12 @@ export async function missionRevision(puzzle: Authored): Promise<string> {
 }
 
 export async function referenceMissionContract(id: number, puzzle: Authored) {
+  // Capture the recipe before yielding to Web Crypto. A caller must not be
+  // able to mix one mission revision with another recipe revision.
+  const parts = puzzle.solution.map(partSignature);
+  const links = (puzzle.solutionWires ?? []).map((wire) => [...wire]);
   const revision = await missionRevision(puzzle);
-  const reference = await digest({
-    revision,
-    parts: puzzle.solution.map(partSignature),
-    links: puzzle.solutionWires ?? [],
-  });
+  const reference = await digest({ revision, parts, links });
   return {
     schemaVersion: MISSION_CONTRACT_VERSION,
     missionId: id,
