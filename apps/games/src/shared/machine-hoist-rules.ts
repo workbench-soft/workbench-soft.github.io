@@ -1,12 +1,13 @@
 import type { Link, Part } from './machine.ts';
+import { hasHoistPorts, HOIST_OFFSETS } from './machine-cable-ports.ts';
 import { loosePayload, validRopeLength } from './machine-rope-rules.ts';
 
 export type HoistSide = 'hoistLeft' | 'hoistRight';
 export const isHoistType = (type: unknown): type is HoistSide => type === 'hoistLeft' || type === 'hoistRight';
-export const isHoist = (p: Part) => p.kind === 'liftingBlock';
+export const isHoist = (p: Part) => hasHoistPorts(p.kind);
 
 export function hoistPort(p: Part, side: HoistSide) {
-  const offset = side === 'hoistLeft' ? -48 : 48;
+  const offset = HOIST_OFFSETS[side];
   return { x: p.x + Math.cos(p.a) * offset, y: p.y + Math.sin(p.a) * offset };
 }
 
