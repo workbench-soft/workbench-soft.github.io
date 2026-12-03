@@ -2101,9 +2101,12 @@
           };
           const method = $('smartMethod').value;
           clearTimeout(smartTimeout);
-          smartTimeout = setTimeout(() => {
-            if (valid()) failed('Recognition timed out.');
-          }, method === 'ai' ? 180000 : 15000);
+          smartTimeout = setTimeout(
+            () => {
+              if (valid()) failed('Recognition timed out.');
+            },
+            method === 'ai' ? 180000 : 15000,
+          );
           smartPending = true;
           $('smartCancel').disabled = false;
           $('smartProgress').textContent = 'Identifying object…';
@@ -3876,7 +3879,9 @@
           smartSentKey = null;
         }
         say(
-          $('smartMethod').value === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.',
+          $('smartMethod').value === 'ai'
+            ? 'AI mode: click a complex object.'
+            : 'Fast mode: click text, a logo or an illustration.',
         );
       };
       $('smartSelectPoint').onclick = () => {
