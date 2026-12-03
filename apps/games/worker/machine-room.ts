@@ -1,26 +1,25 @@
 import { DurableObject } from 'cloudflare:workers';
-import { bodies, seed, type Blueprint } from '../src/shared/machine.ts';
+import { bodies, seed } from '../src/shared/machine.ts';
+import { migrateRoomRecord } from '../src/shared/machine-room-record.ts';
 import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { MachinePeers } from './machine-peers.ts';
+import { loadRoom, saveRoom } from './machine-room-storage.ts';
+import { roomState } from './machine-room-state.ts';
 
 export class MachineRoom extends DurableObject<Env> {
-  private design: Blueprint = levelBlueprint(-2);
+  private record = migrateRoomRecord(new Map());
   private readonly sim = new MachineSimulation();
   private readonly peers: MachinePeers;
-  private rev = 0;
-  private level = -2;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.peers = new MachinePeers(ctx);
     void ctx.blockConcurrencyWhile(async () => {
-      this.design = (await ctx.storage.get<Blueprint>('design')) ?? levelBlueprint(-2);
-      this.sim.live = bodies(this.design);
-      this.rev = (await ctx.storage.get<number>('rev')) ?? 0;
-      this.level = (await ctx.storage.get<number>('level')) ?? -2;
-      this.sim.won = (await ctx.storage.get<boolean>('won')) ?? false;
+      this.record = await loadRoom(ctx.storage);
+      this.sim.live = bodies(this.record.design);
+      this.sim.won = this.record.won;
     });
   }
 
@@ -38,9 +37,10 @@ export class MachineRoom extends DurableObject<Env> {
     if (!msg) return;
     if (await this.transport(msg)) return;
     if (this.sim.running) return this.sendState(ws);
-    if (applyEdit(this.design, this.level, msg)) {
-      this.sim.reset(this.design);
-      await this.ctx.storage.put({ design: this.design, rev: ++this.rev, won: false });
+    if (applyEdit(this.record.design, this.record.level, msg)) {
+      this.sim.reset(this.record.design);
+      this.record.rev++;
+      await this.persist();
       this.sendState();
     } else {
       const message = 'Edit rejected: another player changed the part, or a limit was reached.';
@@ -51,25 +51,26 @@ export class MachineRoom extends DurableObject<Env> {
 
   private async transport(msg: Command): Promise<boolean> {
     if (msg.t === 'level' && isLevel(msg.level)) {
-      this.level = msg.level;
-      this.design = this.level === -1 ? seed() : levelBlueprint(this.level);
-      this.sim.reset(this.design);
-      await this.ctx.storage.put({ design: this.design, level: this.level, won: false, rev: ++this.rev });
+      this.record.level = msg.level;
+      this.record.design = this.record.level === -1 ? seed() : levelBlueprint(this.record.level);
+      this.sim.reset(this.record.design);
+      this.record.rev++;
+      await this.persist();
     } else if (msg.t === 'play') {
       if (this.sim.won) {
-        this.sim.reset(this.design);
-        await this.ctx.storage.put('won', false);
+        this.sim.reset(this.record.design);
+        await this.persist();
       }
-      this.sim.play(this.design, this.level, {
+      this.sim.play(this.record.design, this.record.level, {
         hasPeers: () => this.peers.sockets().length > 0,
         broadcast: (value) => this.peers.broadcast(value),
         changed: () => this.sendState(),
-        victory: () => void this.ctx.storage.put('won', true),
+        victory: () => void this.persist(),
       });
     } else if (msg.t === 'pause' || msg.t === 'reset') {
       if (msg.t === 'reset') {
-        this.sim.reset(this.design);
-        await this.ctx.storage.put('won', false);
+        this.sim.reset(this.record.design);
+        await this.persist();
       } else this.sim.stop();
     } else return false;
     this.sendState();
@@ -82,18 +83,12 @@ export class MachineRoom extends DurableObject<Env> {
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
 
+  private persist() {
+    this.record.won = this.sim.won;
+    return saveRoom(this.ctx.storage, { ...this.record });
+  }
+
   private sendState(ws?: WebSocket) {
-    const value = {
-      t: 'state',
-      design: this.design,
-      live: this.sim.live,
-      rev: this.rev,
-      level: this.level,
-      ...this.sim.outcome,
-      running: this.sim.running,
-      phase: this.sim.phase,
-      count: this.peers.sockets().length,
-    };
-    this.peers.send(value, ws);
+    this.peers.send(roomState(this.record, this.sim, this.peers.sockets().length), ws);
   }
 }
