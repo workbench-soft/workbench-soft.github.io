@@ -33,6 +33,7 @@ storage as appropriate; never include secrets in snapshots, logs or exports.
 A returning user can open a recent room with one action; no new room on refresh.
 
 Persist atomically:
+
 - schemaVersion, roomId, revision, mode, roundId, levelId/version/seed,
   immutable starting blueprint, current design, inventory, shared campaign
   completion ledger, attempts, validated result and milestone timestamps;
@@ -174,24 +175,24 @@ current [status ledger](08-status.md) and [execution plan](07-execution.md);
 recheck actual main, current PRs and tests before every slice. All existing
 P0/P1 requirements remain in scope across the 15 workstreams.
 
-| Order | Work package / issue | Required remaining outcome |
-| --- | --- | --- |
-| A1 | W02 #380 | Versioned schemas, validation, migration, protocol and recovery contracts |
-| A2 | W09 #387 | N01–N04 + PRG01–05; reconcile #375, authority, receipts, conflict safety, permissions, history and reconnect |
-| A3 | W10 #388 | Local projects, personal profile progress, room persistence adapter, IndexedDB, import/export and recovery |
-| A4 | W01 #379 | Timing drift, capacity, checkpoints/benchmarks, telemetry, CI and release hardening |
-| A5 | W07 #385 | Remaining Preact panels, favorites, snapping, multi-select, undo, step/replay, save/resume UX |
-| A6 | W13 #391 | EN/RU, WCAG manual/automated, keyboard, screen reader and device parity |
-| A7 | W14 #392 | Security/capabilities, abuse, fuzz, retention/privacy, operations and rollback |
-| B1 | W03 #381 | Mechanical families, constraints/joints, real behavior and tests |
-| B2 | W04 #382 | Electrical, pneumatic, magnetic/field families, real behavior and tests |
-| B3 | W05 #383 | At least 100 independently validated authored missions and reference solutions |
-| B4 | W08 #386 | Complete 2D/3D assets, LOD, visual polish and audio mixer/lifecycle |
-| B5 | W11 #389 | Landing, tutorial, campaign map, results, progression, resume and parity |
-| B6 | W09 #387 | N05 free co-op, N06 roles, N07 turns, N08 competition, all with recovery |
-| C1 | W06 #384 | Generator V2, meaningful diversity, stable seeds, bounded validation/corpus |
-| C2 | W12 #390 | Custom level editor, validation, publish/fork/share and moderation |
-| D | W15 #393 | Independent acceptance: 200+ useful variants, 60+ behavior families, 100+ authored missions, 4 multiplayer modes, all PRG gates, tests, stress, live production smoke and rollback |
+| Order | Work package / issue | Required remaining outcome                                                                                                                                                         |
+| ----- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1    | W02 #380             | Versioned schemas, validation, migration, protocol and recovery contracts                                                                                                          |
+| A2    | W09 #387             | N01–N04 + PRG01–05; reconcile #375, authority, receipts, conflict safety, permissions, history and reconnect                                                                       |
+| A3    | W10 #388             | Local projects, personal profile progress, room persistence adapter, IndexedDB, import/export and recovery                                                                         |
+| A4    | W01 #379             | Timing drift, capacity, checkpoints/benchmarks, telemetry, CI and release hardening                                                                                                |
+| A5    | W07 #385             | Remaining Preact panels, favorites, snapping, multi-select, undo, step/replay, save/resume UX                                                                                      |
+| A6    | W13 #391             | EN/RU, WCAG manual/automated, keyboard, screen reader and device parity                                                                                                            |
+| A7    | W14 #392             | Security/capabilities, abuse, fuzz, retention/privacy, operations and rollback                                                                                                     |
+| B1    | W03 #381             | Mechanical families, constraints/joints, real behavior and tests                                                                                                                   |
+| B2    | W04 #382             | Electrical, pneumatic, magnetic/field families, real behavior and tests                                                                                                            |
+| B3    | W05 #383             | At least 100 independently validated authored missions and reference solutions                                                                                                     |
+| B4    | W08 #386             | Complete 2D/3D assets, LOD, visual polish and audio mixer/lifecycle                                                                                                                |
+| B5    | W11 #389             | Landing, tutorial, campaign map, results, progression, resume and parity                                                                                                           |
+| B6    | W09 #387             | N05 free co-op, N06 roles, N07 turns, N08 competition, all with recovery                                                                                                           |
+| C1    | W06 #384             | Generator V2, meaningful diversity, stable seeds, bounded validation/corpus                                                                                                        |
+| C2    | W12 #390             | Custom level editor, validation, publish/fork/share and moderation                                                                                                                 |
+| D     | W15 #393             | Independent acceptance: 200+ useful variants, 60+ behavior families, 100+ authored missions, 4 multiplayer modes, all PRG gates, tests, stress, live production smoke and rollback |
 
 Current session owns specification and next persistence/recovery vertical
 slices A1–A3, coordinating W07/W09/W10; other packages can progress independently.
