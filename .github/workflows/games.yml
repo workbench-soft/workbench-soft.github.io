@@ -69,6 +69,9 @@ jobs:
           working_directory: apps/${{ matrix.app }}
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise run check
+      - name: Check Kinetic retained heap
+        if: matrix.app == 'games'
+        run: mise x -- node --expose-gc scripts/kinetic-heap-smoke.ts
       - if: matrix.app == 'games'
         run: mise run build
 
