@@ -8,7 +8,8 @@ import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 import { completedGoals } from './machine-objectives.ts';
 import { physicsResourceUsage } from './machine-physics-resources.ts';
-import { physicsEpisodeTrace } from './machine-physics-events.ts';
+import { physicsCombinedEpisodeTrace, physicsEpisodeTrace } from './machine-physics-events.ts';
+import { requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
@@ -42,7 +43,9 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
     tick++;
     won = advanceRun(live, design, id);
   }
-  const trace = physicsEpisodeTrace(live);
+  const trace = puzzle.level.goals.some((goal) => requiresLowSignalEvidence(goal.evidence))
+    ? physicsCombinedEpisodeTrace(live)
+    : physicsEpisodeTrace(live);
   return {
     ...contract,
     tick,

@@ -1,26 +1,11 @@
 import type { Body } from './machine.ts';
 import { matchesGoalEvidence } from './machine-goal-evidence.ts';
+import { combinedSignalTrace, recordLowSignal, requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
+import type { PhysicsEvent, Trace } from './machine-physics-event-types.ts';
+export type { PhysicsEvent } from './machine-physics-event-types.ts';
 
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
-type EventIdentity = Readonly<{ sourceId: string; targetId: string; tick: number }>;
-export type PhysicsEvent = EventIdentity &
-  (
-    | { readonly type: 'contact' | 'field' }
-    | {
-        readonly type: 'signal-high';
-        readonly sourcePort: 'signal-out';
-        readonly targetPort: 'signal-in' | 'set' | 'reset';
-      }
-    | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
-  );
-type Trace = {
-  tick: number;
-  events: PhysicsEvent[];
-  endTicks: number[];
-  lastEpisode: Map<string, number>;
-  truncated: boolean;
-};
 
 const traces = new WeakMap<Body[], Trace>();
 
@@ -42,7 +27,9 @@ export function recordPhysicsEvent(
   signalPort: 'signal-in' | 'set' | 'reset' = 'signal-in',
 ) {
   const trace = traces.get(items);
-  if (!trace || sourceId === targetId || trace.truncated) return;
+  if (!trace || sourceId === targetId) return;
+  if (type === 'signal-low') return recordLowSignal(items, trace.tick, sourceId, targetId, signalPort);
+  if (trace.truncated) return;
   // IDs exclude the separator. Sustained interaction is one episode; a
   // subsequent interaction after a gap gets its own start tick.
   if (type === 'transmission-load' && sourceId > targetId) [sourceId, targetId] = [targetId, sourceId];
@@ -71,10 +58,13 @@ export function recordPhysicsEvent(
 
 export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
   const trace = traces.get(items);
-  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated, trace.endTicks, trace.tick);
+  if (!trace) return false;
+  const data = requiresLowSignalEvidence(rule)
+    ? combinedSignalTrace(items, trace.events, trace.endTicks, trace.truncated)
+    : trace;
+  return matchesGoalEvidence(rule, data.events, data.truncated, data.endTicks, trace.tick);
 }
 
-// A truncated trace is not complete evidence for an absence or ordering claim.
 export function physicsEventTrace(items: Body[]) {
   const trace = traces.get(items);
   return {
@@ -85,8 +75,7 @@ export function physicsEventTrace(items: Body[]) {
   };
 }
 
-// V2 diagnostic episodes retain observed duration without changing the
-// original V1 event snapshots consumed by existing clients and tests.
+// V2 retains episode duration without changing V1 snapshots.
 export function physicsEpisodeTrace(items: Body[]) {
   const trace = traces.get(items);
   return {
@@ -94,5 +83,16 @@ export function physicsEpisodeTrace(items: Body[]) {
     tick: trace?.tick ?? 0,
     truncated: trace?.truncated ?? false,
     events: trace?.events.map((event, index) => ({ ...event, endTick: trace.endTicks[index] })) ?? [],
+  };
+}
+
+export function physicsCombinedEpisodeTrace(items: Body[]) {
+  const trace = traces.get(items);
+  const data = combinedSignalTrace(items, trace?.events ?? [], trace?.endTicks ?? [], trace?.truncated ?? false);
+  return {
+    schemaVersion: 3 as const,
+    tick: trace?.tick ?? 0,
+    truncated: data.truncated,
+    events: data.events.map((event, index) => ({ ...event, endTick: data.endTicks[index] })),
   };
 }

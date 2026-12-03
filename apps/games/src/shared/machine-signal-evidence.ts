@@ -3,7 +3,7 @@ import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import type { SignalNode } from './machine-signal-order.ts';
 
-// Observe the high inputs actually available to a node at evaluation time.
+// Observe the connected inputs actually available to a node at evaluation time.
 // This is not a claim that every high input caused its output to become high.
 export function signalReadRecorder(items: Body[], nodes: SignalNode[]) {
   const inputs = new Map<string, { source: Body; port: 'signal-in' | 'set' | 'reset' }[]>();
@@ -24,7 +24,7 @@ export function signalReadRecorder(items: Body[], nodes: SignalNode[]) {
     const sources = inputs.get(id);
     if (!sources) return;
     for (const { source, port } of sources) {
-      if (active.has(source.id)) recordPhysicsEvent(items, 'signal-high', source.id, id, port);
+      recordPhysicsEvent(items, active.has(source.id) ? 'signal-high' : 'signal-low', source.id, id, port);
     }
   };
 }
