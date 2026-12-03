@@ -1782,12 +1782,11 @@
                               ? 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.'
                               : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent =
-          sampling
-            ? 'Sampling mode · click the source on the image'
-            : source
-              ? 'Source set · drag to clone, or sample again'
-              : 'No source yet · sample a point first';
+        $('cloneState').textContent = sampling
+          ? 'Sampling mode · click the source on the image'
+          : source
+            ? 'Source set · drag to clone, or sample again'
+            : 'No source yet · sample a point first';
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
         const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
@@ -1822,7 +1821,11 @@
         hoverLock.axis = null;
         tool = t;
         transformBounds =
-          t === 'transform' ? (selected && selectionBounds ? selectionBounds : pixelBounds(activeLayer().canvas)) : null;
+          t === 'transform'
+            ? selected && selectionBounds
+              ? selectionBounds
+              : pixelBounds(activeLayer().canvas)
+            : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
@@ -2012,7 +2015,11 @@
       function refreshTransformFrame() {
         const frame = $('transformFrame');
         const b =
-          gesture?.kind === 'transform' ? gesture.bounds : selected && selectionBounds ? selectionBounds : transformBounds;
+          gesture?.kind === 'transform'
+            ? gesture.bounds
+            : selected && selectionBounds
+              ? selectionBounds
+              : transformBounds;
         frame.hidden = tool !== 'transform' || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
