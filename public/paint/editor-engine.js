@@ -75,7 +75,7 @@ import { extractSmartObject } from './modules/smart-object-extraction.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
-import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
+import { selectionPath, shape } from './modules/drawing-paths.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
@@ -1846,8 +1846,8 @@ function composite(before, erase, opacity, region = null) {
   renderDocument(region);
 }
 function freehandStroke(a, b, g) {
-  if (g.kind === 'brush' && g.feather > 0) paintFeatheredSegment(lc, a, b, g.width, g.color, g.feather);
-  else stroke(lc, a, b, g.width, g.color);
+  const feather = g.kind === 'brush' ? g.feather : 0;
+  paintFeatheredSegment(lc, a, b, g.width, g.color, feather);
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function start(e) {
