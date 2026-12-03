@@ -6,12 +6,19 @@ import { registerPaintPort } from './paint-port-registry.js';
  * @param {EventTarget} target
  * @param {object} commands
  * @param {LayerControlsState} initial
+ * @param {() => void} [releaseNative]
  */
-export function publishLayerControls(target, commands, initial) {
+export function publishLayerControls(target, commands, initial, releaseNative = () => {}) {
   let state = initial;
   const listeners = new Set();
+  let reactOwned = false;
   const port = {
     commands,
+    claimReact() {
+      if (reactOwned) return;
+      reactOwned = true;
+      releaseNative();
+    },
     getState: () => state,
     subscribe(listener) {
       listeners.add(listener);
@@ -20,6 +27,7 @@ export function publishLayerControls(target, commands, initial) {
   };
   const unregister = registerPaintPort(target, 'layer-controls', port);
   return {
+    isReactOwned: () => reactOwned,
     update(next) {
       if (Object.keys(next).every((key) => next[key] === state[key])) return;
       state = next;

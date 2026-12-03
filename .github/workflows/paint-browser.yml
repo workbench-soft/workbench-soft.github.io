@@ -51,9 +51,10 @@ jobs:
         run: node scripts/paint-browser-check.mjs
       - name: Build Paint without the rest of the website
         run: mise x -- pnpm paint:build
-      - name: Test the shared local React editor
+      - name: Test the shared local React editor without external network
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
           PAINT_BROWSER_ROOT: dist-paint
+          PAINT_BROWSER_OFFLINE: '1'
         run: node scripts/paint-browser-check.mjs

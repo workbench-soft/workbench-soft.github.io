@@ -4,7 +4,7 @@ import type { RunCheckpoint } from '../src/shared/machine-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
 import { drainImpact } from '../src/shared/machine-impacts.ts';
 import type { MachinePhase } from '../src/shared/machine-phase.ts';
-import { framePoses } from './machine-frame.ts';
+import { deltaFramePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
@@ -83,7 +83,7 @@ export class MachineSimulation {
       frame: ++this.frame,
       ...this.outcome,
       impact: drainImpact(this.live),
-      live: framePoses(this.live),
+      live: deltaFramePoses(this.live, this.frame),
     });
     if (Date.now() - this.lastCheckpoint >= 4000) {
       this.lastCheckpoint = Date.now();
