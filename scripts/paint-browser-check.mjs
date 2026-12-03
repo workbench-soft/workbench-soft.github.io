@@ -77,7 +77,7 @@ try {
   await page.locator('[data-tool="transform"]').click();
   await audit('Move tool');
   await page.locator('[data-tool="brush"]').click();
-  if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactLayers(page);
+  if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactLayers(browser, url);
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
