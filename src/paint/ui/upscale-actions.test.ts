@@ -30,7 +30,7 @@ describe('Paint upscale action routing', () => {
     }
     for (const id of ['seedvr2Resolution', 'seedvr2Maximum']) {
       dispatchUpscaleAction(actions, 'input', id, '2048');
-      dispatchUpscaleAction(actions, 'change', id, id === 'seedvr2Half' ? false : '2');
+      dispatchUpscaleAction(actions, 'change', id, id === 'seedvr2Half' ? false : id === 'upscaleModel' ? 'general' : '2');
     }
     for (const id of ['seedvr2Half', 'upscaleModel', 'upscaleFactor']) {
       dispatchUpscaleAction(actions, 'input', id, '2048');
@@ -42,7 +42,7 @@ describe('Paint upscale action routing', () => {
       ['resolution', '2048'],
       ['maximum', '2048'],
       ['half', false],
-      ['model', '2'],
+      ['model', 'general'],
       ['factor', '2'],
     ]);
     expect(actions.start).not.toHaveBeenCalled();
