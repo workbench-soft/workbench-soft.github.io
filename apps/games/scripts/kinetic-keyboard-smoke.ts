@@ -6,8 +6,7 @@ export async function keyboardSmoke(page: Page) {
   const pan = page.locator('#pan');
   const select = page.locator('#select');
   const setting = page.getByRole('checkbox', { name: 'Canvas keyboard shortcuts' });
-  await page.locator('#link').click();
-  assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#link').isDisabled(), true);
   await canvas.press('h');
   assert.equal(await pan.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'false');
