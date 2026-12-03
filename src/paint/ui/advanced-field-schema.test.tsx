@@ -10,7 +10,14 @@ describe('Paint advanced field schema', () => {
     for (const field of advancedFields) {
       expect(ids.filter((id) => id === field.id)).toHaveLength(1);
     }
-    expect(advancedFields).toHaveLength(18);
+    expect(advancedFields).toHaveLength(19);
+    expect(advancedFields.find((field) => field.id === 'selectionFeather')).toMatchObject({
+      kind: 'number',
+      initial: '0',
+      min: '0',
+      max: '64',
+      step: '1',
+    });
     expect(html).toContain('aria-describedby="smartHelp"');
     expect(html).toContain('max="10000"');
     expect(html).toContain('list="textFonts"');
@@ -21,6 +28,7 @@ describe('Paint advanced field schema', () => {
     expect(state.moveAutoSelect.value).toBe(true);
     expect(state.smartMethod.value).toBe('fast');
     expect(state.textContent.value).toBe('');
+    expect(state.selectionFeather.value).toBe('0');
     state.smartMethod.value = 'ai';
     expect(initialAdvancedState().smartMethod.value).toBe('fast');
     for (const field of advancedFields.filter((item) => item.kind === 'select')) {
