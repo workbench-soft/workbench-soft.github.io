@@ -28,6 +28,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
+  if (spec.winch) return new CylinderGeometry(14, 14, 8, 24).rotateX(Math.PI / 2);
   if (kind === 'liftingBlock') {
     const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));
     const detail = mergeGeometries(wheels);
