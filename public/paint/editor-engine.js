@@ -60,6 +60,7 @@ import { publishFileCommandPort } from './modules/file-command-port.js';
 import { publishViewportPort } from './modules/viewport-command-port.js';
 import { publishLayerPort } from './modules/layer-command-port.js';
 import { publishLayerControls } from './modules/layer-controls-port.js';
+import { layerBlends, bindNativeLayerControls } from './modules/layer-commands.js';
 import { publishToolPalette } from './modules/tool-palette-port.js';
 import { bindToolSettings } from './modules/tool-settings-port.js';
 import { bindAdvancedSettings, applyAdvancedField } from './modules/advanced-settings-port.js';
@@ -211,7 +212,7 @@ let recoveryId = makeProjectId(),
 let recoveryDb,
   recoveryReady = false;
 const recoveryView = createRecoveryView($('recoveryEnabled'), $('resetOriginal'), setRecoveryEnabled, resetOriginal);
-const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
+const blendModes = new Set(layerBlends.map((option) => option.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
 const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
 function newLayer(name, w = image.width, h = image.height) {
@@ -408,35 +409,37 @@ function addLayer(canvas, name) {
     activeId = item.id;
   });
 }
-$('layerAdd').onclick = () => addLayer();
-$('layerDuplicate').onclick = () =>
-  changeLayers(() => {
-    if (!layerRoom()) return false;
-    const original = activeLayer();
-    const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
-    delete item.objectSourceKey;
-    layers = layers.slice();
-    layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
-    activeId = item.id;
-  });
-$('layerRename').onclick = renameLayer;
-$('layerMerge').onclick = () =>
-  changeLayers(() => {
-    const merged = mergeDown(layers, activeId, makeCanvas);
-    if (!merged) return false;
-    layers = merged.layers;
-    activeId = merged.activeId;
-    say('Layers merged. Undo restores both original layers.');
-  });
-$('layerDelete').onclick = () =>
-  changeLayers(() => {
-    if (layers.length === 1 || activeLayer().locked) return false;
-    const index = layers.findIndex((item) => item.id === activeId);
-    layers = layers.filter((item) => item.id !== activeId);
-    activeId = layers[Math.min(index, layers.length - 1)].id;
-  });
-$('layerUp').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id);
-$('layerDown').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id);
+const layerControlCommands = {
+  layerAdd: () => addLayer(),
+  layerDuplicate: () =>
+    changeLayers(() => {
+      if (!layerRoom()) return false;
+      const original = activeLayer();
+      const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
+      delete item.objectSourceKey;
+      layers = layers.slice();
+      layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+      activeId = item.id;
+    }),
+  layerRename: renameLayer,
+  layerMerge: () =>
+    changeLayers(() => {
+      const merged = mergeDown(layers, activeId, makeCanvas);
+      if (!merged) return false;
+      layers = merged.layers;
+      activeId = merged.activeId;
+      say('Layers merged. Undo restores both original layers.');
+    }),
+  layerDelete: () =>
+    changeLayers(() => {
+      if (layers.length === 1 || activeLayer().locked) return false;
+      const index = layers.findIndex((item) => item.id === activeId);
+      layers = layers.filter((item) => item.id !== activeId);
+      activeId = layers[Math.min(index, layers.length - 1)].id;
+    }),
+  layerUp: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id),
+  layerDown: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id),
+};
 function setLayerBlend(blend) {
   if (blendModes.has(blend)) changeLayers(() => replaceActive({ blend }));
 }
@@ -448,10 +451,14 @@ function setLayerOpacity(percent) {
   renderDocument();
   refreshDirtyState();
 }
-$('layerBlend').onchange = () => setLayerBlend($('layerBlend').value);
-$('layerOpacity').oninput = () => setLayerOpacity(value('layerOpacity'));
-$('layerOpacity').onchange = settleOpacity;
-$('layerOpacity').onblur = settleOpacity;
+const layerControls = {
+  actions: layerControlCommands,
+  setBlend: setLayerBlend,
+  setOpacity: setLayerOpacity,
+  commitOpacity: settleOpacity,
+  blends: layerBlends,
+};
+bindNativeLayerControls($, layerControls);
 $('layerImport').onclick = () => $('layerFile').click();
 $('layerFile').onchange = (e) => {
   openFile(e.target.files[0], true);
@@ -3493,22 +3500,7 @@ fileCommandPort = publishFileCommandPort(
   { newImage, openPicker: () => $('file').click(), download, undo, redo },
   { canUndo: history.length > 0, canRedo: future.length > 0 },
 );
-layerControlsPort = publishLayerControls(
-  document,
-  {
-    actions: Object.fromEntries(
-      ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map((id) => [
-        id,
-        $(id).onclick,
-      ]),
-    ),
-    setBlend: setLayerBlend,
-    setOpacity: setLayerOpacity,
-    commitOpacity: settleOpacity,
-    blends: Array.from($('layerBlend').options, (option) => ({ value: option.value, label: option.text })),
-  },
-  layerControlState(),
-);
+layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
 aiDialog.publish(document, inpaintActions, aiFormState);
 upscaleDialog.publish(
   document,
