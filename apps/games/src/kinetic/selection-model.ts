@@ -22,7 +22,15 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 function movement(kind: Kind): string {
   const p = PARTS[kind];
   const field = fieldProfile(kind);
-  if (field) return (field.kind === 'magnet' ? 'Magnet' : 'Blower') + ' · ' + field.range * 40 + ' px range';
+  if (field) {
+    const range = field.range * 40 + ' px range';
+    const strength = field.strength + (field.legacy ? ' m/s² max acceleration' : ' N max force');
+    const mode =
+      field.kind === 'magnet'
+        ? 'Magnet · ' + field.materials?.map((material) => PARTS[material].name).join(', ')
+        : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
+    return [mode, range, strength].join(' · ');
+  }
   if (p.spring) return 'Spring (' + p.spring.frequency + ' Hz, damping ' + p.spring.damping + ')';
   if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';

@@ -166,8 +166,9 @@ is a binary coupling that can impart an engagement impulse.
 | #609 | Three electrical training missions |
 | #613 | Named SET/RESET ports, persistence and reset-priority latch |
 | #618 | Fan-out bound, endpoint highlight, diagnostics, seeded DAG verification |
+| #622 | Field inspector, causal acceptance regressions, desktop/mobile browser switch/reconnect/reset |
 
-Все 13 PR подтверждены merged. Для #618: Games/Edge/Lint/build/browser
+Все 14 PR подтверждены merged. Для #618: Games/Edge/Lint/build/browser
 успешны; финальный PR head `e75440ba8c1603a531ef0078fcc080922592b9b1`.
 Cumulative main SHA `6340b2a16dc3128259c0a601a8bdaa438fa9740c`:
 [deploy run 47215619992](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47215619992/job/144645128679)
@@ -178,9 +179,10 @@ Cumulative main SHA `6340b2a16dc3128259c0a601a8bdaa438fa9740c`:
 Ограничения: fan-out 16, live switch journal 256 событий на run;
 pressure threshold 2 кг, fixed clock/pulse/counter/debounce presets,
 reset priority SET/RESET, поля с фиксированными профилями материала и
-силы. Это игровая модель, не CFD. #622 (field inspector, acceptance
-regressions, two-client switch/reconnect browser test) ещё не merged
-на момент этого среза. Проверка live production на реальном устройстве
+силы. Это игровая модель, не CFD. #622 merged, final PR head `0fd5a4ca78779980b7ad6620fafcf77b49849081`;
+[Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs) job 144645411044,
+Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
+Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`. Проверка live production на реальном устройстве
 не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
 последних runtime изменений.
 
@@ -191,7 +193,7 @@ regressions, two-client switch/reconnect browser test) ещё не merged
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | #622 acceptance, production smoke, финальная сверка M05–M06        |
+| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
