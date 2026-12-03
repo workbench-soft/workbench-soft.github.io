@@ -37,8 +37,7 @@ export function LayerProperties({ port, store }: Props) {
           ))}
         </select>
       </label>
-      {createPortal(
-        <>
+      <label>
         Layer opacity <output id="layerOpacityValue">{opacity}%</output>
         <input
           ref={slider}

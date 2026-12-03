@@ -42,12 +42,8 @@ export function PaintLayersContents({
       >
         {list}
       </div>
-      <div className="layer-actions">
-        {actions ?? <InitialLayerActions />}
-      </div>
-      <div className="layer-actions">
-        {projectActions ?? <InitialProjectActions />}
-      </div>
+      <div className="layer-actions">{actions ?? <InitialLayerActions />}</div>
+      <div className="layer-actions">{projectActions ?? <InitialProjectActions />}</div>
       <p className="guide" id="recoveryStatus" role="status">
         {status}
       </p>
