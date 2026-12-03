@@ -38,7 +38,10 @@ export function RoomInvitations({ room }: { room: string }) {
       <summary>Invitations and access</summary>
       <label>
         Invitation permission
-        <select value={role} onChange={(event) => setRole(event.currentTarget.value === 'viewer' ? 'viewer' : 'editor')}>
+        <select
+          value={role}
+          onChange={(event) => setRole(event.currentTarget.value === 'viewer' ? 'viewer' : 'editor')}
+        >
           <option value="editor">Editor</option>
           <option value="viewer">Viewer (read only)</option>
         </select>
