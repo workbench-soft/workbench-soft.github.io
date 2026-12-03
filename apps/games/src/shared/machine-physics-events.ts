@@ -2,26 +2,11 @@ import type { Body } from './machine.ts';
 import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 import { combinedSignalTrace, recordLowSignal, requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
 
+import type { PhysicsEvent, Trace } from './machine-physics-event-types.ts';
+export type { PhysicsEvent } from './machine-physics-event-types.ts';
+
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
-type EventIdentity = Readonly<{ sourceId: string; targetId: string; tick: number }>;
-export type PhysicsEvent = EventIdentity &
-  (
-    | { readonly type: 'contact' | 'field' }
-    | {
-        readonly type: 'signal-high' | 'signal-low';
-        readonly sourcePort: 'signal-out';
-        readonly targetPort: 'signal-in' | 'set' | 'reset';
-      }
-    | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
-  );
-type Trace = {
-  tick: number;
-  events: PhysicsEvent[];
-  endTicks: number[];
-  lastEpisode: Map<string, number>;
-  truncated: boolean;
-};
 
 const traces = new WeakMap<Body[], Trace>();
 
