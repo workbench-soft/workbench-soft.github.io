@@ -26,6 +26,7 @@ export async function verifyFillAndEyedropper(browser, url) {
     await drag(page, { x: 400, y: 300 }, { x: 400, y: 300 });
     assert.deepEqual(await pixel(page, 400, 300), [0, 0, 255, 255]);
     assert.deepEqual(await pixel(page, 600, 300), [255, 255, 255, 255]);
+    await drag(page, { x: 400, y: 300 }, { x: 400, y: 300 });
     await page.locator('#undo').click();
     assert.deepEqual(await pixel(page, 400, 300), [255, 0, 0, 255]);
     await page.locator('#redo').click();
