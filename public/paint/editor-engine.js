@@ -29,7 +29,7 @@ import { translationRegion } from './modules/transform-region.js';
 import { createRasterTransformCache, composeAffine } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
 import { drawRasterTransform } from './modules/raster-transform.js';
-import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
+import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
 import { strokeRegion, unionRegion } from './modules/dirty-region.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
@@ -75,7 +75,8 @@ import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
 import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
-import { modifierHints } from './modules/modifier-hints.js';
+import { createPropertyPresentation } from './modules/property-presentation.js';
+import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
@@ -90,6 +91,9 @@ import {
 } from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
+const propertyPresentation = createPropertyPresentation((state, previous) =>
+  renderNativePropertyPresentation(document, state, previous),
+);
 let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
 function advancedValue(id) {
   const value = advancedSettingsPort?.getValue(id);
@@ -938,20 +942,7 @@ cloneButton.title = 'Clone stamp (C) · use Set source';
 cloneButton.setAttribute('aria-label', cloneButton.title);
 const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
 function refreshModifierHints() {
-  const active = { shift: shiftHeld, alt: altHeld, command: commandHeld, space };
-  for (const hint of $('modifierHints').children) hint.dataset.active = String(active[hint.dataset.modifier]);
-}
-function renderModifierHints() {
-  const hints = modifierHints(tool, altKey, commandKey, selections.has(tool)).map(([modifier, key, label]) => {
-    const hint = document.createElement('span');
-    hint.dataset.modifier = modifier;
-    const kbd = document.createElement('kbd');
-    kbd.textContent = key;
-    hint.append(kbd, document.createTextNode(label));
-    return hint;
-  });
-  $('modifierHints').replaceChildren(...hints);
-  refreshModifierHints();
+  propertyPresentation.setModifiers({ shift: shiftHeld, alt: altHeld, command: commandHeld, space });
 }
 function syncModifiers(e) {
   const shiftChanged = shiftHeld !== !!e.shiftKey;
@@ -1067,25 +1058,9 @@ function trackClonePointer(e) {
   if (!gesture && (['clone', 'inpaint'].includes(tool) || shiftHeld || hoverLock.axis)) scheduleHoverRefresh();
 }
 function updateGuide() {
-  $('toolName').textContent = toolNames[tool];
-  renderModifierHints();
-  $('toolGuide').textContent = toolGuide(tool, selections.has(tool), shapes.has(tool));
-  $('cloneState').hidden = tool !== 'clone';
-  $('cloneState').textContent = sampling
-    ? 'Sampling mode · click the source on the image'
-    : source
-      ? 'Source set · drag to clone, or sample again'
-      : 'No source yet · sample a point first';
+  propertyPresentation.setTool(tool, selections.has(tool), shapes.has(tool), altKey, commandKey, sampling, source);
+  refreshModifierHints();
   setPropertyButton('sample', { label: sampling ? 'Cancel sampling' : 'Set source', pressed: sampling });
-  const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
-  $('colorOption').hidden = !drawing || ['clone', 'eraser', 'inpaint'].includes(tool);
-  $('sizeOption').hidden = !drawing;
-  $('opacityOption').hidden = !drawing || tool === 'inpaint';
-  $('inpaintOptions').hidden = tool !== 'inpaint';
-  $('textOptions').hidden = tool !== 'text';
-  $('selectionModeOption').hidden = !selections.has(tool) && !['wand', 'smart'].includes(tool);
-  $('smartControls').hidden = tool !== 'smart';
-  $('moveAutoSelectOption').hidden = tool !== 'transform';
   setPropertyButton('centerMoveLayer', { hidden: tool !== 'transform' });
   setAdvancedField('smartX', { max: String(image.width - 1) });
   setAdvancedField('smartY', { max: String(image.height - 1) });
@@ -1117,12 +1092,7 @@ function choose(t, temporary = false) {
   if (cloneButton.isConnected)
     for (const b of document.querySelectorAll('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
-  $('featherOption').hidden = t !== 'clone';
-  $('brushFeatherOption').hidden = t !== 'brush';
   setPropertyButton('sample', { hidden: t !== 'clone' });
-  $('toleranceOption').hidden = t !== 'wand';
-  $('contiguousOption').hidden = t !== 'wand';
-  $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
   say(toolStatus(t, selections.has(t), shapes.has(t)));
   updateGuide();
   renderOverlay();
@@ -1136,7 +1106,7 @@ function refreshSelectionActions() {
   setPropertyButton('liftCut', { disabled: !available });
   setAdvancedField('liftFill', { disabled: !available });
   setAdvancedField('liftColor', { disabled: !available || !advancedValue('liftFill') });
-  $('liftColorOption').hidden = !advancedValue('liftFill');
+  propertyPresentation.setLiftFill(advancedValue('liftFill'));
 }
 function clearMask() {
   if (gesture || loadingProject) return;
@@ -1367,7 +1337,7 @@ function finishSmart(message) {
     (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
   }
   setPropertyButton('smartCancel', { disabled: true });
-  $('smartProgress').textContent = message;
+  propertyPresentation.setSmartProgress(message);
 }
 function cancelSmart() {
   smartRequest++;
@@ -1391,7 +1361,7 @@ function selectExistingSmartObject(p) {
     const message = hit.locked
       ? 'Object layer selected. Unlock it to move.'
       : 'Existing object selected. Press V or hold Alt and drag.';
-    $('smartProgress').textContent = message;
+    propertyPresentation.setSmartProgress(message);
     say(message);
     return true;
   }
@@ -1457,7 +1427,7 @@ function smartSelect(p, mode) {
         };
         const message = phases[data.phase];
         if (message) {
-          $('smartProgress').textContent = message;
+          propertyPresentation.setSmartProgress(message);
           say(message);
         }
         return;
@@ -1494,7 +1464,7 @@ function smartSelect(p, mode) {
     );
     smartPending = true;
     setPropertyButton('smartCancel', { disabled: false });
-    $('smartProgress').textContent = 'Identifying object…';
+    propertyPresentation.setSmartProgress('Identifying object…');
     say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
     const prompt = { id, key, w: pw, h: ph, x, y, method };
     if (smartSentKey === key) {
@@ -3546,6 +3516,7 @@ propertyActionsPort = bindPropertyActions(document, {
   deselect: clearMask,
   clear: deleteSelection,
 });
+propertyPresentation.publish(document);
 viewportCommandPort = publishViewportPort(
   document,
   { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
