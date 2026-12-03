@@ -93,8 +93,22 @@ export async function verifyCombinedHistory(browser, url) {
     const decoded = JSON.parse(saved.toString());
     assert.equal(decoded.layers[2].blend, 'multiply');
     assert.ok(decoded.layers[2].originalRaster);
+    const keys = decoded.layers.map((layer) => layer.layerKey);
+    assert.ok(
+      keys.every((key) => /^[a-f0-9]{32}$/.test(key)),
+      'persistent layer keys',
+    );
+    assert.equal(new Set(keys).size, keys.length, 'duplicate layer gets a distinct key');
     await open(saved);
     await matches(states.at(-1), 'Saved project reopened');
+    const secondDownload = page.waitForEvent('download');
+    await page.locator('#projectSave').click();
+    const reopened = JSON.parse((await readFile(await (await secondDownload).path())).toString());
+    assert.deepEqual(
+      reopened.layers.map((layer) => layer.layerKey),
+      keys,
+      'layer keys survive project reopen',
+    );
     assert.deepEqual(errors, []);
     console.log('Combined brush, pencil, masked eraser, layers, transform, history and project roundtrip passed');
   } finally {
