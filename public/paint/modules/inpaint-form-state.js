@@ -1,7 +1,9 @@
 const guides = {
   local: 'Reconstruct simple backgrounds from surrounding pixels. No upload or account required. Not prompt-based.',
-  texture: 'Copy a matching intact background patch when available; otherwise blend nearby colors. Nothing is uploaded.',
-  gemini: 'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.',
+  texture:
+    'Copy a matching intact background patch when available; otherwise blend nearby colors. Nothing is uploaded.',
+  gemini:
+    'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.',
 };
 
 function derive(state) {
@@ -43,8 +45,7 @@ export function createInpaintFormState(renderNative) {
     update,
     setField(key, value) {
       if (state.busy) return;
-      if (key === 'mode' && (!Object.hasOwn(guides, value) || (value === 'gemini' && !state.geminiAvailable)))
-        return;
+      if (key === 'mode' && (!Object.hasOwn(guides, value) || (value === 'gemini' && !state.geminiAvailable))) return;
       if (key === 'blend' && !['gentle', 'auto', 'strong', 'off'].includes(value)) return;
       if (key === 'prompt') value = String(value).slice(0, 2000);
       if (['mode', 'blend', 'prompt'].includes(key)) update({ [key]: value });
