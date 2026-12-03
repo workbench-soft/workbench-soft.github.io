@@ -2,8 +2,14 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
 export async function circuitSmoke(a: Page, b: Page) {
+  const selector = a.locator('#level');
+  const original = await selector.inputValue();
+  a.once('dialog', (dialog) => void dialog.dismiss());
+  await selector.selectOption('-14');
+  assert.equal(await selector.inputValue(), original);
+  assert.equal(await b.locator('#level').inputValue(), original);
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-14');
+  await selector.selectOption('-14');
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Light the wind');
   await a.locator('[data-kind="switchedFan"]').click();
   await a.locator('#place-center').click();
@@ -30,6 +36,8 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.locator('#mission-jump button[type="submit"]').click();
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent?.startsWith('Power lab 101 /'));
   await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1000000000100');
+  assert.equal(await a.locator('#level option[data-generated]').count(), 1);
+  assert.equal(await b.locator('#level option[data-generated]').count(), 1);
   const series = a.locator('#campaign-kind');
   const number = a.locator('#mission-number');
   await series.selectOption('training');
@@ -47,4 +55,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#mission-jump button[type="submit"]').click();
   await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '44');
+  await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '44');
+  assert.equal(await a.locator('#level option[data-generated]').count(), 0);
+  assert.equal(await b.locator('#level option[data-generated]').count(), 0);
 }

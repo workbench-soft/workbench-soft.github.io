@@ -12,6 +12,7 @@ import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
+import { updateMissionSelector } from './mission-selector-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -25,7 +26,7 @@ export function inspector(s: EditorState) {
   updateConnectionControls(s);
   updatePreciseEdit(s);
   updateLinkPicker(s);
-  el<HTMLSelectElement>('level').disabled = !s.connected;
+  updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');

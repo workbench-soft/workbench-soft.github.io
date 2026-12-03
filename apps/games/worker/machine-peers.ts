@@ -1,15 +1,13 @@
 import type { Command } from '../src/shared/machine-commands.ts';
-
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-
-export type Peer = { id: string; last: number; cursor: number; tokens?: number; member?: Participant };
+import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
 
   sockets() {
-    return this.ctx.getWebSockets().filter((ws) => ws.readyState === 1);
+    return this.ctx.getWebSockets().filter(activePeer);
   }
 
   accept(server: WebSocket, member?: Participant) {
@@ -23,7 +21,16 @@ export class MachinePeers {
     return (ws.deserializeAttachment() as Peer).member?.participantId;
   }
 
+  prune(members: Participant[]) {
+    removeInactiveMembers(this.sockets(), members);
+  }
+
+  revoke(participantId: string) {
+    for (const ws of this.sockets()) if (this.actorId(ws) === participantId) revokePeer(ws);
+  }
+
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
+    if (!activePeer(ws)) return;
     if (typeof raw !== 'string' || raw.length > 4096) return;
     let msg: Command;
     try {
@@ -65,8 +72,8 @@ export class MachinePeers {
   }
 
   send(value: unknown, ws?: WebSocket) {
-    if (ws) ws.send(JSON.stringify(value));
-    else this.broadcast(value);
+    if (!ws) this.broadcast(value);
+    else if (activePeer(ws)) ws.send(JSON.stringify(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -79,8 +86,8 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    for (const ws of this.ctx.getWebSockets()) {
-      if (ws !== except && ws.readyState === 1) {
+    for (const ws of this.sockets()) {
+      if (ws !== except) {
         try {
           ws.send(text);
         } catch {

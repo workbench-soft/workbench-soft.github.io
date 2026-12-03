@@ -1,0 +1,34 @@
+import type { Participant } from './machine-member-capability.ts';
+
+export type Peer = {
+  id: string;
+  last: number;
+  cursor: number;
+  tokens?: number;
+  member?: Participant;
+  revoked?: boolean;
+};
+
+export function activePeer(ws: WebSocket): boolean {
+  const peer = ws.deserializeAttachment() as Peer | null;
+  return ws.readyState === 1 && !!peer && !peer.revoked;
+}
+
+export function revokePeer(ws: WebSocket) {
+  const peer = ws.deserializeAttachment() as Peer | null;
+  if (!peer || peer.revoked) return;
+  ws.serializeAttachment({ ...peer, revoked: true });
+  try {
+    ws.close(1008, 'Room access revoked');
+  } catch {
+    // Attachment remains revoked even if the closing handshake fails.
+  }
+}
+
+export function removeInactiveMembers(sockets: WebSocket[], members: Participant[]) {
+  const allowed = new Set(members.map((member) => member.participantId));
+  for (const ws of sockets) {
+    const peer = ws.deserializeAttachment() as Peer | null;
+    if (peer?.member && !allowed.has(peer.member.participantId)) revokePeer(ws);
+  }
+}

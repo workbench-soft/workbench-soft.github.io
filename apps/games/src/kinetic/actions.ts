@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import { PARTS, WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
-import { el, text } from './dom.ts';
+import { text } from './dom.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { snapPoint } from './grid-snap.ts';
 
@@ -78,9 +78,6 @@ export function duplicate(s: EditorState) {
 
 export function chooseLevel(s: EditorState, next: number) {
   if (!isLevel(next) || next === s.level) return;
-  if (!confirm('Start a new mission? This replaces the shared blueprint for everyone.')) {
-    el<HTMLSelectElement>('level').value = String(s.level);
-    return;
-  }
-  if (!s.send({ t: 'level', level: next })) el<HTMLSelectElement>('level').value = String(s.level);
+  if (!s.connected || !confirm('Start a new mission? This replaces the shared blueprint for everyone.')) return;
+  s.send({ t: 'level', level: next });
 }

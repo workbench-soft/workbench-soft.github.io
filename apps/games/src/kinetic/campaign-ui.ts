@@ -4,31 +4,10 @@ import { el, text } from './dom.ts';
 import { campaignAddress, nextMission } from './campaign-navigation.ts';
 
 export function bindCampaign(s: EditorState, choose: (state: EditorState, level: number) => void) {
-  el<HTMLSelectElement>('level').addEventListener('change', () =>
-    choose(s, Number(el<HTMLSelectElement>('level').value)),
-  );
   el('next-level').addEventListener('click', () => choose(s, nextMission(s.level)));
 }
 
-function updateMissionSelect(level: number) {
-  const select = el<HTMLSelectElement>('level');
-  const current = String(level);
-  if (select.value === current) return;
-  select.querySelector('[data-generated]')?.remove();
-  if (!Array.from(select.options).some((option) => option.value === current)) {
-    const address = campaignAddress(level);
-    if (address) {
-      const label = { power: 'Power lab ', remix: 'Remix ', training: 'Mission ' }[address.kind];
-      const option = new Option(label + address.number, current);
-      option.dataset.generated = 'true';
-      select.add(option);
-    }
-  }
-  select.value = current;
-}
-
 export function updateCampaign(s: EditorState) {
-  updateMissionSelect(s.level);
   try {
     const completed = new Set<number>(JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]'));
     const address = campaignAddress(s.level);

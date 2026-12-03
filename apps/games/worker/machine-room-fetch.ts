@@ -2,6 +2,7 @@ import { membershipResponse } from './machine-member-admission.ts';
 import { admitRoomSocket } from './machine-member-socket.ts';
 import { bootstrapPrivateRoom } from './machine-private-admission.ts';
 import { inviteResponse, joinPrivateRoom } from './machine-private-invite-http.ts';
+import { rosterResponse, revokeResponse } from './machine-private-management.ts';
 import { PrivateInvites } from './machine-private-invites.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
 import type { RoomMembers } from './machine-room-members.ts';
@@ -20,6 +21,8 @@ export async function fetchMachineRoom(
     if (path.endsWith('/bootstrap')) return bootstrapPrivateRoom(request, members);
     const route = privateRoomRoute(path);
     if (!route) return new Response('Not found', { status: 404 });
+    if (route.action === '/roster') return rosterResponse(request, members);
+    if (route.action === '/revoke') return revokeResponse(request, members, (id) => peers.revoke(id));
     const invites = new PrivateInvites(storage, members);
     if (route.action === '/invite') return inviteResponse(request, members, invites);
     if (route.action === '/membership') return joinPrivateRoom(request, members, invites);

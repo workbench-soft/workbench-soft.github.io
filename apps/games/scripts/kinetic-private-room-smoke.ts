@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { revokeSmoke } from './kinetic-private-revoke-smoke.ts';
 
 async function post(page: Page, path: string, payload = {}) {
   return page.evaluate(
@@ -61,6 +62,7 @@ export async function privateRoomSmoke(page: Page) {
     }, path);
     assert.deepEqual(result.member, joined.data);
     assert.match(result.notice, /View-only/);
+    await revokeSmoke(page, guest, path, joined.data.participantId);
   } finally {
     await context.close();
   }
