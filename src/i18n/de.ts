@@ -865,8 +865,8 @@ const de: Catalog = {
     },
     games: {
       tagline: 'Partyspiele für Freunde und Familie ohne Anmeldung.',
-      lede: 'Teile einen Raumlink und zeichne, rate oder gib Hinweise auf Handy und im Browser. Ein Kindermodus ist dabei.',
-      links: ['Alle Spiele', 'Zeichnung raten', 'Zeichen-Stille-Post', 'Hinweis-Duell'],
+      lede: 'Teile einen Raumlink und zeichne, rate oder gib Hinweise auf Handy und im Browser. Ein Kindermodus ist dabei. Baue in Kinetic Studio gemeinsam Kettenreaktionen.',
+      links: ['Alle Spiele', 'Zeichnung raten', 'Zeichen-Stille-Post', 'Hinweis-Duell', 'Kinetic Studio'],
       groups: [
         {
           features: [
