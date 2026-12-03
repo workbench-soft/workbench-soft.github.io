@@ -1,14 +1,12 @@
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
 import { isTransmission, transmissionLink } from './machine-transmission-rules.ts';
+import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
 import { ropeBudget, springBudget, wireBudget, transmissionBudget } from './machine-inventory.ts';
 
-const output = (p: Part) => !!PARTS[p.kind].signal && PARTS[p.kind].signal !== 'actuator';
-const input = (p: Part) => !!PARTS[p.kind].signal && PARTS[p.kind].signal !== 'sensor';
-
 export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
-  if (output(a) && input(b)) return [a, b];
-  if (output(b) && input(a)) return [b, a];
+  if (hasSignalOutput(a.kind) && signalInputCapacity(b.kind)) return [a, b];
+  if (hasSignalOutput(b.kind) && signalInputCapacity(a.kind)) return [b, a];
   return undefined;
 }
 
@@ -31,8 +29,7 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;
-    const type = PARTS[to.kind].signal;
-    const maxInputs = type === 'not' ? 1 : type === 'and' || type === 'or' ? 2 : LIMIT;
+    const maxInputs = signalInputCapacity(to.kind);
     if (links.filter((l) => l.type === 'wire' && l.to === to.id).length >= maxInputs) return undefined;
     // Reject cycles so every circuit has a clear upstream path.
     const seen = new Set<string>();
