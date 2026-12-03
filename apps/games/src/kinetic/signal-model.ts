@@ -1,0 +1,24 @@
+import { PARTS } from '../shared/machine.ts';
+import type { EditorState } from './state.ts';
+
+export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signals'>): string | null {
+  const part = s.design.parts.find((p) => p.id === s.selected);
+  const signal = part && PARTS[part.kind].signal;
+  if (!part || !signal) return null;
+  const active = s.signals.has(part.id);
+  const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
+  const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  const progress =
+    signal === 'and'
+      ? ' · ' + count + ' / 2 inputs active'
+      : signal === 'or'
+        ? ' · ' + count + ' / ' + inputs.length + ' inputs active'
+        : signal === 'not'
+          ? inputs.length
+            ? count
+              ? ' · input on'
+              : ' · input off'
+            : ' · connect one input'
+          : '';
+  return (active ? 'Signal: active' : 'Signal: waiting') + progress;
+}
