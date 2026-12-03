@@ -21,9 +21,15 @@ export async function circuitSmoke(a: Page, b: Page) {
   const fan = await a.locator('#part-picker').inputValue();
   await a.locator('#part-picker').selectOption('challenge-sensor');
   await a.locator('#connect-selected').click();
+  assert.match(await a.locator('#connection-status').textContent(), /^First:/);
+  assert.equal(await a.locator('#connect-selected').textContent(), 'Cancel connection');
+  await a.locator('#connect-selected').click();
+  await a.locator('#connection-status').waitFor({ state: 'hidden' });
+  await a.locator('#connect-selected').click();
   await a.locator('#part-picker').selectOption(fan);
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 1');
+  await a.locator('#connection-status').waitFor({ state: 'hidden' });
   assert.equal(await b.locator('#link').isDisabled(), true);
   await b.locator('#part-picker').selectOption(fan);
   await a.locator('#play').click();
