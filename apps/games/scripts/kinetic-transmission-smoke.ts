@@ -28,6 +28,10 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.locator('#victory').waitFor({ state: 'visible' });
   for (const page of [a, b]) {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]').includes(-19));
+    await page.waitForFunction(() => {
+      const progress = document.getElementById('campaign-progress')?.textContent ?? '';
+      return /[1-9]\d* personal completions verified in this room/.test(progress);
+    });
     assert.match((await page.locator('#campaign-progress').textContent()) ?? '', /missions completed on this device/);
   }
   const shared = (await a.locator('#campaign-progress').textContent())?.match(/(\d+) missions completed in this room/);
