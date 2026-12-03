@@ -3,7 +3,7 @@ import type { Blueprint, Kind, Part } from '../shared/machine.ts';
 import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
 import { SoundEffects } from './sound.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import type { GridStep } from './grid-snap.ts';
 
 import type { Participant } from '../shared/machine-participant.ts';
@@ -77,11 +77,11 @@ export class EditorState {
 
   send(value: object) {
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
-      text('notice', 'Connecting to the room. Please try again when connected.');
+      updateFeedback('notice', 'Connecting to the room. Please try again when connected.');
       return false;
     }
     if (this.member?.role === 'viewer' && (!('t' in value) || value.t !== 'cursor')) {
-      text('notice', 'View-only member cannot edit.');
+      updateFeedback('notice', 'View-only member cannot edit.');
       return false;
     }
     this.socket.send(JSON.stringify(value));

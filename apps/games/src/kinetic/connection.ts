@@ -1,5 +1,5 @@
 import type { EditorState } from './state.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { finish } from './pointer-input.ts';
 import { type Incoming } from './protocol.ts';
@@ -36,7 +36,7 @@ function openSocket(s: EditorState) {
   );
   s.socket = socket;
   socket.addEventListener('open', () => {
-    text('status', 'Synchronizing…');
+    updateFeedback('status', 'Synchronizing…');
     inspector(s);
   });
   socket.addEventListener('close', () => {

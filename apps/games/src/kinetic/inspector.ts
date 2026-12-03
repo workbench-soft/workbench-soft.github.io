@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import type { Kind } from '../shared/machine.ts';
 import { updatePartBudget } from './part-budget-ui.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { updateSignalStatus } from './signal-status.ts';
@@ -39,7 +39,7 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   s.placement = kind;
   s.firstLink = '';
   s.ghost = null;
-  text(
+  updateFeedback(
     'notice',
     kind
       ? 'Click the workbench to place a ' + kind + '.'
