@@ -13,6 +13,8 @@ export type Incoming =
       design: Blueprint;
       live: Body[];
       running: boolean;
+      runId?: string;
+      switchRevision?: number;
       phase?: MachinePhase;
       count: number;
       level: number;
