@@ -1,5 +1,5 @@
 import type { EditorState } from './state.ts';
-import { PARTS, type Kind } from '../shared/machine.ts';
+import type { Kind } from '../shared/machine.ts';
 import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
 import { type Tool } from './state.ts';
@@ -9,22 +9,14 @@ import { updateSignalStatus } from './signal-status.ts';
 import { updatePreciseEdit } from './precise-edit.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
+import { updateSelection } from './selection-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  text('selection', p ? PARTS[p.kind].name + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
-  const picker = el<HTMLSelectElement>('part-picker');
-  const key = JSON.stringify(s.design.parts.map(({ id, kind }) => [id, kind]));
-  if (key !== s.partListKey) {
-    s.partListKey = key;
-    picker.replaceChildren(
-      new Option('Choose a part', ''),
-      ...s.design.parts.map(
-        (item, i) => new Option(`${i + 1}. ${PARTS[item.kind].name}${locked(item.id) ? ' (locked)' : ''}`, item.id),
-      ),
-    );
-  }
-  picker.value = s.selected;
+  updateSelection(s, (id) => {
+    s.selected = id;
+    inspector(s);
+  });
   const canEdit = s.connected && !s.running;
   const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
   el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);

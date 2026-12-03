@@ -3,6 +3,7 @@
 @import './kinetic/library.css';
 @import './kinetic/workbench.css';
 @import './kinetic/inspector.css';
+@import './kinetic/selection.css';
 @import './kinetic/tablet.css';
 @import './kinetic/mobile.css';
 @import './kinetic/missions.css';

@@ -11,7 +11,8 @@
     padding: 5px;
     overflow: auto;
   }
-  .inspector > * {
+  .inspector > *,
+  #selection-panel > * {
     flex: none;
   }
   .inspector > button {

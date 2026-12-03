@@ -1,0 +1,40 @@
+import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { locked } from '../shared/machine-levels.ts';
+
+export type SelectionOption = { id: string; label: string };
+export type SelectionDetails = {
+  name: string;
+  locked: boolean;
+  size: string;
+  movement: string;
+  friction: number;
+  restitution: number;
+};
+
+export function selectionOptions(parts: Part[]): SelectionOption[] {
+  return parts.map((part, i) => ({
+    id: part.id,
+    label: i + 1 + '. ' + PARTS[part.kind].name + (locked(part.id) ? ' (locked)' : ''),
+  }));
+}
+
+function movement(kind: Kind): string {
+  const p = PARTS[kind];
+  if (p.transmission || p.pivot) return 'Pivoting';
+  if (p.motor !== undefined) return 'Motor-driven';
+  if (p.signal === 'sensor') return 'Sensor';
+  return p.fixed ? 'Fixed' : 'Dynamic';
+}
+
+export function selectionDetails(part: Part | undefined): SelectionDetails | null {
+  if (!part) return null;
+  const p = PARTS[part.kind];
+  return {
+    name: p.name,
+    locked: locked(part.id),
+    size: p.w + ' × ' + p.h + ' px',
+    movement: movement(part.kind),
+    friction: p.friction ?? 0.45,
+    restitution: p.restitution ?? 0.18,
+  };
+}

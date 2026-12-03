@@ -6,6 +6,7 @@ import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
 import { inverterSmoke } from './kinetic-inverter-smoke.ts';
 import { librarySmoke } from './kinetic-library-smoke.ts';
+import { selectionSmoke } from './kinetic-selection-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -40,6 +41,7 @@ try {
   await a.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x + 10);
   await b.locator('#part-picker').selectOption(partId);
   assert.equal(Number(await b.locator('#pos-x').textContent()), x + 10);
+  await selectionSmoke(a, b, partId);
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
   await b.locator('#pause').click();
