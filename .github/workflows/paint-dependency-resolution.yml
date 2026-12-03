@@ -14,7 +14,12 @@ jobs:
       - name: Resolve pinned editor dependencies
         run: |
           mise x -- pnpm add --save-exact --lockfile-only --ignore-scripts @astrojs/react react@19 react-dom@19 zustand@5 lucide-react @radix-ui/react-dialog @radix-ui/react-dropdown-menu yjs@13 y-websocket y-indexeddb
-          mise x -- pnpm add --save-dev --save-exact --lockfile-only --ignore-scripts @types/react@19 @types/react-dom@19
+          mise x -- pnpm add --save-dev --save-exact --lockfile-only --ignore-scripts @types/react@19 @types/react-dom@19 @emnapi/runtime@1.11.3
+      - name: Verify Astro checker with compatible runtime
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm astro check
       - name: Print generated dependency manifests
+        if: always()
         run: |
           node --input-type=module -e 'import fs from "node:fs"; for (const name of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) { const lines = fs.readFileSync(name, "utf8").split("\n"); for (let i = 0; i < lines.length; i += 40) console.log("PAINT_MANIFEST " + JSON.stringify({name, i, lines: lines.slice(i, i + 40)})); }'
