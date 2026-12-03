@@ -58,6 +58,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.transmission ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#182b40" />
+          {p.clutch ? <path d="M42 32h16M50 24v16" stroke="#f8f2cd" strokeWidth="2" /> : null}
           <circle
             cx="50"
             cy="32"

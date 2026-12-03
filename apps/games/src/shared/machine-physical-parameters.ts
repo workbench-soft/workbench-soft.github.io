@@ -38,6 +38,8 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange(name, spec[name])) return name;
   }
   if (spec.round && spec.w !== spec.h) return 'round dimensions';
+  if (spec.clutch && (spec.transmission !== 'belt' || spec.signal !== 'actuator' || spec.drive !== undefined))
+    return 'clutch configuration';
   if (spec.driveTorque !== undefined) {
     if (!inRange('driveTorque', spec.driveTorque)) return 'driveTorque';
     if (!spec.transmission || spec.drive === undefined) return 'driveTorque motor';

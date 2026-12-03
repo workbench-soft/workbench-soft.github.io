@@ -5,6 +5,7 @@ import { MECHANICAL } from './machine-authored-transmissions.ts';
 import { LOGIC } from './machine-authored-logic.ts';
 import { CIRCUITS } from './machine-authored-circuits.ts';
 import { POWERED } from './machine-authored-powered.ts';
+import { CLUTCH_MISSION } from './machine-authored-clutch.ts';
 import { SPRING_MISSIONS } from './machine-authored-springs.ts';
 import { TORQUE_MISSIONS } from './machine-authored-torque.ts';
 import { WINCH_MISSIONS } from './machine-authored-winch.ts';
@@ -75,6 +76,7 @@ export const AUTHORED = [
   ...HAMSTER_MISSIONS,
   ...SPRING_MISSIONS,
   ...TORQUE_MISSIONS,
+  CLUTCH_MISSION,
   ...FIELD_MISSIONS,
 ] as const;
 

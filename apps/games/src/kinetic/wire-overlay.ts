@@ -16,7 +16,8 @@ export function paintConnections(s: EditorState) {
     const b = s.current.get(l.to);
     if (!a || !b) continue;
     if (isTransmission(l)) {
-      paintTransmission(g, a, b, l, s.scale);
+      const disengaged = [a, b].some((p) => PARTS[p.kind].clutch && !s.signals.has(p.id));
+      paintTransmission(g, a, b, l, s.scale, disengaged);
       continue;
     }
     if (isHoistType(l.type)) {

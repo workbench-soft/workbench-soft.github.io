@@ -16,6 +16,12 @@ function rotor(name: string, diameter: number, color: string, transmission: 'gea
 
 export const TRANSMISSIONS = {
   ...TORQUE_DRIVES,
+  beltClutch: {
+    ...rotor('Signal-controlled belt clutch', 64, '#b7a4d9', 'belt'),
+    signal: 'actuator',
+    clutch: true,
+    detail: 'Connect belts and a signal input. High engages the belts; low releases them so loads coast freely.',
+  } as PartSpec,
   gearDrive: rotor('Motor gear', 64, '#e3b879', 'gear', 3),
   gearSmall: rotor('Small gear', 48, '#b5c5da', 'gear'),
   gearLarge: rotor('Large gear', 96, '#9eb9cf', 'gear'),
