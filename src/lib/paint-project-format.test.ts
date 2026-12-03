@@ -91,7 +91,7 @@ describe('Recovery encoding', () => {
     const second = await encode({ ...metadata, canvas, id: 2, layerKey, opacity: 0.5 });
     expect(encodes).toBe(1);
     expect(first.png).toBe(blob);
-    expect(first.layerKey).toBe(layerKey);
+    expect(first).toMatchObject({ layerKey });
     expect(second).toEqual({ ...metadata, layerKey, opacity: 0.5, png: blob });
   });
 });
