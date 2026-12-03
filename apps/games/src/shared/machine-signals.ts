@@ -10,7 +10,7 @@ export function signalPath(items: Body[], model: Body) {
   const path: Body[] = [];
   for (let parent = provenance?.get(model.id); parent && path.length < 240; parent = provenance?.get(parent.id))
     path.push(parent);
-  return path.reverse();
+  return path.toReversed();
 }
 export const activeSignals = (items: Body[]): string[] => [...(states.get(items) ?? [])];
 
