@@ -44,7 +44,7 @@ export class BackupStorage {
     try {
       await done;
     } catch (error) {
-      if (full) throw new Error('Backup limit reached. Export and remove an older backup first.');
+      if (full) throw new Error('Backup limit reached. Export and remove an older backup first.', { cause: error });
       throw error;
     }
     return entry;
