@@ -1,4 +1,4 @@
-import { DistanceJoint, World } from 'planck';
+import { World } from 'planck';
 import { STEP, WORLD, type Body, type Link } from './machine.ts';
 import { trackImpacts } from './machine-impacts.ts';
 import { trackContacts } from './machine-contacts.ts';
@@ -7,6 +7,7 @@ import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
 import { connectTransmissions } from './machine-transmission-physics.ts';
 import { connectHoists } from './machine-hoist-physics.ts';
+import { connectSprings } from './machine-spring-physics.ts';
 import { connectRopes } from './machine-rope-physics.ts';
 import { configureSignals } from './machine-signals.ts';
 
@@ -18,22 +19,7 @@ const simulations = new WeakMap<Body[], Simulation>();
 function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
   const entries = createEntries(world, items);
-  const byId = new Map(entries.map(({ model, body }) => [model.id, body]));
-  for (const link of links) {
-    if (link.type) continue;
-    const a = byId.get(link.from);
-    const b = byId.get(link.to);
-    if (!a || !b || a === b || (!a.isDynamic() && !b.isDynamic())) continue;
-    const joint = new DistanceJoint(
-      { frequencyHz: 3, dampingRatio: 0.55, collideConnected: true },
-      a,
-      b,
-      a.getWorldCenter(),
-      b.getWorldCenter(),
-    );
-    joint.setLength(Math.max(12, link.length) / PPM);
-    world.createJoint(joint);
-  }
+  connectSprings(world, entries, links);
   const updateWinches = connectRopes(world, entries, links);
   connectHoists(world, entries, links);
   connectTransmissions(world, entries, links, items);

@@ -20,6 +20,7 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 
 function movement(kind: Kind): string {
   const p = PARTS[kind];
+  if (p.spring) return 'Spring (' + p.spring.frequency + ' Hz, damping ' + p.spring.damping + ')';
   if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)
