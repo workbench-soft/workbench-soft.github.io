@@ -20,10 +20,12 @@ export class BackupStorage {
 
   async list(): Promise<SavedBackup[]> {
     const records = await result(this.db.transaction(STORE, 'readonly').objectStore(STORE).getAll());
-    return records.map((record) => {
-      if (!isCommandId(record?.id)) throw new Error('Invalid backup ID');
-      return { id: record.id as string, backup: decodeBackup(record.backup) };
-    }).toSorted((a, b) => b.backup.savedAt - a.backup.savedAt);
+    return records
+      .map((record) => {
+        if (!isCommandId(record?.id)) throw new Error('Invalid backup ID');
+        return { id: record.id, backup: decodeBackup(record.backup) };
+      })
+      .toSorted((a, b) => b.backup.savedAt - a.backup.savedAt);
   }
 
   async add(value: BlueprintBackup) {
