@@ -5,6 +5,7 @@ import { levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 import { completedGoals } from './machine-objectives.ts';
+import { physicsResourceUsage } from './machine-physics-resources.ts';
 import { physicsEpisodeTrace } from './machine-physics-events.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
@@ -39,6 +40,7 @@ export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_T
     tick,
     won,
     completedGoals: completedGoals(live),
+    resources: physicsResourceUsage(live),
     traceTruncated: trace.truncated,
     recentEvents: trace.events.slice(-16),
     // Failed references carry a complete bounded replay recipe, not just poses.
