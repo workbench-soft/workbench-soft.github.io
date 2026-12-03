@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
-import { openDB } from 'idb';
+import { openDB, type IDBPObjectStore } from 'idb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   deleteRecoveryProject,
@@ -9,6 +9,9 @@ import {
   runRecoveryTransaction,
   writeRecoveryProject,
 } from '../../public/paint/modules/recovery-store.js';
+
+type ReadStore = IDBPObjectStore<unknown, ['drafts'], 'drafts', 'readonly'>;
+type WriteStore = IDBPObjectStore<unknown, ['drafts'], 'drafts', 'readwrite'>;
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()));
 afterEach(() => vi.unstubAllGlobals());
@@ -25,7 +28,7 @@ describe('Paint recovery database integration', () => {
     const db = await openRecoveryDatabase();
     try {
       expect(await listRecoveryDrafts(db, 'other')).toEqual([{ id: 'legacy', updated: 1 }]);
-      expect(await runRecoveryTransaction(db, 'readonly', (store) => store.get('legacy'))).toEqual({
+      expect(await runRecoveryTransaction(db, 'readonly', (store: ReadStore) => store.get('legacy'))).toEqual({
         id: 'legacy',
         updated: 1,
         project: { version: 1 },
@@ -39,7 +42,7 @@ describe('Paint recovery database integration', () => {
     const db = await openRecoveryDatabase();
     try {
       const save = (id: string, updated: number, name: string) =>
-        runRecoveryTransaction(db, 'readwrite', (store) =>
+        runRecoveryTransaction(db, 'readwrite', (store: WriteStore) =>
           writeRecoveryProject(store, { id, updated, name, project: { version: 1 } }),
         );
       await save('old', 1, 'Old');
@@ -49,7 +52,7 @@ describe('Paint recovery database integration', () => {
         { id: 'old', updated: 1, name: 'Old' },
       ]);
       expect(await listRecoveryDrafts(db, 'new')).toEqual([{ id: 'old', updated: 1, name: 'Old' }]);
-      await runRecoveryTransaction(db, 'readwrite', (store) => deleteRecoveryProject(store, 'new'));
+      await runRecoveryTransaction(db, 'readwrite', (store: WriteStore) => deleteRecoveryProject(store, 'new'));
       expect(await db.get('drafts', 'new')).toBeUndefined();
       expect(await db.get('drafts', 'recent-meta:new')).toBeUndefined();
       expect(await db.get('drafts', 'old')).toBeDefined();
@@ -61,11 +64,11 @@ describe('Paint recovery database integration', () => {
   it('rolls back an incomplete transaction and leaves the prior draft intact', async () => {
     const db = await openRecoveryDatabase();
     try {
-      await runRecoveryTransaction(db, 'readwrite', (store) =>
+      await runRecoveryTransaction(db, 'readwrite', (store: WriteStore) =>
         writeRecoveryProject(store, { id: 'keep', updated: 1, name: 'Original' }),
       );
       await expect(
-        runRecoveryTransaction(db, 'readwrite', async (store) => {
+        runRecoveryTransaction(db, 'readwrite', async (store: WriteStore) => {
           await writeRecoveryProject(store, { id: 'keep', updated: 2, name: 'Partial' });
           throw Error('Interrupted checkpoint');
         }),
