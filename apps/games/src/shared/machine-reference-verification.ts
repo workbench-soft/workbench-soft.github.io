@@ -1,0 +1,46 @@
+import { authoredAt } from './machine-authored.ts';
+import { authoredMissionContract } from './machine-mission-contract.ts';
+import { applyEdit } from './machine-commands.ts';
+import { levelBlueprint } from './machine-levels.ts';
+import { mechanicalRunIssue } from './machine-run-validation.ts';
+import { advanceRun, createRun } from './machine-run-lifecycle.ts';
+import { completedGoals } from './machine-objectives.ts';
+import { physicsEventTrace } from './machine-physics-events.ts';
+import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
+
+export const REFERENCE_TICK_LIMIT = 900;
+
+export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_TICK_LIMIT) {
+  const puzzle = authoredAt(id);
+  const contract = await authoredMissionContract(id);
+  if (!puzzle || !contract) throw Error('Unknown authored mission');
+  if (!Number.isInteger(maxTicks) || maxTicks < 1 || maxTicks > MAX_RUN_TICKS) throw Error('Invalid reference budget');
+  const design = levelBlueprint(id);
+  for (const part of puzzle.solution) {
+    if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid reference part ' + part.id);
+  }
+  let linkIndex = 0;
+  for (const [from, to] of puzzle.solutionWires ?? []) {
+    if (!applyEdit(design, id, { t: 'link', from, to }, () => 'reference-' + ++linkIndex))
+      throw Error('Invalid reference link ' + from + ' to ' + to);
+  }
+  const issue = mechanicalRunIssue(design, id);
+  if (issue) throw Error(issue);
+  const live = createRun(design);
+  let tick = 0;
+  let won = false;
+  while (tick < maxTicks && !won) {
+    tick++;
+    won = advanceRun(live, design, id);
+  }
+  const trace = physicsEventTrace(live);
+  return {
+    ...contract,
+    tick,
+    won,
+    completedGoals: completedGoals(live),
+    traceTruncated: trace.truncated,
+    recentEvents: trace.events.slice(-16),
+    finalPoses: live.map(({ id: partId, x, y, a, vx, vy, spin }) => ({ partId, x, y, a, vx, vy, spin })),
+  };
+}
