@@ -45,6 +45,10 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
+  await page.locator('#recentFiles').click();
+  await audit('Recent files dialog');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#recoveryPanel').isVisible(), false);
   await page.locator('[data-tool="smart"]').click();
   await audit('Smart selection');
   await page.locator('[data-tool="transform"]').click();
@@ -94,6 +98,9 @@ try {
   await audit('Export dialog');
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 667 });
+  await page.locator('#recentFiles').click();
+  assert.ok(await page.locator('#recoveryPanel').evaluate((dialog) => dialog.getBoundingClientRect().right <= innerWidth));
+  await page.keyboard.press('Escape');
   await page.locator('#upscale').click();
   assert.ok(
     await page.locator('#upscaleDialog').evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth + 1),
