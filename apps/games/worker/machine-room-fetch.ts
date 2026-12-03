@@ -1,3 +1,4 @@
+import { personalCreditResponse } from './machine-credit-http.ts';
 import { membershipResponse } from './machine-member-admission.ts';
 import { admitRoomSocket } from './machine-member-socket.ts';
 import { bootstrapPrivateRoom } from './machine-private-admission.ts';
@@ -17,6 +18,7 @@ export async function fetchMachineRoom(
   sendState: (ws: WebSocket) => void,
 ): Promise<Response> {
   const path = new URL(request.url).pathname;
+  if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
     if (path.endsWith('/bootstrap')) return bootstrapPrivateRoom(request, members);
     const route = privateRoomRoute(path);
