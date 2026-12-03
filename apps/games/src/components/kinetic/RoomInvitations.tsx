@@ -50,7 +50,7 @@ export function RoomInvitations({ room }: { room: string }) {
           <button type="button" onClick={() => void copy()}>Copy invitation</button>
         </>
       )}
-      <p role="status">{status}</p>
+      <output>{status}</output>
       <RoomRoster room={room} />
     </details>
   );
