@@ -58,25 +58,38 @@ export function separateSmartEdges(pixels, repaired, nearest, w, h) {
     if (seed < 0) continue;
     const i = p * 4;
     // Remove the complete support, including faint edge remnants, in one pass.
-    background.set(repaired.subarray(i, i + 4), i);
+    for (let c = 0; c < 4; c++) background[i + c] = repaired[i + c];
     if (!pixels[i + 3]) continue;
     const core = seed === p;
     let alpha = core ? 1 : 0;
     let reference = i;
     if (pixels[i + 3] === 255 && repaired[i + 3] >= 250) {
       if (contrast(pixels, repaired, i) <= (core ? 9 : 4)) continue;
-      if (references[seed] < 0) references[seed] = strongestCore(pixels, repaired, nearest, seed, w, h);
-      reference = references[seed];
-      const edge = fringeAlpha(pixels, repaired, i, reference);
-      if (!core || edge > 0) alpha = edge;
+      const interior =
+        core &&
+        p % w > 0 &&
+        p % w < w - 1 &&
+        p >= w &&
+        p < nearest.length - w &&
+        nearest[p - 1] === p - 1 &&
+        nearest[p + 1] === p + 1 &&
+        nearest[p - w] === p - w &&
+        nearest[p + w] === p + w;
+      if (!interior) {
+        if (references[seed] < 0) references[seed] = strongestCore(pixels, repaired, nearest, seed, w, h);
+        reference = references[seed];
+        const edge = fringeAlpha(pixels, repaired, i, reference);
+        if (!core || edge > 0) alpha = edge;
+      }
     } else if (!core && pixels[i + 3] > repaired[i + 3]) {
       alpha = 1;
     }
     if (!alpha) continue;
     for (let c = 0; c < 3; c++) {
-      object[i + c] = alpha < 1 && pixels[i + 3] === 255 && repaired[i + 3] >= 250
-        ? (pixels[i + c] - (1 - alpha) * repaired[i + c]) / alpha
-        : pixels[i + c];
+      object[i + c] =
+        alpha < 1 && pixels[i + 3] === 255 && repaired[i + 3] >= 250
+          ? (pixels[i + c] - (1 - alpha) * repaired[i + c]) / alpha
+          : pixels[i + c];
     }
     object[i + 3] = Math.round(pixels[i + 3] * alpha);
     count++;
