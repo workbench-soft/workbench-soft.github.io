@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
-const connected = (page: Page) => page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+const connected = (page: Page) =>
+  page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
 
 export async function privateUiSmoke(page: Page) {
   const original = page.url();
