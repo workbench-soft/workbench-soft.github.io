@@ -4,6 +4,7 @@ import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { showSaveStatus } from './save-status-ui.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -12,19 +13,24 @@ const notice = (message: string) => updateFeedback('notice', message);
 
 export async function prepareOutbox(s: EditorState) {
   if (!s.member || s.member.role === 'viewer' || controllers.has(s) || failures.has(s)) return;
+  showSaveStatus(s, 'loading');
   try {
     const storage = await openOutbox();
     const flight = new EditFlight(s.room, s.member.participantId);
-    const controller = new DurableEditController(flight, storage, notice);
+    const controller = new DurableEditController(flight, storage, notice, (status) => showSaveStatus(s, status));
     controllers.set(s, controller);
     await controller.load();
   } catch {
     failures.add(s);
+    showSaveStatus(s, 'error');
     notice('Local edit storage is unavailable. Reload before editing.');
   }
 }
 
 export function syncOutbox(s: EditorState, socket: WebSocket) {
+  if (s.member?.role === 'viewer') return showSaveStatus(s, 'viewer');
+  if (!s.member) return showSaveStatus(s, 'legacy');
+  if (failures.has(s)) return showSaveStatus(s, 'error');
   controllers.get(s)?.snapshot(s.revision, {
     send: (command) => {
       if (s.socket !== socket || socket.readyState !== WebSocket.OPEN) throw new Error('Socket closed');
@@ -32,10 +38,13 @@ export function syncOutbox(s: EditorState, socket: WebSocket) {
     },
     reconnect: () => socket.close(),
   });
+  if (!supportsVersionedEdits(s.revision)) showSaveStatus(s, 'unsupported');
 }
 
 export function disconnectOutbox(s: EditorState) {
-  controllers.get(s)?.disconnect();
+  const controller = controllers.get(s);
+  if (controller) controller.disconnect();
+  else showSaveStatus(s, failures.has(s) ? 'error' : 'offline');
 }
 
 export function receiveEditResult(s: EditorState, value: unknown) {

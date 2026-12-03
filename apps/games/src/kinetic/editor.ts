@@ -5,6 +5,7 @@ import { inspector } from './inspector.ts';
 import { bindViewport } from './viewport.ts';
 import { bindPointers } from './pointer-input.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
+import { showSaveStatus } from './save-status-ui.ts';
 import { bindShortcuts } from './shortcuts.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
@@ -23,6 +24,7 @@ export function start() {
   state.requestFrame = () => {
     if (state.frameRequest === null) state.frameRequest = requestAnimationFrame((now) => draw(state, now));
   };
+  showSaveStatus(state, 'loading');
   bindViewport(state);
   bindPointers(state);
   bindGridSnap(state);

@@ -1,10 +1,12 @@
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
+import { disconnectOutbox } from './outbox-ui.ts';
 
 export function denyMembership(s: EditorState, message: string) {
   s.membershipDenied = true;
   s.connected = false;
+  disconnectOutbox(s);
   updateFeedback('status', 'Membership unavailable');
   updateFeedback('notice', message);
   inspector(s);

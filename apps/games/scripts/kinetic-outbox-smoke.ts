@@ -32,6 +32,7 @@ export async function outboxSmoke(page: Page) {
     await guest.locator('[data-kind="hamster"]').click();
     await guest.locator('#place-center').click();
     await guest.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+    await guest.locator('#save-status[data-status="saving"]').waitFor();
     assert.ok(dropped, 'The first durable receipt was deliberately dropped');
     assert.equal(sent.length, 1);
     const original = sent[0];
@@ -53,6 +54,7 @@ export async function outboxSmoke(page: Page) {
         db.close();
       }
     });
+    await guest.locator('#save-status[data-status="saved"]').waitFor();
     assert.ok(sent.length >= 2, 'Reload replayed the original saved envelope');
     for (const command of sent) assert.deepEqual(command, original);
     assert.equal(await guest.locator('#count').textContent(), '1 / 1');
