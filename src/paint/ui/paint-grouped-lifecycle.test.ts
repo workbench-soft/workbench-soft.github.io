@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { connectPaintPorts } from './paint-mount-lifecycle';
+import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 
 function publish(target: EventTarget, name: string, port: object) {
   target.addEventListener('paint:request-' + name, (event) => (event as CustomEvent).detail(port));
