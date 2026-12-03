@@ -26,8 +26,8 @@ function sourceMetadata(source, canvas) {
 export function validateRasterSource(source, width, height, recovery) {
   if (source === undefined) return;
   const b = source?.bounds;
-  const sw = source?.width ?? width;
-  const sh = source?.height ?? height;
+  const sw = source?.width === undefined ? width : source.width;
+  const sh = source?.height === undefined ? height : source.height;
   const m = source?.matrix;
   const png = source?.png;
   if (
