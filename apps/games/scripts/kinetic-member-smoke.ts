@@ -3,21 +3,21 @@ import type { Page } from 'playwright';
 
 export async function memberSmoke(page: Page) {
   const room = new URL(page.url()).searchParams.get('room');
-  const path = '/games/ws/machine/' + room;
+  const roomPath = '/games/ws/machine/' + room;
   const enrollment = await page.evaluate(async (path) => {
     const first = await fetch(path + '/membership', { method: 'POST' });
     const second = await fetch(path + '/membership', { method: 'POST' });
     return { first: first.status, second: second.status, member: await first.json(), resumed: await second.json() };
-  }, path);
+  }, roomPath);
   assert.equal(enrollment.first, 201);
   assert.equal(enrollment.second, 200);
   assert.equal(enrollment.member.role, 'editor');
   assert.deepEqual(enrollment.resumed, enrollment.member);
-  assert.deepEqual(Object.keys(enrollment.member).sort(), ['participantId', 'role']);
-  const cookies = await page.context().cookies(new URL(path, page.url()).href);
+  assert.deepEqual(Object.keys(enrollment.member).toSorted(), ['participantId', 'role']);
+  const cookies = await page.context().cookies(new URL(roomPath, page.url()).href);
   const cookie = cookies.find((entry) => entry.name === 'kinetic_member_v1');
   assert.ok(cookie?.httpOnly && cookie.secure && cookie.sameSite === 'Strict');
-  assert.equal(cookie.path, path);
+  assert.equal(cookie.path, roomPath);
   const welcome = () =>
     page.evaluate((path) => {
       return new Promise<{ id: string; member: { participantId: string; role: string } }>((resolve, reject) => {
@@ -28,19 +28,19 @@ export async function memberSmoke(page: Page) {
           socket.close();
           reject(new Error('Membership welcome timed out'));
         }, 5000);
-        socket.onerror = () => {
+        socket.addEventListener('error', () => {
           clearTimeout(timeout);
           reject(new Error('Membership socket failed'));
-        };
-        socket.onmessage = (event) => {
+        });
+        socket.addEventListener('message', (event) => {
           const message = JSON.parse(String(event.data));
           if (message.t !== 'welcome') return;
           clearTimeout(timeout);
           socket.close();
           resolve(message);
-        };
+        });
       });
-    }, path);
+    }, roomPath);
   const first = await welcome();
   const second = await welcome();
   assert.deepEqual(first.member, enrollment.member);
