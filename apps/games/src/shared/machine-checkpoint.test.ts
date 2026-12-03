@@ -27,17 +27,17 @@ describe('Kinetic replay checkpoints', () => {
   it('reconstructs timer state, angular velocity and contact-driven signals across multiple checkpoints', () => {
     const design = circuit();
     const live = bodies(design);
-    for (let tick = 1; tick <= 120; tick++) {
-      advanceRun(live, design, -1);
-      if ([1, 20, 40, 80, 120].includes(tick)) {
-        const resumed = replayRun(design, -1, tick);
-        expect(resumed).toEqual(live);
-        expect(activeSignals(resumed)).toEqual(activeSignals(live));
-        const reference = replayRun(design, -1, tick + 20);
-        for (let i = 0; i < 20; i++) advanceRun(resumed, design, -1);
-        expect(resumed).toEqual(reference);
-        expect(activeSignals(resumed)).toEqual(activeSignals(reference));
-      }
+    let previous = 0;
+    for (const tick of [1, 20, 40, 80, 120]) {
+      for (let i = previous; i < tick; i++) advanceRun(live, design, -1);
+      previous = tick;
+      const resumed = replayRun(design, -1, tick);
+      expect(resumed).toEqual(live);
+      expect(activeSignals(resumed)).toEqual(activeSignals(live));
+      const reference = replayRun(design, -1, tick + 20);
+      for (let i = 0; i < 20; i++) advanceRun(resumed, design, -1);
+      expect(resumed).toEqual(reference);
+      expect(activeSignals(resumed)).toEqual(activeSignals(reference));
     }
     expect(activeSignals(live)).toContain('wheel');
     expect(live[3].spin).toBeCloseTo(-2.4);
