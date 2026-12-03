@@ -68,7 +68,15 @@ export function PartIcon({ kind }: { kind: Kind }) {
           />
         </>
       ) : null}
-      {p.motor !== undefined ? (
+      {kind === 'switchedHamster' ? (
+        <>
+          <ellipse cx="48" cy="35" rx="10" ry="7" fill="#182b40" />
+          <circle cx="57" cy="31" r="6" fill="#182b40" />
+          <circle cx="55" cy="24" r="3" fill="#182b40" />
+          <path d="M67 23l-4 7h4l-3 7" stroke="#f8f2cd" fill="none" strokeWidth="2" />
+        </>
+      ) : null}
+      {p.motor !== undefined && kind !== 'switchedHamster' ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#111923" />
           <path d="M50 32 L67 32" stroke="#111923" strokeWidth="3" />
