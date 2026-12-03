@@ -82,7 +82,10 @@ export async function verifyDisconnectedIllustration(browser, url) {
       assert.deepEqual(await pixel(page, x, y), ink, 'disconnected stroke moved ' + x + ',' + y);
     }
     const detail = await pixel(page, 125, 91);
-    assert.ok(detail.every((value, i) => Math.abs(value - faint[i]) <= 2), 'faint detail retains color');
+    assert.ok(
+      detail.every((value, i) => Math.abs(value - faint[i]) <= 2),
+      'faint detail retains color',
+    );
     assert.deepEqual(await pixel(page, 130, 75), bg, 'interior remains transparent');
     assert.deepEqual(await pixel(page, 80, 11), ink, 'header untouched');
     assert.deepEqual(await pixel(page, 46, 205), ink, 'caption untouched');
