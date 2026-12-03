@@ -2451,11 +2451,15 @@
           sourceCanvas: activeLayer().canvas,
         };
         gesture = g;
+        let cancelled = false;
         try {
           moveTransform(g, end, false);
+        } catch (error) {
+          cancelled = true;
+          say('Could not transform layer: ' + error.message);
         } finally {
           gesture = null;
-          finishTransform(g, false);
+          finishTransform(g, cancelled);
           syncTemporaryTool();
         }
         return true;
@@ -4234,7 +4238,8 @@
         }
         if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (e.target.closest('button,a') && e.code === 'Space') return;
-        if (smartKeyboard(e) || moveKeyboard(e)) return;
+        if (smartKeyboard(e)) return;
+        if (moveKeyboard(e)) return;
         if (mod) {
           if (['+', '=', '-', '0', '1'].includes(key)) {
             e.preventDefault();
