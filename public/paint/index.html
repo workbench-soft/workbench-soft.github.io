@@ -777,6 +777,7 @@
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
       import { transformGeometry } from './modules/transform-geometry.js';
       import { translationRegion } from './modules/transform-region.js';
+      import { drawRasterTransform } from './modules/raster-transform.js';
       import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
@@ -2307,20 +2308,11 @@
         if (originalText) {
           const text = transformText(originalText, ...matrix);
           replaceActive({ canvas: textCanvas(text), text });
-        } else {
-          ctx.save();
-          ctx.resetTransform();
-          if (region) ctx.clearRect(region.x, region.y, region.w, region.h);
-          else ctx.clearRect(0, 0, image.width, image.height);
-          ctx.transform(...matrix);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(g.sourceCanvas, 0, 0);
-          ctx.restore();
-        }
+        } else drawRasterTransform(ctx, g.sourceCanvas, matrix, region, g.sourceBounds || g.original);
         g.bounds = bounds;
         renderDocument(region);
-        renderOverlay();
+        // Move has no raster selection overlay; only the DOM frame changes.
+        refreshTransformFrame();
       }
       function moveKeyboard(e) {
         if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending)
