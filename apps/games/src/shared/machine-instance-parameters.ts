@@ -1,4 +1,5 @@
 import type { Kind, Part } from './machine.ts';
+import { mechanicalParameters } from './machine-mechanical-settings.ts';
 
 export const INSTANCE_PARAMETER_VERSION = 1;
 export const MAX_DELAY_TICKS = 600;
@@ -16,10 +17,10 @@ export type InstanceParameter =
     }>
   | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>
   | Readonly<{
-      key: 'driveSpeed';
+      key: 'driveSpeed' | 'driveTorque' | 'springFrequency';
       kind: 'number';
       label: string;
-      unit: 'rad/s';
+      unit: 'rad/s' | 'N m' | 'Hz';
       min: number;
       max: number;
       defaultValue: number;
@@ -41,31 +42,14 @@ const manual: InstanceParameter = {
   defaultValue: false,
 };
 
-const drive = (defaultValue: number): readonly InstanceParameter[] =>
-  Object.freeze([
-    Object.freeze({
-      key: 'driveSpeed',
-      kind: 'number',
-      label: 'Drive speed (rad/s)',
-      unit: 'rad/s',
-      min: -6,
-      max: 6,
-      defaultValue,
-    } as const),
-  ]);
-
 const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   adjustableTimer: Object.freeze([Object.freeze(timer)]),
   manualSwitch: Object.freeze([Object.freeze(manual)]),
-  gearDrive: drive(3),
-  switchedGear: drive(3),
-  pulleyDrive: drive(-3),
-  switchedPulley: drive(-3),
 };
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 
 export function instanceParameters(kind: Kind): readonly InstanceParameter[] {
-  return registry[kind] ?? empty;
+  return registry[kind] ?? mechanicalParameters(kind) ?? empty;
 }
 
 export function validInstanceParameter(parameter: InstanceParameter, value: unknown): boolean {
