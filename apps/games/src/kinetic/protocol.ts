@@ -7,6 +7,7 @@ export type Incoming =
   | {
       t: 'state';
       rev?: number;
+      recoveryNotice?: string;
       editProtocol?: number;
       design: Blueprint;
       live: Body[];
