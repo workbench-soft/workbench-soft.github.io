@@ -34,9 +34,10 @@ export function applyEdit(
       changed = true;
     }
   } else if (msg.t === 'delete' && typeof msg.id === 'string' && !locked(msg.id)) {
+    if (!parts.some((p) => p.id === msg.id)) return false;
     design.parts = parts.filter((p) => p.id !== msg.id);
-    design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id && l.id !== msg.id);
-    changed = design.parts.length !== parts.length || design.links.length !== links.length;
+    design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id);
+    changed = true;
   } else if (msg.t === 'unlink' && typeof msg.id === 'string') {
     design.links = links.filter((l) => l.id !== msg.id);
     changed = design.links.length !== links.length;

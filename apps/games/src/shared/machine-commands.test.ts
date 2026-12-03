@@ -31,4 +31,28 @@ describe('Machine edits', () => {
     expect(applyEdit(design, 0, { t: 'put', part })).toBe(false);
     expect(applyEdit(design, 0, { t: 'edit', part: { ...part, id: 'part-0', kind: 'beam' } })).toBe(false);
   });
+
+  it('rejects part deletion addressed to a link without a matching part', () => {
+    const design = levelBlueprint(0);
+    const other = design.parts[0].id;
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'link', from: part.id, to: other }, () => 'spring')).toBe(true);
+    const before = structuredClone(design);
+    expect(applyEdit(design, 0, { t: 'delete', id: 'spring' })).toBe(false);
+    expect(design).toEqual(before);
+    expect(applyEdit(design, 0, { t: 'unlink', id: 'spring' })).toBe(true);
+    expect(design.links).toEqual([]);
+  });
+
+  it('preserves unrelated links with the same id as a deleted part', () => {
+    const design = levelBlueprint(0);
+    const other = { ...part, id: 'other-ball' };
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'put', part: other })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'link', from: other.id, to: design.parts[0].id }, () => part.id)).toBe(true);
+    const before = structuredClone(design.links);
+    expect(applyEdit(design, 0, { t: 'delete', id: part.id })).toBe(true);
+    expect(design.links).toEqual(before);
+    expect(design.parts.some((p) => p.id === part.id)).toBe(false);
+  });
 });
