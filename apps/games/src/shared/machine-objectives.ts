@@ -1,5 +1,6 @@
 import type { Body, Kind, Part } from './machine.ts';
 import type { Goal, Level } from './machine-level-types.ts';
+import { deliveryTolerance, validGoalTolerance } from './machine-goal-tolerances.ts';
 import { hasPhysicsEvidence } from './machine-physics-events.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
 import { drivenThrough } from './machine-transmission-evidence.ts';
@@ -9,6 +10,7 @@ type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
 const progress = new WeakMap<Part[], Set<number>>();
 
 function matches(goal: Goal, parts: Part[], contacted: Contacted) {
+  if (!validGoalTolerance(goal)) return false;
   const p = parts.find((part) => part.id === goal.id);
   if (
     !p ||
@@ -31,7 +33,8 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
       goal.spin !== undefined && body.spin !== undefined && body.spin * Math.sign(goal.spin) >= Math.abs(goal.spin)
     );
   if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
-  return Math.abs(p.x - goal.x) <= 45 && Math.abs(p.y - goal.y) <= 28;
+  const tolerance = deliveryTolerance(goal);
+  return Math.abs(p.x - goal.x) <= tolerance.x && Math.abs(p.y - goal.y) <= tolerance.y;
 }
 
 export function reached(index: number, parts: Part[], contacted: Contacted = () => false): boolean {
