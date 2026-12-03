@@ -3,10 +3,11 @@ import * as paths from './machine-private-path.ts';
 
 export async function routePrivateRoom(request: Request, binding: DurableObjectNamespace) {
   const url = new URL(request.url);
-  if (url.pathname === paths.PRIVATE_CREATE) {
+  const fork = url.pathname === paths.PRIVATE_CREATE.replace(/create$/, 'fork');
+  if (url.pathname === paths.PRIVATE_CREATE || fork) {
     if (request.method !== 'POST' || !membershipOrigin(request)) return new Response('Forbidden', { status: 403 });
     const room = paths.newPrivateRoomId();
-    url.pathname = paths.privatePath(room) + '/bootstrap';
+    url.pathname = paths.privatePath(room) + (fork ? '/bootstrap-fork' : '/bootstrap');
     url.search = '';
     const stub = binding.get(binding.idFromName(paths.privateRoomName(room)));
     return stub.fetch(new Request(url, request));

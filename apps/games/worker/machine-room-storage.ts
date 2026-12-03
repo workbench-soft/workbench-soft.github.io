@@ -13,6 +13,11 @@ export type RoomStorage = {
 const KEY = 'room-v1';
 const LEGACY = ['design', 'rev', 'level', 'won'];
 
+export function roomWrites(record: RoomRecord) {
+  const { design, rev, level, won } = record;
+  return { [KEY]: record, design, rev, level, won, [CHECKPOINT_KEY]: null };
+}
+
 // Mirror legacy fields in the same atomic multi-key write for rollback compatibility.
 export async function saveRoom(
   storage: RoomStorage,
@@ -21,14 +26,8 @@ export async function saveRoom(
   campaign?: CampaignLedger,
   progressWrites: Record<string, unknown> = {},
 ): Promise<void> {
-  const { design, rev, level, won } = record;
   await storage.put({
-    [KEY]: record,
-    design,
-    rev,
-    level,
-    won,
-    [CHECKPOINT_KEY]: null,
+    ...roomWrites(record),
     ...(receipts ? receiptWrites(receipts) : {}),
     ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
     ...progressWrites,

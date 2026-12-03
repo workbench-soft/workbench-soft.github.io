@@ -28,7 +28,7 @@ export class MachineRoom extends DurableObject<Env> {
 
   async fetch(request: Request): Promise<Response> {
     return this.queue.run(() =>
-      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, (ws) => this.sendState(ws)),
+      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, (ws) => this.sendState(ws), this.session),
     );
   }
 
@@ -73,7 +73,6 @@ export class MachineRoom extends DurableObject<Env> {
       () => this.saveFailed(),
     );
   }
-
   private saveFailed() {
     this.peers.broadcast({ t: 'notice', message: 'Room save failed. Last saved design retained; try again.' });
     this.sendState();
