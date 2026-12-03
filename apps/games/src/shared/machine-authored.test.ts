@@ -27,7 +27,8 @@ describe('Authored engineering challenges', () => {
         const remaining = design.links.filter((l) => l !== wire);
         for (let tick = 0; tick < 600; tick++) {
           step(incomplete, remaining);
-          if (reached(id, incomplete, (part, kind) => contacted(incomplete, part, kind))) throw Error('Missing wire wins');
+          if (reached(id, incomplete, (part, kind) => contacted(incomplete, part, kind)))
+            throw Error('Missing wire wins');
         }
       }
       const live = bodies(design);
