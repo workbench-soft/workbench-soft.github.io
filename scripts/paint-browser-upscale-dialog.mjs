@@ -15,6 +15,9 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.match(await form.locator('#upscaleDimensions').textContent(), /1920 × 1200/);
     await form.locator('#upscaleModelManager summary').click();
     await form.locator('#modelStorageInfo').waitFor();
+    const firstModel = form.locator('#modelCacheList button').first();
+    await firstModel.waitFor();
+    await firstModel.evaluate((node) => (window.paintModelRow = node));
     await form.locator('#upscaleModel').evaluate((node) => (window.paintUpscaleField = node));
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
@@ -24,6 +27,8 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.equal(await model.inputValue(), 'general');
     assert.equal(await form.locator('#upscaleFactor').inputValue(), '2');
     assert.equal(await model.evaluate((node) => node === window.paintUpscaleField), true);
+    await firstModel.waitFor();
+    assert.equal(await firstModel.evaluate((node) => node === window.paintModelRow), true);
     await page.setViewportSize({ width: 375, height: 667 });
     assert.ok(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1));
     await form.locator('#upscaleClose').click();

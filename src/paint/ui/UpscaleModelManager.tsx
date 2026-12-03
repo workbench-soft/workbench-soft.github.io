@@ -1,19 +1,32 @@
-export function UpscaleModelManager() {
+import { useSyncExternalStore } from 'react';
+import type { UpscaleModelView } from './upscale-dialog-types';
+
+export function UpscaleModelManager({ view }: { view: UpscaleModelView }) {
+  const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
   return (
     <details id="upscaleModelManager">
       <summary>Manage downloaded AI models</summary>
       <p className="guide" id="modelStorageInfo" role="status">
-        Checking model storage…
+        {state.info}
       </p>
-      <div id="modelCacheList" />
+      <div id="modelCacheList">
+        {state.rows.map((row) => (
+          <div key={row.id} className="layer-actions">
+            <span>{row.label}</span>
+            <button type="button" disabled={state.busy} onClick={() => view.activate(row)}>
+              {row.downloaded ? 'Delete' : 'Download'}
+            </button>
+          </div>
+        ))}
+      </div>
       <div className="dialog-actions">
-        <button id="modelDownloadAll" type="button">
+        <button id="modelDownloadAll" type="button" disabled={state.busy}>
           Download all
         </button>
-        <button id="modelPersist" type="button">
+        <button id="modelPersist" type="button" disabled={state.persistDisabled}>
           Keep on device
         </button>
-        <button id="runtimeDelete" type="button">
+        <button id="runtimeDelete" type="button" disabled={state.runtimeDisabled}>
           Delete runtime
         </button>
         <button id="modelDownloadCancel" type="button" hidden>
