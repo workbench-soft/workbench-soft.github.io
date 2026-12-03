@@ -1875,13 +1875,24 @@ function applyPointTool(p) {
       : null,
   );
   if (!patch) return;
+  const opacity = value('opacity') / 100;
+  if (!opacity) return;
   const { bounds, pixels } = patch;
+  const original = activeLayer();
   const before = prepareEdit();
   replaceActive({ text: null });
   clearLayer();
   lc.putImageData(new ImageData(pixels, bounds.w, bounds.h), bounds.x, bounds.y);
-  composite(before.layers.find((item) => item.id === activeId).canvas, false, value('opacity') / 100, bounds);
+  composite(original.canvas, false, opacity, bounds);
   clearLayer();
+  const previous = original.canvas.getContext('2d').getImageData(bounds.x, bounds.y, bounds.w, bounds.h).data;
+  const current = ctx.getImageData(bounds.x, bounds.y, bounds.w, bounds.h).data;
+  if (current.every((byte, index) => byte === previous[index])) {
+    replaceActive(original);
+    renderDocument(bounds);
+    say('Fill did not change any pixels.');
+    return;
+  }
   remember(before);
   renderLayers();
   say('Area filled.');
