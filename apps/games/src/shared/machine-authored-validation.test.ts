@@ -37,12 +37,18 @@ describe('W02 authored mission contracts', () => {
     );
   });
 
-  it('validates evidence endpoints against stable authored/reference part IDs', () => {
+  it('requires evidence endpoints to be stable locked identities, not reference-only IDs', () => {
     const base = fixture();
     const goal = base.level.goals[0];
     goal.evidence = {
       schemaVersion: 1,
       sequence: [{ type: 'contact', sourceId: 'solution-ramp', targetId: 'challenge-ball' }],
+    };
+    expect(authoredMissionIssue(base)).toBe('evidence endpoint requires a locked part');
+    base.level.parts.push(part('challenge-ramp', 'ramp', 150, 150));
+    goal.evidence = {
+      schemaVersion: 1,
+      sequence: [{ type: 'contact', sourceId: 'challenge-ramp', targetId: 'challenge-ball' }],
     };
     expect(authoredMissionIssue(base)).toBeUndefined();
     goal.evidence = {
