@@ -2,7 +2,10 @@ import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 
-type ActionState = Pick<EditorState, 'design' | 'level' | 'selected' | 'placement' | 'connected' | 'running' | 'member'>;
+type ActionState = Pick<
+  EditorState,
+  'design' | 'level' | 'selected' | 'placement' | 'connected' | 'running' | 'member'
+>;
 
 export function partActionModel(s: ActionState) {
   const p = s.design.parts.find((part) => part.id === s.selected);
