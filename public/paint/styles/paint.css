@@ -614,6 +614,27 @@ progress {
   outline-offset: -3px;
 }
 
+.inpaint-floating {
+  position: fixed;
+  inset: auto;
+  z-index: 30;
+  margin: 0;
+  width: min(320px, calc(100% - 16px));
+  padding: 12px;
+  max-height: calc(100dvh - 16px);
+}
+.inpaint-floating form {
+  gap: 8px;
+}
+.inpaint-floating #aiTitle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.inpaint-floating #aiTitle:active {
+  cursor: grabbing;
+}
+
 @media (pointer: coarse) {
   button,
   .layer-row button,
