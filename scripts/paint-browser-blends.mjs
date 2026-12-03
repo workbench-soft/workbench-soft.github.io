@@ -9,8 +9,7 @@ export async function verifyBlendModes(page) {
     const canvas = () => Object.assign(make(), { width: 12, height: 10 });
     const pixels = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     const compare = (a, b) => a.reduce((max, value, i) => Math.max(max, Math.abs(value - b[i])), 0);
-    const premultiply = (data) =>
-      data.map((v, i) => (i % 4 === 3 ? v : Math.round((v * data[i - (i % 4) + 3]) / 255)));
+    const premultiply = (data) => data.map((v, i) => (i % 4 === 3 ? v : Math.round((v * data[i - (i % 4) + 3]) / 255)));
     // Opaque and translucent backdrop, transparent holes, and a translucent top layer.
     const base = canvas();
     const bc = base.getContext('2d');
@@ -67,11 +66,12 @@ export async function verifyBlendModes(page) {
       bitmap.close();
       const original = pixels(partial);
       const exported = pixels(decoded);
-      const outside = (data) => data.filter((_, i) => {
-        const x = Math.floor(i / 4) % 12;
-        const y = Math.floor(i / 48);
-        return x < region.x || x >= region.x + region.w || y < region.y || y >= region.y + region.h;
-      });
+      const outside = (data) =>
+        data.filter((_, i) => {
+          const x = Math.floor(i / 4) % 12;
+          const y = Math.floor(i / 48);
+          return x < region.x || x >= region.x + region.w || y < region.y || y >= region.y + region.h;
+        });
       result.push({
         blend,
         supported,
