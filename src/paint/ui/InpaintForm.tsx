@@ -1,7 +1,8 @@
-import type { InpaintActions } from './inpaint-dialog-types';
+import { useSyncExternalStore } from 'react';
+import type { InpaintActions, InpaintFormState } from './inpaint-dialog-types';
 
-// Inputs remain stable while the engine owns request and mask state.
-export function InpaintForm({ actions }: { actions: InpaintActions }) {
+export function InpaintForm({ actions, formState }: { actions: InpaintActions; formState: InpaintFormState }) {
+  const state = useSyncExternalStore(formState.subscribe, formState.getSnapshot);
   return (
     <form
       id="aiForm"
@@ -13,42 +14,63 @@ export function InpaintForm({ actions }: { actions: InpaintActions }) {
     >
       <label>
         Method
-        <select id="aiMode" defaultValue="local" onChange={actions.updateMode}>
+        <select id="aiMode" value={state.mode} disabled={state.busy} onChange={(e) => actions.setMode(e.target.value)}>
           <option value="local">Local repair (smooth, free)</option>
           <option value="texture">Local repair (texture, free)</option>
-          <option id="aiGeminiOption" value="gemini" disabled hidden>
+          <option
+            id="aiGeminiOption"
+            value="gemini"
+            disabled={!state.geminiAvailable}
+            hidden={!state.geminiVisible}
+            title={state.geminiReason}
+          >
             Gemini (private)
           </option>
         </select>
       </label>
       <p className="guide" id="aiModeGuide">
-        Reconstruct simple backgrounds from surrounding pixels. No upload or account required.
+        {state.guide}
       </p>
-      <label id="aiBlendField" hidden>
+      <label id="aiBlendField" hidden={state.mode === 'local'}>
         Edge blending
-        <select id="aiBlend" defaultValue="auto">
+        <select
+          id="aiBlend"
+          value={state.blend}
+          disabled={state.busy}
+          onChange={(e) => actions.setBlend(e.target.value)}
+        >
           <option value="gentle">Gentle</option>
           <option value="auto">Automatic</option>
           <option value="strong">Strong</option>
           <option value="off">Off (preserve sharp edges)</option>
         </select>
       </label>
-      <label id="aiPromptField" hidden>
+      <label id="aiPromptField" hidden={state.mode !== 'gemini'}>
         Prompt
-        <textarea id="aiPrompt" maxLength={2000} placeholder="Replace the selected object with a red rose…" />
+        <textarea
+          id="aiPrompt"
+          maxLength={2000}
+          placeholder="Replace the selected object with a red rose…"
+          value={state.prompt}
+          disabled={state.busy}
+          required={state.mode === 'gemini'}
+          onChange={(e) => actions.setPrompt(e.target.value)}
+        />
       </label>
       <p className="guide">
         Edges blend automatically into the surroundings. Leave a little background inside the selection for best
         results.
       </p>
       <p className="guide">Only selected pixels on the active layer will change.</p>
-      <p id="aiStatus" role="status" aria-live="polite" />
+      <p id="aiStatus" role="status" aria-live="polite">
+        {state.status}
+      </p>
       <div className="dialog-actions">
         <button id="aiCancel" type="button" onClick={actions.cancel}>
           Cancel
         </button>
-        <button className="primary" id="aiGenerate" type="submit">
-          Repair
+        <button className="primary" id="aiGenerate" type="submit" disabled={state.generateDisabled}>
+          {state.mode === 'gemini' ? 'Generate' : 'Repair'}
         </button>
       </div>
     </form>

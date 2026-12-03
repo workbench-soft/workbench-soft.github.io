@@ -14,7 +14,7 @@ function mount(port: InpaintDialogPort) {
   const host = document.createElement('div');
   document.body.append(parking, host);
   const formRoot = createRoot(formHost);
-  flushSync(() => formRoot.render(<InpaintForm actions={port.actions} />));
+  flushSync(() => formRoot.render(<InpaintForm actions={port.actions} formState={port.formState} />));
   const root = createRoot(host);
   const trigger = { current: null as HTMLElement | null };
   let mode: InpaintMode = { mode: 'modal' };
