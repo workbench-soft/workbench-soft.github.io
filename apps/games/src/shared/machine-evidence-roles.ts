@@ -14,7 +14,7 @@ export function validEvidenceRoles(level: Level): boolean {
   if (!Array.isArray(roles) || !roles.length || roles.length > EVIDENCE_ROLE_LIMIT) return false;
   const ids = new Set<string>();
   const kinds = new Set<Kind>();
-  for (const role of roles) {
+  for (const role of roles as readonly EvidenceRole[]) {
     if (!role || !roleId(role.id) || ids.has(role.id) || typeof role.kind !== 'string') return false;
     if (!Object.hasOwn(PARTS, role.kind) || kinds.has(role.kind) || level.inventory?.[role.kind] !== 1) return false;
     ids.add(role.id);
