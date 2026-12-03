@@ -22,13 +22,7 @@ const RecentProject = memo(function RecentProject({
         <strong>{name}</strong>
         <small>{new Date(updated).toLocaleString()}</small>
       </button>
-      <button
-        type="button"
-        data-project={id}
-        data-action="remove"
-        aria-label={'Remove ' + name}
-        aria-disabled={busy}
-      >
+      <button type="button" data-project={id} data-action="remove" aria-label={'Remove ' + name} aria-disabled={busy}>
         Remove
       </button>
     </li>
