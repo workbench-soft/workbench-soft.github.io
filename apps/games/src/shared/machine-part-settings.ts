@@ -1,18 +1,18 @@
 import type { Part } from './machine.ts';
 
-export const MAX_DELAY_TICKS = 600;
-export const DEFAULT_DELAY_TICKS = 60;
+import { instanceParameters, validInstanceParameter } from './machine-instance-parameters.ts';
+export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
 // Optional additive fields keep unconfigured legacy blueprints readable.
 export function validPartSettings(part: Part): boolean {
-  return (
-    (part.delayTicks === undefined ||
-      (part.kind === 'adjustableTimer' &&
-        Number.isInteger(part.delayTicks) &&
-        part.delayTicks >= 1 &&
-        part.delayTicks <= MAX_DELAY_TICKS)) &&
-    (part.switchOn === undefined || (part.kind === 'manualSwitch' && typeof part.switchOn === 'boolean'))
-  );
+  const parameters = instanceParameters(part.kind);
+  for (const key of ['delayTicks', 'switchOn'] as const) {
+    const value = part[key];
+    if (value === undefined) continue;
+    const parameter = parameters.find((item) => item.key === key);
+    if (!parameter || !validInstanceParameter(parameter, value)) return false;
+  }
+  return true;
 }
 
 export function copyPart({ id, kind, x, y, a, delayTicks, switchOn }: Part): Part {
