@@ -1,10 +1,19 @@
-// The existing engine owns these uncontrolled fields until its command migration.
-export function InpaintForm() {
+import type { InpaintActions } from './inpaint-dialog-types';
+
+// Inputs remain stable while the engine owns request and mask state.
+export function InpaintForm({ actions }: { actions: InpaintActions }) {
   return (
-    <form id="aiForm" data-paint-react="">
+    <form
+      id="aiForm"
+      data-paint-react=""
+      onSubmit={(event) => {
+        event.preventDefault();
+        void actions.generate();
+      }}
+    >
       <label>
         Method
-        <select id="aiMode" defaultValue="local">
+        <select id="aiMode" defaultValue="local" onChange={actions.updateMode}>
           <option value="local">Local repair (smooth, free)</option>
           <option value="texture">Local repair (texture, free)</option>
           <option id="aiGeminiOption" value="gemini" disabled hidden>
@@ -35,7 +44,7 @@ export function InpaintForm() {
       <p className="guide">Only selected pixels on the active layer will change.</p>
       <p id="aiStatus" role="status" aria-live="polite" />
       <div className="dialog-actions">
-        <button id="aiCancel" type="button">
+        <button id="aiCancel" type="button" onClick={actions.cancel}>
           Cancel
         </button>
         <button className="primary" id="aiGenerate" type="submit">

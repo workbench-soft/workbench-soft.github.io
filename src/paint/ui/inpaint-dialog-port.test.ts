@@ -7,11 +7,13 @@ describe('Paint inpaint dialog bridge', () => {
     const dialog = createInpaintDialogPort(native, {});
     const target = new EventTarget();
     const cancel = vi.fn();
-    dialog.publish(target, cancel);
+    const actions = { cancel, updateMode: vi.fn(), generate: vi.fn() };
+    dialog.publish(target, actions);
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-inpaint-dialog', { detail: receive }));
     const port = receive.mock.calls[0][0];
     const show = vi.fn();
+    expect(port.actions).toBe(actions);
     expect(port.register(show)).toBe(true);
     dialog.showFloating({ x: 12, y: 34 });
     expect(dialog.open).toBe(true);

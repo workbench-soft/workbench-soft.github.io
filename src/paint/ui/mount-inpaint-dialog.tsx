@@ -2,7 +2,6 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { InpaintDialog } from './InpaintDialog';
 import { InpaintForm } from './InpaintForm';
-import { bindUpscaleForm } from './upscale-form-binding';
 import type { InpaintDialogPort, InpaintMode } from './inpaint-dialog-types';
 
 function mount(port: InpaintDialogPort) {
@@ -15,7 +14,7 @@ function mount(port: InpaintDialogPort) {
   const host = document.createElement('div');
   document.body.append(parking, host);
   const formRoot = createRoot(formHost);
-  flushSync(() => formRoot.render(<InpaintForm />));
+  flushSync(() => formRoot.render(<InpaintForm actions={port.actions} />));
   const root = createRoot(host);
   const trigger = { current: null as HTMLElement | null };
   let mode: InpaintMode = { mode: 'modal' };
@@ -37,8 +36,7 @@ function mount(port: InpaintDialogPort) {
       ),
     );
   };
-  const form = legacy.querySelector('form');
-  if (!form || !bindUpscaleForm(form, formHost, 'aiTitle') || !port.register(show)) {
+  if (!port.register(show)) {
     formRoot.unmount();
     root.unmount();
     parking.remove();
