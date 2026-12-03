@@ -16,6 +16,9 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.equal(await form.locator('#upscaleDimensions[data-paint-react]').count(), 1);
     assert.equal(await form.locator('#upscaleStatus[data-paint-react]').count(), 1);
     assert.equal(await form.locator('#upscaleProgress').isVisible(), false);
+    assert.equal(await form.locator('#upscaleStart').isEnabled(), true);
+    assert.equal(await form.locator('#seedvr2Option').isDisabled(), true);
+    assert.equal(await form.locator('#seedvr2Settings').isVisible(), false);
     await form.locator('#upscaleFactor').selectOption('4');
     await page.waitForFunction(() => /3840 × 2400/.test(document.getElementById('upscaleDimensions')?.textContent));
     await form.locator('#upscaleFactor').selectOption('2');

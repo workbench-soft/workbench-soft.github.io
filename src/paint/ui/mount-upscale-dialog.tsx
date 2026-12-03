@@ -15,7 +15,14 @@ function mount(port: UpscaleDialogPort) {
   document.body.append(parking, host);
   const formRoot = createRoot(formHost);
   flushSync(() =>
-    formRoot.render(<UpscaleForm actions={port.actions} modelView={port.modelView} feedback={port.feedback} />),
+    formRoot.render(
+      <UpscaleForm
+        actions={port.actions}
+        modelView={port.modelView}
+        feedback={port.feedback}
+        settings={port.settings}
+      />,
+    ),
   );
   const root = createRoot(host);
   const trigger = { current: null as HTMLElement | null };

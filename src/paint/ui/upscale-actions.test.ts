@@ -4,7 +4,7 @@ import { bindNativeUpscaleActions, dispatchUpscaleAction } from '../../../public
 describe('Paint upscale action routing', () => {
   it('routes every fixed action exactly once and ignores unrelated or duplicate events', () => {
     const actions = {
-      options: vi.fn(),
+      setOption: vi.fn(),
       downloadAll: vi.fn(),
       cancelDownload: vi.fn(),
       persist: vi.fn(),
@@ -29,16 +29,22 @@ describe('Paint upscale action routing', () => {
       expect(actions[key]).toHaveBeenCalledOnce();
     }
     for (const id of ['seedvr2Resolution', 'seedvr2Maximum']) {
-      dispatchUpscaleAction(actions, 'input', id);
-      dispatchUpscaleAction(actions, 'change', id);
+      dispatchUpscaleAction(actions, 'input', id, '2048');
+      dispatchUpscaleAction(actions, 'change', id, id === 'seedvr2Half' ? false : '2');
     }
     for (const id of ['seedvr2Half', 'upscaleModel', 'upscaleFactor']) {
-      dispatchUpscaleAction(actions, 'input', id);
-      dispatchUpscaleAction(actions, 'change', id);
+      dispatchUpscaleAction(actions, 'input', id, '2048');
+      dispatchUpscaleAction(actions, 'change', id, id === 'seedvr2Half' ? false : '2');
     }
     dispatchUpscaleAction(actions, 'click', 'constructor');
     dispatchUpscaleAction(actions, 'click', 'upscaleStart');
-    expect(actions.options).toHaveBeenCalledTimes(5);
+    expect(actions.setOption.mock.calls).toEqual([
+      ['resolution', '2048'],
+      ['maximum', '2048'],
+      ['half', false],
+      ['model', '2'],
+      ['factor', '2'],
+    ]);
     expect(actions.start).not.toHaveBeenCalled();
   });
 

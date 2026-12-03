@@ -1,5 +1,4 @@
 export type UpscaleActions = Record<
-  | 'options'
   | 'downloadAll'
   | 'cancelDownload'
   | 'persist'
@@ -10,7 +9,9 @@ export type UpscaleActions = Record<
   | 'use'
   | 'start',
   () => void | Promise<void>
->;
+> & {
+  setOption: (key: UpscaleOption, value: string | boolean) => void;
+};
 
 export type UpscaleModelRow = { id: string; label: string; downloaded: boolean };
 
@@ -43,10 +44,33 @@ export type UpscaleFeedbackView = {
   getSnapshot: () => UpscaleFeedbackState;
 };
 
+export type UpscaleOption = 'model' | 'factor' | 'resolution' | 'maximum' | 'half';
+
+export type UpscaleSettingsState = {
+  model: string;
+  factor: string;
+  resolution: string;
+  maximum: string;
+  half: boolean;
+  seedVisible: boolean;
+  seedAvailable: boolean;
+  seedReason: string;
+  busy: boolean;
+  running: boolean;
+  valid: boolean;
+  startDisabled: boolean;
+};
+
+export type UpscaleSettingsView = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => UpscaleSettingsState;
+};
+
 export type UpscaleDialogPort = {
   register: (show: (open: boolean) => void) => boolean;
   cancel: () => void;
   actions: UpscaleActions;
   modelView: UpscaleModelView;
   feedback: UpscaleFeedbackView;
+  settings: UpscaleSettingsView;
 };

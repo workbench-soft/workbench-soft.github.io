@@ -78,6 +78,7 @@ import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
+import { createUpscaleSettings, renderNativeUpscaleSettings } from './modules/upscale-settings.js';
 import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
 import {
   createUpscaleModelView,
@@ -2756,26 +2757,25 @@ const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
 const upscaleFeedback = createUpscaleFeedback((state) => renderNativeUpscaleFeedback($, state));
 const { modelKey, openModelCache, detectModelStorage, getModelBytes, getRuntimeFiles } = createModelStore();
 let localModelStorage = null;
-let seedvr2Available = false;
+const upscaleSettings = createUpscaleSettings((state) => renderNativeUpscaleSettings($, state));
+let seedStatusRevision = 0;
 async function refreshSeedVR2() {
   if (location.hostname !== '127.0.0.1') return;
-  const option = $('seedvr2Option');
-  const notice = $('seedvr2Availability');
+  const revision = ++seedStatusRevision;
+  let available = false;
   let reason = 'Start ComfyUI with SeedVR2 installed, then reopen AI upscale.';
   try {
     const response = await fetch('/paint/seedvr2/status', { headers: modelHeaders, cache: 'no-store' });
     const status = response.ok ? await response.json() : {};
-    seedvr2Available = status.available === true;
+    available = status.available === true;
     if (typeof status.reason === 'string') reason = status.reason;
   } catch {
-    seedvr2Available = false;
+    available = false;
   }
-  notice.hidden = seedvr2Available;
-  notice.textContent = seedvr2Available ? '' : 'Private SeedVR2: ' + reason;
-  option.hidden = false;
-  option.disabled = !seedvr2Available;
-  if (!seedvr2Available && $('upscaleModel').value === 'seedvr2' && !upscaleJob) {
-    $('upscaleModel').value = 'photo';
+  if (revision !== seedStatusRevision || !upscaleDialog.open) return;
+  upscaleSettings.update({ seedVisible: true, seedAvailable: available, seedReason: available ? '' : reason });
+  if (!available && upscaleSettings.getSnapshot().model === 'seedvr2' && !upscaleJob && !modelDownload) {
+    upscaleSettings.update({ model: 'photo' });
     upscaleOptions();
   }
 }
@@ -2866,7 +2866,7 @@ async function prepareModels(ids) {
     if (modelDownload === controller && !controller.signal.aborted)
       modelView.update(modelDownloadFeedback(label, bytes, total));
   };
-  $('upscaleStart').disabled = true;
+  upscaleSettings.update({ busy: true });
   // Request durable browser storage directly from the user's download action.
   void navigator.storage?.persist?.().catch(() => false);
   try {
@@ -2893,7 +2893,7 @@ async function removeCachedModel(id) {
   if (modelDownload || upscaleJob) return;
   const controller = new AbortController();
   modelDownload = controller;
-  $('upscaleStart').disabled = true;
+  upscaleSettings.update({ busy: true });
   try {
     await refreshModelManager();
     if (localModelStorage) {
@@ -2929,14 +2929,12 @@ function discardUpscaleResult() {
 function upscaleOptions() {
   if (upscaleJob || modelDownload) return;
   discardUpscaleResult();
-  const seed = $('upscaleModel').value === 'seedvr2';
-  $('seedvr2Settings').hidden = !seed;
-  $('upscaleFactorField').hidden = seed;
-  if (seed) {
-    const short = Number($('seedvr2Resolution').value);
-    const max = Number($('seedvr2Maximum').value);
+  const settings = upscaleSettings.getSnapshot();
+  if (settings.model === 'seedvr2') {
+    const short = Number(settings.resolution);
+    const max = Number(settings.maximum);
     const valid = Number.isInteger(short) && Number.isInteger(max) && short >= 16 && max >= short && max <= 4096;
-    $('upscaleStart').disabled = !seedvr2Available || !valid;
+    upscaleSettings.update({ valid, busy: false });
     upscaleFeedback.update({
       dimensions: valid
         ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px'
@@ -2949,16 +2947,16 @@ function upscaleOptions() {
     status: 'Models and runtime are downloaded once and saved on this device. Large images may take time.',
   });
   try {
-    const plan = upscalePlan(image.width, image.height, Number($('upscaleFactor').value));
-    const model = upscaleModels[$('upscaleModel').value];
+    const plan = upscalePlan(image.width, image.height, Number(settings.factor));
+    const model = upscaleModels[settings.model];
     upscaleFeedback.update({
       dimensions:
         image.width + ' × ' + image.height + ' → ' + plan.width + ' × ' + plan.height + ' px · model ' + model.size,
     });
-    $('upscaleStart').disabled = false;
+    upscaleSettings.update({ valid: true, busy: false });
   } catch (error) {
     upscaleFeedback.update({ dimensions: error.message });
-    $('upscaleStart').disabled = true;
+    upscaleSettings.update({ valid: false, busy: false });
   }
 }
 function stopUpscale() {
@@ -2967,14 +2965,12 @@ function stopUpscale() {
   upscaleJob = null;
   job.controller?.abort();
   job.worker?.terminate();
-  $('upscaleModel').disabled = $('upscaleFactor').disabled = false;
-  $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = false;
-  $('upscaleStart').disabled = false;
-  $('upscaleClose').textContent = 'Close';
+  upscaleSettings.update({ busy: false, running: false });
   upscaleFeedback.update({ running: false, progress: null });
   void refreshModelManager();
 }
 function closeUpscale() {
+  seedStatusRevision++;
   stopUpscale();
   modelDownload?.abort();
   discardUpscaleResult();
@@ -3008,7 +3004,7 @@ $('upscale').onclick = () => {
 async function deleteUpscaleRuntime() {
   if (modelDownload || upscaleJob) return;
   modelDownload = new AbortController();
-  $('upscaleStart').disabled = true;
+  upscaleSettings.update({ busy: true });
   try {
     await refreshModelManager();
     const cache = await openModelCache();
@@ -3065,15 +3061,14 @@ function useUpscale() {
   say('Opened upscaled image. Save or export to keep it.');
 }
 async function upscaleWithSeedVR2() {
-  if (!seedvr2Available || location.hostname !== '127.0.0.1') return;
+  const settings = upscaleSettings.getSnapshot();
+  if (!settings.seedAvailable || location.hostname !== '127.0.0.1') return;
   const controller = new AbortController();
   const job = { controller, worker: null, url: null };
   try {
     discardUpscaleResult();
     upscaleJob = job;
-    $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
-    $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = true;
-    $('upscaleClose').textContent = 'Cancel';
+    upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Sending image to your ComfyUI SeedVR2 workflow…' });
     upscaleBefore = makeCanvas();
@@ -3095,9 +3090,9 @@ async function upscaleWithSeedVR2() {
     if (!png) throw new Error('Could not prepare the SeedVR2 input.');
     if (upscaleJob !== job) return;
     const query = new URLSearchParams({
-      resolution: $('seedvr2Resolution').value,
-      max: $('seedvr2Maximum').value,
-      half: $('seedvr2Half').checked ? '1' : '0',
+      resolution: settings.resolution,
+      max: settings.maximum,
+      half: settings.half ? '1' : '0',
     });
     upscaleFeedback.update({ status: 'SeedVR2 is processing in ComfyUI…' });
     const response = await fetch('/paint/seedvr2/upscale?' + query, {
@@ -3141,13 +3136,14 @@ async function upscaleWithSeedVR2() {
   }
 }
 async function startUpscale() {
-  if (upscaleJob || modelDownload || $('upscaleStart').disabled) return;
-  if ($('upscaleModel').value === 'seedvr2') {
+  const settings = upscaleSettings.getSnapshot();
+  if (upscaleJob || modelDownload || settings.startDisabled) return;
+  if (settings.model === 'seedvr2') {
     await upscaleWithSeedVR2();
     return;
   }
-  const scale = Number($('upscaleFactor').value);
-  const id = $('upscaleModel').value;
+  const scale = Number(settings.factor);
+  const id = settings.model;
   const model = upscaleModels[id];
   void navigator.storage?.persist?.().catch(() => false);
   const controller = new AbortController();
@@ -3157,8 +3153,7 @@ async function startUpscale() {
     upscalePlan(image.width, image.height, scale);
     discardUpscaleResult();
     upscaleJob = job;
-    $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
-    $('upscaleClose').textContent = 'Cancel';
+    upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Preparing saved model…' });
     await refreshModelManager();
@@ -3179,8 +3174,7 @@ async function startUpscale() {
     const pixels = context.getImageData(0, 0, image.width, image.height).data;
     worker = new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' });
     job.worker = worker;
-    $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
-    $('upscaleClose').textContent = 'Cancel';
+    upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
     worker.onmessage = ({ data }) => {
@@ -3234,7 +3228,9 @@ async function startUpscale() {
   }
 }
 const upscaleActions = {
-  options: upscaleOptions,
+  setOption: (key, value) => {
+    if (upscaleSettings.setField(key, value)) upscaleOptions();
+  },
   downloadAll: () => prepareModels(Object.keys(upscaleModels)),
   cancelDownload: () => modelDownload?.abort(),
   persist: requestModelPersistence,
@@ -3540,7 +3536,14 @@ layerControlsPort = publishLayerControls(
   layerControlState(),
 );
 aiDialog.publish(document, inpaintActions, aiFormState);
-upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction }, upscaleFeedback);
+upscaleDialog.publish(
+  document,
+  closeUpscale,
+  upscaleActions,
+  { ...modelView, activate: modelAction },
+  upscaleFeedback,
+  upscaleSettings,
+);
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document, { recoveryEnabled: setRecoveryEnabled });
 propertyActionsPort = bindPropertyActions(document);
