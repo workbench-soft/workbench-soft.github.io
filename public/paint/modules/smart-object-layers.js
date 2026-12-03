@@ -57,7 +57,7 @@ export function sourceForObject(layers, object) {
   if (!isObjectLayer(object)) return null;
   if (object.objectOrigin) {
     const source = layers.find((layer) => layer.objectSourceKey === object.objectOrigin && layer.id !== object.id);
-    if (source?.visible) return source;
+    return source?.visible ? source : null;
   }
   const index = layers.findIndex((layer) => layer.id === object.id);
   // Legacy projects have no persisted origin key. Prefer the closest base below.

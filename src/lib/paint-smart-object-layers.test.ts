@@ -60,6 +60,12 @@ describe('Smart object layer reuse', () => {
     expect(sourceForObject([base, other, object], object)).toBe(base);
   });
 
+  it('does not substitute unrelated layers for a hidden or deleted explicit source', () => {
+    const other = { ...base, id: 3, objectSourceKey: 'other' };
+    expect(sourceForObject([other, object], object)).toBeNull();
+    expect(sourceForObject([{ ...base, visible: false }, other, object], object)).toBeNull();
+  });
+
   it('recognizes older selection layers and preserves metadata on reload', () => {
     const legacy = { ...object, objectLayer: undefined, objectOrigin: undefined, name: 'Artwork selection' };
     expect(isObjectLayer(legacy)).toBe(true);
