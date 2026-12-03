@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import { PARTS, WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { snapPoint } from './grid-snap.ts';
 
@@ -25,17 +25,20 @@ export function connectPart(s: EditorState, id: string) {
   if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
   if (s.firstLink === id) {
     s.firstLink = '';
-    text('notice', 'Connection cancelled.');
+    updateFeedback('notice', 'Connection cancelled.');
   } else if (s.firstLink) {
     const a = s.design.parts.find((p) => p.id === s.firstLink);
     const b = s.design.parts.find((p) => p.id === id);
     const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
     if (!link)
-      text('notice', 'These parts cannot connect. Check the input, output, rotor spacing and available connectors.');
+      updateFeedback(
+        'notice',
+        'These parts cannot connect. Check the input, output, rotor spacing and available connectors.',
+      );
     else {
       s.send({ t: 'link', from: s.firstLink, to: id });
       s.firstLink = '';
-      text(
+      updateFeedback(
         'notice',
         link.type === 'wire'
           ? 'Signal wire connected.'
@@ -49,7 +52,10 @@ export function connectPart(s: EditorState, id: string) {
   } else {
     s.firstLink = id;
     const first = s.design.parts.find((p) => p.id === id);
-    text('notice', first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.');
+    updateFeedback(
+      'notice',
+      first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.',
+    );
   }
   updateConnectionControls(s);
   s.invalidate();

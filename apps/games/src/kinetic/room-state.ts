@@ -2,13 +2,13 @@ import type { EditorState } from './state.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   s.connected = true;
-  text('status', 'Connected');
+  updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);
   const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
@@ -37,6 +37,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   } else if (s.drag) {
     s.drag = null;
   }
-  text('people', msg.count + ' online');
+  updateFeedback('people', msg.count + ' online');
   inspector(s);
 }
