@@ -47,7 +47,8 @@ describe('Kinetic physics benchmark baseline', () => {
     const { live, report } = measure(count, false);
     console.info('KINETIC_BENCHMARK', JSON.stringify(report));
     expect(live).toHaveLength(count);
-    expect(live.every((body) => isPart(body) && [body.vx, body.vy, body.spin].every(Number.isFinite))).toBe(true);
+    const finite = live.every((body) => isPart(body) && [body.vx, body.vy, body.spin].every(Number.isFinite));
+    expect(finite).toBe(true);
   }, 30_000);
 
   it('rebuilds independent physics worlds across 100 reset cycles', () => {
@@ -65,7 +66,8 @@ describe('Kinetic physics benchmark baseline', () => {
     const { live, report } = measure(240, true);
     console.info('KINETIC_BENCHMARK', JSON.stringify(report));
     expect(report.links).toBe(96);
-    expect(live.every((body) => isPart(body) && [body.vx, body.vy, body.spin].every(Number.isFinite))).toBe(true);
+    const finite = live.every((body) => isPart(body) && [body.vx, body.vy, body.spin].every(Number.isFinite));
+    expect(finite).toBe(true);
     const design = benchmarkScene(240, true);
     const replay = bodies(design);
     for (let i = 0; i < 1 + WARMUP + SAMPLES; i++) {
