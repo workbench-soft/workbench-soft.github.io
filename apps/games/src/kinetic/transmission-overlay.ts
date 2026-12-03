@@ -1,12 +1,19 @@
 import { PARTS, type Part, type Link } from '../shared/machine.ts';
 import { validSpacing } from '../shared/machine-transmission-rules.ts';
 
-export function paintTransmission(g: CanvasRenderingContext2D, a: Part, b: Part, link: Link, scale: number) {
+export function paintTransmission(
+  g: CanvasRenderingContext2D,
+  a: Part,
+  b: Part,
+  link: Link,
+  scale: number,
+  disengaged = false,
+) {
   g.save();
   const valid = validSpacing(a, b);
-  g.strokeStyle = valid ? '#d9c292' : '#f08787';
+  g.strokeStyle = valid ? (disengaged ? '#8492a0' : '#d9c292') : '#f08787';
   g.lineWidth = 2 / scale;
-  g.setLineDash(valid ? [] : [5 / scale, 4 / scale]);
+  g.setLineDash(valid && !disengaged ? [] : [5 / scale, 4 / scale]);
   const angle = Math.atan2(b.y - a.y, b.x - a.x);
   if (link.type === 'belt') {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);

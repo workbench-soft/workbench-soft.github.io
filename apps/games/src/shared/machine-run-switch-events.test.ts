@@ -60,7 +60,9 @@ describe('Tick-boundary switch journal', () => {
     ]) {
       expect(decodeSwitchEvents(invalid, 10)).toBeUndefined();
     }
-    expect(() => replayRun(circuit(), -1, 10, [{ ...events[0], partId: 'wheel' }])).toThrow('Invalid run switch target');
+    expect(() => replayRun(circuit(), -1, 10, [{ ...events[0], partId: 'wheel' }])).toThrow(
+      'Invalid run switch target',
+    );
   });
 
   it('includes the bounded journal in checkpoint serialization and verifies target types', async () => {

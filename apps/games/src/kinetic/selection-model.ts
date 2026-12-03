@@ -28,6 +28,7 @@ function movement(kind: Kind): string {
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
+  if (p.clutch) return 'Clutch · high engages, low releases';
   if (p.transmission && p.drive !== undefined)
     return 'Drive (' + p.drive + ' rad/s, ' + (p.driveTorque ?? 120) + ' N m maximum)';
   if (p.transmission || p.pivot) return 'Pivoting';
