@@ -1,6 +1,8 @@
 import type { EditorState } from './state.ts';
 
-export function toolbarModel(s: Pick<EditorState, 'tool' | 'placement' | 'orbit' | 'connected' | 'running' | 'member'>) {
+export function toolbarModel(
+  s: Pick<EditorState, 'tool' | 'placement' | 'orbit' | 'connected' | 'running' | 'member'>,
+) {
   return {
     select: s.tool === 'select' && !s.placement,
     pan: s.tool === 'pan' && !s.placement,
