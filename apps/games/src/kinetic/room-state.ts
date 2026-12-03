@@ -3,6 +3,7 @@ import { updateGoalProgress } from './goal-progress.ts';
 import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { updateCampaign } from './campaign-ui.ts';
+import { readRunControl } from './run-switch-model.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
@@ -17,6 +18,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
   s.running = msg.running;
+  s.runControl = readRunControl(msg);
   s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
   if (s.level !== msg.level) {
     s.firstLink = '';
