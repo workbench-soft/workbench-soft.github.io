@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
 import { DEFAULT_DELAY_TICKS, validPartSettings } from '../shared/machine-part-settings.ts';
+import { liveSwitchSetting, runSwitchCommand } from './run-switch-model.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
@@ -20,9 +21,10 @@ export function updatePartSettings(s: EditorState) {
     rendered.delete(s);
     return;
   }
-  const initial = initialValue(part);
-  const enabled = editable(s, part);
-  const key = JSON.stringify([part.id, kind, initial, enabled]);
+  const live = kind === 'manualSwitch' ? liveSwitchSetting(s, part.id) : undefined;
+  const initial = live ? Number(live.on) : initialValue(part);
+  const enabled = live ? live.enabled : editable(s, part);
+  const key = JSON.stringify([part.id, kind, initial, enabled, live?.control]);
   if (rendered.get(s) === key) return;
   render(
     h(PartSettingsPanel, {
@@ -30,7 +32,13 @@ export function updatePartSettings(s: EditorState) {
       kind,
       initial,
       enabled,
+      live: !!live,
       onApply: (value) => {
+        if (live) {
+          const command = runSwitchCommand(s, part.id, live.control, value);
+          if (!command) return 'Run or switch state changed. Review the latest values.';
+          return s.send(command) ? 'Switch command sent.' : 'Switch command not sent.';
+        }
         const current = s.design.parts.find((p) => p.id === part.id);
         if (!current || s.selected !== part.id || !editable(s, current) || initialValue(current) !== initial)
           return 'Setting changed or editing is unavailable. Review the latest state.';

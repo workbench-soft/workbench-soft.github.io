@@ -19,6 +19,7 @@ export class EditorState {
   activePointer: number | null = null;
   retry = 0;
   running = false;
+  runControl?: { runId: string; switchRevision: number };
   phase: MachinePhase = 'edit';
   level = -1;
   won = false;
