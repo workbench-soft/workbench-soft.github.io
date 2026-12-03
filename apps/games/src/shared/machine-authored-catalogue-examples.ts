@@ -1,0 +1,16 @@
+import { MATERIAL_EXAMPLES } from './machine-authored-material-examples.ts';
+import { LOGIC_EXAMPLES } from './machine-authored-logic-examples.ts';
+import { TIMING_EXAMPLES } from './machine-authored-timing-examples.ts';
+import { SURFACE_EXAMPLES } from './machine-authored-surface-examples.ts';
+import { ROTOR_EXAMPLES } from './machine-authored-rotor-examples.ts';
+import { SENSOR_EXAMPLES } from './machine-authored-sensor-examples.ts';
+
+// Append only: these offsets are already persisted by authored mission ID.
+export const CATALOGUE_EXAMPLES = [
+  ...MATERIAL_EXAMPLES,
+  ...LOGIC_EXAMPLES,
+  ...TIMING_EXAMPLES,
+  ...SURFACE_EXAMPLES,
+  ...ROTOR_EXAMPLES,
+  ...SENSOR_EXAMPLES,
+];
