@@ -32,6 +32,7 @@ export function applyEdit(
   const links = design.links;
   let changed = false;
   if ((msg.t === 'put' || msg.t === 'edit') && isPart(msg.part) && !locked(msg.part.id)) {
+    if (level !== -1 && msg.part.driveSpeed !== undefined) return false;
     const index = parts.findIndex((p) => p.id === msg.part?.id);
     if (index >= 0 && msg.t === 'edit' && parts[index].kind === msg.part.kind) {
       if (!matchesEditBase(parts[index], msg.base)) return false;

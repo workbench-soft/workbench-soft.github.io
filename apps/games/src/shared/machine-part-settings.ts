@@ -1,21 +1,19 @@
 import type { Part } from './machine.ts';
+import { instanceParameters, validInstanceParameter } from './machine-instance-parameters.ts';
+export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
-export const MAX_DELAY_TICKS = 600;
-export const DEFAULT_DELAY_TICKS = 60;
-
-// Optional additive fields keep unconfigured legacy blueprints readable.
 export function validPartSettings(part: Part): boolean {
-  return (
-    (part.delayTicks === undefined ||
-      (part.kind === 'adjustableTimer' &&
-        Number.isInteger(part.delayTicks) &&
-        part.delayTicks >= 1 &&
-        part.delayTicks <= MAX_DELAY_TICKS)) &&
-    (part.switchOn === undefined || (part.kind === 'manualSwitch' && typeof part.switchOn === 'boolean'))
-  );
+  const parameters = instanceParameters(part.kind);
+  for (const key of ['delayTicks', 'switchOn', 'driveSpeed'] as const) {
+    const value = part[key];
+    if (value === undefined) continue;
+    const parameter = parameters.find((item) => item.key === key);
+    if (!parameter || !validInstanceParameter(parameter, value)) return false;
+  }
+  return true;
 }
 
-export function copyPart({ id, kind, x, y, a, delayTicks, switchOn }: Part): Part {
+export function copyPart({ id, kind, x, y, a, delayTicks, switchOn, driveSpeed }: Part): Part {
   return {
     id,
     kind,
@@ -24,12 +22,15 @@ export function copyPart({ id, kind, x, y, a, delayTicks, switchOn }: Part): Par
     a,
     ...(delayTicks === undefined ? {} : { delayTicks }),
     ...(switchOn === undefined ? {} : { switchOn }),
+    ...(driveSpeed === undefined ? {} : { driveSpeed }),
   };
 }
 
-// Preserve historic receipt fingerprints for designs without new fields.
+// Keep existing receipt fingerprints for all prior designs, including
+// configurable electrical settings. New drive settings append one slot.
 export function partSignature(part: Part) {
   const pose = [part.id, part.kind, part.x, part.y, part.a];
+  if (part.driveSpeed !== undefined) return [...pose, part.delayTicks ?? null, part.switchOn ?? null, part.driveSpeed];
   return part.delayTicks === undefined && part.switchOn === undefined
     ? pose
     : [...pose, part.delayTicks ?? null, part.switchOn ?? null];

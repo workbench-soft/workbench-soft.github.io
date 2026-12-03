@@ -16,11 +16,7 @@ const variants = [
 describe('Switched field causal evidence', () => {
   it.each(variants)('records force only while powered and restores the episode (%s)', (kind, target, x) => {
     const design: Blueprint = {
-      parts: [
-        part('switch', 'manualSwitch', 100, 100),
-        part('field', kind, x, 300),
-        part('target', target, 300, 300),
-      ],
+      parts: [part('switch', 'manualSwitch', 100, 100), part('field', kind, x, 300), part('target', target, 300, 300)],
       links: [],
     };
     expect(applyEdit(design, -1, { t: 'link', from: 'switch', to: 'field' }, () => 'wire')).toBe(true);
