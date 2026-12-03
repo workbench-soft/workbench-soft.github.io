@@ -28,9 +28,9 @@ const { server, url } = await startPaintServer();
 let browser;
 let offline;
 try {
-  if (process.env.PAINT_BROWSER_OFFLINE === '1') offline = await startOfflineProxy();
+  if (process.env.PAINT_BROWSER_OFFLINE === '1') offline = await startOfflineProxy(url);
   browser = await chromium.launch({ headless: true, proxy: offline?.proxy });
-  await offline?.verify(browser, url);
+  await offline?.verify(browser);
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   const networkErrors = [];
