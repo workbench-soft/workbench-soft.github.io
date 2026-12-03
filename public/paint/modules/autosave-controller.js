@@ -1,0 +1,86 @@
+import { createAutosaveCheckpoint } from './autosave-checkpoint.js';
+import { encodeAutosaveRecord } from './autosave-record.js';
+
+// Serialize writes, coalesce edits and keep a stable checkpoint across async encoding.
+export function createAutosaveController({ read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit }) {
+  const checkpoint = createAutosaveCheckpoint();
+  let timer = null;
+  let pending = null;
+  let queue = Promise.resolve();
+  const current = () => checkpoint.current(read());
+  const cancel = () => {
+    clearTimeout(timer);
+    timer = null;
+  };
+  const mark = (state, past, next) => {
+    checkpoint.mark(read(), state, past, next);
+    onCheckpoint();
+  };
+  function enqueue(action) {
+    const operation = queue.then(action);
+    queue = operation.catch(onError);
+    return operation;
+  }
+  function schedule() {
+    const context = read();
+    if (!context.ready || !context.enabled || !context.original || timer !== null || pending) return;
+    if (current() && !context.opacityEdit) return;
+    onStatus('Saving ' + context.name + ' locally…');
+    timer = setTimeout(() => void flush(), 350);
+  }
+  async function commit(context, state, past, next) {
+    try {
+      const record = await encodeAutosaveRecord(context, state, past, next, encode);
+      const latest = read();
+      if (context.generation !== latest.generation || !latest.enabled || !latest.ready) return false;
+      await write(record);
+      if (context.generation !== read().generation) return false;
+      mark(state, past, next);
+      onCommit();
+      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
+      return true;
+    } catch {
+      onError();
+      return false;
+    }
+  }
+  async function flush(force = false) {
+    cancel();
+    const context = read();
+    if (!context.original) return true;
+    if (!context.ready || !context.enabled) return false;
+    if (pending) {
+      await pending;
+      return force && !current() ? flush(true) : current();
+    }
+    if (context.gesture || (!force && context.loading) || context.opacityEdit) {
+      schedule();
+      return false;
+    }
+    if (current()) return true;
+    const state = snapshot();
+    const past = context.past.slice();
+    const next = context.next.slice();
+    pending = enqueue(() => commit(context, state, past, next));
+    let committed;
+    try {
+      committed = await pending;
+    } finally {
+      pending = null;
+      if (committed || context.generation !== read().generation) schedule();
+    }
+    return force && committed && !current() ? flush(true) : Boolean(committed);
+  }
+  return {
+    current,
+    schedule,
+    flush,
+    cancel,
+    mark,
+    enqueue,
+    reset() {
+      cancel();
+      checkpoint.reset();
+    },
+  };
+}

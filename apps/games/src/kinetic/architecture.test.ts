@@ -4,7 +4,14 @@ import { describe, expect, it } from 'vitest';
 
 const root = new URL('../../', import.meta.url);
 const sourceFolders = ['src/kinetic', 'src/components/kinetic', 'src/styles/kinetic'];
-const specificFiles = ['src/pages/kinetic.astro', 'src/styles/kinetic.css', 'scripts/kinetic-smoke.ts'];
+const specificFiles = [
+  'src/pages/kinetic.astro',
+  'src/styles/kinetic.css',
+  'scripts/kinetic-smoke.ts',
+  'scripts/kinetic-circuit-smoke.ts',
+  'scripts/kinetic-transmission-smoke.ts',
+  'scripts/kinetic-inverter-smoke.ts',
+];
 
 function sources() {
   const paths = sourceFolders.flatMap((folder) => {

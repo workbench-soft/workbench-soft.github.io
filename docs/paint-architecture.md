@@ -40,3 +40,9 @@ Use pinned `idb` 8.0.4 (ISC) for promise-based IndexedDB transactions and cursor
 
 - Edit the ordered CSS source modules in `src/paint/styles/`; run `pnpm paint:css` to regenerate the single locally served stylesheet. CI verifies the generated asset against the sources. This preserves cascade order and avoids many startup requests.
 - The model catalog and model/runtime cache are independent ES modules under `public/paint/modules/`. The store accepts its browser platform dependencies, so tests exercise the actual cache implementation without extracting HTML or requiring model downloads.
+
+## Raster and history boundaries
+
+- `layer-compositor` renders the visible layer stack and `stroke-compositor` handles full and dirty-region stroke blending using a reusable scratch mask.
+- `drawing-paths`, `clone-stamp` and `modifier-hints` isolate tool geometry and input presentation. `history-budget` counts unique copy-on-write canvases in one reverse traversal and retains the most recent undo state.
+- The keyed layer list owns row identity; retain it across selection and metadata changes rather than replacing the list DOM.

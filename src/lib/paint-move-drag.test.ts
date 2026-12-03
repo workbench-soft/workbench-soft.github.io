@@ -3,6 +3,9 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
 import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
+import { translationRegion } from '../../public/paint/modules/transform-region.js';
+import { drawRasterTransform } from '../../public/paint/modules/raster-transform.js';
+import { composeAffine, createRasterTransformCache } from '../../public/paint/modules/raster-transform-source.js';
 import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
@@ -27,7 +30,7 @@ describe('Move tool drag regression', () => {
     const bounds = { x: 0, y: 0, w: 100, h: 100 };
     expect(moveLayerBounds(bounds, 20, 30, 100, 100)).toEqual({ ...bounds, x: 20, y: 30 });
     expect(moveLayerBounds(bounds, -20, -30, 100, 100)).toEqual({ ...bounds, x: -20, y: -30 });
-    expect(moveLayerBounds(bounds, -1000, 1000, 100, 100)).toEqual({ ...bounds, x: -99, y: 99 });
+    expect(moveLayerBounds(bounds, -1000, 1000, 100, 100)).toEqual({ ...bounds, x: -200, y: 200 });
   });
 
   it('keeps the active layer when starting a drag inside its transparent frame', () => {
@@ -41,8 +44,10 @@ describe('Move tool drag regression', () => {
 
   it('draws the original layer pixels with the translation matrix on every drag preview', () => {
     const original = {};
+    const output = {};
     const before = { layers: [{ id: 2, canvas: original, text: null }] };
     const ctx = {
+      canvas: { width: 100, height: 100 },
       save: vi.fn(),
       resetTransform: vi.fn(),
       clearRect: vi.fn(),
@@ -57,6 +62,11 @@ describe('Move tool drag regression', () => {
       image: { width: 100, height: 100 },
       zoom: 1,
       transformGeometry,
+      translationRegion,
+      drawRasterTransform,
+      composeAffine,
+      rasterTransforms: createRasterTransformCache(),
+      activeLayer: () => ({ canvas: output }),
       snapBounds,
       snapTargets,
       $: () => ({ checked: false }),
@@ -64,7 +74,7 @@ describe('Move tool drag regression', () => {
       prepareEdit,
       ctx,
       renderDocument,
-      renderOverlay: vi.fn(),
+      refreshTransformFrame: vi.fn(),
     });
     const bounds = { x: 0, y: 0, w: 100, h: 100 };
     const g = { layerId: 2, original: bounds, start: { x: 10, y: 10 }, handle: -1, sourceCanvas: original };

@@ -28,3 +28,7 @@ export function springBudget(level: number): number {
 export function wireBudget(level: number): number {
   return getLevel(level)?.wires ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }
+
+export function transmissionBudget(level: number): number {
+  return getLevel(level)?.transmissions ?? (getLevel(level)?.inventory ? 0 : LIMIT);
+}

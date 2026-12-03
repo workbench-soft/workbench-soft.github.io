@@ -3,7 +3,7 @@ import { uniformRepair } from './inpaint-uniform.js';
 import { blendMaskedPixel } from './pixel-blending.js';
 
 // A bounded repair is fast even on large documents. Only masked source pixels change.
-export function repairRegion(source, mask, bounds, makeCanvas) {
+export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, y: 0 }) {
   const pad = 16;
   const x = Math.max(0, bounds.x - pad);
   const y = Math.max(0, bounds.y - pad);
@@ -19,7 +19,13 @@ export function repairRegion(source, mask, bounds, makeCanvas) {
   ctx.drawImage(source, x, y, w, h, 0, 0, sw, sh);
   const pixels = ctx.getImageData(0, 0, sw, sh);
   ctx.clearRect(0, 0, sw, sh);
-  ctx.drawImage(mask, x, y, w, h, 0, 0, sw, sh);
+  ctx.drawImage(
+    mask,
+    ((origin.x - x) * sw) / w,
+    ((origin.y - y) * sh) / h,
+    (mask.width * sw) / w,
+    (mask.height * sh) / h,
+  );
   const coverage = ctx.getImageData(0, 0, sw, sh);
   if (!coverage.data.some((v, i) => i % 4 === 3 && !v)) return null;
   pixels.data.set(uniformRepair(pixels.data, coverage.data) ?? localInpaint(sw, sh, pixels.data, coverage.data));
@@ -62,4 +68,13 @@ export function separateObjectPixels(original, coverage, repaired, refine = fals
     else background[i + 3] = Math.round(original[i + 3] * (1 - alpha));
   }
   return { object, background, count };
+}
+
+export function extractManualObject(source, mask, bounds, makeCanvas, cut) {
+  const { x, y, w, h } = bounds;
+  const pixels = source.getContext('2d').getImageData(x, y, w, h);
+  const coverage = mask.getContext('2d').getImageData(x, y, w, h);
+  const repaired = cut ? repairRegion(source, mask, bounds, makeCanvas) : null;
+  const separated = separateObjectPixels(pixels.data, coverage.data, repaired?.data);
+  return { bounds, pixels, coverage, ...separated };
 }

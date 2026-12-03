@@ -397,6 +397,13 @@ canvas {
   pointer-events: none;
   z-index: 4;
 }
+#transformFrame[data-offcanvas]:not([data-smart-picked]) {
+  pointer-events: auto;
+  cursor: move;
+}
+#transformFrame[data-smart-picked] .resize-handle {
+  display: none;
+}
 #transformFrame [data-transform-rotate] {
   top: -22px;
   left: 50%;
@@ -612,6 +619,27 @@ progress {
 }
 .stage:focus-visible {
   outline-offset: -3px;
+}
+
+.inpaint-floating {
+  position: fixed;
+  inset: auto;
+  z-index: 30;
+  margin: 0;
+  width: min(320px, calc(100% - 16px));
+  padding: 12px;
+  max-height: calc(100dvh - 16px);
+}
+.inpaint-floating form {
+  gap: 8px;
+}
+.inpaint-floating #aiTitle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.inpaint-floating #aiTitle:active {
+  cursor: grabbing;
 }
 
 @media (pointer: coarse) {

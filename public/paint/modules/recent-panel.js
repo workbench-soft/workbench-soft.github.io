@@ -1,0 +1,70 @@
+import { createRecentList } from './recent-list.js';
+import { attachRecentDialog } from './recent-dialog.js';
+
+// Keep storage refresh and action state separate from native dialog positioning.
+export function createRecentPanel({ dialog, trigger, close, list, more, message, load, onOpen, onRemove, onError }) {
+  let request = 0;
+  let entries = [];
+  let pending = false;
+  const view = createRecentList(list, more, close);
+  function status(text) {
+    message.textContent = text;
+  }
+  function busy(value) {
+    pending = value;
+    list.setAttribute('aria-busy', String(value));
+    for (const button of [close, more, ...list.querySelectorAll('button')]) {
+      button.setAttribute('aria-disabled', String(value));
+    }
+  }
+  async function refresh() {
+    const token = ++request;
+    try {
+      const result = await load();
+      if (token !== request) return entries.length;
+      entries = result;
+      if (dialog.open) {
+        view.update(entries);
+        if (pending) busy(true);
+      }
+      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
+      return entries.length;
+    } catch (error) {
+      if (token === request) status('Could not load recent projects. Try opening Recent again.');
+      throw error;
+    }
+  }
+  const popup = attachRecentDialog({
+    dialog,
+    trigger,
+    close,
+    canDismiss: () => !pending,
+    onShow: () => {
+      view.reset();
+      view.update(entries);
+      status('Loading recent projects…');
+      refresh().catch(onError);
+    },
+  });
+  more.onclick = () => {
+    if (!pending) view.expand();
+  };
+  list.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-project]');
+    if (!button || pending) return;
+    const removing = button.dataset.action === 'remove';
+    busy(true);
+    status(removing ? 'Removing project…' : 'Opening project…');
+    try {
+      const success = await (removing ? onRemove : onOpen)(button.dataset.project);
+      if (success && !removing) popup.dismiss();
+      else if (success) status('Recent project removed.');
+      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+    } catch (error) {
+      status(removing ? 'Could not remove this project. Try again.' : error.message || 'Could not open this project.');
+    } finally {
+      busy(false);
+    }
+  });
+  return { refresh, dismiss: popup.dismiss, has: (id) => entries.some((entry) => entry.id === id) };
+}

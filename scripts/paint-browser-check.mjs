@@ -3,11 +3,16 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
+import { verifyRecentDialog } from './paint-browser-recent.mjs';
+import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
+import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
+import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
+import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -45,11 +50,26 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
+  await page.locator('#recentFiles').click();
+  await audit('Recent files dialog');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#recoveryPanel').isVisible(), false);
+  await page.locator('[data-tool="smart"]').click();
+  await audit('Smart selection');
+  await page.locator('[data-tool="transform"]').click();
+  await audit('Move tool');
+  await page.locator('[data-tool="brush"]').click();
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
+  await verifyInpaintBrush(browser, url);
+  await verifyRasterCompositing(page);
+  await verifyTextModifiers(page);
+  await verifyRecentDialog(browser, url);
   await verifyMoveTool(browser, url);
   await verifySelectionMove(browser, url);
+  await verifyBoundedMove(browser, url);
+  await verifyOffCanvasMove(browser, url);
   await verifyBrushFeather(browser, url);
   const stage = page.locator('#stage');
   await stage.focus();
@@ -88,6 +108,11 @@ try {
   await audit('Export dialog');
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 667 });
+  await page.locator('#recentFiles').click();
+  assert.ok(
+    await page.locator('#recoveryPanel').evaluate((dialog) => dialog.getBoundingClientRect().right <= innerWidth),
+  );
+  await page.keyboard.press('Escape');
   await page.locator('#upscale').click();
   assert.ok(
     await page.locator('#upscaleDialog').evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth + 1),
