@@ -2,7 +2,7 @@
 
 Status: normative implementation specification, revision 1, 2026-12-03.
 Repository: workbench-soft/workbench-soft.github.io; application: apps/games.
-Production: https://games.workbench-soft.com/games/kinetic/.
+Production: <https://games.workbench-soft.com/games/kinetic/>.
 
 ## 0. Как пользоваться спецификацией
 
@@ -51,8 +51,8 @@ Production: https://games.workbench-soft.com/games/kinetic/.
 
 Срез main после PR #350, commit 55184d4e5b3faa705a74aecac1a6881a22ddfc6c.
 Предыдущий PR #340 опубликован (Games run 47010644351). PR #350 смержен,
-Games run 47013812796: проверки игры, edge и lint прошли, на момент
-составления исходного среза deploy ещё выполнялся. Браузерный тест
+Games run 47013812796: проверки игры, edge, lint и production deploy
+успешно завершены. Браузерный тест
 47013606075 и игровой CI 47013605944 прошли; общий Pages CI имел отдельные
 ошибки Paint, не считать это зелёным состоянием всего репозитория.
 
