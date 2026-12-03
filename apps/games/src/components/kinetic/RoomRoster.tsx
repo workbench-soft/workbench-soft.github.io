@@ -25,18 +25,24 @@ export function RoomRoster({ room }: { room: string }) {
 
   return (
     <section aria-label="Participants">
-      <button type="button" disabled={busy} onClick={() => void refresh()}>Refresh participants</button>
+      <button type="button" disabled={busy} onClick={() => void refresh()}>
+        Refresh participants
+      </button>
       <ul class="room-members">
         {members.map((member) => (
           <li key={member.participantId}>
-            <span>{member.role} · {member.participantId.slice(0, 8)}</span>
+            <span>
+              {member.role} · {member.participantId.slice(0, 8)}
+            </span>
             {member.role !== 'owner' && (
               <button
                 type="button"
                 disabled={busy}
                 aria-label={'Revoke access for ' + member.participantId}
                 onClick={() => setSelected(member.participantId)}
-              >Revoke</button>
+              >
+                Revoke
+              </button>
             )}
           </li>
         ))}
@@ -44,8 +50,12 @@ export function RoomRoster({ room }: { room: string }) {
       {selected && (
         <fieldset aria-label="Confirm access revocation">
           <p>Revoke this participant's access and disconnect them?</p>
-          <button type="button" disabled={busy} onClick={() => void refresh(selected)}>Confirm revoke</button>
-          <button type="button" disabled={busy} onClick={() => setSelected('')}>Cancel</button>
+          <button type="button" disabled={busy} onClick={() => void refresh(selected)}>
+            Confirm revoke
+          </button>
+          <button type="button" disabled={busy} onClick={() => setSelected('')}>
+            Cancel
+          </button>
         </fieldset>
       )}
       <output>{status}</output>
