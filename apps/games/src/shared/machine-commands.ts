@@ -15,6 +15,9 @@ export type Command = {
   x?: number;
   y?: number;
   level?: number;
+  runId?: string;
+  switchRevision?: number;
+  on?: boolean;
 };
 
 // Pure game rules apart from the supplied link-id factory; no Worker or WebSocket dependency.

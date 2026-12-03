@@ -70,6 +70,9 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise run check
       - if: matrix.app == 'games'
+        name: Profile Kinetic retained heap
+        run: mise x -- node --expose-gc scripts/kinetic-memory-profile.ts
+      - if: matrix.app == 'games'
         run: mise run build
 
   # The games deploy first, so the edge binds to a Worker that exists.

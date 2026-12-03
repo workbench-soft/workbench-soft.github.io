@@ -5,10 +5,11 @@ type Props = {
   kind: 'manualSwitch' | 'adjustableTimer';
   initial: number;
   enabled: boolean;
+  live?: boolean;
   onApply: (value: number) => string;
 };
 
-export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
+export function PartSettingsPanel({ kind, initial, enabled, live, onApply }: Props) {
   const [value, setValue] = useState(String(initial));
   const [status, setStatus] = useState('');
   const manual = kind === 'manualSwitch';
@@ -21,7 +22,9 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
       }}
     >
       <div class="precise-field">
-        <label htmlFor="part-setting">{manual ? 'Initial switch state' : 'Delay (60 ticks = 1 second)'}</label>
+        <label htmlFor="part-setting">
+          {manual ? (live ? 'Live switch state' : 'Initial switch state') : 'Delay (60 ticks = 1 second)'}
+        </label>
         {manual ? (
           <select
             id="part-setting"
@@ -50,7 +53,7 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
         <output>{Math.round((Number(value) / 60) * 1000) / 1000} s</output>
       ) : null}
       <button type="submit" disabled={!enabled || value === String(initial)}>
-        Apply setting
+        {live ? 'Set switch' : 'Apply setting'}
       </button>
       <output>{status}</output>
     </form>
