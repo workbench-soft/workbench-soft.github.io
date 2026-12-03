@@ -26,6 +26,7 @@ export class EditorState {
   turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
+  selectedLink = '';
   placement: Kind | null = null;
   tool: Tool = 'select';
   firstLink = '';

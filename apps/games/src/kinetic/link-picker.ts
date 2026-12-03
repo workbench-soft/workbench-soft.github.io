@@ -1,37 +1,32 @@
-import { PARTS, type Link } from '../shared/machine.ts';
+import { h, render } from 'preact';
+import { ConnectionPicker } from '../components/kinetic/ConnectionPicker.tsx';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { linkOptions, validLinkSelection } from './link-model.ts';
 
-function linkLabel(link: Link, selected: string, names: Map<string, string>) {
-  const outgoing = link.from === selected;
-  const other = names.get(outgoing ? link.to : link.from) ?? 'Missing part';
-  if (link.type === 'wire') return (outgoing ? 'Wire to ' : 'Wire from ') + other;
-  return (link.type === 'gear' ? 'Gear to ' : link.type === 'belt' ? 'Belt to ' : 'Spring to ') + other;
-}
+const rendered = new WeakMap<EditorState, string>();
 
 export function updateLinkPicker(s: EditorState) {
-  const picker = el<HTMLSelectElement>('connection-picker');
-  const links = s.design.links.filter((link) => link.from === s.selected || link.to === s.selected);
-  const names = new Map(s.design.parts.map((p, i) => [p.id, i + 1 + '. ' + PARTS[p.kind].name]));
-  const options = links.map((link) => [link.id, linkLabel(link, s.selected, names)] as const);
-  const key = JSON.stringify(options);
-  if (picker.dataset.options !== key) {
-    const previous = picker.value;
-    picker.dataset.options = key;
-    picker.replaceChildren(
-      new Option('Choose a connection', ''),
-      ...options.map(([id, label]) => new Option(label, id)),
-    );
-    if (links.some((link) => link.id === previous)) picker.value = previous;
-  }
-  picker.disabled = !s.connected || s.running || !links.length;
-  el<HTMLButtonElement>('unlink-selected').disabled = picker.disabled || !picker.value;
-}
-
-export function bindLinkPicker(s: EditorState) {
-  const picker = el<HTMLSelectElement>('connection-picker');
-  picker.addEventListener('change', () => updateLinkPicker(s));
-  el('unlink-selected').addEventListener('click', () => {
-    if (!picker.disabled && picker.value) s.send({ t: 'unlink', id: picker.value });
-  });
+  const options = linkOptions(s.design, s.selected);
+  s.selectedLink = validLinkSelection(options, s.selectedLink);
+  const enabled = s.connected && !s.running;
+  const key = JSON.stringify([options, enabled, s.selectedLink]);
+  if (rendered.get(s) === key) return;
+  render(
+    h(ConnectionPicker, {
+      options,
+      enabled,
+      selected: s.selectedLink,
+      onSelect: (id) => {
+        s.selectedLink = id;
+        updateLinkPicker(s);
+      },
+      onRemove: () => {
+        const selected = validLinkSelection(linkOptions(s.design, s.selected), s.selectedLink);
+        if (s.connected && !s.running && selected) s.send({ t: 'unlink', id: selected });
+      },
+    }),
+    el('connection-panel'),
+  );
+  rendered.set(s, key);
 }

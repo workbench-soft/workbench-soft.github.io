@@ -1,4 +1,5 @@
-#selection-panel {
+#selection-panel,
+#connection-panel {
   display: contents;
 }
 .part-properties {

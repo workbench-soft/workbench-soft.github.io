@@ -59,7 +59,8 @@ p {
   margin-top: 22px;
 }
 .connect button,
-.inspector > button {
+.inspector > button,
+#connection-panel > button {
   width: 100%;
   margin-top: 8px;
 }

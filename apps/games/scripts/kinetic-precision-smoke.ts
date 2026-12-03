@@ -17,7 +17,14 @@ export async function precisionSmoke(a: Page, b: Page) {
   assert.equal(await b.locator('#precise-y').inputValue(), '215.5');
   assert.equal(await b.locator('#precise-angle').inputValue(), '22.5');
   await a.locator('#connection-picker').selectOption({ label: 'Wire from 2. Optical sensor' });
+  await b.locator('#connection-picker').selectOption({ label: 'Wire from 2. Optical sensor' });
+  const remaining = await b.locator('#connection-picker option').filter({ hasText: 'Wire to' }).getAttribute('value');
+  assert.ok(remaining);
   await a.locator('#unlink-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 2');
   assert.equal(await b.locator('#connection-picker option').count(), 2);
+  assert.equal(await b.locator('#connection-picker').inputValue(), '');
+  assert.equal(await b.locator('#unlink-selected').isDisabled(), true);
+  await b.locator('#connection-picker').selectOption(remaining);
+  assert.equal(await b.locator('#unlink-selected').isDisabled(), false);
 }

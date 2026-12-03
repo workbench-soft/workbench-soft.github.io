@@ -17,6 +17,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.level !== msg.level) {
     el<HTMLDetailsElement>('mission-hint').open = false;
     s.firstLink = '';
+    s.selectedLink = '';
     s.placement = null;
   }
   s.level = msg.level;

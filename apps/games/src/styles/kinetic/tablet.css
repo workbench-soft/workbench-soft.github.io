@@ -12,10 +12,12 @@
     overflow: auto;
   }
   .inspector > *,
-  #selection-panel > * {
+  #selection-panel > *,
+  #connection-panel > * {
     flex: none;
   }
-  .inspector > button {
+  .inspector > button,
+  #connection-panel > button {
     width: auto;
     margin: 0;
   }
