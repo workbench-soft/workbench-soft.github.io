@@ -8,18 +8,17 @@ import { bindControls } from './controls.ts';
 import { bindShortcuts } from './shortcuts.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
+import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
   const context = board.getContext('2d');
   if (!context) return;
   const url = new URL(location.href);
-  let room = url.searchParams.get('room') ?? '';
-  if (!/^[a-f0-9]{24}$/.test(room)) {
-    room = Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(16).padStart(2, '0')).join('');
-    url.searchParams.set('room', room);
-    history.replaceState(null, '', url);
-  }
+  const room = roomFor(url, readLastRoom(), newRoomId);
+  url.searchParams.set('room', room);
+  url.searchParams.delete('new');
+  history.replaceState(null, '', url);
   const state = new EditorState(board, context, room);
   state.requestFrame = () => {
     if (state.frameRequest === null) state.frameRequest = requestAnimationFrame((now) => draw(state, now));
@@ -27,6 +26,11 @@ export function start() {
   bindViewport(state);
   bindPointers(state);
   bindControls(state);
+  el('new-workshop').addEventListener('click', () => {
+    const next = new URL(location.href);
+    next.searchParams.set('room', newRoomId());
+    location.assign(next);
+  });
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
