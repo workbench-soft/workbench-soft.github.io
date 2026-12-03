@@ -7,7 +7,8 @@ export async function verifyCombinedHistory(browser, url) {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const tool = (name) => page.locator('[data-tool="' + name + '"]').click();
-  const snapshot = () => page.locator('#image').evaluate((c) => Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data));
+  const snapshot = () =>
+    page.locator('#image').evaluate((c) => Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data));
   const states = [];
   const checkpoint = async () => states.push(await snapshot());
   const matches = async (expected, label) => {
@@ -18,7 +19,9 @@ export async function verifyCombinedHistory(browser, url) {
   };
   const open = async (buffer) => {
     await page.locator('#projectFile').setInputFiles({
-      name: 'combined.paint.json', mimeType: 'application/json', buffer,
+      name: 'combined.paint.json',
+      mimeType: 'application/json',
+      buffer,
     });
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Layered project opened.');
   };
@@ -33,8 +36,14 @@ export async function verifyCombinedHistory(browser, url) {
       const layer = { visible: true, locked: false, opacity: 1, blend: 'source-over' };
       const base = { ...layer, name: 'Paper', png: c.toDataURL() };
       c.getContext('2d').clearRect(0, 0, 100, 100);
-      return { format: 'workbench-paint', version: 1, width: 100, height: 100, active: 1,
-        layers: [base, { ...layer, name: 'Ink', png: c.toDataURL() }] };
+      return {
+        format: 'workbench-paint',
+        version: 1,
+        width: 100,
+        height: 100,
+        active: 1,
+        layers: [base, { ...layer, name: 'Ink', png: c.toDataURL() }],
+      };
     });
     await open(Buffer.from(JSON.stringify(project)));
     await checkpoint();
