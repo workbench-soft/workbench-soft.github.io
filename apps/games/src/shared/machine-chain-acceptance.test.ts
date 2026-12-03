@@ -22,7 +22,7 @@ describe('W02 M02 constraint chain acceptance', () => {
       expect(body.y).toBeCloseTo(design.parts[index].y);
       expect(Math.abs(body.spin)).toBeLessThan(10);
       expect([body.x, body.y, body.a, body.vx, body.vy, body.spin].every(Number.isFinite)).toBe(true);
-      if (index) expect(body.spin).toBeCloseTo(index % 2 ? -4 : 4, 0);
+      expect(body.spin).toBeCloseTo(index === 0 ? 3 : index % 2 ? -4 : 4, 0);
     }
     const reset = bodies(design);
     for (let tick = 0; tick < 600; tick++) step(reset, design.links);
