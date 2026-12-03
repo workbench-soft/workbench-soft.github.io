@@ -7,7 +7,14 @@ import { verifyAuthoredReference, verifyReference } from './machine-reference-ve
 // All inventory, edit, physics, signal and objective code remains authoritative.
 vi.mock('./machine-authored.ts', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./machine-authored.ts')>();
-  return { ...actual, authoredAt: (id: number) => (id === fixtureId ? fixture : id === roleFixtureId ? roleFixture : actual.authoredAt(id)) };
+  return {
+    ...actual,
+    authoredAt: (id: number) => {
+      if (id === fixtureId) return fixture;
+      if (id === roleFixtureId) return roleFixture;
+      return actual.authoredAt(id);
+    },
+  };
 });
 
 const fixtureId = -10000;
