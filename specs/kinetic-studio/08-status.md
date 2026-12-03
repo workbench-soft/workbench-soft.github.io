@@ -127,12 +127,25 @@ Cumulative Games run 47203259833 deploy success at main SHA
 d0458b2a1c118c4be0cf4294e90175909ee5da5f (descendant of #546);
 Pages 47203259834 success. Twelve new part kinds and eight authored
 missions across these slices; existing mission IDs preserved.
+Further merged and verified slices (all four PR checks successful):
+
+- #551: shared client/server mechanical pre-run guard; runs 47204254167 / 47204253900.
+- #561: two force-limited winches, two missions; runs 47205410018 / 47205410146.
+- #579: three suspension profiles, four bounded-torque motors, three missions; runs 47207632153 / 47207632126.
+- #580: signal-controlled passive belt clutch, one mission; runs 47209119084 / 47209119128.
+
+Games deployment success confirmed for #561 (47205788944), #579
+(47207983406), and #580 (47209446641), including the earlier run guard.
+Total across these merged slices: 22 new part kinds and 14 authored
+missions. Published mission IDs preserved; replay v15 for #580.
+
 Manual production/device smoke remains unverified. W03 stays PARTIAL:
-winches, adjustable springs/torque, clutches, fixed and rack joints,
-multi-sheave/slack pulley systems, remaining M03 catalogue families,
-full per-variant rendering/inspector/mission evidence and acceptance.
-The hoist uses a taut cable, and rope sag is illustrative, not a
-collision-enabled chain of segments.
+fixed and rack joints, adjustable per-instance spring/torque parameters,
+payout/reversing winches, friction-slip clutch, multi-sheave/slack pulley
+systems, remaining M03 catalogue families, full per-variant rendering,
+inspector/mission evidence and acceptance. The hoist uses a taut cable,
+rope sag is illustrative rather than collision-enabled, and the clutch
+is a binary coupling that can impart an engagement impulse.
 
 ## Что остаётся
 
