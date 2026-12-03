@@ -50,14 +50,16 @@ function setting(s: EditorState, part: Part, parameter: InstanceParameter, index
         const type = parameter.kind === 'integer' ? 'a whole number' : 'a finite value';
         return `Use ${type} from ${parameter.min} to ${parameter.max} ${parameter.unit}.`;
       }
-      return s.send({ t: 'edit', part: next, base: current }) ? 'Setting change sent.' : 'Setting change not sent.';
+      const sent = s.send({ t: 'edit', part: next, base: current });
+      return sent ? 'Setting change sent.' : 'Setting change not sent.';
     },
   };
 }
 
 export function updatePartSettings(s: EditorState) {
   const part = s.design.parts.find((p) => p.id === s.selected);
-  const parameters = part ? instanceParameters(part.kind).filter((p) => p.kind !== 'number' || s.level === -1) : [];
+  const all = part ? instanceParameters(part.kind) : [];
+  const parameters = all.filter((p) => p.kind !== 'number' || s.level === -1);
   if (!part || !parameters.length) {
     if (rendered.has(s)) render(null, el('part-settings-panel'));
     rendered.delete(s);
@@ -66,6 +68,7 @@ export function updatePartSettings(s: EditorState) {
   const settings = parameters.map((parameter, index) => setting(s, part, parameter, index));
   const key = JSON.stringify(settings.map((item) => item.key));
   if (rendered.get(s) === key) return;
-  render(h('div', null, settings.map((props) => h(PartSettingsPanel, props))), el('part-settings-panel'));
+  const panels = settings.map((props) => h(PartSettingsPanel, props));
+  render(h('div', null, panels), el('part-settings-panel'));
   rendered.set(s, key);
 }
