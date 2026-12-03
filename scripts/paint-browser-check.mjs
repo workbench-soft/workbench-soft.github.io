@@ -43,6 +43,16 @@ try {
     assert.equal(await page.locator('#undo').isDisabled(), true);
     assert.equal(await page.locator('#redo').isDisabled(), true);
   }
+  const layout = await page.evaluate(() => ({
+    bodyDisplay: getComputedStyle(document.body).display,
+    viewportPosition: getComputedStyle(document.getElementById('viewport')).position,
+    height: document.documentElement.scrollHeight,
+    innerHeight,
+    stylesheets: [...document.styleSheets].map((sheet) => sheet.href),
+  }));
+  assert.equal(layout.bodyDisplay, 'flex', 'Paint stylesheet must be applied: ' + JSON.stringify(layout));
+  assert.equal(layout.viewportPosition, 'relative', 'Canvas viewport must be positioned');
+  assert.ok(layout.height <= layout.innerHeight + 1, 'Paint must fit the viewport');
   await page.addScriptTag({ path: axe });
   async function audit(label) {
     const violations = await page.evaluate(async () => {

@@ -245,9 +245,6 @@ kbd {
   flex-direction: column;
   gap: 10px;
 }
-.options > * {
-  flex-shrink: 0;
-}
 h2 {
   font:
     26px Georgia,
