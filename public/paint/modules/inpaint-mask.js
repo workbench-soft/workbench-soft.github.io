@@ -1,4 +1,4 @@
-import { stroke } from './drawing-paths.js';
+import { paintFeatheredSegment } from './brush-feather.js';
 import { strokeRegion, unionRegion } from './dirty-region.js';
 
 export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, width) {
@@ -20,7 +20,7 @@ export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, wid
 }
 
 export function strokeMask(g, scratch, point) {
-  stroke(scratch.getContext('2d'), g.last, point, g.width, '#ffffff');
+  paintFeatheredSegment(scratch.getContext('2d'), g.last, point, g.width, '#ffffff', 0);
   g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, point, g.width, scratch.width, scratch.height));
   g.last = point;
 }

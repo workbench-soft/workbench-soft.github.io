@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { paintFeatheredSegment } from '../../public/paint/modules/brush-feather.js';
+import { strokeMask } from '../../public/paint/modules/inpaint-mask.js';
 
 function surface() {
   const width = 64;
@@ -73,5 +74,30 @@ describe('Paint brush feather', () => {
     expect(alpha(0, 0)).toBe(255);
     expect(alpha(5, 0)).toBeGreaterThan(0);
     expect(alpha(11, 0)).toBe(0);
+  });
+});
+
+describe('Paint inpaint mask coverage', () => {
+  it('keeps identical alpha for sparse, dense and repeated mask strokes', () => {
+    const sparse = surface();
+    const dense = surface();
+    const start = { x: 20.5, y: 32.25 };
+    const end = { x: 44.5, y: 32.25 };
+    const scratch = (target: ReturnType<typeof surface>) => ({
+      ...target.ctx.canvas,
+      getContext: () => target.ctx,
+    });
+    const first = { last: start, width: 5 };
+    const second = { last: start, width: 5 };
+    strokeMask(first, scratch(sparse), end);
+    for (let x = start.x + 0.5; x <= end.x; x += 0.5) {
+      strokeMask(second, scratch(dense), { x, y: start.y });
+    }
+    strokeMask(second, scratch(dense), start);
+    expect(dense.pixels).toEqual(sparse.pixels);
+    expect(dense.alpha(32, 32)).toBe(255);
+    expect(dense.alpha(32, 30)).toBeGreaterThan(0);
+    expect(dense.alpha(32, 29)).toBeLessThan(255);
+    expect(dense.alpha(32, 28)).toBe(0);
   });
 });

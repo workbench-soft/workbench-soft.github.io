@@ -1290,7 +1290,7 @@ function wand(p, mode) {
   for (let i = 0; i < bits.length; i++) pixels.data[i * 4 + 3] = bits[i];
   tc.putImageData(pixels, 0, 0);
   applySelection((c) => c.drawImage(tmp, 0, 0), mode);
-  say('Magic selection active. Shift adds; Alt subtracts.');
+  say('Magic selection active. Shift adds; use Selection mode to subtract.');
 }
 let transformBounds = null;
 function refreshSmartCursor() {
@@ -1449,7 +1449,8 @@ function smartSelect(p, mode) {
       pc.putImageData(pixels, 0, 0);
       finishSmart('Object selected.');
       applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
-      smartSelectionLayer = selected ? activeId : null;
+      // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+      smartSelectionLayer = selected && mode === 'replace' ? activeId : null;
       say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
     };
     const method = advancedValue('smartMethod');
