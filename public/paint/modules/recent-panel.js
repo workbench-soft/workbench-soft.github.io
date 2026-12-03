@@ -1,6 +1,5 @@
 import { createRecentList } from './recent-list.js';
 import { attachRecentDialog } from './recent-dialog.js';
-
 // Keep storage refresh and action state separate from native dialog positioning.
 export function createRecentPanel({
   dialog,
@@ -94,6 +93,8 @@ export function createRecentPanel({
     refresh,
     dismiss: popup.dismiss,
     isOpen: popup.isOpen,
+    toggle: popup.toggle,
+    subscribeOpen: popup.subscribeOpen,
     has: (id) => entries.some((entry) => entry.id === id),
   };
 }

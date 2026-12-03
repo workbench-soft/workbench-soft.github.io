@@ -6,21 +6,20 @@ import type { RecentDialogPort } from './recent-dialog-types';
 type Props = {
   open: boolean;
   port: RecentDialogPort;
-  trigger: HTMLElement;
   body: HTMLElement;
   parking: HTMLElement;
 };
 
-export function RecentDialog({ open, port, trigger, body, parking }: Props) {
+export function RecentDialog({ open, port, body, parking }: Props) {
   const content = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const canDismiss = useSyncExternalStore(port.subscribe, port.canDismiss);
   const attachContent = useCallback(
     (node: HTMLDivElement | null) => {
       content.current = node;
-      if (node) positionRecentDialog(node, trigger);
+      if (node) positionRecentDialog(node, port.getTrigger());
     },
-    [trigger],
+    [port],
   );
   const attachBody = useCallback(
     (slot: HTMLDivElement | null) => {
@@ -31,12 +30,12 @@ export function RecentDialog({ open, port, trigger, body, parking }: Props) {
   useLayoutEffect(() => {
     if (!open) return;
     const position = () => {
-      if (content.current) positionRecentDialog(content.current, trigger);
+      if (content.current) positionRecentDialog(content.current, port.getTrigger());
     };
     position();
     window.addEventListener('resize', position);
     return () => window.removeEventListener('resize', position);
-  }, [open, trigger]);
+  }, [open, port]);
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && port.requestClose()}>
@@ -60,7 +59,7 @@ export function RecentDialog({ open, port, trigger, body, parking }: Props) {
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            trigger.focus({ preventScroll: true });
+            port.getTrigger().focus({ preventScroll: true });
           }}
         >
           <div className="recent-heading">

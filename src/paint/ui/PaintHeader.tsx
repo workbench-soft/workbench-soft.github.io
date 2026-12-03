@@ -1,9 +1,24 @@
+import type { ReactNode } from 'react';
 import { FileActionButton } from './FileActionButton';
+import type { FileActionId } from './file-toolbar-types';
 
-// Keep the engine-owned file picker and Recent trigger stable during command mounting.
-export function PaintHeader() {
+type Props = {
+  renderAction?: (id: FileActionId) => ReactNode;
+  recentOpen?: boolean;
+  toggleRecent?: () => void;
+  openFile?: (file: File) => unknown;
+};
+
+const initialAction = (id: FileActionId) => <FileActionButton id={id} disabled={id === 'undo' || id === 'redo'} />;
+
+export function PaintHeaderContents({
+  renderAction = initialAction,
+  recentOpen = false,
+  toggleRecent,
+  openFile,
+}: Props) {
   return (
-    <header data-paint-shell="header">
+    <>
       <a className="brand" href="/" aria-label="Workbench Soft home">
         <img src="/paint/icon.svg" alt="" width={34} height={34} />
         <span>
@@ -14,27 +29,51 @@ export function PaintHeader() {
         </span>
       </a>
       <div className="commands" role="group" aria-label="File actions">
-        <FileActionButton id="new" />
-        <FileActionButton id="open" />
+        {renderAction('new')}
+        {renderAction('open')}
         <button
           id="recentFiles"
           type="button"
+          data-paint-react={toggleRecent ? '' : undefined}
           aria-label="Recent files"
-          aria-controls="recoveryPanel"
+          aria-controls={recentOpen || !toggleRecent ? 'recoveryPanel' : undefined}
           aria-haspopup="dialog"
-          aria-expanded={false}
+          aria-expanded={recentOpen}
           title="Recent files"
+          onClick={toggleRecent}
         >
           Recent
         </button>
-        <input id="file" type="file" accept="image/*" hidden />
+        <input
+          id="file"
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={
+            openFile
+              ? (event) => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  if (file) openFile(file);
+                }
+              : undefined
+          }
+        />
       </div>
       <div className="commands history" role="group" aria-label="History">
-        <FileActionButton id="undo" disabled />
-        <FileActionButton id="redo" disabled />
+        {renderAction('undo')}
+        {renderAction('redo')}
       </div>
       <div className="spacer" />
-      <FileActionButton id="save" />
+      {renderAction('save')}
+    </>
+  );
+}
+
+export function PaintHeader() {
+  return (
+    <header data-paint-shell="header">
+      <PaintHeaderContents />
     </header>
   );
 }

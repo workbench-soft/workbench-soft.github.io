@@ -12,39 +12,57 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
   let view = null;
   let opened = false;
   const isOpen = () => (view ? opened : dialog.open);
+  const getTrigger = () => dialog.ownerDocument?.getElementById('recentFiles') || trigger;
+  const listeners = new Set();
+  const notifyOpen = () => {
+    for (const listener of listeners) listener();
+  };
+  function subscribeOpen(listener) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }
+  function syncTrigger() {
+    const button = getTrigger();
+    if (button.hasAttribute?.('data-paint-react')) return;
+    button.setAttribute('aria-expanded', String(isOpen()));
+    if (isOpen()) button.setAttribute('aria-controls', 'recoveryPanel');
+    else button.removeAttribute('aria-controls');
+  }
   const dismiss = () => {
     if (!isOpen()) return;
     if (view) {
       opened = false;
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.removeAttribute('aria-controls');
       view(false);
+      syncTrigger();
+      notifyOpen();
     } else dialog.close();
   };
   function position() {
-    if (!view && dialog.open) positionRecentDialog(dialog, trigger);
+    if (!view && dialog.open) positionRecentDialog(dialog, getTrigger());
   }
   function requestClose() {
     if (canDismiss()) dismiss();
   }
-  trigger.onclick = () => {
+  function toggle() {
     if (isOpen()) return requestClose();
     if (view) {
       opened = true;
-      trigger.setAttribute('aria-controls', 'recoveryPanel');
       view(true);
     } else dialog.showModal();
-    trigger.setAttribute('aria-expanded', 'true');
+    syncTrigger();
+    notifyOpen();
     position();
     onShow();
-  };
+  }
+  trigger.onclick = toggle;
   close.onclick = requestClose;
   dialog.addEventListener('cancel', (event) => {
     if (!canDismiss()) event.preventDefault();
   });
   dialog.addEventListener('close', () => {
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus();
+    syncTrigger();
+    notifyOpen();
+    getTrigger().focus();
   });
   dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
@@ -58,14 +76,14 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
       if (view || dialog.open) return false;
       view = show;
       claim();
-      trigger.removeAttribute('aria-controls');
+      syncTrigger();
       window.removeEventListener('resize', position);
       return true;
     };
     target.addEventListener('paint:request-recent-dialog', (event) =>
-      event.detail?.({ register, requestClose, canDismiss, subscribe, rows }),
+      event.detail?.({ register, requestClose, canDismiss, subscribe, rows, getTrigger }),
     );
     target.dispatchEvent(new Event('paint:recent-dialog-ready'));
   }
-  return { dismiss, isOpen, publish };
+  return { dismiss, isOpen, toggle, subscribeOpen, publish };
 }

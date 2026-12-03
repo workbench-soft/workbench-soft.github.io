@@ -48,7 +48,10 @@ try {
     assert.equal(await page.locator('header[data-paint-shell="header"]').count(), 1);
     assert.equal(await page.locator('header #file[type="file"][accept="image/*"]').count(), 1);
     assert.equal(await page.locator('header #recentFiles[aria-haspopup="dialog"]').count(), 1);
-    assert.equal(await page.locator('header #save[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('header[data-paint-react] > #save[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('header .commands > #new[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('header .commands > #recentFiles[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('header .history > #undo[data-paint-react]').count(), 1);
     assert.equal(await page.locator('main > #viewport[data-paint-shell="viewport"]').count(), 1);
     assert.equal(await page.locator('footer[data-paint-shell="status"]').count(), 1);
     assert.equal(await page.locator('main > aside[data-paint-shell="properties"]').count(), 1);
