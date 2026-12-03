@@ -1,3 +1,4 @@
+import { createUnsavedProjectGuard } from './modules/unsaved-project-guard.js';
 import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
 import {
   openRecoveryDatabase,
@@ -222,7 +223,6 @@ let layers = [],
 let opacityEdit = null,
   loadingProject = false;
 let revision = Symbol(),
-  savedRevision = revision,
   documentGeneration = Symbol();
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
 let recoveryId = makeProjectId(),
@@ -240,13 +240,24 @@ function newLayer(name, w = image.width, h = image.height) {
   canvas.height = h;
   return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
 }
-function hasUnsavedChanges() {
-  const previous = opacityEdit?.layers.find((item) => item.id === activeId);
-  return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
-}
+const unsavedProject = createUnsavedProjectGuard({
+  getRevision: () => revision,
+  isOpacityDirty: () => {
+    const previous = opacityEdit?.layers.find((item) => item.id === activeId);
+    return !!(previous && previous.opacity !== activeLayer().opacity);
+  },
+  hasOriginal: () => !!originalState,
+  isRecoveryReady: () => recoveryReady,
+  isRecoveryCurrent: () => recoveryIsCurrent(),
+  isRecoveryEnabled: () => recoveryView.getSnapshot().enabled,
+  hasPendingOpacity: () => !!opacityEdit,
+  settleOpacity,
+  flushRecovery: () => flushRecovery(true),
+  confirm: (message) => confirm(message),
+});
+const { hasUnsavedChanges, confirmDiscard } = unsavedProject;
 function warnBeforeUnload(event) {
-  if (!hasUnsavedChanges() && !originalState) return;
-  if (recoveryReady && recoveryIsCurrent() && !opacityEdit) return;
+  if (!unsavedProject.shouldWarnBeforeUnload()) return;
   event.preventDefault();
   event.returnValue = '';
 }
@@ -254,21 +265,13 @@ function refreshDirtyState() {
   const dirty = hasUnsavedChanges();
   document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
   setPropertyButton('projectSave', { title: dirty ? 'Save unsaved editable project' : 'Save editable project' });
-  if (dirty || (originalState && !recoveryIsCurrent())) window.addEventListener('beforeunload', warnBeforeUnload);
+  if (unsavedProject.needsUnloadListener()) window.addEventListener('beforeunload', warnBeforeUnload);
   else window.removeEventListener('beforeunload', warnBeforeUnload);
   scheduleRecovery();
 }
 function markSaved() {
-  savedRevision = revision;
+  unsavedProject.markSaved();
   refreshDirtyState();
-}
-async function confirmDiscard(message) {
-  settleOpacity();
-  if (originalState && recoveryReady && recoveryView.getSnapshot().enabled) {
-    if (await flushRecovery(true)) return true;
-    return confirm('Local autosave failed. ' + message);
-  }
-  return !hasUnsavedChanges() || confirm(message);
 }
 function documentState() {
   return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
