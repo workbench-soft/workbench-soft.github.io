@@ -11,18 +11,26 @@ function kinds(value: unknown): Kind[] {
     : [];
 }
 
-export function readPreferences(storage: Pick<Storage, 'getItem'>): LibraryPreferences {
+export function browserStorage(): Storage | undefined {
   try {
-    const data = JSON.parse(storage.getItem(key) ?? 'null');
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+export function readPreferences(storage?: Pick<Storage, 'getItem'>): LibraryPreferences {
+  try {
+    const data = JSON.parse(storage?.getItem(key) ?? 'null');
     return { favorites: kinds(data?.favorites), recent: kinds(data?.recent).slice(0, 12) };
   } catch {
     return empty();
   }
 }
 
-export function savePreferences(storage: Pick<Storage, 'setItem'>, value: LibraryPreferences) {
+export function savePreferences(storage: Pick<Storage, 'setItem'> | undefined, value: LibraryPreferences) {
   try {
-    storage.setItem(key, JSON.stringify(value));
+    storage?.setItem(key, JSON.stringify(value));
   } catch {
     // Keep preferences usable for the current session if storage is unavailable.
   }
