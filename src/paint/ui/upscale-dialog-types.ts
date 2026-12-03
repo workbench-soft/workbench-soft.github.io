@@ -1,13 +1,5 @@
 export type UpscaleActions = Record<
-  | 'downloadAll'
-  | 'cancelDownload'
-  | 'persist'
-  | 'deleteRuntime'
-  | 'close'
-  | 'compare'
-  | 'save'
-  | 'use'
-  | 'start',
+  'downloadAll' | 'cancelDownload' | 'persist' | 'deleteRuntime' | 'close' | 'compare' | 'save' | 'use' | 'start',
   () => void | Promise<void>
 > & {
   setOption: (key: UpscaleOption, value: string | boolean) => void;
