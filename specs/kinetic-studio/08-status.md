@@ -41,16 +41,19 @@ CI подтверждает сборку и deployment, не заменяет li
   updates. Merged; Games 47047910567 и Pages 47047910503 success.
 - #414 (PRG-S02): serialized operations, staged edits, commit before broadcast,
   failure handling и durable victory. Merged; PR Games 47048072852 и browser
-  47048072983 success; push Games 47048410426 и Pages 47048410531 на момент сверки
-  выполнялись. Нет полной idempotency/receipts/identity/history.
+  47048072983 success; push Games 47048410426 (deploy job) и Pages 47048410531 success. Нет полной idempotency/receipts/identity/history.
+
+- #416 (E01/W11): Preact mission jump, connected state, controlled draft and focus.
+  Race в browser smoke исправлен ожиданием authoritative mission и native max.
+  Merged; Games 47049023426 и browser 47049023551 success;
+  Games 47049384333 (deploy job) и Pages 47049384375 success.
 
 ### Незакрытые PR на момент сверки
 
-- #416 (E01/W11): Preact mission jump, connected state и draft focus.
-  Games 47048111063 success; browser 47048111008 failure: assertion
-  rangeOverflow при смене серии. Исправить синхронизацию и повторить smoke.
 - #418 (PRG-S08): resume last successfully connected room, explicit invite
-  priority, explicit New workshop. CI выполнялся; не считать готовым.
+  priority, explicit New workshop. Первоначальный browser run 47048357606
+  упал на том же rangeOverflow assertion до resume smoke. Ветка обновлена
+  на main с #416; Games 47049789950 success, browser 47049789983 pending.
   Не заменяет IndexedDB, профиль, autosave и physics recovery.
 
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
@@ -82,7 +85,7 @@ Astro, TypeScript, Preact (интерактивные DOM-панели), Canvas2
 lazy Three.js, Planck, Cloudflare Workers/Durable Objects/WebSockets.
 Preact миграция не означает перенос physics, 3D renderer или server
 в компоненты. Уже мигрированы library, selection/physical properties,
-connection picker, precise pose и transport. Остальные панели
+connection picker, precise pose, transport и mission jump. Остальные панели
 мигрировать малыми PR, сохраняя IDs, UX, focus и browser tests.
 EditorState — один источник истины клиента; local draft/presentation
 state допускается, не дублировать серверный blueprint.
