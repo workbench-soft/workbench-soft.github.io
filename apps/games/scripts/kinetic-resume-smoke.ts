@@ -20,7 +20,10 @@ export async function resumeSmoke(page: Page) {
   await connected();
   assert.equal(await page.locator('#objective-title').textContent(), 'Hamster express');
   assert.notEqual(new URL(page.url()).searchParams.get('room'), room);
-  await page.goto(original.href);
+  const recent = page.locator('#recent-projects-panel');
+  await recent.locator('summary').click();
+  const entry = recent.locator('li').filter({ has: page.getByRole('button', { name: 'Forget workshop ' + room }) });
+  await entry.getByRole('button', { name: 'Resume workshop' }).click();
   await connected();
   assert.equal(new URL(page.url()).searchParams.get('room'), room);
   assert.equal(await page.locator('#count').textContent(), count);
