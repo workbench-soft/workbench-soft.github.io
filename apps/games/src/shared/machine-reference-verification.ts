@@ -5,7 +5,7 @@ import { levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 import { completedGoals } from './machine-objectives.ts';
-import { physicsEventTrace } from './machine-physics-events.ts';
+import { physicsEpisodeTrace } from './machine-physics-events.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
@@ -33,7 +33,7 @@ export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_T
     tick++;
     won = advanceRun(live, design, id);
   }
-  const trace = physicsEventTrace(live);
+  const trace = physicsEpisodeTrace(live);
   return {
     ...contract,
     tick,
@@ -41,6 +41,8 @@ export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_T
     completedGoals: completedGoals(live),
     traceTruncated: trace.truncated,
     recentEvents: trace.events.slice(-16),
+    // Failed references carry a complete bounded replay recipe, not just poses.
+    ...(won ? {} : { counterexample: { blueprint: design, tick, trace } }),
     finalPoses: live.map(({ id: partId, x, y, a, vx, vy, spin }) => ({ partId, x, y, a, vx, vy, spin })),
   };
 }
