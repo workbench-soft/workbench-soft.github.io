@@ -36,7 +36,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   trackImpacts(world, items);
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
-  const fields = fieldUpdater(entries, items);
+  const fields = fieldUpdater(world, entries, items);
   return {
     world,
     entries,
