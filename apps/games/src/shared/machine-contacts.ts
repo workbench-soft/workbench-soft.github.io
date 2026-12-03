@@ -2,6 +2,7 @@ import type { Body as PhysicsBody, World } from 'planck';
 import { PARTS, type Body, type Kind } from './machine.ts';
 
 import { isPowered, signalPath } from './machine-signals.ts';
+import { recordRouteIds } from './machine-route-identity.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 
 const histories = new WeakMap<Body[], Map<string, Kind[]>>();
@@ -27,8 +28,9 @@ export function recordInteraction(items: Body[], a: Body, b: Body) {
   const hits = histories.get(items);
   if (!hits) return;
   const events = hits.get(a.id) ?? [];
-  if (events.at(-1) === b.kind) return;
   const sources = PARTS[b.kind].signal === 'actuator' ? [...signalPath(items, b), b] : [b];
+  recordRouteIds(items, a.id, sources);
+  if (events.at(-1) === b.kind) return;
   for (const source of sources) {
     if (events.at(-1) !== source.kind && events.length < 256) events.push(source.kind);
   }

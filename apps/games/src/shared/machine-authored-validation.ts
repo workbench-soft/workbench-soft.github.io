@@ -2,6 +2,7 @@ import { isPart, LIMIT, PARTS, WORLD, type Part } from './machine.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import type { Goal } from './machine-level-types.ts';
 import { validGoalTolerance } from './machine-goal-tolerances.ts';
+import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
 
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
@@ -18,6 +19,10 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | u
   if (goal.via !== undefined) {
     const kinds = typeof goal.via === 'string' ? [goal.via] : goal.via;
     if (!kinds.length || kinds.some((kind) => !Object.hasOwn(PARTS, kind))) return 'unknown required mechanism';
+  }
+  if (goal.viaIds !== undefined) {
+    if (!validRouteIds(goal.viaIds)) return 'invalid route IDs';
+    if (goal.viaIds.some((id) => id === goal.id || !ids.has(id))) return 'unknown locked route endpoint';
   }
   const evidence = goal.evidence;
   if (evidence !== undefined) {
