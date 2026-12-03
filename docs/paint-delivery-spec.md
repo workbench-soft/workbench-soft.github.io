@@ -69,6 +69,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 ### P04 — Typed engine contracts (P0; partial)
 
+- Engine implementation source must be TypeScript, independent of React. Migrate one responsibility at a time; keep browser/DOM effects in adapters. Until the raw standalone launcher is retired under P19, generated JavaScript runtime modules may remain in `public/paint/modules/`, with a direct-import behavioral test and an automated source/runtime parity assertion. Regenerate the first migrated guard with `node scripts/sync-paint-engine.mjs` and format with `pnpm exec oxfmt public/paint/modules/unsaved-project-guard.js`. Do not maintain separate handwritten implementations.
+
 - P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). Advanced settings reads and change effects merged in #472 (Pages 47078083196, browser 47078083279); DOM remains for initial state and browser validation/focus. All 19 property action commands merged in #476 (Pages 47079350679, browser 47079350655).
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
