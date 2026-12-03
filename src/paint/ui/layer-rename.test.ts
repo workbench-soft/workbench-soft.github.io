@@ -1,3 +1,4 @@
+import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { normalizeLayerName, requestLayerName } from '../../../public/paint/modules/layer-rename.js';
 
@@ -15,12 +16,14 @@ describe('Paint layer rename dialog boundary', () => {
     const fallback = vi.fn(() => 'Native');
     requestLayerName(target, 'Old', complete, fallback);
     expect(complete).toHaveBeenCalledWith('Native');
-    target.addEventListener('paint:rename-layer', (event) => {
-      event.preventDefault();
-      (event as CustomEvent).detail.complete('React');
+    const unregister = registerPaintPort(target, 'rename-layer', (request: { complete: (name: string) => void }) => {
+      request.complete('React');
     });
     requestLayerName(target, 'Old', complete, fallback);
     expect(fallback).toHaveBeenCalledOnce();
     expect(complete).toHaveBeenLastCalledWith('React');
+    unregister();
+    requestLayerName(target, 'Old', complete, fallback);
+    expect(complete).toHaveBeenLastCalledWith('Native');
   });
 });
