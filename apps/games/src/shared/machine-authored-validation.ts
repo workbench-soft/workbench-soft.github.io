@@ -1,6 +1,7 @@
 import { isPart, LIMIT, PARTS, WORLD, type Part } from './machine.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import type { Goal } from './machine-level-types.ts';
+import { validReferenceWire } from './machine-reference-wire.ts';
 import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
@@ -71,8 +72,9 @@ export function authoredMissionIssue(puzzle: Authored): string | undefined {
     if (issue) return issue;
   }
   if (solutionWires.length > LIMIT) return 'too many reference connections';
-  for (const [from, to] of solutionWires) {
-    if (from === to || !known.has(from) || !known.has(to)) return 'invalid reference connection';
+  const referenceParts = [...level.parts, ...solution];
+  for (const wire of solutionWires) {
+    if (!validReferenceWire(wire, referenceParts)) return 'invalid reference connection';
   }
   return undefined;
 }
