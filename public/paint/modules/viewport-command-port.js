@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 export function viewportPresentation(zoom, wheelMode) {
   return {
     percent: Math.round(zoom * 100),
@@ -19,9 +21,7 @@ export function publishViewportPort(target, commands, zoom, wheelMode) {
       return () => listeners.delete(listener);
     },
   };
-  const request = (event) => event.detail?.(port);
-  target.addEventListener('paint:request-viewport-port', request);
-  target.dispatchEvent(new Event('paint:viewport-port-ready'));
+  const unregister = registerPaintPort(target, 'viewport-port', port);
   return {
     setView(nextZoom, nextWheelMode) {
       const next = viewportPresentation(nextZoom, nextWheelMode);
@@ -30,7 +30,7 @@ export function publishViewportPort(target, commands, zoom, wheelMode) {
       for (const listener of listeners) listener(state);
     },
     destroy() {
-      target.removeEventListener('paint:request-viewport-port', request);
+      unregister();
       listeners.clear();
     },
   };
