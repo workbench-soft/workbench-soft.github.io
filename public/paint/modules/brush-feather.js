@@ -40,7 +40,9 @@ function paintCoverage(ctx, a, b, width, rgb, feather) {
       const distanceSquared = ox * ox + oy * oy;
       if (distanceSquared >= outerSquared) continue;
       const alpha =
-        distanceSquared <= innerSquared ? 255 : Math.round((255 * (outer - Math.sqrt(distanceSquared))) / (outer - inner));
+        distanceSquared <= innerSquared
+          ? 255
+          : Math.round((255 * (outer - Math.sqrt(distanceSquared))) / (outer - inner));
       if (alpha <= data[i + 3]) continue;
       data[i] = rgb[0];
       data[i + 1] = rgb[1];
