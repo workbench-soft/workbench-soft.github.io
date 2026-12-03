@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { snapDirection } from '@workbench-soft/drawing-core';
+import { directionalPoint } from '../../public/paint/modules/gesture-modifiers.js';
 import { describe, expect, it } from 'vitest';
 import {
   projectHoverPoint,
@@ -12,33 +13,26 @@ const html = readFileSync(new URL('../../public/paint/index.html', import.meta.u
 
 describe('Paint Shift hover cursor', () => {
   function setupHover() {
-    const hover = html.slice(
-      html.indexOf('      function hoverPoint('),
-      html.indexOf('      function placeCloneIndicator('),
-    );
-    const direction = html.slice(
-      html.indexOf('      function directionalPoint('),
-      html.indexOf('      function incrementalDrag('),
-    );
-    return runInNewContext(
-      `
-      let gesture = null, shiftHeld = false, space = false, tool = 'brush';
-      let clonePointer = { x: 20, y: 30 };
-      const touches = new Set(), hoverLock = { axis: null }, image = { width: 200, height: 200 };
-      const point = (p) => p;
-      const snapDirection = (origin, p, angle) => {
-        const dx = p.x - origin.x, dy = p.y - origin.y;
-        const a = angle ?? Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4;
-        const d = dx * Math.cos(a) + dy * Math.sin(a);
-        return { x: origin.x + d * Math.cos(a), y: origin.y + d * Math.sin(a) };
-      };
-      ${direction}
-      ${hover}
-      ({ hoverPoint, hoverLock, setShift: (value) => { shiftHeld = value; },
-        move: (x, y) => { clonePointer = { x, y }; }, setSpace: (value) => { space = value; } });
-      `,
-      { projectHoverPoint },
-    );
+    const hoverLock = { axis: null };
+    let shift = false;
+    let space = false;
+    let raw = { x: 20, y: 30 };
+    return {
+      hoverLock,
+      setShift: (value: boolean) => {
+        shift = value;
+      },
+      setSpace: (value: boolean) => {
+        space = value;
+      },
+      move: (x: number, y: number) => {
+        raw = { x, y };
+      },
+      hoverPoint: () =>
+        projectHoverPoint(hoverLock, shift && !space ? raw : null, 200, 200, (g, p, held, origin) =>
+          directionalPoint(g, p, held, origin, snapDirection),
+        ),
+    };
   }
 
   it('anchors before a stroke and keeps the first chosen direction until release', () => {
@@ -95,6 +89,6 @@ describe('Paint Shift hover cursor', () => {
   it('passes the hover axis and projected start into the gesture', () => {
     expect(html).toContain('const p = hover ?? raw;');
     expect(html).toContain('axis: hover ? hoverLock.axis : null');
-    expect(html).toContain('incrementalDrag(g) && !g.axis');
+    expect(html).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
   });
 });
