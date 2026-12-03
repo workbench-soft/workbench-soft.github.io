@@ -7,6 +7,12 @@ export const advancedSettingIds = [
   'inpaintMaskMode',
   'moveAutoSelect',
   'smartMethod',
+  'snapEnabled',
+  'rulersEnabled',
+  'guidesEnabled',
+  'snapMargin',
+  'guideAxis',
+  'guidePosition',
 ];
 
 export function bindAdvancedSettings(target) {

@@ -841,6 +841,7 @@
       import { publishToolPalette } from './modules/tool-palette-port.js';
       import { bindToolSettings } from './modules/tool-settings-port.js';
       import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
+      import { bindPropertyActions, applyPropertyButton } from './modules/property-actions-port.js';
       import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
       import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
@@ -856,7 +857,11 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort;
+      let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort;
+      function setPropertyButton(id, patch) {
+        if (propertyActionsPort) propertyActionsPort.update(id, patch);
+        else applyPropertyButton($(id), patch);
+      }
       const image = $('image'),
         displayCtx = image.getContext('2d'),
         overlay = $('overlay'),
@@ -1147,7 +1152,7 @@
         layerPort.update(layers, activeId, refreshActive);
         const item = activeLayer();
         refreshLayerControls();
-        $('editText').disabled = !item.text || !canEdit();
+        setPropertyButton('editText', { disabled: !item.text || !canEdit() });
         if (tool === 'transform') {
           transformBounds = selectionBounds || layerBounds.get(item.canvas);
           renderOverlay();
@@ -1304,7 +1309,7 @@
         projectName = name || 'Untitled';
         originalState = documentState();
         autosave.reset();
-        $('resetOriginal').disabled = false;
+        setPropertyButton('resetOriginal', { disabled: false });
         refreshDirtyState();
       }
       async function initRecovery() {
@@ -1404,7 +1409,7 @@
               recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
             }
           }
-          $('resetOriginal').disabled = false;
+          setPropertyButton('resetOriginal', { disabled: false });
           markSaved();
           refreshHistory();
           await refreshRecoveryDrafts();
@@ -1436,7 +1441,7 @@
       function remember(before) {
         if (!originalState) {
           originalState = before;
-          $('resetOriginal').disabled = false;
+          setPropertyButton('resetOriginal', { disabled: false });
         }
         revision = Symbol();
         history.push(before);
@@ -1450,7 +1455,7 @@
         recoveryId = makeProjectId();
         originalState = null;
         projectName = 'Untitled';
-        $('resetOriginal').disabled = true;
+        setPropertyButton('resetOriginal', { disabled: true });
         documentGeneration = Symbol();
         revision = Symbol();
         for (const c of [image, overlay, layer, mask, snapshot]) {
@@ -1822,8 +1827,7 @@
           : source
             ? 'Source set · drag to clone, or sample again'
             : 'No source yet · sample a point first';
-        $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
-        $('sample').setAttribute('aria-pressed', String(sampling));
+        setPropertyButton('sample', { label: sampling ? 'Cancel sampling' : 'Set source', pressed: sampling });
         const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
         $('colorOption').hidden = !drawing || ['clone', 'eraser', 'inpaint'].includes(tool);
         $('sizeOption').hidden = !drawing;
@@ -1833,7 +1837,7 @@
         $('selectionModeOption').hidden = !selections.has(tool) && !['wand', 'smart'].includes(tool);
         $('smartControls').hidden = tool !== 'smart';
         $('moveAutoSelectOption').hidden = tool !== 'transform';
-        $('centerMoveLayer').hidden = tool !== 'transform';
+        setPropertyButton('centerMoveLayer', { hidden: tool !== 'transform' });
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
         stage.setAttribute('aria-label', canvasLabel(tool));
@@ -1866,7 +1870,7 @@
             b.setAttribute('aria-pressed', String(b.dataset.tool === t));
         $('featherOption').hidden = t !== 'clone';
         $('brushFeatherOption').hidden = t !== 'brush';
-        $('sample').hidden = t !== 'clone';
+        setPropertyButton('sample', { hidden: t !== 'clone' });
         $('toleranceOption').hidden = t !== 'wand';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
@@ -1876,10 +1880,11 @@
       }
       function refreshSelectionActions() {
         const available = Boolean(selected && selectionBounds && canEdit() && tool !== 'inpaint');
-        $('inpaintOpen').disabled = !selected;
-        $('inpaintClear').disabled = !selected;
-        $('clear').disabled = tool === 'inpaint';
-        $('liftCopy').disabled = $('liftCut').disabled = !available;
+        setPropertyButton('inpaintOpen', { disabled: !selected });
+        setPropertyButton('inpaintClear', { disabled: !selected });
+        setPropertyButton('clear', { disabled: tool === 'inpaint' });
+        setPropertyButton('liftCopy', { disabled: !available });
+        setPropertyButton('liftCut', { disabled: !available });
         $('liftFill').disabled = !available;
         $('liftColor').disabled = !available || !$('liftFill').checked;
         $('liftColorOption').hidden = !$('liftFill').checked;
@@ -2027,7 +2032,7 @@
         frame.toggleAttribute('data-smart-picked', picked);
         const offCanvas = b && (b.x + b.w <= 0 || b.y + b.h <= 0 || b.x >= image.width || b.y >= image.height);
         frame.toggleAttribute('data-offcanvas', Boolean(offCanvas));
-        $('centerMoveLayer').disabled = !b || !canEdit() || selected || Boolean(gesture);
+        setPropertyButton('centerMoveLayer', { disabled: !b || !canEdit() || selected || Boolean(gesture) });
         frame.hidden = (!picked && tool !== 'transform') || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2113,7 +2118,7 @@
         if (document.activeElement === $('smartCancel')) {
           (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
         }
-        $('smartCancel').disabled = true;
+        setPropertyButton('smartCancel', { disabled: true });
         $('smartProgress').textContent = message;
       }
       function cancelSmart() {
@@ -2240,7 +2245,7 @@
             method === 'ai' ? 180000 : 15000,
           );
           smartPending = true;
-          $('smartCancel').disabled = false;
+          setPropertyButton('smartCancel', { disabled: false });
           $('smartProgress').textContent = 'Identifying object…';
           say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
           const prompt = { id, key, w: pw, h: ph, x, y, method };
@@ -4328,6 +4333,7 @@
       );
       toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
       bindAdvancedSettings(document);
+      propertyActionsPort = bindPropertyActions(document);
       viewportCommandPort = publishViewportPort(
         document,
         { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },

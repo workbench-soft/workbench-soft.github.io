@@ -27,7 +27,7 @@ describe('Paint viewport overlays and touch routing', () => {
       ({ refreshTransformFrame, setZoom: (value) => { zoom = value; },
         setNavigation: (value) => { touchNavigation = value; } });
       `,
-      { $: () => frame, image: { width: 960, height: 600 }, canEdit: () => true },
+      { $: () => frame, image: { width: 960, height: 600 }, canEdit: () => true, setPropertyButton: () => {} },
     );
     api.refreshTransformFrame();
     expect(attributes.has('data-smart-picked')).toBe(false);

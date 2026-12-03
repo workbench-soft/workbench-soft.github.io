@@ -17,5 +17,6 @@ export function describeAdvancedField(
   if (input instanceof HTMLTextAreaElement)
     return { ...base, kind: 'textarea', placeholder: input.placeholder, rows: input.rows };
   if (input.type === 'checkbox') return { ...base, kind: 'checkbox' };
+  if (input.type === 'number') return { ...base, kind: 'number', min: input.min, max: input.max, step: input.step };
   return { ...base, kind: 'text', list: input.getAttribute('list') ?? undefined };
 }
