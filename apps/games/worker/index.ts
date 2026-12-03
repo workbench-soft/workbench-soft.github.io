@@ -21,7 +21,8 @@ export default {
 
     const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/)?$/);
     if (machine) {
-      if (machine[2] !== '/membership' && machine[2] !== '/credits' && request.headers.get('Upgrade') !== 'websocket') {
+      const http = machine[2] === '/membership' || machine[2] === '/credits';
+      if (!http && request.headers.get('Upgrade') !== 'websocket') {
         return new Response('Expected a WebSocket', { status: 426 });
       }
       if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
