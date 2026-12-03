@@ -22,7 +22,9 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async fetch(request: Request): Promise<Response> {
-    return this.queue.run(() => fetchMachineRoom(request, this.members, this.peers, (ws) => this.sendState(ws)));
+    return this.queue.run(() =>
+      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, (ws) => this.sendState(ws)),
+    );
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer): Promise<void> {
