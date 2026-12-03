@@ -6,6 +6,7 @@ import { signalState, hasSignal } from './machine-signal-graph.ts';
 import { signalReadRecorder } from './machine-signal-evidence.ts';
 import { statefulEvaluator } from './machine-stateful-signals.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
+import { setResetEvaluator } from './machine-set-reset.ts';
 import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
@@ -19,6 +20,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   const { active, provenance, history } = signalState(items);
   const nodes = orderedSignalNodes(entries, links);
   const observeReads = signalReadRecorder(items, nodes);
+  const evaluateLatch = setResetEvaluator();
   const registers = tickRegisters(nodes);
   const pending = new Map<string, number>();
   const evaluateStateful = statefulEvaluator();
@@ -33,9 +35,11 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
       const sources =
         node.kind === 'register'
           ? registers.output(id)
-          : isStatefulSignal(node.kind)
-            ? evaluateStateful(node.kind, id, node.inputs, active, tick)
-            : activeInputs(node, active);
+          : node.kind === 'setReset'
+            ? evaluateLatch(node, active)
+            : isStatefulSignal(node.kind)
+              ? evaluateStateful(node.kind, id, node.inputs, active, tick)
+              : activeInputs(node, active);
       let on = !!sources;
       if (node.kind === 'timer') {
         if (!sources) pending.delete(id);

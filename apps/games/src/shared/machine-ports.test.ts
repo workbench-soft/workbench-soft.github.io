@@ -22,7 +22,7 @@ describe('Kinetic implicit ports v1', () => {
         ['edge', 'pulse', 'toggle', 'counter', 'debounce'].includes(spec.signal)
       )
         capacity = 1;
-      else if (['and', 'or', 'xor', 'nand', 'nor'].includes(spec.signal ?? '')) capacity = 2;
+      else if (['and', 'or', 'xor', 'nand', 'nor', 'setReset'].includes(spec.signal ?? '')) capacity = 2;
       expect(signalInputCapacity(kind)).toBe(capacity);
       expect(mechanicalChannel(kind)).toBe(spec.transmission);
     }

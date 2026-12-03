@@ -7,7 +7,7 @@ type EventIdentity = Readonly<{ sourceId: string; targetId: string; tick: number
 export type PhysicsEvent = EventIdentity &
   (
     | { readonly type: 'contact' | 'field' }
-    | { readonly type: 'signal-high'; readonly sourcePort: 'signal-out'; readonly targetPort: 'signal-in' }
+    | { readonly type: 'signal-high'; readonly sourcePort: 'signal-out'; readonly targetPort: 'signal-in' | 'set' | 'reset' }
     | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
   );
 type Trace = {
@@ -29,13 +29,19 @@ export function beginEventTick(items: Body[]) {
   trace.tick++;
 }
 
-export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], sourceId: string, targetId: string) {
+export function recordPhysicsEvent(
+  items: Body[],
+  type: PhysicsEvent['type'],
+  sourceId: string,
+  targetId: string,
+  signalPort: 'signal-in' | 'set' | 'reset' = 'signal-in',
+) {
   const trace = traces.get(items);
   if (!trace || sourceId === targetId || trace.truncated) return;
   // IDs exclude the separator. Sustained interaction is one episode; a
   // subsequent interaction after a gap gets its own start tick.
   if (type === 'transmission-load' && sourceId > targetId) [sourceId, targetId] = [targetId, sourceId];
-  const key = [type, sourceId, targetId].join(':');
+  const key = [type, sourceId, targetId, signalPort].join(':');
   const last = trace.lastSeen.get(key);
   if (last !== undefined && last >= trace.tick - 1) {
     trace.lastSeen.set(key, trace.tick);
@@ -50,7 +56,7 @@ export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], so
   const identity = { sourceId, targetId, tick: trace.tick };
   trace.events.push(
     type === 'signal-high'
-      ? { ...identity, type, sourcePort: 'signal-out', targetPort: 'signal-in' }
+      ? { ...identity, type, sourcePort: 'signal-out', targetPort: signalPort }
       : type === 'transmission-load'
         ? { ...identity, type, sourcePort: 'axle', targetPort: 'axle' }
         : { ...identity, type },

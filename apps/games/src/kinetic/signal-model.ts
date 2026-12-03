@@ -13,6 +13,13 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (signal === 'setReset') {
+    const states = (['set', 'reset'] as const).map((role) => {
+      const link = inputs.find((item) => item.targetPort === role);
+      return role.toUpperCase() + ': ' + (!link ? 'disconnected' : s.signals.has(link.from) ? 'high' : 'low');
+    });
+    return (active ? 'Output on' : 'Output off') + ' · ' + states.join(' · ');
+  }
   if (signal === 'register') return 'Signal: ' + (active ? 'output on' : 'output off') + ' · previous tick';
   if (isStatefulSignal(signal)) {
     const state = active ? 'output on' : 'output off';

@@ -6,6 +6,12 @@ function stateful(name: string, signal: StatefulSignal, color: string, detail: s
 }
 
 export const STATEFUL_PARTS = {
+  setResetLatch: {
+    ...structure('Set/reset latch', 76, 40, '#c6ade6'),
+    category: 'Power',
+    signal: 'setReset',
+    detail: 'Connect SET and RESET separately. Starts low, holds when both are low. RESET wins if both are high.',
+  } as PartSpec,
   tickRegister: {
     ...structure('Tick register', 76, 40, '#b7c9ee'),
     category: 'Power',

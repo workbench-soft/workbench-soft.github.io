@@ -34,6 +34,7 @@ export type PartSpec = {
     | 'sensor'
     | 'manual'
     | 'register'
+    | 'setReset'
     | 'timer'
     | 'actuator'
     | 'and'
