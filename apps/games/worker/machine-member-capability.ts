@@ -1,10 +1,9 @@
-export type RoomRole = 'owner' | 'editor' | 'viewer';
-export type Participant = { participantId: string; role: RoomRole };
+import { isParticipant, type Participant, type RoomRole } from '../src/shared/machine-participant.ts';
+export type { Participant, RoomRole };
 export type MemberRecord = Participant & { tokenHash: string };
 
 export const MEMBER_LIMIT = 64;
 const tokenPattern = /^[a-f0-9]{64}$/;
-const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 
 function hex(bytes: Uint8Array) {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -25,12 +24,7 @@ export async function hashMemberToken(token: string) {
 function validRecord(value: unknown): value is MemberRecord {
   if (!value || typeof value !== 'object') return false;
   const entry = value as MemberRecord;
-  return (
-    typeof entry.participantId === 'string' &&
-    uuidPattern.test(entry.participantId) &&
-    validRole(entry.role) &&
-    validToken(entry.tokenHash)
-  );
+  return isParticipant(entry) && validToken(entry.tokenHash);
 }
 
 export function decodeMembers(value: unknown): MemberRecord[] {
