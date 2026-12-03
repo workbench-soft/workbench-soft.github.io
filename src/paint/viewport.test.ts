@@ -23,6 +23,7 @@ function setup() {
     let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
     let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
     const touches = new Map();
+    const hoverLock = { axis: null };
     let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
     ${viewportCode}
     fit();
