@@ -23,7 +23,10 @@ function viewAction(s: EditorState, action: ViewAction) {
     s.velocity = { x: 0, y: 0 };
     setTool(s, s.orbit ? 'pan' : 'select');
     fit(s);
-    updateFeedback('notice', s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
+    updateFeedback(
+      'notice',
+      s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.',
+    );
   }
 }
 
