@@ -1,7 +1,6 @@
 import type { Body } from './machine.ts';
 import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 import { combinedSignalTrace, recordLowSignal, requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
-
 import type { PhysicsEvent, Trace } from './machine-physics-event-types.ts';
 export type { PhysicsEvent } from './machine-physics-event-types.ts';
 
@@ -66,7 +65,6 @@ export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
   return matchesGoalEvidence(rule, data.events, data.truncated, data.endTicks, trace.tick);
 }
 
-// A truncated trace is not complete evidence for an absence or ordering claim.
 export function physicsEventTrace(items: Body[]) {
   const trace = traces.get(items);
   return {
@@ -77,8 +75,7 @@ export function physicsEventTrace(items: Body[]) {
   };
 }
 
-// V2 diagnostic episodes retain observed duration without changing the
-// original V1 event snapshots consumed by existing clients and tests.
+// V2 retains episode duration without changing V1 snapshots.
 export function physicsEpisodeTrace(items: Body[]) {
   const trace = traces.get(items);
   return {
