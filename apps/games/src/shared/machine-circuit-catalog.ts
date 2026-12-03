@@ -39,6 +39,16 @@ export const CIRCUIT_PARTS = {
     signal: 'actuator',
     detail: 'Starts turning when a signal arrives.',
   } as PartSpec,
-  andGate: { ...structure('AND gate', 60, 40, '#e5bf80'), signal: 'and', category: 'Power', detail: 'Requires signals from two different inputs before activating.' } as PartSpec,
-  orGate: { ...structure('OR gate', 60, 40, '#a9c4f7'), signal: 'or', category: 'Power', detail: 'Activates when either of up to two inputs sends a signal.' } as PartSpec,
+  andGate: {
+    ...structure('AND gate', 60, 40, '#e5bf80'),
+    signal: 'and',
+    category: 'Power',
+    detail: 'Requires signals from two different inputs before activating.',
+  } as PartSpec,
+  orGate: {
+    ...structure('OR gate', 60, 40, '#a9c4f7'),
+    signal: 'or',
+    category: 'Power',
+    detail: 'Activates when either of up to two inputs sends a signal.',
+  } as PartSpec,
 } as const;

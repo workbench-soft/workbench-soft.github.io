@@ -55,10 +55,13 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         const inputs = incoming.get(to) ?? [];
         if (type === 'and' && (inputs.length !== 2 || !inputs.every((id) => active.has(id)))) continue;
         const sources = type === 'and' ? inputs : [queue[i]];
-        provenance.set(to, sources.flatMap((id) => {
-          const parent = byId.get(id)?.model;
-          return parent ? [parent] : [];
-        }));
+        provenance.set(
+          to,
+          sources.flatMap((id) => {
+            const parent = byId.get(id)?.model;
+            return parent ? [parent] : [];
+          }),
+        );
         if (type === 'timer') pending.set(to, tick + 21);
         else if (type === 'actuator' || type === 'and' || type === 'or') activate(to);
       }

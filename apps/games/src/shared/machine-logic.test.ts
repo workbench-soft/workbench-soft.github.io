@@ -6,13 +6,22 @@ import { activeSignals, signalPath } from './machine-signals.ts';
 import { part } from './machine-puzzle-builder.ts';
 
 function setup(kind: Kind, a: boolean, b: boolean) {
-  const design: Blueprint = { parts: [
-    part('a', 'sensor', 100, 130), part('b', 'sensor', 230, 130),
-    part('gate', kind, 170, 220), part('wheel', 'switchedWheel', 550, 200),
-  ], links: [] };
+  const design: Blueprint = {
+    parts: [
+      part('a', 'sensor', 100, 130),
+      part('b', 'sensor', 230, 130),
+      part('gate', kind, 170, 220),
+      part('wheel', 'switchedWheel', 550, 200),
+    ],
+    links: [],
+  };
   if (a) design.parts.push(part('ball-a', 'ball', 100, 80));
   if (b) design.parts.push(part('ball-b', 'ball', 230, 80));
-  for (const [from, to] of [['a', 'gate'], ['b', 'gate'], ['gate', 'wheel']])
+  for (const [from, to] of [
+    ['a', 'gate'],
+    ['b', 'gate'],
+    ['gate', 'wheel'],
+  ])
     if (!applyEdit(design, -1, { t: 'link', from, to })) throw Error('Invalid wire');
   const live = bodies(design);
   for (let tick = 0; tick < 90; tick++) step(live, design.links);
@@ -21,10 +30,14 @@ function setup(kind: Kind, a: boolean, b: boolean) {
 
 describe('Latched logic gates', () => {
   it.each([
-    ['andGate', false, false, false], ['andGate', true, false, false],
-    ['andGate', false, true, false], ['andGate', true, true, true],
-    ['orGate', false, false, false], ['orGate', true, false, true],
-    ['orGate', false, true, true], ['orGate', true, true, true],
+    ['andGate', false, false, false],
+    ['andGate', true, false, false],
+    ['andGate', false, true, false],
+    ['andGate', true, true, true],
+    ['orGate', false, false, false],
+    ['orGate', true, false, true],
+    ['orGate', false, true, true],
+    ['orGate', true, true, true],
   ] as const)('%s with %s and %s outputs %s', (kind, a, b, expected) => {
     const { live } = setup(kind, a, b);
     expect(activeSignals(live).includes('wheel')).toBe(expected);
