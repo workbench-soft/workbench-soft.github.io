@@ -1,0 +1,70 @@
+export const toolNames = {
+  brush: 'Brush',
+  pencil: 'Pencil',
+  eraser: 'Eraser',
+  clone: 'Clone stamp',
+  text: 'Text',
+  rectSelect: 'Rectangle selection',
+  ellipseSelect: 'Ellipse selection',
+  lasso: 'Lasso',
+  wand: 'Magic wand',
+  rect: 'Rectangle',
+  ellipse: 'Ellipse',
+  line: 'Line',
+  arrow: 'Arrow',
+  hand: 'Hand',
+  smart: 'Smart selection',
+  transform: 'Move, resize and rotate',
+};
+
+export const toolShortcuts = {
+  b: 'brush',
+  p: 'pencil',
+  e: 'eraser',
+  c: 'clone',
+  t: 'text',
+  m: 'rectSelect',
+  l: 'lasso',
+  w: 'wand',
+  h: 'hand',
+  q: 'smart',
+  v: 'transform',
+};
+
+const guides = {
+  text: 'Type text, choose font, size and color, then click the image to create an editable text layer.',
+  clone:
+    'Press Set source and click a source, then drag over the destination. Feather softens edges. Shift locks direction.',
+  smart: 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.',
+  transform:
+    'Drag the selected object or layer. Corners resize; the round handle rotates. Arrows move; Ctrl+arrows resize; brackets rotate.',
+  wand: 'Click a color to select similar pixels. Adjust tolerance to refine. Choose Add or Subtract in Mode.',
+  hand: 'Drag to pan, or hold Space or the middle mouse button. Pinch to zoom; Ctrl/Command+0 fits the image.',
+  eraser: 'Drag to erase pixels to transparency. Hold Shift to lock direction.',
+  brush: 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.',
+};
+
+export function toolGuide(tool, selection, shape) {
+  if (guides[tool]) return guides[tool];
+  if (selection)
+    return 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize selected pixels. Choose Add or Subtract in Mode.';
+  if (shape) return 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.';
+  return 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
+}
+
+export function toolStatus(tool, selection, shape) {
+  if (tool === 'clone') return 'Set clone source, then paint to copy pixels.';
+  if (tool === 'transform') return 'Click or drag a layer. Turn off Auto-select to keep the current layer.';
+  if (tool === 'smart') return 'Click an object to select it. Fast mode needs no model download.';
+  if (tool === 'wand') return 'Click a color to select similar pixels.';
+  if (selection) return 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.';
+  return 'Drag to ' + (shape ? 'draw a shape.' : 'paint.');
+}
+
+export function canvasLabel(tool) {
+  if (tool === 'smart')
+    return 'Image editing area. Smart selection: arrow keys move the target, Enter selects, Escape cancels.';
+  if (tool === 'transform')
+    return 'Image editing area. Move: arrows; Shift for 10 pixels; Ctrl or Command plus arrows resize; brackets rotate.';
+  return 'Image editing area. Scroll to zoom; Space or middle mouse drag to pan.';
+}
