@@ -841,6 +841,7 @@
       import { publishToolPalette } from './modules/tool-palette-port.js';
       import { bindToolSettings } from './modules/tool-settings-port.js';
       import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
+      import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -1088,8 +1089,17 @@
       }
       function renameLayer() {
         if (gesture || loadingProject) return;
-        const name = prompt('Layer name', activeLayer().name);
-        if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
+        const layer = activeLayer();
+        const generation = documentGeneration;
+        requestLayerName(document, layer.name, (value) => {
+          const name = normalizeLayerName(value);
+          if (!name || generation !== documentGeneration) return;
+          changeLayers(() => {
+            const current = layers.find((item) => item.id === layer.id);
+            if (!current || current.name === name) return false;
+            layers = layers.map((item) => (item.id === layer.id ? { ...item, name } : item));
+          });
+        });
       }
       const layerActions = {
         busy: () => Boolean(gesture || loadingProject),
@@ -4154,6 +4164,7 @@
           (aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) ||
           upscaleDialog.open ||
           $('recoveryPanel').open ||
+          document.querySelector('[data-paint-modal]') ||
           e.isComposing ||
           e.defaultPrevented
         )
