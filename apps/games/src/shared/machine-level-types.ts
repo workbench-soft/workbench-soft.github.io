@@ -23,4 +23,5 @@ export type Level = {
   completion?: 'accumulate';
   wires?: number;
   transmissions?: number;
+  ropes?: number;
 };

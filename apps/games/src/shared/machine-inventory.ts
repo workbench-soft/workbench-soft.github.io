@@ -29,6 +29,10 @@ export function wireBudget(level: number): number {
   return getLevel(level)?.wires ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }
 
+export function ropeBudget(level: number): number {
+  return getLevel(level)?.ropes ?? (getLevel(level)?.inventory ? 0 : LIMIT);
+}
+
 export function transmissionBudget(level: number): number {
   return getLevel(level)?.transmissions ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }

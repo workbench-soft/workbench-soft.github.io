@@ -1,6 +1,7 @@
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
-import { wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
+import { validRopePose } from '../shared/machine-rope-rules.ts';
+import { ropeBudget, wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
 import type { EditorState } from './state.ts';
 
@@ -23,6 +24,12 @@ export function connectionModel(s: ConnectionState) {
     const b = parts.get(link.to);
     return !a || !b || !validSpacing(a, b);
   });
+  const invalidRope = s.design.links.some((link) => {
+    if (link.type !== 'rope') return false;
+    const a = parts.get(link.from);
+    const b = parts.get(link.to);
+    return !a || !b || !validRopePose(a, b, link.length);
+  });
   return {
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),
@@ -30,6 +37,8 @@ export function connectionModel(s: ConnectionState) {
     first: first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '',
     wires: s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level),
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
+    ropes: s.design.links.filter((l) => l.type === 'rope').length + ' / ' + ropeBudget(s.level),
+    invalidRope,
     invalid,
   };
 }
