@@ -6,7 +6,6 @@ import { setTool } from './inspector.ts';
 import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
-import { finish } from './pointer-input.ts';
 
 export function bindControls(s: EditorState) {
   el('place-center').addEventListener('click', () => {
@@ -35,13 +34,6 @@ export function bindControls(s: EditorState) {
   el('select').addEventListener('click', () => setTool(s, 'select'));
   el('pan').addEventListener('click', () => setTool(s, 'pan'));
   el('link').addEventListener('click', () => setTool(s, 'link'));
-  el('play').addEventListener('click', () => {
-    finish(s, false);
-    setTool(s, 'select');
-    s.send({ t: 'play' });
-  });
-  el('pause').addEventListener('click', () => s.send({ t: 'pause' }));
-  el('reset').addEventListener('click', () => s.send({ t: 'reset' }));
   el('rotate-left').addEventListener('click', () => rotate(s, -1));
   el('rotate-right').addEventListener('click', () => rotate(s, 1));
   el('duplicate').addEventListener('click', () => duplicate(s));
