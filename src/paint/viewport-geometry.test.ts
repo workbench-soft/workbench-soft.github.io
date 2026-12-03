@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { constrainViewport, fitViewportGeometry, imagePoint, measurePinch, zoomViewport } from './engine/viewport-geometry';
+import {
+  constrainViewport,
+  fitViewportGeometry,
+  imagePoint,
+  measurePinch,
+  zoomViewport,
+} from './engine/viewport-geometry';
 
 describe('Paint viewport geometry', () => {
   it('keeps a reachable strip of the document in view', () => {
