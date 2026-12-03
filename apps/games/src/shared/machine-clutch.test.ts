@@ -18,7 +18,11 @@ function fixture(): Blueprint {
     ],
     links: [],
   };
-  for (const [from, to] of [['drive', 'clutch'], ['clutch', 'load'], ['clock', 'clutch']]) {
+  for (const [from, to] of [
+    ['drive', 'clutch'],
+    ['clutch', 'load'],
+    ['clock', 'clutch'],
+  ]) {
     expect(applyEdit(design, -1, { t: 'link', from, to }, () => from + to)).toBe(true);
   }
   expect(mechanicalRunIssue(design, -1)).toBeUndefined();
