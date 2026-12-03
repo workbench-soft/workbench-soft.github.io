@@ -10,13 +10,16 @@ export async function verifyInputLatency(browser, url) {
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     const width = 3200;
     const height = 2400;
-    const png = await page.evaluate(({ width, height }) => {
-      const canvas = Object.assign(document.createElement('canvas'), { width, height });
-      const c = canvas.getContext('2d');
-      c.fillStyle = '#fff';
-      c.fillRect(0, 0, width, height);
-      return canvas.toDataURL();
-    }, { width, height });
+    const png = await page.evaluate(
+      ({ width, height }) => {
+        const canvas = Object.assign(document.createElement('canvas'), { width, height });
+        const c = canvas.getContext('2d');
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, width, height);
+        return canvas.toDataURL();
+      },
+      { width, height },
+    );
     const project = {
       format: 'workbench-paint',
       version: 1,
@@ -51,11 +54,16 @@ export async function verifyInputLatency(browser, url) {
       const areas = [];
       let dirtyArea = 0;
       window.paintInputProbe = { samples, areas };
-      document.getElementById('stage').addEventListener('pointermove', (event) => {
-        if (event.buttons & 1) pending.push(performance.now());
-      }, true);
+      document.getElementById('stage').addEventListener(
+        'pointermove',
+        (event) => {
+          if (event.buttons & 1) pending.push(performance.now());
+        },
+        true,
+      );
       context.drawImage = (...args) => {
-        if (pending.length) dirtyArea = Math.max(dirtyArea, args.length === 9 ? args[3] * args[4] : canvas.width * canvas.height);
+        if (pending.length)
+          dirtyArea = Math.max(dirtyArea, args.length === 9 ? args[3] * args[4] : canvas.width * canvas.height);
         return draw(...args);
       };
       context.restore = () => {
@@ -82,14 +90,17 @@ export async function verifyInputLatency(browser, url) {
     }
     const sorted = probe.samples.toSorted((a, b) => a - b);
     const quantile = (q) => Number(sorted[Math.ceil(sorted.length * q) - 1].toFixed(2));
-    console.log('Paint 7.68 MP input-to-composite baseline:', JSON.stringify({
-      browser: browser.version(),
-      samples: sorted.length,
-      p50Ms: quantile(0.5),
-      p95Ms: quantile(0.95),
-      maxMs: quantile(1),
-      maxDirtyPixels: Math.max(...probe.areas),
-    }));
+    console.log(
+      'Paint 7.68 MP input-to-composite baseline:',
+      JSON.stringify({
+        browser: browser.version(),
+        samples: sorted.length,
+        p50Ms: quantile(0.5),
+        p95Ms: quantile(0.95),
+        maxMs: quantile(1),
+        maxDirtyPixels: Math.max(...probe.areas),
+      }),
+    );
   } finally {
     await page.close();
   }
