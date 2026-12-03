@@ -33,7 +33,7 @@ export function RoomAccess({ room, secure, role, onCreate }: Props) {
       </button>
       {!secure && <p>Private workshops require a secure browser.</p>}
       {isPrivate && role === 'owner' && <RoomInvitations room={room} />}
-      <p role="status">{error}</p>
+      <output>{error}</output>
     </section>
   );
 }
