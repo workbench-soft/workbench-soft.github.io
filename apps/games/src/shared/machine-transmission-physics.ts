@@ -21,8 +21,7 @@ export function connectTransmissions(world: World, entries: Entry[], links: Link
     if (!isTransmission(link)) continue;
     const a = byId.get(link.from);
     const b = byId.get(link.to);
-    if (!a || !b || transmissionType(a.model, b.model) !== link.type || !validSpacing(a.model, b.model))
-      continue;
+    if (!a || !b || transmissionType(a.model, b.model) !== link.type || !validSpacing(a.model, b.model)) continue;
     // Saved or imported layouts may bypass edit validation. Only install a forest of valid constraints.
     if (closesTransmissionCycle(link.from, link.to, connected)) continue;
     if (link.type === 'rack') {
