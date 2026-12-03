@@ -4,7 +4,12 @@ import { UpscaleModelManager } from './UpscaleModelManager';
 import { UpscaleFeedback } from './UpscaleFeedback';
 
 import { dispatchUpscaleAction } from '../../../public/paint/modules/upscale-actions.js';
-import type { UpscaleActions, UpscaleFeedbackView, UpscaleModelView, UpscaleSettingsView } from './upscale-dialog-types';
+import type {
+  UpscaleActions,
+  UpscaleFeedbackView,
+  UpscaleModelView,
+  UpscaleSettingsView,
+} from './upscale-dialog-types';
 
 // Stable preview and fields retain worker/controller state across dialog reopen.
 type Props = {
