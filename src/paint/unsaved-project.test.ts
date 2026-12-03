@@ -16,6 +16,8 @@ function fixture() {
   const api = runInNewContext(
     `let revision = Symbol(), savedRevision = revision, opacityEdit = null, activeId = 1;
      let layers = [{ id: 1, opacity: 1 }];
+     const originalState = null, recoveryReady = false, image = { width: 3, height: 2 };
+     const recoveryIsCurrent = () => false;
      const activeLayer = () => layers[0];
      const settleOpacity = () => {};
      const scheduleRecovery = () => {};
@@ -32,15 +34,15 @@ function fixture() {
 }
 
 describe('Paint unsaved projects', () => {
-  it('does not prompt for a pristine document and warns after an edit', () => {
+  it('does not prompt for a pristine document and warns after an edit', async () => {
     const { api, doc, window, confirm } = fixture();
     api.refreshDirtyState();
-    expect(api.confirmDiscard('replace')).toBe(true);
+    expect(await api.confirmDiscard('replace')).toBe(true);
     expect(confirm).not.toHaveBeenCalled();
     expect(window.addEventListener).not.toHaveBeenCalled();
     api.edit();
     expect(doc.title).toBe('* Paint — Workbench Soft');
-    expect(api.confirmDiscard('replace')).toBe(false);
+    expect(await api.confirmDiscard('replace')).toBe(false);
     expect(window.addEventListener).toHaveBeenCalledWith('beforeunload', api.warnBeforeUnload);
     const event = { preventDefault: vi.fn(), returnValue: undefined };
     api.warnBeforeUnload(event);

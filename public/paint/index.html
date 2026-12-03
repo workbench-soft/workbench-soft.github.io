@@ -164,7 +164,7 @@
             <path
               d="M8 13c2-3 1-4 1-6a3 3 0 0 1 6 0c0 2-1 3 1 6m-10 0h12a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2ZM4 21h16"
             /></svg
-          ><span>Clone stamp</span><kbd>C</kbd><kbd class="clone-key">Alt</kbd>
+          ><span>Clone stamp</span><kbd>C</kbd>
         </button>
         <button data-tool="text" aria-pressed="false" aria-label="Text · T" title="Text · T">
           <svg
@@ -420,9 +420,9 @@
             <button id="projectSave">Save project</button>
             <button id="projectOpen">Open project</button>
           </div>
+          <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
           <details id="recoveryPanel">
             <summary>Recent files and autosave</summary>
-            <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
             <label
               ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects
               locally</label
@@ -529,7 +529,7 @@
         <div class="eyebrow section-label">Selection</div>
         <button id="liftCopy">Copy selection to layer</button>
         <label>
-          Fill source on move
+          Use solid background instead of automatic repair
           <input id="liftFill" type="checkbox" />
         </label>
         <label id="liftColorOption" hidden>
@@ -723,6 +723,8 @@
     <script type="module">
       import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
       import { openRecoveryDatabase, runRecoveryTransaction, listRecoveryDrafts } from './modules/recovery-store.js';
+      import { createProjectEncoder } from './modules/project-encoding.js';
+      import { decodeProjectState } from './modules/project-decoding.js';
       import { flood } from './modules/flood-fill.js';
       import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
       import { createModelStore } from './modules/model-store.js';
@@ -738,6 +740,7 @@
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
       import { historyShortcut } from './modules/history-shortcut.js';
       import { canMergeDown, mergeDown, fillSelectionPixels, copyThumbnail } from './modules/layer-operations.js';
+      import { repairRegion, separateObjectPixels } from './modules/selection-move.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -778,6 +781,9 @@
         history = [],
         future = [],
         space = false;
+      let lastNonMoveTool = 'brush';
+      let altReturnTool = null;
+      let smartSelectionLayer = null;
       const hoverLock = { axis: null };
       const touches = new Map();
       const resizeHistory = new WeakSet();
@@ -948,7 +954,7 @@
         if (smartPending) finishSmart('Layer changed. Select an object again.');
         activeId = id;
         bindActive();
-        scheduleRecovery();
+        refreshDirtyState();
         source = null;
         sampling = false;
         updateGuide();
@@ -1171,7 +1177,7 @@
         return runRecoveryTransaction(recoveryDb, mode, action);
       }
       function recoveryStatus(message) {
-        $('recoveryStatus').textContent = message;
+        if ($('recoveryStatus').textContent !== message) $('recoveryStatus').textContent = message;
       }
       function recoveryError() {
         recoveryStatus('Local autosave failed. Save a project file to keep your work.');
@@ -1191,42 +1197,7 @@
         select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
         return entries.length;
       }
-      // Reuse PNG encoding across unchanged copy-on-write layer canvases.
-      const recoveryPngs = new WeakMap();
-      async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
-        let png = recoveryPngs.get(canvas);
-        if (!png) {
-          png = new Promise((resolve, reject) => {
-            canvas.toBlob((blob) => {
-              if (!blob) reject(new Error('Could not encode a recovery layer.'));
-              else resolve(blob);
-            }, 'image/png');
-          });
-          recoveryPngs.set(canvas, png);
-        }
-        try {
-          return { ...metadata, png: await png };
-        } catch (error) {
-          recoveryPngs.delete(canvas);
-          throw error;
-        }
-      }
-      async function encodeRecoveryState(state, pixels) {
-        const encoded = [];
-        for (const item of state.layers) {
-          if (!pixels.has(item.canvas)) pixels.set(item.canvas, pixels.size);
-          encoded.push({ ...(await encodeRecoveryLayer(item)), pixelId: pixels.get(item.canvas) });
-        }
-        return {
-          format: 'workbench-paint',
-          version: 1,
-          width: state.width,
-          height: state.height,
-          active: state.layers.findIndex((item) => item.id === state.activeId),
-          layers: encoded,
-          resized: resizeHistory.has(state),
-        };
-      }
+      const encodeRecoveryState = createProjectEncoder(resizeHistory);
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
         return recoveryQueue;
@@ -1398,82 +1369,10 @@
         say('Reverted to original. Undo restores your edits.');
         void flushRecovery();
       };
-      async function decodeRecoveryState(p, draftId, pixels = new Map()) {
-        if (!p) throw Error('Project is no longer available.');
-        const w = p.width,
-          h = p.height;
-        if (
-          p.format !== 'workbench-paint' ||
-          p.version !== 1 ||
-          !Number.isInteger(w) ||
-          !Number.isInteger(h) ||
-          w < 1 ||
-          h < 1 ||
-          w > 8192 ||
-          h > 8192 ||
-          w * h > maxPixels ||
-          !Array.isArray(p.layers) ||
-          p.layers.length < 1 ||
-          p.layers.length > maxLayers ||
-          w * h * p.layers.length > maxLayerPixels
-        )
-          throw Error('Invalid project dimensions or layer count.');
-        const restored = [];
-        for (const m of p.layers) {
-          if (
-            typeof m.name !== 'string' ||
-            typeof m.visible !== 'boolean' ||
-            typeof m.locked !== 'boolean' ||
-            typeof m.opacity !== 'number' ||
-            m.opacity < 0 ||
-            m.opacity > 1 ||
-            !blendModes.has(m.blend) ||
-            (draftId
-              ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
-              : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
-          )
-            throw Error('Invalid layer data.');
-          const key = draftId && Number.isInteger(m.pixelId) ? m.pixelId : null;
-          const shared = key === null ? null : pixels.get(key);
-          const item = newLayer(m.name.slice(0, 120), shared ? 1 : w, shared ? 1 : h);
-          if (shared) {
-            if (shared.width !== w || shared.height !== h) throw Error('Incorrect layer size.');
-            item.canvas = shared;
-          } else {
-            const bitmap = new Image();
-            const url = draftId ? URL.createObjectURL(m.png) : m.png;
-            try {
-              bitmap.src = url;
-              await bitmap.decode();
-              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
-              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-              if (key !== null) {
-                pixels.set(key, item.canvas);
-                const total = [...pixels.values()].reduce((n, c) => n + c.width * c.height * 4, 0);
-                if (total > 384 * 1024 * 1024) throw Error('Project history is too large to restore safely.');
-              }
-            } finally {
-              if (draftId) URL.revokeObjectURL(url);
-            }
-          }
-          restored.push({
-            ...item,
-            visible: m.visible,
-            locked: m.locked,
-            opacity: m.opacity,
-            blend: m.blend,
-            text: validText(m.text) ? m.text : null,
-          });
-        }
-        const state = {
-          width: w,
-          height: h,
-          layers: restored,
-          activeId: restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id,
-          revision: Symbol(),
-        };
-        if (p.resized) resizeHistory.add(state);
-        return state;
+      function decodeRecoveryState(project, draftId, pixels) {
+        return decodeProjectState(project, draftId, pixels, {
+          maxPixels, maxLayers, maxLayerPixels, blendModes, newLayer, validText, resizeHistory,
+        });
       }
       async function openProject(file, draftId = null) {
         if (gesture || loadingProject) return;
@@ -1506,7 +1405,13 @@
           markSaved();
           refreshHistory();
           await refreshRecoveryDrafts();
-          say(draftId ? 'Recent project opened with its edit history.' : 'Layered project opened.');
+          say(
+            draftId
+              ? record.baseline
+                ? 'Recent project opened with its edit history.'
+                : 'Legacy draft opened. Its recovered state is the new original.'
+              : 'Layered project opened.',
+          );
         } catch (err) {
           say(err.message || 'Could not open project.');
         } finally {
@@ -1561,6 +1466,7 @@
         bindActive();
         selected = false;
         selectionBounds = null;
+        smartSelectionLayer = null;
         source = null;
         sampling = false;
         updateGuide();
@@ -1759,8 +1665,7 @@
       };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
       const cloneButton = document.querySelector('[data-tool="clone"]');
-      cloneButton.querySelector('.clone-key').textContent = altKey === 'Option' ? '⌥' : 'Alt';
-      cloneButton.title = 'Clone stamp (C) · ' + altKey + '-click to set source';
+      cloneButton.title = 'Clone stamp (C) · use Set source';
       cloneButton.setAttribute('aria-label', cloneButton.title);
       const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
       function modifierHints(t) {
@@ -1770,8 +1675,7 @@
           hints.push(['shift', 'Shift', 'Equal sides']);
         else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep ratio / snap rotation']);
         else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45° before dragging']);
-        if (selections.has(t) || ['wand', 'smart'].includes(t)) hints.push(['alt', altKey, 'Subtract from selection']);
-        if (t === 'clone') hints.push(['alt', altKey, 'Pick clone source']);
+        hints.push(['alt', altKey, 'Temporarily switch Move / previous tool']);
         if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['command', commandKey, 'Draw from center']);
         if (selections.has(t) || ['wand', 'smart'].includes(t)) {
@@ -1834,7 +1738,7 @@
       }
       function refreshCloneIndicators() {
         const active = tool === 'clone';
-        const picking = active && (sampling || altHeld) && !gesture;
+        const picking = active && sampling && !gesture;
         const cursor = $('cloneCursor');
         const anchor = $('cloneAnchor');
         cloneButton.dataset.sampling = String(picking);
@@ -1884,11 +1788,22 @@
         refreshSelectionHandles();
         refreshTransformFrame();
       }
+      function syncTemporaryTool() {
+        if (gesture || touches.size) return;
+        if (altHeld && altReturnTool === null) {
+          altReturnTool = tool;
+          choose(tool === 'transform' ? lastNonMoveTool : 'transform', true);
+        } else if (!altHeld && altReturnTool !== null) {
+          const previous = altReturnTool;
+          altReturnTool = null;
+          choose(previous, true);
+        }
+      }
       function setAltHeld(held) {
         if (altHeld === held) return;
         altHeld = held;
-        if (tool === 'clone') updateGuide();
-        else refreshModifierHints();
+        syncTemporaryTool();
+        refreshModifierHints();
       }
       function trackClonePointer(e) {
         clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
@@ -1902,13 +1817,11 @@
           tool === 'text'
             ? 'Type text, choose font, size and color, then click the image to create an editable text layer.'
             : tool === 'clone'
-              ? '1. Hold ' +
-                altKey +
-                ' and click a source (or use Set source). 2. Release the key. 3. Drag over the destination. Feather softens the edges. Shift locks stroke direction.'
+              ? '1. Press Set source and click a source. 2. Drag over the destination. Feather softens edges. Shift locks direction.'
               : tool === 'smart'
                 ? 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.'
                 : tool === 'transform'
-                  ? 'Drag the selected layer to move it, corners to resize, or the round handle to rotate. Alt-click picks a different layer; Shift constrains.'
+                  ? 'Drag the selected object or layer. The source is repaired automatically. Corners resize; the round handle rotates.'
                   : tool === 'wand'
                     ? 'Click a color to select similar pixels. Adjust tolerance to refine. Choose a selection mode or use the shortcuts below.'
                     : selections.has(tool)
@@ -1924,7 +1837,7 @@
                               : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent =
-          sampling || altHeld
+          sampling
             ? 'Sampling mode · click the source on the image'
             : source
               ? 'Source set · drag to clone, or sample again'
@@ -1951,13 +1864,19 @@
         refreshCloneIndicators();
         refreshSelectionHandles();
       }
-      function choose(t) {
-        if (gesture || touches.size) return;
-        smartRequest++;
-        if (smartPending) finishSmart('Recognition cancelled.');
+      function choose(t, temporary = false) {
+        if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
+        if (!temporary && t !== 'transform') lastNonMoveTool = t;
+        const keepRecognition =
+          temporary && smartPending && ['smart', 'transform'].includes(tool) && ['smart', 'transform'].includes(t);
+        if (!keepRecognition) {
+          smartRequest++;
+          if (smartPending) finishSmart('Recognition cancelled.');
+        }
         hoverLock.axis = null;
         tool = t;
-        transformBounds = t === 'transform' ? pixelBounds(activeLayer().canvas) : null;
+        transformBounds =
+          t === 'transform' ? (selected && selectionBounds ? selectionBounds : pixelBounds(activeLayer().canvas)) : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
@@ -1969,7 +1888,7 @@
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
         say(
           t === 'clone'
-            ? altKey + '-click or Set clone source, then paint to copy pixels.'
+            ? 'Set clone source, then paint to copy pixels.'
             : t === 'transform'
               ? 'Click or drag a layer. Turn off Auto-select to keep the current layer.'
               : t === 'smart'
@@ -1998,9 +1917,11 @@
         mc.clearRect(0, 0, mask.width, mask.height);
         selected = false;
         selectionBounds = null;
+        smartSelectionLayer = null;
         renderOverlay();
       }
       function applySelection(draw, mode) {
+        smartSelectionLayer = null;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         mc.save();
@@ -2013,7 +1934,6 @@
         renderOverlay();
       }
       function maskMode(e) {
-        if (e.altKey) return 'subtract';
         if (['wand', 'smart'].includes(tool) && e.shiftKey) return 'add';
         return $('selectionMode').value;
       }
@@ -2145,7 +2065,8 @@
       }
       function refreshTransformFrame() {
         const frame = $('transformFrame');
-        const b = gesture?.kind === 'transform' ? gesture.bounds : transformBounds;
+        const b =
+          gesture?.kind === 'transform' ? gesture.bounds : selected && selectionBounds ? selectionBounds : transformBounds;
         frame.hidden = tool !== 'transform' || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2278,7 +2199,11 @@
         const layerId = activeId;
         const key = version + ':' + layerId;
         const valid = () =>
-          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart' && !gesture;
+          id === smartRequest &&
+          version === smartImageVersion &&
+          layerId === activeId &&
+          ['smart', 'transform'].includes(tool) &&
+          !gesture;
         const scale = Math.min(1, 1024 / Math.max(w, h));
         const pw = Math.max(1, Math.round(w * scale));
         const ph = Math.max(1, Math.round(h * scale));
@@ -2335,7 +2260,8 @@
             pc.putImageData(pixels, 0, 0);
             finishSmart('Object selected.');
             applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
-            say(selected ? 'Object selection updated. Copy or move it to a new layer.' : 'No pixels selected.');
+            smartSelectionLayer = selected ? activeId : null;
+            say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
           };
           clearTimeout(smartTimeout);
           smartTimeout = setTimeout(() => failed('The local model did not respond.'), 180000);
@@ -2361,38 +2287,26 @@
           failed(error.message || 'Could not start object recognition.');
         }
       }
-      function liftSelection(cut) {
-        if (gesture || loadingProject || !selected || !canEdit() || !layerRoom()) {
-          say('Select pixels on a visible, unlocked layer first.');
-          return;
-        }
-        settleOpacity();
-        const before = cut ? prepareEdit() : documentState();
+      function extractSelection(cut) {
+        if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
         const original = activeLayer();
+        const bounds = selectionBounds;
+        const { x, y, w, h } = bounds;
+        const pixels = ctx.getImageData(x, y, w, h);
+        const coverage = mc.getImageData(x, y, w, h);
+        const refine = smartSelectionLayer === activeId;
+        const solid = cut && $('liftFill').checked;
+        const repaired = cut || refine ? repairRegion(original.canvas, mask, bounds, makeCanvas) : null;
+        const separated = separateObjectPixels(pixels.data, coverage.data, repaired?.data, refine);
+        if (!separated.count) return null;
+        const before = cut ? prepareEdit() : documentState();
         const item = { ...newLayer(original.name + ' selection'), opacity: original.opacity, blend: original.blend };
-        const c = item.canvas.getContext('2d');
-        c.drawImage(activeLayer().canvas, 0, 0);
-        c.globalCompositeOperation = 'destination-in';
-        c.drawImage(mask, 0, 0);
-        c.globalCompositeOperation = 'source-over';
-        if (!pixelBounds(item.canvas)) {
-          if (cut) restore(before);
-          say('Selection contains no visible pixels.');
-          return;
-        }
+        item.canvas.getContext('2d').putImageData(new ImageData(separated.object, w, h), x, y);
         if (cut) {
-          if ($('liftFill').checked) {
-            const { x, y, w, h } = selectionBounds;
-            const pixels = ctx.getImageData(x, y, w, h);
-            const coverage = mc.getImageData(x, y, w, h);
+          if (solid) {
             fillSelectionPixels(pixels.data, coverage.data, $('liftColor').value);
-            ctx.putImageData(pixels, x, y);
-          } else {
-            ctx.save();
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.drawImage(mask, 0, 0);
-            ctx.restore();
-          }
+          } else pixels.data.set(separated.background);
+          ctx.putImageData(pixels, x, y);
           replaceActive({ text: null });
         }
         layers = layers.slice();
@@ -2401,16 +2315,21 @@
         bindActive();
         source = null;
         sampling = false;
-        remember(before);
+        return { before, item };
+      }
+      function liftSelection(cut) {
+        if (gesture || loadingProject) return;
+        const extracted = extractSelection(cut);
+        if (!extracted) {
+          say('Select visible pixels on an unlocked layer first.');
+          return;
+        }
+        remember(extracted.before);
         clearMask();
         renderDocument();
         renderLayers();
         choose('transform');
-        say(
-          cut && $('liftFill').checked
-            ? 'Object lifted and source filled. Drag to move or resize.'
-            : 'Object lifted to its own layer. Drag to move or resize.',
-        );
+        say(cut ? 'Object lifted and background repaired. Drag to move.' : 'Object copied to its own layer.');
       }
       $('liftCopy').onclick = () => liftSelection(false);
       $('liftCut').onclick = () => liftSelection(true);
@@ -2470,8 +2389,20 @@
       function startTransform(e, p, target = e.target) {
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
-        if (explicitCorner === undefined && !rotate) {
-          const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked, e.altKey);
+        if (smartPending) {
+          say('Wait for object recognition to finish, then drag.');
+          return;
+        }
+        const pendingSelection = Boolean(selected && selectionBounds && canEdit());
+        if (pendingSelection && explicitCorner === undefined && !rotate) {
+          const { x, y, w, h } = selectionBounds;
+          if (p.x < x || p.x >= x + w || p.y < y || p.y >= y + h) {
+            say('Drag inside the selected object or deselect it first.');
+            return;
+          }
+        }
+        if (explicitCorner === undefined && !rotate && !pendingSelection) {
+          const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked);
           if (!hit) {
             say('Click a visible layer to select it.');
             return;
@@ -2482,12 +2413,13 @@
           say('Layer selected. Unlock it to transform.');
           return;
         }
-        const b = transformBounds || pixelBounds(activeLayer().canvas);
+        const b = pendingSelection ? selectionBounds : transformBounds || pixelBounds(activeLayer().canvas);
         if (!b) return;
         e.preventDefault();
         gesture = {
           kind: 'transform',
           pointerId: e.pointerId,
+          pendingSelection,
           layerId: activeId,
           start: p,
           original: b,
@@ -2501,12 +2433,32 @@
         stage.setPointerCapture(e.pointerId);
       }
       function moveTransform(g, p, preserve) {
-        if (g.layerId !== activeId) return;
+        if (g.layerId !== activeId || g.blocked) return;
         const b = g.original;
         const dx = p.x - g.start.x;
         const dy = p.y - g.start.y;
         if (!g.documentBefore && Math.hypot(dx, dy) * zoom < 2) return;
-        if (!g.documentBefore) g.documentBefore = prepareEdit();
+        if (!g.documentBefore) {
+          if (g.pendingSelection) {
+            let extracted;
+            try {
+              extracted = extractSelection(true);
+            } catch (error) {
+              g.blocked = true;
+              say('Could not repair the selected object: ' + error.message);
+              return;
+            }
+            if (!extracted) {
+              g.blocked = true;
+              say('Could not separate the selected object.');
+              return;
+            }
+            g.documentBefore = extracted.before;
+            g.layerId = activeId;
+            g.sourceCanvas = extracted.item.canvas;
+            prepareEdit();
+          } else g.documentBefore = prepareEdit();
+        }
         let next = { ...b };
         let matrix;
         if (g.rotate) {
@@ -2544,7 +2496,7 @@
         g.changed = g.rotate
           ? Math.abs(g.angle) > 0.0001
           : next.x !== b.x || next.y !== b.y || next.w !== b.w || next.h !== b.h;
-        const originalText = g.documentBefore.layers.find((l) => l.id === activeId).text;
+        const originalText = g.documentBefore.layers.find((l) => l.id === activeId)?.text;
         if (originalText) {
           const text = transformText(originalText, ...matrix);
           replaceActive({ canvas: textCanvas(text), text });
@@ -2732,7 +2684,7 @@
           placeText(p);
           return;
         }
-        if (tool === 'clone' && (e.altKey || sampling)) {
+        if (tool === 'clone' && sampling) {
           source = p;
           sampling = false;
           updateGuide();
@@ -2754,7 +2706,7 @@
           return;
         }
         if (tool === 'clone' && !source) {
-          say('Set a clone source first: ' + altKey + '-click or press Set source.');
+          say('Press Set source and click the image first.');
           return;
         }
         if (!selections.has(tool) && !canEdit()) {
@@ -2951,6 +2903,10 @@
         gestureQueue.enqueue(events, freehand);
       }
       function finish(e, cancel = false) {
+        finishGesture(e, cancel);
+        syncTemporaryTool();
+      }
+      function finishGesture(e, cancel = false) {
         const g = gesture;
         if (!g || g.pointerId !== e.pointerId) return;
         if (cancel) gestureQueue.discard();
@@ -3033,7 +2989,7 @@
           stage.contains(e.target) &&
           !e.target.closest('[data-corner], [data-transform-corner], [data-transform-rotate]') &&
           !space &&
-          (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && (sampling || e.altKey)))
+          (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && sampling))
         );
       }
       function pinchMetrics() {
@@ -3158,8 +3114,14 @@
         }
         finish(e, cancel);
       }
-      viewport.addEventListener('pointerup', (e) => endPointer(e));
-      viewport.addEventListener('pointercancel', (e) => endPointer(e, true));
+      viewport.addEventListener('pointerup', (e) => {
+        endPointer(e);
+        syncTemporaryTool();
+      });
+      viewport.addEventListener('pointercancel', (e) => {
+        endPointer(e, true);
+        syncTemporaryTool();
+      });
       viewport.addEventListener('lostpointercapture', (e) => {
         if (stage.hasPointerCapture(e.pointerId) || viewport.hasPointerCapture(e.pointerId)) return;
         endPointer(e, true);
@@ -4299,6 +4261,11 @@
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
         if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if (key === 'alt' && !exportDialog.open) {
+          e.preventDefault();
+          syncModifiers(e);
+          return;
+        }
         if (e.key === 'Shift' && !gesture && !exportDialog.open) syncModifiers(e);
         const editingText = Boolean(
           e.target.closest(
@@ -4322,7 +4289,6 @@
         if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
         syncModifiers(e);
         refreshDragModifiers(e);
-        if (key === 'alt' && tool === 'clone' && !e.target.matches('input,textarea,select')) e.preventDefault();
         if (key === 'escape' && smartPending) {
           e.preventDefault();
           cancelSmart();
