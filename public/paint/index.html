@@ -760,6 +760,7 @@
         deleteRecoveryProject,
       } from './modules/recovery-store.js';
       import { createProjectEncoder } from './modules/project-encoding.js';
+      import { createAutosaveController } from './modules/autosave-controller.js';
       import { decodeProjectState } from './modules/project-decoding.js';
       import { createRecentPanel } from './modules/recent-panel.js';
       import { flood } from './modules/flood-fill.js';
@@ -894,15 +895,7 @@
       let recoveryId = makeProjectId(),
         projectName = 'Untitled',
         originalState = null;
-      let recoveryDb,
-        recoveryTimer = 0,
-        recoveryReady = false,
-        recoverySaving = false,
-        recoverySavedRevision = null,
-        recoverySavedPast = [],
-        recoverySavedFuture = [],
-        recoverySavedActive = null,
-        recoveryQueue = Promise.resolve();
+      let recoveryDb, recoveryReady = false;
       const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
       const activeLayer = () => layers.find((item) => item.id === activeId);
       const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
@@ -1156,96 +1149,47 @@
         onError: recoveryError,
       });
       const refreshRecoveryDrafts = recentPanel.refresh;
-      const encodeRecoveryState = createProjectEncoder(resizeHistory);
-      function queueRecovery(action) {
-        recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
-        return recoveryQueue;
-      }
+      const autosave = createAutosaveController({
+        read: () => ({
+          id: recoveryId,
+          name: projectName,
+          original: originalState,
+          generation: documentGeneration,
+          revision,
+          activeId,
+          past: history,
+          next: future,
+          enabled: $('recoveryEnabled').checked,
+          ready: recoveryReady,
+          gesture,
+          loading: loadingProject,
+          opacityEdit,
+        }),
+        snapshot: documentState,
+        encode: createProjectEncoder(resizeHistory),
+        write: (record) => recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
+        onStatus: recoveryStatus,
+        onError: recoveryError,
+        onCheckpoint: () => {
+          try {
+            sessionStorage.setItem('paint-recent-project', recoveryId);
+          } catch {
+            // Recent files are still available without session storage.
+          }
+        },
+        onCommit: () => {
+          if (autosave.current() && !opacityEdit) window.removeEventListener('beforeunload', warnBeforeUnload);
+        },
+      });
+      const recoveryIsCurrent = autosave.current;
+      const scheduleRecovery = autosave.schedule;
+      const flushRecovery = autosave.flush;
       function startRecent(name) {
         projectName = name || 'Untitled';
         originalState = documentState();
-        recoverySavedRevision = null;
+        autosave.reset();
         $('resetOriginal').disabled = false;
         refreshDirtyState();
-      }
-      function recoveryIsCurrent() {
-        const same = (left, right) => left.length === right.length && left.every((item, i) => item === right[i]);
-        return (
-          revision === recoverySavedRevision &&
-          activeId === recoverySavedActive &&
-          same(history, recoverySavedPast) &&
-          same(future, recoverySavedFuture)
-        );
-      }
-      function setRecoveryCheckpoint(state, past, next) {
-        recoverySavedRevision = state.revision;
-        recoverySavedActive = state.activeId;
-        recoverySavedPast = past.slice();
-        recoverySavedFuture = next.slice();
-        try {
-          sessionStorage.setItem('paint-recent-project', recoveryId);
-        } catch {
-          // Recent files are still available without session storage.
-        }
-      }
-      function scheduleRecovery() {
-        if (!recoveryReady || !$('recoveryEnabled').checked || !originalState) return;
-        if (!recoveryTimer && (!recoveryIsCurrent() || opacityEdit)) {
-          recoveryStatus('Saving ' + projectName + ' locally…');
-          recoveryTimer = setTimeout(flushRecovery, 350);
-        }
-      }
-      async function flushRecovery(force = false) {
-        clearTimeout(recoveryTimer);
-        recoveryTimer = 0;
-        if (!originalState) return true;
-        if (!recoveryReady || !$('recoveryEnabled').checked) return false;
-        if (recoverySaving) {
-          await recoveryQueue;
-          if (force && !recoveryIsCurrent()) return flushRecovery(true);
-          return recoveryIsCurrent();
-        }
-        if (gesture || (!force && loadingProject) || opacityEdit) {
-          scheduleRecovery();
-          return false;
-        }
-        if (recoveryIsCurrent()) return true;
-        const state = documentState();
-        const generation = documentGeneration;
-        const id = recoveryId;
-        const name = projectName;
-        const original = originalState;
-        const past = history.slice();
-        const next = future.slice();
-        recoverySaving = true;
-        let committed = false;
-        await queueRecovery(async () => {
-          try {
-            const pixels = new Map();
-            const project = await encodeRecoveryState(state, pixels);
-            const baseline = await encodeRecoveryState(original, pixels);
-            const undo = [];
-            const redo = [];
-            for (const entry of past) undo.push(await encodeRecoveryState(entry, pixels));
-            for (const entry of next) redo.push(await encodeRecoveryState(entry, pixels));
-            if (generation !== documentGeneration || !$('recoveryEnabled').checked) return;
-            await recoveryRequest('readwrite', (store) =>
-              writeRecoveryProject(store, { id, name, updated: Date.now(), project, baseline, undo, redo }),
-            );
-            if (generation !== documentGeneration) return;
-            setRecoveryCheckpoint(state, past, next);
-            committed = true;
-            if (recoveryIsCurrent()) window.removeEventListener('beforeunload', warnBeforeUnload);
-            recoveryStatus('Saved locally: ' + name + '. Original and undo/redo retained.');
-          } catch {
-            recoveryError();
-          } finally {
-            recoverySaving = false;
-            if (committed) scheduleRecovery();
-          }
-        });
-        if (force && committed && !recoveryIsCurrent()) return flushRecovery(true);
-        return committed;
       }
       async function initRecovery() {
         try {
@@ -1294,8 +1238,7 @@
             recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
           else scheduleRecovery();
         } else {
-          clearTimeout(recoveryTimer);
-          recoveryTimer = 0;
+          autosave.cancel();
           recoveryStatus('Autosave paused. Existing recent projects are retained.');
         }
       };
@@ -1306,7 +1249,7 @@
       $('recoveryDelete').onclick = () => {
         const id = $('recoveryDraft').value;
         if (!id || !confirm('Permanently remove this local project and its edit history?')) return;
-        queueRecovery(async () => {
+        autosave.enqueue(async () => {
           await recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id));
           await refreshRecoveryDrafts();
           recoveryStatus('Recent project removed.');
@@ -1359,10 +1302,10 @@
           if (draftId) {
             recoveryId = draftId;
             if (record.baseline) {
-              setRecoveryCheckpoint(current, past, next);
+              autosave.mark(current, past, next);
               recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
             }
-          } else recoverySavedRevision = null;
+          }
           $('resetOriginal').disabled = false;
           markSaved();
           refreshHistory();
@@ -1401,13 +1344,8 @@
         refreshDirtyState();
       }
       function resetCanvas(w, h) {
-        clearTimeout(recoveryTimer);
-        recoveryTimer = 0;
+        autosave.reset();
         recoveryId = makeProjectId();
-        recoverySavedRevision = null;
-        recoverySavedPast = [];
-        recoverySavedFuture = [];
-        recoverySavedActive = null;
         originalState = null;
         projectName = 'Untitled';
         $('resetOriginal').disabled = true;
