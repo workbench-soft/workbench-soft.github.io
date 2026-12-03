@@ -27,15 +27,21 @@ describe('Paint recent modal bridge', () => {
         onShow,
         subscribe,
       });
-      popup.publish(target);
+      const rows = { getState: vi.fn() };
+      const claim = vi.fn();
+      popup.publish(target, rows, claim);
       const receive = vi.fn();
       target.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: receive }));
       const port = receive.mock.calls[0][0];
+      expect(port.rows).toBe(rows);
+      expect(claim).not.toHaveBeenCalled();
       const listener = vi.fn();
       expect(port.subscribe(listener)).toBe(unsubscribe);
       expect(subscribe).toHaveBeenCalledExactlyOnceWith(listener);
       const show = vi.fn();
       expect(port.register(show)).toBe(true);
+      expect(port.register(show)).toBe(false);
+      expect(claim).toHaveBeenCalledOnce();
       trigger.onclick();
       expect(popup.isOpen()).toBe(true);
       expect(onShow).toHaveBeenCalledOnce();

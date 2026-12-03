@@ -1,5 +1,4 @@
-import { publishRecentRows } from './recent-rows-port.js';
-
+import { createRecentRows } from './recent-rows-port.js';
 const pageSize = 40;
 
 function action(id, type, name, label) {
@@ -31,13 +30,14 @@ export function createRecentList(list, more, close, runAction, recovery) {
   let limit = pageSize;
   let rendered = [];
   let busy = false;
-  const port = publishRecentRows(list, runAction, expand, recovery);
+  const port = createRecentRows(runAction, expand, recovery);
+  let reactOwned = false;
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
-  const currentList = () => list.ownerDocument.getElementById('recentList') || list;
+  const currentList = () => (reactOwned ? list.ownerDocument.getElementById('recentList') || list : list);
   function render() {
     const visible = entries.slice(0, limit);
     const hasMore = visible.length < entries.length;
-    if (!list.hasAttribute('data-paint-react')) more.hidden = !hasMore;
+    if (!reactOwned) more.hidden = !hasMore;
     if (visible.length === rendered.length && visible.every((entry, i) => same(entry, rendered[i]))) {
       port.setHasMore(hasMore);
       return;
@@ -46,7 +46,7 @@ export function createRecentList(list, more, close, runAction, recovery) {
     const active = document.activeElement;
     const focus = before.contains(active) ? active.dataset : null;
     port.update(visible, hasMore);
-    if (!list.hasAttribute('data-paint-react')) renderNativeRows(list, visible, rendered);
+    if (!reactOwned) renderNativeRows(list, visible, rendered);
     rendered = visible;
     const after = currentList();
     if (focus && !after.contains(document.activeElement)) {
@@ -65,7 +65,11 @@ export function createRecentList(list, more, close, runAction, recovery) {
     currentList().children[first]?.querySelector('button')?.focus();
   }
   return {
-    subscribe: port.subscribe,
+    rows: port.view,
+    isReact: () => reactOwned,
+    claim: () => {
+      reactOwned = true;
+    },
     setBusy(value) {
       busy = value;
       port.setBusy(value);
