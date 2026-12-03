@@ -9,6 +9,8 @@ const state = {
   connected: true,
   running: false,
   member: undefined,
+  design: { parts: [], links: [] },
+  level: -1,
 } satisfies Parameters<typeof toolbarModel>[0];
 
 describe('Workbench toolbar model', () => {
@@ -23,6 +25,7 @@ describe('Workbench toolbar model', () => {
     expect(toolbarModel(state).canLink).toBe(true);
     expect(toolbarModel({ ...state, connected: false }).canLink).toBe(false);
     expect(toolbarModel({ ...state, running: true }).canLink).toBe(false);
+    expect(toolbarModel({ ...state, level: -2 }).canLink).toBe(false);
     const viewer = { role: 'viewer' } as EditorState['member'];
     expect(toolbarModel({ ...state, member: viewer }).canLink).toBe(false);
   });
