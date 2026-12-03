@@ -46,15 +46,22 @@ export function recordLowSignal(
 export function combinedSignalTrace(items: Body[], events: PhysicsEvent[], endTicks: number[], truncated: boolean) {
   const low = traces.get(items);
   if (!low) return { events, endTicks, truncated };
-  const combined = [
-    ...events.map((event, i) => ({ event, end: endTicks[i] })),
-    ...low.events.map((event, i) => ({ event, end: low.endTicks[i] })),
-  ].sort((a, b) => a.event.tick - b.event.tick);
-  return {
-    events: combined.map((item) => item.event),
-    endTicks: combined.map((item) => item.end),
-    truncated: truncated || low.truncated,
-  };
+  // Both streams are already sorted by start tick. Merge in linear time,
+  // retaining legacy order for ties and matching every episode to its end.
+  const merged: PhysicsEvent[] = [];
+  const ends: number[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < events.length || j < low.events.length) {
+    if (j === low.events.length || (i < events.length && events[i].tick <= low.events[j].tick)) {
+      merged.push(events[i]);
+      ends.push(endTicks[i++]);
+    } else {
+      merged.push(low.events[j]);
+      ends.push(low.endTicks[j++]);
+    }
+  }
+  return { events: merged, endTicks: ends, truncated: truncated || low.truncated };
 }
 
 export function requiresLowSignalEvidence(rule: unknown): boolean {
