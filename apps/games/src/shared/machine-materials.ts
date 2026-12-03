@@ -15,6 +15,7 @@ export type PartSpec = {
   field?: 'magnet' | 'fan';
   pivot?: boolean;
   detail?: string;
+  signal?: 'sensor' | 'timer' | 'actuator';
 };
 
 export function payload(

@@ -39,6 +39,25 @@ try {
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  a.once('dialog', (dialog) => void dialog.accept());
+  await a.locator('#level').selectOption('-14');
+  await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Light the wind');
+  await a.locator('[data-kind="switchedFan"]').click();
+  await a.locator('#place-center').click();
+  await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  const fan = await a.locator('#part-picker').inputValue();
+  await a.locator('#part-picker').selectOption('challenge-sensor');
+  await a.locator('#connect-selected').click();
+  await a.locator('#part-picker').selectOption(fan);
+  await a.locator('#connect-selected').click();
+  await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 1');
+  await b.locator('#part-picker').selectOption(fan);
+  await a.locator('#play').click();
+  await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: active');
+  await b.locator('#pause').click();
+  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await b.locator('#disconnect-selected').click();
+  await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
   const idleFrames = await a.evaluate(async () => {
     let count = 0;
     const original = window.requestAnimationFrame;

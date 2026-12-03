@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { drag, pixel } from './paint-browser-move.mjs';
+
+export async function verifySelectionMove(browser, url) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.goto(url);
+    await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+    const png = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 100;
+      const c = canvas.getContext('2d');
+      c.fillStyle = '#0000ff';
+      c.fillRect(0, 0, 100, 100);
+      c.fillStyle = '#00ff00';
+      c.fillRect(60, 0, 40, 100);
+      c.fillStyle = '#ff0000';
+      c.fillRect(20, 20, 20, 20);
+      c.fillStyle = '#0000ff';
+      c.fillRect(23, 23, 14, 14);
+      return canvas.toDataURL('image/png');
+    });
+    const project = {
+      format: 'workbench-paint',
+      version: 1,
+      width: 100,
+      height: 100,
+      active: 0,
+      layers: [{ name: 'Ring', png, visible: true, locked: false, opacity: 1, blend: 'source-over' }],
+    };
+    await page.locator('#projectFile').setInputFiles({
+      name: 'selection-move.paint.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(project)),
+    });
+    await page.waitForFunction(() => document.getElementById('image').width === 100);
+    await page.locator('[data-tool="smart"]').click();
+    await page.locator('#smartX').fill('21');
+    await page.locator('#smartY').fill('21');
+    await page.locator('#smartSelectPoint').click();
+    await page.waitForFunction(() => document.getElementById('status').textContent.includes('Object selected.'));
+    await page.locator('#stage').focus();
+    await page.keyboard.down('Alt');
+    assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#layerList .layer-row').count(), 1, 'modifier alone does not change document');
+    await drag(page, { x: 30, y: 30 }, { x: 70, y: 50 });
+    await page.keyboard.up('Alt');
+    assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#layerList .layer-row').count(), 2);
+    assert.deepEqual(await pixel(page, 21, 21), [0, 0, 255, 255], 'source repaired');
+    assert.deepEqual(await pixel(page, 61, 41), [255, 0, 0, 255], 'foreground moves');
+    assert.deepEqual(await pixel(page, 70, 50), [0, 255, 0, 255], 'hole reveals destination, not old background');
+    await page.locator('#undo').click();
+    assert.equal(await page.locator('#layerList .layer-row').count(), 1, 'one undo restores the whole move');
+    assert.deepEqual(await pixel(page, 21, 21), [255, 0, 0, 255]);
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 70, 50), [0, 255, 0, 255]);
+    await page.locator('[data-tool="transform"]').click();
+    await page.locator('#stage').focus();
+    await page.keyboard.press('Shift+ArrowRight');
+    assert.deepEqual(await pixel(page, 61, 41), [0, 255, 0, 255], 'keyboard moves source away');
+    assert.deepEqual(await pixel(page, 71, 41), [255, 0, 0, 255], 'keyboard moves by ten pixels');
+    await page.keyboard.press('Control+z');
+    assert.deepEqual(await pixel(page, 61, 41), [255, 0, 0, 255], 'keyboard move undo');
+    await page.keyboard.down('Alt');
+    assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
+    await page.keyboard.up('Alt');
+    assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
+    assert.deepEqual(errors, []);
+    console.log('Direct Smart Selection move, repaired source, transparent holes and Alt passed');
+  } finally {
+    await page.close();
+  }
+}

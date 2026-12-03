@@ -21,6 +21,7 @@ export function bindControls(s: EditorState) {
     place(s, point.x + 480, point.y + 310);
   });
   el('connect-selected').addEventListener('click', () => connectPart(s, s.selected));
+  el('disconnect-selected').addEventListener('click', () => s.send({ t: 'disconnect', id: s.selected }));
   el('move-up').addEventListener('click', () => nudge(s, 0, -10));
   el('move-down').addEventListener('click', () => nudge(s, 0, 10));
   el('move-left').addEventListener('click', () => nudge(s, -10, 0));

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
+import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
 import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
@@ -55,7 +56,7 @@ describe('Move tool drag regression', () => {
       activeId: 2,
       image: { width: 100, height: 100 },
       zoom: 1,
-      moveLayerBounds,
+      transformGeometry,
       snapBounds,
       snapTargets,
       $: () => ({ checked: false }),

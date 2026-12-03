@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
+import { paintConnections } from './wire-overlay.ts';
 import { shape } from './shape.ts';
 
 export function paintGoals(s: EditorState) {
@@ -32,17 +33,7 @@ export function paintGoals(s: EditorState) {
 }
 
 export function paintParts(s: EditorState, accelerated: boolean) {
-  s.g.strokeStyle = '#a1b8d0';
-  s.g.lineWidth = 1.7 / s.scale;
-  for (const l of s.design.links) {
-    const a = s.current.get(l.from);
-    const b = s.current.get(l.to);
-    if (!a || !b) continue;
-    s.g.beginPath();
-    s.g.moveTo(a.x, a.y);
-    s.g.lineTo(b.x, b.y);
-    s.g.stroke();
-  }
+  paintConnections(s);
   for (const p of s.current.values()) {
     const d = PARTS[p.kind];
     const r = Math.hypot(d.w, d.h) / 2;

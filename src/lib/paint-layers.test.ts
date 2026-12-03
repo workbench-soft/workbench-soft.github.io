@@ -68,7 +68,7 @@ describe('Paint selection interaction', () => {
         tool,
         $: () => ({ value: 'replace' }),
       });
-      expect(maskMode({ altKey: true, shiftKey: true })).toBe('subtract');
+      expect(maskMode({ altKey: true, shiftKey: true })).toBe(tool === 'rectSelect' ? 'replace' : 'add');
       expect(maskMode({ shiftKey: true })).toBe(tool === 'rectSelect' ? 'replace' : 'add');
     }
   });
@@ -83,6 +83,7 @@ describe('Paint selection interaction', () => {
       loadingProject: false,
       layers: [{ id: 1 }, { id: 2 }],
       activeId: 1,
+      selected: false,
       smartRequest: 7,
       smartPending: false,
       source: null,
