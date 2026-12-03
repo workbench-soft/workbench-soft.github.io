@@ -45,7 +45,10 @@ describe('Paint property presentation', () => {
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     view.setTool('clone', false, false, 'Alt', 'Ctrl', true, null);
-    expect(port.getSnapshot()).toMatchObject({ tool: 'clone', cloneMessage: 'Sampling mode · click the source on the image' });
+    expect(port.getSnapshot()).toMatchObject({
+      tool: 'clone',
+      cloneMessage: 'Sampling mode · click the source on the image',
+    });
     const hints = port.getSnapshot().hints;
     view.setModifiers({ shift: true, alt: false, command: false, space: false });
     expect(port.getSnapshot().hints).toBe(hints);
