@@ -17,4 +17,23 @@ export async function librarySmoke(page: Page) {
   await hamster.waitFor({ state: 'visible' });
   await category.selectOption('all');
   await search.fill('');
+  const favorite = page.getByRole('button', { name: 'Favorite Hamster wheel' });
+  const collection = page.getByRole('combobox', { name: 'Part collection' });
+  await favorite.click();
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
+  await collection.selectOption('favorites');
+  await hamster.waitFor({ state: 'visible' });
+  await hamster.click();
+  await collection.selectOption('recent');
+  await hamster.waitFor({ state: 'visible' });
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await collection.selectOption('favorites');
+  await hamster.waitFor({ state: 'visible' });
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
+  await favorite.click();
+  await hamster.waitFor({ state: 'hidden' });
+  await collection.selectOption('recent');
+  await hamster.waitFor({ state: 'visible' });
+  await collection.selectOption('all');
 }
