@@ -4,7 +4,9 @@ export function illustrationBand(parts, ids, radius, w, h) {
   const usable = parts.filter((p) => p.area >= 3 && p.area < w * h * 0.45);
   const chosen = usable.filter((p) => ids.has(p.id));
   if (!chosen.length) return null;
-  const rows = usable.slice().sort((a, b) => a.top - b.top);
+  const rows = usable
+    .filter((p) => ids.has(p.id) || p.area >= Math.max(5, radius / 2))
+    .sort((a, b) => a.top - b.top);
   const gap = Math.max(3, Math.round(radius * 0.35));
   const bands = [];
   for (const p of rows) {
@@ -23,8 +25,10 @@ export function illustrationBand(parts, ids, radius, w, h) {
   const height = band.bottom - band.top + 1;
   const width = band.right - band.left + 1;
   // Keep the original text grouping for short horizontal bands.
-  if (height < radius * 3 || height < width * 0.48 || band.parts.length < 2) return null;
+  if (height < radius * 3 || width < radius * 2 || height < width * 0.48) return null;
   if (height > h * 0.85 || width > w * 0.98) return null;
+  // Include small details inside this band, but never connect across a blank caption gap.
+  band.parts = usable.filter((p) => p.top >= band.top && p.bottom <= band.bottom);
   return band;
 }
 
@@ -36,7 +40,7 @@ export function extendIllustration(bits, rgba, w, h, band, sample) {
   const mean = vector.reduce((sum, v) => sum + v, 0) / 3;
   const chroma = vector.map((v) => v - mean);
   const chromaNorm = chroma.reduce((sum, v) => sum + v * v, 0);
-  const pad = Math.max(2, Math.round(sample.radius * 0.25));
+  const pad = Math.max(2, Math.round(sample.radius * 0.35));
   const left = Math.max(0, band.left - pad);
   const right = Math.min(w - 1, band.right + pad);
   const top = Math.max(0, band.top - pad);
