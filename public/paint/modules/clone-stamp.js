@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/clone-stamp.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
 
 // Sample the immutable source at a fixed offset and accumulate maximum coverage.
@@ -11,6 +12,7 @@ export function createCloneStamp(dab, snapshot, lc) {
       dab.height = h;
     }
     const dc = dab.getContext('2d', { willReadFrequently: true });
+    if (!dc) throw new Error('Canvas 2D context is unavailable.');
     dc.clearRect(0, 0, w, h);
     // Crop the source before drawing so a small brush does not submit the entire document.
     // drawImage clips out-of-range source coordinates proportionally, preserving transparent edges.
