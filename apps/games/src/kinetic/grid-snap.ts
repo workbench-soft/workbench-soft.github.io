@@ -4,7 +4,7 @@ export type GridStep = 0 | 12 | 24 | 48;
 const key = 'kinetic.grid-snap.v1';
 
 export function parseGridStep(value: unknown): GridStep {
-  const step = Number(value);
+  const step = typeof value === 'string' || typeof value === 'number' ? Number(value) : 0;
   return step === 12 || step === 24 || step === 48 ? step : 0;
 }
 
