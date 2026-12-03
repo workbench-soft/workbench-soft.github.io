@@ -1,4 +1,5 @@
 import type { Kind, Part } from './machine.ts';
+import type { GoalEvidence } from './machine-goal-evidence.ts';
 
 export type Goal = {
   kind: 'deliver' | 'topple' | 'spin' | 'stop';
@@ -6,6 +7,7 @@ export type Goal = {
   x: number;
   y: number;
   via?: Kind | readonly Kind[];
+  evidence?: GoalEvidence;
   maxSpeed?: number;
   spin?: number;
   motion?: 'up';
