@@ -1,3 +1,4 @@
+import { copyPart } from './machine-part-settings.ts';
 import { isRoomBlueprint } from './machine-room-record.ts';
 import { isLevel } from './machine-levels.ts';
 import type { Blueprint } from './machine.ts';
@@ -30,7 +31,7 @@ export function decodeBackup(value: unknown): BlueprintBackup {
     throw new Error('Invalid blueprint backup');
   }
   // Whitelist portable fields. No room credentials, receipts, live state or victory.
-  const parts = b.design.parts.map(({ id, kind, x, y, a }) => ({ id, kind, x, y, a }));
+  const parts = b.design.parts.map(copyPart);
   const links = b.design.links.map(({ id, from, to, length, type }) => ({
     id,
     from,

@@ -1,9 +1,10 @@
+import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
 
 export { PARTS };
 
 export type Kind = keyof typeof PARTS;
-export type Part = { id: string; kind: Kind; x: number; y: number; a: number };
+export type Part = { id: string; kind: Kind; x: number; y: number; a: number; delayTicks?: number; switchOn?: boolean };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
   id: string;
@@ -30,7 +31,8 @@ export function isPart(value: unknown): value is Part {
     Number.isFinite(p.a) &&
     Math.abs(p.x) <= WORLD &&
     Math.abs(p.y) <= WORLD &&
-    Math.abs(p.a) <= 10000
+    Math.abs(p.a) <= 10000 &&
+    validPartSettings(p)
   );
 }
 

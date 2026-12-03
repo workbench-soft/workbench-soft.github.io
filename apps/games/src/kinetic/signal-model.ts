@@ -7,6 +7,7 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   const signal = part && PARTS[part.kind].signal;
   if (!part || !signal) return null;
   const active = s.signals.has(part.id);
+  if (signal === 'manual') return 'Switch: ' + (part.switchOn ? 'ON' : 'OFF') + ' · initial state';
   if (PARTS[part.kind].sensorMode === 'momentary') return active ? 'Signal: contact active' : 'Signal: no contact';
   if (PARTS[part.kind].sensorMode === 'pressure') return active ? 'Signal: load ≥ 2 kg' : 'Signal: load below 2 kg';
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
@@ -18,7 +19,7 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
     return 'Signal: ' + (inputs.length ? state + (count ? ' · input on' : ' · input off') : 'connect input');
   }
   if (signal === 'timer') {
-    const duration = (PARTS[part.kind].timerTicks ?? 21) / 60;
+    const duration = Math.round(((part.delayTicks ?? PARTS[part.kind].timerTicks ?? 21) / 60) * 1000) / 1000;
     const state = !inputs.length ? 'connect input' : active ? 'output on' : count ? 'timing' : 'input off';
     return 'Signal: ' + state + ' · ' + duration + ' s';
   }

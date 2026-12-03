@@ -1,3 +1,4 @@
+import { copyPart } from './machine-part-settings.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
 import { validRopeLength } from './machine-rope-rules.ts';
@@ -54,7 +55,7 @@ function snapshot(design: Blueprint): BlueprintRecord {
   return {
     schemaVersion: BLUEPRINT_SCHEMA_VERSION,
     design: {
-      parts: design.parts.map(({ id, kind, x, y, a }) => ({ id, kind, x, y, a })),
+      parts: design.parts.map(copyPart),
       links: design.links.map(({ id, from, to, length, type }) =>
         type === undefined ? { id, from, to, length } : { id, from, to, length, type },
       ),

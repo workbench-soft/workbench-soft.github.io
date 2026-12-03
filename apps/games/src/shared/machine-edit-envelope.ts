@@ -1,4 +1,5 @@
-import { isPart, type Part } from './machine.ts';
+import { partSignature } from './machine-part-settings.ts';
+import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
 
 export const EDIT_PROTOCOL = 1;
@@ -59,7 +60,7 @@ export function parseEditEnvelope(value: unknown): EditEnvelope | undefined {
   return { t: EDIT_COMMAND, v: EDIT_PROTOCOL, commandId, expectedRev, edit };
 }
 
-const pose = (part: Part) => [part.id, part.kind, part.x, part.y, part.a];
+const pose = partSignature;
 
 export async function editFingerprint(envelope: EditEnvelope): Promise<string> {
   const { edit, expectedRev } = envelope;
