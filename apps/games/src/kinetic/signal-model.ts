@@ -20,7 +20,11 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
     });
     return (active ? 'Output on' : 'Output off') + ' · ' + states.join(' · ');
   }
-  if (signal === 'register') return 'Signal: ' + (active ? 'output on' : 'output off') + ' · previous tick';
+  if (signal === 'register')
+    return 'Signal: ' + (!inputs.length ? 'connect input' : (active ? 'output on' : 'output off') + ' · previous tick');
+  if (signal === 'sensor') return active ? 'Signal: beam latched' : 'Signal: waiting for beam crossing';
+  if (signal === 'actuator')
+    return 'Signal: ' + (!inputs.length ? 'disconnected · connect a source' : active ? 'powered' : 'input low');
   if (isStatefulSignal(signal)) {
     const state = active ? 'output on' : 'output off';
     if (signal === 'clock') return 'Signal: ' + state + ' · 1 Hz';
@@ -37,7 +41,9 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   }
   const progress =
     signal === 'and'
-      ? ' · ' + count + ' / 2 inputs active'
+      ? inputs.length < 2
+        ? ' · connect two inputs'
+        : ' · ' + count + ' / 2 inputs active'
       : signal === 'or'
         ? ' · ' + count + ' / ' + inputs.length + ' inputs active'
         : signal === 'not'

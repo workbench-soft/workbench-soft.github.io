@@ -6,6 +6,7 @@ import { paintHoistLink } from './hoist-overlay.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
+import { paintWireEndpoint, wireAppearance } from './wire-highlight.ts';
 import { PARTS } from '../shared/machine.ts';
 
 export function paintConnections(s: EditorState) {
@@ -38,7 +39,9 @@ export function paintConnections(s: EditorState) {
       continue;
     }
     const wire = l.type === 'wire';
-    g.strokeStyle = wire ? (s.signals.has(a.id) ? '#f5df83' : '#75bce9') : '#a1b8d0';
+    const appearance = wireAppearance(l, s.selected, s.signals);
+    g.strokeStyle = appearance.color;
+    g.lineWidth = appearance.width / s.scale;
     g.setLineDash(wire ? [6 / s.scale, 3 / s.scale] : []);
     g.beginPath();
     g.moveTo(a.x, a.y);
@@ -56,6 +59,10 @@ export function paintConnections(s: EditorState) {
       g.lineTo(-5, 5);
       g.stroke();
       g.restore();
+      if (appearance.selected) {
+        paintWireEndpoint(g, a, 'OUT', s.scale, appearance.color);
+        paintWireEndpoint(g, b, l.targetPort?.toUpperCase() ?? 'IN', s.scale, appearance.color);
+      }
     }
   }
   g.setLineDash([]);

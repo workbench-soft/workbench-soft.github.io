@@ -5,6 +5,7 @@ import { springPort, type SpringPort } from './machine-spring-ports.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
 
 export const PORT_SCHEMA_VERSION = 1;
+export const SIGNAL_FAN_OUT = 16;
 export type SignalPort = Readonly<{
   id: 'signal-in' | 'signal-out' | 'set' | 'reset';
   channel: 'wire';
@@ -24,8 +25,8 @@ export type RackPort = Readonly<{
 }>;
 export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort | RackPort;
 
-// V1 describes the existing implicit ports; it does not add endpoint fields
-// to saved links. IDs are stable within a part, not globally unique.
+// IDs are stable within a part, not globally unique. Named latch ports are
+// persisted explicitly; ordinary signal links retain implicit endpoints.
 export function signalInputCapacity(kind: Kind): number {
   const signal = PARTS[kind].signal;
   if (!signal || signal === 'sensor' || signal === 'clock' || signal === 'manual') return 0;
@@ -52,7 +53,7 @@ export function partPorts(kind: Kind): readonly PartPort[] {
     ports.push({ id: 'reset', channel: 'wire', direction: 'input', capacity: 1 });
   } else if (capacity) ports.push({ id: 'signal-in', channel: 'wire', direction: 'input', capacity });
   if (hasSignalOutput(kind)) {
-    ports.push({ id: 'signal-out', channel: 'wire', direction: 'output', capacity: LIMIT });
+    ports.push({ id: 'signal-out', channel: 'wire', direction: 'output', capacity: SIGNAL_FAN_OUT });
   }
   const channel = mechanicalChannel(kind);
   if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });
