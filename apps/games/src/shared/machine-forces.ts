@@ -4,6 +4,7 @@ import { type Entry } from './machine-physics-bodies.ts';
 import { recordInteraction } from './machine-contacts.ts';
 
 import { isPowered } from './machine-signals.ts';
+import { fieldTargets } from './machine-field-targets.ts';
 
 const RANGE = 5.5;
 const STEEL = new Set(['steel', 'weight']);
@@ -26,10 +27,10 @@ export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   });
 }
 
-export function fieldUpdater(entries: Entry[], items: Body[]) {
+export function fieldUpdater(world: World, entries: Entry[], items: Body[]) {
   const fields = entries.filter(({ model }) => PARTS[model.kind].field);
   if (!fields.length) return () => {};
-  const targets = entries.filter(({ body }) => body.isDynamic());
+  const targets = fieldTargets(world, entries, RANGE);
   return () => {
     for (const emitter of fields) {
       if (!isPowered(items, emitter.model)) continue;
@@ -37,7 +38,7 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
       const origin = emitter.body.getPosition();
       const ux = Math.cos(emitter.model.a);
       const uy = Math.sin(emitter.model.a);
-      for (const target of targets) {
+      for (const target of targets(origin)) {
         if (kind === 'magnet' && !STEEL.has(target.model.kind)) continue;
         const point = target.body.getPosition();
         const dx = point.x - origin.x;
