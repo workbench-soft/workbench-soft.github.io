@@ -1,5 +1,4 @@
 import type { EditorState } from './state.ts';
-import { getLevel } from '../shared/machine-levels.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
@@ -16,7 +15,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.running = msg.running;
   s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
   if (s.level !== msg.level) {
-    el<HTMLDetailsElement>('mission-hint').open = false;
     s.firstLink = '';
     s.selectedLink = '';
     s.placement = null;
@@ -27,15 +25,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
   updateCampaign(s);
-  el('objective').hidden = s.level === -1;
   el('victory').hidden = !s.won;
-  const mission = getLevel(s.level);
-  if (mission) {
-    text('objective-title', mission.title);
-    text('objective-copy', mission.description);
-    el('mission-hint').hidden = !mission.hint;
-    text('hint-copy', mission.hint ?? '');
-  }
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {
