@@ -8,7 +8,7 @@ type Props = {
 export function SimulationTransport({ model, onAction }: Props) {
   return (
     <>
-      <output id="mode" class="transport-mode">
+      <output id="mode" class="transport-mode" title={model.blockedReason} aria-label={model.blockedReason}>
         {model.label}
       </output>
       <button
@@ -20,7 +20,13 @@ export function SimulationTransport({ model, onAction }: Props) {
       >
         ↶
       </button>
-      <button id="play" class="primary" disabled={!model.play} onClick={() => onAction('play')}>
+      <button
+        id="play"
+        class="primary"
+        disabled={!model.play}
+        title={model.blockedReason}
+        onClick={() => onAction('play')}
+      >
         ▶ {model.playLabel}
       </button>
       <button id="pause" aria-label="Pause simulation" disabled={!model.pause} onClick={() => onAction('pause')}>
