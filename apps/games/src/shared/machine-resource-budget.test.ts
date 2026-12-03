@@ -2,11 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bodies, LIMIT, type Blueprint, type Part } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { physicsResourceUsage } from './machine-physics-resources.ts';
-import {
-  MAX_PHYSICS_BODIES,
-  physicsBudgetIssue,
-  reservePhysicsResources,
-} from './machine-resource-budget.ts';
+import { MAX_PHYSICS_BODIES, physicsBudgetIssue, reservePhysicsResources } from './machine-resource-budget.ts';
 
 describe('W02 native resource reservations', () => {
   it('reserves auxiliary bodies, mechanical constraints and no joints for wires', () => {
