@@ -109,6 +109,31 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
   (up to eight fixed steps per frame), warning once per run, clock tests.
   Production device smoke and measured CPU/capacity remain unverified.
 
+### W03 / M03–M04 — механический каталог и связи
+
+Все шесть slices ниже merged; Games, Edge, Site Lint и browser прошли на
+финальных PR heads. Номера runs — Games/Edge/Lint и browser соответственно.
+
+| PR   | Проверенный slice                                       | CI runs                   |
+| ---- | ------------------------------------------------------- | ------------------------- |
+| #515 | Acyclic transmission forest, idler, replay/reset        | 47113519917 / 47113519923 |
+| #528 | 4 gear/belt variants, ratio missions                    | 47114351713 / 47114351811 |
+| #534 | 3 offset/limited hinges, gravity and angle limits       | 47116709472 / 47116709483 |
+| #538 | RopeJoint, anchor, slack, persistence, swing mission    | 47117261909 / 47117261076 |
+| #539 | Prismatic carriages, bounded force/travel, 2 missions   | 47125855407 / 47125855297 |
+| #546 | Two-port 1:1 hoist, counterweight, W02 port integration | 47202891010 / 47202890991 |
+
+Cumulative Games run 47203259833 deploy success at main SHA
+d0458b2a1c118c4be0cf4294e90175909ee5da5f (descendant of #546);
+Pages 47203259834 success. Twelve new part kinds and eight authored
+missions across these slices; existing mission IDs preserved.
+Manual production/device smoke remains unverified. W03 stays PARTIAL:
+winches, adjustable springs/torque, clutches, fixed and rack joints,
+multi-sheave/slack pulley systems, remaining M03 catalogue families,
+full per-variant rendering/inspector/mission evidence and acceptance.
+The hoist uses a taut cable, and rope sag is illustrative, not a
+collision-enabled chain of segments.
+
 ## Что остаётся
 
 | Пакет | Статус  | Следующие обязательные результаты                                   |
