@@ -86,12 +86,7 @@ import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
-import {
-  constrainViewport,
-  zoomViewport,
-  fitViewportGeometry,
-  imagePoint,
-} from './modules/viewport-geometry.js';
+import { constrainViewport, zoomViewport, fitViewportGeometry, imagePoint } from './modules/viewport-geometry.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
