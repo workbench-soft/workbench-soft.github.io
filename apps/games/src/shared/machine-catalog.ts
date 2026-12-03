@@ -1,3 +1,4 @@
+import { SPRING_PARTS } from './machine-spring-catalog.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
 import { LEVERS } from './machine-lever-catalog.ts';
@@ -85,6 +86,7 @@ export const PARTS = {
   ...LEVERS,
   ...LINEAR_PARTS,
   ...HOIST_PARTS,
+  ...SPRING_PARTS,
   ...CIRCUIT_PARTS,
   ...TRANSMISSIONS,
 } as const;

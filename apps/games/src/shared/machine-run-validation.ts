@@ -1,5 +1,6 @@
 import type { Blueprint, Link } from './machine.ts';
-import { ropeBudget, transmissionBudget } from './machine-inventory.ts';
+import { springRunIssue } from './machine-spring-rules.ts';
+import { ropeBudget, springBudget, transmissionBudget } from './machine-inventory.ts';
 import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
 import {
@@ -11,6 +12,8 @@ import {
 
 // Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
+  const springIssue = springRunIssue(design, springBudget(level));
+  if (springIssue) return springIssue;
   const parts = new Map(design.parts.map((p) => [p.id, p]));
   const drives: Link[] = [];
   const anchors = new Set<string>();

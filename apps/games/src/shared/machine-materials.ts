@@ -20,6 +20,7 @@ export type PartSpec = {
   pivotLimit?: number;
   slide?: { travel: number; speed?: number; force?: number };
   winch?: { speed: number; force: number; minimum: number };
+  spring?: { frequency: number; damping: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
