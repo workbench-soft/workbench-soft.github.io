@@ -18,7 +18,7 @@ class Storage implements RoomStorage {
 }
 
 describe('Kinetic durable room membership', () => {
-  it('authenticates the same participant after reconstructing the registry without persisting the raw token', async () => {
+  it('restores participant identity after restart without persisting the raw token', async () => {
     const storage = new Storage();
     const first = new RoomMembers(storage);
     const { member, token } = await first.issue('editor');
@@ -76,9 +76,7 @@ describe('Kinetic durable room membership', () => {
     await Promise.all(Array.from({ length: MEMBER_LIMIT }, () => members.issue('viewer')));
     await expect(members.issue('editor')).rejects.toThrow('Kinetic room membership limit reached');
     expect(await members.roster()).toHaveLength(MEMBER_LIMIT);
-    expect(() => decodeMembers([{ participantId: 'invalid', role: 'editor' }])).toThrow(
-      'Invalid Kinetic room membership',
-    );
+    expect(() => decodeMembers([{ participantId: 'invalid', role: 'editor' }])).toThrow('Invalid Kinetic room membership');
     expect(() => decodeMembers(null)).toThrow('Invalid Kinetic room membership');
   });
 });
