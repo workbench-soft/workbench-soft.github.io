@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'public/paint/**'
+      - 'src/paint/**'
+      - 'src/pages/paint/**'
+      - 'scripts/paint-browser-server.mjs'
       - 'scripts/paint-browser-check.mjs'
       - '.github/workflows/paint-browser.yml'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
@@ -10,6 +13,9 @@ on:
     branches: [main]
     paths:
       - 'public/paint/**'
+      - 'src/paint/**'
+      - 'src/pages/paint/**'
+      - 'scripts/paint-browser-server.mjs'
       - 'scripts/paint-browser-check.mjs'
       - '.github/workflows/paint-browser.yml'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
@@ -31,4 +37,11 @@ jobs:
       - name: Browser pixel and accessibility regression tests
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+        run: node scripts/paint-browser-check.mjs
+      - name: Build the published React-enhanced editor
+        run: mise x -- pnpm build
+      - name: Test the published editor and React command controls
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
         run: node scripts/paint-browser-check.mjs

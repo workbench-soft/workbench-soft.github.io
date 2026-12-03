@@ -44,7 +44,7 @@ export default defineConfig({
     react(),
     sitemap({
       i18n: { defaultLocale: defaultLang, locales: tags },
-      customPages: ['https://workbench-soft.com/langflip/', 'https://workbench-soft.com/paint/'],
+      customPages: ['https://workbench-soft.com/langflip/'],
     }),
   ],
 });

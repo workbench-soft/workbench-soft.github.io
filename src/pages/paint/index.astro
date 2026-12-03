@@ -1,0 +1,21 @@
+---
+import { readFileSync } from 'node:fs';
+
+// The static file also serves the workspace launcher. Keep one engine while migrating the UI.
+const legacy = readFileSync('public/paint/index.html', 'utf8');
+const head = legacy.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+const body = legacy.match(/<body>([\s\S]*?)<\/body>/)?.[1];
+if (!head || !body) throw new Error('Paint legacy shell is missing its head or body.');
+---
+
+<!doctype html>
+<html lang="en">
+  <head set:html={head} />
+  <body>
+    <Fragment set:html={body} />
+    <script>
+      import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
+      installFileToolbar();
+    </script>
+  </body>
+</html>

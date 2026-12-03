@@ -2,19 +2,22 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 export async function startPaintServer() {
+  const built = process.env.PAINT_BROWSER_DIST === '1';
+  const root = built ? 'dist' : 'public';
   const routes = {
-    '/paint/': ['public/paint/index.html', 'text/html'],
-    '/paint/drawing-core.js': ['node_modules/@workbench-soft/drawing-core/index.js', 'text/javascript'],
-    '/paint/icon.svg': ['public/paint/icon.svg', 'image/svg+xml'],
-    '/paint/smart-selection-worker.js': ['public/paint/smart-selection-worker.js', 'text/javascript'],
+    '/paint/': [root + '/paint/index.html', 'text/html'],
+    '/paint/drawing-core.js': [built ? 'dist/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js', 'text/javascript'],
+    '/paint/icon.svg': [root + '/paint/icon.svg', 'image/svg+xml'],
+    '/paint/smart-selection-worker.js': [root + '/paint/smart-selection-worker.js', 'text/javascript'],
   };
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     const route =
       routes[path] ??
-      (/^\/paint\/styles\/[a-z0-9-]+\.css$/.test(path) ? ['public' + path, 'text/css'] : null) ??
+      (built && /^\/_astro\/[A-Za-z0-9_.-]+\.js$/.test(path) ? [root + path, 'text/javascript'] : null) ??
+      (/^\/paint\/styles\/[a-z0-9-]+\.css$/.test(path) ? [root + path, 'text/css'] : null) ??
       (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path)
-        ? ['public' + path, 'text/javascript']
+        ? [root + path, 'text/javascript']
         : null);
     if (!route) {
       res.writeHead(404).end();

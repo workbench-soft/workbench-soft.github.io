@@ -38,6 +38,11 @@ try {
     .catch((error) => {
       throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
     });
+  if (process.env.PAINT_BROWSER_DIST === '1') {
+    await page.locator('#new[data-paint-react]').waitFor();
+    assert.equal(await page.locator('#undo').isDisabled(), true);
+    assert.equal(await page.locator('#redo').isDisabled(), true);
+  }
   await page.addScriptTag({ path: axe });
   async function audit(label) {
     const violations = await page.evaluate(async () => {
