@@ -49,7 +49,7 @@ describe('Kinetic personal device progress', () => {
   it('does not mark a failed migration complete or count sandbox missions', async () => {
     const db = await openPersonalProgress(new IDBFactory());
     try {
-      await expect(db.migrate('invalid')).rejects.toThrow();
+      await expect(db.migrate('invalid')).rejects.toThrow(SyntaxError);
       expect(await db.count()).toBe(0);
       await db.migrate('[1]');
       expect(await db.count()).toBe(1);
