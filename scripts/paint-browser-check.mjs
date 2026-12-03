@@ -7,6 +7,7 @@ import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
 import { verifyReactTools } from './paint-browser-react-tools.mjs';
 import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
@@ -70,7 +71,10 @@ try {
     console.log(label + ' accessibility:', JSON.stringify(violations));
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
-  if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactTools(browser, url);
+  if (process.env.PAINT_BROWSER_DIST === '1') {
+    await verifyReactTools(browser, url);
+    await verifyAdvancedSettings(browser, url);
+  }
   await audit('Editor');
   await page.locator('#recentFiles').click();
   await audit('Recent files dialog');

@@ -270,6 +270,9 @@ label {
   gap: 8px;
   font-size: 12px;
 }
+.paint-field-slot {
+  display: contents;
+}
 
 .options select,
 .options input[type='text'] {
@@ -281,7 +284,9 @@ label {
   flex-wrap: wrap;
 }
 .options label > select,
+.options label > .paint-field-slot > select,
 .options label > input[type='text'],
+.options label > .paint-field-slot > input[type='text'],
 #recoveryDraft {
   width: 100%;
   max-width: 100%;

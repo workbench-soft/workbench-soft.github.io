@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+
+export async function verifyAdvancedSettings(browser, url) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    await page.goto(url);
+    await page.locator('.tools[data-paint-react] [data-tool="text"]').click();
+    const text = page.locator('#textContent[data-paint-react]');
+    await text.fill('Hello Paint');
+    await page.locator('#textFont').fill('serif');
+    await page.locator('#textBold').check();
+    await page.locator('#textItalic').check();
+    await text.focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('b');
+    assert.equal(await text.inputValue(), 'Hello Paintb');
+    assert.equal(await page.locator('[data-tool="text"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-tool="wand"]').click();
+    await page.locator('#selectionMode[data-paint-react]').selectOption('subtract');
+    await page.locator('[data-tool="smart"]').click();
+    await page.locator('#smartMethod[data-paint-react]').selectOption('ai');
+    assert.match(await page.locator('#status').textContent(), /AI mode/);
+    await page.locator('#smartMethod').selectOption('fast');
+    assert.match(await page.locator('#status').textContent(), /Fast mode/);
+    assert.equal(await page.locator('#selectionMode').inputValue(), 'subtract');
+    await page.locator('[data-tool="text"]').click();
+    assert.equal(await text.inputValue(), 'Hello Paintb');
+    assert.equal(await page.locator('#textFont').inputValue(), 'serif');
+    assert.equal(await page.locator('#textBold').isChecked(), true);
+    assert.equal(await page.locator('#textItalic').isChecked(), true);
+  } finally {
+    await page.close();
+  }
+}
