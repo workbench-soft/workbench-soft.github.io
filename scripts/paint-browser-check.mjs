@@ -51,6 +51,9 @@ try {
     assert.equal(await page.locator('header #save[data-paint-react]').count(), 1);
     assert.equal(await page.locator('main > #viewport[data-paint-shell="viewport"]').count(), 1);
     assert.equal(await page.locator('footer[data-paint-shell="status"]').count(), 1);
+    assert.equal(await page.locator('main > aside[data-paint-shell="properties"]').count(), 1);
+    assert.equal(await page.locator('aside #layerList').count(), 1);
+    assert.equal(await page.locator('aside #projectFile[type="file"]').count(), 1);
     assert.equal(await page.locator('#image').count(), 1);
     assert.equal(await page.locator('#overlay').count(), 1);
     await page.locator('#new[data-paint-react]').waitFor();

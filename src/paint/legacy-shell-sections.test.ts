@@ -6,7 +6,6 @@ describe('Paint transitional shell', () => {
   it('retains only the unmigrated sections, not the header, tools, viewport, footer or engine entry', () => {
     const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
     const sections = legacyPaintSections(html);
-    expect(sections.options).toContain('id="layerList"');
     expect(sections.dialogs).toContain('id="recoveryPanel"');
     const retained = Object.values(sections).join('');
     expect(retained).not.toContain('id="recentFiles"');
@@ -15,6 +14,8 @@ describe('Paint transitional shell', () => {
     expect(retained).not.toContain('data-tool="brush"');
     expect(retained).not.toContain('id="viewport"');
     expect(retained).not.toContain('<footer>');
+    expect(retained).not.toContain('class="options"');
+    expect(retained).not.toContain('id="layerList"');
     expect(retained).not.toContain('src="./editor-engine.js"');
   });
 
