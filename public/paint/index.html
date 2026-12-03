@@ -423,7 +423,10 @@
           <details id="recoveryPanel">
             <summary>Recent files and autosave</summary>
             <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
-            <label><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects locally</label>
+            <label
+              ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects
+              locally</label
+            >
             <select id="recoveryDraft" aria-label="Recent file" disabled></select>
             <div class="layer-actions">
               <button id="recoveryOpen" disabled>Open recent</button>
@@ -1180,7 +1183,8 @@
         const selectedId = select.value;
         select.replaceChildren(
           ...entries.map(
-            ({ id, name, updated }) => new Option((name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id),
+            ({ id, name, updated }) =>
+              new Option((name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id),
           ),
         );
         if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
