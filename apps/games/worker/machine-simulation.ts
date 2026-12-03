@@ -7,6 +7,12 @@ import { drainImpact } from '../src/shared/machine-impacts.ts';
 import { framePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 
+const RUN_LIMIT_MS = 120_000;
+const TIMEOUT_NOTICE = {
+  t: 'notice',
+  message: 'Time limit reached. Reset the machine or edit your design to try again.',
+};
+
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
@@ -14,6 +20,7 @@ export class MachineSimulation {
   private timer: ReturnType<typeof setInterval> | null = null;
   private frame = 0;
   private started = 0;
+  private elapsed = 0;
 
   get outcome() {
     return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
@@ -21,6 +28,7 @@ export class MachineSimulation {
 
   reset(design: Blueprint) {
     this.stop();
+    this.elapsed = 0;
     this.live = bodies(design);
     this.won = false;
   }
@@ -36,11 +44,16 @@ export class MachineSimulation {
     },
   ) {
     if (this.running) return;
+    if (this.elapsed >= RUN_LIMIT_MS) {
+      hooks.broadcast(TIMEOUT_NOTICE);
+      return;
+    }
     this.running = true;
     this.started = Date.now();
     this.timer = setInterval(() => {
-      if (Date.now() - this.started > 120000 || !hooks.hasPeers()) {
+      if (!hooks.hasPeers() || this.elapsed + Math.max(0, Date.now() - this.started) >= RUN_LIMIT_MS) {
         this.stop();
+        if (this.elapsed >= RUN_LIMIT_MS) hooks.broadcast(TIMEOUT_NOTICE);
         hooks.changed();
         return;
       }
@@ -67,6 +80,7 @@ export class MachineSimulation {
   }
 
   stop() {
+    if (this.running) this.elapsed = Math.min(RUN_LIMIT_MS, this.elapsed + Math.max(0, Date.now() - this.started));
     clearInterval(this.timer);
     this.timer = null;
     this.running = false;
