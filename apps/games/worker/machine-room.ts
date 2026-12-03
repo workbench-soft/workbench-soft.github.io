@@ -3,7 +3,8 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
-import { admitRoomSocket, membershipResponse } from './machine-member-admission.ts';
+import { membershipResponse } from './machine-member-admission.ts';
+import { admitRoomSocket } from './machine-member-socket.ts';
 import { roomState } from './machine-room-state.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
