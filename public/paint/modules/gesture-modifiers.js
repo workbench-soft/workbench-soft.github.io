@@ -13,7 +13,7 @@ export function directionalPoint(g, p, held, origin, snapDirection) {
   return snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
 }
 export function incrementalDrag(g) {
-  return ['brush', 'pencil', 'eraser', 'clone', 'lasso', 'pan'].includes(g.kind);
+  return ['brush', 'pencil', 'eraser', 'clone', 'lasso', 'pan', 'inpaintBrush'].includes(g.kind);
 }
 
 export function initializeDragModifiers(g, e, point, refreshCloneIndicators) {
