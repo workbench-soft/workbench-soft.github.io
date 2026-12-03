@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindPropertyActions, propertyActionIds } from '../../../public/paint/modules/property-actions-port.js';
+import { createPropertyActions, propertyActionIds } from '../../../public/paint/modules/property-actions-port.js';
 
 describe('Paint property actions', () => {
   it('updates only the affected button and keeps native command fallback', () => {
@@ -20,11 +20,18 @@ describe('Paint property actions', () => {
     const target = Object.assign(new EventTarget(), { getElementById: (id: string) => buttons.get(id)! });
     const commands = Object.fromEntries(propertyActionIds.map((id) => [id, vi.fn()]));
     const previous = buttons.get('addGuide')!.onclick;
-    const binding = bindPropertyActions(target, commands);
+    const binding = createPropertyActions(target);
+    binding.update('sample', { label: 'Set source', pressed: false });
+    binding.update('liftCut', { disabled: true });
+    binding.publish(commands);
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-property-actions', { detail: receive }));
     const port = receive.mock.calls[0][0];
     const before = port.getState();
+    expect(before.addGuide.label).toBe('Add guide');
+    expect(before.sample).toMatchObject({ label: 'Set source', pressed: false, hidden: true });
+    expect(before.liftCut.disabled).toBe(true);
+    expect(buttons.get('addGuide')?.textContent).toBe('Add guide');
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     binding.update('liftCopy', { disabled: true });

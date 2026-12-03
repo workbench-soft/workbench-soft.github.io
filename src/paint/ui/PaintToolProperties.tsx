@@ -1,3 +1,4 @@
+import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 import { colorSetting, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
@@ -30,11 +31,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
         {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />} Auto-select layer
       </label>
-      {controls?.action('centerMoveLayer') ?? (
-        <button id="centerMoveLayer" type="button" hidden>
-          Center layer on canvas
-        </button>
-      )}
+      {controls?.action('centerMoveLayer') ?? <InitialPropertyAction id="centerMoveLayer" />}
       <PaintSmartControls controls={controls} />
       {toggleSettings.map((setting) => (
         <label key={setting.id} id={setting.id + 'Option'} hidden={controls?.hidden[setting.id + 'Option'] ?? true}>
@@ -46,11 +43,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
           )}
         </label>
       ))}
-      {controls?.action('sample') ?? (
-        <button id="sample" hidden>
-          Set clone source
-        </button>
-      )}
+      {controls?.action('sample') ?? <InitialPropertyAction id="sample" />}
     </>
   );
 }
