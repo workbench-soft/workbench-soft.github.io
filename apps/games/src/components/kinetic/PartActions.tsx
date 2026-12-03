@@ -23,7 +23,7 @@ export function PlacePart({ model, onAction }: Props) {
 export function MovePart({ model, onAction }: Props) {
   return (
     <>
-      <div class="nudge" role="group" aria-label="Move selected part">
+      <fieldset class="nudge" aria-label="Move selected part">
         <button id="move-left" aria-label="Move left" disabled={!model.canChange} onClick={() => onAction('left')}>
           ←
         </button>
@@ -36,7 +36,7 @@ export function MovePart({ model, onAction }: Props) {
         <button id="move-right" aria-label="Move right" disabled={!model.canChange} onClick={() => onAction('right')}>
           →
         </button>
-      </div>
+      </fieldset>
       <div class="field">
         Position X <output id="pos-x">{model.x}</output>
       </div>
