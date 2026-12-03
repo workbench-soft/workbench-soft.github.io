@@ -2,14 +2,13 @@ import { createRecentRows } from './recent-rows-port.js';
 import { renderNativeRows } from './native-recent-rows.js';
 const pageSize = 40;
 
-export function createRecentList(list, more, close, runAction, recovery) {
-  const owner = list.ownerDocument;
+export function createRecentList(list, more, close, runAction, recovery, owner = list?.ownerDocument) {
   let entries = [];
   let limit = pageSize;
   let rendered = [];
   let busy = false;
   const port = createRecentRows(runAction, expand, recovery);
-  let reactOwned = false;
+  let reactOwned = !list;
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
   const currentList = () => (reactOwned ? owner.getElementById('recentList') : list);
   function render() {

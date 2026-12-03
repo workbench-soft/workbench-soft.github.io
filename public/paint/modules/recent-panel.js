@@ -18,16 +18,10 @@ export function createRecentPanel({
   let request = 0;
   let entries = [];
   let pending = false;
-  const view = createRecentList(list, more, close, runAction, recovery);
-  let native = bindNativeRecentPanel({
-    list,
-    more,
-    close,
-    message,
-    runAction,
-    expand: view.expand,
-    canDismiss: () => !pending,
-  });
+  const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
+  let native = dialog
+    ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
+    : null;
   function status(text) {
     view.setMessage(text);
     native?.status(text);
@@ -84,7 +78,7 @@ export function createRecentPanel({
       busy(false);
     }
   }
-  popup.publish(dialog.ownerDocument, view.rows, () => {
+  popup.publish(trigger.ownerDocument, view.rows, () => {
     view.claim();
     native?.dispose();
     native = null;

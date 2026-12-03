@@ -2,6 +2,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { createRecoveryView } from '../../../public/paint/modules/recovery-view.js';
 
 describe('Recent recovery view', () => {
+  it('keeps authoritative recovery state without native controls', () => {
+    const reset = vi.fn();
+    const view = createRecoveryView(null, null, vi.fn(), reset);
+    view.update({ enabled: false, canReset: true });
+    view.claimReact();
+    expect(view.getSnapshot()).toEqual({ enabled: false, canReset: true });
+    view.reset();
+    expect(reset).toHaveBeenCalledOnce();
+  });
+
   it('shares native and React commands and only permits available reset', () => {
     const checkbox = Object.assign(new EventTarget(), { checked: true });
     const button = Object.assign(new EventTarget(), { disabled: true });

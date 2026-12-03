@@ -6,7 +6,7 @@ export function createRecoveryView(checkbox, button, onEnabled, onReset) {
   function update(patch) {
     if (Object.keys(patch).every((key) => Object.is(state[key], patch[key]))) return;
     state = { ...state, ...patch };
-    if (!reactOwned) {
+    if (!reactOwned && checkbox && button) {
       checkbox.checked = state.enabled;
       button.disabled = !state.canReset;
     }
@@ -19,8 +19,8 @@ export function createRecoveryView(checkbox, button, onEnabled, onReset) {
   function reset() {
     if (state.canReset) onReset();
   }
-  checkbox.addEventListener('change', () => setEnabled(checkbox.checked), { signal: nativeEvents.signal });
-  button.addEventListener('click', reset, { signal: nativeEvents.signal });
+  checkbox?.addEventListener('change', () => setEnabled(checkbox.checked), { signal: nativeEvents.signal });
+  button?.addEventListener('click', reset, { signal: nativeEvents.signal });
   return {
     claimReact() {
       if (reactOwned) return;
