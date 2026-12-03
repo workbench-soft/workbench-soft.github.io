@@ -1,6 +1,6 @@
 import type { EditorState } from './state.ts';
 import type { Incoming } from './protocol.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
 
@@ -24,8 +24,8 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
-    text('notice', msg.message);
+    updateFeedback('notice', msg.message);
   } else if (msg.t === 'peers') {
-    text('people', msg.count + ' online');
+    updateFeedback('people', msg.count + ' online');
   }
 }

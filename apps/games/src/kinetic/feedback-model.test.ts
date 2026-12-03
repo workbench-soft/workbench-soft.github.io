@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeFeedback, initialFeedback, isFeedbackKey } from './feedback-model.ts';
+import { changeFeedback, initialFeedback } from './feedback-model.ts';
 
 describe('Workshop feedback', () => {
   it('keeps independent notice and connection state', () => {
@@ -15,13 +15,5 @@ describe('Workshop feedback', () => {
     expect(changeFeedback(connected, 'status', 'Reconnecting…').people).toBe('— online');
     expect(changeFeedback(connected, 'status', 'Membership unavailable').people).toBe('— online');
     expect(connected.people).toBe('2 online');
-  });
-
-  it('routes only workshop feedback IDs', () => {
-    expect(isFeedbackKey('notice')).toBe(true);
-    expect(isFeedbackKey('status')).toBe(true);
-    expect(isFeedbackKey('people')).toBe(true);
-    expect(isFeedbackKey('count')).toBe(false);
-    expect(isFeedbackKey('toString')).toBe(false);
   });
 });

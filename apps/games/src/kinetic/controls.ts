@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
-import { el, text } from './dom.ts';
+import { el } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
 
 export function bindControls(s: EditorState) {
@@ -9,7 +10,7 @@ export function bindControls(s: EditorState) {
       const invite = new URL('/games/kinetic/', 'https://games.workbench-soft.com');
       invite.searchParams.set('room', s.room);
       await navigator.clipboard.writeText(invite.href);
-      text('notice', 'Invite copied. Anyone with the link can edit.');
+      updateFeedback('notice', 'Invite copied. Anyone with the link can edit.');
     } catch {
       prompt('Copy invite link', location.href);
     }

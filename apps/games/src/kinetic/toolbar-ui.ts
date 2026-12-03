@@ -3,7 +3,8 @@ import { WorkbenchTools } from '../components/kinetic/WorkbenchTools.tsx';
 import { LinkTool } from '../components/kinetic/LinkTool.tsx';
 import { toolbarModel, type ViewAction } from './toolbar-model.ts';
 import type { EditorState } from './state.ts';
-import { el, text } from './dom.ts';
+import { el } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
@@ -22,7 +23,10 @@ function viewAction(s: EditorState, action: ViewAction) {
     s.velocity = { x: 0, y: 0 };
     setTool(s, s.orbit ? 'pan' : 'select');
     fit(s);
-    text('notice', s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
+    updateFeedback(
+      'notice',
+      s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.',
+    );
   }
 }
 

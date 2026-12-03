@@ -1,11 +1,11 @@
 import type { EditorState } from './state.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 
 export function disableScene(s: EditorState) {
   s.sceneUnavailable = true;
   s.scene?.dispose();
   s.scene = null;
-  text('notice', '3D acceleration unavailable. Using compatible orbit view.');
+  updateFeedback('notice', '3D acceleration unavailable. Using compatible orbit view.');
   s.invalidate();
 }
 export async function enableScene(s: EditorState) {
