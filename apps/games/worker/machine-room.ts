@@ -3,6 +3,7 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { roomState } from './machine-room-state.ts';
+import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -32,6 +33,18 @@ export class MachineRoom extends DurableObject<Env> {
     if (!msg) return;
     await this.queue.run(async () => {
       try {
+        if (msg.t === EDIT_COMMAND) {
+          const envelope = parseEditEnvelope(msg);
+          if (!envelope) {
+            this.peers.send({ t: 'notice', message: 'Invalid versioned edit command.' }, ws);
+            return;
+          }
+          const before = this.session.record.rev;
+          const result = await this.session.versionedEdit(envelope);
+          this.peers.send(result, ws);
+          this.sendState(this.session.record.rev === before ? ws : undefined);
+          return;
+        }
         if ((await this.session.transport(msg, this.hooks())) || (await this.session.edit(msg))) {
           this.sendState();
           return;

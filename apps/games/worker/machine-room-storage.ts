@@ -1,5 +1,7 @@
 import { isRoomRecord, migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
 
+import { RECEIPTS_KEY, type EditReceipt } from './machine-edit-receipts.ts';
+
 export type RoomStorage = {
   get(keys: string[]): Promise<Map<string, unknown>>;
   put(entries: Record<string, unknown>): Promise<void>;
@@ -9,9 +11,9 @@ const KEY = 'room-v1';
 const LEGACY = ['design', 'rev', 'level', 'won'];
 
 // Mirror legacy fields in the same atomic multi-key write for rollback compatibility.
-export async function saveRoom(storage: RoomStorage, record: RoomRecord): Promise<void> {
+export async function saveRoom(storage: RoomStorage, record: RoomRecord, receipts?: EditReceipt[]): Promise<void> {
   const { design, rev, level, won } = record;
-  await storage.put({ [KEY]: record, design, rev, level, won });
+  await storage.put({ [KEY]: record, design, rev, level, won, ...(receipts ? { [RECEIPTS_KEY]: receipts } : {}) });
 }
 
 export async function loadRoom(storage: RoomStorage): Promise<RoomRecord> {

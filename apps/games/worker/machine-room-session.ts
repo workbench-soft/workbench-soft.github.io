@@ -2,12 +2,15 @@ import { bodies, seed } from '../src/shared/machine.ts';
 import { migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
 import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
+import * as editProtocol from '../src/shared/machine-edit-envelope.ts';
+import * as journal from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
   readonly sim = new MachineSimulation();
+  private receipts: journal.EditReceipt[] = [];
 
   constructor(private readonly storage: RoomStorage) {}
 
@@ -17,28 +20,52 @@ export class MachineRoomSession {
 
   async load() {
     this.current = await loadRoom(this.storage);
+    const entries = await this.storage.get([journal.RECEIPTS_KEY]);
+    this.receipts = journal.decodeReceipts(entries.get(journal.RECEIPTS_KEY), this.current.rev);
     this.sim.live = bodies(this.current.design);
     this.sim.won = this.current.won;
   }
 
-  private async commit(next: RoomRecord) {
-    await saveRoom(this.storage, next);
+  private async commit(next: RoomRecord, receipt?: journal.EditReceipt) {
+    const receipts = receipt ? journal.appendReceipt(this.receipts, receipt) : undefined;
+    await saveRoom(this.storage, next, receipts);
     this.current = next;
+    if (receipts) this.receipts = receipts;
   }
 
-  private async resetTo(next: RoomRecord) {
+  private async resetTo(next: RoomRecord, receipt?: journal.EditReceipt) {
     // Freeze the old run while storage is pending. Do not discard it before commit.
     this.sim.stop();
-    await this.commit(next);
+    await this.commit(next, receipt);
     this.sim.reset(next.design);
   }
 
-  async edit(msg: Command) {
+  async edit(msg: Command, receipt?: journal.EditReceipt) {
     if (this.sim.running) return false;
     const design = structuredClone(this.current.design);
     if (!applyEdit(design, this.current.level, msg)) return false;
-    await this.resetTo({ ...this.current, design, rev: this.current.rev + 1, won: false });
+    await this.resetTo({ ...this.current, design, rev: this.current.rev + 1, won: false }, receipt);
     return true;
+  }
+
+  async versionedEdit(envelope: editProtocol.EditEnvelope): Promise<editProtocol.EditAck | editProtocol.EditReject> {
+    const { commandId, expectedRev } = envelope;
+    const reject = (reason: editProtocol.EditReject['reason']): editProtocol.EditReject => ({
+      t: 'edit-reject',
+      commandId,
+      rev: this.current.rev,
+      reason,
+    });
+    const wasRunning = this.sim.running;
+    const fingerprint = await editProtocol.editFingerprint(envelope);
+    const previous = journal.matchReceipt(this.receipts, envelope, fingerprint);
+    if (previous === 'id-reused') return reject('id-reused');
+    if (previous) return { t: 'edit-ack', commandId, rev: previous.rev };
+    if (expectedRev !== this.current.rev) return reject('conflict');
+    if (wasRunning || this.sim.running) return reject('invalid');
+    const receipt = { commandId, fingerprint, rev: expectedRev + 1 };
+    if (!(await this.edit(envelope.edit, receipt))) return reject('invalid');
+    return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
 
   async transport(msg: Command, hooks: Parameters<MachineSimulation['play']>[2]) {
