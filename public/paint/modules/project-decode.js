@@ -1,4 +1,5 @@
 import { validateProject, validateLayer, layerMetadata } from './project-format.js';
+import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 
 export async function decodeProject(p, { limits, blendModes, recovery, newLayer, pixels = new Map() }) {
   validateProject(p, limits);
@@ -8,6 +9,7 @@ export async function decodeProject(p, { limits, blendModes, recovery, newLayer,
   for (const m of p.layers) {
     const key = recovery && Number.isInteger(m.pixelId) ? m.pixelId : null;
     const shared = key === null ? null : pixels.get(key);
+    if (recovery && !shared) reserveRecoveryPixels(pixels, width, height);
     const item = newLayer(m.name.slice(0, 120), shared ? 1 : width, shared ? 1 : height);
     if (shared) {
       if (shared.width !== width || shared.height !== height) throw Error('Incorrect layer size.');
@@ -20,11 +22,7 @@ export async function decodeProject(p, { limits, blendModes, recovery, newLayer,
         await bitmap.decode();
         if (bitmap.naturalWidth !== width || bitmap.naturalHeight !== height) throw Error('Incorrect layer size.');
         item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-        if (key !== null) {
-          pixels.set(key, item.canvas);
-          const total = [...pixels.values()].reduce((n, c) => n + c.width * c.height * 4, 0);
-          if (total > 384 * 1024 * 1024) throw Error('Project history is too large to restore safely.');
-        }
+        if (key !== null) pixels.set(key, item.canvas);
       } finally {
         if (recovery) URL.revokeObjectURL(url);
       }

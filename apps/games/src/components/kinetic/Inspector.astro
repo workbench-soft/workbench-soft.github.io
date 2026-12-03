@@ -10,6 +10,8 @@
   <button id="disconnect-selected" disabled>Disconnect all links from selected part</button>
   <p id="signal-state" role="status" hidden></p>
   <div class="field">Wires <output id="wire-count">0</output></div>
+  <div class="field">Drives <output id="transmission-count">0</output></div>
+  <p id="transmission-warning" role="status" hidden>Some gears or pulleys are out of range. Adjust their spacing before running.</p>
   <div class="nudge" role="group" aria-label="Move selected part">
     <button id="move-left" aria-label="Move left" disabled>←</button>
     <button id="move-up" aria-label="Move up" disabled>↑</button>
@@ -25,7 +27,7 @@
   <hr />
   <form id="mission-jump">
     <label for="campaign-kind">Mission series</label>
-    <select id="campaign-kind"><option value="remix">Invention remix</option><option value="training">Gravity training</option></select>
+    <select id="campaign-kind"><option value="power">Power lab</option><option value="remix">Invention remix</option><option value="training">Gravity training</option></select>
     <label for="mission-number">Go to mission number</label>
     <input id="mission-number" type="number" min="1" max="9007199254740989" step="1" value="1" required />
     <button type="submit">Open mission</button>

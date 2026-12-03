@@ -86,7 +86,10 @@ export async function verifyMoveTool(browser, url) {
     assert.equal(await page.locator('#redo').isEnabled(), true, 'Redo survives reload');
     await page.locator('#redo').click();
     assert.deepEqual(await pixel(page, 25, 25), [255, 255, 255, 255]);
-    await page.locator('#recentFiles').click();
+    await page.locator('#recentFiles').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#recentFiles').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('#recoveryPanel summary').evaluate((el) => el === document.activeElement), true);
     page.once('dialog', (dialog) => dialog.accept());
     await page.locator('#resetOriginal').click();
     assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Revert restores original');
