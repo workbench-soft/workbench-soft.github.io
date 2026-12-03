@@ -28,5 +28,4 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'peers') {
     text('people', msg.count + ' online');
   }
-
 }
