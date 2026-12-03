@@ -1,5 +1,6 @@
 import { type Body as PhysicsBody, Box, Circle, RevoluteJoint, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
+import { attachSlide } from './machine-linear-physics.ts';
 
 export const PPM = 40;
 export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
@@ -40,6 +41,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       );
       return { model, body, axle: axle ?? undefined };
     }
+    if (part.slide) attachSlide(world, body, model.a, part.slide, PPM);
     if (part.pivot) {
       const anchor = body.getWorldPoint({ x: (part.pivotOffset ?? 0) / PPM, y: 0 });
       const axle = world.createBody({ position: anchor });

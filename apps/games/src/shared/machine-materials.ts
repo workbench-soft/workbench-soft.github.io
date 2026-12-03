@@ -16,6 +16,7 @@ export type PartSpec = {
   pivot?: boolean;
   pivotOffset?: number;
   pivotLimit?: number;
+  slide?: { travel: number; speed?: number; force?: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
