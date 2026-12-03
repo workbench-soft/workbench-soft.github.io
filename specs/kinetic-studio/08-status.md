@@ -147,6 +147,47 @@ inspector/mission evidence and acceptance. The hoist uses a taut cable,
 rope sag is illustrative rather than collision-enabled, and the clutch
 is a binary coupling that can impart an engagement impulse.
 
+### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
+
+Ниже подтверждённые merged slices W04 (#382), с успешным PR CI:
+
+| PR   | Реализованный slice                                                                           |
+| ---- | --------------------------------------------------------------------------------------------- |
+| #517 | Momentary contact sensor; legacy optical latch preserved                                      |
+| #529 | Pressure/limit switches, XOR/NAND/NOR                                                         |
+| #555 | Immediate relay, fixed timer presets and reset                                                |
+| #559 | Clock, edge, pulse, toggle, counter, debounce                                                 |
+| #565 | Material-selective magnets and directional air fields                                         |
+| #573 | Triggered hamster and two authored challenges                                                 |
+| #578 | Four field training and combined missions                                                     |
+| #581 | Persisted adjustable delay and initial manual switch                                          |
+| #583 | Authoritative live switch commands, tick journal, checkpoint replay                           |
+| #604 | Explicit one-tick feedback register, combinational cycle rejection                            |
+| #609 | Three electrical training missions                                                            |
+| #613 | Named SET/RESET ports, persistence and reset-priority latch                                   |
+| #618 | Fan-out bound, endpoint highlight, diagnostics, seeded DAG verification                       |
+| #622 | Field inspector, causal acceptance regressions, desktop/mobile browser switch/reconnect/reset |
+
+Все 14 PR подтверждены merged. Для #618: Games/Edge/Lint/build/browser
+успешны; финальный PR head `e75440ba8c1603a531ef0078fcc080922592b9b1`.
+Cumulative main SHA `6340b2a16dc3128259c0a601a8bdaa438fa9740c`:
+[deploy run 47215619992](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47215619992/job/144645128679)
+и [deploy run 47215620106](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47215620106/job/144644852624)
+успешны. Девять новых authored missions (2 hamster, 4 fields, 3 electrical);
+порядок опубликованных ID сохранён.
+
+Ограничения: fan-out 16, live switch journal 256 событий на run;
+pressure threshold 2 кг, fixed clock/pulse/counter/debounce presets,
+reset priority SET/RESET, поля с фиксированными профилями материала и
+силы. Это игровая модель, не CFD. #622 merged, final PR head `0fd5a4ca78779980b7ad6620fafcf77b49849081`;
+[Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs) job 144645411044,
+Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
+Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
+[Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
+Проверка live production на реальном устройстве
+не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
+последних runtime изменений.
+
 ## Что остаётся
 
 | Пакет | Статус  | Следующие обязательные результаты                                   |
@@ -154,7 +195,7 @@ is a binary coupling that can impart an engagement impulse.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты          |
+| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
