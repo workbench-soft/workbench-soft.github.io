@@ -56,7 +56,8 @@ export function bindPointers(s: EditorState) {
       return;
     }
     s.selected = item?.id ?? '';
-    if (item && !locked(item.id)) s.drag = { id: item.id, x: item.x, y: item.y, startX: p.x, startY: p.y };
+    if (item && !locked(item.id) && s.member?.role !== 'viewer')
+      s.drag = { id: item.id, x: item.x, y: item.y, startX: p.x, startY: p.y };
     inspector(s);
   });
   s.board.addEventListener('pointerup', (e) => endPointer(s, e, true));

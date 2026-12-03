@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { memberSmoke } from './kinetic-member-smoke.ts';
 import { privateRoomSmoke } from './kinetic-private-room-smoke.ts';
+import { privateUiSmoke } from './kinetic-private-ui-smoke.ts';
 
 export async function resumeSmoke(page: Page) {
   const original = new URL(page.url());
@@ -23,4 +24,5 @@ export async function resumeSmoke(page: Page) {
   assert.equal(await page.locator('#count').textContent(), count);
   await memberSmoke(page);
   await privateRoomSmoke(page);
+  await privateUiSmoke(page);
 }

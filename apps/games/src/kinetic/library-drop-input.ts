@@ -18,6 +18,7 @@ export function bindLibraryDrop(s: EditorState) {
     active.level === s.level &&
     active.kind === s.placement &&
     s.connected &&
+    s.member?.role !== 'viewer' &&
     !s.running &&
     canAddPart(s.design.parts, s.level, active.kind);
 
