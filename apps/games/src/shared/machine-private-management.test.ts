@@ -45,7 +45,7 @@ describe('Kinetic owner membership management', () => {
 
   it('revokes a member durably before disconnecting their sockets', async () => {
     const { members, storage, ownerCookie, guest } = await setup();
-    const disconnect = vi.fn();
+    const disconnect = vi.fn<(participantId: string) => void>();
     const payload = { participantId: guest.member.participantId };
     const denied = request('/revoke', cookie(guest.token), payload);
     expect((await revokeResponse(denied, members, disconnect)).status).toBe(403);
@@ -58,7 +58,7 @@ describe('Kinetic owner membership management', () => {
 
   it('does not revoke the owner or disconnect anyone when storage fails', async () => {
     const { members, ownerCookie, guest, failWrites } = await setup();
-    const disconnect = vi.fn();
+    const disconnect = vi.fn<(participantId: string) => void>();
     const owner = (await members.roster()).find((entry) => entry.role === 'owner')!;
     const self = request('/revoke', ownerCookie, { participantId: owner.participantId });
     expect((await revokeResponse(self, members, disconnect)).status).toBe(404);
