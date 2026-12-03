@@ -79,6 +79,12 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
+    // Complete the reciprocal close even on local runtimes without automatic replies.
+    try {
+      ws.close();
+    } catch {
+      // A transport error or an already-closed socket still needs cleanup.
+    }
     await this.queue.run(async () => {
       if (this.peers.disconnect(ws)) return;
       try {
