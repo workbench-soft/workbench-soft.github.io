@@ -1,11 +1,7 @@
 import { FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
-import { el, text } from './dom.ts';
-import { campaignAddress, nextMission } from './campaign-navigation.ts';
-
-export function bindCampaign(s: EditorState, choose: (state: EditorState, level: number) => void) {
-  el('next-level').addEventListener('click', () => choose(s, nextMission(s.level)));
-}
+import { text } from './dom.ts';
+import { campaignAddress } from './campaign-navigation.ts';
 
 export function updateCampaign(s: EditorState) {
   try {
