@@ -24,15 +24,13 @@ function mount(port: FileCommandPort) {
   flushSync(() => root.render(<FileToolbar port={port} store={store} slots={slots} />));
   if (focused && fileActionIds.some((id) => id === focused)) document.getElementById(focused)?.focus();
 
-  window.addEventListener(
-    'pagehide',
-    (event) => {
-      if (event.persisted) return;
-      unsubscribe();
-      root.unmount();
-    },
-    { once: true },
-  );
+  function dispose(event: PageTransitionEvent) {
+    if (event.persisted) return;
+    window.removeEventListener('pagehide', dispose);
+    unsubscribe();
+    root.unmount();
+  }
+  window.addEventListener('pagehide', dispose);
 }
 
 export function installFileToolbar() {

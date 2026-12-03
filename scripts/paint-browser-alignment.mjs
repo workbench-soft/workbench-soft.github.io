@@ -6,7 +6,22 @@ export async function verifyAlignment(page) {
   assert.equal(await rulers.count(), 2);
   assert.equal(await rulers.first().isVisible(), true);
   await page.locator('#guidePosition').fill('100');
-  await page.locator('#addGuide').click();
+  const addGuide = page.locator('#addGuide');
+  try {
+    await addGuide.click();
+  } catch (error) {
+    const layout = await addGuide.evaluate((button) => {
+      const panel = button.closest('.options');
+      return {
+        button: button.getBoundingClientRect().toJSON(),
+        panel: panel.getBoundingClientRect().toJSON(),
+        scrollTop: panel.scrollTop,
+        scrollHeight: panel.scrollHeight,
+        viewport: [innerWidth, innerHeight],
+      };
+    });
+    throw new Error('Add guide layout: ' + JSON.stringify(layout), { cause: error });
+  }
   const vertical = page.locator('.manual-guide.alignment-x');
   assert.equal(await vertical.count(), 1);
   const position = async () =>
