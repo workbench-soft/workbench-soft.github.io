@@ -7,6 +7,7 @@ import { el } from './dom.ts';
 import { nudge, rotate, remove } from './actions.ts';
 import { setTool } from './inspector.ts';
 import { simulationAction } from './transport-ui.ts';
+import { performPartAction } from './part-actions-ui.ts';
 
 export function bindShortcuts(s: EditorState) {
   const mount = el('shortcut-settings');
@@ -37,7 +38,7 @@ export function bindShortcuts(s: EditorState) {
       );
     } else if (e.key === 'Enter' && s.placement) {
       e.preventDefault();
-      el('place-center').click();
+      performPartAction(s, 'place');
     } else if (e.key === ' ') {
       e.preventDefault();
       if (!e.repeat) simulationAction(s, s.running ? 'pause' : 'play');

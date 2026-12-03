@@ -60,6 +60,8 @@ p {
 }
 .connect button,
 .inspector > button,
+#place-panel > button,
+#edit-panel > button,
 #connection-panel > button {
   width: 100%;
   margin-top: 8px;
