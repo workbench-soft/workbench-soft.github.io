@@ -26,16 +26,27 @@ const torque = (defaultValue: number) =>
     defaultValue,
   });
 
-const spring = (defaultValue: number) =>
-  numeric({
-    key: 'springFrequency',
-    kind: 'number',
-    label: 'Spring frequency (Hz)',
-    unit: 'Hz',
-    min: 0.5,
-    max: 12,
-    defaultValue,
-  });
+const spring = (defaultValue: number, damping: number): readonly InstanceParameter[] =>
+  Object.freeze([
+    Object.freeze({
+      key: 'springFrequency',
+      kind: 'number',
+      label: 'Spring frequency (Hz)',
+      unit: 'Hz',
+      min: 0.5,
+      max: 12,
+      defaultValue,
+    } as const),
+    Object.freeze({
+      key: 'springDamping',
+      kind: 'number',
+      label: 'Spring damping ratio',
+      unit: 'ratio',
+      min: 0,
+      max: 1,
+      defaultValue: damping,
+    } as const),
+  ]);
 
 const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   gearDrive: drive(3),
@@ -46,9 +57,9 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   gearTorqueHeavy: torque(240),
   pulleyTorqueLight: torque(8),
   pulleyTorqueHeavy: torque(240),
-  softSpring: spring(0.8),
-  stiffSpring: spring(6),
-  dampedSpring: spring(0.8),
+  softSpring: spring(0.8, 0.25),
+  stiffSpring: spring(6, 0.55),
+  dampedSpring: spring(0.8, 1),
 };
 
 export function mechanicalParameters(kind: Kind) {
