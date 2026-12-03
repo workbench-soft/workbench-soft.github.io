@@ -40,6 +40,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installExportDialog } from '../../paint/ui/mount-export-dialog';
       import { installUpscaleDialog } from '../../paint/ui/mount-upscale-dialog';
       import { installRecentDialog } from '../../paint/ui/mount-recent-dialog';
+      import { installInpaintDialog } from '../../paint/ui/mount-inpaint-dialog';
+      installInpaintDialog();
       installRecentDialog();
       installUpscaleDialog();
       installExportDialog();
