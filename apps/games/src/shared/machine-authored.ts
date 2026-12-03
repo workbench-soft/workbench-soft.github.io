@@ -11,6 +11,7 @@ import { LINEAR_MISSIONS } from './machine-authored-linear.ts';
 import { ROPE_MISSION } from './machine-authored-rope.ts';
 import { OFFSET_LEVER_MISSIONS } from './machine-authored-offset-levers.ts';
 import { ROTOR_RATIOS } from './machine-authored-rotor-ratios.ts';
+import { HAMSTER_MISSIONS } from './machine-authored-hamster.ts';
 import { FIELD_MISSIONS } from './machine-authored-fields.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
 
@@ -69,6 +70,7 @@ export const AUTHORED = [
   ...LINEAR_MISSIONS,
   HOIST_MISSION,
   ...WINCH_MISSIONS,
+  ...HAMSTER_MISSIONS,
   ...FIELD_MISSIONS,
 ] as const;
 

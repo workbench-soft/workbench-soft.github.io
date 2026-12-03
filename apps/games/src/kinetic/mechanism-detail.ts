@@ -5,7 +5,7 @@ import { paintFieldRange } from './field-range.ts';
 import { paintRotor } from './transmission-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
-  if (p.kind === 'hamster') {
+  if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
     paintHamster(g, p.a);
     return;
   }
