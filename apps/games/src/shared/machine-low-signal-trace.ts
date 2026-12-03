@@ -1,6 +1,8 @@
 import type { Body } from './machine.ts';
 import type { PhysicsEvent } from './machine-physics-events.ts';
-import { EVENT_LIMIT } from './machine-physics-events.ts';
+import { isGoalEvidence } from './machine-goal-evidence.ts';
+
+const LOW_EVENT_LIMIT = 4096;
 
 type LowTrace = {
   events: PhysicsEvent[];
@@ -31,7 +33,7 @@ export function recordLowSignal(
     trace.endTicks[last] = tick;
     return;
   }
-  if (trace.events.length >= EVENT_LIMIT) {
+  if (trace.events.length >= LOW_EVENT_LIMIT) {
     trace.truncated = true;
     trace.last.clear();
     return;
@@ -53,4 +55,10 @@ export function combinedSignalTrace(items: Body[], events: PhysicsEvent[], endTi
     endTicks: combined.map((item) => item.end),
     truncated: truncated || low.truncated,
   };
+}
+
+export function requiresLowSignalEvidence(rule: unknown): boolean {
+  if (!isGoalEvidence(rule)) return false;
+  const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
+  return [...routes.flat(), ...(rule.forbidden ?? [])].some((pattern) => pattern.type === 'signal-low');
 }
