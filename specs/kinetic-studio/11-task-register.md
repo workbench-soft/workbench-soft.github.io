@@ -1,0 +1,57 @@
+# 11 — Единый реестр задач и параллельных сессий
+
+Срез 2026-12-03. Все 25 issue открыты на момент сверки.
+Этот реестр связывает существующие задачи, а не создаёт новый дублирующий backlog.
+Нормативные критерии — разделы 01–07, 09–10; доказательства — [08-status](08-status.md).
+Статус issue и активные PR перепроверять перед началом каждой сессии.
+
+## 1. Основные пакеты W01–W15
+
+- [W01 / #379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379) — P0: hardening, timing, capacity, telemetry, CI; PR #364 закрывает только бюджет запуска.
+- [W02 / #380](https://github.com/workbench-soft/workbench-soft.github.io/issues/380) — P0: схемы, стабильные ID, versioned protocol, validation; PR #409 — начальный room record.
+- [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381) — P1: механика, реальные joints и каталог; согласовать W02/W04.
+- [W04 / #382](https://github.com/workbench-soft/workbench-soft.github.io/issues/382) — P1: электричество, пневматика, field mechanisms; полная физика и тесты.
+- [W05 / #383](https://github.com/workbench-soft/workbench-soft.github.io/issues/383) — P0: минимум 100 проверенных авторских миссий, reference solutions, главы.
+- [W06 / #384](https://github.com/workbench-soft/workbench-soft.github.io/issues/384) — P1: Generator V2, diversity, stable seeds и bounded validation.
+- [W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) — P0: Preact, drag/drop, snap, multi-select, undo, step/replay; favorites/recent готовы (#411).
+- [W08 / #386](https://github.com/workbench-soft/workbench-soft.github.io/issues/386) — P1: 2D/3D assets, LOD, материалы, звук, mixer и lifecycle.
+- [W09 / #387](https://github.com/workbench-soft/workbench-soft.github.io/issues/387) — P0: авторитетная коллаборация N01–N04, четыре режима N05–N08 (P1), PRG recovery.
+- [W10 / #388](https://github.com/workbench-soft/workbench-soft.github.io/issues/388) — P0: local projects, IndexedDB, профиль, room progress, recovery, export/import.
+- [W11 / #389](https://github.com/workbench-soft/workbench-soft.github.io/issues/389) — P0: landing, tutorial, карта кампании, прогрессия, результаты, resume; #413 готов, #416 требует CI.
+- [W12 / #390](https://github.com/workbench-soft/workbench-soft.github.io/issues/390) — P1: создание и публикация уровней, проверка решений, share/fork, moderation.
+- [W13 / #391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391) — P0: EN/RU, WCAG, keyboard/touch, screen reader, реальные устройства.
+- [W14 / #392](https://github.com/workbench-soft/workbench-soft.github.io/issues/392) — P0: identity/capabilities, abuse, fuzz, quotas, retention, runbook.
+- [W15 / #393](https://github.com/workbench-soft/workbench-soft.github.io/issues/393) — P0: независимая приёмка всех требований, нагрузка, rollback, production smoke.
+
+Не закрывать целый W-пакет после одного PR. Полный перечень критериев
+и зависимости между W-пакетами сохраняются в [07-execution](07-execution.md).
+
+## 2. Десять обязательных этапов persistence/recovery (P0)
+
+- [PRG-S01 / #399](https://github.com/workbench-soft/workbench-soft.github.io/issues/399) — PARTIAL: #409 merged/deployed; durable schema v1, legacy backup/migration. Остались расширение контракта под PRG01, recovery fixtures и интеграция с остальными этапами. Родители W02/W10.
+- [PRG-S02 / #400](https://github.com/workbench-soft/workbench-soft.github.io/issues/400) — PARTIAL: #375 и #414 merged; commit-before-broadcast, staged edits. Остались commandId, expected revision/round, durable receipts, retry/idempotency, history. Зависит S01, согласовать S03. Родитель W09.
+- [PRG-S03 / #401](https://github.com/workbench-soft/workbench-soft.github.io/issues/401) — OPEN: stable authenticated identity, capabilities, roles, membership, multi-tab cap. Зависит S01; согласовать S02. Родители W09/W14.
+- [PRG-S04 / #402](https://github.com/workbench-soft/workbench-soft.github.io/issues/402) — OPEN: handshake, delta/snapshot, IndexedDB outbox, stale frame filtering, conflict drafts. Зависит контрактов S01–S03. Родители W09/W10.
+- [PRG-S05 / #403](https://github.com/workbench-soft/workbench-soft.github.io/issues/403) — OPEN: checkpoint/tick, physics state, budget, exact paused recovery, fallback; target rollback <=5 s. Зависит S01/S02. Родители W01/W09.
+- [PRG-S06 / #404](https://github.com/workbench-soft/workbench-soft.github.io/issues/404) — OPEN: personal completion ledger, unlocks, best results, IndexedDB, authenticated cross-device profile, guest export/migration. Зависит S01/S03. Родители W10/W11.
+- [PRG-S07 / #405](https://github.com/workbench-soft/workbench-soft.github.io/issues/405) — OPEN: shared campaign ledger, eligible editor credit exactly once, durable outbox, disconnected participant and profile outage. Зависит S02/S03/S06. Родители W09/W10/W11.
+- [PRG-S08 / #406](https://github.com/workbench-soft/workbench-soft.github.io/issues/406) — IN REVIEW: #418 last-room pointer; ещё нужны recent projects, durable drafts, save status, snapshots/import/export, quota/crash recovery. Зависит S01/S04; согласовать W07/W13. Родители W07/W10/W13.
+- [PRG-S09 / #407](https://github.com/workbench-soft/workbench-soft.github.io/issues/407) — OPEN: recovery всех четырёх режимов, роли/ходы/таймеры/раздельные worlds/results. Зависит S01–S05/S07. Родитель W09.
+- [PRG-S10 / #408](https://github.com/workbench-soft/workbench-soft.github.io/issues/408) — OPEN: fault injection, restart/deploy, 2/4/12 clients, physics equivalence, cross-device, privacy и performance. Harness можно начать сейчас; приёмка после S01–S09. Родители W01/W14/W15.
+
+OPEN означает отсутствие подтверждённого завершённого slice в этом срезе,
+а не отсутствие работы другой сессии. IN REVIEW не означает готовность.
+
+## 3. Координация и следующий порядок
+
+- Сначала завершить S01/S02/S03 contracts и интегрировать один storage/command pipeline.
+  S04/S05/S06 могут готовить независимые adapters/tests по согласованному контракту.
+- Затем S07: общий прогресс и выдача персонального результата; S08: recovery UX.
+  S09 интегрирует все четыре режима. S10 независимо проверяет результаты.
+- W03–W08/W11–W14 выполняют независимые slices параллельно, не переписывая общие
+  файлы без согласования. Для W05/W06 и W12 сохранять совместимость стабильных ID.
+- Перед PR указывать issue, requirement IDs, владельца зоны, зависимости,
+  критерии приёмки, тесты и незакрытые пункты. После merge проверить Games deploy
+  и обновить ledger. Деплой CI не заменяет реальный restart/device smoke.
+- До полного release gate сохранить цели 200+ полезных вариантов, 60+ семейств,
+  100+ авторских миссий, все N05–N08 и PRG01–PRG05. Не снижать требования.
