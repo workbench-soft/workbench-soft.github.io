@@ -151,21 +151,21 @@ is a binary coupling that can impart an engagement impulse.
 
 Ниже подтверждённые merged slices W04 (#382), с успешным PR CI:
 
-| PR | Реализованный slice |
-| --- | --- |
-| #517 | Momentary contact sensor; legacy optical latch preserved |
-| #529 | Pressure/limit switches, XOR/NAND/NOR |
-| #555 | Immediate relay, fixed timer presets and reset |
-| #559 | Clock, edge, pulse, toggle, counter, debounce |
-| #565 | Material-selective magnets and directional air fields |
-| #573 | Triggered hamster and two authored challenges |
-| #578 | Four field training and combined missions |
-| #581 | Persisted adjustable delay and initial manual switch |
-| #583 | Authoritative live switch commands, tick journal, checkpoint replay |
-| #604 | Explicit one-tick feedback register, combinational cycle rejection |
-| #609 | Three electrical training missions |
-| #613 | Named SET/RESET ports, persistence and reset-priority latch |
-| #618 | Fan-out bound, endpoint highlight, diagnostics, seeded DAG verification |
+| PR   | Реализованный slice                                                                           |
+| ---- | --------------------------------------------------------------------------------------------- |
+| #517 | Momentary contact sensor; legacy optical latch preserved                                      |
+| #529 | Pressure/limit switches, XOR/NAND/NOR                                                         |
+| #555 | Immediate relay, fixed timer presets and reset                                                |
+| #559 | Clock, edge, pulse, toggle, counter, debounce                                                 |
+| #565 | Material-selective magnets and directional air fields                                         |
+| #573 | Triggered hamster and two authored challenges                                                 |
+| #578 | Four field training and combined missions                                                     |
+| #581 | Persisted adjustable delay and initial manual switch                                          |
+| #583 | Authoritative live switch commands, tick journal, checkpoint replay                           |
+| #604 | Explicit one-tick feedback register, combinational cycle rejection                            |
+| #609 | Three electrical training missions                                                            |
+| #613 | Named SET/RESET ports, persistence and reset-priority latch                                   |
+| #618 | Fan-out bound, endpoint highlight, diagnostics, seeded DAG verification                       |
 | #622 | Field inspector, causal acceptance regressions, desktop/mobile browser switch/reconnect/reset |
 
 Все 14 PR подтверждены merged. Для #618: Games/Edge/Lint/build/browser
@@ -182,7 +182,9 @@ reset priority SET/RESET, поля с фиксированными профил�
 силы. Это игровая модель, не CFD. #622 merged, final PR head `0fd5a4ca78779980b7ad6620fafcf77b49849081`;
 [Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs) job 144645411044,
 Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
-Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`. Проверка live production на реальном устройстве
+Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
+[Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
+Проверка live production на реальном устройстве
 не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
 последних runtime изменений.
 
