@@ -31,9 +31,9 @@ export function transformText(text, a, b, c, d, e, f) {
 }
 
 export function moveLayerBounds(bounds, dx, dy, width, height) {
-  // A document-sized layer must still be movable. Keep at least one pixel in the document.
-  const x = Math.max(1 - bounds.w, Math.min(width - 1, bounds.x + Math.round(dx)));
-  const y = Math.max(1 - bounds.h, Math.min(height - 1, bounds.y + Math.round(dy)));
+  // Permit fully off-canvas positioning while bounding coordinates for safe recovery.
+  const x = Math.max(-width - bounds.w, Math.min(width * 2, bounds.x + Math.round(dx)));
+  const y = Math.max(-height - bounds.h, Math.min(height * 2, bounds.y + Math.round(dy)));
   return { ...bounds, x, y };
 }
 

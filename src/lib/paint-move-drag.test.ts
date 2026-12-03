@@ -30,7 +30,7 @@ describe('Move tool drag regression', () => {
     const bounds = { x: 0, y: 0, w: 100, h: 100 };
     expect(moveLayerBounds(bounds, 20, 30, 100, 100)).toEqual({ ...bounds, x: 20, y: 30 });
     expect(moveLayerBounds(bounds, -20, -30, 100, 100)).toEqual({ ...bounds, x: -20, y: -30 });
-    expect(moveLayerBounds(bounds, -1000, 1000, 100, 100)).toEqual({ ...bounds, x: -99, y: 99 });
+    expect(moveLayerBounds(bounds, -1000, 1000, 100, 100)).toEqual({ ...bounds, x: -200, y: 200 });
   });
 
   it('keeps the active layer when starting a drag inside its transparent frame', () => {

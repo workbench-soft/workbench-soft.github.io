@@ -1,10 +1,14 @@
 import { validateProject, validateLayer, layerMetadata } from './project-format.js';
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
+import { validateRasterSource, restoreRasterSource } from './raster-transform-storage.js';
 
-export async function decodeProject(p, { limits, blendModes, recovery, newLayer, pixels = new Map() }) {
+export async function decodeProject(p, { limits, blendModes, recovery, newLayer, pixels = new Map(), cache }) {
   validateProject(p, limits);
   const { width, height } = p;
-  for (const m of p.layers) validateLayer(m, blendModes, recovery);
+  for (const m of p.layers) {
+    validateLayer(m, blendModes, recovery);
+    validateRasterSource(m.originalRaster, width, height, recovery);
+  }
   const layers = [];
   for (const m of p.layers) {
     const key = recovery && Number.isInteger(m.pixelId) ? m.pixelId : null;
@@ -27,6 +31,7 @@ export async function decodeProject(p, { limits, blendModes, recovery, newLayer,
         if (recovery) URL.revokeObjectURL(url);
       }
     }
+    await restoreRasterSource(item, m.originalRaster, width, height, { cache, pixels, recovery, newLayer });
     layers.push({ ...item, ...layerMetadata(m) });
   }
   const activeId = layers[Number.isInteger(p.active) ? p.active : -1]?.id ?? layers.at(-1).id;

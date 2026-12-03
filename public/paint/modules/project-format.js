@@ -1,5 +1,6 @@
 import { validText } from './text-metadata.js';
 import { objectMetadata } from './smart-object-layers.js';
+import { encodeRasterSource } from './raster-transform-storage.js';
 
 export function projectHeader(width, height, layers, activeId) {
   return {
@@ -11,10 +12,17 @@ export function projectHeader(width, height, layers, activeId) {
   };
 }
 
-export function encodeProject(width, height, layers, activeId) {
+export function encodeProject(width, height, layers, activeId, cache) {
   return {
     ...projectHeader(width, height, layers, activeId),
-    layers: layers.map(({ canvas, id: _id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })),
+    layers: layers.map(({ canvas, id: _id, ...metadata }) => {
+      const originalRaster = encodeRasterSource(canvas, cache);
+      return {
+        ...metadata,
+        png: canvas.toDataURL('image/png'),
+        ...(originalRaster ? { originalRaster } : {}),
+      };
+    }),
   };
 }
 

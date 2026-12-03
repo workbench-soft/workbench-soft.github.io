@@ -34,6 +34,16 @@ export function createRasterTransformCache() {
       sources.set(canvas, record);
       return record;
     },
+    record(canvas) {
+      return sources.get(canvas);
+    },
+    bounds(canvas) {
+      const source = sources.get(canvas);
+      return source ? transformedBounds(source.bounds, source.matrix) : null;
+    },
+    restore(canvas, source) {
+      sources.set(canvas, source);
+    },
     retained(canvas) {
       return sources.get(canvas)?.canvas;
     },

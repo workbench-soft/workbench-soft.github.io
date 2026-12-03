@@ -397,6 +397,10 @@ canvas {
   pointer-events: none;
   z-index: 4;
 }
+#transformFrame[data-offcanvas]:not([data-smart-picked]) {
+  pointer-events: auto;
+  cursor: move;
+}
 #transformFrame[data-smart-picked] .resize-handle {
   display: none;
 }

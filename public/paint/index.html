@@ -527,6 +527,7 @@
         <label id="moveAutoSelectOption" hidden>
           <input id="moveAutoSelect" type="checkbox" checked /> Auto-select layer
         </label>
+        <button id="centerMoveLayer" type="button" hidden>Center layer on canvas</button>
         <div id="smartControls" hidden>
           <label>
             Recognition
@@ -852,8 +853,8 @@
         stage = $('stage'),
         viewport = $('viewport');
       const alignment = createAlignmentOverlay(viewport, stage);
-      const layerBounds = createLayerBoundsCache();
       const rasterTransforms = createRasterTransformCache();
+      const layerBounds = createLayerBoundsCache((canvas) => rasterTransforms.bounds(canvas) || pixelBounds(canvas));
       const manualGuides = createManualGuides(stage, alignment, () => ({
         zoom,
         width: image.width,
@@ -1178,7 +1179,7 @@
         if (gesture || loadingProject) return;
         settleOpacity();
         try {
-          const payload = encodeProject(image.width, image.height, layers, activeId);
+          const payload = encodeProject(image.width, image.height, layers, activeId, rasterTransforms);
           const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
           const a = document.createElement('a');
           a.href = url;
@@ -1237,7 +1238,7 @@
           opacityEdit,
         }),
         snapshot: documentState,
-        encode: createProjectEncoder(resizeHistory),
+        encode: createProjectEncoder(resizeHistory, rasterTransforms),
         write: (record) => recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
         onStatus: recoveryStatus,
         onError: recoveryError,
@@ -1326,6 +1327,7 @@
           blendModes,
           newLayer,
           resizeHistory,
+          rasterTransforms,
         });
       }
       async function openProject(file, draftId = null) {
@@ -1780,6 +1782,7 @@
         $('selectionModeOption').hidden = !selections.has(tool) && !['wand', 'smart'].includes(tool);
         $('smartControls').hidden = tool !== 'smart';
         $('moveAutoSelectOption').hidden = tool !== 'transform';
+        $('centerMoveLayer').hidden = tool !== 'transform';
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
         stage.setAttribute('aria-label', canvasLabel(tool));
@@ -1969,6 +1972,9 @@
             ? gesture.bounds
             : selectionBounds || transformBounds;
         frame.toggleAttribute('data-smart-picked', picked);
+        const offCanvas = b && (b.x + b.w <= 0 || b.y + b.h <= 0 || b.x >= image.width || b.y >= image.height);
+        frame.toggleAttribute('data-offcanvas', Boolean(offCanvas));
+        $('centerMoveLayer').disabled = !b || !canEdit() || selected || Boolean(gesture);
         frame.hidden = (!picked && tool !== 'transform') || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2447,8 +2453,8 @@
           replaceActive({ canvas: textCanvas(text), text });
         } else {
           drawRasterTransform(ctx, g.rasterSource.canvas, composeAffine(matrix, prior), region, g.rasterSource.bounds);
-          rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
         }
+        rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
         g.bounds = bounds;
         renderDocument(region);
         // Move has no raster selection overlay; only the DOM frame changes.
@@ -2479,10 +2485,14 @@
           rotate: rotating,
           sourceCanvas: activeLayer().canvas,
         };
+        runKeyboardTransform(g, end);
+        return true;
+      }
+      function runKeyboardTransform(g, end) {
         gesture = g;
         let cancelled = false;
         try {
-          moveTransform(g, end, false);
+          moveTransform(g, end, false, true);
         } catch (error) {
           cancelled = true;
           say('Could not transform layer: ' + error.message);
@@ -2491,7 +2501,27 @@
           finishTransform(g, cancelled);
           syncTemporaryTool();
         }
-        return true;
+      }
+      function centerMoveLayer() {
+        if (tool !== 'transform' || gesture || loadingProject || selected || !canEdit()) return;
+        const b = layerBounds.get(activeLayer().canvas);
+        if (!b) return;
+        const start = { x: b.x, y: b.y };
+        runKeyboardTransform(
+          {
+            kind: 'transform',
+            keyboard: true,
+            layerId: activeId,
+            original: b,
+            bounds: b,
+            start,
+            handle: -1,
+            rotate: false,
+            sourceCanvas: activeLayer().canvas,
+          },
+          { x: (image.width - b.w) / 2, y: (image.height - b.h) / 2 },
+        );
+        stage.focus({ preventScroll: true });
       }
       function finishTransform(g, cancel) {
         if (g.documentBefore) {
@@ -4037,6 +4067,7 @@
       };
       $('all').onclick = selectAll;
       $('invert').onclick = invert;
+      $('centerMoveLayer').onclick = centerMoveLayer;
       $('smartCancel').onclick = cancelSmart;
       $('smartMethod').onchange = () => {
         if (smartPending) cancelSmart();
