@@ -13,6 +13,7 @@ import { decodeProjectState } from './modules/project-decoding.js';
 import { createRecentPanel } from './modules/recent-panel.js';
 import { createRecoveryView } from './modules/recovery-view.js';
 import { flood } from './modules/flood-fill.js';
+import { fillPatch, sampledColor } from './modules/paint-fill.js';
 import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
 import { createModelStore } from './modules/model-store.js';
 import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
@@ -1833,6 +1834,40 @@ function freehandStroke(a, b, g) {
   paintFeatheredSegment(lc, a, b, g.width, g.color, feather);
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
+function applyPointTool(p) {
+  const x = Math.floor(p.x);
+  const y = Math.floor(p.y);
+  const w = image.width;
+  const h = image.height;
+  if (x < 0 || y < 0 || x >= w || y >= h) return;
+  if (tool === 'eyedropper') {
+    const color = sampledColor(displayCtx.getImageData(x, y, 1, 1).data);
+    if (color) {
+      toolSettingsPort.apply('color', color);
+      say('Sampled color ' + color + '.');
+    } else say('Transparent pixel. Choose a visible color.');
+    return;
+  }
+  if (!canEdit()) {
+    say('Select a visible, unlocked layer to edit.');
+    return;
+  }
+  const patch = fillPatch(
+    capture().data, w, h, x, y, value('tolerance'), toolSettingsPort.getValue('contiguous'),
+    toolValue('color'), selected ? selectionBounds : null,
+  );
+  if (!patch) return;
+  const { bounds, pixels } = patch;
+  const before = prepareEdit();
+  replaceActive({ text: null });
+  clearLayer();
+  lc.putImageData(new ImageData(pixels, bounds.w, bounds.h), bounds.x, bounds.y);
+  composite(before.layers.find((item) => item.id === activeId).canvas, false, value('opacity') / 100, bounds);
+  clearLayer();
+  remember(before);
+  renderLayers();
+  say('Area filled.');
+}
 function start(e) {
   if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
   settleOpacity();
@@ -1882,6 +1917,10 @@ function start(e) {
     smartRequest++;
     if (smartPending) finishSmart('Recognition cancelled.');
     startResize(e, p, handle.dataset.corner);
+    return;
+  }
+  if (tool === 'fill' || tool === 'eyedropper') {
+    applyPointTool(p);
     return;
   }
   if (tool === 'text') {
@@ -2184,7 +2223,7 @@ function shouldDeferTouch(e) {
     stage.contains(e.target) &&
     !e.target.closest('[data-corner], [data-transform-corner], [data-transform-rotate]') &&
     !space &&
-    (['text', 'wand', 'smart'].includes(tool) || (tool === 'clone' && sampling))
+    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (tool === 'clone' && sampling))
   );
 }
 function pinchMetrics() {
