@@ -33,7 +33,8 @@ export function clutchUpdater(items: Body[], fixed: Link[], switched: ReturnType
     let changed = false;
     for (const edge of switched) if (edge.update(items)) changed = true;
     if (changed) {
-      registerTransmissionGraph(items, [...fixed, ...switched.filter((edge) => edge.active()).map((edge) => edge.link)]);
+      const engaged = switched.filter((edge) => edge.active()).map((edge) => edge.link);
+      registerTransmissionGraph(items, [...fixed, ...engaged]);
     }
   };
 }
