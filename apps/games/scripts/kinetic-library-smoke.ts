@@ -36,4 +36,10 @@ export async function librarySmoke(page: Page) {
   await collection.selectOption('recent');
   await hamster.waitFor({ state: 'visible' });
   await collection.selectOption('all');
+  await hamster.dragTo(page.locator('#board'), { targetPosition: { x: 180, y: 180 } });
+  await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  const placed = await page.locator('#part-picker').inputValue();
+  assert.ok(placed);
+  await page.locator('#delete').click();
+  await page.waitForFunction(() => document.getElementById('count')?.textContent === '0 / 1');
 }
