@@ -68,7 +68,7 @@ export class MachineSimulation {
       hooks.changed();
       return;
     }
-    const steps = this.clock.availableSteps;
+    const steps = this.clock.stepsForFrame();
     for (let i = 0; i < steps; i++) {
       this.clock.tick++;
       if (advanceRun(this.live, design, level)) {

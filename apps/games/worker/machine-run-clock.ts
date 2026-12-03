@@ -1,10 +1,14 @@
 import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../src/shared/machine-checkpoint.ts';
 
+// Four ticks per nominal 15 Hz frame; allow one extra frame of catch-up.
+export const MAX_STEPS_PER_FRAME = 8;
+
 export class RunClock {
   runId?: string;
   tick = 0;
   private elapsed = 0;
   private started?: number;
+  private lagReported = false;
 
   prepare() {
     this.runId ??= crypto.randomUUID();
@@ -19,9 +23,22 @@ export class RunClock {
     return this.elapsedMs >= RUN_BUDGET_MS || this.tick >= MAX_RUN_TICKS;
   }
 
-  get availableSteps() {
+  get pendingSteps() {
     const target = Math.min(MAX_RUN_TICKS, Math.floor((this.elapsedMs * 60) / 1000));
-    return Math.min(4, Math.max(0, target - this.tick));
+    return Math.max(0, target - this.tick);
+  }
+
+  get availableSteps() {
+    return Math.min(MAX_STEPS_PER_FRAME, this.pendingSteps);
+  }
+
+  stepsForFrame() {
+    const pending = this.pendingSteps;
+    if (pending > MAX_STEPS_PER_FRAME && !this.lagReported) {
+      this.lagReported = true;
+      console.warn('Kinetic simulation catch-up limit reached', { pendingTicks: pending });
+    }
+    return Math.min(MAX_STEPS_PER_FRAME, pending);
   }
 
   start() {
@@ -39,6 +56,7 @@ export class RunClock {
     this.elapsed = 0;
     this.tick = 0;
     this.runId = undefined;
+    this.lagReported = false;
   }
 
   restore(runId: string, tick: number, elapsedMs: number) {
