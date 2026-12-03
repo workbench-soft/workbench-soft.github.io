@@ -200,6 +200,7 @@ let recoveryId = makeProjectId(),
   originalState = null;
 let recoveryDb,
   recoveryReady = false;
+let recoveryEnabled = true;
 const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
 const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
@@ -233,7 +234,7 @@ function markSaved() {
 }
 async function confirmDiscard(message) {
   settleOpacity();
-  if (originalState && recoveryReady && $('recoveryEnabled').checked) {
+  if (originalState && recoveryReady && recoveryEnabled) {
     if (await flushRecovery(true)) return true;
     return confirm('Local autosave failed. ' + message);
   }
@@ -508,7 +509,7 @@ const autosave = createAutosaveController({
     activeId,
     past: history,
     next: future,
-    enabled: $('recoveryEnabled').checked,
+    enabled: recoveryEnabled,
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
@@ -542,7 +543,8 @@ function startRecent(name) {
 }
 async function initRecovery() {
   try {
-    $('recoveryEnabled').checked = localStorage.getItem('paint-local-recovery') !== 'off';
+    recoveryEnabled = localStorage.getItem('paint-local-recovery') !== 'off';
+    setAdvancedField('recoveryEnabled', { value: recoveryEnabled });
   } catch {
     // Browser preferences may be blocked while IndexedDB is available.
   }
@@ -569,20 +571,21 @@ async function initRecovery() {
     recoveryError();
   }
 }
-$('recoveryEnabled').onchange = () => {
+function setRecoveryEnabled(enabled) {
+  recoveryEnabled = Boolean(enabled);
   try {
-    localStorage.setItem('paint-local-recovery', $('recoveryEnabled').checked ? 'on' : 'off');
+    localStorage.setItem('paint-local-recovery', recoveryEnabled ? 'on' : 'off');
   } catch {
     // The setting still applies for this tab.
   }
-  if ($('recoveryEnabled').checked) {
+  if (recoveryEnabled) {
     if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
     else scheduleRecovery();
   } else {
     autosave.cancel();
     recoveryStatus('Autosave paused. Existing recent projects are retained.');
   }
-};
+}
 $('resetOriginal').onclick = () => {
   if (!originalState || gesture || loadingProject) return;
   settleOpacity();
@@ -3533,7 +3536,7 @@ layerControlsPort = publishLayerControls(
 aiDialog.publish(document, inpaintActions, aiFormState);
 upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction });
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
-advancedSettingsPort = bindAdvancedSettings(document);
+advancedSettingsPort = bindAdvancedSettings(document, { recoveryEnabled: setRecoveryEnabled });
 propertyActionsPort = bindPropertyActions(document);
 viewportCommandPort = publishViewportPort(
   document,

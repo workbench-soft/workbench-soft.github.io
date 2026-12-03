@@ -2,7 +2,7 @@ export type AdvancedFieldState = { value: string | boolean; disabled: boolean; m
 export type AdvancedSettingsState = Record<string, AdvancedFieldState>;
 export type AdvancedSettingsPort = {
   getState: () => AdvancedSettingsState;
-  apply: (id: string) => void;
+  apply: (id: string, value?: string | boolean) => void;
   subscribe: (listener: (id: string, state: AdvancedFieldState) => void) => () => unknown;
 };
 export type AdvancedField = {

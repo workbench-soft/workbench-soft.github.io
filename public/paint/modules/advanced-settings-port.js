@@ -29,7 +29,7 @@ export function applyAdvancedField(input, patch) {
   if ('max' in patch) input.max = patch.max;
 }
 
-export function bindAdvancedSettings(target) {
+export function bindAdvancedSettings(target, commands = {}) {
   /** @type {Record<string, {value: string | boolean, disabled: boolean, max?: string}>} */
   const state = {};
   const listeners = new Set();
@@ -45,18 +45,21 @@ export function bindAdvancedSettings(target) {
     const input = target.getElementById(id);
     if (!fromInput && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
     for (const listener of listeners) listener(id, state[id]);
-    if (fromInput) effects.get(id)?.();
+    if (fromInput) effects.get(id)?.(state[id].value);
   }
 
-  function apply(id) {
-    update(id, { value: read(id) }, true);
+  function apply(id, value = read(id)) {
+    update(id, { value }, true);
   }
 
   for (const id of advancedSettingIds) {
     const input = target.getElementById(id);
     state[id] = { value: read(id), disabled: input.disabled, max: input.max || undefined };
     // Keep the same effects in the native fallback and the React controls.
-    if (input.onchange) {
+    if (commands[id]) {
+      effects.set(id, commands[id]);
+      input.onchange = null;
+    } else if (input.onchange) {
       const change = input.onchange;
       effects.set(id, () => change.call(target.getElementById(id)));
       input.onchange = null;
