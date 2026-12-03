@@ -34,6 +34,13 @@ export function activeInputs(node: SignalNode, active: Set<string>): Body[] | un
   const { kind, inputs } = node;
   if (kind === 'not') return inputs.length === 1 && !active.has(inputs[0].id) ? inputs : undefined;
   if (kind === 'and') return inputs.length === 2 && inputs.every((input) => active.has(input.id)) ? inputs : undefined;
+  if (kind === 'xor' || kind === 'nand' || kind === 'nor') {
+    if (inputs.length !== 2) return undefined;
+    const count = inputs.filter((input) => active.has(input.id)).length;
+    const on = kind === 'xor' ? count === 1 : kind === 'nand' ? count < 2 : count === 0;
+    // Both connected inputs establish the output, including low inputs.
+    return on ? inputs : undefined;
+  }
   const source = inputs.find((input) => active.has(input.id));
   return source ? [source] : undefined;
 }

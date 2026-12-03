@@ -12,11 +12,11 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (d.signal === 'and' || d.signal === 'or' || d.signal === 'not') {
+  if (['and', 'or', 'not', 'xor', 'nand', 'nor'].includes(d.signal ?? '')) {
     g.font = 'bold 13px system-ui';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText(d.signal.toUpperCase(), 0, 0);
+    g.fillText(d.signal!.toUpperCase(), 0, 0);
   } else if (d.signal === 'sensor') {
     g.setLineDash(d.sensorMode === 'momentary' ? [] : [4, 3]);
     g.beginPath();

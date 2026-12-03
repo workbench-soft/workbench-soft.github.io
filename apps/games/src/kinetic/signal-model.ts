@@ -9,6 +9,9 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (PARTS[part.kind].sensorMode === 'momentary') return active ? 'Signal: contact active' : 'Signal: no contact';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (signal === 'xor' || signal === 'nand' || signal === 'nor') {
+    return (active ? 'Signal: active' : 'Signal: waiting') + (inputs.length < 2 ? ' · connect two inputs' : ' · ' + count + ' / 2 inputs active');
+  }
   const progress =
     signal === 'and'
       ? ' · ' + count + ' / 2 inputs active'

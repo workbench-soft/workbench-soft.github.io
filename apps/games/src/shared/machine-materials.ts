@@ -18,7 +18,7 @@ export type PartSpec = {
   drive?: number;
   detail?: string;
   sensorMode?: 'momentary';
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not';
+  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor';
 };
 
 export function payload(
