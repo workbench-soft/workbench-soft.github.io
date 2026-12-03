@@ -845,8 +845,7 @@
         move: (dx, dy) => {
           const x = viewX,
             y = viewY;
-          panTo(x + dx, y + dy);
-          if (!gesture && (x !== viewX || y !== viewY)) flushView();
+          panTo(x + dx, y + dy, !gesture && !touchNavigation);
           return { x: viewX - x, y: viewY - y };
         },
       });
@@ -1570,13 +1569,17 @@
         constrainView();
         scheduleView();
       }
-      function panTo(x, y) {
+      function panTo(x, y, immediate = false) {
         if (x === viewX && y === viewY) return;
+        const previousX = viewX,
+          previousY = viewY;
         viewX = x;
         viewY = y;
-        fitMode = false;
         constrainView();
-        scheduleView();
+        if (viewX === previousX && viewY === previousY) return;
+        fitMode = false;
+        if (immediate) flushView();
+        else scheduleView();
       }
       function actualSize() {
         if (gesture || touches.size) return;
@@ -1794,6 +1797,7 @@
       }
       function choose(t, temporary = false) {
         if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
+        if (!temporary) viewportMotion.stop();
         if (!temporary && t !== 'transform') lastNonMoveTool = t;
         const keepRecognition =
           temporary && smartPending && ['smart', 'transform'].includes(tool) && ['smart', 'transform'].includes(t);
@@ -2835,6 +2839,7 @@
               pendingTouch = null;
               touchNavigation = true;
               clonePointer = null;
+              viewportMotion.begin();
               panTo(viewX + current.x - origin.x, viewY + current.y - origin.y);
               refreshCloneIndicators();
             }
@@ -2846,7 +2851,7 @@
               setZoom(zoom * (next.distance / pinch.distance), pinch.center, next.center);
               pinch = next;
             } else if (touches.size === 1) {
-              panTo(viewX + current.x - previous.x, viewY + current.y - previous.y);
+              viewportMotion.drag(current.x - previous.x, current.y - previous.y);
             }
             return;
           }
@@ -2891,11 +2896,14 @@
         if (touches.delete(e.pointerId)) {
           if (touchNavigation) {
             pinch = touches.size >= 2 ? pinchMetrics() : null;
+            if (touches.size === 1) viewportMotion.begin();
             if (!touches.size) {
               touchNavigation = false;
               clonePointer = null;
               flushView();
               resizeViewport();
+              if (cancel) viewportMotion.stop();
+              else viewportMotion.release();
             }
             return;
           }
@@ -4106,11 +4114,12 @@
           return;
         }
         if (key === 'escape') {
-          viewportMotion.stop();
+          const wasMoving = viewportMotion.stop();
           if (gesture || touches.size) {
             cancelNavigation();
             return;
           }
+          if (wasMoving) return;
           clearMask();
           sampling = false;
           updateGuide();
