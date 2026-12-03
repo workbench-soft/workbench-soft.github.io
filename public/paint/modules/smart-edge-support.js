@@ -19,27 +19,12 @@ export function edgeSupport(coverage, w, h, radius) {
   if (!coreCount || coreCount === n || radius <= 0) return nearest;
   const queue = new Int32Array(n);
   let end = 0;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (nearest[i] !== i) continue;
-      const left = x > 0;
-      const right = x + 1 < w;
-      const up = y > 0;
-      const down = y + 1 < h;
-      if (
-        (left && nearest[i - 1] < 0) ||
-        (right && nearest[i + 1] < 0) ||
-        (up && nearest[i - w] < 0) ||
-        (down && nearest[i + w] < 0) ||
-        (up && left && nearest[i - w - 1] < 0) ||
-        (up && right && nearest[i - w + 1] < 0) ||
-        (down && left && nearest[i + w - 1] < 0) ||
-        (down && right && nearest[i + w + 1] < 0)
-      )
-        queue[end++] = i;
+  if (coreCount * 4 < n) {
+    // Sparse text and line art: one linear pass is cheaper than checking each boundary.
+    for (let i = 0; i < n; i++) {
+      if (nearest[i] === i) queue[end++] = i;
     }
-  }
+  } else end = enqueueBoundary(nearest, queue, w, h);
   let head = 0;
   for (let distance = 0; distance < radius && head < end; distance++) {
     const stop = end;
@@ -62,6 +47,32 @@ export function edgeSupport(coverage, w, h, radius) {
     }
   }
   return nearest;
+}
+
+function enqueueBoundary(nearest, queue, w, h) {
+  let end = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (nearest[i] !== i) continue;
+      const left = x > 0;
+      const right = x + 1 < w;
+      const up = y > 0;
+      const down = y + 1 < h;
+      if (
+        (left && nearest[i - 1] < 0) ||
+        (right && nearest[i + 1] < 0) ||
+        (up && nearest[i - w] < 0) ||
+        (down && nearest[i + w] < 0) ||
+        (up && left && nearest[i - w - 1] < 0) ||
+        (up && right && nearest[i - w + 1] < 0) ||
+        (down && left && nearest[i + w - 1] < 0) ||
+        (down && right && nearest[i + w + 1] < 0)
+      )
+        queue[end++] = i;
+    }
+  }
+  return end;
 }
 
 export function edgeBounds(bounds, width, height) {
