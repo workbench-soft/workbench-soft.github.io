@@ -50,7 +50,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P07 — Layer system (P1; audit and repair)
 
-- P07.1: Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior.
+- P07.1 (partial): Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior. Layer commands and blend metadata now have an explicit engine/UI boundary (pending CI/merge).
 - P07.2: Cached thumbnails, stable keyed rows and targeted updates; persist full layer structure, IDs and content across save/reload. Test compositing and order changes.
 - P07.3: Coordinate stable shared IDs/order/properties and concurrency with P11/P16; do not implement a conflicting schema.
 

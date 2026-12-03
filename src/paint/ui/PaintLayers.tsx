@@ -1,21 +1,4 @@
-const blends = [
-  ['source-over', 'Normal'],
-  ['multiply', 'Multiply'],
-  ['screen', 'Screen'],
-  ['overlay', 'Overlay'],
-  ['darken', 'Darken'],
-  ['lighten', 'Lighten'],
-  ['color-dodge', 'Color dodge'],
-  ['color-burn', 'Color burn'],
-  ['hard-light', 'Hard light'],
-  ['soft-light', 'Soft light'],
-  ['difference', 'Difference'],
-  ['exclusion', 'Exclusion'],
-  ['hue', 'Hue'],
-  ['saturation', 'Saturation'],
-  ['color', 'Color'],
-  ['luminosity', 'Luminosity'],
-] as const;
+import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
 
 export function PaintLayers() {
   return (
@@ -24,7 +7,7 @@ export function PaintLayers() {
       <label>
         Blend
         <select id="layerBlend" defaultValue="source-over">
-          {blends.map(([value, label]) => (
+          {layerBlends.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
             </option>
