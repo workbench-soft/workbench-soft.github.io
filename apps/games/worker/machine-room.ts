@@ -3,6 +3,7 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
+import { activePeer } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { roomState } from './machine-room-state.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
@@ -18,7 +19,10 @@ export class MachineRoom extends DurableObject<Env> {
     this.peers = new MachinePeers(ctx);
     this.members = new RoomMembers(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);
-    void ctx.blockConcurrencyWhile(() => this.session.load());
+    void ctx.blockConcurrencyWhile(async () => {
+      await this.session.load();
+      this.peers.prune(await this.members.roster());
+    });
   }
 
   async fetch(request: Request): Promise<Response> {
@@ -31,6 +35,7 @@ export class MachineRoom extends DurableObject<Env> {
     const msg = this.peers.parse(ws, raw);
     if (!msg) return;
     await this.queue.run(async () => {
+      if (!activePeer(ws)) return;
       try {
         if (msg.t === EDIT_COMMAND) {
           const envelope = parseEditEnvelope(msg);
