@@ -14,7 +14,9 @@ export function PaintPropertyContents({
     <>
       <div className="eyebrow section-label">Instrument</div>
       <h2 id="toolName">{presentation?.name ?? 'Brush'}</h2>
-      <p id="toolGuide" className="guide">{presentation?.guide ?? ''}</p>
+      <p id="toolGuide" className="guide">
+        {presentation?.guide ?? ''}
+      </p>
       <div id="modifierHints" role="group" aria-label="Keyboard modifiers">
         {presentation?.hints.map(([modifier, key, label]) => (
           <span

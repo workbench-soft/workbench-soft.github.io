@@ -7,7 +7,10 @@ export function PaintRangeField({ id, hidden = false, option = true, controls }:
   const setting = rangeSettings.find((field) => field.id === id);
   if (!setting) throw new Error('Unknown Paint range field: ' + id);
   return (
-    <label id={option ? id + 'Option' : undefined} hidden={option ? controls?.hidden[id + 'Option'] ?? hidden : hidden}>
+    <label
+      id={option ? id + 'Option' : undefined}
+      hidden={option ? (controls?.hidden[id + 'Option'] ?? hidden) : hidden}
+    >
       {controls?.tool(id) ?? (
         <>
           {setting.label}

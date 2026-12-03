@@ -5,8 +5,7 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
     <>
       <div className="eyebrow section-label">Alignment</div>
       <label>
-        Smart snapping{' '}
-        {controls?.advanced('snapEnabled') ?? <input id="snapEnabled" type="checkbox" defaultChecked />}
+        Smart snapping {controls?.advanced('snapEnabled') ?? <input id="snapEnabled" type="checkbox" defaultChecked />}
       </label>
       <label>
         Rulers {controls?.advanced('rulersEnabled') ?? <input id="rulersEnabled" type="checkbox" defaultChecked />}
