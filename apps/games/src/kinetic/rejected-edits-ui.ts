@@ -3,6 +3,7 @@ import { RejectedEdits } from '../components/kinetic/RejectedEdits.tsx';
 import { openOutbox } from './outbox-storage.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { retryRejected } from './rejected-retry-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -19,6 +20,7 @@ export function updateRejectedEdits(s: EditorState) {
       db.close();
     }
   };
-  render(actor ? h(RejectedEdits, { onLoad }) : null, el('rejected-edits-panel'));
+  const view = actor ? h(RejectedEdits, { onLoad, onRetry: (draft) => retryRejected(s, draft) }) : null;
+  render(view, el('rejected-edits-panel'));
   rendered.set(s, key);
 }
