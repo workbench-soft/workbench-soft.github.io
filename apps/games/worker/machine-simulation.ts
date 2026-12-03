@@ -2,9 +2,8 @@ import type { Blueprint, Body } from '../src/shared/machine.ts';
 import { advanceRun, createRun } from '../src/shared/machine-run-lifecycle.ts';
 import type { RunCheckpoint } from '../src/shared/machine-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
-import { drainImpact } from '../src/shared/machine-impacts.ts';
 import type { MachinePhase } from '../src/shared/machine-phase.ts';
-import { deltaFramePoses } from './machine-frame.ts';
+import { FrameSender } from './machine-frame-sender.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
@@ -20,7 +19,7 @@ export class MachineSimulation {
   recoveryNotice?: string;
   readonly clock = new RunClock();
   private timer: ReturnType<typeof setInterval> | null = null;
-  private frame = 0;
+  private readonly frames = new FrameSender();
   private lastCheckpoint = 0;
 
   get phase(): MachinePhase {
@@ -78,13 +77,7 @@ export class MachineSimulation {
         return;
       }
     }
-    hooks.broadcast({
-      t: 'frame',
-      frame: ++this.frame,
-      ...this.outcome,
-      impact: drainImpact(this.live),
-      live: deltaFramePoses(this.live, this.frame),
-    });
+    this.frames.send(this.live, this.outcome, hooks.broadcast);
     if (Date.now() - this.lastCheckpoint >= 4000) {
       this.lastCheckpoint = Date.now();
       hooks.checkpoint?.();
