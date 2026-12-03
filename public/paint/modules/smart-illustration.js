@@ -20,6 +20,11 @@ export function illustrationBand(parts, ids, radius, w, h) {
   }
   const vertical = bands.find((b) => b.parts.some((p) => p.id === seed.id));
   if (!vertical) return null;
+  // A wide, short band of glyphs must keep the existing word grouping.
+  const grouped = vertical.parts.filter((p) => ids.has(p.id));
+  const groupWidth = Math.max(...grouped.map((p) => p.right)) - Math.min(...grouped.map((p) => p.left)) + 1;
+  const groupHeight = Math.max(...grouped.map((p) => p.bottom)) - Math.min(...grouped.map((p) => p.top)) + 1;
+  if (groupHeight <= h * 0.45 && groupHeight < groupWidth * 0.48) return null;
   const band = horizontalIsland(vertical, seed.id, radius);
   if (!band) return null;
   const height = band.bottom - band.top + 1;
