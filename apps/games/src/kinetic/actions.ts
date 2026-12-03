@@ -6,6 +6,7 @@ import { canAddPart } from '../shared/machine-inventory.ts';
 import { snapPoint } from './grid-snap.ts';
 
 import { updateConnectionControls } from './connection-ui.ts';
+import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
@@ -48,7 +49,9 @@ export function connectPart(s: EditorState, id: string) {
               ? 'Drive belt connected.'
               : link.type === 'rope'
                 ? 'Rope connected. Its maximum length is fixed.'
-                : 'Spring connected.',
+                : isHoistType(link.type)
+                  ? 'Hoist side connected. Connect a load to the other side as well.'
+                  : 'Spring connected.',
       );
     }
   } else {

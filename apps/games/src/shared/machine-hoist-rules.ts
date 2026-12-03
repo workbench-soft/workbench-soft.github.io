@@ -1,0 +1,55 @@
+import type { Link, Part } from './machine.ts';
+import { loosePayload, validRopeLength } from './machine-rope-rules.ts';
+
+export type HoistSide = 'hoistLeft' | 'hoistRight';
+export const isHoistType = (type: unknown): type is HoistSide => type === 'hoistLeft' || type === 'hoistRight';
+export const isHoist = (p: Part) => p.kind === 'liftingBlock';
+
+export function hoistPort(p: Part, side: HoistSide) {
+  const offset = side === 'hoistLeft' ? -48 : 48;
+  return { x: p.x + Math.cos(p.a) * offset, y: p.y + Math.sin(p.a) * offset };
+}
+
+function portLength(hoist: Part, load: Part, side: HoistSide) {
+  const point = hoistPort(hoist, side);
+  if (!isHoist(hoist) || !loosePayload(load) || load.y - point.y < 40 || Math.abs(load.x - point.x) > 32) return;
+  const length = Math.hypot(load.x - point.x, load.y - point.y);
+  return validRopeLength(length) ? length : undefined;
+}
+
+export function makeHoistLink(a: Part, b: Part, links: Link[], budget: number, id: string): Link | undefined {
+  const hoist = isHoist(a) ? a : b;
+  const load = hoist === a ? b : a;
+  const ropes = links.filter((l) => l.type === 'rope' || isHoistType(l.type));
+  if (ropes.length >= budget || ropes.some((l) => l.from === load.id || l.to === load.id)) return;
+  for (const side of ['hoistLeft', 'hoistRight'] as const) {
+    if (links.some((l) => l.type === side && l.from === hoist.id)) continue;
+    const length = portLength(hoist, load, side);
+    if (length !== undefined) return { id, from: hoist.id, to: load.id, length, type: side };
+  }
+}
+
+export function hoistPair(hoist: Part, parts: Map<string, Part>, links: Link[]) {
+  const sides = links.filter((l) => l.from === hoist.id && isHoistType(l.type));
+  if (sides.length !== 2) return;
+  const left = sides.find((l) => l.type === 'hoistLeft');
+  const right = sides.find((l) => l.type === 'hoistRight');
+  if (!left || !right || left.to === right.to) return;
+  for (const link of [left, right]) {
+    const load = parts.get(link.to);
+    if (!load || !isHoistType(link.type) || !validRopeLength(link.length)) return;
+    const length = portLength(hoist, load, link.type);
+    if (length === undefined || Math.abs(length - link.length) > 1) return;
+    if (links.some((l) => l !== link && (l.type === 'rope' || isHoistType(l.type)) && l.to === load.id)) return;
+  }
+  return { left, right };
+}
+
+export function hasInvalidHoist(parts: Part[], links: Link[]) {
+  const byId = new Map(parts.map((p) => [p.id, p]));
+  return links.some((l) => {
+    if (!isHoistType(l.type)) return false;
+    const hoist = byId.get(l.from);
+    return !hoist || !isHoist(hoist) || !hoistPair(hoist, byId, links);
+  });
+}
