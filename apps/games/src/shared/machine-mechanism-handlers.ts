@@ -27,7 +27,7 @@ const rotor: MechanismHandler = {
           {
             enableMotor: spec.drive !== undefined && spec.signal !== 'actuator',
             motorSpeed: model.driveSpeed ?? spec.drive ?? 0,
-            maxMotorTorque: spec.driveTorque ?? 120,
+            maxMotorTorque: model.driveTorque ?? spec.driveTorque ?? 120,
           },
           ground,
           body,
