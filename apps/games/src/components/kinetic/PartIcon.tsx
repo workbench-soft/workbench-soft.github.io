@@ -35,9 +35,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
           {p.signal.toUpperCase()}
         </text>
       ) : null}
-      {p.signal === 'sensor' ? (
-        <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray="4 3" />
-      ) : null}
+      {p.signal === 'sensor' ? <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray="4 3" /> : null}
       {p.signal === 'timer' ? (
         <>
           <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="2" fill="none" />
