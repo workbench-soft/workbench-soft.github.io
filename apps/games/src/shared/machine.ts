@@ -16,6 +16,12 @@ export type Part = {
   driveTorque?: number;
   springFrequency?: number;
   springDamping?: number;
+  slideSpeed?: number;
+  slideForce?: number;
+  slideTravel?: number;
+  winchSpeed?: number;
+  winchForce?: number;
+  winchMinimum?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
