@@ -22,6 +22,14 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
     return 'Custom spring frequency is available only in the sandbox.';
   if (level !== -1 && design.parts.some((part) => part.springDamping !== undefined))
     return 'Custom spring damping is available only in the sandbox.';
+  const customSlide = design.parts.some(
+    (p) => p.slideSpeed !== undefined || p.slideForce !== undefined || p.slideTravel !== undefined,
+  );
+  if (level !== -1 && customSlide) return 'Custom linear settings are available only in the sandbox.';
+  const customWinch = design.parts.some(
+    (p) => p.winchSpeed !== undefined || p.winchForce !== undefined || p.winchMinimum !== undefined,
+  );
+  if (level !== -1 && customWinch) return 'Custom winch settings are available only in the sandbox.';
   const circuitIssue = circuitRunIssue(design, level);
   if (circuitIssue) return circuitIssue;
   const springIssue = springRunIssue(design, springBudget(level));
