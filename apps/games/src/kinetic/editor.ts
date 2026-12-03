@@ -34,6 +34,6 @@ export function start() {
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
-  connect(state);
+  void connect(state);
   state.invalidate();
 }
