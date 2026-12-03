@@ -31,9 +31,14 @@ export function createRasterPatch(before, after) {
 
 // Validate every run before mutating the target, including remotely supplied patches.
 
-export function applyRasterPatch(target, patch) {
-  assertRaster(target);
-  if (!patch || patch.pixelCount !== target.length / 4 || !Array.isArray(patch.runs))
+export function validateRasterPatch(patch, pixelCount) {
+  if (
+    !patch ||
+    !Number.isSafeInteger(pixelCount) ||
+    pixelCount < 1 ||
+    patch.pixelCount !== pixelCount ||
+    !Array.isArray(patch.runs)
+  )
     throw new RangeError('Patch does not match the raster.');
   let end = 0;
   for (const run of patch.runs) {
@@ -49,6 +54,11 @@ export function applyRasterPatch(target, patch) {
     end = run.start + run.rgba.length / 4;
     if (end > patch.pixelCount) throw new RangeError('Raster patch exceeds bounds.');
   }
+}
+
+export function applyRasterPatch(target, patch) {
+  assertRaster(target);
+  validateRasterPatch(patch, target.length / 4);
   for (const run of patch.runs) target.set(run.rgba, run.start * 4);
   return target;
 }

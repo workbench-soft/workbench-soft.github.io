@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import { defaultLang, locales, tags } from './src/i18n/locales.ts';
 
 // The build fills the root of https://workbench-soft.com. The Pages
@@ -40,6 +41,7 @@ export default defineConfig({
   // Each language version lists the others as alternates in sitemap-index.xml.
   // The Langflip page is a static file Astro doesn't build, so it goes in by hand.
   integrations: [
+    react(),
     sitemap({
       i18n: { defaultLocale: defaultLang, locales: tags },
       customPages: ['https://workbench-soft.com/langflip/', 'https://workbench-soft.com/paint/'],
