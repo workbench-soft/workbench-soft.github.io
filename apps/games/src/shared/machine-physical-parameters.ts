@@ -61,6 +61,9 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (slide.force !== undefined && !inRange('slideForce', slide.force)) return 'slide.force';
     if ((slide.speed === undefined) !== (slide.force === undefined)) return 'slide motor pair';
   }
+  if (spec.rack && (!spec.slide || spec.slide.speed !== undefined || spec.fixed || spec.transmission || spec.pivot))
+    return 'rack configuration';
+  if (spec.rack && spec.slide && spec.w / 2 <= spec.slide.travel + 5) return 'rack travel';
   if (spec.winch !== undefined) {
     if (!spec.winch || !inRange('winchSpeed', spec.winch.speed)) return 'winch.speed';
     if (!inRange('winchForce', spec.winch.force)) return 'winch.force';

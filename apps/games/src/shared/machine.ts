@@ -11,7 +11,7 @@ export type Link = {
   from: string;
   to: string;
   length: number;
-  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight';
+  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack';
 };
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;

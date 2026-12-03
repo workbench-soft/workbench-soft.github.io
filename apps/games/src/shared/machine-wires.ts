@@ -27,6 +27,7 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
   if (links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))) return undefined;
   if (isHoist(a) || isHoist(b)) return makeHoistLink(a, b, links, ropeBudget(level), id);
   if (isRopeAnchor(a) || isRopeAnchor(b)) return makeRope(a, b, links, ropeBudget(level), id);
+  if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id);
   if (PARTS[a.kind].transmission && PARTS[b.kind].transmission) return transmissionLink(a, b, links, level, id);
   const direction = wireDirection(a, b);
   if (direction) {

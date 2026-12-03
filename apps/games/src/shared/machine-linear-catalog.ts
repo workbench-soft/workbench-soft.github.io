@@ -1,6 +1,13 @@
 import { payload, type PartSpec } from './machine-materials.ts';
 
 export const LINEAR_PARTS = {
+  rackRail: {
+    ...payload('Toothed rack carriage', 360, 20, '#9aacc3'),
+    category: 'Structure',
+    rack: true,
+    slide: { travel: 120 },
+    detail: 'Connect a pinion beside the rack to convert rotation into 120 pixels of bounded linear travel.',
+  } as PartSpec,
   slideCarriage: {
     ...payload('Free slide carriage', 34, 70, '#a1bace'),
     category: 'Structure',

@@ -1,18 +1,21 @@
 import { PARTS, type Link, type Part } from './machine.ts';
 import { transmissionBudget } from './machine-inventory.ts';
+import { rackPair, rackSpacing, rackOccupied } from './machine-rack-rules.ts';
 import { mechanicalChannel } from './machine-ports.ts';
 
 export function transmissionType(a: Part, b: Part) {
+  if (rackPair(a, b)) return 'rack' as const;
   const kind = mechanicalChannel(a.kind);
   return kind && kind === mechanicalChannel(b.kind) ? kind : undefined;
 }
 export function validSpacing(a: Part, b: Part) {
   const kind = transmissionType(a, b);
+  if (kind === 'rack') return rackSpacing(a, b);
   const distance = Math.hypot(a.x - b.x, a.y - b.y);
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   return kind === 'gear' ? Math.abs(distance - sum) <= 5 : kind === 'belt' && distance >= sum + 5 && distance <= 480;
 }
-export const isTransmission = (link: Link) => link.type === 'gear' || link.type === 'belt';
+export const isTransmission = (link: Link) => link.type === 'gear' || link.type === 'belt' || link.type === 'rack';
 
 // Keep transmission components acyclic: avoid redundant constraints and locked gear loops.
 export function closesTransmissionCycle(from: string, to: string, links: Link[]): boolean {
@@ -37,6 +40,7 @@ export function transmissionLink(a: Part, b: Part, links: Link[], level: number,
   const type = transmissionType(a, b);
   if (!type || !validSpacing(a, b) || links.filter(isTransmission).length >= transmissionBudget(level))
     return undefined;
+  if (type === 'rack' && rackOccupied(a, b, links)) return undefined;
   if (closesTransmissionCycle(a.id, b.id, links)) return undefined;
   return { id, from: a.id, to: b.id, length: Math.hypot(a.x - b.x, a.y - b.y), type };
 }
