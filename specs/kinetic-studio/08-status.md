@@ -102,6 +102,13 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W01 / E04 — фиксированный шаг и компенсация задержек
+
+- #510 merged, PR Games 47111922683 and browser 47111922671 success;
+  push Games 47112248039 and Pages 47112247892 success. Bounded catch-up
+  (up to eight fixed steps per frame), warning once per run, clock tests.
+  Production device smoke and measured CPU/capacity remain unverified.
+
 ## Что остаётся
 
 | Пакет | Статус  | Следующие обязательные результаты                                   |
