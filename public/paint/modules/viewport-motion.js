@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/viewport-motion.ts. Do not edit directly.
 // Coordinates and velocities are CSS pixels and pixels per millisecond.
 export function createViewportMotion({ request, cancel, now, move, reduced }) {
   let frame = null;
