@@ -21,22 +21,32 @@ const actions = [
   { id: 'layerDown', label: '', title: 'Move layer down', icon: ArrowDown, enabled: 'canMoveDown' },
 ] as const;
 
-function ActionButton({ action, port, store }: Props & { action: (typeof actions)[number] }) {
-  const enabled = useStore(store, (state) => !('enabled' in action) || state[action.enabled]);
+type Action = (typeof actions)[number];
+
+function LayerButton({ action, enabled, run }: { action: Action; enabled: boolean; run?: () => void }) {
   return (
     <button
       id={action.id}
       type="button"
-      data-paint-react=""
+      data-paint-react={run ? '' : undefined}
       title={action.title}
       aria-label={action.label || action.title}
       disabled={!enabled}
-      onClick={() => port.commands.actions[action.id]()}
+      onClick={run}
     >
       <action.icon size={16} aria-hidden="true" />
       {action.label && <span>{action.label}</span>}
     </button>
   );
+}
+
+function ActionButton({ action, port, store }: Props & { action: Action }) {
+  const enabled = useStore(store, (state) => !('enabled' in action) || state[action.enabled]);
+  return <LayerButton action={action} enabled={enabled} run={port.commands.actions[action.id]} />;
+}
+
+export function InitialLayerActions() {
+  return actions.map((action) => <LayerButton key={action.id} action={action} enabled={!('enabled' in action)} />);
 }
 
 export function LayerActionButtons(props: Props) {
