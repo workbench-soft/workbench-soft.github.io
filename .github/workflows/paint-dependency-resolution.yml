@@ -1,0 +1,20 @@
+name: Paint dependency resolution
+on:
+  push:
+    branches: [refactor/paint-react-dependency-resolution]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - name: Resolve pinned editor dependencies
+        run: |
+          mise x -- pnpm add --save-exact --lockfile-only --ignore-scripts @astrojs/react react@19 react-dom@19 zustand@5 lucide-react @radix-ui/react-dialog @radix-ui/react-dropdown-menu yjs@13 y-websocket y-indexeddb
+          mise x -- pnpm add --save-dev --save-exact --lockfile-only --ignore-scripts @types/react@19 @types/react-dom@19
+      - name: Print generated dependency manifests
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; for (const name of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) { const lines = fs.readFileSync(name, "utf8").split("\n"); for (let i = 0; i < lines.length; i += 40) console.log("PAINT_MANIFEST " + JSON.stringify({name, i, lines: lines.slice(i, i + 40)})); }'
