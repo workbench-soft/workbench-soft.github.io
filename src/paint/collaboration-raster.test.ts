@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { applyRasterPatch, createRasterPatch, replayRasterPatches } from '../../public/paint/modules/collaboration-raster.js';
+import {
+  applyRasterPatch,
+  createRasterPatch,
+  replayRasterPatches,
+} from '../../public/paint/modules/collaboration-raster.js';
 
 function raster(...pixels: number[]) {
   return new Uint8ClampedArray(pixels);
