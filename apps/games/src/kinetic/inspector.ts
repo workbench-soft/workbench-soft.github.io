@@ -32,7 +32,7 @@ export function inspector(s: EditorState) {
   updatePreciseEdit(s);
   updateLinkPicker(s);
   el<HTMLSelectElement>('level').disabled = !s.connected;
-  updateInventory(s);
+  updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');
@@ -63,9 +63,6 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   s.placement = kind;
   s.firstLink = '';
   s.ghost = null;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
-  }
   for (const id of ['select', 'pan', 'link']) el(id).setAttribute('aria-pressed', String(id === next && !kind));
   text(
     'notice',
