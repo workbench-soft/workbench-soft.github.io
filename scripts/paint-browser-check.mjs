@@ -81,10 +81,15 @@ try {
     assert.equal(await page.locator('#image').count(), 1);
     assert.equal(await page.locator('#overlay').count(), 1);
     await page.locator('#new[data-paint-react]').waitFor();
-    await page.waitForFunction(() => !document.querySelector('dialog[data-paint-bootstrap]'));
-    for (const name of ['editor', 'inpaint', 'upscale', 'recent']) {
+    for (const name of ['editor', 'inpaint', 'upscale', 'recent', 'export']) {
+      await page.locator('[data-paint-dialog-root="' + name + '"]').waitFor({ state: 'attached' });
       assert.equal(await page.locator('[data-paint-dialog-root="' + name + '"]').count(), 1);
     }
+    assert.equal(await page.locator('dialog[data-paint-bootstrap]').count(), 0);
+    assert.equal(
+      await page.locator('dialog#aiDialog, dialog#upscaleDialog, dialog#recoveryPanel, dialog#exportDialog').count(),
+      0,
+    );
     assert.equal(await page.locator('#aiForm').count(), 1);
     assert.equal(await page.locator('#upscaleForm').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled').count(), 1);

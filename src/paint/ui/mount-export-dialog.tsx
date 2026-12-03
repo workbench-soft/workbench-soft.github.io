@@ -7,6 +7,7 @@ import type { RegisterExportView } from './export-types';
 export function installExportDialog() {
   function mount(register: RegisterExportView) {
     const host = document.createElement('div');
+    host.dataset.paintDialogRoot = 'export';
     document.body.append(host);
     const root = createRoot(host);
     flushSync(() => root.render(<ExportDialog register={register} />));
