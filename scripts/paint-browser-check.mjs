@@ -25,6 +25,7 @@ import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
+import { verifyShapePixels } from './paint-browser-shapes.mjs';
 import { verifyRasterCommits } from './paint-browser-raster-commits.mjs';
 import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
@@ -164,6 +165,7 @@ try {
   await verifyRecoveryIdentity(browser, url);
   await verifyBrushFeather(browser, url);
   await verifyFillAndEyedropper(browser, url);
+  await verifyShapePixels(browser, url);
   await verifyRasterCommits(browser, url);
   await verifyPenAndTouch(browser, url);
   const stage = page.locator('#stage');
