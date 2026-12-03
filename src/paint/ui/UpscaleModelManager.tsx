@@ -37,7 +37,12 @@ export function UpscaleModelManager({ view, actions }: { view: UpscaleModelView;
         <button id="modelDownloadAll" type="button" disabled={state.busy} onClick={actions.downloadAll}>
           Download all
         </button>
-        <button id="modelPersist" type="button" disabled={state.persistDisabled || state.busy} onClick={actions.persist}>
+        <button
+          id="modelPersist"
+          type="button"
+          disabled={state.persistDisabled || state.busy}
+          onClick={actions.persist}
+        >
           Keep on device
         </button>
         <button
