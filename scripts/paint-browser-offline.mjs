@@ -17,11 +17,13 @@ export async function startOfflineProxy() {
   return {
     proxy: {
       server: 'http://127.0.0.1:' + server.address().port,
-      bypass: '127.0.0.1',
+      bypass: 'localhost,127.0.0.1,127.0.0.1:*',
     },
-    async verify(browser) {
+    async verify(browser, localUrl) {
       const page = await browser.newPage();
       try {
+        const local = await page.goto(localUrl);
+        assert.equal(local?.status(), 200, 'loopback must bypass the denying proxy');
         const probe = 'http://paint-offline.invalid/paint-proxy-probe';
         await page.goto(probe).catch(() => {});
         assert.ok(requests.includes(probe), 'external traffic must reach the denying proxy, not the internet');
