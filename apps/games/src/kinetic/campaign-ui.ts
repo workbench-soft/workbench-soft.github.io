@@ -1,34 +1,13 @@
 import { FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { el, text } from './dom.ts';
-import {
-  campaignAddress,
-  campaignLevelId,
-  campaignMax,
-  nextMission,
-  type CampaignKind,
-} from './campaign-navigation.ts';
-
-const displayedLevel = new WeakMap<EditorState, number>();
-const series = () => el<HTMLSelectElement>('campaign-kind');
-const missionNumber = () => el<HTMLInputElement>('mission-number');
-
-function updateLimit() {
-  missionNumber().max = String(campaignMax(series().value as CampaignKind));
-}
+import { campaignAddress, nextMission } from './campaign-navigation.ts';
 
 export function bindCampaign(s: EditorState, choose: (state: EditorState, level: number) => void) {
   el<HTMLSelectElement>('level').addEventListener('change', () =>
     choose(s, Number(el<HTMLSelectElement>('level').value)),
   );
   el('next-level').addEventListener('click', () => choose(s, nextMission(s.level)));
-  series().addEventListener('change', updateLimit);
-  updateLimit();
-  el('mission-jump').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const level = campaignLevelId(series().value as CampaignKind, missionNumber().valueAsNumber);
-    if (level !== undefined) choose(s, level);
-  });
 }
 
 function updateMissionSelect(level: number) {
@@ -50,16 +29,6 @@ function updateMissionSelect(level: number) {
 
 export function updateCampaign(s: EditorState) {
   updateMissionSelect(s.level);
-  el<HTMLButtonElement>('next-level').disabled = nextMission(s.level) === s.level;
-  if (displayedLevel.get(s) !== s.level) {
-    displayedLevel.set(s, s.level);
-    const address = campaignAddress(s.level);
-    if (address) {
-      series().value = address.kind;
-      missionNumber().value = String(address.number);
-      updateLimit();
-    }
-  }
   try {
     const completed = new Set<number>(JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]'));
     const address = campaignAddress(s.level);
