@@ -18,7 +18,7 @@ describe('W02 instance parameter registry', () => {
         expect(isPart({ ...part('ball'), [parameter.key]: parameter.defaultValue })).toBe(false);
       }
     }
-    expect(editable.toSorted()).toEqual(['adjustableTimer', 'manualSwitch']);
+    expect(editable.toSorted()).toEqual(['adjustableTimer', 'gearDrive', 'manualSwitch', 'pulleyDrive', 'switchedGear', 'switchedPulley']);
   });
 
   it('preserves explicit false and numeric overrides without changing legacy fingerprints', () => {
