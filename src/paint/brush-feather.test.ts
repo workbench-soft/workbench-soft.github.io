@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paintFeatheredSegment } from '../../public/paint/modules/brush-feather.js';
+import { paintFeatheredSegment } from './engine/brush-feather';
 import { strokeMask } from '../../public/paint/modules/inpaint-mask.js';
 
 function surface() {
