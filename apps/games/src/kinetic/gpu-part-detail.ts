@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rotorGeometry } from './gpu-rotor-detail.ts';
+import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
@@ -20,6 +21,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.sensorMode === 'limit') return new CylinderGeometry(6, 6, 5, 16).rotateX(Math.PI / 2);
   if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
   if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
+  if (isStatefulSignal(spec.signal)) return new BoxGeometry(25, 12, 5);
   if (spec.belt !== undefined) {
     const bars = Array.from({ length: 9 }, (_, i) =>
       new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0),

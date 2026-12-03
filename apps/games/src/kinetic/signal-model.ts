@@ -1,4 +1,5 @@
 import { PARTS } from '../shared/machine.ts';
+import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import type { EditorState } from './state.ts';
 
 export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signals'>): string | null {
@@ -11,6 +12,11 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (isStatefulSignal(signal)) {
+    const state = active ? 'output on' : 'output off';
+    if (signal === 'clock') return 'Signal: ' + state + ' · 1 Hz';
+    return 'Signal: ' + (inputs.length ? state + (count ? ' · input on' : ' · input off') : 'connect input');
+  }
   if (signal === 'timer') {
     const duration = (PARTS[part.kind].timerTicks ?? 21) / 60;
     const state = !inputs.length ? 'connect input' : active ? 'output on' : count ? 'timing' : 'input off';

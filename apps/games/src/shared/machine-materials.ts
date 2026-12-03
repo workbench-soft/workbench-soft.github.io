@@ -1,3 +1,5 @@
+import type { StatefulSignal } from './machine-stateful-kinds.ts';
+
 export type PartSpec = {
   w: number;
   h: number;
@@ -23,7 +25,7 @@ export type PartSpec = {
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
   timerTicks?: number;
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor';
+  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor' | StatefulSignal;
 };
 
 export function payload(
