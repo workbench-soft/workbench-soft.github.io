@@ -41,7 +41,13 @@ describe('Paint file command boundary', () => {
     expect(commands.undo).toHaveBeenCalledOnce();
     expect(commands.redo).toHaveBeenCalledOnce();
     dispose();
-    for (const element of [elements.newButton, elements.openButton, elements.exportButton, elements.undoButton, elements.redoButton]) {
+    for (const element of [
+      elements.newButton,
+      elements.openButton,
+      elements.exportButton,
+      elements.undoButton,
+      elements.redoButton,
+    ]) {
       expect(element.onclick).toBeNull();
     }
     expect(fileInput.onchange).toBeNull();
