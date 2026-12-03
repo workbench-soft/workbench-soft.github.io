@@ -17,7 +17,16 @@ describe('Shared Canvas raster adapter', () => {
     const remote = new Y.Doc();
     const metadata = createSharedMetadata(doc);
     metadata.initialize({ version: 1, width: 4, height: 4 });
-    metadata.add({ id, name: 'Ink', visible: true, locked: false, opacity: 1, blend: 'source-over', asset: null, order: 0 });
+    metadata.add({
+      id,
+      name: 'Ink',
+      visible: true,
+      locked: false,
+      opacity: 1,
+      blend: 'source-over',
+      asset: null,
+      order: 0,
+    });
     const raster = createSharedRasterDocument(doc);
     const peer = createSharedRasterDocument(remote);
     const adapter = createCanvasRasterAdapter(metadata, raster, () => 'editor');
