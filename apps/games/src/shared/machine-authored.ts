@@ -17,6 +17,7 @@ import { OFFSET_LEVER_MISSIONS } from './machine-authored-offset-levers.ts';
 import { ROTOR_RATIOS } from './machine-authored-rotor-ratios.ts';
 import { HAMSTER_MISSIONS } from './machine-authored-hamster.ts';
 import { FIELD_MISSIONS } from './machine-authored-fields.ts';
+import { ELECTRICAL_TRAINING } from './machine-authored-electrical.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -80,6 +81,7 @@ export const AUTHORED = [
   CLUTCH_MISSION,
   ...FIELD_MISSIONS,
   RACK_MISSION,
+  ...ELECTRICAL_TRAINING,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;
