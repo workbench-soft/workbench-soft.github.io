@@ -29,13 +29,13 @@ export async function enrollMember(
   if (response.status === 403) throw new MembershipError('Room membership is not authorized.');
   if (response.status === 429) throw new MembershipError('Room membership limit reached.');
   if (!response.ok) throw new MembershipError('Room membership unavailable.', response.status >= 500);
-  const member: unknown = await response.json();
+  const member: unknown = await response.json().catch(() => undefined);
   if (!isParticipant(member)) throw new MembershipError('Invalid room membership response.');
   return { participantId: member.participantId, role: member.role };
 }
 
 export function sameMember(expected: Participant | undefined, received: unknown): boolean {
-  if (!expected) return true;
+  if (!expected) return received === undefined;
   return (
     isParticipant(received) && received.participantId === expected.participantId && received.role === expected.role
   );
