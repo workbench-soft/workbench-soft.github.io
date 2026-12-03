@@ -5,6 +5,8 @@ import { paintConnections } from './wire-overlay.ts';
 import { paintSlideTracks } from './slide-overlay.ts';
 import { paintFieldRange } from './field-range.ts';
 import { shape } from './shape.ts';
+import { paintOverlapWarnings } from './overlap-overlay.ts';
+import { defaultOrientation } from '../shared/machine-mechanism-actions.ts';
 import { snapPoint } from './grid-snap.ts';
 
 export function paintGoals(s: EditorState) {
@@ -75,9 +77,10 @@ export function paintParts(s: EditorState, accelerated: boolean) {
       }
     } else shape(s, p);
   }
+  paintOverlapWarnings(s);
   if (s.ghost && s.placement && !s.running) {
     const position = snapPoint(s.ghost, s.gridStep);
-    shape(s, { id: '', kind: s.placement, ...position, a: s.placement === 'ramp' ? 0.3 : 0 }, 0.55);
+    shape(s, { id: '', kind: s.placement, ...position, a: defaultOrientation(s.placement) }, 0.55);
   }
   for (const [id, p] of s.cursors) {
     s.g.fillStyle = 'hsl(' + (parseInt(id.slice(0, 4), 16) % 360) + ' 85% 70%)';
