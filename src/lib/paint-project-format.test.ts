@@ -32,7 +32,9 @@ describe('Paint project format', () => {
     expect(layerMetadata(project.layers[0])).toMatchObject({ layerKey });
     expect(() => validateProject(project, limits)).not.toThrow();
     expect(() => validateProject({ ...project, layers: [...project.layers, ...project.layers] }, limits)).toThrow();
-    expect(() => validateProject({ ...project, layers: [{ ...project.layers[0], layerKey: 'invalid' }] }, limits)).toThrow();
+    expect(() =>
+      validateProject({ ...project, layers: [{ ...project.layers[0], layerKey: 'invalid' }] }, limits),
+    ).toThrow();
     expect(layerMetadata({ ...metadata, png })).not.toHaveProperty('layerKey');
   });
 
