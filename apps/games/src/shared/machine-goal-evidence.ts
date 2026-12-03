@@ -1,5 +1,5 @@
 import type { PhysicsEvent } from './machine-physics-events.ts';
-import { matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
+import { matchesDuration, matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
 
 export const GOAL_EVIDENCE_VERSION = 1;
 export const EVIDENCE_RULE_LIMIT = 32;
@@ -92,19 +92,8 @@ export function matchesGoalEvidence(
   observedTick?: number,
 ): boolean {
   if (truncated || !isGoalEvidence(rule)) return false;
-  const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) => {
-    const end = endTicks?.[index] ?? event.tick;
-    const duration = end - event.tick + 1;
-    return (
-      matches(event, pattern) &&
-      duration >= (pattern.minDuration ?? 1) &&
-      (pattern.maxDuration === undefined ||
-        (observedTick !== undefined &&
-          endTicks?.[index] !== undefined &&
-          end < observedTick &&
-          duration <= pattern.maxDuration))
-    );
-  };
+  const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) =>
+    matches(event, pattern) && matchesDuration(pattern, event.tick, endTicks?.[index], observedTick);
   if (rule.forbidden?.length && events.some((event, index) => rule.forbidden!.some((p) => qualified(event, p, index))))
     return false;
   const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
