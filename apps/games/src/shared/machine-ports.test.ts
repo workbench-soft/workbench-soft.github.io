@@ -32,7 +32,9 @@ describe('Kinetic implicit ports v1', () => {
       { id: 'signal-in', channel: 'wire', direction: 'input', capacity: LIMIT },
       { id: 'axle', channel: 'gear', direction: 'bidirectional' },
     ]);
-    expect(partPorts('ball')).toEqual([]);
+    expect(partPorts('ball')).toEqual([
+      { id: 'rope-load', channel: 'rope', direction: 'load', capacity: LIMIT, offsetX: 0 },
+    ]);
   });
 
   it('uses the shared roles for wire direction and transmission compatibility', () => {
