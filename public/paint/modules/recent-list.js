@@ -27,7 +27,9 @@ export function renderRecentList(list, entries) {
   list.replaceChildren(...rows);
   if (focus) {
     const buttons = [...list.querySelectorAll('button')];
-    const match = buttons.find((button) => button.dataset.project === focus.id && button.dataset.action === focus.action);
+    const match = buttons.find(
+      (button) => button.dataset.project === focus.id && button.dataset.action === focus.action,
+    );
     (match || buttons[0] || list.closest('dialog').querySelector('#recentClose')).focus();
   }
 }

@@ -1226,13 +1226,7 @@
           } catch {
             // Session restoration is optional.
           }
-          if (
-            previousId &&
-            !originalState &&
-            !gesture &&
-            !loadingProject &&
-            recentPanel.has(previousId)
-          ) {
+          if (previousId && !originalState && !gesture && !loadingProject && recentPanel.has(previousId)) {
             await openProject(null, previousId);
           }
           if (!originalState)
