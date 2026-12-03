@@ -22,6 +22,14 @@ describe('Authored engineering challenges', () => {
       for (const [from, to] of puzzle.solutionWires ?? []) {
         if (!applyEdit(design, id, { t: 'link', from, to })) throw Error('Invalid solution wire');
       }
+      for (const wire of design.links) {
+        const incomplete = bodies(design);
+        const remaining = design.links.filter((l) => l !== wire);
+        for (let tick = 0; tick < 600; tick++) {
+          step(incomplete, remaining);
+          if (reached(id, incomplete, (part, kind) => contacted(incomplete, part, kind))) throw Error('Missing wire wins');
+        }
+      }
       const live = bodies(design);
       let won = false;
       let nearest = Infinity;

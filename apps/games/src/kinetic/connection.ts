@@ -4,6 +4,7 @@ import { inspector } from './inspector.ts';
 import { finish } from './pointer-input.ts';
 import { type Incoming } from './protocol.ts';
 import { updateGoalProgress } from './goal-progress.ts';
+import { updateSignalStatus } from './signal-status.ts';
 import { applyState } from './room-state.ts';
 
 export function connect(s: EditorState) {
@@ -44,6 +45,7 @@ export function connect(s: EditorState) {
     } else if (msg.t === 'frame') {
       updateGoalProgress(s, msg.progress);
       s.signals = new Set(msg.signals ?? []);
+      updateSignalStatus(s);
       for (const [id, x, y, a] of msg.live) {
         const p = s.targets.get(id);
         if (p) Object.assign(p, { x, y, a });

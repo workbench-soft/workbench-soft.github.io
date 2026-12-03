@@ -5,6 +5,7 @@ import { el, text } from './dom.ts';
 import { type Tool } from './state.ts';
 import { canAddPart, wireBudget } from '../shared/machine-inventory.ts';
 import { canConnect } from '../shared/machine-wires.ts';
+import { updateSignalStatus } from './signal-status.ts';
 import { updateInventory } from './inventory-ui.ts';
 
 export function inspector(s: EditorState) {
@@ -34,6 +35,7 @@ export function inspector(s: EditorState) {
   el<HTMLButtonElement>('disconnect-selected').disabled =
     !canEdit || !p || !s.design.links.some((l) => l.from === p.id || l.to === p.id);
   updateInventory(s);
+  updateSignalStatus(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
