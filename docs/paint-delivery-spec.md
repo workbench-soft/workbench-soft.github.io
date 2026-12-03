@@ -64,6 +64,9 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 ### P03 — Canvas Engine decomposition (P0; partial; 3,525-line controller remains)
 
 - P03.1: Split remaining large editor-engine.js by document/layers, rendering/compositing, viewport, pointer/gestures, drawing, selection/transforms/text, history, projects/autosave/recovery, import/export, AI/workers, shortcuts and collaboration integration. Reuse existing modules and drawing-core; module names are responsibilities, not mandates to add redundant controllers.
+
+- P03.1 implementation slice: a generic TypeScript history controller owns undo/redo stacks, divergent edits, resize markers and recovered history. Existing memory budget, copy-on-write snapshots and rendering remain unchanged; direct behavior and generated-runtime parity tests cover the extracted responsibility. CI/merge evidence is recorded separately.
+
 - P03.2: Retain Canvas 2D, copy-on-write, dirty rectangles, reusable buffers and gesture batching. Prefer modules at most 100 handwritten lines; eliminate circular dependencies and unnecessary global state.
 - P03.3: Reconcile #426; test unsaved revision tracking, beforeunload, autosave-before-discard success/failure. Replace source-slicing VM tests incrementally with direct imports and behavioral tests.
 
