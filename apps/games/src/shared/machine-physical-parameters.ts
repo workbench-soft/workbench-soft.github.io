@@ -13,6 +13,7 @@ export const PHYSICAL_PARAMETERS = {
   restitution: { unit: 'ratio', min: 0, max: 1 },
   motor: { unit: 'rad/s', min: -30, max: 30 },
   drive: { unit: 'rad/s', min: -30, max: 30 },
+  driveTorque: { unit: 'N m', min: 0.1, max: 1000 },
   belt: { unit: 'm/s', min: -30, max: 30 },
   pivotLimit: { unit: 'rad', min: 0.01, max: Math.PI },
   slideTravel: { unit: 'px', min: 1, max: 8192 },
@@ -21,6 +22,8 @@ export const PHYSICAL_PARAMETERS = {
   winchSpeed: { unit: 'px/s', min: 1, max: 500 },
   winchForce: { unit: 'N', min: 1, max: 1000 },
   winchMinimum: { unit: 'px', min: 40, max: 480 },
+  springFrequency: { unit: 'Hz', min: 0.5, max: 12 },
+  springDamping: { unit: 'ratio', min: 0, max: 1 },
 } as const;
 
 type Parameter = keyof typeof PHYSICAL_PARAMETERS;
@@ -35,6 +38,12 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange(name, spec[name])) return name;
   }
   if (spec.round && spec.w !== spec.h) return 'round dimensions';
+  if (spec.clutch && (spec.transmission !== 'belt' || spec.signal !== 'actuator' || spec.drive !== undefined))
+    return 'clutch configuration';
+  if (spec.driveTorque !== undefined) {
+    if (!inRange('driveTorque', spec.driveTorque)) return 'driveTorque';
+    if (!spec.transmission || spec.drive === undefined) return 'driveTorque motor';
+  }
   for (const name of ['density', 'friction', 'restitution', 'motor', 'drive', 'belt', 'pivotLimit'] as const) {
     const value = spec[name];
     if (value !== undefined && !inRange(name, value)) return name;
@@ -57,6 +66,11 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange('winchForce', spec.winch.force)) return 'winch.force';
     if (!inRange('winchMinimum', spec.winch.minimum)) return 'winch.minimum';
     if (!spec.fixed || spec.motor !== undefined || spec.transmission) return 'winch fixed anchor';
+  }
+  if (spec.spring !== undefined) {
+    if (!spec.spring || !inRange('springFrequency', spec.spring.frequency)) return 'spring.frequency';
+    if (!inRange('springDamping', spec.spring.damping)) return 'spring.damping';
+    if (!spec.fixed || spec.motor !== undefined || spec.transmission || spec.winch) return 'spring fixed anchor';
   }
   return undefined;
 }

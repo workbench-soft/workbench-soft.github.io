@@ -6,7 +6,7 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
-  if (kind === 'hamster') return undefined;
+  if (kind === 'hamster' || kind === 'switchedHamster') return undefined;
   if (spec.transmission) return rotorGeometry(spec);
   if (spec.signal === 'not') return new TorusGeometry(10, 3, 8, 16);
   if (spec.signal === 'and' || spec.signal === 'or') {
@@ -30,6 +30,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
+  if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
   if (spec.winch) return new CylinderGeometry(14, 14, 8, 24).rotateX(Math.PI / 2);
   if (kind === 'liftingBlock') {
     const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));

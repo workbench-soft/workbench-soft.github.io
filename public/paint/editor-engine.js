@@ -85,6 +85,13 @@ import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
+import {
+  constrainViewport,
+  zoomViewport,
+  fitViewportGeometry,
+  imagePoint,
+  measurePinch,
+} from './modules/viewport-geometry.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
@@ -379,8 +386,10 @@ const layerActions = {
       layers = toggleLayer(layers, id, property);
     }),
 };
-const renderLayerList = createLayerList($('layerList'), layerActions);
-const layerPort = publishLayerPort(document, layerActions);
+let renderLayerList = createLayerList($('layerList'), layerActions);
+const layerPort = publishLayerPort(document, layerActions, () => {
+  renderLayerList = null;
+});
 function layerControlState() {
   const item = activeLayer();
   return {
@@ -395,7 +404,7 @@ function layerControlState() {
 function refreshLayerControls() {
   const state = layerControlState();
   layerControlsPort?.update(state);
-  if ($('layerBlend').hasAttribute('data-paint-react')) return;
+  if (layerControlsPort?.isReactOwned()) return;
   $('layerBlend').value = state.blend;
   $('layerOpacity').value = state.opacity;
   $('layerOpacityValue').textContent = state.opacity + '%';
@@ -406,7 +415,7 @@ function refreshLayerControls() {
 }
 function renderLayers(refreshActive = false) {
   if (refreshActive) layerBounds.invalidate(activeLayer().canvas);
-  if (!$('layerList').hasAttribute('data-paint-react')) renderLayerList(layers, activeId, refreshActive);
+  renderLayerList?.(layers, activeId, refreshActive);
   layerPort.update(layers, activeId, refreshActive);
   const item = activeLayer();
   refreshLayerControls();
@@ -475,16 +484,7 @@ const layerControls = {
   openProjectFile: (file) => openProject(file),
   blends: layerBlends,
 };
-bindNativeLayerControls($, layerControls);
-$('layerFile').onchange = (e) => {
-  openFile(e.target.files[0], true);
-  e.target.value = '';
-};
-$('projectFile').onchange = (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (file) openProject(file);
-};
+const releaseNativeLayerControls = bindNativeLayerControls($, layerControls);
 function saveProject() {
   if (gesture || loadingProject) return;
   settleOpacity();
@@ -796,9 +796,9 @@ function viewCenter() {
 }
 function constrainView() {
   // Keep a small part of the document reachable even after a long drag.
-  const margin = Math.min(32, viewportWidth / 2, viewportHeight / 2);
-  viewX = Math.max(margin - image.width * zoom, Math.min(viewportWidth - margin, viewX));
-  viewY = Math.max(margin - image.height * zoom, Math.min(viewportHeight - margin, viewY));
+  const next = constrainViewport({ x: viewX, y: viewY }, zoom, { width: viewportWidth, height: viewportHeight }, image);
+  viewX = next.x;
+  viewY = next.y;
 }
 function paintView() {
   viewFrame = 0;
@@ -855,12 +855,11 @@ function flushView() {
 function setZoom(z, anchor = viewCenter(), destination = anchor) {
   if (gesture || (touchNavigation && !pinch) || !Number.isFinite(z)) return;
   viewportMotion.stop();
-  const next = Math.max(0.01, Math.min(8, z));
-  if (next === zoom && anchor.x === destination.x && anchor.y === destination.y) return;
-  const ratio = next / zoom;
-  viewX = destination.x - (anchor.x - viewX) * ratio;
-  viewY = destination.y - (anchor.y - viewY) * ratio;
-  zoom = next;
+  const next = zoomViewport({ x: viewX, y: viewY }, zoom, z, anchor, destination);
+  if (!next) return;
+  viewX = next.x;
+  viewY = next.y;
+  zoom = next.zoom;
   fitMode = false;
   constrainView();
   scheduleView();
@@ -905,18 +904,15 @@ function fit() {
   viewportWidth = viewport.clientWidth;
   viewportHeight = viewport.clientHeight;
   const inset = advancedValue('rulersEnabled') ? 24 : 0;
-  zoom = Math.max(
-    0.01,
-    Math.min(1, (viewportWidth - 24 - inset) / image.width, (viewportHeight - 24 - inset) / image.height),
-  );
-  viewX = (viewportWidth + inset - image.width * zoom) / 2;
-  viewY = (viewportHeight + inset - image.height * zoom) / 2;
+  const next = fitViewportGeometry({ width: viewportWidth, height: viewportHeight }, image, inset);
+  zoom = next.zoom;
+  viewX = next.x;
+  viewY = next.y;
   fitMode = true;
   flushView();
 }
 function point(e) {
-  const p = localPoint(e);
-  return { x: (p.x - viewX) / zoom, y: (p.y - viewY) / zoom };
+  return imagePoint(localPoint(e), { x: viewX, y: viewY }, zoom);
 }
 function resizeViewport() {
   if (gesture || touches.size) return;
@@ -2193,10 +2189,7 @@ function shouldDeferTouch(e) {
 }
 function pinchMetrics() {
   const [a, b] = [...touches.values()];
-  return {
-    center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
-    distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
-  };
+  return measurePinch(a, b);
 }
 viewport.addEventListener('pointerdown', (e) => {
   if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
@@ -3498,7 +3491,7 @@ fileCommandPort = publishFileCommandPort(
   { canUndo: history.canUndo, canRedo: history.canRedo },
   releaseNativeFileCommands,
 );
-layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
+layerControlsPort = publishLayerControls(document, layerControls, layerControlState(), releaseNativeLayerControls);
 aiDialog.publish(document, inpaintActions, aiFormState);
 upscaleDialog.publish(
   document,

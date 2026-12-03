@@ -5,12 +5,16 @@ import { MECHANICAL } from './machine-authored-transmissions.ts';
 import { LOGIC } from './machine-authored-logic.ts';
 import { CIRCUITS } from './machine-authored-circuits.ts';
 import { POWERED } from './machine-authored-powered.ts';
+import { CLUTCH_MISSION } from './machine-authored-clutch.ts';
+import { SPRING_MISSIONS } from './machine-authored-springs.ts';
+import { TORQUE_MISSIONS } from './machine-authored-torque.ts';
 import { WINCH_MISSIONS } from './machine-authored-winch.ts';
 import { HOIST_MISSION } from './machine-authored-hoist.ts';
 import { LINEAR_MISSIONS } from './machine-authored-linear.ts';
 import { ROPE_MISSION } from './machine-authored-rope.ts';
 import { OFFSET_LEVER_MISSIONS } from './machine-authored-offset-levers.ts';
 import { ROTOR_RATIOS } from './machine-authored-rotor-ratios.ts';
+import { HAMSTER_MISSIONS } from './machine-authored-hamster.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -68,6 +72,10 @@ export const AUTHORED = [
   ...LINEAR_MISSIONS,
   HOIST_MISSION,
   ...WINCH_MISSIONS,
+  ...HAMSTER_MISSIONS,
+  ...SPRING_MISSIONS,
+  ...TORQUE_MISSIONS,
+  CLUTCH_MISSION,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

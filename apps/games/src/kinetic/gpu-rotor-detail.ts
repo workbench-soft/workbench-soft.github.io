@@ -8,6 +8,7 @@ export function rotorGeometry(spec: PartSpec) {
     new TorusGeometry(radius * 0.72, 2, 8, 32),
     new CylinderGeometry(6, 6, 7, 20).rotateX(Math.PI / 2),
   ];
+  if (spec.clutch) pieces.push(new TorusGeometry(13, 3, 8, 24));
   const count = spec.transmission === 'gear' ? Math.round(spec.w / 5) : 4;
   for (let i = 0; i < count; i++) {
     const length = spec.transmission === 'gear' ? 7 : radius * 0.55;

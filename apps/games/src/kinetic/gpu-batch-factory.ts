@@ -28,7 +28,7 @@ export function createBatch(scene: Scene, kind: Kind, metal: MeshStandardMateria
   const part = PARTS[kind];
   const depth = part.sphere ? part.w : 15;
   let geometry: BufferGeometry;
-  if (kind === 'hamster') geometry = cageGeometry();
+  if (kind === 'hamster' || kind === 'switchedHamster') geometry = cageGeometry();
   else if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
   else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
   else geometry = new BoxGeometry(part.w, part.h, depth);

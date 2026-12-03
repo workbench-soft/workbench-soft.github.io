@@ -7,6 +7,8 @@ export type EventPattern = Readonly<{
   type: PhysicsEvent['type'];
   sourceId: string;
   targetId: string;
+  sourcePort?: 'signal-out';
+  targetPort?: 'signal-in';
   minTick?: number;
   maxTick?: number;
 }>;
@@ -30,9 +32,11 @@ function tick(value: unknown): value is number {
 
 function pattern(value: unknown): value is EventPattern {
   if (!object(value)) return false;
-  const { type, sourceId, targetId, minTick, maxTick } = value;
+  const { type, sourceId, targetId, sourcePort, targetPort, minTick, maxTick } = value;
   return (
-    (type === 'contact' || type === 'field') &&
+    (type === 'signal-high'
+      ? sourcePort === 'signal-out' && targetPort === 'signal-in'
+      : (type === 'contact' || type === 'field') && sourcePort === undefined && targetPort === undefined) &&
     id(sourceId) &&
     id(targetId) &&
     sourceId !== targetId &&
@@ -58,6 +62,7 @@ function matches(event: PhysicsEvent, rule: EventPattern) {
     event.type === rule.type &&
     event.sourceId === rule.sourceId &&
     event.targetId === rule.targetId &&
+    (event.type !== 'signal-high' || (event.sourcePort === rule.sourcePort && event.targetPort === rule.targetPort)) &&
     event.tick >= (rule.minTick ?? 1) &&
     event.tick <= (rule.maxTick ?? Number.MAX_SAFE_INTEGER)
   );

@@ -1,7 +1,24 @@
-import { describe, expect, it } from 'vitest';
-import { createLayerPresentation } from '../../../public/paint/modules/layer-command-port.js';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { describe, expect, it, vi } from 'vitest';
+import { createLayerPresentation, publishLayerPort } from '../../../public/paint/modules/layer-command-port.js';
 
 describe('Paint layer presentation', () => {
+  it('releases native layer rows exactly once while keeping snapshots live', () => {
+    const target = new EventTarget();
+    const release = vi.fn();
+    const published = publishLayerPort(target, {}, release);
+    const receive = vi.fn();
+    awaitPaintPort(target, 'layer-port', receive);
+    const port = receive.mock.calls[0][0];
+    expect(published.isReactOwned()).toBe(false);
+    port.claimReact();
+    port.claimReact();
+    expect(release).toHaveBeenCalledOnce();
+    expect(published.isReactOwned()).toBe(true);
+    published.update([{ id: 1, name: 'Ink', visible: true, locked: false, canvas: {} }], 1, false);
+    expect(port.getState().rows[0].name).toBe('Ink');
+  });
+
   it('keeps unchanged rows stable and refreshes only the affected thumbnail', () => {
     const presentation = createLayerPresentation();
     const layers = [

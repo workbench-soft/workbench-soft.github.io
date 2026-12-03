@@ -19,6 +19,12 @@ export function paintRotor(g: CanvasRenderingContext2D, p: Part) {
   g.beginPath();
   g.arc(0, 0, 6, 0, Math.PI * 2);
   g.fill();
+  if (spec.clutch) {
+    g.strokeStyle = '#f7e8b3';
+    g.beginPath();
+    g.arc(0, 0, 13, 0.3, Math.PI - 0.3);
+    g.stroke();
+  }
   if (spec.drive !== undefined) {
     g.strokeStyle = '#f7e8b3';
     g.strokeRect(-9, -9, 18, 18);

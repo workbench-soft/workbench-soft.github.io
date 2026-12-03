@@ -21,7 +21,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   connectSprings(world, entries, links);
   const updateWinches = connectRopes(world, entries, links);
   connectHoists(world, entries, links);
-  connectTransmissions(world, entries, links, items);
+  const updateClutches = connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
   trackImpacts(world, items);
   const signals = configureSignals(world, entries, items, links);
@@ -32,6 +32,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     entries,
     updateFields: () => {
       signals();
+      updateClutches();
       fields();
       updateWinches();
     },

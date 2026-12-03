@@ -3,6 +3,7 @@ import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
 import { paintHoistLink } from './hoist-overlay.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
+import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
 import { PARTS } from '../shared/machine.ts';
 
@@ -15,7 +16,8 @@ export function paintConnections(s: EditorState) {
     const b = s.current.get(l.to);
     if (!a || !b) continue;
     if (isTransmission(l)) {
-      paintTransmission(g, a, b, l, s.scale);
+      const disengaged = [a, b].some((p) => PARTS[p.kind].clutch && !s.signals.has(p.id));
+      paintTransmission(g, a, b, l, s.scale, disengaged);
       continue;
     }
     if (isHoistType(l.type)) {
@@ -24,6 +26,10 @@ export function paintConnections(s: EditorState) {
     }
     if (l.type === 'rope') {
       paintRope(g, a, b, l.length, s.scale);
+      continue;
+    }
+    if (!l.type && (PARTS[a.kind].spring || PARTS[b.kind].spring)) {
+      paintSpring(g, a, b, s.scale);
       continue;
     }
     const wire = l.type === 'wire';

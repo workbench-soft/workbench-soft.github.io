@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
+import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
@@ -25,11 +26,19 @@ const { chromium } = require('playwright');
 const axe = require.resolve('axe-core/axe.min.js');
 const { server, url } = await startPaintServer();
 let browser;
+let offline;
 try {
-  browser = await chromium.launch({ headless: true });
+  if (process.env.PAINT_BROWSER_OFFLINE === '1') offline = await startOfflineProxy(url);
+  browser = await chromium.launch({ headless: true, proxy: offline?.proxy });
+  await offline?.verify(browser);
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
+  const networkErrors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  page.on('requestfailed', (request) => networkErrors.push(request.url() + ': ' + request.failure()?.errorText));
+  page.on('response', (response) => {
+    if (response.status() >= 400) networkErrors.push(response.status() + ' ' + response.url());
+  });
   await page.addInitScript(() => {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     window.paintWrites = [];
@@ -42,7 +51,7 @@ try {
   await page
     .waitForFunction(() => document.querySelector('#layerList .layer-row'), undefined, { timeout: 10000 })
     .catch((error) => {
-      throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
+      throw new Error('Paint initialization failed: ' + [...errors, ...networkErrors].join('; '), { cause: error });
     });
   if (process.env.PAINT_BROWSER_DIST === '1') {
     assert.equal(await page.locator('header[data-paint-shell="header"]').count(), 1);
@@ -197,5 +206,6 @@ try {
   console.log('Paint browser checks passed');
 } finally {
   await browser?.close();
+  offline?.close();
   server.close();
 }

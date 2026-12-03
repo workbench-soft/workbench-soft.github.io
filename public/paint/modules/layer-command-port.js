@@ -50,11 +50,17 @@ export function createLayerPresentation() {
   };
 }
 
-export function publishLayerPort(target, actions) {
+export function publishLayerPort(target, actions, releaseNative = () => {}) {
   const presentation = createLayerPresentation();
   const listeners = new Set();
+  let reactOwned = false;
   const port = {
     actions,
+    claimReact() {
+      if (reactOwned) return;
+      reactOwned = true;
+      releaseNative();
+    },
     getState: presentation.getState,
     subscribe(listener) {
       listeners.add(listener);
@@ -63,6 +69,7 @@ export function publishLayerPort(target, actions) {
   };
   registerPaintPort(target, 'layer-port', port);
   return {
+    isReactOwned: () => reactOwned,
     update(layers, activeId, refreshActive) {
       if (!presentation.update(layers, activeId, refreshActive)) return;
       for (const listener of listeners) listener(port.getState());
