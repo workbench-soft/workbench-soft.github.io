@@ -31,7 +31,8 @@ export function inspector(s: EditorState) {
   el<HTMLSelectElement>('level').disabled = !s.connected;
   const wireCount = s.design.links.filter((l) => l.type === 'wire').length;
   text('wire-count', wireCount + ' / ' + wireBudget(s.level));
-  el<HTMLButtonElement>('disconnect-selected').disabled = !canEdit || !p || !s.design.links.some((l) => l.from === p.id || l.to === p.id);
+  el<HTMLButtonElement>('disconnect-selected').disabled =
+    !canEdit || !p || !s.design.links.some((l) => l.from === p.id || l.to === p.id);
   updateInventory(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');
