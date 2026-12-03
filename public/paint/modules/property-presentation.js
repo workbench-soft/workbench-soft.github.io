@@ -11,6 +11,7 @@ export function toolOptionVisibility(tool, selection) {
     inpaintOptions: tool !== 'inpaint',
     textOptions: tool !== 'text',
     selectionModeOption: !selection && !['wand', 'smart'].includes(tool),
+    selectionFeatherOption: !selection && !['wand', 'smart'].includes(tool),
     smartControls: tool !== 'smart',
     moveAutoSelectOption: tool !== 'transform',
     featherOption: tool !== 'clone',

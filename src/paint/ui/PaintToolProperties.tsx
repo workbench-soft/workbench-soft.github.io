@@ -24,6 +24,10 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
         Mode
         {controls?.advanced('selectionMode') ?? <InitialAdvancedSetting id="selectionMode" />}
       </label>
+      <label id="selectionFeatherOption" hidden={controls?.hidden.selectionFeatherOption ?? true}>
+        Selection feather (px)
+        {controls?.advanced('selectionFeather') ?? <InitialAdvancedSetting id="selectionFeather" />}
+      </label>
       <PaintInpaintOptions controls={controls} />
       <PaintRangeField id="brushFeather" controls={controls} />
       <PaintRangeField id="feather" hidden controls={controls} />

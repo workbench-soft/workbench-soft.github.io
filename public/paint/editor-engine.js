@@ -1127,7 +1127,10 @@ function clearMask() {
   smartPickedLayer = null;
   renderOverlay();
 }
-function applySelection(draw, mode) {
+function selectionFeatherRadius() {
+  return Math.max(0, Math.min(64, Math.round(Number(advancedValue('selectionFeather')) || 0)));
+}
+function applySelection(draw, mode, radius = 0) {
   smartSelectionLayer = null;
   smartPickedLayer = null;
   smartRequest++;
@@ -1135,7 +1138,14 @@ function applySelection(draw, mode) {
   mc.save();
   if (mode === 'replace') mc.clearRect(0, 0, mask.width, mask.height);
   mc.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
-  draw(mc);
+  if (radius > 0) {
+    // Feather each new operand, not the accumulated mask: existing coverage stays intact.
+    const operand = makeCanvas();
+    operand.width = mask.width;
+    operand.height = mask.height;
+    draw(operand.getContext('2d'));
+    mc.drawImage(featherMask(operand, radius), 0, 0);
+  } else draw(mc);
   mc.restore();
   selected = true;
   updateSelectionBounds();
@@ -1298,7 +1308,7 @@ function wand(p, mode) {
     pixels = tc.createImageData(w, h);
   for (let i = 0; i < bits.length; i++) pixels.data[i * 4 + 3] = bits[i];
   tc.putImageData(pixels, 0, 0);
-  applySelection((c) => c.drawImage(tmp, 0, 0), mode);
+  applySelection((c) => c.drawImage(tmp, 0, 0), mode, selectionFeatherRadius());
   say('Magic selection active. Shift adds; use Selection mode to subtract.');
 }
 let transformBounds = null;
@@ -1392,6 +1402,7 @@ function smartSelect(p, mode) {
   setAdvancedField('smartY', { value: String(Math.floor(p.y)) });
   smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
   refreshSmartCursor();
+  const radius = selectionFeatherRadius();
   const id = ++smartRequest;
   const version = smartImageVersion;
   const layerId = activeId;
@@ -1457,9 +1468,9 @@ function smartSelect(p, mode) {
       for (let i = 0; i < data.mask.length; i++) pixels.data[i * 4 + 3] = data.mask[i];
       pc.putImageData(pixels, 0, 0);
       finishSmart('Object selected.');
-      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
+      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
       // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-      smartSelectionLayer = selected && mode === 'replace' ? activeId : null;
+      smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
       say(
         selected
           ? data.fallback
@@ -2261,11 +2272,15 @@ function finishGesture(e, cancel = false) {
   }
   if (selections.has(g.kind)) {
     if (!cancel)
-      applySelection((c) => {
-        selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
-        c.fillStyle = '#fff';
-        c.fill();
-      }, g.mode);
+      applySelection(
+        (c) => {
+          selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
+          c.fillStyle = '#fff';
+          c.fill();
+        },
+        g.mode,
+        selectionFeatherRadius(),
+      );
     else renderOverlay();
   } else if (cancel) {
     restore(g.documentBefore);

@@ -61,6 +61,25 @@ export async function verifySelectionMask(browser, url) {
     await page.locator('#redo').click();
     assert.deepEqual(await pixel(page, 500, 200), red);
     assert.deepEqual(await pixel(page, 200, 200), white);
+    await page.locator('#deselect').click();
+    await page.locator('[data-tool="rectSelect"]').click();
+    await page.locator('#selectionFeather').fill('12');
+    await select('rectSelect', 'replace', { x: 100, y: 350 }, { x: 300, y: 550 });
+    await page.locator('#selectionFeather').fill('0');
+    await select('rectSelect', 'add', { x: 650, y: 350 }, { x: 750, y: 450 });
+    await page.locator('[data-tool="rect"]').click();
+    await page.locator('#filled').check();
+    await drag(page, { x: 60, y: 320 }, { x: 800, y: 580 });
+    assert.deepEqual(await pixel(page, 90, 450), white, 'feather does not expand selection');
+    const edge = await pixel(page, 101, 450);
+    assert.ok(edge[1] > 0 && edge[1] < 255, 'feather produces partial coverage');
+    assert.deepEqual(await pixel(page, 200, 450), red, 'feather leaves deep interior opaque');
+    assert.deepEqual(await pixel(page, 700, 400), red, 'unfeathered addition remains opaque');
+    await page.locator('#undo').click();
+    assert.deepEqual(await pixel(page, 101, 450), white, 'feathered drawing undo');
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 101, 450), edge, 'feathered drawing redo');
+    console.log('Selection feather preserves partial coverage, hard bounds and independent operands');
     console.log(
       'Combined rectangular, elliptical and freehand selection masks preserve holes, antialiasing and history',
     );
