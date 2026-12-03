@@ -18,7 +18,12 @@ class MemoryStorage implements RoomStorage {
   }
 }
 
-const hooks = { hasPeers: () => false, broadcast: () => {}, changed: () => {}, victory: () => {} };
+const hooks = {
+  hasPeers: () => false,
+  broadcast: () => undefined,
+  changed: () => undefined,
+  victory: () => undefined,
+};
 const id = (i: number) => '00000000-0000-4000-8000-' + String(i).padStart(12, '0');
 const edit = (expectedRev: number, n = 1): EditEnvelope => ({
   t: 'edit-command',
