@@ -8,6 +8,7 @@ export class RunClock {
   tick = 0;
   private elapsed = 0;
   private started?: number;
+  private lagReported = false;
 
   prepare() {
     this.runId ??= crypto.randomUUID();
@@ -31,6 +32,15 @@ export class RunClock {
     return Math.min(MAX_STEPS_PER_FRAME, this.pendingSteps);
   }
 
+  stepsForFrame() {
+    const pending = this.pendingSteps;
+    if (pending > MAX_STEPS_PER_FRAME && !this.lagReported) {
+      this.lagReported = true;
+      console.warn('Kinetic simulation catch-up limit reached', { pendingTicks: pending });
+    }
+    return Math.min(MAX_STEPS_PER_FRAME, pending);
+  }
+
   start() {
     this.prepare();
     this.started ??= Date.now();
@@ -46,6 +56,7 @@ export class RunClock {
     this.elapsed = 0;
     this.tick = 0;
     this.runId = undefined;
+    this.lagReported = false;
   }
 
   restore(runId: string, tick: number, elapsedMs: number) {
