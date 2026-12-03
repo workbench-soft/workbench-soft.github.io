@@ -33,7 +33,10 @@ describe('Selection move with background repair', () => {
 });
 
 describe('Alt temporary tool', () => {
-  const code = html.slice(html.indexOf('      function syncTemporaryTool('), html.indexOf('      function trackClonePointer('));
+  const code = html.slice(
+    html.indexOf('      function syncTemporaryTool('),
+    html.indexOf('      function trackClonePointer('),
+  );
 
   function setup(initial: string, last = 'brush') {
     return runInNewContext(`

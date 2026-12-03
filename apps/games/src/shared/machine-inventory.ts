@@ -5,10 +5,12 @@ export function inventorySnapshot(parts: Part[], level: number) {
   const inventory = getLevel(level)?.inventory;
   const total = Math.max(0, Math.min(LIMIT - parts.length, partBudget(level) - usedParts(parts)));
   const counts = new Map<Kind, number>();
-  if (inventory) for (const part of parts) {
-    if (!locked(part.id)) counts.set(part.kind, (counts.get(part.kind) ?? 0) + 1);
-  }
-  return (kind: Kind) => inventory ? Math.max(0, Math.min(total, (inventory[kind] ?? 0) - (counts.get(kind) ?? 0))) : total;
+  if (inventory)
+    for (const part of parts) {
+      if (!locked(part.id)) counts.set(part.kind, (counts.get(part.kind) ?? 0) + 1);
+    }
+  return (kind: Kind) =>
+    inventory ? Math.max(0, Math.min(total, (inventory[kind] ?? 0) - (counts.get(kind) ?? 0))) : total;
 }
 
 export function remaining(parts: Part[], level: number, kind: Kind): number {

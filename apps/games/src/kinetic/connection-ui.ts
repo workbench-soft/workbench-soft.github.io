@@ -9,11 +9,15 @@ export function updateConnectionControls(s: EditorState) {
   const first = s.design.parts.find((part) => part.id === s.firstLink);
   const enabled = s.connected && !s.running;
   const available = enabled && canConnect(s.design.links, s.level);
-  const compatible = !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
+  const compatible =
+    !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
   el<HTMLButtonElement>('link').disabled = !available;
   const connect = el<HTMLButtonElement>('connect-selected');
   connect.disabled = !available || !compatible;
-  text('connect-selected', first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part');
+  text(
+    'connect-selected',
+    first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part',
+  );
   text('connection-status', first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '');
   el('connection-status').hidden = !first;
   text('wire-count', s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level));
