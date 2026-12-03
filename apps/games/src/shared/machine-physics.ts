@@ -2,6 +2,7 @@ import { DistanceJoint, World } from 'planck';
 import { STEP, WORLD, type Body, type Link } from './machine.ts';
 import { trackImpacts } from './machine-impacts.ts';
 import { trackContacts } from './machine-contacts.ts';
+import { beginEventTick } from './machine-physics-events.ts';
 import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
 import { connectTransmissions } from './machine-transmission-physics.ts';
@@ -55,6 +56,7 @@ export function step(items: Body[], links: Link[]) {
     simulation = createSimulation(items, links);
     simulations.set(items, simulation);
   }
+  beginEventTick(items);
   simulation.updateFields();
   simulation.world.step(STEP);
   for (const { model, body } of simulation.entries) {
