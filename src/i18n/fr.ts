@@ -884,8 +884,8 @@ const fr: Catalog = {
     },
     games: {
       tagline: 'Des jeux de société pour amis et famille, sans inscription.',
-      lede: 'Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus.',
-      links: ['Tous les jeux', 'Devine le dessin', 'Téléphone dessiné', "Duel d'indices"],
+      lede: 'Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus. Construisez ensemble des réactions en chaîne dans Kinetic Studio.',
+      links: ['Tous les jeux', 'Devine le dessin', 'Téléphone dessiné', "Duel d'indices", 'Kinetic Studio'],
       groups: [
         {
           features: [

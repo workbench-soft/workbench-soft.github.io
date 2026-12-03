@@ -806,8 +806,8 @@ const nb: Catalog = {
     },
     games: {
       tagline: 'Festspill for familie og venner, uten registrering.',
-      lede: 'Del en romlenke og tegn, gjett eller gi ledetråder på mobil og i nettleser. Barnemodus er inkludert.',
-      links: ['Alle spillene', 'Gjett tegningen', 'Tegnetelefon', 'Hintduell'],
+      lede: 'Del en romlenke og tegn, gjett eller gi ledetråder på mobil og i nettleser. Barnemodus er inkludert. Bygg kjedereaksjoner sammen i Kinetic Studio.',
+      links: ['Alle spillene', 'Gjett tegningen', 'Tegnetelefon', 'Hintduell', 'Kinetic Studio'],
       groups: [
         {
           features: [

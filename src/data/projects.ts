@@ -1441,7 +1441,7 @@ export const projects: Project[] = [
     code: 'GAM',
     name: 'Workbench Games',
     tagline: 'Instant party games for friends and family, no sign-up required.',
-    lede: 'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games.',
+    lede: 'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games. Build chain reactions together in Kinetic Studio.',
     platforms: ['Web'],
     stack: ['Astro', 'Preact', 'Cloudflare Workers', 'Durable Objects'],
     links: [
@@ -1449,6 +1449,7 @@ export const projects: Project[] = [
       { href: 'https://games.workbench-soft.com/games/guess-the-drawing/', label: 'Guess the drawing' },
       { href: 'https://games.workbench-soft.com/games/drawing-telephone/', label: 'Drawing telephone' },
       { href: 'https://games.workbench-soft.com/games/clue-duel/', label: 'Clue duel' },
+      { href: 'https://games.workbench-soft.com/games/kinetic/', label: 'Kinetic Studio' },
     ],
     groups: [
       {

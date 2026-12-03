@@ -859,8 +859,8 @@ const es: Catalog = {
     },
     games: {
       tagline: 'Juegos de fiesta para amigos y familia, sin registro.',
-      lede: 'Comparte un enlace de sala y dibuja, adivina o da pistas desde el móvil o navegador. Incluye modo infantil.',
-      links: ['Todos los juegos', 'Adivina el dibujo', 'Teléfono dibujado', 'Duelo de pistas'],
+      lede: 'Comparte un enlace de sala y dibuja, adivina o da pistas desde el móvil o navegador. Incluye modo infantil. Construye reacciones en cadena con tus amigos en Kinetic Studio.',
+      links: ['Todos los juegos', 'Adivina el dibujo', 'Teléfono dibujado', 'Duelo de pistas', 'Kinetic Studio'],
       groups: [
         {
           features: [
