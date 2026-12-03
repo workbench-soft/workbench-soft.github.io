@@ -31,6 +31,8 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | u
     const routes = evidence.sequence === undefined ? evidence.alternatives : [evidence.sequence];
     for (const rule of [...routes.flat(), ...(evidence.forbidden ?? [])]) {
       if (!known.has(rule.sourceId) || !known.has(rule.targetId)) return 'unknown evidence endpoint';
+      // Players receive fresh UUIDs, not the IDs of the reference recipe.
+      if (!ids.has(rule.sourceId) || !ids.has(rule.targetId)) return 'evidence endpoint requires a locked part';
     }
   }
   return undefined;

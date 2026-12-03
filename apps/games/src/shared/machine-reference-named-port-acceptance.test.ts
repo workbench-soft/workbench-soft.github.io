@@ -19,6 +19,7 @@ const fixture: Authored = mission(
     { ...part('challenge-on', 'manualSwitch', 100, 100), switchOn: true },
     { ...part('challenge-off', 'manualSwitch', 100, 200), switchOn: false },
     part('challenge-motor', 'switchedWheel', 500, 100),
+    part('challenge-latch', 'setResetLatch', 300, 100),
   ],
   [
     {
@@ -33,7 +34,7 @@ const fixture: Authored = mission(
           {
             type: 'signal-high',
             sourceId: 'challenge-on',
-            targetId: 'solution-latch',
+            targetId: 'challenge-latch',
             sourcePort: 'signal-out',
             targetPort: 'set',
           },
@@ -41,14 +42,14 @@ const fixture: Authored = mission(
       },
     },
   ],
-  { setResetLatch: 1 },
-  [part('solution-latch', 'setResetLatch', 300, 100)],
+  {},
+  [],
 );
 fixture.level.wires = 3;
 fixture.solutionWires = [
-  ['challenge-off', 'solution-latch', 'reset'],
-  ['challenge-on', 'solution-latch', 'set'],
-  ['solution-latch', 'challenge-motor'],
+  ['challenge-off', 'challenge-latch', 'reset'],
+  ['challenge-on', 'challenge-latch', 'set'],
+  ['challenge-latch', 'challenge-motor'],
 ];
 
 describe('W02 authoritative named-port reference acceptance', () => {
@@ -60,8 +61,8 @@ describe('W02 authoritative named-port reference acceptance', () => {
     expect(await verifyAuthoredReference(fixtureId, 60)).toEqual(solved);
 
     const swapped = structuredClone(fixture);
-    swapped.solutionWires![0] = ['challenge-off', 'solution-latch', 'set'];
-    swapped.solutionWires![1] = ['challenge-on', 'solution-latch', 'reset'];
+    swapped.solutionWires![0] = ['challenge-off', 'challenge-latch', 'set'];
+    swapped.solutionWires![1] = ['challenge-on', 'challenge-latch', 'reset'];
     const failed = await verifyReference(fixtureId, swapped, 60);
     expect(failed.won).toBe(false);
     expect(failed.referenceRevision).not.toBe(solved.referenceRevision);
