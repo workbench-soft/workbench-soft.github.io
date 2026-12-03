@@ -6,6 +6,7 @@ import type { MachinePhase } from '../src/shared/machine-phase.ts';
 import { FrameSender } from './machine-frame-sender.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
+import { RunMetrics } from './machine-run-metrics.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 
 const TIMEOUT_NOTICE = {
@@ -20,6 +21,7 @@ export class MachineSimulation {
   readonly clock = new RunClock();
   private timer: ReturnType<typeof setInterval> | null = null;
   private readonly frames = new FrameSender();
+  private readonly metrics = new RunMetrics();
   private lastCheckpoint = 0;
 
   get phase(): MachinePhase {
@@ -56,6 +58,7 @@ export class MachineSimulation {
     this.running = true;
     this.recoveryNotice = undefined;
     this.clock.start();
+    this.metrics.start();
     this.lastCheckpoint = Date.now();
     this.timer = setInterval(() => this.advance(design, level, hooks), 1000 / 15);
   }
@@ -67,10 +70,14 @@ export class MachineSimulation {
       hooks.changed();
       return;
     }
+    const pending = this.clock.pendingSteps;
     const steps = this.clock.stepsForFrame();
     for (let i = 0; i < steps; i++) {
       this.clock.tick++;
-      if (advanceRun(this.live, design, level)) {
+      const start = performance.now();
+      const won = advanceRun(this.live, design, level);
+      this.metrics.tick(performance.now() - start);
+      if (won) {
         this.won = true;
         this.stop();
         hooks.victory();
@@ -78,6 +85,7 @@ export class MachineSimulation {
       }
     }
     this.frames.send(this.live, this.outcome, hooks.broadcast);
+    this.metrics.frame(pending, this.frames.lastPayloadBytes);
     if (Date.now() - this.lastCheckpoint >= 4000) {
       this.lastCheckpoint = Date.now();
       hooks.checkpoint?.();
@@ -85,6 +93,7 @@ export class MachineSimulation {
   }
 
   stop() {
+    this.metrics.flush('stop');
     this.clock.stop();
     if (this.timer !== null) clearInterval(this.timer);
     this.timer = null;
