@@ -16,9 +16,9 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
     setSelected('');
     setMessage('');
     try {
-      const records = await onLoad();
-      setMessage(records.length ? records.length + ' rejected edits retained locally.' : 'No rejected edits saved.');
-      setRecords(records);
+      const loaded = await onLoad();
+      setMessage(loaded.length ? loaded.length + ' rejected edits retained locally.' : 'No rejected edits saved.');
+      setRecords(loaded);
     } catch {
       setMessage('Could not read saved edits. Please try again.');
     } finally {
