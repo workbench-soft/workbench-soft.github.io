@@ -1,0 +1,48 @@
+# Paint React cutover verification
+
+Checkpoint: 2026-12-04. Compiled public and local editor migration changes are merged; physical Windows acceptance is **not verified**. The P01/P02/P19 requirements in [the delivery spec](paint-delivery-spec.md) remain normative.
+
+## Merged implementation evidence
+
+| PR | Change | Pages | Browser quality |
+| --- | --- | --- | --- |
+| [#673](https://github.com/workbench-soft/workbench-soft.github.io/pull/673) | Native AI listener release | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47228943213) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47228943016) |
+| [#677](https://github.com/workbench-soft/workbench-soft.github.io/pull/677) | Export ownership | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229070408) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229070492) |
+| [#680](https://github.com/workbench-soft/workbench-soft.github.io/pull/680) | Recent ownership | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229544988) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229544784) |
+| [#681](https://github.com/workbench-soft/workbench-soft.github.io/pull/681) | Recovery ownership | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229780869) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47229780236) |
+| [#683](https://github.com/workbench-soft/workbench-soft.github.io/pull/683) | No Export bootstrap | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230193304) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230193231) |
+| [#686](https://github.com/workbench-soft/workbench-soft.github.io/pull/686) | Recent markup-independent startup | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230340345) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230340530) |
+| [#688](https://github.com/workbench-soft/workbench-soft.github.io/pull/688) | AI markup-independent startup | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230778769) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230778648) |
+| [#690](https://github.com/workbench-soft/workbench-soft.github.io/pull/690) | No Recent bootstrap | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230836463) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47230836416) |
+| [#692](https://github.com/workbench-soft/workbench-soft.github.io/pull/692) | Shared startup and page lifecycle | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231310409) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231310191) |
+| [#694](https://github.com/workbench-soft/workbench-soft.github.io/pull/694) | Final compiled dialog bootstrap removed | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231251320) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231251529) |
+| [#696](https://github.com/workbench-soft/workbench-soft.github.io/pull/696) | Export React fields only | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231525142) | [Pass](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47231525091) |
+
+These are PR checks, not a claim that every subsequent main deployment passed. Verify the latest deployed revision separately. Browser quality exercises standalone, compiled public, and compiled local with a denying external-network proxy. It is not physical Windows or live AI inference acceptance.
+
+## Physical Windows acceptance
+
+Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
+
+```powershell
+mise x -- node scripts/paint-local.ts
+```
+
+Confirm the editor at `http://127.0.0.1:47825/paint/`. Record both Git revisions, Windows version and browser version. Create and edit a uniquely named test project, save it locally, open another project, and confirm Recent lists the test project. Verify model-cache status and, if configured, private AI availability online. Close the browser tab and the Paint server window before testing restart.
+
+Disconnect external internet (keep loopback functional), then run from the same workspace root:
+
+```powershell
+mise x -- node scripts/paint-local.ts --offline
+```
+
+- [ ] Cold restart succeeds without a fetch, install or build; the server identifies the cached React revision at `/__paint_local`.
+- [ ] Restore the test project from Recent and verify existing recovery projects remain present.
+- [ ] Brush, eraser, selection, move, layers, opacity, undo/redo, keyboard and file pickers work.
+- [ ] Local repair, floating Inpaint, Upscale dialog and model-cache state work; cached inference is tested if available.
+- [ ] Export PNG/JPEG and reopen the exported file; project export/import preserves layers and metadata.
+- [ ] Missing online AI availability is reported clearly and does not prevent local editing.
+- [ ] Close and repeat offline startup, including project recovery.
+- [ ] Reconnect, launch normally and verify the latest production public build with its corresponding revision.
+
+Record pass/fail per item, revisions, environment and any limitations. Do not record untested cached model inference as passing. If a check fails, retain the native fallback and file a reproducible defect. Only after P19 evidence is reviewed should the standalone HTML, source-only launcher path and native adapters be removed in coordinated PRs.

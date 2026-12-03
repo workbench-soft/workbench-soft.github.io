@@ -22,8 +22,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 | ID  | Status  | Delivered / outstanding acceptance                                                                                                                           |
 | --- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| P01 | partial | React surfaces and controlled dialogs/fields; remaining complete shared startup, real local parity and final interaction verification.                       |
-| P02 | partial | Direct header/sidebar, consolidated dialogs, no per-field portals; remaining native/bootstrap adapters, shared lifecycle and standalone fallback retirement. |
+| P01 | partial | React surfaces, controlled dialogs/fields and shared startup merged; real local parity and final interaction verification remain.                       |
+| P02 | partial | Direct header/sidebar, consolidated dialogs and bootstrap-free compiled dialogs; standalone fallback retirement remains gated on P19. |
 | P03 | partial | Engine entry and extracted primitives exist; decompose 3,525-line controller, reconcile #426, replace source-slicing tests.                                  |
 | P04 | partial | Typed UI command/state ports; finish explicit metadata/defaults, status, worker and engine boundaries.                                                       |
 | P05 | partial | Drawing tools exist; audit pixel fidelity, input latency, missing tools and shared parity.                                                                   |
@@ -188,6 +188,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 - P18.4: Test offline divergence, repeated reconnect, duplicate delivery, partial failure, server restart, all clients closed and fresh browser restore; compare canonical metadata and rendered pixels across peers.
 
 ### P19 — Local/public parity (P0; partial)
+
+See [React cutover verification and Windows acceptance](paint-react-cutover.md) for the latest merged migration evidence and the remaining physical-device gate.
 
 - P19.1 (partial): Keep one compiled Astro/React UI and engine via paint:build and workspace launcher; workspace #430 merged, adding explicit offline launch of commit-matched compiled output (Windows Checks 47074406986). Actual Windows startup and disconnected device acceptance remain unverified. Preserve local launch workflow and existing formats.
 - P19.2 (partial): Test tool, AI mode/fallback, recovery, export/import, keyboard and worker parity; distinguish deliberate environment limitations from regressions. The local compiled browser suite now has an external-network denial mode under review: browser-wide denying proxy, explicit loopback bypass and a probe proving external HTTP requests reach the proxy. This is automated browser evidence only, not physical Windows acceptance or a test of uncached AI model downloads.
