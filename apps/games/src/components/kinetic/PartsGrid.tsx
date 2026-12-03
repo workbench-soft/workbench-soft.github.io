@@ -17,7 +17,7 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
   return (
     <>
       <div class="library-filter">
-        <label for="parts-search">Find parts</label>
+        <label htmlFor="parts-search">Find parts</label>
         <input
           id="parts-search"
           type="search"
@@ -62,7 +62,7 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
             <small data-stock>{label}</small>
           </button>
         ))}
-        {!visible.length && <p role="status">No matching parts. Change the filters.</p>}
+        {!visible.length && <output>No matching parts. Change the filters.</output>}
       </div>
     </>
   );
