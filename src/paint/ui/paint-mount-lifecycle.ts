@@ -1,18 +1,5 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 
-const directPorts = new Set([
-  'file-port',
-  'viewport-port',
-  'editor-status',
-  'tool-palette',
-  'layer-controls',
-  'layer-port',
-  'tool-settings',
-  'advanced-settings',
-  'property-actions',
-  'property-presentation',
-]);
-
 type Dispose = () => void;
 
 // A persisted page remains live in the back/forward cache.
@@ -38,7 +25,6 @@ export function connectPaintPort<T>(
   name: string,
   mount: (port: T) => Dispose | void,
 ): Dispose {
-  const ready = 'paint:' + name + '-ready';
   let attached = false;
   let disposed = false;
   let cleanup: Dispose | void;
@@ -46,27 +32,15 @@ export function connectPaintPort<T>(
   const stop = onPaintPageExit(lifetime, () => {
     disposed = true;
     disconnect?.();
-    target.removeEventListener(ready, request);
     cleanup?.();
   });
   function receive(port: T) {
     if (attached || disposed) return;
     attached = true;
-    target.removeEventListener(ready, request);
     cleanup = mount(port);
     if (disposed) cleanup?.();
   }
-  function request() {
-    if (!attached && !disposed) {
-      target.dispatchEvent(new CustomEvent('paint:request-' + name, { detail: receive }));
-    }
-  }
-  if (directPorts.has(name)) {
-    disconnect = awaitPaintPort<T>(target, name, receive);
-    if (disposed) disconnect();
-  } else {
-    target.addEventListener(ready, request);
-    request();
-  }
+  disconnect = awaitPaintPort<T>(target, name, receive);
+  if (disposed) disconnect();
   return stop;
 }
