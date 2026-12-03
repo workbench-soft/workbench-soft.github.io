@@ -3,12 +3,32 @@ import { text } from './dom.ts';
 import { inspector } from './inspector.ts';
 import { finish } from './pointer-input.ts';
 import { type Incoming } from './protocol.ts';
-import { updateGoalProgress } from './goal-progress.ts';
-import { updateSignalStatus } from './signal-status.ts';
+import { applyRoomEvent } from './connection-events.ts';
 import { applyState } from './room-state.ts';
 import { rememberRoom } from './room-resume.ts';
+import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
+import { reconnect, denyMembership } from './connection-retry.ts';
 
-export function connect(s: EditorState) {
+export async function connect(s: EditorState) {
+  if (s.connecting || s.membershipDenied || s.socket) return;
+  s.connecting = true;
+  try {
+    const member = await enrollMember(s.room, new URL(location.href));
+    if (s.member && !sameMember(s.member, member)) {
+      denyMembership(s, 'Room identity changed. Reload to recover your session.');
+      return;
+    }
+    s.member = member;
+    openSocket(s);
+  } catch (error) {
+    if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
+    else reconnect(s, () => connect(s));
+  } finally {
+    s.connecting = false;
+  }
+}
+
+function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
   const socket = new WebSocket(
@@ -16,11 +36,12 @@ export function connect(s: EditorState) {
   );
   s.socket = socket;
   socket.addEventListener('open', () => {
-    s.retry = 0;
     text('status', 'Synchronizing…');
     inspector(s);
   });
   socket.addEventListener('close', () => {
+    if (s.socket !== socket) return;
+    s.socket = undefined;
     s.connected = false;
     s.running = false;
     s.signals.clear();
@@ -30,11 +51,12 @@ export function connect(s: EditorState) {
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
-    text('status', 'Reconnecting…');
-    setTimeout(() => connect(s), Math.min(10000, 700 * 2 ** Math.min(s.retry++, 4)));
+    if (!s.membershipDenied) reconnect(s, () => connect(s));
   });
   socket.addEventListener('error', () => socket.close());
+  let welcomed = false;
   socket.addEventListener('message', (event) => {
+    if (s.socket !== socket || s.membershipDenied) return;
     let msg: Incoming;
     try {
       msg = JSON.parse(String(event.data)) as Incoming;
@@ -42,34 +64,22 @@ export function connect(s: EditorState) {
       return;
     }
     if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'welcome') s.own = msg.id;
+    if (msg.t === 'welcome') {
+      if (!sameMember(s.member, msg.member)) {
+        denyMembership(s, 'Room identity could not be verified. Reload to try again.');
+        socket.close(1000);
+        return;
+      }
+      s.own = msg.id;
+      welcomed = true;
+    }
+    if (!welcomed) return;
     if (msg.t === 'state') {
       if (s.connected && !s.won && msg.won) s.sound.victory();
+      s.retry = 0;
       if (!s.connected) rememberRoom(s.room);
       applyState(s, msg);
-    } else if (msg.t === 'frame') {
-      s.sound.impact(msg.impact ?? 0);
-      updateGoalProgress(s, msg.progress);
-      const signals = msg.signals ?? [];
-      if (signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id))) {
-        s.signals = new Set(signals);
-        updateSignalStatus(s);
-      }
-      for (const [id, x, y, a] of msg.live) {
-        const p = s.targets.get(id);
-        if (p) Object.assign(p, { x, y, a });
-      }
-    } else if (msg.t === 'cursor' && msg.id !== s.own) {
-      s.cursors.set(msg.id, { x: msg.x, y: msg.y, at: performance.now() });
-      clearTimeout(s.cursorExpiry);
-      s.cursorExpiry = setTimeout(s.invalidate, 3050);
-    } else if (msg.t === 'leave') {
-      s.cursors.delete(msg.id);
-    } else if (msg.t === 'notice') {
-      text('notice', msg.message);
-    } else if (msg.t === 'peers') {
-      text('people', msg.count + ' online');
-    }
+    } else applyRoomEvent(s, msg);
     s.invalidate();
   });
 }
