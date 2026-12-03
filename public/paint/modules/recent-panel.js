@@ -13,7 +13,9 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
   function busy(value) {
     pending = value;
     list.setAttribute('aria-busy', String(value));
-    for (const button of [close, more]) button.setAttribute('aria-disabled', String(value));
+    for (const button of [close, more, ...list.querySelectorAll('button')]) {
+      button.setAttribute('aria-disabled', String(value));
+    }
   }
   async function refresh() {
     const token = ++request;
@@ -21,7 +23,10 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       const result = await load();
       if (token !== request) return entries.length;
       entries = result;
-      if (dialog.open) view.update(entries);
+      if (dialog.open) {
+        view.update(entries);
+        if (pending) busy(true);
+      }
       if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
       return entries.length;
     } catch (error) {
@@ -54,10 +59,9 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       const success = await (removing ? onRemove : onOpen)(button.dataset.project);
       if (success && !removing) popup.dismiss();
       else if (success) status('Recent project removed.');
-      else status(removing ? 'Removal cancelled.' : 'Project was not opened. Check the editor status for details.');
-    } catch {
-      onError();
-      status(removing ? 'Could not remove this project. Try again.' : 'Could not open this project.');
+      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+    } catch (error) {
+      status(removing ? 'Could not remove this project. Try again.' : error.message || 'Could not open this project.');
     } finally {
       busy(false);
     }

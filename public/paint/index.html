@@ -507,12 +507,14 @@
         <div id="smartControls" hidden>
           <label>
             Recognition
-            <select id="smartMethod">
-              <option value="fast">Fast (text, logos, shapes)</option>
+            <select id="smartMethod" aria-describedby="smartHelp">
+              <option value="fast">Fast (text, logos, illustrations)</option>
               <option value="ai">AI (complex photos)</option>
             </select>
           </label>
-          <p class="guide">Click an object or use arrows then Enter. Fast recognition needs no AI download.</p>
+          <p id="smartHelp" class="guide">
+            Click an object or use arrows then Enter. Fast recognition needs no AI download. Use AI for complex photos.
+          </p>
           <label for="smartX">Object X (px)</label>
           <input id="smartX" type="number" min="0" step="1" value="0" required />
           <label for="smartY">Object Y (px)</label>
@@ -1316,6 +1318,7 @@
           return true;
         } catch (err) {
           say(err.message || 'Could not open project.');
+          if (draftId && $('recoveryPanel').open) throw err;
         } finally {
           loadingProject = false;
           scheduleRecovery();
@@ -1959,7 +1962,9 @@
       function finishSmart(message) {
         clearTimeout(smartTimeout);
         smartPending = false;
-        if (document.activeElement === $('smartCancel')) $('smartSelectPoint').focus();
+        if (document.activeElement === $('smartCancel')) {
+          (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
+        }
         $('smartCancel').disabled = true;
         $('smartProgress').textContent = message;
       }
@@ -2055,12 +2060,14 @@
             smartSelectionLayer = selected ? activeId : null;
             say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
           };
+          const method = $('smartMethod').value;
           clearTimeout(smartTimeout);
-          smartTimeout = setTimeout(() => failed('The local model did not respond.'), 180000);
+          smartTimeout = setTimeout(() => {
+            if (valid()) failed('Recognition timed out.');
+          }, method === 'ai' ? 180000 : 15000);
           smartPending = true;
           $('smartCancel').disabled = false;
           $('smartProgress').textContent = 'Identifying object…';
-          const method = $('smartMethod').value;
           say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
           const prompt = { id, key, w: pw, h: ph, x, y, method };
           if (smartSentKey === key) {
@@ -3805,7 +3812,7 @@
           smartSentKey = null;
         }
         say(
-          $('smartMethod').value === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click a text or object.',
+          $('smartMethod').value === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.',
         );
       };
       $('smartSelectPoint').onclick = () => {
