@@ -21,6 +21,7 @@ import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
+import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
@@ -128,7 +129,10 @@ const image = $('image'),
   viewport = $('viewport');
 const alignment = createAlignmentOverlay(viewport, stage);
 const rasterTransforms = createRasterTransformCache();
-const layerBounds = createLayerBoundsCache((canvas) => rasterTransforms.bounds(canvas) || pixelBounds(canvas));
+const textBounds = createTextBoundsCache();
+const layerBounds = createLayerBoundsCache(
+  (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas) || pixelBounds(canvas),
+);
 const manualGuides = createManualGuides(stage, alignment, () => ({
   zoom,
   width: image.width,
@@ -755,6 +759,12 @@ function restore(state) {
   smartPickedLayer = null;
   revision = state.revision;
   layers = state.layers.slice();
+  for (const item of layers) {
+    if (item.text) {
+      textBounds.remember(item.canvas, item.text);
+      layerBounds.invalidate(item.canvas);
+    }
+  }
   activeId = state.activeId;
   bindActive();
   source = null;
@@ -1542,10 +1552,11 @@ function textCanvas(metadata) {
   c.translate(metadata.x, metadata.y);
   if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
   else c.scale(metadata.sx, metadata.sy);
-  c.font = (metadata.italic ? 'italic ' : '') + (metadata.bold ? 'bold ' : '') + metadata.size + 'px ' + metadata.font;
+  c.font = textFont(metadata);
   c.fillStyle = metadata.color;
   c.textBaseline = 'top';
   metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
+  textBounds.remember(canvas, metadata);
   return canvas;
 }
 async function editText(create) {
@@ -1727,10 +1738,10 @@ function moveTransform(g, p, preserve, bypass) {
     replaceActive({ canvas: textCanvas(text), text });
   } else {
     drawRasterTransform(ctx, g.rasterSource.canvas, composeAffine(matrix, prior), region, g.rasterSource.bounds);
+    rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
   }
-  rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
   g.bounds = bounds;
-  renderDocument(region);
+  renderDocument(originalText ? null : region);
   // Move has no raster selection overlay; only the DOM frame changes.
   refreshTransformFrame();
 }
