@@ -740,6 +740,7 @@
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
+      import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
       import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
@@ -1614,7 +1615,8 @@
       }
       function wheelNavigation(e, now) {
         if (gesture || touches.size) return;
-        if (tool === 'clone') clonePointer = { clientX: e.clientX, clientY: e.clientY };
+        clonePointer = { clientX: e.clientX, clientY: e.clientY };
+        hoverLock.axis = null;
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
         const dx = e.deltaX * unit,
           dy = e.deltaY * unit;
@@ -1683,11 +1685,12 @@
       const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
       function modifierHints(t) {
         const hints = [];
-        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift', 'Add to selection']);
+        if (t !== 'hand') hints.push(['shift', 'Shift', 'Lock cursor to 45°']);
+        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift + click', 'Add to selection']);
         else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
-          hints.push(['shift', 'Shift', 'Equal sides']);
-        else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep ratio / snap rotation']);
-        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45° before dragging']);
+          hints.push(['shift', 'Shift + drag', 'Equal sides']);
+        else if (t === 'transform') hints.push(['shift', 'Shift + drag', 'Keep ratio / snap rotation']);
+        else if (t === 'hand') hints.push(['shift', 'Shift + drag', 'Lock pan direction']);
         hints.push(['alt', altKey, 'Temporarily switch Move / previous tool']);
         if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['command', commandKey, 'Draw from center']);
@@ -1725,23 +1728,12 @@
         commandHeld = !!(e.ctrlKey || e.metaKey);
         setAltHeld(!!e.altKey);
         if (changed) refreshModifierHints();
-        if (shiftChanged && !gesture) refreshCloneIndicators();
+        if (shiftChanged && !gesture) refreshCloneIndicators(false);
       }
       function hoverPoint() {
         if (gesture) return null;
         const p = clonePointer && shiftHeld && !space && !touches.size && tool !== 'hand' ? point(clonePointer) : null;
-        if (!p || p.x < 0 || p.y < 0 || p.x >= image.width || p.y >= image.height) {
-          hoverLock.axis = null;
-          return null;
-        }
-        const projected = directionalPoint(hoverLock, p, true, p);
-        const origin = hoverLock.axis.origin;
-        const dx = projected.x - origin.x;
-        const dy = projected.y - origin.y;
-        const edge = (start, delta, limit) =>
-          delta > 0 ? (limit - 0.000001 - start) / delta : delta < 0 ? -start / delta : Infinity;
-        const t = Math.max(0, Math.min(1, edge(origin.x, dx, image.width), edge(origin.y, dy, image.height)));
-        return { x: origin.x + dx * t, y: origin.y + dy * t };
+        return projectHoverPoint(hoverLock, p, image.width, image.height, directionalPoint);
       }
       function placeCloneIndicator(el, p, diameter) {
         el.style.left = p.x * zoom + 'px';
@@ -1749,7 +1741,7 @@
         el.style.width = diameter * zoom + 'px';
         el.style.height = diameter * zoom + 'px';
       }
-      function refreshCloneIndicators() {
+      function refreshCloneIndicators(updateHandles = true) {
         const active = tool === 'clone';
         const picking = active && sampling && !gesture;
         const cursor = $('cloneCursor');
@@ -1772,7 +1764,10 @@
         }
         const axisCursor = $('axisCursor');
         const constrained =
-          hover || (gesture?.constrained && gesture.last && (gesture.kind !== 'clone' || cursor.hidden));
+          hover ||
+          ((gesture?.constrained || hasPointerOffset(gesture?.pointerOffset)) &&
+            gesture?.last &&
+            (gesture.kind !== 'clone' || cursor.hidden));
         axisCursor.hidden = !constrained;
         if (!axisCursor.hidden) {
           const p =
@@ -1798,8 +1793,10 @@
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
         else if (tool === 'transform') stage.style.cursor = 'move';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
-        refreshSelectionHandles();
-        refreshTransformFrame();
+        if (updateHandles) {
+          refreshSelectionHandles();
+          refreshTransformFrame();
+        }
       }
       function syncTemporaryTool() {
         if (gesture || touches.size) return;
@@ -1818,10 +1815,18 @@
         syncTemporaryTool();
         refreshModifierHints();
       }
+      let hoverFrame = null;
+      function scheduleHoverRefresh() {
+        if (hoverFrame !== null) return;
+        hoverFrame = requestAnimationFrame(() => {
+          hoverFrame = null;
+          if (!gesture) refreshCloneIndicators(false);
+        });
+      }
       function trackClonePointer(e) {
         clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
         syncModifiers(e);
-        if (!gesture && (tool === 'clone' || shiftHeld || hoverLock.axis)) refreshCloneIndicators();
+        if (!gesture && (tool === 'clone' || shiftHeld || hoverLock.axis)) scheduleHoverRefresh();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
@@ -2788,10 +2793,7 @@
         g.last ??= g.kind === 'pan' ? { x: e.clientX, y: e.clientY } : g.start;
         g.constrained = e.shiftKey;
         if (e.shiftKey && incrementalDrag(g) && !g.axis) g.axis = { origin: g.last, angle: null };
-        if (g.kind !== 'pan') {
-          const raw = point(e);
-          g.pointerOffset = { x: g.start.x - raw.x, y: g.start.y - raw.y };
-        }
+        if (g.kind !== 'pan') g.pointerOffset = pointerOffset(g.start, point(e));
         refreshCloneIndicators();
       }
       function move(e, deferPreview = false) {
@@ -2815,8 +2817,7 @@
           g.last = p;
           return;
         }
-        let p = point(e);
-        if (g.pointerOffset) p = { x: p.x + g.pointerOffset.x, y: p.y + g.pointerOffset.y };
+        let p = offsetPoint(point(e), g.pointerOffset);
         if (g.kind === 'transform') {
           if (g.handle < 0 && !g.rotate) p = directionalPoint(g, p, e.shiftKey, g.start);
           moveTransform(g, p, e.shiftKey);
@@ -2940,9 +2941,10 @@
           hoverLock.axis = null;
         } else if (g.kind !== 'pan') {
           clonePointer = { clientX: e.clientX, clientY: e.clientY };
-          if (e.shiftKey && g.axis) hoverLock.axis = g.axis;
+          hoverLock.axis = e.shiftKey ? (g.axis ?? null) : null;
         }
         if (g.kind === 'pan') {
+          hoverLock.axis = null;
           if (cancel) clonePointer = null;
           else if (e.pointerType !== 'touch') clonePointer = { clientX: e.clientX, clientY: e.clientY };
           flushView();
@@ -4267,10 +4269,12 @@
           if (e.key !== 'Shift' || g.constrained === e.shiftKey) return;
           g.constrained = e.shiftKey;
           g.axis = e.shiftKey ? { origin: g.last, angle: null } : null;
-          if (!e.shiftKey && g.kind === 'pan') {
-            g.x = g.lastEvent.clientX;
-            g.y = g.lastEvent.clientY;
-            g.last = { x: g.x, y: g.y };
+          if (!e.shiftKey) {
+            if (g.kind === 'pan') {
+              g.x = g.lastEvent.clientX;
+              g.y = g.lastEvent.clientY;
+              g.last = { x: g.x, y: g.y };
+            } else g.pointerOffset = pointerOffset(g.last, point(g.lastEvent));
           }
           refreshCloneIndicators();
           return;
