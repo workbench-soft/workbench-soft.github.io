@@ -42,13 +42,13 @@ export function RoomRoster({ room }: { room: string }) {
         ))}
       </ul>
       {selected && (
-        <div role="group" aria-label="Confirm access revocation">
+        <fieldset aria-label="Confirm access revocation">
           <p>Revoke this participant's access and disconnect them?</p>
           <button type="button" disabled={busy} onClick={() => void refresh(selected)}>Confirm revoke</button>
           <button type="button" disabled={busy} onClick={() => setSelected('')}>Cancel</button>
-        </div>
+        </fieldset>
       )}
-      <p role="status">{status}</p>
+      <output>{status}</output>
     </section>
   );
 }
