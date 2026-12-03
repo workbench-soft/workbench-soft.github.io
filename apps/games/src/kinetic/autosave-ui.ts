@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { AutosaveRecovery } from '../components/kinetic/AutosaveRecovery.tsx';
-import { decodeAutosave, publicAutosaveRoom, type Autosave } from './autosave-record.ts';
+import { publicAutosaveRoom, type Autosave } from './autosave-record.ts';
+import { captureAutosave } from './autosave-capture.ts';
 import { openAutosaves } from './autosave-storage.ts';
 import { openBackups } from './blueprint-backup-storage.ts';
 import { exportBackup } from './blueprint-backup-file.ts';
@@ -74,19 +75,7 @@ function mount(s: EditorState) {
   return () => {
     if (!s.connected || !s.revision || s.revision.rev <= lastRev) return;
     try {
-      pending = decodeAutosave({
-        schemaVersion: 1,
-        room: s.room,
-        rev: s.revision.rev,
-        backup: {
-          schemaVersion: 1,
-          catalogVersion: 1,
-          name: 'Workshop autosave ' + s.room.slice(0, 8),
-          savedAt: Date.now(),
-          level: s.level,
-          design: s.design,
-        },
-      });
+      pending = captureAutosave(s, s.revision.rev);
       lastRev = pending.rev;
       void pump();
     } catch {
