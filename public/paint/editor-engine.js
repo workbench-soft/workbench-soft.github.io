@@ -386,8 +386,10 @@ const layerActions = {
       layers = toggleLayer(layers, id, property);
     }),
 };
-const renderLayerList = createLayerList($('layerList'), layerActions);
-const layerPort = publishLayerPort(document, layerActions);
+let renderLayerList = createLayerList($('layerList'), layerActions);
+const layerPort = publishLayerPort(document, layerActions, () => {
+  renderLayerList = null;
+});
 function layerControlState() {
   const item = activeLayer();
   return {
@@ -402,7 +404,7 @@ function layerControlState() {
 function refreshLayerControls() {
   const state = layerControlState();
   layerControlsPort?.update(state);
-  if ($('layerBlend').hasAttribute('data-paint-react')) return;
+  if (layerControlsPort?.isReactOwned()) return;
   $('layerBlend').value = state.blend;
   $('layerOpacity').value = state.opacity;
   $('layerOpacityValue').textContent = state.opacity + '%';
@@ -413,7 +415,7 @@ function refreshLayerControls() {
 }
 function renderLayers(refreshActive = false) {
   if (refreshActive) layerBounds.invalidate(activeLayer().canvas);
-  if (!$('layerList').hasAttribute('data-paint-react')) renderLayerList(layers, activeId, refreshActive);
+  renderLayerList?.(layers, activeId, refreshActive);
   layerPort.update(layers, activeId, refreshActive);
   const item = activeLayer();
   refreshLayerControls();
@@ -482,16 +484,7 @@ const layerControls = {
   openProjectFile: (file) => openProject(file),
   blends: layerBlends,
 };
-bindNativeLayerControls($, layerControls);
-$('layerFile').onchange = (e) => {
-  openFile(e.target.files[0], true);
-  e.target.value = '';
-};
-$('projectFile').onchange = (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (file) openProject(file);
-};
+const releaseNativeLayerControls = bindNativeLayerControls($, layerControls);
 function saveProject() {
   if (gesture || loadingProject) return;
   settleOpacity();
@@ -3498,7 +3491,7 @@ fileCommandPort = publishFileCommandPort(
   { canUndo: history.canUndo, canRedo: history.canRedo },
   releaseNativeFileCommands,
 );
-layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
+layerControlsPort = publishLayerControls(document, layerControls, layerControlState(), releaseNativeLayerControls);
 aiDialog.publish(document, inpaintActions, aiFormState);
 upscaleDialog.publish(
   document,

@@ -17,6 +17,7 @@ export type LayerActionId =
   | 'layerDown';
 
 export type LayerControlsPort = {
+  claimReact?: () => void;
   commands: {
     actions: Record<LayerActionId, () => void>;
     setBlend: (blend: string) => void;

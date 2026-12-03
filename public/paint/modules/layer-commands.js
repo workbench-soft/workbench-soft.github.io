@@ -19,11 +19,33 @@ export const layerBlends = [
 ];
 
 export function bindNativeLayerControls($, commands) {
-  for (const [id, run] of Object.entries(commands.actions)) $(id).onclick = () => run();
+  const stops = [];
+  function bind(node, event, run) {
+    node[event] = run;
+    stops.push(() => {
+      if (node[event] === run) node[event] = null;
+    });
+  }
+  for (const [id, run] of Object.entries(commands.actions)) bind($(id), 'onclick', () => run());
   const blend = $('layerBlend');
   const opacity = $('layerOpacity');
-  blend.onchange = () => commands.setBlend(blend.value);
-  opacity.oninput = () => commands.setOpacity(Number(opacity.value));
-  opacity.onchange = commands.commitOpacity;
-  opacity.onblur = commands.commitOpacity;
+  bind(blend, 'onchange', () => commands.setBlend(blend.value));
+  bind(opacity, 'oninput', () => commands.setOpacity(Number(opacity.value)));
+  bind(opacity, 'onchange', commands.commitOpacity);
+  bind(opacity, 'onblur', commands.commitOpacity);
+  const layerFile = $('layerFile');
+  const projectFile = $('projectFile');
+  bind(layerFile, 'onchange', () => {
+    const file = layerFile.files[0];
+    layerFile.value = '';
+    if (file) commands.openLayerFile(file);
+  });
+  bind(projectFile, 'onchange', () => {
+    const file = projectFile.files[0];
+    projectFile.value = '';
+    if (file) commands.openProjectFile(file);
+  });
+  return () => {
+    for (const stop of stops.splice(0)) stop();
+  };
 }
