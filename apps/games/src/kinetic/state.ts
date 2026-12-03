@@ -10,7 +10,6 @@ export type Cursor = { x: number; y: number; at: number };
 export class EditorState {
   connected = false;
   activePointer: number | null = null;
-  partListKey = '';
   retry = 0;
   running = false;
   level = -1;
