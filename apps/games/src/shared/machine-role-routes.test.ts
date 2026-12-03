@@ -45,6 +45,34 @@ describe('W02 role-bound interaction routes', () => {
     );
   });
 
+  it('requires the role-bound drive rather than another drive supplying the same rotation', () => {
+    const drive = part(placed.id, 'gearDrive', 480, 300);
+    const receiver = part('challenge-receiver', 'gearLarge', 560, 300);
+    const alternate = part('challenge-drive', 'gearDrive', 640, 300);
+    const powered: Level = {
+      title: 'Powered role',
+      description: 'Drive the receiver with the placed motor.',
+      parts: [receiver, alternate],
+      budget: 1,
+      inventory: { gearDrive: 1 },
+      transmissions: 1,
+      evidenceRoles: [{ id: 'role-drive', kind: 'gearDrive' }],
+      goals: [{ kind: 'spin', id: receiver.id, x: 560, y: 300, spin: -1.8, viaIds: ['role-drive'] }],
+    };
+    const parts = [receiver, alternate, drive];
+    const actual = simulate({
+      parts,
+      links: [{ id: 'gear', type: 'gear', from: drive.id, to: receiver.id, length: 80 }],
+    });
+    expect(evaluateLevelGoals(powered, actual)).toBe(true);
+    const bypass = simulate({
+      parts,
+      links: [{ id: 'gear', type: 'gear', from: alternate.id, to: receiver.id, length: 80 }],
+    });
+    expect(bypass[0].spin).toBeCloseTo(-2, 1);
+    expect(evaluateLevelGoals(powered, bypass)).toBe(false);
+  });
+
   it('preserves route order and rejects unbound or malformed selectors', () => {
     const roles = new Map([['role-beam', placed.id]]);
     expect(bindRouteIds(['challenge-other', 'role-beam'], roles)).toEqual([other.id, placed.id]);
