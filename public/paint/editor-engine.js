@@ -2495,7 +2495,9 @@ function openFile(file, asLayer = false) {
         const y = (image.height - h * scale) / 2;
         let original = null;
         if (scale < 1) {
-          const current = new Set(layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)));
+          const current = new Set(
+            layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
+          );
           const pixels = [...current].reduce((sum, surface) => sum + surface.width * surface.height, 0);
           if (pixels + w * h + image.width * image.height > maxLayerPixels) {
             say('Not enough layer memory to preserve the original image.');
