@@ -27,7 +27,8 @@ describe('Connection picker model', () => {
   it('clears a deleted connection instead of selecting a different one', () => {
     const options = linkOptions(design, 'b');
     expect(validLinkSelection(options, 'wire')).toBe('wire');
-    expect(validLinkSelection(options.filter((item) => item.id !== 'wire'), 'wire')).toBe('');
+    const remaining = options.filter((item) => item.id !== 'wire');
+    expect(validLinkSelection(remaining, 'wire')).toBe('');
     expect(validLinkSelection(linkOptions(design, 'c'), 'wire')).toBe('');
   });
 });
