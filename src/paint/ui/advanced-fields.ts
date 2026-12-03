@@ -1,6 +1,8 @@
 import type { AdvancedField } from './advanced-settings-types';
 
-export function describeAdvancedField(input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): AdvancedField {
+export function describeAdvancedField(
+  input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+): AdvancedField {
   const base = {
     id: input.id,
     describedBy: input.getAttribute('aria-describedby') ?? undefined,

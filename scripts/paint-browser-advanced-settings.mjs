@@ -11,6 +11,7 @@ export async function verifyAdvancedSettings(browser, url) {
     await page.locator('#textBold').check();
     await page.locator('#textItalic').check();
     await text.focus();
+    await page.keyboard.press('End');
     await page.keyboard.press('b');
     assert.equal(await text.inputValue(), 'Hello Paintb');
     assert.equal(await page.locator('[data-tool="text"]').getAttribute('aria-pressed'), 'true');
