@@ -16,7 +16,10 @@ export function AdvancedSetting({ field, port, store }: Props) {
     'aria-describedby': field.describedBy,
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       const input = event.currentTarget;
-      port.apply(field.id, input instanceof HTMLInputElement && input.type === 'checkbox' ? input.checked : input.value);
+      port.apply(
+        field.id,
+        input instanceof HTMLInputElement && input.type === 'checkbox' ? input.checked : input.value,
+      );
     },
     disabled,
     required: field.required,
