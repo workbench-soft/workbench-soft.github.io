@@ -2455,7 +2455,7 @@
           syncTemporaryTool();
         }
       }
-      $('centerMoveLayer').onclick = () => {
+      function centerMoveLayer() {
         if (tool !== 'transform' || gesture || loadingProject || selected || !canEdit()) return;
         const b = layerBounds.get(activeLayer().canvas);
         if (!b) return;
@@ -2475,7 +2475,7 @@
           { x: (image.width - b.w) / 2, y: (image.height - b.h) / 2 },
         );
         stage.focus({ preventScroll: true });
-      };
+      }
       function finishTransform(g, cancel) {
         if (g.documentBefore) {
           if (cancel || !g.changed) restore(g.documentBefore);
@@ -3935,6 +3935,7 @@
       };
       $('all').onclick = selectAll;
       $('invert').onclick = invert;
+      $('centerMoveLayer').onclick = centerMoveLayer;
       $('smartCancel').onclick = cancelSmart;
       $('smartMethod').onchange = () => {
         if (smartPending) cancelSmart();
