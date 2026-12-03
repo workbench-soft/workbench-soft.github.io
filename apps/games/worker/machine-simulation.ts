@@ -7,12 +7,8 @@ import { FrameSender } from './machine-frame-sender.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import { RunMetrics } from './machine-run-metrics.ts';
-import { reportOverload, type RunHooks } from './machine-run-hooks.ts';
+import { TIMEOUT_NOTICE, reportOverload, type RunHooks } from './machine-run-hooks.ts';
 
-const TIMEOUT_NOTICE = {
-  t: 'notice',
-  message: 'Time limit reached. Reset the machine or edit your design to try again.',
-};
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
