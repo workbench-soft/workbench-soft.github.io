@@ -16,10 +16,14 @@ export const propertyActionIds = [
   'smartSelectPoint',
   'sample',
   'resetOriginal',
+  'layerImport',
+  'projectSave',
+  'projectOpen',
 ];
 
 export function applyPropertyButton(button, patch) {
   if ('disabled' in patch) button.disabled = patch.disabled;
+  if ('title' in patch) button.title = patch.title;
   if ('hidden' in patch) button.hidden = patch.hidden;
   if ('label' in patch) button.textContent = patch.label;
   if ('pressed' in patch) button.setAttribute('aria-pressed', String(patch.pressed));
@@ -35,6 +39,7 @@ export function bindPropertyActions(target) {
     const pressed = button.getAttribute('aria-pressed');
     state[id] = {
       label: button.textContent,
+      title: button.title,
       disabled: button.disabled,
       hidden: button.hidden,
       ...(pressed === null ? {} : { pressed: pressed === 'true' }),

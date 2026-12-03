@@ -18,6 +18,10 @@ export async function verifyAdvancedSettings(browser, url) {
     await page.locator('[data-tool="wand"]').click();
     await page.locator('#selectionMode[data-paint-react]').selectOption('subtract');
     await page.locator('[data-tool="smart"]').click();
+    assert.equal(await page.locator('#smartX[data-paint-react]').getAttribute('max'), '959');
+    assert.equal(await page.locator('#smartY[data-paint-react]').getAttribute('max'), '599');
+    await page.locator('#smartX').fill('20');
+    assert.equal(await page.locator('#smartX').inputValue(), '20');
     await page.locator('#smartMethod[data-paint-react]').selectOption('ai');
     assert.match(await page.locator('#status').textContent(), /AI mode/);
     await page.locator('#smartMethod').selectOption('fast');

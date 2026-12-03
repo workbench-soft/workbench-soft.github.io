@@ -15,6 +15,7 @@ export function PropertyAction({ id, port, store }: Props) {
       id={id}
       type="button"
       data-paint-react=""
+      title={state.title || undefined}
       hidden={state.hidden}
       disabled={state.disabled}
       aria-pressed={state.pressed}
