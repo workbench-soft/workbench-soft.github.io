@@ -80,7 +80,12 @@ export function createSharedMetadata(doc: Y.Doc) {
 
   function subscribe(listener: () => void) {
     const notify = (transaction: Y.Transaction) => {
-      if (transaction.changedParentTypes.has(metadata) || transaction.changedParentTypes.has(layers)) listener();
+      for (const type of transaction.changedParentTypes.keys()) {
+        if (Object.is(type, metadata) || Object.is(type, layers)) {
+          listener();
+          break;
+        }
+      }
     };
     doc.on('afterTransaction', notify);
     return () => doc.off('afterTransaction', notify);
