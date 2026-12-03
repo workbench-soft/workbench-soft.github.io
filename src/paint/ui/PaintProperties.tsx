@@ -54,9 +54,7 @@ export function PaintProperties() {
   return (
     <aside className="options" aria-label="Tool options" data-paint-shell="properties">
       <PaintLayers />
-      <div data-paint-property-panel="" style={{ display: 'contents' }}>
-        <PaintPropertyContents />
-      </div>
+      <PaintPropertyContents />
     </aside>
   );
 }

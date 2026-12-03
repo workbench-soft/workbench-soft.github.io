@@ -74,14 +74,14 @@ try {
     await page.locator('#liftCopy[data-paint-react]').waitFor();
     await page.locator('#projectSave[data-paint-react]').waitFor();
     assert.equal(await page.locator('#smartX[data-paint-react]').count(), 1);
-    assert.equal(await page.locator('[data-paint-property-panel][data-paint-react]').count(), 1);
-    assert.equal(await page.locator('[data-paint-property-panel] .paint-field-slot').count(), 0);
-    assert.equal(await page.locator('[data-paint-property-panel] > #addGuide[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('aside[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('aside .paint-field-slot, [data-paint-property-panel]').count(), 0);
+    assert.equal(await page.locator('aside > #addGuide[data-paint-react]').count(), 1);
     assert.equal(await page.locator('#sizeOption > #size[data-paint-react]').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled[data-paint-react]').count(), 1);
     await page.locator('.tools[data-paint-react] [data-tool="brush"]').waitFor();
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
-    assert.equal(await page.locator('.layer-panel[data-paint-react] > label > #layerBlend').count(), 1);
+    assert.equal(await page.locator('aside[data-paint-react] > .layer-panel > label > #layerBlend').count(), 1);
     assert.equal(await page.locator('.layer-panel > #layerList[data-paint-react]').count(), 1);
     assert.equal(await page.locator('.layer-panel > .layer-actions > #layerAdd[data-paint-react]').count(), 1);
     assert.equal(await page.locator('.layer-panel > .layer-actions > #projectSave[data-paint-react]').count(), 1);
