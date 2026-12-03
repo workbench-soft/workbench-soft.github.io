@@ -5,6 +5,8 @@ type Pose = [string, number, number, number];
 export type Incoming =
   | {
       t: 'state';
+      rev?: number;
+      editProtocol?: number;
       design: Blueprint;
       live: Body[];
       running: boolean;
