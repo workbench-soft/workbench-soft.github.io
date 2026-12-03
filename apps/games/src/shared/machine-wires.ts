@@ -43,7 +43,8 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
     }
     return { id, from: from.id, to: to.id, length: 0, type: 'wire' };
   }
-  if (PARTS[a.kind].signal || PARTS[b.kind].signal || PARTS[a.kind].transmission || PARTS[b.kind].transmission) return undefined;
+  if (PARTS[a.kind].signal || PARTS[b.kind].signal || PARTS[a.kind].transmission || PARTS[b.kind].transmission)
+    return undefined;
   if (links.filter((l) => !l.type).length >= springBudget(level)) return undefined;
   if (PARTS[a.kind].fixed && PARTS[b.kind].fixed) return undefined;
   return { id, from: a.id, to: b.id, length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)) };

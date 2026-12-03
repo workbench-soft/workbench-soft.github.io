@@ -20,6 +20,14 @@ export const TRANSMISSIONS = {
   pulleyDrive: rotor('Motor pulley', 64, '#83b7e4', 'belt', -3),
   pulleySmall: rotor('Small pulley', 48, '#a3c9bc', 'belt'),
   pulleyLarge: rotor('Large pulley', 96, '#b9a9df', 'belt'),
-  switchedGear: { ...rotor('Switched motor gear', 64, '#e8bc89', 'gear', 3), signal: 'actuator', detail: 'Transfers torque only while its electrical input is on.' } as PartSpec,
-  switchedPulley: { ...rotor('Switched motor pulley', 64, '#8dcbe7', 'belt', -3), signal: 'actuator', detail: 'Drives a belt only while its electrical input is on.' } as PartSpec,
+  switchedGear: {
+    ...rotor('Switched motor gear', 64, '#e8bc89', 'gear', 3),
+    signal: 'actuator',
+    detail: 'Transfers torque only while its electrical input is on.',
+  } as PartSpec,
+  switchedPulley: {
+    ...rotor('Switched motor pulley', 64, '#8dcbe7', 'belt', -3),
+    signal: 'actuator',
+    detail: 'Drives a belt only while its electrical input is on.',
+  } as PartSpec,
 } as const;
