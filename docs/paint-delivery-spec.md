@@ -100,7 +100,7 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P05.1: Brush, pencil, eraser, feather, clone stamp (source/offset/soft edge), fill, eyedropper, shapes (outline/fill), color/alpha and editable text; verify pixel accuracy, transparency, edge quality, continuous strokes and undo.
 - P05.2: Mouse, touch, stylus/pressure where supported, modifiers and shortcuts; no input lag, dropped strokes or gesture conflicts. Preserve existing behavior and add regression tests for gaps.
-- P05 evidence (partial): #520 clone maximum coverage; #526 hard-stroke coverage; #544 editable text bounds; #608 bounded clone/brush reads and 7.68 MP browser fixture; #597 pen pressure for brush/pencil/eraser and simulated finger/pinch cancellation. These PRs passed Pages and Paint browser quality before merge. Physical stylus pressure, actual latency budgets, fill/eyedropper acceptance and shared tool parity remain open.
+- P05 evidence (partial): #520 clone maximum coverage; #526 hard-stroke coverage; #544 editable text bounds; #608 bounded clone/brush reads and 7.68 MP browser fixture; #597 pen pressure for brush/pencil/eraser and simulated finger/pinch cancellation. These PRs passed Pages and Paint browser quality before merge. #615 adds fill and eyedropper with real-browser pixel and history tests. Physical stylus pressure, actual latency budgets and shared tool parity remain open.
 - P05.3: Verify each tool's shared-mode integration with P15/P16 or explicitly disable unsupported operations until delivered.
 
 ### P06 — Selection and object transforms (P1; partial, audit and repair)
@@ -113,7 +113,7 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 ### P07 — Layer system (P1; partial, audit and repair)
 
 - P07.1 (partial): Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior. Layer commands and blend metadata merged in #475 (Pages 47077561221, browser 47077560810).
-- P07 evidence (partial): #549 rejects destructive merges with retained off-canvas content; #572 verifies all 16 blend modes, repeated dirty-region composition and transparent PNG parity in Chromium; #589 verifies a combined drawing/selection/layer/transform workflow, six Undo/Redo checkpoints and saved-project roundtrip. Pages and Paint browser quality passed before merge. Shared stable IDs and concurrency still depend on P11/P15/P16; integrated production/device acceptance is not yet verified.
+- P07 evidence (partial): #549 rejects destructive merges with retained off-canvas content; #572 verifies all 16 blend modes, repeated dirty-region composition and transparent PNG parity in Chromium; #589 verifies a combined drawing/selection/layer/transform workflow, six Undo/Redo checkpoints and saved-project roundtrip. Pages and Paint browser quality passed before merge. #616 adds persistent layer keys across editable project and recovery saves, including Undo/Redo for newly keyed history and unique keys for duplicates. Legacy snapshots without keys receive fresh identities; cross-snapshot identity cannot be recovered reliably. Shared concurrency still depends on P11/P15/P16; integrated production/device acceptance is not yet verified.
 - P07.2: Cached thumbnails, stable keyed rows and targeted updates; persist full layer structure, IDs and content across save/reload. Test compositing and order changes.
 - P07.3: Coordinate stable shared IDs/order/properties and concurrency with P11/P16; do not implement a conflicting schema.
 
@@ -162,6 +162,7 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 ### P15 — Shared drawing engine (P0; open)
 
+- P15 evidence (partial): #619 establishes a fail-closed shared-tool policy; #620 validates sparse Canvas commits; #623 publishes completed raster gestures from the real editor; #625 connects the commit-port contract to validated Yjs operations with explicit attach/dispose. All four passed Pages and Paint browser quality before merge. These are not yet attached to a live authorized room; the tool policy is not yet enforced at the editor command boundary. Remote projection and shared structural operations remain open.
 - P15.1: Connect real Canvas Engine commits for brush, pencil, eraser, feather, shapes and fill to deterministic ordered operations/sparse patches. No full canvas snapshot per pointer event.
 - P15.2: Render remote dirty regions without recording them in local undo; preserve local preview and gesture batching. Verify overlapping/disjoint strokes and eraser concurrency, latency and convergence across independent browsers.
 - P15.3: Feature-gate unsupported shared tools with clear UI, never silently lose edits.

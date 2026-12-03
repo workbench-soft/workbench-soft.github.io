@@ -184,9 +184,14 @@ reset priority SET/RESET, поля с фиксированными профил�
 Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
 Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 [Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
-Проверка live production на реальном устройстве
-не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
-последних runtime изменений.
+#628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
+[production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216846078/job/144648495753)
+успешно проверил реальный Games Worker после deployment #622: новая
+изолированная комната, два браузерных клиента, питание двигателя,
+live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
+Физические мобильные устройства и независимая ручная приёмка остаются
+непроверенными; эмуляция мобильного браузера их не заменяет.
+W04 остаётся PARTIAL по этим ограничениям.
 
 ## Что остаётся
 
@@ -195,7 +200,7 @@ Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
+| W04   | PARTIAL | Ручная приёмка на физических устройствах; M05–M06 runtime deployed  |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
