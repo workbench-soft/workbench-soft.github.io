@@ -1,3 +1,5 @@
+import { requestPaintView } from './paint-port-registry.js';
+
 export function canvasForm(maxPixels) {
   return {
     title: 'New image',
@@ -58,8 +60,7 @@ export function textForm(previous) {
 // Local static launcher still uses the native prompts; the published UI claims this request.
 export function requestEditorForm(target, form, fallback = (label, value) => prompt(label, value)) {
   return new Promise((complete) => {
-    const event = new CustomEvent('paint:editor-form', { cancelable: true, detail: { form, complete } });
-    if (!target.dispatchEvent(event)) return;
+    if (requestPaintView(target, 'editor-form', { form, complete })) return;
     const values = {};
     for (const field of form.fields) {
       const value = fallback(field.label, field.value);

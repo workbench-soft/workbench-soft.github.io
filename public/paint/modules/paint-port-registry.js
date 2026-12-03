@@ -47,3 +47,15 @@ export function awaitPaintPort(target, name, receive) {
     if (!waiting.size && pending.get(name) === waiting) pending.delete(name);
   };
 }
+
+/** Invoke an already registered request handler, without waiting for a future UI.
+ * @param {EventTarget} target
+ * @param {string} name
+ * @param {object} request
+ */
+export function requestPaintView(target, name, request) {
+  const handler = registry(target).ports.get(name);
+  if (typeof handler !== 'function') return false;
+  handler(request);
+  return true;
+}

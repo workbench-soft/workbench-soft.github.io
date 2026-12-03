@@ -1,3 +1,4 @@
+import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
 import { EditorFormFields } from './EditorFormFields';
@@ -10,18 +11,16 @@ export function EditorFormDialog() {
   const trigger = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    function open(event: Event) {
-      const detail = (event as CustomEvent<EditorFormRequest>).detail;
-      event.preventDefault();
+    function open(detail: EditorFormRequest) {
       if (pending.current) return detail.complete(null);
       trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       pending.current = detail;
       setValues(Object.fromEntries(detail.form.fields.map((field) => [field.id, field.value])));
       setRequest(detail);
     }
-    document.addEventListener('paint:editor-form', open);
+    const unregister = registerPaintPort(document, 'editor-form', open);
     return () => {
-      document.removeEventListener('paint:editor-form', open);
+      unregister();
       pending.current?.complete(null);
       pending.current = null;
     };
