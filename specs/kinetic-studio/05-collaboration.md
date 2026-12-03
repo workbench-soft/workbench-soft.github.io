@@ -98,6 +98,14 @@ offline import. Черновик восстанавливается; польз�
 escalate, room ID guessing/invalid invite не открывает private blueprint,
 12 player cap атомарен, reconnect своего участника не крадёт место.
 
+## N05–N08 — Режимы совместной игры (P1)
+
+Подробные правила и приёмка в [09-multiplayer-modes.md](09-multiplayer-modes.md).
+N01–N04 — предварительные P0 contracts для всех четырёх режимов.
+Роли доступа owner/editor/viewer отделены от игровых специализаций.
+Режим комнаты и round/turn state авторитетны; конкурентные worlds
+изолированы, победа и scoring только server-side.
+
 ## S01 — Blueprint schema и локальное сохранение (P0)
 
 Versioned blueprint: schemaVersion, projectId, stable kind/id, transforms,
