@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { memberSmoke } from './kinetic-member-smoke.ts';
 
 export async function resumeSmoke(page: Page) {
   const original = new URL(page.url());
