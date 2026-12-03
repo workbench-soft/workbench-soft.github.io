@@ -14,7 +14,16 @@ export type InstanceParameter =
       max: number;
       defaultValue: number;
     }>
-  | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>;
+  | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>
+  | Readonly<{
+      key: 'driveSpeed';
+      kind: 'number';
+      label: string;
+      unit: 'rad/s';
+      min: number;
+      max: number;
+      defaultValue: number;
+    }>;
 
 const timer: InstanceParameter = {
   key: 'delayTicks',
@@ -32,9 +41,26 @@ const manual: InstanceParameter = {
   defaultValue: false,
 };
 
+const drive = (defaultValue: number): readonly InstanceParameter[] =>
+  Object.freeze([
+    Object.freeze({
+      key: 'driveSpeed',
+      kind: 'number',
+      label: 'Drive speed (rad/s)',
+      unit: 'rad/s',
+      min: -6,
+      max: 6,
+      defaultValue,
+    } as const),
+  ]);
+
 const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   adjustableTimer: Object.freeze([Object.freeze(timer)]),
   manualSwitch: Object.freeze([Object.freeze(manual)]),
+  gearDrive: drive(3),
+  switchedGear: drive(3),
+  pulleyDrive: drive(-3),
+  switchedPulley: drive(-3),
 };
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 
@@ -44,7 +70,13 @@ export function instanceParameters(kind: Kind): readonly InstanceParameter[] {
 
 export function validInstanceParameter(parameter: InstanceParameter, value: unknown): boolean {
   if (parameter.kind === 'boolean') return typeof value === 'boolean';
-  return typeof value === 'number' && Number.isInteger(value) && value >= parameter.min && value <= parameter.max;
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    (parameter.kind !== 'integer' || Number.isInteger(value)) &&
+    value >= parameter.min &&
+    value <= parameter.max
+  );
 }
 
 export function instanceParameterValue(part: Part, parameter: InstanceParameter): number | boolean {
