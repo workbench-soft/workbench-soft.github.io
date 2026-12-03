@@ -28,7 +28,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       const ground = world.createBody({ position: body.getPosition() });
       const axle = world.createJoint(
         new RevoluteJoint(
-          { enableMotor: part.drive !== undefined, motorSpeed: part.drive ?? 0, maxMotorTorque: 120 },
+          { enableMotor: part.drive !== undefined && part.signal !== 'actuator', motorSpeed: part.drive ?? 0, maxMotorTorque: 120 },
           ground,
           body,
           body.getWorldCenter(),

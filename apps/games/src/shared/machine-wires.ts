@@ -23,7 +23,7 @@ export function canConnect(links: Link[], level: number) {
 export function makeConnection(a: Part, b: Part, links: Link[], level: number, id: string): Link | undefined {
   if (a.id === b.id || !canConnect(links, level)) return undefined;
   if (links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))) return undefined;
-  if (PARTS[a.kind].transmission || PARTS[b.kind].transmission) return transmissionLink(a, b, links, level, id);
+  if (PARTS[a.kind].transmission && PARTS[b.kind].transmission) return transmissionLink(a, b, links, level, id);
   const direction = wireDirection(a, b);
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
@@ -43,7 +43,7 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
     }
     return { id, from: from.id, to: to.id, length: 0, type: 'wire' };
   }
-  if (PARTS[a.kind].signal || PARTS[b.kind].signal) return undefined;
+  if (PARTS[a.kind].signal || PARTS[b.kind].signal || PARTS[a.kind].transmission || PARTS[b.kind].transmission) return undefined;
   if (links.filter((l) => !l.type).length >= springBudget(level)) return undefined;
   if (PARTS[a.kind].fixed && PARTS[b.kind].fixed) return undefined;
   return { id, from: a.id, to: b.id, length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)) };
