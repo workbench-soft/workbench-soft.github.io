@@ -31,9 +31,11 @@ describe('Kinetic implicit ports v1', () => {
     expect(partPorts('switchedGear')).toEqual([
       { id: 'signal-in', channel: 'wire', direction: 'input', capacity: LIMIT },
       { id: 'axle', channel: 'gear', direction: 'bidirectional' },
+      { id: 'spring', channel: 'spring', direction: 'bidirectional', capacity: LIMIT },
     ]);
     expect(partPorts('ball')).toEqual([
       { id: 'rope-load', channel: 'rope', direction: 'load', capacity: LIMIT, offsetX: 0 },
+      { id: 'spring', channel: 'spring', direction: 'bidirectional', capacity: LIMIT },
     ]);
   });
 

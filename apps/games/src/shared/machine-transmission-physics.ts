@@ -1,6 +1,7 @@
 import { GearJoint, type World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
+import { clutchLink, clutchUpdater } from './machine-clutch-physics.ts';
 import { registerTransmissionGraph } from './machine-transmission-evidence.ts';
 import {
   closesTransmissionCycle,
@@ -12,6 +13,8 @@ import {
 export function connectTransmissions(world: World, entries: Entry[], links: Link[], items: Body[]) {
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
   const connected: Link[] = [];
+  const fixed: Link[] = [];
+  const switched: ReturnType<typeof clutchLink>[] = [];
   for (const link of links) {
     if (!isTransmission(link)) continue;
     const a = byId.get(link.from);
@@ -21,8 +24,14 @@ export function connectTransmissions(world: World, entries: Entry[], links: Link
     // Saved or imported layouts may bypass edit validation. Only install a forest of valid constraints.
     if (closesTransmissionCycle(link.from, link.to, connected)) continue;
     const ratio = ((link.type === 'gear' ? 1 : -1) * PARTS[b.model.kind].w) / PARTS[a.model.kind].w;
-    world.createJoint(new GearJoint({ collideConnected: false }, a.body, b.body, a.axle, b.axle, ratio));
+    if (PARTS[a.model.kind].clutch || PARTS[b.model.kind].clutch) {
+      switched.push(clutchLink(world, a, b, link, ratio));
+    } else {
+      world.createJoint(new GearJoint({ collideConnected: false }, a.body, b.body, a.axle, b.axle, ratio));
+      fixed.push(link);
+    }
     connected.push(link);
   }
-  registerTransmissionGraph(items, connected);
+  registerTransmissionGraph(items, fixed);
+  return clutchUpdater(items, fixed, switched);
 }
