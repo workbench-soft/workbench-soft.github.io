@@ -35,7 +35,8 @@ export function updatePartSettings(s: EditorState) {
         if (!current || s.selected !== part.id || !editable(s, current) || initialValue(current) !== initial)
           return 'Setting changed or editing is unavailable. Review the latest state.';
         if (kind === 'manualSwitch' && value !== 0 && value !== 1) return 'Choose ON or OFF.';
-        const next = kind === 'manualSwitch' ? { ...current, switchOn: value === 1 } : { ...current, delayTicks: value };
+        const next =
+          kind === 'manualSwitch' ? { ...current, switchOn: value === 1 } : { ...current, delayTicks: value };
         if (!validPartSettings(next)) return 'Use a whole number of ticks from 1 to 600.';
         return s.send({ t: 'edit', part: next, base: current }) ? 'Setting change sent.' : 'Setting change not sent.';
       },

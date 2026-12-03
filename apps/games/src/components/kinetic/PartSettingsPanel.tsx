@@ -52,7 +52,7 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
       <button type="submit" disabled={!enabled || value === String(initial)}>
         Apply setting
       </button>
-      <output role="status">{status}</output>
+      <output>{status}</output>
     </form>
   );
 }
