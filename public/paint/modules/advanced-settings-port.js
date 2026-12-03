@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { advancedFields, initialAdvancedState } from './advanced-field-schema.js';
 
 export const advancedSettingIds = advancedFields.map(({ id }) => id);
@@ -51,8 +52,7 @@ export function bindAdvancedSettings(target, commands = {}) {
   return {
     ...port,
     publish() {
-      target.addEventListener('paint:request-advanced-settings', (event) => event.detail?.(port));
-      target.dispatchEvent(new Event('paint:advanced-settings-ready'));
+      registerPaintPort(target, 'advanced-settings', port);
     },
   };
 }
