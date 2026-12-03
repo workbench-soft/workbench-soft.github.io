@@ -1,9 +1,6 @@
 import { mission, part, source, deliver, type Authored } from './machine-puzzle-builder.ts';
 
-const trigger = () => [
-  source(170, 80, 'challenge-trigger'),
-  part('challenge-sensor', 'sensor', 170, 115),
-];
+const trigger = () => [source(170, 80, 'challenge-trigger'), part('challenge-sensor', 'sensor', 170, 115)];
 
 function wired(puzzle: Authored, target: string): Authored {
   return {

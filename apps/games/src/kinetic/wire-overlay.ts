@@ -3,6 +3,7 @@ import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
 import { paintHoistLink } from './hoist-overlay.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
+import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
 import { PARTS } from '../shared/machine.ts';
 
@@ -24,6 +25,10 @@ export function paintConnections(s: EditorState) {
     }
     if (l.type === 'rope') {
       paintRope(g, a, b, l.length, s.scale);
+      continue;
+    }
+    if (!l.type && (PARTS[a.kind].spring || PARTS[b.kind].spring)) {
+      paintSpring(g, a, b, s.scale);
       continue;
     }
     const wire = l.type === 'wire';
