@@ -35,7 +35,7 @@ export function recoveryFixture(defer = false) {
     opacityEdit: false,
   };
   const autosave = createAutosaveController({
-    read: () => context,
+    read: () => ({ ...context }),
     snapshot,
     encode: createProjectEncoder(new WeakSet()),
     write: put,

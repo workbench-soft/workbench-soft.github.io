@@ -45,6 +45,11 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
+  await page.locator('[data-tool="smart"]').click();
+  await audit('Smart selection');
+  await page.locator('[data-tool="transform"]').click();
+  await audit('Move tool');
+  await page.locator('[data-tool="brush"]').click();
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
