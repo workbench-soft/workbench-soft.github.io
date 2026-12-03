@@ -17,12 +17,15 @@ fire-and-forget. Client state has no durable command outbox or resume
 handshake; the Incoming state type does not carry rev/runId/sequence.
 A current-level victory flag is not a durable campaign-completion ledger.
 These are code observations, not a completed production recovery test.
-Existing #375 concerns conflicting edits, not complete recovery; recheck
-its latest state before touching overlapping files.
+Historical #375 addresses conflicting edits, not complete recovery.
 
 Revision 4 update: #375, #409 and #414 are merged; see [08-status](08-status.md)
 for CI/deploy evidence and remaining gaps. Versioned room v1 and commit-before-
 broadcast are partial foundations, not command receipts or exact resume.
+Both #409 and #414 have verified production deploy jobs. #416 resolves
+mission navigation synchronization and is deployed; #418 has been rebased
+with the fix and its own recovery acceptance remains pending. The current
+client completion list is device-local and bounded, not a versioned profile.
 All ten implementation issues PRG-S01–S10 (#399–#408) are mapped in
 [11-task-register](11-task-register.md). That register supersedes stale task
 status in the historical baseline and does not remove any normative requirement.
