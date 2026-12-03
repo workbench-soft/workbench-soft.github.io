@@ -4,6 +4,7 @@ import ts from 'typescript';
 for (const module of [
   'unsaved-project-guard',
   'history',
+  'gesture-queue',
   'layer-stack',
   'document-model',
   'raster-surface',
