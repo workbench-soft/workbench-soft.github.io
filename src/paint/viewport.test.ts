@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const toolNames'));
+const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const altKey'));
 
 function setup() {
   const frames = new Map<number, () => void>();
