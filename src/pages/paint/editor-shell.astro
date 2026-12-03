@@ -32,6 +32,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installLayerControls } from '../../paint/ui/mount-layer-controls';
       import { installToolPalette } from '../../paint/ui/mount-tool-palette';
       import { installToolSettings } from '../../paint/ui/mount-tool-settings';
+      import { installAdvancedSettings } from '../../paint/ui/mount-advanced-settings';
+      installAdvancedSettings();
       installToolSettings();
       installToolPalette();
       installLayerControls();

@@ -270,6 +270,9 @@ label {
   gap: 8px;
   font-size: 12px;
 }
+.paint-field-slot {
+  display: contents;
+}
 
 .options select,
 .options input[type='text'] {

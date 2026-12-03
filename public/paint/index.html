@@ -840,6 +840,7 @@
       import { publishLayerControls } from './modules/layer-controls-port.js';
       import { publishToolPalette } from './modules/tool-palette-port.js';
       import { bindToolSettings } from './modules/tool-settings-port.js';
+      import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -4314,6 +4315,7 @@
         layerControlState(),
       );
       toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
+      bindAdvancedSettings(document);
       viewportCommandPort = publishViewportPort(
         document,
         { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
