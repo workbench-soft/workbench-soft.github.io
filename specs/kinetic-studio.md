@@ -1,6 +1,6 @@
 # Kinetic Studio — Production Readiness & Master Roadmap
 
-Status: normative implementation specification, revision 3, 2026-12-03.
+Status: normative implementation specification, revision 4, 2026-12-03.
 Repository: workbench-soft/workbench-soft.github.io; application: apps/games.
 Production: <https://games.workbench-soft.com/games/kinetic/>.
 
@@ -22,6 +22,7 @@ Production: <https://games.workbench-soft.com/games/kinetic/>.
 - [08. Актуальный статус и доказательства](kinetic-studio/08-status.md) — текущий срез, незакрытые задачи.
 - [09. Полная спецификация игровых режимов multiplayer](kinetic-studio/09-multiplayer-modes.md) — N05–N08, обязательные P1.
 - [10. Сохранение прогресса, восстановление и оставшиеся работы](kinetic-studio/10-persistent-progress.md) — PRG01–PRG05, обязательный P0 для всех режимов.
+- [11. Единый реестр задач и параллельных сессий](kinetic-studio/11-task-register.md) — все 25 issues, зависимости и текущий статус.
 
 Обозначения: P0 — блокер полноценного production-релиза; P1 — обязательная
 функция целевого продукта; P2 — дальнейшее развитие после v1, не обещать
