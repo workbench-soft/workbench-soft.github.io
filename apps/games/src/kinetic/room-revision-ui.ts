@@ -7,7 +7,9 @@ export function acceptRoomSnapshot(s: EditorState, message: Extract<Incoming, { 
   const result = acceptRevision(s.revision, message);
   if (result.kind === 'ignore') {
     if (result.reason !== 'stale' || !s.connected) {
-      updateFeedback('notice', 'Room revision could not be verified. Reconnect before editing.');
+      s.connected = false;
+      s.socket?.close();
+      updateFeedback('notice', 'Room revision could not be verified. Reconnecting before editing.');
     }
     return false;
   }
