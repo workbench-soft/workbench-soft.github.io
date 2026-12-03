@@ -1,6 +1,6 @@
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { html } from './viewport-fixture';
+import { engine } from './viewport-fixture';
 
 describe('Paint viewport overlays and touch routing', () => {
   it('positions transform controls in screen coordinates without repainting a canvas', () => {
@@ -14,9 +14,9 @@ describe('Paint viewport overlays and touch routing', () => {
         return force;
       },
     };
-    const code = html.slice(
-      html.indexOf('      function refreshTransformFrame()'),
-      html.indexOf('      function renderOverlay()'),
+    const code = engine.slice(
+      engine.indexOf('function refreshTransformFrame()'),
+      engine.indexOf('function renderOverlay()'),
     );
     const api = runInNewContext(
       `
@@ -44,9 +44,9 @@ describe('Paint viewport overlays and touch routing', () => {
   });
 
   it('starts corner drags immediately instead of treating them as deferred taps', () => {
-    const code = html.slice(
-      html.indexOf('      function shouldDeferTouch(e)'),
-      html.indexOf('      function pinchMetrics()'),
+    const code = engine.slice(
+      engine.indexOf('function shouldDeferTouch(e)'),
+      engine.indexOf('function pinchMetrics()'),
     );
     const api = runInNewContext(
       `

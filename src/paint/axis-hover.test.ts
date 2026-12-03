@@ -9,7 +9,7 @@ import {
   hasPointerOffset,
 } from '../../public/paint/modules/axis-hover.js';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 
 type Point = { x: number; y: number };
 type AxisLock = { axis: { origin: Point; angle: number | null } | null };
@@ -95,8 +95,8 @@ describe('Paint Shift hover cursor', () => {
   });
 
   it('passes the hover axis and projected start into the gesture', () => {
-    expect(html).toContain('const p = hover ?? raw;');
-    expect(html).toContain('axis: hover ? hoverLock.axis : null');
-    expect(html).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
+    expect(engine).toContain('const p = hover ?? raw;');
+    expect(engine).toContain('axis: hover ? hoverLock.axis : null');
+    expect(engine).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
   });
 });

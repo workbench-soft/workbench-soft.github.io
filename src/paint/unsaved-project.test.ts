@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const helpers = html.slice(
-  html.indexOf('      function hasUnsavedChanges('),
-  html.indexOf('      function bindActive('),
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
+const helpers = engine.slice(
+  engine.indexOf('function hasUnsavedChanges('),
+  engine.indexOf('function bindActive('),
 );
 
 function fixture() {
