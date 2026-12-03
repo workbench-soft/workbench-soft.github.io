@@ -10,7 +10,7 @@ const groups = [[8, 9, 10, 11], [12, 13], [14], [15, 16]] as const;
 export function powerRemix(index: number): Authored {
   const n = POWER_START - index + 1;
   const tier = Math.min(3, Math.floor((n - 1) / 25));
-  const group = groups[tier];
+  const group = n > 100 ? groups.flat() : groups[tier];
   const seed = Math.imul(n ^ Math.floor(n / 4294967296), 0x9e3779b1) >>> 0;
   const template = AUTHORED[group[seed % group.length]];
   const dx = (seed % 141) - 70;
@@ -20,7 +20,7 @@ export function powerRemix(index: number): Authored {
     level: {
       ...template.level,
       title: 'Power lab ' + n + ' / ' + template.level.title,
-      difficulty: ['Mechanics', 'Automation', 'Timing', 'Logic'][tier],
+      difficulty: n > 100 ? 'Master workshop' : ['Mechanics', 'Automation', 'Timing', 'Logic'][tier],
       parts: template.level.parts.map(move),
       goals: template.level.goals.map(move),
     },
