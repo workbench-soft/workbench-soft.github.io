@@ -1,8 +1,26 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createUpscaleDialogPort } from '../../../public/paint/modules/upscale-dialog-port.js';
+import type { UpscaleDialogPort } from './upscale-dialog-types';
 
 describe('Paint upscale dialog port', () => {
+  it('preserves a pending open without native markup', async () => {
+    const dialog = createUpscaleDialogPort(null);
+    const target = new EventTarget();
+    const show = vi.fn();
+    dialog.showModal();
+    expect(dialog.open).toBe(true);
+    dialog.publish(target, vi.fn(), {}, {}, {}, {}, {});
+    awaitPaintPort<UpscaleDialogPort>(target, 'upscale-dialog', (port) => {
+      expect(port.register(show)).toBe(true);
+    });
+    await Promise.resolve();
+    expect(show).toHaveBeenCalledExactlyOnceWith(true);
+    dialog.close();
+    expect(dialog.open).toBe(false);
+    expect(show).toHaveBeenLastCalledWith(false);
+  });
+
   it('preserves native behavior until claimed and tracks React open state', () => {
     const native = {
       open: false,
