@@ -745,6 +745,10 @@
       import { createAlignmentOverlay } from './modules/alignment-overlay.js';
       import { createManualGuides } from './modules/manual-guides.js';
       import { validText } from './modules/text-metadata.js';
+      import { encodeProject, projectHeader } from './modules/project-format.js';
+      import { decodeProject } from './modules/project-decode.js';
+      import { trimHistory } from './modules/history-budget.js';
+      import { createRecoveryEncoder } from './modules/recovery-encoder.js';
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
       import { transformGeometry } from './modules/transform-geometry.js';
       import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
@@ -1092,14 +1096,7 @@
         if (gesture || loadingProject) return;
         settleOpacity();
         try {
-          const payload = {
-            format: 'workbench-paint',
-            version: 1,
-            width: image.width,
-            height: image.height,
-            active: layers.findIndex((l) => l.id === activeId),
-            layers: layers.map(({ canvas, id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })),
-          };
+          const payload = encodeProject(image.width, image.height, layers, activeId);
           const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
           const a = document.createElement('a');
           a.href = url;
@@ -1132,27 +1129,7 @@
         select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
         return entries.length;
       }
-      // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
-      // Weak keys release cached PNGs when the document and undo history release their canvases.
-      const recoveryPngs = new WeakMap();
-      async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
-        let png = recoveryPngs.get(canvas);
-        if (!png) {
-          png = new Promise((resolve, reject) => {
-            canvas.toBlob((blob) => {
-              if (!blob) reject(new Error('Could not encode a recovery layer.'));
-              else resolve(blob);
-            }, 'image/png');
-          });
-          recoveryPngs.set(canvas, png);
-        }
-        try {
-          return { ...metadata, png: await png };
-        } catch (error) {
-          recoveryPngs.delete(canvas);
-          throw error;
-        }
-      }
+      const encodeRecoveryLayer = createRecoveryEncoder();
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
         return recoveryQueue;
@@ -1201,11 +1178,7 @@
                 id: recoveryId,
                 updated: Date.now(),
                 project: {
-                  format: 'workbench-paint',
-                  version: 1,
-                  width,
-                  height,
-                  active: state.layers.findIndex((item) => item.id === state.activeId),
+                  ...projectHeader(width, height, state.layers, state.activeId),
                   layers: encoded,
                 },
               }),
@@ -1274,63 +1247,16 @@
             ? (await recoveryRequest('readonly', (store) => store.get(draftId)))?.project
             : JSON.parse(await file.text());
           if (!p) throw Error('Recovery draft is no longer available.');
-          const w = p.width,
-            h = p.height;
-          if (
-            p.format !== 'workbench-paint' ||
-            p.version !== 1 ||
-            !Number.isInteger(w) ||
-            !Number.isInteger(h) ||
-            w < 1 ||
-            h < 1 ||
-            w > 8192 ||
-            h > 8192 ||
-            w * h > maxPixels ||
-            !Array.isArray(p.layers) ||
-            p.layers.length < 1 ||
-            p.layers.length > maxLayers ||
-            w * h * p.layers.length > maxLayerPixels
-          )
-            throw Error('Invalid project dimensions or layer count.');
-          const restored = [];
-          for (const m of p.layers) {
-            if (
-              typeof m.name !== 'string' ||
-              typeof m.visible !== 'boolean' ||
-              typeof m.locked !== 'boolean' ||
-              typeof m.opacity !== 'number' ||
-              m.opacity < 0 ||
-              m.opacity > 1 ||
-              !blendModes.has(m.blend) ||
-              (draftId
-                ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
-                : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
-            )
-              throw Error('Invalid layer data.');
-            const bitmap = new Image();
-            const url = draftId ? URL.createObjectURL(m.png) : m.png;
-            const item = newLayer(m.name.slice(0, 120), w, h);
-            try {
-              bitmap.src = url;
-              await bitmap.decode();
-              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
-              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-            } finally {
-              if (draftId) URL.revokeObjectURL(url);
-            }
-            restored.push({
-              ...item,
-              visible: m.visible,
-              locked: m.locked,
-              opacity: m.opacity,
-              blend: m.blend,
-              text: validText(m.text) ? m.text : null,
-            });
-          }
+          const restored = await decodeProject(p, {
+            limits: { maxPixels, maxLayers, maxLayerPixels },
+            blendModes,
+            recovery: Boolean(draftId),
+            newLayer,
+          });
           if (!confirmDiscard('Open project? Unsaved changes will be lost.')) return;
-          resetCanvas(w, h);
-          layers = restored;
-          activeId = restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id;
+          resetCanvas(restored.width, restored.height);
+          layers = restored.layers;
+          activeId = restored.activeId;
           bindActive();
           renderDocument();
           renderLayers();
@@ -1356,12 +1282,7 @@
         revision = Symbol();
         history.push(before);
         future = [];
-        const bytes = () => {
-          const current = new Set(layers.map((l) => l.canvas));
-          const old = new Set(history.flatMap((state) => state.layers.map((l) => l.canvas)));
-          return [...old].reduce((n, c) => n + (current.has(c) ? 0 : c.width * c.height * 4), 0);
-        };
-        while (history.length > 25 || (bytes() > 96 * 1024 * 1024 && history.length > 1)) history.shift();
+        trimHistory(history, layers);
         refreshHistory();
         refreshDirtyState();
       }
