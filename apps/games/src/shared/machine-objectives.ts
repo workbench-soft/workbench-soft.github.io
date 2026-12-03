@@ -3,7 +3,8 @@ import type { Goal, Level } from './machine-level-types.ts';
 import { deliveryTolerance, validGoalTolerance } from './machine-goal-tolerances.ts';
 import { hasPhysicsEvidence } from './machine-physics-events.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
-import { drivenThrough } from './machine-transmission-evidence.ts';
+import { contactedRouteIds } from './machine-route-identity.ts';
+import { drivenThrough, drivenThroughIds } from './machine-transmission-evidence.ts';
 import { getLevel } from './machine-levels.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
@@ -18,6 +19,12 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
       !(goal.kind === 'spin' ? drivenThrough(parts as Body[], goal.id, goal.via) : contacted(goal.id, goal.via)))
   )
     return false;
+  if (goal.viaIds !== undefined) {
+    const live = parts as Body[];
+    const matched =
+      goal.kind === 'spin' ? drivenThroughIds(live, goal.id, goal.viaIds) : contactedRouteIds(live, goal.id, goal.viaIds);
+    if (!matched) return false;
+  }
   const body = p as Partial<Body>;
   if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
   if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
