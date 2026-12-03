@@ -85,6 +85,13 @@ import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
+import {
+  constrainViewport,
+  zoomViewport,
+  fitViewportGeometry,
+  imagePoint,
+  measurePinch,
+} from './modules/viewport-geometry.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
@@ -796,9 +803,9 @@ function viewCenter() {
 }
 function constrainView() {
   // Keep a small part of the document reachable even after a long drag.
-  const margin = Math.min(32, viewportWidth / 2, viewportHeight / 2);
-  viewX = Math.max(margin - image.width * zoom, Math.min(viewportWidth - margin, viewX));
-  viewY = Math.max(margin - image.height * zoom, Math.min(viewportHeight - margin, viewY));
+  const next = constrainViewport({ x: viewX, y: viewY }, zoom, { width: viewportWidth, height: viewportHeight }, image);
+  viewX = next.x;
+  viewY = next.y;
 }
 function paintView() {
   viewFrame = 0;
@@ -855,12 +862,11 @@ function flushView() {
 function setZoom(z, anchor = viewCenter(), destination = anchor) {
   if (gesture || (touchNavigation && !pinch) || !Number.isFinite(z)) return;
   viewportMotion.stop();
-  const next = Math.max(0.01, Math.min(8, z));
-  if (next === zoom && anchor.x === destination.x && anchor.y === destination.y) return;
-  const ratio = next / zoom;
-  viewX = destination.x - (anchor.x - viewX) * ratio;
-  viewY = destination.y - (anchor.y - viewY) * ratio;
-  zoom = next;
+  const next = zoomViewport({ x: viewX, y: viewY }, zoom, z, anchor, destination);
+  if (!next) return;
+  viewX = next.x;
+  viewY = next.y;
+  zoom = next.zoom;
   fitMode = false;
   constrainView();
   scheduleView();
@@ -905,18 +911,15 @@ function fit() {
   viewportWidth = viewport.clientWidth;
   viewportHeight = viewport.clientHeight;
   const inset = advancedValue('rulersEnabled') ? 24 : 0;
-  zoom = Math.max(
-    0.01,
-    Math.min(1, (viewportWidth - 24 - inset) / image.width, (viewportHeight - 24 - inset) / image.height),
-  );
-  viewX = (viewportWidth + inset - image.width * zoom) / 2;
-  viewY = (viewportHeight + inset - image.height * zoom) / 2;
+  const next = fitViewportGeometry({ width: viewportWidth, height: viewportHeight }, image, inset);
+  zoom = next.zoom;
+  viewX = next.x;
+  viewY = next.y;
   fitMode = true;
   flushView();
 }
 function point(e) {
-  const p = localPoint(e);
-  return { x: (p.x - viewX) / zoom, y: (p.y - viewY) / zoom };
+  return imagePoint(localPoint(e), { x: viewX, y: viewY }, zoom);
 }
 function resizeViewport() {
   if (gesture || touches.size) return;
@@ -2193,10 +2196,7 @@ function shouldDeferTouch(e) {
 }
 function pinchMetrics() {
   const [a, b] = [...touches.values()];
-  return {
-    center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
-    distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
-  };
+  return measurePinch(a, b);
 }
 viewport.addEventListener('pointerdown', (e) => {
   if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
