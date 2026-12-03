@@ -21,12 +21,12 @@ export function createRecentPanel({
   const view = createRecentList(list, more, close, runAction, recovery);
   function status(text) {
     view.setMessage(text);
-    if (!list.hasAttribute('data-paint-react')) message.textContent = text;
+    if (!view.isReact()) message.textContent = text;
   }
   function busy(value) {
     pending = value;
     view.setBusy(value);
-    if (!list.hasAttribute('data-paint-react')) {
+    if (!view.isReact()) {
       list.setAttribute('aria-busy', String(value));
       for (const button of [more, ...list.querySelectorAll('button')]) {
         button.setAttribute('aria-disabled', String(value));
@@ -56,7 +56,7 @@ export function createRecentPanel({
     trigger,
     close,
     canDismiss: () => !pending,
-    subscribe: view.subscribe,
+    subscribe: view.rows.subscribe,
     onShow: () => {
       view.reset();
       view.update(entries);
@@ -85,11 +85,11 @@ export function createRecentPanel({
     }
   }
   list.addEventListener('click', (event) => {
-    if (list.hasAttribute('data-paint-react')) return;
+    if (view.isReact()) return;
     const button = event.target.closest('button[data-project]');
     if (button) void runAction(button.dataset.action, button.dataset.project);
   });
-  popup.publish(dialog.ownerDocument);
+  popup.publish(dialog.ownerDocument, view.rows, view.claim);
   return {
     refresh,
     dismiss: popup.dismiss,

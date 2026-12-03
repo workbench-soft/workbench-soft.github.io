@@ -1,13 +1,13 @@
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { RecentDialog } from './RecentDialog';
+import { mountRecentBody } from './mount-recent-projects';
 import type { RecentDialogPort } from './recent-dialog-types';
 
 function mount(port: RecentDialogPort) {
   const legacy = document.getElementById('recoveryPanel');
   const trigger = document.getElementById('recentFiles');
-  const heading = legacy?.querySelector('.recent-heading');
-  if (!(legacy instanceof HTMLDialogElement) || legacy.open || !trigger || !heading) return;
+  if (!(legacy instanceof HTMLDialogElement) || legacy.open || !trigger || !port.rows?.recovery) return;
   const parking = document.createElement('div');
   parking.hidden = true;
   const body = document.createElement('div');
@@ -22,17 +22,17 @@ function mount(port: RecentDialogPort) {
     root.unmount();
     return;
   }
-  for (const child of Array.from(legacy.children)) {
-    if (child !== heading) body.append(child);
-  }
+  // The native dialog is only a fallback, never a source of React children.
   parking.append(body);
-  document.body.append(parking, host);
   legacy.remove();
+  document.body.append(parking, host);
+  const disposeBody = mountRecentBody(body, port.rows);
 
   function dispose(event: PageTransitionEvent) {
     if (event.persisted) return;
     window.removeEventListener('pagehide', dispose);
     root.unmount();
+    disposeBody();
     host.remove();
     parking.remove();
   }

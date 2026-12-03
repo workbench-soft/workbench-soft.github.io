@@ -2,7 +2,7 @@
  * @typedef {{id: string, name?: string, updated: number}} RecentEntry
  * @typedef {{entries: RecentEntry[], busy: boolean, hasMore: boolean, message: string}} RecentRowsState
  */
-export function publishRecentRows(target, runAction, expand, recovery) {
+export function createRecentRows(runAction, expand, recovery) {
   /** @type {RecentRowsState} */
   let state = { entries: [], busy: false, hasMore: false, message: 'Loading recent projects…' };
   const listeners = new Set();
@@ -20,10 +20,8 @@ export function publishRecentRows(target, runAction, expand, recovery) {
     state = next;
     for (const listener of listeners) listener(state);
   }
-  target.addEventListener('paint:request-recent-rows', (event) => event.detail?.(port));
-  target.dispatchEvent(new Event('paint:recent-rows-ready'));
   return {
-    subscribe: port.subscribe,
+    view: port,
     update(entries, hasMore = false) {
       update({ ...state, entries, hasMore });
     },

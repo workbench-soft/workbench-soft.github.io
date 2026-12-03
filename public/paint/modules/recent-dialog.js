@@ -53,16 +53,17 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
   });
   window.addEventListener('resize', position);
 
-  function publish(target) {
+  function publish(target, rows, claim) {
     const register = (show) => {
       if (view || dialog.open) return false;
       view = show;
+      claim();
       trigger.removeAttribute('aria-controls');
       window.removeEventListener('resize', position);
       return true;
     };
     target.addEventListener('paint:request-recent-dialog', (event) =>
-      event.detail?.({ register, requestClose, canDismiss, subscribe }),
+      event.detail?.({ register, requestClose, canDismiss, subscribe, rows }),
     );
     target.dispatchEvent(new Event('paint:recent-dialog-ready'));
   }

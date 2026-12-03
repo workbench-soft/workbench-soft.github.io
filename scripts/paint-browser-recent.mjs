@@ -5,6 +5,10 @@ export async function verifyRecentDialog(browser, url) {
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await page.locator('dialog#recoveryPanel').count(), 0);
+      assert.equal(await page.locator('[data-paint-recent-body]').count(), 1);
+    }
     await page.evaluate(async () => {
       const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
         await import('/paint/modules/recovery-store.js');
