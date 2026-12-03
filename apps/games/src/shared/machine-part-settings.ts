@@ -4,7 +4,7 @@ export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-paramet
 
 export function validPartSettings(part: Part): boolean {
   const parameters = instanceParameters(part.kind);
-  for (const key of ['delayTicks', 'switchOn', 'driveSpeed'] as const) {
+  for (const key of ['delayTicks', 'switchOn', 'driveSpeed', 'driveTorque', 'springFrequency'] as const) {
     const value = part[key];
     if (value === undefined) continue;
     const parameter = parameters.find((item) => item.key === key);
@@ -13,7 +13,8 @@ export function validPartSettings(part: Part): boolean {
   return true;
 }
 
-export function copyPart({ id, kind, x, y, a, delayTicks, switchOn, driveSpeed }: Part): Part {
+export function copyPart(part: Part): Part {
+  const { id, kind, x, y, a, delayTicks, switchOn, driveSpeed, driveTorque, springFrequency } = part;
   return {
     id,
     kind,
@@ -23,6 +24,8 @@ export function copyPart({ id, kind, x, y, a, delayTicks, switchOn, driveSpeed }
     ...(delayTicks === undefined ? {} : { delayTicks }),
     ...(switchOn === undefined ? {} : { switchOn }),
     ...(driveSpeed === undefined ? {} : { driveSpeed }),
+    ...(driveTorque === undefined ? {} : { driveTorque }),
+    ...(springFrequency === undefined ? {} : { springFrequency }),
   };
 }
 
@@ -30,8 +33,25 @@ export function copyPart({ id, kind, x, y, a, delayTicks, switchOn, driveSpeed }
 // configurable electrical settings. New drive settings append one slot.
 export function partSignature(part: Part) {
   const pose = [part.id, part.kind, part.x, part.y, part.a];
+  if (part.springFrequency !== undefined) {
+    return [
+      ...pose,
+      part.delayTicks ?? null,
+      part.switchOn ?? null,
+      part.driveSpeed ?? null,
+      part.driveTorque ?? null,
+      part.springFrequency,
+    ];
+  }
+  if (part.driveTorque !== undefined) {
+    return [...pose, part.delayTicks ?? null, part.switchOn ?? null, part.driveSpeed ?? null, part.driveTorque];
+  }
   if (part.driveSpeed !== undefined) return [...pose, part.delayTicks ?? null, part.switchOn ?? null, part.driveSpeed];
   return part.delayTicks === undefined && part.switchOn === undefined
     ? pose
     : [...pose, part.delayTicks ?? null, part.switchOn ?? null];
+}
+
+export function hasMechanicalSettings(part: Part): boolean {
+  return part.driveSpeed !== undefined || part.driveTorque !== undefined || part.springFrequency !== undefined;
 }
