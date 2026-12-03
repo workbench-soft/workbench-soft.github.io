@@ -23,6 +23,7 @@ import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
+import { copyRasterSurface } from './modules/raster-surface.js';
 import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
@@ -131,9 +132,8 @@ const image = $('image'),
 const alignment = createAlignmentOverlay(viewport, stage);
 const rasterTransforms = createRasterTransformCache();
 const textBounds = createTextBoundsCache();
-const layerBounds = createLayerBoundsCache(
-  (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas) || pixelBounds(canvas),
-);
+const retainedBounds = (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas);
+const layerBounds = createLayerBoundsCache((canvas) => retainedBounds(canvas) || pixelBounds(canvas));
 const manualGuides = createManualGuides(stage, alignment, () => ({
   zoom,
   width: image.width,
@@ -293,10 +293,7 @@ function replaceActive(patch) {
 // Copy on write: undo snapshots share unchanged layer canvases.
 function prepareEdit() {
   const before = documentState();
-  const canvas = makeCanvas();
-  canvas.width = image.width;
-  canvas.height = image.height;
-  canvas.getContext('2d', { willReadFrequently: true }).drawImage(activeLayer().canvas, 0, 0);
+  const { canvas } = copyRasterSurface(makeCanvas, activeLayer().canvas, image.width, image.height, true);
   replaceActive({ canvas });
   return before;
 }
@@ -390,7 +387,7 @@ function layerControlState() {
     blend: item.blend,
     opacity: Math.round(item.opacity * 100),
     canDelete: layers.length > 1 && !item.locked,
-    canMerge: canMergeDown(layers, activeId),
+    canMerge: canMergeDown(layers, activeId, retainedBounds),
     canMoveUp: layers.at(-1).id !== activeId,
     canMoveDown: layers[0].id !== activeId,
   };
@@ -442,7 +439,7 @@ const layerControlCommands = {
   layerRename: renameLayer,
   layerMerge: () =>
     changeLayers(() => {
-      const merged = mergeDown(layers, activeId, makeCanvas);
+      const merged = mergeDown(layers, activeId, makeCanvas, retainedBounds);
       if (!merged) return false;
       layers = merged.layers;
       activeId = merged.activeId;
@@ -3033,11 +3030,9 @@ async function upscaleWithSeedVR2() {
     upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Sending image to your ComfyUI SeedVR2 workflow…' });
-    upscaleBefore = makeCanvas();
-    upscaleBefore.width = image.width;
-    upscaleBefore.height = image.height;
-    const context = upscaleBefore.getContext('2d');
-    context.drawImage(image, 0, 0);
+    const before = copyRasterSurface(makeCanvas, image, image.width, image.height);
+    upscaleBefore = before.canvas;
+    const context = before.context;
     const opaque = makeCanvas();
     opaque.width = image.width;
     opaque.height = image.height;
@@ -3125,11 +3120,9 @@ async function startUpscale() {
     if (upscaleJob !== job) return;
     const runtime = await getRuntimeFiles(controller.signal, report('Neural runtime'));
     if (upscaleJob !== job) return;
-    upscaleBefore = makeCanvas();
-    upscaleBefore.width = image.width;
-    upscaleBefore.height = image.height;
-    const context = upscaleBefore.getContext('2d', { willReadFrequently: true });
-    context.drawImage(image, 0, 0);
+    const before = copyRasterSurface(makeCanvas, image, image.width, image.height, true);
+    upscaleBefore = before.canvas;
+    const context = before.context;
     const pixels = context.getImageData(0, 0, image.width, image.height).data;
     worker = new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' });
     job.worker = worker;

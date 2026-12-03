@@ -5,6 +5,7 @@ import { MECHANICAL } from './machine-authored-transmissions.ts';
 import { LOGIC } from './machine-authored-logic.ts';
 import { CIRCUITS } from './machine-authored-circuits.ts';
 import { POWERED } from './machine-authored-powered.ts';
+import { WINCH_MISSIONS } from './machine-authored-winch.ts';
 import { HOIST_MISSION } from './machine-authored-hoist.ts';
 import { LINEAR_MISSIONS } from './machine-authored-linear.ts';
 import { ROPE_MISSION } from './machine-authored-rope.ts';
@@ -66,6 +67,7 @@ export const AUTHORED = [
   ROPE_MISSION,
   ...LINEAR_MISSIONS,
   HOIST_MISSION,
+  ...WINCH_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

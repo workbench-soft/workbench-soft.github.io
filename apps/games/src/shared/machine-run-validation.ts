@@ -1,0 +1,46 @@
+import type { Blueprint, Link } from './machine.ts';
+import { ropeBudget, transmissionBudget } from './machine-inventory.ts';
+import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
+import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
+import {
+  closesTransmissionCycle,
+  isTransmission,
+  transmissionType,
+  validSpacing,
+} from './machine-transmission-rules.ts';
+
+// Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
+export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
+  const parts = new Map(design.parts.map((p) => [p.id, p]));
+  const drives: Link[] = [];
+  const anchors = new Set<string>();
+  const hoistLoads = new Set(design.links.filter((l) => isHoistType(l.type)).map((l) => l.to));
+  let ropes = 0;
+  for (const link of design.links) {
+    if (isHoistType(link.type)) {
+      ropes++;
+      continue;
+    }
+    const a = parts.get(link.from);
+    const b = parts.get(link.to);
+    if (isTransmission(link)) {
+      if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b))
+        return 'Repair the gear or belt spacing and compatible rotor types before running.';
+      if (closesTransmissionCycle(link.from, link.to, drives))
+        return 'Remove the redundant or cyclic gear/belt connection before running.';
+      drives.push(link);
+    } else if (link.type === 'rope') {
+      ropes++;
+      const endpoints = a && b && ropeEndpoints(a, b);
+      if (!a || !b || !endpoints || !validRopePose(a, b, link.length))
+        return 'Repair the stretched rope or incompatible rope endpoints before running.';
+      if (anchors.has(endpoints[0].id)) return 'Use only one rope per anchor before running.';
+      if (hoistLoads.has(endpoints[1].id)) return 'A hoist load cannot share a rope anchor connection.';
+      anchors.add(endpoints[0].id);
+    }
+  }
+  if (drives.length > transmissionBudget(level)) return 'Remove excess drive connections before running.';
+  if (ropes > ropeBudget(level)) return 'Remove excess rope connections before running.';
+  if (hasInvalidHoist(design.parts, design.links))
+    return 'Complete both hoist ports with distinct loads at their connected lengths before running.';
+}

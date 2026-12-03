@@ -1,6 +1,6 @@
 import { PARTS, type Link, type Part } from './machine.ts';
 
-export const isRopeAnchor = (p: Part) => p.kind === 'ropeAnchor';
+export const isRopeAnchor = (p: Part) => p.kind === 'ropeAnchor' || !!PARTS[p.kind].winch;
 export const validRopeLength = (length: number) => Number.isFinite(length) && length >= 40 && length <= 480;
 
 export function loosePayload(p: Part) {

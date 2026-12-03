@@ -1,3 +1,4 @@
+import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
@@ -39,6 +40,7 @@ export function connectionModel(s: ConnectionState) {
     wires: s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level),
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
     ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
+    runIssue: mechanicalRunIssue(s.design, s.level),
     invalidHoist: hasInvalidHoist(s.design.parts, s.design.links),
     invalidRope,
     invalid,

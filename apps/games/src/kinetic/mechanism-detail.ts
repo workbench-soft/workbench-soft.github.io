@@ -47,10 +47,10 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.lineTo(x - 4 * dir, 6);
       g.stroke();
     }
-  } else if (p.kind === 'liftingBlock') {
-    for (const x of [-48, 48]) {
+  } else if (p.kind === 'liftingBlock' || d.winch) {
+    for (const x of d.winch ? [0] : [-48, 48]) {
       g.beginPath();
-      g.arc(x, 0, 7, 0, Math.PI * 2);
+      g.arc(x, 0, d.winch ? 14 : 7, 0, Math.PI * 2);
       g.stroke();
     }
   } else if (d.slide) {
