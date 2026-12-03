@@ -40,6 +40,23 @@ describe('Kinetic physics event contract', () => {
     expect(physicsEventTrace(live).events).toHaveLength(EVENT_LIMIT);
   });
 
+  it('records a real powered field with emitter and target IDs', () => {
+    const live = bodies({
+      parts: [
+        { id: 'fan', kind: 'fan', x: 300, y: 300, a: 0 },
+        { id: 'ball', kind: 'ball', x: 400, y: 300, a: 0 },
+      ],
+      links: [],
+    });
+    step(live, []);
+    expect(physicsEventTrace(live).events).toContainEqual({
+      type: 'field',
+      sourceId: 'fan',
+      targetId: 'ball',
+      tick: 1,
+    });
+  });
+
   it('records real contacts, reconstructs identical traces and isolates resets', () => {
     const design = {
       parts: [
