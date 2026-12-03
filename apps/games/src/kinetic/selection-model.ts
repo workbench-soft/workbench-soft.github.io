@@ -23,10 +23,13 @@ function movement(kind: Kind): string {
   const p = PARTS[kind];
   const field = fieldProfile(kind);
   if (field) return (field.kind === 'magnet' ? 'Magnet' : 'Blower') + ' · ' + field.range * 40 + ' px range';
+  if (p.spring) return 'Spring (' + p.spring.frequency + ' Hz, damping ' + p.spring.damping + ')';
   if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
+  if (p.transmission && p.drive !== undefined)
+    return 'Drive (' + p.drive + ' rad/s, ' + (p.driveTorque ?? 120) + ' N m maximum)';
   if (p.transmission || p.pivot) return 'Pivoting';
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
