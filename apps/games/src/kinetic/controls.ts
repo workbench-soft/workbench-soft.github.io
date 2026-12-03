@@ -6,8 +6,10 @@ import { setTool } from './inspector.ts';
 import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
+import { bindGridSnap } from './grid-snap-ui.ts';
 
 export function bindControls(s: EditorState) {
+  bindGridSnap(s);
   el('place-center').addEventListener('click', () => {
     const x = (s.width / 2 - s.ox) / s.scale;
     const y = (s.height / 2 - s.oy) / s.scale;

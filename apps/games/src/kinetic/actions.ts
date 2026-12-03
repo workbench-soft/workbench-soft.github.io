@@ -3,6 +3,7 @@ import { PARTS, WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
+import { snapPoint } from './grid-snap.ts';
 
 import { updateConnectionControls } from './connection-ui.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
@@ -14,8 +15,7 @@ export function place(s: EditorState, x: number, y: number) {
   const part = {
     id: crypto.randomUUID(),
     kind: s.placement,
-    x: bound(x),
-    y: bound(y),
+    ...snapPoint({ x, y }, s.gridStep),
     a: s.placement === 'ramp' ? 0.3 : 0,
   };
   if (s.send({ t: 'put', part })) s.selected = part.id;

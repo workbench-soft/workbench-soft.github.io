@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import { world } from './viewport.ts';
+import { snapPoint } from './grid-snap.ts';
 
 export function bindPointerMove(s: EditorState) {
   s.board.addEventListener('pointermove', (e) => {
@@ -15,7 +16,10 @@ export function bindPointerMove(s: EditorState) {
       s.oy = e.clientY - s.pan.y;
     } else if (s.drag) {
       const part = s.current.get(s.drag.id);
-      if (part) Object.assign(part, { x: s.drag.x + p.x - s.drag.startX, y: s.drag.y + p.y - s.drag.startY });
+      if (part) {
+        const target = { x: s.drag.x + p.x - s.drag.startX, y: s.drag.y + p.y - s.drag.startY };
+        Object.assign(part, snapPoint(target, s.gridStep));
+      }
     }
     s.ghost = p;
     const now = performance.now();

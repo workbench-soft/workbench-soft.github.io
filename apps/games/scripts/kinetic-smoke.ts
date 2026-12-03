@@ -39,6 +39,10 @@ try {
   const partId = await a.locator('#part-picker').inputValue();
   assert.ok(partId, 'Keyboard placement selects the new object');
   const x = Number(await a.locator('#pos-x').textContent());
+  assert.equal(x % 24, 0);
+  assert.equal(Number(await a.locator('#pos-y').textContent()) % 24, 0);
+  assert.equal(await b.locator('#grid-snap').inputValue(), '0');
+  await a.locator('#grid-snap').selectOption('0');
   await a.locator('#move-right').click();
   await a.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x + 10);
   await b.locator('#part-picker').selectOption(partId);

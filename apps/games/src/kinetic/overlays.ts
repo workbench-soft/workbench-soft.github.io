@@ -3,6 +3,7 @@ import { PARTS } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { paintConnections } from './wire-overlay.ts';
 import { shape } from './shape.ts';
+import { snapPoint } from './grid-snap.ts';
 
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
@@ -70,8 +71,10 @@ export function paintParts(s: EditorState, accelerated: boolean) {
       }
     } else shape(s, p);
   }
-  if (s.ghost && s.placement && !s.running)
-    shape(s, { id: '', kind: s.placement, ...s.ghost, a: s.placement === 'ramp' ? 0.3 : 0 }, 0.55);
+  if (s.ghost && s.placement && !s.running) {
+    const position = snapPoint(s.ghost, s.gridStep);
+    shape(s, { id: '', kind: s.placement, ...position, a: s.placement === 'ramp' ? 0.3 : 0 }, 0.55);
+  }
   for (const [id, p] of s.cursors) {
     s.g.fillStyle = 'hsl(' + (parseInt(id.slice(0, 4), 16) % 360) + ' 85% 70%)';
     s.g.beginPath();
