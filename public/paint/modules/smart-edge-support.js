@@ -1,42 +1,60 @@
-// Grow a bounded support mask from the selected core at native image resolution.
-// Keep the nearest core pixel for estimating fringe opacity, not for copying background.
+// Grow a bounded support mask at native resolution. A level-order traversal
+// gives every fringe pixel a nearest core without an extra distance buffer.
 export function edgeSupport(coverage, w, h, radius) {
   const n = w * h;
   const nearest = new Int32Array(n).fill(-1);
-  const distance = new Uint8Array(n);
-  const queue = new Int32Array(n);
-  let end = 0;
+  let coreCount = 0;
   for (let i = 0; i < n; i++) {
     if (coverage[i * 4 + 3] < 128) continue;
     nearest[i] = i;
-    queue[end++] = i;
+    coreCount++;
   }
-  if (!end) {
+  if (!coreCount) {
     for (let i = 0; i < n; i++) {
       if (!coverage[i * 4 + 3]) continue;
       nearest[i] = i;
-      queue[end++] = i;
+      coreCount++;
     }
   }
-  for (let head = 0; head < end; head++) {
-    const i = queue[head];
-    if (distance[i] >= radius) continue;
-    const x = i % w;
-    const y = Math.floor(i / w);
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-        const j = ny * w + nx;
-        if (nearest[j] !== -1) continue;
-        nearest[j] = nearest[i];
-        distance[j] = distance[i] + 1;
-        queue[end++] = j;
+  if (!coreCount || coreCount === n || radius <= 0) return nearest;
+
+  // Only core boundary pixels can discover a new neighbor. A four-neighbor
+  // check would miss diagonally adjacent holes, so examine all eight neighbors.
+  const queue = new Int32Array(n);
+  let end = 0;
+  for (let i = 0; i < n; i++) {
+    if (nearest[i] !== i || !hasUnselectedNeighbor(nearest, i, w, h)) continue;
+    queue[end++] = i;
+  }
+  let head = 0;
+  for (let distance = 0; distance < radius && head < end; distance++) {
+    const stop = end;
+    while (head < stop) {
+      const i = queue[head++];
+      const x = i % w;
+      const y = Math.floor(i / w);
+      for (let ny = Math.max(0, y - 1); ny <= Math.min(h - 1, y + 1); ny++) {
+        for (let nx = Math.max(0, x - 1); nx <= Math.min(w - 1, x + 1); nx++) {
+          const j = ny * w + nx;
+          if (nearest[j] !== -1) continue;
+          nearest[j] = nearest[i];
+          queue[end++] = j;
+        }
       }
     }
   }
   return nearest;
+}
+
+function hasUnselectedNeighbor(nearest, i, w, h) {
+  const x = i % w;
+  const y = Math.floor(i / w);
+  for (let ny = Math.max(0, y - 1); ny <= Math.min(h - 1, y + 1); ny++) {
+    for (let nx = Math.max(0, x - 1); nx <= Math.min(w - 1, x + 1); nx++) {
+      if (nearest[ny * w + nx] === -1) return true;
+    }
+  }
+  return false;
 }
 
 export function edgeBounds(bounds, width, height) {
