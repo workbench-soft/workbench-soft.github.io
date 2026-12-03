@@ -22,7 +22,8 @@ describe('Kinetic durable outbox records', () => {
     expect(outboxKey(room, actor)).not.toBe(outboxKey(room, command.commandId));
     expect(() => decodePending({ ...pending, schemaVersion: 2 })).toThrow('Invalid saved command');
     expect(() => decodePending({ ...pending, participantId: 'invalid' })).toThrow('Invalid saved command');
-    expect(() => decodePending({ ...pending, command: { ...command, expectedRev: -1 } })).toThrow('Invalid saved command');
+    const invalid = { ...pending, command: { ...command, expectedRev: -1 } };
+    expect(() => decodePending(invalid)).toThrow('Invalid saved command');
   });
 
   it('recovers a lost receipt without rebasing an old command', () => {
