@@ -30,10 +30,18 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
 // Mission budgets and connection compatibility remain domain policy.
 export function isBlueprint(value: unknown): value is Blueprint {
   if (!isObject(value) || !Array.isArray(value.parts) || !Array.isArray(value.links)) return false;
-  if (value.parts.length > LIMIT || value.links.length > LIMIT || !value.parts.every(isPart)) return false;
-  const ids = new Set(value.parts.map((p) => p.id));
-  if (ids.size !== value.parts.length || !value.links.every((l) => isLink(l, ids))) return false;
-  return new Set(value.links.map((l) => l.id)).size === value.links.length;
+  if (value.parts.length > LIMIT || value.links.length > LIMIT) return false;
+  const ids = new Set<string>();
+  for (const part of value.parts) {
+    if (!isPart(part) || ids.has(part.id)) return false;
+    ids.add(part.id);
+  }
+  const linkIds = new Set<string>();
+  for (const link of value.links) {
+    if (!isLink(link, ids) || linkIds.has(link.id)) return false;
+    linkIds.add(link.id);
+  }
+  return true;
 }
 
 function snapshot(design: Blueprint): BlueprintRecord {
