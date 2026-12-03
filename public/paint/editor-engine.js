@@ -1561,7 +1561,8 @@ async function editText(create) {
   const generation = documentRevisions.generation;
   const targetId = activeId;
   const fields = await requestEditorForm(document, textForm(previous));
-  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId) return;
+  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId)
+    return;
   if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
   const { value, font } = fields;
   if (!value.trim()) return;
