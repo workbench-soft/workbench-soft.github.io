@@ -1,6 +1,7 @@
 import { PARTS, type Kind, type Part } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
 import { isGoalEvidence, type EventPattern, type GoalEvidence } from './machine-goal-evidence.ts';
+import { validRouteIds } from './machine-route-identity.ts';
 
 export type EvidenceRole = Readonly<{ id: string; kind: Kind }>;
 export const EVIDENCE_ROLE_LIMIT = 16;
@@ -50,4 +51,10 @@ export function bindGoalEvidence(rule: GoalEvidence, roles: ReadonlyMap<string, 
       ? { schemaVersion: 1, alternatives: rule.alternatives.map((route) => route.map(bind)), forbidden }
       : { schemaVersion: 1, sequence: rule.sequence.map(bind), forbidden };
   return isGoalEvidence(result) ? result : undefined;
+}
+
+export function bindRouteIds(ids: unknown, roles?: ReadonlyMap<string, string>): readonly string[] | undefined {
+  if (!validRouteIds(ids)) return;
+  if (ids.some((id) => roleId(id) && !roles?.has(id))) return;
+  return roles ? ids.map((id) => roles.get(id) ?? id) : ids;
 }

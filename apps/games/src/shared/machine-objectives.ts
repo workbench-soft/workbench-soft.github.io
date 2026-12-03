@@ -5,13 +5,13 @@ import { hasPhysicsEvidence } from './machine-physics-events.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
 import { contactedRouteIds } from './machine-route-identity.ts';
 import { drivenThrough, drivenThroughIds } from './machine-transmission-evidence.ts';
-import { bindGoalEvidence, resolveEvidenceRoles } from './machine-evidence-roles.ts';
+import { bindGoalEvidence, bindRouteIds, resolveEvidenceRoles } from './machine-evidence-roles.ts';
 import { getLevel } from './machine-levels.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
 const progress = new WeakMap<Part[], Set<number>>();
 
-function matches(goal: Goal, parts: Part[], contacted: Contacted) {
+function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: ReadonlyMap<string, string>) {
   if (!validGoalTolerance(goal)) return false;
   const p = parts.find((part) => part.id === goal.id);
   if (
@@ -23,7 +23,8 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
   if (goal.viaIds !== undefined) {
     const live = parts as Body[];
     const matchRoute = goal.kind === 'spin' ? drivenThroughIds : contactedRouteIds;
-    const matched = matchRoute(live, goal.id, goal.viaIds);
+    const route = bindRouteIds(goal.viaIds, roles);
+    const matched = route && matchRoute(live, goal.id, route);
     if (!matched) return false;
   }
   const body = p as Partial<Body>;
@@ -67,7 +68,7 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
       done.delete(i);
       continue;
     }
-    if (matches(goal, parts, contacted)) done.add(i);
+    if (matches(goal, parts, contacted, roles)) done.add(i);
   }
   progress.set(parts, done);
   return done.size === level.goals.length;
