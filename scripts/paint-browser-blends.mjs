@@ -9,6 +9,8 @@ export async function verifyBlendModes(page) {
     const canvas = () => Object.assign(make(), { width: 12, height: 10 });
     const pixels = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     const compare = (a, b) => a.reduce((max, value, i) => Math.max(max, Math.abs(value - b[i])), 0);
+    const premultiply = (data) =>
+      data.map((v, i) => (i % 4 === 3 ? v : Math.round((v * data[i - (i % 4) + 3]) / 255)));
     // Opaque and translucent backdrop, transparent holes, and a translucent top layer.
     const base = canvas();
     const bc = base.getContext('2d');
@@ -38,12 +40,14 @@ export async function verifyBlendModes(page) {
       const supported = fc.globalCompositeOperation === blend;
       fc.globalCompositeOperation = 'source-over';
       renderLayersToCanvas(pc, partial, layers);
+      const before = pixels(partial);
       // Change only this patch, then render it twice to detect alpha accumulation.
       const region = { x: 4, y: 3, w: 5, h: 4 };
       tc.clearRect(region.x, region.y, region.w, region.h);
       tc.fillStyle = 'rgba(70,210,180,0.4)';
       tc.fillRect(region.x, region.y, region.w, region.h);
       renderLayersToCanvas(pc, partial, layers, region);
+      const first = pixels(partial);
       renderLayersToCanvas(pc, partial, layers, region);
       renderLayersToCanvas(fc, full, layers);
       const reference = canvas();
@@ -53,7 +57,9 @@ export async function verifyBlendModes(page) {
       rc.globalCompositeOperation = blend;
       rc.drawImage(top, 0, 0);
       const blob = await encodeExport(
-        partial, { w: 12, h: 10, mime: 'image/png', transparent: true, quality: 1 }, make,
+        partial,
+        { w: 12, h: 10, mime: 'image/png', transparent: true, quality: 1 },
+        make,
       );
       const bitmap = await createImageBitmap(blob);
       const decoded = canvas();
@@ -61,11 +67,17 @@ export async function verifyBlendModes(page) {
       bitmap.close();
       const original = pixels(partial);
       const exported = pixels(decoded);
-      // PNG is lossless; unpremultiplication/re-premultiplication can round RGB by one unit.
-      const premultiply = (data) => data.map((v, i) => i % 4 === 3 ? v : Math.round(v * data[i - i % 4 + 3] / 255));
+      const outside = (data) => data.filter((_, i) => {
+        const x = Math.floor(i / 4) % 12;
+        const y = Math.floor(i / 48);
+        return x < region.x || x >= region.x + region.w || y < region.y || y >= region.y + region.h;
+      });
       result.push({
-        blend, supported,
-        partialError: compare(original, pixels(full)),
+        blend,
+        supported,
+        repeatedError: compare(original, first),
+        outsideError: compare(outside(original), outside(before)),
+        partialError: compare(premultiply(original), premultiply(pixels(full))),
         referenceError: compare(pixels(full), pixels(reference)),
         exportError: compare(premultiply(original), premultiply(exported)),
       });
@@ -73,9 +85,13 @@ export async function verifyBlendModes(page) {
     return result;
   });
   assert.equal(results.length, 16);
-  for (const { blend, supported, partialError, referenceError, exportError } of results) {
+  console.log('Blend pixel errors:', JSON.stringify(results));
+  for (const { blend, supported, partialError, referenceError, exportError, repeatedError, outsideError } of results) {
     assert.ok(supported, blend + ': browser supports composite operation');
-    assert.equal(partialError, 0, blend + ': dirty and full pixels match');
+    assert.equal(repeatedError, 0, blend + ': repeated preview is bit-identical');
+    assert.equal(outsideError, 0, blend + ': pixels outside dirty region are untouched');
+    // Chromium uses different rounding paths for cropped and whole-image drawImage.
+    assert.ok(partialError <= 1, blend + ': dirty and full premultiplied pixels match within one unit');
     assert.equal(referenceError, 0, blend + ': matches direct canvas composition');
     assert.ok(exportError <= 1, blend + ': transparent PNG preserves premultiplied pixels');
   }
