@@ -14,7 +14,9 @@ export function createCloneStamp(dab, snapshot, lc) {
     const dc = dab.getContext('2d', { willReadFrequently: true });
     if (!dc) throw new Error('Canvas 2D context is unavailable.');
     dc.clearRect(0, 0, w, h);
-    dc.drawImage(snapshot, -x - g.offset.x, -y - g.offset.y);
+    // Crop the source before drawing so a small brush does not submit the entire document.
+    // drawImage clips out-of-range source coordinates proportionally, preserving transparent edges.
+    dc.drawImage(snapshot, x + g.offset.x, y + g.offset.y, w, h, 0, 0, w, h);
     const source = dc.getImageData(0, 0, w, h).data;
     const patch = lc.getImageData(x, y, w, h);
     if (applyCloneCoverage(patch.data, source, { x, y, w, h }, a, b, g.width, g.feather)) {
@@ -45,6 +47,8 @@ export function applyCloneCoverage(target, source, region, a, b, width, feather)
   const lengthSquared = dx * dx + dy * dy;
   const outer = width / 2 + 0.5;
   const inner = Math.max(0, (width / 2) * (1 - feather) - 0.5);
+  const outerSquared = outer * outer;
+  const innerSquared = inner * inner;
   let changed = false;
   for (let row = 0; row < region.h; row++) {
     for (let col = 0; col < region.w; col++) {
@@ -53,8 +57,11 @@ export function applyCloneCoverage(target, source, region, a, b, width, feather)
       const px = region.x + col + 0.5 - a.x;
       const py = region.y + row + 0.5 - a.y;
       const t = lengthSquared ? Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared)) : 0;
-      const distance = Math.hypot(px - t * dx, py - t * dy);
-      const coverage = Math.max(0, Math.min(1, (outer - distance) / (outer - inner)));
+      const ox = px - t * dx;
+      const oy = py - t * dy;
+      const distanceSquared = ox * ox + oy * oy;
+      if (distanceSquared >= outerSquared) continue;
+      const coverage = distanceSquared <= innerSquared ? 1 : (outer - Math.sqrt(distanceSquared)) / (outer - inner);
       const alpha = Math.round(source[i + 3] * coverage);
       if (alpha <= target[i + 3]) continue;
       target[i] = source[i];
