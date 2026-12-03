@@ -37,7 +37,7 @@ export function illustrationBand(parts, ids, radius, w, h) {
 }
 
 function horizontalIsland(band, ids, radius) {
-  const gap = Math.max(radius, Math.round((band.bottom - band.top) * 0.08));
+  const gap = Math.max(radius, Math.round((band.bottom - band.top) * 0.16));
   const islands = [];
   for (const p of band.parts.slice().sort((a, b) => a.left - b.left)) {
     let island = islands.at(-1);
