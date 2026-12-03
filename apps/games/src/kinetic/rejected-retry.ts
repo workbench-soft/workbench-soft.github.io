@@ -21,6 +21,15 @@ export function previewRetry(draft: RejectedEdit, design: Blueprint, level: numb
   const { kind, x, y, a } = edit.part;
   return {
     edit,
-    label: (edit.t === 'put' ? 'Place ' : 'Move or rotate ') + kind + ' at ' + x + ', ' + y + ' (' + Math.round((a * 180) / Math.PI) + '°)',
+    label:
+      (edit.t === 'put' ? 'Place ' : 'Move or rotate ') +
+      kind +
+      ' at ' +
+      x +
+      ', ' +
+      y +
+      ' (' +
+      Math.round((a * 180) / Math.PI) +
+      '°)',
   };
 }
