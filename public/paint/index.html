@@ -1727,7 +1727,7 @@
         if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
         else if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-        else if (tool === 'transform') stage.style.cursor = 'move';
+        else if (tool === 'transform' || (tool === 'inpaint' && $('inpaintMaskMode').value === 'move')) stage.style.cursor = 'move';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
         if (updateHandles) {
           refreshSelectionHandles();
@@ -1735,7 +1735,7 @@
         }
       }
       function syncTemporaryTool() {
-        if (gesture || touches.size || tool === 'inpaint') return;
+        if (gesture || touches.size || (tool === 'inpaint' && altReturnTool === null)) return;
         if (altHeld && altReturnTool === null) {
           altReturnTool = tool;
           choose(tool === 'transform' ? lastNonMoveTool : 'transform', true);
@@ -1798,7 +1798,7 @@
           if (aiDialog.open && aiFloating) cancelAi();
           clearMask();
         }
-        if (!temporary && t !== 'transform') lastNonMoveTool = t;
+        if (!temporary && !['transform', 'inpaint'].includes(t)) lastNonMoveTool = t;
         const keepRecognition =
           temporary && smartPending && ['smart', 'transform'].includes(tool) && ['smart', 'transform'].includes(t);
         if (!keepRecognition) {
@@ -3221,6 +3221,14 @@
       $('aiMode').onchange = updateAiMode;
       $('inpaintOpen').onclick = () => openAi(true);
       $('inpaintClear').onclick = () => clearMask();
+      $('inpaintMaskMode').onchange = () => refreshCloneIndicators();
+      aiDialog.addEventListener('keydown', (event) => {
+        if (aiFloating && event.key === 'Escape') {
+          event.preventDefault();
+          cancelAi();
+          stage.focus({ preventScroll: true });
+        }
+      });
       $('aiFillSelection').onclick = () => openAi();
       $('aiCancel').onclick = cancelAi;
       aiDialog.addEventListener('cancel', (event) => {
@@ -3251,7 +3259,9 @@
             selection = mc.getImageData(0, 0, w, h),
             bounds = aiSelectionBounds(selection.data, w, h);
           if (!bounds) throw new Error('The selection is empty.');
-          const coverage = aiFloating ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data : selection.data;
+          const coverage = aiFloating && value('inpaintFeather') > 0
+            ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
+            : selection.data;
           const texture = $('aiMode').value === 'texture';
           const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
           const side = Math.max(bounds.width, bounds.height) + pad * 2;
@@ -4175,6 +4185,7 @@
             cancelNavigation();
             return;
           }
+          if (tool === 'inpaint' && aiDialog.open && aiFloating) cancelAi();
           clearMask();
           sampling = false;
           updateGuide();
