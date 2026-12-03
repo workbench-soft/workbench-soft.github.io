@@ -2,7 +2,13 @@ import { bodies, type Blueprint, type Body } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { reached } from './machine-objectives.ts';
 import { contacted } from './machine-contacts.ts';
-import { blueprintHash, MAX_RUN_TICKS, REPLAY_ENGINE, RUN_BUDGET_MS, type RunCheckpoint } from './machine-checkpoint.ts';
+import {
+  blueprintHash,
+  MAX_RUN_TICKS,
+  REPLAY_ENGINE,
+  RUN_BUDGET_MS,
+  type RunCheckpoint,
+} from './machine-checkpoint.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 
 // A fresh model array owns fresh solver, contact, signal and objective state.
