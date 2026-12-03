@@ -246,6 +246,32 @@ Further merged slices (Games / browser PR run IDs):
 - #655: legacy Gravity/Remix/Power reference verification contract;
   47222995368 / 47222995251; merge `62911e42dc5bb1da99faa2c5fea75f80522b84f9`.
 
+Additional confirmed W02 slices (Games / browser PR run IDs):
+
+- #657: committed geometry overlap advisory; 47224745143 / 47224744794;
+  merge `a6742f5ef41d903d7047bbeb25ae409170096522`.
+- #661: exact powered interaction and locked route IDs;
+  47225337232 / 47225337090; merge `18587fc4c17f031352dd9fdcfe30b2a16f3c4312`.
+- #662: reference recipe bound to published rules;
+  47225494840 / 47225494856; merge `c3085b1a5b8740e73c147fc748e4f9553b270b3c`.
+- #663: caller snapshot across asynchronous hashes;
+  47225868419 / 47225868773; merge `451160e693012514de94643e59e7028008ef2eee`.
+- #664: atomic reference revision capture;
+  47226097509 / 47226097541; merge `8b8050c32ab145b71ff90061c2c9577ee5ab59ac`.
+- #666: named SET/RESET recipe ports;
+  47226514294 / 47226514209; merge `d08a38e65b453507cfadb1963a4a63c2ba38dc1b`.
+- #668: authoritative named-port acceptance fixture;
+  47226801784 / 47226801722; merge `7cef5cada1e621281660010ab9f80f3a5e0fa986`.
+- #669: reject reference-only evidence IDs;
+  47227142030 / 47227142068; PR Pages 47227142018;
+  merge `5d587d98d31fa4567772d4214d5c9111859ec919`.
+- #670: opt-in single-instance logical evidence roles;
+  47228136907 / 47228136921; PR Pages 47228137024;
+  merge `479a7401769d359eaf00246411742532821801ee`.
+- #672: contact and powered route role resolution;
+  47228529996 / 47228530288; PR Pages 47228530161;
+  merge `f110c27107ddf67dbc91dfdfc9cf5f6a2f690469`.
+
 Confirmed cumulative post-merge workflows (Games / Pages):
 
 - #641: 47220320450 / 47220320398 (includes #638 and #639).
@@ -254,6 +280,15 @@ Confirmed cumulative post-merge workflows (Games / Pages):
 - #651: 47222492594 / 47222492584 (includes #649).
 - #654: 47223065870 / 47223065764.
 - #655: 47223329983 / 47223329998.
+- #657: 47225106680 / 47225106639.
+- #662: 47225749758 / 47225749768 (includes #661).
+- #663: 47226118375 / 47226118364.
+- #664: 47226315583 / 47226315662.
+- #666: 47226737564 / 47226737566.
+- #668: 47227033808 / 47227033724.
+- #669: 47227514326 / 47227514439.
+- #670: Pages 47228652741 passed; Games 47228652668 cancelled.
+  #672 Pages 47228843485 passed; cumulative Games 47228843600 pending at audit.
 
 Acceptance and ownership boundaries:
 
@@ -266,7 +301,7 @@ Acceptance and ownership boundaries:
   Actual per-kind audio mapping and localized text need W08/W13 review.
 - M02: fixed-step solver, numerical material tests, CCD, 12-axle chain,
   loaded rope and 100 reset acceptance passed. Pre-run overlap warning
-  #657 is pending final CI. It is advisory and checks committed geometry.
+  #657 passed CI and is advisory for committed geometry.
   Finite-state/force and collision-exemption regressions remain ongoing
   requirements as W03/W04 extend the catalogue.
 - C04: current authored corpus verified twice through the authoritative
@@ -274,7 +309,11 @@ Acceptance and ownership boundaries:
   generated namespace. Stable seed ranges and authored IDs preserved.
   Versioned failure recipes include bounded episode traces. Exact
   ID/port evidence supports ordered routes, duration and forbidden
-  events, but legacy kind-based goals still exist. Their migration
+  events. Named SET/RESET recipes and single-instance editable roles
+  now have authoritative acceptance tests using player UUIDs; roles
+  also resolve in exact contact/powered routes. Multiple same-kind
+  editable roles and measured directional torque are not implemented.
+  Legacy kind-based goals still exist. Their migration
   must preserve historical mission behavior and completion credit.
   Every served generated seed is not yet publication-gated (W06).
   Bounded alternative search and custom authoring validation remain
@@ -284,7 +323,8 @@ Acceptance and ownership boundaries:
   Authored progress identity is not a persisted credit migration or
   historical solver implementation. Integrate with durable progress.
 - Production: the cumulative workflow runs above passed; manual
-  production/device acceptance and the final #657 deploy are unverified.
+  production/device acceptance and the latest cumulative Games deploy
+  remain unverified.
 
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
