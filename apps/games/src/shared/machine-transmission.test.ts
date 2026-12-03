@@ -5,7 +5,10 @@ import { step } from './machine-physics.ts';
 import { part } from './machine-puzzle-builder.ts';
 
 function run(driver: Kind, rotor: Kind, distance: number, linked: boolean) {
-  const design: Blueprint = { parts: [part('drive', driver, 300, 200), part('rotor', rotor, 300 + distance, 200)], links: [] };
+  const design: Blueprint = {
+    parts: [part('drive', driver, 300, 200), part('rotor', rotor, 300 + distance, 200)],
+    links: [],
+  };
   if (linked && !applyEdit(design, -1, { t: 'link', from: 'drive', to: 'rotor' })) throw Error('Invalid transmission');
   const live = bodies(design);
   for (let i = 0; i < 180; i++) step(live, design.links);
@@ -26,7 +29,10 @@ describe('Mechanical power transfer', () => {
     expect(run('pulleyDrive', 'pulleySmall', 180, false)[1].spin).toBeCloseTo(0);
   });
   it('rejects distant gears and mixed transmissions', () => {
-    const design: Blueprint = { parts: [part('a', 'gearDrive', 100, 100), part('b', 'gearLarge', 500, 100), part('c', 'pulleySmall', 180, 100)], links: [] };
+    const design: Blueprint = {
+      parts: [part('a', 'gearDrive', 100, 100), part('b', 'gearLarge', 500, 100), part('c', 'pulleySmall', 180, 100)],
+      links: [],
+    };
     expect(applyEdit(design, -1, { t: 'link', from: 'a', to: 'b' })).toBe(false);
     expect(applyEdit(design, -1, { t: 'link', from: 'a', to: 'c' })).toBe(false);
   });

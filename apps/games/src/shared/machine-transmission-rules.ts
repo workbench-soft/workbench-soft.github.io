@@ -15,7 +15,8 @@ export const isTransmission = (link: Link) => link.type === 'gear' || link.type 
 
 export function transmissionLink(a: Part, b: Part, links: Link[], level: number, id: string): Link | undefined {
   const type = transmissionType(a, b);
-  if (!type || !validSpacing(a, b) || links.filter(isTransmission).length >= transmissionBudget(level)) return undefined;
+  if (!type || !validSpacing(a, b) || links.filter(isTransmission).length >= transmissionBudget(level))
+    return undefined;
   // Keep transmission components acyclic: avoid redundant constraints and locked gear loops.
   const seen = new Set([a.id]);
   const stack = [a.id];

@@ -15,7 +15,8 @@ export function canConnect(links: Link[], level: number) {
   return (
     links.length < LIMIT &&
     (links.filter((l) => l.type === 'wire').length < wireBudget(level) ||
-      links.filter((l) => !l.type).length < springBudget(level) || links.filter(isTransmission).length < transmissionBudget(level))
+      links.filter((l) => !l.type).length < springBudget(level) ||
+      links.filter(isTransmission).length < transmissionBudget(level))
   );
 }
 

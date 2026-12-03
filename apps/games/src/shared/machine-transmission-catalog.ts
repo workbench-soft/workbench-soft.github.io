@@ -1,8 +1,16 @@
 import { structure, type PartSpec } from './machine-materials.ts';
 
 function rotor(name: string, diameter: number, color: string, transmission: 'gear' | 'belt', drive?: number): PartSpec {
-  return { ...structure(name, diameter, diameter, color, 0.9, 0.18, true), transmission, drive, category: 'Power',
-    detail: drive === undefined ? 'Free axle. Connect to another compatible rotor to transmit rotation.' : 'Powered axle. Connect to compatible rotors to transfer torque.' };
+  return {
+    ...structure(name, diameter, diameter, color, 0.9, 0.18, true),
+    transmission,
+    drive,
+    category: 'Power',
+    detail:
+      drive === undefined
+        ? 'Free axle. Connect to another compatible rotor to transmit rotation.'
+        : 'Powered axle. Connect to compatible rotors to transfer torque.',
+  };
 }
 
 export const TRANSMISSIONS = {

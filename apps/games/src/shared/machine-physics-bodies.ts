@@ -26,7 +26,14 @@ export function createEntries(world: World, items: Body[]): Entry[] {
     });
     if (part.transmission) {
       const ground = world.createBody({ position: body.getPosition() });
-      const axle = world.createJoint(new RevoluteJoint({ enableMotor: part.drive !== undefined, motorSpeed: part.drive ?? 0, maxMotorTorque: 120 }, ground, body, body.getWorldCenter()));
+      const axle = world.createJoint(
+        new RevoluteJoint(
+          { enableMotor: part.drive !== undefined, motorSpeed: part.drive ?? 0, maxMotorTorque: 120 },
+          ground,
+          body,
+          body.getWorldCenter(),
+        ),
+      );
       return { model, body, axle: axle ?? undefined };
     }
     if (part.pivot) {
