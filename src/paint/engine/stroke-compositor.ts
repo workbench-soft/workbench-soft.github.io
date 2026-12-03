@@ -2,7 +2,11 @@ import type { DirtyRegion } from './dirty-region';
 
 // Rebuild only the changed area from the immutable undo base, then apply the
 // accumulated stroke once. Masking a scratch surface preserves soft edges.
-export function createStrokeCompositor(makeCanvas: () => HTMLCanvasElement, layer: HTMLCanvasElement, mask: HTMLCanvasElement) {
+export function createStrokeCompositor(
+  makeCanvas: () => HTMLCanvasElement,
+  layer: HTMLCanvasElement,
+  mask: HTMLCanvasElement,
+) {
   const scratchCanvas = makeCanvas();
   return function composite(
     ctx: CanvasRenderingContext2D,
