@@ -52,10 +52,16 @@ describe('Paint upscale action routing', () => {
   it('prevents native submission and delegates to the shared start action', () => {
     const form = new EventTarget();
     const start = vi.fn();
-    bindNativeUpscaleActions(form, { start });
+    const release = bindNativeUpscaleActions(form, { start });
     const event = new Event('submit', { cancelable: true });
     form.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
+    expect(start).toHaveBeenCalledOnce();
+    release();
+    release();
+    const detached = new Event('submit', { cancelable: true });
+    form.dispatchEvent(detached);
+    expect(detached.defaultPrevented).toBe(false);
     expect(start).toHaveBeenCalledOnce();
   });
 });
