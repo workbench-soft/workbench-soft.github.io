@@ -1,6 +1,13 @@
 import type { Participant } from './machine-member-capability.ts';
 
-export type Peer = { id: string; last: number; cursor: number; tokens?: number; member?: Participant; revoked?: boolean };
+export type Peer = {
+  id: string;
+  last: number;
+  cursor: number;
+  tokens?: number;
+  member?: Participant;
+  revoked?: boolean;
+};
 
 export function activePeer(ws: WebSocket): boolean {
   const peer = ws.deserializeAttachment() as Peer | null;
