@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCloneCoverage } from '../../public/paint/modules/clone-stamp.js';
+import { applyCloneCoverage } from '../paint/engine/clone-stamp';
 
 const region = { x: 0, y: 0, w: 12, h: 8 };
 const source = new Uint8ClampedArray(region.w * region.h * 4);

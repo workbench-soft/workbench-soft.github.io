@@ -18,7 +18,8 @@ export function connectionModel(s: ConnectionState) {
   const enabled = s.connected && !s.running && s.member?.role !== 'viewer';
   const available = canConnect(s.design.links, s.level);
   const compatible =
-    !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
+    !!p &&
+    (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts));
   const transmissions = s.design.links.filter(isTransmission);
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
   const invalid = transmissions.some((link) => {

@@ -6,6 +6,7 @@ import { signalState, hasSignal } from './machine-signal-graph.ts';
 import { signalReadRecorder } from './machine-signal-evidence.ts';
 import { statefulEvaluator } from './machine-stateful-signals.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
+import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
@@ -18,6 +19,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   const { active, provenance, history } = signalState(items);
   const nodes = orderedSignalNodes(entries, links);
   const observeReads = signalReadRecorder(items, nodes);
+  const registers = tickRegisters(nodes);
   const pending = new Map<string, number>();
   const evaluateStateful = statefulEvaluator();
   let tick = 0;
@@ -27,10 +29,13 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
     for (const node of nodes) {
       const { model, body, axle } = node.entry;
       const id = model.id;
-      observeReads(id, active);
-      const sources = isStatefulSignal(node.kind)
-        ? evaluateStateful(node.kind, id, node.inputs, active, tick)
-        : activeInputs(node, active);
+      if (node.kind !== 'register') observeReads(id, active);
+      const sources =
+        node.kind === 'register'
+          ? registers.output(id)
+          : isStatefulSignal(node.kind)
+            ? evaluateStateful(node.kind, id, node.inputs, active, tick)
+            : activeInputs(node, active);
       let on = !!sources;
       if (node.kind === 'timer') {
         if (!sources) pending.delete(id);
@@ -51,5 +56,6 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
       const speed = PARTS[model.kind].motor;
       if (speed !== undefined) body.setAngularVelocity(on ? speed : 0);
     }
+    registers.sample(active, observeReads);
   };
 }
