@@ -15,6 +15,7 @@ import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
+import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
 
 export function inspector(s: EditorState) {
@@ -35,6 +36,7 @@ export function inspector(s: EditorState) {
   updateCampaignJump(s);
   updateRoomAccess(s);
   updateRejectedEdits(s);
+  updateBlueprintBackups(s);
   s.invalidate();
 }
 
