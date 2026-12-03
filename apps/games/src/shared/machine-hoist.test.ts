@@ -8,7 +8,11 @@ import { decodeBlueprintRecord } from './machine-blueprint-schema.ts';
 
 function fixture(): Blueprint {
   const design: Blueprint = {
-    parts: [part('hoist', 'liftingBlock', 480, 100), part('heavy', 'weight', 432, 300), part('light', 'ball', 528, 300)],
+    parts: [
+      part('hoist', 'liftingBlock', 480, 100),
+      part('heavy', 'weight', 432, 300),
+      part('light', 'ball', 528, 300),
+    ],
     links: [],
   };
   expect(applyEdit(design, -1, { t: 'link', from: 'heavy', to: 'hoist' }, () => 'left')).toBe(true);
