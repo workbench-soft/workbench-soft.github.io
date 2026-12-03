@@ -3202,7 +3202,9 @@ async function startUpscale() {
           $('upscaleSave').hidden = false;
           $('upscaleCompare').hidden = false;
           $('upscaleUse').hidden = width * height > maxPixels;
-          upscaleFeedback.update({ status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.' });
+          upscaleFeedback.update({
+            status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
+          });
         } catch (error) {
           stopUpscale();
           discardUpscaleResult();
