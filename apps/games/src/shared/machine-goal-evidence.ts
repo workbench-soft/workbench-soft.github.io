@@ -82,8 +82,7 @@ function matches(event: PhysicsEvent, rule: EventPattern) {
   );
 }
 
-// Absolute and relative windows refer to episode starts; duration is
-// inclusive observed ticks, never inferred from elapsed wall time.
+// Windows refer to episode starts; duration counts observed ticks.
 export function matchesGoalEvidence(
   rule: unknown,
   events: readonly PhysicsEvent[],
