@@ -4,6 +4,7 @@ import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
 import { SoundEffects } from './sound.ts';
 import { text } from './dom.ts';
+import type { GridStep } from './grid-snap.ts';
 
 export type Tool = 'select' | 'pan' | 'link';
 export type Cursor = { x: number; y: number; at: number };
@@ -30,6 +31,7 @@ export class EditorState {
   selected = '';
   selectedLink = '';
   placement: Kind | null = null;
+  gridStep: GridStep = 0;
   tool: Tool = 'select';
   firstLink = '';
   drag: { id: string; x: number; y: number; startX: number; startY: number } | null = null;
