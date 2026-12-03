@@ -6,6 +6,7 @@ export type ViewportState = {
 };
 
 export type ViewportPort = {
+  claimReact?: () => void;
   commands: {
     fit: () => void;
     zoomIn: () => void;
