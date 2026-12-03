@@ -16,6 +16,23 @@ describe('Paint off-canvas layer resizing', () => {
     expect(result.matrix).toEqual([1, 0, 0, 1, 0, 0]);
   });
 
+  it('does not snap or clamp when a gesture returns to its starting point', () => {
+    const bounds = { x: -150, y: 20, w: 40, h: 50 };
+    for (const handle of [-1, 0, 1, 2, 3]) {
+      const result = transformGeometry(
+        { original: bounds, start, handle, rotate: false },
+        start,
+        false,
+        100,
+        100,
+        (value) => ({ ...value, x: 0 }),
+      );
+      expect(result.changed).toBe(false);
+      expect(result.bounds).toEqual(bounds);
+      expect(result.matrix).toEqual([1, 0, 0, 1, 0, 0]);
+    }
+  });
+
   it('preserves the opposite corner when resizing a partially hidden layer', () => {
     const result = resize(0, -10, -5);
     expect(result.bounds).toEqual({ x: -40, y: 15, w: 50, h: 55 });
