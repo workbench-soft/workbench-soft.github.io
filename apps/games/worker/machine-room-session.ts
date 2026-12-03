@@ -89,10 +89,10 @@ export class MachineRoomSession {
       await this.resetTo({ ...this.current, level, design, rev: this.current.rev + 1, won: false });
     } else if (msg.t === 'play') {
       if (this.current.won) await this.resetTo({ ...this.current, rev: this.current.rev + 1, won: false });
-      if (hooks.hasPeers() && !this.sim.running) {
+      if (hooks.hasPeers() && !this.sim.running && !this.sim.won) {
         this.sim.clock.prepare();
         await this.checkpoint();
-        this.sim.play(this.current.design, this.current.level, hooks);
+        if (hooks.hasPeers()) this.sim.play(this.current.design, this.current.level, hooks);
       }
     } else if (msg.t === 'reset') {
       await this.resetTo({ ...this.current, rev: this.current.rev + 1, won: false });
