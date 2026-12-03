@@ -1,12 +1,12 @@
-import { seed } from '../src/shared/machine.ts';
 import { migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
-import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import * as editProtocol from '../src/shared/machine-edit-envelope.ts';
 import * as journal from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
 import { restoreCheckpoint, saveCheckpoint } from './machine-checkpoint-storage.ts';
+import { transportRoom } from './machine-room-transport.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
@@ -82,23 +82,8 @@ export class MachineRoomSession {
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
 
-  async transport(msg: Command, hooks: Parameters<MachineSimulation['play']>[2]) {
-    if (msg.t === 'level' && isLevel(msg.level)) {
-      const level = msg.level;
-      const design = level === -1 ? seed() : levelBlueprint(level);
-      await this.resetTo({ ...this.current, level, design, rev: this.current.rev + 1, won: false });
-    } else if (msg.t === 'play') {
-      if (this.current.won) await this.resetTo({ ...this.current, rev: this.current.rev + 1, won: false });
-      if (hooks.hasPeers() && !this.sim.running && !this.sim.won) {
-        this.sim.clock.prepare();
-        await this.checkpoint();
-        if (hooks.hasPeers()) this.sim.play(this.current.design, this.current.level, hooks);
-      }
-    } else if (msg.t === 'reset') {
-      await this.resetTo({ ...this.current, rev: this.current.rev + 1, won: false });
-    } else if (msg.t === 'pause') await this.pause();
-    else return false;
-    return true;
+  transport(msg: Command, hooks: RunHooks) {
+    return transportRoom(this, msg, hooks, (next) => this.resetTo(next));
   }
 
   async victory() {
