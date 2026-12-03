@@ -44,6 +44,8 @@ export async function verifyRecentDialog(browser, url) {
       assert.equal(await body.locator(':scope > #recentMessage').count(), 1);
       assert.equal(await body.locator(':scope > #recentList').count(), 1);
       assert.equal(await body.locator(':scope > #recentMore').count(), 1);
+      assert.equal(await body.locator(':scope > .recent-settings #recoveryEnabled[data-paint-react]').count(), 1);
+      assert.equal(await body.locator(':scope > .recent-settings #resetOriginal[data-paint-react]').count(), 1);
     }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });

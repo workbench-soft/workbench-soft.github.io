@@ -2,11 +2,23 @@ import { createRecentList } from './recent-list.js';
 import { attachRecentDialog } from './recent-dialog.js';
 
 // Keep storage refresh and action state separate from native dialog positioning.
-export function createRecentPanel({ dialog, trigger, close, list, more, message, load, onOpen, onRemove, onError }) {
+export function createRecentPanel({
+  dialog,
+  trigger,
+  close,
+  list,
+  more,
+  message,
+  recovery,
+  load,
+  onOpen,
+  onRemove,
+  onError,
+}) {
   let request = 0;
   let entries = [];
   let pending = false;
-  const view = createRecentList(list, more, close, runAction);
+  const view = createRecentList(list, more, close, runAction, recovery);
   function status(text) {
     view.setMessage(text);
     if (!list.hasAttribute('data-paint-react')) message.textContent = text;

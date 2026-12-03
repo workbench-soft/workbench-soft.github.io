@@ -26,12 +26,12 @@ function rowFor({ id, name = 'Recovered artwork', updated }) {
   return row;
 }
 
-export function createRecentList(list, more, close, runAction) {
+export function createRecentList(list, more, close, runAction, recovery) {
   let entries = [];
   let limit = pageSize;
   let rendered = [];
   let busy = false;
-  const port = publishRecentRows(list, runAction, expand);
+  const port = publishRecentRows(list, runAction, expand, recovery);
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
   const currentList = () => list.ownerDocument.getElementById('recentList') || list;
   function render() {
