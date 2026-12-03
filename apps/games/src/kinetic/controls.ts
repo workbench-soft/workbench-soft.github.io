@@ -7,6 +7,7 @@ import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } fro
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
+import { privateRoom } from './room-address.ts';
 
 export function bindControls(s: EditorState) {
   bindGridSnap(s);
@@ -44,6 +45,15 @@ export function bindControls(s: EditorState) {
   el('zoom-out').addEventListener('click', () => zoom(s, 0.8));
   el('zoom-reset').addEventListener('click', () => fit(s));
   el('share').addEventListener('click', async () => {
+    if (privateRoom(s.room)) {
+      const details = document.querySelector<HTMLDetailsElement>('#private-invitations');
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ block: 'nearest' });
+        details.querySelector('summary')?.focus();
+      }
+      return;
+    }
     try {
       const invite = new URL('/games/kinetic/', 'https://games.workbench-soft.com');
       invite.searchParams.set('room', s.room);
