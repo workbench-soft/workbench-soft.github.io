@@ -40,14 +40,14 @@ describe('Kinetic membership cookies', () => {
     expect(membershipOrigin(request({ Origin: 'https://localhost' }))).toBe(false);
   });
 
-  it('issues only an editor, returns stable identity on repeat and never exposes the secret in JSON', async () => {
+  it('enrolls only editors and returns stable public identity without secrets', async () => {
     const members = registry();
     const response = await membershipResponse(request(), members);
     expect(response.status).toBe(201);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     const member = await response.json();
     expect(member).toMatchObject({ role: 'editor' });
-    expect(Object.keys(member as object).sort()).toEqual(['participantId', 'role']);
+    expect(Object.keys(member as object).toSorted()).toEqual(['participantId', 'role']);
     const cookie = response.headers.get('Set-Cookie')!.split(';')[0];
     const resumed = await membershipResponse(request({ Origin: origin, Cookie: cookie }), members);
     expect(resumed.status).toBe(200);
