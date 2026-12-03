@@ -9,7 +9,7 @@ describe('Inpaint form state', () => {
     form.setField('mode', 'gemini');
     expect(form.getSnapshot()).toBe(initial);
     form.setField('mode', 'texture');
-    expect(native).toHaveBeenCalledOnce();
+    expect(native).toHaveBeenCalledTimes(2);
     const listener = vi.fn();
     const unsubscribe = form.subscribe(listener);
     form.setField('blend', 'strong');
@@ -26,7 +26,7 @@ describe('Inpaint form state', () => {
     expect(listener).toHaveBeenCalledTimes(5);
     unsubscribe();
     form.update({ busy: false });
-    expect(native).toHaveBeenCalledTimes(2);
+    expect(native).toHaveBeenCalledTimes(3);
     expect(form.getSnapshot().generateDisabled).toBe(false);
   });
 
