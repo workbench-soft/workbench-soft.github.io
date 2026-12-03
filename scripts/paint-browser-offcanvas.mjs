@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { pixel } from './paint-browser-move.mjs';
+import { drag, pixel } from './paint-browser-move.mjs';
 
 async function projectFixture(page) {
   return page.evaluate(() => {
@@ -58,9 +58,10 @@ export async function verifyOffCanvasMove(browser, url) {
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     await open(Buffer.from(JSON.stringify(await projectFixture(page))));
     const initial = await snapshot();
-    await move('Left', 3);
+    await page.locator('#snapEnabled').uncheck();
+    await drag(page, { x: 25, y: 40 }, { x: -5, y: 40 });
     assert.deepEqual(await pixel(page, 5, 35), blue, 'partially hidden object still visible');
-    await move('Right', 3);
+    await drag(page, { x: 5, y: 40 }, { x: 35, y: 40 });
     assert.equal(await snapshot(), initial, 'moving back restores exact pixels');
     await move('Left', 5);
     assert.deepEqual(await pixel(page, 0, 35), white);
