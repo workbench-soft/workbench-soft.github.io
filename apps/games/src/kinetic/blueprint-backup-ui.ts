@@ -32,24 +32,32 @@ export function updateBlueprintBackups(s: EditorState) {
     const key = String(canSave);
     if (rendered === key) return;
     rendered = key;
-    render(h(BlueprintBackups, {
-      canSave,
-      backups,
-      onSave: async (name) => {
-        if (!s.connected || !s.revision || s.member?.role === 'viewer') throw new Error('Workshop not ready');
-        const backup = decodeBackup({
-          schemaVersion: 1, catalogVersion: 1, name, savedAt: Date.now(), level: s.level, design: s.design,
-        });
-        await run((db) => db.add(backup));
-      },
-      onImport: async (file) => {
-        const backup = await readBackupFile(file);
-        await run((db) => db.add(backup));
-      },
-      onExport: (entry) => exportBackup(entry.backup),
-      onRemove: (id) => run((db) => db.remove(id)),
-      onRefresh: () => run(),
-    }), el('blueprint-backups-panel'));
+    render(
+      h(BlueprintBackups, {
+        canSave,
+        backups,
+        onSave: async (name) => {
+          if (!s.connected || !s.revision || s.member?.role === 'viewer') throw new Error('Workshop not ready');
+          const backup = decodeBackup({
+            schemaVersion: 1,
+            catalogVersion: 1,
+            name,
+            savedAt: Date.now(),
+            level: s.level,
+            design: s.design,
+          });
+          await run((db) => db.add(backup));
+        },
+        onImport: async (file) => {
+          const backup = await readBackupFile(file);
+          await run((db) => db.add(backup));
+        },
+        onExport: (entry) => exportBackup(entry.backup),
+        onRemove: (id) => run((db) => db.remove(id)),
+        onRefresh: () => run(),
+      }),
+      el('blueprint-backups-panel'),
+    );
   };
   panels.set(s, show);
   show();
