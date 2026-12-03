@@ -61,7 +61,10 @@ describe('Paint AI fill', () => {
       aiModeGuide: { textContent: '' },
     };
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
-    const code = engine.slice(engine.indexOf('const nativeAiDialog ='), engine.indexOf("nativeAiDialog.addEventListener('keydown'"));
+    const code = engine.slice(
+      engine.indexOf('const nativeAiDialog ='),
+      engine.indexOf("nativeAiDialog.addEventListener('keydown'"),
+    );
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,
@@ -221,7 +224,10 @@ describe('Paint AI fill', () => {
       aiPromptField: { hidden: false },
       aiModeGuide: { textContent: '' },
     };
-    const code = engine.slice(engine.indexOf('const nativeAiDialog ='), engine.indexOf("nativeAiDialog.addEventListener('keydown'"));
+    const code = engine.slice(
+      engine.indexOf('const nativeAiDialog ='),
+      engine.indexOf("nativeAiDialog.addEventListener('keydown'"),
+    );
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,
