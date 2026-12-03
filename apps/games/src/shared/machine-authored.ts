@@ -21,6 +21,7 @@ import { ELECTRICAL_TRAINING } from './machine-authored-electrical.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
 import { MATERIAL_EXAMPLES } from './machine-authored-material-examples.ts';
 import { LOGIC_EXAMPLES } from './machine-authored-logic-examples.ts';
+import { TIMING_EXAMPLES } from './machine-authored-timing-examples.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
@@ -86,6 +87,7 @@ export const AUTHORED = [
   ...ELECTRICAL_TRAINING,
   ...MATERIAL_EXAMPLES,
   ...LOGIC_EXAMPLES,
+  ...TIMING_EXAMPLES,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;
