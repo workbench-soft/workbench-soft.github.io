@@ -21,10 +21,13 @@ export async function revokeSmoke(owner: Page, guest: Page, path: string, partic
       ws.addEventListener('error', () => reject(new Error('Revocation socket failed')), { once: true });
     });
   }, path);
-  const status = await owner.evaluate(async ({ endpoint, id }) => {
-    const response = await fetch(endpoint + '/revoke', { method: 'POST', body: JSON.stringify({ participantId: id }) });
-    return response.status;
-  }, { endpoint: path, id: participantId });
+  const status = await owner.evaluate(
+    async ({ endpoint, id }) => {
+      const response = await fetch(endpoint + '/revoke', { method: 'POST', body: JSON.stringify({ participantId: id }) });
+      return response.status;
+    },
+    { endpoint: path, id: participantId },
+  );
   assert.equal(status, 204);
   await guest.waitForFunction(() => document.querySelector('#revocation-test-result')?.textContent === '1008');
   const denied = await guest.evaluate(async (endpoint) => {
