@@ -5,6 +5,7 @@ import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
 import { inverterSmoke } from './kinetic-inverter-smoke.ts';
+import { librarySmoke } from './kinetic-library-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -21,11 +22,16 @@ try {
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
+  await librarySmoke(a);
   await a.locator('[data-kind="hamster"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   assert.equal(await a.locator('[data-kind="hamster"]').isDisabled(), true);
+  await a.getByRole('checkbox', { name: 'Available only' }).check();
+  await a.locator('[data-kind="hamster"]').waitFor({ state: 'hidden' });
+  await a.getByRole('checkbox', { name: 'Available only' }).uncheck();
+  await a.locator('[data-kind="hamster"]').waitFor({ state: 'visible' });
   assert.equal(await b.locator('[data-kind="ball"]').isVisible(), false);
   const partId = await a.locator('#part-picker').inputValue();
   assert.ok(partId, 'Keyboard placement selects the new object');
