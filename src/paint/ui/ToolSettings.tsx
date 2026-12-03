@@ -18,8 +18,7 @@ function RangeSetting({ setting, port, store }: Props & { setting: (typeof range
         min={setting.min}
         max={setting.max}
         value={value}
-        onInput={() => port.apply(setting.id)}
-        onChange={() => port.apply(setting.id)}
+        onChange={(event) => port.apply(setting.id, event.currentTarget.value)}
       />
       <output id={setting.id + 'Value'}>{value + setting.suffix}</output>
     </>
@@ -31,7 +30,13 @@ function ColorSetting({ port, store }: Props) {
   return (
     <>
       {colorSetting.label}
-      <input id="color" data-paint-react="" type="color" value={value} onChange={() => port.apply('color')} />
+      <input
+        id="color"
+        data-paint-react=""
+        type="color"
+        value={value}
+        onChange={(event) => port.apply('color', event.currentTarget.value)}
+      />
     </>
   );
 }
@@ -45,7 +50,7 @@ function ToggleSetting({ setting, port, store }: Props & { setting: (typeof togg
         data-paint-react=""
         type="checkbox"
         checked={checked}
-        onChange={() => port.apply(setting.id)}
+        onChange={(event) => port.apply(setting.id, event.currentTarget.checked)}
       />
       {setting.label}
     </>

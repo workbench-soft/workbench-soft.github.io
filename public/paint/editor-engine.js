@@ -186,7 +186,9 @@ try {
 }
 const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']),
   selections = new Set(['rectSelect', 'ellipseSelect', 'lasso']);
-const value = (id) => Number($(id).value),
+let toolSettingsPort;
+const toolValue = (id) => toolSettingsPort?.getValue(id) ?? $(id).value;
+const value = (id) => Number(toolValue(id)),
   say = (message) => {
     $('status').textContent = message;
   };
@@ -1232,7 +1234,7 @@ function placeText(p) {
   const metadata = {
     value: message,
     font: $('textFont').value.trim() || 'sans-serif',
-    color: $('color').value,
+    color: toolValue('color'),
     x: p.x,
     y: p.y,
     sx: 1,
@@ -1299,7 +1301,7 @@ function wand(p, mode) {
     Math.floor(p.x),
     Math.floor(p.y),
     value('tolerance'),
-    $('contiguous').checked,
+    toolSettingsPort.getValue('contiguous'),
   );
   const tmp = makeCanvas();
   tmp.width = w;
@@ -1580,7 +1582,7 @@ async function editText(create) {
         value: '',
         font: 'sans-serif',
         size: 48,
-        color: $('color').value,
+        color: toolValue('color'),
         x: image.width / 4,
         y: image.height / 4,
         sx: 1,
@@ -1944,10 +1946,10 @@ function start(e) {
     points: [p],
     mode: maskMode(e),
     width: tool === 'pencil' ? Math.min(3, value('size')) : value('size'),
-    color: $('color').value,
+    color: toolValue('color'),
     opacity: value('opacity') / 100,
     feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
-    filled: $('filled').checked,
+    filled: toolSettingsPort.getValue('filled'),
     pointerId: e.pointerId,
   };
   gesture = g;
@@ -3240,7 +3242,7 @@ for (const b of document.querySelectorAll('[data-tool]')) {
   if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
   b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
 }
-bindToolSettings(document, refreshCloneIndicators, () => localStorage);
+toolSettingsPort = bindToolSettings(document, refreshCloneIndicators, () => localStorage);
 bindFileCommands(
   {
     newButton: $('new'),
