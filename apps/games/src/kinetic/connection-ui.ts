@@ -12,7 +12,6 @@ export function updateConnectionControls(s: EditorState) {
   const available = enabled && canConnect(s.design.links, s.level);
   const compatible =
     !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
-  el<HTMLButtonElement>('link').disabled = !available;
   const connect = el<HTMLButtonElement>('connect-selected');
   connect.disabled = !enabled || (!available && p?.id !== first?.id) || !compatible;
   text(
