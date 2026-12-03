@@ -32,6 +32,8 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await b.locator('#disconnect-selected').click();
   await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
+  await b.locator('#part-picker').selectOption('');
+  await b.locator('#signal-state').waitFor({ state: 'hidden' });
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#level').selectOption('-1000000000075');
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent?.startsWith('Power lab 76 /'));
