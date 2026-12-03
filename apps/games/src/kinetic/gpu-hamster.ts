@@ -19,9 +19,10 @@ export function cageGeometry() {
   return combine(pieces);
 }
 
+const ellipsoid = (x: number, y: number, z: number, sx: number, sy: number, sz: number) =>
+  new SphereGeometry(1, 12, 8).scale(sx, sy, sz).translate(x, y, z);
+
 export function hamsterGeometry() {
-  const ellipsoid = (x: number, y: number, z: number, sx: number, sy: number, sz: number) =>
-    new SphereGeometry(1, 12, 8).scale(sx, sy, sz).translate(x, y, z);
   const body = combine([
     ellipsoid(-6, -15, 0, 17, 12, 10),
     ellipsoid(11, -10, 1, 11, 10, 9),
