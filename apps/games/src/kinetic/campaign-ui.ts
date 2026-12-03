@@ -1,7 +1,13 @@
 import { FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { el, text } from './dom.ts';
-import { campaignAddress, campaignLevelId, campaignMax, nextMission, type CampaignKind } from './campaign-navigation.ts';
+import {
+  campaignAddress,
+  campaignLevelId,
+  campaignMax,
+  nextMission,
+  type CampaignKind,
+} from './campaign-navigation.ts';
 
 const displayedLevel = new WeakMap<EditorState, number>();
 const series = () => el<HTMLSelectElement>('campaign-kind');
