@@ -39,7 +39,7 @@ describe('Kinetic architecture', () => {
       .filter((path) => !path.endsWith('/scene.ts'))
       .filter((path) => {
         const code = readFileSync(new URL(path, root), 'utf8');
-        return /\\.(?:textContent|innerHTML|outerHTML|disabled|hidden)\\s*=(?!=)/.test(code);
+        return /\.(?:textContent|innerHTML|outerHTML|disabled|hidden)\s*=(?!=)/.test(code);
       });
     expect(offenders).toEqual([]);
   });
