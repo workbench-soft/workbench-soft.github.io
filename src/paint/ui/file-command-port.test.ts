@@ -16,11 +16,17 @@ describe('Paint UI command port', () => {
       undo: vi.fn(),
       redo: vi.fn(),
     };
-    const published = publishFileCommandPort(target, commands, { canUndo: false, canRedo: false });
+    const releaseNative = vi.fn();
+    const published = publishFileCommandPort(target, commands, { canUndo: false, canRedo: false }, releaseNative);
     const receive = vi.fn();
     awaitPaintPort(target, 'file-port', receive);
     const port = receive.mock.calls[0][0];
     expect(port.getHistory()).toEqual({ canUndo: false, canRedo: false });
+    expect(published.isReactOwned()).toBe(false);
+    port.claimReact();
+    port.claimReact();
+    expect(published.isReactOwned()).toBe(true);
+    expect(releaseNative).toHaveBeenCalledOnce();
     const listener = vi.fn();
     const unsubscribe = port.subscribe(listener);
     published.setHistory(false, false);
