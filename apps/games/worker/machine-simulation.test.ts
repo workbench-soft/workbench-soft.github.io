@@ -1,0 +1,62 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MachineSimulation } from './machine-simulation.ts';
+import type { Blueprint } from '../src/shared/machine.ts';
+
+const empty: Blueprint = { parts: [], links: [] };
+const hooks = () => ({
+  hasPeers: () => true,
+  broadcast: vi.fn<(value: unknown) => void>(),
+  changed: vi.fn<() => void>(),
+  victory: vi.fn<() => void>(),
+});
+
+afterEach(() => vi.useRealTimers());
+
+describe('Machine simulation time budget', () => {
+  it('counts active time across pauses, but does not count paused time', () => {
+    vi.useFakeTimers();
+    const sim = new MachineSimulation();
+    const events = hooks();
+    sim.reset(empty);
+    sim.play(empty, -1, events);
+    vi.advanceTimersByTime(70_000);
+    sim.stop();
+    vi.advanceTimersByTime(200_000);
+    sim.play(empty, -1, events);
+    vi.advanceTimersByTime(49_000);
+    expect(sim.running).toBe(true);
+    vi.advanceTimersByTime(1_100);
+    expect(sim.running).toBe(false);
+    expect(events.broadcast).toHaveBeenCalledWith({
+      t: 'notice',
+      message: expect.stringContaining('Time limit reached'),
+    });
+    expect(events.changed).toHaveBeenCalledOnce();
+    expect(events.victory).not.toHaveBeenCalled();
+
+    sim.play(empty, -1, events);
+    expect(sim.running).toBe(false);
+    sim.reset(empty);
+    sim.play(empty, -1, events);
+    vi.advanceTimersByTime(1_000);
+    expect(sim.running).toBe(true);
+    sim.stop();
+  });
+
+  it('stopping twice does not count paused time or extend the cap', () => {
+    vi.useFakeTimers();
+    const sim = new MachineSimulation();
+    const events = hooks();
+    sim.reset(empty);
+    sim.play(empty, -1, events);
+    vi.advanceTimersByTime(100_000);
+    sim.stop();
+    vi.advanceTimersByTime(200_000);
+    sim.stop();
+    sim.play(empty, -1, events);
+    vi.advanceTimersByTime(19_000);
+    expect(sim.running).toBe(true);
+    vi.advanceTimersByTime(1_100);
+    expect(sim.running).toBe(false);
+  });
+});
