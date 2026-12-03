@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createPropertyPresentation, toolOptionVisibility } from '../../../public/paint/modules/property-presentation.js';
+import {
+  createPropertyPresentation,
+  toolOptionVisibility,
+} from '../../../public/paint/modules/property-presentation.js';
 
 describe('Paint property presentation', () => {
   it('preserves tool visibility rules and separates selection from drawing', () => {
