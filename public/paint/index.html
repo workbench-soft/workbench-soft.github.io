@@ -857,7 +857,12 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
+      let fileCommandPort,
+        viewportCommandPort,
+        layerControlsPort,
+        toolPalettePort,
+        propertyActionsPort,
+        advancedSettingsPort;
       function setAdvancedField(id, patch) {
         if (advancedSettingsPort) advancedSettingsPort.update(id, patch);
         else applyAdvancedField($(id), patch);
