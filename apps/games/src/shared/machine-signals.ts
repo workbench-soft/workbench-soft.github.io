@@ -34,7 +34,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   return () => {
     tick++;
     for (const node of nodes) {
-      const { model, body } = node.entry;
+      const { model, body, axle } = node.entry;
       const id = model.id;
       const sources = activeInputs(node, active);
       let on = !!sources;
@@ -50,6 +50,10 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         active.add(id);
         history.add(id);
       } else active.delete(id);
+      if (axle && PARTS[model.kind].drive !== undefined) {
+        axle.enableMotor(on);
+        body.setAwake(true);
+      }
       const speed = PARTS[model.kind].motor;
       if (speed !== undefined) body.setAngularVelocity(on ? speed : 0);
     }

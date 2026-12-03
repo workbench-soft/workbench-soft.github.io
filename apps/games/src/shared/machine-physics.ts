@@ -31,7 +31,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     joint.setLength(Math.max(12, link.length) / PPM);
     world.createJoint(joint);
   }
-  connectTransmissions(world, entries, links);
+  connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
   trackImpacts(world, items);
   const signals = configureSignals(world, entries, items, links);

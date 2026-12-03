@@ -2,7 +2,7 @@ import { layerAtPoint } from './layer-transform.js';
 
 // Older Paint versions named automatically extracted layers "... selection".
 export function isObjectLayer(layer) {
-  return Boolean(layer && (layer.objectLayer ?? / selection$/.test(layer.name || '')));
+  return Boolean(layer && (layer.objectLayer ?? (layer.name || '').endsWith(' selection')));
 }
 
 export function objectAtPoint(layers, x, y, getBounds) {

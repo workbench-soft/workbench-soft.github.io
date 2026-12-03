@@ -1,6 +1,7 @@
 import type { Body, Kind, Part } from './machine.ts';
 import type { Goal } from './machine-level-types.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
+import { drivenThrough } from './machine-transmission-evidence.ts';
 import { getLevel } from './machine-levels.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
@@ -8,7 +9,12 @@ const progress = new WeakMap<Part[], Set<number>>();
 
 function matches(goal: Goal, parts: Part[], contacted: Contacted) {
   const p = parts.find((part) => part.id === goal.id);
-  if (!p || (goal.via && !contacted(goal.id, goal.via))) return false;
+  if (
+    !p ||
+    (goal.via &&
+      !(goal.kind === 'spin' ? drivenThrough(parts as Body[], goal.id, goal.via) : contacted(goal.id, goal.via)))
+  )
+    return false;
   const body = p as Partial<Body>;
   if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
   if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
