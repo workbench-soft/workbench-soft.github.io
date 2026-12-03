@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { InpaintActions, InpaintFormState } from './inpaint-dialog-types';
 
 export function InpaintForm({ actions, formState }: { actions: InpaintActions; formState: InpaintFormState }) {
-  const state = useSyncExternalStore(formState.subscribe, formState.getSnapshot);
+  const state = useSyncExternalStore(formState.subscribe, formState.getSnapshot, formState.getSnapshot);
   return (
     <form
       id="aiForm"

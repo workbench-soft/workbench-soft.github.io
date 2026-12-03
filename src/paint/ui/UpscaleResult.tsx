@@ -5,7 +5,7 @@ import type { UpscaleActions, UpscaleResultView, UpscaleSettingsState } from './
 type Props = { view: UpscaleResultView; actions: UpscaleActions; settings: UpscaleSettingsState };
 
 export function UpscaleResult({ view, actions, settings }: Props) {
-  const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
+  const state = useSyncExternalStore(view.subscribe, view.getSnapshot, view.getSnapshot);
   const canvas = useRef<HTMLCanvasElement>(null);
   const source = state.showingOriginal ? state.original : state.result;
   useLayoutEffect(() => {

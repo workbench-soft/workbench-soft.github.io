@@ -22,7 +22,7 @@ type Props = {
 };
 
 export function UpscaleForm({ actions, modelView, feedback, settings, result }: Props) {
-  const state = useSyncExternalStore(settings.subscribe, settings.getSnapshot);
+  const state = useSyncExternalStore(settings.subscribe, settings.getSnapshot, settings.getSnapshot);
   return (
     <form
       id="upscaleForm"

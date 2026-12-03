@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { UpscaleFeedbackView } from './upscale-dialog-types';
 
 export function UpscaleFeedback({ view }: { view: UpscaleFeedbackView }) {
-  const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
+  const state = useSyncExternalStore(view.subscribe, view.getSnapshot, view.getSnapshot);
   return (
     <>
       <p className="guide" id="upscaleDimensions" data-paint-react="">

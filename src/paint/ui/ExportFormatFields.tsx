@@ -1,11 +1,11 @@
 import type { ExportFieldProps } from './export-types';
 
-export function ExportFormatFields({ values, change }: ExportFieldProps) {
+export function ExportFormatFields({ values, change, bootstrap = false }: ExportFieldProps & { bootstrap?: boolean }) {
   const jpeg = values.mime === 'image/jpeg';
   return (
     <>
-      {values.mime !== 'image/png' && (
-        <label>
+      {(bootstrap || values.mime !== 'image/png') && (
+        <label id={bootstrap ? 'exportQualityOption' : undefined} hidden={values.mime === 'image/png'}>
           Quality
           <input
             id="exportQuality"
@@ -28,8 +28,8 @@ export function ExportFormatFields({ values, change }: ExportFieldProps) {
         />
         Preserve transparency
       </label>
-      {(jpeg || !values.transparent) && (
-        <label>
+      {(bootstrap || jpeg || !values.transparent) && (
+        <label id={bootstrap ? 'exportBackgroundOption' : undefined} hidden={!jpeg && values.transparent}>
           Background
           <input
             id="exportBackground"

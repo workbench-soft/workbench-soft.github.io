@@ -2,7 +2,9 @@ import { ExportFormatFields } from './ExportFormatFields';
 import { ExportSizeFields } from './ExportSizeFields';
 import type { ExportFieldProps } from './export-types';
 
-export function ExportFields({ values, change, scale }: ExportFieldProps & { scale: (factor: number) => void }) {
+type Props = ExportFieldProps & { scale: (factor: number) => void; bootstrap?: boolean };
+
+export function ExportFields({ values, change, scale, bootstrap = false }: Props) {
   return (
     <>
       <label>
@@ -23,8 +25,8 @@ export function ExportFields({ values, change, scale }: ExportFieldProps & { sca
           <option value="image/webp">WebP · efficient</option>
         </select>
       </label>
-      <ExportSizeFields values={values} change={change} scale={scale} />
-      <ExportFormatFields values={values} change={change} />
+      <ExportSizeFields values={values} change={change} scale={scale} bootstrap={bootstrap} />
+      <ExportFormatFields values={values} change={change} bootstrap={bootstrap} />
     </>
   );
 }
