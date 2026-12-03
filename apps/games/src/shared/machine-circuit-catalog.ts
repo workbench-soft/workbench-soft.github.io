@@ -48,6 +48,11 @@ export const CIRCUIT_PARTS = {
     category: 'Power',
     detail: 'Starts moving when a signal arrives.',
   } as PartSpec,
+  switchedHamster: {
+    ...motor('Triggered hamster wheel', 94, 94, '#d4ac79', -3.2),
+    signal: 'actuator',
+    detail: 'The hamster runs while its input is high and stops immediately when low.',
+  } as PartSpec,
   switchedWheel: {
     ...motor('Switched motor wheel', 76, 76, '#81a8f5', -2.4),
     signal: 'actuator',
