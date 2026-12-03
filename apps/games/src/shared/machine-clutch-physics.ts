@@ -15,9 +15,9 @@ export function clutchLink(world: World, a: Entry, b: Entry, link: Link, ratio: 
       if (on === !!joint) return false;
       if (on) {
         // Re-engage at the current shaft angles, not the angles of a previous engagement.
-        joint = world.createJoint(
-          new GearJoint({ collideConnected: false }, a.body, b.body, a.axle!, b.axle!, ratio),
-        ) ?? undefined;
+        joint =
+          world.createJoint(new GearJoint({ collideConnected: false }, a.body, b.body, a.axle!, b.axle!, ratio)) ??
+          undefined;
       } else if (joint) {
         world.destroyJoint(joint);
         joint = undefined;
