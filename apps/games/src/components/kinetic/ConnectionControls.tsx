@@ -35,7 +35,7 @@ export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
       <div class="field">
         Ropes <output id="rope-count">{model.ropes}</output>
       </div>
-      <output id="mechanical-run-warning" role="status" hidden={!model.runIssue}>
+      <output id="mechanical-run-warning" hidden={!model.runIssue}>
         {model.runIssue}
       </output>
       <output id="hoist-warning" hidden={!model.invalidHoist}>
