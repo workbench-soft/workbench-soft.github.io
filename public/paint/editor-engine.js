@@ -1826,7 +1826,9 @@ function clearLayer() {
   lc.clearRect(0, 0, layer.width, layer.height);
 }
 const compositeStroke = createStrokeCompositor(makeCanvas, layer, mask);
-const publishRasterCommit = publishRasterCommits(document, (error) => say('Raster commit could not be delivered: ' + error.message));
+const publishRasterCommit = publishRasterCommits(document, (error) =>
+  say('Raster commit could not be delivered: ' + error.message),
+);
 function composite(before, erase, opacity, region = null) {
   if (region && (!region.w || !region.h)) return;
   compositeStroke(ctx, before, erase, opacity, selected, region);
@@ -1880,7 +1882,12 @@ function applyPointTool(p) {
   remember(before);
   renderLayers();
   say('Area filled.');
-  publishRasterCommit('fill', before.layers.find((item) => item.id === activeId), activeLayer(), bounds);
+  publishRasterCommit(
+    'fill',
+    before.layers.find((item) => item.id === activeId),
+    activeLayer(),
+    bounds,
+  );
 }
 function start(e) {
   if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
@@ -2236,9 +2243,20 @@ function finishGesture(e, cancel = false) {
     remember(g.documentBefore);
     renderLayers();
     const region = shapes.has(g.kind)
-      ? strokeRegion(g.from ?? g.start, g.last, g.kind === 'arrow' ? Math.max(20, g.width * 8) : g.width, image.width, image.height)
+      ? strokeRegion(
+          g.from ?? g.start,
+          g.last,
+          g.kind === 'arrow' ? Math.max(20, g.width * 8) : g.width,
+          image.width,
+          image.height,
+        )
       : g.commitRegion;
-    publishRasterCommit(g.kind, g.documentBefore.layers.find((item) => item.id === activeId), activeLayer(), region);
+    publishRasterCommit(
+      g.kind,
+      g.documentBefore.layers.find((item) => item.id === activeId),
+      activeLayer(),
+      region,
+    );
   }
   clearLayer();
   renderOverlay();
