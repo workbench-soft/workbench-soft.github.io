@@ -7,6 +7,7 @@ import { precisionSmoke } from './kinetic-precision-smoke.ts';
 import { inverterSmoke } from './kinetic-inverter-smoke.ts';
 import { librarySmoke } from './kinetic-library-smoke.ts';
 import { selectionSmoke } from './kinetic-selection-smoke.ts';
+import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -19,6 +20,7 @@ try {
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
