@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
 import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
 import { translationRegion } from '../../public/paint/modules/transform-region.js';
+import { drawRasterTransform } from '../../public/paint/modules/raster-transform.js';
 import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
@@ -44,6 +45,7 @@ describe('Move tool drag regression', () => {
     const original = {};
     const before = { layers: [{ id: 2, canvas: original, text: null }] };
     const ctx = {
+      canvas: { width: 100, height: 100 },
       save: vi.fn(),
       resetTransform: vi.fn(),
       clearRect: vi.fn(),
@@ -59,6 +61,7 @@ describe('Move tool drag regression', () => {
       zoom: 1,
       transformGeometry,
       translationRegion,
+      drawRasterTransform,
       snapBounds,
       snapTargets,
       $: () => ({ checked: false }),
@@ -66,7 +69,7 @@ describe('Move tool drag regression', () => {
       prepareEdit,
       ctx,
       renderDocument,
-      renderOverlay: vi.fn(),
+      refreshTransformFrame: vi.fn(),
     });
     const bounds = { x: 0, y: 0, w: 100, h: 100 };
     const g = { layerId: 2, original: bounds, start: { x: 10, y: 10 }, handle: -1, sourceCanvas: original };
