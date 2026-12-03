@@ -28,7 +28,7 @@ background completion. Отмечать DONE после merge + проверки
 | W06 Generator V2 P1          | C03–04           | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05                                 |
 | W07 Editor UX P0             | U01–04, P03      | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09            |
 | W08 Art & audio P1           | V01–03           | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04             |
-| W09 Collaboration P0         | N01–08           | room/protocol/permissions/transactions, modes; coordinate W02; W07 consumes API                                       |
+| W09 Collaboration P0         | N01–08           | room/protocol/permissions/transactions, modes; coordinate W02; W07 consumes API                                |
 | W10 Storage & projects P0    | S01, P03/P05     | schemas/migrations, local projects, export, recovery; W02/W09 contract                                         |
 | W11 Product flow P0          | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress                     |
 | W12 Custom levels P1         | P04, C04, S02    | authoring/publish/version validation, private sharing; W02/W05/W09/W10                                         |
