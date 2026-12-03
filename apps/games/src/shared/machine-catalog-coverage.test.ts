@@ -25,6 +25,28 @@ describe('W02 catalogue example coverage', () => {
         expect(parts.some((part) => part.kind === kind)).toBe(true);
       }
     }
+    for (const kind of [
+      'marble',
+      'bowling',
+      'cork',
+      'brick',
+      'block',
+      'xorGate',
+      'nandGate',
+      'norGate',
+      'setResetLatch',
+      'tickRegister',
+    ]) {
+      expect(coverage.entries.find((entry) => entry.kind === kind)?.missions.length).toBeGreaterThan(0);
+    }
+    console.info(
+      'KINETIC_CATALOG_COVERAGE',
+      JSON.stringify({
+        total: coverage.entries.length,
+        covered: coverage.entries.length - coverage.missing.length,
+        missing: coverage.missing,
+      }),
+    );
     expect(catalogExampleCoverage()).toEqual(coverage);
   });
 });
