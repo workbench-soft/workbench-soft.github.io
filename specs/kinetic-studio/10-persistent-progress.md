@@ -27,7 +27,7 @@ mission navigation synchronization and is deployed; #418 has been rebased
 with the fix and its own recovery acceptance remains pending. The current
 client completion list is device-local and bounded, not a versioned profile.
 Subsequent evidence: #418, #425, #429–#436, #443, #445, #450, #477,
-#482, #484, #486 and #487 are merged and deployed; #489 is merged with green
+PRs #482, #484, #486 and #487 are merged and deployed; #489 is merged with green
 PR checks. Browser design edits now have actor-scoped receipts and a durable
 single-flight outbox with exact lost-ack replay and retained rejected drafts.
 These do not implement durable simulation checkpoints, profile progression,
