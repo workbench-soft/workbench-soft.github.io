@@ -18,6 +18,13 @@ and `targetPort: signal-in`. It records high episode starts, not output
 transitions or proof that a particular input caused the output. Low inputs
 and the internal memory of stateful gates are not represented by this event.
 
+The additive `transmission-load` variant records a live, awake gear-joint
+reaction torque magnitude of at least 0.01 N m after a fixed solver step.
+Both endpoints use `axle` ports. Endpoints are stored in canonical ID order;
+matching is symmetric. This is a loaded constraint observation, not proof
+of directional power transfer. Removed or disengaged constraints do not
+produce new observations.
+
 The trace is bounded to 4096 events. When truncated, it is incomplete and
 cannot establish a goal evidence condition. It is not serialized into each
 network frame.
@@ -46,7 +53,7 @@ their semantics, level IDs and checkpoint compatibility are unchanged.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
 
-Remaining C04: low-state and transmission evidence, duration and
+Remaining C04: low-state and directional power evidence, duration and
 relative timing constraints, alternate causal routes, authoring validation,
 versioned published missions, reference-solution corpus and performance
 measurements. Do not interpret a recorded contact as proof of torque or

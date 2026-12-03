@@ -8,6 +8,7 @@ export type PhysicsTickContext = {
   world: World;
   entries: Entry[];
   updateFields: () => void;
+  observeStep?: () => void;
 };
 
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
@@ -38,5 +39,6 @@ export function tickPhysics(items: Body[], context: PhysicsTickContext) {
   beginEventTick(items);
   context.updateFields();
   context.world.step(STEP);
+  context.observeStep?.();
   syncBodies(context.entries);
 }
