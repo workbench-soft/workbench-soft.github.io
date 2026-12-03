@@ -45,9 +45,7 @@ function logic(kind: LogicKind, title: string, description: string, hint: string
   );
   puzzle.level.evidenceRoles = [{ id: 'role-logic', kind }];
   puzzle.level.wires = register ? 2 : 3;
-  puzzle.solutionWires = [
-    latch ? ['challenge-a', 'solution-logic', 'set'] : ['challenge-a', 'solution-logic'],
-  ];
+  puzzle.solutionWires = [latch ? ['challenge-a', 'solution-logic', 'set'] : ['challenge-a', 'solution-logic']];
   if (!register)
     puzzle.solutionWires.push(latch ? ['challenge-b', 'solution-logic', 'reset'] : ['challenge-b', 'solution-logic']);
   puzzle.solutionWires.push(['solution-logic', 'challenge-motor']);
