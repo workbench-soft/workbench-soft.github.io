@@ -20,7 +20,9 @@ export function illustrationBand(parts, ids, radius, w, h) {
     band.right = Math.max(band.right, p.right);
     band.parts.push(p);
   }
-  const band = bands.find((b) => b.parts.some((p) => ids.has(p.id)));
+  const vertical = bands.find((b) => b.parts.some((p) => ids.has(p.id)));
+  if (!vertical) return null;
+  const band = horizontalIsland(vertical, ids, radius);
   if (!band) return null;
   const height = band.bottom - band.top + 1;
   const width = band.right - band.left + 1;
@@ -28,8 +30,27 @@ export function illustrationBand(parts, ids, radius, w, h) {
   if (height < radius * 3 || width < radius * 2 || height < width * 0.48) return null;
   if (height > h * 0.85 || width > w * 0.98) return null;
   // Include small details inside this band, but never connect across a blank caption gap.
-  band.parts = usable.filter((p) => p.top >= band.top && p.bottom <= band.bottom);
+  band.parts = usable.filter(
+    (p) => p.top >= band.top && p.bottom <= band.bottom && p.left >= band.left && p.right <= band.right,
+  );
   return band;
+}
+
+function horizontalIsland(band, ids, radius) {
+  const gap = Math.max(radius, Math.round((band.bottom - band.top) * 0.08));
+  const islands = [];
+  for (const p of band.parts.slice().sort((a, b) => a.left - b.left)) {
+    let island = islands.at(-1);
+    if (!island || p.left > island.right + gap) {
+      island = { left: p.left, right: p.right, top: p.top, bottom: p.bottom, parts: [] };
+      islands.push(island);
+    }
+    island.right = Math.max(island.right, p.right);
+    island.top = Math.min(island.top, p.top);
+    island.bottom = Math.max(island.bottom, p.bottom);
+    island.parts.push(p);
+  }
+  return islands.find((island) => island.parts.some((p) => ids.has(p.id)));
 }
 
 export function extendIllustration(bits, rgba, w, h, band, sample) {
