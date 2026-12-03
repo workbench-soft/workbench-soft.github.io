@@ -24,7 +24,9 @@ export function createUpscaleDialogPort(native) {
         view = show;
         return true;
       };
-      target.addEventListener('paint:request-upscale-dialog', (event) => event.detail?.({ register, cancel, actions, modelView }));
+      target.addEventListener('paint:request-upscale-dialog', (event) =>
+        event.detail?.({ register, cancel, actions, modelView }),
+      );
       target.dispatchEvent(new Event('paint:upscale-dialog-ready'));
     },
   };
