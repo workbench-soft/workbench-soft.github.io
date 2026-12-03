@@ -1451,7 +1451,13 @@ function smartSelect(p, mode) {
       applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
       // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
       smartSelectionLayer = selected && mode === 'replace' ? activeId : null;
-      say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
+      say(
+        selected
+          ? data.fallback
+            ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
+            : 'Object selected. Press V or hold Alt and drag it.'
+          : 'No pixels selected.',
+      );
     };
     const method = advancedValue('smartMethod');
     clearTimeout(smartTimeout);
