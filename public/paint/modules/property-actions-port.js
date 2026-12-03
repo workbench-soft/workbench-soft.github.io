@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { initialPropertyButtons } from './property-button-schema.js';
 
 export const propertyActionIds = Object.keys(initialPropertyButtons());
@@ -37,8 +38,7 @@ export function createPropertyActions(target) {
         return () => listeners.delete(listener);
       },
     };
-    target.addEventListener('paint:request-property-actions', (event) => event.detail?.(port));
-    target.dispatchEvent(new Event('paint:property-actions-ready'));
+    registerPaintPort(target, 'property-actions', port);
   }
 
   return { update, publish };
