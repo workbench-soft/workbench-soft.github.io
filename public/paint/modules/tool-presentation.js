@@ -34,7 +34,8 @@ export const toolShortcuts = {
 };
 
 const guides = {
-  inpaint: 'Paint an editable mask. Add, erase or move it; drag corners to resize. Enter a prompt in the floating window.',
+  inpaint:
+    'Paint an editable mask. Add, erase or move it; drag corners to resize. Enter a prompt in the floating window.',
   text: 'Type text, choose font, size and color, then click the image to create an editable text layer.',
   clone:
     'Press Set source and click a source, then drag over the destination. Feather softens edges. Shift locks direction.',
