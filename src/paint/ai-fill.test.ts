@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { aiSelectionBounds, samePixels, blendMaskedPixel } from '../../public/paint/modules/pixel-blending.js';
 import { seamRadius, matchInpaintSeam } from '../../public/paint/modules/inpaint-seam.js';
 import { localInpaint } from '../../public/paint/modules/inpaint.js';
+import { createInpaintDialogPort } from '../../public/paint/modules/inpaint-dialog-port.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 describe('Paint AI fill', () => {
@@ -59,9 +60,10 @@ describe('Paint AI fill', () => {
       aiModeGuide: { textContent: '' },
     };
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
-    const code = html.slice(html.indexOf('      const aiDialog ='), html.indexOf("      $('aiMode').onchange"));
+    const code = html.slice(html.indexOf('      const nativeAiDialog ='), html.indexOf("      $('aiMode').onchange"));
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
+      createInpaintDialogPort,
       gesture: null,
       touches: new Map(),
       loadingProject: false,
@@ -216,9 +218,10 @@ describe('Paint AI fill', () => {
       aiPromptField: { hidden: false },
       aiModeGuide: { textContent: '' },
     };
-    const code = html.slice(html.indexOf('      const aiDialog ='), html.indexOf("      $('aiMode').onchange"));
+    const code = html.slice(html.indexOf('      const nativeAiDialog ='), html.indexOf("      $('aiMode').onchange"));
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],
+      createInpaintDialogPort,
       gesture: null,
       touches: new Map(),
       loadingProject: false,
