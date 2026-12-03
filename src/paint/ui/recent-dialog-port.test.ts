@@ -19,7 +19,14 @@ describe('Paint recent modal bridge', () => {
     try {
       const unsubscribe = vi.fn();
       const subscribe = vi.fn(() => unsubscribe);
-      const popup = attachRecentDialog({ dialog: native, trigger, close, canDismiss: () => !pending, onShow, subscribe });
+      const popup = attachRecentDialog({
+        dialog: native,
+        trigger,
+        close,
+        canDismiss: () => !pending,
+        onShow,
+        subscribe,
+      });
       popup.publish(target);
       const receive = vi.fn();
       target.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: receive }));
