@@ -7,7 +7,7 @@ import { FrameSender } from './machine-frame-sender.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import { RunMetrics } from './machine-run-metrics.ts';
-import type { RunHooks } from './machine-run-hooks.ts';
+import { reportOverload, type RunHooks } from './machine-run-hooks.ts';
 
 const TIMEOUT_NOTICE = {
   t: 'notice',
@@ -62,19 +62,11 @@ export class MachineSimulation {
   }
 
   private advance(design: Blueprint, level: number, hooks: RunHooks) {
-    if (!hooks.hasPeers() || this.clock.expired) {
+    const overloaded = !this.clock.expired && this.clock.overloaded();
+    if (!hooks.hasPeers() || this.clock.expired || overloaded) {
       this.stop();
       if (this.clock.expired) hooks.broadcast(TIMEOUT_NOTICE);
-      hooks.changed();
-      return;
-    }
-    if (this.clock.overloaded()) {
-      console.warn('KINETIC_RUN_OVERLOAD', { pendingTicks: this.clock.pendingSteps });
-      this.stop();
-      hooks.broadcast({
-        t: 'notice',
-        message: 'Simulation paused due to server overload. Resume or simplify the machine.',
-      });
+      else if (overloaded) reportOverload(this.clock.pendingSteps, hooks);
       hooks.changed();
       return;
     }
