@@ -18,23 +18,23 @@ background completion. Отмечать DONE после merge + проверки
 
 ## R02 — Пакеты работ (можно запускать независимо, где указано)
 
-| Пакет / приоритет | Задачи | Владелец зоны и зависимости |
-| --- | --- | --- |
-| W01 Release hardening P0 | E01–04, Q01–03 | CI, benchmarks, telemetry, simulation scheduling; сначала baseline, не менять semantics без W02 |
-| W02 Domain contracts P0 | M01–02, C04 | shared schema/types, goal/events, migration/versioning; API согласовать первым, W03–06 используют |
-| W03 Mechanical catalogue P1 | M03–04 | механические registry/joints, torque, ropes, levers; новые отдельные modules, зависит W02 contracts |
-| W04 Electrical & fields P1 | M05–06 | sensors, circuits, timer, magnetic/air/actuators; отдельные modules; W02 contracts, координация port API с W03 |
-| W05 Curated campaign P0 | C01–02, C05 | данные глав, reference solutions, tests; начать с текущих механизмов, новые главы после W03/W04 |
-| W06 Generator V2 P1 | C03–04 | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05 |
-| W07 Editor UX P0 | U01–04, P03 | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09 |
-| W08 Art & audio P1 | V01–03 | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04 |
-| W09 Collaboration P0 | N01–04 | room/protocol/permissions/transactions; coordinate W02; W07 consumes API |
-| W10 Storage & projects P0 | S01, P03/P05 | schemas/migrations, local projects, export, recovery; W02/W09 contract |
-| W11 Product flow P0 | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress |
-| W12 Custom levels P1 | P04, C04, S02 | authoring/publish/version validation, private sharing; W02/W05/W09/W10 |
-| W13 Accessibility/i18n P0 | A01, U01–04 | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11 |
-| W14 Security & operations P0 | S02, Q02–03 | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces |
-| W15 Release verification P0 | all | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates |
+| Пакет / приоритет            | Задачи           | Владелец зоны и зависимости                                                                                    |
+| ---------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| W01 Release hardening P0     | E01–04, Q01–03   | CI, benchmarks, telemetry, simulation scheduling; сначала baseline, не менять semantics без W02                |
+| W02 Domain contracts P0      | M01–02, C04      | shared schema/types, goal/events, migration/versioning; API согласовать первым, W03–06 используют              |
+| W03 Mechanical catalogue P1  | M03–04           | механические registry/joints, torque, ropes, levers; новые отдельные modules, зависит W02 contracts            |
+| W04 Electrical & fields P1   | M05–06           | sensors, circuits, timer, magnetic/air/actuators; отдельные modules; W02 contracts, координация port API с W03 |
+| W05 Curated campaign P0      | C01–02, C05      | данные глав, reference solutions, tests; начать с текущих механизмов, новые главы после W03/W04                |
+| W06 Generator V2 P1          | C03–04           | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05                                 |
+| W07 Editor UX P0             | U01–04, P03      | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09            |
+| W08 Art & audio P1           | V01–03           | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04             |
+| W09 Collaboration P0         | N01–04           | room/protocol/permissions/transactions; coordinate W02; W07 consumes API                                       |
+| W10 Storage & projects P0    | S01, P03/P05     | schemas/migrations, local projects, export, recovery; W02/W09 contract                                         |
+| W11 Product flow P0          | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress                     |
+| W12 Custom levels P1         | P04, C04, S02    | authoring/publish/version validation, private sharing; W02/W05/W09/W10                                         |
+| W13 Accessibility/i18n P0    | A01, U01–04      | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11      |
+| W14 Security & operations P0 | S02, Q02–03      | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces                              |
+| W15 Release verification P0  | all              | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates                      |
 
 Не начинать W06 с переписывания legacy generator. Не начинать W08
 с массового импорта тяжёлых ассетов. Не реализовывать W09 через
@@ -86,30 +86,30 @@ crash recovery, build/deploy/rollback. Недостающие критерии �
 ## R04 — Глобальные критерии готовности (release gate)
 
 - [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
-  progression, custom levels, parity; пользователь не попадает
-  в тупик и не теряет чертёж.
+      progression, custom levels, parity; пользователь не попадает
+      в тупик и не теряет чертёж.
 - [ ] M01–M06: >=200 полезных вариантов и >=60 behavior families,
-  physical effect, 2D/3D representation, validation, tests, docs;
-  нет декоративного механизма, выдаваемого за функциональный.
+      physical effect, 2D/3D representation, validation, tests, docs;
+      нет декоративного механизма, выдаваемого за функциональный.
 - [ ] C01–C05: >=100 authored missions, каждая с уникальной идеей
-  или meaningful combination; V2 generator, bounded validation,
-  stable seeds, regression corpus, legacy compatibility.
+      или meaningful combination; V2 generator, bounded validation,
+      stable seeds, regression corpus, legacy compatibility.
 - [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
-  complete visual/audio feedback, reduced motion, low-quality fallback.
+      complete visual/audio feedback, reduced motion, low-quality fallback.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
-  screen reader/keyboard/contrast/reflow; критические flows доступны.
+      screen reader/keyboard/contrast/reflow; критические flows доступны.
 - [ ] N01–N04/S01–S02: authority, rights, recovery, idempotency,
-  undo/history, storage migrations, import/export, abuse protection.
+      undo/history, storage migrations, import/export, abuse protection.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
-  measured performance budgets, no unbounded loops/resources,
-  reference device/network reports.
+      measured performance budgets, no unbounded loops/resources,
+      reference device/network reports.
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
-  stress tests, observability and rollback runbook, production
-  deployment and smoke with exact release SHA.
+      stress tests, observability and rollback runbook, production
+      deployment and smoke with exact release SHA.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented
-  as post-release, not misrepresented as finished.
+      as post-release, not misrepresented as finished.
 - [ ] All user-facing changes documented in apps/games/docs and
-  release notes, and status of each package updated with evidence.
+      release notes, and status of each package updated with evidence.
 
 ## R05 — Definition of Done для каждой функции
 

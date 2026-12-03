@@ -57,18 +57,18 @@ Cloudflare Worker/DO. Preact допускается для сложных инт
 браузер, viewport, build SHA, scene seed, network profile, median/p95.
 Тестировать отдельно CPU server, client CPU/GPU, memory и traffic.
 
-| Метрика | Цель релиза |
-| --- | --- |
-| Physics | fixed 60 ticks/s, p95 tick <=8 ms при целевой сцене на измеряемом runtime |
-| Network | frame 15 Hz baseline, адаптация без изменения физического dt |
-| Desktop rendering | 60 FPS target, p95 frame <=16.7 ms на reference desktop |
-| Mobile rendering | устойчивые >=30 FPS на reference low-end, 60 FPS на подходящих устройствах |
-| Input | visual response p95 <=50 ms, INP <=200 ms на целевой нагрузке |
-| Startup | initial usable 2D <=2.5 s на mid-range mobile/4G; 3D lazy |
-| Idle | нет постоянного RAF, активной физики или аудио в пустой комнате |
-| Network traffic | целевой <=64 KiB/s на клиента при 240 деталях; измерить p95 |
-| Memory | нет monotonic growth после 100 open/run/reset cycles; release GPU/audio |
-| Layout | CLS <=0.1, LCP <=2.5 s landing при целевых условиях |
+| Метрика           | Цель релиза                                                                |
+| ----------------- | -------------------------------------------------------------------------- |
+| Physics           | fixed 60 ticks/s, p95 tick <=8 ms при целевой сцене на измеряемом runtime  |
+| Network           | frame 15 Hz baseline, адаптация без изменения физического dt               |
+| Desktop rendering | 60 FPS target, p95 frame <=16.7 ms на reference desktop                    |
+| Mobile rendering  | устойчивые >=30 FPS на reference low-end, 60 FPS на подходящих устройствах |
+| Input             | visual response p95 <=50 ms, INP <=200 ms на целевой нагрузке              |
+| Startup           | initial usable 2D <=2.5 s на mid-range mobile/4G; 3D lazy                  |
+| Idle              | нет постоянного RAF, активной физики или аудио в пустой комнате            |
+| Network traffic   | целевой <=64 KiB/s на клиента при 240 деталях; измерить p95                |
+| Memory            | нет monotonic growth после 100 open/run/reset cycles; release GPU/audio    |
+| Layout            | CLS <=0.1, LCP <=2.5 s landing при целевых условиях                        |
 
 Набор сцен: пустая, 30, 100, 240 деталей; тяжёлая с несколькими
 joints/fields/logic chains; 1/4/12 peers. Нагрузку оценивать не только
@@ -124,17 +124,17 @@ replay/checkpoint или понятный reset к сохранённой сце
 
 ## Q01 — Test matrix (P0)
 
-| Слой | Минимальные проверки |
-| --- | --- |
-| Unit | every mechanism, materials, joints, signal truth/edge tables, budgets, geometry/ports, goals, schema, migrations, undo/inverse |
-| Physics | all curated reference solutions, negative/bypass tests, generated seed corpus, deterministic replay, precision/tolerance, 240-part stress |
-| Integration | server authority, persistence, races, reconnect, roles, idempotency, stale revision, timeout, cleanup, hibernation |
-| Browser | full tutorial, build/run/reset, wires/gears, victory, save/import/export, custom mission, 2–12 clients, touch/keyboard, 2D/3D, audio |
-| Accessibility | axe WCAG 2.2 AA where supported; keyboard and real screen reader/manual checklist |
-| Visual | screenshots on representative sizes/themes, 3D/2D assets, mobile drawers, reduced motion; stable snapshots |
-| Performance | startup, p95 frame/tick, latency, bandwidth, heap/GPU lifecycle, long soak and reconnect storm |
-| Security | forged messages, invalid schemas, oversized inputs, abuse/rate limits, rights, XSS, secret scan |
-| Platform | Chromium, Firefox, WebKit; Android/iOS real devices, deep links, suspend/resume, WebGL fallback |
+| Слой          | Минимальные проверки                                                                                                                      |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit          | every mechanism, materials, joints, signal truth/edge tables, budgets, geometry/ports, goals, schema, migrations, undo/inverse            |
+| Physics       | all curated reference solutions, negative/bypass tests, generated seed corpus, deterministic replay, precision/tolerance, 240-part stress |
+| Integration   | server authority, persistence, races, reconnect, roles, idempotency, stale revision, timeout, cleanup, hibernation                        |
+| Browser       | full tutorial, build/run/reset, wires/gears, victory, save/import/export, custom mission, 2–12 clients, touch/keyboard, 2D/3D, audio      |
+| Accessibility | axe WCAG 2.2 AA where supported; keyboard and real screen reader/manual checklist                                                         |
+| Visual        | screenshots on representative sizes/themes, 3D/2D assets, mobile drawers, reduced motion; stable snapshots                                |
+| Performance   | startup, p95 frame/tick, latency, bandwidth, heap/GPU lifecycle, long soak and reconnect storm                                            |
+| Security      | forged messages, invalid schemas, oversized inputs, abuse/rate limits, rights, XSS, secret scan                                           |
+| Platform      | Chromium, Firefox, WebKit; Android/iOS real devices, deep links, suspend/resume, WebGL fallback                                           |
 
 Каждый новый kind имеет test fixture с ожидаемым физическим эффектом,
 а не просто existence test. Каждая authored mission решается reference
