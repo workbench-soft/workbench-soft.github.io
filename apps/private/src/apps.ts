@@ -23,4 +23,12 @@ export interface PrivateApp {
 }
 
 // The apps the page lists, in this order. A new app is one more file in apps/ and one line here.
-export const apps: PrivateApp[] = [sunoDownload, chatgptAutoContinue, mp3Upscaler, chromeSiteSources, redditDesk, songfactory, diskReorg];
+export const apps: PrivateApp[] = [
+  sunoDownload,
+  chatgptAutoContinue,
+  mp3Upscaler,
+  chromeSiteSources,
+  redditDesk,
+  songfactory,
+  diskReorg,
+];
