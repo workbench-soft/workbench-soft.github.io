@@ -1,8 +1,8 @@
 import type { Blueprint } from './machine.ts';
 import { isBlueprint as isRoomBlueprint } from './machine-blueprint-schema.ts';
+import { isLevel, levelBlueprint, locked } from './machine-levels.ts';
 
 export { isRoomBlueprint };
-import { isLevel, levelBlueprint, locked } from './machine-levels.ts';
 
 export type RoomRecord = {
   schemaVersion: 1;
