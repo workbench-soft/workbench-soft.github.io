@@ -1,5 +1,6 @@
 import * as checkpoint from '../src/shared/machine-checkpoint.ts';
 import { replayRun } from '../src/shared/machine-replay.ts';
+import { serializeRun } from '../src/shared/machine-run-lifecycle.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
@@ -12,19 +13,9 @@ export async function saveCheckpoint(
   sim: MachineSimulation,
   extra: Record<string, unknown> = {},
 ) {
-  const { runId, tick, elapsedMs } = sim.clock;
-  const expired = elapsedMs >= checkpoint.RUN_BUDGET_MS || tick >= checkpoint.MAX_RUN_TICKS;
-  if (!runId || sim.won || record.won) return false;
-  const saved: checkpoint.RunCheckpoint = {
-    schemaVersion: 1,
-    engine: checkpoint.REPLAY_ENGINE,
-    runId,
-    revision: record.rev,
-    blueprintHash: await checkpoint.blueprintHash(record),
-    tick,
-    elapsedMs,
-    phase: expired ? 'timeout' : 'paused',
-  };
+  if (sim.won) return false;
+  const saved = await serializeRun(record, sim.clock);
+  if (!saved) return false;
   await storage.put({ [CHECKPOINT_KEY]: saved, ...extra });
   return true;
 }
