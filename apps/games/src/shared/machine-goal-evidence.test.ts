@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { bodies } from './machine.ts';
-import { EVIDENCE_RULE_LIMIT, isGoalEvidence, matchesGoalEvidence, type GoalEvidence } from './machine-goal-evidence.ts';
+import {
+  EVIDENCE_RULE_LIMIT,
+  isGoalEvidence,
+  matchesGoalEvidence,
+  type GoalEvidence,
+} from './machine-goal-evidence.ts';
 import { beginEventTick, recordPhysicsEvent, type PhysicsEvent } from './machine-physics-events.ts';
 import { evaluateLevelGoals } from './machine-objectives.ts';
 import { step } from './machine-physics.ts';
@@ -62,7 +67,12 @@ describe('Kinetic exact goal evidence', () => {
       goals: [{ ...goal, evidence: { schemaVersion: 1, sequence: [contact('beam')] } }],
     };
     expect(evaluateLevelGoals(level, live)).toBe(true);
-    expect(evaluateLevelGoals(level, live.map((part) => ({ ...part })))).toBe(false);
+    expect(
+      evaluateLevelGoals(
+        level,
+        live.map((part) => ({ ...part })),
+      ),
+    ).toBe(false);
     level.goals = [{ ...goal, evidence: { schemaVersion: 1, sequence: [contact('other-beam')] } }];
     expect(evaluateLevelGoals(level, live)).toBe(false);
     level.goals = [goal];
