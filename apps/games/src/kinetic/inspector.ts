@@ -12,6 +12,7 @@ import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
+import { updateRoomAccess } from './private-room-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -19,13 +20,13 @@ export function inspector(s: EditorState) {
     s.selected = id;
     inspector(s);
   });
-  const canEdit = s.connected && !s.running;
+  const canEdit = s.connected && !s.running && s.member?.role !== 'viewer';
   const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
   el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
   updateConnectionControls(s);
   updatePreciseEdit(s);
   updateLinkPicker(s);
-  el<HTMLSelectElement>('level').disabled = !s.connected;
+  el<HTMLSelectElement>('level').disabled = !s.connected || s.member?.role === 'viewer';
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
@@ -34,6 +35,7 @@ export function inspector(s: EditorState) {
   text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
   updateTransport(s);
   updateCampaignJump(s);
+  updateRoomAccess(s);
   for (const id of [
     'rotate-left',
     'rotate-right',
@@ -44,7 +46,7 @@ export function inspector(s: EditorState) {
     'move-left',
     'move-right',
   ]) {
-    el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || s.running || !s.connected;
+    el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || !canEdit;
   }
   el<HTMLButtonElement>('duplicate').disabled ||= !p || !canAdd(p.kind);
   s.invalidate();
