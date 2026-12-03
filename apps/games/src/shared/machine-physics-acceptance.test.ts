@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bodies, type Blueprint, type Kind } from './machine.ts';
+import { bodies, PARTS, type Blueprint, type Kind } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { physicalSpecError } from './machine-physical-parameters.ts';
-import { PARTS } from './machine.ts';
 import { physicsEventTrace } from './machine-physics-events.ts';
 
 function fall(kind: Kind, floor: Kind) {
