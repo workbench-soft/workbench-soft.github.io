@@ -1,7 +1,7 @@
 import { createRegionPatch } from '../../../public/paint/modules/collaboration-region.js';
 import { validateLayerId } from './layer-metadata';
 import type { createSharedMetadata } from './shared-metadata';
-import type { createSharedRasterDocument } from './shared-raster';
+import type { createSharedRasterDocument, RasterPatch } from './shared-raster';
 
 type Region = { x: number; y: number; w: number; h: number };
 type Surface = Pick<HTMLCanvasElement, 'width' | 'height' | 'getContext'>;
@@ -13,17 +13,26 @@ export function createCanvasRasterAdapter(
   raster: ReturnType<typeof createSharedRasterDocument>,
   role: () => Role,
 ) {
-  function commit(layerKey: string, before: Surface, after: Surface, region: Region) {
+  function editableLayer(layerKey: string) {
     if (!['owner', 'editor'].includes(role())) throw new Error('Shared project is read-only.');
     const id = validateLayerId(layerKey);
     const state = metadata.snapshot();
     const layer = state.layers.find((item) => item.id === id);
     if (!layer || layer.locked || !layer.visible) throw new Error('Shared layer is not editable.');
-    const header = state.header;
-    if (
-      !header ||
-      [before, after].some((surface) => surface.width !== header.width || surface.height !== header.height)
-    )
+    if (!state.header) throw new Error('Shared document is not initialized.');
+    return { id, header: state.header };
+  }
+
+  function commitPatch(layerKey: string, patch: RasterPatch) {
+    const { id, header } = editableLayer(layerKey);
+    if (patch.pixelCount !== header.width * header.height) throw new Error('Shared document dimensions changed.');
+    raster.append(id, patch);
+    return patch.runs.length > 0;
+  }
+
+  function commit(layerKey: string, before: Surface, after: Surface, region: Region) {
+    const { header } = editableLayer(layerKey);
+    if ([before, after].some((surface) => surface.width !== header.width || surface.height !== header.height))
       throw new Error('Shared document dimensions changed.');
     const { x, y, w, h } = region;
     if (
@@ -46,9 +55,8 @@ export function createCanvasRasterAdapter(
       header.height,
       region,
     );
-    raster.append(id, patch);
-    return patch.runs.length > 0;
+    return commitPatch(layerKey, patch);
   }
 
-  return { commit };
+  return { commit, commitPatch };
 }
