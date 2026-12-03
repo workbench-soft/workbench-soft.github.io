@@ -1,6 +1,7 @@
 import { memberCookie, membershipOrigin } from './machine-member-cookie.ts';
 import type { Participant } from './machine-member-capability.ts';
 import type { RoomMembers } from './machine-room-members.ts';
+import { privateRoomRoute } from './machine-private-path.ts';
 import type { MachinePeers } from './machine-peers.ts';
 
 const denied = () => new Response('Membership not authorized', { status: 403 });
@@ -18,6 +19,7 @@ export async function admitRoomSocket(
     member = await members.authenticate(token);
     if (!member) return denied();
   }
+  if (privateRoomRoute(new URL(request.url).pathname) && !member) return denied();
   if (peers.sockets().length >= 12) return new Response('Room full', { status: 429 });
   const [client, server] = Object.values(new WebSocketPair());
   peers.accept(server, member);
