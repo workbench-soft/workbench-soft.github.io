@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ExportDialog } from './ExportDialog';
@@ -12,15 +13,10 @@ export function installExportDialog() {
     const root = createRoot(host);
     flushSync(() => root.render(<ExportDialog register={register} />));
     legacy.remove();
-    function dispose(event: PageTransitionEvent) {
-      if (event.persisted) return;
-      window.removeEventListener('pagehide', dispose);
+    return () => {
       root.unmount();
       host.remove();
-    }
-    window.addEventListener('pagehide', dispose);
+    };
   }
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-export-view', { detail: mount }));
-  document.addEventListener('paint:export-view-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'export-view', mount);
 }

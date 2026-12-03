@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
@@ -9,12 +10,16 @@ function mount(port: LayerPort) {
   if (!container || container.hasAttribute('data-paint-react')) return;
   // Do not replace the working fallback until the editor has a real document.
   if (!port.getState().rows.length) {
+    let dispose: (() => void) | undefined;
     const stop = port.subscribe((state) => {
       if (!state.rows.length) return;
       stop();
-      mount(port);
+      dispose = mount(port);
     });
-    return;
+    return () => {
+      stop();
+      dispose?.();
+    };
   }
   const store = createStore(() => port.getState());
   const root = createRoot(container);
@@ -31,17 +36,12 @@ function mount(port: LayerPort) {
       if (next instanceof HTMLElement) next.focus({ preventScroll: true });
     }
   });
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     unsubscribe();
     root.unmount();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installLayerList() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-layer-port', { detail: mount }));
-  document.addEventListener('paint:layer-port-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'layer-port', mount);
 }

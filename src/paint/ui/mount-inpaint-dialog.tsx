@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { InpaintDialog } from './InpaintDialog';
@@ -44,19 +45,14 @@ function mount(port: InpaintDialogPort) {
     return;
   }
   legacy.remove();
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     root.unmount();
     formRoot.unmount();
     host.remove();
     parking.remove();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installInpaintDialog() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-inpaint-dialog', { detail: mount }));
-  document.addEventListener('paint:inpaint-dialog-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'inpaint-dialog', mount);
 }

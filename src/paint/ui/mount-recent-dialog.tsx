@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { RecentDialog } from './RecentDialog';
@@ -28,19 +29,14 @@ function mount(port: RecentDialogPort) {
   document.body.append(parking, host);
   const disposeBody = mountRecentBody(body, port.rows);
 
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     root.unmount();
     disposeBody();
     host.remove();
     parking.remove();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installRecentDialog() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: mount }));
-  document.addEventListener('paint:recent-dialog-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'recent-dialog', mount);
 }
