@@ -18,7 +18,9 @@ export function createInpaintDialogPort(native, title) {
       return view ? state !== null : native.open;
     },
     contains(target) {
-      return view ? Boolean(native.ownerDocument.getElementById('aiDialog')?.contains(target)) : native.contains(target);
+      return view
+        ? Boolean(native.ownerDocument.getElementById('aiDialog')?.contains(target))
+        : native.contains(target);
     },
     showModal() {
       show({ mode: 'modal' });
