@@ -69,8 +69,9 @@ of its kind in the authoritative run. Missing or ambiguous bindings fail
 closed, including forbidden rules; the authored reference must also
 contain exactly one instance. Role definitions enter the mission revision.
 The trace retains actual part IDs. No changes to published missions or
-saved blueprint formats are required. Multiple same-kind roles and role
-selectors in `viaIds` remain outside this first contract.
+saved blueprint formats are required. The same role selectors are accepted in ordered `viaIds` routes, including
+powered and contact routes. Undeclared roles fail closed. Multiple
+same-kind editable roles remain outside this contract.
 
 Remaining C04: low-state and directional power evidence, authoring validation,
 versioned published missions, reference-solution corpus and performance
