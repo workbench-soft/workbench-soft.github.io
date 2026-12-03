@@ -10,11 +10,13 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
   let mode = null;
 
   function stop() {
+    const wasAnimating = frame !== null;
     if (frame !== null) cancel(frame);
     frame = null;
     mode = null;
     vx = vy = dx = dy = 0;
     sample = 0;
+    return wasAnimating;
   }
   function queue() {
     if (frame !== null) return;
@@ -26,11 +28,11 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
     const dt = Math.max(1, Math.min(40, time - last));
     last = time;
     if (reduced()) {
-      if (mode === "wheel") move(dx, dy);
+      if (mode === 'wheel') move(dx, dy);
       stop();
       return;
     }
-    if (mode === "wheel") {
+    if (mode === 'wheel') {
       const factor = 1 - Math.exp(-dt / 45);
       const x = Math.abs(dx) < 0.5 ? dx : dx * factor;
       const y = Math.abs(dy) < 0.5 ? dy : dy * factor;
@@ -38,7 +40,7 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
       dx = Math.abs(actual.x - x) > 0.01 ? 0 : dx - x;
       dy = Math.abs(actual.y - y) > 0.01 ? 0 : dy - y;
       if (!dx && !dy) return stop();
-    } else if (mode === "coast") {
+    } else if (mode === 'coast') {
       const decay = Math.exp(-dt / 85);
       const x = vx * 85 * (1 - decay);
       const y = vy * 85 * (1 - decay);
@@ -50,15 +52,16 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
     frame = request(tick);
   }
   function scroll(x, y) {
-    if (mode !== "wheel") stop();
+    if (mode !== 'wheel') stop();
     if (reduced()) {
       move(dx + x, dy + y);
       stop();
       return;
     }
-    mode = "wheel";
-    dx += x;
-    dy += y;
+    mode = 'wheel';
+    // Opposite input should respond immediately, not fight queued momentum.
+    dx = x && Math.sign(x) !== Math.sign(dx) ? x : dx + x;
+    dy = y && Math.sign(y) !== Math.sign(dy) ? y : dy + y;
     queue();
   }
   function begin() {
@@ -67,18 +70,22 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
   }
   function drag(x, y) {
     const time = now();
-    const dt = Math.max(8, time - sample);
+    const elapsed = time - sample;
+    if (elapsed > 85) vx = vy = 0;
+    const dt = Math.max(8, Math.min(40, elapsed));
     const actual = move(x, y);
     if (!x && !y) return;
     const weight = 1 - Math.exp(-dt / 28);
     const limit = (v) => Math.max(-2.5, Math.min(2.5, v));
-    vx = limit(vx + (actual.x / dt - vx) * weight);
-    vy = limit(vy + (actual.y / dt - vy) * weight);
+    if (actual.x !== 0 && Math.sign(actual.x) !== Math.sign(vx)) vx = 0;
+    if (actual.y !== 0 && Math.sign(actual.y) !== Math.sign(vy)) vy = 0;
+    vx = Math.abs(actual.x - x) > 0.01 ? 0 : limit(vx + (actual.x / dt - vx) * weight);
+    vy = Math.abs(actual.y - y) > 0.01 ? 0 : limit(vy + (actual.y / dt - vy) * weight);
     sample = time;
   }
   function release() {
     if (reduced() || now() - sample > 85 || Math.hypot(vx, vy) < 0.12) return stop();
-    mode = "coast";
+    mode = 'coast';
     queue();
   }
   return { stop, scroll, begin, drag, release };
