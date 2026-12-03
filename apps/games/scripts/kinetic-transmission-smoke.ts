@@ -26,6 +26,10 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.locator('#play').click();
   await b.locator('#victory').waitFor({ state: 'visible' });
   await a.locator('#victory').waitFor({ state: 'visible' });
+  for (const page of [a, b]) {
+    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]').includes(-19)));
+    assert.match((await page.locator('#campaign-progress').textContent()) ?? '', /missions completed on this device/);
+  }
   assert.equal(await a.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await b.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await hint.evaluate((node) => (node as HTMLDetailsElement).open), true);

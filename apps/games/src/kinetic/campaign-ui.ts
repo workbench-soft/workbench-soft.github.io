@@ -1,19 +1,15 @@
-import { FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
+import { h, render } from 'preact';
+import { CampaignProgress } from '../components/kinetic/ProgressMetrics.tsx';
+import { recordCompletion } from './campaign-progress.ts';
+import { browserStorage } from './library-preferences.ts';
 import type { EditorState } from './state.ts';
-import { text } from './dom.ts';
-import { campaignAddress } from './campaign-navigation.ts';
+import { el } from './dom.ts';
+
+const rendered = new WeakMap<EditorState, number | null>();
 
 export function updateCampaign(s: EditorState) {
-  try {
-    const completed = new Set<number>(JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]'));
-    const address = campaignAddress(s.level);
-    const completionId = address?.kind === 'training' ? address.number : s.level;
-    if (s.won && (s.level >= FIRST_CAMPAIGN || s.level < -1) && !completed.has(completionId)) {
-      completed.add(completionId);
-      localStorage.setItem('kinetic-completed', JSON.stringify([...completed].slice(-2000)));
-    }
-    text('campaign-progress', completed.size + ' missions completed on this device');
-  } catch {
-    text('campaign-progress', 'Current mission progress is stored in your room.');
-  }
+  const completed = recordCompletion(browserStorage(), s.level, s.won);
+  if (rendered.has(s) && rendered.get(s) === completed) return;
+  render(h(CampaignProgress, { completed }), el('campaign-progress-panel'));
+  rendered.set(s, completed);
 }
