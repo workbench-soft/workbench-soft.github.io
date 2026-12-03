@@ -2,7 +2,7 @@ import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateCampaign } from './campaign-ui.ts';
-import { type Part } from '../shared/machine.ts';
+import { samePose } from '../shared/machine-edit-base.ts';
 import { el, text } from './dom.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
@@ -50,8 +50,4 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   }
   text('people', msg.count + ' online');
   inspector(s);
-}
-
-function samePose(a: Part, b: Part) {
-  return a.id === b.id && a.x === b.x && a.y === b.y && a.a === b.a && a.kind === b.kind;
 }

@@ -55,4 +55,16 @@ describe('Machine edits', () => {
     expect(design.links).toEqual(before);
     expect(design.parts.some((p) => p.id === part.id)).toBe(false);
   });
+  it('rejects stale edits to the same part without blocking unrelated edits', () => {
+    const design = levelBlueprint(0);
+    const other = { ...part, id: 'other-ball' };
+    expect(applyEdit(design, 0, { t: 'put', part })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'put', part: other })).toBe(true);
+    const moved = { ...part, x: 200 };
+    expect(applyEdit(design, 0, { t: 'edit', base: part, part: moved })).toBe(true);
+    expect(applyEdit(design, 0, { t: 'edit', base: part, part: { ...part, y: 250 } })).toBe(false);
+    expect(applyEdit(design, 0, { t: 'edit', base: other, part: { ...other, y: 250 } })).toBe(true);
+    expect(design.parts.find((p) => p.id === part.id)).toEqual(moved);
+    expect(applyEdit(design, 0, { t: 'edit', base: moved, part: { ...moved, a: 1 } })).toBe(true);
+  });
 });

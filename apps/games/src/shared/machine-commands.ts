@@ -2,10 +2,12 @@ import { isPart, type Blueprint, type Part } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
+import { matchesEditBase } from './machine-edit-base.ts';
 
 export type Command = {
   t: string;
   part?: Part;
+  base?: Part;
   id?: string;
   from?: string;
   to?: string;
@@ -27,6 +29,7 @@ export function applyEdit(
   if ((msg.t === 'put' || msg.t === 'edit') && isPart(msg.part) && !locked(msg.part.id)) {
     const index = parts.findIndex((p) => p.id === msg.part?.id);
     if (index >= 0 && msg.t === 'edit' && parts[index].kind === msg.part.kind) {
+      if (!matchesEditBase(parts[index], msg.base)) return false;
       parts[index] = { id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a };
       changed = true;
     } else if (index < 0 && msg.t === 'put' && canAddPart(parts, level, msg.part.kind)) {

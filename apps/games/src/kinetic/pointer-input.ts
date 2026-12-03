@@ -9,8 +9,9 @@ import { bindPointerMove } from './pointer-move.ts';
 export function finish(s: EditorState, commit: boolean) {
   if (s.drag) {
     const part = s.current.get(s.drag.id);
-    if (part && commit && (part.x !== s.drag.x || part.y !== s.drag.y))
-      s.send({ t: 'edit', part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
+    const base = s.design.parts.find((p) => p.id === part?.id);
+    if (part && base && commit && (part.x !== s.drag.x || part.y !== s.drag.y))
+      s.send({ t: 'edit', base, part: { id: part.id, kind: part.kind, x: part.x, y: part.y, a: part.a } });
     if (part && !commit) Object.assign(part, { x: s.drag.x, y: s.drag.y });
   }
   if (s.turning && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
