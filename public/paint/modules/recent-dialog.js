@@ -8,7 +8,7 @@ export function positionRecentDialog(dialog, trigger) {
 }
 
 // Native fallback and React/Radix share the same busy guard and actions.
-export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow }) {
+export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow, subscribe = () => () => {} }) {
   let view = null;
   let opened = false;
   const isOpen = () => (view ? opened : dialog.open);
@@ -62,7 +62,7 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow 
       return true;
     };
     target.addEventListener('paint:request-recent-dialog', (event) =>
-      event.detail?.({ register, requestClose, canDismiss }),
+      event.detail?.({ register, requestClose, canDismiss, subscribe }),
     );
     target.dispatchEvent(new Event('paint:recent-dialog-ready'));
   }

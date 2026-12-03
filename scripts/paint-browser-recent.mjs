@@ -38,12 +38,13 @@ export async function verifyRecentDialog(browser, url) {
       await page.locator('#recoveryPanel[data-paint-modal]').waitFor();
       await dialog.locator('#recentList[data-paint-react]').waitFor();
       await dialog.locator('#recentMessage[data-paint-react]').waitFor({ state: 'attached' });
+      await dialog.locator('#recentClose[data-paint-react]').waitFor();
       assert.equal(await dialog.locator('#recentMore[data-paint-react]').count(), 1);
     }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
     const originalButton = await first.elementHandle();
-    await page.keyboard.press('Escape');
+    await dialog.getByRole('button', { name: 'Close recent files' }).click();
     await dialog.waitFor({ state: 'hidden' });
     await page.locator('#recentFiles').click();
     await first.waitFor();

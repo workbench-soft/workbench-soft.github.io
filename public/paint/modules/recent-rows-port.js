@@ -22,6 +22,7 @@ export function publishRecentRows(target, runAction, expand) {
   target.addEventListener('paint:request-recent-rows', (event) => event.detail?.(port));
   target.dispatchEvent(new Event('paint:recent-rows-ready'));
   return {
+    subscribe: port.subscribe,
     update(entries, hasMore = false) {
       update({ ...state, entries, hasMore });
     },

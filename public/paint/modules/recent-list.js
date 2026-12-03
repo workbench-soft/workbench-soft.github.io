@@ -51,7 +51,7 @@ export function createRecentList(list, more, close, runAction) {
       const match = buttons.find(
         (button) => button.dataset.project === focus.project && button.dataset.action === focus.action,
       );
-      (match || buttons[0] || close).focus();
+      (match || buttons[0] || list.ownerDocument.getElementById('recentClose') || close).focus();
     }
   }
   function expand() {
@@ -62,6 +62,7 @@ export function createRecentList(list, more, close, runAction) {
     list.children[first]?.querySelector('button')?.focus();
   }
   return {
+    subscribe: port.subscribe,
     setBusy(value) {
       busy = value;
       port.setBusy(value);
