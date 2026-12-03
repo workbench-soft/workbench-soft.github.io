@@ -763,8 +763,9 @@
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
       import { historyShortcut } from './modules/history-shortcut.js';
-      import { canMergeDown, mergeDown, fillSelectionPixels, copyThumbnail } from './modules/layer-operations.js';
+      import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { repairRegion, separateObjectPixels } from './modules/selection-move.js';
+      import { createLayerList } from './modules/layer-list.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -848,8 +849,7 @@
       let layers = [],
         activeId = 0,
         nextLayerId = 1,
-        ctx,
-        draggedLayer = null;
+        ctx;
       let opacityEdit = null,
         loadingProject = false;
       let revision = Symbol(),
@@ -904,7 +904,6 @@
       }
       function renderDocument(region = null) {
         smartImageVersion++;
-        layerThumbnailCache.delete(activeLayer()?.canvas);
         if (smartPending) finishSmart('Image changed. Select an object again.');
         displayCtx.save();
         if (region) {
@@ -998,104 +997,22 @@
         const name = prompt('Layer name', activeLayer().name);
         if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
       }
-      function layerButton(label, title, action) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = label;
-        button.title = title;
-        button.setAttribute('aria-label', title);
-        button.onclick = action;
-        return button;
-      }
-      const layerThumbnailCache = new WeakMap();
-      function renderLayers() {
-        const list = $('layerList');
-        const scroll = list.scrollTop;
-        const focusKey = document.activeElement?.dataset.layerFocus;
-        list.replaceChildren();
-        for (const item of [...layers].reverse()) {
-          const row = document.createElement('div');
-          row.className = 'layer-row';
-          row.setAttribute('role', 'listitem');
-          row.dataset.active = String(item.id === activeId);
-          row.draggable = true;
-          row.ondragstart = (e) => {
-            if (gesture || loadingProject) {
-              e.preventDefault();
-              return;
-            }
-            draggedLayer = item.id;
-            e.dataTransfer.setData('text/plain', String(item.id));
-            e.dataTransfer.effectAllowed = 'move';
-          };
-          row.ondragend = () => {
-            draggedLayer = null;
-            delete row.dataset.drop;
-          };
-          row.ondragover = (e) => {
-            if (draggedLayer !== null) {
-              e.preventDefault();
-              row.dataset.drop = 'true';
-            }
-          };
-          row.ondragleave = () => {
-            delete row.dataset.drop;
-          };
-          row.ondrop = (e) => {
-            if (draggedLayer === null) return;
-            e.preventDefault();
-            const id = draggedLayer;
-            draggedLayer = null;
-            moveLayer(id, item.id);
-          };
-          const visibility = layerButton(item.visible ? '◉' : '○', (item.visible ? 'Hide ' : 'Show ') + item.name, () =>
-            changeLayers(() => {
-              layers = layers.map((l) => (l.id === item.id ? { ...l, visible: !l.visible } : l));
-            }),
-          );
-          visibility.setAttribute('aria-label', 'Visibility of ' + item.name);
-          visibility.setAttribute('aria-pressed', String(item.visible));
-          visibility.dataset.layerFocus = item.id + '-visibility';
-          const lock = layerButton(item.locked ? '🔒' : '🔓', (item.locked ? 'Unlock ' : 'Lock ') + item.name, () =>
-            changeLayers(() => {
-              layers = layers.map((l) => (l.id === item.id ? { ...l, locked: !l.locked } : l));
-            }),
-          );
-          lock.setAttribute('aria-label', 'Lock ' + item.name);
-          lock.setAttribute('aria-pressed', String(item.locked));
-          lock.dataset.layerFocus = item.id + '-lock';
-          const name = layerButton('', 'Select ' + item.name, () => selectLayer(item.id));
-          name.className = 'layer-select';
-          name.dataset.layerFocus = item.id + '-select';
-          name.setAttribute('aria-pressed', String(item.id === activeId));
-          name.ondblclick = () => {
-            selectLayer(item.id);
-            renameLayer();
-          };
-          let thumbnail = layerThumbnailCache.get(item.canvas);
-          if (!thumbnail) {
-            thumbnail = makeCanvas();
-            thumbnail.width = 36;
-            thumbnail.height = 30;
-            thumbnail.className = 'layer-thumb';
-            thumbnail.setAttribute('aria-hidden', 'true');
-            const scale = Math.min(36 / image.width, 30 / image.height);
-            const w = image.width * scale,
-              h = image.height * scale;
-            thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
-            layerThumbnailCache.set(item.canvas, thumbnail);
-          }
-          const text = document.createElement('span');
-          text.textContent = item.name;
-          name.append(copyThumbnail(thumbnail, makeCanvas), text);
-          row.append(visibility, name, lock);
-          list.append(row);
-        }
-        list.scrollTop = scroll;
-        if (focusKey)
-          Array.from(list.querySelectorAll('button'))
-            .find((b) => b.dataset.layerFocus === focusKey)
-            ?.focus({ preventScroll: true });
+      const renderLayerList = createLayerList($('layerList'), {
+        busy: () => Boolean(gesture || loadingProject),
+        select: selectLayer,
+        move: moveLayer,
+        rename: (id) => {
+          if (gesture || loadingProject) return;
+          selectLayer(id);
+          renameLayer();
+        },
+        toggle: (id, property) =>
+          changeLayers(() => {
+            layers = layers.map((item) => (item.id === id ? { ...item, [property]: !item[property] } : item));
+          }),
+      });
+      function renderLayers(refreshActive = false) {
+        renderLayerList(layers, activeId, refreshActive);
         const item = activeLayer();
         $('layerBlend').value = item.blend;
         $('layerOpacity').value = Math.round(item.opacity * 100);
@@ -3170,7 +3087,7 @@
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
             renderDocument();
-            renderLayers();
+            renderLayers(true);
             say('Image opened locally.');
           } finally {
             URL.revokeObjectURL(url);
@@ -3207,7 +3124,7 @@
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
         renderDocument();
-        renderLayers();
+        renderLayers(true);
       }
       const aiDialog = $('aiDialog');
       let aiRequest = null;
@@ -3783,7 +3700,7 @@
         resetCanvas(canvas.width, canvas.height);
         ctx.drawImage(canvas, 0, 0);
         renderDocument();
-        renderLayers();
+        renderLayers(true);
         closeUpscale();
         revision = Symbol();
         refreshDirtyState();
@@ -4308,7 +4225,7 @@
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, image.width, image.height);
       renderDocument();
-      renderLayers();
+      renderLayers(true);
       choose('brush');
       initRecovery();
     </script>
