@@ -3,8 +3,7 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
-import { membershipResponse } from './machine-member-admission.ts';
-import { admitRoomSocket } from './machine-member-socket.ts';
+import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { roomState } from './machine-room-state.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
@@ -23,12 +22,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async fetch(request: Request): Promise<Response> {
-    return this.queue.run(() => {
-      if (new URL(request.url).pathname.endsWith('/membership')) {
-        return membershipResponse(request, this.members);
-      }
-      return admitRoomSocket(request, this.members, this.peers, (ws) => this.sendState(ws));
-    });
+    return this.queue.run(() => fetchMachineRoom(request, this.members, this.peers, (ws) => this.sendState(ws)));
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer): Promise<void> {
