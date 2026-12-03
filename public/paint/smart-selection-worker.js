@@ -92,6 +92,16 @@ self.onmessage = ({ data }) => {
       }
     })
     .catch((error) => {
-      if (prompt.id === latestRequest) self.postMessage({ id: prompt.id, error: String(error?.message || error) });
+      if (prompt.id !== latestRequest) return;
+      const rgba = latestFrame?.key === prompt.key ? latestFrame.rgba : undefined;
+      if (prompt.method === 'ai' && rgba) {
+        const { id, w, h, x, y } = prompt;
+        const mask = fastObjectMask(rgba, w, h, x, y);
+        if (mask) {
+          self.postMessage({ id, w, h, mask, fallback: true }, [mask.buffer]);
+          return;
+        }
+      }
+      self.postMessage({ id: prompt.id, error: String(error?.message || error) });
     });
 };
