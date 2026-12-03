@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { publishFileCommandPort } from '../../../public/paint/modules/file-command-port.js';
 
 describe('Paint UI command port', () => {
@@ -15,13 +16,10 @@ describe('Paint UI command port', () => {
       undo: vi.fn(),
       redo: vi.fn(),
     };
-    const ready = vi.fn();
-    target.addEventListener('paint:file-port-ready', ready);
     const published = publishFileCommandPort(target, commands, { canUndo: false, canRedo: false });
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-file-port', { detail: receive }));
+    awaitPaintPort(target, 'file-port', receive);
     const port = receive.mock.calls[0][0];
-    expect(ready).toHaveBeenCalledOnce();
     expect(port.getHistory()).toEqual({ canUndo: false, canRedo: false });
     const listener = vi.fn();
     const unsubscribe = port.subscribe(listener);
@@ -35,7 +33,7 @@ describe('Paint UI command port', () => {
     published.setHistory(false, true);
     expect(listener).toHaveBeenCalledOnce();
     published.destroy();
-    target.dispatchEvent(new CustomEvent('paint:request-file-port', { detail: receive }));
+    awaitPaintPort(target, 'file-port', receive);
     expect(receive).toHaveBeenCalledOnce();
   });
 });
