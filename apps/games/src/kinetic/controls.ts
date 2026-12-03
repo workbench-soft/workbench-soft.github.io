@@ -1,5 +1,4 @@
 import type { EditorState } from './state.ts';
-import { type Kind } from '../shared/machine.ts';
 import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
@@ -26,9 +25,6 @@ export function bindControls(s: EditorState) {
   el('move-down').addEventListener('click', () => nudge(s, 0, 10));
   el('move-left').addEventListener('click', () => nudge(s, -10, 0));
   el('move-right').addEventListener('click', () => nudge(s, 10, 0));
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-kind]')) {
-    button.addEventListener('click', () => setTool(s, 'select', button.dataset.kind as Kind));
-  }
   bindCampaign(s, chooseLevel);
   el('orbit').addEventListener('click', () => {
     s.orbit = !s.orbit;

@@ -8,6 +8,7 @@ const specificFiles = [
   'src/pages/kinetic.astro',
   'src/styles/kinetic.css',
   'scripts/kinetic-smoke.ts',
+  'scripts/kinetic-library-smoke.ts',
   'scripts/kinetic-circuit-smoke.ts',
   'scripts/kinetic-transmission-smoke.ts',
   'scripts/kinetic-inverter-smoke.ts',
@@ -23,7 +24,7 @@ function sources() {
     const names = readdirSync(new URL(folder + '/', root));
     paths.push(...names.filter((name) => /^machine[-.]/.test(name)).map((name) => join(folder, name)));
   }
-  return [...paths, ...specificFiles].filter((path) => /\.(?:ts|astro|css)$/.test(path));
+  return [...paths, ...specificFiles].filter((path) => /\.(?:tsx?|astro|css)$/.test(path));
 }
 
 describe('Kinetic architecture', () => {

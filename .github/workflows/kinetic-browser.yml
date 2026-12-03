@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-*.ts'
       - 'apps/games/src/shared/machine*'
       - 'apps/games/src/pages/kinetic.astro'
       - 'apps/games/src/styles/kinetic.css'

@@ -1,0 +1,67 @@
+import { PARTS, type Kind } from '../../shared/machine.ts';
+
+export function PartIcon({ kind }: { kind: Kind }) {
+  const p = PARTS[kind];
+  const width = Math.min(76, p.w / 2);
+  const height = Math.min(48, p.h / 2);
+  return (
+    <svg viewBox="0 0 100 64" aria-hidden="true">
+      {p.round ? (
+        <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
+      ) : (
+        <rect
+          x={50 - width / 2}
+          y={32 - height / 2}
+          width={width}
+          height={height}
+          rx="3"
+          fill={p.color}
+          transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''}
+        />
+      )}
+      {p.belt !== undefined ? (
+        <path
+          d={p.belt > 0 ? 'M24 32h48l-8-6m8 6-8 6' : 'M76 32H28l8-6m-8 6 8 6'}
+          stroke="#182b40"
+          strokeWidth="3"
+          fill="none"
+        />
+      ) : null}
+      {p.pivot ? <circle cx="50" cy="32" r="6" fill="#182b40" /> : null}
+      {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
+      {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
+      {p.signal === 'and' || p.signal === 'or' || p.signal === 'not' ? (
+        <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">
+          {p.signal.toUpperCase()}
+        </text>
+      ) : null}
+      {p.signal === 'sensor' ? <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray="4 3" /> : null}
+      {p.signal === 'timer' ? (
+        <>
+          <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="2" fill="none" />
+          <path d="M50 25v7l5 3" stroke="#182b40" strokeWidth="2" fill="none" />
+        </>
+      ) : null}
+      {p.transmission ? (
+        <>
+          <circle cx="50" cy="32" r="5" fill="#182b40" />
+          <circle
+            cx="50"
+            cy="32"
+            r={Math.min(19, p.w / 4 - 3)}
+            stroke="#182b40"
+            strokeWidth="2"
+            fill="none"
+            strokeDasharray={p.transmission === 'gear' ? '3 2' : undefined}
+          />
+        </>
+      ) : null}
+      {p.motor !== undefined ? (
+        <>
+          <circle cx="50" cy="32" r="5" fill="#111923" />
+          <path d="M50 32 L67 32" stroke="#111923" strokeWidth="3" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
