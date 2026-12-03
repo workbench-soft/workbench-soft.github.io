@@ -1,4 +1,6 @@
 import type { Kind, Part } from './machine.ts';
+import { winchParameters } from './machine-winch-settings.ts';
+import { linearParameters } from './machine-linear-settings.ts';
 import { mechanicalParameters } from './machine-mechanical-settings.ts';
 
 export const INSTANCE_PARAMETER_VERSION = 1;
@@ -17,10 +19,20 @@ export type InstanceParameter =
     }>
   | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>
   | Readonly<{
-      key: 'driveSpeed' | 'driveTorque' | 'springFrequency' | 'springDamping';
+      key:
+        | 'driveSpeed'
+        | 'driveTorque'
+        | 'springFrequency'
+        | 'springDamping'
+        | 'slideSpeed'
+        | 'slideForce'
+        | 'slideTravel'
+        | 'winchSpeed'
+        | 'winchForce'
+        | 'winchMinimum';
       kind: 'number';
       label: string;
-      unit: 'rad/s' | 'N m' | 'Hz' | 'ratio';
+      unit: 'rad/s' | 'N m' | 'Hz' | 'ratio' | 'px/s' | 'N' | 'px';
       min: number;
       max: number;
       defaultValue: number;
@@ -49,7 +61,7 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 
 export function instanceParameters(kind: Kind): readonly InstanceParameter[] {
-  return registry[kind] ?? mechanicalParameters(kind) ?? empty;
+  return registry[kind] ?? mechanicalParameters(kind) ?? linearParameters(kind) ?? winchParameters(kind) ?? empty;
 }
 
 export function validInstanceParameter(parameter: InstanceParameter, value: unknown): boolean {
