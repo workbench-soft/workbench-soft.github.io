@@ -1,24 +1,6 @@
-export const propertyActionIds = [
-  'addGuide',
-  'clearGuides',
-  'liftCopy',
-  'liftCut',
-  'editText',
-  'all',
-  'invert',
-  'deselect',
-  'clear',
-  'aiFillSelection',
-  'inpaintOpen',
-  'inpaintClear',
-  'centerMoveLayer',
-  'smartCancel',
-  'smartSelectPoint',
-  'sample',
-  'layerImport',
-  'projectSave',
-  'projectOpen',
-];
+import { initialPropertyButtons } from './property-button-schema.js';
+
+export const propertyActionIds = Object.keys(initialPropertyButtons());
 
 export function applyPropertyButton(button, patch) {
   if ('disabled' in patch) button.disabled = patch.disabled;
@@ -28,39 +10,36 @@ export function applyPropertyButton(button, patch) {
   if ('pressed' in patch) button.setAttribute('aria-pressed', String(patch.pressed));
 }
 
-export function bindPropertyActions(target, commands) {
-  const state = {};
+export function createPropertyActions(target) {
+  const state = initialPropertyButtons();
   const listeners = new Set();
-  for (const id of propertyActionIds) {
+
+  function update(id, patch) {
+    const current = state[id];
+    if (!current || Object.keys(patch).every((key) => patch[key] === current[key])) return;
+    state[id] = { ...current, ...patch };
     const button = target.getElementById(id);
-    button.onclick = () => commands[id]();
-    const pressed = button.getAttribute('aria-pressed');
-    state[id] = {
-      label: button.textContent,
-      title: button.title,
-      disabled: button.disabled,
-      hidden: button.hidden,
-      ...(pressed === null ? {} : { pressed: pressed === 'true' }),
-    };
+    if (button && !button.hasAttribute('data-paint-react')) applyPropertyButton(button, patch);
+    for (const listener of listeners) listener(id, state[id]);
   }
-  const port = {
-    commands,
-    getState: () => ({ ...state }),
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-  target.addEventListener('paint:request-property-actions', (event) => event.detail?.(port));
-  target.dispatchEvent(new Event('paint:property-actions-ready'));
-  return {
-    update(id, patch) {
-      const current = state[id];
-      if (Object.keys(patch).every((key) => patch[key] === current[key])) return;
-      state[id] = { ...current, ...patch };
+
+  function publish(commands) {
+    for (const id of propertyActionIds) {
       const button = target.getElementById(id);
-      if (!button.hasAttribute('data-paint-react')) applyPropertyButton(button, patch);
-      for (const listener of listeners) listener(id, state[id]);
-    },
-  };
+      applyPropertyButton(button, state[id]);
+      button.onclick = () => commands[id]();
+    }
+    const port = {
+      commands,
+      getState: () => ({ ...state }),
+      subscribe(listener) {
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
+    };
+    target.addEventListener('paint:request-property-actions', (event) => event.detail?.(port));
+    target.dispatchEvent(new Event('paint:property-actions-ready'));
+  }
+
+  return { update, publish };
 }

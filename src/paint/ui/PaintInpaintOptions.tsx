@@ -1,3 +1,4 @@
+import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 import { PaintRangeField } from './PaintRangeField';
@@ -10,16 +11,8 @@ export function PaintInpaintOptions({ controls }: { controls?: PropertyPanelCont
         {controls?.advanced('inpaintMaskMode') ?? <InitialAdvancedSetting id="inpaintMaskMode" />}
       </label>
       <PaintRangeField id="inpaintFeather" option={false} controls={controls} />
-      {controls?.action('inpaintOpen') ?? (
-        <button id="inpaintOpen" type="button">
-          Edit prompt / generate
-        </button>
-      )}
-      {controls?.action('inpaintClear') ?? (
-        <button id="inpaintClear" type="button">
-          Clear mask
-        </button>
-      )}
+      {controls?.action('inpaintOpen') ?? <InitialPropertyAction id="inpaintOpen" />}
+      {controls?.action('inpaintClear') ?? <InitialPropertyAction id="inpaintClear" />}
     </div>
   );
 }

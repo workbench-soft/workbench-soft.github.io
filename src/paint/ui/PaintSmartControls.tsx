@@ -1,3 +1,4 @@
+import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 
@@ -15,16 +16,8 @@ export function PaintSmartControls({ controls }: { controls?: PropertyPanelContr
       {controls?.advanced('smartX') ?? <InitialAdvancedSetting id="smartX" />}
       <label htmlFor="smartY">Object Y (px)</label>
       {controls?.advanced('smartY') ?? <InitialAdvancedSetting id="smartY" />}
-      {controls?.action('smartSelectPoint') ?? (
-        <button id="smartSelectPoint" type="button">
-          Select at coordinates
-        </button>
-      )}
-      {controls?.action('smartCancel') ?? (
-        <button id="smartCancel" type="button" disabled>
-          Cancel recognition
-        </button>
-      )}
+      {controls?.action('smartSelectPoint') ?? <InitialPropertyAction id="smartSelectPoint" />}
+      {controls?.action('smartCancel') ?? <InitialPropertyAction id="smartCancel" />}
       <p id="smartProgress" className="guide">
         {controls?.smartProgress ?? 'Ready'}
       </p>

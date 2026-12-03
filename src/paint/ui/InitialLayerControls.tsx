@@ -1,3 +1,4 @@
+import { InitialPropertyAction } from './PropertyAction';
 import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
 
 export function InitialLayerProperties() {
@@ -46,9 +47,9 @@ export function InitialLayerActions() {
 export function InitialProjectActions() {
   return (
     <>
-      <button id="layerImport">Import layer</button>
-      <button id="projectSave">Save project</button>
-      <button id="projectOpen">Open project</button>
+      <InitialPropertyAction id="layerImport" />
+      <InitialPropertyAction id="projectSave" />
+      <InitialPropertyAction id="projectOpen" />
     </>
   );
 }

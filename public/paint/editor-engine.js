@@ -65,7 +65,7 @@ import { publishToolPalette } from './modules/tool-palette-port.js';
 import { bindToolSettings } from './modules/tool-settings-port.js';
 import { initialToolState } from './modules/tool-settings.js';
 import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
-import { bindPropertyActions, applyPropertyButton } from './modules/property-actions-port.js';
+import { createPropertyActions } from './modules/property-actions-port.js';
 import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
 import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
@@ -99,7 +99,8 @@ const editorStatus = createEditorStatus((id, message) => {
 const propertyPresentation = createPropertyPresentation((state, previous) =>
   renderNativePropertyPresentation(document, state, previous),
 );
-let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort;
+let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort;
+const propertyActionsPort = createPropertyActions(document);
 const advancedSettingsPort = bindAdvancedSettings(document, {
   rulersEnabled: changeRulers,
   guidesEnabled: scheduleView,
@@ -114,8 +115,7 @@ function setAdvancedField(id, patch) {
   advancedSettingsPort.update(id, patch);
 }
 function setPropertyButton(id, patch) {
-  if (propertyActionsPort) propertyActionsPort.update(id, patch);
-  else applyPropertyButton($(id), patch);
+  propertyActionsPort.update(id, patch);
 }
 const image = $('image'),
   displayCtx = image.getContext('2d'),
@@ -3499,7 +3499,7 @@ upscaleDialog.publish(
 );
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: openUpscale }, tool);
 advancedSettingsPort.publish();
-propertyActionsPort = bindPropertyActions(document, {
+propertyActionsPort.publish({
   addGuide: addManualGuide,
   clearGuides: clearManualGuides,
   sample: toggleCloneSampling,

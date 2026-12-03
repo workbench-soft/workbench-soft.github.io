@@ -1,3 +1,4 @@
+import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 
@@ -19,18 +20,10 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
       <label>
         Guide position (px) {controls?.advanced('guidePosition') ?? <InitialAdvancedSetting id="guidePosition" />}
       </label>
-      {controls?.action('addGuide') ?? (
-        <button id="addGuide" type="button">
-          Add guide
-        </button>
-      )}
-      {controls?.action('clearGuides') ?? (
-        <button id="clearGuides" type="button">
-          Clear guides
-        </button>
-      )}
+      {controls?.action('addGuide') ?? <InitialPropertyAction id="addGuide" />}
+      {controls?.action('clearGuides') ?? <InitialPropertyAction id="clearGuides" />}
       <div className="eyebrow section-label">Selection</div>
-      {controls?.action('liftCopy') ?? <button id="liftCopy">Copy selection to layer</button>}
+      {controls?.action('liftCopy') ?? <InitialPropertyAction id="liftCopy" />}
       <label>
         Use solid background instead of automatic repair
         {controls?.advanced('liftFill') ?? <InitialAdvancedSetting id="liftFill" />}
@@ -38,17 +31,13 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
       <label id="liftColorOption" hidden={controls?.hidden.liftColorOption ?? true}>
         Background color {controls?.advanced('liftColor') ?? <InitialAdvancedSetting id="liftColor" />}
       </label>
-      {controls?.action('liftCut') ?? <button id="liftCut">Move selection to layer</button>}
-      {controls?.action('editText') ?? (
-        <button id="editText" disabled>
-          Edit text layer
-        </button>
-      )}
-      {controls?.action('all') ?? <button id="all">Select all</button>}
-      {controls?.action('invert') ?? <button id="invert">Invert</button>}
-      {controls?.action('deselect') ?? <button id="deselect">Deselect</button>}
-      {controls?.action('clear') ?? <button id="clear">Delete selection</button>}
-      {controls?.action('aiFillSelection') ?? <button id="aiFillSelection">Inpaint selection</button>}
+      {controls?.action('liftCut') ?? <InitialPropertyAction id="liftCut" />}
+      {controls?.action('editText') ?? <InitialPropertyAction id="editText" />}
+      {controls?.action('all') ?? <InitialPropertyAction id="all" />}
+      {controls?.action('invert') ?? <InitialPropertyAction id="invert" />}
+      {controls?.action('deselect') ?? <InitialPropertyAction id="deselect" />}
+      {controls?.action('clear') ?? <InitialPropertyAction id="clear" />}
+      {controls?.action('aiFillSelection') ?? <InitialPropertyAction id="aiFillSelection" />}
     </>
   );
 }
