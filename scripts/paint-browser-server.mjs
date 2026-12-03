@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 
 export async function startPaintServer() {
   const built = process.env.PAINT_BROWSER_DIST === '1';
-  const root = built ? 'dist' : 'public';
+  const root = built ? process.env.PAINT_BROWSER_ROOT || 'dist' : 'public';
   const routes = {
     '/paint/': [root + '/paint/index.html', 'text/html'],
     '/paint/drawing-core.js': [
-      built ? 'dist/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js',
+      built ? root + '/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js',
       'text/javascript',
     ],
     '/paint/icon.svg': [root + '/paint/icon.svg', 'image/svg+xml'],
