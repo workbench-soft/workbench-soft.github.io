@@ -11,6 +11,7 @@ for (const module of [
   'layer-compositor',
   'stroke-compositor',
   'viewport-geometry',
+  'viewport-motion',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
