@@ -39,6 +39,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
   assert.equal(await series.inputValue(), 'training');
   assert.equal(await number.inputValue(), '42');
+  assert.equal(await number.evaluate((node) => node === document.activeElement), true);
   await b.locator('#reset').click();
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   a.once('dialog', (dialog) => void dialog.accept());
