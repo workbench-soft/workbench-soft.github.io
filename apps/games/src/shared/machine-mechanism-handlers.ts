@@ -19,14 +19,14 @@ type MechanismHandler = {
 
 const rotor: MechanismHandler = {
   supports: (spec) => !!spec.transmission,
-  prepare: ({ world, body, spec }) => {
+  prepare: ({ world, body, spec, model }) => {
     const ground = world.createBody({ position: body.getPosition() });
     return (
       world.createJoint(
         new RevoluteJoint(
           {
             enableMotor: spec.drive !== undefined && spec.signal !== 'actuator',
-            motorSpeed: spec.drive ?? 0,
+            motorSpeed: model.driveSpeed ?? spec.drive ?? 0,
             maxMotorTorque: spec.driveTorque ?? 120,
           },
           ground,
