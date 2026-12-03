@@ -21,6 +21,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.sensorMode === 'limit') return new CylinderGeometry(6, 6, 5, 16).rotateX(Math.PI / 2);
   if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
   if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
+  if (spec.signal === 'manual') return new BoxGeometry(22, 7, 5).rotateZ(Math.PI / 6);
   if (isStatefulSignal(spec.signal)) return new BoxGeometry(25, 12, 5);
   if (spec.belt !== undefined) {
     const bars = Array.from({ length: 9 }, (_, i) =>

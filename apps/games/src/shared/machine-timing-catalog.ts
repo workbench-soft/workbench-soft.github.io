@@ -13,6 +13,16 @@ function timingPart(name: string, ticks: number, color: string): PartSpec {
 }
 
 export const TIMING_PARTS = {
+  adjustableTimer: {
+    ...timingPart('Adjustable timer', 60, '#a29adf'),
+    detail: 'Set a delay of 1–600 simulation ticks in the inspector before running.',
+  },
+  manualSwitch: {
+    ...structure('Manual switch', 60, 40, '#d9c68e'),
+    signal: 'manual',
+    category: 'Power',
+    detail: 'Set the initial switch state in the inspector. It remains fixed throughout each run.',
+  } as PartSpec,
   relay: timingPart('Relay · 0 s', 0, '#b2d3bd'),
   timerFast: timingPart('Timer · 0.1 s', 6, '#c2b8ed'),
   timerSecond: timingPart('Timer · 1 s', 60, '#a29adf'),

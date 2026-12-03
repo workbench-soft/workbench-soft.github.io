@@ -32,6 +32,7 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
 
 export function activeInputs(node: SignalNode, active: Set<string>): Body[] | undefined {
   const { kind, inputs } = node;
+  if (kind === 'manual') return inputs.length === 0 && node.entry.model.switchOn ? [] : undefined;
   if (kind === 'not') return inputs.length === 1 && !active.has(inputs[0].id) ? inputs : undefined;
   if (kind === 'and') return inputs.length === 2 && inputs.every((input) => active.has(input.id)) ? inputs : undefined;
   if (kind === 'xor' || kind === 'nand' || kind === 'nor') {

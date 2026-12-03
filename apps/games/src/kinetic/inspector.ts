@@ -4,6 +4,7 @@ import { updatePartBudget } from './part-budget-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
 import { updateConnectionControls } from './connection-ui.ts';
+import { updatePartSettings } from './part-settings-ui.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { updatePreciseEdit } from './precise-edit.ts';
 import { updateLinkPicker } from './link-picker.ts';
@@ -30,6 +31,7 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
+  updatePartSettings(s);
   updatePartBudget(s);
   updateToolbar(s);
   updateTransport(s);

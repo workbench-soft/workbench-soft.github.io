@@ -1,4 +1,5 @@
 import { isPart, type Blueprint, type Part } from './machine.ts';
+import { copyPart } from './machine-part-settings.ts';
 import { locked } from './machine-levels.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
@@ -30,10 +31,10 @@ export function applyEdit(
     const index = parts.findIndex((p) => p.id === msg.part?.id);
     if (index >= 0 && msg.t === 'edit' && parts[index].kind === msg.part.kind) {
       if (!matchesEditBase(parts[index], msg.base)) return false;
-      parts[index] = { id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a };
+      parts[index] = copyPart({ ...parts[index], ...msg.part });
       changed = true;
     } else if (index < 0 && msg.t === 'put' && canAddPart(parts, level, msg.part.kind)) {
-      parts.push({ id: msg.part.id, kind: msg.part.kind, x: msg.part.x, y: msg.part.y, a: msg.part.a });
+      parts.push(copyPart(msg.part));
       changed = true;
     }
   } else if (msg.t === 'delete' && typeof msg.id === 'string' && !locked(msg.id)) {

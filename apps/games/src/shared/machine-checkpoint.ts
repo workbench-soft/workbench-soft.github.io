@@ -1,8 +1,9 @@
+import { partSignature } from './machine-part-settings.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v14-w03-springs-torque';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v15-w04-settings';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
@@ -40,7 +41,7 @@ export function decodeCheckpoint(value: unknown): RunCheckpoint | undefined {
 }
 
 export async function blueprintHash(record: RoomRecord): Promise<string> {
-  const parts = record.design.parts.map(({ id, kind, x, y, a }) => [id, kind, x, y, a]);
+  const parts = record.design.parts.map(partSignature);
   const links = record.design.links.map(({ id, from, to, length, type }) => [id, from, to, length, type ?? null]);
   const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links]));
   const hash = await crypto.subtle.digest('SHA-256', input);

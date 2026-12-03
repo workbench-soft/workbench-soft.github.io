@@ -31,7 +31,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
       let on = !!sources;
       if (node.kind === 'timer') {
         if (!sources) pending.delete(id);
-        else if (!pending.has(id)) pending.set(id, tick + (PARTS[model.kind].timerTicks ?? 21));
+        else if (!pending.has(id)) pending.set(id, tick + (model.delayTicks ?? PARTS[model.kind].timerTicks ?? 21));
         on = !!sources && tick >= pending.get(id)!;
       }
       if (on && sources) provenance.set(id, sources);
