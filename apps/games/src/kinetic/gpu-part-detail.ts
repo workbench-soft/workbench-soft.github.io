@@ -4,6 +4,8 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
+  if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
+  if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
   if (spec.belt !== undefined) {
     const bars = Array.from({ length: 9 }, (_, i) =>
       new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0),

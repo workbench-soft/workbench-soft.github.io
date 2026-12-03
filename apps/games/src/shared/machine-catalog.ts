@@ -1,3 +1,4 @@
+import { CIRCUIT_PARTS } from './machine-circuit-catalog.ts';
 import { motor, payload, structure, type PartSpec } from './machine-materials.ts';
 
 export const PARTS = {
@@ -73,4 +74,5 @@ export const PARTS = {
     category: 'Structure',
     detail: 'A longer balanced lever with a central pivot.',
   } as PartSpec,
+  ...CIRCUIT_PARTS,
 } as const;

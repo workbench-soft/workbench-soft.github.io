@@ -13,12 +13,13 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },
-      angularVelocity: part.motor ?? model.spin,
+      angularVelocity: part.signal === 'actuator' ? 0 : (part.motor ?? model.spin),
       bullet: !part.fixed,
       linearDamping: 0.06,
       angularDamping: 0.12,
     });
     body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
+      isSensor: part.signal === 'sensor',
       density: part.density ?? 1,
       friction: part.friction ?? 0.45,
       restitution: part.restitution ?? 0.18,
