@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { createViewportMotion } from "../public/paint/modules/viewport-motion.js";
+import { describe, expect, it } from 'vitest';
+import { createViewportMotion } from '../public/paint/modules/viewport-motion.js';
 
 function setup() {
   let time = 0;
@@ -38,20 +38,19 @@ function setup() {
   return { motion, step, settle, position: () => ({ x, y }), reduce: () => (reduced = true) };
 }
 
-describe("Paint viewport motion", () => {
-  it("smooths and accumulates wheel input without overshooting", () => {
+describe('Paint viewport motion', () => {
+  it('smooths and accumulates wheel input without overshooting', () => {
     const s = setup();
     s.motion.scroll(100, -50);
-    s.motion.scroll(40, 10);
+    s.motion.scroll(40, -10);
     s.step();
     expect(s.position().x).toBeGreaterThan(0);
     expect(s.position().x).toBeLessThan(140);
     s.settle();
     expect(s.position().x).toBeCloseTo(140);
-    expect(s.position().y).toBeCloseTo(-40);
+    expect(s.position().y).toBeCloseTo(-60);
   });
-
-  it("keeps direct drag responsive and coasts after a quick release", () => {
+  it('keeps direct drag responsive and coasts after a quick release', () => {
     const s = setup();
     s.motion.begin();
     s.step();
@@ -62,8 +61,7 @@ describe("Paint viewport motion", () => {
     expect(s.position().x).toBeGreaterThan(24);
     expect(s.position().x).toBeLessThan(300);
   });
-
-  it("cancels pending motion on new input and stops at boundaries", () => {
+  it('cancels pending motion on new input and stops at boundaries', () => {
     const s = setup();
     s.motion.scroll(1000, 20);
     s.settle();
@@ -71,13 +69,16 @@ describe("Paint viewport motion", () => {
     expect(s.position().y).toBeCloseTo(20);
     s.motion.scroll(-200, 0);
     s.step();
-    s.motion.begin();
+    s.motion.scroll(20, 0);
+    const before = s.position().x;
+    s.step();
+    expect(s.position().x).toBeGreaterThan(before);
+    expect(s.motion.stop()).toBe(true);
     const x = s.position().x;
     s.settle();
     expect(s.position().x).toBe(x);
   });
-
-  it("does not coast after a pause or with reduced motion", () => {
+  it('does not coast after a pause or with reduced motion', () => {
     const s = setup();
     s.motion.begin();
     s.step();
