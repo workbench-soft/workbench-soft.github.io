@@ -1,9 +1,8 @@
 import type { EditorState } from './state.ts';
-import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
 import { setTool } from './inspector.ts';
-import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
+import { place, connectPart, nudge, rotate, remove, duplicate } from './actions.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
@@ -22,7 +21,6 @@ export function bindControls(s: EditorState) {
   el('move-down').addEventListener('click', () => nudge(s, 0, 10));
   el('move-left').addEventListener('click', () => nudge(s, -10, 0));
   el('move-right').addEventListener('click', () => nudge(s, 10, 0));
-  bindCampaign(s, chooseLevel);
   el('orbit').addEventListener('click', () => {
     s.orbit = !s.orbit;
     s.scene?.setVisible(s.orbit);
