@@ -66,6 +66,41 @@ export async function verifyImportOriginal(browser, url) {
     const larger = JSON.parse((await save()).toString()).layers[1].originalRaster;
     assert.ok(Math.abs(larger.matrix[0] - source.matrix[0]) < 1e-8);
     assert.equal(larger.png, source.png);
+    const large = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 2000;
+      const base = canvas.toDataURL();
+      canvas.width = 4000;
+      const c = canvas.getContext('2d');
+      c.fillStyle = '#f00';
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      return { base, original: canvas.toDataURL() };
+    });
+    const largeProject = {
+      ...fixture.project,
+      width: 2000,
+      height: 2000,
+      layers: [{ ...fixture.project.layers[0], png: large.base }],
+    };
+    await open(Buffer.from(JSON.stringify(largeProject)));
+    for (let i = 0; i < 2; i++) {
+      await page.locator('#layerFile').setInputFiles({
+        name: 'large-' + i + '.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(large.original.split(',')[1], 'base64'),
+      });
+      await page.waitForFunction((count) => document.querySelectorAll('#layerList .layer-row').length === count, i + 2);
+    }
+    await page.locator('#layerAdd').click();
+    assert.equal(await page.locator('#layerList .layer-row').count(), 4, 'exact 32 MP layer budget is allowed');
+    await page.locator('#layerAdd').click();
+    assert.equal(
+      await page.locator('#layerList .layer-row').count(),
+      4,
+      'retained original surfaces count toward limit',
+    );
+    assert.match(await page.locator('#status').textContent(), /Layer limit reached/);
+    console.log('Retained original raster budget enforced for subsequent layer creation');
     console.log('Layer import preserves the full-resolution original across project save and reload');
   } finally {
     await page.close();

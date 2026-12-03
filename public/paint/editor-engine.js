@@ -307,8 +307,17 @@ function prepareEdit() {
   replaceActive({ canvas });
   return before;
 }
+function currentLayerPixels() {
+  const surfaces = new Set(
+    layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
+  );
+  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
+}
 function layerRoom() {
-  if (!hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels)) {
+  if (
+    !hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels) ||
+    currentLayerPixels() + image.width * image.height > maxLayerPixels
+  ) {
     say('Layer limit reached for this canvas size.');
     return false;
   }
@@ -2501,11 +2510,7 @@ function openFile(file, asLayer = false) {
         const y = (image.height - h * scale) / 2;
         let original = null;
         if (scale < 1) {
-          const current = new Set(
-            layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
-          );
-          const pixels = [...current].reduce((sum, surface) => sum + surface.width * surface.height, 0);
-          if (pixels + w * h + image.width * image.height > maxLayerPixels) {
+          if (currentLayerPixels() + w * h + image.width * image.height > maxLayerPixels) {
             say('Not enough layer memory to preserve the original image.');
             return;
           }
