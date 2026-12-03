@@ -23,8 +23,8 @@ describe('Smart edge matte', () => {
     const nearest = edgeSupport(mask, w, h, 3);
     const result = separateSmartEdges(pixels, repaired, nearest, w, h);
     expect(result.background).toEqual(repaired);
-    expect([...result.object.slice(at(4, 5), at(4, 5) + 4)]).toEqual([255, 0, 0, 64]);
-    expect([...result.object.slice(at(3, 5), at(3, 5) + 4)]).toEqual([255, 0, 0, 13]);
+    expect(Array.from(result.object.slice(at(4, 5), at(4, 5) + 4))).toEqual([255, 0, 0, 64]);
+    expect(Array.from(result.object.slice(at(3, 5), at(3, 5) + 4))).toEqual([255, 0, 0, 13]);
     expect(result.object[at(7, 5) + 3]).toBe(0);
   });
 
@@ -45,7 +45,7 @@ describe('Smart edge matte', () => {
     data.set([200, 210, 220, 255], 0);
     const result = separateSmartEdges(data, repaired, edgeSupport(mask, w, h, 2), w, h);
     expect(result.object[(4 * w + 4) * 4 + 3]).toBe(0);
-    expect([...result.background.slice(0, 4)]).toEqual([200, 210, 220, 255]);
+    expect(Array.from(result.background.slice(0, 4))).toEqual([200, 210, 220, 255]);
     expect(result.count).toBe(2);
   });
 
