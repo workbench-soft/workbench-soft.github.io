@@ -1,4 +1,3 @@
-import { createPortal } from 'react-dom';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { colorSetting, rangeSettings, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
@@ -57,16 +56,11 @@ function ToggleSetting({ setting, port, store }: Props & { setting: (typeof togg
   );
 }
 
-export function ToolSettings({ slots, ...props }: Props & { slots: Record<string, HTMLElement> }) {
-  return (
-    <>
-      {rangeSettings.map((setting) =>
-        createPortal(<RangeSetting setting={setting} {...props} />, slots[setting.id], setting.id),
-      )}
-      {createPortal(<ColorSetting {...props} />, slots.color, 'color')}
-      {toggleSettings.map((setting) =>
-        createPortal(<ToggleSetting setting={setting} {...props} />, slots[setting.id], setting.id),
-      )}
-    </>
-  );
+export function ToolSetting({ id, ...props }: Props & { id: string }) {
+  if (id === colorSetting.id) return <ColorSetting {...props} />;
+  const range = rangeSettings.find((setting) => setting.id === id);
+  if (range) return <RangeSetting setting={range} {...props} />;
+  const toggle = toggleSettings.find((setting) => setting.id === id);
+  if (toggle) return <ToggleSetting setting={toggle} {...props} />;
+  throw new Error('Unknown Paint tool setting: ' + id);
 }
