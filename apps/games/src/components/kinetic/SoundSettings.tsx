@@ -13,7 +13,7 @@ export function SoundSettings({ enabled, available, volume, onToggle, onVolume }
         Sound effects: {enabled ? 'on' : 'off'}
       </button>
       <label class="field" htmlFor="sound-volume">
-        Volume <output>{volume}%</output>
+        Volume <span>{volume}%</span>
       </label>
       <input
         id="sound-volume"
@@ -22,6 +22,7 @@ export function SoundSettings({ enabled, available, volume, onToggle, onVolume }
         max="100"
         step="5"
         value={volume}
+        aria-valuetext={volume + '%'}
         disabled={!available}
         onInput={(event) => onVolume(Number(event.currentTarget.value))}
       />
