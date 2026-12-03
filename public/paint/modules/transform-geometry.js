@@ -5,6 +5,9 @@ export function transformGeometry(g, p, preserve, width, height, snap = (bounds)
   const b = g.original;
   const dx = p.x - g.start.x;
   const dy = p.y - g.start.y;
+  // Returning to the gesture origin must restore the exact original state,
+  // even when a nearby guide would otherwise snap it to a different position.
+  if (dx === 0 && dy === 0) return { bounds: { ...b }, matrix: [1, 0, 0, 1, 0, 0], angle: 0, changed: false };
   let bounds = { ...b };
   let angle = 0;
   let matrix;
@@ -33,7 +36,6 @@ export function transformGeometry(g, p, preserve, width, height, snap = (bounds)
 }
 
 function resizeBounds(b, handle, dx, dy, preserve, width, height) {
-  if (dx === 0 && dy === 0) return { ...b };
   const maxWidth = Math.max(width, b.w);
   const maxHeight = Math.max(height, b.h);
   const next = { ...b };
