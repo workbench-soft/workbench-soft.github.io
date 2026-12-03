@@ -33,7 +33,12 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
       </p>
       <label id="aiBlendField" hidden={state.mode === 'local'}>
         Edge blending
-        <select id="aiBlend" value={state.blend} disabled={state.busy} onChange={(e) => actions.setBlend(e.target.value)}>
+        <select
+          id="aiBlend"
+          value={state.blend}
+          disabled={state.busy}
+          onChange={(e) => actions.setBlend(e.target.value)}
+        >
           <option value="gentle">Gentle</option>
           <option value="auto">Automatic</option>
           <option value="strong">Strong</option>
