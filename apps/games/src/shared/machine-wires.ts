@@ -1,4 +1,4 @@
-import { PARTS, type Link, type Part } from './machine.ts';
+import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
 import { springBudget, wireBudget } from './machine-inventory.ts';
 
 const output = (p: Part) => PARTS[p.kind].signal === 'sensor' || PARTS[p.kind].signal === 'timer';
@@ -12,7 +12,7 @@ export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
 
 export function canConnect(links: Link[], level: number) {
   return (
-    links.length < 240 &&
+    links.length < LIMIT &&
     (links.filter((l) => l.type === 'wire').length < wireBudget(level) ||
       links.filter((l) => l.type !== 'wire').length < springBudget(level))
   );

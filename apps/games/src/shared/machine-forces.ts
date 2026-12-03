@@ -9,6 +9,7 @@ const RANGE = 5.5;
 const STEEL = new Set(['steel', 'weight']);
 
 export function configureBelts(world: World, entries: Entry[], items: Body[]) {
+  if (!entries.some(({ model }) => PARTS[model.kind].belt !== undefined)) return;
   const byBody = new Map(entries.map(({ model, body }) => [body, model]));
   world.on('pre-solve', (contact) => {
     const a = byBody.get(contact.getFixtureA().getBody());
@@ -27,6 +28,7 @@ export function configureBelts(world: World, entries: Entry[], items: Body[]) {
 
 export function fieldUpdater(entries: Entry[], items: Body[]) {
   const fields = entries.filter(({ model }) => PARTS[model.kind].field);
+  if (!fields.length) return () => {};
   const targets = entries.filter(({ body }) => body.isDynamic());
   return () => {
     for (const emitter of fields) {

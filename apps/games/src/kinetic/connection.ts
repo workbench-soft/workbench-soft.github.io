@@ -22,6 +22,8 @@ export function connect(s: EditorState) {
   socket.addEventListener('close', () => {
     s.connected = false;
     s.running = false;
+    s.signals.clear();
+    s.firstLink = '';
     s.activePointer = null;
     finish(s, false);
     s.cursors.clear();
@@ -44,8 +46,11 @@ export function connect(s: EditorState) {
       applyState(s, msg);
     } else if (msg.t === 'frame') {
       updateGoalProgress(s, msg.progress);
-      s.signals = new Set(msg.signals ?? []);
-      updateSignalStatus(s);
+      const signals = msg.signals ?? [];
+      if (signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id))) {
+        s.signals = new Set(signals);
+        updateSignalStatus(s);
+      }
       for (const [id, x, y, a] of msg.live) {
         const p = s.targets.get(id);
         if (p) Object.assign(p, { x, y, a });

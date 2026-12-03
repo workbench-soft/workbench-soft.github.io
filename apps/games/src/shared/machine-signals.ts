@@ -9,8 +9,8 @@ export function signalPath(items: Body[], model: Body) {
   const provenance = parents.get(items);
   const path: Body[] = [];
   for (let parent = provenance?.get(model.id); parent && path.length < 240; parent = provenance?.get(parent.id))
-    path.unshift(parent);
-  return path;
+    path.push(parent);
+  return path.reverse();
 }
 export const activeSignals = (items: Body[]): string[] => [...(states.get(items) ?? [])];
 
@@ -19,6 +19,7 @@ export function isPowered(items: Body[], model: Body) {
 }
 
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
+  if (!entries.some(({ model }) => PARTS[model.kind].signal)) return () => {};
   const active = new Set<string>();
   states.set(items, active);
   const provenance = new Map<string, Body>();
