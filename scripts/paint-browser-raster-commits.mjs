@@ -25,7 +25,9 @@ export async function verifyRasterCommits(browser, url) {
       const commits = window.rasterCommits;
       const width = document.getElementById('image').width;
       const covers = (x, y) =>
-        commits[0].patch.runs.some((run) => run.start <= y * width + x && run.start + run.rgba.length / 4 > y * width + x);
+        commits[0].patch.runs.some(
+          (run) => run.start <= y * width + x && run.start + run.rgba.length / 4 > y * width + x,
+        );
       return { count: commits.length, kind: commits[0].kind, start: covers(300, 200), end: covers(500, 200) };
     });
     assert.deepEqual(summary, { count: 1, kind: 'brush', start: true, end: true });
