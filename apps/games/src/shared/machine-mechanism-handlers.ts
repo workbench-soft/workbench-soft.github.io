@@ -59,12 +59,14 @@ const pivot: MechanismHandler = {
   },
 };
 
+const secondaryHandlers = [slide, pivot] as const;
+
 // Keep the original solver ordering: rotors own their axle; other
 // bodies may compose a slide and a pivot. The returned axle is used by
 // signal-controlled drives. Reset rebuilds all joints in a fresh world.
 export function prepareMechanism(context: MechanismContext): RevoluteJoint | undefined {
   if (rotor.supports(context.spec)) return rotor.prepare(context);
-  for (const handler of [slide, pivot]) {
+  for (const handler of secondaryHandlers) {
     if (handler.supports(context.spec)) handler.prepare(context);
   }
   return undefined;
