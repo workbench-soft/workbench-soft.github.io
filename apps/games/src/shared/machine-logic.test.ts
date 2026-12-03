@@ -59,7 +59,10 @@ describe('Latched logic gates', () => {
     let won = false;
     for (let i = 0; i < 600; i++) {
       step(live, design.links);
-      if (reached(index, live, (id, kind) => contacted(live, id, kind))) { won = true; break; }
+      if (reached(index, live, (id, kind) => contacted(live, id, kind))) {
+        won = true;
+        break;
+      }
     }
     expect(won).toBe(true);
     design.links = [];
