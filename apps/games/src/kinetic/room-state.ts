@@ -2,7 +2,7 @@ import type { EditorState } from './state.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
-import { el, text } from './dom.ts';
+import { text } from './dom.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 
@@ -25,7 +25,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
   updateCampaign(s);
-  el('victory').hidden = !s.won;
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {
