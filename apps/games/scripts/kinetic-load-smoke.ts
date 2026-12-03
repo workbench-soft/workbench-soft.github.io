@@ -7,8 +7,9 @@ export async function loadSmoke(page: Page) {
     const url = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const peers: { socket: WebSocket; messages: Message[] }[] = [];
+    const timeoutMs = 15000;
     async function until(predicate: () => boolean, label: string) {
-      const end = performance.now() + 15000;
+      const end = performance.now() + timeoutMs;
       while (!predicate()) {
         if (performance.now() >= end) throw new Error('Load smoke timed out: ' + label);
         await new Promise((resolve) => setTimeout(resolve, 25));
@@ -37,7 +38,7 @@ export async function loadSmoke(page: Page) {
       const firstFrames = peers.map((p) => p.messages.filter((m) => m.t === 'frame').slice(0, 10));
       const dropped = peers.pop()!;
       dropped.socket.close();
-      await until(() => owner.messages.at(-1)?.count === 11 || dropped.socket.readyState === WebSocket.CLOSED, 'close');
+      await until(() => dropped.socket.readyState === WebSocket.CLOSED, 'close');
       await until(() => owner.messages.some((m) => m.t === 'peers' && m.count === 11), 'disconnect fanout');
       const resumed = await join();
       const resumedRunning = resumed.messages.some((m) => m.t === 'state' && m.phase === 'running');
