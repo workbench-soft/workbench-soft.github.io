@@ -20,11 +20,6 @@ const link = (from: string, to: string, type?: Link['type']): Link => ({
   to,
   length: 100,
   type,
-  it('resolves dedicated spring anchors in either stored direction', () => {
-    expect(resolveLinkPorts(link('spring', 'load'), byId)?.from.portId).toBe('spring-anchor');
-    expect(resolveLinkPorts(link('load', 'spring'), byId)?.to.portId).toBe('spring-anchor');
-    expect(resolveLinkPorts(link('spring', 'block'), byId)).toBeUndefined();
-  });
 });
 
 describe('W02 stable link port references', () => {
@@ -72,5 +67,11 @@ describe('W02 stable link port references', () => {
       from: { partId: 'load', portId: 'spring' },
       to: { partId: 'second', portId: 'spring' },
     });
+  });
+
+  it('resolves dedicated spring anchors in either stored direction', () => {
+    expect(resolveLinkPorts(link('spring', 'load'), byId)?.from.portId).toBe('spring-anchor');
+    expect(resolveLinkPorts(link('load', 'spring'), byId)?.to.portId).toBe('spring-anchor');
+    expect(resolveLinkPorts(link('spring', 'block'), byId)).toBeUndefined();
   });
 });
