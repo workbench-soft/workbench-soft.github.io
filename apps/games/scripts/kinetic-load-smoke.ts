@@ -37,8 +37,7 @@ export async function loadSmoke(page: Page) {
       await until(() => peers.every((p) => p.messages.filter((m) => m.t === 'frame').length >= 10), 'frame fanout');
       const firstFrames = peers.map((p) => p.messages.filter((m) => m.t === 'frame').slice(0, 10));
       const dropped = peers.pop()!;
-      dropped.socket.close();
-      await until(() => dropped.socket.readyState === WebSocket.CLOSED, 'close');
+      dropped.socket.close(1000, 'Load smoke reconnect');
       await until(() => owner.messages.some((m) => m.t === 'peers' && m.count === 11), 'disconnect fanout');
       const resumed = await join();
       const resumedRunning = resumed.messages.some((m) => m.t === 'state' && m.phase === 'running');
