@@ -6,7 +6,7 @@ import { drainImpact } from '../src/shared/machine-impacts.ts';
 import type { MachinePhase } from '../src/shared/machine-phase.ts';
 import { framePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
-import { RunClock } from './machine-run-clock.ts';
+import { MAX_STEPS_PER_FRAME, RunClock } from './machine-run-clock.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 
 const TIMEOUT_NOTICE = {
@@ -22,6 +22,7 @@ export class MachineSimulation {
   private timer: ReturnType<typeof setInterval> | null = null;
   private frame = 0;
   private lastCheckpoint = 0;
+  private lagReported = false;
 
   get phase(): MachinePhase {
     if (this.won) return 'victory';
@@ -37,6 +38,7 @@ export class MachineSimulation {
   reset(design: Blueprint) {
     this.stop();
     this.clock.reset();
+    this.lagReported = false;
     this.live = bodies(design);
     this.won = false;
     this.recoveryNotice = undefined;
@@ -68,7 +70,12 @@ export class MachineSimulation {
       hooks.changed();
       return;
     }
-    const steps = this.clock.availableSteps;
+    const pending = this.clock.pendingSteps;
+    if (pending > MAX_STEPS_PER_FRAME && !this.lagReported) {
+      this.lagReported = true;
+      console.warn('Kinetic simulation catch-up limit reached', { pendingTicks: pending });
+    }
+    const steps = Math.min(MAX_STEPS_PER_FRAME, pending);
     for (let i = 0; i < steps; i++) {
       this.clock.tick++;
       if (advanceRun(this.live, design, level)) {
