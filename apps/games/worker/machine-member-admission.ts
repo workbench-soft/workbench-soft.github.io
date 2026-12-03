@@ -1,5 +1,5 @@
 import { memberCookie, memberCookieHeader, membershipOrigin } from './machine-member-cookie.ts';
-import type { Participant } from './machine-member-capability.ts';
+import { MEMBER_LIMIT, type Participant } from './machine-member-capability.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { MachinePeers } from './machine-peers.ts';
 
@@ -14,6 +14,9 @@ export async function membershipResponse(request: Request, members: RoomMembers)
     return member ? Response.json(member, { headers }) : denied();
   }
   // Public legacy rooms have no established owner. Joining never grants ownership.
+  if ((await members.roster()).length >= MEMBER_LIMIT) {
+    return new Response('Room membership limit reached', { status: 429, headers });
+  }
   const issued = await members.issue('editor');
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
   headers.set('Set-Cookie', memberCookieHeader(path, issued.token));
