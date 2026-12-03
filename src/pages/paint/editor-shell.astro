@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { PaintViewportSurface } from '../../paint/ui/PaintViewportSurface';
 import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
+import { PaintHeader } from '../../paint/ui/PaintHeader';
 import { legacyPaintSections } from '../../paint/build/legacy-shell-sections.mjs';
 
 // Keep only the still-unmigrated sections of the native fallback during cutover.
@@ -25,7 +26,7 @@ const sections = legacyPaintSections(readFileSync('public/paint/index.html', 'ut
     <link rel="stylesheet" href="/paint/styles/recent-dialog.css" />
   </head>
   <body>
-    <Fragment set:html={sections.header} />
+    <PaintHeader />
     <main>
       <Fragment set:html={sections.tools} />
       <PaintViewportSurface />
