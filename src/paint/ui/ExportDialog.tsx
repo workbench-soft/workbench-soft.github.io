@@ -1,0 +1,53 @@
+import * as Dialog from '@radix-ui/react-dialog';
+import { ExportFields } from './ExportFields';
+import { useExportDialog } from './use-export-dialog';
+import type { RegisterExportView } from './export-types';
+
+export function ExportDialog({ register }: { register: RegisterExportView }) {
+  const state = useExportDialog(register);
+  return (
+    <Dialog.Root open={state.open} onOpenChange={(open) => !open && state.close()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="paint-modal-overlay" />
+        <Dialog.Content
+          id="exportDialog"
+          className="paint-modal-content paint-export-dialog"
+          data-paint-modal=""
+          aria-busy={state.busy}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            state.trigger.current?.focus({ preventScroll: true });
+          }}
+        >
+          <div className="eyebrow">Finish your work</div>
+          <Dialog.Title>Export image</Dialog.Title>
+          <Dialog.Description className="guide">
+            Create a new image file. Your original canvas stays unchanged.
+          </Dialog.Description>
+          <form
+            id="exportForm"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void state.submit();
+            }}
+          >
+            <ExportFields values={state.values} change={state.change} scale={state.scale} />
+            <p id="exportError" role="alert">
+              {state.error}
+            </p>
+            <div className="dialog-actions">
+              <Dialog.Close asChild>
+                <button id="exportCancel" type="button">
+                  Cancel
+                </button>
+              </Dialog.Close>
+              <button id="exportConfirm" className="primary" type="submit" disabled={state.busy}>
+                Download image
+              </button>
+            </div>
+          </form>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
