@@ -78,7 +78,10 @@ export async function verifyReactLayers(browser, url) {
     const redraw = await page.evaluate(() => {
       const { counts } = window.paintThumbnailProbe;
       const thumbnail = document.querySelector('#layerList [data-active="true"] .layer-thumb');
-      return { active: counts.get(thumbnail) ?? 0, others: [...counts.keys()].filter((key) => key !== thumbnail).length };
+      return {
+        active: counts.get(thumbnail) ?? 0,
+        others: [...counts.keys()].filter((key) => key !== thumbnail).length,
+      };
     });
     assert.ok(redraw.active > 0, 'painting refreshes the active thumbnail');
     assert.equal(redraw.others, 0, 'painting does not redraw other thumbnails');
