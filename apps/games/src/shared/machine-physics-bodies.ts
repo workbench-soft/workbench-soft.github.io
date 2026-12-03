@@ -1,6 +1,7 @@
 import { type Body as PhysicsBody, Box, Circle, RevoluteJoint, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import { attachSlide } from './machine-linear-physics.ts';
+import { checkedMaterial } from './machine-physical-parameters.ts';
 
 export const PPM = 40;
 export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
@@ -8,6 +9,7 @@ export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
 export function createEntries(world: World, items: Body[]): Entry[] {
   return items.map((model) => {
     const part = PARTS[model.kind];
+    const material = checkedMaterial(model.kind, part);
     const motor = part.motor !== undefined;
     const body = world.createBody({
       type: part.transmission ? 'dynamic' : motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
@@ -21,9 +23,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
     });
     body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
       isSensor: part.signal === 'sensor' && part.sensorMode !== 'limit' && part.sensorMode !== 'pressure',
-      density: part.density ?? 1,
-      friction: part.friction ?? 0.45,
-      restitution: part.restitution ?? 0.18,
+      ...material,
     });
     if (part.transmission) {
       const ground = world.createBody({ position: body.getPosition() });
