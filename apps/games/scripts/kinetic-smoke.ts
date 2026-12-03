@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
+import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -41,6 +42,7 @@ try {
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
   await circuitSmoke(a, b);
+  await transmissionSmoke(a, b);
   const idleFrames = await a.evaluate(async () => {
     let count = 0;
     const original = window.requestAnimationFrame;

@@ -9,6 +9,7 @@ const specificFiles = [
   'src/styles/kinetic.css',
   'scripts/kinetic-smoke.ts',
   'scripts/kinetic-circuit-smoke.ts',
+  'scripts/kinetic-transmission-smoke.ts',
 ];
 
 function sources() {
