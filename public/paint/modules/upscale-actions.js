@@ -30,14 +30,25 @@ export function dispatchUpscaleAction(actions, type, id, value = undefined) {
 }
 
 export function bindNativeUpscaleActions(form, actions) {
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
   for (const type of ['click', 'input', 'change']) {
-    form.addEventListener(type, (event) => {
-      const target = event.target;
-      dispatchUpscaleAction(actions, type, target.id, target.type === 'checkbox' ? target.checked : target.value);
-    });
+    form.addEventListener(
+      type,
+      (event) => {
+        const target = event.target;
+        dispatchUpscaleAction(actions, type, target.id, target.type === 'checkbox' ? target.checked : target.value);
+      },
+      options,
+    );
   }
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    void actions.start();
-  });
+  form.addEventListener(
+    'submit',
+    (event) => {
+      event.preventDefault();
+      void actions.start();
+    },
+    options,
+  );
+  return () => controller.abort();
 }
