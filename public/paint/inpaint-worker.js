@@ -5,6 +5,6 @@ self.onmessage = ({ data }) => {
     const result = localInpaint(data.w, data.h, data.pixels, data.coverage, data.texture, data.blend);
     self.postMessage({ result }, [result.buffer]);
   } catch (error) {
-    self.postMessage({ error: error.message });
+    self.postMessage({ error: error instanceof Error ? error.message : 'Local repair failed.' });
   }
 };
