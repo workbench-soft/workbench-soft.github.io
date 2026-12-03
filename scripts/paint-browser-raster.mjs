@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyBlendModes } from './paint-browser-blends.mjs';
 
 export async function verifyRasterCompositing(page) {
   const result = await page.evaluate(async () => {
@@ -28,6 +29,7 @@ export async function verifyRasterCompositing(page) {
   assert.equal(result.full[(1 * 4 + 1) * 4 + 3], 255 - result.maskAlpha);
   assert.equal(result.full[3], 255);
   console.log('Full and dirty-region soft-mask compositing match');
+  await verifyBlendModes(page);
 }
 
 export async function verifyTextModifiers(page) {
