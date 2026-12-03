@@ -58,23 +58,23 @@ CI подтверждает сборку и deployment, не заменяет li
 
 ## Что остаётся
 
-| Пакет | Статус  | Следующие обязательные результаты                                         |
-| ----- | ------- | ------------------------------------------------------------------------- |
-| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening       |
-| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation                   |
-| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты                  |
-| W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты                |
-| W05   | PARTIAL | 100 authored missions с независимой проверкой решений                     |
-| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus           |
-| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay            |
-| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle                |
-| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition        |
-| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery              |
-| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                      |
-| W12   | OPEN    | Authoring, validation, publish/fork, moderation                           |
-| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                     |
-| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                         |
-| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke               |
+| Пакет | Статус  | Следующие обязательные результаты                                   |
+| ----- | ------- | ------------------------------------------------------------------- |
+| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
+| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
+| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
+| W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты          |
+| W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
+| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
+| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
+| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle          |
+| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition  |
+| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery        |
+| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                |
+| W12   | OPEN    | Authoring, validation, publish/fork, moderation                     |
+| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity               |
+| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                   |
+| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke         |
 
 ## Текущий стек и границы
 
