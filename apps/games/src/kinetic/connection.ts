@@ -8,6 +8,7 @@ import { applyState } from './room-state.ts';
 import { rememberRoom } from './room-resume.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
 import { reconnect, denyMembership } from './connection-retry.ts';
+import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -19,6 +20,8 @@ export async function connect(s: EditorState) {
       return;
     }
     s.member = member;
+    const url = new URL(location.href);
+    if (member && inviteFrom(url, s.room)) history.replaceState(null, '', roomLink(url, s.room));
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
@@ -32,7 +35,7 @@ function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
   const socket = new WebSocket(
-    (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + '/games/ws/machine/' + s.room,
+    (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room),
   );
   s.socket = socket;
   socket.addEventListener('open', () => {
