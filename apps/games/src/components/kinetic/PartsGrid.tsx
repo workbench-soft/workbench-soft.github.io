@@ -1,7 +1,15 @@
 import { useState } from 'preact/hooks';
-import { PARTS, type Kind } from '../../shared/machine.ts';
+import { type Kind } from '../../shared/machine.ts';
 import { libraryMatches, type LibraryFilter, type LibraryRow } from '../../kinetic/library-model.ts';
-import { PartIcon } from './PartIcon.tsx';
+import { PartTile } from './PartTile.tsx';
+import {
+  browserStorage,
+  readPreferences,
+  rememberPart,
+  savePreferences,
+  toggleFavorite,
+  type LibraryScope,
+} from '../../kinetic/library-preferences.ts';
 
 type Props = {
   rows: LibraryRow[];
@@ -12,7 +20,24 @@ type Props = {
 
 export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
   const [filter, setFilter] = useState<LibraryFilter>({ query: '', category: 'all', availableOnly: false });
-  const visible = rows.filter((row) => libraryMatches(row, filter));
+  const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
+  const [scope, setScope] = useState<LibraryScope>('all');
+  const allowedKinds = scope === 'all' ? null : new Set(preferences[scope]);
+  const visible = rows.filter((row) => libraryMatches(row, filter) && (!allowedKinds || allowedKinds.has(row.kind)));
+  const ordered = scope === 'recent'
+    ? [...rows].sort((a, b) => preferences.recent.indexOf(a.kind) - preferences.recent.indexOf(b.kind))
+    : rows;
+  const remember = (kind: Kind) => {
+    const next = rememberPart(preferences, kind);
+    setPreferences(next);
+    savePreferences(browserStorage(), next);
+    onSelect(kind);
+  };
+  const favorite = (kind: Kind) => {
+    const next = toggleFavorite(preferences, kind);
+    setPreferences(next);
+    savePreferences(browserStorage(), next);
+  };
   const visibleKinds = new Set(visible.map((row) => row.kind));
   return (
     <>
@@ -35,6 +60,15 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
           <option value="Structure">Structure</option>
           <option value="Power">Power</option>
         </select>
+        <select
+          aria-label="Part collection"
+          value={scope}
+          onChange={(e) => setScope(e.currentTarget.value as LibraryScope)}
+        >
+          <option value="all">All parts</option>
+          <option value="favorites">Favorites</option>
+          <option value="recent">Recent</option>
+        </select>
         <label class="available-filter">
           <input
             type="checkbox"
@@ -45,22 +79,17 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
         </label>
       </div>
       <div class="parts">
-        {rows.map(({ kind, available, label }) => (
-          <button
-            key={kind}
-            class="part"
-            data-kind={kind}
-            aria-pressed={selected === kind}
-            aria-label={PARTS[kind].name + ', ' + label}
-            title={PARTS[kind].detail ?? PARTS[kind].name}
-            hidden={!visibleKinds.has(kind)}
-            disabled={!canEdit || available === 0}
-            onClick={() => onSelect(kind)}
-          >
-            <PartIcon kind={kind} />
-            <span>{PARTS[kind].name}</span>
-            <small data-stock>{label}</small>
-          </button>
+        {ordered.map((row) => (
+          <PartTile
+            key={row.kind}
+            row={row}
+            selected={selected === row.kind}
+            favorite={preferences.favorites.includes(row.kind)}
+            visible={visibleKinds.has(row.kind)}
+            canEdit={canEdit}
+            onSelect={remember}
+            onFavorite={favorite}
+          />
         ))}
         {!visible.length && <output>No matching parts. Change the filters.</output>}
       </div>
