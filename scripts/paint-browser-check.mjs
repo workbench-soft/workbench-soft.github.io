@@ -68,6 +68,8 @@ try {
     assert.equal(await page.locator('#upscaleForm').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled').count(), 1);
     await page.locator('#fit[data-paint-react]').waitFor();
+    assert.equal(await page.locator('footer[data-paint-react] > #status[role="status"]').count(), 1);
+    assert.equal(await page.locator('footer[data-paint-react] > #dimensions').count(), 1);
     await page.locator('#size[data-paint-react]').waitFor();
     await page.locator('#addGuide[data-paint-react]').waitFor();
     await page.locator('#rulersEnabled[data-paint-react]').waitFor();

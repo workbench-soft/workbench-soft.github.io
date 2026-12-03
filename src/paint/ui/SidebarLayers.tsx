@@ -1,4 +1,6 @@
 import { memo } from 'react';
+import { EditorStatus } from './EditorStatus';
+import type { EditorStatusPort } from './editor-status-types';
 import type { StoreApi } from 'zustand/vanilla';
 import { PaintLayersContents } from './PaintLayers';
 import { LayerProperties } from './LayerProperties';
@@ -16,7 +18,7 @@ type Props = {
   rows: StoreApi<LayerListState>;
   properties: StoreApi<LayerControlsState>;
   buttons: StoreApi<PropertyActionsState>;
-  status?: string;
+  status: EditorStatusPort;
 };
 
 export const SidebarLayers = memo(function SidebarLayers({
@@ -37,7 +39,7 @@ export const SidebarLayers = memo(function SidebarLayers({
         projectActions={['layerImport', 'projectSave', 'projectOpen'].map((id) => (
           <PropertyAction key={id} id={id} port={actions} store={buttons} />
         ))}
-        status={status}
+        status={<EditorStatus id="recoveryStatus" port={status} />}
         openLayerFile={controls.commands.openLayerFile}
         openProjectFile={controls.commands.openProjectFile}
       />

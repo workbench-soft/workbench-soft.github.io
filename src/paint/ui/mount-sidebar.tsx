@@ -8,8 +8,9 @@ import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
 import type { LayerPort } from './layer-types';
 import type { LayerControlsPort } from './layer-controls-types';
+import type { EditorStatusPort } from './editor-status-types';
 
-type Ports = PropertyPanelPorts & { list: LayerPort; controls: LayerControlsPort };
+type Ports = PropertyPanelPorts & { list: LayerPort; controls: LayerControlsPort; status: EditorStatusPort };
 
 function mount(ports: Ports) {
   const host = document.querySelector<HTMLElement>('aside[data-paint-shell="properties"]');
@@ -23,7 +24,6 @@ function mount(ports: Ports) {
   const focused = host.contains(document.activeElement) ? document.activeElement?.id : null;
   const shortcutsOpen = host.querySelector('details')?.open ?? false;
   const scrollTop = host.scrollTop;
-  const status = document.getElementById('recoveryStatus')?.textContent ?? undefined;
   const stores = {
     tool: createStore(() => ports.tool.getState()),
     advanced: createStore(() => ports.advanced.getState()),
@@ -47,7 +47,7 @@ function mount(ports: Ports) {
           rows={layers.rows}
           properties={layers.properties}
           buttons={stores.actions}
-          status={status}
+          status={ports.status}
         />
         <PropertyPanel ports={ports} stores={stores} fields={fields} />
       </>,
@@ -77,6 +77,7 @@ export function installSidebar() {
         ports.presentation &&
         ports.list &&
         ports.controls &&
+        ports.status &&
         !dispose
       ) {
         dispose = mount(ports as Ports);
@@ -89,5 +90,6 @@ export function installSidebar() {
   connect('presentation', 'property-presentation');
   connect('list', 'layer-port');
   connect('controls', 'layer-controls');
+  connect('status', 'editor-status');
   onPaintPageExit(window, () => dispose?.());
 }

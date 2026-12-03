@@ -90,7 +90,11 @@ import {
   modelDownloadFeedback,
 } from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
+import { createEditorStatus } from './modules/editor-status.js';
 const $ = (id) => document.getElementById(id);
+const editorStatus = createEditorStatus((id, message) => {
+  $(id).textContent = message;
+});
 const propertyPresentation = createPropertyPresentation((state, previous) =>
   renderNativePropertyPresentation(document, state, previous),
 );
@@ -201,7 +205,7 @@ let toolSettingsPort;
 const toolValue = (id) => toolSettingsPort?.getValue(id) ?? $(id).value;
 const value = (id) => Number(toolValue(id)),
   say = (message) => {
-    $('status').textContent = message;
+    editorStatus.set('status', message);
   };
 const maxPixels = 8000000;
 const maxLayerPixels = 32000000;
@@ -502,7 +506,7 @@ function recoveryRequest(mode, action) {
   return runRecoveryTransaction(recoveryDb, mode, action);
 }
 function recoveryStatus(message) {
-  if ($('recoveryStatus').textContent !== message) $('recoveryStatus').textContent = message;
+  editorStatus.set('recoveryStatus', message);
 }
 function recoveryError() {
   recoveryStatus('Local autosave failed. Save a project file to keep your work.');
@@ -807,7 +811,7 @@ function paintView() {
   if (sizeChanged) {
     $('rasterSurface').style.width = image.width + 'px';
     $('rasterSurface').style.height = image.height + 'px';
-    $('dimensions').textContent = image.width + ' × ' + image.height + ' px';
+    editorStatus.set('dimensions', image.width + ' × ' + image.height + ' px');
     renderedWidth = image.width;
     renderedHeight = image.height;
   }
@@ -3517,6 +3521,7 @@ propertyActionsPort = bindPropertyActions(document, {
   clear: deleteSelection,
 });
 propertyPresentation.publish(document);
+editorStatus.publish(document);
 viewportCommandPort = publishViewportPort(
   document,
   { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
