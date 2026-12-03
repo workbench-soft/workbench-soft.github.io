@@ -1,7 +1,7 @@
 import type { Body as PhysicsBody, World } from 'planck';
 import type { Body, Kind } from './machine.ts';
 
-import { isPowered } from './machine-signals.ts';
+import { isPowered, signalPath } from './machine-signals.ts';
 
 const histories = new WeakMap<Body[], Map<string, Kind[]>>();
 
@@ -24,7 +24,9 @@ export function recordInteraction(items: Body[], a: Body, b: Body) {
   const hits = histories.get(items);
   if (!hits) return;
   const events = hits.get(a.id) ?? [];
-  if (events.at(-1) !== b.kind && events.length < 256) events.push(b.kind);
+  for (const source of [...signalPath(items, b), b]) {
+    if (events.at(-1) !== source.kind && events.length < 256) events.push(source.kind);
+  }
   hits.set(a.id, events);
 }
 

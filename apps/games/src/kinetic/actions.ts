@@ -2,7 +2,9 @@ import type { EditorState } from './state.ts';
 import { WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
-import { canAddPart, springBudget } from '../shared/machine-inventory.ts';
+import { canAddPart } from '../shared/machine-inventory.ts';
+
+import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -18,9 +20,13 @@ export function place(s: EditorState, x: number, y: number) {
   if (s.send({ t: 'put', part })) s.selected = part.id;
 }
 export function connectPart(s: EditorState, id: string) {
-  if (!id || s.running || !s.connected || s.design.links.length >= springBudget(s.level)) return;
+  if (!id || s.running || !s.connected || !canConnect(s.design.links, s.level)) return;
   if (s.firstLink && id !== s.firstLink) {
-    s.send({ t: 'link', from: s.firstLink, to: id });
+    const a = s.design.parts.find((p) => p.id === s.firstLink);
+    const b = s.design.parts.find((p) => p.id === id);
+    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
+    if (!link) text('notice', 'These parts cannot connect. Check the input, output and available connectors.');
+    else s.send({ t: 'link', from: s.firstLink, to: id });
     s.firstLink = '';
   } else {
     s.firstLink = id;

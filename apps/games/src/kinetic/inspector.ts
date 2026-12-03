@@ -1,14 +1,15 @@
 import type { EditorState } from './state.ts';
-import { type Kind } from '../shared/machine.ts';
+import { PARTS, type Kind } from '../shared/machine.ts';
 import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
 import { type Tool } from './state.ts';
-import { canAddPart, springBudget } from '../shared/machine-inventory.ts';
+import { canAddPart, wireBudget } from '../shared/machine-inventory.ts';
+import { canConnect } from '../shared/machine-wires.ts';
 import { updateInventory } from './inventory-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  text('selection', p ? p.kind + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
+  text('selection', p ? PARTS[p.kind].name + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
   const picker = el<HTMLSelectElement>('part-picker');
   const key = JSON.stringify(s.design.parts.map(({ id, kind }) => [id, kind]));
   if (key !== s.partListKey) {
@@ -24,10 +25,13 @@ export function inspector(s: EditorState) {
   const canEdit = s.connected && !s.running;
   const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
   el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
-  const canLink = canEdit && s.design.links.length < springBudget(s.level);
+  const canLink = canEdit && canConnect(s.design.links, s.level);
   el<HTMLButtonElement>('connect-selected').disabled = !canLink || !s.selected;
   el<HTMLButtonElement>('link').disabled = !canLink;
   el<HTMLSelectElement>('level').disabled = !s.connected;
+  const wireCount = s.design.links.filter((l) => l.type === 'wire').length;
+  text('wire-count', wireCount + ' / ' + wireBudget(s.level));
+  el<HTMLButtonElement>('disconnect-selected').disabled = !canEdit || !p || !s.design.links.some((l) => l.from === p.id || l.to === p.id);
   updateInventory(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');

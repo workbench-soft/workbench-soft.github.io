@@ -3,6 +3,14 @@ import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 
 const states = new WeakMap<Body[], Set<string>>();
+const parents = new WeakMap<Body[], Map<string, Body>>();
+
+export function signalPath(items: Body[], model: Body) {
+  const provenance = parents.get(items);
+  const path: Body[] = [];
+  for (let parent = provenance?.get(model.id); parent && path.length < 240; parent = provenance?.get(parent.id)) path.unshift(parent);
+  return path;
+}
 export const activeSignals = (items: Body[]): string[] => [...(states.get(items) ?? [])];
 
 export function isPowered(items: Body[], model: Body) {
@@ -12,6 +20,8 @@ export function isPowered(items: Body[], model: Body) {
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
   const active = new Set<string>();
   states.set(items, active);
+  const provenance = new Map<string, Body>();
+  parents.set(items, provenance);
   const byBody = new Map(entries.map(({ model, body }) => [body, model]));
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
   const wires = links.filter((link) => link.type === 'wire');
@@ -57,6 +67,8 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         if (active.has(to) || pending.has(to)) continue;
         const model = byId.get(to)?.model;
         if (!model) continue;
+        const parent = byId.get(queue[i])?.model;
+        if (parent) provenance.set(to, parent);
         if (PARTS[model.kind].signal === 'timer') pending.set(to, tick + 21);
         else if (PARTS[model.kind].signal === 'actuator') activate(to);
       }

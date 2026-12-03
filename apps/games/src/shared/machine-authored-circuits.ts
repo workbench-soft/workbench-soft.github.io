@@ -41,7 +41,7 @@ export const CIRCUITS = [
         part('challenge-sensor', 'sensor', 170, 115),
         part('challenge-ball', 'steel', 400, 110),
       ],
-      [deliver('challenge-ball', 505, 215, 'switchedMagnet')],
+      [{ ...deliver('challenge-ball', 505, 215, 'switchedMagnet'), via: ['timer', 'switchedMagnet'] }],
       { timer: 1, switchedMagnet: 1 },
       [part('solution-timer', 'timer', 270, 90), part('solution-magnet', 'switchedMagnet', 550, 200)],
     ),
