@@ -8,49 +8,54 @@ export async function verifyRecoveryIdentity(browser, url) {
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    await page.evaluate(async ({ baseKey, copyKey }) => {
-      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
-        await import('/paint/modules/recovery-store.js');
-      const canvas = document.createElement('canvas');
-      canvas.width = 32;
-      canvas.height = 24;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#abcdef';
-      ctx.fillRect(0, 0, 32, 24);
-      const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-      const base = {
-        name: 'Base',
-        visible: true,
-        locked: false,
-        opacity: 1,
-        blend: 'source-over',
-        layerKey: baseKey,
-        pixelId: 1,
-        png,
-      };
-      const copy = { ...base, layerKey: copyKey, name: 'Copy' };
-      const baseline = { format: 'workbench-paint', version: 1, width: 32, height: 24, active: 0, layers: [base] };
-      const project = { ...baseline, active: 1, layers: [base, copy] };
-      const db = await openRecoveryDatabase();
-      try {
-        await runRecoveryTransaction(db, 'readwrite', (store) =>
-          writeRecoveryProject(store, {
-            id: 'identity-history',
-            name: 'Identity history',
-            updated: Date.now(),
-            project,
-            baseline,
-            undo: [baseline],
-            redo: [],
-          }),
-        );
-      } finally {
-        db.close();
-      }
-    }, { baseKey, copyKey });
+    await page.evaluate(
+      async ({ baseKey, copyKey }) => {
+        const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
+          await import('/paint/modules/recovery-store.js');
+        const canvas = document.createElement('canvas');
+        canvas.width = 32;
+        canvas.height = 24;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#abcdef';
+        ctx.fillRect(0, 0, 32, 24);
+        const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        const base = {
+          name: 'Base',
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blend: 'source-over',
+          layerKey: baseKey,
+          pixelId: 1,
+          png,
+        };
+        const copy = { ...base, layerKey: copyKey, name: 'Copy' };
+        const baseline = { format: 'workbench-paint', version: 1, width: 32, height: 24, active: 0, layers: [base] };
+        const project = { ...baseline, active: 1, layers: [base, copy] };
+        const db = await openRecoveryDatabase();
+        try {
+          await runRecoveryTransaction(db, 'readwrite', (store) =>
+            writeRecoveryProject(store, {
+              id: 'identity-history',
+              name: 'Identity history',
+              updated: Date.now(),
+              project,
+              baseline,
+              undo: [baseline],
+              redo: [],
+            }),
+          );
+        } finally {
+          db.close();
+        }
+      },
+      { baseKey, copyKey },
+    );
     await page.locator('#recentFiles').click();
     await page.getByRole('button', { name: 'Open Identity history' }).click();
-    await page.waitForFunction(() => document.getElementById('status').textContent === 'Recent project opened with its edit history.');
+    await page.waitForFunction(
+      () => document.getElementById('status').textContent === 'Recent project opened with its edit history.',
+    );
     const savedKeys = async () => {
       const downloading = page.waitForEvent('download');
       await page.locator('#projectSave').click();
