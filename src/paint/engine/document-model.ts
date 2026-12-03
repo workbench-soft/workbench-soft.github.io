@@ -55,7 +55,13 @@ export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
       };
     },
     duplicate<T extends DuplicableLayer>(original: T) {
-      const copy = { ...original, id: nextId++, layerKey: createLayerKey(), name: original.name + ' copy', locked: false };
+      const copy = {
+        ...original,
+        id: nextId++,
+        layerKey: createLayerKey(),
+        name: original.name + ' copy',
+        locked: false,
+      };
       delete copy.objectSourceKey;
       return copy;
     },
