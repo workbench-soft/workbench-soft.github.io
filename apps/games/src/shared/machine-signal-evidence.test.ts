@@ -33,7 +33,10 @@ describe('W02 electrical port evidence', () => {
     const live = bodies(design);
     const rule: GoalEvidence = {
       schemaVersion: 1,
-      sequence: [{ ...read('clock', 'relay'), maxTick: 1 }, { ...read('relay', 'wheel'), minTick: 22, maxTick: 22 }],
+      sequence: [
+        { ...read('clock', 'relay'), maxTick: 1 },
+        { ...read('relay', 'wheel'), minTick: 22, maxTick: 22 },
+      ],
     };
     for (let i = 0; i < 21; i++) step(live, design.links);
     expect(hasPhysicsEvidence(live, rule)).toBe(false);
