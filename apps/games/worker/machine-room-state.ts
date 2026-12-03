@@ -11,8 +11,10 @@ export function roomState(record: RoomRecord, sim: MachineSimulation, count: num
     rev: record.rev,
     level: record.level,
     ...sim.outcome,
+    won: record.won,
+    recoveryNotice: sim.recoveryNotice,
     running: sim.running,
-    phase: sim.phase,
+    phase: sim.won && !record.won ? 'paused' : sim.phase,
     count,
   };
 }
