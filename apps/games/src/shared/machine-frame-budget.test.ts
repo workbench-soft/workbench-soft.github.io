@@ -46,7 +46,7 @@ describe('Kinetic authoritative frame bandwidth baseline', () => {
     const report = measure(benchmarkScene(240, true), 'mixed-v1');
     expect(report.frames).toBeGreaterThanOrEqual(59);
     expect(report.frames).toBeLessThanOrEqual(61);
-    expect(report.tick).toBeGreaterThan(200);
+    expect(report.tick).toBeGreaterThanOrEqual(230);
     expect(report.p95FrameBytes).toBeGreaterThan(0);
   });
 
@@ -62,9 +62,10 @@ describe('Kinetic authoritative frame bandwidth baseline', () => {
       links: [],
     };
     const report = measure(design, 'dynamic-long-ids-v1');
-    expect(report.frames).toBeGreaterThanOrEqual(59);
-    expect(report.frames).toBeLessThanOrEqual(61);
-    expect(report.tick).toBeGreaterThan(200);
+    expect(report.frames).toBeGreaterThanOrEqual(12);
+    expect(report.frames).toBeLessThan(59);
+    expect(report.bytesPerSecond).toBeLessThanOrEqual(64 * 1024);
+    expect(report.tick).toBeGreaterThanOrEqual(230);
     expect(report.p95FrameBytes).toBeGreaterThan(0);
   });
 });

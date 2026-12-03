@@ -4,6 +4,7 @@ import ts from 'typescript';
 for (const module of [
   'unsaved-project-guard',
   'history',
+  'gesture-queue',
   'layer-stack',
   'document-model',
   'raster-surface',
@@ -11,6 +12,7 @@ for (const module of [
   'layer-compositor',
   'stroke-compositor',
   'viewport-geometry',
+  'viewport-motion',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
