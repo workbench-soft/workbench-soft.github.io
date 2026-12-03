@@ -8,6 +8,7 @@ import {
 } from './modules/recovery-store.js';
 import { createProjectEncoder } from './modules/project-encoding.js';
 import { createAutosaveController } from './modules/autosave-controller.js';
+import { createUnsavedProjectGuard } from './modules/unsaved-project-guard.js';
 import { decodeProjectState } from './modules/project-decoding.js';
 import { createRecentPanel } from './modules/recent-panel.js';
 import { flood } from './modules/flood-fill.js';
@@ -189,7 +190,6 @@ let layers = [],
 let opacityEdit = null,
   loadingProject = false;
 let revision = Symbol(),
-  savedRevision = revision,
   documentGeneration = Symbol();
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
 let recoveryId = makeProjectId(),
@@ -206,36 +206,28 @@ function newLayer(name, w = image.width, h = image.height) {
   canvas.height = h;
   return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
 }
-function hasUnsavedChanges() {
-  const previous = opacityEdit?.layers.find((item) => item.id === activeId);
-  return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
-}
-function warnBeforeUnload(event) {
-  if (!hasUnsavedChanges() && !originalState) return;
-  if (recoveryReady && recoveryIsCurrent() && !opacityEdit) return;
-  event.preventDefault();
-  event.returnValue = '';
-}
-function refreshDirtyState() {
-  const dirty = hasUnsavedChanges();
-  document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
-  setPropertyButton('projectSave', { title: dirty ? 'Save unsaved editable project' : 'Save editable project' });
-  if (dirty || (originalState && !recoveryIsCurrent())) window.addEventListener('beforeunload', warnBeforeUnload);
-  else window.removeEventListener('beforeunload', warnBeforeUnload);
-  scheduleRecovery();
-}
-function markSaved() {
-  savedRevision = revision;
-  refreshDirtyState();
-}
-async function confirmDiscard(message) {
-  settleOpacity();
-  if (originalState && recoveryReady && $('recoveryEnabled').checked) {
-    if (await flushRecovery(true)) return true;
-    return confirm('Local autosave failed. ' + message);
-  }
-  return !hasUnsavedChanges() || confirm(message);
-}
+const { refreshDirtyState, markSaved, confirmDiscard, warnBeforeUnload } = createUnsavedProjectGuard({
+  getRevision: () => revision,
+  isOpacityDirty: () => {
+    const previous = opacityEdit?.layers.find((item) => item.id === activeId);
+    return !!(previous && previous.opacity !== activeLayer().opacity);
+  },
+  hasOriginal: () => Boolean(originalState),
+  isRecoveryReady: () => recoveryReady,
+  isRecoveryCurrent: () => recoveryIsCurrent(),
+  isRecoveryEnabled: () => $('recoveryEnabled').checked,
+  hasPendingOpacity: () => Boolean(opacityEdit),
+  settleOpacity,
+  flushRecovery: () => flushRecovery(true),
+  confirm: (message) => confirm(message),
+  setTitle: (title) => {
+    document.title = title;
+  },
+  setSaveTitle: (title) => setPropertyButton('projectSave', { title }),
+  watchUnload: (listener) => window.addEventListener('beforeunload', listener),
+  unwatchUnload: (listener) => window.removeEventListener('beforeunload', listener),
+  scheduleRecovery: () => scheduleRecovery(),
+});
 function documentState() {
   return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
 }

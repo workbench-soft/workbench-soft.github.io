@@ -1,78 +1,90 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
-
-const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
-const helpers = engine.slice(engine.indexOf('function hasUnsavedChanges('), engine.indexOf('function bindActive('));
+import { createUnsavedProjectGuard } from '../../public/paint/modules/unsaved-project-guard.js';
 
 function fixture() {
-  const doc = { title: '' };
-  const button = { title: '' };
-  const window = { addEventListener: vi.fn(), removeEventListener: vi.fn() };
+  const state = {
+    revision: Symbol(),
+    opacityDirty: false,
+    original: false,
+    ready: false,
+    current: false,
+    enabled: false,
+  };
+  const title = vi.fn();
+  const watch = vi.fn();
+  const unwatch = vi.fn();
   const confirm = vi.fn(() => false);
-  const api = runInNewContext(
-    `let revision = Symbol(), savedRevision = revision, opacityEdit = null, activeId = 1;
-     let layers = [{ id: 1, opacity: 1 }];
-     const originalState = null, recoveryReady = false, image = { width: 3, height: 2 };
-     const recoveryIsCurrent = () => false;
-     const activeLayer = () => layers[0];
-     const settleOpacity = () => {};
-     const scheduleRecovery = () => {};
-     ${helpers}
-     ({
-       hasUnsavedChanges, refreshDirtyState, markSaved, confirmDiscard, documentState, warnBeforeUnload,
-       edit: () => { revision = Symbol(); refreshDirtyState(); },
-       restore: (state) => { revision = state.revision; refreshDirtyState(); },
-       opacity: (opacity) => { opacityEdit = documentState(); layers = [{ id: 1, opacity }]; refreshDirtyState(); },
-     });`,
-    {
-      document: doc,
-      $: () => button,
-      window,
-      confirm,
-      setPropertyButton: (_id: string, patch: Partial<typeof button>) => Object.assign(button, patch),
-    },
-  );
-  return { api, doc, window, confirm };
+  const flush = vi.fn(async () => false);
+  const settle = vi.fn();
+  const api = createUnsavedProjectGuard({
+    getRevision: () => state.revision,
+    isOpacityDirty: () => state.opacityDirty,
+    hasOriginal: () => state.original,
+    isRecoveryReady: () => state.ready,
+    isRecoveryCurrent: () => state.current,
+    isRecoveryEnabled: () => state.enabled,
+    hasPendingOpacity: () => state.opacityDirty,
+    settleOpacity: settle,
+    flushRecovery: flush,
+    confirm,
+    setTitle: title,
+    setSaveTitle: vi.fn(),
+    watchUnload: watch,
+    unwatchUnload: unwatch,
+    scheduleRecovery: vi.fn(),
+  });
+  return { api, state, title, watch, unwatch, confirm, flush, settle };
 }
 
 describe('Paint unsaved projects', () => {
   it('does not prompt for a pristine document and warns after an edit', async () => {
-    const { api, doc, window, confirm } = fixture();
+    const { api, state, title, watch, confirm } = fixture();
     api.refreshDirtyState();
     expect(await api.confirmDiscard('replace')).toBe(true);
     expect(confirm).not.toHaveBeenCalled();
-    expect(window.addEventListener).not.toHaveBeenCalled();
-    api.edit();
-    expect(doc.title).toBe('* Paint — Workbench Soft');
+    expect(watch).not.toHaveBeenCalled();
+    state.revision = Symbol();
+    api.refreshDirtyState();
+    expect(title).toHaveBeenLastCalledWith('* Paint — Workbench Soft');
     expect(await api.confirmDiscard('replace')).toBe(false);
-    expect(window.addEventListener).toHaveBeenCalledWith('beforeunload', api.warnBeforeUnload);
-    const event = { preventDefault: vi.fn(), returnValue: undefined };
+    expect(watch).toHaveBeenCalledWith(api.warnBeforeUnload);
+    const event = { preventDefault: vi.fn(), returnValue: undefined } as unknown as BeforeUnloadEvent;
     api.warnBeforeUnload(event);
     expect(event.preventDefault).toHaveBeenCalled();
     expect(event.returnValue).toBe('');
   });
 
-  it('tracks the saved revision across undo, redo and divergent edits', () => {
-    const { api, doc, window } = fixture();
-    const original = api.documentState();
-    api.edit();
+  it('tracks saved revisions across undo, redo and divergent edits', () => {
+    const { api, state, title, unwatch } = fixture();
+    const original = state.revision;
+    state.revision = Symbol();
     api.markSaved();
-    const saved = api.documentState();
-    expect(doc.title).toBe('Paint — Workbench Soft');
-    api.restore(original);
+    const saved = state.revision;
+    expect(title).toHaveBeenLastCalledWith('Paint — Workbench Soft');
+    state.revision = original;
     expect(api.hasUnsavedChanges()).toBe(true);
-    api.restore(saved);
+    state.revision = saved;
+    api.refreshDirtyState();
     expect(api.hasUnsavedChanges()).toBe(false);
-    expect(window.removeEventListener).toHaveBeenCalledWith('beforeunload', api.warnBeforeUnload);
-    api.restore(original);
-    api.edit();
+    expect(unwatch).toHaveBeenCalledWith(api.warnBeforeUnload);
+    state.revision = Symbol();
     expect(api.hasUnsavedChanges()).toBe(true);
   });
 
-  it('also protects an opacity change that has not been committed to undo history', () => {
-    const { api } = fixture();
-    api.opacity(0.5);
+  it('protects an uncommitted opacity edit', () => {
+    const { api, state } = fixture();
+    state.opacityDirty = true;
     expect(api.hasUnsavedChanges()).toBe(true);
+  });
+
+  it('flushes recovery before replacing artwork and warns if it fails', async () => {
+    const { api, state, confirm, flush, settle } = fixture();
+    Object.assign(state, { original: true, ready: true, enabled: true });
+    expect(await api.confirmDiscard('replace')).toBe(false);
+    expect(settle).toHaveBeenCalledOnce();
+    expect(confirm).toHaveBeenCalledWith('Local autosave failed. replace');
+    flush.mockResolvedValueOnce(true);
+    expect(await api.confirmDiscard('replace')).toBe(true);
+    expect(confirm).toHaveBeenCalledOnce();
   });
 });
