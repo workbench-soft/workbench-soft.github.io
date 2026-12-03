@@ -90,6 +90,7 @@ describe('Paint selection interaction', () => {
       sampling: false,
       settleOpacity: () => {},
       bindActive: () => {},
+      refreshDirtyState: () => {},
       updateGuide: () => {},
       renderLayers: () => {},
     };

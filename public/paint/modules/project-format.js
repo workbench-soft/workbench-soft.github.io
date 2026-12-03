@@ -13,7 +13,7 @@ export function projectHeader(width, height, layers, activeId) {
 export function encodeProject(width, height, layers, activeId) {
   return {
     ...projectHeader(width, height, layers, activeId),
-    layers: layers.map(({ canvas, id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })),
+    layers: layers.map(({ canvas, id: _id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })),
   };
 }
 

@@ -1,7 +1,7 @@
 // Cache compressed copy-on-write canvases. Failed encodes may be retried.
 export function createRecoveryEncoder() {
   const pngs = new WeakMap();
-  return async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
+  return async function encodeRecoveryLayer({ canvas, id: _id, ...metadata }) {
     let png = pngs.get(canvas);
     if (!png) {
       png = new Promise((resolve, reject) => {
