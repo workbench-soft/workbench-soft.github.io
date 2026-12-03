@@ -6,7 +6,7 @@ export function trimHistory(history, layers, limit = 25, budget = 96 * 1024 * 10
   let bytes = 0;
   let start = history.length;
   for (let i = history.length - 1; i >= Math.max(0, history.length - Math.max(1, limit)); i--) {
-    for (const canvas of canvases(history[i].layers) {
+    for (const canvas of canvases(history[i].layers)) {
       if (seen.has(canvas)) continue;
       seen.add(canvas);
       bytes += canvas.width * canvas.height * 4;
