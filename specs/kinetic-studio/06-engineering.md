@@ -3,9 +3,10 @@
 ## E01 — Архитектурные границы (P0)
 
 Сохранить Astro/TypeScript, Canvas2D + lazy Three.js, Planck.js,
-Cloudflare Worker/DO. Preact допускается для сложных интерактивных
-панелей, если упрощает состояние/доступность; не вводить второй
-конкурирующий store для одного редактора.
+Cloudflare Worker/DO. Интерактивные DOM-панели последовательно
+мигрировать на существующий Preact, без второго конкурирующего
+store для одного редактора. Astro — оболочка, EditorState — клиентская
+модель, сервер — authority; Canvas/Three/Planck вне компонентов.
 
 - src/shared: pure domain contracts, catalog, level schema, physics,
   circuit/transmission rules, objective evaluator, validation,
