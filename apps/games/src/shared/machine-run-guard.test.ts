@@ -18,7 +18,7 @@ describe('Authoritative W03 run guard', () => {
     const session = new MachineRoomSession(storage);
     const hooks = {
       hasPeers: () => true,
-      broadcast: vi.fn(),
+      broadcast: vi.fn<(value: unknown) => void>(),
       changed: () => undefined,
       victory: () => undefined,
     };
