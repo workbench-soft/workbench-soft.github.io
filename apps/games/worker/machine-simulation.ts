@@ -30,7 +30,6 @@ export class MachineSimulation {
     if (this.clock.expired) return 'timeout';
     return this.clock.runId ? 'paused' : 'edit';
   }
-
   get outcome() {
     return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
   }
@@ -42,7 +41,6 @@ export class MachineSimulation {
     this.won = false;
     this.recoveryNotice = undefined;
   }
-
   restore(live: Body[], saved: RunCheckpoint) {
     this.stop();
     this.live = live;
@@ -91,7 +89,6 @@ export class MachineSimulation {
       hooks.checkpoint?.();
     }
   }
-
   stop() {
     this.metrics.flush('stop');
     this.clock.stop();
