@@ -6,8 +6,11 @@ export async function keyboardSmoke(page: Page) {
   const pan = page.locator('#pan');
   const select = page.locator('#select');
   const setting = page.getByRole('checkbox', { name: 'Canvas keyboard shortcuts' });
+  await page.locator('#link').click();
+  assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'true');
   await canvas.press('h');
   assert.equal(await pan.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'false');
   await canvas.press('v');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
   await page.locator('.precise-panel summary').press('h');
@@ -24,5 +27,7 @@ export async function keyboardSmoke(page: Page) {
   assert.equal(await setting.isChecked(), true);
   await canvas.press('h');
   assert.equal(await pan.getAttribute('aria-pressed'), 'true');
-  await canvas.press('v');
+  await select.click();
+  assert.equal(await select.getAttribute('aria-pressed'), 'true');
+  assert.equal(await pan.getAttribute('aria-pressed'), 'false');
 }
