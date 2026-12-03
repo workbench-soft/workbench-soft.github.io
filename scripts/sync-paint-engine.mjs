@@ -10,6 +10,7 @@ for (const module of [
   'dirty-region',
   'layer-compositor',
   'stroke-compositor',
+  'viewport-geometry',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
