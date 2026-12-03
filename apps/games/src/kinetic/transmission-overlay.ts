@@ -1,7 +1,14 @@
 import { PARTS, type Part, type Link } from '../shared/machine.ts';
 import { validSpacing } from '../shared/machine-transmission-rules.ts';
 
-export function paintTransmission(g: CanvasRenderingContext2D, a: Part, b: Part, link: Link, scale: number, disengaged = false) {
+export function paintTransmission(
+  g: CanvasRenderingContext2D,
+  a: Part,
+  b: Part,
+  link: Link,
+  scale: number,
+  disengaged = false,
+) {
   g.save();
   const valid = validSpacing(a, b);
   g.strokeStyle = valid ? (disengaged ? '#8492a0' : '#d9c292') : '#f08787';
