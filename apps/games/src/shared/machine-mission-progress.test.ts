@@ -17,12 +17,10 @@ describe('W02 authored mission progress compatibility', () => {
   it('retains old verified revisions as historical credit without claiming current verification', async () => {
     const id = authoredId(0);
     const identity = (await currentMissionProgressIdentity(id))!;
-    expect(await missionProgressCompatibility(id, { ...identity, missionRevision: '0'.repeat(64) })).toBe(
-      'historical',
-    );
-    expect(await missionProgressCompatibility(id, { ...identity, solverVersion: 'kinetic-planck-old' })).toBe(
-      'historical',
-    );
+    const prior = { ...identity, missionRevision: '0'.repeat(64) };
+    expect(await missionProgressCompatibility(id, prior)).toBe('historical');
+    const oldSolver = { ...identity, solverVersion: 'kinetic-planck-old' };
+    expect(await missionProgressCompatibility(id, oldSolver)).toBe('historical');
     expect(await missionProgressCompatibility(id, undefined)).toBe('legacy');
   });
 
