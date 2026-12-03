@@ -1,15 +1,15 @@
-# Paint architecture and dependency policy
+# Paint architecture, migration specification and dependency policy
 
 Prefer established, maintained libraries and browser standards to bespoke infrastructure. Introduce a dependency when it materially reduces complexity, improves accessibility or correctness, or has a demonstrated performance benefit. Do not rewrite working raster operations simply to use a framework.
 
 ## Current foundations
 
-- Canvas 2D owns pixel editing, alpha compositing and raster layers. Pointer Events, native controls and dialogs provide browser interaction.
+- Canvas 2D owns pixel editing, alpha compositing and raster layers. React 19, TypeScript, Zustand, Lucide React and Radix UI are adopted for the editor UI. Astro is the site shell; Pointer Events and workers remain independent of React. Native controls and dialogs still exist during the migration.
 - The shared `@workbench-soft/drawing-core` package owns geometry used by Paint and Farnear. Extend it rather than maintaining divergent copies.
 - Transformers.js handles local object segmentation; ONNX Runtime Web handles neural upscaling. Keep heavy inference in workers and preserve transferable buffers, caching and cancellation.
 - Vitest, TypeScript, Oxlint and Oxfmt are the existing quality toolchain. Prefer direct module imports in tests over extracting code from HTML strings.
 
-## Candidates for targeted adoption
+## Library adoption and candidates
 
 | Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,6 +17,61 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 | Browser regression tests | [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core) | Exercise real pointer, touch, keyboard and narrow-panel workflows; combine automated accessibility checks with manual testing.                       |
 | Worker messaging         | [Comlink](https://github.com/GoogleChromeLabs/comlink)                                      | Adopt only where typed RPC simplifies the protocol without compromising request coalescing, cancellation, progress or buffer transfer.               |
 | Object transforms        | [Fabric.js](https://fabricjs.com/) or [Konva](https://konvajs.org/)                         | Prototype for editable objects only if benchmarks demonstrate a benefit; do not replace the raster compositor or introduce a second source of truth. |
+
+## Migration handoff (2026-12-03)
+
+This specification is the source of truth for subsequent coding sessions. Continue in the existing Paint editor, not a separate replacement application. The collaboration delivery issue is [#331](https://github.com/workbench-soft/workbench-soft.github.io/issues/331).
+
+### Verified baseline
+
+The following work was merged by commit `028b290e41fcf1a5ff096cc9dfe7fb0a7c152921`. Verify current main, open PRs and deployment before starting; later sessions may have advanced it.
+
+| PR | Delivered |
+| --- | --- |
+| [#332](https://github.com/workbench-soft/workbench-soft.github.io/pull/332) | Raster and region patch primitives |
+| [#358](https://github.com/workbench-soft/workbench-soft.github.io/pull/358) | Extracted file commands and regression fixes |
+| [#360](https://github.com/workbench-soft/workbench-soft.github.io/pull/360) | React/Yjs dependencies and collaboration foundations |
+| [#361](https://github.com/workbench-soft/workbench-soft.github.io/pull/361), [#362](https://github.com/workbench-soft/workbench-soft.github.io/pull/362) | React file/history toolbar and viewport controls |
+| [#367](https://github.com/workbench-soft/workbench-soft.github.io/pull/367), [#370](https://github.com/workbench-soft/workbench-soft.github.io/pull/370) | React layer rows, thumbnails, blend, opacity and layer actions |
+| [#372](https://github.com/workbench-soft/workbench-soft.github.io/pull/372), [#374](https://github.com/workbench-soft/workbench-soft.github.io/pull/374), [#376](https://github.com/workbench-soft/workbench-soft.github.io/pull/376) | Tool palette, brush, color, text and advanced settings |
+| [#377](https://github.com/workbench-soft/workbench-soft.github.io/pull/377), [#378](https://github.com/workbench-soft/workbench-soft.github.io/pull/378) | Radix layer rename, new canvas and edit text forms |
+| [#394](https://github.com/workbench-soft/workbench-soft.github.io/pull/394), [#395](https://github.com/workbench-soft/workbench-soft.github.io/pull/395), [#396](https://github.com/workbench-soft/workbench-soft.github.io/pull/396) | React recent rows, alignment, selection operations, Smart Selection coordinates, autosave preference and project actions |
+
+PR #396 passed [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47043994773) and [Paint browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47043994747) before merge. Production deployment of that merge was not yet verified when this handoff was recorded.
+
+### Target architecture and ownership
+
+- `src/pages/paint/editor-shell.astro`: route/layout and asset delivery. Currently imports the body from `public/paint/index.html` and installs React roots. This is transitional, not the final design.
+- `src/paint/ui/`: React/TypeScript components, accessible Radix dialogs/menus, Lucide React icons and selector-based Zustand stores for UI/session state. One authoritative editor UI; eliminate the temporary DOM ports and duplicated controls once both launch modes use the same implementation.
+- `public/paint/modules/`: current independent ES module engine, project/recovery, compositing, input, viewport and AI adapters. Extract remaining inline controller responsibilities into small, typed modules. Canvas pixels, pointer-rate samples, transient gestures, worker buffers and history must not live in React component state.
+- `src/paint/collaboration/`: Yjs durable document adapter, local persistence, provider/session state and room URL helpers. Zustand is not a second durable shared document. Awareness is transient, not saved artwork.
+- Keep one raster engine, preserve Canvas 2D and existing drawing-core algorithms. Konva/Fabric are optional only for proven object-editing benefits; do not rewrite the compositor. Keep the same local launcher experience and existing offline project formats.
+- Prefer established libraries over bespoke infrastructure; no broad rewrite, no new public CDN startup dependencies, no duplicate application.
+
+### Remaining work in priority order
+
+- [ ] **Finish dialogs and menus.** Migrate Export, AI Upscale, Inpaint and the Recent Projects dialog shell to React/Radix. Recent rows are already React; do not replace the list again. Preserve floating/draggable Inpaint behavior, anchored recent popup, paging, busy states, focus return, keyboard dismissal, native file pickers, downloads, worker cancellation, and destructive confirmations. Account for native dialog top-layer behavior when nesting confirmation UI. Browser regression tests must cover each migrated flow.
+- [ ] **Unify the UI and launch paths.** Make the Astro/React editor and workspace local launch use one compiled React UI and engine. Inspect existing launcher/build scripts and support offline startup before removing legacy controls. Replace the readFileSync/Fragment legacy-body bridge and temporary mount/DOM command ports with explicit typed commands and subscriptions. Remove stale markup, duplicate icons and event handlers only after parity tests pass. No second editor.
+- [ ] **Decompose the inline engine.** Move remaining code from `public/paint/index.html` into independently testable TypeScript modules: document/layer commands, history, project lifecycle/recovery, viewport and pointer gestures, selections/transforms/text, AI request orchestration and export. Convert incrementally, preserve copy-on-write snapshots, dirty rectangles, gesture batching, worker transfers and cancellation. Replace VM tests extracting HTML with direct imports as each responsibility moves.
+- [ ] **Final UI and engine audit.** Check desktop and mobile/touch, keyboard, screen readers, focus, high zoom, narrow panels, no horizontal overflow, layer and recent row identity, undo/redo and pixel-perfect regression. Profile large canvases, repeated edits, memory/history limits and bundle/startup cost; avoid per-pointer React renders. Document measured results, not estimated completion percentages.
+- [ ] **Complete real-time collaboration** as detailed below and in #331. Do not call the feature finished merely because Yjs dependencies or a provider adapter exist.
+
+### Collaboration: implementation and acceptance
+
+Existing code: `collaboration-raster.js` and `collaboration-region.js` generate/replay compact RGBA patches. `shared-raster.ts` uses a Y.Array of ordered patch operations and a local-origin Y.UndoManager; peer convergence and local undo are unit tested. `session.ts` wires y-websocket, y-indexeddb, awareness and connection state. `room-link.ts` uses a random 128-bit room ID in a URL fragment and validates secure WebSocket endpoints. This is a foundation only: there is no verified production room backend, authorization, sharing UI, or engine integration. The room identifier is not itself proof of authorization.
+
+- [ ] Establish versioned shared document metadata, stable layer IDs, layer order/properties, dimensions, base asset references, deterministic operation order, patch limits and conflict handling. Bound replay, storage and memory with safe checkpoints/compaction; retain per-user undo semantics. Match the existing 8,000,000 pixel canvas limit unless deliberately changed with tests. Never send whole canvases per pointer event.
+- [ ] Implement authenticated Yjs-compatible WebSocket backend with durable room storage (evaluate Cloudflare Durable Objects and private object storage). Enforce permissions, revocation, expiry, schema/size/rate limits and authorized asset access on the server. Do not use a public demo relay or treat a random URL as a complete security model. Use separate edit/view capabilities; no secrets in source or logs.
+- [ ] Add Share/Create room, copy/invite link, join, local versus shared project state, viewer/edit permissions, revoke, connection/sync/offline/error state and participant presence/cursors. Explicit consent before uploading local artwork. Throttle awareness and dispose providers/listeners on room exit.
+- [ ] Integrate actual Canvas Engine commits: brushes, pencil, eraser, feather, shapes, layer operations and transforms; selection, clone and nondeterministic AI outputs as immutable patches/assets with base revision preconditions where needed. Do not silently permit unsupported shared tools; feature-gate until implemented. Remote changes must converge and not enter local undo history.
+- [ ] Verify two real independent browser contexts: overlapping/disjoint strokes, eraser, concurrent layer actions/transforms, local-only undo/redo, offline edits and reconnect, reload after all clients leave, read-only users, unauthorized writes/assets, revoke and malformed/oversize requests. Verify actual two-device production sharing after backend and site deployment.
+
+### Session workflow and definition of done
+
+1. Read this document, issue #331 and current main; inspect open Paint PRs and CI. Reconcile rather than reimplement completed work. Update the roadmap when milestones are merged, distinguishing verified from pending.
+2. Batch related changes into coherent PRs; use explicit engine/UI boundaries and preferably modules of at most 100 lines. Retain tests and user-visible behavior. Avoid unrelated changes and respect concurrent work.
+3. Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm format:check`, `pnpm check`, `pnpm test` and `pnpm build` using the repo-pinned toolchain (mise). Regenerate CSS with `pnpm paint:css` when applicable. Run `.github/workflows/paint-browser.yml`, which exercises both static/local and built React editor with Playwright and axe-core. Require green code and browser checks before merge; verify Pages and any backend deployment separately.
+4. Create and merge PRs once verified, report exact PRs/commits/test results, current deployment and any blockers. Do not mark the UI migration complete until one shared React UI works in both launch modes with no old UI duplication. Do not mark collaboration complete until actual authorized multi-user editing is deployed and tested.
 
 ## Dependency acceptance
 
@@ -29,7 +84,7 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 ## Module size and organization
 
 - Aim for at most 100 lines per handwritten source module, grouped by one responsibility. Prefer direct imports, pure functions and explicit dependencies.
-- New extracted modules in `public/paint/modules/` have an enforced 100-line budget. Keep workers as regular ES modules, not generated JavaScript strings.
+- New extracted modules in `public/paint/modules/` and React UI modules in `src/paint/ui/` have an enforced 100-line budget. Keep workers as regular ES modules, not generated JavaScript strings.
 - Exclude generated assets, lockfiles and third-party code from this guideline. Split larger existing editor controllers and styles incrementally; do not hide complexity behind arbitrary line breaks or cyclic dependencies.
 
 ## Local recovery adapter
