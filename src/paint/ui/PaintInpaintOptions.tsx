@@ -1,3 +1,4 @@
+import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 import { PaintRangeField } from './PaintRangeField';
 
@@ -6,13 +7,7 @@ export function PaintInpaintOptions({ controls }: { controls?: PropertyPanelCont
     <div id="inpaintOptions" hidden={controls?.hidden.inpaintOptions ?? true}>
       <label>
         Mask mode
-        {controls?.advanced('inpaintMaskMode') ?? (
-          <select id="inpaintMaskMode" defaultValue="add">
-            <option value="add">Add to mask</option>
-            <option value="subtract">Erase from mask</option>
-            <option value="move">Move mask</option>
-          </select>
-        )}
+        {controls?.advanced('inpaintMaskMode') ?? <InitialAdvancedSetting id="inpaintMaskMode" />}
       </label>
       <PaintRangeField id="inpaintFeather" option={false} controls={controls} />
       {controls?.action('inpaintOpen') ?? (

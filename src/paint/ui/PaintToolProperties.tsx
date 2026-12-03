@@ -1,3 +1,4 @@
+import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 import { colorSetting, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
 import { PaintRangeField } from './PaintRangeField';
@@ -20,20 +21,14 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <PaintTextOptions controls={controls} />
       <label id="selectionModeOption" hidden={controls?.hidden.selectionModeOption ?? true}>
         Mode
-        {controls?.advanced('selectionMode') ?? (
-          <select id="selectionMode" defaultValue="replace">
-            <option value="replace">Replace</option>
-            <option value="add">Add</option>
-            <option value="subtract">Subtract</option>
-          </select>
-        )}
+        {controls?.advanced('selectionMode') ?? <InitialAdvancedSetting id="selectionMode" />}
       </label>
       <PaintInpaintOptions controls={controls} />
       <PaintRangeField id="brushFeather" controls={controls} />
       <PaintRangeField id="feather" hidden controls={controls} />
       <PaintRangeField id="tolerance" hidden controls={controls} />
       <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
-        {controls?.advanced('moveAutoSelect') ?? <input id="moveAutoSelect" type="checkbox" defaultChecked />}{' '}
+        {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />}{' '}
         Auto-select layer
       </label>
       {controls?.action('centerMoveLayer') ?? (
