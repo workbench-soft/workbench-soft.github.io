@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
+import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
@@ -46,6 +47,10 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
+  await page.locator('#recentFiles').click();
+  await audit('Recent files dialog');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#recoveryPanel').isVisible(), false);
   await page.locator('[data-tool="smart"]').click();
   await audit('Smart selection');
   await page.locator('[data-tool="transform"]').click();
@@ -56,6 +61,7 @@ try {
   await verifyInpaintWorker(page);
   await verifyRasterCompositing(page);
   await verifyTextModifiers(page);
+  await verifyRecentDialog(browser, url);
   await verifyMoveTool(browser, url);
   await verifySelectionMove(browser, url);
   await verifyBoundedMove(browser, url);
@@ -96,6 +102,11 @@ try {
   await audit('Export dialog');
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 667 });
+  await page.locator('#recentFiles').click();
+  assert.ok(
+    await page.locator('#recoveryPanel').evaluate((dialog) => dialog.getBoundingClientRect().right <= innerWidth),
+  );
+  await page.keyboard.press('Escape');
   await page.locator('#upscale').click();
   assert.ok(
     await page.locator('#upscaleDialog').evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth + 1),

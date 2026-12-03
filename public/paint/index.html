@@ -12,6 +12,7 @@
     <title>Paint — Workbench Soft</title>
     <link rel="stylesheet" href="./styles/paint.css" />
     <link rel="stylesheet" href="./styles/alignment.css" />
+    <link rel="stylesheet" href="./styles/recent-dialog.css" />
   </head>
   <body>
     <header>
@@ -52,6 +53,7 @@
           id="recentFiles"
           aria-label="Recent files"
           aria-controls="recoveryPanel"
+          aria-haspopup="dialog"
           aria-expanded="false"
           title="Recent files"
         >
@@ -430,22 +432,6 @@
             <button id="projectOpen">Open project</button>
           </div>
           <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
-          <details id="recoveryPanel">
-            <summary>Recent files and autosave</summary>
-            <label
-              ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects
-              locally</label
-            >
-            <label for="recoveryDraft">Recent project</label>
-            <select id="recoveryDraft" aria-label="Recent file" disabled>
-              <option value="">No other recent projects</option>
-            </select>
-            <div class="layer-actions">
-              <button id="recoveryOpen" disabled>Open recent</button>
-              <button id="recoveryDelete" disabled>Remove recent</button>
-              <button id="resetOriginal" disabled>Revert to original</button>
-            </div>
-          </details>
           <input id="layerFile" type="file" accept="image/*" hidden />
           <input id="projectFile" type="file" accept=".paint.json,application/json" hidden />
           <p class="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
@@ -596,6 +582,20 @@
         </button>
       </div>
     </footer>
+    <dialog id="recoveryPanel" aria-labelledby="recentTitle">
+      <div class="recent-heading">
+        <h2 id="recentTitle">Recent files</h2>
+        <button id="recentClose" aria-label="Close recent files" autofocus>Close</button>
+      </div>
+      <p id="recentMessage" class="guide" role="status">Loading recent projects…</p>
+      <ul id="recentList" aria-label="Recent projects"></ul>
+      <div class="recent-settings">
+        <label class="check"
+          ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save projects locally</label
+        >
+        <button id="resetOriginal" disabled>Revert to original</button>
+      </div>
+    </dialog>
     <dialog id="aiDialog" aria-labelledby="aiTitle">
       <form id="aiForm">
         <div class="eyebrow">Intelligent retouching</div>
@@ -1145,12 +1145,23 @@
         recoveryStatus('Local autosave failed. Save a project file to keep your work.');
       }
       const recentPanel = createRecentPanel({
-        details: $('recoveryPanel'),
+        dialog: $('recoveryPanel'),
         trigger: $('recentFiles'),
-        select: $('recoveryDraft'),
-        open: $('recoveryOpen'),
-        remove: $('recoveryDelete'),
+        close: $('recentClose'),
+        list: $('recentList'),
+        message: $('recentMessage'),
         load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, recoveryId) : []),
+        onOpen: async (id) => {
+          if (await openProject(null, id)) recentPanel.dismiss();
+        },
+        onRemove: async (id) => {
+          if (!confirm('Permanently remove this local project and its edit history?')) return;
+          await autosave.enqueue(async () => {
+            await recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id));
+            await refreshRecoveryDrafts();
+            recoveryStatus('Recent project removed.');
+          });
+        },
         onError: recoveryError,
       });
       const refreshRecoveryDrafts = recentPanel.refresh;
@@ -1209,20 +1220,13 @@
           });
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
-          if (count) $('recoveryPanel').open = true;
           let previousId;
           try {
             previousId = sessionStorage.getItem('paint-recent-project');
           } catch {
             // Session restoration is optional.
           }
-          if (
-            previousId &&
-            !originalState &&
-            !gesture &&
-            !loadingProject &&
-            [...$('recoveryDraft').options].some((option) => option.value === previousId)
-          ) {
+          if (previousId && !originalState && !gesture && !loadingProject && recentPanel.has(previousId)) {
             await openProject(null, previousId);
           }
           if (!originalState)
@@ -1247,19 +1251,6 @@
           recoveryStatus('Autosave paused. Existing recent projects are retained.');
         }
       };
-      $('recoveryOpen').onclick = () => {
-        const id = $('recoveryDraft').value;
-        if (id) openProject(null, id);
-      };
-      $('recoveryDelete').onclick = () => {
-        const id = $('recoveryDraft').value;
-        if (!id || !confirm('Permanently remove this local project and its edit history?')) return;
-        autosave.enqueue(async () => {
-          await recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id));
-          await refreshRecoveryDrafts();
-          recoveryStatus('Recent project removed.');
-        });
-      };
       $('resetOriginal').onclick = () => {
         if (!originalState || gesture || loadingProject) return;
         settleOpacity();
@@ -1268,6 +1259,7 @@
         restore(originalState);
         clearMask();
         remember(before);
+        recentPanel.dismiss();
         say('Reverted to original. Undo restores your edits.');
         void flushRecovery();
       };
@@ -1322,6 +1314,7 @@
                 : 'Legacy draft opened. Its recovered state is the new original.'
               : 'Layered project opened.',
           );
+          return true;
         } catch (err) {
           say(err.message || 'Could not open project.');
         } finally {
@@ -3857,7 +3850,8 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
-        if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if (aiDialog.open || upscaleDialog.open || $('recoveryPanel').open || e.isComposing || e.defaultPrevented)
+          return;
         if (key === 'alt' && !exportDialog.open && !e.target.closest('input,textarea,select,[contenteditable]')) {
           e.preventDefault();
           syncModifiers(e);
