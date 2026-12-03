@@ -1,5 +1,5 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
-import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
+import { hasSignalOutput, signalInputCapacity, SIGNAL_FAN_OUT } from './machine-ports.ts';
 import { chooseWireRole } from './machine-wire-roles.ts';
 import { wireBudget } from './machine-inventory.ts';
 
@@ -31,6 +31,7 @@ export function circuitRunIssue(design: Blueprint, level: number): string | unde
   if (wires.length > wireBudget(level)) return 'Remove excess signal wires before running.';
   const parts = new Map(design.parts.map((part) => [part.id, part]));
   const incoming = new Map<string, number>();
+  const outgoing = new Map<string, number>();
   const pairs = new Set<string>();
   const admitted: Link[] = [];
   for (const wire of wires) {
@@ -38,6 +39,9 @@ export function circuitRunIssue(design: Blueprint, level: number): string | unde
     const a = parts.get(from);
     const b = parts.get(to);
     const count = (incoming.get(to) ?? 0) + 1;
+    const fanOut = (outgoing.get(from) ?? 0) + 1;
+    if (fanOut > SIGNAL_FAN_OUT) return 'Signal output exceeds 16 wires. Split the circuit with relays.';
+    outgoing.set(from, fanOut);
     const pair = from + ':' + to;
     if (!a || !b || from === to || !hasSignalOutput(a.kind) || count > signalInputCapacity(b.kind) || pairs.has(pair))
       return 'Repair invalid or duplicate signal inputs before running.';

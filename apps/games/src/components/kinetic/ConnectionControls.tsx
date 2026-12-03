@@ -35,6 +35,11 @@ export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
       <div class="field">
         Wires <output id="wire-count">{model.wires}</output>
       </div>
+      {model.outputs ? (
+        <div class="field">
+          Selected output <output>{model.outputs}</output>
+        </div>
+      ) : null}
       <div class="field">
         Drives <output id="transmission-count">{model.drives}</output>
       </div>

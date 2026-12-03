@@ -45,6 +45,16 @@ export function validateProject(p, limits) {
     w * h * layers.length > limits.maxLayerPixels
   )
     throw Error('Invalid project dimensions or layer count.');
+  const keys = new Set();
+  for (const layer of layers) {
+    if (layer?.layerKey === undefined) continue;
+    if (!validLayerKey(layer.layerKey) || keys.has(layer.layerKey)) throw Error('Invalid or duplicate layer identity.');
+    keys.add(layer.layerKey);
+  }
+}
+
+function validLayerKey(key) {
+  return typeof key === 'string' && /^[a-f0-9]{32}$/.test(key);
 }
 
 export function validateLayer(m, blendModes, recovery) {
@@ -71,6 +81,7 @@ export function layerMetadata(m) {
     opacity: m.opacity,
     blend: m.blend,
     text: validText(m.text) ? m.text : null,
+    ...(validLayerKey(m.layerKey) ? { layerKey: m.layerKey } : {}),
     ...objectMetadata(m),
   };
 }

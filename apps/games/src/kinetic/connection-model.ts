@@ -1,4 +1,5 @@
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
+import { SIGNAL_FAN_OUT, hasSignalOutput } from '../shared/machine-ports.ts';
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
@@ -26,6 +27,10 @@ export function connectionModel(s: ConnectionState) {
           (port) => !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
         )
       : [];
+  const outputs =
+    p && hasSignalOutput(p.kind)
+      ? s.design.links.filter((link) => link.type === 'wire' && link.from === p.id).length + ' / ' + SIGNAL_FAN_OUT
+      : '';
   const transmissions = s.design.links.filter(isTransmission);
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
   const invalid = transmissions.some((link) => {
@@ -41,6 +46,7 @@ export function connectionModel(s: ConnectionState) {
   });
   return {
     namedPorts,
+    outputs,
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),
     label: first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part',

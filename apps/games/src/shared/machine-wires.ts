@@ -2,7 +2,7 @@ import { chooseWireRole, validNamedPort } from './machine-wire-roles.ts';
 import { closesCombinationalCycle } from './machine-circuit-validation.ts';
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
 import { isTransmission, transmissionLink } from './machine-transmission-rules.ts';
-import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
+import { hasSignalOutput, signalInputCapacity, SIGNAL_FAN_OUT } from './machine-ports.ts';
 import { isHoist, isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
 import { makeSpringLink } from './machine-spring-rules.ts';
@@ -52,6 +52,7 @@ export function makeConnection(
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;
+    if (links.filter((l) => l.type === 'wire' && l.from === from.id).length >= SIGNAL_FAN_OUT) return undefined;
     const maxInputs = signalInputCapacity(to.kind);
     if (links.filter((l) => l.type === 'wire' && l.to === to.id).length >= maxInputs) return undefined;
     if (links.some((l) => l.type === 'wire' && l.from === from.id && l.to === to.id)) return undefined;

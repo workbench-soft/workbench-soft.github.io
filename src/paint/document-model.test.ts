@@ -45,6 +45,7 @@ describe('Paint document model', () => {
     const original = factory.create(factory.nextName, 10, 20);
     expect(original).toEqual({
       id: 1,
+      layerKey: expect.stringMatching(/^[a-f0-9]{32}$/),
       name: 'Layer 1',
       canvas: { width: 10, height: 20 },
       visible: true,
@@ -56,6 +57,8 @@ describe('Paint document model', () => {
     const copy = factory.duplicate(source);
     expect(copy).toMatchObject({ id: 2, name: 'Layer 1 copy', locked: false, text: 'editable' });
     expect(copy).not.toHaveProperty('objectSourceKey');
+    expect(copy.layerKey).toMatch(/^[a-f0-9]{32}$/);
+    expect(copy.layerKey).not.toBe(original.layerKey);
     expect(copy.canvas).toBe(original.canvas);
     expect(source).toMatchObject({ locked: true, objectSourceKey: 'source' });
     expect(factory.nextName).toBe('Layer 3');
