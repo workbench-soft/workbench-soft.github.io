@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { type Kind } from '../../shared/machine.ts';
+import type { Kind } from '../../shared/machine.ts';
 import { libraryMatches, type LibraryFilter, type LibraryRow } from '../../kinetic/library-model.ts';
 import { PartTile } from './PartTile.tsx';
 import {
@@ -24,9 +24,10 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
   const [scope, setScope] = useState<LibraryScope>('all');
   const allowedKinds = scope === 'all' ? null : new Set(preferences[scope]);
   const visible = rows.filter((row) => libraryMatches(row, filter) && (!allowedKinds || allowedKinds.has(row.kind)));
-  const ordered = scope === 'recent'
-    ? [...rows].sort((a, b) => preferences.recent.indexOf(a.kind) - preferences.recent.indexOf(b.kind))
-    : rows;
+  const ordered =
+    scope === 'recent'
+      ? [...rows].sort((a, b) => preferences.recent.indexOf(a.kind) - preferences.recent.indexOf(b.kind))
+      : rows;
   const remember = (kind: Kind) => {
     const next = rememberPart(preferences, kind);
     setPreferences(next);
