@@ -26,13 +26,19 @@ describe('Paint module boundaries', () => {
     }
   });
 
-  it('loads actual module workers instead of serializing executable functions', () => {
+  it('loads the same external engine from the HTML shell', () => {
     const html = readFileSync(new URL('index.html', root), 'utf8');
+    expect(html).toContain('<script type="module" src="./editor-engine.js"></script>');
+    expect(html).not.toContain('function renderDocument(');
+  });
+
+  it('loads actual module workers instead of serializing executable functions', () => {
+    const engine = readFileSync(new URL('editor-engine.js', root), 'utf8');
     for (const name of ['inpaint-worker.js', 'upscale-worker.js']) {
-      expect(html).toContain("new Worker(new URL('./" + name + "', location.href), { type: 'module' })");
+      expect(engine).toContain("new Worker(new URL('./" + name + "', location.href), { type: 'module' })");
       expect(readFileSync(new URL(name, root), 'utf8')).toContain('self.onmessage');
     }
-    expect(html).not.toContain('localInpaint.toString()');
-    expect(html).not.toContain('fn.toString()');
+    expect(engine).not.toContain('localInpaint.toString()');
+    expect(engine).not.toContain('fn.toString()');
   });
 });

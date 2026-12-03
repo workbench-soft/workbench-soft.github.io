@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { separateObjectPixels } from '../../public/paint/modules/selection-move.js';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 
 describe('Selection move with background repair', () => {
   it('moves foreground only, preserves holes and repairs the original position', () => {
@@ -33,9 +33,9 @@ describe('Selection move with background repair', () => {
 });
 
 describe('Alt temporary tool', () => {
-  const code = html.slice(
-    html.indexOf('      function syncTemporaryTool('),
-    html.indexOf('      function trackClonePointer('),
+  const code = engine.slice(
+    engine.indexOf('function syncTemporaryTool('),
+    engine.indexOf('function trackClonePointer('),
   );
 
   function setup(initial: string, last = 'brush') {

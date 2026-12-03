@@ -6,7 +6,7 @@ import { seamRadius, matchInpaintSeam } from '../../public/paint/modules/inpaint
 import { localInpaint } from '../../public/paint/modules/inpaint.js';
 import { createInpaintDialogPort } from '../../public/paint/modules/inpaint-dialog-port.js';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 describe('Paint AI fill', () => {
   it('finds the exact selection including partially covered edge pixels', () => {
     const mask = new Uint8ClampedArray(4 * 3 * 4);
@@ -60,7 +60,7 @@ describe('Paint AI fill', () => {
       aiModeGuide: { textContent: '' },
     };
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
-    const code = html.slice(html.indexOf('      const nativeAiDialog ='), html.indexOf("      $('aiMode').onchange"));
+    const code = engine.slice(engine.indexOf('const nativeAiDialog ='), engine.indexOf("$('aiMode').onchange"));
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,
@@ -218,7 +218,7 @@ describe('Paint AI fill', () => {
       aiPromptField: { hidden: false },
       aiModeGuide: { textContent: '' },
     };
-    const code = html.slice(html.indexOf('      const nativeAiDialog ='), html.indexOf("      $('aiMode').onchange"));
+    const code = engine.slice(engine.indexOf('const nativeAiDialog ='), engine.indexOf("$('aiMode').onchange"));
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,

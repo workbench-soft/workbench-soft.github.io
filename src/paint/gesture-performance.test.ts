@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createGestureQueue } from '../../public/paint/modules/gesture-queue.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 
 function setupQueue() {
   const frames = new Map<number, () => void>();
@@ -62,6 +63,6 @@ describe('Paint accessible input', () => {
     expect(html).toContain('id="canvasHelp"');
     expect(html).toContain('aria-label="Rectangle selection · M"');
     expect(html).toContain('aria-label="Ellipse selection"');
-    expect(html).toContain("b.setAttribute('aria-keyshortcuts'");
+    expect(engine).toContain("b.setAttribute('aria-keyshortcuts'");
   });
 });

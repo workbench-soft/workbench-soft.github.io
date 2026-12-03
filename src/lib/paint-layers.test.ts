@@ -7,6 +7,7 @@ import { pixelBounds } from '../../public/paint/modules/pixel-bounds.js';
 import { validText } from '../../public/paint/modules/text-metadata.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 const worker = readFileSync(new URL('../../public/paint/smart-selection-worker.js', import.meta.url), 'utf8');
 
 describe('Paint smart object selection', () => {
@@ -30,15 +31,12 @@ describe('Paint smart object selection', () => {
     expect(html).toContain('for="smartX"');
     expect(html).toContain('for="smartY"');
     expect(html).toContain('id="smartCancel"');
-    expect(html).toContain('if (smartKeyboard(e)) return;');
-    expect(html).toContain("if (key === 'escape' && smartPending)");
+    expect(engine).toContain('if (smartKeyboard(e)) return;');
+    expect(engine).toContain("if (key === 'escape' && smartPending)");
   });
 
   it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {
-    const smart = html.slice(
-      html.indexOf('      function smartSelect('),
-      html.indexOf('      function liftSelection('),
-    );
+    const smart = engine.slice(engine.indexOf('function smartSelect('), engine.indexOf('function liftSelection('));
     expect(smart).toContain('smart-selection-worker.js');
     expect(smart).not.toContain('flood(');
     expect(smart).not.toContain('scope');
@@ -48,7 +46,7 @@ describe('Paint smart object selection', () => {
 });
 
 describe('Paint selection interaction', () => {
-  const modeCode = html.slice(html.indexOf('      function maskMode('), html.indexOf('      // Selection bounds'));
+  const modeCode = engine.slice(engine.indexOf('function maskMode('), engine.indexOf('// Selection bounds'));
 
   it('honors the visible selection mode on touch and mouse without modifiers', () => {
     for (const tool of ['smart', 'wand', 'rectSelect']) {
@@ -74,10 +72,7 @@ describe('Paint selection interaction', () => {
   });
 
   it('invalidates pending AI selection when changing layers, including switching back', () => {
-    const layerCode = html.slice(
-      html.indexOf('      function selectLayer('),
-      html.indexOf('      function moveLayer('),
-    );
+    const layerCode = engine.slice(engine.indexOf('function selectLayer('), engine.indexOf('function moveLayer('));
     const context = {
       gesture: null,
       loadingProject: false,
