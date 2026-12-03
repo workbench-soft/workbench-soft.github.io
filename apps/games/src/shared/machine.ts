@@ -15,6 +15,7 @@ export type Part = {
   driveSpeed?: number;
   driveTorque?: number;
   springFrequency?: number;
+  springDamping?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
