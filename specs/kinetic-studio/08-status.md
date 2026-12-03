@@ -226,14 +226,68 @@ Recent exact evidence (Games / browser PR run IDs):
 - #641: 47219900938 / 47219901042; merge
   `7d07477fcad50a6904e124caa3e605cfa6c49733`.
 
-W02 remains PARTIAL: #644 extends loaded rope and transmission chain
-acceptance (pending CI at this cut). Latest runtime deployment and live
-production smoke need confirmation. Existing authored goals retain legacy
-kind-based evidence where applicable; generated reference corpus is W06.
-The authored progress compatibility contract is not a storage migration
-or historical solver implementation; W09/W10 own persistence and protocol
-integration. Full catalogue metadata, compound-body cost accounting and
-cross-workstream acceptance still require review. Do not close #380.
+Further merged slices (Games / browser PR run IDs):
+
+- #644: 12-axle chain, load and rope stability; 47220543438 / 47220543240;
+  merge `de2fd68161507457ff47c4e9ecc06e143f91237b`.
+- #646: actual native body/constraint counts; 47220890697 / 47220890624;
+  merge `756fab2322e302b8cffacec93fb07083d2ef2d09`.
+- #648: catalog geometry/material/port/parameter metadata and effective
+  inspector settings; 47221682903 / 47221682929;
+  merge `ebb576585cc51a2876c932cc7d49ff6604031c7d`.
+- #649: conservative resource reservations and pre-run guard;
+  47222030441 / 47222030430; merge `1206aef35564b6c2e233bcaf2ef7863dccae14b8`.
+- #651: mechanism actions and orientation; 47222154280 / 47222154377;
+  merge `b159672f5dbcb8fbb47e421b91396958ac35907b`.
+- #652: authored example coverage index, including missing kinds;
+  47222454814 / 47222454858; merge `7cf8188513ecfd24ba070046227869533833bc47`.
+- #654: all instance parameter protocol/backup/receipt/hash acceptance;
+  47222628478 / 47222628519; merge `0ee78ec13c08b698b973032db227a9978ddb6485`.
+- #655: legacy Gravity/Remix/Power reference verification contract;
+  47222995368 / 47222995251; merge `62911e42dc5bb1da99faa2c5fea75f80522b84f9`.
+
+Confirmed cumulative post-merge workflows (Games / Pages):
+
+- #641: 47220320450 / 47220320398 (includes #638 and #639).
+- #646: 47221474697 / 47221475146.
+- #648: 47221957954 / 47221957949.
+- #651: 47222492594 / 47222492584 (includes #649).
+- #654: 47223065870 / 47223065764.
+- #655: 47223329983 / 47223329998.
+
+Acceptance and ownership boundaries:
+
+- M01: versioned catalog metadata, native collision geometry, typed ports,
+  validated parameters, editor actions and run lifecycle implemented.
+  Resource reservation counts auxiliary bodies and potential joints;
+  actual world counts are measured. The 720/720 caps preserve the
+  existing 240-part/240-link envelope, not a measured device benchmark.
+  Per-kind example index exists, but missing examples are not waived.
+  Actual per-kind audio mapping and localized text need W08/W13 review.
+- M02: fixed-step solver, numerical material tests, CCD, 12-axle chain,
+  loaded rope and 100 reset acceptance passed. Pre-run overlap warning
+  #657 is pending final CI. It is advisory and checks committed geometry.
+  Finite-state/force and collision-exemption regressions remain ongoing
+  requirements as W03/W04 extend the catalogue.
+- C04: current authored corpus verified twice through the authoritative
+  solver; representative published seeds verified in each legacy
+  generated namespace. Stable seed ranges and authored IDs preserved.
+  Versioned failure recipes include bounded episode traces. Exact
+  ID/port evidence supports ordered routes, duration and forbidden
+  events, but legacy kind-based goals still exist. Their migration
+  must preserve historical mission behavior and completion credit.
+  Every served generated seed is not yet publication-gated (W06).
+  Bounded alternative search and custom authoring validation remain
+  dependent on W06/W12.
+- W09/W10: parameter signatures, edit envelopes, room/backup schemas
+  and checkpoint compatibility share validation and tested roundtrips.
+  Authored progress identity is not a persisted credit migration or
+  historical solver implementation. Integrate with durable progress.
+- Production: the cumulative workflow runs above passed; manual
+  production/device acceptance and the final #657 deploy are unverified.
+
+W02 remains PARTIAL. Do not close #380 until the open normative criteria
+and relevant integration/production acceptance are verified.
 
 ## Что остаётся
 
