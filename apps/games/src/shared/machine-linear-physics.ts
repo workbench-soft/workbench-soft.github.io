@@ -1,6 +1,9 @@
 import { PrismaticJoint, type Body, type World } from 'planck';
 import type { PartSpec } from './machine-materials.ts';
 
+const sliders = new WeakMap<Body, PrismaticJoint>();
+export const slideJoint = (body: Body) => sliders.get(body);
+
 export function attachSlide(
   world: World,
   body: Body,
@@ -11,7 +14,7 @@ export function attachSlide(
   const anchor = body.getWorldCenter();
   const ground = world.createBody({ position: anchor });
   const axis = { x: Math.cos(angle), y: Math.sin(angle) };
-  world.createJoint(
+  const joint = world.createJoint(
     new PrismaticJoint(
       {
         enableLimit: true,
@@ -27,4 +30,5 @@ export function attachSlide(
       axis,
     ),
   );
+  if (joint) sliders.set(body, joint);
 }

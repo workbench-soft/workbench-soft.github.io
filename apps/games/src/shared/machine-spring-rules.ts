@@ -12,6 +12,7 @@ function springAnchor(a: Part, b: Part) {
 }
 
 export function validSpringEndpoints(a: Part, b: Part) {
+  if (PARTS[a.kind].rack || PARTS[b.kind].rack) return false;
   const anchor = springAnchor(a, b);
   if (anchor) return loosePayload(anchor === a ? b : a);
   return !(PARTS[a.kind].fixed && PARTS[b.kind].fixed);

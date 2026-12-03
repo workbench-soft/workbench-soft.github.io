@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { paintRackConnection } from './rack-overlay.ts';
 import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
 import { paintHoistLink } from './hoist-overlay.ts';
@@ -15,6 +16,10 @@ export function paintConnections(s: EditorState) {
     const a = s.current.get(l.from);
     const b = s.current.get(l.to);
     if (!a || !b) continue;
+    if (l.type === 'rack') {
+      paintRackConnection(g, a, b, s.design.parts, s.scale);
+      continue;
+    }
     if (isTransmission(l)) {
       const disengaged = [a, b].some((p) => PARTS[p.kind].clutch && !s.signals.has(p.id));
       paintTransmission(g, a, b, l, s.scale, disengaged);

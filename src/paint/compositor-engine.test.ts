@@ -50,6 +50,19 @@ describe('Paint compositor engine', () => {
     expect(ctx.restore).toHaveBeenCalledOnce();
   });
 
+  it('restores the layer compositor state even when a layer cannot be drawn', () => {
+    const ctx = context();
+    ctx.drawImage.mockImplementationOnce(() => {
+      throw Error('draw failed');
+    });
+    expect(() =>
+      renderLayersToCanvas(ctx as unknown as CanvasRenderingContext2D, { width: 20, height: 20 }, [
+        { visible: true, opacity: 0.5, blend: 'multiply', canvas: {} as HTMLCanvasElement },
+      ]),
+    ).toThrow('draw failed');
+    expect(ctx.restore).toHaveBeenCalledOnce();
+  });
+
   it('reuses one scratch surface for masked strokes and skips empty regions', () => {
     const scratch = context();
     const surface = { width: 0, height: 0, getContext: () => scratch };

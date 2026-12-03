@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/brush-feather.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
 
 // Use maximum coverage within a gesture rather than stacking translucent dabs.
