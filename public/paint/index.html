@@ -244,7 +244,13 @@
             <path d="m9 12 3-5 3 5-3 5z" /></svg
           ><span>Smart select</span><kbd>Q</kbd>
         </button>
-        <button id="aiInpaint" data-tool="inpaint" aria-pressed="false" aria-label="Inpaint brush · I" title="Inpaint brush · I">
+        <button
+          id="aiInpaint"
+          data-tool="inpaint"
+          aria-pressed="false"
+          aria-label="Inpaint brush · I"
+          title="Inpaint brush · I"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -491,14 +497,16 @@
           </select>
         </label>
         <div id="inpaintOptions" hidden>
-          <label>Mask mode
+          <label
+            >Mask mode
             <select id="inpaintMaskMode">
               <option value="add">Add to mask</option>
               <option value="subtract">Erase from mask</option>
               <option value="move">Move mask</option>
             </select>
           </label>
-          <label>Edge feather
+          <label
+            >Edge feather
             <input id="inpaintFeather" type="range" min="0" max="64" value="8" />
             <output id="inpaintFeatherValue">8 px</output>
           </label>
@@ -789,7 +797,14 @@
         refreshDragModifiers as refreshGestureModifiers,
       } from './modules/gesture-modifiers.js';
       import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
-      import { beginMaskGesture, strokeMask, previewMaskStroke, previewMaskTransform, restoreMask, featherMask } from './modules/inpaint-mask.js';
+      import {
+        beginMaskGesture,
+        strokeMask,
+        previewMaskStroke,
+        previewMaskTransform,
+        restoreMask,
+        featherMask,
+      } from './modules/inpaint-mask.js';
       import { showInpaintPopover } from './modules/inpaint-popover.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
@@ -1685,7 +1700,10 @@
         cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
         const hover = hoverPoint();
-        const raw = clonePointer && (active || (tool === 'inpaint' && $('inpaintMaskMode').value !== 'move')) ? point(clonePointer) : null;
+        const raw =
+          clonePointer && (active || (tool === 'inpaint' && $('inpaintMaskMode').value !== 'move'))
+            ? point(clonePointer)
+            : null;
         const p = raw && ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.last : (hover ?? raw);
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
         const panning = space || gesture?.kind === 'pan' || touchNavigation;
@@ -1727,7 +1745,8 @@
         if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
         else if (moving) stage.style.cursor = 'grabbing';
         else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-        else if (tool === 'transform' || (tool === 'inpaint' && $('inpaintMaskMode').value === 'move')) stage.style.cursor = 'move';
+        else if (tool === 'transform' || (tool === 'inpaint' && $('inpaintMaskMode').value === 'move'))
+          stage.style.cursor = 'move';
         else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
         if (updateHandles) {
           refreshSelectionHandles();
@@ -1868,7 +1887,10 @@
       }
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
-        const b = gesture?.kind === 'resize' || gesture?.kind === 'inpaintMaskTransform' ? gesture.target || gesture.bounds : selectionBounds;
+        const b =
+          gesture?.kind === 'resize' || gesture?.kind === 'inpaintMaskTransform'
+            ? gesture.target || gesture.bounds
+            : selectionBounds;
         handles.hidden =
           !b ||
           !(selections.has(tool) || ['wand', 'smart', 'inpaint'].includes(tool)) ||
@@ -2507,14 +2529,19 @@
         const handle = target.closest('[data-corner]');
         if (tool === 'inpaint') {
           if (!canEdit() || aiRequest) {
-            say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
+            say(
+              aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.',
+            );
             return;
           }
           const mode = $('inpaintMaskMode').value;
           const corner = handle?.dataset.corner;
           const b = selectionBounds;
-          if ((corner || mode === 'move') && (!b || (!corner &&
-              (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)))) return;
+          if (
+            (corner || mode === 'move') &&
+            (!b || (!corner && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)))
+          )
+            return;
           gesture = beginMaskGesture(mask, layer, b, p, mode, corner, value('size'));
           gesture.pointerId = e.pointerId;
           stage.setPointerCapture(e.pointerId);
@@ -2971,7 +2998,10 @@
       });
       viewport.addEventListener('contextmenu', (e) => e.preventDefault());
       function deleteSelection() {
-        if (tool === 'inpaint') { clearMask(); return; }
+        if (tool === 'inpaint') {
+          clearMask();
+          return;
+        }
         if (gesture || !selected) {
           say('Select an area before deleting.');
           return;
@@ -3238,7 +3268,10 @@
       $('aiForm').onsubmit = async (event) => {
         event.preventDefault();
         if (aiRequest || gesture || $('aiGenerate').disabled) return;
-        if (!selected || !selectionBounds) { aiStatus('Paint a mask first.'); return; }
+        if (!selected || !selectionBounds) {
+          aiStatus('Paint a mask first.');
+          return;
+        }
         const gemini = $('aiMode').value === 'gemini';
         const prompt = $('aiPrompt').value.trim();
         if (gemini && (!prompt || $('aiGeminiOption').disabled || location.hostname !== '127.0.0.1')) return;
@@ -3259,9 +3292,10 @@
             selection = mc.getImageData(0, 0, w, h),
             bounds = aiSelectionBounds(selection.data, w, h);
           if (!bounds) throw new Error('The selection is empty.');
-          const coverage = aiFloating && value('inpaintFeather') > 0
-            ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
-            : selection.data;
+          const coverage =
+            aiFloating && value('inpaintFeather') > 0
+              ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
+              : selection.data;
           const texture = $('aiMode').value === 'texture';
           const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
           const side = Math.max(bounds.width, bounds.height) + pad * 2;
@@ -4104,7 +4138,13 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
-        if ((aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if (
+          (aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) ||
+          upscaleDialog.open ||
+          e.isComposing ||
+          e.defaultPrevented
+        )
+          return;
         if (key === 'alt' && !exportDialog.open && !e.target.closest('input,textarea,select,[contenteditable]')) {
           e.preventDefault();
           syncModifiers(e);
