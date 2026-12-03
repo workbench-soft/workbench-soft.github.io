@@ -1,6 +1,7 @@
 import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
+import { beginPartDrag } from '../../kinetic/library-drop.ts';
 
 type Props = {
   row: LibraryRow;
@@ -25,6 +26,14 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         title={PARTS[kind].detail ?? name}
         hidden={!visible}
         disabled={!canEdit || available === 0}
+        draggable={canEdit && available > 0 && visible}
+        onDragStart={(event) => {
+          if (!canEdit || !available || !visible || !beginPartDrag(event.dataTransfer, kind)) {
+            event.preventDefault();
+            return;
+          }
+          onSelect(kind);
+        }}
         onClick={() => onSelect(kind)}
       >
         <PartIcon kind={kind} />

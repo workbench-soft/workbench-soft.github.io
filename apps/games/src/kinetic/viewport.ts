@@ -16,7 +16,7 @@ export function zoom(s: EditorState, amount: number, x = s.width / 2, y = s.heig
   s.scale = next;
   s.invalidate();
 }
-export function world(s: EditorState, e: PointerEvent | WheelEvent) {
+export function world(s: EditorState, e: { clientX: number; clientY: number }) {
   const r = s.board.getBoundingClientRect();
   const x = (e.clientX - r.left - s.ox) / s.scale;
   const y = (e.clientY - r.top - s.oy) / s.scale;
