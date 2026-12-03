@@ -33,6 +33,7 @@ export function createRecentList(list, more, close, runAction) {
   let busy = false;
   const port = publishRecentRows(list, runAction, expand);
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
+  const currentList = () => list.ownerDocument.getElementById('recentList') || list;
   function render() {
     const visible = entries.slice(0, limit);
     const hasMore = visible.length < entries.length;
@@ -41,13 +42,15 @@ export function createRecentList(list, more, close, runAction) {
       port.setHasMore(hasMore);
       return;
     }
+    const before = currentList();
     const active = document.activeElement;
-    const focus = list.contains(active) ? active.dataset : null;
+    const focus = before.contains(active) ? active.dataset : null;
     port.update(visible, hasMore);
     if (!list.hasAttribute('data-paint-react')) renderNativeRows(list, visible, rendered);
     rendered = visible;
-    if (focus && !list.contains(document.activeElement)) {
-      const buttons = [...list.querySelectorAll('button')];
+    const after = currentList();
+    if (focus && !after.contains(document.activeElement)) {
+      const buttons = [...after.querySelectorAll('button')];
       const match = buttons.find(
         (button) => button.dataset.project === focus.project && button.dataset.action === focus.action,
       );
@@ -59,7 +62,7 @@ export function createRecentList(list, more, close, runAction) {
     const first = limit;
     limit += pageSize;
     render();
-    list.children[first]?.querySelector('button')?.focus();
+    currentList().children[first]?.querySelector('button')?.focus();
   }
   return {
     subscribe: port.subscribe,
