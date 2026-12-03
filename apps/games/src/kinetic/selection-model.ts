@@ -14,7 +14,7 @@ export type SelectionDetails = {
 export function selectionOptions(parts: Part[]): SelectionOption[] {
   return parts.map((part, i) => ({
     id: part.id,
-    label: (i + 1) + '. ' + PARTS[part.kind].name + (locked(part.id) ? ' (locked)' : ''),
+    label: i + 1 + '. ' + PARTS[part.kind].name + (locked(part.id) ? ' (locked)' : ''),
   }));
 }
 
