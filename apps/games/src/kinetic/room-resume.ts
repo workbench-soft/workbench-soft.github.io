@@ -2,7 +2,8 @@ import { privateRoom } from './room-address.ts';
 
 const KEY = 'kinetic-last-room-v1';
 
-export const validRoom = (value: string | null): value is string => !!value && (/^[a-f0-9]{24}$/.test(value) || privateRoom(value));
+export const validRoom = (value: string | null): value is string =>
+  !!value && (/^[a-f0-9]{24}$/.test(value) || privateRoom(value));
 
 export function roomFor(url: URL, recent: string | null, create: () => string): string {
   const explicit = url.searchParams.get('room');
