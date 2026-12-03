@@ -11,10 +11,13 @@ export function positionRecentDialog(dialog, trigger) {
 
 // Native fallback and React/Radix share the same busy guard and actions.
 export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow, subscribe = () => () => {} }) {
+  const owner = dialog.ownerDocument;
+  const nativeEvents = new AbortController();
+  const listen = (type, listener) => dialog.addEventListener(type, listener, { signal: nativeEvents.signal });
   let view = null;
   let opened = false;
   const isOpen = () => (view ? opened : dialog.open);
-  const getTrigger = () => dialog.ownerDocument?.getElementById('recentFiles') || trigger;
+  const getTrigger = () => owner?.getElementById('recentFiles') || trigger;
   const listeners = new Set();
   const notifyOpen = () => {
     for (const listener of listeners) listener();
@@ -58,15 +61,15 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
   }
   trigger.onclick = toggle;
   close.onclick = requestClose;
-  dialog.addEventListener('cancel', (event) => {
+  listen('cancel', (event) => {
     if (!canDismiss()) event.preventDefault();
   });
-  dialog.addEventListener('close', () => {
+  listen('close', () => {
     syncTrigger();
     notifyOpen();
     getTrigger().focus();
   });
-  dialog.addEventListener('click', (event) => {
+  listen('click', (event) => {
     if (event.target !== dialog) return;
     const { left, right, top, bottom } = dialog.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) requestClose();
@@ -80,6 +83,11 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
       claim();
       syncTrigger();
       window.removeEventListener('resize', position);
+      nativeEvents.abort();
+      close.onclick = null;
+      close = null;
+      dialog = null;
+      if (owner) trigger = null;
       return true;
     };
     registerPaintPort(target, 'recent-dialog', { register, requestClose, canDismiss, subscribe, rows, getTrigger });

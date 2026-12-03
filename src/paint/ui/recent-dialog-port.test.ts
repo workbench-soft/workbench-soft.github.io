@@ -43,6 +43,7 @@ describe('Paint recent modal bridge', () => {
       expect(port.register(show)).toBe(true);
       expect(port.register(show)).toBe(false);
       expect(claim).toHaveBeenCalledOnce();
+      expect(close.onclick).toBeNull();
       const openChanged = vi.fn();
       const stopOpen = popup.subscribeOpen(openChanged);
       expect(port.getTrigger()).toBe(trigger);
@@ -53,7 +54,11 @@ describe('Paint recent modal bridge', () => {
       pending = true;
       port.requestClose();
       expect(popup.isOpen()).toBe(true);
-      close.onclick();
+      const cancel = new Event('cancel', { cancelable: true });
+      native.dispatchEvent(cancel);
+      expect(cancel.defaultPrevented).toBe(false);
+      native.dispatchEvent(new Event('close'));
+      expect(trigger.focus).not.toHaveBeenCalled();
       expect(popup.isOpen()).toBe(true);
       popup.dismiss();
       expect(popup.isOpen()).toBe(false);
