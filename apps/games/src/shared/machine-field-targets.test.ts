@@ -21,7 +21,8 @@ describe('Kinetic spatial field candidates', () => {
     const radius = 5.5;
     const query = fieldTargets(world, entries, radius);
     for (let tick = 0; tick < 20; tick++) {
-      for (const origin of [{ x: 0, y: 0 }, { x: -5, y: -5 }, { x: 10, y: 10 }]) {
+      for (const coordinate of [0, -5, 10]) {
+        const origin = { x: coordinate, y: coordinate };
         const within = ({ body }: (typeof entries)[number]) => {
           const p = body.getPosition();
           return body.isDynamic() && Math.hypot(p.x - origin.x, p.y - origin.y) < radius;
