@@ -98,17 +98,20 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P05.1: Brush, pencil, eraser, feather, clone stamp (source/offset/soft edge), fill, eyedropper, shapes (outline/fill), color/alpha and editable text; verify pixel accuracy, transparency, edge quality, continuous strokes and undo.
 - P05.2: Mouse, touch, stylus/pressure where supported, modifiers and shortcuts; no input lag, dropped strokes or gesture conflicts. Preserve existing behavior and add regression tests for gaps.
+- P05 evidence (partial): #520 clone maximum coverage; #526 hard-stroke coverage; #544 editable text bounds; #608 bounded clone/brush reads and 7.68 MP browser fixture; #597 pen pressure for brush/pencil/eraser and simulated finger/pinch cancellation. These PRs passed Pages and Paint browser quality before merge. Physical stylus pressure, actual latency budgets, fill/eyedropper acceptance and shared tool parity remain open.
 - P05.3: Verify each tool's shared-mode integration with P15/P16 or explicitly disable unsupported operations until delivered.
 
 ### P06 — Selection and object transforms (P1; partial, audit and repair)
 
 - P06.1: Rectangle/free selection, magic and AI smart selection, add/subtract and feather; recognize complete disconnected illustrations and preserve antialiasing.
 - P06.2: Convert selection to layer; move/rotate/resize, align, reselect and re-edit objects. Restore background on moves; avoid ghost contours, preserve off-canvas pixels and original raster quality across repeated transforms.
+- P06 evidence (partial): #514 preserves original selection pixels on no-op resize and explicit smart-object provenance; #535 preserves off-canvas resize anchors; #562 keeps user-combined smart masks and deterministic inpaint stroke coverage. Pages and Paint browser quality passed before merge. Complete mask/segmentation and physical-device acceptance remain open.
 - P06.3: Test large images, alpha, bounds, undo/redo and dirty-region performance; validate local segmentation and worker fallback. Shared conflicts and immutable outputs belong to P16.
 
 ### P07 — Layer system (P1; partial, audit and repair)
 
 - P07.1 (partial): Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior. Layer commands and blend metadata merged in #475 (Pages 47077561221, browser 47077560810).
+- P07 evidence (partial): #549 rejects destructive merges with retained off-canvas content; #572 verifies all 16 blend modes, repeated dirty-region composition and transparent PNG parity in Chromium; #589 verifies a combined drawing/selection/layer/transform workflow, six Undo/Redo checkpoints and saved-project roundtrip. Pages and Paint browser quality passed before merge. Shared stable IDs and concurrency still depend on P11/P15/P16; integrated production/device acceptance is not yet verified.
 - P07.2: Cached thumbnails, stable keyed rows and targeted updates; persist full layer structure, IDs and content across save/reload. Test compositing and order changes.
 - P07.3: Coordinate stable shared IDs/order/properties and concurrency with P11/P16; do not implement a conflicting schema.
 
