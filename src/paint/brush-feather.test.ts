@@ -49,6 +49,23 @@ describe('Paint brush feather', () => {
     expect(split.pixels).toEqual(whole.pixels);
   });
 
+  it('keeps hard brush, pencil and eraser coverage independent of pointer sample count', () => {
+    for (const width of [1, 3, 20]) {
+      const whole = surface();
+      const split = surface();
+      const start = { x: 20.5, y: 32.25 };
+      const end = { x: 44.5, y: 32.25 };
+      paintFeatheredSegment(whole.ctx, start, end, width, '#123456', 0);
+      for (let x = start.x; x < end.x; x += 0.5) {
+        paintFeatheredSegment(split.ctx, { x, y: start.y }, { x: x + 0.5, y: start.y }, width, '#123456', 0);
+      }
+      paintFeatheredSegment(split.ctx, start, end, width, '#123456', 0);
+      expect(split.pixels).toEqual(whole.pixels);
+      expect(whole.alpha(32, 32)).toBeGreaterThan(0);
+      expect(whole.alpha(32, 44)).toBe(0);
+    }
+  });
+
   it('supports clicks and clips strokes at the canvas boundary', () => {
     const { ctx, alpha } = surface();
     const p = { x: 0.5, y: 0.5 };
