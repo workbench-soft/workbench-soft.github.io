@@ -8,6 +8,7 @@ export type Incoming =
       t: 'state';
       rev?: number;
       recoveryNotice?: string;
+      roomCompleted?: number;
       editProtocol?: number;
       design: Blueprint;
       live: Body[];
