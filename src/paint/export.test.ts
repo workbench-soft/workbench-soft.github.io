@@ -1,8 +1,10 @@
+import { awaitPaintPort } from '../../public/paint/modules/paint-port-registry.js';
+import type { RegisterExportView } from './ui/export-types';
 import { describe, expect, it, vi } from 'vitest';
 import { encodeExport, exportFilename, validExportSize } from '../../public/paint/modules/export-image.js';
 import { createExportController } from '../../public/paint/modules/export-controller.js';
 
-function setup() {
+function setup(eventTarget: EventTarget | null = null) {
   const fields = new Map();
   const field = (id: string) => {
     if (!fields.has(id)) fields.set(id, { value: '', checked: false, focus: vi.fn() });
@@ -43,6 +45,7 @@ function setup() {
     beforeOpen: () => {},
     say,
     saveBlob,
+    eventTarget,
   });
   const submit = () => field('exportForm').onsubmit({ preventDefault() {} });
   return { api, field, callbacks, saveBlob, say, dialog, submit };
@@ -76,6 +79,24 @@ describe('Paint image export', () => {
     expect(saveBlob).toHaveBeenCalledExactlyOnceWith(blob, 'Artwork.png');
     expect(dialog.open).toBe(false);
     expect(api.isBusy()).toBe(false);
+  });
+
+  it('registers the React export view directly and releases it on disposal', () => {
+    const target = new EventTarget();
+    const { api, dialog } = setup(target);
+    const show = vi.fn();
+    let dispose: (() => void) | undefined;
+    awaitPaintPort<RegisterExportView>(target, 'export-view', (register) => {
+      dispose = register(show);
+    });
+    api.open();
+    expect(show).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(false);
+    expect(api.isOpen()).toBe(true);
+    dispose?.();
+    expect(api.isOpen()).toBe(false);
+    api.open();
+    expect(dialog.open).toBe(true);
   });
 
   it('releases the temporary canvas even when the requested format is unsupported', async () => {

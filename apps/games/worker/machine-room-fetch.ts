@@ -1,3 +1,5 @@
+import { bootstrapFork } from './machine-private-fork.ts';
+import type { MachineRoomSession } from './machine-room-session.ts';
 import { personalCreditResponse } from './machine-credit-http.ts';
 import { membershipResponse } from './machine-member-admission.ts';
 import { admitRoomSocket } from './machine-member-socket.ts';
@@ -16,10 +18,12 @@ export async function fetchMachineRoom(
   peers: MachinePeers,
   storage: RoomStorage,
   sendState: (ws: WebSocket) => void,
+  session: MachineRoomSession,
 ): Promise<Response> {
   const path = new URL(request.url).pathname;
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
+    if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
     if (path.endsWith('/bootstrap')) return bootstrapPrivateRoom(request, members);
     const route = privateRoomRoute(path);
     if (!route) return new Response('Not found', { status: 404 });

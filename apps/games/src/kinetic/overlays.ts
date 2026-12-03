@@ -2,6 +2,7 @@ import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { paintConnections } from './wire-overlay.ts';
+import { paintSlideTracks } from './slide-overlay.ts';
 import { shape } from './shape.ts';
 import { snapPoint } from './grid-snap.ts';
 
@@ -46,6 +47,7 @@ export function paintGoals(s: EditorState) {
 }
 
 export function paintParts(s: EditorState, accelerated: boolean) {
+  paintSlideTracks(s);
   paintConnections(s);
   for (const p of s.current.values()) {
     const d = PARTS[p.kind];

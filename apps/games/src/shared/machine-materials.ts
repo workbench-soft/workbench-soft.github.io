@@ -14,10 +14,14 @@ export type PartSpec = {
   belt?: number;
   field?: 'magnet' | 'fan';
   pivot?: boolean;
+  pivotOffset?: number;
+  pivotLimit?: number;
+  slide?: { travel: number; speed?: number; force?: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
-  sensorMode?: 'momentary';
+  sensorMode?: 'momentary' | 'limit' | 'pressure';
+  sensorMass?: number;
   signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor';
 };
 

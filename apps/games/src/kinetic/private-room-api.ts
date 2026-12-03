@@ -1,3 +1,4 @@
+import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { isParticipant } from '../shared/machine-participant.ts';
 import { roomEndpoint, privateRoom } from './room-address.ts';
 
@@ -13,14 +14,23 @@ async function post(path: string, data: object = {}) {
   return response;
 }
 
-export async function createPrivateRoom() {
-  const response = await post('/games/ws/machine-private/create');
+async function createOwnedRoom(action: 'create' | 'fork', data: object = {}) {
+  const response = await post('/games/ws/machine-private/' + action, data);
   const result = await response.json();
   const room = 'p-' + result?.room;
   if (!privateRoom(room) || !isParticipant(result?.member) || result.member.role !== 'owner') {
     throw new Error('Invalid private room response.');
   }
   return room;
+}
+
+export function createPrivateRoom() {
+  return createOwnedRoom('create');
+}
+
+export function forkPrivateRoom(backup: BlueprintBackup) {
+  const { schemaVersion, catalogVersion, level, design } = backup;
+  return createOwnedRoom('fork', { schemaVersion, catalogVersion, level, design });
 }
 
 export async function createInvitation(room: string, role: 'editor' | 'viewer') {

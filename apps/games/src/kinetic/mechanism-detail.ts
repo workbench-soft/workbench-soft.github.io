@@ -1,4 +1,5 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { isLogicGate } from '../shared/machine-logic-gates.ts';
 import { paintHamster } from './hamster-detail.ts';
 import { paintRotor } from './transmission-detail.ts';
 
@@ -12,18 +13,23 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (['and', 'or', 'not', 'xor', 'nand', 'nor'].includes(d.signal ?? '')) {
+  if (isLogicGate(d.signal)) {
     g.font = 'bold 13px system-ui';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText(d.signal!.toUpperCase(), 0, 0);
+    g.fillText(d.signal.toUpperCase(), 0, 0);
   } else if (d.signal === 'sensor') {
-    g.setLineDash(d.sensorMode === 'momentary' ? [] : [4, 3]);
+    g.setLineDash(d.sensorMode ? [] : [4, 3]);
     g.beginPath();
     g.moveTo(-d.w / 2 + 5, 0);
     g.lineTo(d.w / 2 - 5, 0);
     g.stroke();
     g.setLineDash([]);
+    if (d.sensorMode === 'pressure' || d.sensorMode === 'limit') {
+      g.font = 'bold 10px system-ui';
+      g.textAlign = 'center';
+      g.fillText(d.sensorMode === 'pressure' ? '2 kg' : 'LIMIT', 0, -3);
+    }
   } else if (d.signal === 'timer') {
     g.beginPath();
     g.arc(0, 0, 12, 0, Math.PI * 2);
@@ -40,9 +46,14 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.lineTo(x - 4 * dir, 6);
       g.stroke();
     }
+  } else if (d.slide) {
+    g.beginPath();
+    g.moveTo(-d.w / 2 + 4, 0);
+    g.lineTo(d.w / 2 - 4, 0);
+    g.stroke();
   } else if (d.pivot) {
     g.beginPath();
-    g.arc(0, 0, 7, 0, Math.PI * 2);
+    g.arc(d.pivotOffset ?? 0, 0, 7, 0, Math.PI * 2);
     g.fill();
   } else if (d.field === 'magnet') {
     g.lineWidth = 8;

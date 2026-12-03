@@ -1,5 +1,6 @@
 import { type Body as PhysicsBody, Box, Circle, RevoluteJoint, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
+import { attachSlide } from './machine-linear-physics.ts';
 
 export const PPM = 40;
 export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
@@ -19,7 +20,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       angularDamping: 0.12,
     });
     body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
-      isSensor: part.signal === 'sensor',
+      isSensor: part.signal === 'sensor' && part.sensorMode !== 'limit' && part.sensorMode !== 'pressure',
       density: part.density ?? 1,
       friction: part.friction ?? 0.45,
       restitution: part.restitution ?? 0.18,
@@ -40,15 +41,13 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       );
       return { model, body, axle: axle ?? undefined };
     }
+    if (part.slide) attachSlide(world, body, model.a, part.slide, PPM);
     if (part.pivot) {
-      const axle = world.createBody({ position: body.getPosition() });
+      const anchor = body.getWorldPoint({ x: (part.pivotOffset ?? 0) / PPM, y: 0 });
+      const axle = world.createBody({ position: anchor });
+      const limit = part.pivotLimit ?? 1.25;
       world.createJoint(
-        new RevoluteJoint(
-          { enableLimit: true, lowerAngle: -1.25, upperAngle: 1.25 },
-          axle,
-          body,
-          body.getWorldCenter(),
-        ),
+        new RevoluteJoint({ enableLimit: true, lowerAngle: -limit, upperAngle: limit }, axle, body, anchor),
       );
     }
     return { model, body };

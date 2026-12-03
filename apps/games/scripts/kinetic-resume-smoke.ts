@@ -5,6 +5,9 @@ import { privateRoomSmoke } from './kinetic-private-room-smoke.ts';
 import { privateUiSmoke } from './kinetic-private-ui-smoke.ts';
 import { outboxSmoke } from './kinetic-outbox-smoke.ts';
 import { conflictSmoke } from './kinetic-conflict-smoke.ts';
+import { forkSmoke } from './kinetic-fork-smoke.ts';
+import { backupUiSmoke } from './kinetic-backup-ui-smoke.ts';
+import { autosaveSmoke } from './kinetic-autosave-smoke.ts';
 
 export async function resumeSmoke(page: Page) {
   const original = new URL(page.url());
@@ -32,4 +35,7 @@ export async function resumeSmoke(page: Page) {
   await privateUiSmoke(page);
   await outboxSmoke(page);
   await conflictSmoke(page);
+  await forkSmoke(page);
+  await backupUiSmoke(page);
+  await autosaveSmoke(page);
 }

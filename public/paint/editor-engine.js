@@ -22,6 +22,7 @@ import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
 import { encodeProject } from './modules/project-format.js';
+import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
@@ -75,7 +76,7 @@ import { extractSmartObject } from './modules/smart-object-extraction.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
-import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
+import { selectionPath, shape } from './modules/drawing-paths.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
@@ -164,8 +165,6 @@ let tool = 'brush',
   commandHeld = false,
   clonePointer = null,
   gesture = null,
-  history = [],
-  future = [],
   space = false;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const viewportMotion = createViewportMotion({
@@ -187,7 +186,8 @@ let smartSelectionLayer = null;
 let smartPickedLayer = null;
 const hoverLock = { axis: null };
 const touches = new Map();
-const resizeHistory = new WeakSet();
+const history = createHistory();
+const resizeHistory = history.resized;
 let pinch = null;
 let touchNavigation = false;
 let pendingTouch = null;
@@ -547,8 +547,8 @@ const autosave = createAutosaveController({
     generation: documentGeneration,
     revision,
     activeId,
-    past: history,
-    next: future,
+    past: history.past,
+    next: history.next,
     enabled: recoveryView.getSnapshot().enabled,
     ready: recoveryReady,
     gesture,
@@ -666,8 +666,7 @@ async function openProject(file, draftId = null) {
     resetCanvas(current.width, current.height);
     restore(current);
     originalState = baseline;
-    history = past;
-    future = next;
+    history.replace(past, next);
     projectName = record?.name || file?.name || 'Recovered artwork';
     if (draftId) {
       recoveryId = draftId;
@@ -697,8 +696,7 @@ async function openProject(file, draftId = null) {
   }
 }
 function refreshHistory() {
-  const canUndo = history.length > 0,
-    canRedo = future.length > 0;
+  const { canUndo, canRedo } = history;
   fileCommandPort?.setHistory(canUndo, canRedo);
   if (!$('undo').hasAttribute('data-paint-react')) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
 }
@@ -711,9 +709,7 @@ function remember(before) {
     recoveryView.update({ canReset: true });
   }
   revision = Symbol();
-  history.push(before);
-  future = [];
-  trimHistory(history, layers, undefined, undefined, rasterTransforms.retained);
+  history.remember(before, (states) => trimHistory(states, layers, undefined, undefined, rasterTransforms.retained));
   refreshHistory();
   refreshDirtyState();
 }
@@ -740,8 +736,7 @@ function resetCanvas(w, h) {
   source = null;
   sampling = false;
   updateGuide();
-  history = [];
-  future = [];
+  history.reset();
   refreshHistory();
   markSaved();
   renderDocument();
@@ -779,25 +774,19 @@ function restore(state) {
 function undo() {
   if (gesture || loadingProject) return;
   settleOpacity();
-  if (!history.length) return;
-  const state = history.pop();
-  const current = documentState();
-  if (resizeHistory.has(state)) resizeHistory.add(current);
-  future.push(current);
-  restore(state);
-  if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
+  const change = history.undo(documentState);
+  if (!change) return;
+  restore(change.state);
+  if (change.clearMask) clearMask();
   refreshHistory();
 }
 function redo() {
   if (gesture || loadingProject) return;
   settleOpacity();
-  if (!future.length) return;
-  const state = future.pop();
-  const current = documentState();
-  if (resizeHistory.has(state)) resizeHistory.add(current);
-  history.push(current);
-  restore(state);
-  if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
+  const change = history.redo(documentState);
+  if (!change) return;
+  restore(change.state);
+  if (change.clearMask) clearMask();
   refreshHistory();
 }
 function localPoint(e) {
@@ -1846,8 +1835,8 @@ function composite(before, erase, opacity, region = null) {
   renderDocument(region);
 }
 function freehandStroke(a, b, g) {
-  if (g.kind === 'brush' && g.feather > 0) paintFeatheredSegment(lc, a, b, g.width, g.color, g.feather);
-  else stroke(lc, a, b, g.width, g.color);
+  const feather = g.kind === 'brush' ? g.feather : 0;
+  paintFeatheredSegment(lc, a, b, g.width, g.color, feather);
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function start(e) {
@@ -3487,7 +3476,7 @@ fileCommandPort = publishFileCommandPort(
     undo,
     redo,
   },
-  { canUndo: history.length > 0, canRedo: future.length > 0 },
+  { canUndo: history.canUndo, canRedo: history.canRedo },
 );
 layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
 aiDialog.publish(document, inpaintActions, aiFormState);

@@ -1,5 +1,6 @@
 import type { Body, Kind, Part } from './machine.ts';
-import type { Goal } from './machine-level-types.ts';
+import type { Goal, Level } from './machine-level-types.ts';
+import { hasPhysicsEvidence } from './machine-physics-events.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
 import { drivenThrough } from './machine-transmission-evidence.ts';
 import { getLevel } from './machine-levels.ts';
@@ -35,12 +36,22 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
 
 export function reached(index: number, parts: Part[], contacted: Contacted = () => false): boolean {
   const level = getLevel(index);
-  if (!level) return false;
+  return !!level && evaluateLevelGoals(level, parts, contacted);
+}
+
+export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Contacted = () => false): boolean {
   const accumulate = level.completion === 'accumulate';
   // Only actual simulation arrays can accumulate a win; blueprint previews are pure.
   if (accumulate && !parts.every((part) => 'vx' in part)) return false;
   const done = (accumulate && progress.get(parts)) || new Set<number>();
-  for (const [i, goal] of level.goals.entries()) if (matches(goal, parts, contacted)) done.add(i);
+  for (const [i, goal] of level.goals.entries()) {
+    if (goal.evidence !== undefined && !hasPhysicsEvidence(parts as Body[], goal.evidence)) {
+      // A later forbidden event or truncated trace invalidates even a previously accumulated goal.
+      done.delete(i);
+      continue;
+    }
+    if (matches(goal, parts, contacted)) done.add(i);
+  }
   progress.set(parts, done);
   return done.size === level.goals.length;
 }

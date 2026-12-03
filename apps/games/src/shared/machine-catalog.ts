@@ -1,3 +1,5 @@
+import { LINEAR_PARTS } from './machine-linear-catalog.ts';
+import { LEVERS } from './machine-lever-catalog.ts';
 import { TRANSMISSIONS } from './machine-transmission-catalog.ts';
 import { CIRCUIT_PARTS } from './machine-circuit-catalog.ts';
 import { motor, payload, structure, type PartSpec } from './machine-materials.ts';
@@ -28,6 +30,10 @@ export const PARTS = {
   shortBeam: structure('Short beam', 80, 16, '#93afc6'),
   longBeam: structure('Long beam', 230, 18, '#b1c3d3'),
   wall: structure('Wall', 22, 150, '#adb9cb'),
+  ropeAnchor: {
+    ...structure('Rope anchor', 24, 24, '#d9b87e', 0.45, 0.18, true),
+    detail: 'Connect to a loose payload. The rope keeps its original maximum length and never pushes.',
+  } as PartSpec,
   peg: structure('Steel peg', 28, 28, '#cfdfef', 0.3, 0.2, true),
   post: structure('Rubber post', 45, 45, '#e6a1b1', 0.8, 0.7, true),
   trampoline: structure('Trampoline', 120, 18, '#eeb38d', 0.7, 0.95),
@@ -75,6 +81,8 @@ export const PARTS = {
     category: 'Structure',
     detail: 'A longer balanced lever with a central pivot.',
   } as PartSpec,
+  ...LEVERS,
+  ...LINEAR_PARTS,
   ...CIRCUIT_PARTS,
   ...TRANSMISSIONS,
 } as const;

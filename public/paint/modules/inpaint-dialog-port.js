@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { showInpaintPopover } from './inpaint-popover.js';
 
 export function createInpaintDialogPort(native, title) {
@@ -40,10 +41,7 @@ export function createInpaintDialogPort(native, title) {
         view = show;
         return true;
       };
-      target.addEventListener('paint:request-inpaint-dialog', (event) =>
-        event.detail?.({ register, actions, formState, cancel: actions.cancel }),
-      );
-      target.dispatchEvent(new Event('paint:inpaint-dialog-ready'));
+      registerPaintPort(target, 'inpaint-dialog', { register, actions, formState, cancel: actions.cancel });
     },
   };
 }

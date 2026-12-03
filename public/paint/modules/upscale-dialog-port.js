@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 // Keep modal state independent of the native or React presentation.
 export function createUpscaleDialogPort(native) {
   let view = null;
@@ -24,10 +26,7 @@ export function createUpscaleDialogPort(native) {
         view = show;
         return true;
       };
-      target.addEventListener('paint:request-upscale-dialog', (event) =>
-        event.detail?.({ register, cancel, actions, modelView, feedback, settings, result }),
-      );
-      target.dispatchEvent(new Event('paint:upscale-dialog-ready'));
+      registerPaintPort(target, 'upscale-dialog', { register, cancel, actions, modelView, feedback, settings, result });
     },
   };
 }
