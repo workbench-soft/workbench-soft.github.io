@@ -15,10 +15,12 @@ const routes = {
 };
 const server = createServer(async (req, res) => {
   const staticAsset = /^\/paint\/(modules\/[a-z0-9-]+\.js|styles\/[a-z0-9-]+\.css)$/.exec(req.url);
-  const route = routes[req.url] || (staticAsset && [
-    'public/paint/' + staticAsset[1],
-    staticAsset[1].endsWith('.css') ? 'text/css' : 'text/javascript',
-  ]);
+  const route =
+    routes[req.url] ||
+    (staticAsset && [
+      'public/paint/' + staticAsset[1],
+      staticAsset[1].endsWith('.css') ? 'text/css' : 'text/javascript',
+    ]);
   if (!route) {
     res.writeHead(404).end();
     return;
@@ -61,22 +63,28 @@ try {
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
   await audit('Editor');
-  const repaired = await page.evaluate(() => new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('./modules/inpaint-worker.js', location.href), { type: 'module' });
-    const timer = setTimeout(() => { worker.terminate(); reject(new Error('Repair worker timed out')); }, 5000);
-    const finish = (error, result) => {
-      clearTimeout(timer);
-      worker.terminate();
-      if (error) reject(new Error(error));
-      else resolve(Array.from(result));
-    };
-    worker.onmessage = ({ data }) => finish(data.error, data.result);
-    worker.onerror = (error) => finish(error.message);
-    const pixels = new Uint8ClampedArray([20, 40, 60, 255, 255, 0, 0, 255, 20, 40, 60, 255]);
-    const coverage = new Uint8ClampedArray(12);
-    coverage[7] = 255;
-    worker.postMessage({ w: 3, h: 1, pixels, coverage, texture: true, blend: 'auto' });
-  }));
+  const repaired = await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const worker = new Worker(new URL('./modules/inpaint-worker.js', location.href), { type: 'module' });
+        const timer = setTimeout(() => {
+          worker.terminate();
+          reject(new Error('Repair worker timed out'));
+        }, 5000);
+        const finish = (error, result) => {
+          clearTimeout(timer);
+          worker.terminate();
+          if (error) reject(new Error(error));
+          else resolve(Array.from(result));
+        };
+        worker.onmessage = ({ data }) => finish(data.error, data.result);
+        worker.onerror = (error) => finish(error.message);
+        const pixels = new Uint8ClampedArray([20, 40, 60, 255, 255, 0, 0, 255, 20, 40, 60, 255]);
+        const coverage = new Uint8ClampedArray(12);
+        coverage[7] = 255;
+        worker.postMessage({ w: 3, h: 1, pixels, coverage, texture: true, blend: 'auto' });
+      }),
+  );
   assert.deepEqual(repaired, [20, 40, 60, 255, 20, 40, 60, 255, 20, 40, 60, 255]);
   console.log('Local repair module worker passed');
   const stage = page.locator('#stage');
