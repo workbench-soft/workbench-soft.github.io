@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { defaultOrientation, ROTATION_STEP } from '../shared/machine-mechanism-actions.ts';
 import { PARTS, WORLD, type Link } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -17,7 +18,7 @@ export function place(s: EditorState, x: number, y: number) {
     id: crypto.randomUUID(),
     kind: s.placement,
     ...snapPoint({ x, y }, s.gridStep),
-    a: s.placement === 'ramp' ? 0.3 : 0,
+    a: defaultOrientation(s.placement),
   };
   if (s.send({ t: 'put', part })) s.selected = part.id;
 }
@@ -76,7 +77,7 @@ export function nudge(s: EditorState, x: number, y: number) {
 export function rotate(s: EditorState, direction: number) {
   const p = s.design.parts.find((item) => item.id === s.selected);
   if (p && !locked(p.id) && !s.running)
-    s.send({ t: 'edit', base: p, part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
+    s.send({ t: 'edit', base: p, part: { ...p, a: p.a + direction * ROTATION_STEP } });
 }
 export function remove(s: EditorState) {
   if (s.selected && !locked(s.selected) && !s.running) s.send({ t: 'delete', id: s.selected });

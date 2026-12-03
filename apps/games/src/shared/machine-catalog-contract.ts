@@ -2,6 +2,7 @@ import { PARTS, type Kind } from './machine.ts';
 import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
 import { checkedMaterial, PHYSICAL_PARAMETERS } from './machine-physical-parameters.ts';
 import { partPorts } from './machine-ports.ts';
+import { defaultOrientation, mechanismActions, ROTATION_STEP } from './machine-mechanism-actions.ts';
 import { instanceParameters } from './machine-instance-parameters.ts';
 
 export const CATALOG_CONTRACT_VERSION = 1;
@@ -24,6 +25,8 @@ export function mechanismContract(kind: Kind) {
     physicalBounds: PHYSICAL_PARAMETERS,
     ports: partPorts(kind),
     parameters: instanceParameters(kind),
+    orientation: { default: defaultOrientation(kind), step: ROTATION_STEP, unit: 'rad' },
+    actions: mechanismActions(kind),
     render: { icon: kind, model: kind },
   } as const;
 }
