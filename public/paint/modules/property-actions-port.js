@@ -28,13 +28,12 @@ export function applyPropertyButton(button, patch) {
   if ('pressed' in patch) button.setAttribute('aria-pressed', String(patch.pressed));
 }
 
-export function bindPropertyActions(target) {
-  const commands = {};
+export function bindPropertyActions(target, commands) {
   const state = {};
   const listeners = new Set();
   for (const id of propertyActionIds) {
     const button = target.getElementById(id);
-    commands[id] = button.onclick;
+    button.onclick = () => commands[id]();
     const pressed = button.getAttribute('aria-pressed');
     state[id] = {
       label: button.textContent,

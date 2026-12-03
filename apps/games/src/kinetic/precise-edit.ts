@@ -9,7 +9,8 @@ const rendered = new WeakMap<EditorState, string>();
 
 function apply(s: EditorState, key: string, values: PoseValues): string {
   const part = s.design.parts.find((p) => p.id === s.selected);
-  if (!part || locked(part.id) || !s.connected || s.running) return 'Position cannot be edited right now.';
+  if (!part || locked(part.id) || !s.connected || s.running || s.member?.role === 'viewer')
+    return 'Position cannot be edited right now.';
   if (poseSnapshot(part).key !== key) return 'Position changed. Review the latest values before applying.';
   const next = parsePose(part, values);
   if (!next) return 'Enter finite coordinates and an angle within the allowed range.';
@@ -21,7 +22,7 @@ function apply(s: EditorState, key: string, values: PoseValues): string {
 export function updatePreciseEdit(s: EditorState) {
   const part = s.design.parts.find((p) => p.id === s.selected);
   const pose = poseSnapshot(part);
-  const enabled = !!part && !locked(part.id) && s.connected && !s.running;
+  const enabled = !!part && !locked(part.id) && s.connected && !s.running && s.member?.role !== 'viewer';
   const key = JSON.stringify([pose.key, enabled]);
   if (rendered.get(s) === key) return;
   render(h(PrecisePanel, { pose, enabled, onApply: (base, values) => apply(s, base, values) }), el('precise-panel'));
