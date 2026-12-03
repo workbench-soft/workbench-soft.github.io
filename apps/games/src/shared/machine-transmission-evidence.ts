@@ -13,23 +13,40 @@ export function registerTransmissionGraph(items: Body[], links: Link[]) {
   networks.set(items, graph);
 }
 
-function drivePathMatches(items: Body[], id: string, matches: (path: Body[]) => boolean) {
+// The installed constraints form a forest. Parent pointers from the receiver
+// reconstruct the unique source-to-receiver path without unrelated branches.
+function intermediateRotors(
+  sourceId: string,
+  parents: ReadonlyMap<string, string>,
+  models: ReadonlyMap<string, Body>,
+): Body[] {
+  const path: Body[] = [];
+  for (let next = parents.get(sourceId); next !== undefined && parents.has(next); next = parents.get(next)) {
+    const body = models.get(next);
+    if (body) path.push(body);
+  }
+  return path;
+}
+
+function drivePathMatches(items: Body[], id: string, matches: (path: Body[], rotors: Body[]) => boolean) {
   const graph = networks.get(items);
   if (!graph) return false;
   const models = new Map(items.map((body) => [body.id, body]));
   const queue = [id];
   const seen = new Set(queue);
+  const parents = new Map<string, string>();
   for (let i = 0; i < queue.length; i++) {
     const body = models.get(queue[i]);
     if (body) {
       const spec = PARTS[body.kind];
       if (spec.drive !== undefined && (spec.signal !== 'actuator' || hasSignal(items, body.id))) {
-        if (matches([...signalPath(items, body), body])) return true;
+        if (matches([...signalPath(items, body), body], intermediateRotors(body.id, parents, models))) return true;
       }
     }
     for (const next of graph.get(queue[i]) ?? []) {
       if (seen.has(next)) continue;
       seen.add(next);
+      parents.set(next, queue[i]);
       queue.push(next);
     }
   }
@@ -46,8 +63,8 @@ export function drivenThrough(items: Body[], id: string, requirement: Kind | rea
 
 export function drivenThroughIds(items: Body[], id: string, required: unknown): boolean {
   if (!validRouteIds(required)) return false;
-  return drivePathMatches(items, id, (path) => {
-    const ids = path.map((source) => source.id);
+  return drivePathMatches(items, id, (path, rotors) => {
+    const ids = [...path, ...rotors].map((source) => source.id);
     return orderedRoute(ids, required);
   });
 }
