@@ -1,14 +1,16 @@
 import type { EditorState } from './state.ts';
-import { type Kind } from '../shared/machine.ts';
+import { PARTS, type Kind } from '../shared/machine.ts';
 import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
 import { el, text } from './dom.ts';
 import { type Tool } from './state.ts';
-import { canAddPart, springBudget } from '../shared/machine-inventory.ts';
+import { canAddPart } from '../shared/machine-inventory.ts';
+import { updateConnectionControls } from './connection-ui.ts';
+import { updateSignalStatus } from './signal-status.ts';
 import { updateInventory } from './inventory-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  text('selection', p ? p.kind + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
+  text('selection', p ? PARTS[p.kind].name + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
   const picker = el<HTMLSelectElement>('part-picker');
   const key = JSON.stringify(s.design.parts.map(({ id, kind }) => [id, kind]));
   if (key !== s.partListKey) {
@@ -16,7 +18,7 @@ export function inspector(s: EditorState) {
     picker.replaceChildren(
       new Option('Choose a part', ''),
       ...s.design.parts.map(
-        (item, i) => new Option(`${i + 1}. ${item.kind}${locked(item.id) ? ' (locked)' : ''}`, item.id),
+        (item, i) => new Option(`${i + 1}. ${PARTS[item.kind].name}${locked(item.id) ? ' (locked)' : ''}`, item.id),
       ),
     );
   }
@@ -24,11 +26,10 @@ export function inspector(s: EditorState) {
   const canEdit = s.connected && !s.running;
   const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
   el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
-  const canLink = canEdit && s.design.links.length < springBudget(s.level);
-  el<HTMLButtonElement>('connect-selected').disabled = !canLink || !s.selected;
-  el<HTMLButtonElement>('link').disabled = !canLink;
+  updateConnectionControls(s);
   el<HTMLSelectElement>('level').disabled = !s.connected;
   updateInventory(s);
+  updateSignalStatus(s);
   text('pos-x', p ? String(Math.round(p.x)) : '—');
   text('pos-y', p ? String(Math.round(p.y)) : '—');
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');

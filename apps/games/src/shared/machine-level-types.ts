@@ -20,4 +20,5 @@ export type Level = {
   difficulty?: string;
   hint?: string;
   completion?: 'accumulate';
+  wires?: number;
 };

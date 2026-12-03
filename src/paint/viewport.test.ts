@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const toolNames'));
+const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const altKey'));
 
 function setup() {
   const frames = new Map<number, () => void>();
@@ -23,6 +23,7 @@ function setup() {
     let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
     let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
     const touches = new Map();
+    const hoverLock = { axis: null };
     let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
     ${viewportCode}
     fit();
@@ -147,7 +148,8 @@ describe('Paint viewport overlays and touch routing', () => {
     );
     const api = runInNewContext(
       `
-      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false;
+      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false, selected = false;
+      const selectionBounds = null;
       const transformBounds = { x: 10, y: 20, w: 60, h: 30 };
       ${code}
       ({ refreshTransformFrame, setZoom: (value) => { zoom = value; },
@@ -177,7 +179,7 @@ describe('Paint viewport overlays and touch routing', () => {
       `
       let tool = 'wand', space = false, sampling = false;
       ${code}
-      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; } });
+      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; }, setSampling: (value) => { sampling = value; } });
       `,
       { stage: { contains: () => true } },
     );
@@ -193,6 +195,8 @@ describe('Paint viewport overlays and touch routing', () => {
     expect(api.shouldDeferTouch(tap)).toBe(false);
     api.setSpace(false);
     api.setTool('clone');
-    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(true);
+    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(false);
+    api.setSampling(true);
+    expect(api.shouldDeferTouch(tap)).toBe(true);
   });
 });

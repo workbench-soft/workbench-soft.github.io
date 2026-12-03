@@ -1,0 +1,42 @@
+import { motor, structure, type PartSpec } from './machine-materials.ts';
+
+export const CIRCUIT_PARTS = {
+  sensor: {
+    ...structure('Optical sensor', 90, 18, '#ebcf78'),
+    signal: 'sensor',
+    category: 'Power',
+    detail: 'Latches on when a moving object crosses its beam.',
+  } as PartSpec,
+  timer: {
+    ...structure('Delay relay · 0.35 s', 44, 44, '#b1a2f5'),
+    signal: 'timer',
+    category: 'Power',
+    detail: 'Passes an incoming electrical signal after 0.35 seconds.',
+  } as PartSpec,
+  switchedFan: {
+    ...structure('Switched blower', 46, 78, '#8cddce'),
+    field: 'fan',
+    signal: 'actuator',
+    category: 'Power',
+    detail: 'Blows only after receiving a signal.',
+  } as PartSpec,
+  switchedMagnet: {
+    ...structure('Switched magnet', 54, 54, '#e47b85'),
+    field: 'magnet',
+    signal: 'actuator',
+    category: 'Power',
+    detail: 'Attracts iron and steel only when powered.',
+  } as PartSpec,
+  switchedBelt: {
+    ...structure('Switched conveyor', 190, 24, '#78c9e0', 1.1),
+    belt: 4,
+    signal: 'actuator',
+    category: 'Power',
+    detail: 'Starts moving when a signal arrives.',
+  } as PartSpec,
+  switchedWheel: {
+    ...motor('Switched motor wheel', 76, 76, '#81a8f5', -2.4),
+    signal: 'actuator',
+    detail: 'Starts turning when a signal arrives.',
+  } as PartSpec,
+} as const;

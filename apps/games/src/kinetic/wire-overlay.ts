@@ -1,0 +1,42 @@
+import type { EditorState } from './state.ts';
+import { PARTS } from '../shared/machine.ts';
+
+export function paintConnections(s: EditorState) {
+  const g = s.g;
+  g.save();
+  g.lineWidth = 1.7 / s.scale;
+  for (const l of s.design.links) {
+    const a = s.current.get(l.from);
+    const b = s.current.get(l.to);
+    if (!a || !b) continue;
+    const wire = l.type === 'wire';
+    g.strokeStyle = wire ? (s.signals.has(a.id) ? '#f5df83' : '#75bce9') : '#a1b8d0';
+    g.setLineDash(wire ? [6 / s.scale, 3 / s.scale] : []);
+    g.beginPath();
+    g.moveTo(a.x, a.y);
+    g.lineTo(b.x, b.y);
+    g.stroke();
+    if (wire) {
+      const angle = Math.atan2(b.y - a.y, b.x - a.x);
+      g.save();
+      g.translate((a.x + b.x) / 2, (a.y + b.y) / 2);
+      g.rotate(angle);
+      g.setLineDash([]);
+      g.beginPath();
+      g.moveTo(-5, -5);
+      g.lineTo(5, 0);
+      g.lineTo(-5, 5);
+      g.stroke();
+      g.restore();
+    }
+  }
+  g.setLineDash([]);
+  for (const p of s.current.values()) {
+    if (!PARTS[p.kind].signal) continue;
+    g.fillStyle = s.signals.has(p.id) ? '#edffa0' : '#52758b';
+    g.beginPath();
+    g.arc(p.x, p.y - PARTS[p.kind].h / 2 - 6, 4, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.restore();
+}

@@ -6,7 +6,21 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (d.belt !== undefined) {
+  if (d.signal === 'sensor') {
+    g.setLineDash([4, 3]);
+    g.beginPath();
+    g.moveTo(-d.w / 2 + 5, 0);
+    g.lineTo(d.w / 2 - 5, 0);
+    g.stroke();
+    g.setLineDash([]);
+  } else if (d.signal === 'timer') {
+    g.beginPath();
+    g.arc(0, 0, 12, 0, Math.PI * 2);
+    g.moveTo(0, -8);
+    g.lineTo(0, 0);
+    g.lineTo(6, 4);
+    g.stroke();
+  } else if (d.belt !== undefined) {
     for (let x = -d.w / 2 + 14; x < d.w / 2; x += 20) {
       const dir = Math.sign(d.belt);
       g.beginPath();

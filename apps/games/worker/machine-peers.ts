@@ -1,6 +1,8 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 
-export type Peer = { id: string; last: number; cursor: number };
+import { consumeEdit } from './machine-rate-limit.ts';
+
+export type Peer = { id: string; last: number; cursor: number; tokens?: number };
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -41,11 +43,10 @@ export class MachinePeers {
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
-    if (now - peer.last < 35) {
+    if (!consumeEdit(peer, now)) {
       ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
       return;
     }
-    peer.last = now;
     ws.serializeAttachment(peer);
     return msg;
   }
