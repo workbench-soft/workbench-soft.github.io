@@ -3,7 +3,10 @@ import { paintHamster } from './hamster-detail.ts';
 import { paintRotor } from './transmission-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
-  if (p.kind === 'hamster') { paintHamster(g, p.a); return; }
+  if (p.kind === 'hamster') {
+    paintHamster(g, p.a);
+    return;
+  }
   const d = PARTS[p.kind];
   g.save();
   g.strokeStyle = '#203b4e';

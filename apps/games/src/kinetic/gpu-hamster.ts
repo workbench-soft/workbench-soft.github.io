@@ -8,9 +8,12 @@ function combine(pieces: BufferGeometry[]) {
 }
 
 export function cageGeometry() {
-  const pieces: BufferGeometry[] = [new TorusGeometry(43, 3, 8, 36), new TorusGeometry(43, 3, 8, 36).translate(0, 0, -17)];
+  const pieces: BufferGeometry[] = [
+    new TorusGeometry(43, 3, 8, 36),
+    new TorusGeometry(43, 3, 8, 36).translate(0, 0, -17),
+  ];
   for (let i = 0; i < 16; i++) {
-    const angle = i * Math.PI / 8;
+    const angle = (i * Math.PI) / 8;
     pieces.push(new BoxGeometry(4, 4, 20).translate(43 * Math.cos(angle), 43 * Math.sin(angle), -8));
   }
   return combine(pieces);
@@ -27,9 +30,6 @@ export function hamsterGeometry() {
     ellipsoid(-13, -24, 3, 6, 3, 5),
     ellipsoid(9, -24, 3, 6, 3, 5),
   ]);
-  const features = combine([
-    ellipsoid(15, -7, 9, 2, 2, 2),
-    ellipsoid(21, -12, 5, 2.5, 2, 2),
-  ]);
+  const features = combine([ellipsoid(15, -7, 9, 2, 2, 2), ellipsoid(21, -12, 5, 2.5, 2, 2)]);
   return { body, features };
 }

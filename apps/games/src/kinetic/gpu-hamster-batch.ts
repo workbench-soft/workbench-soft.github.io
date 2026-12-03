@@ -20,7 +20,9 @@ export class Hamsters {
       scene.add(mesh);
     }
   }
-  reset() { this.count = 0; }
+  reset() {
+    this.count = 0;
+  }
   add(part: Part) {
     if (this.count >= LIMIT) return;
     // Gravity keeps the animal upright while the wheel turns beneath its feet.

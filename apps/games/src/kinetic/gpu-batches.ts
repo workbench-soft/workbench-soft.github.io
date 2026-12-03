@@ -28,24 +28,24 @@ export class PartBatches {
   constructor(private readonly scene: Scene) {}
 
   private create(kind: Kind) {
-      const part = PARTS[kind];
-      const depth = part.sphere ? part.w : 15;
-      let geometry: BufferGeometry;
-      if (kind === 'hamster') geometry = cageGeometry();
-      else if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
-      else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
-      else geometry = new BoxGeometry(part.w, part.h, depth);
-      const material = new MeshStandardMaterial({
-        color: '#ffffff',
-        metalness: kind === 'crate' ? 0.05 : 0.32,
-        roughness: 0.42,
-      });
-      const mesh = this.batch(geometry, material);
-      const geometryDetail = detailGeometry(kind);
-      const detail = geometryDetail ? this.batch(geometryDetail, this.metal) : undefined;
-      const batch = { mesh, detail, count: 0, depth };
-      this.batches.set(kind, batch);
-      return batch;
+    const part = PARTS[kind];
+    const depth = part.sphere ? part.w : 15;
+    let geometry: BufferGeometry;
+    if (kind === 'hamster') geometry = cageGeometry();
+    else if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
+    else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
+    else geometry = new BoxGeometry(part.w, part.h, depth);
+    const material = new MeshStandardMaterial({
+      color: '#ffffff',
+      metalness: kind === 'crate' ? 0.05 : 0.32,
+      roughness: 0.42,
+    });
+    const mesh = this.batch(geometry, material);
+    const geometryDetail = detailGeometry(kind);
+    const detail = geometryDetail ? this.batch(geometryDetail, this.metal) : undefined;
+    const batch = { mesh, detail, count: 0, depth };
+    this.batches.set(kind, batch);
+    return batch;
   }
 
   private batch(geometry: BufferGeometry, material: MeshStandardMaterial) {
