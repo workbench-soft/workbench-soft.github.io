@@ -28,7 +28,7 @@ function PropertyButton({ id, state, run }: { id: string; state: PropertyButtonS
 
 const initial = initialPropertyButtons();
 
-export function InitialPropertyAction({ id }: { id: string }) {
+export function InitialPropertyAction({ id }: { id: keyof typeof initial }) {
   return <PropertyButton id={id} state={initial[id]} />;
 }
 
