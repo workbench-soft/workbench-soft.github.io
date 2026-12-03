@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
+import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
@@ -25,8 +26,11 @@ const { chromium } = require('playwright');
 const axe = require.resolve('axe-core/axe.min.js');
 const { server, url } = await startPaintServer();
 let browser;
+let offline;
 try {
-  browser = await chromium.launch({ headless: true });
+  if (process.env.PAINT_BROWSER_OFFLINE === '1') offline = await startOfflineProxy();
+  browser = await chromium.launch({ headless: true, proxy: offline?.proxy });
+  await offline?.verify(browser);
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -197,5 +201,6 @@ try {
   console.log('Paint browser checks passed');
 } finally {
   await browser?.close();
+  offline?.close();
   server.close();
 }
