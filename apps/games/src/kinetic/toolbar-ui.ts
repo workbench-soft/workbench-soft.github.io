@@ -1,0 +1,45 @@
+import { h, render } from 'preact';
+import { WorkbenchTools } from '../components/kinetic/WorkbenchTools.tsx';
+import { LinkTool } from '../components/kinetic/LinkTool.tsx';
+import { toolbarModel, type ViewAction } from './toolbar-model.ts';
+import type { EditorState } from './state.ts';
+import { el, text } from './dom.ts';
+import { setTool } from './inspector.ts';
+import { enableScene } from './scene-control.ts';
+import { fit, zoom } from './viewport.ts';
+
+const rendered = new WeakMap<EditorState, string>();
+
+function viewAction(s: EditorState, action: ViewAction) {
+  if (action === 'select' || action === 'pan') setTool(s, action);
+  else if (action === 'zoom-in') zoom(s, 1.25);
+  else if (action === 'zoom-out') zoom(s, 0.8);
+  else if (action === 'zoom-reset') fit(s);
+  else {
+    s.orbit = !s.orbit;
+    s.scene?.setVisible(s.orbit);
+    if (s.orbit) void enableScene(s);
+    s.velocity = { x: 0, y: 0 };
+    setTool(s, s.orbit ? 'pan' : 'select');
+    fit(s);
+    text('notice', s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
+  }
+}
+
+export function updateToolbar(s: EditorState) {
+  const model = toolbarModel(s);
+  const key = JSON.stringify(model);
+  if (rendered.get(s) === key) return;
+  render(h(WorkbenchTools, { model, onAction: (action) => viewAction(s, action) }), el('view-tools'));
+  render(
+    h(LinkTool, {
+      active: model.link,
+      enabled: model.canLink,
+      onSelect: () => {
+        if (toolbarModel(s).canLink) setTool(s, 'link');
+      },
+    }),
+    el('link-tool-panel'),
+  );
+  rendered.set(s, key);
+}
