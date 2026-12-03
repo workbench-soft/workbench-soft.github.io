@@ -5,8 +5,10 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-server.mjs'
-      - 'scripts/paint-browser-check.mjs'
+      - 'scripts/paint-browser-*.mjs'
+      - 'astro*.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/paint-browser.yml'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   push:
@@ -15,8 +17,10 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-server.mjs'
-      - 'scripts/paint-browser-check.mjs'
+      - 'scripts/paint-browser-*.mjs'
+      - 'astro*.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/paint-browser.yml'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   workflow_dispatch:
@@ -44,4 +48,12 @@ jobs:
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
+        run: node scripts/paint-browser-check.mjs
+      - name: Build Paint without the rest of the website
+        run: mise x -- pnpm paint:build
+      - name: Test the shared local React editor
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
         run: node scripts/paint-browser-check.mjs
