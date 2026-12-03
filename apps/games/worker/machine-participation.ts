@@ -6,7 +6,7 @@ export const PARTICIPATION_KEY = 'room-participation-v1';
 const LIMIT = 64;
 export type Participation = { schemaVersion: 1; level: number; rev: number; actors: string[] };
 
-export function emptyParticipation(record: RoomRecord): Participation {
+export function emptyParticipation(record: Pick<RoomRecord, 'level' | 'rev'>): Participation {
   return { schemaVersion: 1, level: record.level, rev: record.rev, actors: [] };
 }
 
