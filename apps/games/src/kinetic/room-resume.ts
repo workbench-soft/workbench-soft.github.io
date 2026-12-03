@@ -1,0 +1,32 @@
+const KEY = 'kinetic-last-room-v1';
+
+export const validRoom = (value: string | null): value is string => !!value && /^[a-f0-9]{24}$/.test(value);
+
+export function roomFor(url: URL, recent: string | null, create: () => string): string {
+  const explicit = url.searchParams.get('room');
+  if (url.searchParams.get('new') === '1') return create();
+  if (validRoom(explicit)) return explicit;
+  if (explicit === null && validRoom(recent)) return recent;
+  return create();
+}
+
+export function readLastRoom(): string | null {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function rememberRoom(room: string) {
+  if (!validRoom(room)) return;
+  try {
+    localStorage.setItem(KEY, room);
+  } catch {
+    // The current URL remains a usable room link if browser storage is blocked.
+  }
+}
+
+export function newRoomId(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(16).padStart(2, '0')).join('');
+}
