@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 
 async function pixel(page, x, y) {
-  return page.locator('#image').evaluate(
-    (canvas, point) => [...canvas.getContext('2d').getImageData(point.x, point.y, 1, 1).data],
-    { x, y },
-  );
+  return page
+    .locator('#image')
+    .evaluate((canvas, point) => [...canvas.getContext('2d').getImageData(point.x, point.y, 1, 1).data], { x, y });
 }
 
 async function drag(page, from, to) {
