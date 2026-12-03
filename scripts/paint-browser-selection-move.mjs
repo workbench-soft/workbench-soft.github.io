@@ -59,6 +59,11 @@ export async function verifySelectionMove(browser, url) {
     assert.deepEqual(await pixel(page, 70, 50), [0, 255, 0, 255]);
     await page.locator('[data-tool="transform"]').click();
     await page.locator('#stage').focus();
+    await page.keyboard.press('Shift+ArrowRight');
+    assert.deepEqual(await pixel(page, 61, 41), [0, 255, 0, 255], 'keyboard moves source away');
+    assert.deepEqual(await pixel(page, 71, 41), [255, 0, 0, 255], 'keyboard moves by ten pixels');
+    await page.keyboard.press('Control+z');
+    assert.deepEqual(await pixel(page, 61, 41), [255, 0, 0, 255], 'keyboard move undo');
     await page.keyboard.down('Alt');
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     await page.keyboard.up('Alt');
