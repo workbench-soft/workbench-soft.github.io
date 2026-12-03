@@ -46,6 +46,9 @@ export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
       <div class="field">
         Ropes <output id="rope-count">{model.ropes}</output>
       </div>
+      <output id="overlap-warning" hidden={!model.overlapCount}>
+        {model.overlapCount} overlapping parts highlighted. Check for unintended collisions before running.
+      </output>
       <output id="mechanical-run-warning" hidden={!model.runIssue}>
         {model.runIssue}
       </output>
