@@ -12,22 +12,27 @@ import {
 } from 'three';
 import { LIMIT, PARTS, type Kind, type Part } from '../shared/machine.ts';
 
+import { cageGeometry } from './gpu-hamster.ts';
+import { Hamsters } from './gpu-hamster-batch.ts';
 import { detailGeometry } from './gpu-part-detail.ts';
 
 const CAPACITY = LIMIT + 16;
 type Batch = { mesh: InstancedMesh; detail?: InstancedMesh; count: number; depth: number };
 
 export class PartBatches {
+  private hamsters?: Hamsters;
   private readonly batches = new Map<Kind, Batch>();
   private readonly transform = new Object3D();
   private readonly tint = new Color();
   private readonly metal = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
-  constructor(private readonly scene: Scene) {
-    for (const kind of Object.keys(PARTS) as Kind[]) {
+  constructor(private readonly scene: Scene) {}
+
+  private create(kind: Kind) {
       const part = PARTS[kind];
       const depth = part.sphere ? part.w : 15;
       let geometry: BufferGeometry;
-      if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
+      if (kind === 'hamster') geometry = cageGeometry();
+      else if (part.sphere) geometry = new SphereGeometry(part.w / 2, 20, 12);
       else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, 28).rotateX(Math.PI / 2);
       else geometry = new BoxGeometry(part.w, part.h, depth);
       const material = new MeshStandardMaterial({
@@ -38,8 +43,9 @@ export class PartBatches {
       const mesh = this.batch(geometry, material);
       const geometryDetail = detailGeometry(kind);
       const detail = geometryDetail ? this.batch(geometryDetail, this.metal) : undefined;
-      this.batches.set(kind, { mesh, detail, count: 0, depth });
-    }
+      const batch = { mesh, detail, count: 0, depth };
+      this.batches.set(kind, batch);
+      return batch;
   }
 
   private batch(geometry: BufferGeometry, material: MeshStandardMaterial) {
@@ -54,9 +60,14 @@ export class PartBatches {
 
   update(parts: Iterable<Part>) {
     for (const batch of this.batches.values()) batch.count = 0;
+    this.hamsters?.reset();
     for (const part of parts) {
-      const batch = this.batches.get(part.kind);
-      if (!batch || batch.count >= CAPACITY) continue;
+      const batch = this.batches.get(part.kind) ?? this.create(part.kind);
+      if (batch.count >= CAPACITY) continue;
+      if (part.kind === 'hamster') {
+        this.hamsters ??= new Hamsters(this.scene);
+        this.hamsters.add(part);
+      }
       const index = batch.count++;
       this.transform.position.set(part.x, -part.y, PARTS[part.kind].sphere ? 0 : -batch.depth / 2);
       this.transform.rotation.set(0, 0, -part.a);
@@ -72,13 +83,14 @@ export class PartBatches {
     }
     for (const batch of this.batches.values()) {
       batch.mesh.count = batch.count;
-      batch.mesh.instanceMatrix.needsUpdate = true;
-      if (batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
+      if (batch.count) batch.mesh.instanceMatrix.needsUpdate = true;
+      if (batch.count && batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
       if (batch.detail) {
         batch.detail.count = batch.count;
-        batch.detail.instanceMatrix.needsUpdate = true;
+        if (batch.count) batch.detail.instanceMatrix.needsUpdate = true;
       }
     }
+    this.hamsters?.flush();
   }
 
   dispose() {
@@ -89,6 +101,7 @@ export class PartBatches {
       detail?.geometry.dispose();
       detail?.dispose();
     }
+    this.hamsters?.dispose();
     this.metal.dispose();
   }
 }
