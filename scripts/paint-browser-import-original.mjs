@@ -94,7 +94,11 @@ export async function verifyImportOriginal(browser, url) {
     await page.locator('#layerAdd').click();
     assert.equal(await page.locator('#layerList .layer-row').count(), 4, 'exact 32 MP layer budget is allowed');
     await page.locator('#layerAdd').click();
-    assert.equal(await page.locator('#layerList .layer-row').count(), 4, 'retained original surfaces count toward limit');
+    assert.equal(
+      await page.locator('#layerList .layer-row').count(),
+      4,
+      'retained original surfaces count toward limit',
+    );
     assert.match(await page.locator('#status').textContent(), /Layer limit reached/);
     console.log('Retained original raster budget enforced for subsequent layer creation');
     console.log('Layer import preserves the full-resolution original across project save and reload');
