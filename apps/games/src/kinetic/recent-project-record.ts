@@ -32,5 +32,5 @@ export function decodeRecent(value: unknown): RecentProject {
 }
 
 export function orderedRecent(projects: RecentProject[]) {
-  return [...projects].sort((a, b) => b.lastSeen - a.lastSeen || a.room.localeCompare(b.room));
+  return projects.toSorted((a, b) => b.lastSeen - a.lastSeen || a.room.localeCompare(b.room));
 }
