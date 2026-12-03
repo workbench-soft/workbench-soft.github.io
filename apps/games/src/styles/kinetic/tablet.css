@@ -17,6 +17,8 @@
     flex: none;
   }
   .inspector > button,
+  #place-panel > button,
+  #edit-panel > button,
   #connection-panel > button {
     width: auto;
     margin: 0;
