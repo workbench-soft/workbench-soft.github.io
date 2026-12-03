@@ -725,6 +725,22 @@ progress {
   display: flex;
   gap: 8px;
 }
+.paint-modal-content textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  background: var(--raised);
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+}
+.paint-form-error {
+  color: #ffb6a6;
+  font-size: 12px;
+  margin: 0;
+}
 
 @media (max-width: 850px) {
   .tools {

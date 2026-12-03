@@ -7,6 +7,7 @@ import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyEditorForms } from './paint-browser-editor-forms.mjs';
 import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
 import { verifyReactTools } from './paint-browser-react-tools.mjs';
 import { verifyReactLayers } from './paint-browser-react-layers.mjs';
@@ -74,6 +75,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await verifyReactTools(browser, url);
     await verifyAdvancedSettings(browser, url);
+    await verifyEditorForms(browser, url, axe);
   }
   await audit('Editor');
   await page.locator('#recentFiles').click();
