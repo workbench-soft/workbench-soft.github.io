@@ -7,7 +7,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (d.signal === 'and' || d.signal === 'or') {
+  if (d.signal === 'and' || d.signal === 'or' || d.signal === 'not') {
     g.font = 'bold 13px system-ui';
     g.textAlign = 'center';
     g.textBaseline = 'middle';

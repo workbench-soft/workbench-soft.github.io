@@ -29,9 +29,9 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;
     const type = PARTS[to.kind].signal;
-    if ((type === 'and' || type === 'or') && links.filter((l) => l.type === 'wire' && l.to === to.id).length >= 2)
-      return undefined;
-    // Signals latch for this run; reject cycles so every circuit has a clear upstream path.
+    const maxInputs = type === 'not' ? 1 : type === 'and' || type === 'or' ? 2 : LIMIT;
+    if (links.filter((l) => l.type === 'wire' && l.to === to.id).length >= maxInputs) return undefined;
+    // Reject cycles so every circuit has a clear upstream path.
     const seen = new Set<string>();
     const stack = [to.id];
     while (stack.length) {

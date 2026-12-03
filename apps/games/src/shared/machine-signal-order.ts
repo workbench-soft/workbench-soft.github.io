@@ -1,0 +1,34 @@
+import { PARTS, type Body, type Link } from './machine.ts';
+import type { Entry } from './machine-physics-bodies.ts';
+import { signalEdges } from './machine-signal-graph.ts';
+
+export type SignalNode = { entry: Entry; inputs: Body[]; kind: NonNullable<(typeof PARTS)[keyof typeof PARTS]['signal']> };
+
+export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[] {
+  const byId = new Map(entries.filter(({ model }) => PARTS[model.kind].signal).map((entry) => [entry.model.id, entry]));
+  const valid = links.filter(({ from, to, type }) => type === 'wire' && byId.has(from) && byId.has(to));
+  const { incoming, outgoing } = signalEdges(valid);
+  const indegree = new Map([...byId.keys()].map((id) => [id, incoming.get(id)?.length ?? 0]));
+  const queue = [...byId.keys()].filter((id) => !indegree.get(id));
+  const nodes: SignalNode[] = [];
+  for (let i = 0; i < queue.length; i++) {
+    const id = queue[i];
+    const entry = byId.get(id)!;
+    const kind = PARTS[entry.model.kind].signal!;
+    if (kind !== 'sensor') nodes.push({ entry, kind, inputs: (incoming.get(id) ?? []).map((from) => byId.get(from)!.model) });
+    for (const to of outgoing.get(id) ?? []) {
+      const count = (indegree.get(to) ?? 0) - 1;
+      indegree.set(to, count);
+      if (count === 0) queue.push(to);
+    }
+  }
+  return nodes;
+}
+
+export function activeInputs(node: SignalNode, active: Set<string>): Body[] | undefined {
+  const { kind, inputs } = node;
+  if (kind === 'not') return inputs.length === 1 && !active.has(inputs[0].id) ? inputs : undefined;
+  if (kind === 'and') return inputs.length === 2 && inputs.every((input) => active.has(input.id)) ? inputs : undefined;
+  const source = inputs.find((input) => active.has(input.id));
+  return source ? [source] : undefined;
+}

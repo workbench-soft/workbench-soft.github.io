@@ -1,7 +1,7 @@
 import type { Kind, Part } from './machine.ts';
 
 export type Goal = {
-  kind: 'deliver' | 'topple' | 'spin';
+  kind: 'deliver' | 'topple' | 'spin' | 'stop';
   id: string;
   x: number;
   y: number;
