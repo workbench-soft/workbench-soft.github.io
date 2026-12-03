@@ -19,6 +19,7 @@ import { verifySelectionMove } from './paint-browser-selection-move.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
 import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
+import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -150,6 +151,7 @@ try {
   await verifyBoundedMove(browser, url);
   await verifyOffCanvasMove(browser, url);
   await verifyBrushFeather(browser, url);
+  await verifyPenAndTouch(browser, url);
   const stage = page.locator('#stage');
   await stage.focus();
   await page.keyboard.press('e');
