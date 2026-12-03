@@ -60,6 +60,10 @@ not trust claimed client events. Existing published missions do not opt in;
 their semantics, level IDs and checkpoint compatibility are unchanged.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
+Exact evidence endpoints currently must be locked `challenge-*` parts.
+Reference-only `solution-*` IDs are not player identities: the editor
+assigns fresh UUIDs. Binding placed parts to authored roles requires a
+separate authoritative contract; do not publish such exact-ID goals yet.
 
 Remaining C04: low-state and directional power evidence, authoring validation,
 versioned published missions, reference-solution corpus and performance
