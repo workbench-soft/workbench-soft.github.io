@@ -23,7 +23,8 @@ export async function revokeSmoke(owner: Page, guest: Page, path: string, partic
   }, path);
   const status = await owner.evaluate(
     async ({ endpoint, id }) => {
-      const response = await fetch(endpoint + '/revoke', { method: 'POST', body: JSON.stringify({ participantId: id }) });
+      const body = JSON.stringify({ participantId: id });
+      const response = await fetch(endpoint + '/revoke', { method: 'POST', body });
       return response.status;
     },
     { endpoint: path, id: participantId },
