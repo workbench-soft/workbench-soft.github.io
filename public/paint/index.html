@@ -837,6 +837,7 @@
       import { publishFileCommandPort } from './modules/file-command-port.js';
       import { publishViewportPort } from './modules/viewport-command-port.js';
       import { publishLayerPort } from './modules/layer-command-port.js';
+      import { publishLayerControls } from './modules/layer-controls-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -850,7 +851,7 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort, viewportCommandPort;
+      let fileCommandPort, viewportCommandPort, layerControlsPort;
       const image = $('image'),
         displayCtx = image.getContext('2d'),
         overlay = $('overlay'),
@@ -1103,24 +1104,41 @@
       };
       const renderLayerList = createLayerList($('layerList'), layerActions);
       const layerPort = publishLayerPort(document, layerActions);
+      function layerControlState() {
+        const item = activeLayer();
+        return {
+          blend: item.blend,
+          opacity: Math.round(item.opacity * 100),
+          canDelete: layers.length > 1 && !item.locked,
+          canMerge: canMergeDown(layers, activeId),
+          canMoveUp: layers.at(-1).id !== activeId,
+          canMoveDown: layers[0].id !== activeId,
+        };
+      }
+      function refreshLayerControls() {
+        const state = layerControlState();
+        layerControlsPort?.update(state);
+        if ($('layerBlend').hasAttribute('data-paint-react')) return;
+        $('layerBlend').value = state.blend;
+        $('layerOpacity').value = state.opacity;
+        $('layerOpacityValue').textContent = state.opacity + '%';
+        $('layerDelete').disabled = !state.canDelete;
+        $('layerMerge').disabled = !state.canMerge;
+        $('layerUp').disabled = !state.canMoveUp;
+        $('layerDown').disabled = !state.canMoveDown;
+      }
       function renderLayers(refreshActive = false) {
         if (refreshActive) layerBounds.invalidate(activeLayer().canvas);
         if (!$('layerList').hasAttribute('data-paint-react')) renderLayerList(layers, activeId, refreshActive);
         layerPort.update(layers, activeId, refreshActive);
         const item = activeLayer();
-        $('layerBlend').value = item.blend;
-        $('layerOpacity').value = Math.round(item.opacity * 100);
-        $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
+        refreshLayerControls();
         $('editText').disabled = !item.text || !canEdit();
         if (tool === 'transform') {
           transformBounds = selectionBounds || layerBounds.get(item.canvas);
           renderOverlay();
         } else if (tool === 'smart') refreshTransformFrame();
-        $('layerDelete').disabled = layers.length === 1 || item.locked;
-        $('layerMerge').disabled = !canMergeDown(layers, activeId);
         refreshSelectionActions();
-        $('layerUp').disabled = layers.at(-1).id === activeId;
-        $('layerDown').disabled = layers[0].id === activeId;
       }
       function addLayer(canvas, name) {
         changeLayers(() => {
@@ -1161,15 +1179,19 @@
         });
       $('layerUp').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id);
       $('layerDown').onclick = () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id);
-      $('layerBlend').onchange = () => changeLayers(() => replaceActive({ blend: $('layerBlend').value }));
-      $('layerOpacity').oninput = () => {
-        if (gesture || loadingProject) return;
+      function setLayerBlend(blend) {
+        if (blendModes.has(blend)) changeLayers(() => replaceActive({ blend }));
+      }
+      function setLayerOpacity(percent) {
+        if (gesture || loadingProject || !Number.isFinite(percent)) return;
         opacityEdit ||= documentState();
-        replaceActive({ opacity: value('layerOpacity') / 100 });
-        $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
+        replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
+        refreshLayerControls();
         renderDocument();
         refreshDirtyState();
-      };
+      }
+      $('layerBlend').onchange = () => setLayerBlend($('layerBlend').value);
+      $('layerOpacity').oninput = () => setLayerOpacity(value('layerOpacity'));
       $('layerOpacity').onchange = settleOpacity;
       $('layerOpacity').onblur = settleOpacity;
       $('layerImport').onclick = () => $('layerFile').click();
@@ -4292,6 +4314,21 @@
         document,
         { newImage, openPicker: () => $('file').click(), download, undo, redo },
         { canUndo: history.length > 0, canRedo: future.length > 0 },
+      );
+      layerControlsPort = publishLayerControls(
+        document,
+        {
+          actions: Object.fromEntries(
+            ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map(
+              (id) => [id, $(id).onclick],
+            ),
+          ),
+          setBlend: setLayerBlend,
+          setOpacity: setLayerOpacity,
+          commitOpacity: settleOpacity,
+          blends: Array.from($('layerBlend').options, (option) => ({ value: option.value, label: option.text })),
+        },
+        layerControlState(),
       );
       viewportCommandPort = publishViewportPort(
         document,
