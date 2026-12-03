@@ -44,7 +44,7 @@ export class MachineRoom extends DurableObject<Env> {
       this.sendState();
     } else {
       ws.send(
-        JSON.stringify({ t: 'notice', message: 'Edit not applied: check the part limit, selection or connection.' }),
+        JSON.stringify({ t: 'notice', message: 'Edit not applied: check for another player’s changes, part limits or connections.' }),
       );
       this.sendState(ws);
     }
