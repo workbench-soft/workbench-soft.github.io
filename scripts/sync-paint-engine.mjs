@@ -9,6 +9,8 @@ for (const module of [
   'document-model',
   'raster-surface',
   'dirty-region',
+  'transform-region',
+  'keyboard-transform',
   'clone-stamp',
   'drawing-paths',
   'layer-compositor',
