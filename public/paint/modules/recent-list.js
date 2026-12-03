@@ -30,15 +30,20 @@ export function createRecentList(list, more, close, runAction) {
   let entries = [];
   let limit = pageSize;
   let rendered = [];
-  const port = publishRecentRows(list, runAction);
+  let busy = false;
+  const port = publishRecentRows(list, runAction, expand);
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
   function render() {
     const visible = entries.slice(0, limit);
-    more.hidden = visible.length >= entries.length;
-    if (visible.length === rendered.length && visible.every((entry, i) => same(entry, rendered[i]))) return;
+    const hasMore = visible.length < entries.length;
+    if (!list.hasAttribute('data-paint-react')) more.hidden = !hasMore;
+    if (visible.length === rendered.length && visible.every((entry, i) => same(entry, rendered[i]))) {
+      port.setHasMore(hasMore);
+      return;
+    }
     const active = document.activeElement;
     const focus = list.contains(active) ? active.dataset : null;
-    port.update(visible);
+    port.update(visible, hasMore);
     if (!list.hasAttribute('data-paint-react')) renderNativeRows(list, visible, rendered);
     rendered = visible;
     if (focus && !list.contains(document.activeElement)) {
@@ -49,8 +54,19 @@ export function createRecentList(list, more, close, runAction) {
       (match || buttons[0] || close).focus();
     }
   }
+  function expand() {
+    if (busy || limit >= entries.length) return;
+    const first = limit;
+    limit += pageSize;
+    render();
+    list.children[first]?.querySelector('button')?.focus();
+  }
   return {
-    setBusy: port.setBusy,
+    setBusy(value) {
+      busy = value;
+      port.setBusy(value);
+    },
+    setMessage: port.setMessage,
     update(value) {
       entries = value;
       render();
@@ -58,12 +74,7 @@ export function createRecentList(list, more, close, runAction) {
     reset() {
       limit = pageSize;
     },
-    expand() {
-      const first = Math.min(limit, entries.length - 1);
-      limit += pageSize;
-      render();
-      list.children[first]?.querySelector('button')?.focus();
-    },
+    expand,
   };
 }
 

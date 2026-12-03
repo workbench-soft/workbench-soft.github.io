@@ -37,6 +37,8 @@ export async function verifyRecentDialog(browser, url) {
     if (process.env.PAINT_BROWSER_DIST === '1') {
       await page.locator('#recoveryPanel[data-paint-modal]').waitFor();
       await dialog.locator('#recentList[data-paint-react]').waitFor();
+      await dialog.locator('#recentMessage[data-paint-react]').waitFor({ state: 'attached' });
+      assert.equal(await dialog.locator('#recentMore[data-paint-react]').count(), 1);
     }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
@@ -83,6 +85,8 @@ export async function verifyRecentDialog(browser, url) {
     assert.equal(await dialog.locator('li').count(), 40);
     await dialog.locator('#recentMore').click();
     assert.equal(await dialog.locator('li').count(), 45);
+    assert.equal(await dialog.locator('#recentMore').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-project')), 'test-4');
     await dialog.getByRole('button', { name: 'Open Test 44' }).click();
     await page.waitForFunction(() => document.querySelector('#recentMessage').textContent.includes('Invalid project'));
     assert.equal(await dialog.isVisible(), true, 'failed open reports the error without closing the dialog');

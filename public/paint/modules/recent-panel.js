@@ -8,14 +8,16 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
   let pending = false;
   const view = createRecentList(list, more, close, runAction);
   function status(text) {
-    message.textContent = text;
+    view.setMessage(text);
+    if (!list.hasAttribute('data-paint-react')) message.textContent = text;
   }
   function busy(value) {
     pending = value;
     list.setAttribute('aria-busy', String(value));
     view.setBusy(value);
     const rows = list.hasAttribute('data-paint-react') ? [] : [...list.querySelectorAll('button')];
-    for (const button of [close, more, ...rows]) {
+    const controls = list.hasAttribute('data-paint-react') ? [close] : [close, more, ...rows];
+    for (const button of controls) {
       button.setAttribute('aria-disabled', String(value));
     }
   }
