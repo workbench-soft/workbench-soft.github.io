@@ -1,42 +1,23 @@
+import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
 
 export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanelControls }) {
   return (
     <>
       <div className="eyebrow section-label">Alignment</div>
-      <label>
-        Smart snapping {controls?.advanced('snapEnabled') ?? <input id="snapEnabled" type="checkbox" defaultChecked />}
-      </label>
-      <label>
-        Rulers {controls?.advanced('rulersEnabled') ?? <input id="rulersEnabled" type="checkbox" defaultChecked />}
-      </label>
-      <label>
-        Smart guides{' '}
-        {controls?.advanced('guidesEnabled') ?? <input id="guidesEnabled" type="checkbox" defaultChecked />}
-      </label>
-      <label>
-        Canvas margin (px){' '}
-        {controls?.advanced('snapMargin') ?? (
-          <input id="snapMargin" type="number" min={0} max={10000} defaultValue={16} />
-        )}
-      </label>
+      <label>Smart snapping {controls?.advanced('snapEnabled') ?? <InitialAdvancedSetting id="snapEnabled" />}</label>
+      <label>Rulers {controls?.advanced('rulersEnabled') ?? <InitialAdvancedSetting id="rulersEnabled" />}</label>
+      <label>Smart guides {controls?.advanced('guidesEnabled') ?? <InitialAdvancedSetting id="guidesEnabled" />}</label>
+      <label>Canvas margin (px) {controls?.advanced('snapMargin') ?? <InitialAdvancedSetting id="snapMargin" />}</label>
       <p className="guide">
         Align to canvas edges, centers, margins and visible layers. Hold Alt while dragging to bypass snapping.
       </p>
       <label>
         Guide axis
-        {controls?.advanced('guideAxis') ?? (
-          <select id="guideAxis" defaultValue="x">
-            <option value="x">Vertical (X)</option>
-            <option value="y">Horizontal (Y)</option>
-          </select>
-        )}
+        {controls?.advanced('guideAxis') ?? <InitialAdvancedSetting id="guideAxis" />}
       </label>
       <label>
-        Guide position (px){' '}
-        {controls?.advanced('guidePosition') ?? (
-          <input id="guidePosition" type="number" min={0} step={1} defaultValue={100} />
-        )}
+        Guide position (px) {controls?.advanced('guidePosition') ?? <InitialAdvancedSetting id="guidePosition" />}
       </label>
       {controls?.action('addGuide') ?? (
         <button id="addGuide" type="button">
@@ -52,11 +33,10 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
       {controls?.action('liftCopy') ?? <button id="liftCopy">Copy selection to layer</button>}
       <label>
         Use solid background instead of automatic repair
-        {controls?.advanced('liftFill') ?? <input id="liftFill" type="checkbox" />}
+        {controls?.advanced('liftFill') ?? <InitialAdvancedSetting id="liftFill" />}
       </label>
       <label id="liftColorOption" hidden={controls?.hidden.liftColorOption ?? true}>
-        Background color{' '}
-        {controls?.advanced('liftColor') ?? <input id="liftColor" type="color" defaultValue="#000000" />}
+        Background color {controls?.advanced('liftColor') ?? <InitialAdvancedSetting id="liftColor" />}
       </label>
       {controls?.action('liftCut') ?? <button id="liftCut">Move selection to layer</button>}
       {controls?.action('editText') ?? (

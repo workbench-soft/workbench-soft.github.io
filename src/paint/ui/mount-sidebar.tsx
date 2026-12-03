@@ -1,7 +1,6 @@
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
-import { describeAdvancedField } from './advanced-fields';
 import { connectPaintPort, onPaintPageExit } from './paint-mount-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
 import { SidebarLayers } from './SidebarLayers';
@@ -15,12 +14,6 @@ type Ports = PropertyPanelPorts & { list: LayerPort; controls: LayerControlsPort
 function mount(ports: Ports) {
   const host = document.querySelector<HTMLElement>('aside[data-paint-shell="properties"]');
   if (!host || host.hasAttribute('data-paint-react')) return;
-  const fields = Object.fromEntries(
-    Object.keys(ports.advanced.getState()).map((id) => {
-      const input = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-      return [id, describeAdvancedField(input)];
-    }),
-  );
   const focused = host.contains(document.activeElement) ? document.activeElement?.id : null;
   const shortcutsOpen = host.querySelector('details')?.open ?? false;
   const scrollTop = host.scrollTop;
@@ -49,7 +42,7 @@ function mount(ports: Ports) {
           buttons={stores.actions}
           status={ports.status}
         />
-        <PropertyPanel ports={ports} stores={stores} fields={fields} />
+        <PropertyPanel ports={ports} stores={stores} />
       </>,
     ),
   );

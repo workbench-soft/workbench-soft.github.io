@@ -63,7 +63,7 @@ import { publishLayerControls } from './modules/layer-controls-port.js';
 import { layerBlends, bindNativeLayerControls } from './modules/layer-commands.js';
 import { publishToolPalette } from './modules/tool-palette-port.js';
 import { bindToolSettings } from './modules/tool-settings-port.js';
-import { bindAdvancedSettings, applyAdvancedField } from './modules/advanced-settings-port.js';
+import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
 import { bindPropertyActions, applyPropertyButton } from './modules/property-actions-port.js';
 import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
 import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
@@ -98,16 +98,19 @@ const editorStatus = createEditorStatus((id, message) => {
 const propertyPresentation = createPropertyPresentation((state, previous) =>
   renderNativePropertyPresentation(document, state, previous),
 );
-let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
+let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort;
+const advancedSettingsPort = bindAdvancedSettings(document, {
+  rulersEnabled: changeRulers,
+  guidesEnabled: scheduleView,
+  liftFill: refreshSelectionActions,
+  inpaintMaskMode: () => refreshCloneIndicators(),
+  smartMethod: changeSmartMethod,
+});
 function advancedValue(id) {
-  const value = advancedSettingsPort?.getValue(id);
-  if (value !== undefined) return value;
-  const input = $(id);
-  return input.type === 'checkbox' ? input.checked : input.value;
+  return advancedSettingsPort.getValue(id);
 }
 function setAdvancedField(id, patch) {
-  if (advancedSettingsPort) advancedSettingsPort.update(id, patch);
-  else applyAdvancedField($(id), patch);
+  advancedSettingsPort.update(id, patch);
 }
 function setPropertyButton(id, patch) {
   if (propertyActionsPort) propertyActionsPort.update(id, patch);
@@ -3492,13 +3495,7 @@ upscaleDialog.publish(
   upscaleResultView,
 );
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
-advancedSettingsPort = bindAdvancedSettings(document, {
-  rulersEnabled: changeRulers,
-  guidesEnabled: scheduleView,
-  liftFill: refreshSelectionActions,
-  inpaintMaskMode: () => refreshCloneIndicators(),
-  smartMethod: changeSmartMethod,
-});
+advancedSettingsPort.publish();
 propertyActionsPort = bindPropertyActions(document, {
   addGuide: addManualGuide,
   clearGuides: clearManualGuides,
