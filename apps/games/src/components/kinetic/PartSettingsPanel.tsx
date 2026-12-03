@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { MAX_DELAY_TICKS } from '../../shared/machine-part-settings.ts';
+import { instanceParameters } from '../../shared/machine-instance-parameters.ts';
 
 type Props = {
   kind: 'manualSwitch' | 'adjustableTimer';
@@ -11,7 +11,8 @@ type Props = {
 export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
   const [value, setValue] = useState(String(initial));
   const [status, setStatus] = useState('');
-  const manual = kind === 'manualSwitch';
+  const parameter = instanceParameters(kind)[0];
+  const manual = parameter.kind === 'boolean';
   return (
     <form
       class="precise-panel"
@@ -21,7 +22,7 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
       }}
     >
       <div class="precise-field">
-        <label htmlFor="part-setting">{manual ? 'Initial switch state' : 'Delay (60 ticks = 1 second)'}</label>
+        <label htmlFor="part-setting">{parameter.label}</label>
         {manual ? (
           <select
             id="part-setting"
@@ -36,8 +37,8 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
           <input
             id="part-setting"
             type="number"
-            min={1}
-            max={MAX_DELAY_TICKS}
+            min={parameter.kind === 'integer' ? parameter.min : undefined}
+            max={parameter.kind === 'integer' ? parameter.max : undefined}
             step={1}
             required
             value={value}
