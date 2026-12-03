@@ -1,11 +1,12 @@
-type CampaignProps = { completed: number | null; shared?: number };
+type CampaignProps = { completed: number | null; shared?: number; verified?: number };
 
-export function CampaignProgress({ completed, shared }: CampaignProps) {
+export function CampaignProgress({ completed, shared, verified }: CampaignProps) {
   return (
     <output id="campaign-progress">
       {completed === null
         ? 'Current mission progress is stored in your room.'
         : completed + ' missions completed on this device'}
+      {verified !== undefined && <span> · {verified} personal completions verified in this room</span>}
       {shared !== undefined && <span> · {shared} missions completed in this room</span>}
     </output>
   );

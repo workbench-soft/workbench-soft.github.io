@@ -8,6 +8,7 @@ import { type Incoming } from './protocol.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
+  const reconnected = !s.connected;
   s.connected = true;
   updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);
@@ -25,7 +26,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.signals = new Set(msg.signals ?? []);
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
-  updateCampaign(s, msg.roomCompleted);
+  updateCampaign(s, msg.roomCompleted, reconnected);
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {

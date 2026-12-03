@@ -5,7 +5,7 @@ export type DeviceCompletion = {
   schemaVersion: 1;
   catalogVersion: 1;
   level: number;
-  source: 'legacy-device' | 'observed-device';
+  source: 'legacy-device' | 'observed-device' | 'room-credit';
 };
 
 export function deviceCompletion(level: number, source: DeviceCompletion['source']): DeviceCompletion {

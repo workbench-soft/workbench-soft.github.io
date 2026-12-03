@@ -58,6 +58,15 @@ export class PersonalProgressStorage {
     await done;
   }
 
+  async importCredits(levels: number[]) {
+    const entries = levels.map((level) => deviceCompletion(level, 'room-credit'));
+    const transaction = this.db.transaction(MISSIONS, 'readwrite');
+    const done = completed(transaction);
+    const store = transaction.objectStore(MISSIONS);
+    for (const entry of entries) store.put(entry);
+    await done;
+  }
+
   count() {
     return result(this.db.transaction(MISSIONS, 'readonly').objectStore(MISSIONS).count());
   }
