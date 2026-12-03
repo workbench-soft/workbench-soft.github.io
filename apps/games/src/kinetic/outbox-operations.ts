@@ -1,3 +1,4 @@
+import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
 import type { PendingEdit } from './outbox-record.ts';
 import type { OutboxStorage } from './outbox-storage.ts';
 
@@ -11,9 +12,9 @@ export async function stagePending(storage: Storage, entry: PendingEdit) {
   };
 }
 
-export async function settlePending(storage: Storage, entry: PendingEdit) {
+export async function settlePending(storage: Storage, entry: PendingEdit, receipt: EditAck | EditReject) {
   const { room, participantId, command } = entry;
-  await storage.settle(room, participantId, command.commandId);
+  await storage.settle(room, participantId, command.commandId, receipt.t === 'edit-reject' ? receipt : undefined);
   const remaining = await storage.read(room, participantId);
   if (remaining?.command.commandId === command.commandId) throw new Error('Unsettled edit');
   return remaining;
