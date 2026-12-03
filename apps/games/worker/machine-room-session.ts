@@ -55,11 +55,13 @@ export class MachineRoomSession {
       rev: this.current.rev,
       reason,
     });
+    const wasRunning = this.sim.running;
     const fingerprint = await editFingerprint(envelope);
     const previous = matchReceipt(this.receipts, envelope, fingerprint);
     if (previous === 'id-reused') return reject('id-reused');
     if (previous) return { t: 'edit-ack', commandId, rev: previous.rev };
     if (expectedRev !== this.current.rev) return reject('conflict');
+    if (wasRunning || this.sim.running) return reject('invalid');
     const receipt = { commandId, fingerprint, rev: expectedRev + 1 };
     if (!(await this.edit(envelope.edit, receipt))) return reject('invalid');
     return { t: 'edit-ack', commandId, rev: receipt.rev };
