@@ -6,6 +6,8 @@ import { SoundEffects } from './sound.ts';
 import { text } from './dom.ts';
 import type { GridStep } from './grid-snap.ts';
 
+import type { Participant } from '../shared/machine-participant.ts';
+
 export type Tool = 'select' | 'pan' | 'link';
 export type Cursor = { x: number; y: number; at: number };
 
@@ -51,6 +53,9 @@ export class EditorState {
   width = 1;
   height = 1;
   own = '';
+  member?: Participant;
+  connecting = false;
+  membershipDenied = false;
   socket?: WebSocket;
   readonly backgroundCanvas = document.createElement('canvas');
   readonly backgroundContext = this.backgroundCanvas.getContext('2d');
@@ -73,6 +78,10 @@ export class EditorState {
   send(value: object) {
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
       text('notice', 'Connecting to the room. Please try again when connected.');
+      return false;
+    }
+    if (this.member?.role === 'viewer' && (!('t' in value) || value.t !== 'cursor')) {
+      text('notice', 'View-only member cannot edit.');
       return false;
     }
     this.socket.send(JSON.stringify(value));
