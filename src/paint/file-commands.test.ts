@@ -26,7 +26,7 @@ describe('Paint file command boundary', () => {
       redo: vi.fn(),
     };
     const dispose = bindFileCommands(elements, commands);
-    const event = {} as MouseEvent;
+    const event = {} as PointerEvent;
     elements.newButton.onclick?.(event);
     elements.openButton.onclick?.(event);
     elements.exportButton.onclick?.(event);
@@ -41,7 +41,9 @@ describe('Paint file command boundary', () => {
     expect(commands.undo).toHaveBeenCalledOnce();
     expect(commands.redo).toHaveBeenCalledOnce();
     dispose();
-    for (const element of Object.values(elements)) expect(element.onclick).toBeNull();
+    for (const element of [elements.newButton, elements.openButton, elements.exportButton, elements.undoButton, elements.redoButton]) {
+      expect(element.onclick).toBeNull();
+    }
     expect(fileInput.onchange).toBeNull();
   });
 
