@@ -1,5 +1,5 @@
 import { connectPaintPort } from './paint-mount-lifecycle';
-import { flushSync } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { InpaintDialog } from './InpaintDialog';
 import { InpaintForm } from './InpaintForm';
@@ -14,8 +14,7 @@ function mount(port: InpaintDialogPort) {
   parking.append(formHost);
   const host = document.createElement('div');
   document.body.append(parking, host);
-  const formRoot = createRoot(formHost);
-  flushSync(() => formRoot.render(<InpaintForm actions={port.actions} formState={port.formState} />));
+  host.dataset.paintDialogRoot = 'inpaint';
   const root = createRoot(host);
   const trigger = { current: null as HTMLElement | null };
   let mode: InpaintMode = { mode: 'modal' };
@@ -26,28 +25,30 @@ function mount(port: InpaintDialogPort) {
     }
     flushSync(() =>
       root.render(
-        <InpaintDialog
-          open={next !== null}
-          mode={mode}
-          formHost={formHost}
-          parking={parking}
-          cancel={port.cancel}
-          trigger={trigger}
-        />,
+        <>
+          {createPortal(<InpaintForm actions={port.actions} formState={port.formState} />, formHost)}
+          <InpaintDialog
+            open={next !== null}
+            mode={mode}
+            formHost={formHost}
+            parking={parking}
+            cancel={port.cancel}
+            trigger={trigger}
+          />
+        </>,
       ),
     );
   };
   if (!port.register(show)) {
-    formRoot.unmount();
     root.unmount();
     parking.remove();
     host.remove();
     return;
   }
   legacy.remove();
+  show(null);
   return () => {
     root.unmount();
-    formRoot.unmount();
     host.remove();
     parking.remove();
   };

@@ -21,7 +21,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P02 — Legacy UI removal (P0; open)
 
-- P02.1 (partial): Astro legacy readFileSync/Fragment body bridge removed in #467. Continue replacing temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions. Shared UI mount lifecycle consolidates ready/request handshakes and navigation cleanup, preserving back/forward cache state (pending CI/merge).
+- P02.1 (partial): Astro legacy readFileSync/Fragment body bridge removed in #467. Continue replacing temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions. Shared UI mount lifecycle consolidates ready/request handshakes and navigation cleanup, preserving back/forward cache state (#478, pending CI/merge). This follow-up removes three redundant React roots by keeping AI forms in stable portals and mounting editor forms and rename in a shared root (pending CI/merge).
 - P02.2: Remove legacy only after P01/P04/P19 parity; no second editor or lost offline workflow. Verify listener disposal and no duplicate actions.
 
 ### P03 — Canvas Engine decomposition (P0; partial)

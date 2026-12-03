@@ -58,6 +58,11 @@ try {
     assert.equal(await page.locator('#overlay').count(), 1);
     await page.locator('#new[data-paint-react]').waitFor();
     await page.waitForFunction(() => !document.querySelector('dialog[data-paint-bootstrap]'));
+    for (const name of ['editor', 'inpaint', 'upscale']) {
+      assert.equal(await page.locator('[data-paint-dialog-root="' + name + '"]').count(), 1);
+    }
+    assert.equal(await page.locator('#aiForm').count(), 1);
+    assert.equal(await page.locator('#upscaleForm').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled').count(), 1);
     await page.locator('#fit[data-paint-react]').waitFor();
     await page.locator('#size[data-paint-react]').waitFor();
