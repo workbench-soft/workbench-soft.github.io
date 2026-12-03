@@ -26,7 +26,8 @@ describe('Paint upscale dialog port', () => {
     const feedback = { subscribe: vi.fn(), getSnapshot: vi.fn() };
     const settings = { subscribe: vi.fn(), getSnapshot: vi.fn() };
     const result = { subscribe: vi.fn(), getSnapshot: vi.fn() };
-    dialog.publish(target, cancel, actions, modelView, feedback, settings, result);
+    const release = vi.fn();
+    dialog.publish(target, cancel, actions, modelView, feedback, settings, result, release);
 
     const receive = vi.fn();
     awaitPaintPort(target, 'upscale-dialog', receive);
@@ -36,8 +37,11 @@ describe('Paint upscale dialog port', () => {
     expect(port.feedback).toBe(feedback);
     expect(port.settings).toBe(settings);
     expect(port.result).toBe(result);
+    expect(dialog.isReactOwned()).toBe(false);
     expect(port.register(show)).toBe(true);
     expect(port.register(show)).toBe(false);
+    expect(dialog.isReactOwned()).toBe(true);
+    expect(release).toHaveBeenCalledOnce();
     dialog.showModal();
     dialog.showModal();
     expect(dialog.open).toBe(true);

@@ -5,6 +5,7 @@ export function createUpscaleDialogPort(native) {
   let view = null;
   let opened = false;
   return {
+    isReactOwned: () => view !== null,
     get open() {
       return view ? opened : native.open;
     },
@@ -20,10 +21,12 @@ export function createUpscaleDialogPort(native) {
       opened = false;
       view(false);
     },
-    publish(target, cancel, actions, modelView, feedback, settings, result) {
+    publish(target, cancel, actions, modelView, feedback, settings, result, releaseNative = () => {}) {
       const register = (show) => {
         if (view || native.open) return false;
         view = show;
+        releaseNative();
+        native = null;
         return true;
       };
       registerPaintPort(target, 'upscale-dialog', { register, cancel, actions, modelView, feedback, settings, result });
