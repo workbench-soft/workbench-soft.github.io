@@ -15,13 +15,15 @@ export function applyAdvancedField(input, patch) {
 export function bindAdvancedSettings(target, commands = {}) {
   const state = initialAdvancedState();
   const listeners = new Set();
+  const nativeStops = [];
+  let reactOwned = false;
 
   function update(id, patch, fromInput = false) {
     const current = state[id];
     if (!current || Object.keys(patch).every((key) => current[key] === patch[key])) return;
     state[id] = { ...current, ...patch };
-    const input = target.getElementById(id);
-    if (!fromInput && input && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
+    const input = reactOwned || fromInput ? null : target.getElementById(id);
+    if (input && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
     for (const listener of listeners) listener(id, state[id]);
     if (fromInput) commands[id]?.(state[id].value);
   }
@@ -34,12 +36,17 @@ export function bindAdvancedSettings(target, commands = {}) {
   for (const { id, kind } of advancedFields) {
     const input = target.getElementById(id);
     applyAdvancedField(input, state[id]);
-    input.addEventListener(kind === 'select' ? 'change' : 'input', () =>
-      apply(id, kind === 'checkbox' ? input.checked : input.value),
-    );
+    const event = kind === 'select' ? 'change' : 'input';
+    const onInput = () => apply(id, kind === 'checkbox' ? input.checked : input.value);
+    input.addEventListener(event, onInput);
+    nativeStops.push(() => input.removeEventListener(event, onInput));
   }
 
   const port = {
+    claimReact() {
+      reactOwned = true;
+      for (const stop of nativeStops.splice(0)) stop();
+    },
     getState: () => ({ ...state }),
     getValue: (id) => state[id]?.value,
     apply,

@@ -11,6 +11,8 @@ export function bindToolSettings(target, refreshSize, storage) {
     // Private browsing can disable storage.
   }
   const listeners = new Set();
+  const nativeStops = [];
+  let reactOwned = false;
 
   function apply(id, inputValue) {
     if (!Object.hasOwn(state, id)) return;
@@ -19,8 +21,8 @@ export function bindToolSettings(target, refreshSize, storage) {
     if (toggle ? typeof inputValue !== 'boolean' : typeof inputValue !== 'string') return;
     if (id === colorSetting.id && !/^#[0-9a-f]{6}$/i.test(inputValue)) return;
     const next = setting ? String(normalizeRange(setting, inputValue)) : inputValue;
-    const input = target.getElementById(id);
-    if (!input.hasAttribute('data-paint-react')) {
+    const input = reactOwned ? null : target.getElementById(id);
+    if (input && !input.hasAttribute('data-paint-react')) {
       if (toggle) input.checked = next;
       else input.value = next;
       if (setting) target.getElementById(id + 'Value').textContent = next + setting.suffix;
@@ -45,10 +47,16 @@ export function bindToolSettings(target, refreshSize, storage) {
     if (toggle) input.checked = state[id];
     else input.value = state[id];
     if (setting) target.getElementById(id + 'Value').textContent = state[id] + setting.suffix;
-    input.addEventListener('input', () => apply(id, toggle ? input.checked : input.value));
+    const onInput = () => apply(id, toggle ? input.checked : input.value);
+    input.addEventListener('input', onInput);
+    nativeStops.push(() => input.removeEventListener('input', onInput));
   }
 
   const port = {
+    claimReact() {
+      reactOwned = true;
+      for (const stop of nativeStops.splice(0)) stop();
+    },
     getState: () => ({ ...state }),
     getValue: (id) => state[id],
     apply,

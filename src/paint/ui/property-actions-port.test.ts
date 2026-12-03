@@ -46,5 +46,11 @@ describe('Paint property actions', () => {
     expect(commands.addGuide).toHaveBeenCalledTimes(2);
     expect(previous).not.toHaveBeenCalled();
     stop();
+    port.claimReact();
+    expect(buttons.get('addGuide')?.onclick).toBeNull();
+    const lookup = vi.spyOn(target, 'getElementById');
+    binding.update('liftCopy', { disabled: false });
+    expect(port.getState().liftCopy.disabled).toBe(false);
+    expect(lookup).not.toHaveBeenCalled();
   });
 });
