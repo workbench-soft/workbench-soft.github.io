@@ -835,6 +835,7 @@
       import { historyShortcut } from './modules/history-shortcut.js';
       import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
       import { publishFileCommandPort } from './modules/file-command-port.js';
+      import { publishViewportPort } from './modules/viewport-command-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -848,7 +849,7 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort;
+      let fileCommandPort, viewportCommandPort;
       const image = $('image'),
         displayCtx = image.getContext('2d'),
         overlay = $('overlay'),
@@ -1513,12 +1514,15 @@
         if (renderedZoom !== zoom || sizeChanged) {
           stage.style.width = image.width * zoom + 'px';
           stage.style.height = image.height * zoom + 'px';
-          $('zoom').textContent = Math.round(zoom * 100) + '%';
+          viewportCommandPort?.setView(zoom, wheelMode);
+          if (!viewportCommandPort || !$('zoom').hasAttribute('data-paint-react')) {
+            $('zoom').textContent = Math.round(zoom * 100) + '%';
+            $('minus').disabled = zoom <= 0.01;
+            $('plus').disabled = zoom >= 8;
+          }
           $('rasterSurface').style.transform = 'scale(' + zoom + ')';
           $('rasterSurface').dataset.pixels = String(zoom >= 4);
           stage.dataset.enlarged = String(zoom >= 2);
-          $('minus').disabled = zoom <= 0.01;
-          $('plus').disabled = zoom >= 8;
           renderedZoom = zoom;
         }
         stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
@@ -4036,18 +4040,23 @@
         },
         { newImage, openFile, download, undo, redo },
       );
-      $('fit').title = 'Fit canvas to workspace';
-      $('fit').onclick = () => {
+      function fitViewport() {
         if (!gesture && !touches.size) fit();
-      };
-      $('minus').onclick = () => {
+      }
+      function zoomOut() {
         if (!touches.size) setZoom(zoom / 1.25);
-      };
-      $('plus').onclick = () => {
+      }
+      function zoomIn() {
         if (!touches.size) setZoom(zoom * 1.25);
-      };
+      }
+      $('fit').title = 'Fit canvas to workspace';
+      $('fit').onclick = fitViewport;
+      $('minus').onclick = zoomOut;
+      $('plus').onclick = zoomIn;
       $('zoom').onclick = actualSize;
       function updateWheelMode() {
+        viewportCommandPort?.setView(zoom, wheelMode);
+        if (viewportCommandPort && $('wheelMode').hasAttribute('data-paint-react')) return;
         $('wheelMode').textContent = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
         $('wheelMode').setAttribute('aria-label', $('wheelMode').textContent + '. Click to change mode.');
         $('wheelMode').title =
@@ -4055,7 +4064,7 @@
             ? 'Mouse wheel zooms. Click for trackpad-style scrolling.'
             : 'Scroll to pan; Ctrl/Command + scroll zooms. Click for mouse wheel zoom.';
       }
-      $('wheelMode').onclick = () => {
+      function toggleWheelMode() {
         wheelMode = wheelMode === 'zoom' ? 'pan' : 'zoom';
         wheelAxis = null;
         lastWheelAt = -Infinity;
@@ -4065,7 +4074,8 @@
           // Preference is still applied for this session.
         }
         updateWheelMode();
-      };
+      }
+      $('wheelMode').onclick = toggleWheelMode;
       updateWheelMode();
       $('sample').onclick = () => {
         sampling = !sampling;
@@ -4278,6 +4288,12 @@
         document,
         { newImage, openPicker: () => $('file').click(), download, undo, redo },
         { canUndo: history.length > 0, canRedo: future.length > 0 },
+      );
+      viewportCommandPort = publishViewportPort(
+        document,
+        { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
+        zoom,
+        wheelMode,
       );
     </script>
   </body>

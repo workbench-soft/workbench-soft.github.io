@@ -40,6 +40,7 @@ try {
     });
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await page.locator('#new[data-paint-react]').waitFor();
+    await page.locator('#fit[data-paint-react]').waitFor();
     assert.equal(await page.locator('#undo').isDisabled(), true);
     assert.equal(await page.locator('#redo').isDisabled(), true);
   }
