@@ -5,7 +5,7 @@ import { createStore } from 'zustand/vanilla';
 import { LayerList } from './LayerList';
 import type { LayerPort } from './layer-types';
 
-function mount(port: LayerPort) {
+function mount(port: LayerPort): (() => void) | undefined {
   const container = document.getElementById('layerList');
   if (!container || container.hasAttribute('data-paint-react')) return;
   // Do not replace the working fallback until the editor has a real document.
