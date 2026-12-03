@@ -94,6 +94,8 @@ export function createRecentPanel({
     refresh,
     dismiss: popup.dismiss,
     isOpen: popup.isOpen,
+    toggle: popup.toggle,
+    subscribeOpen: popup.subscribeOpen,
     has: (id) => entries.some((entry) => entry.id === id),
   };
 }

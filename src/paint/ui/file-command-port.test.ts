@@ -4,7 +4,17 @@ import { publishFileCommandPort } from '../../../public/paint/modules/file-comma
 describe('Paint UI command port', () => {
   it('supports late attachment and publishes only changes in history availability', () => {
     const target = new EventTarget();
-    const commands = { newImage: vi.fn(), openPicker: vi.fn(), download: vi.fn(), undo: vi.fn(), redo: vi.fn() };
+    const commands = {
+      newImage: vi.fn(),
+      openPicker: vi.fn(),
+      openFile: vi.fn(),
+      toggleRecent: vi.fn(),
+      isRecentOpen: () => false,
+      subscribeRecentOpen: () => () => {},
+      download: vi.fn(),
+      undo: vi.fn(),
+      redo: vi.fn(),
+    };
     const ready = vi.fn();
     target.addEventListener('paint:file-port-ready', ready);
     const published = publishFileCommandPort(target, commands, { canUndo: false, canRedo: false });

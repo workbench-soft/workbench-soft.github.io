@@ -4,6 +4,10 @@ export type FileCommandPort = {
   commands: {
     newImage: () => unknown;
     openPicker: () => unknown;
+    openFile: (file: File) => unknown;
+    toggleRecent: () => void;
+    isRecentOpen: () => boolean;
+    subscribeRecentOpen: (listener: () => void) => () => void;
     download: () => unknown;
     undo: () => unknown;
     redo: () => unknown;

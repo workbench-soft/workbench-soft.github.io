@@ -2,7 +2,7 @@
  * The framework-independent editor exposes commands and a small immutable snapshot.
  * The port carries no canvas data and only publishes when history availability changes.
  * @param {EventTarget} target
- * @param {{newImage: () => unknown, openPicker: () => unknown, download: () => unknown, undo: () => unknown, redo: () => unknown}} commands
+ * @param {{newImage: () => unknown, openPicker: () => unknown, openFile: (file: File) => unknown, toggleRecent: () => void, isRecentOpen: () => boolean, subscribeRecentOpen: (listener: () => void) => () => void, download: () => unknown, undo: () => unknown, redo: () => unknown}} commands
  * @param {{canUndo: boolean, canRedo: boolean}} initial
  */
 export function publishFileCommandPort(target, commands, initial) {

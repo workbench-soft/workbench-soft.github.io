@@ -3491,7 +3491,17 @@ choose('brush');
 initRecovery();
 fileCommandPort = publishFileCommandPort(
   document,
-  { newImage, openPicker: () => $('file').click(), download, undo, redo },
+  {
+    newImage,
+    openPicker: () => $('file').click(),
+    openFile,
+    toggleRecent: recentPanel.toggle,
+    isRecentOpen: recentPanel.isOpen,
+    subscribeRecentOpen: recentPanel.subscribeOpen,
+    download,
+    undo,
+    redo,
+  },
   { canUndo: history.length > 0, canRedo: future.length > 0 },
 );
 layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
