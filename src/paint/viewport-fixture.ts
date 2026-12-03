@@ -52,6 +52,7 @@ export function setup(reducedMotion = true) {
       viewport,
       stage,
       $: (key: keyof typeof labels) => labels[key],
+      advancedValue: (key: 'rulersEnabled' | 'guidesEnabled') => labels[key].checked,
       refreshCloneIndicators: () => {},
       refreshSelectionHandles: () => {},
       refreshTransformFrame: () => {},

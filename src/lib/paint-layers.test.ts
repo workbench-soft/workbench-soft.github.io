@@ -53,7 +53,7 @@ describe('Paint selection interaction', () => {
       for (const value of ['replace', 'add', 'subtract']) {
         const { maskMode } = runInNewContext(modeCode + '({ maskMode });', {
           tool,
-          $: () => ({ value }),
+          advancedValue: () => value,
         });
         expect(maskMode({})).toBe(value);
       }
@@ -64,7 +64,7 @@ describe('Paint selection interaction', () => {
     for (const tool of ['smart', 'wand', 'rectSelect']) {
       const { maskMode } = runInNewContext(modeCode + '({ maskMode });', {
         tool,
-        $: () => ({ value: 'replace' }),
+        advancedValue: () => 'replace',
       });
       expect(maskMode({ altKey: true, shiftKey: true })).toBe(tool === 'rectSelect' ? 'replace' : 'add');
       expect(maskMode({ shiftKey: true })).toBe(tool === 'rectSelect' ? 'replace' : 'add');
