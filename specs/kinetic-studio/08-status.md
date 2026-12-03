@@ -184,7 +184,7 @@ reset priority SET/RESET, поля с фиксированными профил�
 Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
 Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 [Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
-#628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
+PR #628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
 [production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216846078/job/144648495753)
 успешно проверил реальный Games Worker после deployment #622: новая
 изолированная комната, два браузерных клиента, питание двигателя,
