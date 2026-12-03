@@ -1,3 +1,5 @@
+import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import type { EditorFormRequest } from './editor-form-types';
 import { describe, expect, it, vi } from 'vitest';
 import { canvasForm, requestEditorForm, textForm } from '../../../public/paint/modules/editor-forms.js';
 
@@ -19,11 +21,12 @@ describe('Paint editor forms', () => {
     const fallback = vi.fn(() => null);
     const form = canvasForm(8_000_000);
     expect(await requestEditorForm(target, form, fallback)).toBeNull();
-    target.addEventListener('paint:editor-form', (event) => {
-      event.preventDefault();
-      (event as CustomEvent).detail.complete({ width: '320', height: '240' });
+    const unregister = registerPaintPort(target, 'editor-form', (request: EditorFormRequest) => {
+      request.complete({ width: '320', height: '240' });
     });
     expect(await requestEditorForm(target, form, fallback)).toEqual({ width: '320', height: '240' });
     expect(fallback).toHaveBeenCalledOnce();
+    unregister();
+    expect(await requestEditorForm(target, form, fallback)).toBeNull();
   });
 });
