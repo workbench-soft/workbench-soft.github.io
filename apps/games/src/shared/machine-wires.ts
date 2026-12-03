@@ -1,8 +1,8 @@
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
 import { springBudget, wireBudget } from './machine-inventory.ts';
 
-const output = (p: Part) => PARTS[p.kind].signal === 'sensor' || PARTS[p.kind].signal === 'timer';
-const input = (p: Part) => PARTS[p.kind].signal === 'timer' || PARTS[p.kind].signal === 'actuator';
+const output = (p: Part) => !!PARTS[p.kind].signal && PARTS[p.kind].signal !== 'actuator';
+const input = (p: Part) => !!PARTS[p.kind].signal && PARTS[p.kind].signal !== 'sensor';
 
 export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
   if (output(a) && input(b)) return [a, b];
@@ -25,6 +25,8 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;
+    const type = PARTS[to.kind].signal;
+    if ((type === 'and' || type === 'or') && links.filter((l) => l.type === 'wire' && l.to === to.id).length >= 2) return undefined;
     // Signals latch for this run; reject cycles so every circuit has a clear upstream path.
     const seen = new Set<string>();
     const stack = [to.id];
