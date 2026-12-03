@@ -35,6 +35,14 @@ export async function verifyRecentDialog(browser, url) {
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
+    const first = dialog.getByRole('button', { name: 'Open First artwork' });
+    const originalButton = await first.elementHandle();
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    await page.locator('#recentFiles').click();
+    await first.waitFor();
+    await page.waitForFunction(() => document.querySelector('#recentMessage').textContent === '');
+    assert.equal(await originalButton.evaluate((button) => button.isConnected), true, 'unchanged rows retain identity');
     const trigger = await page.locator('#recentFiles').boundingBox();
     const bounds = await dialog.boundingBox();
     assert.ok(bounds.y >= trigger.y + trigger.height, 'popup appears below toolbar button');
@@ -47,10 +55,36 @@ export async function verifyRecentDialog(browser, url) {
     page.once('dialog', (prompt) => prompt.accept());
     await dialog.getByRole('button', { name: 'Remove Second artwork' }).click();
     await dialog.getByRole('button', { name: 'Open Second artwork' }).waitFor({ state: 'detached' });
-    await page.keyboard.press('Escape');
+    await page.mouse.click(4, 4);
     await dialog.waitFor({ state: 'hidden' });
     assert.equal(await page.locator('#recentFiles').evaluate((el) => el === document.activeElement), true);
-    console.log('Recent toolbar dialog placement, open, remove and keyboard dismissal passed');
+    await page.evaluate(async () => {
+      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
+        await import('/paint/modules/recovery-store.js');
+      const db = await openRecoveryDatabase();
+      try {
+        await runRecoveryTransaction(db, 'readwrite', (store) =>
+          Promise.all(
+            Array.from({ length: 45 }, (_, i) =>
+              writeRecoveryProject(store, { id: 'test-' + i, name: 'Test ' + i, updated: Date.now() + i }),
+            ),
+          ),
+        );
+      } finally {
+        db.close();
+      }
+    });
+    await page.locator('#recentFiles').click();
+    await dialog.getByRole('button', { name: 'Open Test 44' }).waitFor();
+    assert.equal(await dialog.locator('li').count(), 40);
+    await dialog.locator('#recentMore').click();
+    assert.equal(await dialog.locator('li').count(), 45);
+    await dialog.getByRole('button', { name: 'Open Test 44' }).click();
+    await page.waitForFunction(() => document.querySelector('#recentMessage').textContent.includes('Invalid project'));
+    assert.equal(await dialog.isVisible(), true, 'failed open reports the error without closing the dialog');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    console.log('Recent toolbar dialog placement, actions, paging, errors and keyboard dismissal passed');
   } finally {
     await page.close();
   }

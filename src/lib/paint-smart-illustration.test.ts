@@ -67,7 +67,7 @@ describe('Illustration isolation', () => {
     });
     const parts = [part(1, 10, 20, 900), part(2, 100, 20, 0)];
     const band = illustrationBand(parts, new Set([1, 2]), 8, 200, 200);
-    expect(band?.parts.map((p) => p.id)).toEqual([2]);
+    expect(band?.parts.map((p: { id: number }) => p.id)).toEqual([2]);
   });
 
   it('rejects neutral texture and keeps the matching faint ink', () => {

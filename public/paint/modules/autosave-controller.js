@@ -19,7 +19,7 @@ export function createAutosaveController({ read, snapshot, encode, write, onStat
   function enqueue(action) {
     const operation = queue.then(action);
     queue = operation.catch(onError);
-    return queue;
+    return operation;
   }
   function schedule() {
     const context = read();
