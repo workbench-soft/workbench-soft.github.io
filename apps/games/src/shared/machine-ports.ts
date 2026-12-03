@@ -1,6 +1,7 @@
 import { LIMIT, PARTS, type Kind } from './machine.ts';
 
 import { cablePorts, type CablePort } from './machine-cable-ports.ts';
+import { springPort, type SpringPort } from './machine-spring-ports.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
 
 export const PORT_SCHEMA_VERSION = 1;
@@ -15,7 +16,7 @@ export type MechanicalPort = Readonly<{
   channel: 'gear' | 'belt';
   direction: 'bidirectional';
 }>;
-export type PartPort = SignalPort | MechanicalPort | CablePort;
+export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort;
 
 // V1 describes the existing implicit ports; it does not add endpoint fields
 // to saved links. IDs are stable within a part, not globally unique.
@@ -44,5 +45,5 @@ export function partPorts(kind: Kind): readonly PartPort[] {
   }
   const channel = mechanicalChannel(kind);
   if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });
-  return [...ports, ...cablePorts(kind)];
+  return [...ports, ...cablePorts(kind), springPort(kind)];
 }

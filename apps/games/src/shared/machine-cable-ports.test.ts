@@ -9,7 +9,7 @@ const part = (kind: Kind, x: number, y: number): Part => ({ id: kind, kind, x, y
 describe('W02 cable ports', () => {
   it('describes rope anchors, winches and loose payloads', () => {
     for (const kind of ['ropeAnchor', 'lightWinch', 'heavyWinch'] as const) {
-      expect(partPorts(kind)).toEqual([
+      expect(partPorts(kind).filter((port) => port.channel === 'rope')).toEqual([
         { id: 'rope-anchor', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: 0 },
       ]);
       const anchor = part(kind, 100, 100);
@@ -26,7 +26,7 @@ describe('W02 cable ports', () => {
 
   it('exposes both stable hoist ports and uses their rotated offsets', () => {
     const block = part('liftingBlock', 200, 100);
-    const ports = partPorts(block.kind);
+    const ports = partPorts(block.kind).filter((port) => port.channel === 'rope');
     expect(ports).toEqual([
       { id: 'hoistLeft', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: -48 },
       { id: 'hoistRight', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: 48 },

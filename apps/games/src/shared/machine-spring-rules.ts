@@ -1,4 +1,5 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
+import { hasSpringAnchor } from './machine-spring-ports.ts';
 import { loosePayload } from './machine-rope-rules.ts';
 
 export const DEFAULT_SPRING = { frequency: 3, damping: 0.55 };
@@ -7,7 +8,7 @@ export function springProfile(a: Part, b: Part) {
 }
 
 function springAnchor(a: Part, b: Part) {
-  return PARTS[a.kind].spring ? a : PARTS[b.kind].spring ? b : undefined;
+  return hasSpringAnchor(a.kind) ? a : hasSpringAnchor(b.kind) ? b : undefined;
 }
 
 export function validSpringEndpoints(a: Part, b: Part) {
