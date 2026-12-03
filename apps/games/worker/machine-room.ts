@@ -50,7 +50,8 @@ export class MachineRoom extends DurableObject<Env> {
           this.sendState(this.session.record.rev === before ? ws : undefined);
           return;
         }
-        if ((await this.session.transport(msg, this.hooks())) || (await this.session.edit(msg))) {
+        const actor = this.peers.actorId(ws);
+        if ((await this.session.transport(msg, this.hooks(), actor)) || (await this.session.edit(msg))) {
           this.sendState();
           return;
         }
