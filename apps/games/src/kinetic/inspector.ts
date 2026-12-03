@@ -6,6 +6,8 @@ import { type Tool } from './state.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { updateSignalStatus } from './signal-status.ts';
+import { updatePreciseEdit } from './precise-edit.ts';
+import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
 
 export function inspector(s: EditorState) {
@@ -27,6 +29,8 @@ export function inspector(s: EditorState) {
   const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
   el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
   updateConnectionControls(s);
+  updatePreciseEdit(s);
+  updateLinkPicker(s);
   el<HTMLSelectElement>('level').disabled = !s.connected;
   updateInventory(s);
   updateSignalStatus(s);

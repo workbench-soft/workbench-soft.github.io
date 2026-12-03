@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+
+export async function precisionSmoke(a: Page, b: Page) {
+  await a.locator('#part-picker').selectOption('challenge-receiver');
+  await a.locator('.precise-panel summary').click();
+  assert.equal(await a.locator('#precise-x').isDisabled(), true);
+  const inverter = await a.locator('#part-picker option').filter({ hasText: 'NOT gate' }).getAttribute('value');
+  assert.ok(inverter);
+  await a.locator('#part-picker').selectOption(inverter);
+  await b.locator('#part-picker').selectOption(inverter);
+  await a.locator('#precise-x').fill('420.25');
+  await a.locator('#precise-y').fill('215.5');
+  await a.locator('#precise-angle').fill('22.5');
+  await a.locator('#apply-pose').click();
+  await b.waitForFunction(() => (document.getElementById('precise-x') as HTMLInputElement).value === '420.25');
+  assert.equal(await b.locator('#precise-y').inputValue(), '215.5');
+  assert.equal(await b.locator('#precise-angle').inputValue(), '22.5');
+  await a.locator('#connection-picker').selectOption({ label: 'Wire from 2. Optical sensor' });
+  await a.locator('#unlink-selected').click();
+  await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 2');
+  assert.equal(await b.locator('#connection-picker option').count(), 2);
+}

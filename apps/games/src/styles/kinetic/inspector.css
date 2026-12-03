@@ -40,3 +40,34 @@ kbd {
   padding: 2px 5px;
   border-radius: 4px;
 }
+
+.precise-panel {
+  margin: 12px 0;
+}
+.precise-panel summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+#precise-edit {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+#precise-edit input,
+#connection-picker {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  color: #edf1f7;
+  background: #293544;
+  border: 1px solid #65788b;
+  border-radius: 6px;
+  padding: 10px;
+}
+#precise-edit input:focus-visible,
+#connection-picker:focus-visible,
+.precise-panel summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}

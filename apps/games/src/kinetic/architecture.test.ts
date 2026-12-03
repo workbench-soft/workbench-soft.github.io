@@ -11,6 +11,7 @@ const specificFiles = [
   'scripts/kinetic-circuit-smoke.ts',
   'scripts/kinetic-transmission-smoke.ts',
   'scripts/kinetic-inverter-smoke.ts',
+  'scripts/kinetic-precision-smoke.ts',
 ];
 
 function sources() {
