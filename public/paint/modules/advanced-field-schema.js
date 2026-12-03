@@ -19,6 +19,7 @@ export const advancedFields = [
       ['subtract', 'Subtract'],
     ]),
   }),
+  field('selectionFeather', 'number', '0', { min: '0', max: '64', step: '1' }),
   field('inpaintMaskMode', 'select', 'add', {
     options: options([
       ['add', 'Add to mask'],
