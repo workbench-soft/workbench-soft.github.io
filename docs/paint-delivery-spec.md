@@ -69,6 +69,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P03.1/P03.2 implementation slice: frame-coalesced gesture scheduling uses a generic TypeScript queue preserving all pen samples, latest-only shape/transform previews, explicit flush and cancellation. Existing regression tests now import the canonical typed source, with generated standalone parity coverage.
 
+- P03.1/P03.2 implementation slice: clone-stamp sampling and coverage and drawing/selection path primitives now have canonical TypeScript sources. Clone pixel fidelity tests import the typed kernel, and path tests verify coordinate normalization, stationary dabs, closed selections and runtime parity. Gesture queue migration merged in #590 after Pages and Paint browser quality passed.
+
 - P03.1 implementation slice: immutable TypeScript layer-stack primitives now handle metadata patches, visibility/locking, reordering, insertion and protected deletion across ordinary, text and extracted-object layers. Unchanged layers and canvas references are retained. Direct tests cover behavior and standalone runtime parity; remaining document ownership, raster operations and compositing stay in scope. History extraction merged in #525 after Pages and Paint browser quality passed.
 
 - P03.1 implementation slice: TypeScript document model owns edit revisions, project generations, shallow copy-on-write document snapshots, monotonic layer identities, layer defaults and duplicate semantics, and the aggregate layer allocation limit. UI/controller effects and raster copying remain separate; direct behavioral tests and generated standalone runtime parity cover this extraction. Layer stack extraction merged in #533 after Pages and Paint browser quality passed.
