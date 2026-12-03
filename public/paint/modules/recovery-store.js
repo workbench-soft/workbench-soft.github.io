@@ -52,10 +52,7 @@ const metadataKey = (id) => 'recent-meta:' + id;
 
 // The index tracks projects only. Small companion records avoid cloning every project's PNG history on list.
 export async function writeRecoveryProject(store, project) {
-  await Promise.all([
-    store.put(project),
-    store.put({ id: metadataKey(project.id), name: project.name }),
-  ]);
+  await Promise.all([store.put(project), store.put({ id: metadataKey(project.id), name: project.name })]);
 }
 
 export async function deleteRecoveryProject(store, id) {

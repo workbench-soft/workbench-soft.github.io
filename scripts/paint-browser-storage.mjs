@@ -2,8 +2,13 @@ import assert from 'node:assert/strict';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
-    const { openRecoveryDatabase, runRecoveryTransaction, listRecoveryDrafts, writeRecoveryProject, deleteRecoveryProject } =
-      await import('/paint/modules/recovery-store.js');
+    const {
+      openRecoveryDatabase,
+      runRecoveryTransaction,
+      listRecoveryDrafts,
+      writeRecoveryProject,
+      deleteRecoveryProject,
+    } = await import('/paint/modules/recovery-store.js');
     const db = await openRecoveryDatabase();
     const legacy = await new Promise((resolve, reject) => {
       const request = indexedDB.open('workbench-paint-recovery', 1);

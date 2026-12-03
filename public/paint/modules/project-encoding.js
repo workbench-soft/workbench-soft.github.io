@@ -2,7 +2,7 @@
 export function createProjectEncoder(resizeHistory) {
   // Reuse PNG encoding across unchanged copy-on-write layer canvases.
   const recoveryPngs = new WeakMap();
-  async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
+  async function encodeRecoveryLayer({ canvas, id: _id, ...metadata }) {
     let png = recoveryPngs.get(canvas);
     if (!png) {
       png = new Promise((resolve, reject) => {
