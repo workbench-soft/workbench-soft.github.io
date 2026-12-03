@@ -14,6 +14,13 @@ type Props = {
 
 export function RecentDialog({ open, port, trigger, close, body, parking }: Props) {
   const content = useRef<HTMLDivElement>(null);
+  const attachContent = useCallback(
+    (node: HTMLDivElement | null) => {
+      content.current = node;
+      if (node) positionRecentDialog(node, trigger);
+    },
+    [trigger],
+  );
   const attachClose = useCallback(
     (slot: HTMLSpanElement | null) => {
       (slot || parking).append(close);
@@ -41,7 +48,7 @@ export function RecentDialog({ open, port, trigger, close, body, parking }: Prop
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay paint-recent-overlay" />
         <Dialog.Content
-          ref={content}
+          ref={attachContent}
           id="recoveryPanel"
           className="paint-modal-content"
           data-paint-modal=""
