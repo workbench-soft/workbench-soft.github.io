@@ -34,15 +34,15 @@ function sources() {
 describe('Kinetic architecture', () => {
   it('keeps presentation text and control state out of imperative DOM writes', () => {
     const offenders = sources()
+      .map((path) => path.replaceAll('\\', '/'))
       .filter((path) => path.startsWith('src/kinetic/') && path.endsWith('.ts') && !path.endsWith('.test.ts'))
-      .filter((path) => !path.endsWith('/scene.ts') && !path.endsWith('\\\\scene.ts'))
+      .filter((path) => !path.endsWith('/scene.ts'))
       .filter((path) => {
-        const code = readFileSync(new URL(path.replaceAll('\\\\', '/'), root), 'utf8');
+        const code = readFileSync(new URL(path, root), 'utf8');
         return /\\.(?:textContent|innerHTML|outerHTML|disabled|hidden)\\s*=(?!=)/.test(code);
       });
     expect(offenders).toEqual([]);
   });
-
 
   it('keeps focused source modules at or below 100 lines', () => {
     const oversized = sources().flatMap((path) => {
