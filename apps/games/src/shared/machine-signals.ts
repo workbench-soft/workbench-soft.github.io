@@ -2,37 +2,19 @@ import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 
-const states = new WeakMap<Body[], Set<string>>();
-const parents = new WeakMap<Body[], Map<string, Body>>();
-
-export function signalPath(items: Body[], model: Body) {
-  const provenance = parents.get(items);
-  const path: Body[] = [];
-  for (let parent = provenance?.get(model.id); parent && path.length < 240; parent = provenance?.get(parent.id))
-    path.push(parent);
-  return path.toReversed();
-}
-export const activeSignals = (items: Body[]): string[] => [...(states.get(items) ?? [])];
+import { signalState, signalEdges, hasSignal } from './machine-signal-graph.ts';
+export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
 export function isPowered(items: Body[], model: Body) {
-  return PARTS[model.kind].signal !== 'actuator' || !!states.get(items)?.has(model.id);
+  return PARTS[model.kind].signal !== 'actuator' || hasSignal(items, model.id);
 }
 
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].signal)) return () => {};
-  const active = new Set<string>();
-  states.set(items, active);
-  const provenance = new Map<string, Body>();
-  parents.set(items, provenance);
+  const { active, provenance } = signalState(items);
   const byBody = new Map(entries.map(({ model, body }) => [body, model]));
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
-  const wires = links.filter((link) => link.type === 'wire');
-  const outgoing = new Map<string, string[]>();
-  for (const { from, to } of wires) {
-    const list = outgoing.get(from) ?? [];
-    list.push(to);
-    outgoing.set(from, list);
-  }
+  const { outgoing, incoming } = signalEdges(links);
   const pending = new Map<string, number>();
   const queue: string[] = [];
   let tick = 0;
@@ -69,10 +51,19 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         if (active.has(to) || pending.has(to)) continue;
         const model = byId.get(to)?.model;
         if (!model) continue;
-        const parent = byId.get(queue[i])?.model;
-        if (parent) provenance.set(to, parent);
-        if (PARTS[model.kind].signal === 'timer') pending.set(to, tick + 21);
-        else if (PARTS[model.kind].signal === 'actuator') activate(to);
+        const type = PARTS[model.kind].signal;
+        const inputs = incoming.get(to) ?? [];
+        if (type === 'and' && (inputs.length !== 2 || !inputs.every((id) => active.has(id)))) continue;
+        const sources = type === 'and' ? inputs : [queue[i]];
+        provenance.set(
+          to,
+          sources.flatMap((id) => {
+            const parent = byId.get(id)?.model;
+            return parent ? [parent] : [];
+          }),
+        );
+        if (type === 'timer') pending.set(to, tick + 21);
+        else if (type === 'actuator' || type === 'and' || type === 'or') activate(to);
       }
     }
     queue.length = 0;
