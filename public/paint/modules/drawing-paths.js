@@ -1,0 +1,51 @@
+export function stroke(c, a, b, width, color) {
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  c.lineWidth = width;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(a.x, a.y);
+  c.lineTo(b.x, b.y);
+  c.stroke();
+  if (a.x === b.x && a.y === b.y) {
+    c.beginPath();
+    c.arc(a.x, a.y, width / 2, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+export function selectionPath(c, t, a, b, points) {
+  c.beginPath();
+  if (t === 'lasso') {
+    c.moveTo(a.x, a.y);
+    for (const p of points) c.lineTo(p.x, p.y);
+    c.closePath();
+  } else if (t === 'ellipseSelect') {
+    c.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, Math.PI * 2);
+  } else c.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+}
+
+export function shape(c, t, a, b, g, w, h, shapePoints) {
+  c.strokeStyle = g.color;
+  c.fillStyle = g.color;
+  c.lineWidth = g.width;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  const kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
+  const normalize = (p) => ({ x: p.x / w, y: p.y / h });
+  const points = shapePoints(kind, normalize(a), normalize(b), w / h, {
+    clamp: false,
+    circleSteps: 256,
+    headShare: 1,
+    headMax: Math.max(10, g.width * 3) / h,
+  });
+  c.beginPath();
+  for (const [i, p] of points.entries()) {
+    if (i === 0) c.moveTo(p.x * w, p.y * h);
+    else c.lineTo(p.x * w, p.y * h);
+  }
+  if (t === 'rect' || t === 'ellipse') c.closePath();
+  if (g.filled && (t === 'rect' || t === 'ellipse')) c.fill();
+  else c.stroke();
+}

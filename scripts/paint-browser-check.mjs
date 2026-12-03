@@ -7,6 +7,7 @@ import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
+import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -47,6 +48,8 @@ try {
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
+  await verifyRasterCompositing(page);
+  await verifyTextModifiers(page);
   await verifyMoveTool(browser, url);
   await verifySelectionMove(browser, url);
   const stage = page.locator('#stage');

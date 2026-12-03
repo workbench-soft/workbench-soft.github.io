@@ -9,10 +9,10 @@ import {
   hasPointerOffset,
 } from '../../public/paint/modules/axis-hover.js';
 
+const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+
 type Point = { x: number; y: number };
 type AxisLock = { axis: { origin: Point; angle: number | null } | null };
-
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 
 describe('Paint Shift hover cursor', () => {
   function setupHover() {
@@ -80,7 +80,7 @@ describe('Paint Shift hover cursor', () => {
     api.hoverPoint();
     api.move(190, 180);
     const p = api.hoverPoint();
-    if (!p) throw Error('Expected projected hover point');
+    if (!p) throw Error('Expected a projected point.');
     expect(p.x).toBeLessThan(200);
     expect(p.y - 30).toBeCloseTo(p.x - 180);
   });

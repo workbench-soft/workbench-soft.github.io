@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createGestureQueue } from '../../public/paint/modules/gesture-queue.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
@@ -54,52 +53,6 @@ describe('Paint gesture frame scheduling', () => {
     queue.enqueue([3], true);
     queue.flush();
     expect(batches).toEqual([[1], [3]]);
-  });
-});
-
-describe('Paint stroke compositing', () => {
-  it('applies a soft mask to a scratch canvas, never to the accumulating stroke', () => {
-    const code = html.slice(html.indexOf('      const maskedStroke ='), html.indexOf('      function stroke(c,'));
-    const makeContext = () => ({
-      clearRect: vi.fn(),
-      drawImage: vi.fn(),
-      save: vi.fn(),
-      restore: vi.fn(),
-      globalCompositeOperation: 'source-over',
-      globalAlpha: 1,
-    });
-    const ctx = makeContext();
-    const scratch = makeContext();
-    const masked = { width: 0, height: 0, getContext: () => scratch };
-    const image = { width: 32, height: 32 };
-    const layer = {};
-    const mask = {};
-    const base = {};
-    const renderDocument = vi.fn();
-    const composite = runInNewContext(code + '\ncomposite;', {
-      makeCanvas: () => masked,
-      image,
-      ctx,
-      layer,
-      mask,
-      selected: true,
-      renderDocument,
-    });
-    composite(base, false, 0.5);
-    composite(base, false, 0.5);
-    expect(scratch.drawImage.mock.calls).toEqual([
-      [layer, 0, 0],
-      [mask, 0, 0],
-      [layer, 0, 0],
-      [mask, 0, 0],
-    ]);
-    expect(ctx.drawImage.mock.calls).toEqual([
-      [base, 0, 0],
-      [masked, 0, 0],
-      [base, 0, 0],
-      [masked, 0, 0],
-    ]);
-    expect(renderDocument).toHaveBeenCalledTimes(2);
   });
 });
 

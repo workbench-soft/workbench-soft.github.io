@@ -1,28 +1,17 @@
-// Canvas references are shared by copy-on-write snapshots. Count each unique
-// historical canvas once, excluding canvases still present in the document.
-export function trimHistory(history, layers, maxEntries = 25, maxBytes = 96 * 1024 * 1024) {
-  const current = new Set(layers.map((l) => l.canvas));
-  const refs = new Map();
+// Keep the longest recent suffix within the pixel budget. Shared copy-on-write
+// canvases count once, and the newest undo state is always retained.
+export function trimHistory(history, layers, limit = 25, budget = 96 * 1024 * 1024) {
+  const seen = new Set(layers.map((layer) => layer.canvas));
   let bytes = 0;
-  const cost = (canvas) => canvas.width * canvas.height * 4;
-  for (const state of history) {
-    for (const { canvas } of state.layers) {
-      if (current.has(canvas)) continue;
-      const count = refs.get(canvas) || 0;
-      if (!count) bytes += cost(canvas);
-      refs.set(canvas, count + 1);
+  let start = history.length;
+  for (let i = history.length - 1; i >= Math.max(0, history.length - Math.max(1, limit)); i--) {
+    for (const { canvas } of history[i].layers) {
+      if (seen.has(canvas)) continue;
+      seen.add(canvas);
+      bytes += canvas.width * canvas.height * 4;
     }
+    if (bytes > budget && start !== history.length) break;
+    start = i;
   }
-  while (history.length > 1 && (history.length > maxEntries || bytes > maxBytes)) {
-    const state = history.shift();
-    for (const { canvas } of state.layers) {
-      if (!refs.has(canvas)) continue;
-      const count = refs.get(canvas) - 1;
-      if (count) refs.set(canvas, count);
-      else {
-        refs.delete(canvas);
-        bytes -= cost(canvas);
-      }
-    }
-  }
+  if (start > 0) history.splice(0, start);
 }
