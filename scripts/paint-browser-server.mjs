@@ -12,7 +12,7 @@ export async function startPaintServer() {
     const path = new URL(req.url, 'http://localhost').pathname;
     const route =
       routes[path] ??
-      (path === '/paint/styles/paint.css' ? ['public' + path, 'text/css'] : null) ??
+      (/^\/paint\/styles\/[a-z0-9-]+\.css$/.test(path) ? ['public' + path, 'text/css'] : null) ??
       (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path)
         ? ['public' + path, 'text/javascript']
         : null);

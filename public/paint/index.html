@@ -11,6 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <title>Paint — Workbench Soft</title>
     <link rel="stylesheet" href="./styles/paint.css" />
+    <link rel="stylesheet" href="./styles/alignment.css" />
   </head>
   <body>
     <header>
@@ -47,6 +48,7 @@
             <path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-9h16l-3 9Z" /></svg
           ><span>Open</span>
         </button>
+        <button id="recentFiles" aria-label="Recent files" title="Recent files">Recent</button>
         <input id="file" type="file" accept="image/*" hidden />
       </div>
       <div class="commands history" role="group" aria-label="History">
@@ -419,14 +421,18 @@
             <button id="projectSave">Save project</button>
             <button id="projectOpen">Open project</button>
           </div>
+          <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
           <details id="recoveryPanel">
-            <summary>Local recovery</summary>
-            <p class="guide" id="recoveryStatus" role="status">Checking browser storage…</p>
-            <label><input id="recoveryEnabled" type="checkbox" checked /> Keep local recovery drafts</label>
-            <select id="recoveryDraft" aria-label="Recovery draft" disabled></select>
+            <summary>Recent files and autosave</summary>
+            <label
+              ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects
+              locally</label
+            >
+            <select id="recoveryDraft" aria-label="Recent file" disabled></select>
             <div class="layer-actions">
-              <button id="recoveryOpen" disabled>Recover draft</button>
-              <button id="recoveryDelete" disabled>Delete draft</button>
+              <button id="recoveryOpen" disabled>Open recent</button>
+              <button id="recoveryDelete" disabled>Remove recent</button>
+              <button id="resetOriginal" disabled>Revert to original</button>
             </div>
           </details>
           <input id="layerFile" type="file" accept="image/*" hidden />
@@ -521,6 +527,24 @@
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
         <button id="sample" hidden>Set clone source</button>
+        <div class="eyebrow section-label">Alignment</div>
+        <label>Smart snapping <input id="snapEnabled" type="checkbox" checked /></label>
+        <label>Rulers <input id="rulersEnabled" type="checkbox" checked /></label>
+        <label>Smart guides <input id="guidesEnabled" type="checkbox" checked /></label>
+        <label>Canvas margin (px) <input id="snapMargin" type="number" min="0" max="10000" value="16" /></label>
+        <p class="guide">
+          Align to canvas edges, centers, margins and visible layers. Hold Alt while dragging to bypass snapping.
+        </p>
+        <label>
+          Guide axis
+          <select id="guideAxis">
+            <option value="x">Vertical (X)</option>
+            <option value="y">Horizontal (Y)</option>
+          </select>
+        </label>
+        <label>Guide position (px) <input id="guidePosition" type="number" min="0" step="1" value="100" /></label>
+        <button id="addGuide" type="button">Add guide</button>
+        <button id="clearGuides" type="button">Clear guides</button>
         <div class="eyebrow section-label">Selection</div>
         <button id="liftCopy">Copy selection to layer</button>
         <label>
@@ -717,26 +741,46 @@
     </dialog>
     <script type="module">
       import { dragGeometry, resizeGeometry, shapePoints, snapDirection } from './drawing-core.js';
-      import { openRecoveryDatabase, runRecoveryTransaction, listRecoveryDrafts } from './modules/recovery-store.js';
+      import {
+        openRecoveryDatabase,
+        runRecoveryTransaction,
+        listRecoveryDrafts,
+        writeRecoveryProject,
+        deleteRecoveryProject,
+      } from './modules/recovery-store.js';
+      import { createProjectEncoder } from './modules/project-encoding.js';
+      import { decodeProjectState } from './modules/project-decoding.js';
       import { flood } from './modules/flood-fill.js';
       import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
       import { createModelStore } from './modules/model-store.js';
       import { pixelBounds } from './modules/pixel-bounds.js';
+      import { snapBounds, snapTargets } from './modules/smart-snap.js';
+      import { createAlignmentOverlay } from './modules/alignment-overlay.js';
+      import { createManualGuides } from './modules/manual-guides.js';
       import { validText } from './modules/text-metadata.js';
+      import { encodeProject } from './modules/project-format.js';
+      import { trimHistory } from './modules/history-budget.js';
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
       import { transformGeometry } from './modules/transform-geometry.js';
       import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
-      import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
+      import { projectHoverPoint, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
+      import {
+        directionalPoint as projectDirection,
+        incrementalDrag,
+        initializeDragModifiers as initializeGestureModifiers,
+        refreshDragModifiers as refreshGestureModifiers,
+      } from './modules/gesture-modifiers.js';
       import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
       import { historyShortcut } from './modules/history-shortcut.js';
-      import { canMergeDown, mergeDown, fillSelectionPixels, copyThumbnail } from './modules/layer-operations.js';
+      import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { repairRegion, separateObjectPixels } from './modules/selection-move.js';
+      import { createLayerList } from './modules/layer-list.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -744,6 +788,15 @@
         oc = overlay.getContext('2d'),
         stage = $('stage'),
         viewport = $('viewport');
+      const alignment = createAlignmentOverlay(viewport, stage);
+      const alignmentBounds = new WeakMap();
+      const manualGuides = createManualGuides(stage, alignment, () => ({
+        zoom,
+        width: image.width,
+        height: image.height,
+        visible: $('guidesEnabled').checked,
+        busy: !!gesture,
+      }));
       const makeCanvas = () => document.createElement('canvas');
       const layer = makeCanvas(),
         lc = layer.getContext('2d'),
@@ -811,19 +864,24 @@
       let layers = [],
         activeId = 0,
         nextLayerId = 1,
-        ctx,
-        draggedLayer = null;
+        ctx;
       let opacityEdit = null,
         loadingProject = false;
       let revision = Symbol(),
         savedRevision = revision,
         documentGeneration = Symbol();
-      const recoveryId = globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
+      const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
+      let recoveryId = makeProjectId(),
+        projectName = 'Untitled',
+        originalState = null;
       let recoveryDb,
         recoveryTimer = 0,
         recoveryReady = false,
         recoverySaving = false,
         recoverySavedRevision = null,
+        recoverySavedPast = [],
+        recoverySavedFuture = [],
+        recoverySavedActive = null,
         recoveryQueue = Promise.resolve();
       const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
       const activeLayer = () => layers.find((item) => item.id === activeId);
@@ -839,7 +897,8 @@
         return revision !== savedRevision || !!(previous && previous.opacity !== activeLayer().opacity);
       }
       function warnBeforeUnload(event) {
-        if (!hasUnsavedChanges()) return;
+        if (!hasUnsavedChanges() && !originalState) return;
+        if (recoveryReady && recoveryIsCurrent() && !opacityEdit) return;
         event.preventDefault();
         event.returnValue = '';
       }
@@ -847,7 +906,7 @@
         const dirty = hasUnsavedChanges();
         document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
         $('projectSave').title = dirty ? 'Save unsaved editable project' : 'Save editable project';
-        if (dirty) window.addEventListener('beforeunload', warnBeforeUnload);
+        if (dirty || (originalState && !recoveryIsCurrent())) window.addEventListener('beforeunload', warnBeforeUnload);
         else window.removeEventListener('beforeunload', warnBeforeUnload);
         scheduleRecovery();
       }
@@ -855,19 +914,22 @@
         savedRevision = revision;
         refreshDirtyState();
       }
-      function confirmDiscard(message) {
+      async function confirmDiscard(message) {
         settleOpacity();
+        if (originalState && recoveryReady && $('recoveryEnabled').checked) {
+          if (await flushRecovery(true)) return true;
+          return confirm('Local autosave failed. ' + message);
+        }
         return !hasUnsavedChanges() || confirm(message);
       }
       function documentState() {
-        return { layers: layers.slice(), activeId, revision };
+        return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
       }
       function bindActive() {
         ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
       }
       function renderDocument(region = null) {
         smartImageVersion++;
-        layerThumbnailCache.delete(activeLayer()?.canvas);
         if (smartPending) finishSmart('Image changed. Select an object again.');
         displayCtx.save();
         if (region) {
@@ -941,6 +1003,7 @@
         if (smartPending) finishSmart('Layer changed. Select an object again.');
         activeId = id;
         bindActive();
+        refreshDirtyState();
         source = null;
         sampling = false;
         updateGuide();
@@ -961,104 +1024,22 @@
         const name = prompt('Layer name', activeLayer().name);
         if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
       }
-      function layerButton(label, title, action) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = label;
-        button.title = title;
-        button.setAttribute('aria-label', title);
-        button.onclick = action;
-        return button;
-      }
-      const layerThumbnailCache = new WeakMap();
-      function renderLayers() {
-        const list = $('layerList');
-        const scroll = list.scrollTop;
-        const focusKey = document.activeElement?.dataset.layerFocus;
-        list.replaceChildren();
-        for (const item of [...layers].reverse()) {
-          const row = document.createElement('div');
-          row.className = 'layer-row';
-          row.setAttribute('role', 'listitem');
-          row.dataset.active = String(item.id === activeId);
-          row.draggable = true;
-          row.ondragstart = (e) => {
-            if (gesture || loadingProject) {
-              e.preventDefault();
-              return;
-            }
-            draggedLayer = item.id;
-            e.dataTransfer.setData('text/plain', String(item.id));
-            e.dataTransfer.effectAllowed = 'move';
-          };
-          row.ondragend = () => {
-            draggedLayer = null;
-            delete row.dataset.drop;
-          };
-          row.ondragover = (e) => {
-            if (draggedLayer !== null) {
-              e.preventDefault();
-              row.dataset.drop = 'true';
-            }
-          };
-          row.ondragleave = () => {
-            delete row.dataset.drop;
-          };
-          row.ondrop = (e) => {
-            if (draggedLayer === null) return;
-            e.preventDefault();
-            const id = draggedLayer;
-            draggedLayer = null;
-            moveLayer(id, item.id);
-          };
-          const visibility = layerButton(item.visible ? '◉' : '○', (item.visible ? 'Hide ' : 'Show ') + item.name, () =>
-            changeLayers(() => {
-              layers = layers.map((l) => (l.id === item.id ? { ...l, visible: !l.visible } : l));
-            }),
-          );
-          visibility.setAttribute('aria-label', 'Visibility of ' + item.name);
-          visibility.setAttribute('aria-pressed', String(item.visible));
-          visibility.dataset.layerFocus = item.id + '-visibility';
-          const lock = layerButton(item.locked ? '🔒' : '🔓', (item.locked ? 'Unlock ' : 'Lock ') + item.name, () =>
-            changeLayers(() => {
-              layers = layers.map((l) => (l.id === item.id ? { ...l, locked: !l.locked } : l));
-            }),
-          );
-          lock.setAttribute('aria-label', 'Lock ' + item.name);
-          lock.setAttribute('aria-pressed', String(item.locked));
-          lock.dataset.layerFocus = item.id + '-lock';
-          const name = layerButton('', 'Select ' + item.name, () => selectLayer(item.id));
-          name.className = 'layer-select';
-          name.dataset.layerFocus = item.id + '-select';
-          name.setAttribute('aria-pressed', String(item.id === activeId));
-          name.ondblclick = () => {
-            selectLayer(item.id);
-            renameLayer();
-          };
-          let thumbnail = layerThumbnailCache.get(item.canvas);
-          if (!thumbnail) {
-            thumbnail = makeCanvas();
-            thumbnail.width = 36;
-            thumbnail.height = 30;
-            thumbnail.className = 'layer-thumb';
-            thumbnail.setAttribute('aria-hidden', 'true');
-            const scale = Math.min(36 / image.width, 30 / image.height);
-            const w = image.width * scale,
-              h = image.height * scale;
-            thumbnail.getContext('2d').drawImage(item.canvas, (36 - w) / 2, (30 - h) / 2, w, h);
-            layerThumbnailCache.set(item.canvas, thumbnail);
-          }
-          const text = document.createElement('span');
-          text.textContent = item.name;
-          name.append(copyThumbnail(thumbnail, makeCanvas), text);
-          row.append(visibility, name, lock);
-          list.append(row);
-        }
-        list.scrollTop = scroll;
-        if (focusKey)
-          Array.from(list.querySelectorAll('button'))
-            .find((b) => b.dataset.layerFocus === focusKey)
-            ?.focus({ preventScroll: true });
+      const renderLayerList = createLayerList($('layerList'), {
+        busy: () => Boolean(gesture || loadingProject),
+        select: selectLayer,
+        move: moveLayer,
+        rename: (id) => {
+          if (gesture || loadingProject) return;
+          selectLayer(id);
+          renameLayer();
+        },
+        toggle: (id, property) =>
+          changeLayers(() => {
+            layers = layers.map((item) => (item.id === id ? { ...item, [property]: !item[property] } : item));
+          }),
+      });
+      function renderLayers(refreshActive = false) {
+        renderLayerList(layers, activeId, refreshActive);
         const item = activeLayer();
         $('layerBlend').value = item.blend;
         $('layerOpacity').value = Math.round(item.opacity * 100);
@@ -1138,14 +1119,7 @@
         if (gesture || loadingProject) return;
         settleOpacity();
         try {
-          const payload = {
-            format: 'workbench-paint',
-            version: 1,
-            width: image.width,
-            height: image.height,
-            active: layers.findIndex((l) => l.id === activeId),
-            layers: layers.map(({ canvas, id, ...metadata }) => ({ ...metadata, png: canvas.toDataURL('image/png') })),
-          };
+          const payload = encodeProject(image.width, image.height, layers, activeId);
           const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
           const a = document.createElement('a');
           a.href = url;
@@ -1158,114 +1132,121 @@
           say('Could not save the layered project.');
         }
       };
-      // Drafts are separate per editor tab. Only the current tab's draft is removed on save or discard.
+      // Local projects keep their original, current state and bounded undo/redo history.
       function recoveryRequest(mode, action) {
         return runRecoveryTransaction(recoveryDb, mode, action);
       }
       function recoveryStatus(message) {
-        $('recoveryStatus').textContent = message;
+        if ($('recoveryStatus').textContent !== message) $('recoveryStatus').textContent = message;
       }
       function recoveryError() {
-        recoveryStatus('Local recovery unavailable. Save a project file to keep your work.');
+        recoveryStatus('Local autosave failed. Save a project file to keep your work.');
       }
       async function refreshRecoveryDrafts() {
         if (!recoveryReady) return 0;
         const entries = await listRecoveryDrafts(recoveryDb, recoveryId);
         const select = $('recoveryDraft');
         const selectedId = select.value;
-        select.replaceChildren(...entries.map(({ id, updated }) => new Option(new Date(updated).toLocaleString(), id)));
+        select.replaceChildren(
+          ...entries.map(
+            ({ id, name, updated }) =>
+              new Option((name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id),
+          ),
+        );
         if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
         select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
         return entries.length;
       }
-      // Layer canvases are copy-on-write. Reuse compressed pixels across checkpoints and metadata-only edits.
-      // Weak keys release cached PNGs when the document and undo history release their canvases.
-      const recoveryPngs = new WeakMap();
-      async function encodeRecoveryLayer({ canvas, id, ...metadata }) {
-        let png = recoveryPngs.get(canvas);
-        if (!png) {
-          png = new Promise((resolve, reject) => {
-            canvas.toBlob((blob) => {
-              if (!blob) reject(new Error('Could not encode a recovery layer.'));
-              else resolve(blob);
-            }, 'image/png');
-          });
-          recoveryPngs.set(canvas, png);
-        }
-        try {
-          return { ...metadata, png: await png };
-        } catch (error) {
-          recoveryPngs.delete(canvas);
-          throw error;
-        }
-      }
+      const encodeRecoveryState = createProjectEncoder(resizeHistory);
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
         return recoveryQueue;
       }
-      function scheduleRecovery() {
-        if (!recoveryReady) return;
-        if (!$('recoveryEnabled').checked || !hasUnsavedChanges()) {
-          clearTimeout(recoveryTimer);
-          recoveryTimer = 0;
-          if (recoverySavedRevision !== null || recoverySaving) {
-            recoverySavedRevision = null;
-            queueRecovery(async () => {
-              await recoveryRequest('readwrite', (store) => store.delete(recoveryId));
-              recoverySavedRevision = null;
-              recoveryStatus('Recovery draft cleared.');
-              await refreshRecoveryDrafts();
-            });
-          }
-          return;
-        }
-        if (!recoveryTimer && (revision !== recoverySavedRevision || opacityEdit))
-          recoveryTimer = setTimeout(flushRecovery, 1000);
+      function startRecent(name) {
+        projectName = name || 'Untitled';
+        originalState = documentState();
+        recoverySavedRevision = null;
+        $('resetOriginal').disabled = false;
+        refreshDirtyState();
       }
-      function flushRecovery() {
+      function recoveryIsCurrent() {
+        const same = (left, right) => left.length === right.length && left.every((item, i) => item === right[i]);
+        return (
+          revision === recoverySavedRevision &&
+          activeId === recoverySavedActive &&
+          same(history, recoverySavedPast) &&
+          same(future, recoverySavedFuture)
+        );
+      }
+      function setRecoveryCheckpoint(state, past, next) {
+        recoverySavedRevision = state.revision;
+        recoverySavedActive = state.activeId;
+        recoverySavedPast = past.slice();
+        recoverySavedFuture = next.slice();
+        try {
+          sessionStorage.setItem('paint-recent-project', recoveryId);
+        } catch {
+          // Recent files are still available without session storage.
+        }
+      }
+      function scheduleRecovery() {
+        if (!recoveryReady || !$('recoveryEnabled').checked || !originalState) return;
+        if (!recoveryTimer && (!recoveryIsCurrent() || opacityEdit)) {
+          recoveryStatus('Saving ' + projectName + ' locally…');
+          recoveryTimer = setTimeout(flushRecovery, 350);
+        }
+      }
+      async function flushRecovery(force = false) {
         clearTimeout(recoveryTimer);
         recoveryTimer = 0;
-        if (!recoveryReady || !$('recoveryEnabled').checked || !hasUnsavedChanges() || recoverySaving) return;
-        if (gesture || loadingProject || opacityEdit) {
-          scheduleRecovery();
-          return;
+        if (!originalState) return true;
+        if (!recoveryReady || !$('recoveryEnabled').checked) return false;
+        if (recoverySaving) {
+          await recoveryQueue;
+          if (force && !recoveryIsCurrent()) return flushRecovery(true);
+          return recoveryIsCurrent();
         }
-        if (revision === recoverySavedRevision) return;
+        if (gesture || (!force && loadingProject) || opacityEdit) {
+          scheduleRecovery();
+          return false;
+        }
+        if (recoveryIsCurrent()) return true;
         const state = documentState();
         const generation = documentGeneration;
-        const width = image.width;
-        const height = image.height;
+        const id = recoveryId;
+        const name = projectName;
+        const original = originalState;
+        const past = history.slice();
+        const next = future.slice();
         recoverySaving = true;
-        queueRecovery(async () => {
-          let failed = false;
+        let committed = false;
+        await queueRecovery(async () => {
           try {
-            const encoded = [];
-            for (const item of state.layers) encoded.push(await encodeRecoveryLayer(item));
-            if (generation !== documentGeneration || !hasUnsavedChanges() || !$('recoveryEnabled').checked) return;
+            const pixels = new Map();
+            const project = await encodeRecoveryState(state, pixels);
+            const baseline = await encodeRecoveryState(original, pixels);
+            const undo = [];
+            const redo = [];
+            for (const entry of past) undo.push(await encodeRecoveryState(entry, pixels));
+            for (const entry of next) redo.push(await encodeRecoveryState(entry, pixels));
+            if (generation !== documentGeneration || !$('recoveryEnabled').checked) return;
             await recoveryRequest('readwrite', (store) =>
-              store.put({
-                id: recoveryId,
-                updated: Date.now(),
-                project: {
-                  format: 'workbench-paint',
-                  version: 1,
-                  width,
-                  height,
-                  active: state.layers.findIndex((item) => item.id === state.activeId),
-                  layers: encoded,
-                },
-              }),
+              writeRecoveryProject(store, { id, name, updated: Date.now(), project, baseline, undo, redo }),
             );
-            recoverySavedRevision = state.revision;
-            recoveryStatus('Draft saved locally. Save project to keep a separate file.');
-          } catch (error) {
-            failed = true;
+            if (generation !== documentGeneration) return;
+            setRecoveryCheckpoint(state, past, next);
+            committed = true;
+            if (recoveryIsCurrent()) window.removeEventListener('beforeunload', warnBeforeUnload);
+            recoveryStatus('Saved locally: ' + name + '. Original and undo/redo retained.');
+          } catch {
             recoveryError();
           } finally {
             recoverySaving = false;
-            if (!failed) scheduleRecovery();
+            if (committed) scheduleRecovery();
           }
         });
+        if (force && committed && !recoveryIsCurrent()) return flushRecovery(true);
+        return committed;
       }
       async function initRecovery() {
         try {
@@ -1281,19 +1262,45 @@
           recoveryReady = true;
           const count = await refreshRecoveryDrafts();
           if (count) $('recoveryPanel').open = true;
-          recoveryStatus(count ? 'Previous drafts are available in this browser.' : 'Recovery stays in this browser.');
+          let previousId;
+          try {
+            previousId = sessionStorage.getItem('paint-recent-project');
+          } catch {
+            // Session restoration is optional.
+          }
+          if (
+            previousId &&
+            !originalState &&
+            !gesture &&
+            !loadingProject &&
+            [...$('recoveryDraft').options].some((option) => option.value === previousId)
+          ) {
+            await openProject(null, previousId);
+          }
+          if (!originalState)
+            recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
           scheduleRecovery();
         } catch {
           recoveryError();
         }
       }
+      $('recentFiles').onclick = () => {
+        $('recoveryPanel').open = true;
+        $('recoveryPanel').scrollIntoView({ block: 'nearest' });
+        $('recoveryDraft').focus();
+      };
       $('recoveryEnabled').onchange = () => {
         try {
           localStorage.setItem('paint-local-recovery', $('recoveryEnabled').checked ? 'on' : 'off');
         } catch {
           // The setting still applies for this tab.
         }
-        scheduleRecovery();
+        if ($('recoveryEnabled').checked) scheduleRecovery();
+        else {
+          clearTimeout(recoveryTimer);
+          recoveryTimer = 0;
+          recoveryStatus('Autosave paused. Existing recent projects are retained.');
+        }
       };
       $('recoveryPanel').addEventListener('toggle', () => {
         if ($('recoveryPanel').open) refreshRecoveryDrafts().catch(recoveryError);
@@ -1304,91 +1311,78 @@
       };
       $('recoveryDelete').onclick = () => {
         const id = $('recoveryDraft').value;
-        if (!id || !confirm('Permanently delete this local recovery draft?')) return;
+        if (!id || !confirm('Permanently remove this local project and its edit history?')) return;
         queueRecovery(async () => {
-          await recoveryRequest('readwrite', (store) => store.delete(id));
+          await recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id));
           await refreshRecoveryDrafts();
-          recoveryStatus('Recovery draft deleted.');
+          recoveryStatus('Recent project removed.');
         });
       };
+      $('resetOriginal').onclick = () => {
+        if (!originalState || gesture || loadingProject) return;
+        settleOpacity();
+        if (!confirm('Revert to the original? You can undo this action.')) return;
+        const before = documentState();
+        restore(originalState);
+        clearMask();
+        remember(before);
+        say('Reverted to original. Undo restores your edits.');
+        void flushRecovery();
+      };
+      function decodeRecoveryState(project, draftId, pixels) {
+        return decodeProjectState(project, draftId, pixels, {
+          maxPixels,
+          maxLayers,
+          maxLayerPixels,
+          blendModes,
+          newLayer,
+          validText,
+          resizeHistory,
+        });
+      }
       async function openProject(file, draftId = null) {
         if (gesture || loadingProject) return;
         loadingProject = true;
         try {
           if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
-          const p = draftId
-            ? (await recoveryRequest('readonly', (store) => store.get(draftId)))?.project
-            : JSON.parse(await file.text());
-          if (!p) throw Error('Recovery draft is no longer available.');
-          const w = p.width,
-            h = p.height;
-          if (
-            p.format !== 'workbench-paint' ||
-            p.version !== 1 ||
-            !Number.isInteger(w) ||
-            !Number.isInteger(h) ||
-            w < 1 ||
-            h < 1 ||
-            w > 8192 ||
-            h > 8192 ||
-            w * h > maxPixels ||
-            !Array.isArray(p.layers) ||
-            p.layers.length < 1 ||
-            p.layers.length > maxLayers ||
-            w * h * p.layers.length > maxLayerPixels
-          )
-            throw Error('Invalid project dimensions or layer count.');
-          const restored = [];
-          for (const m of p.layers) {
-            if (
-              typeof m.name !== 'string' ||
-              typeof m.visible !== 'boolean' ||
-              typeof m.locked !== 'boolean' ||
-              typeof m.opacity !== 'number' ||
-              m.opacity < 0 ||
-              m.opacity > 1 ||
-              !blendModes.has(m.blend) ||
-              (draftId
-                ? !(m.png instanceof Blob) || m.png.type !== 'image/png'
-                : typeof m.png !== 'string' || !m.png.startsWith('data:image/png;base64,'))
-            )
-              throw Error('Invalid layer data.');
-            const bitmap = new Image();
-            const url = draftId ? URL.createObjectURL(m.png) : m.png;
-            const item = newLayer(m.name.slice(0, 120), w, h);
-            try {
-              bitmap.src = url;
-              await bitmap.decode();
-              if (bitmap.naturalWidth !== w || bitmap.naturalHeight !== h) throw Error('Incorrect layer size.');
-              item.canvas.getContext('2d').drawImage(bitmap, 0, 0);
-            } finally {
-              if (draftId) URL.revokeObjectURL(url);
-            }
-            restored.push({
-              ...item,
-              visible: m.visible,
-              locked: m.locked,
-              opacity: m.opacity,
-              blend: m.blend,
-              text: validText(m.text) ? m.text : null,
-            });
-          }
-          if (!confirmDiscard('Open project? Unsaved changes will be lost.')) return;
-          resetCanvas(w, h);
-          layers = restored;
-          activeId = restored[Number.isInteger(p.active) ? p.active : -1]?.id ?? restored.at(-1).id;
-          bindActive();
-          renderDocument();
-          renderLayers();
+          const record = draftId ? await recoveryRequest('readonly', (store) => store.get(draftId)) : null;
+          const project = draftId ? record?.project : JSON.parse(await file.text());
+          const pixels = new Map();
+          const current = await decodeRecoveryState(project, draftId, pixels);
+          const baseline = record?.baseline ? await decodeRecoveryState(record.baseline, draftId, pixels) : current;
+          const past = [];
+          const next = [];
+          for (const entry of (record?.undo || []).slice(-25))
+            past.push(await decodeRecoveryState(entry, draftId, pixels));
+          for (const entry of (record?.redo || []).slice(-25))
+            next.push(await decodeRecoveryState(entry, draftId, pixels));
+          if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+          resetCanvas(current.width, current.height);
+          restore(current);
+          originalState = baseline;
+          history = past;
+          future = next;
+          projectName = record?.name || file?.name || 'Recovered artwork';
           if (draftId) {
-            revision = Symbol();
-            refreshDirtyState();
-            say('Draft recovered. Save project to keep an editable file.');
-          } else say('Layered project opened.');
+            recoveryId = draftId;
+            if (record.baseline) setRecoveryCheckpoint(current, past, next);
+          } else recoverySavedRevision = null;
+          $('resetOriginal').disabled = false;
+          markSaved();
+          refreshHistory();
+          await refreshRecoveryDrafts();
+          say(
+            draftId
+              ? record.baseline
+                ? 'Recent project opened with its edit history.'
+                : 'Legacy draft opened. Its recovered state is the new original.'
+              : 'Layered project opened.',
+          );
         } catch (err) {
           say(err.message || 'Could not open project.');
         } finally {
           loadingProject = false;
+          scheduleRecovery();
         }
       }
       function refreshHistory() {
@@ -1399,19 +1393,28 @@
         return ctx.getImageData(0, 0, image.width, image.height);
       }
       function remember(before) {
+        if (!originalState) {
+          originalState = before;
+          $('resetOriginal').disabled = false;
+        }
         revision = Symbol();
         history.push(before);
         future = [];
-        const bytes = () => {
-          const current = new Set(layers.map((l) => l.canvas));
-          const old = new Set(history.flatMap((state) => state.layers.map((l) => l.canvas)));
-          return [...old].reduce((n, c) => n + (current.has(c) ? 0 : c.width * c.height * 4), 0);
-        };
-        while (history.length > 25 || (bytes() > 96 * 1024 * 1024 && history.length > 1)) history.shift();
+        trimHistory(history, layers);
         refreshHistory();
         refreshDirtyState();
       }
       function resetCanvas(w, h) {
+        clearTimeout(recoveryTimer);
+        recoveryTimer = 0;
+        recoveryId = makeProjectId();
+        recoverySavedRevision = null;
+        recoverySavedPast = [];
+        recoverySavedFuture = [];
+        recoverySavedActive = null;
+        originalState = null;
+        projectName = 'Untitled';
+        $('resetOriginal').disabled = true;
         documentGeneration = Symbol();
         revision = Symbol();
         for (const c of [image, overlay, layer, mask, snapshot]) {
@@ -1438,6 +1441,16 @@
         fit();
       }
       function restore(state) {
+        const sizeChanged = image.width !== state.width || image.height !== state.height;
+        if (sizeChanged) {
+          for (const c of [image, overlay, layer, mask, snapshot]) {
+            c.width = state.width;
+            c.height = state.height;
+          }
+          selected = false;
+          selectionBounds = null;
+          smartSelectionLayer = null;
+        }
         revision = state.revision;
         layers = state.layers.slice();
         activeId = state.activeId;
@@ -1447,6 +1460,9 @@
         updateGuide();
         renderDocument();
         renderLayers();
+        if (tool === 'transform') transformBounds = pixelBounds(activeLayer().canvas);
+        renderOverlay();
+        if (sizeChanged) fit();
         refreshDirtyState();
       }
       function undo() {
@@ -1512,7 +1528,23 @@
         refreshCloneIndicators();
         refreshSelectionHandles();
         refreshTransformFrame();
+        alignment.rulers($('rulersEnabled').checked, viewX, viewY, zoom, image.width, image.height);
+        alignment.guides($('guidesEnabled').checked ? gesture?.snapGuides : null, zoom);
+        manualGuides.render();
       }
+      $('rulersEnabled').onchange = () => {
+        if (fitMode) fit();
+        else scheduleView();
+      };
+      $('guidesEnabled').onchange = () => scheduleView();
+      $('addGuide').onclick = () => {
+        if (manualGuides.add($('guideAxis').value, value('guidePosition'))) say('Guide added.');
+        else say('Choose a guide position inside the canvas.');
+      };
+      $('clearGuides').onclick = () => {
+        manualGuides.clear();
+        say('Guides cleared.');
+      };
       function scheduleView() {
         if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
       }
@@ -1566,9 +1598,13 @@
       function fit() {
         viewportWidth = viewport.clientWidth;
         viewportHeight = viewport.clientHeight;
-        zoom = Math.max(0.01, Math.min(1, (viewportWidth - 24) / image.width, (viewportHeight - 24) / image.height));
-        viewX = (viewportWidth - image.width * zoom) / 2;
-        viewY = (viewportHeight - image.height * zoom) / 2;
+        const inset = $('rulersEnabled').checked ? 24 : 0;
+        zoom = Math.max(
+          0.01,
+          Math.min(1, (viewportWidth - 24 - inset) / image.width, (viewportHeight - 24 - inset) / image.height),
+        );
+        viewX = (viewportWidth + inset - image.width * zoom) / 2;
+        viewY = (viewportHeight + inset - image.height * zoom) / 2;
         fitMode = true;
         flushView();
       }
@@ -2314,12 +2350,45 @@
         };
         stage.setPointerCapture(e.pointerId);
       }
-      function moveTransform(g, p, preserve) {
+      function getSnapTargets() {
+        const objects = [];
+        for (const item of layers) {
+          if (item.id === activeId || !item.visible || item.opacity <= 0) continue;
+          if (!alignmentBounds.has(item.canvas)) alignmentBounds.set(item.canvas, pixelBounds(item.canvas));
+          const b = alignmentBounds.get(item.canvas);
+          if (b) objects.push(b);
+        }
+        return snapTargets(image.width, image.height, value('snapMargin') || 0, objects, manualGuides.values());
+      }
+      function applyTransformSnap(g, next, bypass) {
+        g.snapGuides = null;
+        if (!$('snapEnabled').checked || bypass) {
+          g.previousSnap = {};
+          return next;
+        }
+        g.snapTargets ??= getSnapTargets();
+        const result = snapBounds(next, g.snapTargets, zoom, g.handle, g.previousSnap);
+        const b = result.bounds;
+        const outside =
+          g.handle < 0
+            ? b.x + b.w < 1 || b.y + b.h < 1 || b.x > image.width - 1 || b.y > image.height - 1
+            : b.x < 0 || b.y < 0 || b.x + b.w > image.width || b.y + b.h > image.height;
+        if (outside) {
+          g.previousSnap = {};
+          return next;
+        }
+        g.previousSnap = g.snapGuides = result.guides;
+        return b;
+      }
+      function moveTransform(g, p, preserve, bypass) {
         if (g.layerId !== activeId || g.blocked) return;
         const dx = p.x - g.start.x;
         const dy = p.y - g.start.y;
         if (!g.documentBefore && !g.keyboard && Math.hypot(dx, dy) * zoom < 2) return;
-        const next = transformGeometry(g, p, preserve, image.width, image.height);
+        const next = transformGeometry(g, p, preserve, image.width, image.height, (bounds) =>
+          applyTransformSnap(g, bounds, preserve || bypass || g.keyboard),
+        );
+        alignment.guides($('guidesEnabled').checked ? g.snapGuides : null, zoom);
         if (!g.documentBefore && !next.changed) return;
         if (g.matrix?.every((value, i) => value === next.matrix[i])) return;
         if (!g.documentBefore) {
@@ -2659,30 +2728,9 @@
         } else if (!shapes.has(tool)) freehandStroke(p, p, g);
         composite(g.before, tool === 'eraser', g.opacity, strokeRegion(p, p, g.width, image.width, image.height));
       }
-      function directionalPoint(g, p, held, origin) {
-        if (!held) {
-          g.axis = null;
-          return p;
-        }
-        if (!g.axis) g.axis = { origin, angle: null };
-        const dx = p.x - g.axis.origin.x;
-        const dy = p.y - g.axis.origin.y;
-        if (g.axis.angle === null && Math.hypot(dx, dy) > 0.5)
-          g.axis.angle = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI) / 4;
-        return snapDirection(g.axis.origin, p, g.axis.angle ?? undefined);
-      }
-      function incrementalDrag(g) {
-        return ['brush', 'pencil', 'eraser', 'clone', 'lasso', 'pan'].includes(g.kind);
-      }
+      const directionalPoint = (g, p, held, origin) => projectDirection(g, p, held, origin, snapDirection);
       function initializeDragModifiers(e) {
-        const g = gesture;
-        if (!g || g.pointerId !== e.pointerId) return;
-        g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
-        g.last ??= g.kind === 'pan' ? { x: e.clientX, y: e.clientY } : g.start;
-        g.constrained = e.shiftKey;
-        if (e.shiftKey && incrementalDrag(g) && !g.axis) g.axis = { origin: g.last, angle: null };
-        if (g.kind !== 'pan') g.pointerOffset = pointerOffset(g.start, point(e));
-        refreshCloneIndicators();
+        initializeGestureModifiers(gesture, e, point, refreshCloneIndicators);
       }
       function move(e, deferPreview = false) {
         const g = gesture;
@@ -2708,7 +2756,7 @@
         let p = offsetPoint(point(e), g.pointerOffset);
         if (g.kind === 'transform') {
           if (g.handle < 0 && !g.rotate) p = directionalPoint(g, p, e.shiftKey, g.start);
-          moveTransform(g, p, e.shiftKey);
+          moveTransform(g, p, e.shiftKey, e.altKey);
           if (g.handle >= 0 && e.shiftKey) {
             const b = g.original;
             const next = g.bounds;
@@ -2824,6 +2872,7 @@
           move(e);
         }
         gesture = null;
+        alignment.guides(null, zoom);
         if (cancel || e.pointerType === 'touch') {
           clonePointer = null;
           hoverLock.axis = null;
@@ -3076,7 +3125,7 @@
         const generation = documentGeneration;
         const url = URL.createObjectURL(file);
         const img = new Image();
-        img.onload = () => {
+        img.onload = async () => {
           try {
             const w = img.naturalWidth,
               h = img.naturalHeight;
@@ -3096,11 +3145,14 @@
               addLayer(canvas, file.name || 'Imported image');
               return;
             }
-            if (!confirmDiscard('Replace the current image? Unsaved changes will be lost.')) return;
+            if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
+            if (generation !== documentGeneration || gesture || loadingProject) return;
             resetCanvas(w, h);
             ctx.drawImage(img, 0, 0);
             renderDocument();
-            renderLayers();
+            renderLayers(true);
+            startRecent(file.name);
+            void refreshRecoveryDrafts().catch(recoveryError);
             say('Image opened locally.');
           } finally {
             URL.revokeObjectURL(url);
@@ -3112,7 +3164,7 @@
         };
         img.src = url;
       }
-      function newImage() {
+      async function newImage() {
         if (gesture || loadingProject) return;
         const width = prompt('Canvas width in pixels', '960');
         if (width === null) return;
@@ -3132,12 +3184,16 @@
           say('Enter a valid size, up to 8 megapixels.');
           return;
         }
-        if (!confirmDiscard('Create a blank image? Unsaved changes will be lost.')) return;
+        const generation = documentGeneration;
+        if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
+        if (generation !== documentGeneration || gesture || loadingProject) return;
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
         renderDocument();
-        renderLayers();
+        renderLayers(true);
+        startRecent('Untitled ' + w + ' × ' + h);
+        void refreshRecoveryDrafts().catch(recoveryError);
       }
       const aiDialog = $('aiDialog');
       let aiRequest = null;
@@ -3709,14 +3765,19 @@
       $('upscaleUse').onclick = () => {
         const canvas = upscaleResult;
         if (!canvas || canvas.width * canvas.height > maxPixels) return;
-        if (!confirmDiscard('Open the upscaled flattened image? Unsaved changes will be lost.')) return;
-        resetCanvas(canvas.width, canvas.height);
-        ctx.drawImage(canvas, 0, 0);
-        renderDocument();
-        renderLayers();
+        if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
+        const before = documentState();
+        const item = newLayer('Upscaled image', canvas.width, canvas.height);
+        item.canvas.getContext('2d').drawImage(canvas, 0, 0);
+        restore({
+          width: canvas.width,
+          height: canvas.height,
+          layers: [item],
+          activeId: item.id,
+          revision: Symbol(),
+        });
+        remember(before);
         closeUpscale();
-        revision = Symbol();
-        refreshDirtyState();
         say('Opened upscaled image. Save or export to keep it.');
       };
       async function upscaleWithSeedVR2() {
@@ -4116,23 +4177,7 @@
         }
       });
       function refreshDragModifiers(e) {
-        const g = gesture;
-        if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key) || e.repeat) return;
-        if (incrementalDrag(g)) {
-          if (e.key !== 'Shift' || g.constrained === e.shiftKey) return;
-          g.constrained = e.shiftKey;
-          g.axis = e.shiftKey ? { origin: g.last, angle: null } : null;
-          if (!e.shiftKey) {
-            if (g.kind === 'pan') {
-              g.x = g.lastEvent.clientX;
-              g.y = g.lastEvent.clientY;
-              g.last = { x: g.x, y: g.y };
-            } else g.pointerOffset = pointerOffset(g.last, point(g.lastEvent));
-          }
-          refreshCloneIndicators();
-          return;
-        }
-        move({ ...g.lastEvent, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey });
+        refreshGestureModifiers(gesture, e, point, refreshCloneIndicators, move);
       }
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
@@ -4247,14 +4292,14 @@
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           if (!gesture) settleOpacity();
-          flushRecovery();
+          void flushRecovery();
         } else refreshRecoveryDrafts().catch(recoveryError);
       });
       resetCanvas(960, 600);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, image.width, image.height);
       renderDocument();
-      renderLayers();
+      renderLayers(true);
       choose('brush');
       initRecovery();
     </script>

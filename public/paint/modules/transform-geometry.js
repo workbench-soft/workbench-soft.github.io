@@ -1,7 +1,7 @@
 import { moveLayerBounds, rotationDelta } from './layer-transform.js';
 
 // Pure geometry: Canvas rendering and history are intentionally kept outside this module.
-export function transformGeometry(g, p, preserve, width, height) {
+export function transformGeometry(g, p, preserve, width, height, snap = (bounds) => bounds) {
   const b = g.original;
   const dx = p.x - g.start.x;
   const dy = p.y - g.start.y;
@@ -21,6 +21,7 @@ export function transformGeometry(g, p, preserve, width, height) {
     } else {
       bounds = resizeBounds(b, g.handle, dx, dy, preserve, width, height);
     }
+    bounds = snap(bounds);
     const sx = bounds.w / b.w;
     const sy = bounds.h / b.h;
     matrix = [sx, 0, 0, sy, bounds.x - b.x * sx, bounds.y - b.y * sy];
