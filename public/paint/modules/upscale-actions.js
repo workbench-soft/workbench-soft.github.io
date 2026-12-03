@@ -10,20 +10,31 @@ const clickActions = {
 };
 
 // A shared action contract; no copying handlers from legacy DOM nodes.
-export function dispatchUpscaleAction(actions, type, id) {
+/** @param {string | boolean} [value] */
+export function dispatchUpscaleAction(actions, type, id, value = undefined) {
   if (type === 'click' && Object.hasOwn(clickActions, id)) {
     void actions[clickActions[id]]();
   } else if (
     (type === 'input' && ['seedvr2Resolution', 'seedvr2Maximum'].includes(id)) ||
     (type === 'change' && ['seedvr2Half', 'upscaleModel', 'upscaleFactor'].includes(id))
   ) {
-    actions.options();
+    const key = {
+      seedvr2Resolution: 'resolution',
+      seedvr2Maximum: 'maximum',
+      seedvr2Half: 'half',
+      upscaleModel: 'model',
+      upscaleFactor: 'factor',
+    }[id];
+    actions.setOption(key, value);
   }
 }
 
 export function bindNativeUpscaleActions(form, actions) {
   for (const type of ['click', 'input', 'change']) {
-    form.addEventListener(type, (event) => dispatchUpscaleAction(actions, type, event.target.id));
+    form.addEventListener(type, (event) => {
+      const target = event.target;
+      dispatchUpscaleAction(actions, type, target.id, target.type === 'checkbox' ? target.checked : target.value);
+    });
   }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
