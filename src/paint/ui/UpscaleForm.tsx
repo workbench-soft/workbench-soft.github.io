@@ -2,10 +2,10 @@ import { SeedVR2Fields, UpscaleModelFields } from './UpscaleModelFields';
 import { UpscaleModelManager } from './UpscaleModelManager';
 
 import { dispatchUpscaleAction } from '../../../public/paint/modules/upscale-actions.js';
-import type { UpscaleActions } from './upscale-dialog-types';
+import type { UpscaleActions, UpscaleModelView } from './upscale-dialog-types';
 
 // Stable preview and fields retain worker/controller state across dialog reopen.
-export function UpscaleForm({ actions }: { actions: UpscaleActions }) {
+export function UpscaleForm({ actions, modelView }: { actions: UpscaleActions; modelView: UpscaleModelView }) {
   return (
     <form
       id="upscaleForm"
@@ -25,7 +25,7 @@ export function UpscaleForm({ actions }: { actions: UpscaleActions }) {
       }}
     >
       <UpscaleModelFields />
-      <UpscaleModelManager />
+      <UpscaleModelManager view={modelView} />
       <SeedVR2Fields />
       <p className="guide" id="upscaleDimensions" />
       <p className="guide" id="upscaleStatus" role="status" aria-live="polite" />

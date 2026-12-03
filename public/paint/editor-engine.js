@@ -77,6 +77,7 @@ import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
+import { createUpscaleModelView, renderNativeUpscaleModels } from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
 let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
@@ -2775,34 +2776,33 @@ async function refreshSeedVR2() {
   }
 }
 let modelDownload = null;
+const modelView = createUpscaleModelView((state) => renderNativeUpscaleModels($, state, modelAction));
+function modelAction(row) {
+  if (modelDownload || upscaleJob) return;
+  return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
+}
+let modelRefreshRevision = 0;
 function formatModelSize(bytes) {
   return (bytes / 1000000).toFixed(1) + ' MB';
 }
 async function refreshModelManager() {
+  const revision = ++modelRefreshRevision;
   try {
     const disk = await detectModelStorage();
     localModelStorage = disk;
     const cache = await openModelCache();
     const persisted = await navigator.storage?.persisted?.().catch(() => false);
-    const list = $('modelCacheList');
-    list.replaceChildren();
+    const rows = [];
     let total = 0;
     for (const [id, model] of Object.entries(upscaleModels)) {
       const stored = await cache?.match(modelKey(model));
       const size = Number(disk?.sizes[id] || stored?.headers.get('content-length') || 0);
       total += size;
-      const row = document.createElement('div');
-      row.className = 'layer-actions';
-      const label = document.createElement('span');
-      label.textContent =
-        modelLabels[id] + ' · ' + (size ? formatModelSize(size) + ' saved' : model.size + ' not downloaded');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = size ? 'Delete' : 'Download';
-      button.disabled = Boolean(modelDownload || upscaleJob);
-      button.onclick = () => (size ? removeCachedModel(id) : prepareModels([id]));
-      row.append(label, button);
-      list.append(row);
+      rows.push({
+        id,
+        label: modelLabels[id] + ' · ' + (size ? formatModelSize(size) + ' saved' : model.size + ' not downloaded'),
+        downloaded: Boolean(size),
+      });
     }
     let runtimeSize = 0;
     let runtimeCount = 0;
@@ -2813,7 +2813,8 @@ async function refreshModelManager() {
         runtimeSize += Number(stored.headers.get('content-length') || 0);
       }
     }
-    $('modelStorageInfo').textContent =
+    if (revision !== modelRefreshRevision) return;
+    const info =
       (disk
         ? 'Shared disk: ' + disk.directory
         : persisted
@@ -2824,11 +2825,17 @@ async function refreshModelManager() {
       ' · runtime ' +
       formatModelSize(runtimeSize) +
       (runtimeCount === runtimeFiles.length ? ' ready' : ' not fully downloaded');
-    $('modelPersist').disabled = Boolean(persisted || modelDownload || upscaleJob || !navigator.storage?.persist);
-    $('modelDownloadAll').disabled = Boolean(modelDownload || upscaleJob);
-    $('runtimeDelete').disabled = Boolean(modelDownload || upscaleJob || !runtimeCount);
+    const busy = Boolean(modelDownload || upscaleJob);
+    modelView.update({
+      rows,
+      info,
+      busy,
+      persistDisabled: Boolean(persisted || busy || !navigator.storage?.persist),
+      runtimeDisabled: Boolean(busy || !runtimeCount),
+    });
   } catch (error) {
-    $('modelStorageInfo').textContent = error.message || 'Could not inspect model storage.';
+    if (revision === modelRefreshRevision)
+      modelView.update({ info: error.message || 'Could not inspect model storage.' });
   }
 }
 async function requestModelPersistence() {
@@ -3529,7 +3536,7 @@ layerControlsPort = publishLayerControls(
   layerControlState(),
 );
 aiDialog.publish(document, cancelAi);
-upscaleDialog.publish(document, closeUpscale, upscaleActions);
+upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction });
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document);
 propertyActionsPort = bindPropertyActions(document);

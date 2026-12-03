@@ -18,13 +18,13 @@ export function createUpscaleDialogPort(native) {
       opened = false;
       view(false);
     },
-    publish(target, cancel, actions) {
+    publish(target, cancel, actions, modelView) {
       const register = (show) => {
         if (view || native.open) return false;
         view = show;
         return true;
       };
-      target.addEventListener('paint:request-upscale-dialog', (event) => event.detail?.({ register, cancel, actions }));
+      target.addEventListener('paint:request-upscale-dialog', (event) => event.detail?.({ register, cancel, actions, modelView }));
       target.dispatchEvent(new Event('paint:upscale-dialog-ready'));
     },
   };
