@@ -14,6 +14,7 @@ import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
+import { updateRoomAccess } from './private-room-ui.ts';
 
 export function inspector(s: EditorState) {
   updateSelection(s, (id) => {
@@ -31,6 +32,7 @@ export function inspector(s: EditorState) {
   updateToolbar(s);
   updateTransport(s);
   updateCampaignJump(s);
+  updateRoomAccess(s);
   s.invalidate();
 }
 

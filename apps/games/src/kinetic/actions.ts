@@ -83,7 +83,7 @@ export function duplicate(s: EditorState) {
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level) return;
+  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
   if (!s.connected || !confirm('Start a new mission? This replaces the shared blueprint for everyone.')) return;
   s.send({ t: 'level', level: next });
 }

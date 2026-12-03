@@ -26,11 +26,6 @@ export function start() {
   bindViewport(state);
   bindPointers(state);
   bindControls(state);
-  el('new-workshop').addEventListener('click', () => {
-    const next = new URL(location.href);
-    next.searchParams.set('room', newRoomId());
-    location.assign(next);
-  });
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
