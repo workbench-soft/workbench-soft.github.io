@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+
+export async function resumeSmoke(page: Page) {
+  const original = new URL(page.url());
+  const room = original.searchParams.get('room');
+  const connected = () => page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  const count = await page.locator('#count').textContent();
+  await page.goto(original.origin + original.pathname);
+  await connected();
+  assert.equal(new URL(page.url()).searchParams.get('room'), room);
+  assert.equal(await page.locator('#count').textContent(), count);
+  await page.locator('#new-workshop').click();
+  await page.waitForURL((url) => url.searchParams.get('room') !== room);
+  await connected();
+  assert.equal(await page.locator('#objective-title').textContent(), 'Hamster express');
+  assert.notEqual(new URL(page.url()).searchParams.get('room'), room);
+  await page.goto(original.href);
+  await connected();
+  assert.equal(new URL(page.url()).searchParams.get('room'), room);
+  assert.equal(await page.locator('#count').textContent(), count);
+}

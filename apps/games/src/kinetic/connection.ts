@@ -6,6 +6,7 @@ import { type Incoming } from './protocol.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { applyState } from './room-state.ts';
+import { rememberRoom } from './room-resume.ts';
 
 export function connect(s: EditorState) {
   const host =
@@ -44,6 +45,7 @@ export function connect(s: EditorState) {
     if (msg.t === 'welcome') s.own = msg.id;
     if (msg.t === 'state') {
       if (s.connected && !s.won && msg.won) s.sound.victory();
+      if (!s.connected) rememberRoom(s.room);
       applyState(s, msg);
     } else if (msg.t === 'frame') {
       s.sound.impact(msg.impact ?? 0);
