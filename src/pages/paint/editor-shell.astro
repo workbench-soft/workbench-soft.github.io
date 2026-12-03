@@ -1,10 +1,11 @@
 ---
 import { readFileSync } from 'node:fs';
+import { PaintViewportSurface } from '../../paint/ui/PaintViewportSurface';
+import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
+import { legacyPaintSections } from '../../paint/build/legacy-shell-sections.mjs';
 
-// The static file also serves the workspace launcher. Keep one engine while migrating the UI.
-const legacy = readFileSync('public/paint/index.html', 'utf8');
-const body = legacy.match(/<body>([\s\S]*?)<\/body>/)?.[1];
-if (!body) throw new Error('Paint legacy shell is missing its body.');
+// Keep only the still-unmigrated sections of the native fallback during cutover.
+const sections = legacyPaintSections(readFileSync('public/paint/index.html', 'utf8'));
 ---
 
 <!doctype html>
@@ -24,7 +25,15 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
     <link rel="stylesheet" href="/paint/styles/recent-dialog.css" />
   </head>
   <body>
-    <Fragment set:html={body} />
+    <Fragment set:html={sections.header} />
+    <main>
+      <Fragment set:html={sections.tools} />
+      <PaintViewportSurface />
+      <Fragment set:html={sections.options} />
+    </main>
+    <PaintStatusBar />
+    <Fragment set:html={sections.dialogs} />
+    <script is:inline type="module" src="/paint/editor-engine.js"></script>
     <script>
       import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
       import { installViewportControls } from '../../paint/ui/mount-viewport-controls';
