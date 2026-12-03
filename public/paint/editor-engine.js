@@ -694,7 +694,7 @@ async function openProject(file, draftId = null) {
 function refreshHistory() {
   const { canUndo, canRedo } = history;
   fileCommandPort?.setHistory(canUndo, canRedo);
-  if (!$('undo').hasAttribute('data-paint-react')) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
+  if (!fileCommandPort?.isReactOwned()) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
 }
 function capture() {
   return ctx.getImageData(0, 0, image.width, image.height);
@@ -3218,7 +3218,7 @@ for (const b of document.querySelectorAll('[data-tool]')) {
   b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
 }
 toolSettingsPort = bindToolSettings(document, refreshCloneIndicators, () => localStorage);
-bindFileCommands(
+const releaseNativeFileCommands = bindFileCommands(
   {
     newButton: $('new'),
     openButton: $('open'),
@@ -3470,6 +3470,7 @@ fileCommandPort = publishFileCommandPort(
     redo,
   },
   { canUndo: history.canUndo, canRedo: history.canRedo },
+  releaseNativeFileCommands,
 );
 layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
 aiDialog.publish(document, inpaintActions, aiFormState);
