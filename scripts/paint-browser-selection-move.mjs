@@ -67,7 +67,10 @@ export async function verifySelectionMove(browser, url) {
     await page.locator('#smartX').fill('61');
     await page.locator('#smartY').fill('41');
     await page.locator('#smartSelectPoint').click();
-    assert.equal(await page.locator('#layerList [data-active="true"] .layer-select span').textContent(), 'Ring selection');
+    assert.equal(
+      await page.locator('#layerList [data-active="true"] .layer-select span').textContent(),
+      'Ring selection',
+    );
     await page.locator('[data-tool="transform"]').click();
     await page.locator('#stage').focus();
     await page.keyboard.press('Shift+ArrowRight');
