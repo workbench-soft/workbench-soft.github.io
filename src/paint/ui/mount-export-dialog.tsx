@@ -7,7 +7,7 @@ import type { RegisterExportView } from './export-types';
 export function installExportDialog() {
   function mount(register: RegisterExportView) {
     const legacy = document.getElementById('exportDialog');
-    if (!(legacy instanceof HTMLDialogElement)) return;
+    if (!(legacy instanceof HTMLDialogElement) || legacy.open) return;
     const host = document.createElement('div');
     document.body.append(host);
     const root = createRoot(host);

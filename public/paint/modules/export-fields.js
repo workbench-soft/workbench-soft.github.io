@@ -26,9 +26,18 @@ export function bindExportFields($, image, dialog) {
   $('exportLock').onchange = () => {
     if ($('exportLock').checked) $('exportWidth').oninput();
   };
-  for (const button of dialog.querySelectorAll('[data-scale]'))
-    button.onclick = () => size(Number(button.dataset.scale));
+  const scaleButtons = Array.from(dialog.querySelectorAll('[data-scale]'));
+  for (const button of scaleButtons) button.onclick = () => size(Number(button.dataset.scale));
   return {
+    dispose() {
+      $('exportFormat').onchange = null;
+      $('exportTransparent').onchange = null;
+      $('exportQuality').oninput = null;
+      $('exportWidth').oninput = null;
+      $('exportHeight').oninput = null;
+      $('exportLock').onchange = null;
+      for (const button of scaleButtons) button.onclick = null;
+    },
     reset() {
       size(1);
       options();

@@ -83,12 +83,17 @@ describe('Paint image export', () => {
 
   it('registers the React export view directly and releases it on disposal', () => {
     const target = new EventTarget();
-    const { api, dialog } = setup(target);
+    const { api, dialog, field } = setup(target);
     const show = vi.fn();
     let dispose: (() => void) | undefined;
     awaitPaintPort<RegisterExportView>(target, 'export-view', (register) => {
       dispose = register(show);
     });
+    expect(field('exportForm').onsubmit).toBeNull();
+    expect(field('exportCancel').onclick).toBeNull();
+    expect(field('exportFormat').onchange).toBeNull();
+    expect(field('exportWidth').oninput).toBeNull();
+    expect(dialog.addEventListener.mock.calls[0][2].signal.aborted).toBe(true);
     api.open();
     expect(show).toHaveBeenCalledOnce();
     expect(dialog.open).toBe(false);
@@ -96,7 +101,8 @@ describe('Paint image export', () => {
     dispose?.();
     expect(api.isOpen()).toBe(false);
     api.open();
-    expect(dialog.open).toBe(true);
+    expect(dialog.open).toBe(false);
+    expect(show).toHaveBeenCalledOnce();
   });
 
   it('releases the temporary canvas even when the requested format is unsupported', async () => {
