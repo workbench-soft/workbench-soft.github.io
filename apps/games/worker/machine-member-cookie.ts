@@ -1,5 +1,5 @@
 const COOKIE = 'kinetic_member_v1';
-const ROOM_PATH = /^\/games\/ws\/machine\/[a-f0-9]{24}$/;
+const ROOM_PATH = /^\/games\/ws\/machine(?:-private)?\/[a-f0-9]{24}$/;
 const TOKEN = /^[a-f0-9]{64}$/;
 
 export function membershipOrigin(request: Request): boolean {
