@@ -18,9 +18,7 @@ export function PaintStatusContents({
         {status}
       </span>
       <span id="dimensions">{dimensions}</span>
-      <div className="zoom-controls">
-        {controls ?? <ViewportButtons />}
-      </div>
+      <div className="zoom-controls">{controls ?? <ViewportButtons />}</div>
     </>
   );
 }
