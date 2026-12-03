@@ -1,4 +1,5 @@
 import { PARTS, type Body, type Kind, type Link } from './machine.ts';
+import { orderedRoute, validRouteIds } from './machine-route-identity.ts';
 import { hasSignal, signalPath } from './machine-signal-graph.ts';
 
 const networks = new WeakMap<Body[], Map<string, string[]>>();
@@ -12,10 +13,9 @@ export function registerTransmissionGraph(items: Body[], links: Link[]) {
   networks.set(items, graph);
 }
 
-export function drivenThrough(items: Body[], id: string, requirement: Kind | readonly Kind[]) {
+function drivePathMatches(items: Body[], id: string, matches: (path: Body[]) => boolean) {
   const graph = networks.get(items);
   if (!graph) return false;
-  const required = typeof requirement === 'string' ? [requirement] : requirement;
   const models = new Map(items.map((body) => [body.id, body]));
   const queue = [id];
   const seen = new Set(queue);
@@ -24,10 +24,7 @@ export function drivenThrough(items: Body[], id: string, requirement: Kind | rea
     if (body) {
       const spec = PARTS[body.kind];
       if (spec.drive !== undefined && (spec.signal !== 'actuator' || hasSignal(items, body.id))) {
-        const path = [...signalPath(items, body).map((source) => source.kind), body.kind];
-        let matched = 0;
-        for (const kind of path) if (kind === required[matched]) matched++;
-        if (matched === required.length) return true;
+        if (matches([...signalPath(items, body), body])) return true;
       }
     }
     for (const next of graph.get(queue[i]) ?? []) {
@@ -37,4 +34,14 @@ export function drivenThrough(items: Body[], id: string, requirement: Kind | rea
     }
   }
   return false;
+}
+
+export function drivenThrough(items: Body[], id: string, requirement: Kind | readonly Kind[]) {
+  const required = typeof requirement === 'string' ? [requirement] : requirement;
+  return drivePathMatches(items, id, (path) => orderedRoute(path.map((source) => source.kind), required));
+}
+
+export function drivenThroughIds(items: Body[], id: string, required: unknown): boolean {
+  if (!validRouteIds(required)) return false;
+  return drivePathMatches(items, id, (path) => orderedRoute(path.map((source) => source.id), required));
 }
