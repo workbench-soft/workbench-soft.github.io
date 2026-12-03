@@ -16,6 +16,8 @@ export async function verifySelectionMove(browser, url) {
       c.fillRect(0, 0, 100, 100);
       c.fillStyle = '#00ff00';
       c.fillRect(60, 0, 40, 100);
+      c.fillStyle = '#4000bf';
+      c.fillRect(20, 19, 20, 1);
       c.fillStyle = '#ff0000';
       c.fillRect(20, 20, 20, 20);
       c.fillStyle = '#0000ff';
@@ -50,6 +52,8 @@ export async function verifySelectionMove(browser, url) {
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#layerList .layer-row').count(), 2);
     assert.deepEqual(await pixel(page, 21, 21), [0, 0, 255, 255], 'source repaired');
+    assert.deepEqual(await pixel(page, 25, 19), [0, 0, 255, 255], 'faint source outline removed');
+    assert.deepEqual(await pixel(page, 65, 39), [64, 191, 0, 255], 'antialiased edge uses destination background');
     assert.deepEqual(await pixel(page, 61, 41), [255, 0, 0, 255], 'foreground moves');
     assert.deepEqual(await pixel(page, 70, 50), [0, 255, 0, 255], 'hole reveals destination, not old background');
     await page.locator('#undo').click();
