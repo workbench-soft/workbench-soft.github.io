@@ -5,6 +5,7 @@ import type { WorkshopScene } from './scene.ts';
 import { SoundEffects } from './sound.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { GridStep } from './grid-snap.ts';
+import type { SnapshotRevision } from './revision-sync.ts';
 
 import type { Participant } from '../shared/machine-participant.ts';
 
@@ -13,6 +14,7 @@ export type Cursor = { x: number; y: number; at: number };
 
 export class EditorState {
   connected = false;
+  revision?: SnapshotRevision;
   activePointer: number | null = null;
   retry = 0;
   running = false;

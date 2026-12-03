@@ -9,6 +9,7 @@ import { rememberRoom } from './room-resume.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
 import { reconnect, denyMembership } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
+import { acceptRoomSnapshot } from './room-revision-ui.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -76,6 +77,7 @@ function openSocket(s: EditorState) {
     }
     if (!welcomed) return;
     if (msg.t === 'state') {
+      if (!acceptRoomSnapshot(s, msg)) return;
       if (s.connected && !s.won && msg.won) s.sound.victory();
       s.retry = 0;
       if (!s.connected) rememberRoom(s.room);

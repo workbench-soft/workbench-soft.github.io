@@ -1,0 +1,40 @@
+import { EDIT_PROTOCOL, isCommandId, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
+
+export type SnapshotRevision = { rev: number; editProtocol: number };
+type SnapshotMetadata = { rev?: unknown; editProtocol?: unknown };
+type RevisionResult =
+  | { kind: 'accept'; revision?: SnapshotRevision }
+  | { kind: 'ignore'; reason: 'invalid' | 'stale' | 'downgrade' };
+
+const safeRevision = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+
+export function acceptRevision(previous: SnapshotRevision | undefined, value: SnapshotMetadata): RevisionResult {
+  const { rev, editProtocol } = value;
+  if (rev === undefined && editProtocol === undefined) {
+    return previous ? { kind: 'ignore', reason: 'downgrade' } : { kind: 'accept' };
+  }
+  if (!safeRevision(rev) || !safeRevision(editProtocol) || editProtocol === 0) {
+    return { kind: 'ignore', reason: 'invalid' };
+  }
+  if (previous && rev < previous.rev) return { kind: 'ignore', reason: 'stale' };
+  return { kind: 'accept', revision: { rev, editProtocol } };
+}
+
+export function supportsVersionedEdits(revision?: SnapshotRevision): boolean {
+  return revision?.editProtocol === EDIT_PROTOCOL;
+}
+
+export function parseEditResult(value: unknown): EditAck | EditReject | undefined {
+  if (!value || typeof value !== 'object') return;
+  const result = value as Partial<EditAck | EditReject>;
+  const { commandId, rev } = result;
+  if (!isCommandId(commandId) || !safeRevision(rev)) return;
+  if (result.t === 'edit-ack') return { t: result.t, commandId, rev };
+  if (result.t === 'edit-reject') {
+    const { reason } = result;
+    if (reason === 'conflict' || reason === 'invalid' || reason === 'id-reused') {
+      return { t: result.t, commandId, rev, reason };
+    }
+  }
+}
