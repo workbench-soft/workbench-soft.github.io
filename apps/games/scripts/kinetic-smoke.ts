@@ -60,8 +60,12 @@ try {
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
+  assert.equal(await a.locator('#orbit').getAttribute('aria-pressed'), 'true');
+  assert.equal(await a.locator('#pan').getAttribute('aria-pressed'), 'true');
+  assert.equal(await b.locator('#orbit').getAttribute('aria-pressed'), 'false');
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  assert.equal(await a.locator('#select').getAttribute('aria-pressed'), 'true');
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
