@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   encodeProject,
   projectHeader,
+  layerMetadata,
   validateLayer,
   validateProject,
 } from '../../public/paint/modules/project-format.js';
@@ -21,6 +22,18 @@ describe('Paint project format', () => {
     expect(project.active).toBe(0);
     expect(() => validateProject(project, limits)).not.toThrow();
     expect(() => validateLayer(project.layers[0], new Set(['source-over']), false)).not.toThrow();
+  });
+
+  it('preserves optional persistent layer keys and rejects invalid or duplicate keys', () => {
+    const layerKey = '0123456789abcdef0123456789abcdef';
+    const layers = [{ ...metadata, id: 3, layerKey, canvas: { toDataURL: () => png } }];
+    const project = encodeProject(10, 10, layers, 3);
+    expect(project.layers[0].layerKey).toBe(layerKey);
+    expect(layerMetadata(project.layers[0])).toMatchObject({ layerKey });
+    expect(() => validateProject(project, limits)).not.toThrow();
+    expect(() => validateProject({ ...project, layers: [...project.layers, ...project.layers] }, limits)).toThrow();
+    expect(() => validateProject({ ...project, layers: [{ ...project.layers[0], layerKey: 'invalid' }] }, limits)).toThrow();
+    expect(layerMetadata({ ...metadata, png })).not.toHaveProperty('layerKey');
   });
 
   it('rejects malformed project dimensions, null layers and nonfinite opacity', () => {
@@ -71,10 +84,12 @@ describe('Recovery encoding', () => {
       },
     };
     const encode = createRecoveryEncoder();
-    const first = await encode({ ...metadata, canvas, id: 1 });
-    const second = await encode({ ...metadata, canvas, id: 2, opacity: 0.5 });
+    const layerKey = '0123456789abcdef0123456789abcdef';
+    const first = await encode({ ...metadata, canvas, id: 1, layerKey });
+    const second = await encode({ ...metadata, canvas, id: 2, layerKey, opacity: 0.5 });
     expect(encodes).toBe(1);
     expect(first.png).toBe(blob);
-    expect(second).toEqual({ ...metadata, opacity: 0.5, png: blob });
+    expect(first.layerKey).toBe(layerKey);
+    expect(second).toEqual({ ...metadata, layerKey, opacity: 0.5, png: blob });
   });
 });
