@@ -147,7 +147,8 @@ describe('Paint viewport overlays and touch routing', () => {
     );
     const api = runInNewContext(
       `
-      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false;
+      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false, selected = false;
+      const selectionBounds = null;
       const transformBounds = { x: 10, y: 20, w: 60, h: 30 };
       ${code}
       ({ refreshTransformFrame, setZoom: (value) => { zoom = value; },
@@ -177,7 +178,7 @@ describe('Paint viewport overlays and touch routing', () => {
       `
       let tool = 'wand', space = false, sampling = false;
       ${code}
-      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; } });
+      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; }, setSampling: (value) => { sampling = value; } });
       `,
       { stage: { contains: () => true } },
     );
@@ -193,6 +194,8 @@ describe('Paint viewport overlays and touch routing', () => {
     expect(api.shouldDeferTouch(tap)).toBe(false);
     api.setSpace(false);
     api.setTool('clone');
-    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(true);
+    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(false);
+    api.setSampling(true);
+    expect(api.shouldDeferTouch(tap)).toBe(true);
   });
 });
