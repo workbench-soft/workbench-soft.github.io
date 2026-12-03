@@ -47,9 +47,7 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
       else if (!actor && won && isCampaignMission(level)) await db.record(level);
       progress.completed = await db.count();
       // Keep the old bounded mirror for rollback builds, not as the source of truth.
-      if (credits) {
-        for (const mission of credits) recordCompletion(legacy, mission, true);
-      } else if (!actor) recordCompletion(legacy, level, won);
+      if (credits?.includes(level) || (!actor && won)) recordCompletion(legacy, level, true);
     } finally {
       db.close();
     }
@@ -60,7 +58,7 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
   show(progress);
 }
 
-export function updateCampaign(s: EditorState, roomCompleted?: number) {
+export function updateCampaign(s: EditorState, roomCompleted?: number, reconnected = false) {
   let progress = states.get(s);
   if (!progress) {
     progress = { completed: null, queue: Promise.resolve() };
@@ -72,7 +70,7 @@ export function updateCampaign(s: EditorState, roomCompleted?: number) {
   const won = s.won && s.member?.role !== 'viewer';
   const actor = s.member?.participantId;
   const key = JSON.stringify([level, won, actor]);
-  if (progress.last === key) return;
+  if (!reconnected && progress.last === key) return;
   progress.last = key;
   const target = progress;
   target.queue = target.queue.then(() => refresh(target, level, won, s.room, actor));
