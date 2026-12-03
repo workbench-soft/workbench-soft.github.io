@@ -725,6 +725,7 @@
       import { validText } from './modules/text-metadata.js';
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
       import { transformGeometry } from './modules/transform-geometry.js';
+      import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
@@ -1589,24 +1590,6 @@
         }
       }
       new ResizeObserver(resizeViewport).observe(viewport);
-      const toolNames = {
-        brush: 'Brush',
-        pencil: 'Pencil',
-        eraser: 'Eraser',
-        clone: 'Clone stamp',
-        text: 'Text',
-        rectSelect: 'Rectangle selection',
-        ellipseSelect: 'Ellipse selection',
-        lasso: 'Lasso',
-        wand: 'Magic wand',
-        rect: 'Rectangle',
-        ellipse: 'Ellipse',
-        line: 'Line',
-        arrow: 'Arrow',
-        hand: 'Hand',
-        smart: 'Smart selection',
-        transform: 'Move, resize and rotate',
-      };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
       const cloneButton = document.querySelector('[data-tool="clone"]');
       cloneButton.title = 'Clone stamp (C) · use Set source';
@@ -1758,28 +1741,7 @@
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         renderModifierHints();
-        $('toolGuide').textContent =
-          tool === 'text'
-            ? 'Type text, choose font, size and color, then click the image to create an editable text layer.'
-            : tool === 'clone'
-              ? '1. Press Set source and click a source. 2. Drag over the destination. Feather softens edges. Shift locks direction.'
-              : tool === 'smart'
-                ? 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.'
-                : tool === 'transform'
-                  ? 'Drag the selected object or layer. Corners resize; the round handle rotates. Keyboard: arrows move, Ctrl+arrows resize, brackets rotate.'
-                  : tool === 'wand'
-                    ? 'Click a color to select similar pixels. Adjust tolerance to refine. Choose a selection mode or use the shortcuts below.'
-                    : selections.has(tool)
-                      ? 'Drag to select. Shift constrains the shape; Ctrl draws from center. Gold corners resize selected pixels; choose Add or Subtract in Mode.'
-                      : tool === 'hand'
-                        ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Use the wheel mode below for mouse or trackpad, pinch to zoom, and Ctrl/Command + 0 to fit.'
-                        : shapes.has(tool)
-                          ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
-                          : tool === 'eraser'
-                            ? 'Drag to erase pixels to transparency. Hold Shift to lock direction.'
-                            : tool === 'brush'
-                              ? 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.'
-                              : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
+        $('toolGuide').textContent = toolGuide(tool, selections.has(tool), shapes.has(tool));
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent = sampling
           ? 'Sampling mode · click the source on the image'
@@ -1798,14 +1760,7 @@
         $('moveAutoSelectOption').hidden = tool !== 'transform';
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
-        stage.setAttribute(
-          'aria-label',
-          tool === 'smart'
-            ? 'Image editing area. Smart selection: arrow keys move the target, Enter selects, Escape cancels.'
-            : tool === 'transform'
-              ? 'Image editing area. Move: arrows; Shift for 10 pixels; Ctrl or Command plus arrows resize; brackets rotate.'
-              : 'Image editing area. Scroll to zoom; Space or middle mouse drag to pan.',
-        );
+        stage.setAttribute('aria-label', canvasLabel(tool));
         refreshSmartCursor();
         refreshCloneIndicators();
         refreshSelectionHandles();
@@ -1831,19 +1786,7 @@
         $('toleranceOption').hidden = t !== 'wand';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
-        say(
-          t === 'clone'
-            ? 'Set clone source, then paint to copy pixels.'
-            : t === 'transform'
-              ? 'Click or drag a layer. Turn off Auto-select to keep the current layer.'
-              : t === 'smart'
-                ? 'Click an object to select it. Fast mode needs no model download.'
-                : t === 'wand'
-                  ? 'Click a color to select similar pixels.'
-                  : selections.has(t)
-                    ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
-                    : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
-        );
+        say(toolStatus(t, selections.has(t), shapes.has(t)));
         updateGuide();
         renderOverlay();
       }
@@ -4042,19 +3985,6 @@
           exporting = false;
           $('exportConfirm').disabled = false;
         }
-      };
-      const toolShortcuts = {
-        b: 'brush',
-        p: 'pencil',
-        e: 'eraser',
-        c: 'clone',
-        t: 'text',
-        m: 'rectSelect',
-        l: 'lasso',
-        w: 'wand',
-        h: 'hand',
-        q: 'smart',
-        v: 'transform',
       };
       for (const b of document.querySelectorAll('[data-tool]')) {
         const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
