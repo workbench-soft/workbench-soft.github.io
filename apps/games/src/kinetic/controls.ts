@@ -1,8 +1,7 @@
 import type { EditorState } from './state.ts';
-import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
-import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
+import { place, connectPart, nudge, rotate, remove, duplicate } from './actions.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
 
 export function bindControls(s: EditorState) {
@@ -19,7 +18,6 @@ export function bindControls(s: EditorState) {
   el('move-down').addEventListener('click', () => nudge(s, 0, 10));
   el('move-left').addEventListener('click', () => nudge(s, -10, 0));
   el('move-right').addEventListener('click', () => nudge(s, 10, 0));
-  bindCampaign(s, chooseLevel);
   el('rotate-left').addEventListener('click', () => rotate(s, -1));
   el('rotate-right').addEventListener('click', () => rotate(s, 1));
   el('duplicate').addEventListener('click', () => duplicate(s));
