@@ -1,0 +1,51 @@
+import type { MachineRoomSession } from './machine-room-session.ts';
+import type { MachinePeers } from './machine-peers.ts';
+import type { RoomQueue } from './machine-room-queue.ts';
+import type { RunHooks } from './machine-simulation.ts';
+
+export function checkpointHooks(
+  session: MachineRoomSession,
+  peers: MachinePeers,
+  queue: RoomQueue,
+  changed: () => void,
+  failed: () => void,
+): RunHooks {
+  let pending = false;
+  function save(periodic: boolean) {
+    if (periodic && pending) return;
+    if (periodic) pending = true;
+    const runId = session.sim.clock.runId;
+    void queue.run(async () => {
+      try {
+        if (session.sim.clock.runId !== runId || session.sim.won) return;
+        if (periodic && !session.sim.running) return;
+        await session.checkpoint();
+        if (!periodic) changed();
+      } catch {
+        session.sim.stop();
+        failed();
+      } finally {
+        if (periodic) pending = false;
+      }
+    });
+  }
+
+  return {
+    hasPeers: () => peers.sockets().length > 0,
+    broadcast: (value) => peers.broadcast(value),
+    changed: () => save(false),
+    checkpoint: () => save(true),
+    victory: () => {
+      const runId = session.sim.clock.runId;
+      void queue.run(async () => {
+        if (session.sim.clock.runId !== runId || !session.sim.won) return;
+        try {
+          await session.victory();
+          changed();
+        } catch {
+          failed();
+        }
+      });
+    },
+  };
+}
