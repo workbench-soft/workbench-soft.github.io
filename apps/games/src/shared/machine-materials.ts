@@ -24,6 +24,7 @@ export type PartSpec = {
   transmission?: 'gear' | 'belt';
   drive?: number;
   driveTorque?: number;
+  clutch?: boolean;
   detail?: string;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
