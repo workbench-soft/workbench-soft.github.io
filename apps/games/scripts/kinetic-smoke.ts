@@ -10,6 +10,7 @@ import { selectionSmoke } from './kinetic-selection-smoke.ts';
 import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
+import { loadSmoke } from './kinetic-load-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -90,6 +91,7 @@ try {
       'No page-level horizontal overflow',
     );
   }
+  await loadSmoke(a);
   await resumeSmoke(a);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
