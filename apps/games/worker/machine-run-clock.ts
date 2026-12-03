@@ -19,6 +19,11 @@ export class RunClock {
     return this.elapsedMs >= RUN_BUDGET_MS || this.tick >= MAX_RUN_TICKS;
   }
 
+  get availableSteps() {
+    const target = Math.min(MAX_RUN_TICKS, Math.floor((this.elapsedMs * 60) / 1000));
+    return Math.min(4, Math.max(0, target - this.tick));
+  }
+
   start() {
     this.prepare();
     this.started ??= Date.now();
