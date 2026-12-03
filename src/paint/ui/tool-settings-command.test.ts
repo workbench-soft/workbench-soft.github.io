@@ -55,5 +55,13 @@ describe('Paint tool settings commands', () => {
     stop();
     port.apply('size', '12');
     expect(listener).toHaveBeenCalledTimes(3);
+    port.claimReact();
+    const lookup = vi.spyOn(target, 'getElementById');
+    feather.value = '10';
+    feather.dispatchEvent(new Event('input'));
+    expect(port.getValue('brushFeather')).toBe('60');
+    port.apply('size', '24');
+    expect(port.getValue('size')).toBe('24');
+    expect(lookup).not.toHaveBeenCalled();
   });
 });

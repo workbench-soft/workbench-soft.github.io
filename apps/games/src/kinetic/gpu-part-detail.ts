@@ -13,6 +13,11 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
       ? new BoxGeometry(22, 22, 5)
       : new CylinderGeometry(12, 12, 5, 20).rotateX(Math.PI / 2);
   }
+  if (spec.signal === 'xor') return new TorusGeometry(12, 3, 8, 4).rotateZ(Math.PI / 4);
+  if (spec.signal === 'nand') return new BoxGeometry(26, 14, 5).rotateZ(Math.PI / 4);
+  if (spec.signal === 'nor') return new TorusGeometry(12, 4, 8, 16);
+  if (spec.sensorMode === 'pressure') return new BoxGeometry(spec.w * 0.8, 8, 5);
+  if (spec.sensorMode === 'limit') return new CylinderGeometry(6, 6, 5, 16).rotateX(Math.PI / 2);
   if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
   if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
   if (spec.belt !== undefined) {
@@ -23,6 +28,14 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
+  if (spec.winch) return new CylinderGeometry(14, 14, 8, 24).rotateX(Math.PI / 2);
+  if (kind === 'liftingBlock') {
+    const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));
+    const detail = mergeGeometries(wheels);
+    for (const wheel of wheels) wheel.dispose();
+    return detail;
+  }
+  if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);
   if (spec.pivot) {
     const axle = new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
     return axle.translate(spec.pivotOffset ?? 0, 0, 0);

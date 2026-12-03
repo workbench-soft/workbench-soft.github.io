@@ -1,5 +1,7 @@
+import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
+import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
 import { ropeBudget, wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
@@ -37,7 +39,9 @@ export function connectionModel(s: ConnectionState) {
     first: first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '',
     wires: s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level),
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
-    ropes: s.design.links.filter((l) => l.type === 'rope').length + ' / ' + ropeBudget(s.level),
+    ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
+    runIssue: mechanicalRunIssue(s.design, s.level),
+    invalidHoist: hasInvalidHoist(s.design.parts, s.design.links),
     invalidRope,
     invalid,
   };

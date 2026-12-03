@@ -42,6 +42,37 @@ describe('Paint layer operations', () => {
     expect(canMergeDown([{ ...lower, visible: false }, upper], 2)).toBe(false);
   });
 
+  it('refuses to flatten retained content beyond any document edge', () => {
+    const lower = layer(1);
+    const upper = layer(2);
+    const makeCanvas = () => {
+      throw Error('A rejected merge must not allocate a canvas');
+    };
+    for (const bounds of [
+      { x: -1, y: 0, w: 1, h: 1 },
+      { x: 0, y: -1, w: 1, h: 1 },
+      { x: 3, y: 0, w: 2, h: 1 },
+      { x: 0, y: 2, w: 1, h: 2 },
+    ]) {
+      const getBounds = () => bounds;
+      expect(canMergeDown([lower, upper], 2, getBounds)).toBe(false);
+      expect(mergeDown([lower, upper], 2, makeCanvas, getBounds)).toBeNull();
+    }
+    expect(canMergeDown([lower, upper], 2, () => ({ x: 0, y: 0, w: 4, h: 3 }))).toBe(true);
+    expect(canMergeDown([lower, upper], 2, () => null)).toBe(true);
+  });
+
+  it('removes stale smart object metadata without changing the source layers', () => {
+    const lower = { ...layer(1), objectLayer: true, objectOrigin: 'original', objectSourceKey: 'base' };
+    const upper = layer(2);
+    const canvas = { width: 0, height: 0, getContext: () => ({ drawImage() {} }) };
+    const result = mergeDown([lower, upper], 2, () => canvas);
+    expect(result?.layers[0]).toMatchObject({ objectLayer: false, objectSourceKey: 'base', text: null });
+    expect(result?.layers[0]).not.toHaveProperty('objectOrigin');
+    expect(lower.objectOrigin).toBe('original');
+    expect(lower.objectLayer).toBe(true);
+  });
+
   it('fills only selected pixels while preserving partial selection coverage', () => {
     const pixels = new Uint8ClampedArray([255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]);
     const mask = new Uint8ClampedArray([0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 255]);

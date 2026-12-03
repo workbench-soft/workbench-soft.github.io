@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import ts from 'typescript';
 
-for (const module of ['unsaved-project-guard', 'history']) {
+for (const module of ['unsaved-project-guard', 'history', 'layer-stack', 'document-model', 'raster-surface']) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
   const target = new URL(`../public/paint/modules/${module}.js`, import.meta.url);

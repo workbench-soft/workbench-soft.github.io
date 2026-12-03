@@ -1,3 +1,4 @@
+import { isLogicGate } from '../../shared/machine-logic-gates.ts';
 import { PARTS, type Kind } from '../../shared/machine.ts';
 
 export function PartIcon({ kind }: { kind: Kind }) {
@@ -27,21 +28,24 @@ export function PartIcon({ kind }: { kind: Kind }) {
           fill="none"
         />
       ) : null}
+      {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
+      {kind === 'liftingBlock' ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
+      {p.slide ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
       {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
       {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
-      {p.signal === 'and' || p.signal === 'or' || p.signal === 'not' ? (
+      {isLogicGate(p.signal) ? (
         <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">
           {p.signal.toUpperCase()}
         </text>
       ) : null}
       {p.signal === 'sensor' ? (
-        <path
-          d="M28 32h44"
-          stroke="#182b40"
-          strokeWidth="3"
-          strokeDasharray={p.sensorMode === 'momentary' ? undefined : '4 3'}
-        />
+        <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray={p.sensorMode ? undefined : '4 3'} />
+      ) : null}
+      {p.sensorMode === 'pressure' || p.sensorMode === 'limit' ? (
+        <text x="50" y="26" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#182b40">
+          {p.sensorMode === 'pressure' ? '2 kg' : 'LIMIT'}
+        </text>
       ) : null}
       {p.signal === 'timer' ? (
         <>

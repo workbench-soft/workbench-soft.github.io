@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import { updateGoalProgress } from './goal-progress.ts';
+import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
@@ -29,6 +30,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   updateGoalProgress(s, msg.progress);
   updateCampaign(s, msg.roomCompleted, reconnected);
   updateRecentProjects(s, reconnected);
+  updateAutosave(s);
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {

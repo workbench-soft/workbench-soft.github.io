@@ -1,6 +1,8 @@
 import type { EditorState } from './state.ts';
 import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
+import { paintHoistLink } from './hoist-overlay.ts';
+import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { paintRope } from './rope-overlay.ts';
 import { PARTS } from '../shared/machine.ts';
 
@@ -14,6 +16,10 @@ export function paintConnections(s: EditorState) {
     if (!a || !b) continue;
     if (isTransmission(l)) {
       paintTransmission(g, a, b, l, s.scale);
+      continue;
+    }
+    if (isHoistType(l.type)) {
+      paintHoistLink(g, a, b, l, s.scale);
       continue;
     }
     if (l.type === 'rope') {

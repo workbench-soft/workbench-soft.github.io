@@ -1,5 +1,5 @@
-import { bodies, type Blueprint, type Body } from '../src/shared/machine.ts';
-import { advanceRun } from '../src/shared/machine-replay.ts';
+import type { Blueprint, Body } from '../src/shared/machine.ts';
+import { advanceRun, createRun } from '../src/shared/machine-run-lifecycle.ts';
 import type { RunCheckpoint } from '../src/shared/machine-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
 import { drainImpact } from '../src/shared/machine-impacts.ts';
@@ -37,7 +37,7 @@ export class MachineSimulation {
   reset(design: Blueprint) {
     this.stop();
     this.clock.reset();
-    this.live = bodies(design);
+    this.live = createRun(design);
     this.won = false;
     this.recoveryNotice = undefined;
   }

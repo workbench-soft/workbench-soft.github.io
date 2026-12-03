@@ -1,4 +1,5 @@
 import type { Body } from './machine.ts';
+import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
@@ -45,6 +46,11 @@ export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], so
   }
   trace.lastSeen.set(key, trace.tick);
   trace.events.push({ type, sourceId, targetId, tick: trace.tick });
+}
+
+export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
+  const trace = traces.get(items);
+  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated);
 }
 
 // A truncated trace is not complete evidence for an absence or ordering claim.

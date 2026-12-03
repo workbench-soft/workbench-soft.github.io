@@ -7,8 +7,19 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (!part || !signal) return null;
   const active = s.signals.has(part.id);
   if (PARTS[part.kind].sensorMode === 'momentary') return active ? 'Signal: contact active' : 'Signal: no contact';
+  if (PARTS[part.kind].sensorMode === 'pressure') return active ? 'Signal: load ≥ 2 kg' : 'Signal: load below 2 kg';
+  if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (signal === 'timer') {
+    const duration = (PARTS[part.kind].timerTicks ?? 21) / 60;
+    const state = !inputs.length ? 'connect input' : active ? 'output on' : count ? 'timing' : 'input off';
+    return 'Signal: ' + state + ' · ' + duration + ' s';
+  }
+  if (signal === 'xor' || signal === 'nand' || signal === 'nor') {
+    const progress = inputs.length < 2 ? 'connect two inputs' : count + ' / 2 inputs active';
+    return (active ? 'Signal: active' : 'Signal: waiting') + ' · ' + progress;
+  }
   const progress =
     signal === 'and'
       ? ' · ' + count + ' / 2 inputs active'

@@ -17,10 +17,16 @@ describe('Paint tool palette', () => {
   it('publishes only selection or sampling transitions', () => {
     const target = new EventTarget();
     const commands = { activate: vi.fn(), upscale: vi.fn() };
-    const published = publishToolPalette(target, commands, 'brush');
+    const releaseNative = vi.fn();
+    const published = publishToolPalette(target, commands, 'brush', releaseNative);
     const receive = vi.fn();
     awaitPaintPort(target, 'tool-palette', receive);
     const port = receive.mock.calls[0][0];
+    expect(published.isReactOwned()).toBe(false);
+    port.claimReact();
+    port.claimReact();
+    expect(published.isReactOwned()).toBe(true);
+    expect(releaseNative).toHaveBeenCalledOnce();
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     for (let i = 0; i < 100; i++) published.update('brush', false);

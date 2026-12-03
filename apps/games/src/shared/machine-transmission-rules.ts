@@ -1,9 +1,10 @@
 import { PARTS, type Link, type Part } from './machine.ts';
 import { transmissionBudget } from './machine-inventory.ts';
+import { mechanicalChannel } from './machine-ports.ts';
 
 export function transmissionType(a: Part, b: Part) {
-  const kind = PARTS[a.kind].transmission;
-  return kind && kind === PARTS[b.kind].transmission ? kind : undefined;
+  const kind = mechanicalChannel(a.kind);
+  return kind && kind === mechanicalChannel(b.kind) ? kind : undefined;
 }
 export function validSpacing(a: Part, b: Part) {
   const kind = transmissionType(a, b);

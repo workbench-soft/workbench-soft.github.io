@@ -67,6 +67,12 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P03.1 implementation slice: a generic TypeScript history controller owns undo/redo stacks, divergent edits, resize markers and recovered history. Existing memory budget, copy-on-write snapshots and rendering remain unchanged; direct behavior and generated-runtime parity tests cover the extracted responsibility. CI/merge evidence is recorded separately.
 
+- P03.1 implementation slice: immutable TypeScript layer-stack primitives now handle metadata patches, visibility/locking, reordering, insertion and protected deletion across ordinary, text and extracted-object layers. Unchanged layers and canvas references are retained. Direct tests cover behavior and standalone runtime parity; remaining document ownership, raster operations and compositing stay in scope. History extraction merged in #525 after Pages and Paint browser quality passed.
+
+- P03.1 implementation slice: TypeScript document model owns edit revisions, project generations, shallow copy-on-write document snapshots, monotonic layer identities, layer defaults and duplicate semantics, and the aggregate layer allocation limit. UI/controller effects and raster copying remain separate; direct behavioral tests and generated standalone runtime parity cover this extraction. Layer stack extraction merged in #533 after Pages and Paint browser quality passed.
+
+- P03.1 implementation slice: typed raster surface allocation and copying now share one Canvas 2D primitive across copy-on-write edits and both upscale snapshot paths, preserving canvas dimensions, pixel readback options and original raster references. Direct tests and standalone runtime parity cover allocation, copying and unavailable contexts. Document model extraction merged in #548 after Pages and Paint browser quality passed.
+
 - P03.2: Retain Canvas 2D, copy-on-write, dirty rectangles, reusable buffers and gesture batching. Prefer modules at most 100 handwritten lines; eliminate circular dependencies and unnecessary global state.
 - P03.3: Reconcile #426; test unsaved revision tracking, beforeunload, autosave-before-discard success/failure. Replace source-slicing VM tests incrementally with direct imports and behavioral tests.
 

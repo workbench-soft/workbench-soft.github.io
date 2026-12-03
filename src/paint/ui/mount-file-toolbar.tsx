@@ -15,6 +15,7 @@ function mount(port: FileCommandPort) {
   const root = createRoot(header);
   header.setAttribute('data-paint-react', '');
   flushSync(() => root.render(<FileToolbar port={port} store={store} />));
+  port.claimReact?.();
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   else if (brandFocused) header.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true });
   return () => {
