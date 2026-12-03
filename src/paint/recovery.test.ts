@@ -59,10 +59,10 @@ describe('Paint local recovery', () => {
   });
 
   it('does not commit stale encoding after replacing the document', async () => {
-    const { autosave, edit, switchDocument, put, release } = recoveryFixture(true);
+    const { autosave, edit, switchDocument, put, release, encodingStarted } = recoveryFixture(true);
     edit();
     const pending = autosave.flush();
-    await Promise.resolve();
+    await encodingStarted;
     switchDocument();
     release();
     expect(await pending).toBe(false);
@@ -70,10 +70,10 @@ describe('Paint local recovery', () => {
   });
 
   it('does not persist edited pixels after the user disables recovery', async () => {
-    const { autosave, edit, context, put, release } = recoveryFixture(true);
+    const { autosave, edit, context, put, release, encodingStarted } = recoveryFixture(true);
     edit();
     const pending = autosave.flush();
-    await Promise.resolve();
+    await encodingStarted;
     context.enabled = false;
     release();
     expect(await pending).toBe(false);
@@ -81,10 +81,10 @@ describe('Paint local recovery', () => {
   });
 
   it('does not schedule redundant timers while a save is in flight', async () => {
-    const { autosave, edit, put, release } = recoveryFixture(true);
+    const { autosave, edit, put, release, encodingStarted } = recoveryFixture(true);
     edit();
     const pending = autosave.flush();
-    await Promise.resolve();
+    await encodingStarted;
     edit();
     expect(vi.getTimerCount()).toBe(0);
     release();
