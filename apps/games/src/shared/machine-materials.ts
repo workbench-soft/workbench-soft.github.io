@@ -25,11 +25,24 @@ export type PartSpec = {
   drive?: number;
   driveTorque?: number;
   clutch?: boolean;
+  rack?: boolean;
   detail?: string;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
   timerTicks?: number;
-  signal?: 'sensor' | 'manual' | 'register' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor' | StatefulSignal;
+  signal?:
+    | 'sensor'
+    | 'manual'
+    | 'register'
+    | 'timer'
+    | 'actuator'
+    | 'and'
+    | 'or'
+    | 'not'
+    | 'xor'
+    | 'nand'
+    | 'nor'
+    | StatefulSignal;
 };
 
 export function payload(

@@ -54,6 +54,8 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.arc(x, 0, d.winch ? 14 : 7, 0, Math.PI * 2);
       g.stroke();
     }
+  } else if (d.rack) {
+    for (let x = -d.w / 2 + 5; x < d.w / 2; x += 10) g.fillRect(x, -d.h / 2, 5, d.h);
   } else if (d.slide) {
     g.beginPath();
     g.moveTo(-d.w / 2 + 4, 0);

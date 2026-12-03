@@ -6,6 +6,7 @@ import { recordPhysicsEvent } from './machine-physics-events.ts';
 
 import { isPowered } from './machine-signals.ts';
 import { fieldForce, fieldProfile } from './machine-field-force.ts';
+import { fieldTargets } from './machine-field-targets.ts';
 
 export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].belt !== undefined)) return;
@@ -25,10 +26,10 @@ export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   });
 }
 
-export function fieldUpdater(entries: Entry[], items: Body[]) {
+export function fieldUpdater(world: World, entries: Entry[], items: Body[]) {
   const fields = entries.filter(({ model }) => PARTS[model.kind].field);
   if (!fields.length) return () => {};
-  const targets = entries.filter(({ body }) => body.isDynamic());
+  const targets = fieldTargets(world, entries);
   return () => {
     for (const emitter of fields) {
       if (!isPowered(items, emitter.model)) continue;
@@ -37,7 +38,7 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
       const origin = emitter.body.getPosition();
       const ux = Math.cos(emitter.model.a);
       const uy = Math.sin(emitter.model.a);
-      for (const target of targets) {
+      for (const target of targets(origin, profile.range)) {
         const point = target.body.getPosition();
         const velocity = target.body.getLinearVelocity();
         const force = fieldForce(profile, target.model.kind, point.x - origin.x, point.y - origin.y, ux, uy, {

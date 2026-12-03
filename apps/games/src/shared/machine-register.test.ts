@@ -23,8 +23,8 @@ function circuit(reverse = false): Blueprint {
     ['invert', 'register'],
     ['register', 'motor'],
   ];
-  for (const [from, to] of reverse ? connections.reverse() : connections) connect(from, to);
-  if (reverse) design.parts.reverse();
+  for (const [from, to] of reverse ? connections.toReversed() : connections) connect(from, to);
+  if (reverse) design.parts = design.parts.toReversed();
   return design;
 }
 
@@ -47,11 +47,7 @@ describe('Explicit tick-register feedback', () => {
 
   it('blocks combinational loops at editing and imported-run boundaries', () => {
     const design: Blueprint = {
-      parts: [
-        part('a', 'notGate', 100, 100),
-        part('b', 'notGate', 200, 100),
-        part('c', 'notGate', 300, 100),
-      ],
+      parts: [part('a', 'notGate', 100, 100), part('b', 'notGate', 200, 100), part('c', 'notGate', 300, 100)],
       links: [],
     };
     expect(applyEdit(design, -1, { t: 'link', from: 'a', to: 'b' }, () => 'ab')).toBe(true);
