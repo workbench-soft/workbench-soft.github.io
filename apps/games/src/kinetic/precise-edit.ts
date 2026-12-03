@@ -13,7 +13,9 @@ function apply(s: EditorState, key: string, values: PoseValues): string {
   if (poseSnapshot(part).key !== key) return 'Position changed. Review the latest values before applying.';
   const next = parsePose(part, values);
   if (!next) return 'Enter finite coordinates and an angle within the allowed range.';
-  return s.send({ t: 'edit', base: part, part: next }) ? 'Position change sent.' : 'Position change not sent. Try again.';
+  return s.send({ t: 'edit', base: part, part: next })
+    ? 'Position change sent.'
+    : 'Position change not sent. Try again.';
 }
 
 export function updatePreciseEdit(s: EditorState) {
