@@ -69,7 +69,7 @@ describe('Move tool drag regression', () => {
       activeLayer: () => ({ canvas: output }),
       snapBounds,
       snapTargets,
-      $: () => ({ checked: false }),
+      advancedValue: () => false,
       alignment: { guides: vi.fn() },
       prepareEdit,
       ctx,

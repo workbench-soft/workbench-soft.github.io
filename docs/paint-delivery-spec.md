@@ -21,7 +21,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P02 — Legacy UI removal (P0; open)
 
-- P02.1: Replace Astro legacy readFileSync/Fragment body bridge, temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions.
+- P02.1 (partial): Astro legacy readFileSync/Fragment body bridge removed in #467. Continue replacing temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions.
 - P02.2: Remove legacy only after P01/P04/P19 parity; no second editor or lost offline workflow. Verify listener disposal and no duplicate actions.
 
 ### P03 — Canvas Engine decomposition (P0; partial)
@@ -32,7 +32,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P04 — Typed engine contracts (P0; partial)
 
-- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. This slice makes brush/shape/selection settings authoritative in the tool command port, with explicit React values and native fallback (pending CI/merge).
+- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). This slice moves advanced settings reads and change effects to explicit commands (pending CI/merge); DOM remains for initial state and browser validation/focus.
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
 
@@ -50,7 +50,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P07 — Layer system (P1; audit and repair)
 
-- P07.1 (partial): Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior. Layer commands and blend metadata now have an explicit engine/UI boundary (pending CI/merge).
+- P07.1 (partial): Create/delete/duplicate/rename/reorder, visibility, opacity, blend modes, merge, image import as layer, stable selection and editable text layer behavior. Layer commands and blend metadata merged in #475 (Pages 47077561221, browser 47077560810).
 - P07.2: Cached thumbnails, stable keyed rows and targeted updates; persist full layer structure, IDs and content across save/reload. Test compositing and order changes.
 - P07.3: Coordinate stable shared IDs/order/properties and concurrency with P11/P16; do not implement a conflicting schema.
 
@@ -124,7 +124,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P19 — Local/public parity (P0; partial)
 
-- P19.1 (partial): Keep one compiled Astro/React UI and engine via paint:build and workspace launcher; workspace #430 adds explicit offline launch of commit-matched compiled output (pending CI/merge). Actual Windows startup and disconnected device acceptance remain unverified. Preserve local launch workflow and existing formats.
+- P19.1 (partial): Keep one compiled Astro/React UI and engine via paint:build and workspace launcher; workspace #430 merged, adding explicit offline launch of commit-matched compiled output (Windows Checks 47074406986). Actual Windows startup and disconnected device acceptance remain unverified. Preserve local launch workflow and existing formats.
 - P19.2: Test tool, AI mode/fallback, recovery, export/import, keyboard and worker parity; distinguish deliberate environment limitations from regressions.
 - P19.3: Remove native fallback only after verified shared build parity; ensure dependency/model preparation is reliable and documented.
 
