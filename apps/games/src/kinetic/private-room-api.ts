@@ -1,0 +1,42 @@
+import { isParticipant } from '../shared/machine-participant.ts';
+import { roomEndpoint, privateRoom } from './room-address.ts';
+
+async function post(path: string, data: object = {}) {
+  const response = await fetch(path, {
+    method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10000),
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) throw new Error('Room request failed (' + response.status + ').');
+  return response;
+}
+
+export async function createPrivateRoom() {
+  const response = await post('/games/ws/machine-private/create');
+  const result = await response.json();
+  const room = 'p-' + result?.room;
+  if (!privateRoom(room) || !isParticipant(result?.member) || result.member.role !== 'owner') {
+    throw new Error('Invalid private room response.');
+  }
+  return room;
+}
+
+export async function createInvitation(room: string, role: 'editor' | 'viewer') {
+  const response = await post(roomEndpoint(room) + '/invite', { role });
+  const result = await response.json();
+  if (!/^[a-f0-9]{64}$/.test(result?.token) || result.role !== role) throw new Error('Invalid invitation response.');
+  return result.token as string;
+}
+
+export async function getRoster(room: string) {
+  const response = await post(roomEndpoint(room) + '/roster');
+  const data: unknown = await response.json();
+  if (!Array.isArray(data) || !data.every(isParticipant)) throw new Error('Invalid participant list.');
+  return data;
+}
+
+export async function revokeMember(room: string, participantId: string) {
+  await post(roomEndpoint(room) + '/revoke', { participantId });
+}
