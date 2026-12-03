@@ -1,0 +1,26 @@
+import { applyEdit, type Command } from '../shared/machine-commands.ts';
+import type { Blueprint } from '../shared/machine.ts';
+import { samePose } from '../shared/machine-edit-base.ts';
+import type { RejectedEdit } from './rejected-edit.ts';
+
+export type RetryPreview = { edit: Command; label: string } | { reason: string };
+
+export function previewRetry(draft: RejectedEdit, design: Blueprint, level: number): RetryPreview {
+  const { edit } = draft.entry.command;
+  if (draft.receipt.reason !== 'conflict') return { reason: 'Only revision conflicts can be retried here.' };
+  if (edit.t !== 'put' && edit.t !== 'edit') return { reason: 'Recreate this connection or deletion manually.' };
+  if (!edit.part) return { reason: 'Original part data is unavailable.' };
+  const current = design.parts.find((part) => part.id === edit.part?.id);
+  if (edit.t === 'put' && current) return { reason: 'This part already exists.' };
+  if (edit.t === 'edit' && (!current || !edit.base || !samePose(current, edit.base))) {
+    return { reason: 'The original part changed or is missing. Review and edit it manually.' };
+  }
+  if (!applyEdit(structuredClone(design), level, edit)) {
+    return { reason: 'The edit is not allowed in the current mission.' };
+  }
+  const { kind, x, y, a } = edit.part;
+  return {
+    edit,
+    label: (edit.t === 'put' ? 'Place ' : 'Move or rotate ') + kind + ' at ' + x + ', ' + y + ' (' + Math.round((a * 180) / Math.PI) + '°)',
+  };
+}
