@@ -76,3 +76,7 @@ a {
   border-radius: 20px;
   white-space: nowrap;
 }
+
+#session-feedback {
+  display: contents;
+}

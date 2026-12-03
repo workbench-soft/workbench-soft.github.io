@@ -18,7 +18,7 @@ import '../styles/kinetic.css';
     <header>
       <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
       <div class="mission" id="mission-selector"></div>
-      <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
+      <div class="session"><span id="session-feedback"></span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>
       <PartsLibrary />
@@ -28,6 +28,8 @@ import '../styles/kinetic.css';
     <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
     <script>
       import { start } from '../kinetic/editor.ts';
+      import { mountFeedback } from '../kinetic/feedback-ui.ts';
+      mountFeedback();
       start();
     </script>
   </body>
