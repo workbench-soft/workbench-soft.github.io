@@ -24,7 +24,7 @@ function getPageScope(lifetime: EventTarget): PageScope {
     if ((event as PageTransitionEvent).persisted || scope.exiting) return;
     scope.exiting = true;
     const errors: unknown[] = [];
-    for (const stop of [...scope.stops]) {
+    for (const stop of scope.stops) {
       try {
         stop();
       } catch (error) {
