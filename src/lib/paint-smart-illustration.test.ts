@@ -73,11 +73,18 @@ describe('Illustration isolation', () => {
   it('rejects neutral texture and keeps the matching faint ink', () => {
     const rgba = Uint8ClampedArray.from([44, 52, 62, 255, 59, 59, 57, 255, 24, 32, 42, 255]);
     const bits = new Uint8Array(3);
-    extendIllustration(bits, rgba, 3, 1, { left: 0, right: 2, top: 0, bottom: 0 }, {
-      ink: [200, 165, 115, 255],
-      bg: [24, 32, 42, 255],
-      radius: 6,
-    });
+    extendIllustration(
+      bits,
+      rgba,
+      3,
+      1,
+      { left: 0, right: 2, top: 0, bottom: 0 },
+      {
+        ink: [200, 165, 115, 255],
+        bg: [24, 32, 42, 255],
+        radius: 6,
+      },
+    );
     expect([...bits]).toEqual([0, 255, 0]);
   });
 });
