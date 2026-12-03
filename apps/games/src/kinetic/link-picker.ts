@@ -9,7 +9,7 @@ const rendered = new WeakMap<EditorState, string>();
 export function updateLinkPicker(s: EditorState) {
   const options = linkOptions(s.design, s.selected);
   s.selectedLink = validLinkSelection(options, s.selectedLink);
-  const enabled = s.connected && !s.running;
+  const enabled = s.connected && !s.running && s.member?.role !== 'viewer';
   const key = JSON.stringify([options, enabled, s.selectedLink]);
   if (rendered.get(s) === key) return;
   render(
@@ -23,7 +23,7 @@ export function updateLinkPicker(s: EditorState) {
       },
       onRemove: () => {
         const selected = validLinkSelection(linkOptions(s.design, s.selected), s.selectedLink);
-        if (s.connected && !s.running && selected) s.send({ t: 'unlink', id: selected });
+        if (s.connected && !s.running && s.member?.role !== 'viewer' && selected) s.send({ t: 'unlink', id: selected });
       },
     }),
     el('connection-panel'),
