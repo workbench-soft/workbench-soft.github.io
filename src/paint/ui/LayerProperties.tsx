@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import type { Ref } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import type { LayerControlsPort, LayerControlsState } from './layer-controls-types';
+import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
 
 type Props = {
   port: LayerControlsPort;
@@ -20,17 +22,30 @@ export function LayerProperties({ port, store }: Props) {
     return () => input.removeEventListener('change', commands.commitOpacity);
   }, [commands]);
 
+  return <LayerFields blend={blend} opacity={opacity} commands={commands} slider={slider} />;
+}
+
+type FieldProps = {
+  blend?: string;
+  opacity?: number;
+  commands?: LayerControlsPort['commands'];
+  slider?: Ref<HTMLInputElement>;
+};
+
+export function LayerFields({ blend = 'source-over', opacity = 100, commands, slider }: FieldProps) {
+  const owner = commands ? '' : undefined;
   return (
     <>
       <label>
         Blend
         <select
           id="layerBlend"
-          data-paint-react=""
-          value={blend}
-          onChange={(event) => commands.setBlend(event.currentTarget.value)}
+          data-paint-react={owner}
+          value={commands ? blend : undefined}
+          defaultValue={commands ? undefined : blend}
+          onChange={commands ? (event) => commands.setBlend(event.currentTarget.value) : undefined}
         >
-          {commands.blends.map((option) => (
+          {(commands?.blends ?? layerBlends).map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
@@ -42,13 +57,14 @@ export function LayerProperties({ port, store }: Props) {
         <input
           ref={slider}
           id="layerOpacity"
-          data-paint-react=""
+          data-paint-react={owner}
           type="range"
           min={0}
           max={100}
-          value={opacity}
-          onChange={(event) => commands.setOpacity(event.currentTarget.valueAsNumber)}
-          onBlur={commands.commitOpacity}
+          value={commands ? opacity : undefined}
+          defaultValue={commands ? undefined : opacity}
+          onChange={commands ? (event) => commands.setOpacity(event.currentTarget.valueAsNumber) : undefined}
+          onBlur={commands?.commitOpacity}
         />
       </label>
     </>
