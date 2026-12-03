@@ -5,13 +5,14 @@ import { RoomInvitations } from './RoomInvitations.tsx';
 
 type Props = {
   room: string;
+  local?: boolean;
   secure: boolean;
   role?: RoomRole;
   onCreate: () => Promise<void>;
   onPublic: () => void;
 };
 
-export function RoomAccess({ room, secure, role, onCreate, onPublic }: Props) {
+export function RoomAccess({ room, secure, role, local, onCreate, onPublic }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const isPrivate = privateRoom(room);
@@ -29,10 +30,10 @@ export function RoomAccess({ room, secure, role, onCreate, onPublic }: Props) {
   return (
     <section aria-label="Room access">
       <button id="new-workshop" type="button" onClick={onPublic}>
-        New workshop ↗
+        {local ? 'New online workshop ↗' : 'New workshop ↗'}
       </button>
       <p>
-        {isPrivate ? 'Private workshop' : 'Public workshop'}
+        {local ? 'Local draft · not shared' : isPrivate ? 'Private workshop' : 'Public workshop'}
         {role ? ' · ' + role : ''}
       </p>
       <button type="button" disabled={!secure || busy} onClick={() => void create()}>

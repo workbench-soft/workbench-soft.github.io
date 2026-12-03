@@ -15,6 +15,7 @@ export type Cursor = { x: number; y: number; at: number };
 
 export class EditorState {
   connected = false;
+  localSend?: (value: object) => boolean;
   revision?: SnapshotRevision;
   activePointer: number | null = null;
   retry = 0;
@@ -79,6 +80,7 @@ export class EditorState {
   };
 
   send(value: object) {
+    if (this.localSend) return this.localSend(value);
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
       updateFeedback('notice', 'Connecting to the room. Please try again when connected.');
       return false;

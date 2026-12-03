@@ -1,3 +1,4 @@
+import { localRoom } from './local-route.ts';
 import { h, render } from 'preact';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
@@ -12,6 +13,7 @@ import { updateFeedback } from './feedback-ui.ts';
 const rendered = new WeakMap<EditorState, string>();
 
 async function share(s: EditorState) {
+  if (localRoom(s.room)) return;
   if (privateRoom(s.room)) {
     if (!s.connected || s.member?.role !== 'owner') return;
     const details = document.querySelector<HTMLDetailsElement>('#private-invitations');
@@ -34,6 +36,7 @@ async function share(s: EditorState) {
 export function updateRoomAccess(s: EditorState) {
   const secure = supportsMembership(new URL(location.href));
   const role = s.connected ? s.member?.role : undefined;
+  const local = localRoom(s.room);
   const isPrivate = privateRoom(s.room);
   const key = JSON.stringify([secure, role, s.room]);
   if (rendered.get(s) === key) return;
@@ -42,6 +45,7 @@ export function updateRoomAccess(s: EditorState) {
       room: s.room,
       secure,
       role,
+      local,
       onCreate: async () => {
         const room = await createPrivateRoom();
         location.assign(roomLink(new URL(location.href), room));
@@ -51,7 +55,7 @@ export function updateRoomAccess(s: EditorState) {
     el('room-access-panel'),
   );
   render(
-    h(RoomShare, { isPrivate, enabled: !isPrivate || role === 'owner', onShare: () => void share(s) }),
+    h(RoomShare, { isPrivate, enabled: !local && (!isPrivate || role === 'owner'), onShare: () => void share(s) }),
     el('share-panel'),
   );
   rendered.set(s, key);

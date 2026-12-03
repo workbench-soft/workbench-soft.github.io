@@ -1,3 +1,4 @@
+import { localRoom } from './local-route.ts';
 import type { EditorState } from './state.ts';
 import { PARTS, WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
@@ -89,6 +90,9 @@ export function duplicate(s: EditorState) {
 
 export function chooseLevel(s: EditorState, next: number) {
   if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
-  if (!s.connected || !confirm('Start a new mission? This replaces the shared blueprint for everyone.')) return;
+  const message = localRoom(s.room)
+    ? 'Start a new mission in this local draft? This replaces its design.'
+    : 'Start a new mission? This replaces the shared blueprint for everyone.';
+  if (!s.connected || !confirm(message)) return;
   s.send({ t: 'level', level: next });
 }

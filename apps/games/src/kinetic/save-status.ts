@@ -1,6 +1,8 @@
 import type { FlightStatus } from './outbox-flight.ts';
 
 export type SaveStatus =
+  | 'local-saving'
+  | 'local-saved'
   | 'loading'
   | 'offline'
   | 'saving'
@@ -25,6 +27,8 @@ export function saveStatus(flags: SaveFlags, online: boolean, flight: FlightStat
 }
 
 export const saveLabels: Record<SaveStatus, string> = {
+  'local-saving': 'Saving local draft…',
+  'local-saved': 'Draft saved on this device. Not synchronized.',
   loading: 'Opening local edit storage…',
   offline: 'Offline — waiting for room connection.',
   saving: 'Saving edit — awaiting confirmation…',

@@ -1,3 +1,5 @@
+import { draftId } from './local-route.ts';
+import { startLocalEditor } from './local-editor.ts';
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
 import { connect } from './connection.ts';
@@ -18,10 +20,14 @@ export function start() {
   const context = board.getContext('2d');
   if (!context) return;
   const url = new URL(location.href);
-  const room = roomFor(url, readLastRoom(), newRoomId);
-  url.searchParams.set('room', room);
-  url.searchParams.delete('new');
-  history.replaceState(null, '', url);
+  const local = url.searchParams.has('draft');
+  const id = draftId(url);
+  const room = local ? 'local-' + (id ?? 'invalid') : roomFor(url, readLastRoom(), newRoomId);
+  if (!local) {
+    url.searchParams.set('room', room);
+    url.searchParams.delete('new');
+    history.replaceState(null, '', url);
+  }
   const state = new EditorState(board, context, room);
   state.requestFrame = () => {
     if (state.frameRequest === null) state.frameRequest = requestAnimationFrame((now) => draw(state, now));
@@ -33,8 +39,11 @@ export function start() {
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
-  updateRecentProjects(state, false);
-  updateAutosave(state);
-  void connect(state);
+  if (local) void startLocalEditor(state, id);
+  else {
+    updateRecentProjects(state, false);
+    updateAutosave(state);
+    void connect(state);
+  }
   state.invalidate();
 }
