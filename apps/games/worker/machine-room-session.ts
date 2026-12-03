@@ -20,8 +20,8 @@ export class MachineRoomSession {
 
   async load() {
     this.current = await loadRoom(this.storage);
-    const entries = await this.storage.get([journal.RECEIPTS_KEY]);
-    this.receipts = journal.decodeReceipts(entries.get(journal.RECEIPTS_KEY), this.current.rev);
+    const entries = await this.storage.get([journal.RECEIPTS_KEY, journal.MEMBER_RECEIPTS_KEY]);
+    this.receipts = journal.readReceiptJournals(entries, this.current.rev);
     this.sim.live = bodies(this.current.design);
     this.sim.won = this.current.won;
   }
@@ -48,7 +48,10 @@ export class MachineRoomSession {
     return true;
   }
 
-  async versionedEdit(envelope: editProtocol.EditEnvelope): Promise<editProtocol.EditAck | editProtocol.EditReject> {
+  async versionedEdit(
+    envelope: editProtocol.EditEnvelope,
+    actorId?: string,
+  ): Promise<editProtocol.EditAck | editProtocol.EditReject> {
     const { commandId, expectedRev } = envelope;
     const reject = (reason: editProtocol.EditReject['reason']): editProtocol.EditReject => ({
       t: 'edit-reject',
@@ -58,12 +61,12 @@ export class MachineRoomSession {
     });
     const wasRunning = this.sim.running;
     const fingerprint = await editProtocol.editFingerprint(envelope);
-    const previous = journal.matchReceipt(this.receipts, envelope, fingerprint);
+    const previous = journal.matchReceipt(this.receipts, envelope, fingerprint, actorId);
     if (previous === 'id-reused') return reject('id-reused');
     if (previous) return { t: 'edit-ack', commandId, rev: previous.rev };
     if (expectedRev !== this.current.rev) return reject('conflict');
     if (wasRunning || this.sim.running) return reject('invalid');
-    const receipt = { commandId, fingerprint, rev: expectedRev + 1 };
+    const receipt = { commandId, fingerprint, rev: expectedRev + 1, ...(actorId ? { actorId } : {}) };
     if (!(await this.edit(envelope.edit, receipt))) return reject('invalid');
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
