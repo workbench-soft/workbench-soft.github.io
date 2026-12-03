@@ -69,3 +69,12 @@ export function separateObjectPixels(original, coverage, repaired, refine = fals
   }
   return { object, background, count };
 }
+
+export function extractManualObject(source, mask, bounds, makeCanvas, cut) {
+  const { x, y, w, h } = bounds;
+  const pixels = source.getContext('2d').getImageData(x, y, w, h);
+  const coverage = mask.getContext('2d').getImageData(x, y, w, h);
+  const repaired = cut ? repairRegion(source, mask, bounds, makeCanvas) : null;
+  const separated = separateObjectPixels(pixels.data, coverage.data, repaired?.data);
+  return { bounds, pixels, coverage, ...separated };
+}
