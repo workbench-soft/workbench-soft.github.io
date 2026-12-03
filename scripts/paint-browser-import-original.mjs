@@ -29,7 +29,9 @@ export async function verifyImportOriginal(browser, url) {
       return { project, png: canvas.toDataURL() };
     });
     const open = async (buffer) => {
-      await page.locator('#projectFile').setInputFiles({ name: 'import.paint.json', mimeType: 'application/json', buffer });
+      await page
+        .locator('#projectFile')
+        .setInputFiles({ name: 'import.paint.json', mimeType: 'application/json', buffer });
       await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     };
     const save = async () => {
