@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
+import { FIRST_CAMPAIGN, MAX_LEVEL } from '../shared/machine-levels.ts';
+import { POWER_START } from '../shared/machine-power-remix.ts';
+import { REMIX_START } from '../shared/machine-remix.ts';
+import { campaignAddress, campaignLevelId, campaignMax, nextMission } from './campaign-navigation.ts';
+
+describe('Campaign navigation', () => {
+  it('round trips the first and last mission of each series', () => {
+    for (const kind of ['training', 'remix', 'power'] as const) {
+      for (const number of [1, campaignMax(kind)]) {
+        const id = campaignLevelId(kind, number);
+        expect(id).toBeDefined();
+        expect(campaignAddress(id!)).toEqual({ kind, number });
+      }
+    }
+    expect(campaignLevelId('training', 1)).toBe(FIRST_CAMPAIGN);
+    expect(campaignLevelId('remix', 1)).toBe(REMIX_START);
+    expect(campaignLevelId('power', 1)).toBe(POWER_START);
+    expect(campaignLevelId('remix', campaignMax('remix'))).toBe(MAX_LEVEL);
+    expect(campaignLevelId('power', campaignMax('power'))).toBe(-MAX_LEVEL);
+  });
+
+  it('rejects invalid numbers and never crosses a series boundary', () => {
+    for (const kind of ['training', 'remix', 'power'] as const) {
+      for (const number of [0, -1, NaN, Infinity, 1.5, campaignMax(kind) + 1]) {
+        expect(campaignLevelId(kind, number)).toBeUndefined();
+      }
+      const last = campaignLevelId(kind, campaignMax(kind))!;
+      expect(nextMission(last)).toBe(last);
+    }
+    expect(nextMission(REMIX_START - 1)).toBe(REMIX_START - 1);
+  });
+
+  it('advances authored and classic missions without changing stable IDs', () => {
+    expect(nextMission(authoredId(0))).toBe(authoredId(1));
+    expect(nextMission(authoredId(AUTHORED.length - 1))).toBe(POWER_START);
+    expect(nextMission(2)).toBe(FIRST_CAMPAIGN);
+    expect(nextMission(POWER_START)).toBe(POWER_START - 1);
+    expect(campaignAddress(-1)).toBeUndefined();
+  });
+});
