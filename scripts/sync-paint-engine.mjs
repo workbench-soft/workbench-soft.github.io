@@ -13,6 +13,7 @@ for (const module of [
   'stroke-compositor',
   'viewport-geometry',
   'viewport-motion',
+  'pointer-input',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
