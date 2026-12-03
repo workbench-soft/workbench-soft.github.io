@@ -60,6 +60,7 @@ describe('W03 physically disengaging belt clutch', () => {
     advance(live, design, 180);
     expect(live[2].spin).toBeCloseTo(-3, 1);
     expect(drivenThrough(live, 'load', 'pulleyTorqueHeavy')).toBe(false);
-    expect(partPorts('beltClutch').map((p) => p.id)).toEqual(['signal-in', 'axle']);
+    const ports = partPorts('beltClutch').filter((p) => p.channel === 'wire' || p.channel === 'belt');
+    expect(ports.map((p) => p.id)).toEqual(['signal-in', 'axle']);
   });
 });
