@@ -93,6 +93,7 @@ export class MachineRoom extends DurableObject<Env> {
       level: this.level,
       ...this.sim.outcome,
       running: this.sim.running,
+      phase: this.sim.phase,
       count: this.peers.sockets().length,
     };
     this.peers.send(value, ws);
