@@ -33,6 +33,11 @@ export async function verifyInpaintBrush(browser, url) {
       assert.equal(await page.locator('#aiDialog[data-paint-react]').count(), 1);
       assert.equal(await page.locator('#aiDialog[data-paint-modal]').count(), 0);
     }
+    await page.locator('#aiMode').selectOption('texture');
+    assert.equal(await page.locator('#aiBlendField').isVisible(), true);
+    assert.match(await page.locator('#aiModeGuide').textContent(), /matching intact background/);
+    await page.locator('#aiMode').selectOption('local');
+    assert.equal(await page.locator('#aiBlendField').isVisible(), false);
     assert.ok((await alpha(200, 150)) > 0, 'mask is visible');
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'brush changes mask, not image');
     await page.locator('#inpaintMaskMode').selectOption('move');

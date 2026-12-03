@@ -2577,7 +2577,6 @@ function cancelAi() {
   $('aiBlend').disabled = false;
   aiDialog.close();
 }
-$('aiMode').onchange = updateAiMode;
 $('inpaintOpen').onclick = () => openAi(true);
 $('inpaintClear').onclick = () => clearMask();
 $('inpaintMaskMode').onchange = () => refreshCloneIndicators();
@@ -2589,13 +2588,11 @@ nativeAiDialog.addEventListener('keydown', (event) => {
   }
 });
 $('aiFillSelection').onclick = () => openAi();
-$('aiCancel').onclick = cancelAi;
 nativeAiDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
   cancelAi();
 });
-$('aiForm').onsubmit = async (event) => {
-  event.preventDefault();
+async function generateInpaint() {
   if (aiRequest || gesture || $('aiGenerate').disabled) return;
   if (!selected || !selectionBounds) {
     aiStatus('Paint a mask first.');
@@ -2747,6 +2744,14 @@ $('aiForm').onsubmit = async (event) => {
       updateAiMode();
     }
   }
+}
+// Native and React forms invoke the same engine actions without copying DOM handlers.
+const inpaintActions = { updateMode: updateAiMode, cancel: cancelAi, generate: generateInpaint };
+$('aiMode').onchange = inpaintActions.updateMode;
+$('aiCancel').onclick = inpaintActions.cancel;
+$('aiForm').onsubmit = (event) => {
+  event.preventDefault();
+  void inpaintActions.generate();
 };
 const nativeUpscaleDialog = $('upscaleDialog');
 const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
@@ -3535,7 +3540,7 @@ layerControlsPort = publishLayerControls(
   },
   layerControlState(),
 );
-aiDialog.publish(document, cancelAi);
+aiDialog.publish(document, inpaintActions);
 upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction });
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document);
