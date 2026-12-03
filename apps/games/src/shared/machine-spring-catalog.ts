@@ -4,7 +4,8 @@ function anchor(name: string, color: string, frequency: number, damping: number)
   return {
     ...structure(name, 28, 28, color, 0.45, 0.18, true),
     spring: { frequency, damping },
-    detail: 'Connect to a loose load. Rest length is set when connected; frequency and damping govern compression and extension.',
+    detail:
+      'Connect to a loose load. Rest length is set when connected; frequency and damping govern compression and extension.',
   };
 }
 
