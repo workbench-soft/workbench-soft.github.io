@@ -29,4 +29,15 @@ export async function transmissionSmoke(a: Page, b: Page) {
   assert.equal(await a.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await b.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await hint.evaluate((node) => (node as HTMLDetailsElement).open), true);
+  const next = a.locator('#next-level');
+  assert.equal(await next.isEnabled(), true);
+  a.once('dialog', (dialog) => void dialog.dismiss());
+  await next.click();
+  assert.equal(await a.locator('#victory').isVisible(), true);
+  assert.equal(await b.locator('#victory').isVisible(), true);
+  a.once('dialog', (dialog) => void dialog.accept());
+  await next.click();
+  await a.locator('#victory').waitFor({ state: 'hidden' });
+  await b.locator('#victory').waitFor({ state: 'hidden' });
+  await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-20');
 }
