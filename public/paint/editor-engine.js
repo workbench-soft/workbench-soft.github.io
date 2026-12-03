@@ -814,7 +814,7 @@ function paintView() {
     stage.style.width = image.width * zoom + 'px';
     stage.style.height = image.height * zoom + 'px';
     viewportCommandPort?.setView(zoom, wheelMode);
-    if (!viewportCommandPort || !$('zoom').hasAttribute('data-paint-react')) {
+    if (!viewportCommandPort?.isReactOwned()) {
       $('zoom').textContent = Math.round(zoom * 100) + '%';
       $('minus').disabled = zoom <= 0.01;
       $('plus').disabled = zoom >= 8;
@@ -936,7 +936,7 @@ function resizeViewport() {
 }
 new ResizeObserver(resizeViewport).observe(viewport);
 const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
-const cloneButton = document.querySelector('[data-tool="clone"]');
+let cloneButton = document.querySelector('[data-tool="clone"]');
 cloneButton.title = 'Clone stamp (C) · use Set source';
 cloneButton.setAttribute('aria-label', cloneButton.title);
 const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
@@ -970,7 +970,7 @@ function refreshCloneIndicators(updateHandles = true) {
   const cursor = $('cloneCursor');
   const anchor = $('cloneAnchor');
   toolPalettePort?.update(tool, picking);
-  if (cloneButton.isConnected && cloneButton.dataset.sampling !== String(picking))
+  if (cloneButton?.isConnected && cloneButton.dataset.sampling !== String(picking))
     cloneButton.dataset.sampling = String(picking);
   cursor.dataset.sampling = String(picking);
   const hover = hoverPoint();
@@ -1088,7 +1088,7 @@ function choose(t, temporary = false) {
   transformBounds = t === 'transform' ? selectionBounds || layerBounds.get(activeLayer().canvas) : null;
   sampling = false;
   toolPalettePort?.update(t, false);
-  if (cloneButton.isConnected)
+  if (cloneButton?.isConnected)
     for (const b of document.querySelectorAll('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
   setPropertyButton('sample', { hidden: t !== 'clone' });
@@ -2960,7 +2960,6 @@ function openUpscale() {
   void refreshModelManager();
   void refreshSeedVR2();
 }
-$('upscale').onclick = openUpscale;
 async function deleteUpscaleRuntime() {
   if (modelDownload || upscaleJob) return;
   modelDownload = new AbortController();
@@ -3212,10 +3211,24 @@ function activateTool(id, focusCanvas) {
   if (focusCanvas) stage.focus({ preventScroll: true });
   if (id === 'inpaint' && selected) openAi(true);
 }
+const nativePaletteStops = [];
 for (const b of document.querySelectorAll('[data-tool]')) {
   const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
   if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
-  b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
+  const click = (e) => activateTool(b.dataset.tool, e.detail > 0);
+  b.addEventListener('click', click);
+  nativePaletteStops.push(() => b.removeEventListener('click', click));
+}
+{
+  const nativeUpscale = $('upscale');
+  nativeUpscale.onclick = openUpscale;
+  nativePaletteStops.push(() => {
+    if (nativeUpscale.onclick === openUpscale) nativeUpscale.onclick = null;
+  });
+}
+function releaseNativePalette() {
+  for (const stop of nativePaletteStops.splice(0)) stop();
+  cloneButton = null;
 }
 toolSettingsPort = bindToolSettings(document, refreshCloneIndicators, () => localStorage);
 const releaseNativeFileCommands = bindFileCommands(
@@ -3239,13 +3252,26 @@ function zoomIn() {
   if (!touches.size) setZoom(zoom * 1.25);
 }
 $('fit').title = 'Fit canvas to workspace';
-$('fit').onclick = fitViewport;
-$('minus').onclick = zoomOut;
-$('plus').onclick = zoomIn;
-$('zoom').onclick = actualSize;
+const nativeViewportStops = [];
+for (const [id, run] of Object.entries({
+  fit: fitViewport,
+  minus: zoomOut,
+  plus: zoomIn,
+  zoom: actualSize,
+  wheelMode: toggleWheelMode,
+})) {
+  const button = $(id);
+  button.onclick = run;
+  nativeViewportStops.push(() => {
+    if (button.onclick === run) button.onclick = null;
+  });
+}
+function releaseNativeViewport() {
+  for (const stop of nativeViewportStops.splice(0)) stop();
+}
 function updateWheelMode() {
   viewportCommandPort?.setView(zoom, wheelMode);
-  if (viewportCommandPort && $('wheelMode').hasAttribute('data-paint-react')) return;
+  if (viewportCommandPort?.isReactOwned()) return;
   $('wheelMode').textContent = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
   $('wheelMode').setAttribute('aria-label', $('wheelMode').textContent + '. Click to change mode.');
   $('wheelMode').title =
@@ -3264,7 +3290,6 @@ function toggleWheelMode() {
   }
   updateWheelMode();
 }
-$('wheelMode').onclick = toggleWheelMode;
 updateWheelMode();
 function toggleCloneSampling() {
   sampling = !sampling;
@@ -3483,7 +3508,12 @@ upscaleDialog.publish(
   upscaleSettings,
   upscaleResultView,
 );
-toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: openUpscale }, tool);
+toolPalettePort = publishToolPalette(
+  document,
+  { activate: activateTool, upscale: openUpscale },
+  tool,
+  releaseNativePalette,
+);
 advancedSettingsPort.publish();
 propertyActionsPort.publish({
   addGuide: addManualGuide,
@@ -3513,4 +3543,5 @@ viewportCommandPort = publishViewportPort(
   { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
   zoom,
   wheelMode,
+  releaseNativeViewport,
 );
