@@ -24,7 +24,8 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>, roles: Set<
   }
   if (goal.viaIds !== undefined) {
     if (!validRouteIds(goal.viaIds)) return 'invalid route IDs';
-    if (goal.viaIds.some((id) => id === goal.id || !ids.has(id))) return 'unknown locked route endpoint';
+    if (goal.viaIds.some((id) => id === goal.id || (!ids.has(id) && !roles.has(id))))
+      return 'unknown locked route endpoint';
   }
   const evidence = goal.evidence;
   if (evidence !== undefined) {
