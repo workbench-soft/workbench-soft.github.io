@@ -8,8 +8,8 @@ import { drawRasterTransform } from '../../public/paint/modules/raster-transform
 import { composeAffine, createRasterTransformCache } from '../../public/paint/modules/raster-transform-source.js';
 import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const source = html.slice(html.indexOf('      function getSnapTargets('), html.indexOf('      function clearLayer('));
+const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
+const source = engine.slice(engine.indexOf('function getSnapTargets('), engine.indexOf('function clearLayer('));
 
 function layer(id: number, alpha: number) {
   return {
