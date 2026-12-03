@@ -3,6 +3,23 @@ import { describe, expect, it, vi } from 'vitest';
 import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
 
 describe('Paint inpaint dialog bridge', () => {
+  it('opens without native markup and replays a pending floating request', async () => {
+    const dialog = createInpaintDialogPort(null, null);
+    const target = new EventTarget();
+    const show = vi.fn();
+    dialog.showFloating({ x: 12, y: 34 });
+    expect(dialog.open).toBe(true);
+    dialog.publish(target, { cancel: vi.fn() }, {});
+    awaitPaintPort(target, 'inpaint-dialog', (port) => {
+      expect(port.register(show)).toBe(true);
+    });
+    await Promise.resolve();
+    expect(show).toHaveBeenCalledExactlyOnceWith({ mode: 'floating', anchor: { x: 12, y: 34 } });
+    dialog.close();
+    expect(dialog.open).toBe(false);
+    expect(show).toHaveBeenLastCalledWith(null);
+  });
+
   it('keeps modal and floating state mutually exclusive', () => {
     const native = { open: false, showModal: vi.fn(), close: vi.fn() };
     const dialog = createInpaintDialogPort(native, {});

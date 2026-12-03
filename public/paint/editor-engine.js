@@ -2587,7 +2587,7 @@ let aiRequest = null;
 let aiFloating = false;
 let aiStatusRequest = null;
 const aiFormState = createInpaintFormState((state) => {
-  if (!aiDialog.isReactOwned()) renderNativeInpaintForm($, state);
+  if (nativeAiDialog && !aiDialog.isReactOwned()) renderNativeInpaintForm($, state);
 });
 function aiStatus(message) {
   aiFormState.update({ status: message });
@@ -2698,7 +2698,7 @@ function cancelAi() {
   aiFormState.update({ busy: false });
   aiDialog.close();
 }
-nativeAiDialog.addEventListener(
+nativeAiDialog?.addEventListener(
   'keydown',
   (event) => {
     if (aiFloating && event.key === 'Escape') {
@@ -2709,7 +2709,7 @@ nativeAiDialog.addEventListener(
   },
   { signal: nativeAiEvents.signal },
 );
-nativeAiDialog.addEventListener(
+nativeAiDialog?.addEventListener(
   'cancel',
   (event) => {
     event.preventDefault();
@@ -2872,24 +2872,26 @@ const inpaintActions = {
   cancel: cancelAi,
   generate: generateInpaint,
 };
-$('aiMode').onchange = (event) => inpaintActions.setMode(event.target.value);
-$('aiBlend').onchange = (event) => inpaintActions.setBlend(event.target.value);
-$('aiPrompt').oninput = (event) => inpaintActions.setPrompt(event.target.value);
-$('aiCancel').onclick = inpaintActions.cancel;
-$('aiForm').onsubmit = (event) => {
-  event.preventDefault();
-  void inpaintActions.generate();
-};
+if (nativeAiDialog) {
+  $('aiMode').onchange = (event) => inpaintActions.setMode(event.target.value);
+  $('aiBlend').onchange = (event) => inpaintActions.setBlend(event.target.value);
+  $('aiPrompt').oninput = (event) => inpaintActions.setPrompt(event.target.value);
+  $('aiCancel').onclick = inpaintActions.cancel;
+  $('aiForm').onsubmit = (event) => {
+    event.preventDefault();
+    void inpaintActions.generate();
+  };
+}
 let nativeUpscaleDialog = $('upscaleDialog');
 const nativeUpscaleEvents = new AbortController();
 const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
 const upscaleFeedback = createUpscaleFeedback((state) => {
-  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleFeedback($, state);
+  if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleFeedback($, state);
 });
 const { modelKey, openModelCache, detectModelStorage, getModelBytes, getRuntimeFiles } = createModelStore();
 let localModelStorage = null;
 const upscaleSettings = createUpscaleSettings((state) => {
-  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleSettings($, state);
+  if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleSettings($, state);
 });
 let seedStatusRevision = 0;
 async function refreshSeedVR2() {
@@ -2914,7 +2916,7 @@ async function refreshSeedVR2() {
 }
 let modelDownload = null;
 const modelView = createUpscaleModelView((state, previous) => {
-  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleModels($, state, modelAction, previous);
+  if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleModels($, state, modelAction, previous);
 });
 function modelAction(row) {
   if (modelDownload || upscaleJob) return;
@@ -3047,7 +3049,7 @@ async function removeCachedModel(id) {
 let upscaleJob = null;
 let upscaleBefore = null;
 const upscaleResultView = createUpscaleResultView((state) => {
-  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
+  if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
 });
 function discardUpscaleResult() {
   upscaleBefore = null;
@@ -3130,7 +3132,7 @@ async function deleteUpscaleRuntime() {
     await refreshModelManager();
   }
 }
-nativeUpscaleDialog.addEventListener(
+nativeUpscaleDialog?.addEventListener(
   'cancel',
   (event) => {
     event.preventDefault();
@@ -3346,7 +3348,9 @@ const upscaleActions = {
   use: useUpscale,
   start: startUpscale,
 };
-const releaseNativeUpscaleActions = bindNativeUpscaleActions($('upscaleForm'), upscaleActions);
+const releaseNativeUpscaleActions = nativeUpscaleDialog
+  ? bindNativeUpscaleActions($('upscaleForm'), upscaleActions)
+  : () => {};
 const exporter = createExportController({
   $,
   eventTarget: document,
@@ -3664,7 +3668,7 @@ aiDialog.publish(document, inpaintActions, aiFormState, () => {
     ['aiCancel', 'onclick'],
     ['aiForm', 'onsubmit'],
   ]) {
-    const node = nativeAiDialog.querySelector('#' + id);
+    const node = nativeAiDialog?.querySelector('#' + id);
     if (node) node[event] = null;
   }
   nativeAiDialog = null;

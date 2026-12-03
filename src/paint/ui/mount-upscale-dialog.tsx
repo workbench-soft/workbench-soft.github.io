@@ -7,7 +7,7 @@ import type { UpscaleDialogPort } from './upscale-dialog-types';
 
 function mount(port: UpscaleDialogPort) {
   const legacy = document.getElementById('upscaleDialog');
-  if (!(legacy instanceof HTMLDialogElement) || legacy.open) return;
+  if (legacy instanceof HTMLDialogElement && legacy.open) return;
   const parking = document.createElement('div');
   parking.hidden = true;
   const formHost = document.createElement('div');
@@ -43,7 +43,7 @@ function mount(port: UpscaleDialogPort) {
     host.remove();
     return;
   }
-  legacy.remove();
+  legacy?.remove();
   show(false);
   return () => {
     root.unmount();

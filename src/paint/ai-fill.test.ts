@@ -63,7 +63,7 @@ describe('Paint AI fill', () => {
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
     const code = engine.slice(
       engine.indexOf('let nativeAiDialog ='),
-      engine.indexOf('nativeAiDialog.addEventListener('),
+      engine.indexOf('nativeAiDialog?.addEventListener('),
     );
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
@@ -226,7 +226,7 @@ describe('Paint AI fill', () => {
     };
     const code = engine.slice(
       engine.indexOf('let nativeAiDialog ='),
-      engine.indexOf('nativeAiDialog.addEventListener('),
+      engine.indexOf('nativeAiDialog?.addEventListener('),
     );
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],

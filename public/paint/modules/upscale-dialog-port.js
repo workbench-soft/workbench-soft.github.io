@@ -7,26 +7,27 @@ export function createUpscaleDialogPort(native) {
   return {
     isReactOwned: () => view !== null,
     get open() {
-      return view ? opened : native.open;
+      return native ? native.open : opened;
     },
     showModal() {
-      if (!view) return native.showModal();
+      if (native) return native.showModal();
       if (opened) return;
       opened = true;
-      view(true);
+      view?.(true);
     },
     close() {
-      if (!view) return native.close();
+      if (native) return native.close();
       if (!opened) return;
       opened = false;
-      view(false);
+      view?.(false);
     },
     publish(target, cancel, actions, modelView, feedback, settings, result, releaseNative = () => {}) {
       const register = (show) => {
-        if (view || native.open) return false;
+        if (view || native?.open) return false;
         view = show;
         releaseNative();
         native = null;
+        if (opened) queueMicrotask(() => opened && view(true));
         return true;
       };
       registerPaintPort(target, 'upscale-dialog', { register, cancel, actions, modelView, feedback, settings, result });
