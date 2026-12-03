@@ -19,6 +19,7 @@ import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
 import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
+import { verifyImportOriginal } from './paint-browser-import-original.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
@@ -156,6 +157,7 @@ try {
   await verifySelectionMove(browser, url);
   await verifyBoundedMove(browser, url);
   await verifyOffCanvasMove(browser, url);
+  await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
   await verifyRecoveryIdentity(browser, url);
   await verifyBrushFeather(browser, url);
