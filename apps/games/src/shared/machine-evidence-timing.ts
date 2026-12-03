@@ -53,3 +53,17 @@ export function matchesTimedSequence<T extends { tick: number }, P extends { min
   }
   return previous.length > 0;
 }
+
+export function matchesDuration(
+  pattern: { minDuration?: number; maxDuration?: number },
+  start: number,
+  end: number | undefined,
+  observedTick: number | undefined,
+): boolean {
+  const duration = (end ?? start) - start + 1;
+  return (
+    duration >= (pattern.minDuration ?? 1) &&
+    (pattern.maxDuration === undefined ||
+      (end !== undefined && observedTick !== undefined && end < observedTick && duration <= pattern.maxDuration))
+  );
+}
