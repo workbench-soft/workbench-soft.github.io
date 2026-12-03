@@ -723,7 +723,8 @@
       import { createModelStore } from './modules/model-store.js';
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { validText } from './modules/text-metadata.js';
-      import { pickMoveLayer, moveLayerBounds, rotationDelta, transformText } from './modules/layer-transform.js';
+      import { pickMoveLayer, transformText } from './modules/layer-transform.js';
+      import { transformGeometry } from './modules/transform-geometry.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
@@ -919,6 +920,7 @@
         const before = documentState();
         if (action() === false) return;
         if (before.activeId !== activeId) {
+          clearMask();
           source = null;
           sampling = false;
           updateGuide();
@@ -932,6 +934,7 @@
         if (gesture || loadingProject || !layers.some((item) => item.id === id)) return;
         settleOpacity();
         if (activeId === id) return;
+        if (selected) clearMask();
         smartRequest++;
         if (smartPending) finishSmart('Layer changed. Select an object again.');
         activeId = id;
@@ -1060,7 +1063,7 @@
         $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
         $('editText').disabled = !item.text || !canEdit();
         if (tool === 'transform') {
-          transformBounds = pixelBounds(item.canvas);
+          transformBounds = selectionBounds || pixelBounds(item.canvas);
           renderOverlay();
         }
         $('layerDelete').disabled = layers.length === 1 || item.locked;
@@ -1453,7 +1456,7 @@
         if (resizeHistory.has(state)) resizeHistory.add(current);
         future.push(current);
         restore(state);
-        if (resizeHistory.has(state)) clearMask();
+        if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
         refreshHistory();
       }
       function redo() {
@@ -1465,7 +1468,7 @@
         if (resizeHistory.has(state)) resizeHistory.add(current);
         history.push(current);
         restore(state);
-        if (resizeHistory.has(state)) clearMask();
+        if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
         refreshHistory();
       }
       function localPoint(e) {
@@ -1777,12 +1780,11 @@
                               ? 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.'
                               : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
         $('cloneState').hidden = tool !== 'clone';
-        $('cloneState').textContent =
-          sampling
-            ? 'Sampling mode · click the source on the image'
-            : source
-              ? 'Source set · drag to clone, or sample again'
-              : 'No source yet · sample a point first';
+        $('cloneState').textContent = sampling
+          ? 'Sampling mode · click the source on the image'
+          : source
+            ? 'Source set · drag to clone, or sample again'
+            : 'No source yet · sample a point first';
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
         const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
@@ -1816,8 +1818,7 @@
         }
         hoverLock.axis = null;
         tool = t;
-        transformBounds =
-          t === 'transform' ? (selected && selectionBounds ? selectionBounds : pixelBounds(activeLayer().canvas)) : null;
+        transformBounds = t === 'transform' ? selectionBounds || pixelBounds(activeLayer().canvas) : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
@@ -1882,24 +1883,8 @@
       function updateSelectionBounds() {
         selectionBounds = null;
         if (!selected) return;
-        const w = mask.width;
-        const h = mask.height;
-        const data = mc.getImageData(0, 0, w, h).data;
-        let x0 = w,
-          y0 = h,
-          x1 = -1,
-          y1 = -1;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            if (!data[(y * w + x) * 4 + 3]) continue;
-            x0 = Math.min(x0, x);
-            y0 = Math.min(y0, y);
-            x1 = Math.max(x1, x);
-            y1 = Math.max(y1, y);
-          }
-        }
-        if (x1 >= x0) selectionBounds = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
-        else selected = false;
+        selectionBounds = pixelBounds(mask);
+        selected = Boolean(selectionBounds);
       }
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
@@ -2006,8 +1991,7 @@
       }
       function refreshTransformFrame() {
         const frame = $('transformFrame');
-        const b =
-          gesture?.kind === 'transform' ? gesture.bounds : selected && selectionBounds ? selectionBounds : transformBounds;
+        const b = gesture?.kind === 'transform' ? gesture.bounds : selectionBounds || transformBounds;
         frame.hidden = tool !== 'transform' || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2260,7 +2244,13 @@
       }
       function liftSelection(cut) {
         if (gesture || loadingProject) return;
-        const extracted = extractSelection(cut);
+        let extracted;
+        try {
+          extracted = extractSelection(cut);
+        } catch (error) {
+          say('Could not extract object: ' + error.message);
+          return;
+        }
         if (!extracted) {
           say('Select visible pixels on an unlocked layer first.');
           return;
@@ -2375,10 +2365,12 @@
       }
       function moveTransform(g, p, preserve) {
         if (g.layerId !== activeId || g.blocked) return;
-        const b = g.original;
         const dx = p.x - g.start.x;
         const dy = p.y - g.start.y;
-        if (!g.documentBefore && Math.hypot(dx, dy) * zoom < 2) return;
+        if (!g.documentBefore && !g.keyboard && Math.hypot(dx, dy) * zoom < 2) return;
+        const next = transformGeometry(g, p, preserve, image.width, image.height);
+        if (!g.documentBefore && !next.changed) return;
+        if (g.matrix?.every((value, i) => value === next.matrix[i])) return;
         if (!g.documentBefore) {
           if (g.pendingSelection) {
             let extracted;
@@ -2400,43 +2392,10 @@
             prepareEdit();
           } else g.documentBefore = prepareEdit();
         }
-        let next = { ...b };
-        let matrix;
-        if (g.rotate) {
-          g.angle = rotationDelta(b, g.start, p, preserve);
-          const cx = b.x + b.w / 2;
-          const cy = b.y + b.h / 2;
-          const cos = Math.cos(g.angle);
-          const sin = Math.sin(g.angle);
-          matrix = [cos, sin, -sin, cos, cx - cos * cx + sin * cy, cy - sin * cx - cos * cy];
-        } else {
-          if (g.handle < 0) {
-            next = moveLayerBounds(b, dx, dy, image.width, image.height);
-          } else {
-            const left = g.handle % 2 === 0;
-            const top = g.handle < 2;
-            next.w = Math.max(1, b.w + (left ? -dx : dx));
-            next.h = Math.max(1, b.h + (top ? -dy : dy));
-            if (preserve) {
-              const scale = Math.abs(next.w / b.w - 1) > Math.abs(next.h / b.h - 1) ? next.w / b.w : next.h / b.h;
-              const safe = Math.min(scale, image.width / b.w, image.height / b.h);
-              next.w = b.w * safe;
-              next.h = b.h * safe;
-            }
-            if (left) next.x = b.x + b.w - next.w;
-            if (top) next.y = b.y + b.h - next.h;
-            next.w = Math.min(image.width, next.w);
-            next.h = Math.min(image.height, next.h);
-            next.x = Math.max(0, Math.min(image.width - next.w, next.x));
-            next.y = Math.max(0, Math.min(image.height - next.h, next.y));
-          }
-          const sx = next.w / b.w;
-          const sy = next.h / b.h;
-          matrix = [sx, 0, 0, sy, next.x - b.x * sx, next.y - b.y * sy];
-        }
-        g.changed = g.rotate
-          ? Math.abs(g.angle) > 0.0001
-          : next.x !== b.x || next.y !== b.y || next.w !== b.w || next.h !== b.h;
+        const { matrix, bounds, angle, changed } = next;
+        g.matrix = matrix;
+        g.angle = angle;
+        g.changed = changed;
         const originalText = g.documentBefore.layers.find((l) => l.id === activeId)?.text;
         if (originalText) {
           const text = transformText(originalText, ...matrix);
@@ -2451,7 +2410,7 @@
           ctx.drawImage(g.sourceCanvas, 0, 0);
           ctx.restore();
         }
-        g.bounds = next;
+        g.bounds = bounds;
         renderDocument();
         renderOverlay();
       }
@@ -3097,6 +3056,7 @@
       }
       function invert() {
         if (gesture || loadingProject) return;
+        smartSelectionLayer = null;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         if (!selected) {
