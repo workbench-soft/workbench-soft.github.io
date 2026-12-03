@@ -1853,8 +1853,15 @@ function applyPointTool(p) {
     return;
   }
   const patch = fillPatch(
-    capture().data, w, h, x, y, value('tolerance'), toolSettingsPort.getValue('contiguous'),
-    toolValue('color'), selected ? selectionBounds : null,
+    capture().data,
+    w,
+    h,
+    x,
+    y,
+    value('tolerance'),
+    toolSettingsPort.getValue('contiguous'),
+    toolValue('color'),
+    selected ? selectionBounds : null,
   );
   if (!patch) return;
   const { bounds, pixels } = patch;
