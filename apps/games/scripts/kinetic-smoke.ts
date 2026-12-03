@@ -47,8 +47,12 @@ try {
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
   await b.locator('#pause').click();
-  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
+  assert.match(await a.locator('#play').innerText(), /Resume/);
+  await a.locator('#board').press('Space');
+  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
   await a.locator('#reset').click();
+  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
   await a.locator('#orbit').click();
