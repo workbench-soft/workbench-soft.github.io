@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
+import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
@@ -64,6 +65,7 @@ try {
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
   await precisionSmoke(a, b);
+  await manualSwitchSmoke(a, b);
   const idleFrames = await a.evaluate(async () => {
     let count = 0;
     const original = window.requestAnimationFrame;
