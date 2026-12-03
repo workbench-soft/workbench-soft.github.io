@@ -1,5 +1,6 @@
 export const toolNames = {
   brush: 'Brush',
+  inpaint: 'Inpaint',
   pencil: 'Pencil',
   eraser: 'Eraser',
   clone: 'Clone stamp',
@@ -19,6 +20,7 @@ export const toolNames = {
 
 export const toolShortcuts = {
   b: 'brush',
+  i: 'inpaint',
   p: 'pencil',
   e: 'eraser',
   c: 'clone',
@@ -32,6 +34,7 @@ export const toolShortcuts = {
 };
 
 const guides = {
+  inpaint: 'Paint an editable mask. Add, erase or move it; drag corners to resize. Enter a prompt in the floating window.',
   text: 'Type text, choose font, size and color, then click the image to create an editable text layer.',
   clone:
     'Press Set source and click a source, then drag over the destination. Feather softens edges. Shift locks direction.',
@@ -53,6 +56,7 @@ export function toolGuide(tool, selection, shape) {
 }
 
 export function toolStatus(tool, selection, shape) {
+  if (tool === 'inpaint') return 'Paint the area to regenerate. Adjust mask mode and feather in the properties.';
   if (tool === 'clone') return 'Set clone source, then paint to copy pixels.';
   if (tool === 'transform') return 'Click or drag a layer. Turn off Auto-select to keep the current layer.';
   if (tool === 'smart') return 'Click an object to select it. Fast mode needs no model download.';
@@ -62,6 +66,7 @@ export function toolStatus(tool, selection, shape) {
 }
 
 export function canvasLabel(tool) {
+  if (tool === 'inpaint') return 'Image editing area. Paint a mask; use the properties to erase, move or clear it.';
   if (tool === 'smart')
     return 'Image editing area. Smart selection: arrow keys move the target, Enter selects, Escape cancels.';
   if (tool === 'transform')
