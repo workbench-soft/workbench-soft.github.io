@@ -27,9 +27,7 @@ export async function missionRevision(puzzle: Authored): Promise<string> {
   return digest({ ...rules, parts: rules.parts.map(partSignature) });
 }
 
-export async function authoredMissionContract(id: number) {
-  const puzzle = authoredAt(id);
-  if (!puzzle) return undefined;
+export async function referenceMissionContract(id: number, puzzle: Authored) {
   const revision = await missionRevision(puzzle);
   const reference = await digest({
     revision,
@@ -43,4 +41,9 @@ export async function authoredMissionContract(id: number) {
     referenceRevision: reference,
     solverVersion: REPLAY_ENGINE,
   } as const;
+}
+
+export async function authoredMissionContract(id: number) {
+  const puzzle = authoredAt(id);
+  return puzzle ? referenceMissionContract(id, puzzle) : undefined;
 }
