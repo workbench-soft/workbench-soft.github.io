@@ -4,9 +4,10 @@ import { precisePose } from '../shared/machine-precision.ts';
 export type PoseValues = [string, string, string];
 export type PoseSnapshot = { key: string; values: PoseValues };
 
+const round = (n: number) => String(Math.round(n * 1000) / 1000);
+
 export function poseSnapshot(part?: Part): PoseSnapshot {
   if (!part) return { key: '', values: ['', '', ''] };
-  const round = (n: number) => String(Math.round(n * 1000) / 1000);
   return {
     key: JSON.stringify([part.id, part.x, part.y, part.a]),
     values: [round(part.x), round(part.y), round((part.a * 180) / Math.PI)],
