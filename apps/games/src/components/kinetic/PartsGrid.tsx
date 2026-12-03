@@ -26,7 +26,7 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
   const visible = rows.filter((row) => libraryMatches(row, filter) && (!allowedKinds || allowedKinds.has(row.kind)));
   const ordered =
     scope === 'recent'
-      ? [...rows].sort((a, b) => preferences.recent.indexOf(a.kind) - preferences.recent.indexOf(b.kind))
+      ? rows.toSorted((a, b) => preferences.recent.indexOf(a.kind) - preferences.recent.indexOf(b.kind))
       : rows;
   const remember = (kind: Kind) => {
     const next = rememberPart(preferences, kind);
