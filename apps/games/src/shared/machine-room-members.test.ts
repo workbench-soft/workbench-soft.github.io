@@ -76,7 +76,8 @@ describe('Kinetic durable room membership', () => {
     await Promise.all(Array.from({ length: MEMBER_LIMIT }, () => members.issue('viewer')));
     await expect(members.issue('editor')).rejects.toThrow('Kinetic room membership limit reached');
     expect(await members.roster()).toHaveLength(MEMBER_LIMIT);
-    expect(() => decodeMembers([{ participantId: 'invalid', role: 'editor' }])).toThrow('Invalid Kinetic room membership');
+    const corrupt = [{ participantId: 'invalid', role: 'editor' }];
+    expect(() => decodeMembers(corrupt)).toThrow('Invalid Kinetic room membership');
     expect(() => decodeMembers(null)).toThrow('Invalid Kinetic room membership');
   });
 });
