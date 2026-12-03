@@ -10,6 +10,7 @@ import { connectTransmissions } from './machine-transmission-physics.ts';
 import { connectHoists } from './machine-hoist-physics.ts';
 import { connectRopes } from './machine-rope-physics.ts';
 import { configureSignals } from './machine-signals.ts';
+import { observeTransmissionLoads } from './machine-transmission-observer.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
 type Simulation = PhysicsTickContext;
@@ -30,6 +31,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   return {
     world,
     entries,
+    observeStep: observeTransmissionLoads(world, entries, links, items),
     updateFields: () => {
       signals();
       updateClutches();
