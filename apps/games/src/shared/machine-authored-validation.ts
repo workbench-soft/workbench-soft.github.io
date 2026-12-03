@@ -30,7 +30,8 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | u
 
 function collect(parts: Part[], ids: Set<string>, prefix: string): string | undefined {
   for (const part of parts) {
-    if (!isPart(part) || ids.has(part.id) || !part.id.startsWith(prefix)) return 'invalid or duplicate ' + prefix + ' ID';
+    if (!isPart(part) || ids.has(part.id) || !part.id.startsWith(prefix))
+      return 'invalid or duplicate ' + prefix + ' ID';
     ids.add(part.id);
   }
   return undefined;
