@@ -65,7 +65,7 @@ export function isGoalEvidence(value: unknown): value is GoalEvidence {
     for (const item of route) if (!isPattern(item)) return false;
     if (hasDelay(route[0])) return false;
   }
-  for (const item of forbidden ?? []) if (!isPattern(item) || hasDelay(item)) return false;
+  for (const item of forbidden ?? []) if (!isPattern(item) || hasDelay(item) || item.maxDuration !== undefined) return false;
   return true;
 }
 
