@@ -33,6 +33,10 @@ describe('W02 physical parameter contracts', () => {
     [{ slide: { travel: 100, speed: Infinity, force: 100 } }, 'slide.speed'],
     [{ slide: { travel: 100, speed: 10, force: -1 } }, 'slide.force'],
     [{ slide: { travel: 100, speed: 10 } }, 'slide motor pair'],
+    [{ winch: { speed: 0, force: 45, minimum: 60 } }, 'winch.speed'],
+    [{ winch: { speed: 100, force: Infinity, minimum: 60 } }, 'winch.force'],
+    [{ winch: { speed: 100, force: 45, minimum: 0 } }, 'winch.minimum'],
+    [{ winch: { speed: 100, force: 45, minimum: 60 } }, 'winch fixed anchor'],
   ];
 
   it.each(invalid)('rejects invalid parameter %j', (patch, error) => {

@@ -34,7 +34,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     joint.setLength(Math.max(12, link.length) / PPM);
     world.createJoint(joint);
   }
-  connectRopes(world, entries, links);
+  const updateWinches = connectRopes(world, entries, links);
   connectHoists(world, entries, links);
   connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
@@ -48,6 +48,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     updateFields: () => {
       signals();
       fields();
+      updateWinches();
     },
   };
 }

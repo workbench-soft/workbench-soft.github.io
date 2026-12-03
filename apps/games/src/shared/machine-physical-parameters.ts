@@ -18,6 +18,9 @@ export const PHYSICAL_PARAMETERS = {
   slideTravel: { unit: 'px', min: 1, max: 8192 },
   slideSpeed: { unit: 'px/s', min: -1000, max: 1000 },
   slideForce: { unit: 'N', min: 0.01, max: 10000 },
+  winchSpeed: { unit: 'px/s', min: 1, max: 500 },
+  winchForce: { unit: 'N', min: 1, max: 1000 },
+  winchMinimum: { unit: 'px', min: 40, max: 480 },
 } as const;
 
 type Parameter = keyof typeof PHYSICAL_PARAMETERS;
@@ -48,6 +51,12 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (slide.speed !== undefined && !inRange('slideSpeed', slide.speed)) return 'slide.speed';
     if (slide.force !== undefined && !inRange('slideForce', slide.force)) return 'slide.force';
     if ((slide.speed === undefined) !== (slide.force === undefined)) return 'slide motor pair';
+  }
+  if (spec.winch !== undefined) {
+    if (!spec.winch || !inRange('winchSpeed', spec.winch.speed)) return 'winch.speed';
+    if (!inRange('winchForce', spec.winch.force)) return 'winch.force';
+    if (!inRange('winchMinimum', spec.winch.minimum)) return 'winch.minimum';
+    if (!spec.fixed || spec.motor !== undefined || spec.transmission) return 'winch fixed anchor';
   }
   return undefined;
 }
