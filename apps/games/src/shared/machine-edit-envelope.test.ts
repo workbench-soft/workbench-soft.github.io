@@ -28,7 +28,10 @@ describe('Kinetic versioned edits', () => {
 
   it('binds the receipt to the revision and normalized operation rather than key order', async () => {
     const envelope = parseEditEnvelope(raw)!;
-    const reordered = parseEditEnvelope({ ...raw, edit: { part: { a: 0, ...part }, t: 'put' } })!;
+    const reordered = parseEditEnvelope({
+      ...raw,
+      edit: { part: { a: part.a, y: part.y, x: part.x, kind: part.kind, id: part.id }, t: 'put' },
+    })!;
     const changed = parseEditEnvelope({ ...raw, expectedRev: 4 })!;
     expect(await editFingerprint(envelope)).toBe(await editFingerprint(reordered));
     expect(await editFingerprint(envelope)).not.toBe(await editFingerprint(changed));
