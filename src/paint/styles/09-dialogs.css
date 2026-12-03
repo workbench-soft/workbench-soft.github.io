@@ -61,17 +61,17 @@ progress {
 .stage:focus-visible {
   outline-offset: -3px;
 }
-
-.inpaint-floating {
+:is(.inpaint-floating, .paint-modal-content.inpaint-floating) {
   position: fixed;
   inset: auto;
   z-index: 30;
+  transform: none;
   margin: 0;
   width: min(320px, calc(100% - 16px));
   padding: 12px;
   max-height: calc(100dvh - 16px);
 }
-.inpaint-floating form {
+:is(.inpaint-floating, .paint-modal-content.inpaint-floating) form {
   gap: 8px;
 }
 .inpaint-floating #aiTitle {
@@ -90,7 +90,7 @@ progress {
 .paint-modal-content:is(.paint-export-dialog, .paint-upscale-dialog) .check input {
   width: auto;
 }
-:is(.paint-export-dialog, .paint-upscale-dialog) select {
+:is(.paint-export-dialog, .paint-upscale-dialog, .paint-inpaint-dialog) select {
   width: 100%;
   min-width: 0;
 }

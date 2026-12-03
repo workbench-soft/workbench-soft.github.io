@@ -1,0 +1,29 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
+
+describe('Paint inpaint dialog bridge', () => {
+  it('keeps modal and floating state mutually exclusive', () => {
+    const native = { open: false, showModal: vi.fn(), close: vi.fn() };
+    const dialog = createInpaintDialogPort(native, {});
+    const target = new EventTarget();
+    const cancel = vi.fn();
+    dialog.publish(target, cancel);
+    const receive = vi.fn();
+    target.dispatchEvent(new CustomEvent('paint:request-inpaint-dialog', { detail: receive }));
+    const port = receive.mock.calls[0][0];
+    const show = vi.fn();
+    expect(port.register(show)).toBe(true);
+    dialog.showFloating({ x: 12, y: 34 });
+    expect(dialog.open).toBe(true);
+    dialog.showModal();
+    expect(show).toHaveBeenCalledExactlyOnceWith({ mode: 'floating', anchor: { x: 12, y: 34 } });
+    dialog.close();
+    dialog.showModal();
+    expect(show).toHaveBeenLastCalledWith({ mode: 'modal' });
+    port.cancel();
+    expect(cancel).toHaveBeenCalledOnce();
+    dialog.close();
+    expect(dialog.open).toBe(false);
+    expect(native.showModal).not.toHaveBeenCalled();
+  });
+});

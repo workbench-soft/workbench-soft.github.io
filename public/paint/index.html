@@ -828,7 +828,7 @@
         restoreMask,
         featherMask,
       } from './modules/inpaint-mask.js';
-      import { showInpaintPopover } from './modules/inpaint-popover.js';
+      import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
@@ -3251,7 +3251,8 @@
         startRecent('Untitled ' + w + ' × ' + h);
         void refreshRecoveryDrafts().catch(recoveryError);
       }
-      const aiDialog = $('aiDialog');
+      const nativeAiDialog = $('aiDialog');
+      const aiDialog = createInpaintDialogPort(nativeAiDialog, $('aiTitle'));
       let aiRequest = null;
       let aiFloating = false;
       let aiStatusRequest = null;
@@ -3340,7 +3341,7 @@
         aiFloating = floating === true;
         if (aiFloating) {
           const box = stage.getBoundingClientRect();
-          showInpaintPopover(aiDialog, $('aiTitle'), {
+          aiDialog.showFloating({
             x: box.left + (selectionBounds.x + selectionBounds.w) * zoom + 12,
             y: box.top + selectionBounds.y * zoom,
           });
@@ -3382,7 +3383,7 @@
       $('inpaintOpen').onclick = () => openAi(true);
       $('inpaintClear').onclick = () => clearMask();
       $('inpaintMaskMode').onchange = () => refreshCloneIndicators();
-      aiDialog.addEventListener('keydown', (event) => {
+      nativeAiDialog.addEventListener('keydown', (event) => {
         if (aiFloating && event.key === 'Escape') {
           event.preventDefault();
           cancelAi();
@@ -3391,7 +3392,7 @@
       });
       $('aiFillSelection').onclick = () => openAi();
       $('aiCancel').onclick = cancelAi;
-      aiDialog.addEventListener('cancel', (event) => {
+      nativeAiDialog.addEventListener('cancel', (event) => {
         event.preventDefault();
         cancelAi();
       });
@@ -4342,6 +4343,7 @@
         },
         layerControlState(),
       );
+      aiDialog.publish(document, cancelAi);
       upscaleDialog.publish(document, closeUpscale);
       toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
       advancedSettingsPort = bindAdvancedSettings(document);

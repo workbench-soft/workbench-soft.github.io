@@ -1,11 +1,9 @@
-export function showInpaintPopover(dialog, handle, anchor) {
+export function attachInpaintDrag(dialog, handle, anchor) {
   const place = (x, y) => {
     const box = dialog.getBoundingClientRect();
     dialog.style.left = Math.max(8, Math.min(window.innerWidth - box.width - 8, x)) + 'px';
     dialog.style.top = Math.max(8, Math.min(window.innerHeight - box.height - 8, y)) + 'px';
   };
-  dialog.classList.add('inpaint-floating');
-  dialog.show();
   place(anchor.x, anchor.y);
   let drag = null;
   const down = (event) => {
@@ -29,16 +27,25 @@ export function showInpaintPopover(dialog, handle, anchor) {
   handle.addEventListener('pointermove', move);
   handle.addEventListener('lostpointercapture', end);
   window.addEventListener('resize', resize);
+  return () => {
+    handle.removeEventListener('pointerdown', down);
+    handle.removeEventListener('pointermove', move);
+    handle.removeEventListener('lostpointercapture', end);
+    window.removeEventListener('resize', resize);
+    dialog.style.removeProperty('left');
+    dialog.style.removeProperty('top');
+  };
+}
+
+export function showInpaintPopover(dialog, handle, anchor) {
+  dialog.classList.add('inpaint-floating');
+  dialog.show();
+  const dispose = attachInpaintDrag(dialog, handle, anchor);
   dialog.addEventListener(
     'close',
     () => {
-      handle.removeEventListener('pointerdown', down);
-      handle.removeEventListener('pointermove', move);
-      handle.removeEventListener('lostpointercapture', end);
-      window.removeEventListener('resize', resize);
+      dispose();
       dialog.classList.remove('inpaint-floating');
-      dialog.style.removeProperty('left');
-      dialog.style.removeProperty('top');
     },
     { once: true },
   );
