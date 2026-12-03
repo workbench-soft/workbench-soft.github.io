@@ -1,12 +1,14 @@
 import { isPart, LIMIT, PARTS, WORLD, type Part } from './machine.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import type { Goal } from './machine-level-types.ts';
+import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
 
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
 const coordinate = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD;
 
 function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | undefined {
+  if (!validGoalTolerance(goal)) return 'invalid goal tolerance';
   if (!ids.has(goal.id)) return 'unknown goal part ' + goal.id;
   if (!coordinate(goal.x) || !coordinate(goal.y)) return 'invalid goal coordinates';
   if (!['deliver', 'topple', 'spin', 'stop'].includes(goal.kind)) return 'invalid goal kind';

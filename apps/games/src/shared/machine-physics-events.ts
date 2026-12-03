@@ -71,7 +71,7 @@ export function recordPhysicsEvent(
 
 export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
   const trace = traces.get(items);
-  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated, trace.endTicks);
+  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated, trace.endTicks, trace.tick);
 }
 
 // A truncated trace is not complete evidence for an absence or ordering claim.

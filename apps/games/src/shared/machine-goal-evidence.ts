@@ -1,5 +1,5 @@
 import type { PhysicsEvent } from './machine-physics-events.ts';
-import { matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
+import { matchesDuration, matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
 
 export const GOAL_EVIDENCE_VERSION = 1;
 export const EVIDENCE_RULE_LIMIT = 32;
@@ -13,6 +13,7 @@ export type EventPattern = Readonly<{
   minTick?: number;
   maxTick?: number;
   minDuration?: number;
+  maxDuration?: number;
   minDelay?: number;
   maxDelay?: number;
 }>;
@@ -64,7 +65,8 @@ export function isGoalEvidence(value: unknown): value is GoalEvidence {
     for (const item of route) if (!isPattern(item)) return false;
     if (hasDelay(route[0])) return false;
   }
-  for (const item of forbidden ?? []) if (!isPattern(item) || hasDelay(item)) return false;
+  for (const item of forbidden ?? [])
+    if (!isPattern(item) || hasDelay(item) || item.maxDuration !== undefined) return false;
   return true;
 }
 
@@ -81,17 +83,16 @@ function matches(event: PhysicsEvent, rule: EventPattern) {
   );
 }
 
-// Absolute and relative windows refer to episode starts; duration is
-// inclusive observed ticks, never inferred from elapsed wall time.
 export function matchesGoalEvidence(
   rule: unknown,
   events: readonly PhysicsEvent[],
   truncated: boolean,
   endTicks?: readonly number[],
+  observedTick?: number,
 ): boolean {
   if (truncated || !isGoalEvidence(rule)) return false;
   const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) =>
-    matches(event, pattern) && (endTicks?.[index] ?? event.tick) - event.tick + 1 >= (pattern.minDuration ?? 1);
+    matches(event, pattern) && matchesDuration(pattern, event.tick, endTicks?.[index], observedTick);
   if (rule.forbidden?.length && events.some((event, index) => rule.forbidden!.some((p) => qualified(event, p, index))))
     return false;
   const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
