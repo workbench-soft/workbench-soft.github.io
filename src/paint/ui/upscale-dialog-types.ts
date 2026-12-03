@@ -31,9 +31,22 @@ export type UpscaleModelView = {
   activate: (row: UpscaleModelRow) => void;
 };
 
+export type UpscaleFeedbackState = {
+  dimensions: string;
+  status: string;
+  running: boolean;
+  progress: number | null;
+};
+
+export type UpscaleFeedbackView = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => UpscaleFeedbackState;
+};
+
 export type UpscaleDialogPort = {
   register: (show: (open: boolean) => void) => boolean;
   cancel: () => void;
   actions: UpscaleActions;
   modelView: UpscaleModelView;
+  feedback: UpscaleFeedbackView;
 };

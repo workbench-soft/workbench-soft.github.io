@@ -77,6 +77,7 @@ import { modifierHints } from './modules/modifier-hints.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
+import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
 import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
 import {
   createUpscaleModelView,
@@ -2752,6 +2753,7 @@ $('aiForm').onsubmit = (event) => {
 };
 const nativeUpscaleDialog = $('upscaleDialog');
 const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
+const upscaleFeedback = createUpscaleFeedback((state) => renderNativeUpscaleFeedback($, state));
 const { modelKey, openModelCache, detectModelStorage, getModelBytes, getRuntimeFiles } = createModelStore();
 let localModelStorage = null;
 let seedvr2Available = false;
@@ -2855,12 +2857,6 @@ async function requestModelPersistence() {
   }
   await refreshModelManager();
 }
-function reportModelDownload(label, bytes, total, status, progress) {
-  const feedback = modelDownloadFeedback(label, bytes, total);
-  status.textContent = feedback.downloadStatus;
-  if (feedback.downloadProgress === null) progress.removeAttribute('value');
-  else progress.value = feedback.downloadProgress;
-}
 async function prepareModels(ids) {
   if (modelDownload || upscaleJob) return;
   const controller = new AbortController();
@@ -2941,22 +2937,27 @@ function upscaleOptions() {
     const max = Number($('seedvr2Maximum').value);
     const valid = Number.isInteger(short) && Number.isInteger(max) && short >= 16 && max >= short && max <= 4096;
     $('upscaleStart').disabled = !seedvr2Available || !valid;
-    $('upscaleDimensions').textContent = valid
-      ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px'
-      : 'Choose valid edges from 16 to 4096 px.';
-    $('upscaleStatus').textContent = 'Private SeedVR2 · installed ComfyUI models are reused.';
+    upscaleFeedback.update({
+      dimensions: valid
+        ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px'
+        : 'Choose valid edges from 16 to 4096 px.',
+      status: 'Private SeedVR2 · installed ComfyUI models are reused.',
+    });
     return;
   }
-  $('upscaleStatus').textContent =
-    'Models and runtime are downloaded once and saved on this device. Large images may take time.';
+  upscaleFeedback.update({
+    status: 'Models and runtime are downloaded once and saved on this device. Large images may take time.',
+  });
   try {
     const plan = upscalePlan(image.width, image.height, Number($('upscaleFactor').value));
     const model = upscaleModels[$('upscaleModel').value];
-    $('upscaleDimensions').textContent =
-      image.width + ' × ' + image.height + ' → ' + plan.width + ' × ' + plan.height + ' px · model ' + model.size;
+    upscaleFeedback.update({
+      dimensions:
+        image.width + ' × ' + image.height + ' → ' + plan.width + ' × ' + plan.height + ' px · model ' + model.size,
+    });
     $('upscaleStart').disabled = false;
   } catch (error) {
-    $('upscaleDimensions').textContent = error.message;
+    upscaleFeedback.update({ dimensions: error.message });
     $('upscaleStart').disabled = true;
   }
 }
@@ -2970,7 +2971,7 @@ function stopUpscale() {
   $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = false;
   $('upscaleStart').disabled = false;
   $('upscaleClose').textContent = 'Close';
-  $('upscaleProgress').hidden = true;
+  upscaleFeedback.update({ running: false, progress: null });
   void refreshModelManager();
 }
 function closeUpscale() {
@@ -3034,7 +3035,7 @@ function saveUpscale() {
   if (!canvas) return;
   canvas.toBlob((blob) => {
     if (!blob) {
-      $('upscaleStatus').textContent = 'Could not encode the PNG.';
+      upscaleFeedback.update({ status: 'Could not encode the PNG.' });
       return;
     }
     const url = URL.createObjectURL(blob);
@@ -3073,9 +3074,8 @@ async function upscaleWithSeedVR2() {
     $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
     $('seedvr2Resolution').disabled = $('seedvr2Maximum').disabled = $('seedvr2Half').disabled = true;
     $('upscaleClose').textContent = 'Cancel';
-    $('upscaleProgress').hidden = false;
-    $('upscaleProgress').removeAttribute('value');
-    $('upscaleStatus').textContent = 'Sending image to your ComfyUI SeedVR2 workflow…';
+    upscaleFeedback.update({ running: true, progress: null });
+    upscaleFeedback.update({ status: 'Sending image to your ComfyUI SeedVR2 workflow…' });
     upscaleBefore = makeCanvas();
     upscaleBefore.width = image.width;
     upscaleBefore.height = image.height;
@@ -3099,7 +3099,7 @@ async function upscaleWithSeedVR2() {
       max: $('seedvr2Maximum').value,
       half: $('seedvr2Half').checked ? '1' : '0',
     });
-    $('upscaleStatus').textContent = 'SeedVR2 is processing in ComfyUI…';
+    upscaleFeedback.update({ status: 'SeedVR2 is processing in ComfyUI…' });
     const response = await fetch('/paint/seedvr2/upscale?' + query, {
       method: 'POST',
       headers: { ...modelHeaders, 'Content-Type': 'image/png' },
@@ -3129,7 +3129,7 @@ async function upscaleWithSeedVR2() {
       $('upscaleSave').hidden = false;
       $('upscaleCompare').hidden = false;
       $('upscaleUse').hidden = canvas.width * canvas.height > maxPixels;
-      $('upscaleStatus').textContent = 'SeedVR2 ready: ' + canvas.width + ' × ' + canvas.height + ' px.';
+      upscaleFeedback.update({ status: 'SeedVR2 ready: ' + canvas.width + ' × ' + canvas.height + ' px.' });
     } finally {
       bitmap.close();
     }
@@ -3137,7 +3137,7 @@ async function upscaleWithSeedVR2() {
     if (upscaleJob !== job) return;
     stopUpscale();
     discardUpscaleResult();
-    $('upscaleStatus').textContent = error.message;
+    upscaleFeedback.update({ status: error.message });
   }
 }
 async function startUpscale() {
@@ -3159,12 +3159,13 @@ async function startUpscale() {
     upscaleJob = job;
     $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
     $('upscaleClose').textContent = 'Cancel';
-    $('upscaleProgress').hidden = false;
-    $('upscaleProgress').removeAttribute('value');
-    $('upscaleStatus').textContent = 'Preparing saved model…';
+    upscaleFeedback.update({ running: true, progress: null });
+    upscaleFeedback.update({ status: 'Preparing saved model…' });
     await refreshModelManager();
     const report = (label) => (bytes, total) => {
-      if (upscaleJob === job) reportModelDownload(label, bytes, total, $('upscaleStatus'), $('upscaleProgress'));
+      if (upscaleJob !== job) return;
+      const feedback = modelDownloadFeedback(label, bytes, total);
+      upscaleFeedback.update({ status: feedback.downloadStatus, progress: feedback.downloadProgress });
     };
     const bytes = await getModelBytes(id, model, localModelStorage, controller.signal, report(modelLabels[id]));
     if (upscaleJob !== job) return;
@@ -3180,15 +3181,14 @@ async function startUpscale() {
     job.worker = worker;
     $('upscaleStart').disabled = $('upscaleModel').disabled = $('upscaleFactor').disabled = true;
     $('upscaleClose').textContent = 'Cancel';
-    $('upscaleProgress').hidden = false;
-    $('upscaleProgress').removeAttribute('value');
-    $('upscaleStatus').textContent = 'Starting local neural upscaler…';
+    upscaleFeedback.update({ running: true, progress: null });
+    upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
     worker.onmessage = ({ data }) => {
       if (upscaleJob !== job) return;
       if (data.error) {
         stopUpscale();
         discardUpscaleResult();
-        $('upscaleStatus').textContent = data.error;
+        upscaleFeedback.update({ status: data.error });
       } else if (data.result) {
         try {
           const { width, height, pixels } = data.result;
@@ -3202,23 +3202,23 @@ async function startUpscale() {
           $('upscaleSave').hidden = false;
           $('upscaleCompare').hidden = false;
           $('upscaleUse').hidden = width * height > maxPixels;
-          $('upscaleStatus').textContent = 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.';
+          upscaleFeedback.update({
+            status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
+          });
         } catch (error) {
           stopUpscale();
           discardUpscaleResult();
-          $('upscaleStatus').textContent = error.message;
+          upscaleFeedback.update({ status: error.message });
         }
       } else {
-        $('upscaleStatus').textContent = data.message;
-        if (typeof data.value === 'number') $('upscaleProgress').value = data.value;
-        else $('upscaleProgress').removeAttribute('value');
+        upscaleFeedback.update({ status: data.message, progress: data.value });
       }
     };
     worker.onerror = worker.onmessageerror = () => {
       if (upscaleJob !== job) return;
       stopUpscale();
       discardUpscaleResult();
-      $('upscaleStatus').textContent = 'The neural runtime could not start. Try another browser or smaller image.';
+      upscaleFeedback.update({ status: 'The neural runtime could not start. Try another browser or smaller image.' });
     };
     worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
       pixels.buffer,
@@ -3230,7 +3230,7 @@ async function startUpscale() {
     if (worker && !job.worker) worker.terminate();
     stopUpscale();
     discardUpscaleResult();
-    $('upscaleStatus').textContent = error.message;
+    upscaleFeedback.update({ status: error.message });
   }
 }
 const upscaleActions = {
@@ -3540,7 +3540,7 @@ layerControlsPort = publishLayerControls(
   layerControlState(),
 );
 aiDialog.publish(document, inpaintActions, aiFormState);
-upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction });
+upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction }, upscaleFeedback);
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document, { recoveryEnabled: setRecoveryEnabled });
 propertyActionsPort = bindPropertyActions(document);

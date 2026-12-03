@@ -12,7 +12,13 @@ export async function verifyUpscaleDialog(browser, url) {
     const model = form.locator('#upscaleModel');
     await model.selectOption('general');
     await form.locator('#upscaleFactor').selectOption('2');
-    assert.match(await form.locator('#upscaleDimensions').textContent(), /1920 × 1200/);
+    await page.waitForFunction(() => /1920 × 1200/.test(document.getElementById('upscaleDimensions')?.textContent));
+    assert.equal(await form.locator('#upscaleDimensions[data-paint-react]').count(), 1);
+    assert.equal(await form.locator('#upscaleStatus[data-paint-react]').count(), 1);
+    assert.equal(await form.locator('#upscaleProgress').isVisible(), false);
+    await form.locator('#upscaleFactor').selectOption('4');
+    await page.waitForFunction(() => /3840 × 2400/.test(document.getElementById('upscaleDimensions')?.textContent));
+    await form.locator('#upscaleFactor').selectOption('2');
     await form.locator('#upscaleModelManager summary').click();
     await form.locator('#modelStorageInfo').waitFor();
     const firstModel = form.locator('#modelCacheList button').first();

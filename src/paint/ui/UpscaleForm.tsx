@@ -1,11 +1,14 @@
 import { SeedVR2Fields, UpscaleModelFields } from './UpscaleModelFields';
 import { UpscaleModelManager } from './UpscaleModelManager';
+import { UpscaleFeedback } from './UpscaleFeedback';
 
 import { dispatchUpscaleAction } from '../../../public/paint/modules/upscale-actions.js';
-import type { UpscaleActions, UpscaleModelView } from './upscale-dialog-types';
+import type { UpscaleActions, UpscaleFeedbackView, UpscaleModelView } from './upscale-dialog-types';
 
 // Stable preview and fields retain worker/controller state across dialog reopen.
-export function UpscaleForm({ actions, modelView }: { actions: UpscaleActions; modelView: UpscaleModelView }) {
+type Props = { actions: UpscaleActions; modelView: UpscaleModelView; feedback: UpscaleFeedbackView };
+
+export function UpscaleForm({ actions, modelView, feedback }: Props) {
   return (
     <form
       id="upscaleForm"
@@ -27,9 +30,7 @@ export function UpscaleForm({ actions, modelView }: { actions: UpscaleActions; m
       <UpscaleModelFields />
       <UpscaleModelManager view={modelView} />
       <SeedVR2Fields />
-      <p className="guide" id="upscaleDimensions" />
-      <p className="guide" id="upscaleStatus" role="status" aria-live="polite" />
-      <progress id="upscaleProgress" max={1} value={0} aria-label="Upscaling progress" hidden />
+      <UpscaleFeedback view={feedback} />
       <canvas id="upscalePreview" role="img" aria-label="Upscaling result preview" hidden />
       <p id="upscalePreviewLabel" className="guide" hidden>
         Preview: enhanced image

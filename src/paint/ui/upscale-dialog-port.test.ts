@@ -22,13 +22,15 @@ describe('Paint upscale dialog port', () => {
     const show = vi.fn();
     const actions = { start: vi.fn() };
     const modelView = { subscribe: vi.fn(), getSnapshot: vi.fn(), activate: vi.fn() };
-    dialog.publish(target, cancel, actions, modelView);
+    const feedback = { subscribe: vi.fn(), getSnapshot: vi.fn() };
+    dialog.publish(target, cancel, actions, modelView, feedback);
 
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-upscale-dialog', { detail: receive }));
     const port = receive.mock.calls[0][0];
     expect(port.actions).toBe(actions);
     expect(port.modelView).toBe(modelView);
+    expect(port.feedback).toBe(feedback);
     expect(port.register(show)).toBe(true);
     expect(port.register(show)).toBe(false);
     dialog.showModal();
