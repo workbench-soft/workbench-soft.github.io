@@ -1,0 +1,23 @@
+import { structure, type PartSpec } from './machine-materials.ts';
+
+function rotor(name: string, diameter: number, color: string, transmission: 'gear' | 'belt', drive?: number): PartSpec {
+  return {
+    ...structure(name, diameter, diameter, color, 0.9, 0.18, true),
+    transmission,
+    drive,
+    category: 'Power',
+    detail:
+      drive === undefined
+        ? 'Free axle. Connect to another compatible rotor to transmit rotation.'
+        : 'Powered axle. Connect to compatible rotors to transfer torque.',
+  };
+}
+
+export const TRANSMISSIONS = {
+  gearDrive: rotor('Motor gear', 64, '#e3b879', 'gear', 3),
+  gearSmall: rotor('Small gear', 48, '#b5c5da', 'gear'),
+  gearLarge: rotor('Large gear', 96, '#9eb9cf', 'gear'),
+  pulleyDrive: rotor('Motor pulley', 64, '#83b7e4', 'belt', -3),
+  pulleySmall: rotor('Small pulley', 48, '#a3c9bc', 'belt'),
+  pulleyLarge: rotor('Large pulley', 96, '#b9a9df', 'belt'),
+} as const;

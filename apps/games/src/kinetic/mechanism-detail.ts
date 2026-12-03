@@ -1,4 +1,5 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { paintRotor } from './transmission-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   const d = PARTS[p.kind];
@@ -70,5 +71,6 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     }
     g.stroke();
   }
+  paintRotor(g, p);
   g.restore();
 }

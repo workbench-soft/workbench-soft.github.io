@@ -3,6 +3,7 @@ import { STEP, WORLD, type Body, type Link } from './machine.ts';
 import { trackContacts } from './machine-contacts.ts';
 import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
+import { connectTransmissions } from './machine-transmission-physics.ts';
 import { configureSignals } from './machine-signals.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
@@ -15,7 +16,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const entries = createEntries(world, items);
   const byId = new Map(entries.map(({ model, body }) => [model.id, body]));
   for (const link of links) {
-    if (link.type === 'wire') continue;
+    if (link.type) continue;
     const a = byId.get(link.from);
     const b = byId.get(link.to);
     if (!a || !b || a === b || (!a.isDynamic() && !b.isDynamic())) continue;
@@ -29,6 +30,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     joint.setLength(Math.max(12, link.length) / PPM);
     world.createJoint(joint);
   }
+  connectTransmissions(world, entries, links);
   trackContacts(world, items, entries);
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
