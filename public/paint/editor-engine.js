@@ -76,6 +76,7 @@ import { modifierHints } from './modules/modifier-hints.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
+import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
 let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
@@ -2992,13 +2993,7 @@ $('upscale').onclick = () => {
   void refreshModelManager();
   void refreshSeedVR2();
 };
-$('seedvr2Resolution').oninput = upscaleOptions;
-$('seedvr2Maximum').oninput = upscaleOptions;
-$('seedvr2Half').onchange = upscaleOptions;
-$('modelDownloadAll').onclick = () => prepareModels(Object.keys(upscaleModels));
-$('modelDownloadCancel').onclick = () => modelDownload?.abort();
-$('modelPersist').onclick = requestModelPersistence;
-$('runtimeDelete').onclick = async () => {
+async function deleteUpscaleRuntime() {
   if (modelDownload || upscaleJob) return;
   modelDownload = new AbortController();
   $('upscaleStart').disabled = true;
@@ -3014,19 +3009,16 @@ $('runtimeDelete').onclick = async () => {
     upscaleOptions();
     await refreshModelManager();
   }
-};
-$('upscaleModel').onchange = upscaleOptions;
-$('upscaleFactor').onchange = upscaleOptions;
-$('upscaleClose').onclick = closeUpscale;
+}
 nativeUpscaleDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
   closeUpscale();
 });
-$('upscaleCompare').onclick = () => {
+function compareUpscale() {
   upscaleShowingOriginal = !upscaleShowingOriginal;
   previewUpscale();
-};
-$('upscaleSave').onclick = () => {
+}
+function saveUpscale() {
   const canvas = upscaleResult;
   if (!canvas) return;
   canvas.toBlob((blob) => {
@@ -3041,8 +3033,8 @@ $('upscaleSave').onclick = () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, 'image/png');
-};
-$('upscaleUse').onclick = () => {
+}
+function useUpscale() {
   const canvas = upscaleResult;
   if (!canvas || canvas.width * canvas.height > maxPixels) return;
   if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
@@ -3059,7 +3051,7 @@ $('upscaleUse').onclick = () => {
   remember(before);
   closeUpscale();
   say('Opened upscaled image. Save or export to keep it.');
-};
+}
 async function upscaleWithSeedVR2() {
   if (!seedvr2Available || location.hostname !== '127.0.0.1') return;
   const controller = new AbortController();
@@ -3137,8 +3129,7 @@ async function upscaleWithSeedVR2() {
     $('upscaleStatus').textContent = error.message;
   }
 }
-$('upscaleForm').onsubmit = async (event) => {
-  event.preventDefault();
+async function startUpscale() {
   if (upscaleJob || modelDownload || $('upscaleStart').disabled) return;
   if ($('upscaleModel').value === 'seedvr2') {
     await upscaleWithSeedVR2();
@@ -3230,7 +3221,20 @@ $('upscaleForm').onsubmit = async (event) => {
     discardUpscaleResult();
     $('upscaleStatus').textContent = error.message;
   }
+}
+const upscaleActions = {
+  options: upscaleOptions,
+  downloadAll: () => prepareModels(Object.keys(upscaleModels)),
+  cancelDownload: () => modelDownload?.abort(),
+  persist: requestModelPersistence,
+  deleteRuntime: deleteUpscaleRuntime,
+  close: closeUpscale,
+  compare: compareUpscale,
+  save: saveUpscale,
+  use: useUpscale,
+  start: startUpscale,
 };
+bindNativeUpscaleActions($('upscaleForm'), upscaleActions);
 const exporter = createExportController({
   $,
   eventTarget: document,
@@ -3525,7 +3529,7 @@ layerControlsPort = publishLayerControls(
   layerControlState(),
 );
 aiDialog.publish(document, cancelAi);
-upscaleDialog.publish(document, closeUpscale);
+upscaleDialog.publish(document, closeUpscale, upscaleActions);
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document);
 propertyActionsPort = bindPropertyActions(document);

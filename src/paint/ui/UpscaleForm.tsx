@@ -1,10 +1,29 @@
 import { SeedVR2Fields, UpscaleModelFields } from './UpscaleModelFields';
 import { UpscaleModelManager } from './UpscaleModelManager';
 
-// Stable uncontrolled nodes are a temporary boundary for the existing worker controller.
-export function UpscaleForm() {
+import { dispatchUpscaleAction } from '../../../public/paint/modules/upscale-actions.js';
+import type { UpscaleActions } from './upscale-dialog-types';
+
+// Stable preview and fields retain worker/controller state across dialog reopen.
+export function UpscaleForm({ actions }: { actions: UpscaleActions }) {
   return (
-    <form id="upscaleForm" data-paint-react="">
+    <form
+      id="upscaleForm"
+      data-paint-react=""
+      onClick={(event) => {
+        if (event.target instanceof HTMLElement) dispatchUpscaleAction(actions, 'click', event.target.id);
+      }}
+      onInput={(event) => {
+        if (event.target instanceof HTMLElement) dispatchUpscaleAction(actions, 'input', event.target.id);
+      }}
+      onChange={(event) => {
+        if (event.target instanceof HTMLElement) dispatchUpscaleAction(actions, 'change', event.target.id);
+      }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        void actions.start();
+      }}
+    >
       <UpscaleModelFields />
       <UpscaleModelManager />
       <SeedVR2Fields />

@@ -2,7 +2,6 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { UpscaleDialog } from './UpscaleDialog';
 import { UpscaleForm } from './UpscaleForm';
-import { bindUpscaleForm } from './upscale-form-binding';
 import type { UpscaleDialogPort } from './upscale-dialog-types';
 
 function mount(port: UpscaleDialogPort) {
@@ -15,7 +14,7 @@ function mount(port: UpscaleDialogPort) {
   const host = document.createElement('div');
   document.body.append(parking, host);
   const formRoot = createRoot(formHost);
-  flushSync(() => formRoot.render(<UpscaleForm />));
+  flushSync(() => formRoot.render(<UpscaleForm actions={port.actions} />));
   const root = createRoot(host);
   const trigger = { current: null as HTMLElement | null };
   const show = (open: boolean) => {
@@ -26,8 +25,7 @@ function mount(port: UpscaleDialogPort) {
       ),
     );
   };
-  const form = legacy.querySelector('form');
-  if (!form || !bindUpscaleForm(form, formHost) || !port.register(show)) {
+  if (!port.register(show)) {
     formRoot.unmount();
     root.unmount();
     parking.remove();
