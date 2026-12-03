@@ -5,7 +5,7 @@ import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v22-w04-set-reset';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v23-w02-drive-speed';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
