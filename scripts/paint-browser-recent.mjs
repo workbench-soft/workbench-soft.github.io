@@ -7,6 +7,7 @@ export async function verifyRecentDialog(browser, url) {
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     if (process.env.PAINT_BROWSER_DIST === '1') {
       assert.equal(await page.locator('dialog#recoveryPanel').count(), 0);
+      assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
       assert.equal(await page.locator('[data-paint-recent-body]').count(), 1);
     }
     await page.evaluate(async () => {
@@ -54,12 +55,17 @@ export async function verifyRecentDialog(browser, url) {
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
     const originalButton = await first.elementHandle();
+    const originalList = await dialog.locator('#recentList').elementHandle();
     await dialog.getByRole('button', { name: 'Close recent files' }).click();
     await dialog.waitFor({ state: 'hidden' });
     await page.locator('#recentFiles').click();
     await first.waitFor();
     await page.waitForFunction(() => document.querySelector('#recentMessage').textContent === '');
     assert.equal(await originalButton.evaluate((button) => button.isConnected), true, 'unchanged rows retain identity');
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await originalList.evaluate((list) => list === document.querySelector('#recentList')), true);
+      assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
+    }
     const trigger = await page.locator('#recentFiles').boundingBox();
     const bounds = await dialog.boundingBox();
     assert.ok(bounds.y >= trigger.y + trigger.height, 'popup appears below toolbar button');
