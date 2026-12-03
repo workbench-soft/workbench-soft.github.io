@@ -1,0 +1,47 @@
+import { LIMIT, PARTS, type Kind } from './machine.ts';
+
+import { isStatefulSignal } from './machine-stateful-kinds.ts';
+
+export const PORT_SCHEMA_VERSION = 1;
+export type SignalPort = Readonly<{
+  id: 'signal-in' | 'signal-out';
+  channel: 'wire';
+  direction: 'input' | 'output';
+  capacity: number;
+}>;
+export type MechanicalPort = Readonly<{
+  id: 'axle';
+  channel: 'gear' | 'belt';
+  direction: 'bidirectional';
+}>;
+export type PartPort = SignalPort | MechanicalPort;
+
+// V1 describes the existing implicit ports; it does not add endpoint fields
+// to saved links. IDs are stable within a part, not globally unique.
+export function signalInputCapacity(kind: Kind): number {
+  const signal = PARTS[kind].signal;
+  if (!signal || signal === 'sensor' || signal === 'clock') return 0;
+  if (signal === 'not' || PARTS[kind].timerTicks !== undefined || isStatefulSignal(signal)) return 1;
+  return signal === 'and' || signal === 'or' || signal === 'xor' || signal === 'nand' || signal === 'nor' ? 2 : LIMIT;
+}
+
+export function hasSignalOutput(kind: Kind): boolean {
+  const signal = PARTS[kind].signal;
+  return !!signal && signal !== 'actuator';
+}
+
+export function mechanicalChannel(kind: Kind): MechanicalPort['channel'] | undefined {
+  return PARTS[kind].transmission;
+}
+
+export function partPorts(kind: Kind): readonly PartPort[] {
+  const ports: PartPort[] = [];
+  const capacity = signalInputCapacity(kind);
+  if (capacity) ports.push({ id: 'signal-in', channel: 'wire', direction: 'input', capacity });
+  if (hasSignalOutput(kind)) {
+    ports.push({ id: 'signal-out', channel: 'wire', direction: 'output', capacity: LIMIT });
+  }
+  const channel = mechanicalChannel(kind);
+  if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });
+  return ports;
+}

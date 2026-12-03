@@ -1,0 +1,45 @@
+# W02 — Physical event and goal evidence contracts
+
+Normative scope: M02/C04, issue #380. This is an incremental contract, not
+completion of W02 or the full solver.
+
+## Physics event trace v1
+
+`machine-physics-events.ts` records directed source/target IDs, contact or
+field type and the 1-based fixed solver tick. Contacts are recorded in both
+directions; fields are directed from emitter to recipient. The trace records
+episode starts (consecutive observed ticks are coalesced), not continuous
+duration or force magnitude. Reset creates an independent trace. Replay
+reconstructs it using the same solver, not client-supplied events.
+
+The trace is bounded to 4096 events. When truncated, it is incomplete and
+cannot establish a goal evidence condition. It is not serialized into each
+network frame.
+
+## Goal evidence v1
+
+Optional `Goal.evidence` is evaluated by the same objective evaluator used
+by live server simulation and replay. It is additional to existing geometry,
+motion, speed and legacy kind-based `via` checks.
+
+- `schemaVersion: 1`.
+- `sequence`: one or more exact `type/sourceId/targetId` patterns.
+- `forbidden`: optional patterns that must never match through victory.
+- `minTick` and `maxTick`: optional inclusive absolute episode-start windows.
+- At most 32 patterns total; IDs follow the existing part ID grammar.
+- Required events must match strictly increasing ticks; same-tick callback
+  order does not prove causality. Extra unrelated events are allowed.
+- Invalid rules, missing traces, and truncated traces fail closed.
+- Accumulated goals are invalidated if forbidden evidence appears later.
+
+Only the solver-owned trace is used by runtime evaluation. This contract does
+not trust claimed client events. Existing published missions do not opt in;
+their semantics, level IDs and checkpoint compatibility are unchanged.
+When a published mission adopts evidence, authoring must use stable IDs
+for required objects and version the mission/solver as appropriate.
+
+Remaining C04: port-level signal and transmission evidence, duration and
+relative timing constraints, alternate causal routes, authoring validation,
+versioned published missions, reference-solution corpus and performance
+measurements. Do not interpret a recorded contact as proof of torque or
+electrical causation.

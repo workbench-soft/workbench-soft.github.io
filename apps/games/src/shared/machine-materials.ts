@@ -1,3 +1,5 @@
+import type { StatefulSignal } from './machine-stateful-kinds.ts';
+
 export type PartSpec = {
   w: number;
   h: number;
@@ -14,11 +16,17 @@ export type PartSpec = {
   belt?: number;
   field?: 'magnet' | 'fan';
   pivot?: boolean;
+  pivotOffset?: number;
+  pivotLimit?: number;
+  slide?: { travel: number; speed?: number; force?: number };
+  winch?: { speed: number; force: number; minimum: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
-  sensorMode?: 'momentary';
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not';
+  sensorMode?: 'momentary' | 'limit' | 'pressure';
+  sensorMass?: number;
+  timerTicks?: number;
+  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor' | StatefulSignal;
 };
 
 export function payload(

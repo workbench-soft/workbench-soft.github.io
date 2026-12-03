@@ -1,6 +1,7 @@
 export type HistoryAvailability = { canUndo: boolean; canRedo: boolean };
 
 export type FileCommandPort = {
+  claimReact?: () => void;
   commands: {
     newImage: () => unknown;
     openPicker: () => unknown;

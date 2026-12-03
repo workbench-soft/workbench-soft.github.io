@@ -21,6 +21,18 @@ describe('Simulation transport', () => {
     expect(transportModel(true, 'paused', false)).toMatchObject({ phase: 'paused', label: 'PAUSED', play: false });
   });
 
+  it('blocks invalid designs without removing reset or pause controls', () => {
+    const issue = 'Repair the rope before running.';
+    expect(transportModel(true, 'edit', true, issue)).toMatchObject({
+      play: false,
+      reset: true,
+      label: 'FIX LINKS',
+      blockedReason: issue,
+    });
+    expect(transportModel(true, 'paused', true, issue).play).toBe(false);
+    expect(transportModel(true, 'running', true, issue).pause).toBe(true);
+  });
+
   it('disables all commands while disconnected', () => {
     expect(transportModel(false, 'running')).toMatchObject({
       phase: 'disconnected',

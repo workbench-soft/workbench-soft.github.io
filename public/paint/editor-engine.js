@@ -21,7 +21,11 @@ import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
+import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
+import { copyRasterSurface } from './modules/raster-surface.js';
+import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
+import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
@@ -69,13 +73,14 @@ import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
 import { createPropertyActions } from './modules/property-actions-port.js';
 import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
 import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
+import { patchLayer, toggleLayer, moveLayer as reorderLayer, insertLayer, deleteLayer } from './modules/layer-stack.js';
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
-import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
+import { selectionPath, shape } from './modules/drawing-paths.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
@@ -126,7 +131,9 @@ const image = $('image'),
   viewport = $('viewport');
 const alignment = createAlignmentOverlay(viewport, stage);
 const rasterTransforms = createRasterTransformCache();
-const layerBounds = createLayerBoundsCache((canvas) => rasterTransforms.bounds(canvas) || pixelBounds(canvas));
+const textBounds = createTextBoundsCache();
+const retainedBounds = (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas);
+const layerBounds = createLayerBoundsCache((canvas) => retainedBounds(canvas) || pixelBounds(canvas));
 const manualGuides = createManualGuides(stage, alignment, () => ({
   zoom,
   width: image.width,
@@ -164,8 +171,6 @@ let tool = 'brush',
   commandHeld = false,
   clonePointer = null,
   gesture = null,
-  history = [],
-  future = [],
   space = false;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const viewportMotion = createViewportMotion({
@@ -187,7 +192,8 @@ let smartSelectionLayer = null;
 let smartPickedLayer = null;
 const hoverLock = { axis: null };
 const touches = new Map();
-const resizeHistory = new WeakSet();
+const history = createHistory();
+const resizeHistory = history.resized;
 let pinch = null;
 let touchNavigation = false;
 let pendingTouch = null;
@@ -218,12 +224,11 @@ const maxLayerPixels = 32000000;
 const maxLayers = 32;
 let layers = [],
   activeId = 0,
-  nextLayerId = 1,
   ctx;
 let opacityEdit = null,
   loadingProject = false;
-let revision = Symbol(),
-  documentGeneration = Symbol();
+const documentRevisions = createDocumentRevisions();
+const layerFactory = createLayerFactory(makeCanvas);
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
 let recoveryId = makeProjectId(),
   projectName = 'Untitled',
@@ -235,13 +240,10 @@ const blendModes = new Set(layerBlends.map((option) => option.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
 const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
 function newLayer(name, w = image.width, h = image.height) {
-  const canvas = makeCanvas();
-  canvas.width = w;
-  canvas.height = h;
-  return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
+  return layerFactory.create(name, w, h);
 }
 const unsavedProject = createUnsavedProjectGuard({
-  getRevision: () => revision,
+  getRevision: () => documentRevisions.revision,
   isOpacityDirty: () => {
     const previous = opacityEdit?.layers.find((item) => item.id === activeId);
     return !!(previous && previous.opacity !== activeLayer().opacity);
@@ -274,7 +276,7 @@ function markSaved() {
   refreshDirtyState();
 }
 function documentState() {
-  return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
+  return documentRevisions.capture(layers, activeId, image.width, image.height);
 }
 function bindActive() {
   ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
@@ -285,21 +287,18 @@ function renderDocument(region = null) {
   renderLayersToCanvas(displayCtx, image, layers, region);
 }
 function replaceActive(patch) {
-  layers = layers.map((item) => (item.id === activeId ? { ...item, ...patch } : item));
+  layers = patchLayer(layers, activeId, patch);
   bindActive();
 }
 // Copy on write: undo snapshots share unchanged layer canvases.
 function prepareEdit() {
   const before = documentState();
-  const canvas = makeCanvas();
-  canvas.width = image.width;
-  canvas.height = image.height;
-  canvas.getContext('2d', { willReadFrequently: true }).drawImage(activeLayer().canvas, 0, 0);
+  const { canvas } = copyRasterSurface(makeCanvas, activeLayer().canvas, image.width, image.height, true);
   replaceActive({ canvas });
   return before;
 }
 function layerRoom() {
-  if (layers.length >= maxLayers || (layers.length + 1) * image.width * image.height > maxLayerPixels) {
+  if (!hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels)) {
     say('Layer limit reached for this canvas size.');
     return false;
   }
@@ -347,25 +346,22 @@ function selectLayer(id) {
 }
 function moveLayer(id, targetId) {
   changeLayers(() => {
-    const from = layers.findIndex((item) => item.id === id);
-    const to = layers.findIndex((item) => item.id === targetId);
-    if (from < 0 || to < 0 || from === to) return false;
-    layers = layers.slice();
-    const [item] = layers.splice(from, 1);
-    layers.splice(to, 0, item);
+    const next = reorderLayer(layers, id, targetId);
+    if (!next) return false;
+    layers = next;
   });
 }
 function renameLayer() {
   if (gesture || loadingProject) return;
   const layer = activeLayer();
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   requestLayerName(document, layer.name, (value) => {
     const name = normalizeLayerName(value);
-    if (!name || generation !== documentGeneration) return;
+    if (!name || generation !== documentRevisions.generation) return;
     changeLayers(() => {
       const current = layers.find((item) => item.id === layer.id);
       if (!current || current.name === name) return false;
-      layers = layers.map((item) => (item.id === layer.id ? { ...item, name } : item));
+      layers = patchLayer(layers, layer.id, { name });
     });
   });
 }
@@ -380,7 +376,7 @@ const layerActions = {
   },
   toggle: (id, property) =>
     changeLayers(() => {
-      layers = layers.map((item) => (item.id === id ? { ...item, [property]: !item[property] } : item));
+      layers = toggleLayer(layers, id, property);
     }),
 };
 const renderLayerList = createLayerList($('layerList'), layerActions);
@@ -391,7 +387,7 @@ function layerControlState() {
     blend: item.blend,
     opacity: Math.round(item.opacity * 100),
     canDelete: layers.length > 1 && !item.locked,
-    canMerge: canMergeDown(layers, activeId),
+    canMerge: canMergeDown(layers, activeId, retainedBounds),
     canMoveUp: layers.at(-1).id !== activeId,
     canMoveDown: layers[0].id !== activeId,
   };
@@ -424,10 +420,9 @@ function renderLayers(refreshActive = false) {
 function addLayer(canvas, name) {
   changeLayers(() => {
     if (!layerRoom()) return false;
-    const item = newLayer(name || 'Layer ' + nextLayerId);
+    const item = newLayer(name || layerFactory.nextName);
     if (canvas) item.canvas.getContext('2d').drawImage(canvas, 0, 0);
-    layers = layers.slice();
-    layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+    layers = insertLayer(layers, activeId, item);
     activeId = item.id;
   });
 }
@@ -437,16 +432,14 @@ const layerControlCommands = {
     changeLayers(() => {
       if (!layerRoom()) return false;
       const original = activeLayer();
-      const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
-      delete item.objectSourceKey;
-      layers = layers.slice();
-      layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+      const item = layerFactory.duplicate(original);
+      layers = insertLayer(layers, activeId, item);
       activeId = item.id;
     }),
   layerRename: renameLayer,
   layerMerge: () =>
     changeLayers(() => {
-      const merged = mergeDown(layers, activeId, makeCanvas);
+      const merged = mergeDown(layers, activeId, makeCanvas, retainedBounds);
       if (!merged) return false;
       layers = merged.layers;
       activeId = merged.activeId;
@@ -454,10 +447,10 @@ const layerControlCommands = {
     }),
   layerDelete: () =>
     changeLayers(() => {
-      if (layers.length === 1 || activeLayer().locked) return false;
-      const index = layers.findIndex((item) => item.id === activeId);
-      layers = layers.filter((item) => item.id !== activeId);
-      activeId = layers[Math.min(index, layers.length - 1)].id;
+      const next = deleteLayer(layers, activeId);
+      if (!next) return false;
+      layers = next.layers;
+      activeId = next.activeId;
     }),
   layerUp: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id),
   layerDown: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id),
@@ -544,11 +537,11 @@ const autosave = createAutosaveController({
     id: recoveryId,
     name: projectName,
     original: originalState,
-    generation: documentGeneration,
-    revision,
+    generation: documentRevisions.generation,
+    revision: documentRevisions.revision,
     activeId,
-    past: history,
-    next: future,
+    past: history.past,
+    next: history.next,
     enabled: recoveryView.getSnapshot().enabled,
     ready: recoveryReady,
     gesture,
@@ -666,8 +659,7 @@ async function openProject(file, draftId = null) {
     resetCanvas(current.width, current.height);
     restore(current);
     originalState = baseline;
-    history = past;
-    future = next;
+    history.replace(past, next);
     projectName = record?.name || file?.name || 'Recovered artwork';
     if (draftId) {
       recoveryId = draftId;
@@ -697,10 +689,9 @@ async function openProject(file, draftId = null) {
   }
 }
 function refreshHistory() {
-  const canUndo = history.length > 0,
-    canRedo = future.length > 0;
+  const { canUndo, canRedo } = history;
   fileCommandPort?.setHistory(canUndo, canRedo);
-  if (!$('undo').hasAttribute('data-paint-react')) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
+  if (!fileCommandPort?.isReactOwned()) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
 }
 function capture() {
   return ctx.getImageData(0, 0, image.width, image.height);
@@ -710,10 +701,8 @@ function remember(before) {
     originalState = before;
     recoveryView.update({ canReset: true });
   }
-  revision = Symbol();
-  history.push(before);
-  future = [];
-  trimHistory(history, layers, undefined, undefined, rasterTransforms.retained);
+  documentRevisions.advance();
+  history.remember(before, (states) => trimHistory(states, layers, undefined, undefined, rasterTransforms.retained));
   refreshHistory();
   refreshDirtyState();
 }
@@ -723,8 +712,7 @@ function resetCanvas(w, h) {
   originalState = null;
   projectName = 'Untitled';
   recoveryView.update({ canReset: false });
-  documentGeneration = Symbol();
-  revision = Symbol();
+  documentRevisions.reset();
   for (const c of [image, overlay, layer, mask, snapshot]) {
     c.width = w;
     c.height = h;
@@ -740,8 +728,7 @@ function resetCanvas(w, h) {
   source = null;
   sampling = false;
   updateGuide();
-  history = [];
-  future = [];
+  history.reset();
   refreshHistory();
   markSaved();
   renderDocument();
@@ -762,8 +749,14 @@ function restore(state) {
     smartPickedLayer = null;
   }
   smartPickedLayer = null;
-  revision = state.revision;
+  documentRevisions.restore(state.revision);
   layers = state.layers.slice();
+  for (const item of layers) {
+    if (item.text) {
+      textBounds.remember(item.canvas, item.text);
+      layerBounds.invalidate(item.canvas);
+    }
+  }
   activeId = state.activeId;
   bindActive();
   source = null;
@@ -779,25 +772,19 @@ function restore(state) {
 function undo() {
   if (gesture || loadingProject) return;
   settleOpacity();
-  if (!history.length) return;
-  const state = history.pop();
-  const current = documentState();
-  if (resizeHistory.has(state)) resizeHistory.add(current);
-  future.push(current);
-  restore(state);
-  if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
+  const change = history.undo(documentState);
+  if (!change) return;
+  restore(change.state);
+  if (change.clearMask) clearMask();
   refreshHistory();
 }
 function redo() {
   if (gesture || loadingProject) return;
   settleOpacity();
-  if (!future.length) return;
-  const state = future.pop();
-  const current = documentState();
-  if (resizeHistory.has(state)) resizeHistory.add(current);
-  history.push(current);
-  restore(state);
-  if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
+  const change = history.redo(documentState);
+  if (!change) return;
+  restore(change.state);
+  if (change.clearMask) clearMask();
   refreshHistory();
 }
 function localPoint(e) {
@@ -827,7 +814,7 @@ function paintView() {
     stage.style.width = image.width * zoom + 'px';
     stage.style.height = image.height * zoom + 'px';
     viewportCommandPort?.setView(zoom, wheelMode);
-    if (!viewportCommandPort || !$('zoom').hasAttribute('data-paint-react')) {
+    if (!viewportCommandPort?.isReactOwned()) {
       $('zoom').textContent = Math.round(zoom * 100) + '%';
       $('minus').disabled = zoom <= 0.01;
       $('plus').disabled = zoom >= 8;
@@ -949,7 +936,7 @@ function resizeViewport() {
 }
 new ResizeObserver(resizeViewport).observe(viewport);
 const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
-const cloneButton = document.querySelector('[data-tool="clone"]');
+let cloneButton = document.querySelector('[data-tool="clone"]');
 cloneButton.title = 'Clone stamp (C) · use Set source';
 cloneButton.setAttribute('aria-label', cloneButton.title);
 const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
@@ -983,7 +970,7 @@ function refreshCloneIndicators(updateHandles = true) {
   const cursor = $('cloneCursor');
   const anchor = $('cloneAnchor');
   toolPalettePort?.update(tool, picking);
-  if (cloneButton.isConnected && cloneButton.dataset.sampling !== String(picking))
+  if (cloneButton?.isConnected && cloneButton.dataset.sampling !== String(picking))
     cloneButton.dataset.sampling = String(picking);
   cursor.dataset.sampling = String(picking);
   const hover = hoverPoint();
@@ -1101,7 +1088,7 @@ function choose(t, temporary = false) {
   transformBounds = t === 'transform' ? selectionBounds || layerBounds.get(activeLayer().canvas) : null;
   sampling = false;
   toolPalettePort?.update(t, false);
-  if (cloneButton.isConnected)
+  if (cloneButton?.isConnected)
     for (const b of document.querySelectorAll('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
   setPropertyButton('sample', { hidden: t !== 'clone' });
@@ -1244,8 +1231,7 @@ function placeText(p) {
       text: metadata,
       opacity: value('opacity') / 100,
     };
-    layers = layers.slice();
-    layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+    layers = insertLayer(layers, activeId, item);
     activeId = item.id;
   });
   clearMask();
@@ -1304,7 +1290,7 @@ function wand(p, mode) {
   for (let i = 0; i < bits.length; i++) pixels.data[i * 4 + 3] = bits[i];
   tc.putImageData(pixels, 0, 0);
   applySelection((c) => c.drawImage(tmp, 0, 0), mode);
-  say('Magic selection active. Shift adds; Alt subtracts.');
+  say('Magic selection active. Shift adds; use Selection mode to subtract.');
 }
 let transformBounds = null;
 function refreshSmartCursor() {
@@ -1463,7 +1449,8 @@ function smartSelect(p, mode) {
       pc.putImageData(pixels, 0, 0);
       finishSmart('Object selected.');
       applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode);
-      smartSelectionLayer = selected ? activeId : null;
+      // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+      smartSelectionLayer = selected && mode === 'replace' ? activeId : null;
       say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
     };
     const method = advancedValue('smartMethod');
@@ -1523,8 +1510,7 @@ function extractSelection(cut) {
     ctx.putImageData(pixels, x, y);
     replaceActive({ text: null, objectSourceKey: origin });
   } else replaceActive({ objectSourceKey: origin });
-  layers = layers.slice();
-  layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+  layers = insertLayer(layers, activeId, item);
   activeId = item.id;
   bindActive();
   source = null;
@@ -1559,10 +1545,11 @@ function textCanvas(metadata) {
   c.translate(metadata.x, metadata.y);
   if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
   else c.scale(metadata.sx, metadata.sy);
-  c.font = (metadata.italic ? 'italic ' : '') + (metadata.bold ? 'bold ' : '') + metadata.size + 'px ' + metadata.font;
+  c.font = textFont(metadata);
   c.fillStyle = metadata.color;
   c.textBaseline = 'top';
   metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
+  textBounds.remember(canvas, metadata);
   return canvas;
 }
 async function editText(create) {
@@ -1580,10 +1567,11 @@ async function editText(create) {
         sy: 1,
       }
     : activeLayer().text;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const targetId = activeId;
   const fields = await requestEditorForm(document, textForm(previous));
-  if (!fields || gesture || loadingProject || generation !== documentGeneration || activeId !== targetId) return;
+  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId)
+    return;
   if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
   const { value, font } = fields;
   if (!value.trim()) return;
@@ -1596,8 +1584,7 @@ async function editText(create) {
     const canvas = textCanvas(metadata);
     if (create) {
       const item = { ...newLayer(value.trim().slice(0, 40)), canvas, text: metadata };
-      layers = layers.slice();
-      layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+      layers = insertLayer(layers, activeId, item);
       activeId = item.id;
     } else replaceActive({ canvas, text: metadata });
   });
@@ -1745,10 +1732,10 @@ function moveTransform(g, p, preserve, bypass) {
     replaceActive({ canvas: textCanvas(text), text });
   } else {
     drawRasterTransform(ctx, g.rasterSource.canvas, composeAffine(matrix, prior), region, g.rasterSource.bounds);
+    rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
   }
-  rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
   g.bounds = bounds;
-  renderDocument(region);
+  renderDocument(originalText ? null : region);
   // Move has no raster selection overlay; only the DOM frame changes.
   refreshTransformFrame();
 }
@@ -1846,8 +1833,8 @@ function composite(before, erase, opacity, region = null) {
   renderDocument(region);
 }
 function freehandStroke(a, b, g) {
-  if (g.kind === 'brush' && g.feather > 0) paintFeatheredSegment(lc, a, b, g.width, g.color, g.feather);
-  else stroke(lc, a, b, g.width, g.color);
+  const feather = g.kind === 'brush' ? g.feather : 0;
+  paintFeatheredSegment(lc, a, b, g.width, g.color, feather);
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function start(e) {
@@ -2396,7 +2383,7 @@ function invert() {
 function openFile(file, asLayer = false) {
   if (!file || !file.type.startsWith('image/')) return;
   if (gesture || loadingProject) return;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = async () => {
@@ -2407,7 +2394,7 @@ function openFile(file, asLayer = false) {
         say('Image too large. Maximum 8 megapixels and 8192 px per side.');
         return;
       }
-      if (gesture || loadingProject || generation !== documentGeneration) return;
+      if (gesture || loadingProject || generation !== documentRevisions.generation) return;
       if (asLayer) {
         const canvas = makeCanvas();
         canvas.width = image.width;
@@ -2420,7 +2407,7 @@ function openFile(file, asLayer = false) {
         return;
       }
       if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
-      if (generation !== documentGeneration || gesture || loadingProject) return;
+      if (generation !== documentRevisions.generation || gesture || loadingProject) return;
       resetCanvas(w, h);
       ctx.drawImage(img, 0, 0);
       renderDocument();
@@ -2440,9 +2427,9 @@ function openFile(file, asLayer = false) {
 }
 async function newImage() {
   if (gesture || loadingProject) return;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const fields = await requestEditorForm(document, canvasForm(maxPixels));
-  if (!fields || generation !== documentGeneration || gesture || loadingProject) return;
+  if (!fields || generation !== documentRevisions.generation || gesture || loadingProject) return;
   const w = Number(fields.width),
     h = Number(fields.height);
   if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > maxPixels || w > 8192 || h > 8192) {
@@ -2450,7 +2437,7 @@ async function newImage() {
     return;
   }
   if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
-  if (generation !== documentGeneration || gesture || loadingProject) return;
+  if (generation !== documentRevisions.generation || gesture || loadingProject) return;
   resetCanvas(w, h);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, w, h);
@@ -2974,7 +2961,6 @@ function openUpscale() {
   void refreshModelManager();
   void refreshSeedVR2();
 }
-$('upscale').onclick = openUpscale;
 async function deleteUpscaleRuntime() {
   if (modelDownload || upscaleJob) return;
   modelDownload = new AbortController();
@@ -3044,11 +3030,9 @@ async function upscaleWithSeedVR2() {
     upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Sending image to your ComfyUI SeedVR2 workflow…' });
-    upscaleBefore = makeCanvas();
-    upscaleBefore.width = image.width;
-    upscaleBefore.height = image.height;
-    const context = upscaleBefore.getContext('2d');
-    context.drawImage(image, 0, 0);
+    const before = copyRasterSurface(makeCanvas, image, image.width, image.height);
+    upscaleBefore = before.canvas;
+    const context = before.context;
     const opaque = makeCanvas();
     opaque.width = image.width;
     opaque.height = image.height;
@@ -3136,11 +3120,9 @@ async function startUpscale() {
     if (upscaleJob !== job) return;
     const runtime = await getRuntimeFiles(controller.signal, report('Neural runtime'));
     if (upscaleJob !== job) return;
-    upscaleBefore = makeCanvas();
-    upscaleBefore.width = image.width;
-    upscaleBefore.height = image.height;
-    const context = upscaleBefore.getContext('2d', { willReadFrequently: true });
-    context.drawImage(image, 0, 0);
+    const before = copyRasterSurface(makeCanvas, image, image.width, image.height, true);
+    upscaleBefore = before.canvas;
+    const context = before.context;
     const pixels = context.getImageData(0, 0, image.width, image.height).data;
     worker = new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' });
     job.worker = worker;
@@ -3230,13 +3212,27 @@ function activateTool(id, focusCanvas) {
   if (focusCanvas) stage.focus({ preventScroll: true });
   if (id === 'inpaint' && selected) openAi(true);
 }
+const nativePaletteStops = [];
 for (const b of document.querySelectorAll('[data-tool]')) {
   const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
   if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
-  b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
+  const click = (e) => activateTool(b.dataset.tool, e.detail > 0);
+  b.addEventListener('click', click);
+  nativePaletteStops.push(() => b.removeEventListener('click', click));
+}
+{
+  const nativeUpscale = $('upscale');
+  nativeUpscale.onclick = openUpscale;
+  nativePaletteStops.push(() => {
+    if (nativeUpscale.onclick === openUpscale) nativeUpscale.onclick = null;
+  });
+}
+function releaseNativePalette() {
+  for (const stop of nativePaletteStops.splice(0)) stop();
+  cloneButton = null;
 }
 toolSettingsPort = bindToolSettings(document, refreshCloneIndicators, () => localStorage);
-bindFileCommands(
+const releaseNativeFileCommands = bindFileCommands(
   {
     newButton: $('new'),
     openButton: $('open'),
@@ -3257,13 +3253,26 @@ function zoomIn() {
   if (!touches.size) setZoom(zoom * 1.25);
 }
 $('fit').title = 'Fit canvas to workspace';
-$('fit').onclick = fitViewport;
-$('minus').onclick = zoomOut;
-$('plus').onclick = zoomIn;
-$('zoom').onclick = actualSize;
+const nativeViewportStops = [];
+for (const [id, run] of Object.entries({
+  fit: fitViewport,
+  minus: zoomOut,
+  plus: zoomIn,
+  zoom: actualSize,
+  wheelMode: toggleWheelMode,
+})) {
+  const button = $(id);
+  button.onclick = run;
+  nativeViewportStops.push(() => {
+    if (button.onclick === run) button.onclick = null;
+  });
+}
+function releaseNativeViewport() {
+  for (const stop of nativeViewportStops.splice(0)) stop();
+}
 function updateWheelMode() {
   viewportCommandPort?.setView(zoom, wheelMode);
-  if (viewportCommandPort && $('wheelMode').hasAttribute('data-paint-react')) return;
+  if (viewportCommandPort?.isReactOwned()) return;
   $('wheelMode').textContent = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
   $('wheelMode').setAttribute('aria-label', $('wheelMode').textContent + '. Click to change mode.');
   $('wheelMode').title =
@@ -3282,7 +3291,6 @@ function toggleWheelMode() {
   }
   updateWheelMode();
 }
-$('wheelMode').onclick = toggleWheelMode;
 updateWheelMode();
 function toggleCloneSampling() {
   sampling = !sampling;
@@ -3487,7 +3495,8 @@ fileCommandPort = publishFileCommandPort(
     undo,
     redo,
   },
-  { canUndo: history.length > 0, canRedo: future.length > 0 },
+  { canUndo: history.canUndo, canRedo: history.canRedo },
+  releaseNativeFileCommands,
 );
 layerControlsPort = publishLayerControls(document, layerControls, layerControlState());
 aiDialog.publish(document, inpaintActions, aiFormState);
@@ -3500,7 +3509,12 @@ upscaleDialog.publish(
   upscaleSettings,
   upscaleResultView,
 );
-toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: openUpscale }, tool);
+toolPalettePort = publishToolPalette(
+  document,
+  { activate: activateTool, upscale: openUpscale },
+  tool,
+  releaseNativePalette,
+);
 advancedSettingsPort.publish();
 propertyActionsPort.publish({
   addGuide: addManualGuide,
@@ -3530,4 +3544,5 @@ viewportCommandPort = publishViewportPort(
   { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
   zoom,
   wheelMode,
+  releaseNativeViewport,
 );

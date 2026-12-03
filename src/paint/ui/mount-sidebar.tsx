@@ -46,6 +46,9 @@ function mount(ports: Ports) {
       </>,
     ),
   );
+  ports.tool.claimReact?.();
+  ports.advanced.claimReact?.();
+  ports.actions.claimReact?.();
   const details = host.querySelector('details');
   if (details) details.open = shortcutsOpen;
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });

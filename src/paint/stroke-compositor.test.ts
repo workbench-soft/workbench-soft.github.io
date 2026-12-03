@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createStrokeCompositor } from '../../public/paint/modules/stroke-compositor.js';
+import { createStrokeCompositor } from './engine/stroke-compositor';
 
 const makeContext = () => ({
   clearRect: vi.fn(),
@@ -18,9 +18,13 @@ describe('Paint stroke compositing', () => {
     const layer = { width: 32, height: 32 };
     const mask = {};
     const base = {};
-    const composite = createStrokeCompositor(() => masked, layer, mask);
-    composite(ctx, base, false, 0.5, true);
-    composite(ctx, base, false, 0.5, true);
+    const composite = createStrokeCompositor(
+      () => masked as unknown as HTMLCanvasElement,
+      layer as HTMLCanvasElement,
+      mask as HTMLCanvasElement,
+    );
+    composite(ctx as unknown as CanvasRenderingContext2D, base as HTMLCanvasElement, false, 0.5, true);
+    composite(ctx as unknown as CanvasRenderingContext2D, base as HTMLCanvasElement, false, 0.5, true);
     expect(scratch.drawImage.mock.calls).toEqual([
       [layer, 0, 0],
       [mask, 0, 0],
@@ -41,9 +45,13 @@ describe('Paint stroke compositing', () => {
     const layer = { width: 32, height: 32 };
     const mask = {};
     const base = {};
-    const composite = createStrokeCompositor(() => masked, layer, mask);
+    const composite = createStrokeCompositor(
+      () => masked as unknown as HTMLCanvasElement,
+      layer as HTMLCanvasElement,
+      mask as HTMLCanvasElement,
+    );
     const region = { x: 2, y: 3, w: 5, h: 6 };
-    composite(ctx, base, true, 0.25, true, region);
+    composite(ctx as unknown as CanvasRenderingContext2D, base as HTMLCanvasElement, true, 0.25, true, region);
     expect(ctx.clearRect).toHaveBeenCalledWith(2, 3, 5, 6);
     expect(ctx.drawImage.mock.calls).toEqual([
       [base, 2, 3, 5, 6, 2, 3, 5, 6],

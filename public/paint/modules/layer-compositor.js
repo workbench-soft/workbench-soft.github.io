@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/layer-compositor.ts. Do not edit directly.
 export function renderLayersToCanvas(displayCtx, image, layers, region = null) {
   displayCtx.save();
   if (region) {

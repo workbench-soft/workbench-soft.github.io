@@ -9,6 +9,7 @@ export type PropertyButtonState = {
 export type PropertyActionsState = Record<string, PropertyButtonState>;
 
 export type PropertyActionsPort = {
+  claimReact?: () => void;
   commands: Record<string, () => void>;
   getState: () => PropertyActionsState;
   subscribe: (listener: (id: string, state: PropertyButtonState) => void) => () => unknown;

@@ -17,6 +17,7 @@ function mount(port: ToolPalettePort) {
   const unsubscribe = port.subscribe((state) => store.setState(state));
   container.setAttribute('data-paint-react', '');
   flushSync(() => root.render(<ToolPalette port={port} store={store} />));
+  port.claimReact?.();
   const next = tool
     ? container.querySelector<HTMLElement>(`[data-tool="${tool}"]`)
     : id
