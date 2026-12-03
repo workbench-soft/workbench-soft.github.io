@@ -765,7 +765,8 @@
       import { flood } from './modules/flood-fill.js';
       import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
       import { createModelStore } from './modules/model-store.js';
-      import { pixelBounds } from './modules/pixel-bounds.js';
+      import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
+      import { previewSelectionResize } from './modules/selection-resize.js';
       import { snapBounds, snapTargets } from './modules/smart-snap.js';
       import { createAlignmentOverlay } from './modules/alignment-overlay.js';
       import { createManualGuides } from './modules/manual-guides.js';
@@ -809,7 +810,7 @@
         stage = $('stage'),
         viewport = $('viewport');
       const alignment = createAlignmentOverlay(viewport, stage);
-      const alignmentBounds = new WeakMap();
+      const layerBounds = createLayerBoundsCache();
       const manualGuides = createManualGuides(stage, alignment, () => ({
         zoom,
         width: image.width,
@@ -1043,6 +1044,7 @@
           }),
       });
       function renderLayers(refreshActive = false) {
+        if (refreshActive) layerBounds.invalidate(activeLayer().canvas);
         renderLayerList(layers, activeId, refreshActive);
         const item = activeLayer();
         $('layerBlend').value = item.blend;
@@ -1050,7 +1052,7 @@
         $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
         $('editText').disabled = !item.text || !canEdit();
         if (tool === 'transform') {
-          transformBounds = selectionBounds || pixelBounds(item.canvas);
+          transformBounds = selectionBounds || layerBounds.get(item.canvas);
           renderOverlay();
         }
         $('layerDelete').disabled = layers.length === 1 || item.locked;
@@ -1456,7 +1458,7 @@
         updateGuide();
         renderDocument();
         renderLayers();
-        if (tool === 'transform') transformBounds = pixelBounds(activeLayer().canvas);
+        if (tool === 'transform') transformBounds = layerBounds.get(activeLayer().canvas);
         renderOverlay();
         if (sizeChanged) fit();
         refreshDirtyState();
@@ -1791,7 +1793,7 @@
         }
         hoverLock.axis = null;
         tool = t;
-        transformBounds = t === 'transform' ? selectionBounds || pixelBounds(activeLayer().canvas) : null;
+        transformBounds = t === 'transform' ? selectionBounds || layerBounds.get(activeLayer().canvas) : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
@@ -1878,13 +1880,6 @@
         pc.drawImage(stencil, 0, 0);
         const documentBefore = prepareEdit();
         replaceActive({ text: null });
-        const before = capture();
-        ctx.save();
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.drawImage(mask, 0, 0);
-        ctx.restore();
-        const base = capture();
-        ctx.putImageData(before, 0, 0);
         gesture = {
           kind: 'resize',
           pointerId: e.pointerId,
@@ -1894,26 +1889,22 @@
           corner,
           pixels,
           stencil,
-          before,
           documentBefore,
-          base,
+          sourceCanvas: documentBefore.layers.find((item) => item.id === activeId).canvas,
         };
         stage.setPointerCapture(e.pointerId);
       }
       function previewResize(g, p, e) {
-        g.target = resizeGeometry(
+        const next = resizeGeometry(
           g.bounds,
           g.corner,
           { x: p.x - g.start.x, y: p.y - g.start.y },
           e.shiftKey,
           e.ctrlKey || e.metaKey,
         );
-        const b = g.target;
-        ctx.putImageData(g.base, 0, 0);
-        ctx.drawImage(g.pixels, b.x, b.y, b.w, b.h);
-        mc.clearRect(0, 0, mask.width, mask.height);
-        mc.drawImage(g.stencil, b.x, b.y, b.w, b.h);
-        renderDocument();
+        const region = previewSelectionResize(ctx, mc, g, next);
+        g.target = next;
+        renderDocument(region);
         renderOverlay();
       }
       function placeText(p) {
@@ -2286,7 +2277,7 @@
           say('Layer selected. Unlock it to transform.');
           return;
         }
-        const b = pendingSelection ? selectionBounds : transformBounds || pixelBounds(activeLayer().canvas);
+        const b = pendingSelection ? selectionBounds : transformBounds || layerBounds.get(activeLayer().canvas);
         if (!b) return;
         e.preventDefault();
         gesture = {
@@ -2309,8 +2300,7 @@
         const objects = [];
         for (const item of layers) {
           if (item.id === activeId || !item.visible || item.opacity <= 0) continue;
-          if (!alignmentBounds.has(item.canvas)) alignmentBounds.set(item.canvas, pixelBounds(item.canvas));
-          const b = alignmentBounds.get(item.canvas);
+          const b = layerBounds.get(item.canvas);
           if (b) objects.push(b);
         }
         return snapTargets(image.width, image.height, value('snapMargin') || 0, objects, manualGuides.values());
@@ -2398,7 +2388,7 @@
         if (!arrow && !rotate) return false;
         e.preventDefault();
         if (!canEdit() || loadingProject) return true;
-        const b = selectionBounds || transformBounds || pixelBounds(activeLayer().canvas);
+        const b = selectionBounds || transformBounds || layerBounds.get(activeLayer().canvas);
         if (!b) return true;
         const step = e.shiftKey ? 10 : 1;
         const dx = key === 'ArrowLeft' ? -step : key === 'ArrowRight' ? step : 0;
@@ -2447,7 +2437,7 @@
             say('Layer transformed. Undo restores the previous position.');
           }
         }
-        if (g.documentBefore) transformBounds = selectionBounds || pixelBounds(activeLayer().canvas);
+        if (g.documentBefore) transformBounds = selectionBounds || layerBounds.get(activeLayer().canvas);
         renderOverlay();
         resizeViewport();
       }
