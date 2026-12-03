@@ -37,7 +37,14 @@ describe('Signal circuits', () => {
     expect(unwired[3].spin).toBe(0);
   });
   it('rejects invalid, duplicate and cyclic wires and supports disconnection', () => {
-    const design: Blueprint = { parts: [...parts, { id: 'relay2', kind: 'timer', x: 300, y: 100, a: 0 }, { id: 'relay3', kind: 'timer', x: 340, y: 100, a: 0 }], links: [] };
+    const design: Blueprint = {
+      parts: [
+        ...parts,
+        { id: 'relay2', kind: 'timer', x: 300, y: 100, a: 0 },
+        { id: 'relay3', kind: 'timer', x: 340, y: 100, a: 0 },
+      ],
+      links: [],
+    };
     expect(connect(design, 'relay', 'relay2')).toBe(true);
     expect(connect(design, 'relay2', 'relay3')).toBe(true);
     expect(connect(design, 'relay3', 'relay')).toBe(false);
