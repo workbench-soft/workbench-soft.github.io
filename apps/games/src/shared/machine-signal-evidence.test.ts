@@ -31,13 +31,9 @@ describe('W02 electrical port evidence', () => {
   it('records real high-input episodes and respects the relay delay', () => {
     const design = circuit();
     const live = bodies(design);
-    const rule: GoalEvidence = {
-      schemaVersion: 1,
-      sequence: [
-        { ...read('clock', 'relay'), maxTick: 1 },
-        { ...read('relay', 'wheel'), minTick: 22, maxTick: 22 },
-      ],
-    };
+    const first = { ...read('clock', 'relay'), maxTick: 1 };
+    const second = { ...read('relay', 'wheel'), minTick: 22, maxTick: 22 };
+    const rule: GoalEvidence = { schemaVersion: 1, sequence: [first, second] };
     for (let i = 0; i < 21; i++) step(live, design.links);
     expect(hasPhysicsEvidence(live, rule)).toBe(false);
     step(live, design.links);
@@ -62,7 +58,9 @@ describe('W02 electrical port evidence', () => {
     expect(hasPhysicsEvidence(live, { schemaVersion: 1, sequence: [read('relay', 'wheel')] })).toBe(false);
     const pattern = read('clock', 'relay');
     expect(isGoalEvidence({ schemaVersion: 1, sequence: [pattern] })).toBe(true);
-    expect(isGoalEvidence({ schemaVersion: 1, sequence: [{ ...pattern, sourcePort: undefined }] })).toBe(false);
-    expect(isGoalEvidence({ schemaVersion: 1, sequence: [{ ...pattern, targetPort: 'signal-out' }] })).toBe(false);
+    const missingPort = { ...pattern, sourcePort: undefined };
+    const reversedPort = { ...pattern, targetPort: 'signal-out' };
+    expect(isGoalEvidence({ schemaVersion: 1, sequence: [missingPort] })).toBe(false);
+    expect(isGoalEvidence({ schemaVersion: 1, sequence: [reversedPort] })).toBe(false);
   });
 });
