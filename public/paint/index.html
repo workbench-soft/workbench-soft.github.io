@@ -774,6 +774,7 @@
       import { trimHistory } from './modules/history-budget.js';
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
       import { transformGeometry } from './modules/transform-geometry.js';
+      import { translationRegion } from './modules/transform-region.js';
       import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
@@ -2182,7 +2183,7 @@
         bindActive();
         source = null;
         sampling = false;
-        return { before, item };
+        return { before, item, bounds };
       }
       function liftSelection(cut) {
         if (gesture || loadingProject) return;
@@ -2364,10 +2365,12 @@
             g.documentBefore = extracted.before;
             g.layerId = activeId;
             g.sourceCanvas = extracted.item.canvas;
+            g.sourceBounds = extracted.bounds;
             prepareEdit();
           } else g.documentBefore = prepareEdit();
         }
         const { matrix, bounds, angle, changed } = next;
+        const region = translationRegion(g.sourceBounds || g.original, g.matrix, matrix, image.width, image.height);
         g.matrix = matrix;
         g.angle = angle;
         g.changed = changed;
@@ -2378,7 +2381,8 @@
         } else {
           ctx.save();
           ctx.resetTransform();
-          ctx.clearRect(0, 0, image.width, image.height);
+          if (region) ctx.clearRect(region.x, region.y, region.w, region.h);
+          else ctx.clearRect(0, 0, image.width, image.height);
           ctx.transform(...matrix);
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
@@ -2386,7 +2390,7 @@
           ctx.restore();
         }
         g.bounds = bounds;
-        renderDocument();
+        renderDocument(region);
         renderOverlay();
       }
       function moveKeyboard(e) {
