@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
 import { projection } from './camera.ts';
+import { mechanismDetail } from './mechanism-detail.ts';
 
 export function shape(s: EditorState, p: Part, alpha = 1) {
   const d = PARTS[p.kind];
@@ -77,6 +78,7 @@ export function shape(s: EditorState, p: Part, alpha = 1) {
     s.g.fill();
     s.g.fillRect(8, -2, d.w * 0.26, 4);
   }
+  mechanismDetail(s.g, p, p.id === s.selected);
   if (p.id && (p.id === s.selected || p.id === s.firstLink)) {
     s.g.strokeStyle = '#a9f3ba';
     s.g.lineWidth = 1.5 / s.scale;
