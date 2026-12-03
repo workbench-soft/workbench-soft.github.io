@@ -32,10 +32,20 @@ export async function verifySelectionMask(browser, url) {
     await page.locator('#color').fill('#ff0000');
     await page.locator('#opacity').fill('100');
     await drag(page, { x: 60, y: 60 }, { x: 650, y: 530 });
-    for (const [x, y] of [[140, 200], [260, 200], [500, 200], [450, 400]]) {
+    for (const [x, y] of [
+      [140, 200],
+      [260, 200],
+      [500, 200],
+      [450, 400],
+    ]) {
       assert.deepEqual(await pixel(page, x, y), red, 'selected interior ' + x + ',' + y);
     }
-    for (const [x, y] of [[200, 200], [350, 200], [405, 105], [360, 490]]) {
+    for (const [x, y] of [
+      [200, 200],
+      [350, 200],
+      [405, 105],
+      [360, 490],
+    ]) {
       assert.deepEqual(await pixel(page, x, y), white, 'excluded interior ' + x + ',' + y);
     }
     const partial = await page.locator('#image').evaluate((canvas) => {
@@ -51,7 +61,9 @@ export async function verifySelectionMask(browser, url) {
     await page.locator('#redo').click();
     assert.deepEqual(await pixel(page, 500, 200), red);
     assert.deepEqual(await pixel(page, 200, 200), white);
-    console.log('Combined rectangular, elliptical and freehand selection masks preserve holes, antialiasing and history');
+    console.log(
+      'Combined rectangular, elliptical and freehand selection masks preserve holes, antialiasing and history',
+    );
   } finally {
     await page.close();
   }
