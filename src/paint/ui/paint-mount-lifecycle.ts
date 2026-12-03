@@ -1,3 +1,7 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+
+const directPorts = new Set(['file-port', 'viewport-port', 'editor-status']);
+
 type Dispose = () => void;
 
 // A persisted page remains live in the back/forward cache.
@@ -27,8 +31,10 @@ export function connectPaintPort<T>(
   let attached = false;
   let disposed = false;
   let cleanup: Dispose | void;
+  let disconnect: Dispose | undefined;
   const stop = onPaintPageExit(lifetime, () => {
     disposed = true;
+    disconnect?.();
     target.removeEventListener(ready, request);
     cleanup?.();
   });
@@ -44,8 +50,13 @@ export function connectPaintPort<T>(
       target.dispatchEvent(new CustomEvent('paint:request-' + name, { detail: receive }));
     }
   }
-  target.addEventListener(ready, request);
-  request();
+  if (directPorts.has(name)) {
+    disconnect = awaitPaintPort<T>(target, name, receive);
+    if (disposed) disconnect();
+  } else {
+    target.addEventListener(ready, request);
+    request();
+  }
   return stop;
 }
 
