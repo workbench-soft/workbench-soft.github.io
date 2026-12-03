@@ -51,7 +51,7 @@ export function applyEdit(
   } else if (msg.t === 'link') {
     const a = parts.find((p) => p.id === msg.from);
     const b = parts.find((p) => p.id === msg.to);
-    const link = a && b ? makeConnection(a, b, links, level, makeId()) : undefined;
+    const link = a && b ? makeConnection(a, b, links, level, makeId(), parts) : undefined;
     if (link) {
       links.push(link);
       changed = true;

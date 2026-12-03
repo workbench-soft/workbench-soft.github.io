@@ -13,6 +13,7 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (signal === 'register') return 'Signal: ' + (active ? 'output on' : 'output off') + ' · previous tick';
   if (isStatefulSignal(signal)) {
     const state = active ? 'output on' : 'output off';
     if (signal === 'clock') return 'Signal: ' + state + ' · 1 Hz';

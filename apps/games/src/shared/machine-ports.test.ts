@@ -16,6 +16,7 @@ describe('Kinetic implicit ports v1', () => {
       let capacity = LIMIT;
       if (!spec.signal || spec.signal === 'sensor' || spec.signal === 'clock' || spec.signal === 'manual') capacity = 0;
       else if (
+        spec.signal === 'register' ||
         spec.signal === 'not' ||
         spec.timerTicks !== undefined ||
         ['edge', 'pulse', 'toggle', 'counter', 'debounce'].includes(spec.signal)

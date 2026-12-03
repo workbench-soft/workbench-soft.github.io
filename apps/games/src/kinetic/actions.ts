@@ -30,7 +30,7 @@ export function connectPart(s: EditorState, id: string) {
   } else if (s.firstLink) {
     const a = s.design.parts.find((p) => p.id === s.firstLink);
     const b = s.design.parts.find((p) => p.id === id);
-    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
+    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview', s.design.parts);
     if (!link)
       updateFeedback(
         'notice',
