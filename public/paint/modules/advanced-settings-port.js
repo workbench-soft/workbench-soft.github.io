@@ -10,6 +10,7 @@ export const advancedSettingIds = [
 ];
 
 export function bindAdvancedSettings(target) {
+  /** @type {Record<string, string | boolean>} */
   const state = {};
   const listeners = new Set();
   const effects = new Map();
