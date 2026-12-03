@@ -15,6 +15,7 @@ import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
+import { updateRejectedEdits } from './rejected-edits-ui.ts';
 
 export function inspector(s: EditorState) {
   updateSelection(s, (id) => {
@@ -33,6 +34,7 @@ export function inspector(s: EditorState) {
   updateTransport(s);
   updateCampaignJump(s);
   updateRoomAccess(s);
+  updateRejectedEdits(s);
   s.invalidate();
 }
 

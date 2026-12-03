@@ -40,7 +40,7 @@ export async function outboxSmoke(page: Page) {
     await guest.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
     await guest.waitForFunction(async () => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const request = indexedDB.open('kinetic-outbox-v1', 1);
+        const request = indexedDB.open('kinetic-outbox-v1');
         request.addEventListener('success', () => resolve(request.result), { once: true });
         request.addEventListener('error', () => reject(request.error), { once: true });
       });

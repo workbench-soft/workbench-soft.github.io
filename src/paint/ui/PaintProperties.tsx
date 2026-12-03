@@ -1,13 +1,15 @@
 import { PaintLayers } from './PaintLayers';
 import { PaintToolProperties } from './PaintToolProperties';
 import { PaintAlignmentSelection } from './PaintAlignmentSelection';
-
 import type { PropertyPanelControls, PropertyPresentationState } from './property-panel-types';
 
 export function PaintPropertyContents({
   controls,
   presentation,
-}: { controls?: PropertyPanelControls; presentation?: PropertyPresentationState }) {
+}: {
+  controls?: PropertyPanelControls;
+  presentation?: PropertyPresentationState;
+}) {
   return (
     <>
       <div className="eyebrow section-label">Instrument</div>
@@ -15,8 +17,13 @@ export function PaintPropertyContents({
       <p id="toolGuide" className="guide">{presentation?.guide ?? ''}</p>
       <div id="modifierHints" role="group" aria-label="Keyboard modifiers">
         {presentation?.hints.map(([modifier, key, label]) => (
-          <span key={modifier + key + label} data-modifier={modifier} data-active={String(presentation.modifiers[modifier])}>
-            <kbd>{key}</kbd>{label}
+          <span
+            key={modifier + key + label}
+            data-modifier={modifier}
+            data-active={String(presentation.modifiers[modifier])}
+          >
+            <kbd>{key}</kbd>
+            {label}
           </span>
         ))}
       </div>

@@ -61,3 +61,20 @@
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
+
+#rejected-edits-panel {
+  min-width: 0;
+}
+#rejected-edits-panel textarea {
+  width: 100%;
+  max-width: 100%;
+  color: inherit;
+  background: #202b39;
+  border: 1px solid #65798d;
+  font: inherit;
+  resize: vertical;
+}
+#rejected-edits-panel summary,
+#rejected-edits-panel button {
+  min-height: 44px;
+}
