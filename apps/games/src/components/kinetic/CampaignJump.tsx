@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { campaignAddress, campaignLevelId, campaignMax, type CampaignKind } from '../../kinetic/campaign-navigation.ts';
 
 type Props = { level: number; connected: boolean; onChoose: (level: number) => void };
@@ -7,7 +7,7 @@ export function CampaignJump({ level, connected, onChoose }: Props) {
   const initial = campaignAddress(level);
   const [kind, setKind] = useState<CampaignKind>(initial?.kind ?? 'power');
   const [number, setNumber] = useState(String(initial?.number ?? 1));
-  useEffect(() => {
+  useLayoutEffect(() => {
     const address = campaignAddress(level);
     if (!address) return;
     setKind(address.kind);
