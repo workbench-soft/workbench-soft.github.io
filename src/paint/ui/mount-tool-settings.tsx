@@ -10,7 +10,7 @@ function mount(port: ToolSettingsPort) {
   for (const id of Object.keys(state)) {
     const input = document.getElementById(id);
     const label = input?.closest('label');
-    if (!label || input.hasAttribute('data-paint-react')) return;
+    if (!input || !label || input.hasAttribute('data-paint-react')) return;
     slots[id] = label;
   }
   const focused = document.activeElement?.id;

@@ -14,7 +14,7 @@ describe('Paint module boundaries', () => {
 
   it('keeps React UI modules within the 100-line budget', () => {
     const ui = new URL('./ui/', import.meta.url);
-    for (const name of readdirSync(ui).filter((file) => /\\.tsx?$/.test(file))) {
+    for (const name of readdirSync(ui).filter((file) => /\.tsx?$/.test(file))) {
       expect(readFileSync(new URL(name, ui), 'utf8').trimEnd().split('\n').length, name).toBeLessThanOrEqual(100);
     }
   });

@@ -4,7 +4,8 @@ export function bindToolSettings(target, refreshSize, storage) {
   const inputs = [...rangeSettings, colorSetting, ...toggleSettings];
   const feather = target.getElementById('brushFeather');
   try {
-    feather.value = String(normalizeRange(rangeSettings[2], storage().getItem('paint-brush-feather')));
+    const setting = rangeSettings.find((item) => item.id === 'brushFeather');
+    feather.value = String(normalizeRange(setting, storage().getItem('paint-brush-feather')));
   } catch {
     // Private browsing can disable storage.
   }
