@@ -16,7 +16,11 @@ export function getLevel(index: number): Level | undefined {
   if (index >= -1 && index < FIRST_CAMPAIGN) return LEVELS[index];
   if (!isLevel(index)) return undefined;
   if (cachedIndex !== index) {
-    cached = isPowerLevel(index) ? powerRemix(index).level : index >= REMIX_START ? remixLevel(index).level : campaignLevel(index).level;
+    cached = isPowerLevel(index)
+      ? powerRemix(index).level
+      : index >= REMIX_START
+        ? remixLevel(index).level
+        : campaignLevel(index).level;
     cachedIndex = index;
   }
   return cached;
@@ -24,7 +28,9 @@ export function getLevel(index: number): Level | undefined {
 
 export function isLevel(value: unknown): value is number {
   return (
-    typeof value === 'number' && Number.isSafeInteger(value) && (value >= -1 ? value <= MAX_LEVEL : (isPowerLevel(value) || !!authoredAt(value)))
+    typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    (value >= -1 ? value <= MAX_LEVEL : isPowerLevel(value) || !!authoredAt(value))
   );
 }
 

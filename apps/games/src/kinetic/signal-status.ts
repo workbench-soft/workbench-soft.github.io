@@ -10,7 +10,12 @@ export function updateSignalStatus(s: EditorState) {
     const active = s.signals.has(part.id);
     const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
     const count = inputs.filter((link) => s.signals.has(link.from)).length;
-    const progress = signal === 'and' ? ' · ' + count + ' / 2 inputs active' : signal === 'or' ? ' · ' + count + ' / ' + inputs.length + ' inputs active' : '';
+    const progress =
+      signal === 'and'
+        ? ' · ' + count + ' / 2 inputs active'
+        : signal === 'or'
+          ? ' · ' + count + ' / ' + inputs.length + ' inputs active'
+          : '';
     text('signal-state', (active ? 'Signal: active' : 'Signal: waiting') + progress);
   }
 }

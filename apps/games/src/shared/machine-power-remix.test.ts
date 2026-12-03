@@ -11,7 +11,8 @@ function wins(index: number, solve: boolean) {
   const puzzle = powerRemix(index);
   if (solve) {
     for (const part of puzzle.solution) if (!applyEdit(design, index, { t: 'put', part })) throw Error('Inventory');
-    for (const [from, to] of puzzle.solutionWires ?? []) if (!applyEdit(design, index, { t: 'link', from, to })) throw Error('Wire budget');
+    for (const [from, to] of puzzle.solutionWires ?? [])
+      if (!applyEdit(design, index, { t: 'link', from, to })) throw Error('Wire budget');
   }
   const live = bodies(design);
   for (let i = 0; i < 900; i++) {

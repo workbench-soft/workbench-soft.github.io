@@ -3,7 +3,8 @@ import type { Authored } from './machine-puzzle-builder.ts';
 
 export const POWER_START = -1000000000000;
 export const POWER_COUNT = 100;
-export const isPowerLevel = (id: number) => Number.isSafeInteger(id) && id <= POWER_START && id >= -Number.MAX_SAFE_INTEGER + 1;
+export const isPowerLevel = (id: number) =>
+  Number.isSafeInteger(id) && id <= POWER_START && id >= -Number.MAX_SAFE_INTEGER + 1;
 const groups = [[8, 9, 10, 11], [12, 13], [14], [15, 16]] as const;
 
 export function powerRemix(index: number): Authored {
