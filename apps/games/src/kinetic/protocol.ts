@@ -10,8 +10,9 @@ export type Incoming =
       level: number;
       won: boolean;
       progress?: number[];
+      signals?: string[];
     }
-  | { t: 'frame'; live: Pose[]; progress?: number[] }
+  | { t: 'frame'; live: Pose[]; progress?: number[]; signals?: string[] }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }

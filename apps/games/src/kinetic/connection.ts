@@ -43,6 +43,7 @@ export function connect(s: EditorState) {
       applyState(s, msg);
     } else if (msg.t === 'frame') {
       updateGoalProgress(s, msg.progress);
+      s.signals = new Set(msg.signals ?? []);
       for (const [id, x, y, a] of msg.live) {
         const p = s.targets.get(id);
         if (p) Object.assign(p, { x, y, a });

@@ -17,6 +17,8 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.level !== msg.level) el<HTMLDetailsElement>('mission-hint').open = false;
   s.level = msg.level;
   s.won = msg.won;
+  s.signals = new Set(msg.signals ?? []);
+  if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
   updateCampaign(s);
   el('objective').hidden = s.level === -1;

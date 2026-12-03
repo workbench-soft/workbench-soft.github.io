@@ -15,6 +15,7 @@ export class EditorState {
   level = -1;
   won = false;
   goalProgress: number[] = [];
+  signals = new Set<string>();
   orbit = false;
   yaw = 0.32;
   pitch = 0.38;
