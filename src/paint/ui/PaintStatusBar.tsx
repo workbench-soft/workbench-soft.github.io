@@ -1,4 +1,4 @@
-import { Maximize, Minus, Plus } from 'lucide-react';
+import { ViewportButtons } from './ViewportControls';
 import type { ReactNode } from 'react';
 import { initialEditorStatus } from '../../../public/paint/modules/editor-status.js';
 
@@ -19,26 +19,7 @@ export function PaintStatusContents({
       </span>
       <span id="dimensions">{dimensions}</span>
       <div className="zoom-controls">
-        {controls ?? (
-          <>
-            <button id="minus" type="button" aria-label="Zoom out">
-              <Minus aria-hidden="true" />
-            </button>
-            <button id="zoom" type="button" title="Actual size (100%)" aria-label="Actual size">
-              100%
-            </button>
-            <button id="plus" type="button" aria-label="Zoom in">
-              <Plus aria-hidden="true" />
-            </button>
-            <button id="wheelMode" type="button" title="Change wheel navigation mode">
-              Wheel: Zoom
-            </button>
-            <button id="fit" type="button" aria-label="Fit" title="Fit">
-              <Maximize aria-hidden="true" />
-              <span>Fit</span>
-            </button>
-          </>
-        )}
+        {controls ?? <ViewportButtons />}
       </div>
     </>
   );
