@@ -26,8 +26,10 @@ export async function librarySmoke(page: Page) {
   await hamster.click();
   await collection.selectOption('recent');
   await hamster.waitFor({ state: 'visible' });
+  await page.locator('#grid-snap').selectOption('24');
   await page.reload();
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  assert.equal(await page.locator('#grid-snap').inputValue(), '24');
   await collection.selectOption('favorites');
   await hamster.waitFor({ state: 'visible' });
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
