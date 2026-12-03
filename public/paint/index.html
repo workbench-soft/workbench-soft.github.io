@@ -3950,7 +3950,7 @@
               else $('upscaleProgress').removeAttribute('value');
             }
           };
-          worker.onerror = () => {
+          worker.onerror = worker.onmessageerror = () => {
             if (upscaleJob !== job) return;
             stopUpscale();
             discardUpscaleResult();
