@@ -13,7 +13,6 @@ const TIMEOUT_NOTICE = {
   t: 'notice',
   message: 'Time limit reached. Reset the machine or edit your design to try again.',
 };
-
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
