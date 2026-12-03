@@ -1,4 +1,5 @@
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
+import { isHoistType } from './machine-hoist-rules.ts';
 import { validRopeLength } from './machine-rope-rules.ts';
 
 export const BLUEPRINT_SCHEMA_VERSION = 1;
@@ -27,7 +28,7 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
       type === 'wire' ||
       type === 'gear' ||
       type === 'belt' ||
-      (type === 'rope' && validRopeLength(length)))
+      ((type === 'rope' || isHoistType(type)) && validRopeLength(length)))
   );
 }
 

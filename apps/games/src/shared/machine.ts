@@ -5,7 +5,7 @@ export { PARTS };
 export type Kind = keyof typeof PARTS;
 export type Part = { id: string; kind: Kind; x: number; y: number; a: number };
 export type Body = Part & { vx: number; vy: number; spin: number };
-export type Link = { id: string; from: string; to: string; length: number; type?: 'wire' | 'gear' | 'belt' | 'rope' };
+export type Link = { id: string; from: string; to: string; length: number; type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' };
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;
 export const WORLD = 8192;
