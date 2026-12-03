@@ -12,6 +12,13 @@ describe('Paint module boundaries', () => {
     }
   });
 
+  it('keeps React UI modules within the 100-line budget', () => {
+    const ui = new URL('./ui/', import.meta.url);
+    for (const name of readdirSync(ui).filter((file) => /\\.tsx?$/.test(file))) {
+      expect(readFileSync(new URL(name, ui), 'utf8').trimEnd().split('\n').length, name).toBeLessThanOrEqual(100);
+    }
+  });
+
   it('keeps stylesheet sources within the 100-line budget', () => {
     const styles = new URL('./styles/', import.meta.url);
     for (const name of readdirSync(styles).filter((file) => file.endsWith('.css'))) {

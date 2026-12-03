@@ -839,6 +839,7 @@
       import { publishLayerPort } from './modules/layer-command-port.js';
       import { publishLayerControls } from './modules/layer-controls-port.js';
       import { publishToolPalette } from './modules/tool-palette-port.js';
+      import { bindToolSettings } from './modules/tool-settings-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -4036,31 +4037,7 @@
         if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
         b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
       }
-      try {
-        $('brushFeather').value = localStorage.getItem('paint-brush-feather') ?? '0';
-        $('brushFeatherValue').textContent = $('brushFeather').value + '%';
-      } catch {
-        // Private browsing can disable storage; the control still works.
-      }
-      for (const [id, suffix] of [
-        ['size', ' px'],
-        ['opacity', '%'],
-        ['feather', '%'],
-        ['brushFeather', '%'],
-        ['inpaintFeather', ' px'],
-        ['tolerance', ''],
-      ])
-        $(id).addEventListener('input', () => {
-          $(id + 'Value').textContent = $(id).value + suffix;
-          if (id === 'size') refreshCloneIndicators();
-          if (id === 'brushFeather') {
-            try {
-              localStorage.setItem('paint-brush-feather', $(id).value);
-            } catch {
-              // Storage is optional.
-            }
-          }
-        });
+      bindToolSettings(document, refreshCloneIndicators, () => localStorage);
       bindFileCommands(
         {
           newButton: $('new'),
