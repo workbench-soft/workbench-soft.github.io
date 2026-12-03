@@ -18,7 +18,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.textBaseline = 'middle';
     g.fillText(d.signal.toUpperCase(), 0, 0);
   } else if (d.signal === 'sensor') {
-    g.setLineDash([4, 3]);
+    g.setLineDash(d.sensorMode === 'momentary' ? [] : [4, 3]);
     g.beginPath();
     g.moveTo(-d.w / 2 + 5, 0);
     g.lineTo(d.w / 2 - 5, 0);
