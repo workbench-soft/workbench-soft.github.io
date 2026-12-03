@@ -8,6 +8,7 @@ export type Goal = {
   x: number;
   y: number;
   via?: Kind | readonly Kind[];
+  viaIds?: readonly string[];
   evidence?: GoalEvidence;
   tolerance?: GoalTolerance;
   maxSpeed?: number;
