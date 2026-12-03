@@ -1,5 +1,6 @@
 import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
+import type { Participant } from '../shared/machine-participant.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -18,4 +19,5 @@ export type Incoming =
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }
-  | { t: 'leave' | 'welcome'; id: string };
+  | { t: 'leave'; id: string }
+  | { t: 'welcome'; id: string; member?: Participant };
