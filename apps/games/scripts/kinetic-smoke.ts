@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
+import { precisionSmoke } from './kinetic-precision-smoke.ts';
 import { inverterSmoke } from './kinetic-inverter-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
@@ -45,6 +46,7 @@ try {
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
+  await precisionSmoke(a, b);
   const idleFrames = await a.evaluate(async () => {
     let count = 0;
     const original = window.requestAnimationFrame;

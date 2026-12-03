@@ -37,6 +37,9 @@ export function applyEdit(
     design.parts = parts.filter((p) => p.id !== msg.id);
     design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id && l.id !== msg.id);
     changed = design.parts.length !== parts.length || design.links.length !== links.length;
+  } else if (msg.t === 'unlink' && typeof msg.id === 'string') {
+    design.links = links.filter((l) => l.id !== msg.id);
+    changed = design.links.length !== links.length;
   } else if (msg.t === 'disconnect' && typeof msg.id === 'string') {
     design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id);
     changed = design.links.length !== links.length;

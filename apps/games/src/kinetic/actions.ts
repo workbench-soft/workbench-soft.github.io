@@ -21,7 +21,8 @@ export function place(s: EditorState, x: number, y: number) {
   if (s.send({ t: 'put', part })) s.selected = part.id;
 }
 export function connectPart(s: EditorState, id: string) {
-  if (!id || s.running || !s.connected || !canConnect(s.design.links, s.level)) return;
+  if (!id || s.running || !s.connected) return;
+  if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
   if (s.firstLink === id) {
     s.firstLink = '';
     text('notice', 'Connection cancelled.');
