@@ -2,12 +2,13 @@
  * @typedef {{id: string, name?: string, updated: number}} RecentEntry
  * @typedef {{entries: RecentEntry[], busy: boolean}} RecentRowsState
  */
-export function publishRecentRows(target) {
+export function publishRecentRows(target, runAction) {
   /** @type {RecentRowsState} */
   let state = { entries: [], busy: false };
   const listeners = new Set();
   const port = {
     getState: () => state,
+    runAction,
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

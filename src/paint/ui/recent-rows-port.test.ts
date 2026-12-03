@@ -4,10 +4,14 @@ import { publishRecentRows } from '../../../public/paint/modules/recent-rows-por
 describe('Paint recent rows UI boundary', () => {
   it('publishes visible entries and busy state independently, with unsubscribe', () => {
     const target = new EventTarget();
-    const published = publishRecentRows(target);
+    const runAction = vi.fn(async () => {});
+    const published = publishRecentRows(target, runAction);
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-recent-rows', { detail: receive }));
     const port = receive.mock.calls[0][0];
+    expect(port.runAction).toBe(runAction);
+    void port.runAction('open', 'a');
+    expect(runAction).toHaveBeenCalledExactlyOnceWith('open', 'a');
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     const entries = [{ id: 'a', name: 'Ink', updated: 1 }];

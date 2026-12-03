@@ -12,7 +12,7 @@ export function installRecentProjects() {
     const store = createStore(() => port.getState());
     const root = createRoot(list);
     list.setAttribute('data-paint-react', '');
-    flushSync(() => root.render(<RecentProjects store={store} />));
+    flushSync(() => root.render(<RecentProjects store={store} runAction={port.runAction} />));
     const unsubscribe = port.subscribe((state) => flushSync(() => store.setState(state)));
     function dispose(event: PageTransitionEvent) {
       if (event.persisted) return;
