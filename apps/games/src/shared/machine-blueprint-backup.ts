@@ -32,7 +32,11 @@ export function decodeBackup(value: unknown): BlueprintBackup {
   // Whitelist portable fields. No room credentials, receipts, live state or victory.
   const parts = b.design.parts.map(({ id, kind, x, y, a }) => ({ id, kind, x, y, a }));
   const links = b.design.links.map(({ id, from, to, length, type }) => ({
-    id, from, to, length, ...(type ? { type } : {}),
+    id,
+    from,
+    to,
+    length,
+    ...(type ? { type } : {}),
   }));
   return {
     schemaVersion: 1,
