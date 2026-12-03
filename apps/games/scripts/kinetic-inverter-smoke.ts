@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
 export async function inverterSmoke(a: Page, b: Page) {
+  const volume = a.locator('#sound-volume');
+  await volume.fill('35');
+  assert.equal(await volume.inputValue(), '35');
+  assert.equal(await b.locator('#sound-volume').inputValue(), '100');
   await a.locator('#sound').click();
   assert.equal(await a.locator('#sound').getAttribute('aria-pressed'), 'true');
   assert.equal(await b.locator('#sound').getAttribute('aria-pressed'), 'false');
@@ -26,7 +30,9 @@ export async function inverterSmoke(a: Page, b: Page) {
   await a.locator('#victory').waitFor({ state: 'visible' });
   await a.reload();
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  assert.equal(await volume.inputValue(), '35');
   assert.equal(await a.locator('#sound').getAttribute('aria-pressed'), 'true');
   await a.locator('#sound').click();
   assert.equal(await a.locator('#sound').getAttribute('aria-pressed'), 'false');
+  await volume.fill('100');
 }
