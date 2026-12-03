@@ -786,6 +786,7 @@
       import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
       import { createCloneStamp } from './modules/clone-stamp.js';
       import { modifierHints } from './modules/modifier-hints.js';
+      import { createViewportMotion } from './modules/viewport-motion.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -835,6 +836,21 @@
         history = [],
         future = [],
         space = false;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const viewportMotion = createViewportMotion({
+        request: (callback) => requestAnimationFrame(callback),
+        cancel: (frame) => cancelAnimationFrame(frame),
+        now: () => performance.now(),
+        reduced: () => reducedMotion.matches,
+        move: (dx, dy) => {
+          const x = viewX,
+            y = viewY;
+          panTo(x + dx, y + dy);
+          if (!gesture && (x !== viewX || y !== viewY)) flushView();
+          return { x: viewX - x, y: viewY - y };
+        },
+      });
+      document.addEventListener('pointerdown', () => viewportMotion.stop(), true);
       let lastNonMoveTool = 'brush';
       let altReturnTool = null;
       let smartSelectionLayer = null;
@@ -1543,6 +1559,7 @@
       }
       function setZoom(z, anchor = viewCenter(), destination = anchor) {
         if (gesture || (touchNavigation && !pinch) || !Number.isFinite(z)) return;
+        viewportMotion.stop();
         const next = Math.max(0.01, Math.min(8, z));
         if (next === zoom && anchor.x === destination.x && anchor.y === destination.y) return;
         const ratio = next / zoom;
@@ -1577,7 +1594,7 @@
         if (now - lastWheelAt > 180) wheelAxis = Math.abs(dx) > Math.abs(dy) ? 'pan' : 'zoom';
         lastWheelAt = now;
         if (!modified && (wheelMode === 'pan' || e.shiftKey || wheelAxis === 'pan')) {
-          panTo(viewX - (e.shiftKey ? dx || dy : dx), viewY - (e.shiftKey ? 0 : dy));
+          viewportMotion.scroll(-(e.shiftKey ? dx || dy : dx), -(e.shiftKey ? 0 : dy));
         } else {
           const delta = Math.max(-240, Math.min(240, dy));
           const sensitivity = modified ? 0.004 : 0.002;
@@ -1585,6 +1602,7 @@
         }
       }
       function fit() {
+        viewportMotion.stop();
         viewportWidth = viewport.clientWidth;
         viewportHeight = viewport.clientHeight;
         const inset = $('rulersEnabled').checked ? 24 : 0;
@@ -1606,6 +1624,7 @@
         const w = viewport.clientWidth,
           h = viewport.clientHeight;
         if (!w || !h || (w === viewportWidth && h === viewportHeight)) return;
+        viewportMotion.stop();
         if (fitMode) fit();
         else {
           viewX += (w - viewportWidth) / 2;
@@ -2468,6 +2487,7 @@
         const raw = point(e);
         if (tool === 'hand' || space || e.button === 1 || !stage.contains(e.target)) {
           e.preventDefault();
+          viewportMotion.begin();
           gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
           refreshCloneIndicators();
           viewport.setPointerCapture(e.pointerId);
@@ -2571,7 +2591,7 @@
             g.y = previousEvent.clientY;
           }
           const p = directionalPoint(g, raw, e.shiftKey, g.last);
-          panTo(viewX + p.x - g.x, viewY + p.y - g.y);
+          viewportMotion.drag(p.x - g.x, p.y - g.y);
           g.x = p.x;
           g.y = p.y;
           g.last = p;
@@ -2710,6 +2730,8 @@
           else if (e.pointerType !== 'touch') clonePointer = { clientX: e.clientX, clientY: e.clientY };
           flushView();
           resizeViewport();
+          if (cancel) viewportMotion.stop();
+          else viewportMotion.release();
           return;
         }
         refreshCloneIndicators();
@@ -2844,6 +2866,7 @@
         if (!viewFrame) refreshCloneIndicators();
       });
       function cancelNavigation() {
+        viewportMotion.stop();
         const captured = new Set(touches.keys());
         if (gesture) {
           captured.add(gesture.pointerId);
@@ -4076,13 +4099,14 @@
         if (!gesture && !touches.size && (e.target === stage || space) && key.startsWith('arrow')) {
           e.preventDefault();
           const step = e.shiftKey ? 120 : 40;
-          panTo(
-            viewX + (key === 'arrowleft' ? step : key === 'arrowright' ? -step : 0),
-            viewY + (key === 'arrowup' ? step : key === 'arrowdown' ? -step : 0),
+          viewportMotion.scroll(
+            key === 'arrowleft' ? step : key === 'arrowright' ? -step : 0,
+            key === 'arrowup' ? step : key === 'arrowdown' ? -step : 0,
           );
           return;
         }
         if (key === 'escape') {
+          viewportMotion.stop();
           if (gesture || touches.size) {
             cancelNavigation();
             return;
@@ -4128,6 +4152,7 @@
       });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
+          viewportMotion.stop();
           if (!gesture) settleOpacity();
           void flushRecovery();
         } else refreshRecoveryDrafts().catch(recoveryError);
