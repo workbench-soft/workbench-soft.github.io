@@ -6,7 +6,17 @@ import { startPaintServer } from './paint-browser-server.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
-const { server, url } = await startPaintServer();
+const { server, url } = await startPaintServer({
+  instrumentWorker(source) {
+    const anchor = 'const mask = bestObjectMask(masks.data, outputs.iou_scores.data, w, h, x, y);';
+    assert.ok(source.includes(anchor), 'candidate diagnostic injection anchor');
+    return source.replace(
+      anchor,
+      'self.postMessage({ id, phase: "candidates", candidates: masks.data, scores: outputs.iou_scores.data });\n    ' +
+        anchor,
+    );
+  },
+});
 const root = process.env.PAINT_PHOTO_FIXTURES;
 const png = async (file) => 'data:image/png;base64,' + (await readFile(join(root, file))).toString('base64');
 let browser;
@@ -77,12 +87,33 @@ try {
         const worker = new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' });
         try {
           return await new Promise((resolve, reject) => {
+            const candidateMetrics = [];
             const timeout = setTimeout(() => reject(new Error('Photo inference timed out')), 180000);
             worker.onerror = (event) => {
               clearTimeout(timeout);
               reject(new Error(event.message));
             };
             worker.onmessage = ({ data }) => {
+              if (data.phase === 'candidates') {
+                for (let c = 0; c < data.scores.length; c++) {
+                  let intersection = 0;
+                  let union = 0;
+                  let area = 0;
+                  for (let i = 0; i < ids.length; i++) {
+                    const expected = ids[i] === largest;
+                    const actual = Boolean(data.candidates[c * ids.length + i]);
+                    if (actual) area++;
+                    if (actual && expected) intersection++;
+                    if (actual || expected) union++;
+                  }
+                  candidateMetrics.push({
+                    score: data.scores[c],
+                    area,
+                    iou: union ? intersection / union : 0,
+                    containsPrompt: Boolean(data.candidates[c * ids.length + point]),
+                  });
+                }
+              }
               if (data.phase) return;
               clearTimeout(timeout);
               let intersection = 0;
@@ -101,6 +132,7 @@ try {
                 expectedSize: ids.length,
                 prompt: mask?.[point] ?? 0,
                 iou: union ? intersection / union : 0,
+                candidates: candidateMetrics,
                 x,
                 y,
               });
