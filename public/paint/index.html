@@ -244,7 +244,7 @@
             <path d="m9 12 3-5 3 5-3 5z" /></svg
           ><span>Smart select</span><kbd>Q</kbd>
         </button>
-        <button id="aiInpaint" aria-label="Inpainting and generative fill" title="Inpainting and generative fill">
+        <button id="aiInpaint" data-tool="inpaint" aria-pressed="false" aria-label="Inpaint brush · I" title="Inpaint brush · I">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -490,6 +490,21 @@
             <option value="subtract">Subtract</option>
           </select>
         </label>
+        <div id="inpaintOptions" hidden>
+          <label>Mask mode
+            <select id="inpaintMaskMode">
+              <option value="add">Add to mask</option>
+              <option value="subtract">Erase from mask</option>
+              <option value="move">Move mask</option>
+            </select>
+          </label>
+          <label>Edge feather
+            <input id="inpaintFeather" type="range" min="0" max="64" value="8" />
+            <output id="inpaintFeatherValue">8 px</output>
+          </label>
+          <button id="inpaintOpen" type="button">Edit prompt / generate</button>
+          <button id="inpaintClear" type="button">Clear mask</button>
+        </div>
         <label id="brushFeatherOption">
           Feather
           <input id="brushFeather" type="range" min="0" max="100" value="0" /><output id="brushFeatherValue">0%</output>
@@ -774,6 +789,8 @@
         refreshDragModifiers as refreshGestureModifiers,
       } from './modules/gesture-modifiers.js';
       import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
+      import { beginMaskGesture, strokeMask, previewMaskStroke, previewMaskTransform, restoreMask, featherMask } from './modules/inpaint-mask.js';
+      import { showInpaintPopover } from './modules/inpaint-popover.js';
       import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
       import { upscalePlan } from './modules/upscale-plan.js';
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
@@ -1668,13 +1685,13 @@
         cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
         const hover = hoverPoint();
-        const raw = clonePointer && active ? point(clonePointer) : null;
-        const p = raw && gesture?.kind === 'clone' ? gesture.last : (hover ?? raw);
+        const raw = clonePointer && (active || (tool === 'inpaint' && $('inpaintMaskMode').value !== 'move')) ? point(clonePointer) : null;
+        const p = raw && ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.last : (hover ?? raw);
         const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
         const panning = space || gesture?.kind === 'pan' || touchNavigation;
         cursor.hidden = !inside || panning || !!hover;
         anchor.hidden = !active || !source;
-        const diameter = gesture?.kind === 'clone' ? gesture.width : value('size');
+        const diameter = ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.width : value('size');
         if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
         if (!anchor.hidden) {
           const sample =
@@ -1694,7 +1711,7 @@
               ? localPoint({ clientX: gesture.last.x, clientY: gesture.last.y })
               : { x: viewX + (hover ?? gesture.last).x * zoom, y: viewY + (hover ?? gesture.last).y * zoom };
           const width =
-            hover && ['brush', 'pencil', 'eraser', 'clone'].includes(tool)
+            hover && ['brush', 'pencil', 'eraser', 'clone', 'inpaint'].includes(tool)
               ? tool === 'pencil'
                 ? Math.min(3, value('size'))
                 : value('size')
@@ -1718,7 +1735,7 @@
         }
       }
       function syncTemporaryTool() {
-        if (gesture || touches.size) return;
+        if (gesture || touches.size || tool === 'inpaint') return;
         if (altHeld && altReturnTool === null) {
           altReturnTool = tool;
           choose(tool === 'transform' ? lastNonMoveTool : 'transform', true);
@@ -1745,7 +1762,7 @@
       function trackClonePointer(e) {
         clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
         syncModifiers(e);
-        if (!gesture && (tool === 'clone' || shiftHeld || hoverLock.axis)) scheduleHoverRefresh();
+        if (!gesture && (['clone', 'inpaint'].includes(tool) || shiftHeld || hoverLock.axis)) scheduleHoverRefresh();
       }
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
@@ -1760,9 +1777,10 @@
         $('sample').textContent = sampling ? 'Cancel sampling' : 'Set source';
         $('sample').setAttribute('aria-pressed', String(sampling));
         const drawing = !selections.has(tool) && !['wand', 'hand', 'smart', 'transform'].includes(tool);
-        $('colorOption').hidden = !drawing || tool === 'clone' || tool === 'eraser';
+        $('colorOption').hidden = !drawing || ['clone', 'eraser', 'inpaint'].includes(tool);
         $('sizeOption').hidden = !drawing;
-        $('opacityOption').hidden = !drawing;
+        $('opacityOption').hidden = !drawing || tool === 'inpaint';
+        $('inpaintOptions').hidden = tool !== 'inpaint';
         $('textOptions').hidden = tool !== 'text';
         $('selectionModeOption').hidden = !selections.has(tool) && !['wand', 'smart'].includes(tool);
         $('smartControls').hidden = tool !== 'smart';
@@ -1776,6 +1794,10 @@
       }
       function choose(t, temporary = false) {
         if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
+        if (tool === 'inpaint' && t !== 'inpaint') {
+          if (aiDialog.open && aiFloating) cancelAi();
+          clearMask();
+        }
         if (!temporary && t !== 'transform') lastNonMoveTool = t;
         const keepRecognition =
           temporary && smartPending && ['smart', 'transform'].includes(tool) && ['smart', 'transform'].includes(t);
@@ -1800,7 +1822,10 @@
         renderOverlay();
       }
       function refreshSelectionActions() {
-        const available = Boolean(selected && selectionBounds && canEdit());
+        const available = Boolean(selected && selectionBounds && canEdit() && tool !== 'inpaint');
+        $('inpaintOpen').disabled = !selected;
+        $('inpaintClear').disabled = !selected;
+        $('clear').disabled = tool === 'inpaint';
         $('liftCopy').disabled = $('liftCut').disabled = !available;
         $('liftFill').disabled = !available;
         $('liftColor').disabled = !available || !$('liftFill').checked;
@@ -1843,12 +1868,12 @@
       }
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
-        const b = gesture?.kind === 'resize' ? gesture.target : selectionBounds;
+        const b = gesture?.kind === 'resize' || gesture?.kind === 'inpaintMaskTransform' ? gesture.target || gesture.bounds : selectionBounds;
         handles.hidden =
           !b ||
-          !(selections.has(tool) || ['wand', 'smart'].includes(tool)) ||
+          !(selections.has(tool) || ['wand', 'smart', 'inpaint'].includes(tool)) ||
           touchNavigation ||
-          (!!gesture && gesture.kind !== 'resize');
+          (!!gesture && !['resize', 'inpaintMaskTransform'].includes(gesture.kind));
         if (handles.hidden) return;
         for (const handle of handles.querySelectorAll('[data-corner]')) {
           const corner = handle.dataset.corner;
@@ -2480,6 +2505,26 @@
           : e.target;
         if (hover && !stage.contains(target)) return;
         const handle = target.closest('[data-corner]');
+        if (tool === 'inpaint') {
+          if (!canEdit() || aiRequest) {
+            say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
+            return;
+          }
+          const mode = $('inpaintMaskMode').value;
+          const corner = handle?.dataset.corner;
+          const b = selectionBounds;
+          if ((corner || mode === 'move') && (!b || (!corner &&
+              (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)))) return;
+          gesture = beginMaskGesture(mask, layer, b, p, mode, corner, value('size'));
+          gesture.pointerId = e.pointerId;
+          stage.setPointerCapture(e.pointerId);
+          if (gesture.kind === 'inpaintBrush') {
+            selected = true;
+            strokeMask(gesture, layer, p);
+            paintGesture(gesture);
+          }
+          return;
+        }
         if (handle && e.button === 0) {
           smartRequest++;
           if (smartPending) finishSmart('Recognition cancelled.');
@@ -2578,6 +2623,16 @@
           return;
         }
         let p = offsetPoint(point(e), g.pointerOffset);
+        if (g.kind === 'inpaintBrush') {
+          strokeMask(g, layer, directionalPoint(g, p, e.shiftKey, g.last));
+          if (!deferPreview) paintGesture(g);
+          return;
+        }
+        if (g.kind === 'inpaintMaskTransform') {
+          previewMaskTransform(g, mask, p, resizeGeometry, e);
+          renderOverlay();
+          return;
+        }
         if (g.kind === 'transform') {
           if (g.handle < 0 && !g.rotate) p = directionalPoint(g, p, e.shiftKey, g.start);
           moveTransform(g, p, e.shiftKey, e.altKey);
@@ -2634,6 +2689,11 @@
         if (!deferPreview) paintGesture(g);
       }
       function paintGesture(g) {
+        if (g.kind === 'inpaintBrush') {
+          previewMaskStroke(g, mask, layer);
+          renderOverlay();
+          return;
+        }
         if (selections.has(g.kind)) {
           renderOverlay();
           oc.save();
@@ -2697,6 +2757,17 @@
         }
         gesture = null;
         alignment.guides(null, zoom);
+        if (g.kind === 'inpaintBrush' || g.kind === 'inpaintMaskTransform') {
+          if (cancel) restoreMask(g, mask);
+          clearLayer();
+          selected = true;
+          updateSelectionBounds();
+          renderOverlay();
+          refreshCloneIndicators();
+          resizeViewport();
+          if (!cancel && selected) openAi(true);
+          return;
+        }
         if (cancel || e.pointerType === 'touch') {
           clonePointer = null;
           hoverLock.axis = null;
@@ -2900,6 +2971,7 @@
       });
       viewport.addEventListener('contextmenu', (e) => e.preventDefault());
       function deleteSelection() {
+        if (tool === 'inpaint') { clearMask(); return; }
         if (gesture || !selected) {
           say('Select an area before deleting.');
           return;
@@ -3021,6 +3093,7 @@
       }
       const aiDialog = $('aiDialog');
       let aiRequest = null;
+      let aiFloating = false;
       let aiStatusRequest = null;
       function aiStatus(message) {
         $('aiStatus').textContent = message;
@@ -3083,7 +3156,7 @@
         $('aiGenerate').textContent = gemini ? 'Generate' : 'Repair';
         $('aiGenerate').disabled = Boolean(aiRequest) || (gemini && $('aiGeminiOption').disabled);
       }
-      function openAi() {
+      function openAi(floating = false) {
         if (gesture || touches.size || loadingProject || aiDialog.open) return;
         if (!canEdit()) {
           say('Select a visible, unlocked layer to edit.');
@@ -3104,7 +3177,14 @@
         updateAiMode();
         space = false;
         setAltHeld(false);
-        aiDialog.showModal();
+        aiFloating = floating === true;
+        if (aiFloating) {
+          const box = stage.getBoundingClientRect();
+          showInpaintPopover(aiDialog, $('aiTitle'), {
+            x: box.left + (selectionBounds.x + selectionBounds.w) * zoom + 12,
+            y: box.top + selectionBounds.y * zoom,
+          });
+        } else aiDialog.showModal();
         if (location.hostname !== '127.0.0.1') return;
         const controller = new AbortController();
         aiStatusRequest = controller;
@@ -3114,7 +3194,10 @@
               throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
             if (aiStatusRequest === controller && aiDialog.open) {
               $('aiGeminiOption').disabled = false;
-              if (!aiRequest) updateAiMode();
+              if (!aiRequest) {
+                if (aiFloating && $('aiMode').value === 'local') $('aiMode').value = 'gemini';
+                updateAiMode();
+              }
             }
           })
           .catch((error) => {
@@ -3136,8 +3219,9 @@
         aiDialog.close();
       }
       $('aiMode').onchange = updateAiMode;
-      $('aiInpaint').onclick = openAi;
-      $('aiFillSelection').onclick = openAi;
+      $('inpaintOpen').onclick = () => openAi(true);
+      $('inpaintClear').onclick = () => clearMask();
+      $('aiFillSelection').onclick = () => openAi();
       $('aiCancel').onclick = cancelAi;
       aiDialog.addEventListener('cancel', (event) => {
         event.preventDefault();
@@ -3146,6 +3230,7 @@
       $('aiForm').onsubmit = async (event) => {
         event.preventDefault();
         if (aiRequest || gesture || $('aiGenerate').disabled) return;
+        if (!selected || !selectionBounds) { aiStatus('Paint a mask first.'); return; }
         const gemini = $('aiMode').value === 'gemini';
         const prompt = $('aiPrompt').value.trim();
         if (gemini && (!prompt || $('aiGeminiOption').disabled || location.hostname !== '127.0.0.1')) return;
@@ -3166,6 +3251,7 @@
             selection = mc.getImageData(0, 0, w, h),
             bounds = aiSelectionBounds(selection.data, w, h);
           if (!bounds) throw new Error('The selection is empty.');
+          const coverage = aiFloating ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data : selection.data;
           const texture = $('aiMode').value === 'texture';
           const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
           const side = Math.max(bounds.width, bounds.height) + pad * 2;
@@ -3265,7 +3351,7 @@
             for (let col = 0; col < patch.width; col++) {
               const i = (row * patch.width + col) * 4,
                 maskIndex = ((row + bounds.top) * w + col + bounds.left) * 4;
-              blendMaskedPixel(original.data, i, resultPixels.data, i, selection.data[maskIndex + 3] / 255);
+              blendMaskedPixel(original.data, i, resultPixels.data, i, coverage[maskIndex + 3] / 255);
             }
           prepareEdit();
           replaceActive({ text: null });
@@ -3880,6 +3966,7 @@
         b.addEventListener('click', (e) => {
           choose(b.dataset.tool);
           if (e.detail > 0) stage.focus({ preventScroll: true });
+          if (b.dataset.tool === 'inpaint' && selected) openAi(true);
         });
       }
       try {
@@ -3893,6 +3980,7 @@
         ['opacity', '%'],
         ['feather', '%'],
         ['brushFeather', '%'],
+        ['inpaintFeather', ' px'],
         ['tolerance', ''],
       ])
         $(id).addEventListener('input', () => {
@@ -4006,7 +4094,7 @@
       document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
-        if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
+        if ((aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
         if (key === 'alt' && !exportDialog.open && !e.target.closest('input,textarea,select,[contenteditable]')) {
           e.preventDefault();
           syncModifiers(e);
