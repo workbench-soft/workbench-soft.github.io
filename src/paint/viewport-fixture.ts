@@ -1,0 +1,77 @@
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { createViewportMotion } from '../../public/paint/modules/viewport-motion.js';
+
+export const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const altKey'));
+
+export function setup(reducedMotion = true) {
+  const frames = new Map<number, (time?: number) => void>();
+  const stage = { style: {}, dataset: {} };
+  const labels = {
+    zoom: { textContent: '' },
+    dimensions: { textContent: '' },
+    rasterSurface: { style: {}, dataset: {} },
+    minus: { disabled: false },
+    plus: { disabled: false },
+    rulersEnabled: { checked: false },
+    guidesEnabled: { checked: false },
+    addGuide: {},
+    clearGuides: {},
+  };
+  const viewport = { clientWidth: 1200, clientHeight: 800, getBoundingClientRect: () => ({ left: 100, top: 50 }) };
+  let frameId = 0;
+  let time = 0;
+  const api = runInNewContext(
+    `
+    let zoom = 1, viewX = 0, viewY = 0, viewFrame = 0, fitMode = true;
+    let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
+    let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
+    const touches = new Map();
+    const hoverLock = { axis: null };
+    let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
+    const viewportMotion = createViewportMotion({
+      request: requestAnimationFrame, cancel: cancelAnimationFrame, now: clock, reduced: () => reducedMotion,
+      move: (dx, dy) => {
+        const x = viewX, y = viewY;
+        panTo(x + dx, y + dy, !gesture && !touchNavigation);
+        return { x: viewX - x, y: viewY - y };
+      },
+    });
+    ${viewportCode}
+    fit();
+    ({ setZoom, panTo, fit, actualSize, point, wheelNavigation, resizeViewport, state: () => ({ zoom, viewX, viewY, fitMode }),
+      setGesture: (value) => { gesture = value; }, setWheelMode: (value) => { wheelMode = value; } });
+    `,
+    {
+      createViewportMotion,
+      reducedMotion,
+      clock: () => time,
+      image: { width: 960, height: 600 },
+      viewport,
+      stage,
+      $: (key: keyof typeof labels) => labels[key],
+      refreshCloneIndicators: () => {},
+      refreshSelectionHandles: () => {},
+      refreshTransformFrame: () => {},
+      refreshSmartCursor: () => {},
+      alignment: { rulers: () => {}, guides: () => {} },
+      manualGuides: { render: () => {} },
+      requestAnimationFrame: (callback: (time?: number) => void) => {
+        frames.set(++frameId, callback);
+        return frameId;
+      },
+      cancelAnimationFrame: (id: number) => frames.delete(id),
+      ResizeObserver: class {
+        observe() {}
+      },
+    },
+  );
+  function step(ms = 16) {
+    time += ms;
+    const pending = [...frames.values()];
+    frames.clear();
+    for (const callback of pending) callback(time);
+  }
+  return { api, frames, stage, labels, viewport, step };
+}
