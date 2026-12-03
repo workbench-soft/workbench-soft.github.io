@@ -5,15 +5,16 @@ export async function verifyInpaintWorker(page) {
     () =>
       new Promise((resolve, reject) => {
         const worker = new Worker('/paint/inpaint-worker.js', { type: 'module' });
-        worker.onmessage = ({ data }) => {
+        const finish = (error, result) => {
+          clearTimeout(timer);
           worker.terminate();
-          if (data.error) reject(new Error(data.error));
-          else resolve([...data.result]);
+          if (error) reject(new Error(error));
+          else resolve([...result]);
         };
-        worker.onerror = (event) => {
-          worker.terminate();
-          reject(new Error(event.message));
-        };
+        const timer = setTimeout(() => finish('Repair worker timed out'), 5000);
+        worker.onmessage = ({ data }) => finish(data.error, data.result);
+        worker.onerror = (event) => finish(event.message || 'Repair worker failed');
+        worker.onmessageerror = () => finish('Repair worker response could not be decoded');
         const pixels = new Uint8ClampedArray([20, 70, 160, 255, 250, 0, 0, 255, 20, 70, 160, 255]);
         const coverage = new Uint8ClampedArray(12);
         coverage[7] = 255;
