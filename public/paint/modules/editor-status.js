@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 export const initialEditorStatus = {
   status: 'Images stay on your device unless you use private Gemini.',
   dimensions: '',
@@ -27,8 +29,7 @@ export function createEditorStatus(renderNative) {
       else for (const listener of group) listener();
     },
     publish(target) {
-      target.addEventListener('paint:request-editor-status', (event) => event.detail?.(port));
-      target.dispatchEvent(new Event('paint:editor-status-ready'));
+      return registerPaintPort(target, 'editor-status', port);
     },
   };
 }
