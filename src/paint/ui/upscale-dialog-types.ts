@@ -1,5 +1,14 @@
 export type UpscaleActions = Record<
-  'options' | 'downloadAll' | 'cancelDownload' | 'persist' | 'deleteRuntime' | 'close' | 'compare' | 'save' | 'use' | 'start',
+  | 'options'
+  | 'downloadAll'
+  | 'cancelDownload'
+  | 'persist'
+  | 'deleteRuntime'
+  | 'close'
+  | 'compare'
+  | 'save'
+  | 'use'
+  | 'start',
   () => void | Promise<void>
 >;
 
