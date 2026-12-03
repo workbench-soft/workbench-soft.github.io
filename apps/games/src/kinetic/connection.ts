@@ -34,9 +34,7 @@ export async function connect(s: EditorState) {
 function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
-  const socket = new WebSocket(
-    (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room),
-  );
+  const socket = new WebSocket((location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room));
   s.socket = socket;
   socket.addEventListener('open', () => {
     text('status', 'Synchronizing…');
