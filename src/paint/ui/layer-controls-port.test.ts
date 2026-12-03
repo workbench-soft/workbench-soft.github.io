@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { publishLayerControls } from '../../../public/paint/modules/layer-controls-port.js';
 
@@ -15,7 +16,7 @@ describe('Paint layer controls port', () => {
     const commands = { setOpacity: vi.fn() };
     const published = publishLayerControls(target, commands, initial);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-layer-controls', { detail: receive }));
+    awaitPaintPort(target, 'layer-controls', receive);
     const port = receive.mock.calls[0][0];
     const listener = vi.fn();
     const stop = port.subscribe(listener);
