@@ -10,6 +10,7 @@ export async function transportRoom(
   msg: Command,
   hooks: RunHooks,
   reset: (next: RoomRecord) => Promise<void>,
+  join: () => Promise<void>,
 ): Promise<boolean> {
   const { record, sim } = session;
   if (msg.t === 'level' && isLevel(msg.level)) {
@@ -22,11 +23,12 @@ export async function transportRoom(
     await session.pause();
   } else if (msg.t === 'play') {
     if (record.won) await reset({ ...record, rev: record.rev + 1, won: false });
-    if (!hooks.hasPeers() || sim.running || sim.won) return true;
+    if (!hooks.hasPeers() || sim.running || sim.won || sim.clock.expired) return true;
     const initial = !sim.clock.runId;
     sim.clock.prepare();
     try {
       await session.checkpoint();
+      await join();
     } catch (error) {
       if (initial) sim.clock.reset();
       throw error;
