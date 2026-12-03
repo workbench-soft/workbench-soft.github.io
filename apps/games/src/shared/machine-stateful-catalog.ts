@@ -8,8 +8,28 @@ function stateful(name: string, signal: StatefulSignal, color: string, detail: s
 export const STATEFUL_PARTS = {
   clock: stateful('Clock · 1 Hz', 'clock', '#a5d9df', 'Generates a square wave: 0.5 s high and 0.5 s low.'),
   edgeDetector: stateful('Rising edge detector', 'edge', '#e3c48a', 'One simulation tick high on each rising edge.'),
-  pulseGenerator: stateful('Pulse · 0.1 s', 'pulse', '#a8c8ef', 'Generates a six-tick pulse on each rising edge. Retrigger extends the pulse.'),
-  toggleLatch: stateful('Toggle latch', 'toggle', '#c6ade6', 'Starts low and toggles once per rising edge. Reset clears the latch.'),
-  counterThree: stateful('Counter · 3', 'counter', '#e8b5a5', 'Counts rising edges and stays high after the third until reset.'),
-  debounce: stateful('Debounce · 0.1 s', 'debounce', '#b4d5a7', 'Requires six consecutive samples of the new input before changing output.'),
+  pulseGenerator: stateful(
+    'Pulse · 0.1 s',
+    'pulse',
+    '#a8c8ef',
+    'Generates a six-tick pulse on each rising edge. Retrigger extends the pulse.',
+  ),
+  toggleLatch: stateful(
+    'Toggle latch',
+    'toggle',
+    '#c6ade6',
+    'Starts low and toggles once per rising edge. Reset clears the latch.',
+  ),
+  counterThree: stateful(
+    'Counter · 3',
+    'counter',
+    '#e8b5a5',
+    'Counts rising edges and stays high after the third until reset.',
+  ),
+  debounce: stateful(
+    'Debounce · 0.1 s',
+    'debounce',
+    '#b4d5a7',
+    'Requires six consecutive samples of the new input before changing output.',
+  ),
 } as const;
