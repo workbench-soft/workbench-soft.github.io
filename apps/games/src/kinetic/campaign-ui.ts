@@ -5,11 +5,13 @@ import { browserStorage } from './library-preferences.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 
-const rendered = new WeakMap<EditorState, number | null>();
+const rendered = new WeakMap<EditorState, string>();
 
-export function updateCampaign(s: EditorState) {
-  const completed = recordCompletion(browserStorage(), s.level, s.won);
-  if (rendered.has(s) && rendered.get(s) === completed) return;
-  render(h(CampaignProgress, { completed }), el('campaign-progress-panel'));
-  rendered.set(s, completed);
+export function updateCampaign(s: EditorState, roomCompleted?: number) {
+  const completed = recordCompletion(browserStorage(), s.level, s.won && s.member?.role !== 'viewer');
+  const shared = Number.isSafeInteger(roomCompleted) && roomCompleted! >= 0 ? roomCompleted : undefined;
+  const key = JSON.stringify([completed, shared]);
+  if (rendered.get(s) === key) return;
+  render(h(CampaignProgress, { completed, shared }), el('campaign-progress-panel'));
+  rendered.set(s, key);
 }

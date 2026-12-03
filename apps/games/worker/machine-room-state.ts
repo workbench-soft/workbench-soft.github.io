@@ -2,7 +2,7 @@ import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { EDIT_PROTOCOL } from '../src/shared/machine-edit-envelope.ts';
 
-export function roomState(record: RoomRecord, sim: MachineSimulation, count: number) {
+export function roomState(record: RoomRecord, sim: MachineSimulation, count: number, roomCompleted = 0) {
   return {
     t: 'state',
     editProtocol: EDIT_PROTOCOL,
@@ -16,5 +16,6 @@ export function roomState(record: RoomRecord, sim: MachineSimulation, count: num
     running: sim.running,
     phase: sim.won && !record.won ? 'paused' : sim.phase,
     count,
+    roomCompleted,
   };
 }
