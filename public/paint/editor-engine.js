@@ -10,6 +10,7 @@ import { createProjectEncoder } from './modules/project-encoding.js';
 import { createAutosaveController } from './modules/autosave-controller.js';
 import { decodeProjectState } from './modules/project-decoding.js';
 import { createRecentPanel } from './modules/recent-panel.js';
+import { createRecoveryView } from './modules/recovery-view.js';
 import { flood } from './modules/flood-fill.js';
 import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
 import { createModelStore } from './modules/model-store.js';
@@ -207,7 +208,7 @@ let recoveryId = makeProjectId(),
   originalState = null;
 let recoveryDb,
   recoveryReady = false;
-let recoveryEnabled = true;
+const recoveryView = createRecoveryView($('recoveryEnabled'), $('resetOriginal'), setRecoveryEnabled, resetOriginal);
 const blendModes = new Set(Array.from($('layerBlend').options, (o) => o.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
 const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
@@ -241,7 +242,7 @@ function markSaved() {
 }
 async function confirmDiscard(message) {
   settleOpacity();
-  if (originalState && recoveryReady && recoveryEnabled) {
+  if (originalState && recoveryReady && recoveryView.getSnapshot().enabled) {
     if (await flushRecovery(true)) return true;
     return confirm('Local autosave failed. ' + message);
   }
@@ -494,6 +495,7 @@ const recentPanel = createRecentPanel({
   list: $('recentList'),
   more: $('recentMore'),
   message: $('recentMessage'),
+  recovery: recoveryView,
   load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, recoveryId) : []),
   onOpen: (id) => openProject(null, id),
   onRemove: async (id) => {
@@ -516,7 +518,7 @@ const autosave = createAutosaveController({
     activeId,
     past: history,
     next: future,
-    enabled: recoveryEnabled,
+    enabled: recoveryView.getSnapshot().enabled,
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
@@ -545,13 +547,12 @@ function startRecent(name) {
   projectName = name || 'Untitled';
   originalState = documentState();
   autosave.reset();
-  setPropertyButton('resetOriginal', { disabled: false });
+  recoveryView.update({ canReset: true });
   refreshDirtyState();
 }
 async function initRecovery() {
   try {
-    recoveryEnabled = localStorage.getItem('paint-local-recovery') !== 'off';
-    setAdvancedField('recoveryEnabled', { value: recoveryEnabled });
+    recoveryView.update({ enabled: localStorage.getItem('paint-local-recovery') !== 'off' });
   } catch {
     // Browser preferences may be blocked while IndexedDB is available.
   }
@@ -579,13 +580,13 @@ async function initRecovery() {
   }
 }
 function setRecoveryEnabled(enabled) {
-  recoveryEnabled = Boolean(enabled);
+  recoveryView.update({ enabled });
   try {
-    localStorage.setItem('paint-local-recovery', recoveryEnabled ? 'on' : 'off');
+    localStorage.setItem('paint-local-recovery', enabled ? 'on' : 'off');
   } catch {
     // The setting still applies for this tab.
   }
-  if (recoveryEnabled) {
+  if (enabled) {
     if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
     else scheduleRecovery();
   } else {
@@ -593,7 +594,7 @@ function setRecoveryEnabled(enabled) {
     recoveryStatus('Autosave paused. Existing recent projects are retained.');
   }
 }
-$('resetOriginal').onclick = () => {
+function resetOriginal() {
   if (!originalState || gesture || loadingProject) return;
   settleOpacity();
   if (!confirm('Revert to the original? You can undo this action.')) return;
@@ -604,7 +605,7 @@ $('resetOriginal').onclick = () => {
   recentPanel.dismiss();
   say('Reverted to original. Undo restores your edits.');
   void flushRecovery();
-};
+}
 function decodeRecoveryState(project, draftId, pixels) {
   return decodeProjectState(project, draftId, pixels, {
     maxPixels,
@@ -644,7 +645,7 @@ async function openProject(file, draftId = null) {
         recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
       }
     }
-    setPropertyButton('resetOriginal', { disabled: false });
+    recoveryView.update({ canReset: true });
     markSaved();
     refreshHistory();
     await refreshRecoveryDrafts();
@@ -676,7 +677,7 @@ function capture() {
 function remember(before) {
   if (!originalState) {
     originalState = before;
-    setPropertyButton('resetOriginal', { disabled: false });
+    recoveryView.update({ canReset: true });
   }
   revision = Symbol();
   history.push(before);
@@ -690,7 +691,7 @@ function resetCanvas(w, h) {
   recoveryId = makeProjectId();
   originalState = null;
   projectName = 'Untitled';
-  setPropertyButton('resetOriginal', { disabled: true });
+  recoveryView.update({ canReset: false });
   documentGeneration = Symbol();
   revision = Symbol();
   for (const c of [image, overlay, layer, mask, snapshot]) {
@@ -3517,7 +3518,7 @@ upscaleDialog.publish(
   upscaleResultView,
 );
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
-advancedSettingsPort = bindAdvancedSettings(document, { recoveryEnabled: setRecoveryEnabled });
+advancedSettingsPort = bindAdvancedSettings(document);
 propertyActionsPort = bindPropertyActions(document);
 viewportCommandPort = publishViewportPort(
   document,

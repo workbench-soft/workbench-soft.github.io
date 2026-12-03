@@ -2,6 +2,7 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
 import { RecentProjects } from './RecentProjects';
+import { RecentRecoverySettings } from './RecentRecoverySettings';
 import { RecentPanelMessage, RecentPanelMore } from './RecentPanelControls';
 import type { RecentRowsPort } from './recent-projects-types';
 
@@ -12,7 +13,8 @@ export function installRecentProjects() {
     if (!list || list.hasAttribute('data-paint-react')) return;
     const message = document.getElementById('recentMessage');
     const more = document.getElementById('recentMore');
-    if (!message || !more) return;
+    const settings = list.ownerDocument.getElementById('recoveryEnabled')?.closest('.recent-settings');
+    if (!message || !more || !settings || !port.recovery) return;
     const host = document.createElement('div');
     host.dataset.paintRecentBody = '';
     host.style.display = 'contents';
@@ -23,12 +25,14 @@ export function installRecentProjects() {
     message.replaceWith(host);
     list.remove();
     more.remove();
+    settings.remove();
     flushSync(() =>
       root.render(
         <>
           <RecentPanelMessage store={store} />
           <RecentProjects store={store} runAction={port.runAction} />
           <RecentPanelMore store={store} expand={port.expand} />
+          <RecentRecoverySettings view={port.recovery} />
         </>,
       ),
     );

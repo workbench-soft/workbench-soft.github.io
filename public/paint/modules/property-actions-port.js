@@ -15,7 +15,6 @@ export const propertyActionIds = [
   'smartCancel',
   'smartSelectPoint',
   'sample',
-  'resetOriginal',
   'layerImport',
   'projectSave',
   'projectOpen',

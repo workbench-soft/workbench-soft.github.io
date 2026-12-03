@@ -17,7 +17,6 @@ export const advancedSettingIds = [
   'smartY',
   'liftFill',
   'liftColor',
-  'recoveryEnabled',
 ];
 
 export function applyAdvancedField(input, patch) {
