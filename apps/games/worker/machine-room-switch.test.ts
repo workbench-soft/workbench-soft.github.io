@@ -13,7 +13,12 @@ const record: RoomRecord = {
   level: -1,
   won: false,
 };
-const hooks = { hasPeers: () => true, broadcast: vi.fn(), changed: vi.fn(), victory: vi.fn() };
+const hooks = {
+  hasPeers: () => true,
+  broadcast: vi.fn<(value: unknown) => void>(),
+  changed: vi.fn<() => void>(),
+  victory: vi.fn<() => void>(),
+};
 
 function fixture() {
   const sim = new MachineSimulation();

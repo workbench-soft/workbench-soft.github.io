@@ -41,7 +41,12 @@ describe('Tick-boundary switch journal', () => {
       for (const event of events.filter((item) => item.tick === tick)) {
         if (!applySwitchEvent(live, event)) throw Error('Invalid target');
       }
-      const restored = replayRun(design, -1, tick, events.filter((item) => item.tick <= tick));
+      const restored = replayRun(
+        design,
+        -1,
+        tick,
+        events.filter((item) => item.tick <= tick),
+      );
       expect(restored).toEqual(live);
       expect(activeSignals(restored)).toEqual(activeSignals(live));
     }
@@ -75,7 +80,9 @@ describe('Tick-boundary switch journal', () => {
     expect(saved?.switchEvents).toEqual(events);
     expect(decodeCheckpoint(saved)).toEqual(saved);
     expect(await matchesCheckpoint(saved!, record)).toBe(true);
-    expect(await matchesCheckpoint({ ...saved!, switchEvents: [{ ...events[0], partId: 'wheel' }] }, record)).toBe(false);
+    expect(await matchesCheckpoint({ ...saved!, switchEvents: [{ ...events[0], partId: 'wheel' }] }, record)).toBe(
+      false,
+    );
     expect(decodeCheckpoint({ ...saved, switchEvents: [{ ...events[0], tick: 11 }] })).toBeUndefined();
   });
 });
