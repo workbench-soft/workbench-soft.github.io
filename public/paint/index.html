@@ -838,6 +838,7 @@
       import { publishViewportPort } from './modules/viewport-command-port.js';
       import { publishLayerPort } from './modules/layer-command-port.js';
       import { publishLayerControls } from './modules/layer-controls-port.js';
+      import { publishToolPalette } from './modules/tool-palette-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -851,7 +852,7 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort, viewportCommandPort, layerControlsPort;
+      let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort;
       const image = $('image'),
         displayCtx = image.getContext('2d'),
         overlay = $('overlay'),
@@ -1710,7 +1711,9 @@
         const picking = active && sampling && !gesture;
         const cursor = $('cloneCursor');
         const anchor = $('cloneAnchor');
-        cloneButton.dataset.sampling = String(picking);
+        toolPalettePort?.update(tool, picking);
+        if (cloneButton.isConnected && cloneButton.dataset.sampling !== String(picking))
+          cloneButton.dataset.sampling = String(picking);
         cursor.dataset.sampling = String(picking);
         const hover = hoverPoint();
         const raw =
@@ -1844,8 +1847,10 @@
         tool = t;
         transformBounds = t === 'transform' ? selectionBounds || layerBounds.get(activeLayer().canvas) : null;
         sampling = false;
-        for (const b of document.querySelectorAll('[data-tool]'))
-          b.setAttribute('aria-pressed', String(b.dataset.tool === t));
+        toolPalettePort?.update(t, false);
+        if (cloneButton.isConnected)
+          for (const b of document.querySelectorAll('[data-tool]'))
+            b.setAttribute('aria-pressed', String(b.dataset.tool === t));
         $('featherOption').hidden = t !== 'clone';
         $('brushFeatherOption').hidden = t !== 'brush';
         $('sample').hidden = t !== 'clone';
@@ -4021,14 +4026,15 @@
         saveBlob: downloadBlob,
       });
       const download = exporter.open;
+      function activateTool(id, focusCanvas) {
+        choose(id);
+        if (focusCanvas) stage.focus({ preventScroll: true });
+        if (id === 'inpaint' && selected) openAi(true);
+      }
       for (const b of document.querySelectorAll('[data-tool]')) {
         const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
         if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
-        b.addEventListener('click', (e) => {
-          choose(b.dataset.tool);
-          if (e.detail > 0) stage.focus({ preventScroll: true });
-          if (b.dataset.tool === 'inpaint' && selected) openAi(true);
-        });
+        b.addEventListener('click', (e) => activateTool(b.dataset.tool, e.detail > 0));
       }
       try {
         $('brushFeather').value = localStorage.getItem('paint-brush-feather') ?? '0';
@@ -4330,6 +4336,7 @@
         },
         layerControlState(),
       );
+      toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
       viewportCommandPort = publishViewportPort(
         document,
         { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
