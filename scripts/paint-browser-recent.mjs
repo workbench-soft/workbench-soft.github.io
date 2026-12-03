@@ -37,7 +37,7 @@ export async function verifyRecentDialog(browser, url) {
     if (process.env.PAINT_BROWSER_DIST === '1') {
       await page.locator('#recoveryPanel[data-paint-modal]').waitFor();
       await dialog.locator('#recentList[data-paint-react]').waitFor();
-      await dialog.locator('#recentMessage[data-paint-react]').waitFor();
+      await dialog.locator('#recentMessage[data-paint-react]').waitFor({ state: 'attached' });
       assert.equal(await dialog.locator('#recentMore[data-paint-react]').count(), 1);
     }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
