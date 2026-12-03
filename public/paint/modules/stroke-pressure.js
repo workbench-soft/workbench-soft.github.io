@@ -12,7 +12,7 @@ export function pressureSegments(a, b, width, from, to, draw) {
     return;
   }
   // Bound the radius change in each capsule while retaining a continuous stroke.
-  const steps = Math.max(1, Math.ceil(Math.abs(to - from) * width / 2));
+  const steps = Math.max(1, Math.ceil((Math.abs(to - from) * width) / 2));
   let start = a;
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
