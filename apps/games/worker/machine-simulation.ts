@@ -1,8 +1,10 @@
-import { bodies, PARTS, type Blueprint, type Body } from '../src/shared/machine.ts';
+import { bodies, type Blueprint, type Body } from '../src/shared/machine.ts';
 import { reached } from '../src/shared/machine-levels.ts';
 import { step } from '../src/shared/machine-physics.ts';
 import { contacted } from '../src/shared/machine-contacts.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
+import { drainImpact } from '../src/shared/machine-impacts.ts';
+import { framePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 
 export class MachineSimulation {
@@ -58,9 +60,8 @@ export class MachineSimulation {
         frame: ++this.frame,
         progress: completedGoals(this.live),
         signals: activeSignals(this.live),
-        live: this.live
-          .filter((b) => !PARTS[b.kind].fixed || PARTS[b.kind].motor !== undefined)
-          .map((b) => [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10, Math.round(b.a * 1000) / 1000]),
+        impact: drainImpact(this.live),
+        live: framePoses(this.live),
       });
     }, 1000 / 15);
   }

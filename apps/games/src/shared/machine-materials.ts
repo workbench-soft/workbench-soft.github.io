@@ -17,7 +17,7 @@ export type PartSpec = {
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or';
+  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not';
 };
 
 export function payload(

@@ -1,8 +1,8 @@
 import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
-
-import { signalState, signalEdges, hasSignal } from './machine-signal-graph.ts';
+import { signalState, hasSignal } from './machine-signal-graph.ts';
+import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
 export function isPowered(items: Body[], model: Body) {
@@ -11,61 +11,47 @@ export function isPowered(items: Body[], model: Body) {
 
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].signal)) return () => {};
-  const { active, provenance } = signalState(items);
+  const { active, provenance, history } = signalState(items);
   const byBody = new Map(entries.map(({ model, body }) => [body, model]));
-  const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
-  const { outgoing, incoming } = signalEdges(links);
+  const nodes = orderedSignalNodes(entries, links);
   const pending = new Map<string, number>();
-  const queue: string[] = [];
   let tick = 0;
-  function activate(id: string) {
-    if (active.has(id)) return;
-    const entry = byId.get(id);
-    if (!entry) return;
-    active.add(id);
-    queue.push(id);
-    const speed = PARTS[entry.model.kind].motor;
-    if (speed !== undefined) entry.body.setAngularVelocity(speed);
-  }
   world.on('begin-contact', (contact) => {
-    const a = contact.getFixtureA().getBody();
-    const b = contact.getFixtureB().getBody();
+    const a = byBody.get(contact.getFixtureA().getBody());
+    const b = byBody.get(contact.getFixtureB().getBody());
+    if (!a || !b) return;
     const sensor =
-      PARTS[byBody.get(a)?.kind ?? 'ball'].signal === 'sensor' && b.isDynamic()
-        ? byBody.get(a)
-        : PARTS[byBody.get(b)?.kind ?? 'ball'].signal === 'sensor' && a.isDynamic()
-          ? byBody.get(b)
+      PARTS[a.kind].signal === 'sensor' && !PARTS[b.kind].fixed
+        ? a
+        : PARTS[b.kind].signal === 'sensor' && !PARTS[a.kind].fixed
+          ? b
           : undefined;
-    if (sensor) activate(sensor.id);
+    if (sensor) {
+      active.add(sensor.id);
+      history.add(sensor.id);
+    }
   });
   return () => {
     tick++;
-    for (const [id, due] of pending) {
-      if (due <= tick) {
-        pending.delete(id);
-        activate(id);
+    for (const node of nodes) {
+      const { model, body } = node.entry;
+      const id = model.id;
+      const sources = activeInputs(node, active);
+      let on = !!sources;
+      if (node.kind === 'timer') {
+        if (!sources) pending.delete(id);
+        else if (!pending.has(id)) pending.set(id, tick + 21);
+        on = !!sources && tick >= pending.get(id)!;
       }
+      if (on && sources) provenance.set(id, sources);
+      else provenance.delete(id);
+      if (on === active.has(id)) continue;
+      if (on) {
+        active.add(id);
+        history.add(id);
+      } else active.delete(id);
+      const speed = PARTS[model.kind].motor;
+      if (speed !== undefined) body.setAngularVelocity(on ? speed : 0);
     }
-    for (let i = 0; i < queue.length; i++) {
-      for (const to of outgoing.get(queue[i]) ?? []) {
-        if (active.has(to) || pending.has(to)) continue;
-        const model = byId.get(to)?.model;
-        if (!model) continue;
-        const type = PARTS[model.kind].signal;
-        const inputs = incoming.get(to) ?? [];
-        if (type === 'and' && (inputs.length !== 2 || !inputs.every((id) => active.has(id)))) continue;
-        const sources = type === 'and' ? inputs : [queue[i]];
-        provenance.set(
-          to,
-          sources.flatMap((id) => {
-            const parent = byId.get(id)?.model;
-            return parent ? [parent] : [];
-          }),
-        );
-        if (type === 'timer') pending.set(to, tick + 21);
-        else if (type === 'actuator' || type === 'and' || type === 'or') activate(to);
-      }
-    }
-    queue.length = 0;
   };
 }

@@ -12,7 +12,7 @@ export type Incoming =
       progress?: number[];
       signals?: string[];
     }
-  | { t: 'frame'; live: Pose[]; progress?: number[]; signals?: string[] }
+  | { t: 'frame'; live: Pose[]; progress?: number[]; signals?: string[]; impact?: number }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }

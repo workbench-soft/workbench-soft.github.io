@@ -1,6 +1,7 @@
 import { LIMIT, type Body, type Link } from './machine.ts';
 
 const states = new WeakMap<Body[], Set<string>>();
+const histories = new WeakMap<Body[], Set<string>>();
 const parents = new WeakMap<Body[], Map<string, Body[]>>();
 
 export function signalState(items: Body[]) {
@@ -8,7 +9,9 @@ export function signalState(items: Body[]) {
   const provenance = new Map<string, Body[]>();
   states.set(items, active);
   parents.set(items, provenance);
-  return { active, provenance };
+  const history = new Set<string>();
+  histories.set(items, history);
+  return { active, provenance, history };
 }
 
 export function signalPath(items: Body[], model: Body) {
@@ -26,6 +29,7 @@ export function signalPath(items: Body[], model: Body) {
 }
 
 export const activeSignals = (items: Body[]): string[] => [...(states.get(items) ?? [])];
+export const wasSignalActive = (items: Body[], id: string) => !!histories.get(items)?.has(id);
 export const hasSignal = (items: Body[], id: string) => !!states.get(items)?.has(id);
 
 export function signalEdges(links: Link[]) {
