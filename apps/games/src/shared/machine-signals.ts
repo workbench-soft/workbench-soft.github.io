@@ -36,8 +36,12 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   world.on('begin-contact', (contact) => {
     const a = contact.getFixtureA().getBody();
     const b = contact.getFixtureB().getBody();
-    const sensor = PARTS[byBody.get(a)?.kind ?? 'ball'].signal === 'sensor' && b.isDynamic() ? byBody.get(a) :
-      PARTS[byBody.get(b)?.kind ?? 'ball'].signal === 'sensor' && a.isDynamic() ? byBody.get(b) : undefined;
+    const sensor =
+      PARTS[byBody.get(a)?.kind ?? 'ball'].signal === 'sensor' && b.isDynamic()
+        ? byBody.get(a)
+        : PARTS[byBody.get(b)?.kind ?? 'ball'].signal === 'sensor' && a.isDynamic()
+          ? byBody.get(b)
+          : undefined;
     if (sensor) activate(sensor.id);
   });
   return () => {

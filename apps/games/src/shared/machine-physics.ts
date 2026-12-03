@@ -33,7 +33,14 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
   const fields = fieldUpdater(entries, items);
-  return { world, entries, updateFields: () => { signals(); fields(); } };
+  return {
+    world,
+    entries,
+    updateFields: () => {
+      signals();
+      fields();
+    },
+  };
 }
 
 // Each immutable run owns one persistent world, including contact warm-starts and sleeping bodies.

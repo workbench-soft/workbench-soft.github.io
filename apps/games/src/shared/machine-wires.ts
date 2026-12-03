@@ -10,8 +10,11 @@ export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
 }
 
 export function canConnect(links: Link[], level: number) {
-  return links.length < 240 && (links.filter((l) => l.type === 'wire').length < wireBudget(level) ||
-    links.filter((l) => l.type !== 'wire').length < springBudget(level));
+  return (
+    links.length < 240 &&
+    (links.filter((l) => l.type === 'wire').length < wireBudget(level) ||
+      links.filter((l) => l.type !== 'wire').length < springBudget(level))
+  );
 }
 
 export function makeConnection(a: Part, b: Part, links: Link[], level: number, id: string): Link | undefined {
