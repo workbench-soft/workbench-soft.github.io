@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 /**
  * The framework-independent editor exposes commands and a small immutable snapshot.
  * The port carries no canvas data and only publishes when history availability changes.
@@ -16,9 +18,7 @@ export function publishFileCommandPort(target, commands, initial) {
       return () => listeners.delete(listener);
     },
   };
-  const request = (event) => event.detail?.(port);
-  target.addEventListener('paint:request-file-port', request);
-  target.dispatchEvent(new Event('paint:file-port-ready'));
+  const unregister = registerPaintPort(target, 'file-port', port);
   return {
     setHistory(canUndo, canRedo) {
       if (history.canUndo === canUndo && history.canRedo === canRedo) return;
@@ -26,7 +26,7 @@ export function publishFileCommandPort(target, commands, initial) {
       for (const listener of listeners) listener(history);
     },
     destroy() {
-      target.removeEventListener('paint:request-file-port', request);
+      unregister();
       listeners.clear();
     },
   };
