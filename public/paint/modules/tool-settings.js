@@ -18,3 +18,12 @@ export function normalizeRange(setting, input) {
   if (input === null || input === '' || !Number.isFinite(value)) return setting.initial;
   return Math.max(setting.min, Math.min(setting.max, Math.round(value)));
 }
+
+export function initialToolState() {
+  return Object.fromEntries(
+    [...rangeSettings, colorSetting, ...toggleSettings].map(({ id, initial }) => [
+      id,
+      typeof initial === 'boolean' ? initial : String(initial),
+    ]),
+  );
+}
