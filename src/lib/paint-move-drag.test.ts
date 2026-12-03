@@ -5,6 +5,7 @@ import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer
 import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
 import { translationRegion } from '../../public/paint/modules/transform-region.js';
 import { drawRasterTransform } from '../../public/paint/modules/raster-transform.js';
+import { composeAffine, createRasterTransformCache } from '../../public/paint/modules/raster-transform-source.js';
 import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
@@ -43,6 +44,7 @@ describe('Move tool drag regression', () => {
 
   it('draws the original layer pixels with the translation matrix on every drag preview', () => {
     const original = {};
+    const output = {};
     const before = { layers: [{ id: 2, canvas: original, text: null }] };
     const ctx = {
       canvas: { width: 100, height: 100 },
@@ -62,6 +64,9 @@ describe('Move tool drag regression', () => {
       transformGeometry,
       translationRegion,
       drawRasterTransform,
+      composeAffine,
+      rasterTransforms: createRasterTransformCache(),
+      activeLayer: () => ({ canvas: output }),
       snapBounds,
       snapTargets,
       $: () => ({ checked: false }),
