@@ -15,7 +15,8 @@ describe('Paint Shift hover cursor', () => {
       html.indexOf('      function directionalPoint('),
       html.indexOf('      function incrementalDrag('),
     );
-    return runInNewContext(`
+    return runInNewContext(
+      `
       let gesture = null, shiftHeld = false, space = false, tool = 'brush';
       let clonePointer = { x: 20, y: 30 };
       const touches = new Set(), hoverLock = { axis: null }, image = { width: 200, height: 200 };
@@ -30,7 +31,9 @@ describe('Paint Shift hover cursor', () => {
       ${hover}
       ({ hoverPoint, hoverLock, setShift: (value) => { shiftHeld = value; },
         move: (x, y) => { clonePointer = { x, y }; }, setSpace: (value) => { space = value; } });
-    `, { projectHoverPoint });
+      `,
+      { projectHoverPoint },
+    );
   }
 
   it('anchors before a stroke and keeps the first chosen direction until release', () => {
