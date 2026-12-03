@@ -30,6 +30,7 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
       type === 'gear' ||
       type === 'belt' ||
       type === 'rack' ||
+      type === 'weld' ||
       ((type === 'rope' || isHoistType(type)) && validRopeLength(length)))
   );
 }

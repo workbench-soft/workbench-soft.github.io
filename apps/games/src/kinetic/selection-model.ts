@@ -25,6 +25,7 @@ function movement(kind: Kind): string {
   if (field) return (field.kind === 'magnet' ? 'Magnet' : 'Blower') + ' · ' + field.range * 40 + ' px range';
   if (p.spring) return 'Spring (' + p.spring.frequency + ' Hz, damping ' + p.spring.damping + ')';
   if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
+  if (p.weldMount) return p.slide ? 'Rigid lift · 120 px travel' : 'Rigid mounting bracket';
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)

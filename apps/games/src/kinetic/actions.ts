@@ -53,7 +53,9 @@ export function connectPart(s: EditorState, id: string) {
                   ? 'Rope connected. Its maximum length is fixed.'
                   : isHoistType(link.type)
                     ? 'Hoist side connected. Connect a load to the other side as well.'
-                    : 'Spring connected.',
+                    : link.type === 'weld'
+                      ? 'Rigid joint connected.'
+                      : 'Spring connected.',
       );
     }
   } else {
