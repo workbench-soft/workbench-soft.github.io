@@ -64,7 +64,13 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private hooks() {
-    return checkpointHooks(this.session, this.peers, this.queue, () => this.sendState(), () => this.saveFailed());
+    return checkpointHooks(
+      this.session,
+      this.peers,
+      this.queue,
+      () => this.sendState(),
+      () => this.saveFailed(),
+    );
   }
 
   private saveFailed() {
