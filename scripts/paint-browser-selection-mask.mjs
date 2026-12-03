@@ -79,6 +79,22 @@ export async function verifySelectionMask(browser, url) {
     assert.deepEqual(await pixel(page, 101, 450), white, 'feathered drawing undo');
     await page.locator('#redo').click();
     assert.deepEqual(await pixel(page, 101, 450), edge, 'feathered drawing redo');
+    await page.locator('#undo').click();
+    await page.locator('#deselect').click();
+    await select('rectSelect', 'replace', { x: 100, y: 350 }, { x: 300, y: 550 });
+    await page.locator('#selectionFeather').fill('12');
+    await select('rectSelect', 'subtract', { x: 200, y: 330 }, { x: 400, y: 570 });
+    await page.locator('#clear').click();
+    assert.deepEqual(await pixel(page, 150, 450), [0, 0, 0, 0], 'selected interior becomes transparent');
+    const subtractedEdge = await pixel(page, 201, 450);
+    assert.ok(subtractedEdge[3] > 0 && subtractedEdge[3] < 255, 'subtraction leaves a partial alpha edge');
+    assert.deepEqual(await pixel(page, 260, 450), white, 'subtracted interior is not erased');
+    assert.deepEqual(await pixel(page, 350, 450), white, 'subtraction cannot extend the original selection');
+    await page.locator('#undo').click();
+    assert.deepEqual(await pixel(page, 201, 450), white, 'undo restores original alpha');
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 201, 450), subtractedEdge, 'redo restores partial alpha exactly');
+    console.log('Feathered selection subtraction preserves partial alpha and independent mask boundaries');
     console.log('Selection feather preserves partial coverage, hard bounds and independent operands');
     console.log(
       'Combined rectangular, elliptical and freehand selection masks preserve holes, antialiasing and history',
