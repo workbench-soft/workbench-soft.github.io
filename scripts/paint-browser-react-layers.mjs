@@ -20,5 +20,8 @@ export async function verifyReactLayers(page) {
   await name.focus();
   await page.locator('#layerDelete').evaluate((button) => button.click());
   assert.equal(await list.locator('.layer-row').count(), count);
-  assert.equal(await list.locator('[data-active="true"] .layer-select').evaluate((button) => button === document.activeElement), true);
+  assert.equal(
+    await list.locator('[data-active="true"] .layer-select').evaluate((button) => button === document.activeElement),
+    true,
+  );
 }

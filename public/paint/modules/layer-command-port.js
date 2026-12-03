@@ -19,9 +19,21 @@ export function createLayerPresentation() {
           old.version === version
         )
           return old;
-        return { id: item.id, name: item.name, visible: item.visible, locked: item.locked, canvas: item.canvas, active, version };
+        return {
+          id: item.id,
+          name: item.name,
+          visible: item.visible,
+          locked: item.locked,
+          canvas: item.canvas,
+          active,
+          version,
+        };
       });
-      if (state.activeId === activeId && rows.length === state.rows.length && rows.every((row, i) => row === state.rows[i]))
+      if (
+        state.activeId === activeId &&
+        rows.length === state.rows.length &&
+        rows.every((row, i) => row === state.rows[i])
+      )
         return false;
       previous = new Map(rows.map((row) => [row.id, row]));
       state = { rows, activeId };
