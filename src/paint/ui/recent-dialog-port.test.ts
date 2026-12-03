@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { attachRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
 
@@ -31,7 +32,7 @@ describe('Paint recent modal bridge', () => {
       const claim = vi.fn();
       popup.publish(target, rows, claim);
       const receive = vi.fn();
-      target.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: receive }));
+      awaitPaintPort(target, 'recent-dialog', receive);
       const port = receive.mock.calls[0][0];
       expect(port.rows).toBe(rows);
       expect(claim).not.toHaveBeenCalled();
