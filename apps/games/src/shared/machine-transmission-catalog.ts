@@ -20,6 +20,10 @@ export const TRANSMISSIONS = {
   pulleyDrive: rotor('Motor pulley', 64, '#83b7e4', 'belt', -3),
   pulleySmall: rotor('Small pulley', 48, '#a3c9bc', 'belt'),
   pulleyLarge: rotor('Large pulley', 96, '#b9a9df', 'belt'),
+  gearPinion: rotor('Compact pinion (32 px)', 32, '#b8d5e7', 'gear'),
+  gearGiant: rotor('Large reduction gear (128 px)', 128, '#b7a9ce', 'gear'),
+  pulleyCompact: rotor('Compact pulley (32 px)', 32, '#90cdbd', 'belt'),
+  pulleyGiant: rotor('Large reduction pulley (128 px)', 128, '#d0b29a', 'belt'),
   switchedGear: {
     ...rotor('Switched motor gear', 64, '#e8bc89', 'gear', 3),
     signal: 'actuator',
