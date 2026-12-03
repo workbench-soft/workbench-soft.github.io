@@ -1,0 +1,64 @@
+import type { EditorState } from './state.ts';
+import { EditFlight } from './outbox-flight.ts';
+import { DurableEditController } from './outbox-controller.ts';
+import { openOutbox } from './outbox-storage.ts';
+import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
+import { updateFeedback } from './feedback-ui.ts';
+
+const controllers = new WeakMap<EditorState, DurableEditController>();
+const failures = new WeakSet<EditorState>();
+const edits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
+const notice = (message: string) => updateFeedback('notice', message);
+
+export async function prepareOutbox(s: EditorState) {
+  if (!s.member || s.member.role === 'viewer' || controllers.has(s) || failures.has(s)) return;
+  try {
+    const storage = await openOutbox();
+    const flight = new EditFlight(s.room, s.member.participantId);
+    const controller = new DurableEditController(flight, storage, notice);
+    controllers.set(s, controller);
+    await controller.load();
+  } catch {
+    failures.add(s);
+    notice('Local edit storage is unavailable. Reload before editing.');
+  }
+}
+
+export function syncOutbox(s: EditorState, socket: WebSocket) {
+  controllers.get(s)?.snapshot(s.revision, {
+    send: (command) => {
+      if (s.socket !== socket || socket.readyState !== WebSocket.OPEN) throw new Error('Socket closed');
+      socket.send(JSON.stringify(command));
+    },
+    reconnect: () => socket.close(),
+  });
+}
+
+export function disconnectOutbox(s: EditorState) {
+  controllers.get(s)?.disconnect();
+}
+
+export function receiveEditResult(s: EditorState, value: unknown) {
+  const result = parseEditResult(value);
+  if (result) controllers.get(s)?.accept(result);
+}
+
+// undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
+export function sendDurable(s: EditorState, value: object): boolean | undefined {
+  if (!s.member || !('t' in value) || value.t === 'cursor') return;
+  if (!supportsVersionedEdits(s.revision)) {
+    notice('Room edit protocol is unavailable. Reconnect before editing.');
+    return false;
+  }
+  const controller = controllers.get(s);
+  if (!controller || controller.blocked) {
+    notice('Waiting for local command storage or the previous edit. Please try again.');
+    return false;
+  }
+  if (typeof value.t !== 'string' || !edits.has(value.t)) return;
+  if (!controller.submit(value)) {
+    notice('Edit could not be queued. Review your change and try again.');
+    return false;
+  }
+  return true;
+}

@@ -10,6 +10,7 @@ import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
 import { reconnect, denyMembership } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 import { acceptRoomSnapshot } from './room-revision-ui.ts';
+import { prepareOutbox, syncOutbox, disconnectOutbox, receiveEditResult } from './outbox-ui.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -23,6 +24,7 @@ export async function connect(s: EditorState) {
     s.member = member;
     const url = new URL(location.href);
     if (member && inviteFrom(url, s.room)) history.replaceState(null, '', roomLink(url, s.room));
+    await prepareOutbox(s);
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
@@ -43,6 +45,7 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('close', () => {
     if (s.socket !== socket) return;
+    disconnectOutbox(s);
     s.socket = undefined;
     s.connected = false;
     s.running = false;
@@ -82,7 +85,9 @@ function openSocket(s: EditorState) {
       s.retry = 0;
       if (!s.connected) rememberRoom(s.room);
       applyState(s, msg);
-    } else applyRoomEvent(s, msg);
+      syncOutbox(s, socket);
+    } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);
+    else applyRoomEvent(s, msg);
     s.invalidate();
   });
 }

@@ -1,6 +1,7 @@
 import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
 import type { Participant } from '../shared/machine-participant.ts';
+import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -22,4 +23,6 @@ export type Incoming =
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }
   | { t: 'leave'; id: string }
-  | { t: 'welcome'; id: string; member?: Participant };
+  | { t: 'welcome'; id: string; member?: Participant }
+  | EditAck
+  | EditReject;
