@@ -45,5 +45,11 @@ const RecentProject = memo(function RecentProject({
 export function RecentProjects({ store, runAction }: { store: StoreApi<RecentRowsState>; runAction: RecentAction }) {
   const entries = useStore(store, (state) => state.entries);
   const busy = useStore(store, (state) => state.busy);
-  return entries.map((entry) => <RecentProject key={entry.id} {...entry} busy={busy} runAction={runAction} />);
+  return (
+    <ul id="recentList" aria-label="Recent projects" aria-busy={busy} data-paint-react="">
+      {entries.map((entry) => (
+        <RecentProject key={entry.id} {...entry} busy={busy} runAction={runAction} />
+      ))}
+    </ul>
+  );
 }

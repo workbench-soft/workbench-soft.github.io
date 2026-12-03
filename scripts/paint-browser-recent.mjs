@@ -40,6 +40,10 @@ export async function verifyRecentDialog(browser, url) {
       await dialog.locator('#recentMessage[data-paint-react]').waitFor({ state: 'attached' });
       await dialog.locator('#recentClose[data-paint-react]').waitFor();
       assert.equal(await dialog.locator('#recentMore[data-paint-react]').count(), 1);
+      const body = dialog.locator('[data-paint-recent-body]');
+      assert.equal(await body.locator(':scope > #recentMessage').count(), 1);
+      assert.equal(await body.locator(':scope > #recentList').count(), 1);
+      assert.equal(await body.locator(':scope > #recentMore').count(), 1);
     }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });

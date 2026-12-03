@@ -2,7 +2,7 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
 import { RecentProjects } from './RecentProjects';
-import { RecentPanelControls } from './RecentPanelControls';
+import { RecentPanelMessage, RecentPanelMore } from './RecentPanelControls';
 import type { RecentRowsPort } from './recent-projects-types';
 
 export function installRecentProjects() {
@@ -13,18 +13,22 @@ export function installRecentProjects() {
     const message = document.getElementById('recentMessage');
     const more = document.getElementById('recentMore');
     if (!message || !more) return;
-    const messageHost = document.createElement('div');
-    const moreHost = document.createElement('div');
-    message.replaceWith(messageHost);
-    more.replaceWith(moreHost);
+    const host = document.createElement('div');
+    host.dataset.paintRecentBody = '';
+    host.style.display = 'contents';
     const store = createStore(() => port.getState());
-    const root = createRoot(list);
+    const root = createRoot(host);
+    // Claim the native controller before replacing its nodes. Its focus operations resolve the current list.
     list.setAttribute('data-paint-react', '');
+    message.replaceWith(host);
+    list.remove();
+    more.remove();
     flushSync(() =>
       root.render(
         <>
+          <RecentPanelMessage store={store} />
           <RecentProjects store={store} runAction={port.runAction} />
-          <RecentPanelControls store={store} expand={port.expand} messageHost={messageHost} moreHost={moreHost} />
+          <RecentPanelMore store={store} expand={port.expand} />
         </>,
       ),
     );
@@ -34,8 +38,7 @@ export function installRecentProjects() {
       window.removeEventListener('pagehide', dispose);
       unsubscribe();
       root.unmount();
-      messageHost.remove();
-      moreHost.remove();
+      host.remove();
     }
     window.addEventListener('pagehide', dispose);
   }
