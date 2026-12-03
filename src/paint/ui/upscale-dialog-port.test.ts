@@ -1,6 +1,7 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createUpscaleDialogPort } from '../../../public/paint/modules/upscale-dialog-port.js';
+import type { UpscaleDialogPort } from './upscale-dialog-types';
 
 describe('Paint upscale dialog port', () => {
   it('preserves a pending open without native markup', async () => {
@@ -10,7 +11,7 @@ describe('Paint upscale dialog port', () => {
     dialog.showModal();
     expect(dialog.open).toBe(true);
     dialog.publish(target, vi.fn(), {}, {}, {}, {}, {});
-    awaitPaintPort(target, 'upscale-dialog', (port) => {
+    awaitPaintPort<UpscaleDialogPort>(target, 'upscale-dialog', (port) => {
       expect(port.register(show)).toBe(true);
     });
     await Promise.resolve();
