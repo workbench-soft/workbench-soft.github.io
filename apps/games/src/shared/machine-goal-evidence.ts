@@ -13,6 +13,7 @@ export type EventPattern = Readonly<{
   minTick?: number;
   maxTick?: number;
   minDuration?: number;
+  maxDuration?: number;
   minDelay?: number;
   maxDelay?: number;
 }>;
@@ -88,10 +89,22 @@ export function matchesGoalEvidence(
   events: readonly PhysicsEvent[],
   truncated: boolean,
   endTicks?: readonly number[],
+  observedTick?: number,
 ): boolean {
   if (truncated || !isGoalEvidence(rule)) return false;
-  const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) =>
-    matches(event, pattern) && (endTicks?.[index] ?? event.tick) - event.tick + 1 >= (pattern.minDuration ?? 1);
+  const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) => {
+    const end = endTicks?.[index] ?? event.tick;
+    const duration = end - event.tick + 1;
+    return (
+      matches(event, pattern) &&
+      duration >= (pattern.minDuration ?? 1) &&
+      (pattern.maxDuration === undefined ||
+        (observedTick !== undefined &&
+          endTicks?.[index] !== undefined &&
+          end < observedTick &&
+          duration <= pattern.maxDuration))
+    );
+  };
   if (rule.forbidden?.length && events.some((event, index) => rule.forbidden!.some((p) => qualified(event, p, index))))
     return false;
   const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
