@@ -49,7 +49,7 @@ describe('Kinetic physics benchmark baseline', () => {
     expect(live).toHaveLength(count);
     const finite = live.every((body) => isPart(body) && [body.vx, body.vy, body.spin].every(Number.isFinite));
     expect(finite).toBe(true);
-  }, 30_000);
+  });
 
   it('rebuilds independent physics worlds across 100 reset cycles', () => {
     const design = benchmarkScene(30, true);
@@ -60,7 +60,7 @@ describe('Kinetic physics benchmark baseline', () => {
       for (let i = 0; i < 15; i++) step(live, design.links);
       expect(live).toEqual(baseline);
     }
-  }, 30_000);
+  });
 
   it('measures a mixed 240-part scene and checks deterministic continuation', () => {
     const { live, report } = measure(240, true);
@@ -75,5 +75,5 @@ describe('Kinetic physics benchmark baseline', () => {
       drainImpact(replay);
     }
     expect(replay).toEqual(live);
-  }, 30_000);
+  });
 });
