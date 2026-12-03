@@ -3230,11 +3230,13 @@ for (const b of document.querySelectorAll('[data-tool]')) {
   b.addEventListener('click', click);
   nativePaletteStops.push(() => b.removeEventListener('click', click));
 }
-const nativeUpscale = $('upscale');
-nativeUpscale.onclick = openUpscale;
-nativePaletteStops.push(() => {
-  if (nativeUpscale.onclick === openUpscale) nativeUpscale.onclick = null;
-});
+{
+  const nativeUpscale = $('upscale');
+  nativeUpscale.onclick = openUpscale;
+  nativePaletteStops.push(() => {
+    if (nativeUpscale.onclick === openUpscale) nativeUpscale.onclick = null;
+  });
+}
 function releaseNativePalette() {
   for (const stop of nativePaletteStops.splice(0)) stop();
   cloneButton = null;
