@@ -53,7 +53,13 @@ export function createLayerFactory(makeCanvas) {
       };
     },
     duplicate(original) {
-      const copy = { ...original, id: nextId++, layerKey: createLayerKey(), name: original.name + ' copy', locked: false };
+      const copy = {
+        ...original,
+        id: nextId++,
+        layerKey: createLayerKey(),
+        name: original.name + ' copy',
+        locked: false,
+      };
       delete copy.objectSourceKey;
       return copy;
     },
