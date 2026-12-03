@@ -14,13 +14,19 @@ export function createExportController({
   eventTarget = /** @type {EventTarget | null} */ (null),
 }) {
   const job = createExportJob({ image, makeCanvas, maxPixels, say, saveBlob });
-  let native = createNativeExportView($, image, job, maxPixels);
+  let native = $('exportDialog') ? createNativeExportView($, image, job, maxPixels) : null;
+  let waitingForView = !native && Boolean(eventTarget);
+  let pendingOpen = false;
   let view = null;
   let request = null;
   const isOpen = () => Boolean(request) || Boolean(native?.isOpen());
 
   function open() {
-    if ((!view && !native) || busy() || job.isBusy() || isOpen()) return;
+    if (busy() || job.isBusy() || isOpen()) return;
+    if (!view && !native) {
+      if (waitingForView) pendingOpen = true;
+      return;
+    }
     beforeOpen();
     if (view) {
       const current = {
@@ -46,6 +52,11 @@ export function createExportController({
       native?.dispose();
       native = null;
       view = show;
+      waitingForView = false;
+      if (pendingOpen) {
+        pendingOpen = false;
+        open();
+      }
       return () => {
         if (view !== show) return;
         request?.close();
