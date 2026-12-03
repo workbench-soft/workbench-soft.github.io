@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fastObjectMask } from '../../public/paint/modules/smart-fast-selection.js';
+import { illustrationBand } from '../../public/paint/modules/smart-illustration.js';
+import { extendIllustration } from '../../public/paint/modules/smart-illustration-ink.js';
 
 function artwork() {
   const w = 200;
@@ -49,5 +51,33 @@ describe('Smart selection of complete illustrations', () => {
     expect(mask[at(86, 205)]).toBe(255);
     expect(mask[at(61, 80)]).toBe(0);
     expect(mask[at(95, 91)]).toBe(0);
+  });
+});
+
+describe('Illustration isolation', () => {
+  it('uses the closest component rather than the first grouped island', () => {
+    const part = (id: number, left: number, top: number, near: number) => ({
+      id,
+      left,
+      right: left + 29,
+      top,
+      bottom: top + 79,
+      area: 120,
+      near,
+    });
+    const parts = [part(1, 10, 20, 900), part(2, 100, 20, 0)];
+    const band = illustrationBand(parts, new Set([1, 2]), 8, 200, 200);
+    expect(band?.parts.map((p) => p.id)).toEqual([2]);
+  });
+
+  it('rejects neutral texture and keeps the matching faint ink', () => {
+    const rgba = Uint8ClampedArray.from([44, 52, 62, 255, 59, 59, 57, 255, 24, 32, 42, 255]);
+    const bits = new Uint8Array(3);
+    extendIllustration(bits, rgba, 3, 1, { left: 0, right: 2, top: 0, bottom: 0 }, {
+      ink: [200, 165, 115, 255],
+      bg: [24, 32, 42, 255],
+      radius: 6,
+    });
+    expect([...bits]).toEqual([0, 255, 0]);
   });
 });
