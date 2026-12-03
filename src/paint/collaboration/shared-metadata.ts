@@ -1,7 +1,14 @@
 import * as Y from 'yjs';
 import {
-  compareLayers, layerCapacity, validateHeader, validateLayer, validateLayerId, validateProperties,
-  type SharedHeader, type SharedLayer, type LayerProperties,
+  compareLayers,
+  layerCapacity,
+  validateHeader,
+  validateLayer,
+  validateLayerId,
+  validateProperties,
+  type SharedHeader,
+  type SharedLayer,
+  type LayerProperties,
 } from './layer-metadata';
 
 export function createSharedMetadata(doc: Y.Doc) {
@@ -40,7 +47,8 @@ export function createSharedMetadata(doc: Y.Doc) {
   function add(value: SharedLayer) {
     const layer = validateLayer(value);
     const documentHeader = header();
-    if (!documentHeader || layers.size >= layerCapacity(documentHeader)) throw new RangeError('Shared layer capacity exceeded.');
+    if (!documentHeader || layers.size >= layerCapacity(documentHeader))
+      throw new RangeError('Shared layer capacity exceeded.');
     if (layers.has(layer.id)) throw new Error('Shared layer ID already exists.');
     const entry = new Y.Map<unknown>();
     for (const [key, field] of Object.entries(layer)) if (key !== 'id') entry.set(key, field);
