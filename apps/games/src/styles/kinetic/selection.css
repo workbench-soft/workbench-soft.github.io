@@ -34,3 +34,13 @@
   font-size: 12px;
   margin: 8px 0;
 }
+
+#part-budget-panel {
+  display: contents;
+}
+#campaign-progress {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+}
