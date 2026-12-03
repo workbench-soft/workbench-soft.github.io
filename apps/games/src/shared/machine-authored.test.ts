@@ -19,6 +19,9 @@ describe('Authored engineering challenges', () => {
       for (const part of puzzle.solution) {
         if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid inventory');
       }
+      for (const [from, to] of puzzle.solutionWires ?? []) {
+        if (!applyEdit(design, id, { t: 'link', from, to })) throw Error('Invalid solution wire');
+      }
       const live = bodies(design);
       let won = false;
       let nearest = Infinity;

@@ -3,10 +3,12 @@ import { PARTS, type Body } from './machine.ts';
 import { type Entry } from './machine-physics-bodies.ts';
 import { recordInteraction } from './machine-contacts.ts';
 
+import { isPowered } from './machine-signals.ts';
+
 const RANGE = 5.5;
 const STEEL = new Set(['steel', 'weight']);
 
-export function configureBelts(world: World, entries: Entry[]) {
+export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   const byBody = new Map(entries.map(({ model, body }) => [body, model]));
   world.on('pre-solve', (contact) => {
     const a = byBody.get(contact.getFixtureA().getBody());
@@ -17,7 +19,7 @@ export function configureBelts(world: World, entries: Entry[]) {
     const normal = contact.getWorldManifold(null)?.normal;
     if (!normal) return;
     // Box2D tangent is (normal.y, -normal.x); target relative surface velocity is B minus A.
-    const speed = PARTS[belt.kind].belt ?? 0;
+    const speed = isPowered(items, belt) ? (PARTS[belt.kind].belt ?? 0) : 0;
     const projection = Math.cos(belt.a) * normal.y - Math.sin(belt.a) * normal.x;
     contact.setTangentSpeed((belt === a ? 1 : -1) * speed * projection);
   });
@@ -28,6 +30,7 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
   const targets = entries.filter(({ body }) => body.isDynamic());
   return () => {
     for (const emitter of fields) {
+      if (!isPowered(items, emitter.model)) continue;
       const kind = PARTS[emitter.model.kind].field;
       const origin = emitter.body.getPosition();
       const ux = Math.cos(emitter.model.a);

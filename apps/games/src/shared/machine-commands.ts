@@ -1,6 +1,7 @@
-import { isPart, PARTS, type Blueprint, type Link, type Part } from './machine.ts';
+import { isPart, type Blueprint, type Part } from './machine.ts';
 import { locked } from './machine-levels.ts';
-import { canAddPart, springBudget } from './machine-inventory.ts';
+import { canAddPart } from './machine-inventory.ts';
+import { makeConnection } from './machine-wires.ts';
 
 export type Command = {
   t: string;
@@ -36,22 +37,11 @@ export function applyEdit(
     design.parts = parts.filter((p) => p.id !== msg.id);
     design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id && l.id !== msg.id);
     changed = design.parts.length !== parts.length || design.links.length !== links.length;
-  } else if (msg.t === 'link' && links.length < springBudget(level)) {
+  } else if (msg.t === 'link') {
     const a = parts.find((p) => p.id === msg.from);
     const b = parts.find((p) => p.id === msg.to);
-    if (
-      a &&
-      b &&
-      a !== b &&
-      (!PARTS[a.kind].fixed || !PARTS[b.kind].fixed) &&
-      !links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))
-    ) {
-      const link: Link = {
-        id: makeId(),
-        from: a.id,
-        to: b.id,
-        length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)),
-      };
+    const link = a && b ? makeConnection(a, b, links, level, makeId()) : undefined;
+    if (link) {
       links.push(link);
       changed = true;
     }

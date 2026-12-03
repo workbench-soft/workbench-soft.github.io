@@ -1,6 +1,8 @@
 import type { Body as PhysicsBody, World } from 'planck';
 import type { Body, Kind } from './machine.ts';
 
+import { isPowered } from './machine-signals.ts';
+
 const histories = new WeakMap<Body[], Map<string, Kind[]>>();
 
 export function trackContacts(world: World, items: Body[], entries: { model: Body; body: PhysicsBody }[]) {
@@ -18,7 +20,7 @@ export function trackContacts(world: World, items: Body[], entries: { model: Bod
 }
 
 export function recordInteraction(items: Body[], a: Body, b: Body) {
-  if (!a.id.startsWith('challenge-')) return;
+  if (!a.id.startsWith('challenge-') || !isPowered(items, b)) return;
   const hits = histories.get(items);
   if (!hits) return;
   const events = hits.get(a.id) ?? [];
