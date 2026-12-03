@@ -19,7 +19,7 @@ describe('smart object mask ranking', () => {
   });
 
   it('does not prefer unrelated larger masks or the entire frame', () => {
-    expect(rank(other, 0.90)).toEqual(expected(part));
-    expect(rank(new Uint8Array(16).fill(1), 0.90)).toEqual(expected(part));
+    expect(rank(other, 0.9)).toEqual(expected(part));
+    expect(rank(new Uint8Array(16).fill(1), 0.9)).toEqual(expected(part));
   });
 });
