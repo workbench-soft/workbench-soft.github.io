@@ -5,20 +5,10 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
   return (
     <>
       <div className="eyebrow section-label">Alignment</div>
-      <label>
-        Smart snapping {controls?.advanced('snapEnabled') ?? <InitialAdvancedSetting id="snapEnabled" />}
-      </label>
-      <label>
-        Rulers {controls?.advanced('rulersEnabled') ?? <InitialAdvancedSetting id="rulersEnabled" />}
-      </label>
-      <label>
-        Smart guides{' '}
-        {controls?.advanced('guidesEnabled') ?? <InitialAdvancedSetting id="guidesEnabled" />}
-      </label>
-      <label>
-        Canvas margin (px){' '}
-        {controls?.advanced('snapMargin') ?? <InitialAdvancedSetting id="snapMargin" />}
-      </label>
+      <label>Smart snapping {controls?.advanced('snapEnabled') ?? <InitialAdvancedSetting id="snapEnabled" />}</label>
+      <label>Rulers {controls?.advanced('rulersEnabled') ?? <InitialAdvancedSetting id="rulersEnabled" />}</label>
+      <label>Smart guides {controls?.advanced('guidesEnabled') ?? <InitialAdvancedSetting id="guidesEnabled" />}</label>
+      <label>Canvas margin (px) {controls?.advanced('snapMargin') ?? <InitialAdvancedSetting id="snapMargin" />}</label>
       <p className="guide">
         Align to canvas edges, centers, margins and visible layers. Hold Alt while dragging to bypass snapping.
       </p>
@@ -27,8 +17,7 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
         {controls?.advanced('guideAxis') ?? <InitialAdvancedSetting id="guideAxis" />}
       </label>
       <label>
-        Guide position (px){' '}
-        {controls?.advanced('guidePosition') ?? <InitialAdvancedSetting id="guidePosition" />}
+        Guide position (px) {controls?.advanced('guidePosition') ?? <InitialAdvancedSetting id="guidePosition" />}
       </label>
       {controls?.action('addGuide') ?? (
         <button id="addGuide" type="button">
@@ -47,8 +36,7 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
         {controls?.advanced('liftFill') ?? <InitialAdvancedSetting id="liftFill" />}
       </label>
       <label id="liftColorOption" hidden={controls?.hidden.liftColorOption ?? true}>
-        Background color{' '}
-        {controls?.advanced('liftColor') ?? <InitialAdvancedSetting id="liftColor" />}
+        Background color {controls?.advanced('liftColor') ?? <InitialAdvancedSetting id="liftColor" />}
       </label>
       {controls?.action('liftCut') ?? <button id="liftCut">Move selection to layer</button>}
       {controls?.action('editText') ?? (

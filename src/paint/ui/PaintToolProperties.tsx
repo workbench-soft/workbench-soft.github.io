@@ -28,8 +28,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <PaintRangeField id="feather" hidden controls={controls} />
       <PaintRangeField id="tolerance" hidden controls={controls} />
       <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
-        {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />}{' '}
-        Auto-select layer
+        {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />} Auto-select layer
       </label>
       {controls?.action('centerMoveLayer') ?? (
         <button id="centerMoveLayer" type="button" hidden>
