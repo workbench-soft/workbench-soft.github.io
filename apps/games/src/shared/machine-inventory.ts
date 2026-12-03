@@ -22,7 +22,7 @@ export function canAddPart(parts: Part[], level: number, kind: Kind): boolean {
 }
 
 export function springBudget(level: number): number {
-  return getLevel(level)?.inventory ? 0 : LIMIT;
+  return getLevel(level)?.springs ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }
 
 export function wireBudget(level: number): number {

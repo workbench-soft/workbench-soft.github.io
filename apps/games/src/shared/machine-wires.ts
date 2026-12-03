@@ -3,6 +3,7 @@ import { isTransmission, transmissionLink } from './machine-transmission-rules.t
 import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
 import { isHoist, isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
+import { makeSpringLink } from './machine-spring-rules.ts';
 import { ropeBudget, springBudget, wireBudget, transmissionBudget } from './machine-inventory.ts';
 
 export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
@@ -48,6 +49,5 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
   if (PARTS[a.kind].signal || PARTS[b.kind].signal || PARTS[a.kind].transmission || PARTS[b.kind].transmission)
     return undefined;
   if (links.filter((l) => !l.type).length >= springBudget(level)) return undefined;
-  if (PARTS[a.kind].fixed && PARTS[b.kind].fixed) return undefined;
-  return { id, from: a.id, to: b.id, length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)) };
+  return makeSpringLink(a, b, links, id);
 }
