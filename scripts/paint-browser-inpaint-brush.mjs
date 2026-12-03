@@ -18,9 +18,8 @@ export async function verifyInpaintBrush(browser, url) {
     const box = await canvas.boundingBox();
     const { width, height } = await canvas.evaluate((el) => ({ width: el.width, height: el.height }));
     const at = (x, y) => ({ x: box.x + (x / width) * box.width, y: box.y + (y / height) * box.height });
-    const alpha = (x, y) => page.locator('#overlay').evaluate(
-      (el, [x, y]) => el.getContext('2d').getImageData(x, y, 1, 1).data[3], [x, y],
-    );
+    const alpha = (x, y) =>
+      page.locator('#overlay').evaluate((el, [x, y]) => el.getContext('2d').getImageData(x, y, 1, 1).data[3], [x, y]);
     async function drag(a, b) {
       await page.mouse.move(a.x, a.y);
       await page.mouse.down();
@@ -30,16 +29,16 @@ export async function verifyInpaintBrush(browser, url) {
     await drag(at(150, 150), at(250, 150));
     assert.ok(await page.locator('#aiDialog').isVisible(), 'floating prompt appears after stroke');
     assert.equal(await page.locator('#aiDialog').evaluate((el) => el.matches(':modal')), false);
-    assert.ok(await alpha(200, 150) > 0, 'mask is visible');
+    assert.ok((await alpha(200, 150)) > 0, 'mask is visible');
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'brush changes mask, not image');
     await page.locator('#inpaintMaskMode').selectOption('move');
     await drag(at(200, 150), at(200, 260));
     assert.equal(await alpha(200, 150), 0, 'original mask moved');
-    assert.ok(await alpha(200, 260) > 0, 'translated mask visible');
+    assert.ok((await alpha(200, 260)) > 0, 'translated mask visible');
     await page.locator('#inpaintMaskMode').selectOption('subtract');
     await drag(at(200, 260), at(200, 260));
     assert.equal(await alpha(200, 260), 0, 'eraser subtracts from mask');
-    assert.ok(await alpha(150, 260) > 0, 'other mask pixels remain');
+    assert.ok((await alpha(150, 260)) > 0, 'other mask pixels remain');
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'mask edits are nondestructive');
     const title = await page.locator('#aiTitle').boundingBox();
     const dialog = await page.locator('#aiDialog').boundingBox();
