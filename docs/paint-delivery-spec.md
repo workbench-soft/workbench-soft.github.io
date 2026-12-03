@@ -81,6 +81,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P03.1 implementation slice: viewport motion now has a canonical TypeScript controller with typed scheduling, timing, movement and reduced-motion ports. Preserves wheel coalescing, direction reversal, drag velocity and inertial release. Direct deterministic tests cover motion, cancellation and runtime parity; pointer gesture lifecycle and DOM event adapters remain in scope.
 
+- P03.1 implementation slice: TypeScript pointer input owns active touch IDs, previous positions, pinch metrics and click-only tool deferral/slop policies. DOM pointer capture, navigation lifecycle and drawing effects remain in the browser adapter. Direct tests cover pointer replacement, cancellation cleanup, tool policy and standalone runtime parity. Motion and gesture queue migrations merged in #585 and #590 after both CI workflows passed.
+
 - P03.2: Retain Canvas 2D, copy-on-write, dirty rectangles, reusable buffers and gesture batching. Prefer modules at most 100 handwritten lines; eliminate circular dependencies and unnecessary global state.
 - P03.3: Reconcile #426; test unsaved revision tracking, beforeunload, autosave-before-discard success/failure. Replace source-slicing VM tests incrementally with direct imports and behavioral tests.
 
