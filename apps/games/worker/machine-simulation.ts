@@ -75,7 +75,6 @@ export class MachineSimulation {
           this.won = true;
           this.stop();
           hooks.victory();
-          hooks.changed();
           return;
         }
       }
