@@ -1,8 +1,9 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 
+import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
 
-export type Peer = { id: string; last: number; cursor: number; tokens?: number };
+export type Peer = { id: string; last: number; cursor: number; tokens?: number; member?: Participant };
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -11,11 +12,11 @@ export class MachinePeers {
     return this.ctx.getWebSockets().filter((ws) => ws.readyState === 1);
   }
 
-  accept(server: WebSocket) {
+  accept(server: WebSocket, member?: Participant) {
     this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
-    server.serializeAttachment({ id, last: 0, cursor: 0 } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id }));
+    server.serializeAttachment({ id, last: 0, cursor: 0, member } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id, member }));
   }
 
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
@@ -41,6 +42,10 @@ export class MachinePeers {
       peer.cursor = now;
       ws.serializeAttachment(peer);
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
+      return;
+    }
+    if (peer.member?.role === 'viewer') {
+      this.send({ t: 'notice', message: 'View-only member cannot edit.' }, ws);
       return;
     }
     if (!consumeEdit(peer, now)) {
