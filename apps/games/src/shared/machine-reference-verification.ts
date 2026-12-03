@@ -1,5 +1,6 @@
 import { authoredAt } from './machine-authored.ts';
-import { authoredMissionContract } from './machine-mission-contract.ts';
+import type { Authored } from './machine-puzzle-builder.ts';
+import { referenceMissionContract } from './machine-mission-contract.ts';
 import { applyEdit } from './machine-commands.ts';
 import { levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
@@ -11,10 +12,8 @@ import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
 
-export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_TICK_LIMIT) {
-  const puzzle = authoredAt(id);
-  const contract = await authoredMissionContract(id);
-  if (!puzzle || !contract) throw Error('Unknown authored mission');
+export async function verifyReference(id: number, puzzle: Authored, maxTicks = REFERENCE_TICK_LIMIT) {
+  const contract = await referenceMissionContract(id, puzzle);
   if (!Number.isInteger(maxTicks) || maxTicks < 1 || maxTicks > MAX_RUN_TICKS) throw Error('Invalid reference budget');
   const design = levelBlueprint(id);
   for (const part of puzzle.solution) {
@@ -47,4 +46,10 @@ export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_T
     ...(won ? {} : { counterexample: { blueprint: design, tick, trace } }),
     finalPoses: live.map(({ id: partId, x, y, a, vx, vy, spin }) => ({ partId, x, y, a, vx, vy, spin })),
   };
+}
+
+export async function verifyAuthoredReference(id: number, maxTicks = REFERENCE_TICK_LIMIT) {
+  const puzzle = authoredAt(id);
+  if (!puzzle) throw Error('Unknown authored mission');
+  return verifyReference(id, puzzle, maxTicks);
 }
