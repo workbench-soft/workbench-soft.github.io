@@ -84,3 +84,15 @@ export function physicsEventTrace(items: Body[]) {
     events: trace?.events.map((event) => ({ ...event })) ?? [],
   };
 }
+
+// V2 diagnostic episodes retain observed duration without changing the
+// original V1 event snapshots consumed by existing clients and tests.
+export function physicsEpisodeTrace(items: Body[]) {
+  const trace = traces.get(items);
+  return {
+    schemaVersion: 2 as const,
+    tick: trace?.tick ?? 0,
+    truncated: trace?.truncated ?? false,
+    events: trace?.events.map((event, index) => ({ ...event, endTick: trace.endTicks[index] })) ?? [],
+  };
+}
