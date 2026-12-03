@@ -71,3 +71,33 @@ kbd {
   outline: 2px solid #a9f3ba;
   outline-offset: 2px;
 }
+
+#selection-panel {
+  display: contents;
+}
+.part-properties {
+  margin: 8px 0;
+  color: #dce7f1;
+  font-size: 12px;
+}
+.part-properties summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.part-properties summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.part-properties dl {
+  margin: 0;
+}
+.part-properties dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.part-properties dd {
+  margin: 0;
+}
