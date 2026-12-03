@@ -4,9 +4,9 @@ async function scroll(page) {
   return page.locator('#stage').evaluate((stage) => {
     const x = () => new DOMMatrix(stage.style.transform).m41;
     const before = x();
-    document.querySelector('#viewport').dispatchEvent(
-      new WheelEvent('wheel', { deltaY: -80, shiftKey: true, bubbles: true, cancelable: true }),
-    );
+    document
+      .querySelector('#viewport')
+      .dispatchEvent(new WheelEvent('wheel', { deltaY: -80, shiftKey: true, bubbles: true, cancelable: true }));
     return { before, immediate: x() };
   });
 }
