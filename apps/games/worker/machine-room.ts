@@ -2,6 +2,8 @@ import { DurableObject } from 'cloudflare:workers';
 import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
+import { RoomMembers } from './machine-room-members.ts';
+import { admitRoomSocket, membershipResponse } from './machine-member-admission.ts';
 import { roomState } from './machine-room-state.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
@@ -9,22 +11,22 @@ export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
   private readonly peers: MachinePeers;
   private readonly queue = new RoomQueue();
+  private readonly members: RoomMembers;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.peers = new MachinePeers(ctx);
+    this.members = new RoomMembers(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);
     void ctx.blockConcurrencyWhile(() => this.session.load());
   }
 
-  async fetch(): Promise<Response> {
+  async fetch(request: Request): Promise<Response> {
     return this.queue.run(() => {
-      if (this.peers.sockets().length >= 12) return new Response('Room full', { status: 429 });
-      const [client, server] = Object.values(new WebSocketPair());
-      this.peers.accept(server);
-      this.sendState(server);
-      this.peers.announce();
-      return new Response(null, { status: 101, webSocket: client });
+      if (new URL(request.url).pathname.endsWith('/membership')) {
+        return membershipResponse(request, this.members);
+      }
+      return admitRoomSocket(request, this.members, this.peers, (ws) => this.sendState(ws));
     });
   }
 
