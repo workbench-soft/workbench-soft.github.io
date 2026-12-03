@@ -1,0 +1,63 @@
+import type { PartSpec } from './machine-materials.ts';
+
+export const PHYSICAL_PARAMETER_VERSION = 1;
+export const MATERIAL_DEFAULTS = { density: 1, friction: 0.45, restitution: 0.18 } as const;
+
+// Conservative catalog limits, not editable per-instance values. Blueprint
+// poses use pixels/radians; Planck fixture and motor parameters use SI units.
+export const PHYSICAL_PARAMETERS = {
+  w: { unit: 'px', min: 1, max: 8192 },
+  h: { unit: 'px', min: 1, max: 8192 },
+  density: { unit: 'kg/m²', min: 0.01, max: 100 },
+  friction: { unit: 'ratio', min: 0, max: 4 },
+  restitution: { unit: 'ratio', min: 0, max: 1 },
+  motor: { unit: 'rad/s', min: -30, max: 30 },
+  drive: { unit: 'rad/s', min: -30, max: 30 },
+  belt: { unit: 'm/s', min: -30, max: 30 },
+  pivotLimit: { unit: 'rad', min: 0.01, max: Math.PI },
+  slideTravel: { unit: 'px', min: 1, max: 8192 },
+  slideSpeed: { unit: 'px/s', min: -1000, max: 1000 },
+  slideForce: { unit: 'N', min: 0.01, max: 10000 },
+} as const;
+
+type Parameter = keyof typeof PHYSICAL_PARAMETERS;
+
+function inRange(name: Parameter, value: unknown): boolean {
+  const { min, max } = PHYSICAL_PARAMETERS[name];
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+}
+
+export function physicalSpecError(spec: PartSpec): string | undefined {
+  for (const name of ['w', 'h'] as const) {
+    if (!inRange(name, spec[name])) return name;
+  }
+  if (spec.round && spec.w !== spec.h) return 'round dimensions';
+  for (const name of ['density', 'friction', 'restitution', 'motor', 'drive', 'belt', 'pivotLimit'] as const) {
+    const value = spec[name];
+    if (value !== undefined && !inRange(name, value)) return name;
+  }
+  if (
+    spec.pivotOffset !== undefined &&
+    (!Number.isFinite(spec.pivotOffset) || Math.abs(spec.pivotOffset) > spec.w / 2)
+  ) {
+    return 'pivotOffset';
+  }
+  if (spec.slide !== undefined) {
+    const slide = spec.slide;
+    if (!slide || !inRange('slideTravel', slide.travel)) return 'slide.travel';
+    if (slide.speed !== undefined && !inRange('slideSpeed', slide.speed)) return 'slide.speed';
+    if (slide.force !== undefined && !inRange('slideForce', slide.force)) return 'slide.force';
+    if ((slide.speed === undefined) !== (slide.force === undefined)) return 'slide motor pair';
+  }
+  return undefined;
+}
+
+export function checkedMaterial(kind: string, spec: PartSpec) {
+  const error = physicalSpecError(spec);
+  if (error) throw new Error('Invalid physical parameter for ' + kind + ': ' + error);
+  return {
+    density: spec.density ?? MATERIAL_DEFAULTS.density,
+    friction: spec.friction ?? MATERIAL_DEFAULTS.friction,
+    restitution: spec.restitution ?? MATERIAL_DEFAULTS.restitution,
+  };
+}
