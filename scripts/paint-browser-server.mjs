@@ -6,7 +6,10 @@ export async function startPaintServer() {
   const root = built ? 'dist' : 'public';
   const routes = {
     '/paint/': [root + '/paint/index.html', 'text/html'],
-    '/paint/drawing-core.js': [built ? 'dist/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js', 'text/javascript'],
+    '/paint/drawing-core.js': [
+      built ? 'dist/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js',
+      'text/javascript',
+    ],
     '/paint/icon.svg': [root + '/paint/icon.svg', 'image/svg+xml'],
     '/paint/smart-selection-worker.js': [root + '/paint/smart-selection-worker.js', 'text/javascript'],
   };
@@ -16,9 +19,7 @@ export async function startPaintServer() {
       routes[path] ??
       (built && /^\/_astro\/[A-Za-z0-9_.-]+\.js$/.test(path) ? [root + path, 'text/javascript'] : null) ??
       (/^\/paint\/styles\/[a-z0-9-]+\.css$/.test(path) ? [root + path, 'text/css'] : null) ??
-      (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path)
-        ? [root + path, 'text/javascript']
-        : null);
+      (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path) ? [root + path, 'text/javascript'] : null);
     if (!route) {
       res.writeHead(404).end();
       return;

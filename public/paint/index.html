@@ -1384,7 +1384,8 @@
         }
       }
       function refreshHistory() {
-        const canUndo = history.length > 0, canRedo = future.length > 0;
+        const canUndo = history.length > 0,
+          canRedo = future.length > 0;
         fileCommandPort?.setHistory(canUndo, canRedo);
         if (!$('undo').hasAttribute('data-paint-react')) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
       }
