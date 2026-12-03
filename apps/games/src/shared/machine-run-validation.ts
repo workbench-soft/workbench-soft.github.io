@@ -2,7 +2,12 @@ import type { Blueprint, Link } from './machine.ts';
 import { ropeBudget, transmissionBudget } from './machine-inventory.ts';
 import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
-import { closesTransmissionCycle, isTransmission, transmissionType, validSpacing } from './machine-transmission-rules.ts';
+import {
+  closesTransmissionCycle,
+  isTransmission,
+  transmissionType,
+  validSpacing,
+} from './machine-transmission-rules.ts';
 
 // Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
