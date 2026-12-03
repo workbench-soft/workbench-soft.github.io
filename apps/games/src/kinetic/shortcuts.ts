@@ -1,27 +1,31 @@
+import { h, render } from 'preact';
+import { ShortcutSettings } from '../components/kinetic/ShortcutSettings.tsx';
+import { browserStorage } from './library-preferences.ts';
+import { readShortcuts, saveShortcuts } from './shortcut-preferences.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { nudge, rotate, remove } from './actions.ts';
 import { setTool } from './inspector.ts';
 import { simulationAction } from './transport-ui.ts';
 
-const preferenceKey = 'kinetic.keyboard-shortcuts';
-
 export function bindShortcuts(s: EditorState) {
-  const setting = el<HTMLInputElement>('keyboard-shortcuts');
-  try {
-    setting.checked = localStorage.getItem(preferenceKey) !== 'off';
-  } catch {
-    // Storage may be unavailable; shortcuts remain usable in this session.
-  }
-  setting.addEventListener('change', () => {
-    try {
-      localStorage.setItem(preferenceKey, setting.checked ? 'on' : 'off');
-    } catch {
-      // The checkbox still controls shortcuts without persistent storage.
-    }
-  });
+  const mount = el('shortcut-settings');
+  let enabled = readShortcuts(browserStorage());
+  const update = () =>
+    render(
+      h(ShortcutSettings, {
+        enabled,
+        onChange: (value) => {
+          enabled = value;
+          saveShortcuts(browserStorage(), enabled);
+          update();
+        },
+      }),
+      mount,
+    );
+  update();
   s.board.addEventListener('keydown', (e) => {
-    if (!setting.checked || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!enabled || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key.startsWith('Arrow')) {
       e.preventDefault();
       if (e.repeat) return;
