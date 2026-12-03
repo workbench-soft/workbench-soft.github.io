@@ -9,11 +9,14 @@ import {
   hasPointerOffset,
 } from '../../public/paint/modules/axis-hover.js';
 
+type Point = { x: number; y: number };
+type AxisLock = { axis: { origin: Point; angle: number | null } | null };
+
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 
 describe('Paint Shift hover cursor', () => {
   function setupHover() {
-    const hoverLock = { axis: null };
+    const hoverLock: AxisLock = { axis: null };
     let shift = false;
     let space = false;
     let raw = { x: 20, y: 30 };
@@ -29,8 +32,12 @@ describe('Paint Shift hover cursor', () => {
         raw = { x, y };
       },
       hoverPoint: () =>
-        projectHoverPoint(hoverLock, shift && !space ? raw : null, 200, 200, (g, p, held, origin) =>
-          directionalPoint(g, p, held, origin, snapDirection),
+        projectHoverPoint(
+          hoverLock,
+          shift && !space ? raw : null,
+          200,
+          200,
+          (g: AxisLock, p: Point, held: boolean, origin: Point) => directionalPoint(g, p, held, origin, snapDirection),
         ),
     };
   }
@@ -41,9 +48,9 @@ describe('Paint Shift hover cursor', () => {
     api.setShift(true);
     expect(api.hoverPoint()).toEqual({ x: 20, y: 30 });
     api.move(50, 32);
-    expect(api.hoverPoint().y).toBeCloseTo(30);
+    expect(api.hoverPoint()?.y).toBeCloseTo(30);
     api.move(60, 95);
-    expect(api.hoverPoint().y).toBeCloseTo(30);
+    expect(api.hoverPoint()?.y).toBeCloseTo(30);
     api.setShift(false);
     expect(api.hoverPoint()).toBeNull();
     api.setShift(true);
@@ -73,6 +80,7 @@ describe('Paint Shift hover cursor', () => {
     api.hoverPoint();
     api.move(190, 180);
     const p = api.hoverPoint();
+    if (!p) throw Error('Expected projected hover point');
     expect(p.x).toBeLessThan(200);
     expect(p.y - 30).toBeCloseTo(p.x - 180);
   });
