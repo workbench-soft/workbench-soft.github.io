@@ -1,3 +1,4 @@
+import { FIELD_PARTS } from './machine-field-catalog.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
 import { LEVERS } from './machine-lever-catalog.ts';
@@ -82,6 +83,7 @@ export const PARTS = {
     category: 'Structure',
     detail: 'A longer balanced lever with a central pivot.',
   } as PartSpec,
+  ...FIELD_PARTS,
   ...LEVERS,
   ...LINEAR_PARTS,
   ...HOIST_PARTS,

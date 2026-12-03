@@ -3,6 +3,7 @@ import { PARTS } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { paintConnections } from './wire-overlay.ts';
 import { paintSlideTracks } from './slide-overlay.ts';
+import { paintFieldRange } from './field-range.ts';
 import { shape } from './shape.ts';
 import { snapPoint } from './grid-snap.ts';
 
@@ -69,6 +70,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
         s.g.lineWidth = 2 / s.scale;
         s.g.setLineDash([4 / s.scale, 4 / s.scale]);
         s.g.strokeRect(-d.w / 2 - 5, -d.h / 2 - 5, d.w + 10, d.h + 10);
+        if (p.id === s.selected) paintFieldRange(s.g, p.kind);
         s.g.restore();
       }
     } else shape(s, p);

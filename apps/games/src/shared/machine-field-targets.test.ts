@@ -18,16 +18,17 @@ describe('Kinetic spatial field candidates', () => {
       links: [],
     };
     const entries = createEntries(world, bodies(design));
-    const radius = 5.5;
-    const query = fieldTargets(world, entries, radius);
+    const radii = [4, 5.5, 7];
+    const query = fieldTargets(world, entries);
     for (let tick = 0; tick < 20; tick++) {
       for (const coordinate of [0, -5, 10]) {
         const origin = { x: coordinate, y: coordinate };
+        const radius = radii[tick % radii.length]!;
         const within = ({ body }: (typeof entries)[number]) => {
           const p = body.getPosition();
           return body.isDynamic() && Math.hypot(p.x - origin.x, p.y - origin.y) < radius;
         };
-        expect(query(origin).filter(within)).toEqual(entries.filter(within));
+        expect(query(origin, radius).filter(within)).toEqual(entries.filter(within));
       }
       const moving = entries[1]!.body;
       moving.setTransform({ x: tick - 10, y: 0 }, 0);
