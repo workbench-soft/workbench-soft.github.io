@@ -1055,7 +1055,7 @@
         if (tool === 'transform') {
           transformBounds = selectionBounds || layerBounds.get(item.canvas);
           renderOverlay();
-        }
+        } else if (tool === 'smart') refreshTransformFrame();
         $('layerDelete').disabled = layers.length === 1 || item.locked;
         $('layerMerge').disabled = !canMergeDown(layers, activeId);
         refreshSelectionActions();
@@ -1993,7 +1993,7 @@
         say('Recognition cancelled. Previous selection preserved.');
       }
       function selectExistingSmartObject(p) {
-        const hit = objectAtPoint(layers, p.x, p.y);
+        const hit = objectAtPoint(layers, p.x, p.y, (canvas) => layerBounds.get(canvas));
         if (hit) {
           clearMask();
           selectLayer(hit.id);
