@@ -21,7 +21,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P02 — Legacy UI removal (P0; open)
 
-- P02.1 (partial): Astro legacy readFileSync/Fragment body bridge removed in #467. Continue replacing temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions. Shared UI mount lifecycle consolidates ready/request handshakes and navigation cleanup, preserving back/forward cache state (pending CI/merge).
+- P02.1 (partial): Astro legacy readFileSync/Fragment body bridge removed in #467. Continue replacing temporary DOM ports, duplicate markup/icons/handlers and native fallback controls with explicit shared React components and command subscriptions. Shared UI mount lifecycle merged in #478 (Pages 47078922498, browser 47078922509). This follow-up removes three redundant React roots by keeping AI forms in stable portals and mounting editor forms and rename in a shared root (pending CI/merge).
 - P02.2: Remove legacy only after P01/P04/P19 parity; no second editor or lost offline workflow. Verify listener disposal and no duplicate actions.
 
 ### P03 — Canvas Engine decomposition (P0; partial)
@@ -32,7 +32,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P04 — Typed engine contracts (P0; partial)
 
-- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). Advanced settings reads and change effects merged in #472 (Pages 47078083196, browser 47078083279); DOM remains for initial state and browser validation/focus. This follow-up gives all 19 property actions explicit engine commands rather than capturing DOM handlers (pending CI/merge).
+- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). Advanced settings reads and change effects merged in #472 (Pages 47078083196, browser 47078083279); DOM remains for initial state and browser validation/focus. All 19 property action commands merged in #476 (Pages 47079350679, browser 47079350655).
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
 
