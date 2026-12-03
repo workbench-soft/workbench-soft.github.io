@@ -16,7 +16,9 @@ function mount(port: RecentDialogPort) {
   const root = createRoot(host);
   const show = (open: boolean) => {
     flushSync(() =>
-      root.render(<RecentDialog open={open} port={port} trigger={trigger} close={close} body={body} parking={parking} />),
+      root.render(
+        <RecentDialog open={open} port={port} trigger={trigger} close={close} body={body} parking={parking} />,
+      ),
     );
   };
   if (!port.register(show)) {
