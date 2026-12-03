@@ -7,6 +7,8 @@ import { part } from '../shared/machine-puzzle-builder.ts';
 
 const variants = Object.keys(FIELD_PARTS) as (keyof typeof FIELD_PARTS)[];
 
+const movement = (kind: keyof typeof FIELD_PARTS) => selectionDetails(part('field', kind, 0, 0))?.movement;
+
 describe('Field variant presentation', () => {
   it.each(variants)('shows the actual physical parameters and has 3D detail (%s)', (kind) => {
     const profile = fieldProfile(kind)!;
@@ -19,7 +21,6 @@ describe('Field variant presentation', () => {
   });
 
   it('distinguishes material targets and cone widths', () => {
-    const movement = (kind: keyof typeof FIELD_PARTS) => selectionDetails(part('field', kind, 0, 0))?.movement;
     expect(movement('steelMagnet')).not.toEqual(movement('ironMagnet'));
     expect(movement('narrowFan')).toContain('60° cone');
     expect(movement('wideFan')).toContain('120° cone');

@@ -27,7 +27,7 @@ function movement(kind: Kind): string {
     const strength = field.strength + (field.legacy ? ' m/s² max acceleration' : ' N max force');
     const mode =
       field.kind === 'magnet'
-        ? 'Magnet · ' + field.materials?.map((kind) => PARTS[kind].name).join(', ')
+        ? 'Magnet · ' + field.materials?.map((material) => PARTS[material].name).join(', ')
         : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
     return [mode, range, strength].join(' · ');
   }
