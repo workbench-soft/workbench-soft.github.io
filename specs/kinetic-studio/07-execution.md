@@ -28,7 +28,7 @@ background completion. Отмечать DONE после merge + проверки
 | W06 Generator V2 P1          | C03–04           | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05                                 |
 | W07 Editor UX P0             | U01–04, P03      | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09            |
 | W08 Art & audio P1           | V01–03           | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04             |
-| W09 Collaboration P0         | N01–04           | room/protocol/permissions/transactions; coordinate W02; W07 consumes API                                       |
+| W09 Collaboration P0         | N01–08           | room/protocol/permissions/transactions, modes; coordinate W02; W07 consumes API                                       |
 | W10 Storage & projects P0    | S01, P03/P05     | schemas/migrations, local projects, export, recovery; W02/W09 contract                                         |
 | W11 Product flow P0          | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress                     |
 | W12 Custom levels P1         | P04, C04, S02    | authoring/publish/version validation, private sharing; W02/W05/W09/W10                                         |
@@ -83,6 +83,11 @@ W12 — собственные миссии/обмен, W10 — устойчив
 crash recovery, build/deploy/rollback. Недостающие критерии возвращают
 задачи соответствующим owners, а не скрываются за формальным Done.
 
+W09: сначала N01–N04 (authority, rights, recovery, conflict safety),
+затем N05 (полная кооперация), N06 (специализации), N07 (ходы),
+N08 (соревнование). Все четыре режима входят в целевой release gate;
+параллельные W03–W08/W10–W14 сохраняют прежний scope.
+
 ## R04 — Глобальные критерии готовности (release gate)
 
 - [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
@@ -98,8 +103,9 @@ crash recovery, build/deploy/rollback. Недостающие критерии �
       complete visual/audio feedback, reduced motion, low-quality fallback.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
-- [ ] N01–N04/S01–S02: authority, rights, recovery, idempotency,
-      undo/history, storage migrations, import/export, abuse protection.
+- [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
+      undo/history, all four multiplayer modes, storage migrations,
+      import/export, abuse protection.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
@@ -140,9 +146,6 @@ buttons. Report actual tests, merge and deploy; call out blockers.
 
 ## R07 — Текущая таблица статусов
 
-Baseline after #350: частично выполнены M01–M06, C01–C05, U01–U04,
-V01–V03, A01, N01, E01–E02 и Q01–Q02. Это не отметки DONE.
-W01–W15: OPEN до аудита и evidence по каждому критерию.
-Сессии обновляют статус в своих PR/issue, а не одновременно
-перезаписывают эту таблицу. Интегратор периодически сверяет
-закрытые PR с release checklist и отмечает подтверждённые пункты.
+Актуальный ledger: [08-status.md](08-status.md). Исторический baseline
+после #350 сохранён в master spec. Не закрывать пакет только по одному
+PR; интегратор сверяет тесты, merge, deployment и все критерии приёмки.
