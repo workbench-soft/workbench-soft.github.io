@@ -62,8 +62,8 @@ describe('Paint AI fill', () => {
     };
     const requests: { signal: AbortSignal; resolve: (response: Response) => void }[] = [];
     const code = engine.slice(
-      engine.indexOf('const nativeAiDialog ='),
-      engine.indexOf("nativeAiDialog.addEventListener('keydown'"),
+      engine.indexOf('let nativeAiDialog ='),
+      engine.indexOf('nativeAiDialog.addEventListener('),
     );
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
@@ -225,8 +225,8 @@ describe('Paint AI fill', () => {
       aiModeGuide: { textContent: '' },
     };
     const code = engine.slice(
-      engine.indexOf('const nativeAiDialog ='),
-      engine.indexOf("nativeAiDialog.addEventListener('keydown'"),
+      engine.indexOf('let nativeAiDialog ='),
+      engine.indexOf('nativeAiDialog.addEventListener('),
     );
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],
@@ -242,6 +242,7 @@ describe('Paint AI fill', () => {
       setAltHeld: () => {},
       space: false,
       location: { hostname: 'workbench-soft.com' },
+      AbortController,
       fetch: () => {
         throw new Error('Public repair must not request the runner');
       },
