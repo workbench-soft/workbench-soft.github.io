@@ -57,6 +57,8 @@ try {
     assert.equal(await page.locator('#image').count(), 1);
     assert.equal(await page.locator('#overlay').count(), 1);
     await page.locator('#new[data-paint-react]').waitFor();
+    await page.waitForFunction(() => !document.querySelector('dialog[data-paint-bootstrap]'));
+    assert.equal(await page.locator('#recoveryEnabled').count(), 1);
     await page.locator('#fit[data-paint-react]').waitFor();
     await page.locator('#size[data-paint-react]').waitFor();
     await page.locator('#addGuide[data-paint-react]').waitFor();

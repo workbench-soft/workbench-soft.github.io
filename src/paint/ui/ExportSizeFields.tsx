@@ -1,6 +1,8 @@
 import type { ExportFieldProps } from './export-types';
 
-export function ExportSizeFields({ values, change, scale }: ExportFieldProps & { scale: (factor: number) => void }) {
+type Props = ExportFieldProps & { scale: (factor: number) => void; bootstrap?: boolean };
+
+export function ExportSizeFields({ values, change, scale, bootstrap = false }: Props) {
   return (
     <>
       <div className="export-sizes">
@@ -30,7 +32,7 @@ export function ExportSizeFields({ values, change, scale }: ExportFieldProps & {
       </label>
       <div className="presets">
         {[0.5, 1, 2].map((factor) => (
-          <button key={factor} type="button" onClick={() => scale(factor)}>
+          <button key={factor} type="button" data-scale={bootstrap ? factor : undefined} onClick={() => scale(factor)}>
             {factor === 1 ? 'Original' : factor * 100 + '%'}
           </button>
         ))}

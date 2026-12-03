@@ -25,7 +25,7 @@ const ModelRows = memo(function ModelRows({
 });
 
 export function UpscaleModelManager({ view, actions }: { view: UpscaleModelView; actions: UpscaleActions }) {
-  const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
+  const state = useSyncExternalStore(view.subscribe, view.getSnapshot, view.getSnapshot);
   return (
     <details id="upscaleModelManager">
       <summary>Manage downloaded AI models</summary>

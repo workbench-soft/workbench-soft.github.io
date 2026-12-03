@@ -1,14 +1,10 @@
 ---
-import { readFileSync } from 'node:fs';
 import { PaintViewportSurface } from '../../paint/ui/PaintViewportSurface';
 import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
 import { PaintHeader } from '../../paint/ui/PaintHeader';
 import { PaintTools } from '../../paint/ui/ToolPaletteContent';
 import { PaintProperties } from '../../paint/ui/PaintProperties';
-import { legacyPaintSections } from '../../paint/build/legacy-shell-sections.mjs';
-
-// Keep only the still-unmigrated sections of the native fallback during cutover.
-const sections = legacyPaintSections(readFileSync('public/paint/index.html', 'utf8'));
+import { PaintDialogBootstrap } from '../../paint/ui/PaintDialogBootstrap';
 ---
 
 <!doctype html>
@@ -35,7 +31,7 @@ const sections = legacyPaintSections(readFileSync('public/paint/index.html', 'ut
       <PaintProperties />
     </main>
     <PaintStatusBar />
-    <Fragment set:html={sections.dialogs} />
+    <PaintDialogBootstrap />
     <script is:inline type="module" src="/paint/editor-engine.js"></script>
     <script>
       import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
