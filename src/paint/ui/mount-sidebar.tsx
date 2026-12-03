@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
-import { connectPaintPort, onPaintPageExit } from './paint-mount-lifecycle';
+import { connectPaintPorts } from './paint-mount-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
 import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
@@ -58,31 +58,18 @@ function mount(ports: Ports) {
 }
 
 export function installSidebar() {
-  const ports: Partial<Ports> = {};
-  let dispose: (() => void) | undefined;
-  function connect<K extends keyof Ports>(key: K, name: string) {
-    connectPaintPort<Ports[K]>(document, window, name, (port) => {
-      ports[key] = port;
-      if (
-        ports.tool &&
-        ports.advanced &&
-        ports.actions &&
-        ports.presentation &&
-        ports.list &&
-        ports.controls &&
-        ports.status &&
-        !dispose
-      ) {
-        dispose = mount(ports as Ports);
-      }
-    });
-  }
-  connect('tool', 'tool-settings');
-  connect('advanced', 'advanced-settings');
-  connect('actions', 'property-actions');
-  connect('presentation', 'property-presentation');
-  connect('list', 'layer-port');
-  connect('controls', 'layer-controls');
-  connect('status', 'editor-status');
-  onPaintPageExit(window, () => dispose?.());
+  return connectPaintPorts<Ports>(
+    document,
+    window,
+    {
+      tool: 'tool-settings',
+      advanced: 'advanced-settings',
+      actions: 'property-actions',
+      presentation: 'property-presentation',
+      list: 'layer-port',
+      controls: 'layer-controls',
+      status: 'editor-status',
+    },
+    mount,
+  );
 }
