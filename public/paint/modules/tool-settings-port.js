@@ -16,11 +16,19 @@ export function bindToolSettings(target, refreshSize, storage) {
   const state = Object.fromEntries(inputs.map(({ id }) => [id, read(id)]));
   const listeners = new Set();
 
-  function apply(id) {
-    const next = read(id);
+  function apply(id, inputValue = read(id)) {
+    if (!Object.hasOwn(state, id)) return;
     const setting = rangeSettings.find((item) => item.id === id);
-    if (setting && !target.getElementById(id).hasAttribute('data-paint-react'))
-      target.getElementById(id + 'Value').textContent = next + setting.suffix;
+    const toggle = toggleSettings.some((item) => item.id === id);
+    if (toggle ? typeof inputValue !== 'boolean' : typeof inputValue !== 'string') return;
+    if (id === colorSetting.id && !/^#[0-9a-f]{6}$/i.test(inputValue)) return;
+    const next = setting ? String(normalizeRange(setting, inputValue)) : inputValue;
+    const input = target.getElementById(id);
+    if (!input.hasAttribute('data-paint-react')) {
+      if (toggle) input.checked = next;
+      else input.value = next;
+      if (setting) target.getElementById(id + 'Value').textContent = next + setting.suffix;
+    }
     if (state[id] === next) return;
     state[id] = next;
     if (id === 'size') refreshSize();
@@ -42,6 +50,7 @@ export function bindToolSettings(target, refreshSize, storage) {
 
   const port = {
     getState: () => ({ ...state }),
+    getValue: (id) => state[id],
     apply,
     subscribe(listener) {
       listeners.add(listener);
