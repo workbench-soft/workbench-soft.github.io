@@ -10,7 +10,7 @@ export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, select
   const limit = selection ?? { x: 0, y: 0, w, h };
   const allowed = selection
     ? (index) => {
-        const col = index % w - limit.x;
+        const col = (index % w) - limit.x;
         const row = Math.floor(index / w) - limit.y;
         return (
           col >= 0 &&
