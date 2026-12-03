@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AUTHORED, authoredId } from './machine-authored.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
-import { authoredMissionContract, missionRevision } from './machine-mission-contract.ts';
+import { authoredMissionContract, missionRevision, referenceMissionContract } from './machine-mission-contract.ts';
 import { verifyAuthoredReference } from './machine-reference-verification.ts';
 
 describe('W02 mission revision contract', () => {
@@ -26,6 +26,19 @@ describe('W02 mission revision contract', () => {
     expect(await missionRevision(changed)).not.toBe(revision);
     const reordered = { ...base, level: { ...base.level, inventory: { ...base.level.inventory } } };
     expect(await missionRevision(reordered)).toBe(revision);
+  });
+
+  it('captures both revisions at invocation, including nested wire endpoints', async () => {
+    const id = authoredId(0);
+    const input = structuredClone(AUTHORED[0]);
+    const puzzle = { ...input, solutionWires: [['a', 'b']] as [string, string][] };
+    const expected = await referenceMissionContract(id, puzzle);
+    const pending = referenceMissionContract(id, puzzle);
+    puzzle.level.budget += 1;
+    puzzle.solution[0].x += 1;
+    puzzle.solutionWires[0][1] = 'c';
+    expect(await pending).toEqual(expected);
+    expect(await referenceMissionContract(id, puzzle)).not.toEqual(expected);
   });
 
   it('reproduces reference victory and returns deterministic failure diagnostics', async () => {
