@@ -1,6 +1,6 @@
 import type { EditorState } from './state.ts';
 import type { Kind } from '../shared/machine.ts';
-import { usedParts, partBudget } from '../shared/machine-levels.ts';
+import { updatePartBudget } from './part-budget-ui.ts';
 import { text } from './dom.ts';
 import { type Tool } from './state.ts';
 import { updateConnectionControls } from './connection-ui.ts';
@@ -27,7 +27,7 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
-  text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
+  updatePartBudget(s);
   updateToolbar(s);
   updateTransport(s);
   updateCampaignJump(s);
