@@ -29,6 +29,31 @@ describe('Paint UI mount lifecycle', () => {
     expect(cleanup).toHaveBeenCalledOnce();
   });
 
+  it('uses one page listener and disposes independent roots once', () => {
+    const lifetime = new EventTarget();
+    const add = vi.spyOn(lifetime, 'addEventListener');
+    const remove = vi.spyOn(lifetime, 'removeEventListener');
+    const first = vi.fn();
+    const second = vi.fn();
+    const third = vi.fn();
+    const stop = onPaintPageExit(lifetime, first);
+    onPaintPageExit(lifetime, second);
+    onPaintPageExit(lifetime, third);
+    expect(add).toHaveBeenCalledOnce();
+    stop();
+    expect(first).toHaveBeenCalledOnce();
+    expect(remove).not.toHaveBeenCalled();
+    lifetime.dispatchEvent(hide(true));
+    expect(second).not.toHaveBeenCalled();
+    expect(third).not.toHaveBeenCalled();
+    lifetime.dispatchEvent(hide(false));
+    expect(second).toHaveBeenCalledOnce();
+    expect(third).toHaveBeenCalledOnce();
+    expect(remove).toHaveBeenCalledOnce();
+    stop();
+    expect(first).toHaveBeenCalledOnce();
+  });
+
   it('removes a pending registration when navigating away', () => {
     const target = new EventTarget();
     const lifetime = new EventTarget();
