@@ -2,10 +2,7 @@ import type { EditorState } from './state.ts';
 import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
-import { setTool } from './inspector.ts';
 import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
-import { enableScene } from './scene-control.ts';
-import { fit, zoom } from './viewport.ts';
 import { bindGridSnap } from './grid-snap-ui.ts';
 
 export function bindControls(s: EditorState) {
@@ -23,26 +20,10 @@ export function bindControls(s: EditorState) {
   el('move-left').addEventListener('click', () => nudge(s, -10, 0));
   el('move-right').addEventListener('click', () => nudge(s, 10, 0));
   bindCampaign(s, chooseLevel);
-  el('orbit').addEventListener('click', () => {
-    s.orbit = !s.orbit;
-    s.scene?.setVisible(s.orbit);
-    if (s.orbit) void enableScene(s);
-    s.velocity = { x: 0, y: 0 };
-    el('orbit').setAttribute('aria-pressed', String(s.orbit));
-    setTool(s, s.orbit ? 'pan' : 'select');
-    fit(s);
-    text('notice', s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.');
-  });
-  el('select').addEventListener('click', () => setTool(s, 'select'));
-  el('pan').addEventListener('click', () => setTool(s, 'pan'));
-  el('link').addEventListener('click', () => setTool(s, 'link'));
   el('rotate-left').addEventListener('click', () => rotate(s, -1));
   el('rotate-right').addEventListener('click', () => rotate(s, 1));
   el('duplicate').addEventListener('click', () => duplicate(s));
   el('delete').addEventListener('click', () => remove(s));
-  el('zoom-in').addEventListener('click', () => zoom(s, 1.25));
-  el('zoom-out').addEventListener('click', () => zoom(s, 0.8));
-  el('zoom-reset').addEventListener('click', () => fit(s));
   el('share').addEventListener('click', async () => {
     try {
       const invite = new URL('/games/kinetic/', 'https://games.workbench-soft.com');

@@ -11,6 +11,10 @@ export async function circuitSmoke(a: Page, b: Page) {
   a.once('dialog', (dialog) => void dialog.accept());
   await selector.selectOption('-14');
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Light the wind');
+  await a.locator('#link').click();
+  assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'true');
+  await a.locator('#board').press('v');
+  assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'false');
   await a.locator('[data-kind="switchedFan"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
@@ -20,6 +24,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.locator('#part-picker').selectOption(fan);
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 1');
+  assert.equal(await b.locator('#link').isDisabled(), true);
   await b.locator('#part-picker').selectOption(fan);
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: active');

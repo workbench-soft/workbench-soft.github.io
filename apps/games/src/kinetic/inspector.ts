@@ -13,6 +13,7 @@ import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateMissionSelector } from './mission-selector-ui.ts';
+import { updateToolbar } from './toolbar-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -33,6 +34,7 @@ export function inspector(s: EditorState) {
   text('pos-y', p ? String(Math.round(p.y)) : '—');
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
   text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
+  updateToolbar(s);
   updateTransport(s);
   updateCampaignJump(s);
   for (const id of [
@@ -56,7 +58,6 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   s.placement = kind;
   s.firstLink = '';
   s.ghost = null;
-  for (const id of ['select', 'pan', 'link']) el(id).setAttribute('aria-pressed', String(id === next && !kind));
   text(
     'notice',
     kind

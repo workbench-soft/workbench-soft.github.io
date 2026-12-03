@@ -8,6 +8,7 @@ import { inverterSmoke } from './kinetic-inverter-smoke.ts';
 import { librarySmoke } from './kinetic-library-smoke.ts';
 import { selectionSmoke } from './kinetic-selection-smoke.ts';
 import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
+import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
@@ -58,10 +59,7 @@ try {
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
   await a.locator('#reset').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
-  await a.locator('#orbit').click();
-  await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
-  await a.locator('#orbit').click();
-  await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  await toolbarSmoke(a, b);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);

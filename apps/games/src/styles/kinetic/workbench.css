@@ -51,7 +51,7 @@ canvas {
 .tools button {
   border-color: transparent;
   padding: 7px 12px;
-  min-height: 36px;
+  min-height: 44px;
 }
 .transport {
   position: absolute;
