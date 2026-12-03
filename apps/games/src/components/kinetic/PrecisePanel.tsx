@@ -25,7 +25,7 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
     setDraft(pose);
     setStatus(dirty ? 'Position changed. Unsubmitted values were refreshed.' : '');
     setDirty(false);
-  }, [pose.key]);
+  }, [changed, dirty, pose]);
 
   return (
     <details class="precise-panel">
