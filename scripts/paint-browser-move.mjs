@@ -76,6 +76,26 @@ export async function verifyMoveTool(browser, url) {
     await drag(page, { x: 5, y: 5 }, { x: 15, y: 15 });
     assert.deepEqual(await pixel(page, 25, 25), [255, 255, 255, 255], 'locked target moves from transparent area');
     assert.deepEqual(await pixel(page, 50, 50), [255, 0, 0, 255]);
+    // Undo, reload, then redo must recover the exact edited pixels.
+    await page.locator('#undo').click();
+    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#image').width === 100);
+    assert.equal(await page.locator('#redo').isEnabled(), true, 'Redo survives reload');
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 25, 25), [255, 255, 255, 255]);
+    await page.locator('#recentFiles').click();
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.locator('#resetOriginal').click();
+    assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Revert restores original');
+    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#image').width === 100);
+    assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Revert survives reload');
+    await page.locator('#undo').click();
+    assert.deepEqual(await pixel(page, 25, 25), [255, 255, 255, 255], 'Undo revert restores edits');
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Redo revert restores original');
     assert.deepEqual(errors, [], 'no uncaught Move tool errors');
     console.log('Move tool real-pointer, pixel, Undo/Redo and Auto-select regressions passed');
   } finally {
