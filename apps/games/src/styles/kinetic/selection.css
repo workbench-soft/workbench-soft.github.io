@@ -34,3 +34,30 @@
   font-size: 12px;
   margin: 8px 0;
 }
+
+#connect-action,
+#disconnect-action,
+#connection-metrics {
+  display: contents;
+}
+#connect-action > button,
+#disconnect-action > button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+#connection-status:not([hidden]),
+#transmission-warning:not([hidden]) {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+}
+@media (max-width: 850px) {
+  #connect-action > button,
+  #disconnect-action > button {
+    flex: none;
+    width: auto;
+    margin: 0;
+  }
+}
