@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
 
@@ -76,8 +77,7 @@ export function createPropertyPresentation(render) {
       update({ smartProgress });
     },
     publish(target) {
-      target.addEventListener('paint:request-property-presentation', (event) => event.detail?.(port));
-      target.dispatchEvent(new Event('paint:property-presentation-ready'));
+      registerPaintPort(target, 'property-presentation', port);
     },
   };
 }
