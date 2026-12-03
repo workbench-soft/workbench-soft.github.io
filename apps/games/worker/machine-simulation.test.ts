@@ -18,15 +18,19 @@ describe('Machine simulation time budget', () => {
     const sim = new MachineSimulation();
     const events = hooks();
     sim.reset(empty);
+    expect(sim.phase).toBe('edit');
     sim.play(empty, -1, events);
+    expect(sim.phase).toBe('running');
     vi.advanceTimersByTime(70_000);
     sim.stop();
+    expect(sim.phase).toBe('paused');
     vi.advanceTimersByTime(200_000);
     sim.play(empty, -1, events);
     vi.advanceTimersByTime(49_000);
     expect(sim.running).toBe(true);
     vi.advanceTimersByTime(1_100);
     expect(sim.running).toBe(false);
+    expect(sim.phase).toBe('timeout');
     expect(events.broadcast).toHaveBeenCalledWith({
       t: 'notice',
       message: expect.stringContaining('Time limit reached'),
@@ -37,6 +41,7 @@ describe('Machine simulation time budget', () => {
     sim.play(empty, -1, events);
     expect(sim.running).toBe(false);
     sim.reset(empty);
+    expect(sim.phase).toBe('edit');
     sim.play(empty, -1, events);
     vi.advanceTimersByTime(1_000);
     expect(sim.running).toBe(true);
