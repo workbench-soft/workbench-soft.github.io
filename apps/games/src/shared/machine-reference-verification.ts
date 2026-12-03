@@ -1,6 +1,7 @@
 import { authoredAt } from './machine-authored.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import { missionRevision, referenceMissionContract } from './machine-mission-contract.ts';
+import { validReferenceWire } from './machine-reference-wire.ts';
 import { applyEdit } from './machine-commands.ts';
 import { getLevel, levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
@@ -26,8 +27,10 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
     if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid reference part ' + part.id);
   }
   let linkIndex = 0;
-  for (const [from, to] of puzzle.solutionWires ?? []) {
-    if (!applyEdit(design, id, { t: 'link', from, to }, () => 'reference-' + ++linkIndex))
+  for (const wire of puzzle.solutionWires ?? []) {
+    if (!validReferenceWire(wire, design.parts)) throw Error('Invalid reference connection');
+    const [from, to, targetPort] = wire;
+    if (!applyEdit(design, id, { t: 'link', from, to, targetPort }, () => 'reference-' + ++linkIndex))
       throw Error('Invalid reference link ' + from + ' to ' + to);
   }
   const issue = mechanicalRunIssue(design, id);

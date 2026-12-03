@@ -1,7 +1,8 @@
-import type { Kind, Part } from './machine.ts';
+import type { Kind, Link, Part } from './machine.ts';
 import type { Goal, Inventory, Level } from './machine-level-types.ts';
 
-export type Authored = { level: Level; solution: Part[]; solutionWires?: [string, string][] };
+export type ReferenceWire = [string, string] | [string, string, NonNullable<Link['targetPort']>];
+export type Authored = { level: Level; solution: Part[]; solutionWires?: ReferenceWire[] };
 export const part = (id: string, kind: Kind, x: number, y: number, a = 0): Part => ({ id, kind, x, y, a });
 export const source = (x: number, y: number, id = 'challenge-ball') => part(id, 'ball', x, y);
 export const deliver = (id: string, x: number, y: number, via: Kind, motion?: Goal['motion']): Goal => ({

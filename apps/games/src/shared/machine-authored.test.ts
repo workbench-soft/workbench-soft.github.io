@@ -19,8 +19,8 @@ describe('Authored engineering challenges', () => {
       for (const part of puzzle.solution) {
         if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid inventory');
       }
-      for (const [from, to] of puzzle.solutionWires ?? []) {
-        if (!applyEdit(design, id, { t: 'link', from, to })) throw Error('Invalid solution wire');
+      for (const [from, to, targetPort] of puzzle.solutionWires ?? []) {
+        if (!applyEdit(design, id, { t: 'link', from, to, targetPort })) throw Error('Invalid solution wire');
       }
       for (const wire of design.links) {
         const incomplete = bodies(design);
