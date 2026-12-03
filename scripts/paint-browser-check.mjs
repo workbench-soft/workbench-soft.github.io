@@ -17,6 +17,7 @@ import { verifyReactTools } from './paint-browser-react-tools.mjs';
 import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
+import { verifySmartFallback } from './paint-browser-smart-fallback.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
 import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyImportOriginal } from './paint-browser-import-original.mjs';
@@ -155,6 +156,7 @@ try {
   await verifyRecentDialog(browser, url);
   await verifyMoveTool(browser, url);
   await verifySelectionMove(browser, url);
+  await verifySmartFallback(browser, url);
   await verifyBoundedMove(browser, url);
   await verifyOffCanvasMove(browser, url);
   await verifyImportOriginal(browser, url);
