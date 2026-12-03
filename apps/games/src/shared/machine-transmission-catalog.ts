@@ -1,4 +1,5 @@
 import { structure, type PartSpec } from './machine-materials.ts';
+import { TORQUE_DRIVES } from './machine-torque-catalog.ts';
 
 function rotor(name: string, diameter: number, color: string, transmission: 'gear' | 'belt', drive?: number): PartSpec {
   return {
@@ -14,6 +15,7 @@ function rotor(name: string, diameter: number, color: string, transmission: 'gea
 }
 
 export const TRANSMISSIONS = {
+  ...TORQUE_DRIVES,
   gearDrive: rotor('Motor gear', 64, '#e3b879', 'gear', 3),
   gearSmall: rotor('Small gear', 48, '#b5c5da', 'gear'),
   gearLarge: rotor('Large gear', 96, '#9eb9cf', 'gear'),
