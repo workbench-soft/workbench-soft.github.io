@@ -1,5 +1,6 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { rackGeometry } from './gpu-rack-detail.ts';
 import { rotorGeometry } from './gpu-rotor-detail.ts';
 import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
@@ -38,6 +39,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const wheel of wheels) wheel.dispose();
     return detail;
   }
+  if (spec.rack) return rackGeometry(spec.w, spec.h);
   if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);
   if (spec.pivot) {
     const axle = new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);

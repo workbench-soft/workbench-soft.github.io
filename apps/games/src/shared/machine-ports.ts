@@ -16,7 +16,13 @@ export type MechanicalPort = Readonly<{
   channel: 'gear' | 'belt';
   direction: 'bidirectional';
 }>;
-export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort;
+export type RackPort = Readonly<{
+  id: 'rack';
+  channel: 'gear';
+  direction: 'bidirectional';
+  capacity: 1;
+}>;
+export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort | RackPort;
 
 // V1 describes the existing implicit ports; it does not add endpoint fields
 // to saved links. IDs are stable within a part, not globally unique.
@@ -45,5 +51,6 @@ export function partPorts(kind: Kind): readonly PartPort[] {
   }
   const channel = mechanicalChannel(kind);
   if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });
+  if (PARTS[kind].rack) ports.push({ id: 'rack', channel: 'gear', direction: 'bidirectional', capacity: 1 });
   return [...ports, ...cablePorts(kind), springPort(kind)];
 }

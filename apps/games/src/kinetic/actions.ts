@@ -45,13 +45,15 @@ export function connectPart(s: EditorState, id: string) {
           ? 'Signal wire connected.'
           : link.type === 'gear'
             ? 'Gears meshed.'
-            : link.type === 'belt'
-              ? 'Drive belt connected.'
-              : link.type === 'rope'
-                ? 'Rope connected. Its maximum length is fixed.'
-                : isHoistType(link.type)
-                  ? 'Hoist side connected. Connect a load to the other side as well.'
-                  : 'Spring connected.',
+            : link.type === 'rack'
+              ? 'Rack and pinion connected.'
+              : link.type === 'belt'
+                ? 'Drive belt connected.'
+                : link.type === 'rope'
+                  ? 'Rope connected. Its maximum length is fixed.'
+                  : isHoistType(link.type)
+                    ? 'Hoist side connected. Connect a load to the other side as well.'
+                    : 'Spring connected.',
       );
     }
   } else {

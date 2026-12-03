@@ -30,6 +30,8 @@ export function resolveLinkPorts(link: Link, parts: Parts): ResolvedLinkPorts | 
     case 'gear':
     case 'belt':
       return pair('axle', 'axle', link.type);
+    case 'rack':
+      return pair('axle', 'rack', 'gear') ?? pair('rack', 'axle', 'gear');
     case 'rope':
       return pair('rope-anchor', 'rope-load', 'rope') ?? pair('rope-load', 'rope-anchor', 'rope');
     case 'hoistLeft':
