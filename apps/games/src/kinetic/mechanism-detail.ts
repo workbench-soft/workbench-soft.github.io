@@ -1,12 +1,23 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { paintHamster } from './hamster-detail.ts';
+import { paintRotor } from './transmission-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
+  if (p.kind === 'hamster') {
+    paintHamster(g, p.a);
+    return;
+  }
   const d = PARTS[p.kind];
   g.save();
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (d.signal === 'sensor') {
+  if (d.signal === 'and' || d.signal === 'or' || d.signal === 'not') {
+    g.font = 'bold 13px system-ui';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(d.signal.toUpperCase(), 0, 0);
+  } else if (d.signal === 'sensor') {
     g.setLineDash([4, 3]);
     g.beginPath();
     g.moveTo(-d.w / 2 + 5, 0);
@@ -65,5 +76,6 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     }
     g.stroke();
   }
+  paintRotor(g, p);
   g.restore();
 }

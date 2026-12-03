@@ -1,5 +1,7 @@
 import type { Body, Kind, Part } from './machine.ts';
 import type { Goal } from './machine-level-types.ts';
+import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
+import { drivenThrough } from './machine-transmission-evidence.ts';
 import { getLevel } from './machine-levels.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
@@ -7,10 +9,26 @@ const progress = new WeakMap<Part[], Set<number>>();
 
 function matches(goal: Goal, parts: Part[], contacted: Contacted) {
   const p = parts.find((part) => part.id === goal.id);
-  if (!p || (goal.via && !contacted(goal.id, goal.via))) return false;
+  if (
+    !p ||
+    (goal.via &&
+      !(goal.kind === 'spin' ? drivenThrough(parts as Body[], goal.id, goal.via) : contacted(goal.id, goal.via)))
+  )
+    return false;
   const body = p as Partial<Body>;
   if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
   if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
+  if (goal.kind === 'stop')
+    return (
+      body.spin !== undefined &&
+      Math.abs(body.spin) < 0.1 &&
+      wasSignalActive(parts as Body[], goal.id) &&
+      !hasSignal(parts as Body[], goal.id)
+    );
+  if (goal.kind === 'spin')
+    return (
+      goal.spin !== undefined && body.spin !== undefined && body.spin * Math.sign(goal.spin) >= Math.abs(goal.spin)
+    );
   if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
   return Math.abs(p.x - goal.x) <= 45 && Math.abs(p.y - goal.y) <= 28;
 }

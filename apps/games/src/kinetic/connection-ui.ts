@@ -1,6 +1,7 @@
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
-import { wireBudget } from '../shared/machine-inventory.ts';
+import { wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
+import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
 import type { EditorState } from './state.ts';
 import { el, text } from './dom.ts';
 
@@ -21,6 +22,14 @@ export function updateConnectionControls(s: EditorState) {
   text('connection-status', first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '');
   el('connection-status').hidden = !first;
   text('wire-count', s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level));
+  const transmissions = s.design.links.filter(isTransmission);
+  text('transmission-count', transmissions.length + ' / ' + transmissionBudget(s.level));
+  const invalid = transmissions.some((link) => {
+    const a = s.design.parts.find((part) => part.id === link.from);
+    const b = s.design.parts.find((part) => part.id === link.to);
+    return !a || !b || !validSpacing(a, b);
+  });
+  el('transmission-warning').hidden = !invalid;
   el<HTMLButtonElement>('disconnect-selected').disabled =
     !enabled || !p || !s.design.links.some((l) => l.from === p.id || l.to === p.id);
 }

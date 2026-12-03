@@ -4,6 +4,7 @@ import Workbench from '../components/kinetic/Workbench.astro';
 import Inspector from '../components/kinetic/Inspector.astro';
 import { LEVELS, FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
 import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
+import { POWER_START, POWER_COUNT } from '../shared/machine-power-remix.ts';
 import { REMIX_COUNT, REMIX_START } from '../shared/machine-remix.ts';
 import { CAMPAIGN_COUNT } from '../shared/machine-campaign.ts';
 import '../styles/kinetic.css';
@@ -21,7 +22,7 @@ import '../styles/kinetic.css';
   <body>
     <header>
       <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
-      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option><optgroup label="Inventor stories · authored">{AUTHORED.map(({level}, i) => <option value={authoredId(i)}>{level.title}</option>)}</optgroup><optgroup label="Invention remix · endless">{Array.from({ length: REMIX_COUNT }, (_, i) => <option value={REMIX_START + i}>Remix {i + 1}</option>)}</optgroup><optgroup label="Gravity training">{Array.from({ length: CAMPAIGN_COUNT }, (_, i) => <option value={FIRST_CAMPAIGN + i}>Mission {i + 1}</option>)}</optgroup><optgroup label="Classic challenges">{LEVELS.map((level, i) => <option value={i}>{level.title}</option>)}</optgroup></select></div>
+      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option><optgroup label="Inventor stories · authored">{AUTHORED.map(({level}, i) => <option value={authoredId(i)}>{level.title}</option>)}</optgroup><optgroup label="Power lab · endless">{Array.from({ length: POWER_COUNT }, (_, i) => <option value={POWER_START - i}>Power lab {i + 1}</option>)}</optgroup><optgroup label="Invention remix · endless">{Array.from({ length: REMIX_COUNT }, (_, i) => <option value={REMIX_START + i}>Remix {i + 1}</option>)}</optgroup><optgroup label="Gravity training">{Array.from({ length: CAMPAIGN_COUNT }, (_, i) => <option value={FIRST_CAMPAIGN + i}>Mission {i + 1}</option>)}</optgroup><optgroup label="Classic challenges">{LEVELS.map((level, i) => <option value={i}>{level.title}</option>)}</optgroup></select></div>
       <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
     </header>
     <main>

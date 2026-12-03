@@ -1,4 +1,8 @@
 import { mission, part, source, deliver, type Authored } from './machine-puzzle-builder.ts';
+import { HYBRID } from './machine-authored-hybrid.ts';
+import { INVERTER } from './machine-authored-inverter.ts';
+import { MECHANICAL } from './machine-authored-transmissions.ts';
+import { LOGIC } from './machine-authored-logic.ts';
 import { CIRCUITS } from './machine-authored-circuits.ts';
 import { POWERED } from './machine-authored-powered.ts';
 import { ADVANCED } from './machine-authored-advanced.ts';
@@ -47,6 +51,10 @@ export const AUTHORED = [
   ...ADVANCED,
   ...POWERED,
   ...CIRCUITS,
+  ...LOGIC,
+  ...MECHANICAL,
+  INVERTER,
+  ...HYBRID,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

@@ -1,6 +1,7 @@
 import type { Blueprint, Kind, Part } from '../shared/machine.ts';
 import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
+import { SoundEffects } from './sound.ts';
 import { text } from './dom.ts';
 
 export type Tool = 'select' | 'pan' | 'link';
@@ -16,6 +17,7 @@ export class EditorState {
   won = false;
   goalProgress: number[] = [];
   signals = new Set<string>();
+  readonly sound = new SoundEffects();
   orbit = false;
   yaw = 0.32;
   pitch = 0.38;

@@ -43,8 +43,10 @@ export function connect(s: EditorState) {
     if (!msg || typeof msg !== 'object') return;
     if (msg.t === 'welcome') s.own = msg.id;
     if (msg.t === 'state') {
+      if (s.connected && !s.won && msg.won) s.sound.victory();
       applyState(s, msg);
     } else if (msg.t === 'frame') {
+      s.sound.impact(msg.impact ?? 0);
       updateGoalProgress(s, msg.progress);
       const signals = msg.signals ?? [];
       if (signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id))) {

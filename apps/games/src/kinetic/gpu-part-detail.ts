@@ -1,9 +1,18 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { rotorGeometry } from './gpu-rotor-detail.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
+  if (kind === 'hamster') return undefined;
+  if (spec.transmission) return rotorGeometry(spec);
+  if (spec.signal === 'not') return new TorusGeometry(10, 3, 8, 16);
+  if (spec.signal === 'and' || spec.signal === 'or') {
+    return spec.signal === 'and'
+      ? new BoxGeometry(22, 22, 5)
+      : new CylinderGeometry(12, 12, 5, 20).rotateX(Math.PI / 2);
+  }
   if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
   if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
   if (spec.belt !== undefined) {
