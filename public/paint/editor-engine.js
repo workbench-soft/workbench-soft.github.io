@@ -2778,7 +2778,9 @@ async function refreshSeedVR2() {
   }
 }
 let modelDownload = null;
-const modelView = createUpscaleModelView((state, previous) => renderNativeUpscaleModels($, state, modelAction, previous));
+const modelView = createUpscaleModelView((state, previous) =>
+  renderNativeUpscaleModels($, state, modelAction, previous),
+);
 function modelAction(row) {
   if (modelDownload || upscaleJob) return;
   return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
