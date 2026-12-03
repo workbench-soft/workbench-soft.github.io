@@ -8,10 +8,10 @@ const design: Blueprint = {
     { id: 'ball', kind: 'ball', x: 400, y: 100, a: 0 },
     { id: 'beam', kind: 'beam', x: 400, y: 300, a: 0 },
     { id: 'drive', kind: 'gearDrive', x: 700, y: 300, a: 0 },
-    { id: 'gear', kind: 'gearSmall', x: 764, y: 300, a: 0 },
+    { id: 'gear', kind: 'gearSmall', x: 756, y: 300, a: 0 },
     { id: 'clock', kind: 'clock', x: 900, y: 100, a: 0 },
   ],
-  links: [{ id: 'gear-link', type: 'gear', from: 'drive', to: 'gear', length: 64 }],
+  links: [{ id: 'gear-link', type: 'gear', from: 'drive', to: 'gear', length: 56 }],
 };
 
 function simulate() {
