@@ -31,7 +31,10 @@ export function connectPart(s: EditorState, id: string) {
     const b = s.design.parts.find((p) => p.id === id);
     const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
     if (!link)
-      updateFeedback('notice', 'These parts cannot connect. Check the input, output, rotor spacing and available connectors.');
+      updateFeedback(
+        'notice',
+        'These parts cannot connect. Check the input, output, rotor spacing and available connectors.',
+      );
     else {
       s.send({ t: 'link', from: s.firstLink, to: id });
       s.firstLink = '';
@@ -49,7 +52,10 @@ export function connectPart(s: EditorState, id: string) {
   } else {
     s.firstLink = id;
     const first = s.design.parts.find((p) => p.id === id);
-    updateFeedback('notice', first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.');
+    updateFeedback(
+      'notice',
+      first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.',
+    );
   }
   updateConnectionControls(s);
   s.invalidate();
