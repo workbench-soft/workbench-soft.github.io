@@ -1,0 +1,42 @@
+import { describe, expect, it, vi } from 'vitest';
+import { attachRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
+
+describe('Paint recent modal bridge', () => {
+  it('preserves the pending guard and allows a completed open to dismiss', () => {
+    const native = Object.assign(new EventTarget(), { open: false, showModal: vi.fn(), close: vi.fn() });
+    const trigger = {
+      onclick: () => {},
+      setAttribute: vi.fn(),
+      removeAttribute: vi.fn(),
+      focus: vi.fn(),
+    };
+    const close = { onclick: () => {} };
+    const target = new EventTarget();
+    let pending = false;
+    const onShow = vi.fn();
+    const originalWindow = globalThis.window;
+    vi.stubGlobal('window', new EventTarget());
+    try {
+      const popup = attachRecentDialog({ dialog: native, trigger, close, canDismiss: () => !pending, onShow });
+      popup.publish(target);
+      const receive = vi.fn();
+      target.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: receive }));
+      const port = receive.mock.calls[0][0];
+      const show = vi.fn();
+      expect(port.register(show)).toBe(true);
+      trigger.onclick();
+      expect(popup.isOpen()).toBe(true);
+      expect(onShow).toHaveBeenCalledOnce();
+      pending = true;
+      close.onclick();
+      expect(popup.isOpen()).toBe(true);
+      popup.dismiss();
+      expect(popup.isOpen()).toBe(false);
+      expect(show.mock.calls).toEqual([[true], [false]]);
+      expect(native.showModal).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      expect(globalThis.window).toBe(originalWindow);
+    }
+  });
+});

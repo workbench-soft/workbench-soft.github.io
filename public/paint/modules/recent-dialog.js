@@ -1,23 +1,39 @@
-// Native dialog provides focus containment, Escape and an inert editor.
+export function positionRecentDialog(dialog, trigger) {
+  const rect = trigger.getBoundingClientRect();
+  const left = Math.max(8, Math.min(rect.left, innerWidth - dialog.offsetWidth - 8));
+  const top = Math.max(8, Math.min(rect.bottom + 6, innerHeight - 80));
+  dialog.style.left = left + 'px';
+  dialog.style.top = top + 'px';
+  dialog.style.maxHeight = Math.max(64, innerHeight - top - 8) + 'px';
+}
+
+// Native fallback and React/Radix share the same busy guard and actions.
 export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow }) {
+  let view = null;
+  let opened = false;
+  const isOpen = () => (view ? opened : dialog.open);
   const dismiss = () => {
-    if (dialog.open) dialog.close();
+    if (!isOpen()) return;
+    if (view) {
+      opened = false;
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.removeAttribute('aria-controls');
+      view(false);
+    } else dialog.close();
   };
   function position() {
-    if (!dialog.open) return;
-    const rect = trigger.getBoundingClientRect();
-    const left = Math.max(8, Math.min(rect.left, innerWidth - dialog.offsetWidth - 8));
-    const top = Math.max(8, Math.min(rect.bottom + 6, innerHeight - 80));
-    dialog.style.left = left + 'px';
-    dialog.style.top = top + 'px';
-    dialog.style.maxHeight = Math.max(64, innerHeight - top - 8) + 'px';
+    if (!view && dialog.open) positionRecentDialog(dialog, trigger);
   }
   function requestClose() {
     if (canDismiss()) dismiss();
   }
   trigger.onclick = () => {
-    if (dialog.open) return requestClose();
-    dialog.showModal();
+    if (isOpen()) return requestClose();
+    if (view) {
+      opened = true;
+      trigger.setAttribute('aria-controls', 'recoveryPanel');
+      view(true);
+    } else dialog.showModal();
     trigger.setAttribute('aria-expanded', 'true');
     position();
     onShow();
@@ -36,5 +52,19 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow 
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) requestClose();
   });
   window.addEventListener('resize', position);
-  return { dismiss };
+
+  function publish(target) {
+    const register = (show) => {
+      if (view || dialog.open) return false;
+      view = show;
+      trigger.removeAttribute('aria-controls');
+      window.removeEventListener('resize', position);
+      return true;
+    };
+    target.addEventListener('paint:request-recent-dialog', (event) =>
+      event.detail?.({ register, requestClose, canDismiss }),
+    );
+    target.dispatchEvent(new Event('paint:recent-dialog-ready'));
+  }
+  return { dismiss, isOpen, publish };
 }

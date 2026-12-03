@@ -25,7 +25,7 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       const result = await load();
       if (token !== request) return entries.length;
       entries = result;
-      if (dialog.open) {
+      if (popup.isOpen()) {
         view.update(entries);
         if (pending) busy(true);
       }
@@ -68,5 +68,11 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       busy(false);
     }
   });
-  return { refresh, dismiss: popup.dismiss, has: (id) => entries.some((entry) => entry.id === id) };
+  popup.publish(dialog.ownerDocument);
+  return {
+    refresh,
+    dismiss: popup.dismiss,
+    isOpen: popup.isOpen,
+    has: (id) => entries.some((entry) => entry.id === id),
+  };
 }

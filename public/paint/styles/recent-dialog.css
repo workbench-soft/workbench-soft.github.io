@@ -8,6 +8,13 @@
   border-radius: 8px;
   box-shadow: 0 12px 36px #0009;
 }
+#recoveryPanel[data-paint-modal] {
+  transform: none;
+}
+.paint-recent-overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
 #recoveryPanel::backdrop {
   background: transparent;
   backdrop-filter: none;
