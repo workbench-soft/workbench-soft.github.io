@@ -4319,10 +4319,9 @@
         document,
         {
           actions: Object.fromEntries(
-            ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map((id) => [
-              id,
-              $(id).onclick,
-            ]),
+            ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map(
+              (id) => [id, $(id).onclick],
+            ),
           ),
           setBlend: setLayerBlend,
           setOpacity: setLayerOpacity,
