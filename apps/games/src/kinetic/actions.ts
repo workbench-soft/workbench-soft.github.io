@@ -29,11 +29,11 @@ export function connectPart(s: EditorState, id: string) {
     const a = s.design.parts.find((p) => p.id === s.firstLink);
     const b = s.design.parts.find((p) => p.id === id);
     const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
-    if (!link) text('notice', 'These parts cannot connect. Check the input, output and available connectors.');
+    if (!link) text('notice', 'These parts cannot connect. Check the input, output, rotor spacing and available connectors.');
     else {
       s.send({ t: 'link', from: s.firstLink, to: id });
       s.firstLink = '';
-      text('notice', link.type === 'wire' ? 'Signal wire connected.' : 'Spring connected.');
+      text('notice', link.type === 'wire' ? 'Signal wire connected.' : link.type === 'gear' ? 'Gears meshed.' : link.type === 'belt' ? 'Drive belt connected.' : 'Spring connected.');
     }
   } else {
     s.firstLink = id;

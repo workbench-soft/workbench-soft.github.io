@@ -11,6 +11,7 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
   const body = p as Partial<Body>;
   if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
   if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
+  if (goal.kind === 'spin') return goal.spin !== undefined && body.spin !== undefined && body.spin * Math.sign(goal.spin) >= Math.abs(goal.spin);
   if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
   return Math.abs(p.x - goal.x) <= 45 && Math.abs(p.y - goal.y) <= 28;
 }

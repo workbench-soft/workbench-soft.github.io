@@ -27,7 +27,7 @@ export function paintGoals(s: EditorState) {
     s.g.setLineDash([]);
     s.g.font = '11px system-ui';
     s.g.fillStyle = '#a9f3ba';
-    s.g.fillText(complete ? 'COMPLETE' : goal.kind === 'topple' ? 'TOPPLE' : 'B / RECEIVER', goal.x - 30, goal.y - 36);
+    s.g.fillText(complete ? 'COMPLETE' : goal.kind === 'topple' ? 'TOPPLE' : goal.kind === 'spin' ? 'DRIVE RECEIVER' : 'B / RECEIVER', goal.x - 30, goal.y - 36);
     s.g.restore();
   }
 }

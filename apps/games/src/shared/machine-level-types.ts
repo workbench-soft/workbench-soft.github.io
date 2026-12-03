@@ -1,12 +1,13 @@
 import type { Kind, Part } from './machine.ts';
 
 export type Goal = {
-  kind: 'deliver' | 'topple';
+  kind: 'deliver' | 'topple' | 'spin';
   id: string;
   x: number;
   y: number;
   via?: Kind | readonly Kind[];
   maxSpeed?: number;
+  spin?: number;
   motion?: 'up';
 };
 export type Inventory = Partial<Record<Kind, number>>;

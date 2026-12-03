@@ -1,9 +1,11 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { rotorGeometry } from './gpu-rotor-detail.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
+  if (spec.transmission) return rotorGeometry(spec);
   if (spec.signal === 'and' || spec.signal === 'or') {
     return spec.signal === 'and'
       ? new BoxGeometry(22, 22, 5)
