@@ -21,6 +21,7 @@ function mount(port: UpscaleDialogPort) {
         modelView={port.modelView}
         feedback={port.feedback}
         settings={port.settings}
+        result={port.result}
       />,
     ),
   );

@@ -58,6 +58,18 @@ export type UpscaleSettingsView = {
   getSnapshot: () => UpscaleSettingsState;
 };
 
+export type UpscaleResultState = {
+  result: HTMLCanvasElement | null;
+  original: HTMLCanvasElement | null;
+  showingOriginal: boolean;
+  canUse: boolean;
+};
+
+export type UpscaleResultView = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => UpscaleResultState;
+};
+
 export type UpscaleDialogPort = {
   register: (show: (open: boolean) => void) => boolean;
   cancel: () => void;
@@ -65,4 +77,5 @@ export type UpscaleDialogPort = {
   modelView: UpscaleModelView;
   feedback: UpscaleFeedbackView;
   settings: UpscaleSettingsView;
+  result: UpscaleResultView;
 };

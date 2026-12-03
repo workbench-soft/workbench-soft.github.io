@@ -1,5 +1,5 @@
 import { memo, useSyncExternalStore } from 'react';
-import type { UpscaleModelRow, UpscaleModelView } from './upscale-dialog-types';
+import type { UpscaleActions, UpscaleModelRow, UpscaleModelView } from './upscale-dialog-types';
 
 const ModelRows = memo(function ModelRows({
   rows,
@@ -24,7 +24,7 @@ const ModelRows = memo(function ModelRows({
   );
 });
 
-export function UpscaleModelManager({ view }: { view: UpscaleModelView }) {
+export function UpscaleModelManager({ view, actions }: { view: UpscaleModelView; actions: UpscaleActions }) {
   const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
   return (
     <details id="upscaleModelManager">
@@ -34,16 +34,21 @@ export function UpscaleModelManager({ view }: { view: UpscaleModelView }) {
       </p>
       <ModelRows rows={state.rows} busy={state.busy} activate={view.activate} />
       <div className="dialog-actions">
-        <button id="modelDownloadAll" type="button" disabled={state.busy}>
+        <button id="modelDownloadAll" type="button" disabled={state.busy} onClick={actions.downloadAll}>
           Download all
         </button>
-        <button id="modelPersist" type="button" disabled={state.persistDisabled || state.busy}>
+        <button id="modelPersist" type="button" disabled={state.persistDisabled || state.busy} onClick={actions.persist}>
           Keep on device
         </button>
-        <button id="runtimeDelete" type="button" disabled={state.runtimeDisabled || state.busy}>
+        <button
+          id="runtimeDelete"
+          type="button"
+          disabled={state.runtimeDisabled || state.busy}
+          onClick={actions.deleteRuntime}
+        >
           Delete runtime
         </button>
-        <button id="modelDownloadCancel" type="button" hidden={!state.downloading}>
+        <button id="modelDownloadCancel" type="button" hidden={!state.downloading} onClick={actions.cancelDownload}>
           Cancel download
         </button>
       </div>

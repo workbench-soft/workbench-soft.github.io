@@ -19,6 +19,12 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.equal(await form.locator('#upscaleStart').isEnabled(), true);
     assert.equal(await form.locator('#seedvr2Option').evaluate((option) => option.disabled), true);
     assert.equal(await form.locator('#seedvr2Settings').isVisible(), false);
+    const preview = form.locator('#upscalePreview[data-paint-react]');
+    await preview.evaluate((node) => (window.paintUpscalePreview = node));
+    assert.equal(await preview.isVisible(), false);
+    assert.equal(await form.locator('#upscaleCompare').isVisible(), false);
+    assert.equal(await form.locator('#upscaleSave').isVisible(), false);
+    assert.equal(await form.locator('#upscaleUse').isVisible(), false);
     await form.locator('#upscaleFactor').selectOption('4');
     await page.waitForFunction(() => /3840 × 2400/.test(document.getElementById('upscaleDimensions')?.textContent));
     await form.locator('#upscaleFactor').selectOption('2');
@@ -36,6 +42,7 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.equal(await model.inputValue(), 'general');
     assert.equal(await form.locator('#upscaleFactor').inputValue(), '2');
     assert.equal(await model.evaluate((node) => node === window.paintUpscaleField), true);
+    assert.equal(await preview.evaluate((node) => node === window.paintUpscalePreview), true);
     await firstModel.waitFor();
     assert.equal(await firstModel.evaluate((node) => node === window.paintModelRow), true);
     await page.setViewportSize({ width: 375, height: 667 });
