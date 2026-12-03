@@ -24,11 +24,11 @@ export function repairRegion(source, mask, bounds, makeCanvas) {
   pixels.data.set(localInpaint(sw, sh, pixels.data, coverage.data));
   ctx.putImageData(pixels, 0, 0);
   const patch = makeCanvas();
-  patch.width = w;
-  patch.height = h;
+  patch.width = bounds.w;
+  patch.height = bounds.h;
   const pc = patch.getContext('2d');
-  pc.drawImage(scratch, 0, 0, w, h);
-  return pc.getImageData(bounds.x - x, bounds.y - y, bounds.w, bounds.h);
+  pc.drawImage(scratch, x - bounds.x, y - bounds.y, w, h);
+  return pc.getImageData(0, 0, bounds.w, bounds.h);
 }
 
 // Preserve holes in the mask and discard near-identical opaque background pixels
@@ -46,10 +46,15 @@ export function separateObjectPixels(original, coverage, repaired, refine = fals
         Math.abs(original[i + 1] - repaired[i + 1]),
         Math.abs(original[i + 2] - repaired[i + 2]),
       );
-      if (difference <= 9) alpha = 0;
+      if (difference <= 9) {
+        coverage[i + 3] = 0;
+        alpha = 0;
+      }
     }
     if (!alpha) continue;
-    object.set(original.subarray(i, i + 4), i);
+    object[i] = original[i];
+    object[i + 1] = original[i + 1];
+    object[i + 2] = original[i + 2];
     object[i + 3] = Math.round(original[i + 3] * alpha);
     count++;
     if (repaired) blendMaskedPixel(background, i, repaired, i, alpha);
