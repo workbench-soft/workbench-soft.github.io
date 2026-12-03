@@ -3,7 +3,7 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
-import { activePeer } from './machine-peer-access.ts';
+import { activePeer, finishPeerClose } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { roomState } from './machine-room-state.ts';
@@ -79,12 +79,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
-    // Complete the reciprocal close even on local runtimes without automatic replies.
-    try {
-      ws.close();
-    } catch {
-      // A transport error or an already-closed socket still needs cleanup.
-    }
+    finishPeerClose(ws);
     await this.queue.run(async () => {
       if (this.peers.disconnect(ws)) return;
       try {
