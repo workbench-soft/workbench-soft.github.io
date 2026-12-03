@@ -7,13 +7,18 @@ type EventIdentity = Readonly<{ sourceId: string; targetId: string; tick: number
 export type PhysicsEvent = EventIdentity &
   (
     | { readonly type: 'contact' | 'field' }
-    | { readonly type: 'signal-high'; readonly sourcePort: 'signal-out'; readonly targetPort: 'signal-in' | 'set' | 'reset' }
+    | {
+        readonly type: 'signal-high';
+        readonly sourcePort: 'signal-out';
+        readonly targetPort: 'signal-in' | 'set' | 'reset';
+      }
     | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
   );
 type Trace = {
   tick: number;
   events: PhysicsEvent[];
-  lastSeen: Map<string, number>;
+  endTicks: number[];
+  lastEpisode: Map<string, number>;
   truncated: boolean;
 };
 
@@ -23,7 +28,7 @@ const traces = new WeakMap<Body[], Trace>();
 export function beginEventTick(items: Body[]) {
   let trace = traces.get(items);
   if (!trace) {
-    trace = { tick: 0, events: [], lastSeen: new Map(), truncated: false };
+    trace = { tick: 0, events: [], endTicks: [], lastEpisode: new Map(), truncated: false };
     traces.set(items, trace);
   }
   trace.tick++;
@@ -42,17 +47,18 @@ export function recordPhysicsEvent(
   // subsequent interaction after a gap gets its own start tick.
   if (type === 'transmission-load' && sourceId > targetId) [sourceId, targetId] = [targetId, sourceId];
   const key = [type, sourceId, targetId, signalPort].join(':');
-  const last = trace.lastSeen.get(key);
-  if (last !== undefined && last >= trace.tick - 1) {
-    trace.lastSeen.set(key, trace.tick);
+  const last = trace.lastEpisode.get(key);
+  if (last !== undefined && trace.endTicks[last] >= trace.tick - 1) {
+    trace.endTicks[last] = trace.tick;
     return;
   }
   if (trace.events.length >= EVENT_LIMIT) {
     trace.truncated = true;
-    trace.lastSeen.clear();
+    trace.lastEpisode.clear();
     return;
   }
-  trace.lastSeen.set(key, trace.tick);
+  trace.lastEpisode.set(key, trace.events.length);
+  trace.endTicks.push(trace.tick);
   const identity = { sourceId, targetId, tick: trace.tick };
   trace.events.push(
     type === 'signal-high'
@@ -65,7 +71,7 @@ export function recordPhysicsEvent(
 
 export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
   const trace = traces.get(items);
-  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated);
+  return !!trace && matchesGoalEvidence(rule, trace.events, trace.truncated, trace.endTicks);
 }
 
 // A truncated trace is not complete evidence for an absence or ordering claim.

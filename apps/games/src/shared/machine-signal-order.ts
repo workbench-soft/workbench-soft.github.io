@@ -28,7 +28,9 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
       const namedInputs =
         kind === 'setReset'
           ? Object.fromEntries(
-              valid.filter((link) => link.to === id && link.targetPort).map((link) => [link.targetPort, byId.get(link.from)!.model]),
+              valid
+                .filter((link) => link.to === id && link.targetPort)
+                .map((link) => [link.targetPort, byId.get(link.from)!.model]),
             )
           : undefined;
       nodes.push({ entry, kind, inputs, namedInputs });

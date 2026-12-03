@@ -22,8 +22,8 @@ export function connectionModel(s: ConnectionState) {
     (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts));
   const namedPorts =
     first && p && enabled && p.kind === 'setResetLatch'
-      ? (['set', 'reset'] as const).filter((port) =>
-          !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
+      ? (['set', 'reset'] as const).filter(
+          (port) => !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
         )
       : [];
   const transmissions = s.design.links.filter(isTransmission);

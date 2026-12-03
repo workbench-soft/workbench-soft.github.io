@@ -15,7 +15,8 @@ export function signalReadRecorder(items: Body[], nodes: SignalNode[]) {
         entry.model.id,
         valid.map((source) => ({
           source,
-          port: namedInputs?.set?.id === source.id ? 'set' : namedInputs?.reset?.id === source.id ? 'reset' : 'signal-in',
+          port:
+            namedInputs?.set?.id === source.id ? 'set' : namedInputs?.reset?.id === source.id ? 'reset' : 'signal-in',
         })),
       );
   }

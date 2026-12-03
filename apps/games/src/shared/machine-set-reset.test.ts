@@ -72,5 +72,4 @@ describe('Named SET/RESET latch', () => {
     const live = replayRun(design, -1, 2, [events[0]]);
     expect(activeSignals(live)).not.toContain('latch');
   });
-
 });

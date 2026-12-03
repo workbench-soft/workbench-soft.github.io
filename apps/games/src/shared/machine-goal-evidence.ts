@@ -1,4 +1,5 @@
 import type { PhysicsEvent } from './machine-physics-events.ts';
+import { matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
 
 export const GOAL_EVIDENCE_VERSION = 1;
 export const EVIDENCE_RULE_LIMIT = 32;
@@ -11,12 +12,18 @@ export type EventPattern = Readonly<{
   targetPort?: 'signal-in' | 'set' | 'reset' | 'axle';
   minTick?: number;
   maxTick?: number;
+  minDuration?: number;
+  minDelay?: number;
+  maxDelay?: number;
 }>;
 export type GoalEvidence = Readonly<{
   schemaVersion: typeof GOAL_EVIDENCE_VERSION;
-  sequence: readonly EventPattern[];
   forbidden?: readonly EventPattern[];
-}>;
+}> &
+  (
+    | { readonly sequence: readonly EventPattern[]; readonly alternatives?: never }
+    | { readonly alternatives: readonly (readonly EventPattern[])[]; readonly sequence?: never }
+  );
 
 function object(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -26,38 +33,38 @@ function id(value: unknown): value is string {
   return typeof value === 'string' && /^[a-zA-Z0-9-]{1,48}$/.test(value);
 }
 
-function tick(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1;
-}
-
 function validPorts(type: unknown, source: unknown, target: unknown): boolean {
-  if (type === 'signal-high') return source === 'signal-out' && (target === 'signal-in' || target === 'set' || target === 'reset');
+  if (type === 'signal-high')
+    return source === 'signal-out' && (target === 'signal-in' || target === 'set' || target === 'reset');
   if (type === 'transmission-load') return source === 'axle' && target === 'axle';
   return (type === 'contact' || type === 'field') && source === undefined && target === undefined;
 }
 
-function pattern(value: unknown): value is EventPattern {
+function isPattern(value: unknown): value is EventPattern {
   if (!object(value)) return false;
-  const { type, sourceId, targetId, sourcePort, targetPort, minTick, maxTick } = value;
-  return (
-    validPorts(type, sourcePort, targetPort) &&
-    id(sourceId) &&
-    id(targetId) &&
-    sourceId !== targetId &&
-    (minTick === undefined || tick(minTick)) &&
-    (maxTick === undefined || tick(maxTick)) &&
-    (minTick === undefined || maxTick === undefined || (tick(minTick) && tick(maxTick) && minTick <= maxTick))
-  );
+  const { type, sourceId, targetId, sourcePort, targetPort } = value;
+  if (!validPorts(type, sourcePort, targetPort) || !validTiming(value)) return false;
+  return id(sourceId) && id(targetId) && sourceId !== targetId;
+}
+
+function hasDelay(item: EventPattern) {
+  return item.minDelay !== undefined || item.maxDelay !== undefined;
 }
 
 export function isGoalEvidence(value: unknown): value is GoalEvidence {
   if (!object(value) || value.schemaVersion !== GOAL_EVIDENCE_VERSION) return false;
-  const { sequence, forbidden } = value;
-  if (!Array.isArray(sequence) || !sequence.length || sequence.length > EVIDENCE_RULE_LIMIT) return false;
+  const { sequence, alternatives, forbidden } = value;
+  if ((sequence === undefined) === (alternatives === undefined)) return false;
+  const routes = sequence === undefined ? alternatives : [sequence];
+  if (!Array.isArray(routes) || !routes.length || routes.length > EVIDENCE_RULE_LIMIT) return false;
   if (forbidden !== undefined && !Array.isArray(forbidden)) return false;
-  if (sequence.length + (forbidden?.length ?? 0) > EVIDENCE_RULE_LIMIT) return false;
-  for (const item of sequence) if (!pattern(item)) return false;
-  for (const item of forbidden ?? []) if (!pattern(item)) return false;
+  let count = forbidden?.length ?? 0;
+  for (const route of routes) {
+    if (!Array.isArray(route) || !route.length || (count += route.length) > EVIDENCE_RULE_LIMIT) return false;
+    for (const item of route) if (!isPattern(item)) return false;
+    if (hasDelay(route[0])) return false;
+  }
+  for (const item of forbidden ?? []) if (!isPattern(item) || hasDelay(item)) return false;
   return true;
 }
 
@@ -74,18 +81,19 @@ function matches(event: PhysicsEvent, rule: EventPattern) {
   );
 }
 
-// V1 uses episode start ticks, inclusive absolute windows and strictly
-// increasing ticks. Same-tick solver callback order cannot prove causality.
-export function matchesGoalEvidence(rule: unknown, events: readonly PhysicsEvent[], truncated: boolean): boolean {
+// Absolute and relative windows refer to episode starts; duration is
+// inclusive observed ticks, never inferred from elapsed wall time.
+export function matchesGoalEvidence(
+  rule: unknown,
+  events: readonly PhysicsEvent[],
+  truncated: boolean,
+  endTicks?: readonly number[],
+): boolean {
   if (truncated || !isGoalEvidence(rule)) return false;
-  let next = 0;
-  let previousTick = 0;
-  for (const event of events) {
-    if (rule.forbidden?.some((item) => matches(event, item))) return false;
-    if (next < rule.sequence.length && event.tick > previousTick && matches(event, rule.sequence[next])) {
-      next++;
-      previousTick = event.tick;
-    }
-  }
-  return next === rule.sequence.length;
+  const qualified = (event: PhysicsEvent, pattern: EventPattern, index: number) =>
+    matches(event, pattern) && (endTicks?.[index] ?? event.tick) - event.tick + 1 >= (pattern.minDuration ?? 1);
+  if (rule.forbidden?.length && events.some((event, index) => rule.forbidden!.some((p) => qualified(event, p, index))))
+    return false;
+  const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
+  return routes.some((route) => matchesTimedSequence(events, route, qualified));
 }
