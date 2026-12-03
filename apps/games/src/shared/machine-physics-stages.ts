@@ -1,5 +1,6 @@
 import type { World } from 'planck';
 import { STEP, WORLD, type Body } from './machine.ts';
+import { registerPhysicsResources } from './machine-physics-resources.ts';
 import { beginEventTick } from './machine-physics-events.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 
@@ -36,6 +37,7 @@ function syncBodies(entries: Entry[]) {
 // Fixed phase order is part of deterministic replay: open evidence tick,
 // update prepared capabilities, integrate the world, publish physical poses.
 export function tickPhysics(items: Body[], context: PhysicsTickContext) {
+  registerPhysicsResources(items, context.world);
   beginEventTick(items);
   context.updateFields();
   context.world.step(STEP);
