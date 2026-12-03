@@ -2,14 +2,14 @@ import { type Body as PhysicsBody, Box, Circle, RevoluteJoint, type World } from
 import { PARTS, type Body } from './machine.ts';
 
 export const PPM = 40;
-export type Entry = { model: Body; body: PhysicsBody };
+export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
 
 export function createEntries(world: World, items: Body[]): Entry[] {
   return items.map((model) => {
     const part = PARTS[model.kind];
     const motor = part.motor !== undefined;
     const body = world.createBody({
-      type: motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
+      type: part.transmission ? 'dynamic' : motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },
@@ -24,6 +24,11 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       friction: part.friction ?? 0.45,
       restitution: part.restitution ?? 0.18,
     });
+    if (part.transmission) {
+      const ground = world.createBody({ position: body.getPosition() });
+      const axle = world.createJoint(new RevoluteJoint({ enableMotor: part.drive !== undefined, motorSpeed: part.drive ?? 0, maxMotorTorque: 120 }, ground, body, body.getWorldCenter()));
+      return { model, body, axle: axle ?? undefined };
+    }
     if (part.pivot) {
       const axle = world.createBody({ position: body.getPosition() });
       world.createJoint(

@@ -14,6 +14,8 @@ export type PartSpec = {
   belt?: number;
   field?: 'magnet' | 'fan';
   pivot?: boolean;
+  transmission?: 'gear' | 'belt';
+  drive?: number;
   detail?: string;
   signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or';
 };

@@ -21,4 +21,5 @@ export type Level = {
   hint?: string;
   completion?: 'accumulate';
   wires?: number;
+  transmissions?: number;
 };
