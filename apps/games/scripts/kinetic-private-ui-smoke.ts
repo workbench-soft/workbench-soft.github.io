@@ -9,6 +9,10 @@ export async function privateUiSmoke(page: Page) {
   await page.getByRole('button', { name: 'New private workshop' }).click();
   await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await connected(page);
+  await page.locator('[data-kind="hamster"]').click();
+  await page.locator('#place-center').click();
+  await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  const part = await page.locator('#part-picker').inputValue();
   await page.getByRole('button', { name: 'Manage invitations' }).click();
   await page.getByLabel('Invitation permission').selectOption('viewer');
   await page.getByRole('button', { name: 'Create invitation' }).click();
@@ -23,7 +27,20 @@ export async function privateUiSmoke(page: Page) {
     await connected(guest);
     assert.equal(new URL(guest.url()).hash, '');
     assert.equal(await guest.getByRole('button', { name: 'Manage invitations' }).isDisabled(), true);
-    assert.equal(await guest.locator('#place-center').isDisabled(), true);
+    await guest.locator('#part-picker').selectOption(part);
+    for (const id of ['place-center', 'move-right', 'rotate-left', 'duplicate', 'delete', 'link', 'connect-selected']) {
+      assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
+    }
+    for (const id of ['play', 'pause', 'reset', 'level', 'apply-pose']) {
+      assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
+    }
+    assert.equal(await guest.locator('#mode').textContent(), 'EDIT');
+    await page.locator('#play').click();
+    await guest.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+    await page.locator('#pause').click();
+    await guest.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
+    assert.equal(await guest.locator('#play').isDisabled(), true);
+    await page.locator('#reset').click();
     await guest.reload();
     await connected(guest);
     await page.getByRole('button', { name: 'Refresh participants' }).click();

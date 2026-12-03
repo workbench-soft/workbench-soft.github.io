@@ -10,6 +10,17 @@ describe('Simulation transport', () => {
     expect(transportModel(true, 'timeout')).toMatchObject({ play: false, pause: false, reset: true });
   });
 
+  it('shows the authoritative simulation phase for read-only observers', () => {
+    expect(transportModel(true, 'running', false)).toMatchObject({
+      phase: 'running',
+      label: 'RUNNING',
+      play: false,
+      pause: false,
+      reset: false,
+    });
+    expect(transportModel(true, 'paused', false)).toMatchObject({ phase: 'paused', label: 'PAUSED', play: false });
+  });
+
   it('disables all commands while disconnected', () => {
     expect(transportModel(false, 'running')).toMatchObject({
       phase: 'disconnected',
