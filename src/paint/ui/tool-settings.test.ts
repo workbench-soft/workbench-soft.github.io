@@ -36,8 +36,8 @@ describe('Paint tool settings', () => {
     for (const setting of [...rangeSettings, colorSetting, ...toggleSettings]) {
       const input = new Input();
       input.type = typeof setting.initial === 'boolean' ? 'checkbox' : 'range';
-      input.value = String(setting.initial);
-      input.checked = setting.initial === true;
+      input.value = 'incorrect DOM default';
+      input.checked = false;
       target.elements.set(setting.id, input);
       target.elements.set(setting.id + 'Value', new Input());
     }
@@ -45,16 +45,19 @@ describe('Paint tool settings', () => {
     const refresh = vi.fn();
     const port = bindToolSettings(target, refresh, () => storage);
     expect(port.getState().brushFeather).toBe('40');
+    expect(port.getValue('size')).toBe('16');
+    expect(port.getValue('color')).toBe('#20232a');
+    expect(port.getValue('contiguous')).toBe(true);
     const listener = vi.fn();
     const unsubscribe = port.subscribe(listener);
     target.getElementById('size').value = '80';
     target.getElementById('size').dispatchEvent(new Event('input'));
     expect(refresh).toHaveBeenCalledOnce();
     expect(target.getElementById('sizeValue').textContent).toBe('80 px');
-    port.apply('size');
+    port.apply('size', '80');
     expect(listener).toHaveBeenCalledExactlyOnceWith('size', '80');
     target.getElementById('brushFeather').value = '60';
-    port.apply('brushFeather');
+    port.apply('brushFeather', '60');
     expect(storage.setItem).toHaveBeenCalledWith('paint-brush-feather', '60');
     unsubscribe();
   });

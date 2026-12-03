@@ -63,6 +63,7 @@ import { publishLayerControls } from './modules/layer-controls-port.js';
 import { layerBlends, bindNativeLayerControls } from './modules/layer-commands.js';
 import { publishToolPalette } from './modules/tool-palette-port.js';
 import { bindToolSettings } from './modules/tool-settings-port.js';
+import { initialToolState } from './modules/tool-settings.js';
 import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
 import { bindPropertyActions, applyPropertyButton } from './modules/property-actions-port.js';
 import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
@@ -205,7 +206,8 @@ try {
 const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']),
   selections = new Set(['rectSelect', 'ellipseSelect', 'lasso']);
 let toolSettingsPort;
-const toolValue = (id) => toolSettingsPort?.getValue(id) ?? $(id).value;
+const toolDefaults = initialToolState();
+const toolValue = (id) => toolSettingsPort?.getValue(id) ?? toolDefaults[id];
 const value = (id) => Number(toolValue(id)),
   say = (message) => {
     editorStatus.set('status', message);
@@ -2959,7 +2961,7 @@ function closeUpscale() {
   discardUpscaleResult();
   upscaleDialog.close();
 }
-$('upscale').onclick = () => {
+function openUpscale() {
   if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
   settleOpacity();
   space = false;
@@ -2968,7 +2970,8 @@ $('upscale').onclick = () => {
   upscaleDialog.showModal();
   void refreshModelManager();
   void refreshSeedVR2();
-};
+}
+$('upscale').onclick = openUpscale;
 async function deleteUpscaleRuntime() {
   if (modelDownload || upscaleJob) return;
   modelDownload = new AbortController();
@@ -3494,7 +3497,7 @@ upscaleDialog.publish(
   upscaleSettings,
   upscaleResultView,
 );
-toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
+toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: openUpscale }, tool);
 advancedSettingsPort.publish();
 propertyActionsPort = bindPropertyActions(document, {
   addGuide: addManualGuide,

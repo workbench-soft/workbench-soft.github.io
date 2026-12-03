@@ -1,22 +1,17 @@
-import { colorSetting, normalizeRange, rangeSettings, toggleSettings } from './tool-settings.js';
+import { colorSetting, initialToolState, normalizeRange, rangeSettings, toggleSettings } from './tool-settings.js';
 
 export function bindToolSettings(target, refreshSize, storage) {
   const inputs = [...rangeSettings, colorSetting, ...toggleSettings];
-  const feather = target.getElementById('brushFeather');
+  const state = initialToolState();
   try {
     const setting = rangeSettings.find((item) => item.id === 'brushFeather');
-    feather.value = String(normalizeRange(setting, storage().getItem('paint-brush-feather')));
+    state.brushFeather = String(normalizeRange(setting, storage().getItem('paint-brush-feather')));
   } catch {
     // Private browsing can disable storage.
   }
-  const read = (id) => {
-    const input = target.getElementById(id);
-    return input.type === 'checkbox' ? input.checked : input.value;
-  };
-  const state = Object.fromEntries(inputs.map(({ id }) => [id, read(id)]));
   const listeners = new Set();
 
-  function apply(id, inputValue = read(id)) {
+  function apply(id, inputValue) {
     if (!Object.hasOwn(state, id)) return;
     const setting = rangeSettings.find((item) => item.id === id);
     const toggle = toggleSettings.some((item) => item.id === id);
@@ -44,8 +39,12 @@ export function bindToolSettings(target, refreshSize, storage) {
 
   for (const { id } of inputs) {
     const setting = rangeSettings.find((item) => item.id === id);
-    if (setting) target.getElementById(id + 'Value').textContent = read(id) + setting.suffix;
-    target.getElementById(id).addEventListener('input', () => apply(id));
+    const input = target.getElementById(id);
+    const toggle = typeof state[id] === 'boolean';
+    if (toggle) input.checked = state[id];
+    else input.value = state[id];
+    if (setting) target.getElementById(id + 'Value').textContent = state[id] + setting.suffix;
+    input.addEventListener('input', () => apply(id, toggle ? input.checked : input.value));
   }
 
   const port = {
