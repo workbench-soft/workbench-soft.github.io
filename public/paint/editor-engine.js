@@ -37,6 +37,7 @@ import { keyboardTransform } from './modules/keyboard-transform.js';
 import { drawRasterTransform } from './modules/raster-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
 import { strokeRegion, unionRegion } from './modules/dirty-region.js';
+import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
@@ -1825,6 +1826,7 @@ function clearLayer() {
   lc.clearRect(0, 0, layer.width, layer.height);
 }
 const compositeStroke = createStrokeCompositor(makeCanvas, layer, mask);
+const publishRasterCommit = publishRasterCommits(document, (error) => say('Raster commit could not be delivered: ' + error.message));
 function composite(before, erase, opacity, region = null) {
   if (region && (!region.w || !region.h)) return;
   compositeStroke(ctx, before, erase, opacity, selected, region);
@@ -1878,6 +1880,7 @@ function applyPointTool(p) {
   remember(before);
   renderLayers();
   say('Area filled.');
+  publishRasterCommit('fill', before.layers.find((item) => item.id === activeId), activeLayer(), bounds);
 }
 function start(e) {
   if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
@@ -1999,7 +2002,8 @@ function start(e) {
     refreshCloneIndicators();
     cloneDab(p, g);
   } else if (!shapes.has(tool)) freehandStroke(p, p, g);
-  composite(g.before, tool === 'eraser', g.opacity, strokeRegion(p, p, g.width, image.width, image.height));
+  g.commitRegion = strokeRegion(p, p, g.width, image.width, image.height);
+  composite(g.before, tool === 'eraser', g.opacity, g.commitRegion);
 }
 const directionalPoint = (g, p, held, origin) => projectDirection(g, p, held, origin, snapDirection);
 function initializeDragModifiers(e) {
@@ -2086,7 +2090,9 @@ function move(e, deferPreview = false) {
     clearLayer();
     shape(lc, g.kind, g.from ?? g.start, p, g, layer.width, layer.height, shapePoints);
   } else {
-    g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, p, g.width, image.width, image.height));
+    const region = strokeRegion(g.last, p, g.width, image.width, image.height);
+    g.dirtyRegion = unionRegion(g.dirtyRegion, region);
+    g.commitRegion = unionRegion(g.commitRegion, region);
     if (g.kind === 'clone') cloneLine(g.last, p, g);
     else freehandStroke(g.last, p, g, pressure);
   }
@@ -2229,6 +2235,10 @@ function finishGesture(e, cancel = false) {
   } else {
     remember(g.documentBefore);
     renderLayers();
+    const region = shapes.has(g.kind)
+      ? strokeRegion(g.from ?? g.start, g.last, g.kind === 'arrow' ? Math.max(20, g.width * 8) : g.width, image.width, image.height)
+      : g.commitRegion;
+    publishRasterCommit(g.kind, g.documentBefore.layers.find((item) => item.id === activeId), activeLayer(), region);
   }
   clearLayer();
   renderOverlay();
