@@ -1,9 +1,10 @@
 import { PARTS, type Link, type Part } from './machine.ts';
 import { springBudget, wireBudget } from './machine-inventory.ts';
 
+const output = (p: Part) => PARTS[p.kind].signal === 'sensor' || PARTS[p.kind].signal === 'timer';
+const input = (p: Part) => PARTS[p.kind].signal === 'timer' || PARTS[p.kind].signal === 'actuator';
+
 export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
-  const output = (p: Part) => PARTS[p.kind].signal === 'sensor' || PARTS[p.kind].signal === 'timer';
-  const input = (p: Part) => PARTS[p.kind].signal === 'timer' || PARTS[p.kind].signal === 'actuator';
   if (output(a) && input(b)) return [a, b];
   if (output(b) && input(a)) return [b, a];
   return undefined;

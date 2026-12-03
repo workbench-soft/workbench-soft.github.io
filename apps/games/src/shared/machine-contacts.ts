@@ -24,6 +24,7 @@ export function recordInteraction(items: Body[], a: Body, b: Body) {
   const hits = histories.get(items);
   if (!hits) return;
   const events = hits.get(a.id) ?? [];
+  if (events.at(-1) === b.kind) return;
   for (const source of [...signalPath(items, b), b]) {
     if (events.at(-1) !== source.kind && events.length < 256) events.push(source.kind);
   }
