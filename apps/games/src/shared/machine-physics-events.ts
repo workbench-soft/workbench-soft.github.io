@@ -8,6 +8,7 @@ export type PhysicsEvent = EventIdentity &
   (
     | { readonly type: 'contact' | 'field' }
     | { readonly type: 'signal-high'; readonly sourcePort: 'signal-out'; readonly targetPort: 'signal-in' }
+    | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
   );
 type Trace = {
   tick: number;
@@ -33,6 +34,7 @@ export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], so
   if (!trace || sourceId === targetId || trace.truncated) return;
   // IDs exclude the separator. Sustained interaction is one episode; a
   // subsequent interaction after a gap gets its own start tick.
+  if (type === 'transmission-load' && sourceId > targetId) [sourceId, targetId] = [targetId, sourceId];
   const key = [type, sourceId, targetId].join(':');
   const last = trace.lastSeen.get(key);
   if (last !== undefined && last >= trace.tick - 1) {
@@ -49,7 +51,9 @@ export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], so
   trace.events.push(
     type === 'signal-high'
       ? { ...identity, type, sourcePort: 'signal-out', targetPort: 'signal-in' }
-      : { ...identity, type },
+      : type === 'transmission-load'
+        ? { ...identity, type, sourcePort: 'axle', targetPort: 'axle' }
+        : { ...identity, type },
   );
 }
 
