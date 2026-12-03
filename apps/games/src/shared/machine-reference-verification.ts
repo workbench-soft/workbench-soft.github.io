@@ -12,7 +12,9 @@ import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
 
-export async function verifyReference(id: number, puzzle: Authored, maxTicks = REFERENCE_TICK_LIMIT) {
+export async function verifyReference(id: number, input: Authored, maxTicks = REFERENCE_TICK_LIMIT) {
+  // Hash and simulate the same immutable-by-ownership input across async digests.
+  const puzzle = structuredClone(input);
   const current = getLevel(id);
   if (!current) throw Error('Unknown reference mission');
   const contract = await referenceMissionContract(id, puzzle);
