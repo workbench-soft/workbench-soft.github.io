@@ -9,6 +9,7 @@ import { bindShortcuts } from './shortcuts.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
+import { roomLink } from './room-address.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -27,9 +28,7 @@ export function start() {
   bindPointers(state);
   bindControls(state);
   el('new-workshop').addEventListener('click', () => {
-    const next = new URL(location.href);
-    next.searchParams.set('room', newRoomId());
-    location.assign(next);
+    location.assign(roomLink(new URL(location.href), newRoomId()));
   });
   bindSound(state);
   bindShortcuts(state);
