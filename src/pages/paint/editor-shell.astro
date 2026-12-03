@@ -37,6 +37,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installEditorForms } from '../../paint/ui/mount-editor-forms';
       import { installRecentProjects } from '../../paint/ui/mount-recent-projects';
       import { installPropertyActions } from '../../paint/ui/mount-property-actions';
+      import { installExportDialog } from '../../paint/ui/mount-export-dialog';
+      installExportDialog();
       installPropertyActions();
       installRecentProjects();
       installEditorForms();

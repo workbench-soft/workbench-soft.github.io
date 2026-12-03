@@ -4037,9 +4037,9 @@
           $('upscaleStatus').textContent = error.message;
         }
       };
-      const exportDialog = $('exportDialog');
       const exporter = createExportController({
         $,
+        eventTarget: document,
         image,
         makeCanvas,
         maxPixels,
@@ -4157,7 +4157,7 @@
       });
       document.addEventListener('paste', (e) => {
         if (
-          $('exportDialog').open ||
+          exporter.isOpen() ||
           aiDialog.open ||
           upscaleDialog.open ||
           e.target.closest('input,textarea,[contenteditable]')
@@ -4184,7 +4184,7 @@
           e.defaultPrevented
         )
           return;
-        if (key === 'alt' && !exportDialog.open && !e.target.closest('input,textarea,select,[contenteditable]')) {
+        if (key === 'alt' && !exporter.isOpen() && !e.target.closest('input,textarea,select,[contenteditable]')) {
           e.preventDefault();
           syncModifiers(e);
           return;
@@ -4192,7 +4192,7 @@
         if (
           e.key === 'Shift' &&
           !gesture &&
-          !exportDialog.open &&
+          !exporter.isOpen() &&
           !e.target.closest('input,textarea,select,[contenteditable]')
         )
           syncModifiers(e);
@@ -4202,7 +4202,7 @@
           ),
         );
         const historyAction = historyShortcut(e, editingText);
-        if (!exportDialog.open && historyAction) {
+        if (!exporter.isOpen() && historyAction) {
           e.preventDefault();
           if (historyAction === 'undo') undo();
           else redo();
@@ -4211,10 +4211,10 @@
         if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (mod && key === 's') {
           e.preventDefault();
-          if (!exportDialog.open) download();
+          if (!exporter.isOpen()) download();
           return;
         }
-        if (exportDialog.open) return;
+        if (exporter.isOpen()) return;
         if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
         syncModifiers(e);
         refreshDragModifiers(e);

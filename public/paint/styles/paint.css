@@ -646,6 +646,21 @@ progress {
 .inpaint-floating #aiTitle:active {
   cursor: grabbing;
 }
+.paint-modal-content.paint-export-dialog label.check {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+.paint-modal-content.paint-export-dialog .check input {
+  width: auto;
+}
+.paint-export-dialog select {
+  width: 100%;
+  min-width: 0;
+}
+.paint-export-dialog .export-sizes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 
 @media (pointer: coarse) {
   button,
