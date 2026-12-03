@@ -15,7 +15,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 ### P01 — React UI completion (P0; partial)
 
 - P01.1: One React 19/TypeScript UI with selector-based Zustand UI state, Radix accessible dialogs/menus, Lucide icons, stable layer/recent row identity and no duplicated state.
-- P01.2: Complete Inpaint, Upscale and Recent imperative form/body adapter removal after typed engine APIs exist; preserve Export, new canvas, text, rename, all tool/property panels and project actions.
+- P01.2 (partial; action boundary implemented in the Upscale migration PR, pending CI and merge): Replace copied legacy Upscale callbacks with explicit typed actions shared by React and native fallback. Remaining: controller-owned form state, model rows and preview wiring, Inpaint and Recent imperative form/body adapter removal after typed engine APIs exist; preserve Export, new canvas, text, rename, all tool/property panels and project actions.
 - P01.3: Preserve floating/draggable Inpaint, mask editing while open, anchored Recent popup, paging, nested confirmations, busy guards, native file pickers/downloads, focus return, Escape, cancellation and error feedback. Test all flows in real browsers.
 
 ### P02 — Legacy UI removal (P0; open)

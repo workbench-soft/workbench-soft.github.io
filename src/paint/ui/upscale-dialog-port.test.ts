@@ -20,10 +20,13 @@ describe('Paint upscale dialog port', () => {
     const target = new EventTarget();
     const cancel = vi.fn();
     const show = vi.fn();
-    dialog.publish(target, cancel);
+    const actions = { start: vi.fn() };
+    dialog.publish(target, cancel, actions);
+
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-upscale-dialog', { detail: receive }));
     const port = receive.mock.calls[0][0];
+    expect(port.actions).toBe(actions);
     expect(port.register(show)).toBe(true);
     expect(port.register(show)).toBe(false);
     dialog.showModal();
