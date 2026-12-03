@@ -32,7 +32,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 ### P04 — Typed engine contracts (P0; partial)
 
-- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). This slice moves advanced settings reads and change effects to explicit commands (pending CI/merge); DOM remains for initial state and browser validation/focus.
+- P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). Advanced settings reads and change effects move to explicit commands in #472 (pending CI/merge); DOM remains for initial state and browser validation/focus. This follow-up gives all 19 property actions explicit engine commands rather than capturing DOM handlers (pending CI/merge).
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
 

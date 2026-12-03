@@ -18,7 +18,9 @@ describe('Paint property actions', () => {
       ]),
     );
     const target = Object.assign(new EventTarget(), { getElementById: (id: string) => buttons.get(id)! });
-    const binding = bindPropertyActions(target);
+    const commands = Object.fromEntries(propertyActionIds.map((id) => [id, vi.fn()]));
+    const previous = buttons.get('addGuide')!.onclick;
+    const binding = bindPropertyActions(target, commands);
     const receive = vi.fn();
     target.dispatchEvent(new CustomEvent('paint:request-property-actions', { detail: receive }));
     const port = receive.mock.calls[0][0];
@@ -31,7 +33,10 @@ describe('Paint property actions', () => {
     expect(port.getState().liftCut).toBe(before.liftCut);
     expect(listener).toHaveBeenCalledOnce();
     port.commands.addGuide();
-    expect(buttons.get('addGuide')?.onclick).toHaveBeenCalledOnce();
+    expect(commands.addGuide).toHaveBeenCalledOnce();
+    buttons.get('addGuide')?.onclick();
+    expect(commands.addGuide).toHaveBeenCalledTimes(2);
+    expect(previous).not.toHaveBeenCalled();
     stop();
   });
 });

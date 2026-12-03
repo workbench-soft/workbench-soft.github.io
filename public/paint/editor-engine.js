@@ -465,18 +465,16 @@ const layerControls = {
   blends: layerBlends,
 };
 bindNativeLayerControls($, layerControls);
-$('layerImport').onclick = () => $('layerFile').click();
 $('layerFile').onchange = (e) => {
   openFile(e.target.files[0], true);
   e.target.value = '';
 };
-$('projectOpen').onclick = () => $('projectFile').click();
 $('projectFile').onchange = (e) => {
   const file = e.target.files[0];
   e.target.value = '';
   if (file) openProject(file);
 };
-$('projectSave').onclick = () => {
+function saveProject() {
   if (gesture || loadingProject) return;
   settleOpacity();
   try {
@@ -492,7 +490,7 @@ $('projectSave').onclick = () => {
   } catch {
     say('Could not save the layered project.');
   }
-};
+}
 // Local projects keep their original, current state and bounded undo/redo history.
 function recoveryRequest(mode, action) {
   return runRecoveryTransaction(recoveryDb, mode, action);
@@ -834,14 +832,14 @@ function changeRulers() {
   if (fitMode) fit();
   else scheduleView();
 }
-$('addGuide').onclick = () => {
+function addManualGuide() {
   if (manualGuides.add(advancedValue('guideAxis'), Number(advancedValue('guidePosition')))) say('Guide added.');
   else say('Choose a guide position inside the canvas.');
-};
-$('clearGuides').onclick = () => {
+}
+function clearManualGuides() {
   manualGuides.clear();
   say('Guides cleared.');
-};
+}
 function scheduleView() {
   if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
 }
@@ -1569,8 +1567,6 @@ function liftSelection(cut) {
   choose('transform');
   say(cut ? 'Object lifted and background repaired. Drag to move.' : 'Object copied to its own layer.');
 }
-$('liftCopy').onclick = () => liftSelection(false);
-$('liftCut').onclick = () => liftSelection(true);
 function textCanvas(metadata) {
   const canvas = makeCanvas();
   canvas.width = image.width;
@@ -1624,7 +1620,6 @@ async function editText(create) {
   choose('transform');
   say('Editable text layer. Use Edit text layer to change the wording or font.');
 }
-$('editText').onclick = () => editText(false);
 function smartMoveSource() {
   if (selected && smartSelectionLayer === activeId) return activeId;
   if (smartPickedLayer === activeId || altReturnTool === 'smart' || lastNonMoveTool === 'smart') {
@@ -2595,8 +2590,6 @@ function cancelAi() {
   aiFormState.update({ busy: false });
   aiDialog.close();
 }
-$('inpaintOpen').onclick = () => openAi(true);
-$('inpaintClear').onclick = () => clearMask();
 nativeAiDialog.addEventListener('keydown', (event) => {
   if (aiFloating && event.key === 'Escape') {
     event.preventDefault();
@@ -2604,7 +2597,6 @@ nativeAiDialog.addEventListener('keydown', (event) => {
     stage.focus({ preventScroll: true });
   }
 });
-$('aiFillSelection').onclick = () => openAi();
 nativeAiDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
   cancelAi();
@@ -3307,15 +3299,11 @@ function toggleWheelMode() {
 }
 $('wheelMode').onclick = toggleWheelMode;
 updateWheelMode();
-$('sample').onclick = () => {
+function toggleCloneSampling() {
   sampling = !sampling;
   updateGuide();
   say(sampling ? 'Click the image to set the clone source.' : 'Sampling cancelled.');
-};
-$('all').onclick = selectAll;
-$('invert').onclick = invert;
-$('centerMoveLayer').onclick = centerMoveLayer;
-$('smartCancel').onclick = cancelSmart;
+}
 function changeSmartMethod(method) {
   if (smartPending) cancelSmart();
   else {
@@ -3325,7 +3313,7 @@ function changeSmartMethod(method) {
   }
   say(method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.');
 }
-$('smartSelectPoint').onclick = () => {
+function selectSmartCoordinates() {
   const x = $('smartX'),
     y = $('smartY');
   if (!x.reportValidity() || !y.reportValidity()) return;
@@ -3333,9 +3321,7 @@ $('smartSelectPoint').onclick = () => {
     { x: Number(advancedValue('smartX')), y: Number(advancedValue('smartY')) },
     advancedValue('selectionMode'),
   );
-};
-$('deselect').onclick = clearMask;
-$('clear').onclick = deleteSelection;
+}
 viewport.addEventListener(
   'wheel',
   (e) => {
@@ -3527,7 +3513,27 @@ advancedSettingsPort = bindAdvancedSettings(document, {
   inpaintMaskMode: () => refreshCloneIndicators(),
   smartMethod: changeSmartMethod,
 });
-propertyActionsPort = bindPropertyActions(document);
+propertyActionsPort = bindPropertyActions(document, {
+  addGuide: addManualGuide,
+  clearGuides: clearManualGuides,
+  sample: toggleCloneSampling,
+  smartSelectPoint: selectSmartCoordinates,
+  projectSave: saveProject,
+  layerImport: () => $('layerFile').click(),
+  projectOpen: () => $('projectFile').click(),
+  liftCopy: () => liftSelection(false),
+  liftCut: () => liftSelection(true),
+  editText: () => editText(false),
+  inpaintOpen: () => openAi(true),
+  inpaintClear: () => clearMask(),
+  aiFillSelection: () => openAi(),
+  all: selectAll,
+  invert: invert,
+  centerMoveLayer: centerMoveLayer,
+  smartCancel: cancelSmart,
+  deselect: clearMask,
+  clear: deleteSelection,
+});
 viewportCommandPort = publishViewportPort(
   document,
   { fit: fitViewport, zoomIn, zoomOut, actualSize, toggleWheelMode },
