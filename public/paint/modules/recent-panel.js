@@ -69,5 +69,10 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     }
   });
   popup.publish(dialog.ownerDocument);
-  return { refresh, dismiss: popup.dismiss, isOpen: popup.isOpen, has: (id) => entries.some((entry) => entry.id === id) };
+  return {
+    refresh,
+    dismiss: popup.dismiss,
+    isOpen: popup.isOpen,
+    has: (id) => entries.some((entry) => entry.id === id),
+  };
 }
