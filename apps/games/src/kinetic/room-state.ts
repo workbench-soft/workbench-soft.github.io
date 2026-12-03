@@ -51,4 +51,3 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   text('people', msg.count + ' online');
   inspector(s);
 }
-
