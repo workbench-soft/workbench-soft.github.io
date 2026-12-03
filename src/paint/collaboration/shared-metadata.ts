@@ -21,7 +21,7 @@ export function createSharedMetadata(doc: Y.Doc) {
 
   function read(id: string) {
     const entry = layers.get(validateLayerId(id));
-    if (!entry) throw new Error('Shared layer does not exist.');
+    if (!(entry instanceof Y.Map)) throw new Error('Shared layer does not exist or is malformed.');
     return validateLayer({ ...entry.toJSON(), id } as SharedLayer);
   }
 

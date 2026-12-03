@@ -67,12 +67,20 @@ describe('Paint shared document metadata', () => {
   });
 
   it('rejects a merged layer count above the canvas memory budget', () => {
-    const doc = new Y.Doc();
-    const metadata = createSharedMetadata(doc);
-    metadata.initialize({ version: 1, width: 4000, height: 2000 });
-    for (let i = 0; i < 4; i++) metadata.add(layer(i.toString(16).repeat(32), i));
-    expect(() => metadata.add(layer(bId, 5))).toThrow();
-    expect(metadata.snapshot().layers).toHaveLength(4);
-    doc.destroy();
+    const a = new Y.Doc();
+    const b = new Y.Doc();
+    const first = createSharedMetadata(a);
+    const second = createSharedMetadata(b);
+    first.initialize({ version: 1, width: 4000, height: 2000 });
+    for (let i = 0; i < 3; i++) first.add(layer(i.toString(16).repeat(32), i));
+    sync(a, b);
+    first.add(layer(aId, 3));
+    second.add(layer(bId, 3));
+    expect(() => first.add(layer(bId, 4))).toThrow();
+    sync(a, b);
+    expect(() => first.snapshot()).toThrow();
+    expect(() => second.snapshot()).toThrow();
+    a.destroy();
+    b.destroy();
   });
 });
