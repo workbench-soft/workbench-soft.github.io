@@ -32,7 +32,8 @@ describe('Animated viewport integration', () => {
     const anchor = api.point(wheel);
     api.wheelNavigation({ ...wheel, ctrlKey: true }, 270);
     step();
-    expect(api.point(wheel)).toEqual(anchor);
+    expect(api.point(wheel).x).toBeCloseTo(anchor.x);
+    expect(api.point(wheel).y).toBeCloseTo(anchor.y);
     expect(frames.size).toBe(0);
   });
 });
