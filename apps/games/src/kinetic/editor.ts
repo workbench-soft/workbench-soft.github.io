@@ -9,6 +9,7 @@ import { showSaveStatus } from './save-status-ui.ts';
 import { bindShortcuts } from './shortcuts.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
+import { updateRecentProjects } from './recent-project-ui.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
 
 export function start() {
@@ -31,6 +32,7 @@ export function start() {
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
+  updateRecentProjects(state, false);
   void connect(state);
   state.invalidate();
 }
