@@ -1,14 +1,15 @@
 import { memo } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
-import type { RecentEntry, RecentRowsState } from './recent-projects-types';
+import type { RecentAction, RecentEntry, RecentRowsState } from './recent-projects-types';
 
 const RecentProject = memo(function RecentProject({
   id,
   name = 'Recovered artwork',
   updated,
   busy,
-}: RecentEntry & { busy: boolean }) {
+  runAction,
+}: RecentEntry & { busy: boolean; runAction: RecentAction }) {
   return (
     <li>
       <button
@@ -18,19 +19,31 @@ const RecentProject = memo(function RecentProject({
         data-action="open"
         aria-label={'Open ' + name}
         aria-disabled={busy}
+        onClick={() => {
+          if (!busy) void runAction('open', id);
+        }}
       >
         <strong>{name}</strong>
         <small>{new Date(updated).toLocaleString()}</small>
       </button>
-      <button type="button" data-project={id} data-action="remove" aria-label={'Remove ' + name} aria-disabled={busy}>
+      <button
+        type="button"
+        data-project={id}
+        data-action="remove"
+        aria-label={'Remove ' + name}
+        aria-disabled={busy}
+        onClick={() => {
+          if (!busy) void runAction('remove', id);
+        }}
+      >
         Remove
       </button>
     </li>
   );
 });
 
-export function RecentProjects({ store }: { store: StoreApi<RecentRowsState> }) {
+export function RecentProjects({ store, runAction }: { store: StoreApi<RecentRowsState>; runAction: RecentAction }) {
   const entries = useStore(store, (state) => state.entries);
   const busy = useStore(store, (state) => state.busy);
-  return entries.map((entry) => <RecentProject key={entry.id} {...entry} busy={busy} />);
+  return entries.map((entry) => <RecentProject key={entry.id} {...entry} busy={busy} runAction={runAction} />);
 }

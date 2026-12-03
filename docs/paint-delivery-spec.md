@@ -17,6 +17,7 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 - P01.1: One React 19/TypeScript UI with selector-based Zustand UI state, Radix accessible dialogs/menus, Lucide icons, stable layer/recent row identity and no duplicated state.
 - P01.2 (partial): Upscale action boundary merged in #432 (Pages 47053797677, browser 47053797960); subscribed model cache view merged in #435 (Pages 47054303289, browser 47054303256). Inpaint now uses explicit typed actions shared with native fallback in this slice (pending CI/merge), replacing the last known consumer of the legacy callback-copy adapter. Remaining: controller-owned input/status/progress and preview wiring for AI dialogs, Recent imperative body adapters; preserve Export, new canvas, text, rename, all tool/property panels and project actions. Production and actual Windows/offline startup are not yet verified.
 - P01.3: Preserve floating/draggable Inpaint, mask editing while open, anchored Recent popup, paging, nested confirmations, busy guards, native file pickers/downloads, focus return, Escape, cancellation and error feedback. Test all flows in real browsers.
+- P01.3a (partial): Recent project rows invoke explicit typed open/remove actions instead of DOM click delegation in this slice (pending CI/merge). Existing native fallback uses the same guarded commands; paging, status, recovery settings and body mounting still need migration.
 
 ### P02 — Legacy UI removal (P0; open)
 

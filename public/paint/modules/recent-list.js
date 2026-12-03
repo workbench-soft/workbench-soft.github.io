@@ -26,11 +26,11 @@ function rowFor({ id, name = 'Recovered artwork', updated }) {
   return row;
 }
 
-export function createRecentList(list, more, close) {
+export function createRecentList(list, more, close, runAction) {
   let entries = [];
   let limit = pageSize;
   let rendered = [];
-  const port = publishRecentRows(list);
+  const port = publishRecentRows(list, runAction);
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
   function render() {
     const visible = entries.slice(0, limit);

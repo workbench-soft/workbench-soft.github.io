@@ -6,7 +6,7 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
   let request = 0;
   let entries = [];
   let pending = false;
-  const view = createRecentList(list, more, close);
+  const view = createRecentList(list, more, close, runAction);
   function status(text) {
     message.textContent = text;
   }
@@ -51,14 +51,14 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
   more.onclick = () => {
     if (!pending) view.expand();
   };
-  list.addEventListener('click', async (event) => {
-    const button = event.target.closest('button[data-project]');
-    if (!button || pending) return;
-    const removing = button.dataset.action === 'remove';
+  async function runAction(action, id) {
+    if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
+    if (action !== 'open' && action !== 'remove') return;
+    const removing = action === 'remove';
     busy(true);
     status(removing ? 'Removing project…' : 'Opening project…');
     try {
-      const success = await (removing ? onRemove : onOpen)(button.dataset.project);
+      const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
       else if (success) status('Recent project removed.');
       else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
@@ -67,6 +67,11 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     } finally {
       busy(false);
     }
+  }
+  list.addEventListener('click', (event) => {
+    if (list.hasAttribute('data-paint-react')) return;
+    const button = event.target.closest('button[data-project]');
+    if (button) void runAction(button.dataset.action, button.dataset.project);
   });
   popup.publish(dialog.ownerDocument);
   return {
