@@ -6,10 +6,15 @@ import type { MachineSimulation } from './machine-simulation.ts';
 
 export const CHECKPOINT_KEY = 'room-run-checkpoint-v1';
 
-export async function saveCheckpoint(storage: RoomStorage, record: RoomRecord, sim: MachineSimulation) {
+export async function saveCheckpoint(
+  storage: RoomStorage,
+  record: RoomRecord,
+  sim: MachineSimulation,
+  extra: Record<string, unknown> = {},
+) {
   const { runId, tick, elapsedMs } = sim.clock;
   const expired = elapsedMs >= checkpoint.RUN_BUDGET_MS || tick >= checkpoint.MAX_RUN_TICKS;
-  if (!runId || sim.won || record.won) return;
+  if (!runId || sim.won || record.won) return false;
   const saved: checkpoint.RunCheckpoint = {
     schemaVersion: 1,
     engine: checkpoint.REPLAY_ENGINE,
@@ -20,7 +25,8 @@ export async function saveCheckpoint(storage: RoomStorage, record: RoomRecord, s
     elapsedMs,
     phase: expired ? 'timeout' : 'paused',
   };
-  await storage.put({ [CHECKPOINT_KEY]: saved });
+  await storage.put({ [CHECKPOINT_KEY]: saved, ...extra });
+  return true;
 }
 
 export async function restoreCheckpoint(storage: RoomStorage, record: RoomRecord, sim: MachineSimulation) {

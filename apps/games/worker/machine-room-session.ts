@@ -4,15 +4,15 @@ import * as editProtocol from '../src/shared/machine-edit-envelope.ts';
 import * as journal from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
-import { restoreCheckpoint, saveCheckpoint } from './machine-checkpoint-storage.ts';
+import { restoreCheckpoint } from './machine-checkpoint-storage.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
-import { RoomCampaign } from './machine-room-campaign.ts';
+import { RoomProgress } from './machine-room-progress.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
   readonly sim = new MachineSimulation();
-  readonly campaign = new RoomCampaign();
+  readonly campaign = new RoomProgress();
   private receipts: journal.EditReceipt[] = [];
   constructor(private readonly storage: RoomStorage) {}
   get record() {
@@ -27,8 +27,8 @@ export class MachineRoomSession {
     this.sim.won = this.current.won;
     await restoreCheckpoint(this.storage, this.current, this.sim);
   }
-  async checkpoint() {
-    await saveCheckpoint(this.storage, this.current, this.sim);
+  async checkpoint(actor?: string) {
+    await this.campaign.checkpoint(this.storage, this.current, this.sim, actor);
   }
   async pause() {
     this.sim.stop();
@@ -36,9 +36,9 @@ export class MachineRoomSession {
   }
   private async commit(next: RoomRecord, receipt?: journal.EditReceipt) {
     const receipts = receipt ? journal.appendReceipt(this.receipts, receipt) : undefined;
-    const campaign = next.won ? this.campaign.next(next.level) : undefined;
-    await saveRoom(this.storage, next, receipts, campaign);
-    if (campaign) this.campaign.accept(campaign);
+    const progress = await this.campaign.prepare(this.storage, this.current, next, receipt?.actorId);
+    await saveRoom(this.storage, next, receipts, progress.campaign, progress.writes);
+    this.campaign.committed(progress);
     this.current = next;
     if (receipts) this.receipts = receipts;
   }
@@ -77,8 +77,8 @@ export class MachineRoomSession {
     if (!(await this.edit(envelope.edit, receipt))) return reject('invalid');
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
-  transport(msg: Command, hooks: RunHooks) {
-    return transportRoom(this, msg, hooks, (next) => this.resetTo(next));
+  transport(msg: Command, hooks: RunHooks, actor?: string) {
+    return transportRoom(this, msg, hooks, (next) => this.resetTo(next), actor);
   }
   async victory() {
     if (this.current.won) return;
