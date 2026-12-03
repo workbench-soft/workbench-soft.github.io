@@ -12,6 +12,12 @@ episode starts (consecutive observed ticks are coalesced), not continuous
 duration or force magnitude. Reset creates an independent trace. Replay
 reconstructs it using the same solver, not client-supplied events.
 
+The additive `signal-high` variant records a high input observed on a
+compatible wire during target evaluation, with `sourcePort: signal-out`
+and `targetPort: signal-in`. It records high episode starts, not output
+transitions or proof that a particular input caused the output. Low inputs
+and the internal memory of stateful gates are not represented by this event.
+
 The trace is bounded to 4096 events. When truncated, it is incomplete and
 cannot establish a goal evidence condition. It is not serialized into each
 network frame.
@@ -24,6 +30,8 @@ motion, speed and legacy kind-based `via` checks.
 
 - `schemaVersion: 1`.
 - `sequence`: one or more exact `type/sourceId/targetId` patterns.
+- Signal-high patterns require both exact port roles; contact and field
+  patterns do not accept port fields.
 - `forbidden`: optional patterns that must never match through victory.
 - `minTick` and `maxTick`: optional inclusive absolute episode-start windows.
 - At most 32 patterns total; IDs follow the existing part ID grammar.
@@ -38,7 +46,7 @@ their semantics, level IDs and checkpoint compatibility are unchanged.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
 
-Remaining C04: port-level signal and transmission evidence, duration and
+Remaining C04: low-state and transmission evidence, duration and
 relative timing constraints, alternate causal routes, authoring validation,
 versioned published missions, reference-solution corpus and performance
 measurements. Do not interpret a recorded contact as proof of torque or
