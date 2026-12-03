@@ -56,12 +56,14 @@ export function connectPart(s: EditorState, id: string) {
 }
 export function nudge(s: EditorState, x: number, y: number) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+  if (p && !locked(p.id) && !s.running)
+    s.send({ t: 'edit', base: p, part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
 }
 
 export function rotate(s: EditorState, direction: number) {
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
+  if (p && !locked(p.id) && !s.running)
+    s.send({ t: 'edit', base: p, part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
 }
 export function remove(s: EditorState) {
   if (s.selected && !locked(s.selected) && !s.running) s.send({ t: 'delete', id: s.selected });
