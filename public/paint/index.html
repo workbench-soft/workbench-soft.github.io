@@ -864,7 +864,7 @@
       }));
       const makeCanvas = () => document.createElement('canvas');
       const layer = makeCanvas(),
-        lc = layer.getContext('2d'),
+        lc = layer.getContext('2d', { willReadFrequently: true }),
         mask = makeCanvas(),
         mc = mask.getContext('2d'),
         snapshot = makeCanvas(),
