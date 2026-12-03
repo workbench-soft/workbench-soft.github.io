@@ -27,4 +27,16 @@ export async function verifyReactTools(browser, url) {
   } finally {
     await page.close();
   }
+  const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    await touch.goto(url);
+    const eraser = touch.locator('.tools[data-paint-react] [data-tool="eraser"]');
+    await eraser.tap();
+    assert.equal(await eraser.getAttribute('aria-pressed'), 'true');
+    const brush = touch.locator('[data-tool="brush"]');
+    await brush.tap();
+    assert.equal(await brush.getAttribute('aria-pressed'), 'true');
+  } finally {
+    await touch.close();
+  }
 }

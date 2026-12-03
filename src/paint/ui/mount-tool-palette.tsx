@@ -16,7 +16,11 @@ function mount(port: ToolPalettePort) {
   const unsubscribe = port.subscribe((state) => store.setState(state));
   container.setAttribute('data-paint-react', '');
   flushSync(() => root.render(<ToolPalette port={port} store={store} />));
-  const next = tool ? container.querySelector<HTMLElement>(`[data-tool="${tool}"]`) : id ? document.getElementById(id) : null;
+  const next = tool
+    ? container.querySelector<HTMLElement>(`[data-tool="${tool}"]`)
+    : id
+      ? document.getElementById(id)
+      : null;
   next?.focus({ preventScroll: true });
   container.scrollTop = scrollTop;
   function dispose(event: PageTransitionEvent) {

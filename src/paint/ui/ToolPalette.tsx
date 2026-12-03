@@ -35,7 +35,9 @@ export function ToolPalette(props: Props) {
   return toolGroups.map((group) => (
     <Fragment key={group.name}>
       <small>{group.name}</small>
-      {group.items.map((item) => <ToolButton key={item.id} item={item} {...props} />)}
+      {group.items.map((item) => (
+        <ToolButton key={item.id} item={item} {...props} />
+      ))}
     </Fragment>
   ));
 }
