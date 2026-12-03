@@ -20,6 +20,7 @@ export function updateRejectedEdits(s: EditorState) {
       db.close();
     }
   };
-  render(actor ? h(RejectedEdits, { onLoad, onRetry: (draft) => retryRejected(s, draft) }) : null, el('rejected-edits-panel'));
+  const view = actor ? h(RejectedEdits, { onLoad, onRetry: (draft) => retryRejected(s, draft) }) : null;
+  render(view, el('rejected-edits-panel'));
   rendered.set(s, key);
 }
