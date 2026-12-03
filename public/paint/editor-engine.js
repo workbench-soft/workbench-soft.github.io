@@ -132,9 +132,8 @@ const image = $('image'),
 const alignment = createAlignmentOverlay(viewport, stage);
 const rasterTransforms = createRasterTransformCache();
 const textBounds = createTextBoundsCache();
-const layerBounds = createLayerBoundsCache(
-  (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas) || pixelBounds(canvas),
-);
+const retainedBounds = (canvas) => textBounds.get(canvas) || rasterTransforms.bounds(canvas);
+const layerBounds = createLayerBoundsCache((canvas) => retainedBounds(canvas) || pixelBounds(canvas));
 const manualGuides = createManualGuides(stage, alignment, () => ({
   zoom,
   width: image.width,
@@ -388,7 +387,7 @@ function layerControlState() {
     blend: item.blend,
     opacity: Math.round(item.opacity * 100),
     canDelete: layers.length > 1 && !item.locked,
-    canMerge: canMergeDown(layers, activeId),
+    canMerge: canMergeDown(layers, activeId, retainedBounds),
     canMoveUp: layers.at(-1).id !== activeId,
     canMoveDown: layers[0].id !== activeId,
   };
@@ -440,7 +439,7 @@ const layerControlCommands = {
   layerRename: renameLayer,
   layerMerge: () =>
     changeLayers(() => {
-      const merged = mergeDown(layers, activeId, makeCanvas);
+      const merged = mergeDown(layers, activeId, makeCanvas, retainedBounds);
       if (!merged) return false;
       layers = merged.layers;
       activeId = merged.activeId;
