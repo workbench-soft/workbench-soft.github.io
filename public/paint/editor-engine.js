@@ -79,6 +79,7 @@ import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
 import { createUpscaleSettings, renderNativeUpscaleSettings } from './modules/upscale-settings.js';
+import { createUpscaleResultView, renderNativeUpscaleResult } from './modules/upscale-result-view.js';
 import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
 import {
   createUpscaleModelView,
@@ -2912,19 +2913,11 @@ async function removeCachedModel(id) {
   }
 }
 let upscaleJob = null;
-let upscaleResult = null;
 let upscaleBefore = null;
-let upscaleShowingOriginal = false;
+const upscaleResultView = createUpscaleResultView((state) => renderNativeUpscaleResult($, state));
 function discardUpscaleResult() {
-  upscaleResult = null;
   upscaleBefore = null;
-  upscaleShowingOriginal = false;
-  $('upscalePreview').hidden = true;
-  $('upscalePreview').width = $('upscalePreview').height = 1;
-  $('upscalePreviewLabel').hidden = true;
-  $('upscaleSave').hidden = true;
-  $('upscaleUse').hidden = true;
-  $('upscaleCompare').hidden = true;
+  upscaleResultView.clear();
 }
 function upscaleOptions() {
   if (upscaleJob || modelDownload) return;
@@ -2976,21 +2969,6 @@ function closeUpscale() {
   discardUpscaleResult();
   upscaleDialog.close();
 }
-function previewUpscale() {
-  const source = upscaleShowingOriginal ? upscaleBefore : upscaleResult;
-  if (!source) return;
-  const canvas = $('upscalePreview');
-  const scale = Math.min(1, 768 / Math.max(source.width, source.height));
-  canvas.width = Math.max(1, Math.round(source.width * scale));
-  canvas.height = Math.max(1, Math.round(source.height * scale));
-  const context = canvas.getContext('2d');
-  context.imageSmoothingQuality = 'high';
-  context.drawImage(source, 0, 0, canvas.width, canvas.height);
-  canvas.hidden = false;
-  $('upscalePreviewLabel').hidden = false;
-  $('upscalePreviewLabel').textContent = upscaleShowingOriginal ? 'Preview: original image' : 'Preview: enhanced image';
-  $('upscaleCompare').textContent = upscaleShowingOriginal ? 'Show enhanced' : 'Show original';
-}
 $('upscale').onclick = () => {
   if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
   settleOpacity();
@@ -3023,11 +3001,10 @@ nativeUpscaleDialog.addEventListener('cancel', (event) => {
   closeUpscale();
 });
 function compareUpscale() {
-  upscaleShowingOriginal = !upscaleShowingOriginal;
-  previewUpscale();
+  upscaleResultView.compare();
 }
 function saveUpscale() {
-  const canvas = upscaleResult;
+  const canvas = upscaleResultView.getSnapshot().result;
   if (!canvas) return;
   canvas.toBlob((blob) => {
     if (!blob) {
@@ -3043,7 +3020,7 @@ function saveUpscale() {
   }, 'image/png');
 }
 function useUpscale() {
-  const canvas = upscaleResult;
+  const canvas = upscaleResultView.getSnapshot().result;
   if (!canvas || canvas.width * canvas.height > maxPixels) return;
   if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
   const before = documentState();
@@ -3118,12 +3095,9 @@ async function upscaleWithSeedVR2() {
         resultContext.drawImage(upscaleBefore, 0, 0, canvas.width, canvas.height);
         resultContext.globalCompositeOperation = 'source-over';
       }
-      upscaleResult = canvas;
       stopUpscale();
-      previewUpscale();
-      $('upscaleSave').hidden = false;
-      $('upscaleCompare').hidden = false;
-      $('upscaleUse').hidden = canvas.width * canvas.height > maxPixels;
+      upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
+      upscaleBefore = null;
       upscaleFeedback.update({ status: 'SeedVR2 ready: ' + canvas.width + ' × ' + canvas.height + ' px.' });
     } finally {
       bitmap.close();
@@ -3190,12 +3164,9 @@ async function startUpscale() {
           canvas.width = width;
           canvas.height = height;
           canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-          upscaleResult = canvas;
           stopUpscale();
-          previewUpscale();
-          $('upscaleSave').hidden = false;
-          $('upscaleCompare').hidden = false;
-          $('upscaleUse').hidden = width * height > maxPixels;
+          upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
+          upscaleBefore = null;
           upscaleFeedback.update({
             status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
           });
@@ -3543,6 +3514,7 @@ upscaleDialog.publish(
   { ...modelView, activate: modelAction },
   upscaleFeedback,
   upscaleSettings,
+  upscaleResultView,
 );
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document, { recoveryEnabled: setRecoveryEnabled });
