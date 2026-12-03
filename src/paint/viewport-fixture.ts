@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { createViewportMotion } from '../../public/paint/modules/viewport-motion.js';
+import { constrainViewport, fitViewportGeometry, imagePoint, zoomViewport } from './engine/viewport-geometry';
+import { createViewportMotion } from './engine/viewport-motion';
 
 export const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 const viewportCode = engine.slice(engine.indexOf('function localPoint(e)'), engine.indexOf('const altKey'));
@@ -46,6 +47,10 @@ export function setup(reducedMotion = true) {
     `,
     {
       createViewportMotion,
+      constrainViewport,
+      fitViewportGeometry,
+      imagePoint,
+      zoomViewport,
       reducedMotion,
       clock: () => time,
       image: { width: 960, height: 600 },
