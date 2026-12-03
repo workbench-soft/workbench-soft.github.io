@@ -14,6 +14,7 @@ for (const module of [
   'viewport-geometry',
   'viewport-motion',
   'brush-feather',
+  'pointer-input',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
