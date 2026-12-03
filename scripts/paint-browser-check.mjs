@@ -74,6 +74,10 @@ try {
     await page.locator('#liftCopy[data-paint-react]').waitFor();
     await page.locator('#projectSave[data-paint-react]').waitFor();
     assert.equal(await page.locator('#smartX[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('[data-paint-property-panel][data-paint-react]').count(), 1);
+    assert.equal(await page.locator('[data-paint-property-panel] .paint-field-slot').count(), 0);
+    assert.equal(await page.locator('[data-paint-property-panel] > #addGuide[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('#sizeOption > #size[data-paint-react]').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled[data-paint-react]').count(), 1);
     await page.locator('.tools[data-paint-react] [data-tool="brush"]').waitFor();
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();

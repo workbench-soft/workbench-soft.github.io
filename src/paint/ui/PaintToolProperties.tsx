@@ -1,78 +1,91 @@
+import { PaintTextOptions } from './PaintTextOptions';
+import { PaintInpaintOptions } from './PaintInpaintOptions';
+import type { PropertyPanelControls } from './property-panel-types';
 import { colorSetting, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
 import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 
-export function PaintToolProperties() {
+export function PaintToolProperties({ controls }: { controls?: PropertyPanelControls }) {
   return (
     <>
-      <label id="colorOption">
-        {colorSetting.label} <input id="color" type="color" defaultValue={colorSetting.initial} />
+      <label id="colorOption" hidden={controls?.hidden.colorOption}>
+        {controls?.tool('color') ?? (
+          <>
+            {colorSetting.label} <input id="color" type="color" defaultValue={colorSetting.initial} />
+          </>
+        )}
       </label>
-      <PaintRangeField id="size" />
-      <PaintRangeField id="opacity" />
-      <div id="textOptions" hidden>
-        <label htmlFor="textContent">Text</label>
-        <textarea id="textContent" rows={3} placeholder="Type your text, then click the image" />
-        <label>
-          Font
-          <input id="textFont" type="text" list="textFonts" defaultValue="sans-serif" />
-          <datalist id="textFonts">
-            {['sans-serif', 'serif', 'monospace'].map((font) => (
-              <option key={font} value={font} />
-            ))}
-          </datalist>
+      {controls ? (
+        <label id="sizeOption" hidden={controls.hidden.sizeOption}>
+          {controls.tool('size')}
         </label>
-        <label>
-          <input id="textBold" type="checkbox" /> Bold
+      ) : (
+        <PaintRangeField id="size" />
+      )}
+      {controls ? (
+        <label id="opacityOption" hidden={controls.hidden.opacityOption}>
+          {controls.tool('opacity')}
         </label>
-        <label>
-          <input id="textItalic" type="checkbox" /> Italic
-        </label>
-      </div>
-      <label id="selectionModeOption" hidden>
+      ) : (
+        <PaintRangeField id="opacity" />
+      )}
+      <PaintTextOptions controls={controls} />
+      <label id="selectionModeOption" hidden={controls?.hidden.selectionModeOption ?? true}>
         Mode
-        <select id="selectionMode" defaultValue="replace">
+        {controls?.advanced('selectionMode') ?? (
+<select id="selectionMode" defaultValue="replace">
           <option value="replace">Replace</option>
           <option value="add">Add</option>
           <option value="subtract">Subtract</option>
         </select>
+)}
       </label>
-      <div id="inpaintOptions" hidden>
-        <label>
-          Mask mode
-          <select id="inpaintMaskMode" defaultValue="add">
-            <option value="add">Add to mask</option>
-            <option value="subtract">Erase from mask</option>
-            <option value="move">Move mask</option>
-          </select>
+      <PaintInpaintOptions controls={controls} />
+      {controls ? (
+        <label id="brushFeatherOption" hidden={controls.hidden.brushFeatherOption}>
+          {controls.tool('brushFeather')}
         </label>
-        <PaintRangeField id="inpaintFeather" option={false} />
-        <button id="inpaintOpen" type="button">
-          Edit prompt / generate
-        </button>
-        <button id="inpaintClear" type="button">
-          Clear mask
-        </button>
-      </div>
-      <PaintRangeField id="brushFeather" />
-      <PaintRangeField id="feather" hidden />
-      <PaintRangeField id="tolerance" hidden />
-      <label id="moveAutoSelectOption" hidden>
-        <input id="moveAutoSelect" type="checkbox" defaultChecked /> Auto-select layer
+      ) : (
+        <PaintRangeField id="brushFeather" />
+      )}
+      {controls ? (
+        <label id="featherOption" hidden={controls.hidden.featherOption}>
+          {controls.tool('feather')}
+        </label>
+      ) : (
+        <PaintRangeField id="feather" hidden />
+      )}
+      {controls ? (
+        <label id="toleranceOption" hidden={controls.hidden.toleranceOption}>
+          {controls.tool('tolerance')}
+        </label>
+      ) : (
+        <PaintRangeField id="tolerance" hidden />
+      )}
+      <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
+        {controls?.advanced('moveAutoSelect') ?? <input id="moveAutoSelect" type="checkbox" defaultChecked />} Auto-select layer
       </label>
-      <button id="centerMoveLayer" type="button" hidden>
+      {controls?.action('centerMoveLayer') ?? (
+<button id="centerMoveLayer" type="button" hidden>
         Center layer on canvas
       </button>
-      <PaintSmartControls />
+)}
+      <PaintSmartControls controls={controls} />
       {toggleSettings.map((setting) => (
-        <label key={setting.id} id={setting.id + 'Option'} hidden>
-          <input id={setting.id} type="checkbox" defaultChecked={setting.initial} />
-          {setting.label}
+        <label key={setting.id} id={setting.id + 'Option'} hidden={controls?.hidden[setting.id + 'Option'] ?? true}>
+          {controls?.tool(setting.id) ?? (
+            <>
+              <input id={setting.id} type="checkbox" defaultChecked={setting.initial} />
+              {setting.label}
+            </>
+          )}
         </label>
       ))}
-      <button id="sample" hidden>
+      {controls?.action('sample') ?? (
+<button id="sample" hidden>
         Set clone source
       </button>
+)}
     </>
   );
 }
