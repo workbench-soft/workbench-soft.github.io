@@ -1,4 +1,5 @@
 import type { Blueprint, Link } from './machine.ts';
+import { physicsBudgetIssue } from './machine-resource-budget.ts';
 import { rackOccupied } from './machine-rack-rules.ts';
 import { circuitRunIssue } from './machine-circuit-validation.ts';
 import { springRunIssue } from './machine-spring-rules.ts';
@@ -14,6 +15,8 @@ import {
 
 // Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
+  const resourceIssue = physicsBudgetIssue(design);
+  if (resourceIssue) return resourceIssue;
   if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined))
     return 'Custom drive speeds are available only in the sandbox.';
   if (level !== -1 && design.parts.some((part) => part.driveTorque !== undefined))
