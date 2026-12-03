@@ -37,6 +37,7 @@ import { drawRasterTransform } from './modules/raster-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
 import { strokeRegion, unionRegion } from './modules/dirty-region.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
+import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
 import { projectHoverPoint, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
 import {
@@ -1828,9 +1829,12 @@ function composite(before, erase, opacity, region = null) {
   compositeStroke(ctx, before, erase, opacity, selected, region);
   renderDocument(region);
 }
-function freehandStroke(a, b, g) {
+function freehandStroke(a, b, g, pressure = g.pressure) {
   const feather = g.kind === 'brush' ? g.feather : 0;
-  paintFeatheredSegment(lc, a, b, g.width, g.color, feather);
+  pressureSegments(a, b, g.width, g.pressure, pressure, (from, to, width) =>
+    paintFeatheredSegment(lc, from, to, width, g.color, feather),
+  );
+  g.pressure = pressure;
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function start(e) {
@@ -1919,6 +1923,7 @@ function start(e) {
   }
   const g = {
     kind: tool,
+    pressure: strokePressure(tool, e),
     axis: hover ? hoverLock.axis : null,
     start: p,
     last: p,
@@ -1959,6 +1964,7 @@ function move(e, deferPreview = false) {
   if (!g) return;
   if (g.pointerId !== e.pointerId) return;
   const previousEvent = g.lastEvent;
+  const pressure = strokePressure(g.kind, e, g.pressure);
   g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
   const wasConstrained = g.constrained;
   g.constrained = e.shiftKey;
@@ -2022,7 +2028,7 @@ function move(e, deferPreview = false) {
     g.from = geometry.from;
     p = geometry.to;
   } else {
-    if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY) {
+    if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY && pressure === (g.pressure ?? 1)) {
       if (!deferPreview) refreshCloneIndicators();
       return;
     }
@@ -2036,7 +2042,7 @@ function move(e, deferPreview = false) {
   } else {
     g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, p, g.width, image.width, image.height));
     if (g.kind === 'clone') cloneLine(g.last, p, g);
-    else freehandStroke(g.last, p, g);
+    else freehandStroke(g.last, p, g, pressure);
   }
   g.last = p;
   if (!deferPreview) paintGesture(g);
@@ -2087,6 +2093,9 @@ function queueGestureMove(e) {
           clientX: sample.clientX,
           clientY: sample.clientY,
           pointerId: e.pointerId,
+          pointerType: e.pointerType,
+          pressure: sample.pressure,
+          type: 'pointermove',
           shiftKey: e.shiftKey,
           ctrlKey: e.ctrlKey,
           metaKey: e.metaKey,
