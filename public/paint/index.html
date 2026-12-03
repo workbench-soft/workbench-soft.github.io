@@ -589,6 +589,7 @@
       </div>
       <p id="recentMessage" class="guide" role="status">Loading recent projects…</p>
       <ul id="recentList" aria-label="Recent projects"></ul>
+      <button id="recentMore" hidden>Show more projects</button>
       <div class="recent-settings">
         <label class="check"
           ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save projects locally</label
@@ -1149,18 +1150,16 @@
         trigger: $('recentFiles'),
         close: $('recentClose'),
         list: $('recentList'),
+        more: $('recentMore'),
         message: $('recentMessage'),
         load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, recoveryId) : []),
-        onOpen: async (id) => {
-          if (await openProject(null, id)) recentPanel.dismiss();
-        },
+        onOpen: (id) => openProject(null, id),
         onRemove: async (id) => {
-          if (!confirm('Permanently remove this local project and its edit history?')) return;
-          await autosave.enqueue(async () => {
-            await recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id));
-            await refreshRecoveryDrafts();
-            recoveryStatus('Recent project removed.');
-          });
+          if (!confirm('Permanently remove this local project and its edit history?')) return false;
+          await autosave.enqueue(() => recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id)));
+          await refreshRecoveryDrafts();
+          recoveryStatus('Recent project removed.');
+          return true;
         },
         onError: recoveryError,
       });

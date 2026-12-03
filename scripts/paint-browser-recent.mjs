@@ -35,6 +35,13 @@ export async function verifyRecentDialog(browser, url) {
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
+    const first = dialog.getByRole('button', { name: 'Open First artwork' });
+    const originalButton = await first.elementHandle();
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    await page.locator('#recentFiles').click();
+    await first.waitFor();
+    assert.equal(await originalButton.evaluate((button) => button.isConnected), true, 'unchanged rows retain identity');
     const trigger = await page.locator('#recentFiles').boundingBox();
     const bounds = await dialog.boundingBox();
     assert.ok(bounds.y >= trigger.y + trigger.height, 'popup appears below toolbar button');
@@ -47,7 +54,7 @@ export async function verifyRecentDialog(browser, url) {
     page.once('dialog', (prompt) => prompt.accept());
     await dialog.getByRole('button', { name: 'Remove Second artwork' }).click();
     await dialog.getByRole('button', { name: 'Open Second artwork' }).waitFor({ state: 'detached' });
-    await page.keyboard.press('Escape');
+    await page.mouse.click(4, 4);
     await dialog.waitFor({ state: 'hidden' });
     assert.equal(await page.locator('#recentFiles').evaluate((el) => el === document.activeElement), true);
     console.log('Recent toolbar dialog placement, open, remove and keyboard dismissal passed');
