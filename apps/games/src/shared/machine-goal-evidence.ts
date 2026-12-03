@@ -65,11 +65,7 @@ function matches(event: PhysicsEvent, rule: EventPattern) {
 
 // V1 uses episode start ticks, inclusive absolute windows and strictly
 // increasing ticks. Same-tick solver callback order cannot prove causality.
-export function matchesGoalEvidence(
-  rule: unknown,
-  events: readonly PhysicsEvent[],
-  truncated: boolean,
-): boolean {
+export function matchesGoalEvidence(rule: unknown, events: readonly PhysicsEvent[], truncated: boolean): boolean {
   if (truncated || !isGoalEvidence(rule)) return false;
   let next = 0;
   let previousTick = 0;
