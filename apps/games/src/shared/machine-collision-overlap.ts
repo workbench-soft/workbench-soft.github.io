@@ -9,7 +9,9 @@ type Proxy = ReturnType<typeof collisionProxy>;
 function axes(angle: number): [Axis, Axis] {
   const x = Math.cos(angle);
   const y = Math.sin(angle);
-  return [{ x, y }, { x: -y, y: x }];
+  const horizontal = { x, y };
+  const vertical = { x: -y, y: x };
+  return [horizontal, vertical];
 }
 
 const dot = (a: Axis, b: Axis) => a.x * b.x + a.y * b.y;
@@ -38,6 +40,9 @@ export function collisionOverlap(a: Part, b: Part): boolean {
   if (pa.shape === 'box' && pb.shape === 'circle') return circleBox(b, pb.radius, a, pa.width, pa.height);
   const aa = axes(a.a);
   const ba = axes(b.a);
-  const penetrates = (axis: Axis) => radius(pa, aa, axis) + radius(pb, ba, axis) - Math.abs(dot(delta, axis)) > SLOP;
-  return [...aa, ...ba].every(penetrates);
+  for (const axis of [...aa, ...ba]) {
+    const depth = radius(pa, aa, axis) + radius(pb, ba, axis) - Math.abs(dot(delta, axis));
+    if (depth <= SLOP) return false;
+  }
+  return true;
 }
