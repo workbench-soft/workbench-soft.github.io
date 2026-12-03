@@ -188,6 +188,53 @@ Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
 последних runtime изменений.
 
+### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
+
+Confirmed merged slices of #380 (PR Games and browser checks passed):
+
+- #516: versioned blueprint schema and legacy migration.
+- #519/#531: stable-ID physics events and ordered goal evidence.
+- #541/#569/#577: shared typed signal, axle, cable and spring ports.
+- #557/#556/#558/#564: physical parameter validation, run lifecycle,
+  mechanism preparation and fixed tick stages.
+- #582/#584/#586: observed signal reads and native transmission load evidence.
+- #592: timed sequences, duration and alternative evidence routes.
+- #614/#617/#621: authored validation, mission/reference revision hashes and
+  deterministic authoritative reference corpus.
+- #602/#624/#629/#633: editable mechanical parameters, validated persistence,
+  compatible signatures and multi-parameter inspector.
+- #636: version-aware authored progress identity and compatibility contract.
+- #638/#639: versioned episode diagnostics, failure reproduction recipes,
+  bounded closed-event durations and explicit delivery tolerances.
+- #641: numerical free fall, rebound, friction, density, CCD and 100 resets.
+
+Recent exact evidence (Games / browser PR run IDs):
+
+- #629: 47217115245 / 47217115200; merge
+  `dd078b8674fdcca7c762f9503e49b08b7d731302`; push Games 47218144485
+  and Pages 47218144547 success.
+- #633: 47218401837 / 47218402183; merge
+  `be40c699ecf02a75c1f6d2257e85fb43e59501ba`; push Games 47218716000
+  and Pages 47218716264 success.
+- #636: 47218804933 / 47218804709; PR Pages 47218804817 success;
+  merge `63086b49560ef1a9e339f35d612eafe38f2845f9`; push Games
+  47219121347 and Pages 47219121175 success.
+- #638: 47218959055 / 47218958408; merge
+  `c51a7d92b1a1417fea3f3c08e781d5f242a0b758`.
+- #639: 47219865083 / 47219864280; merge
+  `ef70f89f84b45f17bfcf4d447a2f5ec753ef9179`.
+- #641: 47219900938 / 47219901042; merge
+  `7d07477fcad50a6904e124caa3e605cfa6c49733`.
+
+W02 remains PARTIAL: #644 extends loaded rope and transmission chain
+acceptance (pending CI at this cut). Latest runtime deployment and live
+production smoke need confirmation. Existing authored goals retain legacy
+kind-based evidence where applicable; generated reference corpus is W06.
+The authored progress compatibility contract is not a storage migration
+or historical solver implementation; W09/W10 own persistence and protocol
+integration. Full catalogue metadata, compound-body cost accounting and
+cross-workstream acceptance still require review. Do not close #380.
+
 ## Что остаётся
 
 | Пакет | Статус  | Следующие обязательные результаты                                   |
