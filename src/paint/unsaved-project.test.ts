@@ -28,7 +28,7 @@ function fixture() {
        restore: (state) => { revision = state.revision; refreshDirtyState(); },
        opacity: (opacity) => { opacityEdit = documentState(); layers = [{ id: 1, opacity }]; refreshDirtyState(); },
      });`,
-    { document: doc, $: () => button, window, confirm },
+    { document: doc, $: () => button, window, confirm, setPropertyButton: (_id, patch) => Object.assign(button, patch) },
   );
   return { api, doc, window, confirm };
 }
