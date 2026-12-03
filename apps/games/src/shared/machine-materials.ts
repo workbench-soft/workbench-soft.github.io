@@ -14,6 +14,8 @@ export type PartSpec = {
   belt?: number;
   field?: 'magnet' | 'fan';
   pivot?: boolean;
+  pivotOffset?: number;
+  pivotLimit?: number;
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;

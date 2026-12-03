@@ -41,14 +41,11 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       return { model, body, axle: axle ?? undefined };
     }
     if (part.pivot) {
-      const axle = world.createBody({ position: body.getPosition() });
+      const anchor = body.getWorldPoint({ x: (part.pivotOffset ?? 0) / PPM, y: 0 });
+      const axle = world.createBody({ position: anchor });
+      const limit = part.pivotLimit ?? 1.25;
       world.createJoint(
-        new RevoluteJoint(
-          { enableLimit: true, lowerAngle: -1.25, upperAngle: 1.25 },
-          axle,
-          body,
-          body.getWorldCenter(),
-        ),
+        new RevoluteJoint({ enableLimit: true, lowerAngle: -limit, upperAngle: limit }, axle, body, anchor),
       );
     }
     return { model, body };

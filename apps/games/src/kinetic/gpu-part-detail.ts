@@ -23,7 +23,8 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
-  if (spec.pivot) return new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
+  if (spec.pivot)
+    return new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2).translate(spec.pivotOffset ?? 0, 0, 0);
   if (spec.field === 'fan') {
     const ring = new TorusGeometry(17, 2.5, 8, 24);
     const blades = Array.from({ length: 3 }, (_, i) =>

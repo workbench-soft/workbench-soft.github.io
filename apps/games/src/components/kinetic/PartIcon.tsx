@@ -27,7 +27,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
           fill="none"
         />
       ) : null}
-      {p.pivot ? <circle cx="50" cy="32" r="6" fill="#182b40" /> : null}
+      {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
       {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
       {p.signal === 'and' || p.signal === 'or' || p.signal === 'not' ? (

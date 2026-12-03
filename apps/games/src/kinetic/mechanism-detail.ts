@@ -42,7 +42,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     }
   } else if (d.pivot) {
     g.beginPath();
-    g.arc(0, 0, 7, 0, Math.PI * 2);
+    g.arc(d.pivotOffset ?? 0, 0, 7, 0, Math.PI * 2);
     g.fill();
   } else if (d.field === 'magnet') {
     g.lineWidth = 8;

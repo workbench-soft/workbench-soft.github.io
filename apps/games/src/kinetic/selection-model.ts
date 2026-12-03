@@ -20,6 +20,8 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 
 function movement(kind: Kind): string {
   const p = PARTS[kind];
+  if (p.pivotOffset !== undefined)
+    return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
   if (p.transmission || p.pivot) return 'Pivoting';
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
