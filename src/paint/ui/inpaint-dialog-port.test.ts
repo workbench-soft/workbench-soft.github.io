@@ -1,6 +1,7 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
+import type { InpaintDialogPort } from './inpaint-dialog-types';
 
 describe('Paint inpaint dialog bridge', () => {
   it('opens without native markup and replays a pending floating request', async () => {
@@ -10,7 +11,7 @@ describe('Paint inpaint dialog bridge', () => {
     dialog.showFloating({ x: 12, y: 34 });
     expect(dialog.open).toBe(true);
     dialog.publish(target, { cancel: vi.fn() }, {});
-    awaitPaintPort(target, 'inpaint-dialog', (port) => {
+    awaitPaintPort<InpaintDialogPort>(target, 'inpaint-dialog', (port) => {
       expect(port.register(show)).toBe(true);
     });
     await Promise.resolve();
