@@ -1,4 +1,4 @@
-import { connectPaintPort, onPaintPageExit } from './paint-mount-lifecycle';
+import { connectPaintPorts } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
@@ -33,19 +33,10 @@ function mount(port: ViewportPort, status: EditorStatusPort) {
 }
 
 export function installViewportControls() {
-  let viewport: ViewportPort | undefined;
-  let status: EditorStatusPort | undefined;
-  let dispose: (() => void) | undefined;
-  function ready() {
-    if (viewport && status && !dispose) dispose = mount(viewport, status);
-  }
-  connectPaintPort<ViewportPort>(document, window, 'viewport-port', (port) => {
-    viewport = port;
-    ready();
-  });
-  connectPaintPort<EditorStatusPort>(document, window, 'editor-status', (port) => {
-    status = port;
-    ready();
-  });
-  onPaintPageExit(window, () => dispose?.());
+  return connectPaintPorts<{ viewport: ViewportPort; status: EditorStatusPort }>(
+    document,
+    window,
+    { viewport: 'viewport-port', status: 'editor-status' },
+    ({ viewport, status }) => mount(viewport, status),
+  );
 }
