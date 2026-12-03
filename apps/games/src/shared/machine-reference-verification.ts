@@ -1,8 +1,8 @@
 import { authoredAt } from './machine-authored.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
-import { referenceMissionContract } from './machine-mission-contract.ts';
+import { missionRevision, referenceMissionContract } from './machine-mission-contract.ts';
 import { applyEdit } from './machine-commands.ts';
-import { levelBlueprint } from './machine-levels.ts';
+import { getLevel, levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 import { completedGoals } from './machine-objectives.ts';
@@ -13,7 +13,11 @@ import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 export const REFERENCE_TICK_LIMIT = 900;
 
 export async function verifyReference(id: number, puzzle: Authored, maxTicks = REFERENCE_TICK_LIMIT) {
+  const current = getLevel(id);
+  if (!current) throw Error('Unknown reference mission');
   const contract = await referenceMissionContract(id, puzzle);
+  const publishedRevision = await missionRevision({ level: current, solution: [] });
+  if (contract.missionRevision !== publishedRevision) throw Error('Reference mission rules do not match published ID');
   if (!Number.isInteger(maxTicks) || maxTicks < 1 || maxTicks > MAX_RUN_TICKS) throw Error('Invalid reference budget');
   const design = levelBlueprint(id);
   for (const part of puzzle.solution) {
