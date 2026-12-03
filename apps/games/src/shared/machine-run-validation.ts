@@ -1,4 +1,5 @@
 import type { Blueprint, Link } from './machine.ts';
+import { rackOccupied } from './machine-rack-rules.ts';
 import { springRunIssue } from './machine-spring-rules.ts';
 import { ropeBudget, springBudget, transmissionBudget } from './machine-inventory.ts';
 import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
@@ -29,6 +30,7 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
     if (isTransmission(link)) {
       if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b))
         return 'Repair the gear or belt spacing and compatible rotor types before running.';
+      if (link.type === 'rack' && rackOccupied(a, b, drives)) return 'Use only one pinion per rack before running.';
       if (closesTransmissionCycle(link.from, link.to, drives))
         return 'Remove the redundant or cyclic gear/belt connection before running.';
       drives.push(link);
