@@ -13,10 +13,12 @@ export function updatePreciseEdit(s: EditorState) {
   const enabled = !!p && !locked(p.id) && s.connected && !s.running;
   const key = p ? JSON.stringify([p.id, p.x, p.y, p.a]) : '';
   if (form.dataset.pose !== key) {
-    if (form.dataset.pose && form.contains(document.activeElement)) text('precise-status', 'Position changed. Values refreshed.');
+    if (form.dataset.pose && form.contains(document.activeElement))
+      text('precise-status', 'Position changed. Values refreshed.');
     form.dataset.pose = key;
-    const values = p ? [p.x, p.y, p.a * 180 / Math.PI] : [];
-    for (const [i, input] of inputs().entries()) input.value = values[i] === undefined ? '' : String(Math.round(values[i] * 1000) / 1000);
+    const values = p ? [p.x, p.y, (p.a * 180) / Math.PI] : [];
+    for (const [i, input] of inputs().entries())
+      input.value = values[i] === undefined ? '' : String(Math.round(values[i] * 1000) / 1000);
   }
   for (const input of inputs()) input.disabled = !enabled;
   el<HTMLButtonElement>('apply-pose').disabled = !enabled;

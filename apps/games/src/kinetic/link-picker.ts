@@ -12,13 +12,16 @@ function linkLabel(link: Link, selected: string, names: Map<string, string>) {
 export function updateLinkPicker(s: EditorState) {
   const picker = el<HTMLSelectElement>('connection-picker');
   const links = s.design.links.filter((link) => link.from === s.selected || link.to === s.selected);
-  const names = new Map(s.design.parts.map((p, i) => [p.id, (i + 1) + '. ' + PARTS[p.kind].name]));
+  const names = new Map(s.design.parts.map((p, i) => [p.id, i + 1 + '. ' + PARTS[p.kind].name]));
   const options = links.map((link) => [link.id, linkLabel(link, s.selected, names)] as const);
   const key = JSON.stringify(options);
   if (picker.dataset.options !== key) {
     const previous = picker.value;
     picker.dataset.options = key;
-    picker.replaceChildren(new Option('Choose a connection', ''), ...options.map(([id, label]) => new Option(label, id)));
+    picker.replaceChildren(
+      new Option('Choose a connection', ''),
+      ...options.map(([id, label]) => new Option(label, id)),
+    );
     if (links.some((link) => link.id === previous)) picker.value = previous;
   }
   picker.disabled = !s.connected || s.running || !links.length;
