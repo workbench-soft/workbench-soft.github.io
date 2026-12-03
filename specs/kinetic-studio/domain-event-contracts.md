@@ -18,6 +18,14 @@ compatible wire during target evaluation, with `sourcePort: signal-out`
 and `targetPort: signal-in`. It records high episode starts, not output
 transitions or proof that a particular input caused the output. Low inputs
 and the internal memory of stateful gates are not represented by this event.
+The additive `signal-low` variant records an observed low input on a
+connected compatible wire, with the same exact port identities and
+inclusive episode durations. Missing connections are not low evidence.
+Low episodes have a separate 4096-event budget: legacy V1/V2 traces and
+high-only evidence retain their original capacity and semantics. Rules
+using low evidence read the combined stream in ascending start-tick
+order and fail closed if either stream is truncated. V3 reference
+failure diagnostics include both streams for such rules.
 
 The additive `transmission-load` variant records a live, awake gear-joint
 reaction torque magnitude of at least 0.01 N m after a fixed solver step.
@@ -41,7 +49,7 @@ motion, speed and legacy kind-based `via` checks.
   `alternatives`: a nonempty array of nonempty sequences. Exactly one
   complete route must match (multiple matching routes are also valid).
   A mixture of incomplete routes does not qualify.
-- Signal-high patterns require both exact port roles; contact and field
+- Signal-high and signal-low patterns require both exact port roles; contact and field
   patterns do not accept port fields.
 - `forbidden`: optional patterns that must never match through victory.
 - `minTick` and `maxTick`: optional inclusive absolute episode-start windows.
@@ -73,7 +81,7 @@ saved blueprint formats are required. The same role selectors are accepted in or
 powered and contact routes. Undeclared roles fail closed. Multiple
 same-kind editable roles remain outside this contract.
 
-Remaining C04: low-state and directional power evidence, authoring validation,
+Remaining C04: directional power evidence, authoring validation,
 versioned published missions, reference-solution corpus and performance
 measurements. Do not interpret a recorded contact as proof of torque or
 electrical causation.
