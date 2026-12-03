@@ -9,7 +9,13 @@ export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, wid
   scratch.getContext('2d').clearRect(0, 0, scratch.width, scratch.height);
   return {
     kind: corner || mode === 'move' ? 'inpaintMaskTransform' : 'inpaintBrush',
-    original, bounds, corner, mode, width, start: point, last: point,
+    original,
+    bounds,
+    corner,
+    mode,
+    width,
+    start: point,
+    last: point,
   };
 }
 
@@ -38,8 +44,11 @@ export function previewMaskTransform(g, mask, point, resizeGeometry, event) {
   const delta = { x: point.x - g.start.x, y: point.y - g.start.y };
   const target = g.corner
     ? resizeGeometry(b, g.corner, delta, event.shiftKey, event.ctrlKey || event.metaKey)
-    : { ...b, x: Math.max(0, Math.min(mask.width - b.w, b.x + delta.x)),
-        y: Math.max(0, Math.min(mask.height - b.h, b.y + delta.y)) };
+    : {
+        ...b,
+        x: Math.max(0, Math.min(mask.width - b.w, b.x + delta.x)),
+        y: Math.max(0, Math.min(mask.height - b.h, b.y + delta.y)),
+      };
   const c = mask.getContext('2d');
   c.clearRect(0, 0, mask.width, mask.height);
   c.drawImage(g.original, b.x, b.y, b.w, b.h, target.x, target.y, target.w, target.h);
