@@ -21,8 +21,8 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted) {
     return false;
   if (goal.viaIds !== undefined) {
     const live = parts as Body[];
-    const matched =
-      goal.kind === 'spin' ? drivenThroughIds(live, goal.id, goal.viaIds) : contactedRouteIds(live, goal.id, goal.viaIds);
+    const matchRoute = goal.kind === 'spin' ? drivenThroughIds : contactedRouteIds;
+    const matched = matchRoute(live, goal.id, goal.viaIds);
     if (!matched) return false;
   }
   const body = p as Partial<Body>;
