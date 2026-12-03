@@ -27,7 +27,10 @@ export function RoomAccess({ room, secure, role, onCreate }: Props) {
   }
   return (
     <section aria-label="Room access">
-      <p>{isPrivate ? 'Private workshop' : 'Public workshop'}{role ? ' · ' + role : ''}</p>
+      <p>
+        {isPrivate ? 'Private workshop' : 'Public workshop'}
+        {role ? ' · ' + role : ''}
+      </p>
       <button type="button" disabled={!secure || busy} onClick={() => void create()}>
         {busy ? 'Creating…' : 'New private workshop'}
       </button>
