@@ -1,4 +1,5 @@
 import { validText } from './text-metadata.js';
+import { objectMetadata } from './smart-object-layers.js';
 
 export function projectHeader(width, height, layers, activeId) {
   return {
@@ -62,5 +63,6 @@ export function layerMetadata(m) {
     opacity: m.opacity,
     blend: m.blend,
     text: validText(m.text) ? m.text : null,
+    ...objectMetadata(m),
   };
 }
