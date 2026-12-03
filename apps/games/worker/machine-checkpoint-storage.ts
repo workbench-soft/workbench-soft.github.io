@@ -7,7 +7,8 @@ import type { MachineSimulation } from './machine-simulation.ts';
 export const CHECKPOINT_KEY = 'room-run-checkpoint-v1';
 
 export async function saveCheckpoint(storage: RoomStorage, record: RoomRecord, sim: MachineSimulation) {
-  const { runId, tick, elapsedMs, expired } = sim.clock;
+  const { runId, tick, elapsedMs } = sim.clock;
+  const expired = elapsedMs >= checkpoint.RUN_BUDGET_MS || tick >= checkpoint.MAX_RUN_TICKS;
   if (!runId || sim.won || record.won) return;
   const saved: checkpoint.RunCheckpoint = {
     schemaVersion: 1,
