@@ -10,7 +10,7 @@ export async function transportRoom(
   msg: Command,
   hooks: RunHooks,
   reset: (next: RoomRecord) => Promise<void>,
-  join: () => Promise<void>,
+  actor?: string,
 ): Promise<boolean> {
   const { record, sim } = session;
   if (msg.t === 'level' && isLevel(msg.level)) {
@@ -27,8 +27,7 @@ export async function transportRoom(
     const initial = !sim.clock.runId;
     sim.clock.prepare();
     try {
-      await session.checkpoint();
-      await join();
+      await session.checkpoint(actor);
     } catch (error) {
       if (initial) sim.clock.reset();
       throw error;
