@@ -19,9 +19,15 @@ describe('Paint Shift hover cursor', () => {
     let raw = { x: 20, y: 30 };
     return {
       hoverLock,
-      setShift: (value: boolean) => { shift = value; },
-      setSpace: (value: boolean) => { space = value; },
-      move: (x: number, y: number) => { raw = { x, y }; },
+      setShift: (value: boolean) => {
+        shift = value;
+      },
+      setSpace: (value: boolean) => {
+        space = value;
+      },
+      move: (x: number, y: number) => {
+        raw = { x, y };
+      },
       hoverPoint: () =>
         projectHoverPoint(hoverLock, shift && !space ? raw : null, 200, 200, (g, p, held, origin) =>
           directionalPoint(g, p, held, origin, snapDirection),
