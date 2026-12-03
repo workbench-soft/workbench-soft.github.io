@@ -12,7 +12,7 @@ export async function verifyReactTools(browser, url) {
     assert.equal(await palette.getAttribute('data-paint-shell'), 'tools');
     assert.equal(await palette.locator('#upscale').count(), 1);
     assert.equal(await palette.locator('#aiInpaint').count(), 1);
-    assert.equal(await palette.locator('[data-tool]').count(), 17);
+    assert.equal(await palette.locator('[data-tool]').count(), 19);
     await eraser.click();
     assert.equal(await eraser.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#stage').evaluate((el) => el === document.activeElement), true);
