@@ -2439,12 +2439,15 @@ async function newImage() {
   startRecent('Untitled ' + w + ' × ' + h);
   void refreshRecoveryDrafts().catch(recoveryError);
 }
-const nativeAiDialog = $('aiDialog');
+let nativeAiDialog = $('aiDialog');
+const nativeAiEvents = new AbortController();
 const aiDialog = createInpaintDialogPort(nativeAiDialog, $('aiTitle'));
 let aiRequest = null;
 let aiFloating = false;
 let aiStatusRequest = null;
-const aiFormState = createInpaintFormState((state) => renderNativeInpaintForm($, state));
+const aiFormState = createInpaintFormState((state) => {
+  if (!aiDialog.isReactOwned()) renderNativeInpaintForm($, state);
+});
 function aiStatus(message) {
   aiFormState.update({ status: message });
 }
@@ -2554,17 +2557,25 @@ function cancelAi() {
   aiFormState.update({ busy: false });
   aiDialog.close();
 }
-nativeAiDialog.addEventListener('keydown', (event) => {
-  if (aiFloating && event.key === 'Escape') {
+nativeAiDialog.addEventListener(
+  'keydown',
+  (event) => {
+    if (aiFloating && event.key === 'Escape') {
+      event.preventDefault();
+      cancelAi();
+      stage.focus({ preventScroll: true });
+    }
+  },
+  { signal: nativeAiEvents.signal },
+);
+nativeAiDialog.addEventListener(
+  'cancel',
+  (event) => {
     event.preventDefault();
     cancelAi();
-    stage.focus({ preventScroll: true });
-  }
-});
-nativeAiDialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  cancelAi();
-});
+  },
+  { signal: nativeAiEvents.signal },
+);
 async function generateInpaint() {
   const form = aiFormState.getSnapshot();
   if (aiRequest || gesture || form.generateDisabled) return;
@@ -2728,12 +2739,17 @@ $('aiForm').onsubmit = (event) => {
   event.preventDefault();
   void inpaintActions.generate();
 };
-const nativeUpscaleDialog = $('upscaleDialog');
+let nativeUpscaleDialog = $('upscaleDialog');
+const nativeUpscaleEvents = new AbortController();
 const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
-const upscaleFeedback = createUpscaleFeedback((state) => renderNativeUpscaleFeedback($, state));
+const upscaleFeedback = createUpscaleFeedback((state) => {
+  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleFeedback($, state);
+});
 const { modelKey, openModelCache, detectModelStorage, getModelBytes, getRuntimeFiles } = createModelStore();
 let localModelStorage = null;
-const upscaleSettings = createUpscaleSettings((state) => renderNativeUpscaleSettings($, state));
+const upscaleSettings = createUpscaleSettings((state) => {
+  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleSettings($, state);
+});
 let seedStatusRevision = 0;
 async function refreshSeedVR2() {
   if (location.hostname !== '127.0.0.1') return;
@@ -2756,9 +2772,9 @@ async function refreshSeedVR2() {
   }
 }
 let modelDownload = null;
-const modelView = createUpscaleModelView((state, previous) =>
-  renderNativeUpscaleModels($, state, modelAction, previous),
-);
+const modelView = createUpscaleModelView((state, previous) => {
+  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleModels($, state, modelAction, previous);
+});
 function modelAction(row) {
   if (modelDownload || upscaleJob) return;
   return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
@@ -2889,7 +2905,9 @@ async function removeCachedModel(id) {
 }
 let upscaleJob = null;
 let upscaleBefore = null;
-const upscaleResultView = createUpscaleResultView((state) => renderNativeUpscaleResult($, state));
+const upscaleResultView = createUpscaleResultView((state) => {
+  if (!upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
+});
 function discardUpscaleResult() {
   upscaleBefore = null;
   upscaleResultView.clear();
@@ -2971,10 +2989,14 @@ async function deleteUpscaleRuntime() {
     await refreshModelManager();
   }
 }
-nativeUpscaleDialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeUpscale();
-});
+nativeUpscaleDialog.addEventListener(
+  'cancel',
+  (event) => {
+    event.preventDefault();
+    closeUpscale();
+  },
+  { signal: nativeUpscaleEvents.signal },
+);
 function compareUpscale() {
   upscaleResultView.compare();
 }
@@ -3183,7 +3205,7 @@ const upscaleActions = {
   use: useUpscale,
   start: startUpscale,
 };
-bindNativeUpscaleActions($('upscaleForm'), upscaleActions);
+const releaseNativeUpscaleActions = bindNativeUpscaleActions($('upscaleForm'), upscaleActions);
 const exporter = createExportController({
   $,
   eventTarget: document,
@@ -3492,7 +3514,20 @@ fileCommandPort = publishFileCommandPort(
   releaseNativeFileCommands,
 );
 layerControlsPort = publishLayerControls(document, layerControls, layerControlState(), releaseNativeLayerControls);
-aiDialog.publish(document, inpaintActions, aiFormState);
+aiDialog.publish(document, inpaintActions, aiFormState, () => {
+  nativeAiEvents.abort();
+  for (const [id, event] of [
+    ['aiMode', 'onchange'],
+    ['aiBlend', 'onchange'],
+    ['aiPrompt', 'oninput'],
+    ['aiCancel', 'onclick'],
+    ['aiForm', 'onsubmit'],
+  ]) {
+    const node = nativeAiDialog.querySelector('#' + id);
+    if (node) node[event] = null;
+  }
+  nativeAiDialog = null;
+});
 upscaleDialog.publish(
   document,
   closeUpscale,
@@ -3501,6 +3536,11 @@ upscaleDialog.publish(
   upscaleFeedback,
   upscaleSettings,
   upscaleResultView,
+  () => {
+    releaseNativeUpscaleActions();
+    nativeUpscaleEvents.abort();
+    nativeUpscaleDialog = null;
+  },
 );
 toolPalettePort = publishToolPalette(
   document,
