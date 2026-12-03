@@ -106,6 +106,9 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
+- [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
+      physics checkpoints, eligible participant credit, recovery UX and
+      independent restart/fault/load acceptance for all four modes.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
@@ -149,3 +152,6 @@ buttons. Report actual tests, merge and deploy; call out blockers.
 Актуальный ledger: [08-status.md](08-status.md). Исторический baseline
 после #350 сохранён в master spec. Не закрывать пакет только по одному
 PR; интегратор сверяет тесты, merge, deployment и все критерии приёмки.
+Десять recovery slices PRG-S01–S10 (#399–#408) и их зависимости —
+[11-task-register.md](11-task-register.md); не дублировать реализацию
+в родительских W02/W09/W10 и смежных workstreams.
