@@ -842,6 +842,7 @@
       import { bindToolSettings } from './modules/tool-settings-port.js';
       import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
       import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
+      import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -2332,7 +2333,7 @@
         metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
         return canvas;
       }
-      function editText(create) {
+      async function editText(create) {
         if (gesture || loadingProject || (!create && (!canEdit() || !activeLayer().text))) return;
         if (create && !layerRoom()) return;
         const previous = create
@@ -2347,12 +2348,14 @@
               sy: 1,
             }
           : activeLayer().text;
-        const value = prompt('Text (for a raster object, enter the text manually)', previous.value);
-        if (value === null || !value.trim()) return;
-        const font = prompt('Font family (use an installed custom font or a CSS font family)', previous.font);
-        if (font === null) return;
-        const size = Number(prompt('Font size in pixels', String(previous.size)));
-        const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size };
+        const generation = documentGeneration;
+        const targetId = activeId;
+        const fields = await requestEditorForm(document, textForm(previous));
+        if (!fields || gesture || loadingProject || generation !== documentGeneration || activeId !== targetId) return;
+        if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
+        const { value, font } = fields;
+        if (!value.trim()) return;
+        const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size: Number(fields.size) };
         if (!validText(metadata)) {
           say('Invalid text or font size.');
           return;
@@ -3206,12 +3209,11 @@
       }
       async function newImage() {
         if (gesture || loadingProject) return;
-        const width = prompt('Canvas width in pixels', '960');
-        if (width === null) return;
-        const height = prompt('Canvas height in pixels', '600');
-        if (height === null) return;
-        const w = Number(width),
-          h = Number(height);
+        const generation = documentGeneration;
+        const fields = await requestEditorForm(document, canvasForm(maxPixels));
+        if (!fields || generation !== documentGeneration || gesture || loadingProject) return;
+        const w = Number(fields.width),
+          h = Number(fields.height);
         if (
           !Number.isInteger(w) ||
           !Number.isInteger(h) ||
@@ -3224,7 +3226,6 @@
           say('Enter a valid size, up to 8 megapixels.');
           return;
         }
-        const generation = documentGeneration;
         if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
         if (generation !== documentGeneration || gesture || loadingProject) return;
         resetCanvas(w, h);
