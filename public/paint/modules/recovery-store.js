@@ -53,7 +53,8 @@ export function listRecoveryDrafts(db, ownId) {
     const entries = [];
     let cursor = await store.index('updated').openCursor(null, 'prev');
     while (cursor) {
-      if (cursor.primaryKey !== ownId) entries.push({ id: cursor.primaryKey, updated: cursor.key, name: cursor.value.name });
+      if (cursor.primaryKey !== ownId)
+        entries.push({ id: cursor.primaryKey, updated: cursor.key, name: cursor.value.name });
       cursor = await cursor.continue();
     }
     return entries;
