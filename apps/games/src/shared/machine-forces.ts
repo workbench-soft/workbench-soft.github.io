@@ -2,6 +2,7 @@ import type { World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import { type Entry } from './machine-physics-bodies.ts';
 import { recordInteraction } from './machine-contacts.ts';
+import { recordPhysicsEvent } from './machine-physics-events.ts';
 
 import { isPowered } from './machine-signals.ts';
 
@@ -54,7 +55,10 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
           },
           true,
         );
-        if (acceleration > 1) recordInteraction(items, target.model, emitter.model);
+        if (acceleration > 1) {
+          recordPhysicsEvent(items, 'field', emitter.model.id, target.model.id);
+          recordInteraction(items, target.model, emitter.model);
+        }
       }
     }
   };
