@@ -3,6 +3,7 @@ import { LEVELS } from './machine-classics.ts';
 import { campaignLevel, FIRST_CAMPAIGN, MAX_LEVEL } from './machine-campaign.ts';
 import { authoredAt } from './machine-authored.ts';
 import { REMIX_START, remixLevel } from './machine-remix.ts';
+import { isPowerLevel, powerRemix } from './machine-power-remix.ts';
 import type { Level } from './machine-level-types.ts';
 
 export { LEVELS, FIRST_CAMPAIGN, MAX_LEVEL };
@@ -11,11 +12,11 @@ export { SOURCE, RECEIVER } from './machine-classics.ts';
 let cachedIndex = -1;
 let cached: Level | undefined;
 export function getLevel(index: number): Level | undefined {
-  if (index < -1) return authoredAt(index)?.level;
-  if (index < FIRST_CAMPAIGN) return LEVELS[index];
+  if (index < -1 && !isPowerLevel(index)) return authoredAt(index)?.level;
+  if (index >= -1 && index < FIRST_CAMPAIGN) return LEVELS[index];
   if (!isLevel(index)) return undefined;
   if (cachedIndex !== index) {
-    cached = index >= REMIX_START ? remixLevel(index).level : campaignLevel(index).level;
+    cached = isPowerLevel(index) ? powerRemix(index).level : index >= REMIX_START ? remixLevel(index).level : campaignLevel(index).level;
     cachedIndex = index;
   }
   return cached;
@@ -23,7 +24,7 @@ export function getLevel(index: number): Level | undefined {
 
 export function isLevel(value: unknown): value is number {
   return (
-    typeof value === 'number' && Number.isSafeInteger(value) && (value >= -1 ? value <= MAX_LEVEL : !!authoredAt(value))
+    typeof value === 'number' && Number.isSafeInteger(value) && (value >= -1 ? value <= MAX_LEVEL : (isPowerLevel(value) || !!authoredAt(value)))
   );
 }
 

@@ -6,7 +6,12 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  if (d.signal === 'sensor') {
+  if (d.signal === 'and' || d.signal === 'or') {
+    g.font = 'bold 13px system-ui';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(d.signal.toUpperCase(), 0, 0);
+  } else if (d.signal === 'sensor') {
     g.setLineDash([4, 3]);
     g.beginPath();
     g.moveTo(-d.w / 2 + 5, 0);
