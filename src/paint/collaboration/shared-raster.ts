@@ -92,13 +92,12 @@ export function createSharedRasterDocument(doc: Y.Doc) {
   // A Y.Array delta identifies insertions and deletions in the previous operation order.
   // Cache the previous list only while a consumer is attached; removed operations
   // must invalidate their former pixels just as inserted operations do.
-  function subscribeRegions(width: number, height: number, listener: (regions: ReadonlyMap<string, DirtyRegion>) => void) {
-    if (
-      ![width, height].every(Number.isSafeInteger) ||
-      width < 1 ||
-      height < 1 ||
-      width * height > maxPixels
-    )
+  function subscribeRegions(
+    width: number,
+    height: number,
+    listener: (regions: ReadonlyMap<string, DirtyRegion>) => void,
+  ) {
+    if (![width, height].every(Number.isSafeInteger) || width < 1 || height < 1 || width * height > maxPixels)
       throw new RangeError('Invalid shared raster dimensions.');
     let previous = operations.toArray();
     const observe = (event: Y.YArrayEvent<Operation>) => {
