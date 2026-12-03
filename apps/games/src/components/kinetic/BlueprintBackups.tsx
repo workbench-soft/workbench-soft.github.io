@@ -1,17 +1,18 @@
 import { useState } from 'preact/hooks';
 import type { SavedBackup } from '../../kinetic/blueprint-backup-storage.ts';
-
 type Props = {
   canSave: boolean;
+  canFork: boolean;
   backups: SavedBackup[];
   onSave: (name: string) => Promise<void>;
   onImport: (file: File) => Promise<void>;
   onExport: (entry: SavedBackup) => void;
+  onFork: (entry: SavedBackup) => Promise<void>;
   onRemove: (id: string) => Promise<void>;
   onRefresh: () => Promise<void>;
 };
-
-export function BlueprintBackups({ canSave, backups, onSave, onImport, onExport, onRemove, onRefresh }: Props) {
+export function BlueprintBackups(props: Props) {
+  const { canSave, canFork, backups, onSave, onImport, onExport, onFork, onRemove, onRefresh } = props;
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -65,6 +66,17 @@ export function BlueprintBackups({ canSave, backups, onSave, onImport, onExport,
             <span>
               {entry.backup.name} · {entry.backup.design.parts.length} parts
             </span>
+            <button
+              type="button"
+              disabled={!canFork || busy}
+              onClick={() => {
+                if (confirm('Open this design in a new private workshop? The current room will be unchanged.')) {
+                  void act(() => onFork(entry), 'Private workshop created.');
+                }
+              }}
+            >
+              Open in new workshop
+            </button>
             <button type="button" onClick={() => onExport(entry)}>
               Export JSON
             </button>
