@@ -28,6 +28,10 @@ export function createDocumentRevisions() {
   };
 }
 
+function createLayerKey() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
   let nextId = 1;
 
@@ -39,10 +43,19 @@ export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
       const canvas = makeCanvas();
       canvas.width = width;
       canvas.height = height;
-      return { id: nextId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
+      return {
+        id: nextId++,
+        layerKey: createLayerKey(),
+        name,
+        visible: true,
+        locked: false,
+        opacity: 1,
+        blend: 'source-over',
+        canvas,
+      };
     },
     duplicate<T extends DuplicableLayer>(original: T) {
-      const copy = { ...original, id: nextId++, name: original.name + ' copy', locked: false };
+      const copy = { ...original, id: nextId++, layerKey: createLayerKey(), name: original.name + ' copy', locked: false };
       delete copy.objectSourceKey;
       return copy;
     },
