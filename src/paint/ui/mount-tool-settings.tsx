@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
@@ -20,17 +21,12 @@ function mount(port: ToolSettingsPort) {
   for (const slot of Object.values(slots)) slot.replaceChildren();
   flushSync(() => root.render(<ToolSettings port={port} store={store} slots={slots} />));
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     unsubscribe();
     root.unmount();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installToolSettings() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-tool-settings', { detail: mount }));
-  document.addEventListener('paint:tool-settings-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'tool-settings', mount);
 }

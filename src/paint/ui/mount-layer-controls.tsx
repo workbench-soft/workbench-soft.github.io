@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
@@ -26,17 +27,12 @@ function mount(port: LayerControlsPort) {
     ),
   );
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     unsubscribe();
     root.unmount();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installLayerControls() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-layer-controls', { detail: mount }));
-  document.addEventListener('paint:layer-controls-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'layer-controls', mount);
 }

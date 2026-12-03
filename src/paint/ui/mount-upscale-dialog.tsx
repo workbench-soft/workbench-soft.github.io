@@ -1,3 +1,4 @@
+import { connectPaintPort } from './paint-mount-lifecycle';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { UpscaleDialog } from './UpscaleDialog';
@@ -43,19 +44,14 @@ function mount(port: UpscaleDialogPort) {
     return;
   }
   legacy.remove();
-  function dispose(event: PageTransitionEvent) {
-    if (event.persisted) return;
-    window.removeEventListener('pagehide', dispose);
+  return () => {
     root.unmount();
     formRoot.unmount();
     host.remove();
     parking.remove();
-  }
-  window.addEventListener('pagehide', dispose);
+  };
 }
 
 export function installUpscaleDialog() {
-  const request = () => document.dispatchEvent(new CustomEvent('paint:request-upscale-dialog', { detail: mount }));
-  document.addEventListener('paint:upscale-dialog-ready', request, { once: true });
-  request();
+  connectPaintPort(document, window, 'upscale-dialog', mount);
 }
