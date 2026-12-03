@@ -31,13 +31,13 @@ export function collisionOverlap(a: Part, b: Part): boolean {
   const pa = collisionProxy(PARTS[a.kind]);
   const pb = collisionProxy(PARTS[b.kind]);
   const delta = { x: b.x - a.x, y: b.y - a.y };
-  if (pa.shape === 'circle' && pb.shape === 'circle')
+  if (pa.shape === 'circle' && pb.shape === 'circle') {
     return Math.hypot(delta.x, delta.y) < pa.radius + pb.radius - SLOP;
+  }
   if (pa.shape === 'circle' && pb.shape === 'box') return circleBox(a, pa.radius, b, pb.width, pb.height);
   if (pa.shape === 'box' && pb.shape === 'circle') return circleBox(b, pb.radius, a, pa.width, pa.height);
   const aa = axes(a.a);
   const ba = axes(b.a);
-  return [...aa, ...ba].every(
-    (axis) => radius(pa, aa, axis) + radius(pb, ba, axis) - Math.abs(dot(delta, axis)) > SLOP,
-  );
+  const penetrates = (axis: Axis) => radius(pa, aa, axis) + radius(pb, ba, axis) - Math.abs(dot(delta, axis)) > SLOP;
+  return [...aa, ...ba].every(penetrates);
 }
