@@ -8,7 +8,7 @@ import { createEntries } from './machine-physics-bodies.ts';
 describe('W02 physical parameter contracts', () => {
   it('validates the entire catalog and retains previous fixture defaults', () => {
     for (const [kind, spec] of Object.entries(PARTS)) {
-      expect(physicalSpecError(spec), kind).toBeUndefined();
+      expect(physicalSpecError(spec)).toBeUndefined();
       expect(checkedMaterial(kind, spec)).toEqual({
         density: spec.density ?? MATERIAL_DEFAULTS.density,
         friction: spec.friction ?? MATERIAL_DEFAULTS.friction,
