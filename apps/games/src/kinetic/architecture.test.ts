@@ -8,6 +8,7 @@ const specificFiles = [
   'src/pages/kinetic.astro',
   'src/styles/kinetic.css',
   'scripts/kinetic-smoke.ts',
+  'scripts/kinetic-library-smoke.ts',
   'scripts/kinetic-circuit-smoke.ts',
   'scripts/kinetic-transmission-smoke.ts',
   'scripts/kinetic-inverter-smoke.ts',
