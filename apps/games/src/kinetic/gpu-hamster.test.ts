@@ -12,7 +12,8 @@ describe('Lazy workshop meshes', () => {
     expect(scene.children).toHaveLength(3);
     const [cage, hamster] = scene.children;
     const matrix = new Matrix4();
-    if (!(cage instanceof InstancedMesh) || !(hamster instanceof InstancedMesh)) throw Error('Expected instanced meshes');
+    if (!(cage instanceof InstancedMesh) || !(hamster instanceof InstancedMesh))
+      throw Error('Expected instanced meshes');
     cage.getMatrixAt(0, matrix);
     expect(new Vector3(1, 0, 0).transformDirection(matrix).y).not.toBe(0);
     hamster.getMatrixAt(0, matrix);
