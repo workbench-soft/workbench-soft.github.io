@@ -1,13 +1,19 @@
 import type { ConnectionModel } from '../../kinetic/connection-model.ts';
 
 type Props = { model: ConnectionModel; onAction: () => void };
+type ConnectProps = { model: ConnectionModel; onAction: (port?: 'set' | 'reset') => void };
 
-export function ConnectAction({ model, onAction }: Props) {
+export function ConnectAction({ model, onAction }: ConnectProps) {
   return (
     <>
-      <button id="connect-selected" disabled={!model.canConnect} onClick={onAction}>
+      <button id="connect-selected" disabled={!model.canConnect} onClick={() => onAction()}>
         {model.label}
       </button>
+      {model.namedPorts.map((port) => (
+        <button key={port} onClick={() => onAction(port)}>
+          Connect to {port.toUpperCase()}
+        </button>
+      ))}
       <output id="connection-status" hidden={!model.first}>
         {model.first}
       </output>

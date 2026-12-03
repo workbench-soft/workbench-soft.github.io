@@ -1,3 +1,4 @@
+import { copyLink } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { isRoomBlueprint } from './machine-room-record.ts';
 import { isLevel } from './machine-levels.ts';
@@ -32,13 +33,7 @@ export function decodeBackup(value: unknown): BlueprintBackup {
   }
   // Whitelist portable fields. No room credentials, receipts, live state or victory.
   const parts = b.design.parts.map(copyPart);
-  const links = b.design.links.map(({ id, from, to, length, type }) => ({
-    id,
-    from,
-    to,
-    length,
-    ...(type ? { type } : {}),
-  }));
+  const links = b.design.links.map(copyLink);
   return {
     schemaVersion: 1,
     catalogVersion: 1,

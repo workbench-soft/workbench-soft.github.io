@@ -20,6 +20,12 @@ export function connectionModel(s: ConnectionState) {
   const compatible =
     !!p &&
     (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts));
+  const namedPorts =
+    first && p && enabled && p.kind === 'setResetLatch'
+      ? (['set', 'reset'] as const).filter(
+          (port) => !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
+        )
+      : [];
   const transmissions = s.design.links.filter(isTransmission);
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
   const invalid = transmissions.some((link) => {
@@ -34,6 +40,7 @@ export function connectionModel(s: ConnectionState) {
     return !a || !b || !validRopePose(a, b, link.length);
   });
   return {
+    namedPorts,
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),
     label: first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part',

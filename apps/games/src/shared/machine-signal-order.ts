@@ -5,6 +5,7 @@ import { signalEdges } from './machine-signal-graph.ts';
 export type SignalNode = {
   entry: Entry;
   inputs: Body[];
+  namedInputs?: Partial<Record<'set' | 'reset', Body>>;
   kind: NonNullable<(typeof PARTS)[keyof typeof PARTS]['signal']>;
 };
 
@@ -22,8 +23,18 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
     const id = queue[i];
     const entry = byId.get(id)!;
     const kind = PARTS[entry.model.kind].signal!;
-    if (kind !== 'sensor')
-      nodes.push({ entry, kind, inputs: (incoming.get(id) ?? []).map((from) => byId.get(from)!.model) });
+    if (kind !== 'sensor') {
+      const inputs = (incoming.get(id) ?? []).map((from) => byId.get(from)!.model);
+      const namedInputs =
+        kind === 'setReset'
+          ? Object.fromEntries(
+              valid
+                .filter((link) => link.to === id && link.targetPort)
+                .map((link) => [link.targetPort, byId.get(link.from)!.model]),
+            )
+          : undefined;
+      nodes.push({ entry, kind, inputs, namedInputs });
+    }
     for (const to of outgoing.get(id) ?? []) {
       const count = (indegree.get(to) ?? 0) - 1;
       indegree.set(to, count);

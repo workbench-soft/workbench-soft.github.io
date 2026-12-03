@@ -1,5 +1,5 @@
 import type { EditorState } from './state.ts';
-import { PARTS, WORLD } from '../shared/machine.ts';
+import { PARTS, WORLD, type Link } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
@@ -21,7 +21,7 @@ export function place(s: EditorState, x: number, y: number) {
   };
   if (s.send({ t: 'put', part })) s.selected = part.id;
 }
-export function connectPart(s: EditorState, id: string) {
+export function connectPart(s: EditorState, id: string, targetPort?: Link['targetPort']) {
   if (!id || s.running || !s.connected || s.member?.role === 'viewer') return;
   if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
   if (s.firstLink === id) {
@@ -30,19 +30,19 @@ export function connectPart(s: EditorState, id: string) {
   } else if (s.firstLink) {
     const a = s.design.parts.find((p) => p.id === s.firstLink);
     const b = s.design.parts.find((p) => p.id === id);
-    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview', s.design.parts);
+    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview', s.design.parts, targetPort);
     if (!link)
       updateFeedback(
         'notice',
         'These parts cannot connect. Check the input, output, rotor spacing and available connectors.',
       );
     else {
-      s.send({ t: 'link', from: s.firstLink, to: id });
+      s.send({ t: 'link', from: s.firstLink, to: id, targetPort: link.targetPort });
       s.firstLink = '';
       updateFeedback(
         'notice',
         link.type === 'wire'
-          ? 'Signal wire connected.'
+          ? 'Signal wire connected' + (link.targetPort ? ' to ' + link.targetPort.toUpperCase() : '') + '.'
           : link.type === 'gear'
             ? 'Gears meshed.'
             : link.type === 'rack'

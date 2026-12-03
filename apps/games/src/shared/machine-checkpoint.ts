@@ -1,10 +1,11 @@
 import { decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-events.ts';
+import { linkSignature } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v21-w04-electrical-training';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v22-w04-set-reset';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
@@ -46,7 +47,7 @@ export function decodeCheckpoint(value: unknown): RunCheckpoint | undefined {
 
 export async function blueprintHash(record: RoomRecord): Promise<string> {
   const parts = record.design.parts.map(partSignature);
-  const links = record.design.links.map(({ id, from, to, length, type }) => [id, from, to, length, type ?? null]);
+  const links = record.design.links.map(linkSignature);
   const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links]));
   const hash = await crypto.subtle.digest('SHA-256', input);
   return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');

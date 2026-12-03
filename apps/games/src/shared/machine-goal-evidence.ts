@@ -9,7 +9,7 @@ export type EventPattern = Readonly<{
   sourceId: string;
   targetId: string;
   sourcePort?: 'signal-out' | 'axle';
-  targetPort?: 'signal-in' | 'axle';
+  targetPort?: 'signal-in' | 'set' | 'reset' | 'axle';
   minTick?: number;
   maxTick?: number;
   minDuration?: number;
@@ -34,7 +34,8 @@ function id(value: unknown): value is string {
 }
 
 function validPorts(type: unknown, source: unknown, target: unknown): boolean {
-  if (type === 'signal-high') return source === 'signal-out' && target === 'signal-in';
+  if (type === 'signal-high')
+    return source === 'signal-out' && (target === 'signal-in' || target === 'set' || target === 'reset');
   if (type === 'transmission-load') return source === 'axle' && target === 'axle';
   return (type === 'contact' || type === 'field') && source === undefined && target === undefined;
 }

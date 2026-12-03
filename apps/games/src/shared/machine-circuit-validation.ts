@@ -1,5 +1,6 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
+import { chooseWireRole } from './machine-wire-roles.ts';
 import { wireBudget } from './machine-inventory.ts';
 
 // Incoming edges of registers belong to the sampling phase, not the DAG.
@@ -31,13 +32,18 @@ export function circuitRunIssue(design: Blueprint, level: number): string | unde
   const parts = new Map(design.parts.map((part) => [part.id, part]));
   const incoming = new Map<string, number>();
   const pairs = new Set<string>();
-  for (const { from, to } of wires) {
+  const admitted: Link[] = [];
+  for (const wire of wires) {
+    const { from, to, targetPort } = wire;
     const a = parts.get(from);
     const b = parts.get(to);
     const count = (incoming.get(to) ?? 0) + 1;
     const pair = from + ':' + to;
     if (!a || !b || from === to || !hasSignalOutput(a.kind) || count > signalInputCapacity(b.kind) || pairs.has(pair))
       return 'Repair invalid or duplicate signal inputs before running.';
+    if (chooseWireRole(b, admitted, targetPort) !== targetPort)
+      return 'Repair missing, invalid or occupied SET/RESET ports before running.';
+    admitted.push(wire);
     incoming.set(to, count);
     pairs.add(pair);
   }

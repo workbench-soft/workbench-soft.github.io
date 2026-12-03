@@ -11,6 +11,7 @@ export type Link = {
   from: string;
   to: string;
   length: number;
+  targetPort?: 'set' | 'reset';
   type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack';
 };
 export type Blueprint = { parts: Part[]; links: Link[] };

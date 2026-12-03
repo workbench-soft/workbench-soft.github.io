@@ -1,4 +1,4 @@
-import { isPart, type Blueprint, type Part } from './machine.ts';
+import { isPart, type Blueprint, type Link, type Part } from './machine.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { locked } from './machine-levels.ts';
 import { canAddPart } from './machine-inventory.ts';
@@ -12,6 +12,7 @@ export type Command = {
   id?: string;
   from?: string;
   to?: string;
+  targetPort?: Link['targetPort'];
   x?: number;
   y?: number;
   level?: number;
@@ -54,7 +55,7 @@ export function applyEdit(
   } else if (msg.t === 'link') {
     const a = parts.find((p) => p.id === msg.from);
     const b = parts.find((p) => p.id === msg.to);
-    const link = a && b ? makeConnection(a, b, links, level, makeId(), parts) : undefined;
+    const link = a && b ? makeConnection(a, b, links, level, makeId(), parts, msg.targetPort) : undefined;
     if (link) {
       links.push(link);
       changed = true;

@@ -1,3 +1,4 @@
+import { validNamedPort } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
@@ -39,7 +40,7 @@ function validEdit(value: unknown): value is Command {
     case 'unlink':
       return partId(value.id);
     case 'link':
-      return partId(value.from) && partId(value.to);
+      return partId(value.from) && partId(value.to) && validNamedPort('wire', value.targetPort);
     default:
       return false;
   }
@@ -70,7 +71,9 @@ export async function editFingerprint(envelope: EditEnvelope): Promise<string> {
       : edit.t === 'edit'
         ? [pose(edit.part!), pose(edit.base!)]
         : edit.t === 'link'
-          ? [edit.from, edit.to]
+          ? edit.targetPort === undefined
+            ? [edit.from, edit.to]
+            : [edit.from, edit.to, edit.targetPort]
           : [edit.id];
   const bytes = new TextEncoder().encode(JSON.stringify([expectedRev, edit.t, payload]));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
