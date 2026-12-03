@@ -9,6 +9,8 @@ const fixture = () => {
   return puzzle.level;
 };
 
+const contact = (sourceId: string) => ({ type: 'contact' as const, sourceId, targetId: 'challenge-ball' });
+
 describe('W02 evidence role validation', () => {
   it('rejects invalid declarations and ambiguous instances', () => {
     const level = fixture();
@@ -30,7 +32,6 @@ describe('W02 evidence role validation', () => {
   });
 
   it('binds forbidden evidence as well as every alternative and fails on unknown roles', () => {
-    const contact = (sourceId: string) => ({ type: 'contact' as const, sourceId, targetId: 'challenge-ball' });
     const rule: GoalEvidence = {
       schemaVersion: 1,
       alternatives: [[contact('role-ramp')], [contact('challenge-wall')]],
