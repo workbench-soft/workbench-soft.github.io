@@ -1,9 +1,9 @@
+import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 
 function publish(target: EventTarget, name: string, port: object) {
-  target.addEventListener('paint:request-' + name, (event) => (event as CustomEvent).detail(port));
-  target.dispatchEvent(new Event('paint:' + name + '-ready'));
+  registerPaintPort(target, name, port);
 }
 
 const names = { first: 'first', second: 'second' };
@@ -25,7 +25,7 @@ describe('Paint grouped port lifecycle', () => {
       expect(mount).not.toHaveBeenCalled();
       publish(target, 'second', second);
     }
-    target.dispatchEvent(new Event('paint:first-ready'));
+    publish(target, 'first', first);
     expect(mount).toHaveBeenCalledExactlyOnceWith({ first, second });
     lifetime.dispatchEvent(Object.assign(new Event('pagehide'), { persisted: true }));
     expect(cleanup).not.toHaveBeenCalled();
