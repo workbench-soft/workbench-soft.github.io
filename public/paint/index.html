@@ -1433,7 +1433,7 @@
           return true;
         } catch (err) {
           say(err.message || 'Could not open project.');
-          if (draftId && $('recoveryPanel').open) throw err;
+          if (draftId && recentPanel.isOpen()) throw err;
         } finally {
           loadingProject = false;
           scheduleRecovery();
@@ -4180,7 +4180,7 @@
         if (
           (aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) ||
           upscaleDialog.open ||
-          $('recoveryPanel').open ||
+          recentPanel.isOpen() ||
           document.querySelector('[data-paint-modal]') ||
           e.isComposing ||
           e.defaultPrevented

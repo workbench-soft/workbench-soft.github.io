@@ -34,7 +34,10 @@ export async function verifyRecentDialog(browser, url) {
     });
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
-    if (process.env.PAINT_BROWSER_DIST === '1') await dialog.locator('#recentList[data-paint-react]').waitFor();
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      await page.locator('#recoveryPanel[data-paint-modal]').waitFor();
+      await dialog.locator('#recentList[data-paint-react]').waitFor();
+    }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
     const originalButton = await first.elementHandle();
@@ -58,7 +61,7 @@ export async function verifyRecentDialog(browser, url) {
     await dialog.getByRole('button', { name: 'Open Second artwork' }).waitFor({ state: 'detached' });
     await page.mouse.click(4, 4);
     await dialog.waitFor({ state: 'hidden' });
-    assert.equal(await page.locator('#recentFiles').evaluate((el) => el === document.activeElement), true);
+    await page.waitForFunction(() => document.getElementById('recentFiles') === document.activeElement);
     await page.evaluate(async () => {
       const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
         await import('/paint/modules/recovery-store.js');
