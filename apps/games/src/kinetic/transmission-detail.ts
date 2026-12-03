@@ -13,7 +13,7 @@ export function paintRotor(g: CanvasRenderingContext2D, p: Part) {
   g.stroke();
   const count = spec.transmission === 'gear' ? Math.round(spec.w / 5) : 4;
   for (let i = 0; i < count; i++) {
-    g.rotate(Math.PI * 2 / count);
+    g.rotate((Math.PI * 2) / count);
     g.fillRect(-2.5, -radius, 5, spec.transmission === 'gear' ? 7 : radius * 0.55);
   }
   g.beginPath();

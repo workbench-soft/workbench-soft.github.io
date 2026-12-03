@@ -11,7 +11,10 @@ export function paintConnections(s: EditorState) {
     const a = s.current.get(l.from);
     const b = s.current.get(l.to);
     if (!a || !b) continue;
-    if (isTransmission(l)) { paintTransmission(g, a, b, l, s.scale); continue; }
+    if (isTransmission(l)) {
+      paintTransmission(g, a, b, l, s.scale);
+      continue;
+    }
     const wire = l.type === 'wire';
     g.strokeStyle = wire ? (s.signals.has(a.id) ? '#f5df83' : '#75bce9') : '#a1b8d0';
     g.setLineDash(wire ? [6 / s.scale, 3 / s.scale] : []);

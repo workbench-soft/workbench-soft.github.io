@@ -8,7 +8,7 @@ export function rotorGeometry(spec: PartSpec) {
   const count = spec.transmission === 'gear' ? Math.round(spec.w / 5) : 4;
   for (let i = 0; i < count; i++) {
     const length = spec.transmission === 'gear' ? 7 : radius * 0.55;
-    pieces.push(new BoxGeometry(5, length, 5).translate(0, radius - length / 2, 0).rotateZ(i * Math.PI * 2 / count));
+    pieces.push(new BoxGeometry(5, length, 5).translate(0, radius - length / 2, 0).rotateZ((i * Math.PI * 2) / count));
   }
   const merged = mergeGeometries(pieces);
   for (const piece of pieces) piece.dispose();
