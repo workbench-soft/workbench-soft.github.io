@@ -8,9 +8,15 @@ export function recoveryFixture(defer = false) {
   const status = vi.fn();
   const error = vi.fn();
   let release = () => {};
+  let signalEncoding: () => void = () => {};
+  const encodingStarted = new Promise<void>((resolve) => {
+    signalEncoding = resolve;
+  });
   const encode = vi.fn((callback: (value: Blob) => void) => {
-    if (defer) release = () => callback(blob);
-    else callback(blob);
+    if (defer) {
+      release = () => callback(blob);
+      signalEncoding();
+    } else callback(blob);
   });
   const canvas = { toBlob: encode };
   let layers = [{ id: 7, canvas, name: 'Ink', opacity: 0.5, visible: true, locked: false, blend: 'source-over' }];
@@ -58,6 +64,7 @@ export function recoveryFixture(defer = false) {
     status,
     error,
     encode,
+    encodingStarted,
     release: () => release(),
     edit,
     undo() {
