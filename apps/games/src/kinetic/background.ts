@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 
 export function paintBackground(s: EditorState) {
-  const key = [s.board.width, s.board.height, s.ox, s.oy, s.scale].join('/');
+  const key = [s.board.width, s.board.height, s.ox, s.oy, s.scale, s.gridStep].join('/');
   if (s.backgroundContext && key === s.backgroundKey) {
     s.g.drawImage(s.backgroundCanvas, 0, 0, s.width, s.height);
     return;
@@ -25,7 +25,8 @@ export function paintBackground(s: EditorState) {
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, s.width, s.height);
   ctx.fillStyle = '#33485d';
-  const spacing = Math.max(16, 24 * s.scale);
+  const grid = (s.gridStep || 24) * s.scale;
+  const spacing = grid * Math.max(1, Math.ceil(16 / grid));
   for (let x = ((s.ox % spacing) + spacing) % spacing; x < s.width; x += spacing) {
     for (let y = ((s.oy % spacing) + spacing) % spacing; y < s.height; y += spacing) ctx.fillRect(x, y, 1, 1);
   }
