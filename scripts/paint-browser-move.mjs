@@ -78,7 +78,9 @@ export async function verifyMoveTool(browser, url) {
     assert.deepEqual(await pixel(page, 50, 50), [255, 0, 0, 255]);
     // Undo, reload, then redo must recover the exact edited pixels.
     await page.locator('#undo').click();
-    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    );
     await page.reload();
     await page.waitForFunction(() => document.querySelector('#image').width === 100);
     assert.equal(await page.locator('#redo').isEnabled(), true, 'Redo survives reload');
@@ -88,7 +90,9 @@ export async function verifyMoveTool(browser, url) {
     page.once('dialog', (dialog) => dialog.accept());
     await page.locator('#resetOriginal').click();
     assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Revert restores original');
-    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    );
     await page.reload();
     await page.waitForFunction(() => document.querySelector('#image').width === 100);
     assert.deepEqual(await pixel(page, 5, 5), [255, 0, 0, 255], 'Revert survives reload');
