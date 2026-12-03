@@ -11,7 +11,11 @@ export function revokePeer(ws: WebSocket) {
   const peer = ws.deserializeAttachment() as Peer | null;
   if (!peer || peer.revoked) return;
   ws.serializeAttachment({ ...peer, revoked: true });
-  ws.close(1008, 'Room access revoked');
+  try {
+    ws.close(1008, 'Room access revoked');
+  } catch {
+    // Attachment remains revoked even if the closing handshake fails.
+  }
 }
 
 export function removeInactiveMembers(sockets: WebSocket[], members: Participant[]) {
