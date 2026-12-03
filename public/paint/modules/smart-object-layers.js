@@ -28,6 +28,7 @@ export function sourceForObject(layers, object) {
 export function objectMetadata(layer) {
   const metadata = {};
   if (typeof layer.objectLayer === 'boolean') metadata.objectLayer = layer.objectLayer;
+  else if (isObjectLayer(layer)) metadata.objectLayer = true;
   for (const key of ['objectSourceKey', 'objectOrigin']) {
     if (typeof layer[key] === 'string' && layer[key].length <= 128) metadata[key] = layer[key];
   }
