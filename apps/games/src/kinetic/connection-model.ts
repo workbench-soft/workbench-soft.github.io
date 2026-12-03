@@ -6,6 +6,7 @@ import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
 import { ropeBudget, wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
+import { cachedOverlaps } from './overlap-overlay.ts';
 import type { EditorState } from './state.ts';
 
 type ConnectionState = Pick<
@@ -55,6 +56,7 @@ export function connectionModel(s: ConnectionState) {
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
     ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
     runIssue: mechanicalRunIssue(s.design, s.level),
+    overlapCount: s.running ? 0 : cachedOverlaps(s.design).length,
     invalidHoist: hasInvalidHoist(s.design.parts, s.design.links),
     invalidRope,
     invalid,
