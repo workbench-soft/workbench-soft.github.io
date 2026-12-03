@@ -8,12 +8,13 @@ import type { EditorState } from './state.ts';
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateCampaignJump(s: EditorState) {
-  const key = s.level + ':' + s.connected;
+  const connected = s.connected && s.member?.role !== 'viewer';
+  const key = s.level + ':' + connected;
   if (rendered.get(s) === key) return;
   render(
-    h(CampaignJump, { level: s.level, connected: s.connected, onChoose: (level) => chooseLevel(s, level) }),
+    h(CampaignJump, { level: s.level, connected, onChoose: (level) => chooseLevel(s, level) }),
     el('campaign-jump-panel'),
   );
-  el<HTMLButtonElement>('next-level').disabled = !s.connected || nextMission(s.level) === s.level;
+  el<HTMLButtonElement>('next-level').disabled = !connected || nextMission(s.level) === s.level;
   rendered.set(s, key);
 }
