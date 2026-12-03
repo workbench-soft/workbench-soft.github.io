@@ -5,6 +5,7 @@ import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
 import { activePeer } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
+import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { roomState } from './machine-room-state.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
@@ -63,21 +64,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private hooks() {
-    return {
-      hasPeers: () => this.peers.sockets().length > 0,
-      broadcast: (value: unknown) => this.peers.broadcast(value),
-      changed: () => this.sendState(),
-      victory: () => {
-        void this.queue.run(async () => {
-          try {
-            await this.session.victory();
-            this.sendState();
-          } catch {
-            this.saveFailed();
-          }
-        });
-      },
-    };
+    return checkpointHooks(this.session, this.peers, this.queue, () => this.sendState(), () => this.saveFailed());
   }
 
   private saveFailed() {
@@ -85,8 +72,15 @@ export class MachineRoom extends DurableObject<Env> {
     this.sendState();
   }
 
-  webSocketClose(ws: WebSocket): void {
-    if (!this.peers.disconnect(ws)) this.session.sim.stop();
+  async webSocketClose(ws: WebSocket): Promise<void> {
+    await this.queue.run(async () => {
+      if (this.peers.disconnect(ws)) return;
+      try {
+        await this.session.pause();
+      } catch {
+        this.saveFailed();
+      }
+    });
   }
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
