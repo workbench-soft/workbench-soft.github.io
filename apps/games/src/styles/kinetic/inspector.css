@@ -89,3 +89,12 @@ kbd {
   outline: 2px solid #a9f3ba;
   outline-offset: 2px;
 }
+#sound-panel {
+  display: grid;
+  gap: 6px;
+}
+#sound-volume {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #a9f3ba;
+}

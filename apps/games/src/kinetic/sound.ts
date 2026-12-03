@@ -1,5 +1,9 @@
+import { browserStorage } from './library-preferences.ts';
+import { normalizeVolume, readVolume, saveVolume } from './sound-preferences.ts';
+
 export class SoundEffects {
   enabled = false;
+  volume = readVolume(browserStorage());
   private context?: AudioContext;
   private last = -1;
   private output?: GainNode;
@@ -23,6 +27,13 @@ export class SoundEffects {
     else if (this.output && this.context) this.output.gain.setValueAtTime(0, this.context.currentTime);
   }
 
+  setVolume(value: number) {
+    this.volume = normalizeVolume(value);
+    saveVolume(browserStorage(), this.volume);
+    if (this.enabled && this.output && this.context)
+      this.output.gain.setValueAtTime((0.16 * this.volume) / 100, this.context.currentTime);
+  }
+
   unlock() {
     if (!this.enabled || !('AudioContext' in window)) return;
     try {
@@ -31,7 +42,7 @@ export class SoundEffects {
         this.output = this.context.createGain();
         this.output.connect(this.context.destination);
       }
-      this.output?.gain.setValueAtTime(0.16, this.context.currentTime);
+      this.output?.gain.setValueAtTime((0.16 * this.volume) / 100, this.context.currentTime);
       if (this.context.state === 'suspended') void this.context.resume().catch(() => {});
     } catch {
       /* Audio must never prevent editing. */
