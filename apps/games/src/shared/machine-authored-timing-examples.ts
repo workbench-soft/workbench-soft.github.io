@@ -1,7 +1,14 @@
 import type { EventPattern } from './machine-goal-evidence.ts';
 import { mission, part, type Authored } from './machine-puzzle-builder.ts';
 
-type TimingKind = 'relay' | 'timerSecond' | 'timerLong' | 'edgeDetector' | 'pulseGenerator' | 'counterThree' | 'debounce';
+type TimingKind =
+  | 'relay'
+  | 'timerSecond'
+  | 'timerLong'
+  | 'edgeDetector'
+  | 'pulseGenerator'
+  | 'counterThree'
+  | 'debounce';
 
 function timing(kind: TimingKind, title: string, firstTick: number, duration: number, clock: boolean): Authored {
   const source = clock
