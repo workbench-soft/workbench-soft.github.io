@@ -13,7 +13,7 @@ const actions = [
   {
     id: 'layerMerge',
     label: 'Merge down',
-    title: 'Merge with the visible, unlocked normal-blend layer below',
+    title: 'Merge visible, unlocked normal-blend layers with no off-canvas content',
     icon: Layers,
     enabled: 'canMerge',
   },
