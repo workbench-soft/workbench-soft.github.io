@@ -1,39 +1,66 @@
+import { strokeRegion } from './dirty-region.js';
+
+// Sample the immutable source at a fixed offset and accumulate maximum coverage.
+// Repeated overlapping samples must not build up opacity or resample the artwork.
 export function createCloneStamp(dab, snapshot, lc) {
-  function cloneDab(p, g) {
-    const r = g.width / 2,
-      d = Math.ceil(g.width) + 2;
-    if (dab.width !== d || dab.height !== d) {
-      dab.width = d;
-      dab.height = d;
+  function cloneSegment(a, b, g) {
+    const { x, y, w, h } = strokeRegion(a, b, g.width, lc.canvas.width, lc.canvas.height);
+    if (!w || !h) return;
+    if (dab.width !== w || dab.height !== h) {
+      dab.width = w;
+      dab.height = h;
     }
-    const dc = dab.getContext('2d');
-    dc.clearRect(0, 0, d, d);
-    const center = d / 2;
-    dc.drawImage(snapshot, -(p.x + g.offset.x - center), -(p.y + g.offset.y - center));
-    dc.globalCompositeOperation = 'destination-in';
-    const inner = r * (1 - g.feather);
-    if (inner < r) {
-      const gradient = dc.createRadialGradient(center, center, inner, center, center, r);
-      gradient.addColorStop(0, '#fff');
-      gradient.addColorStop(1, '#ffffff00');
-      dc.fillStyle = gradient;
-      dc.fillRect(0, 0, d, d);
-    } else {
-      dc.fillStyle = '#fff';
-      dc.beginPath();
-      dc.arc(center, center, r, 0, Math.PI * 2);
-      dc.fill();
+    const dc = dab.getContext('2d', { willReadFrequently: true });
+    dc.clearRect(0, 0, w, h);
+    dc.drawImage(snapshot, -x - g.offset.x, -y - g.offset.y);
+    const source = dc.getImageData(0, 0, w, h).data;
+    const patch = lc.getImageData(x, y, w, h);
+    if (applyCloneCoverage(patch.data, source, { x, y, w, h }, a, b, g.width, g.feather)) {
+      lc.putImageData(patch, x, y);
     }
-    dc.globalCompositeOperation = 'source-over';
-    lc.drawImage(dab, p.x - center, p.y - center);
   }
+
+  function cloneDab(p, g) {
+    cloneSegment(p, p, g);
+  }
+
   function cloneLine(a, b, g) {
-    const distance = Math.hypot(b.x - a.x, b.y - a.y),
-      steps = Math.max(1, Math.ceil(distance / Math.max(1, g.width * 0.12)));
+    const distance = Math.hypot(b.x - a.x, b.y - a.y);
+    const steps = Math.max(1, Math.ceil(distance / Math.max(32, g.width)));
+    let from = a;
     for (let i = 1; i <= steps; i++) {
-      const t = i / steps;
-      cloneDab({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, g);
+      const to = { x: a.x + ((b.x - a.x) * i) / steps, y: a.y + ((b.y - a.y) * i) / steps };
+      cloneSegment(from, to, g);
+      from = to;
     }
   }
   return { cloneDab, cloneLine };
+}
+
+export function applyCloneCoverage(target, source, region, a, b, width, feather) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSquared = dx * dx + dy * dy;
+  const outer = width / 2 + 0.5;
+  const inner = Math.max(0, (width / 2) * (1 - feather) - 0.5);
+  let changed = false;
+  for (let row = 0; row < region.h; row++) {
+    for (let col = 0; col < region.w; col++) {
+      const i = (row * region.w + col) * 4;
+      if (source[i + 3] <= target[i + 3]) continue;
+      const px = region.x + col + 0.5 - a.x;
+      const py = region.y + row + 0.5 - a.y;
+      const t = lengthSquared ? Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared)) : 0;
+      const distance = Math.hypot(px - t * dx, py - t * dy);
+      const coverage = Math.max(0, Math.min(1, (outer - distance) / (outer - inner)));
+      const alpha = Math.round(source[i + 3] * coverage);
+      if (alpha <= target[i + 3]) continue;
+      target[i] = source[i];
+      target[i + 1] = source[i + 1];
+      target[i + 2] = source[i + 2];
+      target[i + 3] = alpha;
+      changed = true;
+    }
+  }
+  return changed;
 }

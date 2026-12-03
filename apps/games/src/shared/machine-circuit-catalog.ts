@@ -7,6 +7,13 @@ export const CIRCUIT_PARTS = {
     category: 'Power',
     detail: 'Latches on when a moving object crosses its beam.',
   } as PartSpec,
+  contactSensor: {
+    ...structure('Momentary contact sensor', 90, 18, '#e5a85f'),
+    signal: 'sensor',
+    sensorMode: 'momentary',
+    category: 'Power',
+    detail: 'Sends a signal only while at least one moving object overlaps its sensing area.',
+  } as PartSpec,
   timer: {
     ...structure('Delay relay · 0.35 s', 44, 44, '#b1a2f5'),
     signal: 'timer',

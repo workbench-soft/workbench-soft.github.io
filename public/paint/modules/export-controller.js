@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { validExportSize } from './export-image.js';
 import { bindExportFields } from './export-fields.js';
 import { createExportJob } from './export-job.js';
@@ -11,7 +12,7 @@ export function createExportController({
   beforeOpen,
   say,
   saveBlob,
-  eventTarget = null,
+  eventTarget = /** @type {EventTarget | null} */ (null),
 }) {
   const dialog = $('exportDialog');
   const confirm = $('exportConfirm');
@@ -83,15 +84,14 @@ export function createExportController({
     resetNative();
   };
 
-  eventTarget?.addEventListener('paint:request-export-view', (event) => {
-    event.detail?.((show) => {
+  if (eventTarget) {
+    registerPaintPort(eventTarget, 'export-view', (show) => {
       view = show;
       return () => {
         request?.close();
         view = null;
       };
     });
-  });
-  eventTarget?.dispatchEvent(new Event('paint:export-view-ready'));
+  }
   return { open, isOpen, isBusy: job.isBusy };
 }

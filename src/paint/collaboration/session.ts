@@ -4,6 +4,7 @@ import { WebsocketProvider } from 'y-websocket';
 import { validateProviderUrl, validateRoomId } from './room-link';
 import { createSessionState } from './session-state';
 import { createSharedRasterDocument } from './shared-raster';
+import { createSharedMetadata } from './shared-metadata';
 
 export function createCollaborationSession(room: string, endpoint: string) {
   const roomId = validateRoomId(room);
@@ -11,6 +12,7 @@ export function createCollaborationSession(room: string, endpoint: string) {
   const doc = new Y.Doc();
   const state = createSessionState();
   const raster = createSharedRasterDocument(doc);
+  const metadata = createSharedMetadata(doc);
   const local = new IndexeddbPersistence('paint:room:v1:' + roomId, doc);
   const provider = new WebsocketProvider(server, roomId, doc, { connect: false });
   let destroyed = false;
@@ -55,5 +57,5 @@ export function createCollaborationSession(room: string, endpoint: string) {
     }
   }
 
-  return { doc, raster, state, ready, setPresence, setCursor, destroy };
+  return { doc, raster, metadata, state, ready, setPresence, setCursor, destroy };
 }
