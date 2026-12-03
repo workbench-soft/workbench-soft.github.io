@@ -11,6 +11,7 @@ import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
+import { updateCampaignJump } from './campaign-jump-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -32,6 +33,7 @@ export function inspector(s: EditorState) {
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
   text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
   updateTransport(s);
+  updateCampaignJump(s);
   for (const id of [
     'rotate-left',
     'rotate-right',
