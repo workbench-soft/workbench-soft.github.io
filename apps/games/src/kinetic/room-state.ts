@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import { updateGoalProgress } from './goal-progress.ts';
+import { updateRecentProjects } from './recent-project-ui.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -27,6 +28,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
   updateCampaign(s, msg.roomCompleted, reconnected);
+  updateRecentProjects(s, reconnected);
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {
