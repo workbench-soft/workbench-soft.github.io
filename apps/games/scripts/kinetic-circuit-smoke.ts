@@ -33,7 +33,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   assert.equal(await b.locator('#link').isDisabled(), true);
   await b.locator('#part-picker').selectOption(fan);
   await a.locator('#play').click();
-  await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: active');
+  await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: powered');
   await b.locator('#pause').click();
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await b.locator('#disconnect-selected').click();
