@@ -7,7 +7,8 @@ export type PendingEdit = {
   command: EditEnvelope;
 };
 
-export const validRoomKey = (room: string) => /^(p-)?[a-f0-9]{24}$/.test(room);
+export const validRoomKey = (room: unknown): room is string =>
+  typeof room === 'string' && /^(p-)?[a-f0-9]{24}$/.test(room);
 
 export function outboxKey(room: string, participantId: string) {
   if (!validRoomKey(room) || !isCommandId(participantId)) throw new Error('Invalid outbox identity');
