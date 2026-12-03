@@ -20,6 +20,9 @@ export type UpscaleModelState = {
   busy: boolean;
   persistDisabled: boolean;
   runtimeDisabled: boolean;
+  downloading: boolean;
+  downloadProgress: number | null;
+  downloadStatus: string;
 };
 
 export type UpscaleModelView = {

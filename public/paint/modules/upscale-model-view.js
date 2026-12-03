@@ -6,6 +6,9 @@ export function createUpscaleModelView(renderNative) {
     busy: false,
     persistDisabled: true,
     runtimeDisabled: true,
+    downloading: false,
+    downloadProgress: null,
+    downloadStatus: '',
   };
   const listeners = new Set();
   return {
@@ -17,17 +20,41 @@ export function createUpscaleModelView(renderNative) {
       };
     },
     update(patch) {
+      if (Object.keys(patch).every((key) => Object.is(state[key], patch[key]))) return;
+      const previous = state;
       state = { ...state, ...patch };
       if (listeners.size) {
         for (const listener of listeners) listener();
       } else {
-        renderNative(state);
+        renderNative(state, previous);
       }
     },
   };
 }
 
-export function renderNativeUpscaleModels($, state, activate) {
+export function modelDownloadFeedback(label, bytes, total) {
+  const size = (value) => (value / 1000000).toFixed(1) + ' MB';
+  return {
+    downloadStatus: label + ' · ' + size(bytes) + (total ? ' / ' + size(total) : ''),
+    downloadProgress: total ? Math.max(0, Math.min(1, bytes / total)) : null,
+  };
+}
+
+export function renderNativeUpscaleModels($, state, activate, previous) {
+  if (!previous || state.rows !== previous.rows || state.busy !== previous.busy) renderRows($, state, activate);
+  $('modelStorageInfo').textContent = state.info;
+  $('modelPersist').disabled = state.persistDisabled || state.busy;
+  $('modelDownloadAll').disabled = state.busy;
+  $('runtimeDelete').disabled = state.runtimeDisabled || state.busy;
+  $('modelDownloadCancel').hidden = !state.downloading;
+  const progress = $('modelDownloadProgress');
+  progress.hidden = !state.downloading;
+  if (state.downloadProgress === null) progress.removeAttribute('value');
+  else progress.value = state.downloadProgress;
+  $('modelDownloadStatus').textContent = state.downloadStatus;
+}
+
+function renderRows($, state, activate) {
   const list = $('modelCacheList');
   const rows = state.rows.map((model) => {
     const row = document.createElement('div');
@@ -43,8 +70,4 @@ export function renderNativeUpscaleModels($, state, activate) {
     return row;
   });
   list.replaceChildren(...rows);
-  $('modelStorageInfo').textContent = state.info;
-  $('modelPersist').disabled = state.persistDisabled;
-  $('modelDownloadAll').disabled = state.busy;
-  $('runtimeDelete').disabled = state.runtimeDisabled;
 }

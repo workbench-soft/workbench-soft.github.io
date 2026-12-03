@@ -78,7 +78,11 @@ import { createViewportMotion } from './modules/viewport-motion.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { bindNativeUpscaleActions } from './modules/upscale-actions.js';
-import { createUpscaleModelView, renderNativeUpscaleModels } from './modules/upscale-model-view.js';
+import {
+  createUpscaleModelView,
+  renderNativeUpscaleModels,
+  modelDownloadFeedback,
+} from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
 let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
@@ -2774,7 +2778,7 @@ async function refreshSeedVR2() {
   }
 }
 let modelDownload = null;
-const modelView = createUpscaleModelView((state) => renderNativeUpscaleModels($, state, modelAction));
+const modelView = createUpscaleModelView((state, previous) => renderNativeUpscaleModels($, state, modelAction, previous));
 function modelAction(row) {
   if (modelDownload || upscaleJob) return;
   return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
@@ -2839,50 +2843,50 @@ async function refreshModelManager() {
 async function requestModelPersistence() {
   try {
     const saved = await navigator.storage?.persist?.();
-    $('modelDownloadStatus').textContent = saved
-      ? 'Browser granted persistent storage.'
-      : 'Browser did not grant persistence. Downloads still use the device cache.';
+    modelView.update({
+      downloadStatus: saved
+        ? 'Browser granted persistent storage.'
+        : 'Browser did not grant persistence. Downloads still use the device cache.',
+    });
   } catch {
-    $('modelDownloadStatus').textContent = 'Persistent storage is unavailable in this browser.';
+    modelView.update({ downloadStatus: 'Persistent storage is unavailable in this browser.' });
   }
   await refreshModelManager();
 }
 function reportModelDownload(label, bytes, total, status, progress) {
-  status.textContent = label + ' · ' + formatModelSize(bytes) + (total ? ' / ' + formatModelSize(total) : '');
-  if (total) progress.value = Math.min(1, bytes / total);
-  else progress.removeAttribute('value');
+  const feedback = modelDownloadFeedback(label, bytes, total);
+  status.textContent = feedback.downloadStatus;
+  if (feedback.downloadProgress === null) progress.removeAttribute('value');
+  else progress.value = feedback.downloadProgress;
 }
 async function prepareModels(ids) {
   if (modelDownload || upscaleJob) return;
   const controller = new AbortController();
   modelDownload = controller;
-  const status = $('modelDownloadStatus');
-  const progress = $('modelDownloadProgress');
-  progress.hidden = false;
-  progress.removeAttribute('value');
-  $('modelDownloadCancel').hidden = false;
+  modelView.update({ downloading: true, downloadProgress: null, busy: true });
+  const report = (label, bytes, total) => {
+    if (modelDownload === controller && !controller.signal.aborted)
+      modelView.update(modelDownloadFeedback(label, bytes, total));
+  };
   $('upscaleStart').disabled = true;
   // Request durable browser storage directly from the user's download action.
   void navigator.storage?.persist?.().catch(() => false);
   try {
     await refreshModelManager();
     for (const id of ids) {
-      status.textContent = 'Preparing ' + modelLabels[id] + '…';
+      modelView.update({ downloadStatus: 'Preparing ' + modelLabels[id] + '…', downloadProgress: null });
       await getModelBytes(id, upscaleModels[id], localModelStorage, controller.signal, (bytes, total) =>
-        reportModelDownload(modelLabels[id], bytes, total, status, progress),
+        report(modelLabels[id], bytes, total),
       );
     }
-    status.textContent = 'Preparing shared neural runtime…';
-    await getRuntimeFiles(controller.signal, (bytes, total) =>
-      reportModelDownload('Neural runtime', bytes, total, status, progress),
-    );
-    status.textContent = 'Selected models and runtime are saved on this device.';
+    modelView.update({ downloadStatus: 'Preparing shared neural runtime…', downloadProgress: null });
+    await getRuntimeFiles(controller.signal, (bytes, total) => report('Neural runtime', bytes, total));
+    modelView.update({ downloadStatus: 'Selected models and runtime are saved on this device.' });
   } catch (error) {
-    status.textContent = controller.signal.aborted ? 'Download cancelled.' : error.message;
+    modelView.update({ downloadStatus: controller.signal.aborted ? 'Download cancelled.' : error.message });
   } finally {
     if (modelDownload === controller) modelDownload = null;
-    progress.hidden = true;
-    $('modelDownloadCancel').hidden = true;
+    modelView.update({ downloading: false, downloadProgress: null });
     upscaleOptions();
     await refreshModelManager();
   }
@@ -2900,9 +2904,9 @@ async function removeCachedModel(id) {
     }
     const cache = await openModelCache();
     await cache?.delete(modelKey(upscaleModels[id]));
-    $('modelDownloadStatus').textContent = modelLabels[id] + ' removed from this device.';
+    modelView.update({ downloadStatus: modelLabels[id] + ' removed from this device.' });
   } catch (error) {
-    $('modelDownloadStatus').textContent = error.message;
+    modelView.update({ downloadStatus: error.message });
   } finally {
     modelDownload = null;
     upscaleOptions();
@@ -3006,9 +3010,9 @@ async function deleteUpscaleRuntime() {
     await refreshModelManager();
     const cache = await openModelCache();
     for (const file of runtimeFiles) await cache?.delete(location.origin + '/paint/runtime-cache/1.22.0/' + file);
-    $('modelDownloadStatus').textContent = 'Neural runtime removed. Models are retained.';
+    modelView.update({ downloadStatus: 'Neural runtime removed. Models are retained.' });
   } catch (error) {
-    $('modelDownloadStatus').textContent = error.message;
+    modelView.update({ downloadStatus: error.message });
   } finally {
     modelDownload = null;
     upscaleOptions();
