@@ -1,0 +1,148 @@
+# 07 — Параллельные сессии, зависимости и Definition of Done
+
+## R01 — Правила исполнения
+
+Все сессии используют specs/kinetic-studio.md и этот пакет. Каждая
+сессия перед началом сверяет main, git diff, открытые PR и task IDs,
+выбирает один пакет. Не считать отсутствие коммита доказательством
+отсутствия работы другой сессии; координироваться через GitHub issue/PR
+с ID задачи. Один пакет — одна понятная ветка или несколько малых
+последовательных PR. Не реорганизовывать чужие файлы без необходимости.
+
+Пример названия PR: Kinetic [M04] Rope joints and pulley constraints.
+Body: scope; before/after; acceptance criteria; tests/runs; screenshots
+для UI; perf baseline/delta; migrations/compatibility; remaining gaps.
+Статус BLOCKED с конкретной причиной и зависимостью; не обещать
+background completion. Отмечать DONE после merge + проверки deploy
+для runtime изменений, а не после отправки кода в ветку.
+
+## R02 — Пакеты работ (можно запускать независимо, где указано)
+
+| Пакет / приоритет | Задачи | Владелец зоны и зависимости |
+| --- | --- | --- |
+| W01 Release hardening P0 | E01–04, Q01–03 | CI, benchmarks, telemetry, simulation scheduling; сначала baseline, не менять semantics без W02 |
+| W02 Domain contracts P0 | M01–02, C04 | shared schema/types, goal/events, migration/versioning; API согласовать первым, W03–06 используют |
+| W03 Mechanical catalogue P1 | M03–04 | механические registry/joints, torque, ropes, levers; новые отдельные modules, зависит W02 contracts |
+| W04 Electrical & fields P1 | M05–06 | sensors, circuits, timer, magnetic/air/actuators; отдельные modules; W02 contracts, координация port API с W03 |
+| W05 Curated campaign P0 | C01–02, C05 | данные глав, reference solutions, tests; начать с текущих механизмов, новые главы после W03/W04 |
+| W06 Generator V2 P1 | C03–04 | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05 |
+| W07 Editor UX P0 | U01–04, P03 | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09 |
+| W08 Art & audio P1 | V01–03 | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04 |
+| W09 Collaboration P0 | N01–04 | room/protocol/permissions/transactions; coordinate W02; W07 consumes API |
+| W10 Storage & projects P0 | S01, P03/P05 | schemas/migrations, local projects, export, recovery; W02/W09 contract |
+| W11 Product flow P0 | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress |
+| W12 Custom levels P1 | P04, C04, S02 | authoring/publish/version validation, private sharing; W02/W05/W09/W10 |
+| W13 Accessibility/i18n P0 | A01, U01–04 | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11 |
+| W14 Security & operations P0 | S02, Q02–03 | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces |
+| W15 Release verification P0 | all | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates |
+
+Не начинать W06 с переписывания legacy generator. Не начинать W08
+с массового импорта тяжёлых ассетов. Не реализовывать W09 через
+клиентскую победу. Не считать W05 завершённым только по счётчику
+сгенерированных вариантов.
+
+### Shared files и конфликтная политика
+
+- machine.ts, machine-level-types.ts, schema и protocol: W02/W09
+  согласуют совместимый change; остальные добавляют модули и тесты.
+- machine-catalog.ts и registry integration: W03/W04/W08 добавляют
+  отдельные subcatalog/asset manifest; один интегратор меняет barrel
+  после согласования IDs.
+- machine-physics.ts и machine-physics-bodies.ts: W02 назначает
+  extension interface, W03/W04 добавляют отдельные adapters.
+- machine-authored.ts: W05 координирует append-only ID ranges;
+  не вставлять новые уровни в середину и не менять отрицательные ID.
+- machine-levels.ts и campaign-ui.ts: W05/W06 согласуют namespaces
+  и bounds, отдельный versioned generator. W11 отвечает за map.
+- editor.ts, state.ts, Inspector/Workbench/PartsLibrary: W07
+  composition owner; W08 renderer/sound, W13 accessibility через
+  малые PR и contracts, не делать параллельный wholesale rewrite.
+- worker/machine-room.ts, machine-simulation.ts, protocol.ts:
+  W09/W01 согласуют lifecycle; W10 storage adapter, W14 validation.
+- Никаких изменений приложений Paint/других repos ради косметических
+  исправлений общего CI в этом пакете; отдельный owner/PR.
+
+## R03 — Рекомендуемый порядок релиза
+
+Этап A — стабилизация P0. Зафиксировать актуальный baseline, закрыть
+проверки release, versioned schemas, authority, data recovery,
+manual/automated accessibility, критические editor flows. Запустить
+W01/W02/W07/W09/W10/W13/W14 с согласованными интерфейсами. W05 и W08
+могут параллельно добавлять контент в независимые файлы.
+
+Этап B — глубина игры. W03/W04 расширяют реальные механики и тесты;
+W05 доводит 100 curated, W08 завершает базовую визуальную систему.
+W11 делает chapter map, tutorial и полноценный игровой цикл.
+
+Этап C — расширяемость. W06 делает generator V2 с validation,
+W12 — собственные миссии/обмен, W10 — устойчивый progress/recovery.
+Добавить полный catalogue target, localized descriptions, audio.
+
+Этап D — независимая проверка production. W15 собирает evidence
+по всему checklist, реальные устройства, 12-player stress, security,
+crash recovery, build/deploy/rollback. Недостающие критерии возвращают
+задачи соответствующим owners, а не скрываются за формальным Done.
+
+## R04 — Глобальные критерии готовности (release gate)
+
+- [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
+  progression, custom levels, parity; пользователь не попадает
+  в тупик и не теряет чертёж.
+- [ ] M01–M06: >=200 полезных вариантов и >=60 behavior families,
+  physical effect, 2D/3D representation, validation, tests, docs;
+  нет декоративного механизма, выдаваемого за функциональный.
+- [ ] C01–C05: >=100 authored missions, каждая с уникальной идеей
+  или meaningful combination; V2 generator, bounded validation,
+  stable seeds, regression corpus, legacy compatibility.
+- [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
+  complete visual/audio feedback, reduced motion, low-quality fallback.
+- [ ] A01: автоматизированные проверки и ручной WCAG checklist,
+  screen reader/keyboard/contrast/reflow; критические flows доступны.
+- [ ] N01–N04/S01–S02: authority, rights, recovery, idempotency,
+  undo/history, storage migrations, import/export, abuse protection.
+- [ ] E01–E04: maintainable architecture, <=100-line target,
+  measured performance budgets, no unbounded loops/resources,
+  reference device/network reports.
+- [ ] Q01–Q03: all required checks green, integration/browser/security/
+  stress tests, observability and rollback runbook, production
+  deployment and smoke with exact release SHA.
+- [ ] No open P0/P1 blocking issue. P2 features explicitly documented
+  as post-release, not misrepresented as finished.
+- [ ] All user-facing changes documented in apps/games/docs and
+  release notes, and status of each package updated with evidence.
+
+## R05 — Definition of Done для каждой функции
+
+1. Согласован scope и критерии, зафиксированы baseline/открытые PR.
+2. Реализован полный vertical slice: domain → server → UI → feedback
+   → persistence/compatibility → accessibility → docs.
+3. Negative cases, reset/reconnect и ошибки корректны; нельзя
+   обойти ограничения через поддельный client message.
+4. Unit/integration/browser tests подтверждают конкретное поведение;
+   для UI — screenshots/ручная проверка, для physics — численные
+   или reference replay assertions.
+5. Измерены performance risks; small modules, lint/types/architecture.
+6. PR с evidence, актуальный main, обязательный CI green, merge.
+7. Runtime release подтверждён на production или явно помечен
+   awaiting deploy; не заявлять публикацию без фактического результата.
+
+## R06 — Первые конкретные действия каждой сессии
+
+Read master spec and package file. Inspect main and existing open PRs
+for your IDs. Identify gaps by code/test evidence, not previous prose.
+Choose a vertical slice small enough to finish and merge safely.
+Create a scoped branch and PR; include task IDs and measurable AC.
+Do not ask the owner to repeat details already in this spec. If a
+decision is genuinely product-critical (e.g. true 3D physics, payment,
+public chat), record an ADR and request only that decision; proceed
+with unaffected tasks. Do not stop at planning or leave placeholder
+buttons. Report actual tests, merge and deploy; call out blockers.
+
+## R07 — Текущая таблица статусов
+
+Baseline after #350: частично выполнены M01–M06, C01–C05, U01–U04,
+V01–V03, A01, N01, E01–E02 и Q01–Q02. Это не отметки DONE.
+W01–W15: OPEN до аудита и evidence по каждому критерию.
+Сессии обновляют статус в своих PR/issue, а не одновременно
+перезаписывают эту таблицу. Интегратор периодически сверяет
+закрытые PR с release checklist и отмечает подтверждённые пункты.
