@@ -4,7 +4,7 @@ import * as editProtocol from '../src/shared/machine-edit-envelope.ts';
 import * as journal from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
-import { restoreCheckpoint, saveCheckpoint } from './machine-checkpoint-storage.ts';
+import { restoreCheckpoint } from './machine-checkpoint-storage.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { RoomProgress } from './machine-room-progress.ts';
@@ -27,8 +27,8 @@ export class MachineRoomSession {
     this.sim.won = this.current.won;
     await restoreCheckpoint(this.storage, this.current, this.sim);
   }
-  async checkpoint() {
-    await saveCheckpoint(this.storage, this.current, this.sim);
+  async checkpoint(actor?: string) {
+    await this.campaign.checkpoint(this.storage, this.current, this.sim, actor);
   }
   async pause() {
     this.sim.stop();
@@ -78,7 +78,7 @@ export class MachineRoomSession {
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
   transport(msg: Command, hooks: RunHooks, actor?: string) {
-    return transportRoom(this, msg, hooks, (next) => this.resetTo(next), () => this.campaign.join(this.storage, actor));
+    return transportRoom(this, msg, hooks, (next) => this.resetTo(next), actor);
   }
   async victory() {
     if (this.current.won) return;
