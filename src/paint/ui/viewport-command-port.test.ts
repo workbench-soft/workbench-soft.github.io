@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { publishViewportPort, viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
 
 describe('Paint viewport UI boundary', () => {
@@ -7,7 +8,7 @@ describe('Paint viewport UI boundary', () => {
     const commands = { zoomIn: vi.fn(), zoomOut: vi.fn(), actualSize: vi.fn(), fit: vi.fn(), toggleWheelMode: vi.fn() };
     const published = publishViewportPort(target, commands, 1, 'zoom');
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-viewport-port', { detail: receive }));
+    awaitPaintPort(target, 'viewport-port', receive);
     const port = receive.mock.calls[0][0];
     const listener = vi.fn();
     const unsubscribe = port.subscribe(listener);
@@ -23,7 +24,7 @@ describe('Paint viewport UI boundary', () => {
     published.setView(1, 'pan');
     expect(listener).toHaveBeenCalledTimes(2);
     published.destroy();
-    target.dispatchEvent(new CustomEvent('paint:request-viewport-port', { detail: receive }));
+    awaitPaintPort(target, 'viewport-port', receive);
     expect(receive).toHaveBeenCalledOnce();
   });
 
