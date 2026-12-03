@@ -6,7 +6,8 @@ const defaults: LibraryFilter = { query: '', category: 'all', availableOnly: fal
 describe('Parts library filters', () => {
   it('matches normalized names, part identifiers and categories', () => {
     const rows = libraryRows([], -1);
-    const gear = rows.find((row) => row.kind === 'reverseWheel')!;
+    const gear = rows.find((row) => row.kind === 'reverseWheel');
+    if (!gear) throw new Error('Missing reverse wheel');
     expect(libraryMatches(gear, { ...defaults, query: '  REVERSE wheel  ' })).toBe(true);
     expect(libraryMatches(gear, { ...defaults, query: 'réverse-wheel' })).toBe(true);
     expect(libraryMatches(gear, { ...defaults, category: 'Power' })).toBe(true);
@@ -15,7 +16,8 @@ describe('Parts library filters', () => {
   });
 
   it('keeps mission restrictions and filters exhausted parts without changing their stock', () => {
-    const ball = libraryRows([], -1).find((row) => row.kind === 'ball')!;
+    const ball = libraryRows([], -1).find((row) => row.kind === 'ball');
+    if (!ball) throw new Error('Missing ball');
     expect(libraryMatches({ ...ball, allowed: false }, defaults)).toBe(false);
     const exhausted = { ...ball, available: 0, label: '0 left' };
     expect(libraryMatches(exhausted, defaults)).toBe(true);
