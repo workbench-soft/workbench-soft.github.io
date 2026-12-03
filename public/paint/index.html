@@ -799,6 +799,8 @@
       import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
       import { createCloneStamp } from './modules/clone-stamp.js';
       import { modifierHints } from './modules/modifier-hints.js';
+      import { createExportController } from './modules/export-controller.js';
+      import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -3531,7 +3533,8 @@
         $('upscaleCompare').textContent = upscaleShowingOriginal ? 'Show enhanced' : 'Show original';
       }
       $('upscale').onclick = () => {
-        if (gesture || touches.size || loadingProject || exporting || aiDialog.open || upscaleDialog.open) return;
+        if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open)
+          return;
         settleOpacity();
         space = false;
         setAltHeld(false);
@@ -3782,102 +3785,21 @@
         }
       };
       const exportDialog = $('exportDialog');
-      let exporting = false;
-      function exportOptions() {
-        const jpeg = $('exportFormat').value === 'image/jpeg';
-        $('exportQualityOption').hidden = $('exportFormat').value === 'image/png';
-        $('exportTransparent').disabled = jpeg;
-        $('exportBackgroundOption').hidden = !jpeg && $('exportTransparent').checked;
-      }
-      function exportSize(scale) {
-        $('exportWidth').value = Math.max(1, Math.round(image.width * scale));
-        $('exportHeight').value = Math.max(1, Math.round(image.height * scale));
-      }
-      function download() {
-        if (gesture || loadingProject || exporting || exportDialog.open) return;
-        exportSize(1);
-        $('exportError').textContent = '';
-        exportOptions();
-        clonePointer = null;
-        setAltHeld(false);
-        refreshCloneIndicators();
-        exportDialog.showModal();
-      }
-      $('exportFormat').onchange = exportOptions;
-      $('exportTransparent').onchange = exportOptions;
-      $('exportQuality').oninput = () => {
-        $('exportQualityValue').textContent = $('exportQuality').value + '%';
-      };
-      $('exportWidth').oninput = () => {
-        if ($('exportLock').checked && value('exportWidth') > 0)
-          $('exportHeight').value = Math.max(1, Math.round((value('exportWidth') * image.height) / image.width));
-      };
-      $('exportHeight').oninput = () => {
-        if ($('exportLock').checked && value('exportHeight') > 0)
-          $('exportWidth').value = Math.max(1, Math.round((value('exportHeight') * image.width) / image.height));
-      };
-      $('exportLock').onchange = () => {
-        if ($('exportLock').checked) $('exportWidth').oninput();
-      };
-      for (const b of document.querySelectorAll('[data-scale]')) b.onclick = () => exportSize(Number(b.dataset.scale));
-      $('exportCancel').onclick = () => exportDialog.close();
-      $('exportForm').onsubmit = async (e) => {
-        e.preventDefault();
-        if (exporting) return;
-        const w = value('exportWidth'),
-          h = value('exportHeight');
-        const error = $('exportError');
-        error.textContent = '';
-        if (
-          !Number.isInteger(w) ||
-          !Number.isInteger(h) ||
-          w < 1 ||
-          h < 1 ||
-          w > 8192 ||
-          h > 8192 ||
-          w * h > maxPixels
-        ) {
-          error.textContent = 'Choose up to 8 megapixels and 8192 pixels per side.';
-          return;
-        }
-        const mime = $('exportFormat').value;
-        exporting = true;
-        $('exportConfirm').disabled = true;
-        try {
-          const canvas = makeCanvas();
-          canvas.width = w;
-          canvas.height = h;
-          const context = canvas.getContext('2d');
-          if (mime === 'image/jpeg' || !$('exportTransparent').checked) {
-            context.fillStyle = $('exportBackground').value;
-            context.fillRect(0, 0, w, h);
-          }
-          context.imageSmoothingEnabled = true;
-          context.imageSmoothingQuality = 'high';
-          context.drawImage(image, 0, 0, w, h);
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, value('exportQuality') / 100));
-          if (!blob || blob.type !== mime) throw new Error('This browser cannot export the selected format.');
-          const extension = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[mime];
-          const name =
-            $('exportName')
-              .value.trim()
-              .replace(/[\\/:*?"<>|]/g, '_')
-              .replace(/\.(png|jpe?g|webp)$/i, '') || 'paint';
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = name + '.' + extension;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          exportDialog.close();
-          say('Exported ' + w + ' × ' + h + ' px · ' + extension.toUpperCase());
-        } catch (err) {
-          error.textContent = err instanceof Error ? err.message : 'Could not export image.';
-        } finally {
-          exporting = false;
-          $('exportConfirm').disabled = false;
-        }
-      };
+      const exporter = createExportController({
+        $,
+        image,
+        makeCanvas,
+        maxPixels,
+        busy: () => gesture || loadingProject,
+        beforeOpen() {
+          clonePointer = null;
+          setAltHeld(false);
+          refreshCloneIndicators();
+        },
+        say,
+        saveBlob: downloadBlob,
+      });
+      const download = exporter.open;
       for (const b of document.querySelectorAll('[data-tool]')) {
         const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
         if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
