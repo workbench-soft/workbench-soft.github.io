@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
+import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
@@ -48,6 +49,7 @@ try {
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
+  await verifyInpaintBrush(browser, url);
   await verifyRasterCompositing(page);
   await verifyTextModifiers(page);
   await verifyMoveTool(browser, url);
