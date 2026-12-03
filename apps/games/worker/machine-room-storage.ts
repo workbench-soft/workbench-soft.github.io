@@ -19,6 +19,7 @@ export async function saveRoom(
   record: RoomRecord,
   receipts?: EditReceipt[],
   campaign?: CampaignLedger,
+  progressWrites: Record<string, unknown> = {},
 ): Promise<void> {
   const { design, rev, level, won } = record;
   await storage.put({
@@ -30,6 +31,7 @@ export async function saveRoom(
     [CHECKPOINT_KEY]: null,
     ...(receipts ? receiptWrites(receipts) : {}),
     ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
+    ...progressWrites,
   });
 }
 
