@@ -48,13 +48,43 @@ CI подтверждает сборку и deployment, не заменяет li
   Merged; Games 47049023426 и browser 47049023551 success;
   Games 47049384333 (deploy job) и Pages 47049384375 success.
 
-### Незакрытые PR на момент сверки
+### Проверенные slices после #416 (2026-12-03)
 
-- #418 (PRG-S08): resume last successfully connected room, explicit invite
-  priority, explicit New workshop. Первоначальный browser run 47048357606
-  упал на том же rangeOverflow assertion до resume smoke. Ветка обновлена
-  на main с #416; Games 47049789950 success, browser 47049789983 pending.
-  Не заменяет IndexedDB, профиль, autosave и physics recovery.
+- #418 (PRG-S08): resume last connected room, explicit invite priority, new workshop.
+  Merged; Games 47050355563 и Pages 47050355572 success.
+- #422 (U03): configurable grid snap; Games 47050044324 success.
+- #423 (U02): desktop library drag/drop; merged, PR checks passed. Push Games
+  47061701972 cancelled by subsequent changes; cumulative deployment #449 succeeded.
+- #425 (PRG-S02): versioned durable edit receipts and revision preconditions;
+  Games 47051317304 success.
+- #429/#430/#434 (PRG-S03): participant registry, scoped membership cookies,
+  identity restoration; Games 47051764026, 47056037674, 47056613141 success.
+- #436 (PRG-S02/S03): receipts bound to authenticated participant;
+  Games 47056690020 success.
+- #443/#445 (PRG-S03): private owner bootstrap, single-use role invitations,
+  durable roster/revocation; Games 47059175582, 47060691244 success.
+- #428 (E01/C05): Preact mission selector; Games 47061335237 success.
+- #449 (E01/U04): Preact objectives, accessible goal progress, local hint
+  disclosure; Games 47061750863 success.
+- #451 (E01/V03): persistent Preact sound settings; Games 47065693697 success.
+- #453 (E01/A01): Preact keyboard preferences; Games 47065971051 success.
+- #456 (E01/U01): Preact view tools, camera and link mode; Games 47067747246 success.
+- #460 (E01/C05): Preact victory and role-aware next mission; Games 47068333558 success.
+  Supersedes #458 after integration conflict.
+- #461/#463 (E01/U03/U04): Preact placement, nudge, rotate, duplicate/delete,
+  position outputs and live signal status. Both PR checks passed; #461 push
+  cancelled, cumulative Games 47072005377 success.
+- #466 (E01/U04): Preact connection actions, counts, warnings, viewer guards;
+  Games 47074240139 success.
+- #469 (E01/W11): Preact device campaign progress and part budget;
+  Games 47074957216 success. Supersedes #468.
+- #471 (E01/A01): Preact connection status, participant count, notices;
+  Games 47076671361 and Pages 47076671235 success.
+
+Все указанные slices merged; CI/deploy evidence не означает прохождение
+manual device acceptance. Для #471 остаётся прямой typed feedback cleanup
+(#473 на момент сверки), а room access UI (#447) и client outbox (#450)
+ещё не merged. Не считать полностью закрытыми E01, W07, W09, PRG01.
 
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
@@ -84,15 +114,19 @@ CI подтверждает сборку и deployment, не заменяет li
 Astro, TypeScript, Preact (интерактивные DOM-панели), Canvas2D,
 lazy Three.js, Planck, Cloudflare Workers/Durable Objects/WebSockets.
 Preact миграция не означает перенос physics, 3D renderer или server
-в компоненты. Уже мигрированы library, selection/physical properties,
-connection picker, precise pose, transport и mission jump. Остальные панели
-мигрировать малыми PR, сохраняя IDs, UX, focus и browser tests.
+в компоненты. Мигрированы library, selection/physical properties, precise pose, transport,
+mission selector/jump/objectives/victory, view tools, grid snap, sound,
+shortcuts, part actions, connection controls, signals, progress и feedback.
+Остаются room access/invite/new workshop и финальный архитектурный аудит.
+Сохранять IDs, UX, focus и browser tests.
 EditorState — один источник истины клиента; local draft/presentation
 state допускается, не дублировать серверный blueprint.
 
 Текущая сеть: до 12 участников, один общий blueprint, общая
-симуляция и победа, независимая камера, курсоры, link invite,
-без специальных ролей/ходов, без отдельных соревновательных worlds.
+симуляция и победа, независимая камера, курсоры, link invite.
+Серверная participant identity, owner/editor/viewer access и revocation
+реализованы частично; private room UI и полноценные роли/ходы/competition
+ещё не завершены.
 Мультиплеерные режимы N05–N08 — обязательный новый scope, не готовые
 функции. Ни один исходный критерий P/M/C/U/V/A/N/S/E/Q/R не снят.
 
