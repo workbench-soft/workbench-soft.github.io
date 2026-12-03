@@ -1,6 +1,9 @@
 import { motor, structure, type PartSpec } from './machine-materials.ts';
 
+import { CONTACT_SWITCHES } from './machine-contact-switch-catalog.ts';
+
 export const CIRCUIT_PARTS = {
+  ...CONTACT_SWITCHES,
   sensor: {
     ...structure('Optical sensor', 90, 18, '#ebcf78'),
     signal: 'sensor',
@@ -57,6 +60,24 @@ export const CIRCUIT_PARTS = {
     signal: 'or',
     category: 'Power',
     detail: 'Activates when either of up to two inputs sends a signal.',
+  } as PartSpec,
+  xorGate: {
+    ...structure('XOR gate', 60, 40, '#a5d9b5'),
+    signal: 'xor',
+    category: 'Power',
+    detail: 'Requires two connected inputs; active only when exactly one is high.',
+  } as PartSpec,
+  nandGate: {
+    ...structure('NAND gate', 60, 40, '#e1a9c8'),
+    signal: 'nand',
+    category: 'Power',
+    detail: 'Requires two connected inputs; active unless both are high.',
+  } as PartSpec,
+  norGate: {
+    ...structure('NOR gate', 60, 40, '#9ebde5'),
+    signal: 'nor',
+    category: 'Power',
+    detail: 'Requires two connected inputs; active only when both are low.',
   } as PartSpec,
   notGate: {
     ...structure('NOT gate', 60, 40, '#ef9dba'),

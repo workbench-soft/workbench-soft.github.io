@@ -20,7 +20,7 @@ export function signalInputCapacity(kind: Kind): number {
   const signal = PARTS[kind].signal;
   if (!signal || signal === 'sensor') return 0;
   if (signal === 'not') return 1;
-  return signal === 'and' || signal === 'or' ? 2 : LIMIT;
+  return signal === 'and' || signal === 'or' || signal === 'xor' || signal === 'nand' || signal === 'nor' ? 2 : LIMIT;
 }
 
 export function hasSignalOutput(kind: Kind): boolean {

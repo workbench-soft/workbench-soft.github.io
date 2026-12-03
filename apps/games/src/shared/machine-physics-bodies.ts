@@ -20,7 +20,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       angularDamping: 0.12,
     });
     body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
-      isSensor: part.signal === 'sensor',
+      isSensor: part.signal === 'sensor' && part.sensorMode !== 'limit' && part.sensorMode !== 'pressure',
       density: part.density ?? 1,
       friction: part.friction ?? 0.45,
       restitution: part.restitution ?? 0.18,

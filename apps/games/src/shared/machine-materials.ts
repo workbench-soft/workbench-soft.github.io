@@ -20,8 +20,9 @@ export type PartSpec = {
   transmission?: 'gear' | 'belt';
   drive?: number;
   detail?: string;
-  sensorMode?: 'momentary';
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not';
+  sensorMode?: 'momentary' | 'limit' | 'pressure';
+  sensorMass?: number;
+  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor';
 };
 
 export function payload(
