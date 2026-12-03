@@ -2438,7 +2438,8 @@
         renderOverlay();
       }
       function moveKeyboard(e) {
-        if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending) return false;
+        if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending)
+          return false;
         const key = e.key;
         const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
         const rotate = key === '[' || key === ']';
