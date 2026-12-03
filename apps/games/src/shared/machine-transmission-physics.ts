@@ -2,7 +2,12 @@ import { GearJoint, type World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { registerTransmissionGraph } from './machine-transmission-evidence.ts';
-import { closesTransmissionCycle, isTransmission, transmissionType, validSpacing } from './machine-transmission-rules.ts';
+import {
+  closesTransmissionCycle,
+  isTransmission,
+  transmissionType,
+  validSpacing,
+} from './machine-transmission-rules.ts';
 
 export function connectTransmissions(world: World, entries: Entry[], links: Link[], items: Body[]) {
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
