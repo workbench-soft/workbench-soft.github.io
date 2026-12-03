@@ -22,6 +22,8 @@ export type LayerControlsPort = {
     setBlend: (blend: string) => void;
     setOpacity: (percent: number) => void;
     commitOpacity: () => void;
+    openLayerFile: (file: File) => void;
+    openProjectFile: (file: File) => void;
     blends: { value: string; label: string }[];
   };
   getState: () => LayerControlsState;

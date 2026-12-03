@@ -1,52 +1,69 @@
-import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
+import type { ChangeEvent, ReactNode } from 'react';
+import { InitialLayerProperties, InitialLayerActions, InitialProjectActions } from './InitialLayerControls';
+
+function fileChange(run?: (file: File) => void) {
+  if (!run) return undefined;
+  return (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (file) run(file);
+  };
+}
+
+type Props = {
+  properties?: ReactNode;
+  list?: ReactNode;
+  actions?: ReactNode;
+  projectActions?: ReactNode;
+  status?: string;
+  openLayerFile?: (file: File) => void;
+  openProjectFile?: (file: File) => void;
+};
+
+export function PaintLayersContents({
+  properties,
+  list,
+  actions,
+  projectActions,
+  status = 'Checking browser storage…',
+  openLayerFile,
+  openProjectFile,
+}: Props) {
+  return (
+    <>
+      <div className="eyebrow">Layers</div>
+      {properties ?? <InitialLayerProperties />}
+      <div
+        className="layer-list"
+        id="layerList"
+        role="list"
+        aria-label="Layer stack"
+        data-paint-react={list ? '' : undefined}
+      >
+        {list}
+      </div>
+      <div className="layer-actions">{actions ?? <InitialLayerActions />}</div>
+      <div className="layer-actions">{projectActions ?? <InitialProjectActions />}</div>
+      <p className="guide" id="recoveryStatus" role="status">
+        {status}
+      </p>
+      <input id="layerFile" type="file" accept="image/*" hidden onChange={fileChange(openLayerFile)} />
+      <input
+        id="projectFile"
+        type="file"
+        accept=".paint.json,application/json"
+        hidden
+        onChange={fileChange(openProjectFile)}
+      />
+      <p className="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
+    </>
+  );
+}
 
 export function PaintLayers() {
   return (
     <section className="layer-panel" aria-label="Layers">
-      <div className="eyebrow">Layers</div>
-      <label>
-        Blend
-        <select id="layerBlend" defaultValue="source-over">
-          {layerBlends.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Layer opacity <output id="layerOpacityValue">100%</output>
-        <input id="layerOpacity" type="range" min={0} max={100} defaultValue={100} />
-      </label>
-      <div className="layer-list" id="layerList" role="list" aria-label="Layer stack" />
-      <div className="layer-actions">
-        <button id="layerAdd" title="New transparent layer">
-          + New
-        </button>
-        <button id="layerDuplicate">Duplicate</button>
-        <button id="layerRename">Rename</button>
-        <button id="layerDelete">Delete</button>
-        <button id="layerMerge" title="Merge with the visible, unlocked normal-blend layer below">
-          Merge down
-        </button>
-        <button id="layerUp" title="Move layer up" aria-label="Move layer up">
-          ↑
-        </button>
-        <button id="layerDown" title="Move layer down" aria-label="Move layer down">
-          ↓
-        </button>
-      </div>
-      <div className="layer-actions">
-        <button id="layerImport">Import layer</button>
-        <button id="projectSave">Save project</button>
-        <button id="projectOpen">Open project</button>
-      </div>
-      <p className="guide" id="recoveryStatus" role="status">
-        Checking browser storage…
-      </p>
-      <input id="layerFile" type="file" accept="image/*" hidden />
-      <input id="projectFile" type="file" accept=".paint.json,application/json" hidden />
-      <p className="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
+      <PaintLayersContents />
     </section>
   );
 }

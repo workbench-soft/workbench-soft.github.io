@@ -462,6 +462,8 @@ const layerControls = {
   setBlend: setLayerBlend,
   setOpacity: setLayerOpacity,
   commitOpacity: settleOpacity,
+  openLayerFile: (file) => openFile(file, true),
+  openProjectFile: (file) => openProject(file),
   blends: layerBlends,
 };
 bindNativeLayerControls($, layerControls);

@@ -7,7 +7,9 @@ import type { PropertyActionsPort } from './property-actions-types';
 
 function mount(port: PropertyActionsPort) {
   const state = port.getState();
-  const buttons = Object.keys(state).map((id) => document.getElementById(id));
+  const buttons = Object.keys(state)
+    .map((id) => document.getElementById(id))
+    .filter((button) => !button?.closest('.layer-panel'));
   if (buttons.some((button) => !button || button.hasAttribute('data-paint-react'))) return;
   const focused = document.activeElement?.id;
   const store = createStore(() => state);
