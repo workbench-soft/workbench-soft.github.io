@@ -1,4 +1,5 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldProfile } from '../shared/machine-field-force.ts';
 import { locked } from '../shared/machine-levels.ts';
 
@@ -19,7 +20,8 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
   }));
 }
 
-function movement(kind: Kind): string {
+function movement(part: Part): string {
+  const { kind } = part;
   const p = PARTS[kind];
   const field = fieldProfile(kind);
   if (field) {
@@ -31,15 +33,15 @@ function movement(kind: Kind): string {
         : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
     return [mode, range, strength].join(' · ');
   }
-  if (p.spring) return 'Spring (' + p.spring.frequency + ' Hz, damping ' + p.spring.damping + ')';
-  if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
+  if (p.spring) return 'Spring (' + (part.springFrequency ?? p.spring.frequency) + ' Hz, damping ' + (part.springDamping ?? p.spring.damping) + ')';
+  if (p.winch) return 'Winch (' + (part.winchSpeed ?? p.winch.speed) + ' px/s, ' + (part.winchForce ?? p.winch.force) + ' N maximum)';
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
   if (p.clutch) return 'Clutch · high engages, low releases';
   if (p.transmission && p.drive !== undefined)
-    return 'Drive (' + p.drive + ' rad/s, ' + (p.driveTorque ?? 120) + ' N m maximum)';
+    return 'Drive (' + (part.driveSpeed ?? p.drive) + ' rad/s, ' + (part.driveTorque ?? p.driveTorque ?? 120) + ' N m maximum)';
   if (p.transmission || p.pivot) return 'Pivoting';
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
@@ -49,12 +51,13 @@ function movement(kind: Kind): string {
 export function selectionDetails(part: Part | undefined): SelectionDetails | null {
   if (!part) return null;
   const p = PARTS[part.kind];
+  const contract = mechanismContract(part.kind);
   return {
-    name: p.name,
+    name: contract.displayName,
     locked: locked(part.id),
     size: p.w + ' × ' + p.h + ' px',
-    movement: movement(part.kind),
-    friction: p.friction ?? 0.45,
-    restitution: p.restitution ?? 0.18,
+    movement: movement(part),
+    friction: contract.material.friction,
+    restitution: contract.material.restitution,
   };
 }
