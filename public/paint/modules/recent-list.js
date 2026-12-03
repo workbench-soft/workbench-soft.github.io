@@ -1,5 +1,4 @@
 import { createRecentRows } from './recent-rows-port.js';
-
 const pageSize = 40;
 
 function action(id, type, name, label) {
@@ -68,7 +67,7 @@ export function createRecentList(list, more, close, runAction, recovery) {
   return {
     rows: port.view,
     isReact: () => reactOwned,
-    claim() {
+    claim: () => {
       reactOwned = true;
     },
     setBusy(value) {
