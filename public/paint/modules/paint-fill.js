@@ -6,9 +6,22 @@ export function sampledColor(pixel) {
 }
 
 // Limit the temporary fill raster to matching pixels inside the selection bounds.
-export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, selection = null) {
-  const bits = flood(data, w, h, x, y, tolerance, contiguous);
+export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, selection = null, coverage = null) {
   const limit = selection ?? { x: 0, y: 0, w, h };
+  const allowed = selection
+    ? (index) => {
+        const col = index % w - limit.x;
+        const row = Math.floor(index / w) - limit.y;
+        return (
+          col >= 0 &&
+          col < limit.w &&
+          row >= 0 &&
+          row < limit.h &&
+          (!coverage || coverage[(row * limit.w + col) * 4 + 3] > 0)
+        );
+      }
+    : undefined;
+  const bits = flood(data, w, h, x, y, tolerance, contiguous, allowed);
   let left = w;
   let top = h;
   let right = -1;
