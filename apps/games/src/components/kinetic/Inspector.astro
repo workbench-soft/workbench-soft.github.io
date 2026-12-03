@@ -22,16 +22,7 @@
   <div class="field">Position X <output id="pos-x">—</output></div>
   <div class="field">Position Y <output id="pos-y">—</output></div>
   <div class="field">Rotation <output id="angle">—</output></div>
-  <details class="precise-panel">
-    <summary>Precise position and rotation</summary>
-    <form id="precise-edit">
-      <label for="precise-x">X (px)</label><input id="precise-x" type="number" min="-8192" max="8192" step="any" required disabled />
-      <label for="precise-y">Y (px)</label><input id="precise-y" type="number" min="-8192" max="8192" step="any" required disabled />
-      <label for="precise-angle">Rotation (degrees)</label><input id="precise-angle" type="number" step="any" required disabled />
-      <button id="apply-pose" type="submit" disabled>Apply position</button>
-      <p id="precise-status" role="status"></p>
-    </form>
-  </details>
+  <div id="precise-panel"></div>
   <div class="two"><button id="rotate-left" aria-label="Rotate left">↶ 15°</button><button id="rotate-right" aria-label="Rotate right">↷ 15°</button></div>
   <button id="duplicate">Duplicate</button>
   <button id="delete" class="danger">Delete part</button>
