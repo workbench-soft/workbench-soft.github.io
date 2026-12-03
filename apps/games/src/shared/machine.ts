@@ -4,7 +4,16 @@ import { PARTS } from './machine-catalog.ts';
 export { PARTS };
 
 export type Kind = keyof typeof PARTS;
-export type Part = { id: string; kind: Kind; x: number; y: number; a: number; delayTicks?: number; switchOn?: boolean };
+export type Part = {
+  id: string;
+  kind: Kind;
+  x: number;
+  y: number;
+  a: number;
+  delayTicks?: number;
+  switchOn?: boolean;
+  driveSpeed?: number;
+};
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
   id: string;
