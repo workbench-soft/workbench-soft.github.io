@@ -7,7 +7,7 @@ Persistence/recovery is a P0 release gate for every game mode. W09/W10 own the
 implementation; W02 owns compatible contracts, W15 independently verifies.
 Track work in #380, #387, #388 and #393. Do not close these issues on a docs PR.
 
-## 1. Verified baseline and gaps
+## 1. Historical baseline and current evidence
 
 At the start of this session, main's machine-room.ts loads and stores design,
 rev, level and won. The simulation is reconstructed from the blueprint on
@@ -19,6 +19,13 @@ A current-level victory flag is not a durable campaign-completion ledger.
 These are code observations, not a completed production recovery test.
 Existing #375 concerns conflicting edits, not complete recovery; recheck
 its latest state before touching overlapping files.
+
+Revision 4 update: #375, #409 and #414 are merged; see [08-status](08-status.md)
+for CI/deploy evidence and remaining gaps. Versioned room v1 and commit-before-
+broadcast are partial foundations, not command receipts or exact resume.
+All ten implementation issues PRG-S01–S10 (#399–#408) are mapped in
+[11-task-register](11-task-register.md). That register supersedes stale task
+status in the historical baseline and does not remove any normative requirement.
 
 ## 2. PRG01 — Persistence model (P0)
 
@@ -178,10 +185,10 @@ P0/P1 requirements remain in scope across the 15 workstreams.
 | Order | Work package / issue | Required remaining outcome                                                                                                                                                         |
 | ----- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A1    | W02 #380             | Versioned schemas, validation, migration, protocol and recovery contracts                                                                                                          |
-| A2    | W09 #387             | N01–N04 + PRG01–05; reconcile #375, authority, receipts, conflict safety, permissions, history and reconnect                                                                       |
+| A2    | W09 #387             | N01–N04 + PRG01–05; build on #375, authority, receipts, conflict safety, permissions, history and reconnect                                                                       |
 | A3    | W10 #388             | Local projects, personal profile progress, room persistence adapter, IndexedDB, import/export and recovery                                                                         |
 | A4    | W01 #379             | Timing drift, capacity, checkpoints/benchmarks, telemetry, CI and release hardening                                                                                                |
-| A5    | W07 #385             | Remaining Preact panels, favorites, snapping, multi-select, undo, step/replay, save/resume UX                                                                                      |
+| A5    | W07 #385             | Remaining Preact panels, snapping, multi-select, undo, step/replay, save/resume UX                                                                                      |
 | A6    | W13 #391             | EN/RU, WCAG manual/automated, keyboard, screen reader and device parity                                                                                                            |
 | A7    | W14 #392             | Security/capabilities, abuse, fuzz, retention/privacy, operations and rollback                                                                                                     |
 | B1    | W03 #381             | Mechanical families, constraints/joints, real behavior and tests                                                                                                                   |
@@ -194,12 +201,7 @@ P0/P1 requirements remain in scope across the 15 workstreams.
 | C2    | W12 #390             | Custom level editor, validation, publish/fork/share and moderation                                                                                                                 |
 | D     | W15 #393             | Independent acceptance: 200+ useful variants, 60+ behavior families, 100+ authored missions, 4 multiplayer modes, all PRG gates, tests, stress, live production smoke and rollback |
 
-Current session owns specification and next persistence/recovery vertical
-slices A1–A3, coordinating W07/W09/W10; other packages can progress independently.
-Start with durable room record + atomic commit/receipt and migration fixtures;
-then reconnect/outbox; checkpoint recovery; personal and shared campaign
-ledger; finally mode-specific recovery. Do not implement a second incompatible
-storage/protocol stack in parallel. Independent audits and content can start
-now. Maintain one scoped PR per slice, update ledger with evidence and merge
-only when required checks are green. No runtime change is completed by this
-specification itself.
+Execution ownership and dependencies are maintained in [11-task-register](11-task-register.md).
+Use the merged schema and commit pipeline rather than duplicating them.
+Keep the remaining criteria, especially durable identity, receipts, checkpoints,
+personal/shared campaign ledger and all four modes, as mandatory release gates.
