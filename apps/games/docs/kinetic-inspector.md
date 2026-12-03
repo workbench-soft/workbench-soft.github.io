@@ -12,5 +12,6 @@ are catalog and solver properties, not measurements of live velocities.
 
 This is an incremental U03/E01 implementation. Existing coordinate,
 rotation, connection and simulation controls continue to work through
-the existing editor. It does not implement editable physical parameters
-or multiselection yet.
+the existing editor. Editable parameters are available for supported
+parts; see [electrical and field mechanisms](kinetic-electrical-fields.md)
+for timer and switch controls. Multiselection remains a separate feature.
