@@ -2,17 +2,13 @@ import type { EditorState } from './state.ts';
 import { bindCampaign } from './campaign-ui.ts';
 import { unproject } from './camera.ts';
 import { el, text } from './dom.ts';
-import { inspector, setTool } from './inspector.ts';
+import { setTool } from './inspector.ts';
 import { place, connectPart, nudge, rotate, remove, duplicate, chooseLevel } from './actions.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, zoom } from './viewport.ts';
 import { finish } from './pointer-input.ts';
 
 export function bindControls(s: EditorState) {
-  el<HTMLSelectElement>('part-picker').addEventListener('change', (e) => {
-    s.selected = (e.target as HTMLSelectElement).value;
-    inspector(s);
-  });
   el('place-center').addEventListener('click', () => {
     const x = (s.width / 2 - s.ox) / s.scale;
     const y = (s.height / 2 - s.oy) / s.scale;
