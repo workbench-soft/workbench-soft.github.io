@@ -1,4 +1,4 @@
-import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { PARTS, type Part } from '../shared/machine.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldProfile } from '../shared/machine-field-force.ts';
 import { locked } from '../shared/machine-levels.ts';
@@ -33,15 +33,29 @@ function movement(part: Part): string {
         : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
     return [mode, range, strength].join(' · ');
   }
-  if (p.spring) return 'Spring (' + (part.springFrequency ?? p.spring.frequency) + ' Hz, damping ' + (part.springDamping ?? p.spring.damping) + ')';
-  if (p.winch) return 'Winch (' + (part.winchSpeed ?? p.winch.speed) + ' px/s, ' + (part.winchForce ?? p.winch.force) + ' N maximum)';
+  if (p.spring) {
+    const frequency = part.springFrequency ?? p.spring.frequency;
+    const damping = part.springDamping ?? p.spring.damping;
+    return `Spring (${frequency} Hz, damping ${damping})`;
+  }
+  if (p.winch) {
+    const speed = part.winchSpeed ?? p.winch.speed;
+    const force = part.winchForce ?? p.winch.force;
+    return `Winch (${speed} px/s, ${force} N maximum)`;
+  }
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';
-  if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
+  if (p.slide) {
+    const travel = part.slideTravel ?? p.slide.travel;
+    return (p.slide.speed ? 'Powered slide' : 'Free slide') + ` (${travel} px travel)`;
+  }
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
   if (p.clutch) return 'Clutch · high engages, low releases';
-  if (p.transmission && p.drive !== undefined)
-    return 'Drive (' + (part.driveSpeed ?? p.drive) + ' rad/s, ' + (part.driveTorque ?? p.driveTorque ?? 120) + ' N m maximum)';
+  if (p.transmission && p.drive !== undefined) {
+    const speed = part.driveSpeed ?? p.drive;
+    const torque = part.driveTorque ?? p.driveTorque ?? 120;
+    return `Drive (${speed} rad/s, ${torque} N m maximum)`;
+  }
   if (p.transmission || p.pivot) return 'Pivoting';
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
