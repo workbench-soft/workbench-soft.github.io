@@ -3,14 +3,26 @@ import { readFileSync } from 'node:fs';
 
 // The static file also serves the workspace launcher. Keep one engine while migrating the UI.
 const legacy = readFileSync('public/paint/index.html', 'utf8');
-const head = legacy.match(/<head>([\s\S]*?)<\/head>/)?.[1];
 const body = legacy.match(/<body>([\s\S]*?)<\/body>/)?.[1];
-if (!head || !body) throw new Error('Paint legacy shell is missing its head or body.');
+if (!body) throw new Error('Paint legacy shell is missing its body.');
 ---
 
 <!doctype html>
 <html lang="en">
-  <head set:html={head} />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free private online paint: draw, retouch, select and clone images directly in your browser."
+    />
+    <link rel="canonical" href="https://workbench-soft.com/paint/" />
+    <link rel="icon" type="image/svg+xml" href="/paint/icon.svg" />
+    <title>Paint — Workbench Soft</title>
+    <link rel="stylesheet" href="/paint/styles/paint.css" />
+    <link rel="stylesheet" href="/paint/styles/alignment.css" />
+    <link rel="stylesheet" href="/paint/styles/recent-dialog.css" />
+  </head>
   <body>
     <Fragment set:html={body} />
     <script>
