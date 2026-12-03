@@ -779,7 +779,8 @@
       import { extendTransparentRgb } from './modules/upscale-alpha.js';
       import { historyShortcut } from './modules/history-shortcut.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
-      import { repairRegion, separateObjectPixels } from './modules/selection-move.js';
+      import { extractManualObject } from './modules/selection-move.js';
+      import { extractSmartObject } from './modules/smart-object-extraction.js';
       import { createLayerList } from './modules/layer-list.js';
       import { renderLayersToCanvas } from './modules/layer-compositor.js';
       import { createStrokeCompositor } from './modules/stroke-compositor.js';
@@ -2151,22 +2152,21 @@
       function extractSelection(cut) {
         if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
         const original = activeLayer();
-        const bounds = selectionBounds;
-        const { x, y, w, h } = bounds;
-        const pixels = ctx.getImageData(x, y, w, h);
-        const coverage = mc.getImageData(x, y, w, h);
         const refine = smartSelectionLayer === activeId;
         const solid = cut && $('liftFill').checked;
-        const repaired = cut || refine ? repairRegion(original.canvas, mask, bounds, makeCanvas) : null;
-        const separated = separateObjectPixels(pixels.data, coverage.data, repaired?.data, refine);
-        if (!separated.count) return null;
+        const extracted = refine
+          ? extractSmartObject(original.canvas, mask, selectionBounds, makeCanvas)
+          : extractManualObject(original.canvas, mask, selectionBounds, makeCanvas, cut);
+        if (!extracted.count) return null;
+        const { bounds, pixels, coverage, object, background } = extracted;
+        const { x, y, w, h } = bounds;
         const before = cut ? prepareEdit() : documentState();
         const item = { ...newLayer(original.name + ' selection'), opacity: original.opacity, blend: original.blend };
-        item.canvas.getContext('2d').putImageData(new ImageData(separated.object, w, h), x, y);
+        item.canvas.getContext('2d').putImageData(new ImageData(object, w, h), x, y);
         if (cut) {
           if (solid) {
             fillSelectionPixels(pixels.data, coverage.data, $('liftColor').value);
-          } else pixels.data.set(separated.background);
+          } else pixels.data.set(background);
           ctx.putImageData(pixels, x, y);
           replaceActive({ text: null });
         }
