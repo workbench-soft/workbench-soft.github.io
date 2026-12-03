@@ -19,7 +19,7 @@ export type PartPort = SignalPort | MechanicalPort;
 export function signalInputCapacity(kind: Kind): number {
   const signal = PARTS[kind].signal;
   if (!signal || signal === 'sensor') return 0;
-  if (signal === 'not') return 1;
+  if (signal === 'not' || PARTS[kind].timerTicks !== undefined) return 1;
   return signal === 'and' || signal === 'or' || signal === 'xor' || signal === 'nand' || signal === 'nor' ? 2 : LIMIT;
 }
 

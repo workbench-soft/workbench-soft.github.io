@@ -1,9 +1,11 @@
 import { motor, structure, type PartSpec } from './machine-materials.ts';
 
 import { CONTACT_SWITCHES } from './machine-contact-switch-catalog.ts';
+import { TIMING_PARTS } from './machine-timing-catalog.ts';
 
 export const CIRCUIT_PARTS = {
   ...CONTACT_SWITCHES,
+  ...TIMING_PARTS,
   sensor: {
     ...structure('Optical sensor', 90, 18, '#ebcf78'),
     signal: 'sensor',

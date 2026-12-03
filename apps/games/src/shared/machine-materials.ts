@@ -22,6 +22,7 @@ export type PartSpec = {
   detail?: string;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
+  timerTicks?: number;
   signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor';
 };
 
