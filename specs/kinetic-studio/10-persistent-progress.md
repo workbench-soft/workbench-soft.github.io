@@ -1,0 +1,204 @@
+# 10 — Persistent progress, recovery and remaining session scope
+
+Revision: 2026-12-03. Normative supplement to [master spec](../kinetic-studio.md),
+[collaboration](05-collaboration.md), [multiplayer](09-multiplayer-modes.md) and
+[execution](07-execution.md). Existing requirements remain mandatory.
+Persistence/recovery is a P0 release gate for every game mode. W09/W10 own the
+implementation; W02 owns compatible contracts, W15 independently verifies.
+Track work in #380, #387, #388 and #393. Do not close these issues on a docs PR.
+
+## 1. Verified baseline and gaps
+
+At the start of this session, main's machine-room.ts loads and stores design,
+rev, level and won. The simulation is reconstructed from the blueprint on
+Durable Object construction; elapsed time, live state and phase are in memory.
+Last socket disconnect stops the in-memory simulation. Victory storage is
+fire-and-forget. Client state has no durable command outbox or resume
+handshake; the Incoming state type does not carry rev/runId/sequence.
+A current-level victory flag is not a durable campaign-completion ledger.
+These are code observations, not a completed production recovery test.
+Existing #375 concerns conflicting edits, not complete recovery; recheck
+its latest state before touching overlapping files.
+
+## 2. PRG01 — Persistence model (P0)
+
+Separate authoritative shared progress, personal progression and local UI.
+The room has a stable random ID, versioned snapshot and durable membership.
+Cloudflare Durable Object storage is the sole authoritative room state.
+A host's device is never the source of truth; play does not depend on its
+presence. Retain access through restart with an authenticated stable
+participant ID and revocable capability; socket ID is ephemeral.
+Store local credentials using a secure same-origin session or platform secure
+storage as appropriate; never include secrets in snapshots, logs or exports.
+A returning user can open a recent room with one action; no new room on refresh.
+
+Persist atomically:
+- schemaVersion, roomId, revision, mode, roundId, levelId/version/seed,
+  immutable starting blueprint, current design, inventory, shared campaign
+  completion ledger, attempts, validated result and milestone timestamps;
+- stable roster, owner/editor/viewer, specializations, permissions, active
+  turn and turnId, timer policy/deadline/remaining time, round status;
+- runId, simulation phase, tick, remaining active budget, checkpoint version,
+  physics state and signal/objective/event state needed for recovery;
+- bounded transaction/undo/redo journal and idempotency receipts keyed by
+  participantId + commandId, with retention and safe compaction;
+- competition: independent worlds, inventories, revisions, attempts, scores,
+  checkpoint and results per participant, plus shared round configuration.
+
+Personal campaign progress uses stable level IDs and versions, completed
+levels, unlocks, best results and last visited project. Solo offline is stored
+in IndexedDB; for signed-in cross-device progress use a durable authenticated
+profile service, not a device ID or nickname as proof of identity. Same-device
+guest progress must survive restart; cross-device guest recovery requires
+an explicit secure recovery/transfer flow. Clearing storage or uninstalling
+can remove guest data; communicate this and provide export/recovery.
+Profile service and room progress must not overwrite each other. Server-verified
+online completions are granted to eligible active participants using stable
+completion IDs, idempotently; viewers do not gain completion by watching.
+Offline personal results remain personal/unverified for competitive scoring.
+Define eligibility explicitly in W09 before release; default: joined editor
+who took part in the round, not necessarily connected at the moment of victory.
+Record participation durably; do not require each player to be online to
+receive already-earned progress. Retry pending profile credits via durable
+outbox; room victory is not rolled back if profile service is unavailable.
+Merge completed sets by stable completion identity; best result uses mission
+scoring/version rules, not last write wins. Never silently unlock or erase
+another player's personal progress. A room's shared campaign remains shared;
+joining a room does not reset personal progress or change its unlocked levels
+except for legitimately earned completion.
+
+## 3. PRG02 — Commit and resynchronization (P0)
+
+Every mutation carries authenticated actor, commandId, expected revision,
+roundId and (when relevant) runId/turnId and entity preconditions.
+Serialize mutations; validate against authoritative state. Commit new
+snapshot/delta, new revision, idempotency receipt and applicable result/outbox
+in one durable transaction. Broadcast and acknowledge only after commit.
+On failure, do not expose an uncommitted revision as saved; retry or reject.
+Duplicate commands return original receipt without applying again; stale
+commands receive conflict/resync and never resurrect deleted objects.
+Retain receipts for the documented retry horizon; expired ambiguous commands
+must resync and require explicit recovery instead of blindly reapplying.
+Never treat ephemeral cursors or transient previews as durable edits.
+
+Reconnect hello includes protocol version, identity proof, last acknowledged
+revision and pending command IDs. Server sends authorized current snapshot
+or contiguous delta chain plus receipts. Client atomically replaces canonical
+EditorState and updates UI; discard stale frames by roundId/runId/sequence,
+request snapshot on gaps, reconcile durable outbox. Confirmed commands are
+removed from outbox only after durable ack/receipt; pending conflicting commands
+become explicit recoverable drafts, not silently replayed. Old socket messages
+cannot affect a reconnected session. Bound retries, queues, history, snapshots
+and payloads. Separate local previews from canonical state.
+If two tabs reconnect, use stable identity and per-tab connection identity;
+no duplicate membership or turn. Enforce twelve-player cap by participants
+and bound sockets separately. Document multi-tab edit conflicts.
+
+## 4. PRG03 — Resume physics safely (P0)
+
+Persist at explicit pause, last participant disconnect, accepted transition,
+victory and timeout; checkpoint active runs at a bounded interval (target
+at most 5 seconds of live simulation rollback; measure storage/CPU costs).
+Persist enough deterministic state or replay inputs to restore velocities,
+angles, joints/constraints, sleeping state as relevant, mechanism internal
+state, contact/goal history, timers, signals, seed/RNG, tick and remaining
+active budget. A visual pose alone is insufficient. Use versioned engine
+adapter; do not serialize live Planck/DOM objects. Verify replay/restore
+equivalence with fixtures and tolerance, including timed circuits and joints.
+If exact reconstruction is unavailable or incompatible, restore last
+committed blueprint and result, clearly label the interrupted attempt,
+offer explicit restart and never pretend it was resumed or grant victory.
+Exact compatible resume must be implemented and tested for release; recovery
+fallback is only for corrupt/incompatible snapshots or explicitly documented
+unrecoverable cases. Checkpoint rollback after abrupt failure is visible.
+An acknowledged edit, result, turn or role change may not roll back.
+On restart recover an interrupted run into paused state; no automatic physics
+or timer advancement while nobody is present. Resume is an authorized action
+with a fresh frame epoch; preserve budget and tick. Closing one of several
+clients must not pause the others. Last participant leaving pauses and persists.
+Round timers and turn expiry use persisted server rules; default pause when
+all active players are absent, explicit timed competition policy may use a
+persisted wall-clock deadline announced before start. Never use client time.
+A corrupt checkpoint cannot erase a prior durable completion.
+
+## 5. PRG04 — UX, local projects and retention (P0)
+
+Autosave without a manual Save button requirement; display Saving / Saved /
+Offline / Recovering / Conflict / Save failed. Saved means durable confirmation.
+Recent projects/rooms show level, completion, last played, resume and explicit
+new/fork actions; reopening defaults to the last valid state, never reset.
+Persist personal camera/2D-3D/audio/settings and optional selection per device;
+do not broadcast them. Persist local projects, drafts and pending commands in
+IndexedDB (evaluate idb/Dexie); use localStorage only for small preferences.
+Provide named snapshots, export/import with validation, quota failure recovery,
+backup-before-migration and restore. Never overwrite a newer snapshot with a
+stale local cache. No secrets in exports. Define documented retention, room
+deletion authorization, profile deletion and recovery behavior; room deletion
+must not silently delete independent earned personal completions.
+Keep accessible save/recovery announcements, keyboard/touch parity, screen
+reader status and no permanent blocking spinner.
+
+## 6. PRG05 — Acceptance matrix (P0)
+
+- Solo: build and complete multiple missions; reload, close browser, reboot
+  device, go offline, reopen; blueprint, level, unlocks and best scores remain.
+  Verify crash mid-save, storage quota, corrupt data, migration, import/export.
+- Co-op: two clients edit different parts; A reloads, B continues; A sees
+  newest revision. Host exits, B edits, host returns. Both exit, reopen
+  after Durable Object restart/hibernation/deploy; same design, level,
+  completion, history and rights. Repeat 2/4/12 participants.
+- Fault injection: before/after commit, dropped ack, duplicate retry, stale
+  frame, reconnect during run, pause, victory, and simultaneous level changes.
+  No lost acknowledged edits/results, duplicate operations, fake victory,
+  inconsistent inventory or stale state rollback.
+- Physics: checkpoint then force reconstruction at multiple ticks with
+  contacts, circuits, motors, joints and timers; compare continuation to
+  uninterrupted reference, including budget and objective outcome.
+- Specialization: roles persist; rejoin cannot acquire unauthorized role.
+  Turns: active actor, turnId, skip/deadline survive restart; no double turns.
+  Competition: independent worlds and scores survive restart; no cross-world
+  data disclosure, repeated wins or scoring advantage from reconnect.
+- Personal progression: authorized credit to eligible players exactly once,
+  including disconnected participant, profile-service outage and retry;
+  different personal histories remain intact; signed-in second device sees
+  progress when account sync is implemented. Viewer and forged result rejected.
+- Measure checkpoint write amplification, durable latency, recovery duration,
+  memory and bandwidth at 12 participants; document retention and rollback.
+  Run unit/integration/real WebSocket/browser/device tests, record exact SHA,
+  production smoke evidence. Test fixtures for legacy rooms and migrations.
+
+## 7. Remaining implementation in this session and delegated work
+
+This is the actionable backlog, not a claim of completed features. Use the
+current [status ledger](08-status.md) and [execution plan](07-execution.md);
+recheck actual main, current PRs and tests before every slice. All existing
+P0/P1 requirements remain in scope across the 15 workstreams.
+
+| Order | Work package / issue | Required remaining outcome |
+| --- | --- | --- |
+| A1 | W02 #380 | Versioned schemas, validation, migration, protocol and recovery contracts |
+| A2 | W09 #387 | N01–N04 + PRG01–05; reconcile #375, authority, receipts, conflict safety, permissions, history and reconnect |
+| A3 | W10 #388 | Local projects, personal profile progress, room persistence adapter, IndexedDB, import/export and recovery |
+| A4 | W01 #379 | Timing drift, capacity, checkpoints/benchmarks, telemetry, CI and release hardening |
+| A5 | W07 #385 | Remaining Preact panels, favorites, snapping, multi-select, undo, step/replay, save/resume UX |
+| A6 | W13 #391 | EN/RU, WCAG manual/automated, keyboard, screen reader and device parity |
+| A7 | W14 #392 | Security/capabilities, abuse, fuzz, retention/privacy, operations and rollback |
+| B1 | W03 #381 | Mechanical families, constraints/joints, real behavior and tests |
+| B2 | W04 #382 | Electrical, pneumatic, magnetic/field families, real behavior and tests |
+| B3 | W05 #383 | At least 100 independently validated authored missions and reference solutions |
+| B4 | W08 #386 | Complete 2D/3D assets, LOD, visual polish and audio mixer/lifecycle |
+| B5 | W11 #389 | Landing, tutorial, campaign map, results, progression, resume and parity |
+| B6 | W09 #387 | N05 free co-op, N06 roles, N07 turns, N08 competition, all with recovery |
+| C1 | W06 #384 | Generator V2, meaningful diversity, stable seeds, bounded validation/corpus |
+| C2 | W12 #390 | Custom level editor, validation, publish/fork/share and moderation |
+| D | W15 #393 | Independent acceptance: 200+ useful variants, 60+ behavior families, 100+ authored missions, 4 multiplayer modes, all PRG gates, tests, stress, live production smoke and rollback |
+
+Current session owns specification and next persistence/recovery vertical
+slices A1–A3, coordinating W07/W09/W10; other packages can progress independently.
+Start with durable room record + atomic commit/receipt and migration fixtures;
+then reconnect/outbox; checkpoint recovery; personal and shared campaign
+ledger; finally mode-specific recovery. Do not implement a second incompatible
+storage/protocol stack in parallel. Independent audits and content can start
+now. Maintain one scoped PR per slice, update ledger with evidence and merge
+only when required checks are green. No runtime change is completed by this
+specification itself.
