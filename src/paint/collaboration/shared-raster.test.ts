@@ -66,6 +66,33 @@ describe('Paint Yjs raster convergence', () => {
     restored.destroy();
   });
 
+  it('replays cropped regions exactly like a full render, including undo and row boundaries', () => {
+    const doc = new Y.Doc();
+    const editor = createSharedRasterDocument(doc);
+    const base = new Uint8ClampedArray(4 * 3 * 4).fill(10);
+    const rgba = Uint8Array.from({ length: 8 * 4 }, (_, i) => i + 20);
+    editor.append('ink', { pixelCount: 12, runs: [{ start: 2, rgba }] });
+    editor.append('ink', { pixelCount: 12, runs: [{ start: 5, rgba: new Uint8Array([0, 0, 0, 0]) }] });
+    editor.append('other', { pixelCount: 12, runs: [{ start: 5, rgba: new Uint8Array([255, 0, 0, 255]) }] });
+    const region = { x: 1, y: 0, w: 2, h: 3 };
+    const crop = (pixels: Uint8ClampedArray) =>
+      Uint8ClampedArray.from([0, 1, 2].flatMap((row) => Array.from(pixels.slice((row * 4 + 1) * 4, (row * 4 + 3) * 4))));
+    const compare = () =>
+      expect(editor.renderRegion('ink', crop(base), 4, 3, region)).toEqual(crop(editor.render('ink', base)));
+    compare();
+    editor.undo();
+    editor.undo();
+    compare();
+    editor.undo();
+    compare();
+    editor.redo();
+    compare();
+    expect(() => editor.renderRegion('ink', crop(base), 4, 3, { ...region, x: 3 })).toThrow();
+    expect(() => editor.renderRegion('ink', new Uint8ClampedArray(4), 4, 3, region)).toThrow();
+    editor.destroy();
+    doc.destroy();
+  });
+
   it('copies local patch bytes and rejects invalid input before changing the CRDT', () => {
     const doc = new Y.Doc();
     const editor = createSharedRasterDocument(doc);
