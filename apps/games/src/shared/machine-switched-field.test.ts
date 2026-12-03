@@ -8,11 +8,13 @@ import { replayRun } from './machine-replay.ts';
 import { hasPhysicsEvidence, physicsEventTrace } from './machine-physics-events.ts';
 import type { GoalEvidence } from './machine-goal-evidence.ts';
 
+const variants = [
+  ['switchedSteelMagnet', 'steel', 400],
+  ['switchedNarrowFan', 'ball', 200],
+] as const;
+
 describe('Switched field causal evidence', () => {
-  it.each([
-    ['switchedSteelMagnet', 'steel', 400],
-    ['switchedNarrowFan', 'ball', 200],
-  ] as const)('records force only while powered and restores the episode (%s)', (kind, target, x) => {
+  it.each(variants)('records force only while powered and restores the episode (%s)', (kind, target, x) => {
     const design: Blueprint = {
       parts: [
         part('switch', 'manualSwitch', 100, 100),
