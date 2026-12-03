@@ -13,10 +13,24 @@ export const advancedSettingIds = [
   'snapMargin',
   'guideAxis',
   'guidePosition',
+  'smartX',
+  'smartY',
+  'liftFill',
+  'liftColor',
+  'recoveryEnabled',
 ];
 
+export function applyAdvancedField(input, patch) {
+  if ('value' in patch) {
+    if (input.type === 'checkbox') input.checked = Boolean(patch.value);
+    else input.value = String(patch.value);
+  }
+  if ('disabled' in patch) input.disabled = patch.disabled;
+  if ('max' in patch) input.max = patch.max;
+}
+
 export function bindAdvancedSettings(target) {
-  /** @type {Record<string, string | boolean>} */
+  /** @type {Record<string, {value: string | boolean, disabled: boolean, max?: string}>} */
   const state = {};
   const listeners = new Set();
   const effects = new Map();
@@ -24,17 +38,23 @@ export function bindAdvancedSettings(target) {
     const input = target.getElementById(id);
     return input.type === 'checkbox' ? input.checked : input.value;
   };
+  function update(id, patch, fromInput = false) {
+    const current = state[id];
+    if (Object.keys(patch).every((key) => current[key] === patch[key])) return;
+    state[id] = { ...current, ...patch };
+    const input = target.getElementById(id);
+    if (!fromInput && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
+    for (const listener of listeners) listener(id, state[id]);
+    if (fromInput) effects.get(id)?.();
+  }
+
   function apply(id) {
-    const next = read(id);
-    if (next === state[id]) return;
-    state[id] = next;
-    effects.get(id)?.();
-    for (const listener of listeners) listener(id, next);
+    update(id, { value: read(id) }, true);
   }
 
   for (const id of advancedSettingIds) {
     const input = target.getElementById(id);
-    state[id] = read(id);
+    state[id] = { value: read(id), disabled: input.disabled, max: input.max || undefined };
     // Keep the same effects in the native fallback and the React controls.
     if (input.onchange) {
       const change = input.onchange;
@@ -47,6 +67,7 @@ export function bindAdvancedSettings(target) {
   const port = {
     getState: () => ({ ...state }),
     apply,
+    update,
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

@@ -1,5 +1,6 @@
 export type PropertyButtonState = {
   label: string;
+  title?: string;
   disabled: boolean;
   hidden: boolean;
   pressed?: boolean;

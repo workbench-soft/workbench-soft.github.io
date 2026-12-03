@@ -840,7 +840,7 @@
       import { publishLayerControls } from './modules/layer-controls-port.js';
       import { publishToolPalette } from './modules/tool-palette-port.js';
       import { bindToolSettings } from './modules/tool-settings-port.js';
-      import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
+      import { bindAdvancedSettings, applyAdvancedField } from './modules/advanced-settings-port.js';
       import { bindPropertyActions, applyPropertyButton } from './modules/property-actions-port.js';
       import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
       import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
@@ -857,7 +857,16 @@
       import { createExportController } from './modules/export-controller.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
-      let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort;
+      let fileCommandPort,
+        viewportCommandPort,
+        layerControlsPort,
+        toolPalettePort,
+        propertyActionsPort,
+        advancedSettingsPort;
+      function setAdvancedField(id, patch) {
+        if (advancedSettingsPort) advancedSettingsPort.update(id, patch);
+        else applyAdvancedField($(id), patch);
+      }
       function setPropertyButton(id, patch) {
         if (propertyActionsPort) propertyActionsPort.update(id, patch);
         else applyPropertyButton($(id), patch);
@@ -994,7 +1003,7 @@
       function refreshDirtyState() {
         const dirty = hasUnsavedChanges();
         document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
-        $('projectSave').title = dirty ? 'Save unsaved editable project' : 'Save editable project';
+        setPropertyButton('projectSave', { title: dirty ? 'Save unsaved editable project' : 'Save editable project' });
         if (dirty || (originalState && !recoveryIsCurrent())) window.addEventListener('beforeunload', warnBeforeUnload);
         else window.removeEventListener('beforeunload', warnBeforeUnload);
         scheduleRecovery();
@@ -1838,8 +1847,8 @@
         $('smartControls').hidden = tool !== 'smart';
         $('moveAutoSelectOption').hidden = tool !== 'transform';
         setPropertyButton('centerMoveLayer', { hidden: tool !== 'transform' });
-        $('smartX').max = String(image.width - 1);
-        $('smartY').max = String(image.height - 1);
+        setAdvancedField('smartX', { max: String(image.width - 1) });
+        setAdvancedField('smartY', { max: String(image.height - 1) });
         stage.setAttribute('aria-label', canvasLabel(tool));
         refreshSmartCursor();
         refreshCloneIndicators();
@@ -1885,8 +1894,8 @@
         setPropertyButton('clear', { disabled: tool === 'inpaint' });
         setPropertyButton('liftCopy', { disabled: !available });
         setPropertyButton('liftCut', { disabled: !available });
-        $('liftFill').disabled = !available;
-        $('liftColor').disabled = !available || !$('liftFill').checked;
+        setAdvancedField('liftFill', { disabled: !available });
+        setAdvancedField('liftColor', { disabled: !available || !$('liftFill').checked });
         $('liftColorOption').hidden = !$('liftFill').checked;
       }
       $('liftFill').onchange = refreshSelectionActions;
@@ -2097,8 +2106,8 @@
         p.x = Math.max(0, Math.min(image.width - 1, p.x + dx));
         p.y = Math.max(0, Math.min(image.height - 1, p.y + dy));
         smartKeyboardPoint = p;
-        $('smartX').value = String(p.x);
-        $('smartY').value = String(p.y);
+        setAdvancedField('smartX', { value: String(p.x) });
+        setAdvancedField('smartY', { value: String(p.y) });
         refreshSmartCursor();
         if (e.key === 'Enter') {
           if (!e.repeat) smartSelect(p, maskMode(e));
@@ -2136,8 +2145,8 @@
           selectLayer(hit.id);
           smartPickedLayer = hit.id;
           smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
-          $('smartX').value = String(smartKeyboardPoint.x);
-          $('smartY').value = String(smartKeyboardPoint.y);
+          setAdvancedField('smartX', { value: String(smartKeyboardPoint.x) });
+          setAdvancedField('smartY', { value: String(smartKeyboardPoint.y) });
           refreshSmartCursor();
           refreshTransformFrame();
           const message = hit.locked
@@ -2163,8 +2172,8 @@
           say('Select a visible, unlocked layer first.');
           return;
         }
-        $('smartX').value = String(Math.floor(p.x));
-        $('smartY').value = String(Math.floor(p.y));
+        setAdvancedField('smartX', { value: String(Math.floor(p.x)) });
+        setAdvancedField('smartY', { value: String(Math.floor(p.y)) });
         smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
         refreshSmartCursor();
         const id = ++smartRequest;
@@ -4332,7 +4341,7 @@
         layerControlState(),
       );
       toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
-      bindAdvancedSettings(document);
+      advancedSettingsPort = bindAdvancedSettings(document);
       propertyActionsPort = bindPropertyActions(document);
       viewportCommandPort = publishViewportPort(
         document,

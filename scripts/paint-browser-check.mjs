@@ -49,6 +49,9 @@ try {
     await page.locator('#addGuide[data-paint-react]').waitFor();
     await page.locator('#rulersEnabled[data-paint-react]').waitFor();
     await page.locator('#liftCopy[data-paint-react]').waitFor();
+    await page.locator('#projectSave[data-paint-react]').waitFor();
+    assert.equal(await page.locator('#smartX[data-paint-react]').count(), 1);
+    assert.equal(await page.locator('#recoveryEnabled[data-paint-react]').count(), 1);
     await page.locator('.tools[data-paint-react] [data-tool="brush"]').waitFor();
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
     assert.equal(await page.locator('#undo').isDisabled(), true);

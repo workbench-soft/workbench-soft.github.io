@@ -1,21 +1,22 @@
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
-import type { AdvancedField, AdvancedSettingsPort } from './advanced-settings-types';
-import type { ToolSettingsState } from './tool-settings-types';
+import type { AdvancedField, AdvancedSettingsPort, AdvancedSettingsState } from './advanced-settings-types';
 
 type Props = {
   field: AdvancedField;
   port: AdvancedSettingsPort;
-  store: StoreApi<ToolSettingsState>;
+  store: StoreApi<AdvancedSettingsState>;
 };
 
 export function AdvancedSetting({ field, port, store }: Props) {
-  const value = useStore(store, (state) => state[field.id]);
+  const { value, disabled, max } = useStore(store, (state) => state[field.id]);
   const props = {
     id: field.id,
     'data-paint-react': '',
     'aria-describedby': field.describedBy,
     onChange: () => port.apply(field.id),
+    disabled,
+    required: field.required,
   };
   if (field.kind === 'select')
     return (
@@ -27,10 +28,11 @@ export function AdvancedSetting({ field, port, store }: Props) {
         ))}
       </select>
     );
+  if (field.kind === 'color') return <input {...props} type="color" value={String(value)} />;
   if (field.kind === 'checkbox') return <input {...props} type="checkbox" checked={Boolean(value)} />;
   if (field.kind === 'textarea')
     return <textarea {...props} value={String(value)} rows={field.rows} placeholder={field.placeholder} />;
   if (field.kind === 'number')
-    return <input {...props} type="number" value={String(value)} min={field.min} max={field.max} step={field.step} />;
+    return <input {...props} type="number" value={String(value)} min={field.min} max={max} step={field.step} />;
   return <input {...props} type="text" value={String(value)} list={field.list} />;
 }
