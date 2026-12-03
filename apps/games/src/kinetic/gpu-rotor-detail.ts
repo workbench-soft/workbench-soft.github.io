@@ -1,10 +1,10 @@
-import { BoxGeometry, CylinderGeometry, TorusGeometry } from 'three';
+import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { PartSpec } from '../shared/machine-materials.ts';
 
 export function rotorGeometry(spec: PartSpec) {
   const radius = spec.w / 2;
-  const pieces = [new TorusGeometry(radius * 0.72, 2, 8, 32), new CylinderGeometry(6, 6, 7, 20).rotateX(Math.PI / 2)];
+  const pieces: BufferGeometry[] = [new TorusGeometry(radius * 0.72, 2, 8, 32), new CylinderGeometry(6, 6, 7, 20).rotateX(Math.PI / 2)];
   const count = spec.transmission === 'gear' ? Math.round(spec.w / 5) : 4;
   for (let i = 0; i < count; i++) {
     const length = spec.transmission === 'gear' ? 7 : radius * 0.55;
