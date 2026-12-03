@@ -21,6 +21,6 @@ export function fieldTargets(world: World, entries: Entry[], radius: number) {
         return true;
       },
     );
-    return [...found].sort((a, b) => a - b).map((index) => targets[index]!);
+    return [...found].toSorted((a, b) => a - b).map((index) => targets[index]!);
   };
 }
