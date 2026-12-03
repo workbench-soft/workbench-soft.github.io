@@ -6,6 +6,14 @@ export function strokePressure(kind, event, previous = 1) {
   return Math.max(0.1, Math.min(1, event.pressure));
 }
 
+/**
+ * @param {{x: number, y: number}} a
+ * @param {{x: number, y: number}} b
+ * @param {number} width
+ * @param {number} from
+ * @param {number} to
+ * @param {(a: {x: number, y: number}, b: {x: number, y: number}, width: number) => void} draw
+ */
 export function pressureSegments(a, b, width, from, to, draw) {
   if (from === to) {
     draw(a, b, Math.max(0.5, width * to));
