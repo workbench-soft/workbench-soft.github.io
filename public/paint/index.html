@@ -1179,9 +1179,9 @@
         const select = $('recoveryDraft');
         const selectedId = select.value;
         select.replaceChildren(
-          ...entries.map(({ id, name, updated }) => new Option(
-            (name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id,
-          )),
+          ...entries.map(
+            ({ id, name, updated }) => new Option((name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id),
+          ),
         );
         if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
         select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
@@ -1236,14 +1236,18 @@
       }
       function recoveryIsCurrent() {
         const same = (left, right) => left.length === right.length && left.every((item, i) => item === right[i]);
-        return revision === recoverySavedRevision && activeId === recoverySavedActive &&
-          same(history, recoverySavedPast) && same(future, recoverySavedFuture);
+        return (
+          revision === recoverySavedRevision &&
+          activeId === recoverySavedActive &&
+          same(history, recoverySavedPast) &&
+          same(future, recoverySavedFuture)
+        );
       }
       function setRecoveryCheckpoint(state, past, next) {
         recoverySavedRevision = state.revision;
         recoverySavedActive = state.activeId;
-        recoverySavedPast = past;
-        recoverySavedFuture = next;
+        recoverySavedPast = past.slice();
+        recoverySavedFuture = next.slice();
         try {
           sessionStorage.setItem('paint-recent-project', recoveryId);
         } catch {
@@ -1329,11 +1333,17 @@
           } catch {
             // Session restoration is optional.
           }
-          if (previousId && !originalState && !gesture && !loadingProject &&
-              [...$('recoveryDraft').options].some((option) => option.value === previousId)) {
+          if (
+            previousId &&
+            !originalState &&
+            !gesture &&
+            !loadingProject &&
+            [...$('recoveryDraft').options].some((option) => option.value === previousId)
+          ) {
             await openProject(null, previousId);
           }
-          recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
+          if (!originalState)
+            recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
           scheduleRecovery();
         } catch {
           recoveryError();
@@ -1351,7 +1361,11 @@
           // The setting still applies for this tab.
         }
         if ($('recoveryEnabled').checked) scheduleRecovery();
-        else recoveryStatus('Autosave paused. Existing recent projects are retained.');
+        else {
+          clearTimeout(recoveryTimer);
+          recoveryTimer = 0;
+          recoveryStatus('Autosave paused. Existing recent projects are retained.');
+        }
       };
       $('recoveryPanel').addEventListener('toggle', () => {
         if ($('recoveryPanel').open) refreshRecoveryDrafts().catch(recoveryError);
@@ -1432,7 +1446,7 @@
               if (key !== null) {
                 pixels.set(key, item.canvas);
                 const total = [...pixels.values()].reduce((n, c) => n + c.width * c.height * 4, 0);
-                if (total > 320 * 1024 * 1024) throw Error('Project history is too large to restore safely.');
+                if (total > 384 * 1024 * 1024) throw Error('Project history is too large to restore safely.');
               }
             } finally {
               if (draftId) URL.revokeObjectURL(url);
@@ -1469,8 +1483,10 @@
           const baseline = record?.baseline ? await decodeRecoveryState(record.baseline, draftId, pixels) : current;
           const past = [];
           const next = [];
-          for (const entry of (record?.undo || []).slice(-25)) past.push(await decodeRecoveryState(entry, draftId, pixels));
-          for (const entry of (record?.redo || []).slice(-25)) next.push(await decodeRecoveryState(entry, draftId, pixels));
+          for (const entry of (record?.undo || []).slice(-25))
+            past.push(await decodeRecoveryState(entry, draftId, pixels));
+          for (const entry of (record?.redo || []).slice(-25))
+            next.push(await decodeRecoveryState(entry, draftId, pixels));
           if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
           resetCanvas(current.width, current.height);
           restore(current);
@@ -3253,7 +3269,9 @@
           say('Enter a valid size, up to 8 megapixels.');
           return;
         }
+        const generation = documentGeneration;
         if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
+        if (generation !== documentGeneration || gesture || loadingProject) return;
         resetCanvas(w, h);
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, w, h);
@@ -3837,7 +3855,11 @@
         const item = newLayer('Upscaled image', canvas.width, canvas.height);
         item.canvas.getContext('2d').drawImage(canvas, 0, 0);
         restore({
-          width: canvas.width, height: canvas.height, layers: [item], activeId: item.id, revision: Symbol(),
+          width: canvas.width,
+          height: canvas.height,
+          layers: [item],
+          activeId: item.id,
+          revision: Symbol(),
         });
         remember(before);
         closeUpscale();
