@@ -13,12 +13,15 @@ export async function keyboardSmoke(page: Page) {
   await page.locator('.precise-panel summary').press('h');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
   await setting.uncheck();
+  assert.equal(await setting.isChecked(), false);
   await canvas.press('h');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
   await page.reload();
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   assert.equal(await setting.isChecked(), false);
-  await setting.check();
+  await setting.focus();
+  await setting.press('Space');
+  assert.equal(await setting.isChecked(), true);
   await canvas.press('h');
   assert.equal(await pan.getAttribute('aria-pressed'), 'true');
   await canvas.press('v');
