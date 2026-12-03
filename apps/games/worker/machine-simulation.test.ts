@@ -5,9 +5,9 @@ import type { Blueprint } from '../src/shared/machine.ts';
 const empty: Blueprint = { parts: [], links: [] };
 const hooks = () => ({
   hasPeers: () => true,
-  broadcast: vi.fn(),
-  changed: vi.fn(),
-  victory: vi.fn(),
+  broadcast: vi.fn<(value: unknown) => void>(),
+  changed: vi.fn<() => void>(),
+  victory: vi.fn<() => void>(),
 });
 
 afterEach(() => vi.useRealTimers());
