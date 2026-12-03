@@ -1,4 +1,5 @@
 import { isParticipant, type Participant } from '../shared/machine-participant.ts';
+import { inviteFrom, privateRoom, roomEndpoint } from './room-address.ts';
 
 export class MembershipError extends Error {
   constructor(
@@ -18,12 +19,17 @@ type Enrollment = Participant | undefined;
 
 export async function enrollMember(room: string, url: URL, request: typeof fetch = fetch): Promise<Enrollment> {
   // Native webviews use a different origin and require a separate secure-storage flow.
-  if (!supportsMembership(url)) return;
-  const response = await request('/games/ws/machine/' + room + '/membership', {
+  if (!supportsMembership(url)) {
+    if (privateRoom(room)) throw new MembershipError('Private rooms require a secure browser.');
+    return;
+  }
+  const invite = inviteFrom(url, room);
+  const response = await request(roomEndpoint(room) + '/membership', {
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),
+    ...(invite ? { body: JSON.stringify({ invite }) } : {}),
   });
   if (response.status === 403) throw new MembershipError('Room membership is not authorized.');
   if (response.status === 429) throw new MembershipError('Room membership limit reached.');
