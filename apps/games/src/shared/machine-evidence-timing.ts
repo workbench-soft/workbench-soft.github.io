@@ -3,11 +3,12 @@ export function positiveTick(value: unknown): value is number {
 }
 
 export function validTiming(value: Record<string, unknown>): boolean {
-  const { minDuration, minDelay, maxDelay, minTick, maxTick } = value;
-  for (const item of [minDuration, minDelay, maxDelay, minTick, maxTick]) {
+  const { minDuration, maxDuration, minDelay, maxDelay, minTick, maxTick } = value;
+  for (const item of [minDuration, maxDuration, minDelay, maxDelay, minTick, maxTick]) {
     if (item !== undefined && !positiveTick(item)) return false;
   }
   return (
+    (minDuration === undefined || maxDuration === undefined || Number(minDuration) <= Number(maxDuration)) &&
     (minDelay === undefined || maxDelay === undefined || Number(minDelay) <= Number(maxDelay)) &&
     (minTick === undefined || maxTick === undefined || Number(minTick) <= Number(maxTick))
   );
