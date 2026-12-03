@@ -13,15 +13,11 @@ describe('Kinetic implicit ports v1', () => {
       const ports = partPorts(kind);
       expect(new Set(ports.map((port) => port.id)).size).toBe(ports.length);
       expect(hasSignalOutput(kind)).toBe(!!spec.signal && spec.signal !== 'actuator');
-      expect(signalInputCapacity(kind)).toBe(
-        !spec.signal || spec.signal === 'sensor'
-          ? 0
-          : spec.signal === 'not'
-            ? 1
-            : ['and', 'or'].includes(spec.signal)
-              ? 2
-              : LIMIT,
-      );
+      let capacity = LIMIT;
+      if (!spec.signal || spec.signal === 'sensor') capacity = 0;
+      else if (spec.signal === 'not') capacity = 1;
+      else if (spec.signal === 'and' || spec.signal === 'or') capacity = 2;
+      expect(signalInputCapacity(kind)).toBe(capacity);
       expect(mechanicalChannel(kind)).toBe(spec.transmission);
     }
   });
