@@ -10,8 +10,8 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/workbench-soft/workbench-soft.github.io/commit/045435cb52081a148cc8c24f5cd7dcfff200eb5d), including merged #492. The following is a factual checkpoint, not final acceptance.
 
-- #492 passed [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47086876418) and [Paint browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47086876436). Post-merge Pages 47091351070 and browser 47091350403 were running at audit time.
-- Last verified production deployment in this audit: #490, revision `b699d2f835ce4bed30c7467bbe36dee1b4a9067e`, [Pages 47086744246](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47086744246) (deploy job succeeded), browser 47086744339. No live device smoke test is claimed. #488 and #485 also passed their main workflows.
+- #492 passed [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47086876418) and [Paint browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47086876436). Post-merge Pages 47091351070 (deploy job succeeded) and browser 47091350403 both passed.
+- Last verified production deployment in this audit: #492, revision `045435cb52081a148cc8c24f5cd7dcfff200eb5d`, [Pages 47091351070](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47091351070) (deploy job succeeded), browser 47091350403. No live device smoke test is claimed. #490, #488 and #485 also passed their main workflows.
 - All main UI surfaces are React-rendered in the compiled shell. Header, tool palette, entire sidebar and viewport controls have direct roots. Export, editor forms/rename, Recent, Inpaint and Upscale have dedicated roots: nine runtime installers in total. Persistent dialog bodies use stable portals; they are not separate roots. Canvas and transient geometry remain engine-owned.
 - Remaining migration evidence: `public/paint/editor-engine.js` is 3,525 lines; `public/paint/index.html` is a 782-line standalone fallback. Bootstrapped dialogs, DOM-derived initial metadata, native adapters, status/recovery/dimensions writes and document event handshakes remain. These counts are a baseline, not a target to mechanically split by length.
 - Open PRs: [#426](https://github.com/workbench-soft/workbench-soft.github.io/pull/426) unsaved-project guard (P03/P10), [#427](https://github.com/workbench-soft/workbench-soft.github.io/pull/427) shared metadata (P11), [#351](https://github.com/workbench-soft/workbench-soft.github.io/pull/351) viewport rendering and motion accessibility (P20/P21), [#365](https://github.com/workbench-soft/workbench-soft.github.io/pull/365) CI path coverage (P23; draft for review, do not bypass). Reconcile against main before merging or changing overlapping files.
@@ -20,39 +20,39 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 ### Workstream status at checkpoint
 
-| ID | Status | Delivered / outstanding acceptance |
-| --- | --- | --- |
-| P01 | partial | React surfaces and controlled dialogs/fields; remaining complete shared startup, real local parity and final interaction verification. |
+| ID  | Status  | Delivered / outstanding acceptance                                                                                                                           |
+| --- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P01 | partial | React surfaces and controlled dialogs/fields; remaining complete shared startup, real local parity and final interaction verification.                       |
 | P02 | partial | Direct header/sidebar, consolidated dialogs, no per-field portals; remaining native/bootstrap adapters, shared lifecycle and standalone fallback retirement. |
-| P03 | partial | Engine entry and extracted primitives exist; decompose 3,525-line controller, reconcile #426, replace source-slicing tests. |
-| P04 | partial | Typed UI command/state ports; finish explicit metadata/defaults, status, worker and engine boundaries. |
-| P05 | partial | Drawing tools exist; audit pixel fidelity, input latency, missing tools and shared parity. |
-| P06 | partial | Selection/transforms exist; verify complex masks, off-canvas retention and repeated transforms. |
-| P07 | partial | Stable layer UI, commands and blends; verify persistence, compositing and shared schema/order. |
-| P08 | partial | Inpaint UI/local repair and private runner boundary; actual authorized Gemini/inference quality unverified. |
-| P09 | partial | Upscale UI, model cache, workers and results; real inference, SeedVR2 feasibility and memory tests outstanding. |
-| P10 | partial | Recovery/IndexedDB/recent projects; unsaved guard, crash/quota/migrations and physical offline tests outstanding. |
-| P11 | partial | Yjs raster foundation; shared metadata #427, schema, replay validation and checkpoint contract outstanding. |
-| P12 | open | Authenticated durable rooms, private assets, server validation, backup and operation. |
-| P13 | open | Server-enforced roles, invites, expiry/revocation, upload consent and security tests. |
-| P14 | open | Awareness foundation only; share/join UI, participants, permissions and recovery UX. |
-| P15 | open | Connect actual Canvas commits to shared deterministic patches and render remote dirty regions. |
-| P16 | open | Shared structure, transforms, text, selection, clone and immutable AI/resize results. |
-| P17 | partial | Local-origin raster UndoManager; real shared undo/redo semantics, checkpoints and restart tests. |
-| P18 | partial | Client persistence/provider exists; durable server acknowledgement, offline replay and fresh-device restore outstanding. |
-| P19 | partial | Shared compiled build and explicit offline launcher; physical Windows and offline parity outstanding. |
-| P20 | partial | Keyed lists/selectors/worker foundations; #351, measured budgets, 8M-pixel and long-session profiles outstanding. |
-| P21 | partial | Radix/Lucide and browser accessibility checks; manual assistive technology/device and WCAG acceptance outstanding. |
-| P22 | partial | Unit and browser CI; full device/browser, real AI and authenticated multiplayer matrices outstanding. |
-| P23 | partial | Pages and Paint browser workflows; #365 review, backend pipeline and final release verification outstanding. |
-| P24 | partial | Normative spec and evidence register; independent final acceptance and complete documentation outstanding. |
+| P03 | partial | Engine entry and extracted primitives exist; decompose 3,525-line controller, reconcile #426, replace source-slicing tests.                                  |
+| P04 | partial | Typed UI command/state ports; finish explicit metadata/defaults, status, worker and engine boundaries.                                                       |
+| P05 | partial | Drawing tools exist; audit pixel fidelity, input latency, missing tools and shared parity.                                                                   |
+| P06 | partial | Selection/transforms exist; verify complex masks, off-canvas retention and repeated transforms.                                                              |
+| P07 | partial | Stable layer UI, commands and blends; verify persistence, compositing and shared schema/order.                                                               |
+| P08 | partial | Inpaint UI/local repair and private runner boundary; actual authorized Gemini/inference quality unverified.                                                  |
+| P09 | partial | Upscale UI, model cache, workers and results; real inference, SeedVR2 feasibility and memory tests outstanding.                                              |
+| P10 | partial | Recovery/IndexedDB/recent projects; unsaved guard, crash/quota/migrations and physical offline tests outstanding.                                            |
+| P11 | partial | Yjs raster foundation; shared metadata #427, schema, replay validation and checkpoint contract outstanding.                                                  |
+| P12 | open    | Authenticated durable rooms, private assets, server validation, backup and operation.                                                                        |
+| P13 | open    | Server-enforced roles, invites, expiry/revocation, upload consent and security tests.                                                                        |
+| P14 | open    | Awareness foundation only; share/join UI, participants, permissions and recovery UX.                                                                         |
+| P15 | open    | Connect actual Canvas commits to shared deterministic patches and render remote dirty regions.                                                               |
+| P16 | open    | Shared structure, transforms, text, selection, clone and immutable AI/resize results.                                                                        |
+| P17 | partial | Local-origin raster UndoManager; real shared undo/redo semantics, checkpoints and restart tests.                                                             |
+| P18 | partial | Client persistence/provider exists; durable server acknowledgement, offline replay and fresh-device restore outstanding.                                     |
+| P19 | partial | Shared compiled build and explicit offline launcher; physical Windows and offline parity outstanding.                                                        |
+| P20 | partial | Keyed lists/selectors/worker foundations; #351, measured budgets, 8M-pixel and long-session profiles outstanding.                                            |
+| P21 | partial | Radix/Lucide and browser accessibility checks; manual assistive technology/device and WCAG acceptance outstanding.                                           |
+| P22 | partial | Unit and browser CI; full device/browser, real AI and authenticated multiplayer matrices outstanding.                                                        |
+| P23 | partial | Pages and Paint browser workflows; #365 review, backend pipeline and final release verification outstanding.                                                 |
+| P24 | partial | Normative spec and evidence register; independent final acceptance and complete documentation outstanding.                                                   |
 
 ## Workstreams and requirements
 
 ### P01 — React UI completion (P0; partial)
 
 - P01.1 (partial): One React 19/TypeScript UI with selector-based Zustand UI state, Radix accessible dialogs/menus, Lucide icons, stable layer/recent row identity and no duplicated state. Canvas surface and status bar merged in #459 (Pages 47067534331, browser 47067534203). Header merged in #462 (Pages 47068623203, browser 47068622871). Tool palette merged in #464 (Pages 47070755482, browser 47070755421). Right sidebar merged in #465 (Pages 47072172797, browser 47072172735). Last legacy HTML import removed in #467 (Pages 47072796223, browser 47072796218; production 47073690668). The complete right sidebar now mounts in one root (#492). Runtime startup adapters, native bootstrap controls and the standalone fallback still remain. Canvas DOM is deliberately not hydrated, since the raster engine owns its pixels and transient geometry.
-- P01.2 (partial): Upscale action boundary merged in #432 (Pages 47053797677, browser 47053797960); subscribed model cache view merged in #435 (Pages 47054303289, browser 47054303256). Inpaint typed action boundary merged in #437 (Pages 47054779479, browser 47054779386). Inpaint subscribed form state merged in #438 (Pages 47055627662, browser 47055627596). Model-download progress/status/cancellation merged in #444 (Pages 47060022126, browser 47060022123). Inference dimensions, status and progress merged in #446 (Pages 47061012294, browser 47061012293). Inference options, SeedVR2 availability and Start/Cancel controls merged in #448 (Pages 47062503402, browser 47062503491). Upscale result preview and direct React actions merged in #452 (Pages 47065503334, browser 47065503340). Remaining: remove native bootstrap and form adapters after parity; preserve Export, new canvas, text, rename, all tool/property panels and project actions. Pages deployment is verified through #490; actual Windows/offline startup and AI inference are not yet verified.
+- P01.2 (partial): Upscale action boundary merged in #432 (Pages 47053797677, browser 47053797960); subscribed model cache view merged in #435 (Pages 47054303289, browser 47054303256). Inpaint typed action boundary merged in #437 (Pages 47054779479, browser 47054779386). Inpaint subscribed form state merged in #438 (Pages 47055627662, browser 47055627596). Model-download progress/status/cancellation merged in #444 (Pages 47060022126, browser 47060022123). Inference dimensions, status and progress merged in #446 (Pages 47061012294, browser 47061012293). Inference options, SeedVR2 availability and Start/Cancel controls merged in #448 (Pages 47062503402, browser 47062503491). Upscale result preview and direct React actions merged in #452 (Pages 47065503334, browser 47065503340). Remaining: remove native bootstrap and form adapters after parity; preserve Export, new canvas, text, rename, all tool/property panels and project actions. Pages deployment is verified through #492; actual Windows/offline startup and AI inference are not yet verified.
 - P01.3: Preserve floating/draggable Inpaint, mask editing while open, anchored Recent popup, paging, nested confirmations, busy guards, native file pickers/downloads, focus return, Escape, cancellation and error feedback. Test all flows in real browsers.
 - P01.3a (partial): Recent project typed open/remove commands merged in #439 (Pages 47055872816, browser 47055872833). Status and paging merged in #440 (Pages 47056576238, browser 47056576243). Close control merged in #442. Recent list, status and pagination merged in #454 (Pages 47065742681, browser 47065742624). Recovery settings merged in #455 (Pages 47066242719, browser 47066242825). Recent child relocation and separate rows mount handshake removed in #457 (Pages 47067032631, browser 47067032680); Recent list/body and dialog consolidated in #481 (Pages 47080888368, browser 47080888159). Native fallback is retained until P19 parity.
 
