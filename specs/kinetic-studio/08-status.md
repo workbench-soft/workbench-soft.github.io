@@ -8,19 +8,19 @@ VERIFIED относится только к указанному vertical slice.
 
 ## Подтверждённые изменения
 
-| PR | Задачи | Проверенный результат |
-| --- | --- | --- |
-| #356 | U03 | Точный ввод позиции/угла, выбор отдельной связи |
-| #359 | N02/U03 | Изолированное удаление детали и связи |
-| #363 | U02/E01 | Preact library, live search, категории, доступность, keyed controls |
+| PR   | Задачи  | Проверенный результат                                                           |
+| ---- | ------- | ------------------------------------------------------------------------------- |
+| #356 | U03     | Точный ввод позиции/угла, выбор отдельной связи                                 |
+| #359 | N02/U03 | Изолированное удаление детали и связи                                           |
+| #363 | U02/E01 | Preact library, live search, категории, доступность, keyed controls             |
 | #364 | E04/U04 | 120 с суммарного активного времени, pause исключён, reset/edit обновляют бюджет |
-| #366 | U03/E01 | Preact selection и физические свойства, сохранение focus/expanded state |
-| #368 | A01/U03 | Горячие клавиши только на canvas, сохранённый opt-out |
-| #369 | U03/N02 | Preact connection picker, сброс выбора удалённой другим игроком связи |
-| #371 | U03/N02 | Preact precise form, refresh незавершённого ввода после удалённой правки |
-| #373 | U04/E04 | Preact transport, server phase, Resume, timeout, keyboard parity |
+| #366 | U03/E01 | Preact selection и физические свойства, сохранение focus/expanded state         |
+| #368 | A01/U03 | Горячие клавиши только на canvas, сохранённый opt-out                           |
+| #369 | U03/N02 | Preact connection picker, сброс выбора удалённой другим игроком связи           |
+| #371 | U03/N02 | Preact precise form, refresh незавершённого ввода после удалённой правки        |
+| #373 | U04/E04 | Preact transport, server phase, Resume, timeout, keyboard parity                |
 
-#359–#373 merged; Games и Kinetic browser quality прошли для этих
+PR #359–#373 merged; Games и Kinetic browser quality прошли для этих
 проверенных PR. Production Games deployment #373: main SHA
 a1c5157b1a3285dc6b30797fd9802daedbee38c1, run 47041333404 success;
 Pages run 47041333603 success. #371: Games run 47039895919 deploy success.
@@ -34,23 +34,23 @@ idempotency, transaction history и права ещё не закрыты.
 
 ## Что остаётся
 
-| Пакет | Статус | Следующие обязательные результаты |
-| --- | --- | --- |
-| W01 | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
-| W02 | PARTIAL | Versioned domain/schema/protocol, migration, validation |
-| W03 | PARTIAL | Механические семейства, joints, catalogue target и тесты |
-| W04 | PARTIAL | Полная электрическая/пневматическая/field механика и тесты |
-| W05 | PARTIAL | 100 authored missions с независимой проверкой решений |
-| W06 | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus |
-| W07 | PARTIAL | Preact remaining panels, favorites, snap, multi-select, undo, step/replay |
-| W08 | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle |
-| W09 | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition |
-| W10 | OPEN | Versioned local projects, IndexedDB, import/export, recovery |
-| W11 | PARTIAL | Landing, tutorial, map, progression, platform parity |
-| W12 | OPEN | Authoring, validation, publish/fork, moderation |
-| W13 | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity |
-| W14 | PARTIAL | Auth/capability, abuse, fuzz, security/operations |
-| W15 | OPEN | Независимый полный acceptance, stress, rollback, live smoke |
+| Пакет | Статус  | Следующие обязательные результаты                                         |
+| ----- | ------- | ------------------------------------------------------------------------- |
+| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening       |
+| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation                   |
+| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты                  |
+| W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты                |
+| W05   | PARTIAL | 100 authored missions с независимой проверкой решений                     |
+| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus           |
+| W07   | PARTIAL | Preact remaining panels, favorites, snap, multi-select, undo, step/replay |
+| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle                |
+| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition        |
+| W10   | OPEN    | Versioned local projects, IndexedDB, import/export, recovery              |
+| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                      |
+| W12   | OPEN    | Authoring, validation, publish/fork, moderation                           |
+| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                     |
+| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                         |
+| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke               |
 
 ## Текущий стек и границы
 
