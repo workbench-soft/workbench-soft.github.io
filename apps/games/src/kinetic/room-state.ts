@@ -25,7 +25,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.signals = new Set(msg.signals ?? []);
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
-  updateCampaign(s);
+  updateCampaign(s, msg.roomCompleted);
   s.current.clear();
   s.targets.clear();
   for (const b of msg.live) {
