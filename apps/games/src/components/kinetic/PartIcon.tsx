@@ -1,8 +1,9 @@
-import { isLogicGate } from '../../shared/machine-logic-gates.ts';
+import { circuitLabel } from '../../shared/machine-circuit-label.ts';
 import { PARTS, type Kind } from '../../shared/machine.ts';
 
 export function PartIcon({ kind }: { kind: Kind }) {
   const p = PARTS[kind];
+  const label = circuitLabel(p.signal);
   const width = Math.min(76, p.w / 2);
   const height = Math.min(48, p.h / 2);
   return (
@@ -34,9 +35,9 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
       {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
-      {isLogicGate(p.signal) ? (
+      {label ? (
         <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">
-          {p.signal.toUpperCase()}
+          {label}
         </text>
       ) : null}
       {p.signal === 'sensor' ? (

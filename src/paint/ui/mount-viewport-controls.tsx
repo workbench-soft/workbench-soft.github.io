@@ -25,6 +25,7 @@ function mount(port: ViewportPort, status: EditorStatusPort) {
       />,
     ),
   );
+  port.claimReact?.();
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   return () => {
     unsubscribe();

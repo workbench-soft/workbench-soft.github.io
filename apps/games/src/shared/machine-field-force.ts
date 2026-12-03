@@ -33,7 +33,8 @@ const legacyFan: Profile = { kind: 'fan', range: 5.5, strength: 35, cone: 0.65, 
 
 export function fieldProfile(kind: Kind): Profile | undefined {
   return (
-    profiles[kind] ?? (PARTS[kind].field === 'magnet' ? legacyMagnet : PARTS[kind].field === 'fan' ? legacyFan : undefined)
+    profiles[kind] ??
+    (PARTS[kind].field === 'magnet' ? legacyMagnet : PARTS[kind].field === 'fan' ? legacyFan : undefined)
   );
 }
 
