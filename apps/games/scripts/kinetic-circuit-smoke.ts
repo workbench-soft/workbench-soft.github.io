@@ -29,9 +29,11 @@ export async function circuitSmoke(a: Page, b: Page) {
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#mission-jump button[type="submit"]').click();
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent?.startsWith('Power lab 101 /'));
+  await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1000000000100');
   const series = a.locator('#campaign-kind');
   const number = a.locator('#mission-number');
   await series.selectOption('training');
+  await a.waitForFunction(() => (document.getElementById('mission-number') as HTMLInputElement).max === '999999999997');
   await number.fill('999999999998');
   assert.equal(await number.evaluate((input: HTMLInputElement) => input.validity.rangeOverflow), true);
   await number.fill('42');
