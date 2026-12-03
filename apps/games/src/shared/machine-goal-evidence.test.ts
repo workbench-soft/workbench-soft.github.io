@@ -34,7 +34,6 @@ describe('Kinetic exact goal evidence', () => {
     }
     expect(matchesGoalEvidence(evidence, [event('wheel-a', 1), event('wheel-b', 3)], true)).toBe(false);
   });
-
   it('rejects unknown versions, invalid ranges, sparse and oversized rules', () => {
     expect(isGoalEvidence(evidence)).toBe(true);
     for (const rule of [
@@ -50,7 +49,6 @@ describe('Kinetic exact goal evidence', () => {
       expect(matchesGoalEvidence(rule, [], false)).toBe(false);
     }
   });
-
   it('checks real solver evidence rather than geometry alone', () => {
     const parts = [
       { id: 'ball', kind: 'ball' as const, x: 400, y: 100, a: 0 },
@@ -67,18 +65,13 @@ describe('Kinetic exact goal evidence', () => {
       goals: [{ ...goal, evidence: { schemaVersion: 1, sequence: [contact('beam')] } }],
     };
     expect(evaluateLevelGoals(level, live)).toBe(true);
-    expect(
-      evaluateLevelGoals(
-        level,
-        live.map((part) => ({ ...part })),
-      ),
-    ).toBe(false);
+    const preview = live.map((part) => ({ ...part }));
+    expect(evaluateLevelGoals(level, preview)).toBe(false);
     level.goals = [{ ...goal, evidence: { schemaVersion: 1, sequence: [contact('other-beam')] } }];
     expect(evaluateLevelGoals(level, live)).toBe(false);
     level.goals = [goal];
     expect(evaluateLevelGoals(level, live)).toBe(true);
   });
-
   it('invalidates accumulated completion after a forbidden event', () => {
     const parts = [{ id: 'ball', kind: 'ball' as const, x: 10, y: 10, a: 0 }];
     const live = bodies({ parts, links: [] });
