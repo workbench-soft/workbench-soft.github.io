@@ -2272,11 +2272,15 @@ function finishGesture(e, cancel = false) {
   }
   if (selections.has(g.kind)) {
     if (!cancel)
-      applySelection((c) => {
-        selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
-        c.fillStyle = '#fff';
-        c.fill();
-      }, g.mode, selectionFeatherRadius());
+      applySelection(
+        (c) => {
+          selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
+          c.fillStyle = '#fff';
+          c.fill();
+        },
+        g.mode,
+        selectionFeatherRadius(),
+      );
     else renderOverlay();
   } else if (cancel) {
     restore(g.documentBefore);
