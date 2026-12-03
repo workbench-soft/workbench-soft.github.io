@@ -3,10 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
 const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
-const helpers = engine.slice(
-  engine.indexOf('function hasUnsavedChanges('),
-  engine.indexOf('function bindActive('),
-);
+const helpers = engine.slice(engine.indexOf('function hasUnsavedChanges('), engine.indexOf('function bindActive('));
 
 function fixture() {
   const doc = { title: '' };

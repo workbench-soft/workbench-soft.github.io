@@ -78,12 +78,7 @@ import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
-let fileCommandPort,
-  viewportCommandPort,
-  layerControlsPort,
-  toolPalettePort,
-  propertyActionsPort,
-  advancedSettingsPort;
+let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
 function setAdvancedField(id, patch) {
   if (advancedSettingsPort) advancedSettingsPort.update(id, patch);
   else applyAdvancedField($(id), patch);
@@ -578,8 +573,7 @@ $('recoveryEnabled').onchange = () => {
     // The setting still applies for this tab.
   }
   if ($('recoveryEnabled').checked) {
-    if (recoveryIsCurrent())
-      recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
+    if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
     else scheduleRecovery();
   } else {
     autosave.cancel();
@@ -621,10 +615,8 @@ async function openProject(file, draftId = null) {
     const baseline = record?.baseline ? await decodeRecoveryState(record.baseline, draftId, pixels) : current;
     const past = [];
     const next = [];
-    for (const entry of (record?.undo || []).slice(-25))
-      past.push(await decodeRecoveryState(entry, draftId, pixels));
-    for (const entry of (record?.redo || []).slice(-25))
-      next.push(await decodeRecoveryState(entry, draftId, pixels));
+    for (const entry of (record?.undo || []).slice(-25)) past.push(await decodeRecoveryState(entry, draftId, pixels));
+    for (const entry of (record?.redo || []).slice(-25)) next.push(await decodeRecoveryState(entry, draftId, pixels));
     if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
     resetCanvas(current.width, current.height);
     restore(current);
@@ -976,8 +968,7 @@ function refreshCloneIndicators(updateHandles = true) {
   const diameter = ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.width : value('size');
   if (!cursor.hidden) placeCloneIndicator(cursor, p, diameter);
   if (!anchor.hidden) {
-    const sample =
-      p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
+    const sample = p && gesture?.kind === 'clone' ? { x: p.x + gesture.offset.x, y: p.y + gesture.offset.y } : source;
     placeCloneIndicator(anchor, sample, diameter);
   }
   const axisCursor = $('axisCursor');
@@ -1561,8 +1552,7 @@ function textCanvas(metadata) {
   c.translate(metadata.x, metadata.y);
   if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
   else c.scale(metadata.sx, metadata.sy);
-  c.font =
-    (metadata.italic ? 'italic ' : '') + (metadata.bold ? 'bold ' : '') + metadata.size + 'px ' + metadata.font;
+  c.font = (metadata.italic ? 'italic ' : '') + (metadata.bold ? 'bold ' : '') + metadata.size + 'px ' + metadata.font;
   c.fillStyle = metadata.color;
   c.textBaseline = 'top';
   metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
@@ -1751,8 +1741,7 @@ function moveTransform(g, p, preserve, bypass) {
   refreshTransformFrame();
 }
 function moveKeyboard(e) {
-  if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending)
-    return false;
+  if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending) return false;
   const key = e.key;
   const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
   const rotate = key === '[' || key === ']';
@@ -1873,9 +1862,7 @@ function start(e) {
   const handle = target.closest('[data-corner]');
   if (tool === 'inpaint') {
     if (!canEdit() || aiRequest) {
-      say(
-        aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.',
-      );
+      say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
       return;
     }
     const mode = $('inpaintMaskMode').value;
@@ -2159,10 +2146,7 @@ function finishGesture(e, cancel = false) {
   refreshCloneIndicators();
   if (g.kind === 'resize') {
     const changed =
-      g.target.x !== g.bounds.x ||
-      g.target.y !== g.bounds.y ||
-      g.target.w !== g.bounds.w ||
-      g.target.h !== g.bounds.h;
+      g.target.x !== g.bounds.x || g.target.y !== g.bounds.y || g.target.w !== g.bounds.w || g.target.h !== g.bounds.h;
     if (cancel || !changed) {
       restore(g.documentBefore);
       mc.clearRect(0, 0, mask.width, mask.height);
@@ -2449,15 +2433,7 @@ async function newImage() {
   if (!fields || generation !== documentGeneration || gesture || loadingProject) return;
   const w = Number(fields.width),
     h = Number(fields.height);
-  if (
-    !Number.isInteger(w) ||
-    !Number.isInteger(h) ||
-    w < 1 ||
-    h < 1 ||
-    w * h > maxPixels ||
-    w > 8192 ||
-    h > 8192
-  ) {
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > maxPixels || w > 8192 || h > 8192) {
     say('Enter a valid size, up to 8 megapixels.');
     return;
   }
@@ -3003,14 +2979,11 @@ function previewUpscale() {
   context.drawImage(source, 0, 0, canvas.width, canvas.height);
   canvas.hidden = false;
   $('upscalePreviewLabel').hidden = false;
-  $('upscalePreviewLabel').textContent = upscaleShowingOriginal
-    ? 'Preview: original image'
-    : 'Preview: enhanced image';
+  $('upscalePreviewLabel').textContent = upscaleShowingOriginal ? 'Preview: original image' : 'Preview: enhanced image';
   $('upscaleCompare').textContent = upscaleShowingOriginal ? 'Show enhanced' : 'Show original';
 }
 $('upscale').onclick = () => {
-  if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open)
-    return;
+  if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
   settleOpacity();
   space = false;
   setAltHeld(false);
@@ -3227,8 +3200,7 @@ $('upscaleForm').onsubmit = async (event) => {
           $('upscaleSave').hidden = false;
           $('upscaleCompare').hidden = false;
           $('upscaleUse').hidden = width * height > maxPixels;
-          $('upscaleStatus').textContent =
-            'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.';
+          $('upscaleStatus').textContent = 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.';
         } catch (error) {
           stopUpscale();
           discardUpscaleResult();
@@ -3244,8 +3216,7 @@ $('upscaleForm').onsubmit = async (event) => {
       if (upscaleJob !== job) return;
       stopUpscale();
       discardUpscaleResult();
-      $('upscaleStatus').textContent =
-        'The neural runtime could not start. Try another browser or smaller image.';
+      $('upscaleStatus').textContent = 'The neural runtime could not start. Try another browser or smaller image.';
     };
     worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
       pixels.buffer,
@@ -3379,12 +3350,7 @@ viewport.addEventListener('drop', (e) => {
   openFile(e.dataTransfer.files[0], true);
 });
 document.addEventListener('paste', (e) => {
-  if (
-    exporter.isOpen() ||
-    aiDialog.open ||
-    upscaleDialog.open ||
-    e.target.closest('input,textarea,[contenteditable]')
-  )
+  if (exporter.isOpen() || aiDialog.open || upscaleDialog.open || e.target.closest('input,textarea,[contenteditable]'))
     return;
   const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
   if (file) {
@@ -3503,13 +3469,7 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('keyup', (e) => {
   if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
-  if (
-    !e.target.closest('input,textarea,select,[contenteditable]') ||
-    gesture ||
-    altHeld ||
-    shiftHeld ||
-    commandHeld
-  )
+  if (!e.target.closest('input,textarea,select,[contenteditable]') || gesture || altHeld || shiftHeld || commandHeld)
     syncModifiers(e);
   refreshDragModifiers(e);
   if (e.code === 'Space') {
@@ -3552,9 +3512,10 @@ layerControlsPort = publishLayerControls(
   document,
   {
     actions: Object.fromEntries(
-      ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map(
-        (id) => [id, $(id).onclick],
-      ),
+      ['layerAdd', 'layerDuplicate', 'layerRename', 'layerDelete', 'layerMerge', 'layerUp', 'layerDown'].map((id) => [
+        id,
+        $(id).onclick,
+      ]),
     ),
     setBlend: setLayerBlend,
     setOpacity: setLayerOpacity,

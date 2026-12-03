@@ -36,10 +36,7 @@ describe('Paint smart object selection', () => {
   });
 
   it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {
-    const smart = engine.slice(
-      engine.indexOf('function smartSelect('),
-      engine.indexOf('function liftSelection('),
-    );
+    const smart = engine.slice(engine.indexOf('function smartSelect('), engine.indexOf('function liftSelection('));
     expect(smart).toContain('smart-selection-worker.js');
     expect(smart).not.toContain('flood(');
     expect(smart).not.toContain('scope');
@@ -75,10 +72,7 @@ describe('Paint selection interaction', () => {
   });
 
   it('invalidates pending AI selection when changing layers, including switching back', () => {
-    const layerCode = engine.slice(
-      engine.indexOf('function selectLayer('),
-      engine.indexOf('function moveLayer('),
-    );
+    const layerCode = engine.slice(engine.indexOf('function selectLayer('), engine.indexOf('function moveLayer('));
     const context = {
       gesture: null,
       loadingProject: false,
