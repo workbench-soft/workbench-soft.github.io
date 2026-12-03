@@ -1,0 +1,65 @@
+import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
+
+export function encodeRasterSource(canvas, cache) {
+  const source = cache?.record(canvas);
+  if (!source) return undefined;
+  return { bounds: source.bounds, matrix: source.matrix, png: source.canvas.toDataURL('image/png') };
+}
+
+export async function encodeRecoverySource(canvas, cache, pixels, encode) {
+  const source = cache?.record(canvas);
+  if (!source) return undefined;
+  if (!pixels.has(source.canvas)) pixels.set(source.canvas, pixels.size);
+  const { png } = await encode({ canvas: source.canvas });
+  return { bounds: source.bounds, matrix: source.matrix, png, pixelId: pixels.get(source.canvas) };
+}
+
+export function validateRasterSource(source, width, height, recovery) {
+  if (source === undefined) return;
+  const b = source?.bounds;
+  const m = source?.matrix;
+  const png = source?.png;
+  if (
+    !b ||
+    ![b.x, b.y, b.w, b.h].every(Number.isFinite) ||
+    b.x < 0 ||
+    b.y < 0 ||
+    b.w <= 0 ||
+    b.h <= 0 ||
+    b.x + b.w > width ||
+    b.y + b.h > height ||
+    !Array.isArray(m) ||
+    m.length !== 6 ||
+    !m.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e8) ||
+    (recovery
+      ? !(png instanceof Blob) || png.type !== 'image/png'
+      : typeof png !== 'string' || !png.startsWith('data:image/png;base64,'))
+  )
+    throw Error('Invalid original raster transform.');
+}
+
+export async function restoreRasterSource(item, source, width, height, options) {
+  const { cache, pixels, recovery, newLayer } = options;
+  if (!source || !cache) return;
+  const key = recovery && Number.isInteger(source.pixelId) ? source.pixelId : null;
+  let canvas = key === null ? null : pixels.get(key);
+  if (!canvas) {
+    reserveRecoveryPixels(pixels, width, height);
+    const bitmap = new Image();
+    const url = recovery ? URL.createObjectURL(source.png) : source.png;
+    try {
+      bitmap.src = url;
+      await bitmap.decode();
+      if (bitmap.naturalWidth !== width || bitmap.naturalHeight !== height)
+        throw Error('Incorrect original raster size.');
+      canvas = newLayer('', width, height).canvas;
+      canvas.getContext('2d').drawImage(bitmap, 0, 0);
+      if (key !== null) pixels.set(key, canvas);
+    } finally {
+      if (recovery) URL.revokeObjectURL(url);
+    }
+  }
+  if (canvas === item.canvas || canvas.width !== width || canvas.height !== height)
+    throw Error('Incorrect original raster reference.');
+  cache.restore(item.canvas, { canvas, bounds: source.bounds, matrix: source.matrix });
+}
