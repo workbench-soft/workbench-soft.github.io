@@ -23,6 +23,7 @@ import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
+import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
@@ -223,12 +224,11 @@ const maxLayerPixels = 32000000;
 const maxLayers = 32;
 let layers = [],
   activeId = 0,
-  nextLayerId = 1,
   ctx;
 let opacityEdit = null,
   loadingProject = false;
-let revision = Symbol(),
-  documentGeneration = Symbol();
+const documentRevisions = createDocumentRevisions();
+const layerFactory = createLayerFactory(makeCanvas);
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
 let recoveryId = makeProjectId(),
   projectName = 'Untitled',
@@ -240,13 +240,10 @@ const blendModes = new Set(layerBlends.map((option) => option.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
 const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
 function newLayer(name, w = image.width, h = image.height) {
-  const canvas = makeCanvas();
-  canvas.width = w;
-  canvas.height = h;
-  return { id: nextLayerId++, name, visible: true, locked: false, opacity: 1, blend: 'source-over', canvas };
+  return layerFactory.create(name, w, h);
 }
 const unsavedProject = createUnsavedProjectGuard({
-  getRevision: () => revision,
+  getRevision: () => documentRevisions.revision,
   isOpacityDirty: () => {
     const previous = opacityEdit?.layers.find((item) => item.id === activeId);
     return !!(previous && previous.opacity !== activeLayer().opacity);
@@ -279,7 +276,7 @@ function markSaved() {
   refreshDirtyState();
 }
 function documentState() {
-  return { layers: layers.slice(), activeId, revision, width: image.width, height: image.height };
+  return documentRevisions.capture(layers, activeId, image.width, image.height);
 }
 function bindActive() {
   ctx = activeLayer().canvas.getContext('2d', { willReadFrequently: true });
@@ -304,7 +301,7 @@ function prepareEdit() {
   return before;
 }
 function layerRoom() {
-  if (layers.length >= maxLayers || (layers.length + 1) * image.width * image.height > maxLayerPixels) {
+  if (!hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels)) {
     say('Layer limit reached for this canvas size.');
     return false;
   }
@@ -360,10 +357,10 @@ function moveLayer(id, targetId) {
 function renameLayer() {
   if (gesture || loadingProject) return;
   const layer = activeLayer();
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   requestLayerName(document, layer.name, (value) => {
     const name = normalizeLayerName(value);
-    if (!name || generation !== documentGeneration) return;
+    if (!name || generation !== documentRevisions.generation) return;
     changeLayers(() => {
       const current = layers.find((item) => item.id === layer.id);
       if (!current || current.name === name) return false;
@@ -426,7 +423,7 @@ function renderLayers(refreshActive = false) {
 function addLayer(canvas, name) {
   changeLayers(() => {
     if (!layerRoom()) return false;
-    const item = newLayer(name || 'Layer ' + nextLayerId);
+    const item = newLayer(name || layerFactory.nextName);
     if (canvas) item.canvas.getContext('2d').drawImage(canvas, 0, 0);
     layers = insertLayer(layers, activeId, item);
     activeId = item.id;
@@ -438,8 +435,7 @@ const layerControlCommands = {
     changeLayers(() => {
       if (!layerRoom()) return false;
       const original = activeLayer();
-      const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
-      delete item.objectSourceKey;
+      const item = layerFactory.duplicate(original);
       layers = insertLayer(layers, activeId, item);
       activeId = item.id;
     }),
@@ -544,8 +540,8 @@ const autosave = createAutosaveController({
     id: recoveryId,
     name: projectName,
     original: originalState,
-    generation: documentGeneration,
-    revision,
+    generation: documentRevisions.generation,
+    revision: documentRevisions.revision,
     activeId,
     past: history.past,
     next: history.next,
@@ -708,7 +704,7 @@ function remember(before) {
     originalState = before;
     recoveryView.update({ canReset: true });
   }
-  revision = Symbol();
+  documentRevisions.advance();
   history.remember(before, (states) => trimHistory(states, layers, undefined, undefined, rasterTransforms.retained));
   refreshHistory();
   refreshDirtyState();
@@ -719,8 +715,7 @@ function resetCanvas(w, h) {
   originalState = null;
   projectName = 'Untitled';
   recoveryView.update({ canReset: false });
-  documentGeneration = Symbol();
-  revision = Symbol();
+  documentRevisions.reset();
   for (const c of [image, overlay, layer, mask, snapshot]) {
     c.width = w;
     c.height = h;
@@ -757,7 +752,7 @@ function restore(state) {
     smartPickedLayer = null;
   }
   smartPickedLayer = null;
-  revision = state.revision;
+  documentRevisions.restore(state.revision);
   layers = state.layers.slice();
   for (const item of layers) {
     if (item.text) {
@@ -1574,10 +1569,11 @@ async function editText(create) {
         sy: 1,
       }
     : activeLayer().text;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const targetId = activeId;
   const fields = await requestEditorForm(document, textForm(previous));
-  if (!fields || gesture || loadingProject || generation !== documentGeneration || activeId !== targetId) return;
+  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId)
+    return;
   if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
   const { value, font } = fields;
   if (!value.trim()) return;
@@ -2389,7 +2385,7 @@ function invert() {
 function openFile(file, asLayer = false) {
   if (!file || !file.type.startsWith('image/')) return;
   if (gesture || loadingProject) return;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = async () => {
@@ -2400,7 +2396,7 @@ function openFile(file, asLayer = false) {
         say('Image too large. Maximum 8 megapixels and 8192 px per side.');
         return;
       }
-      if (gesture || loadingProject || generation !== documentGeneration) return;
+      if (gesture || loadingProject || generation !== documentRevisions.generation) return;
       if (asLayer) {
         const canvas = makeCanvas();
         canvas.width = image.width;
@@ -2413,7 +2409,7 @@ function openFile(file, asLayer = false) {
         return;
       }
       if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
-      if (generation !== documentGeneration || gesture || loadingProject) return;
+      if (generation !== documentRevisions.generation || gesture || loadingProject) return;
       resetCanvas(w, h);
       ctx.drawImage(img, 0, 0);
       renderDocument();
@@ -2433,9 +2429,9 @@ function openFile(file, asLayer = false) {
 }
 async function newImage() {
   if (gesture || loadingProject) return;
-  const generation = documentGeneration;
+  const generation = documentRevisions.generation;
   const fields = await requestEditorForm(document, canvasForm(maxPixels));
-  if (!fields || generation !== documentGeneration || gesture || loadingProject) return;
+  if (!fields || generation !== documentRevisions.generation || gesture || loadingProject) return;
   const w = Number(fields.width),
     h = Number(fields.height);
   if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > maxPixels || w > 8192 || h > 8192) {
@@ -2443,7 +2439,7 @@ async function newImage() {
     return;
   }
   if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
-  if (generation !== documentGeneration || gesture || loadingProject) return;
+  if (generation !== documentRevisions.generation || gesture || loadingProject) return;
   resetCanvas(w, h);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, w, h);
