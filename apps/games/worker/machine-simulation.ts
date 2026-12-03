@@ -75,7 +75,6 @@ export class MachineSimulation {
           this.won = true;
           this.stop();
           hooks.victory();
-          hooks.changed();
           return;
         }
       }
@@ -92,7 +91,7 @@ export class MachineSimulation {
 
   stop() {
     if (this.running) this.elapsed = Math.min(RUN_LIMIT_MS, this.elapsed + Math.max(0, Date.now() - this.started));
-    clearInterval(this.timer);
+    if (this.timer !== null) clearInterval(this.timer);
     this.timer = null;
     this.running = false;
   }
