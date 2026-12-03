@@ -1,15 +1,28 @@
 import { blendMaskedPixel } from './pixel-blending.js';
 
-export function canMergeDown(layers, activeId) {
-  const index = layers.findIndex((layer) => layer.id === activeId);
-  if (index <= 0) return false;
-  return [layers[index - 1], layers[index]].every(
-    (layer) => layer.visible && !layer.locked && layer.blend === 'source-over',
+// Merging flattens the visible document, so refuse to discard retained off-canvas content.
+function hasHiddenContent(layer, getBounds) {
+  const b = getBounds?.(layer.canvas);
+  const epsilon = 1e-6;
+  return (
+    b &&
+    (b.x < -epsilon ||
+      b.y < -epsilon ||
+      b.x + b.w > layer.canvas.width + epsilon ||
+      b.y + b.h > layer.canvas.height + epsilon)
   );
 }
 
-export function mergeDown(layers, activeId, makeCanvas) {
-  if (!canMergeDown(layers, activeId)) return null;
+export function canMergeDown(layers, activeId, getBounds = undefined) {
+  const index = layers.findIndex((layer) => layer.id === activeId);
+  if (index <= 0) return false;
+  return [layers[index - 1], layers[index]].every(
+    (layer) => layer.visible && !layer.locked && layer.blend === 'source-over' && !hasHiddenContent(layer, getBounds),
+  );
+}
+
+export function mergeDown(layers, activeId, makeCanvas, getBounds = undefined) {
+  if (!canMergeDown(layers, activeId, getBounds)) return null;
   const index = layers.findIndex((layer) => layer.id === activeId);
   const lower = layers[index - 1];
   const upper = layers[index];
@@ -21,7 +34,9 @@ export function mergeDown(layers, activeId, makeCanvas) {
     ctx.globalAlpha = layer.opacity;
     ctx.drawImage(layer.canvas, 0, 0);
   }
-  const merged = { ...lower, canvas, opacity: 1, text: null };
+  const merged = { ...lower, canvas, opacity: 1, text: null, objectLayer: false };
+  // A flattened composite is no longer the isolated smart object from either layer.
+  delete merged.objectOrigin;
   const next = layers.slice();
   next.splice(index - 1, 2, merged);
   return { layers: next, activeId: merged.id };
