@@ -68,6 +68,16 @@ export class MachineSimulation {
       hooks.changed();
       return;
     }
+    if (this.clock.overloaded()) {
+      console.warn('KINETIC_RUN_OVERLOAD', { pendingTicks: this.clock.pendingSteps });
+      this.stop();
+      hooks.broadcast({
+        t: 'notice',
+        message: 'Simulation paused due to server overload. Resume or simplify the machine.',
+      });
+      hooks.changed();
+      return;
+    }
     const pending = this.clock.pendingSteps;
     const steps = this.clock.stepsForFrame();
     for (let i = 0; i < steps; i++) {
