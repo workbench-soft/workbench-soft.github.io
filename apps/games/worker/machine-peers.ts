@@ -1,8 +1,6 @@
 import type { Command } from '../src/shared/machine-commands.ts';
-
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
 
 export class MachinePeers {
@@ -74,8 +72,8 @@ export class MachinePeers {
   }
 
   send(value: unknown, ws?: WebSocket) {
-    if (ws) ws.send(JSON.stringify(value));
-    else this.broadcast(value);
+    if (!ws) this.broadcast(value);
+    else if (activePeer(ws)) ws.send(JSON.stringify(value));
   }
 
   disconnect(ws: WebSocket) {
