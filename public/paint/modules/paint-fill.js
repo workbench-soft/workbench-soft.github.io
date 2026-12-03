@@ -6,6 +6,10 @@ export function sampledColor(pixel) {
 }
 
 // Limit the temporary fill raster to matching pixels inside the selection bounds.
+/**
+ * @param {{ x: number, y: number, w: number, h: number } | null} [selection]
+ * @param {Uint8ClampedArray | null} [coverage]
+ */
 export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, selection = null, coverage = null) {
   const limit = selection ?? { x: 0, y: 0, w, h };
   const allowed = selection
