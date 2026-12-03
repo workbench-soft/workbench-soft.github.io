@@ -52,6 +52,7 @@ function fixture(defer = false) {
       createProjectEncoder,
       window: { removeEventListener: () => {} },
       warnBeforeUnload: () => {},
+      writeRecoveryProject: (store: { put: (record: object) => unknown }, record: object) => store.put(record),
       $: () => enabled,
       setTimeout: schedule,
       clearTimeout: () => {},
