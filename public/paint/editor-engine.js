@@ -49,6 +49,7 @@ import {
   featherMask,
 } from './modules/inpaint-mask.js';
 import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
+import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
 import { upscalePlan } from './modules/upscale-plan.js';
 import { extendTransparentRgb } from './modules/upscale-alpha.js';
@@ -2454,8 +2455,9 @@ const aiDialog = createInpaintDialogPort(nativeAiDialog, $('aiTitle'));
 let aiRequest = null;
 let aiFloating = false;
 let aiStatusRequest = null;
+const aiFormState = createInpaintFormState((state) => renderNativeInpaintForm($, state));
 function aiStatus(message) {
-  $('aiStatus').textContent = message;
+  aiFormState.update({ status: message });
 }
 function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
   return new Promise((resolve, reject) => {
@@ -2502,19 +2504,6 @@ function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto'
     }
   });
 }
-function updateAiMode() {
-  const gemini = $('aiMode').value === 'gemini';
-  $('aiPromptField').hidden = !gemini;
-  $('aiBlendField').hidden = $('aiMode').value === 'local';
-  $('aiPrompt').required = gemini;
-  $('aiModeGuide').textContent = gemini
-    ? 'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.'
-    : $('aiMode').value === 'texture'
-      ? 'Copy a matching intact background patch when available; otherwise blend nearby colors. Nothing is uploaded.'
-      : 'Reconstruct simple backgrounds from surrounding pixels. No upload or account required. Not prompt-based.';
-  $('aiGenerate').textContent = gemini ? 'Generate' : 'Repair';
-  $('aiGenerate').disabled = Boolean(aiRequest) || (gemini && $('aiGeminiOption').disabled);
-}
 function openAi(floating = false) {
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
   if (!canEdit()) {
@@ -2527,13 +2516,14 @@ function openAi(floating = false) {
     say('Select an area, then choose AI fill.');
     return;
   }
-  aiStatus('');
-  $('aiMode').value = 'local';
-  $('aiMode').disabled = false;
-  $('aiBlend').disabled = false;
-  $('aiGeminiOption').disabled = true;
-  $('aiGeminiOption').hidden = location.hostname !== '127.0.0.1';
-  updateAiMode();
+  aiFormState.update({
+    mode: 'local',
+    busy: false,
+    status: '',
+    geminiAvailable: false,
+    geminiVisible: location.hostname === '127.0.0.1',
+    geminiReason: '',
+  });
   space = false;
   setAltHeld(false);
   aiFloating = floating === true;
@@ -2552,16 +2542,16 @@ function openAi(floating = false) {
       if (!response.ok || !(await response.json()).available)
         throw new Error('Start the local Paint launcher with the shared Workbench runner token from the vault.');
       if (aiStatusRequest === controller && aiDialog.open) {
-        $('aiGeminiOption').disabled = false;
-        if (!aiRequest) {
-          if (aiFloating && $('aiMode').value === 'local') $('aiMode').value = 'gemini';
-          updateAiMode();
-        }
+        const { mode } = aiFormState.getSnapshot();
+        aiFormState.update({
+          geminiAvailable: true,
+          mode: !aiRequest && aiFloating && mode === 'local' ? 'gemini' : mode,
+        });
       }
     })
     .catch((error) => {
       if (aiStatusRequest === controller && aiDialog.open)
-        $('aiGeminiOption').title = error.message || 'Private Gemini is unavailable.';
+        aiFormState.update({ geminiReason: error.message || 'Private Gemini is unavailable.' });
     })
     .finally(() => {
       if (aiStatusRequest === controller) aiStatusRequest = null;
@@ -2572,9 +2562,7 @@ function cancelAi() {
   aiStatusRequest = null;
   if (aiRequest) aiRequest.abort();
   aiRequest = null;
-  $('aiPrompt').disabled = false;
-  $('aiMode').disabled = false;
-  $('aiBlend').disabled = false;
+  aiFormState.update({ busy: false });
   aiDialog.close();
 }
 $('inpaintOpen').onclick = () => openAi(true);
@@ -2593,22 +2581,19 @@ nativeAiDialog.addEventListener('cancel', (event) => {
   cancelAi();
 });
 async function generateInpaint() {
-  if (aiRequest || gesture || $('aiGenerate').disabled) return;
+  const form = aiFormState.getSnapshot();
+  if (aiRequest || gesture || form.generateDisabled) return;
   if (!selected || !selectionBounds) {
     aiStatus('Paint a mask first.');
     return;
   }
-  const gemini = $('aiMode').value === 'gemini';
-  const prompt = $('aiPrompt').value.trim();
-  if (gemini && (!prompt || $('aiGeminiOption').disabled || location.hostname !== '127.0.0.1')) return;
+  const gemini = form.mode === 'gemini';
+  const prompt = form.prompt.trim();
+  if (gemini && (!prompt || !form.geminiAvailable || location.hostname !== '127.0.0.1')) return;
   const controller = new AbortController();
   aiRequest = controller;
-  $('aiGenerate').disabled = true;
-  $('aiPrompt').disabled = true;
-  $('aiMode').disabled = true;
-  $('aiBlend').disabled = true;
-  const blend = $('aiBlend').value;
-  aiStatus('Preparing selected region…');
+  const blend = form.blend;
+  aiFormState.update({ busy: true, status: 'Preparing selected region…' });
   try {
     settleOpacity();
     const beforeState = documentState(),
@@ -2622,7 +2607,7 @@ async function generateInpaint() {
       aiFloating && value('inpaintFeather') > 0
         ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
         : selection.data;
-    const texture = $('aiMode').value === 'texture';
+    const texture = form.mode === 'texture';
     const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
     const side = Math.max(bounds.width, bounds.height) + pad * 2;
     const x = gemini ? Math.floor(bounds.left + bounds.width / 2 - side / 2) : Math.max(0, bounds.left - pad);
@@ -2738,16 +2723,21 @@ async function generateInpaint() {
   } finally {
     if (aiRequest === controller) {
       aiRequest = null;
-      $('aiPrompt').disabled = false;
-      $('aiMode').disabled = false;
-      $('aiBlend').disabled = false;
-      updateAiMode();
+      aiFormState.update({ busy: false });
     }
   }
 }
 // Native and React forms invoke the same engine actions without copying DOM handlers.
-const inpaintActions = { updateMode: updateAiMode, cancel: cancelAi, generate: generateInpaint };
-$('aiMode').onchange = inpaintActions.updateMode;
+const inpaintActions = {
+  setMode: (mode) => aiFormState.setField('mode', mode),
+  setBlend: (blend) => aiFormState.setField('blend', blend),
+  setPrompt: (prompt) => aiFormState.setField('prompt', prompt),
+  cancel: cancelAi,
+  generate: generateInpaint,
+};
+$('aiMode').onchange = (event) => inpaintActions.setMode(event.target.value);
+$('aiBlend').onchange = (event) => inpaintActions.setBlend(event.target.value);
+$('aiPrompt').oninput = (event) => inpaintActions.setPrompt(event.target.value);
 $('aiCancel').onclick = inpaintActions.cancel;
 $('aiForm').onsubmit = (event) => {
   event.preventDefault();
@@ -3540,7 +3530,7 @@ layerControlsPort = publishLayerControls(
   },
   layerControlState(),
 );
-aiDialog.publish(document, inpaintActions);
+aiDialog.publish(document, inpaintActions, aiFormState);
 upscaleDialog.publish(document, closeUpscale, upscaleActions, { ...modelView, activate: modelAction });
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
 advancedSettingsPort = bindAdvancedSettings(document);

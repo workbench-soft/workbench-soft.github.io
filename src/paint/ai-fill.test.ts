@@ -5,6 +5,7 @@ import { aiSelectionBounds, samePixels, blendMaskedPixel } from '../../public/pa
 import { seamRadius, matchInpaintSeam } from '../../public/paint/modules/inpaint-seam.js';
 import { localInpaint } from '../../public/paint/modules/inpaint.js';
 import { createInpaintDialogPort } from '../../public/paint/modules/inpaint-dialog-port.js';
+import { createInpaintFormState, renderNativeInpaintForm } from '../../public/paint/modules/inpaint-form-state.js';
 
 const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 describe('Paint AI fill', () => {
@@ -64,6 +65,8 @@ describe('Paint AI fill', () => {
     const api = runInNewContext(code + '({ openAi, cancelAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,
+      createInpaintFormState,
+      renderNativeInpaintForm,
       gesture: null,
       touches: new Map(),
       loadingProject: false,
@@ -222,6 +225,8 @@ describe('Paint AI fill', () => {
     const api = runInNewContext(code + '({ openAi });', {
       $: (key: keyof typeof fields) => fields[key],
       createInpaintDialogPort,
+      createInpaintFormState,
+      renderNativeInpaintForm,
       gesture: null,
       touches: new Map(),
       loadingProject: false,

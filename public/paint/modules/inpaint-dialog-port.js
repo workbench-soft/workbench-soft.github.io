@@ -34,14 +34,14 @@ export function createInpaintDialogPort(native, title) {
       state = null;
       view(null);
     },
-    publish(target, actions) {
+    publish(target, actions, formState) {
       const register = (show) => {
         if (view || native.open) return false;
         view = show;
         return true;
       };
       target.addEventListener('paint:request-inpaint-dialog', (event) =>
-        event.detail?.({ register, actions, cancel: actions.cancel }),
+        event.detail?.({ register, actions, formState, cancel: actions.cancel }),
       );
       target.dispatchEvent(new Event('paint:inpaint-dialog-ready'));
     },
