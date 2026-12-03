@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PARTS, isPart, type Kind, type Part } from './machine.ts';
-import {
-  instanceParameters,
-  instanceParameterValue,
-  validInstanceParameter,
-} from './machine-instance-parameters.ts';
+import { instanceParameters, instanceParameterValue, validInstanceParameter } from './machine-instance-parameters.ts';
 import { copyPart, partSignature } from './machine-part-settings.ts';
 
 const part = (kind: Kind): Part => ({ id: 'fixture', kind, x: 0, y: 0, a: 0 });
