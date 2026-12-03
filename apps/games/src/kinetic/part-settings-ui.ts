@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
-import { DEFAULT_DELAY_TICKS, validPartSettings } from '../shared/machine-part-settings.ts';
+import { validPartSettings } from '../shared/machine-part-settings.ts';
+import { instanceParameters, instanceParameterValue } from '../shared/machine-instance-parameters.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
@@ -9,8 +10,10 @@ import { el } from './dom.ts';
 const rendered = new WeakMap<EditorState, string>();
 const editable = (s: EditorState, part: Part) =>
   s.connected && s.phase === 'edit' && !s.running && !locked(part.id) && s.member?.role !== 'viewer';
-const initialValue = (part: Part) =>
-  part.kind === 'manualSwitch' ? Number(part.switchOn ?? false) : (part.delayTicks ?? DEFAULT_DELAY_TICKS);
+const initialValue = (part: Part) => {
+  const parameter = instanceParameters(part.kind)[0];
+  return parameter ? Number(instanceParameterValue(part, parameter)) : undefined;
+};
 
 export function updatePartSettings(s: EditorState) {
   const part = s.design.parts.find((p) => p.id === s.selected);
@@ -21,6 +24,7 @@ export function updatePartSettings(s: EditorState) {
     return;
   }
   const initial = initialValue(part);
+  if (initial === undefined) return;
   const enabled = editable(s, part);
   const key = JSON.stringify([part.id, kind, initial, enabled]);
   if (rendered.get(s) === key) return;
