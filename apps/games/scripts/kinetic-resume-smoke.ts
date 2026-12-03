@@ -20,4 +20,5 @@ export async function resumeSmoke(page: Page) {
   await connected();
   assert.equal(new URL(page.url()).searchParams.get('room'), room);
   assert.equal(await page.locator('#count').textContent(), count);
+  await memberSmoke(page);
 }
