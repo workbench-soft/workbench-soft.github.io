@@ -23,6 +23,7 @@ export function createInpaintFormState(renderNative) {
     geminiVisible: false,
     geminiReason: '',
   });
+  renderNative(state);
   const listeners = new Set();
   function update(patch) {
     if (Object.keys(patch).every((key) => Object.is(state[key], patch[key]))) return;
