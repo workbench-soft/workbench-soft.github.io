@@ -7,50 +7,47 @@ import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts'
 import { restoreCheckpoint, saveCheckpoint } from './machine-checkpoint-storage.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import { RoomCampaign } from './machine-room-campaign.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
   readonly sim = new MachineSimulation();
+  readonly campaign = new RoomCampaign();
   private receipts: journal.EditReceipt[] = [];
-
   constructor(private readonly storage: RoomStorage) {}
-
   get record() {
     return this.current;
   }
-
   async load() {
     this.current = await loadRoom(this.storage);
+    await this.campaign.load(this.storage, this.current);
     const entries = await this.storage.get([journal.RECEIPTS_KEY, journal.MEMBER_RECEIPTS_KEY]);
     this.receipts = journal.readReceiptJournals(entries, this.current.rev);
     this.sim.reset(this.current.design);
     this.sim.won = this.current.won;
     await restoreCheckpoint(this.storage, this.current, this.sim);
   }
-
   async checkpoint() {
     await saveCheckpoint(this.storage, this.current, this.sim);
   }
-
   async pause() {
     this.sim.stop();
     await this.checkpoint();
   }
-
   private async commit(next: RoomRecord, receipt?: journal.EditReceipt) {
     const receipts = receipt ? journal.appendReceipt(this.receipts, receipt) : undefined;
-    await saveRoom(this.storage, next, receipts);
+    const campaign = next.won ? this.campaign.next(next.level) : undefined;
+    await saveRoom(this.storage, next, receipts, campaign);
+    if (campaign) this.campaign.accept(campaign);
     this.current = next;
     if (receipts) this.receipts = receipts;
   }
-
   private async resetTo(next: RoomRecord, receipt?: journal.EditReceipt) {
     // Freeze the old run while storage is pending. Do not discard it before commit.
     this.sim.stop();
     await this.commit(next, receipt);
     this.sim.reset(next.design);
   }
-
   async edit(msg: Command, receipt?: journal.EditReceipt) {
     if (this.sim.running) return false;
     const design = structuredClone(this.current.design);
@@ -58,7 +55,6 @@ export class MachineRoomSession {
     await this.resetTo({ ...this.current, design, rev: this.current.rev + 1, won: false }, receipt);
     return true;
   }
-
   async versionedEdit(
     envelope: editProtocol.EditEnvelope,
     actorId?: string,
@@ -81,12 +77,11 @@ export class MachineRoomSession {
     if (!(await this.edit(envelope.edit, receipt))) return reject('invalid');
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
-
   transport(msg: Command, hooks: RunHooks) {
     return transportRoom(this, msg, hooks, (next) => this.resetTo(next));
   }
-
   async victory() {
+    if (this.current.won) return;
     try {
       await this.commit({ ...this.current, rev: this.current.rev + 1, won: true });
     } catch (error) {

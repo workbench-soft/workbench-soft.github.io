@@ -30,6 +30,9 @@ export async function transmissionSmoke(a: Page, b: Page) {
     assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]').includes(-19)));
     assert.match((await page.locator('#campaign-progress').textContent()) ?? '', /missions completed on this device/);
   }
+  const shared = (await a.locator('#campaign-progress').textContent())?.match(/(\d+) missions completed in this room/);
+  assert.ok(shared && Number(shared[1]) > 0);
+  assert.match((await b.locator('#campaign-progress').textContent()) ?? '', new RegExp(shared[0]));
   assert.equal(await a.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await b.locator('#goal-progress').textContent(), '1 / 1 objectives complete');
   assert.equal(await hint.evaluate((node) => (node as HTMLDetailsElement).open), true);
@@ -44,4 +47,5 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.locator('#victory').waitFor({ state: 'hidden' });
   await b.locator('#victory').waitFor({ state: 'hidden' });
   await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-20');
+  assert.match((await b.locator('#campaign-progress').textContent()) ?? '', new RegExp(shared[0]));
 }

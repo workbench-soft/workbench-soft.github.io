@@ -92,6 +92,7 @@ export class MachineRoom extends DurableObject<Env> {
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
 
   private sendState(ws?: WebSocket) {
-    this.peers.send(roomState(this.session.record, this.session.sim, this.peers.sockets().length), ws);
+    const { record, sim, campaign } = this.session;
+    this.peers.send(roomState(record, sim, this.peers.sockets().length, campaign.count), ws);
   }
 }
