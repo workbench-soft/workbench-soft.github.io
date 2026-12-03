@@ -26,7 +26,7 @@ export async function restoreCheckpoint(storage: RoomStorage, record: RoomRecord
   const saved = checkpoint.decodeCheckpoint(value);
   try {
     if (!saved || !(await checkpoint.matchesCheckpoint(saved, record))) throw new Error('Incompatible checkpoint');
-    const live = replayRun(record.design, record.level, saved.tick);
+    const live = replayRun(record.design, record.level, saved.tick, saved.switchEvents);
     sim.restore(live, saved);
     sim.recoveryNotice = 'Run restored from the last saved checkpoint. Resume when ready.';
   } catch {
