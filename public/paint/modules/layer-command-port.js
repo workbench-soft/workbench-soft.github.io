@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 // Stable row snapshots let React skip unaffected layer rows and thumbnails.
 /**
  * @typedef {{id: number, name: string, visible: boolean, locked: boolean, canvas: object, active: boolean, version: number}} LayerRow
@@ -59,8 +61,7 @@ export function publishLayerPort(target, actions) {
       return () => listeners.delete(listener);
     },
   };
-  target.addEventListener('paint:request-layer-port', (event) => event.detail?.(port));
-  target.dispatchEvent(new Event('paint:layer-port-ready'));
+  registerPaintPort(target, 'layer-port', port);
   return {
     update(layers, activeId, refreshActive) {
       if (!presentation.update(layers, activeId, refreshActive)) return;

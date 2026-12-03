@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createPropertyActions, propertyActionIds } from '../../../public/paint/modules/property-actions-port.js';
 
@@ -25,7 +26,7 @@ describe('Paint property actions', () => {
     binding.update('liftCut', { disabled: true });
     binding.publish(commands);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-property-actions', { detail: receive }));
+    awaitPaintPort(target, 'property-actions', receive);
     const port = receive.mock.calls[0][0];
     const before = port.getState();
     expect(before.addGuide.label).toBe('Add guide');

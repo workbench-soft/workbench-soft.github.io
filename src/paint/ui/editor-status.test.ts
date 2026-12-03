@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { createEditorStatus } from '../../../public/paint/modules/editor-status.js';
 
 describe('Paint editor status', () => {
@@ -10,7 +11,7 @@ describe('Paint editor status', () => {
     const target = new EventTarget();
     view.publish(target);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-editor-status', { detail: receive }));
+    awaitPaintPort(target, 'editor-status', receive);
     const port = receive.mock.calls[0][0];
     expect(port.getValue('dimensions')).toBe('960 × 600 px');
     const dimensions = vi.fn();

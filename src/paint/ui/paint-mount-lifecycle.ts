@@ -1,3 +1,18 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+
+const directPorts = new Set([
+  'file-port',
+  'viewport-port',
+  'editor-status',
+  'tool-palette',
+  'layer-controls',
+  'layer-port',
+  'tool-settings',
+  'advanced-settings',
+  'property-actions',
+  'property-presentation',
+]);
+
 type Dispose = () => void;
 
 // A persisted page remains live in the back/forward cache.
@@ -27,8 +42,10 @@ export function connectPaintPort<T>(
   let attached = false;
   let disposed = false;
   let cleanup: Dispose | void;
+  let disconnect: Dispose | undefined;
   const stop = onPaintPageExit(lifetime, () => {
     disposed = true;
+    disconnect?.();
     target.removeEventListener(ready, request);
     cleanup?.();
   });
@@ -44,49 +61,12 @@ export function connectPaintPort<T>(
       target.dispatchEvent(new CustomEvent('paint:request-' + name, { detail: receive }));
     }
   }
-  target.addEventListener(ready, request);
-  request();
-  return stop;
-}
-
-/** Attach a root once all of its typed engine ports are available, in any order. */
-export function connectPaintPorts<Ports extends object>(
-  target: EventTarget,
-  lifetime: EventTarget,
-  names: { [K in keyof Ports]: string },
-  mount: (ports: Ports) => Dispose | void,
-): Dispose {
-  const keys = Object.keys(names) as (keyof Ports)[];
-  const ports: Partial<Ports> = {};
-  const remaining = new Set(keys);
-  const stops: Dispose[] = [];
-  let disposed = false;
-  let mounted = false;
-  let cleanup: Dispose | void;
-  const stop = onPaintPageExit(lifetime, () => {
-    disposed = true;
-    for (const disconnect of stops) disconnect();
-    cleanup?.();
-  });
-  function ready() {
-    if (disposed || mounted || remaining.size) return;
-    mounted = true;
-    cleanup = mount(ports as Ports);
-    if (disposed) cleanup?.();
-  }
-  function connect<K extends keyof Ports>(key: K) {
-    const disconnect = connectPaintPort<Ports[K]>(target, lifetime, names[key], (port) => {
-      ports[key] = port;
-      remaining.delete(key);
-      ready();
-    });
+  if (directPorts.has(name)) {
+    disconnect = awaitPaintPort<T>(target, name, receive);
     if (disposed) disconnect();
-    else stops.push(disconnect);
+  } else {
+    target.addEventListener(ready, request);
+    request();
   }
-  for (const key of keys) {
-    if (disposed) break;
-    connect(key);
-  }
-  ready();
   return stop;
 }

@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 // Publish only changes to controls, never the raster or gesture state.
 /**
  * @typedef {{blend: string, opacity: number, canDelete: boolean, canMerge: boolean, canMoveUp: boolean, canMoveDown: boolean}} LayerControlsState
@@ -16,9 +18,7 @@ export function publishLayerControls(target, commands, initial) {
       return () => listeners.delete(listener);
     },
   };
-  const request = (event) => event.detail?.(port);
-  target.addEventListener('paint:request-layer-controls', request);
-  target.dispatchEvent(new Event('paint:layer-controls-ready'));
+  const unregister = registerPaintPort(target, 'layer-controls', port);
   return {
     update(next) {
       if (Object.keys(next).every((key) => next[key] === state[key])) return;
@@ -26,7 +26,7 @@ export function publishLayerControls(target, commands, initial) {
       for (const listener of listeners) listener(state);
     },
     destroy() {
-      target.removeEventListener('paint:request-layer-controls', request);
+      unregister();
       listeners.clear();
     },
   };

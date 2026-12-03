@@ -1,3 +1,4 @@
+import { registerPaintPort } from './paint-port-registry.js';
 import { colorSetting, initialToolState, normalizeRange, rangeSettings, toggleSettings } from './tool-settings.js';
 
 export function bindToolSettings(target, refreshSize, storage) {
@@ -56,7 +57,6 @@ export function bindToolSettings(target, refreshSize, storage) {
       return () => listeners.delete(listener);
     },
   };
-  target.addEventListener('paint:request-tool-settings', (event) => event.detail?.(port));
-  target.dispatchEvent(new Event('paint:tool-settings-ready'));
+  registerPaintPort(target, 'tool-settings', port);
   return port;
 }

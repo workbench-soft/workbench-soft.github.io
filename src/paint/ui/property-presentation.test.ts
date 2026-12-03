@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createPropertyPresentation,
@@ -43,7 +44,7 @@ describe('Paint property presentation', () => {
     const target = new EventTarget();
     view.publish(target);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-property-presentation', { detail: receive }));
+    awaitPaintPort(target, 'property-presentation', receive);
     const port = receive.mock.calls[0][0];
     const listener = vi.fn();
     const stop = port.subscribe(listener);

@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { publishToolPalette } from '../../../public/paint/modules/tool-palette-port.js';
 import { toolGroups, toolShortcut } from './tool-palette-items';
@@ -18,7 +19,7 @@ describe('Paint tool palette', () => {
     const commands = { activate: vi.fn(), upscale: vi.fn() };
     const published = publishToolPalette(target, commands, 'brush');
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-tool-palette', { detail: receive }));
+    awaitPaintPort(target, 'tool-palette', receive);
     const port = receive.mock.calls[0][0];
     const listener = vi.fn();
     const stop = port.subscribe(listener);
