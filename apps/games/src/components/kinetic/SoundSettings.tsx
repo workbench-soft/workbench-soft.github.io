@@ -22,6 +22,7 @@ export function SoundSettings({ enabled, available, volume, onToggle, onVolume }
         max="100"
         step="5"
         value={volume}
+        aria-label="Sound volume"
         aria-valuetext={volume + '%'}
         disabled={!available}
         onInput={(event) => onVolume(Number(event.currentTarget.value))}
