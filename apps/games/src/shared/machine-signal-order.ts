@@ -11,8 +11,11 @@ export type SignalNode = {
 export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[] {
   const byId = new Map(entries.filter(({ model }) => PARTS[model.kind].signal).map((entry) => [entry.model.id, entry]));
   const valid = links.filter(({ from, to, type }) => type === 'wire' && byId.has(from) && byId.has(to));
-  const { incoming, outgoing } = signalEdges(valid);
-  const indegree = new Map([...byId.keys()].map((id) => [id, incoming.get(id)?.length ?? 0]));
+  const { incoming } = signalEdges(valid);
+  const { outgoing, incoming: dependencies } = signalEdges(
+    valid.filter(({ to }) => PARTS[byId.get(to)!.model.kind].signal !== 'register'),
+  );
+  const indegree = new Map([...byId.keys()].map((id) => [id, dependencies.get(id)?.length ?? 0]));
   const queue = [...byId.keys()].filter((id) => !indegree.get(id));
   const nodes: SignalNode[] = [];
   for (let i = 0; i < queue.length; i++) {
