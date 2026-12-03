@@ -9,6 +9,10 @@ export async function precisionSmoke(a: Page, b: Page) {
   assert.ok(inverter);
   await a.locator('#part-picker').selectOption(inverter);
   await b.locator('#part-picker').selectOption(inverter);
+  await a.locator('#precise-x').fill('999');
+  await b.locator('#move-right').click();
+  await a.waitForFunction(() => document.getElementById('precise-status')?.textContent?.includes('Unsubmitted'));
+  assert.notEqual(await a.locator('#precise-x').inputValue(), '999');
   await a.locator('#precise-x').fill('420.25');
   await a.locator('#precise-y').fill('215.5');
   await a.locator('#precise-angle').fill('22.5');
