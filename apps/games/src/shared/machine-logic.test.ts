@@ -50,8 +50,8 @@ describe('Latched logic gates', () => {
     const puzzle = LOGIC[1];
     const index = -18;
     const design = levelBlueprint(index);
-    for (const part of puzzle.solution) {
-      if (!applyEdit(design, index, { t: 'put', part })) throw Error('Invalid part');
+    for (const piece of puzzle.solution) {
+      if (!applyEdit(design, index, { t: 'put', part: piece })) throw Error('Invalid part');
     }
     expect(applyEdit(design, index, { t: 'link', from: 'challenge-sensor-b', to: 'solution-or' })).toBe(true);
     expect(applyEdit(design, index, { t: 'link', from: 'solution-or', to: 'solution-fan' })).toBe(true);
