@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from '../../public/paint/modules/axis-hover.js';
+import {
+  projectHoverPoint,
+  pointerOffset,
+  offsetPoint,
+  hasPointerOffset,
+} from '../../public/paint/modules/axis-hover.js';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
 
