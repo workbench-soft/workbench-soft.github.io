@@ -114,14 +114,14 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Все шесть slices ниже merged; Games, Edge, Site Lint и browser прошли на
 финальных PR heads. Номера runs — Games/Edge/Lint и browser соответственно.
 
-| PR   | Проверенный slice                                     | CI runs                    |
-| ---- | ----------------------------------------------------- | -------------------------- |
-| #515 | Acyclic transmission forest, idler, replay/reset        | 47113519917 / 47113519923  |
-| #528 | 4 gear/belt variants, ratio missions                   | 47114351713 / 47114351811  |
-| #534 | 3 offset/limited hinges, gravity and angle limits     | 47116709472 / 47116709483  |
-| #538 | RopeJoint, anchor, slack, persistence, swing mission   | 47117261909 / 47117261076  |
-| #539 | Prismatic carriages, bounded force/travel, 2 missions  | 47125855407 / 47125855297  |
-| #546 | Two-port 1:1 hoist, counterweight, W02 port integration | 47202891010 / 47202890991  |
+| PR   | Проверенный slice                                       | CI runs                   |
+| ---- | ------------------------------------------------------- | ------------------------- |
+| #515 | Acyclic transmission forest, idler, replay/reset        | 47113519917 / 47113519923 |
+| #528 | 4 gear/belt variants, ratio missions                    | 47114351713 / 47114351811 |
+| #534 | 3 offset/limited hinges, gravity and angle limits       | 47116709472 / 47116709483 |
+| #538 | RopeJoint, anchor, slack, persistence, swing mission    | 47117261909 / 47117261076 |
+| #539 | Prismatic carriages, bounded force/travel, 2 missions   | 47125855407 / 47125855297 |
+| #546 | Two-port 1:1 hoist, counterweight, W02 port integration | 47202891010 / 47202890991 |
 
 Cumulative Games run 47203259833 deploy success at main SHA
 d0458b2a1c118c4be0cf4294e90175909ee5da5f (descendant of #546);
