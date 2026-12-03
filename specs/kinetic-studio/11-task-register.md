@@ -17,7 +17,7 @@
 - [W08 / #386](https://github.com/workbench-soft/workbench-soft.github.io/issues/386) — P1: 2D/3D assets, LOD, материалы, звук, mixer и lifecycle.
 - [W09 / #387](https://github.com/workbench-soft/workbench-soft.github.io/issues/387) — P0: авторитетная коллаборация N01–N04, четыре режима N05–N08 (P1), PRG recovery.
 - [W10 / #388](https://github.com/workbench-soft/workbench-soft.github.io/issues/388) — P0: local projects, IndexedDB, профиль, room progress, recovery, export/import.
-- [W11 / #389](https://github.com/workbench-soft/workbench-soft.github.io/issues/389) — P0: landing, tutorial, карта кампании, прогрессия, результаты, resume; #413 готов, #416 требует CI.
+- [W11 / #389](https://github.com/workbench-soft/workbench-soft.github.io/issues/389) — P0: landing, tutorial, карта кампании, прогрессия, результаты, resume; #413 и #416 merged/deployed.
 - [W12 / #390](https://github.com/workbench-soft/workbench-soft.github.io/issues/390) — P1: создание и публикация уровней, проверка решений, share/fork, moderation.
 - [W13 / #391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391) — P0: EN/RU, WCAG, keyboard/touch, screen reader, реальные устройства.
 - [W14 / #392](https://github.com/workbench-soft/workbench-soft.github.io/issues/392) — P0: identity/capabilities, abuse, fuzz, quotas, retention, runbook.
@@ -29,13 +29,13 @@
 ## 2. Десять обязательных этапов persistence/recovery (P0)
 
 - [PRG-S01 / #399](https://github.com/workbench-soft/workbench-soft.github.io/issues/399) — PARTIAL: #409 merged/deployed; durable schema v1, legacy backup/migration. Остались расширение контракта под PRG01, recovery fixtures и интеграция с остальными этапами. Родители W02/W10.
-- [PRG-S02 / #400](https://github.com/workbench-soft/workbench-soft.github.io/issues/400) — PARTIAL: #375 и #414 merged; commit-before-broadcast, staged edits. Остались commandId, expected revision/round, durable receipts, retry/idempotency, history. Зависит S01, согласовать S03. Родитель W09.
+- [PRG-S02 / #400](https://github.com/workbench-soft/workbench-soft.github.io/issues/400) — PARTIAL: #375 и #414 merged/deployed; commit-before-broadcast, staged edits. Остались commandId, expected revision/round, durable receipts, retry/idempotency, history. Зависит S01, согласовать S03. Родитель W09.
 - [PRG-S03 / #401](https://github.com/workbench-soft/workbench-soft.github.io/issues/401) — OPEN: stable authenticated identity, capabilities, roles, membership, multi-tab cap. Зависит S01; согласовать S02. Родители W09/W14.
 - [PRG-S04 / #402](https://github.com/workbench-soft/workbench-soft.github.io/issues/402) — OPEN: handshake, delta/snapshot, IndexedDB outbox, stale frame filtering, conflict drafts. Зависит контрактов S01–S03. Родители W09/W10.
 - [PRG-S05 / #403](https://github.com/workbench-soft/workbench-soft.github.io/issues/403) — OPEN: checkpoint/tick, physics state, budget, exact paused recovery, fallback; target rollback <=5 s. Зависит S01/S02. Родители W01/W09.
 - [PRG-S06 / #404](https://github.com/workbench-soft/workbench-soft.github.io/issues/404) — OPEN: personal completion ledger, unlocks, best results, IndexedDB, authenticated cross-device profile, guest export/migration. Зависит S01/S03. Родители W10/W11.
 - [PRG-S07 / #405](https://github.com/workbench-soft/workbench-soft.github.io/issues/405) — OPEN: shared campaign ledger, eligible editor credit exactly once, durable outbox, disconnected participant and profile outage. Зависит S02/S03/S06. Родители W09/W10/W11.
-- [PRG-S08 / #406](https://github.com/workbench-soft/workbench-soft.github.io/issues/406) — IN REVIEW: #418 last-room pointer; ещё нужны recent projects, durable drafts, save status, snapshots/import/export, quota/crash recovery. Зависит S01/S04; согласовать W07/W13. Родители W07/W10/W13.
+- [PRG-S08 / #406](https://github.com/workbench-soft/workbench-soft.github.io/issues/406) — IN REVIEW: #418 last-room pointer, повторный Games CI green после синхронизации с #416; browser pending; ещё нужны recent projects, durable drafts, save status, snapshots/import/export, quota/crash recovery. Зависит S01/S04; согласовать W07/W13. Родители W07/W10/W13.
 - [PRG-S09 / #407](https://github.com/workbench-soft/workbench-soft.github.io/issues/407) — OPEN: recovery всех четырёх режимов, роли/ходы/таймеры/раздельные worlds/results. Зависит S01–S05/S07. Родитель W09.
 - [PRG-S10 / #408](https://github.com/workbench-soft/workbench-soft.github.io/issues/408) — OPEN: fault injection, restart/deploy, 2/4/12 clients, physics equivalence, cross-device, privacy и performance. Harness можно начать сейчас; приёмка после S01–S09. Родители W01/W14/W15.
 
