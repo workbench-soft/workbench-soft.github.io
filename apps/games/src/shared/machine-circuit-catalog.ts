@@ -51,5 +51,10 @@ export const CIRCUIT_PARTS = {
     category: 'Power',
     detail: 'Activates when either of up to two inputs sends a signal.',
   } as PartSpec,
-  notGate: { ...structure('NOT gate', 60, 40, '#ef9dba'), signal: 'not', category: 'Power', detail: 'Inverts a connected input: on until the input turns on, then off.' } as PartSpec,
+  notGate: {
+    ...structure('NOT gate', 60, 40, '#ef9dba'),
+    signal: 'not',
+    category: 'Power',
+    detail: 'Inverts a connected input: on until the input turns on, then off.',
+  } as PartSpec,
 } as const;

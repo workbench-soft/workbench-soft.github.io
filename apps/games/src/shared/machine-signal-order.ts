@@ -2,7 +2,11 @@ import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { signalEdges } from './machine-signal-graph.ts';
 
-export type SignalNode = { entry: Entry; inputs: Body[]; kind: NonNullable<(typeof PARTS)[keyof typeof PARTS]['signal']> };
+export type SignalNode = {
+  entry: Entry;
+  inputs: Body[];
+  kind: NonNullable<(typeof PARTS)[keyof typeof PARTS]['signal']>;
+};
 
 export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[] {
   const byId = new Map(entries.filter(({ model }) => PARTS[model.kind].signal).map((entry) => [entry.model.id, entry]));
@@ -15,7 +19,8 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
     const id = queue[i];
     const entry = byId.get(id)!;
     const kind = PARTS[entry.model.kind].signal!;
-    if (kind !== 'sensor') nodes.push({ entry, kind, inputs: (incoming.get(id) ?? []).map((from) => byId.get(from)!.model) });
+    if (kind !== 'sensor')
+      nodes.push({ entry, kind, inputs: (incoming.get(id) ?? []).map((from) => byId.get(from)!.model) });
     for (const to of outgoing.get(id) ?? []) {
       const count = (indegree.get(to) ?? 0) - 1;
       indegree.set(to, count);

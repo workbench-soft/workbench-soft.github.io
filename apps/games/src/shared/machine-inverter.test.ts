@@ -6,10 +6,26 @@ import { activeSignals } from './machine-signals.ts';
 import { part } from './machine-puzzle-builder.ts';
 
 function circuit(trigger: Part | undefined, delay = false) {
-  const design: Blueprint = { parts: [part('sensor', 'sensor', 180, 240), part('not', 'notGate', 360, 240), part('wheel', 'switchedWheel', 560, 300)], links: [] };
+  const design: Blueprint = {
+    parts: [
+      part('sensor', 'sensor', 180, 240),
+      part('not', 'notGate', 360, 240),
+      part('wheel', 'switchedWheel', 560, 300),
+    ],
+    links: [],
+  };
   if (trigger) design.parts.push(trigger);
   if (delay) design.parts.push(part('timer', 'timer', 460, 200));
-  const wires = delay ? [['sensor', 'not'], ['not', 'timer'], ['timer', 'wheel']] : [['sensor', 'not'], ['not', 'wheel']];
+  const wires = delay
+    ? [
+        ['sensor', 'not'],
+        ['not', 'timer'],
+        ['timer', 'wheel'],
+      ]
+    : [
+        ['sensor', 'not'],
+        ['not', 'wheel'],
+      ];
   for (const [from, to] of wires) if (!applyEdit(design, -1, { t: 'link', from, to })) throw Error('Invalid wire');
   return design;
 }

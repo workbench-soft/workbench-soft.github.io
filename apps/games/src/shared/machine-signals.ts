@@ -20,8 +20,12 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
     const a = byBody.get(contact.getFixtureA().getBody());
     const b = byBody.get(contact.getFixtureB().getBody());
     if (!a || !b) return;
-    const sensor = PARTS[a.kind].signal === 'sensor' && !PARTS[b.kind].fixed ? a :
-      PARTS[b.kind].signal === 'sensor' && !PARTS[a.kind].fixed ? b : undefined;
+    const sensor =
+      PARTS[a.kind].signal === 'sensor' && !PARTS[b.kind].fixed
+        ? a
+        : PARTS[b.kind].signal === 'sensor' && !PARTS[a.kind].fixed
+          ? b
+          : undefined;
     if (sensor) {
       active.add(sensor.id);
       history.add(sensor.id);
