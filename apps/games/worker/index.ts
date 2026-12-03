@@ -1,6 +1,7 @@
 import { BASE } from '../src/shared/paths.ts';
 import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
+import { routePrivateRoom } from './machine-private-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -12,6 +13,11 @@ export default {
     const url = new URL(request.url);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
+
+    if (url.pathname.startsWith('/games/ws/machine-private/')) {
+      const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
+      return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
+    }
 
     const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/)?$/);
     if (machine) {
