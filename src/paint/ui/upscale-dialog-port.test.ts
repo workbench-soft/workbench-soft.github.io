@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createUpscaleDialogPort } from '../../../public/paint/modules/upscale-dialog-port.js';
 
@@ -28,7 +29,7 @@ describe('Paint upscale dialog port', () => {
     dialog.publish(target, cancel, actions, modelView, feedback, settings, result);
 
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-upscale-dialog', { detail: receive }));
+    awaitPaintPort(target, 'upscale-dialog', receive);
     const port = receive.mock.calls[0][0];
     expect(port.actions).toBe(actions);
     expect(port.modelView).toBe(modelView);

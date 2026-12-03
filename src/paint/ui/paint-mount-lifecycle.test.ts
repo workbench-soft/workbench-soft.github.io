@@ -1,3 +1,4 @@
+import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { connectPaintPort, onPaintPageExit } from './paint-mount-lifecycle';
 
@@ -6,8 +7,7 @@ function hide(persisted: boolean) {
 }
 
 function publish(target: EventTarget, port: object) {
-  target.addEventListener('paint:request-test', (event) => (event as CustomEvent).detail(port));
-  target.dispatchEvent(new Event('paint:test-ready'));
+  registerPaintPort(target, 'test', port);
 }
 
 describe('Paint UI mount lifecycle', () => {
@@ -20,7 +20,7 @@ describe('Paint UI mount lifecycle', () => {
     if (early) publish(target, port);
     const stop = connectPaintPort(target, lifetime, 'test', mount);
     if (!early) publish(target, port);
-    target.dispatchEvent(new Event('paint:test-ready'));
+    publish(target, port);
     expect(mount).toHaveBeenCalledExactlyOnceWith(port);
     lifetime.dispatchEvent(hide(true));
     expect(cleanup).not.toHaveBeenCalled();

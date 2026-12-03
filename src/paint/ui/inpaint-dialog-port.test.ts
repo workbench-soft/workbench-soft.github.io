@@ -1,3 +1,4 @@
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
 
@@ -11,7 +12,7 @@ describe('Paint inpaint dialog bridge', () => {
     const formState = { subscribe: vi.fn(), getSnapshot: vi.fn() };
     dialog.publish(target, actions, formState);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-inpaint-dialog', { detail: receive }));
+    awaitPaintPort(target, 'inpaint-dialog', receive);
     const port = receive.mock.calls[0][0];
     const show = vi.fn();
     expect(port.actions).toBe(actions);

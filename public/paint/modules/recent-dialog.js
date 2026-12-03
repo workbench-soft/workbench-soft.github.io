@@ -1,3 +1,5 @@
+import { registerPaintPort } from './paint-port-registry.js';
+
 export function positionRecentDialog(dialog, trigger) {
   const rect = trigger.getBoundingClientRect();
   const left = Math.max(8, Math.min(rect.left, innerWidth - dialog.offsetWidth - 8));
@@ -80,10 +82,7 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
       window.removeEventListener('resize', position);
       return true;
     };
-    target.addEventListener('paint:request-recent-dialog', (event) =>
-      event.detail?.({ register, requestClose, canDismiss, subscribe, rows, getTrigger }),
-    );
-    target.dispatchEvent(new Event('paint:recent-dialog-ready'));
+    registerPaintPort(target, 'recent-dialog', { register, requestClose, canDismiss, subscribe, rows, getTrigger });
   }
   return { dismiss, isOpen, toggle, subscribeOpen, publish };
 }
