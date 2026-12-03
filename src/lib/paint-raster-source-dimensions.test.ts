@@ -12,7 +12,12 @@ describe('Retained raster source dimensions', () => {
   it('accepts legacy sources and larger original imports', () => {
     expect(() => validateRasterSource(legacy, 100, 100, false)).not.toThrow();
     expect(() =>
-      validateRasterSource({ ...legacy, width: 200, height: 100, bounds: { ...legacy.bounds, w: 200 } }, 100, 100, false),
+      validateRasterSource(
+        { ...legacy, width: 200, height: 100, bounds: { ...legacy.bounds, w: 200 } },
+        100,
+        100,
+        false,
+      ),
     ).not.toThrow();
   });
 
