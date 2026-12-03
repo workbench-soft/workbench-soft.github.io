@@ -5,6 +5,7 @@ import { world, hit, zoom } from './viewport.ts';
 import { place, connectPart } from './actions.ts';
 import { inspector } from './inspector.ts';
 import { bindPointerMove } from './pointer-move.ts';
+import { bindLibraryDrop } from './library-drop-input.ts';
 
 export function finish(s: EditorState, commit: boolean) {
   if (s.drag) {
@@ -76,4 +77,5 @@ export function bindPointers(s: EditorState) {
     s.invalidate();
   });
   bindPointerMove(s);
+  bindLibraryDrop(s);
 }
