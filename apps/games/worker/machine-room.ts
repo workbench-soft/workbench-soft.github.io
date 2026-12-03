@@ -11,7 +11,6 @@ export class MachineRoom extends DurableObject<Env> {
   private readonly peers: MachinePeers;
   private rev = 0;
   private level = -2;
-
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.peers = new MachinePeers(ctx);
