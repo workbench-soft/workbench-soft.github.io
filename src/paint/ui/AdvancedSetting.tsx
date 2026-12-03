@@ -30,5 +30,7 @@ export function AdvancedSetting({ field, port, store }: Props) {
   if (field.kind === 'checkbox') return <input {...props} type="checkbox" checked={Boolean(value)} />;
   if (field.kind === 'textarea')
     return <textarea {...props} value={String(value)} rows={field.rows} placeholder={field.placeholder} />;
+  if (field.kind === 'number')
+    return <input {...props} type="number" value={String(value)} min={field.min} max={field.max} step={field.step} />;
   return <input {...props} type="text" value={String(value)} list={field.list} />;
 }
