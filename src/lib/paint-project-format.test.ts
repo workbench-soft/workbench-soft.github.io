@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { encodeProject, projectHeader, validateLayer, validateProject } from '../../public/paint/modules/project-format.js';
+import {
+  encodeProject,
+  projectHeader,
+  validateLayer,
+  validateProject,
+} from '../../public/paint/modules/project-format.js';
 import { trimHistory } from '../../public/paint/modules/history-budget.js';
 import { createRecoveryEncoder } from '../../public/paint/modules/recovery-encoder.js';
 
