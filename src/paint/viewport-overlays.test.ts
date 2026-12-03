@@ -4,7 +4,16 @@ import { html } from './viewport-fixture';
 
 describe('Paint viewport overlays and touch routing', () => {
   it('positions transform controls in screen coordinates without repainting a canvas', () => {
-    const frame = { hidden: true, style: {} };
+    const attributes = new Set<string>();
+    const frame = {
+      hidden: true,
+      style: {},
+      toggleAttribute(name: string, force: boolean) {
+        if (force) attributes.add(name);
+        else attributes.delete(name);
+        return force;
+      },
+    };
     const code = html.slice(
       html.indexOf('      function refreshTransformFrame()'),
       html.indexOf('      function renderOverlay()'),
@@ -21,6 +30,7 @@ describe('Paint viewport overlays and touch routing', () => {
       { $: () => frame },
     );
     api.refreshTransformFrame();
+    expect(attributes.has('data-smart-picked')).toBe(false);
     expect(frame).toMatchObject({ hidden: false, style: { left: '10px', top: '20px', width: '60px', height: '30px' } });
     api.setZoom(8);
     api.refreshTransformFrame();
