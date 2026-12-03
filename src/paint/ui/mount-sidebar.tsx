@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
-import { connectPaintPorts } from './paint-mount-lifecycle';
+import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
 import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
