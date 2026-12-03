@@ -736,7 +736,9 @@
       import { createModelStore } from './modules/model-store.js';
       import { pixelBounds } from './modules/pixel-bounds.js';
       import { validText } from './modules/text-metadata.js';
-      import { pickMoveLayer, moveLayerBounds, rotationDelta, transformText } from './modules/layer-transform.js';
+      import { pickMoveLayer, transformText } from './modules/layer-transform.js';
+      import { transformGeometry } from './modules/transform-geometry.js';
+      import { toolNames, toolShortcuts, toolGuide, toolStatus, canvasLabel } from './modules/tool-presentation.js';
       import { strokeRegion, unionRegion } from './modules/dirty-region.js';
       import { paintFeatheredSegment } from './modules/brush-feather.js';
       import { createGestureQueue } from './modules/gesture-queue.js';
@@ -944,6 +946,7 @@
         const before = documentState();
         if (action() === false) return;
         if (before.activeId !== activeId) {
+          clearMask();
           source = null;
           sampling = false;
           updateGuide();
@@ -957,6 +960,7 @@
         if (gesture || loadingProject || !layers.some((item) => item.id === id)) return;
         settleOpacity();
         if (activeId === id) return;
+        if (selected) clearMask();
         smartRequest++;
         if (smartPending) finishSmart('Layer changed. Select an object again.');
         activeId = id;
@@ -1086,7 +1090,7 @@
         $('layerOpacityValue').textContent = $('layerOpacity').value + '%';
         $('editText').disabled = !item.text || !canEdit();
         if (tool === 'transform') {
-          transformBounds = pixelBounds(item.canvas);
+          transformBounds = selectionBounds || pixelBounds(item.canvas);
           renderOverlay();
         }
         $('layerDelete').disabled = layers.length === 1 || item.locked;
@@ -1526,7 +1530,7 @@
         if (resizeHistory.has(state)) resizeHistory.add(current);
         future.push(current);
         restore(state);
-        if (resizeHistory.has(state)) clearMask();
+        if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
         refreshHistory();
       }
       function redo() {
@@ -1538,7 +1542,7 @@
         if (resizeHistory.has(state)) resizeHistory.add(current);
         history.push(current);
         restore(state);
-        if (resizeHistory.has(state)) clearMask();
+        if (resizeHistory.has(state) || current.activeId !== state.activeId) clearMask();
         refreshHistory();
       }
       function localPoint(e) {
@@ -1660,24 +1664,6 @@
         }
       }
       new ResizeObserver(resizeViewport).observe(viewport);
-      const toolNames = {
-        brush: 'Brush',
-        pencil: 'Pencil',
-        eraser: 'Eraser',
-        clone: 'Clone stamp',
-        text: 'Text',
-        rectSelect: 'Rectangle selection',
-        ellipseSelect: 'Ellipse selection',
-        lasso: 'Lasso',
-        wand: 'Magic wand',
-        rect: 'Rectangle',
-        ellipse: 'Ellipse',
-        line: 'Line',
-        arrow: 'Arrow',
-        hand: 'Hand',
-        smart: 'Smart selection',
-        transform: 'Move, resize and rotate',
-      };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
       const cloneButton = document.querySelector('[data-tool="clone"]');
       cloneButton.title = 'Clone stamp (C) · use Set source';
@@ -1702,6 +1688,7 @@
         hints.push(['shift', 'Shift + wheel', 'Horizontal pan']);
         hints.push(['command', commandKey + ' + wheel', 'Zoom']);
         if (t === 'hand') hints.push(['shift', 'Shift + arrows', 'Pan faster']);
+        if (t === 'transform') hints.push(['shift', 'Shift + arrows', 'Move 10 px']);
         return hints;
       }
       function refreshModifierHints() {
@@ -1726,7 +1713,7 @@
         shiftHeld = !!e.shiftKey;
         if (shiftChanged) hoverLock.axis = null;
         commandHeld = !!(e.ctrlKey || e.metaKey);
-        setAltHeld(!!e.altKey);
+        setAltHeld(!!e.altKey && !e.getModifierState?.('AltGraph'));
         if (changed) refreshModifierHints();
         if (shiftChanged && !gesture) refreshCloneIndicators(false);
       }
@@ -1831,28 +1818,7 @@
       function updateGuide() {
         $('toolName').textContent = toolNames[tool];
         renderModifierHints();
-        $('toolGuide').textContent =
-          tool === 'text'
-            ? 'Type text, choose font, size and color, then click the image to create an editable text layer.'
-            : tool === 'clone'
-              ? '1. Press Set source and click a source. 2. Drag over the destination. Feather softens edges. Shift locks direction.'
-              : tool === 'smart'
-                ? 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.'
-                : tool === 'transform'
-                  ? 'Drag the selected object or layer. The source is repaired automatically. Corners resize; the round handle rotates.'
-                  : tool === 'wand'
-                    ? 'Click a color to select similar pixels. Adjust tolerance to refine. Choose a selection mode or use the shortcuts below.'
-                    : selections.has(tool)
-                      ? 'Drag to select. Shift constrains the shape; Ctrl draws from center. Gold corners resize selected pixels; choose Add or Subtract in Mode.'
-                      : tool === 'hand'
-                        ? 'Drag anywhere to pan, or hold Space or the middle mouse button. Use the wheel mode below for mouse or trackpad, pinch to zoom, and Ctrl/Command + 0 to fit.'
-                        : shapes.has(tool)
-                          ? 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.'
-                          : tool === 'eraser'
-                            ? 'Drag to erase pixels to transparency. Hold Shift to lock direction.'
-                            : tool === 'brush'
-                              ? 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.'
-                              : 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
+        $('toolGuide').textContent = toolGuide(tool, selections.has(tool), shapes.has(tool));
         $('cloneState').hidden = tool !== 'clone';
         $('cloneState').textContent = sampling
           ? 'Sampling mode · click the source on the image'
@@ -1871,12 +1837,7 @@
         $('moveAutoSelectOption').hidden = tool !== 'transform';
         $('smartX').max = String(image.width - 1);
         $('smartY').max = String(image.height - 1);
-        stage.setAttribute(
-          'aria-label',
-          tool === 'smart'
-            ? 'Image editing area. Smart selection: arrow keys move the target, Enter selects, Escape cancels.'
-            : 'Image editing area. Scroll to zoom; Space or middle mouse drag to pan.',
-        );
+        stage.setAttribute('aria-label', canvasLabel(tool));
         refreshSmartCursor();
         refreshCloneIndicators();
         refreshSelectionHandles();
@@ -1892,12 +1853,7 @@
         }
         hoverLock.axis = null;
         tool = t;
-        transformBounds =
-          t === 'transform'
-            ? selected && selectionBounds
-              ? selectionBounds
-              : pixelBounds(activeLayer().canvas)
-            : null;
+        transformBounds = t === 'transform' ? selectionBounds || pixelBounds(activeLayer().canvas) : null;
         sampling = false;
         for (const b of document.querySelectorAll('[data-tool]'))
           b.setAttribute('aria-pressed', String(b.dataset.tool === t));
@@ -1907,19 +1863,7 @@
         $('toleranceOption').hidden = t !== 'wand';
         $('contiguousOption').hidden = t !== 'wand';
         $('filledOption').hidden = !['rect', 'ellipse'].includes(t);
-        say(
-          t === 'clone'
-            ? 'Set clone source, then paint to copy pixels.'
-            : t === 'transform'
-              ? 'Click or drag a layer. Turn off Auto-select to keep the current layer.'
-              : t === 'smart'
-                ? 'Click an object to select it. Fast mode needs no model download.'
-                : t === 'wand'
-                  ? 'Click a color to select similar pixels.'
-                  : selections.has(t)
-                    ? 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.'
-                    : 'Drag to ' + (shapes.has(t) ? 'draw a shape.' : 'paint.'),
-        );
+        say(toolStatus(t, selections.has(t), shapes.has(t)));
         updateGuide();
         renderOverlay();
       }
@@ -1962,24 +1906,8 @@
       function updateSelectionBounds() {
         selectionBounds = null;
         if (!selected) return;
-        const w = mask.width;
-        const h = mask.height;
-        const data = mc.getImageData(0, 0, w, h).data;
-        let x0 = w,
-          y0 = h,
-          x1 = -1,
-          y1 = -1;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            if (!data[(y * w + x) * 4 + 3]) continue;
-            x0 = Math.min(x0, x);
-            y0 = Math.min(y0, y);
-            x1 = Math.max(x1, x);
-            y1 = Math.max(y1, y);
-          }
-        }
-        if (x1 >= x0) selectionBounds = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
-        else selected = false;
+        selectionBounds = pixelBounds(mask);
+        selected = Boolean(selectionBounds);
       }
       function refreshSelectionHandles() {
         const handles = $('selectionHandles');
@@ -2086,12 +2014,7 @@
       }
       function refreshTransformFrame() {
         const frame = $('transformFrame');
-        const b =
-          gesture?.kind === 'transform'
-            ? gesture.bounds
-            : selected && selectionBounds
-              ? selectionBounds
-              : transformBounds;
+        const b = gesture?.kind === 'transform' ? gesture.bounds : selectionBounds || transformBounds;
         frame.hidden = tool !== 'transform' || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2344,7 +2267,13 @@
       }
       function liftSelection(cut) {
         if (gesture || loadingProject) return;
-        const extracted = extractSelection(cut);
+        let extracted;
+        try {
+          extracted = extractSelection(cut);
+        } catch (error) {
+          say('Could not extract object: ' + error.message);
+          return;
+        }
         if (!extracted) {
           say('Select visible pixels on an unlocked layer first.');
           return;
@@ -2459,10 +2388,12 @@
       }
       function moveTransform(g, p, preserve) {
         if (g.layerId !== activeId || g.blocked) return;
-        const b = g.original;
         const dx = p.x - g.start.x;
         const dy = p.y - g.start.y;
-        if (!g.documentBefore && Math.hypot(dx, dy) * zoom < 2) return;
+        if (!g.documentBefore && !g.keyboard && Math.hypot(dx, dy) * zoom < 2) return;
+        const next = transformGeometry(g, p, preserve, image.width, image.height);
+        if (!g.documentBefore && !next.changed) return;
+        if (g.matrix?.every((value, i) => value === next.matrix[i])) return;
         if (!g.documentBefore) {
           if (g.pendingSelection) {
             let extracted;
@@ -2484,43 +2415,10 @@
             prepareEdit();
           } else g.documentBefore = prepareEdit();
         }
-        let next = { ...b };
-        let matrix;
-        if (g.rotate) {
-          g.angle = rotationDelta(b, g.start, p, preserve);
-          const cx = b.x + b.w / 2;
-          const cy = b.y + b.h / 2;
-          const cos = Math.cos(g.angle);
-          const sin = Math.sin(g.angle);
-          matrix = [cos, sin, -sin, cos, cx - cos * cx + sin * cy, cy - sin * cx - cos * cy];
-        } else {
-          if (g.handle < 0) {
-            next = moveLayerBounds(b, dx, dy, image.width, image.height);
-          } else {
-            const left = g.handle % 2 === 0;
-            const top = g.handle < 2;
-            next.w = Math.max(1, b.w + (left ? -dx : dx));
-            next.h = Math.max(1, b.h + (top ? -dy : dy));
-            if (preserve) {
-              const scale = Math.abs(next.w / b.w - 1) > Math.abs(next.h / b.h - 1) ? next.w / b.w : next.h / b.h;
-              const safe = Math.min(scale, image.width / b.w, image.height / b.h);
-              next.w = b.w * safe;
-              next.h = b.h * safe;
-            }
-            if (left) next.x = b.x + b.w - next.w;
-            if (top) next.y = b.y + b.h - next.h;
-            next.w = Math.min(image.width, next.w);
-            next.h = Math.min(image.height, next.h);
-            next.x = Math.max(0, Math.min(image.width - next.w, next.x));
-            next.y = Math.max(0, Math.min(image.height - next.h, next.y));
-          }
-          const sx = next.w / b.w;
-          const sy = next.h / b.h;
-          matrix = [sx, 0, 0, sy, next.x - b.x * sx, next.y - b.y * sy];
-        }
-        g.changed = g.rotate
-          ? Math.abs(g.angle) > 0.0001
-          : next.x !== b.x || next.y !== b.y || next.w !== b.w || next.h !== b.h;
+        const { matrix, bounds, angle, changed } = next;
+        g.matrix = matrix;
+        g.angle = angle;
+        g.changed = changed;
         const originalText = g.documentBefore.layers.find((l) => l.id === activeId)?.text;
         if (originalText) {
           const text = transformText(originalText, ...matrix);
@@ -2535,9 +2433,70 @@
           ctx.drawImage(g.sourceCanvas, 0, 0);
           ctx.restore();
         }
-        g.bounds = next;
+        g.bounds = bounds;
         renderDocument();
         renderOverlay();
+      }
+      function moveKeyboard(e) {
+        if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending) return false;
+        const key = e.key;
+        const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
+        const rotate = key === '[' || key === ']';
+        if (!arrow && !rotate) return false;
+        e.preventDefault();
+        if (!canEdit() || loadingProject) return true;
+        const b = selectionBounds || transformBounds || pixelBounds(activeLayer().canvas);
+        if (!b) return true;
+        const step = e.shiftKey ? 10 : 1;
+        const dx = key === 'ArrowLeft' ? -step : key === 'ArrowRight' ? step : 0;
+        const dy = key === 'ArrowUp' ? -step : key === 'ArrowDown' ? step : 0;
+        const resize = arrow && (e.ctrlKey || e.metaKey);
+        const cx = b.x + b.w / 2;
+        const cy = b.y + b.h / 2;
+        const angle = ((key === '[' ? -1 : 1) * Math.PI) / 12;
+        const start = rotate ? { x: cx + 10, y: cy } : { x: b.x, y: b.y };
+        const end = rotate
+          ? { x: cx + 10 * Math.cos(angle), y: cy + 10 * Math.sin(angle) }
+          : { x: start.x + dx, y: start.y + dy };
+        const g = {
+          kind: 'transform',
+          keyboard: true,
+          pendingSelection: Boolean(selected && selectionBounds),
+          layerId: activeId,
+          original: b,
+          bounds: b,
+          start,
+          handle: resize ? 3 : -1,
+          rotate,
+          sourceCanvas: activeLayer().canvas,
+        };
+        gesture = g;
+        let cancelled = false;
+        try {
+          moveTransform(g, end, false);
+        } catch (error) {
+          cancelled = true;
+          say('Could not transform layer: ' + error.message);
+        } finally {
+          gesture = null;
+          finishTransform(g, cancelled);
+          syncTemporaryTool();
+        }
+        return true;
+      }
+      function finishTransform(g, cancel) {
+        if (g.documentBefore) {
+          if (cancel || !g.changed) restore(g.documentBefore);
+          else {
+            remember(g.documentBefore);
+            clearMask();
+            renderLayers();
+            say('Layer transformed. Undo restores the previous position.');
+          }
+        }
+        if (g.documentBefore) transformBounds = selectionBounds || pixelBounds(activeLayer().canvas);
+        renderOverlay();
+        resizeViewport();
       }
       function clearLayer() {
         lc.clearRect(0, 0, layer.width, layer.height);
@@ -2974,18 +2933,7 @@
           return;
         }
         if (g.kind === 'transform') {
-          if (g.documentBefore) {
-            if (cancel || !g.changed) restore(g.documentBefore);
-            else {
-              remember(g.documentBefore);
-              clearMask();
-              renderLayers();
-              say('Layer transformed. Undo restores the previous position.');
-            }
-          }
-          if (g.documentBefore) transformBounds = pixelBounds(activeLayer().canvas);
-          renderOverlay();
-          resizeViewport();
+          finishTransform(g, cancel);
           return;
         }
         if (selections.has(g.kind)) {
@@ -3178,6 +3126,7 @@
       }
       function invert() {
         if (gesture || loadingProject) return;
+        smartSelectionLayer = null;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         if (!selected) {
@@ -4123,19 +4072,6 @@
           $('exportConfirm').disabled = false;
         }
       };
-      const toolShortcuts = {
-        b: 'brush',
-        p: 'pencil',
-        e: 'eraser',
-        c: 'clone',
-        t: 'text',
-        m: 'rectSelect',
-        l: 'lasso',
-        w: 'wand',
-        h: 'hand',
-        q: 'smart',
-        v: 'transform',
-      };
       for (const b of document.querySelectorAll('[data-tool]')) {
         const shortcut = Object.keys(toolShortcuts).find((key) => toolShortcuts[key] === b.dataset.tool);
         if (shortcut) b.setAttribute('aria-keyshortcuts', shortcut.toUpperCase());
@@ -4321,6 +4257,7 @@
         if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
         if (e.target.closest('button,a') && e.code === 'Space') return;
         if (smartKeyboard(e)) return;
+        if (moveKeyboard(e)) return;
         if (mod) {
           if (['+', '=', '-', '0', '1'].includes(key)) {
             e.preventDefault();
