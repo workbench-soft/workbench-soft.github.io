@@ -429,11 +429,12 @@ function renderLayers(refreshActive = false) {
   } else if (tool === 'smart') refreshTransformFrame();
   refreshSelectionActions();
 }
-function addLayer(canvas, name) {
+function addLayer(canvas, name, original = null) {
   changeLayers(() => {
     if (!layerRoom()) return false;
     const item = newLayer(name || layerFactory.nextName);
     if (canvas) item.canvas.getContext('2d').drawImage(canvas, 0, 0);
+    if (original) rasterTransforms.restore(item.canvas, original);
     layers = insertLayer(layers, activeId, item);
     activeId = item.id;
   });
@@ -2490,10 +2491,27 @@ function openFile(file, asLayer = false) {
         canvas.width = image.width;
         canvas.height = image.height;
         const scale = Math.min(1, image.width / w, image.height / h);
-        canvas
-          .getContext('2d')
-          .drawImage(img, (image.width - w * scale) / 2, (image.height - h * scale) / 2, w * scale, h * scale);
-        addLayer(canvas, file.name || 'Imported image');
+        const x = (image.width - w * scale) / 2;
+        const y = (image.height - h * scale) / 2;
+        let original = null;
+        if (scale < 1) {
+          const current = new Set(
+            layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
+          );
+          const pixels = [...current].reduce((sum, surface) => sum + surface.width * surface.height, 0);
+          if (pixels + w * h + image.width * image.height > maxLayerPixels) {
+            say('Not enough layer memory to preserve the original image.');
+            return;
+          }
+          const sourceCanvas = makeCanvas();
+          sourceCanvas.width = w;
+          sourceCanvas.height = h;
+          sourceCanvas.getContext('2d').drawImage(img, 0, 0);
+          original = { canvas: sourceCanvas, bounds: pixelBounds(sourceCanvas), matrix: [scale, 0, 0, scale, x, y] };
+          if (!original.bounds) original = null;
+        }
+        canvas.getContext('2d').drawImage(img, x, y, w * scale, h * scale);
+        addLayer(canvas, file.name || 'Imported image', original);
         return;
       }
       if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
