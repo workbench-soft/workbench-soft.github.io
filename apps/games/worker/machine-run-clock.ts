@@ -1,5 +1,8 @@
 import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../src/shared/machine-checkpoint.ts';
 
+// Four ticks per nominal 15 Hz frame; allow one extra frame of catch-up.
+export const MAX_STEPS_PER_FRAME = 8;
+
 export class RunClock {
   runId?: string;
   tick = 0;
@@ -19,9 +22,13 @@ export class RunClock {
     return this.elapsedMs >= RUN_BUDGET_MS || this.tick >= MAX_RUN_TICKS;
   }
 
-  get availableSteps() {
+  get pendingSteps() {
     const target = Math.min(MAX_RUN_TICKS, Math.floor((this.elapsedMs * 60) / 1000));
-    return Math.min(4, Math.max(0, target - this.tick));
+    return Math.max(0, target - this.tick);
+  }
+
+  get availableSteps() {
+    return Math.min(MAX_STEPS_PER_FRAME, this.pendingSteps);
   }
 
   start() {
