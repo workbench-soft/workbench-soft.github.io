@@ -68,6 +68,7 @@ export function bindAdvancedSettings(target, commands = {}) {
 
   const port = {
     getState: () => ({ ...state }),
+    getValue: (id) => state[id]?.value,
     apply,
     update,
     subscribe(listener) {

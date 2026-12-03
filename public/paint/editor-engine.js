@@ -90,6 +90,12 @@ import {
 import { downloadBlob } from './modules/download-blob.js';
 const $ = (id) => document.getElementById(id);
 let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, propertyActionsPort, advancedSettingsPort;
+function advancedValue(id) {
+  const value = advancedSettingsPort?.getValue(id);
+  if (value !== undefined) return value;
+  const input = $(id);
+  return input.type === 'checkbox' ? input.checked : input.value;
+}
 function setAdvancedField(id, patch) {
   if (advancedSettingsPort) advancedSettingsPort.update(id, patch);
   else applyAdvancedField($(id), patch);
@@ -111,7 +117,7 @@ const manualGuides = createManualGuides(stage, alignment, () => ({
   zoom,
   width: image.width,
   height: image.height,
-  visible: $('guidesEnabled').checked,
+  visible: advancedValue('guidesEnabled'),
   busy: !!gesture,
 }));
 const makeCanvas = () => document.createElement('canvas');
@@ -813,17 +819,16 @@ function paintView() {
   refreshCloneIndicators();
   refreshSelectionHandles();
   refreshTransformFrame();
-  alignment.rulers($('rulersEnabled').checked, viewX, viewY, zoom, image.width, image.height);
-  alignment.guides($('guidesEnabled').checked ? gesture?.snapGuides : null, zoom);
+  alignment.rulers(advancedValue('rulersEnabled'), viewX, viewY, zoom, image.width, image.height);
+  alignment.guides(advancedValue('guidesEnabled') ? gesture?.snapGuides : null, zoom);
   manualGuides.render();
 }
-$('rulersEnabled').onchange = () => {
+function changeRulers() {
   if (fitMode) fit();
   else scheduleView();
-};
-$('guidesEnabled').onchange = () => scheduleView();
+}
 $('addGuide').onclick = () => {
-  if (manualGuides.add($('guideAxis').value, value('guidePosition'))) say('Guide added.');
+  if (manualGuides.add(advancedValue('guideAxis'), Number(advancedValue('guidePosition')))) say('Guide added.');
   else say('Choose a guide position inside the canvas.');
 };
 $('clearGuides').onclick = () => {
@@ -889,7 +894,7 @@ function fit() {
   viewportMotion.stop();
   viewportWidth = viewport.clientWidth;
   viewportHeight = viewport.clientHeight;
-  const inset = $('rulersEnabled').checked ? 24 : 0;
+  const inset = advancedValue('rulersEnabled') ? 24 : 0;
   zoom = Math.max(
     0.01,
     Math.min(1, (viewportWidth - 24 - inset) / image.width, (viewportHeight - 24 - inset) / image.height),
@@ -973,7 +978,7 @@ function refreshCloneIndicators(updateHandles = true) {
   cursor.dataset.sampling = String(picking);
   const hover = hoverPoint();
   const raw =
-    clonePointer && (active || (tool === 'inpaint' && $('inpaintMaskMode').value !== 'move'))
+    clonePointer && (active || (tool === 'inpaint' && advancedValue('inpaintMaskMode') !== 'move'))
       ? point(clonePointer)
       : null;
   const p = raw && ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.last : (hover ?? raw);
@@ -1016,7 +1021,7 @@ function refreshCloneIndicators(updateHandles = true) {
   if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
   else if (moving) stage.style.cursor = 'grabbing';
   else if (panning || tool === 'hand') stage.style.cursor = 'grab';
-  else if (tool === 'transform' || (tool === 'inpaint' && $('inpaintMaskMode').value === 'move'))
+  else if (tool === 'transform' || (tool === 'inpaint' && advancedValue('inpaintMaskMode') === 'move'))
     stage.style.cursor = 'move';
   else stage.style.cursor = tool === 'text' ? 'text' : 'crosshair';
   if (updateHandles) {
@@ -1123,10 +1128,9 @@ function refreshSelectionActions() {
   setPropertyButton('liftCopy', { disabled: !available });
   setPropertyButton('liftCut', { disabled: !available });
   setAdvancedField('liftFill', { disabled: !available });
-  setAdvancedField('liftColor', { disabled: !available || !$('liftFill').checked });
-  $('liftColorOption').hidden = !$('liftFill').checked;
+  setAdvancedField('liftColor', { disabled: !available || !advancedValue('liftFill') });
+  $('liftColorOption').hidden = !advancedValue('liftFill');
 }
-$('liftFill').onchange = refreshSelectionActions;
 function clearMask() {
   if (gesture || loadingProject) return;
   smartRequest++;
@@ -1154,7 +1158,7 @@ function applySelection(draw, mode) {
 }
 function maskMode(e) {
   if (['wand', 'smart'].includes(tool) && e.shiftKey) return 'add';
-  return $('selectionMode').value;
+  return advancedValue('selectionMode');
 }
 // Selection bounds use image pixels; zoom is applied only to the DOM handles.
 function updateSelectionBounds() {
@@ -1225,7 +1229,7 @@ function previewResize(g, p, e) {
   renderOverlay();
 }
 function placeText(p) {
-  const message = $('textContent').value;
+  const message = advancedValue('textContent');
   if (!message.trim()) {
     $('textContent').focus();
     say('Type text in the properties panel first.');
@@ -1233,15 +1237,15 @@ function placeText(p) {
   }
   const metadata = {
     value: message,
-    font: $('textFont').value.trim() || 'sans-serif',
+    font: advancedValue('textFont').trim() || 'sans-serif',
     color: toolValue('color'),
     x: p.x,
     y: p.y,
     sx: 1,
     sy: 1,
     size: value('size'),
-    bold: $('textBold').checked,
-    italic: $('textItalic').checked,
+    bold: advancedValue('textBold'),
+    italic: advancedValue('textItalic'),
   };
   if (!validText(metadata) || !layerRoom()) return;
   changeLayers(() => {
@@ -1473,7 +1477,7 @@ function smartSelect(p, mode) {
       smartSelectionLayer = selected ? activeId : null;
       say(selected ? 'Object selected. Press V or hold Alt and drag it.' : 'No pixels selected.');
     };
-    const method = $('smartMethod').value;
+    const method = advancedValue('smartMethod');
     clearTimeout(smartTimeout);
     smartTimeout = setTimeout(
       () => {
@@ -1506,7 +1510,7 @@ function extractSelection(cut) {
   if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
   const original = activeLayer();
   const refine = smartSelectionLayer === activeId;
-  const solid = cut && $('liftFill').checked;
+  const solid = cut && advancedValue('liftFill');
   const extracted = refine
     ? extractSmartObject(original.canvas, mask, selectionBounds, makeCanvas)
     : extractManualObject(original.canvas, mask, selectionBounds, makeCanvas, cut);
@@ -1525,7 +1529,7 @@ function extractSelection(cut) {
   item.canvas.getContext('2d').putImageData(new ImageData(object, w, h), x, y);
   if (cut) {
     if (solid) {
-      fillSelectionPixels(pixels.data, coverage.data, $('liftColor').value);
+      fillSelectionPixels(pixels.data, coverage.data, advancedValue('liftColor'));
     } else pixels.data.set(background);
     ctx.putImageData(pixels, x, y);
     replaceActive({ text: null, objectSourceKey: origin });
@@ -1637,7 +1641,7 @@ function startTransform(e, p, target = e.target) {
     }
   }
   if (explicitCorner === undefined && !rotate && !pendingSelection) {
-    const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked);
+    const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, advancedValue('moveAutoSelect'));
     if (!hit) {
       say('Click a visible layer to select it.');
       return;
@@ -1675,11 +1679,11 @@ function getSnapTargets() {
     const b = layerBounds.get(item.canvas);
     if (b) objects.push(b);
   }
-  return snapTargets(image.width, image.height, value('snapMargin') || 0, objects, manualGuides.values());
+  return snapTargets(image.width, image.height, Number(advancedValue('snapMargin')) || 0, objects, manualGuides.values());
 }
 function applyTransformSnap(g, next, bypass) {
   g.snapGuides = null;
-  if (!$('snapEnabled').checked || bypass) {
+  if (!advancedValue('snapEnabled') || bypass) {
     g.previousSnap = {};
     return next;
   }
@@ -1705,7 +1709,7 @@ function moveTransform(g, p, preserve, bypass) {
   const next = transformGeometry(g, p, preserve, image.width, image.height, (bounds) =>
     applyTransformSnap(g, bounds, preserve || bypass || g.keyboard),
   );
-  alignment.guides($('guidesEnabled').checked ? g.snapGuides : null, zoom);
+  alignment.guides(advancedValue('guidesEnabled') ? g.snapGuides : null, zoom);
   if (!g.documentBefore && !next.changed) return;
   if (g.matrix?.every((value, i) => value === next.matrix[i])) return;
   if (!g.documentBefore) {
@@ -1881,7 +1885,7 @@ function start(e) {
       say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
       return;
     }
-    const mode = $('inpaintMaskMode').value;
+    const mode = advancedValue('inpaintMaskMode');
     const corner = handle?.dataset.corner;
     const b = selectionBounds;
     if (
@@ -2580,7 +2584,6 @@ function cancelAi() {
 }
 $('inpaintOpen').onclick = () => openAi(true);
 $('inpaintClear').onclick = () => clearMask();
-$('inpaintMaskMode').onchange = () => refreshCloneIndicators();
 nativeAiDialog.addEventListener('keydown', (event) => {
   if (aiFloating && event.key === 'Escape') {
     event.preventDefault();
@@ -3300,7 +3303,7 @@ $('all').onclick = selectAll;
 $('invert').onclick = invert;
 $('centerMoveLayer').onclick = centerMoveLayer;
 $('smartCancel').onclick = cancelSmart;
-$('smartMethod').onchange = () => {
+function changeSmartMethod(method) {
   if (smartPending) cancelSmart();
   else {
     smartWorker?.terminate();
@@ -3308,16 +3311,14 @@ $('smartMethod').onchange = () => {
     smartSentKey = null;
   }
   say(
-    $('smartMethod').value === 'ai'
-      ? 'AI mode: click a complex object.'
-      : 'Fast mode: click text, a logo or an illustration.',
+    method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.',
   );
-};
+}
 $('smartSelectPoint').onclick = () => {
   const x = $('smartX'),
     y = $('smartY');
   if (!x.reportValidity() || !y.reportValidity()) return;
-  smartSelect({ x: x.valueAsNumber, y: y.valueAsNumber }, $('selectionMode').value);
+  smartSelect({ x: Number(advancedValue('smartX')), y: Number(advancedValue('smartY')) }, advancedValue('selectionMode'));
 };
 $('deselect').onclick = clearMask;
 $('clear').onclick = deleteSelection;
@@ -3520,7 +3521,13 @@ upscaleDialog.publish(
   upscaleResultView,
 );
 toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
-advancedSettingsPort = bindAdvancedSettings(document);
+advancedSettingsPort = bindAdvancedSettings(document, {
+  rulersEnabled: changeRulers,
+  guidesEnabled: scheduleView,
+  liftFill: refreshSelectionActions,
+  inpaintMaskMode: () => refreshCloneIndicators(),
+  smartMethod: changeSmartMethod,
+});
 propertyActionsPort = bindPropertyActions(document);
 viewportCommandPort = publishViewportPort(
   document,
