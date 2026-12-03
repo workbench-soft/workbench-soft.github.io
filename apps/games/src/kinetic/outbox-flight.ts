@@ -1,0 +1,64 @@
+import { EDIT_PROTOCOL, parseEditEnvelope, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
+import { pendingEdit, matchesResult, recoveryAction } from './outbox-recovery.ts';
+import type { PendingEdit } from './outbox-record.ts';
+
+export type Receipt = EditAck | EditReject;
+export type Revision = { rev: number; editProtocol: number };
+export type FlightStatus = 'idle' | 'pending' | 'hold' | 'conflict' | 'rejected' | 'saved';
+
+export class EditFlight {
+  pending?: PendingEdit;
+  receipt?: Receipt;
+  revision?: Revision;
+
+  constructor(
+    readonly room: string,
+    readonly actor: string,
+  ) {}
+
+  restore(entry?: PendingEdit) {
+    if (entry && (entry.room !== this.room || entry.participantId !== this.actor)) {
+      throw new Error('Outbox identity mismatch');
+    }
+    this.pending = entry;
+    this.receipt = undefined;
+  }
+
+  create(edit: object, commandId: string): PendingEdit | undefined {
+    if (this.pending || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
+    const command = parseEditEnvelope({
+      t: 'edit-command',
+      v: EDIT_PROTOCOL,
+      commandId,
+      expectedRev: this.revision.rev,
+      edit,
+    });
+    if (command) return pendingEdit(this.room, this.actor, command);
+  }
+
+  accept(receipt: Receipt): boolean {
+    if (!this.pending || !matchesResult(this.pending, receipt)) return false;
+    if (this.receipt) return false;
+    this.receipt = receipt;
+    return true;
+  }
+
+  get replay() {
+    if (!this.pending || this.receipt || !this.revision) return;
+    const { rev, editProtocol } = this.revision;
+    if (recoveryAction(this.pending, rev, editProtocol) === 'retry-original') return this.pending.command;
+  }
+
+  get canSettle() {
+    return !!this.receipt && this.revision?.editProtocol === EDIT_PROTOCOL && this.revision.rev >= this.receipt.rev;
+  }
+
+  get status(): FlightStatus {
+    if (!this.pending) return 'idle';
+    if (this.canSettle && this.receipt) {
+      if (this.receipt.t === 'edit-ack') return 'saved';
+      return this.receipt.reason === 'conflict' ? 'conflict' : 'rejected';
+    }
+    return this.replay || this.receipt ? 'pending' : 'hold';
+  }
+}
