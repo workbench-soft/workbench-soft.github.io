@@ -34,6 +34,7 @@ export async function verifyRecentDialog(browser, url) {
     });
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
+    if (process.env.PAINT_BROWSER_DIST === '1') await dialog.locator('#recentList[data-paint-react]').waitFor();
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
     const originalButton = await first.elementHandle();

@@ -35,6 +35,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installAdvancedSettings } from '../../paint/ui/mount-advanced-settings';
       import { installRenameDialog } from '../../paint/ui/mount-rename-dialog';
       import { installEditorForms } from '../../paint/ui/mount-editor-forms';
+      import { installRecentProjects } from '../../paint/ui/mount-recent-projects';
+      installRecentProjects();
       installEditorForms();
       installRenameDialog();
       installAdvancedSettings();
