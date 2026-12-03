@@ -38,10 +38,16 @@ function drivePathMatches(items: Body[], id: string, matches: (path: Body[]) => 
 
 export function drivenThrough(items: Body[], id: string, requirement: Kind | readonly Kind[]) {
   const required = typeof requirement === 'string' ? [requirement] : requirement;
-  return drivePathMatches(items, id, (path) => orderedRoute(path.map((source) => source.kind), required));
+  return drivePathMatches(items, id, (path) => {
+    const kinds = path.map((source) => source.kind);
+    return orderedRoute(kinds, required);
+  });
 }
 
 export function drivenThroughIds(items: Body[], id: string, required: unknown): boolean {
   if (!validRouteIds(required)) return false;
-  return drivePathMatches(items, id, (path) => orderedRoute(path.map((source) => source.id), required));
+  return drivePathMatches(items, id, (path) => {
+    const ids = path.map((source) => source.id);
+    return orderedRoute(ids, required);
+  });
 }
