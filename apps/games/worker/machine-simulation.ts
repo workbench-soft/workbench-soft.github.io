@@ -7,18 +7,11 @@ import type { MachinePhase } from '../src/shared/machine-phase.ts';
 import { framePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
 
 const TIMEOUT_NOTICE = {
   t: 'notice',
   message: 'Time limit reached. Reset the machine or edit your design to try again.',
-};
-
-export type RunHooks = {
-  hasPeers: () => boolean;
-  broadcast: (value: unknown) => void;
-  changed: () => void;
-  victory: () => void;
-  checkpoint?: () => void;
 };
 
 export class MachineSimulation {
@@ -70,13 +63,14 @@ export class MachineSimulation {
   }
 
   private advance(design: Blueprint, level: number, hooks: RunHooks) {
-    for (let i = 0; i < 4; i++) {
-      if (!hooks.hasPeers() || this.clock.expired) {
-        this.stop();
-        if (this.clock.expired) hooks.broadcast(TIMEOUT_NOTICE);
-        hooks.changed();
-        return;
-      }
+    if (!hooks.hasPeers() || this.clock.expired) {
+      this.stop();
+      if (this.clock.expired) hooks.broadcast(TIMEOUT_NOTICE);
+      hooks.changed();
+      return;
+    }
+    const steps = this.clock.availableSteps;
+    for (let i = 0; i < steps; i++) {
       this.clock.tick++;
       if (advanceRun(this.live, design, level)) {
         this.won = true;
