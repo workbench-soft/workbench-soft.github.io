@@ -19,6 +19,10 @@ export class MachinePeers {
     server.send(JSON.stringify({ t: 'welcome', id, member }));
   }
 
+  actorId(ws: WebSocket): string | undefined {
+    return (ws.deserializeAttachment() as Peer).member?.participantId;
+  }
+
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
     if (typeof raw !== 'string' || raw.length > 4096) return;
     let msg: Command;
