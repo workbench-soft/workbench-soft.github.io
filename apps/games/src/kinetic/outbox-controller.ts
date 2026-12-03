@@ -80,9 +80,9 @@ export class DurableEditController {
     const pending = this.flight.pending!;
     const status = this.flight.status;
     try {
-      this.flight.restore(await settlePending(this.storage, pending));
+      this.flight.restore(await settlePending(this.storage, pending, this.flight.receipt!));
       this.flags.outcome = status === 'conflict' || status === 'rejected' ? status : undefined;
-      if (status !== 'saved') this.notice('Edit rejected. Review the current blueprint and retry your change.');
+      if (status !== 'saved') this.notice('Edit rejected. Your original change was retained locally.');
     } catch {
       this.fail();
     } finally {
