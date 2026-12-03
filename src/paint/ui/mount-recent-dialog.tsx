@@ -32,6 +32,7 @@ function mount(port: RecentDialogPort) {
     root.unmount();
     return;
   }
+  port.rows.recovery.claimReact();
   parking.append(body);
   legacy.remove();
   document.body.append(parking, host);

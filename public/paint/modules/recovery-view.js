@@ -1,15 +1,16 @@
 export function createRecoveryView(checkbox, button, onEnabled, onReset) {
   let state = { enabled: true, canReset: false };
   const listeners = new Set();
+  const nativeEvents = new AbortController();
+  let reactOwned = false;
   function update(patch) {
     if (Object.keys(patch).every((key) => Object.is(state[key], patch[key]))) return;
     state = { ...state, ...patch };
-    if (listeners.size) {
-      for (const listener of listeners) listener();
-    } else {
+    if (!reactOwned) {
       checkbox.checked = state.enabled;
       button.disabled = !state.canReset;
     }
+    for (const listener of listeners) listener();
   }
   function setEnabled(value) {
     if (typeof value !== 'boolean' || value === state.enabled) return;
@@ -18,9 +19,16 @@ export function createRecoveryView(checkbox, button, onEnabled, onReset) {
   function reset() {
     if (state.canReset) onReset();
   }
-  checkbox.addEventListener('change', () => setEnabled(checkbox.checked));
-  button.addEventListener('click', reset);
+  checkbox.addEventListener('change', () => setEnabled(checkbox.checked), { signal: nativeEvents.signal });
+  button.addEventListener('click', reset, { signal: nativeEvents.signal });
   return {
+    claimReact() {
+      if (reactOwned) return;
+      reactOwned = true;
+      nativeEvents.abort();
+      checkbox = null;
+      button = null;
+    },
     getSnapshot: () => state,
     update,
     setEnabled,
