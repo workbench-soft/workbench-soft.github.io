@@ -19,12 +19,6 @@ export function memberCookie(request: Request): string | undefined {
 
 export function memberCookieHeader(roomPath: string, token: string): string {
   if (!ROOM_PATH.test(roomPath) || !TOKEN.test(token)) throw new Error('Invalid membership cookie');
-  return [
-    COOKIE + '=' + token,
-    'Path=' + roomPath,
-    'HttpOnly',
-    'Secure',
-    'SameSite=Strict',
-    'Max-Age=31536000',
-  ].join('; ');
+  const scope = COOKIE + '=' + token + '; Path=' + roomPath;
+  return scope + '; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000';
 }
