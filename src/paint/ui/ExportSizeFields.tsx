@@ -20,7 +20,12 @@ export function ExportSizeFields({ values, change, scale }: ExportFieldProps & {
         ))}
       </div>
       <label className="check">
-        <input id="exportLock" type="checkbox" checked={values.lock} onChange={(e) => change('lock', e.target.checked)} />
+        <input
+          id="exportLock"
+          type="checkbox"
+          checked={values.lock}
+          onChange={(e) => change('lock', e.target.checked)}
+        />
         Preserve aspect ratio
       </label>
       <div className="presets">
