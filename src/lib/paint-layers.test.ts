@@ -84,6 +84,7 @@ describe('Paint selection interaction', () => {
       layers: [{ id: 1 }, { id: 2 }],
       activeId: 1,
       selected: false,
+      smartPickedLayer: null,
       smartRequest: 7,
       smartPending: false,
       source: null,

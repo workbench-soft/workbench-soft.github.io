@@ -778,6 +778,7 @@
       import { encodeProject } from './modules/project-format.js';
       import { trimHistory } from './modules/history-budget.js';
       import { pickMoveLayer, transformText } from './modules/layer-transform.js';
+      import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
       import { transformGeometry } from './modules/transform-geometry.js';
       import { translationRegion } from './modules/transform-region.js';
       import { drawRasterTransform } from './modules/raster-transform.js';
@@ -875,6 +876,7 @@
       let lastNonMoveTool = 'brush';
       let altReturnTool = null;
       let smartSelectionLayer = null;
+      let smartPickedLayer = null;
       const hoverLock = { axis: null };
       const touches = new Map();
       const resizeHistory = new WeakSet();
@@ -1017,6 +1019,7 @@
         if (gesture || loadingProject || !layers.some((item) => item.id === id)) return;
         settleOpacity();
         if (activeId === id) return;
+        smartPickedLayer = null;
         if (selected) clearMask();
         smartRequest++;
         if (smartPending) finishSmart('Layer changed. Select an object again.');
@@ -1068,7 +1071,7 @@
         if (tool === 'transform') {
           transformBounds = selectionBounds || layerBounds.get(item.canvas);
           renderOverlay();
-        }
+        } else if (tool === 'smart') refreshTransformFrame();
         $('layerDelete').disabled = layers.length === 1 || item.locked;
         $('layerMerge').disabled = !canMergeDown(layers, activeId);
         refreshSelectionActions();
@@ -1091,6 +1094,7 @@
           if (!layerRoom()) return false;
           const original = activeLayer();
           const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
+          delete item.objectSourceKey;
           layers = layers.slice();
           layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
           activeId = item.id;
@@ -1377,6 +1381,7 @@
         selected = false;
         selectionBounds = null;
         smartSelectionLayer = null;
+        smartPickedLayer = null;
         source = null;
         sampling = false;
         updateGuide();
@@ -1399,7 +1404,9 @@
           selected = false;
           selectionBounds = null;
           smartSelectionLayer = null;
+          smartPickedLayer = null;
         }
+        smartPickedLayer = null;
         revision = state.revision;
         layers = state.layers.slice();
         activeId = state.activeId;
@@ -1751,6 +1758,7 @@
           if (smartPending) finishSmart('Recognition cancelled.');
         }
         hoverLock.axis = null;
+        if (!['smart', 'transform'].includes(t)) smartPickedLayer = null;
         tool = t;
         transformBounds = t === 'transform' ? selectionBounds || layerBounds.get(activeLayer().canvas) : null;
         sampling = false;
@@ -1782,10 +1790,12 @@
         selected = false;
         selectionBounds = null;
         smartSelectionLayer = null;
+        smartPickedLayer = null;
         renderOverlay();
       }
       function applySelection(draw, mode) {
         smartSelectionLayer = null;
+        smartPickedLayer = null;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         mc.save();
@@ -1902,8 +1912,14 @@
       }
       function refreshTransformFrame() {
         const frame = $('transformFrame');
-        const b = gesture?.kind === 'transform' ? gesture.bounds : selectionBounds || transformBounds;
-        frame.hidden = tool !== 'transform' || !b || touchNavigation;
+        const picked = tool === 'smart' && smartPickedLayer === activeId;
+        const b = picked
+          ? layerBounds.get(activeLayer().canvas)
+          : gesture?.kind === 'transform'
+            ? gesture.bounds
+            : selectionBounds || transformBounds;
+        frame.toggleAttribute('data-smart-picked', picked);
+        frame.hidden = (!picked && tool !== 'transform') || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
         frame.style.top = b.y * zoom + 'px';
@@ -1999,6 +2015,28 @@
         finishSmart('Recognition cancelled.');
         say('Recognition cancelled. Previous selection preserved.');
       }
+      function selectExistingSmartObject(p) {
+        const hit = objectAtPoint(layers, p.x, p.y, (canvas) => layerBounds.get(canvas));
+        if (hit) {
+          clearMask();
+          selectLayer(hit.id);
+          smartPickedLayer = hit.id;
+          smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
+          $('smartX').value = String(smartKeyboardPoint.x);
+          $('smartY').value = String(smartKeyboardPoint.y);
+          refreshSmartCursor();
+          refreshTransformFrame();
+          const message = hit.locked
+            ? 'Object layer selected. Unlock it to move.'
+            : 'Existing object selected. Press V or hold Alt and drag.';
+          $('smartProgress').textContent = message;
+          say(message);
+          return true;
+        }
+        const base = sourceForObject(layers, activeLayer());
+        if (base) selectLayer(base.id);
+        return false;
+      }
       function smartSelect(p, mode) {
         const w = image.width,
           h = image.height;
@@ -2006,6 +2044,7 @@
           say('Choose coordinates inside the image.');
           return;
         }
+        if (mode === 'replace' && selectExistingSmartObject(p)) return;
         if (!canEdit()) {
           say('Select a visible, unlocked layer first.');
           return;
@@ -2124,15 +2163,22 @@
         const { bounds, pixels, coverage, object, background } = extracted;
         const { x, y, w, h } = bounds;
         const before = cut ? prepareEdit() : documentState();
-        const item = { ...newLayer(original.name + ' selection'), opacity: original.opacity, blend: original.blend };
+        const origin = original.objectSourceKey || makeProjectId();
+        const item = {
+          ...newLayer(original.name + ' selection'),
+          opacity: original.opacity,
+          blend: original.blend,
+          objectLayer: true,
+          objectOrigin: origin,
+        };
         item.canvas.getContext('2d').putImageData(new ImageData(object, w, h), x, y);
         if (cut) {
           if (solid) {
             fillSelectionPixels(pixels.data, coverage.data, $('liftColor').value);
           } else pixels.data.set(background);
           ctx.putImageData(pixels, x, y);
-          replaceActive({ text: null });
-        }
+          replaceActive({ text: null, objectSourceKey: origin });
+        } else replaceActive({ objectSourceKey: origin });
         layers = layers.slice();
         layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
         activeId = item.id;
@@ -2216,6 +2262,13 @@
         say('Editable text layer. Use Edit text layer to change the wording or font.');
       }
       $('editText').onclick = () => editText(false);
+      function smartMoveSource() {
+        if (selected && smartSelectionLayer === activeId) return activeId;
+        if (smartPickedLayer === activeId || altReturnTool === 'smart' || lastNonMoveTool === 'smart') {
+          return sourceForObject(layers, activeLayer())?.id ?? null;
+        }
+        return null;
+      }
       function startTransform(e, p, target = e.target) {
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
@@ -2250,6 +2303,7 @@
           kind: 'transform',
           pointerId: e.pointerId,
           pendingSelection,
+          returnSourceId: smartMoveSource(),
           layerId: activeId,
           start: p,
           original: b,
@@ -2365,6 +2419,7 @@
           kind: 'transform',
           keyboard: true,
           pendingSelection: Boolean(selected && selectionBounds),
+          returnSourceId: smartMoveSource(),
           layerId: activeId,
           original: b,
           bounds: b,
@@ -2391,10 +2446,18 @@
         if (g.documentBefore) {
           if (cancel || !g.changed) restore(g.documentBefore);
           else {
-            remember(g.documentBefore);
             clearMask();
+            if (g.returnSourceId !== null && g.returnSourceId !== undefined) {
+              selectLayer(g.returnSourceId);
+              if (altReturnTool === null) choose('smart');
+            }
+            remember(g.documentBefore);
             renderLayers();
-            say('Layer transformed. Undo restores the previous position.');
+            say(
+              g.returnSourceId != null
+                ? 'Object moved. Click another object to select it.'
+                : 'Layer transformed. Undo restores the previous position.',
+            );
           }
         }
         if (g.documentBefore) transformBounds = selectionBounds || layerBounds.get(activeLayer().canvas);
@@ -2893,6 +2956,7 @@
       function invert() {
         if (gesture || loadingProject) return;
         smartSelectionLayer = null;
+        smartPickedLayer = null;
         smartRequest++;
         if (smartPending) finishSmart('Recognition cancelled.');
         if (!selected) {
