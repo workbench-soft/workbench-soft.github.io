@@ -8,7 +8,7 @@ import { el, text } from './dom.ts';
 export function updateConnectionControls(s: EditorState) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const first = s.design.parts.find((part) => part.id === s.firstLink);
-  const enabled = s.connected && !s.running;
+  const enabled = s.connected && !s.running && s.member?.role !== 'viewer';
   const available = enabled && canConnect(s.design.links, s.level);
   const compatible =
     !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
