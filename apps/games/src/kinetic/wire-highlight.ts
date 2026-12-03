@@ -11,7 +11,13 @@ export function wireAppearance(link: Link, selected: string, signals: ReadonlySe
   };
 }
 
-export function paintWireEndpoint(g: CanvasRenderingContext2D, part: Part, label: string, scale: number, color: string) {
+export function paintWireEndpoint(
+  g: CanvasRenderingContext2D,
+  part: Part,
+  label: string,
+  scale: number,
+  color: string,
+) {
   g.save();
   g.setLineDash([]);
   g.strokeStyle = color;

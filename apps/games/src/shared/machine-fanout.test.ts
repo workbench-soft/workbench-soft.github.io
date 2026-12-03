@@ -14,7 +14,12 @@ describe('Electrical fan-out', () => {
       ],
       links: [],
     };
-    expect(partPorts('manualSwitch').find((port) => port.id === 'signal-out')?.capacity).toBe(SIGNAL_FAN_OUT);
+    expect(partPorts('manualSwitch')).toContainEqual({
+      id: 'signal-out',
+      channel: 'wire',
+      direction: 'output',
+      capacity: SIGNAL_FAN_OUT,
+    });
     const connect = (i: number) =>
       applyEdit(design, -1, { t: 'link', from: 'source', to: 'motor-' + i }, () => 'wire-' + i);
     for (let i = 0; i < SIGNAL_FAN_OUT; i++) expect(connect(i)).toBe(true);
