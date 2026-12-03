@@ -20,9 +20,16 @@ describe('W02 instance parameter registry', () => {
     }
     expect(editable.toSorted()).toEqual([
       'adjustableTimer',
+      'dampedSpring',
       'gearDrive',
+      'gearTorqueHeavy',
+      'gearTorqueLight',
       'manualSwitch',
       'pulleyDrive',
+      'pulleyTorqueHeavy',
+      'pulleyTorqueLight',
+      'softSpring',
+      'stiffSpring',
       'switchedGear',
       'switchedPulley',
     ]);

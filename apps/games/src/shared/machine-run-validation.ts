@@ -16,6 +16,10 @@ import {
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
   if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined))
     return 'Custom drive speeds are available only in the sandbox.';
+  if (level !== -1 && design.parts.some((part) => part.driveTorque !== undefined))
+    return 'Custom drive torque is available only in the sandbox.';
+  if (level !== -1 && design.parts.some((part) => part.springFrequency !== undefined))
+    return 'Custom spring frequency is available only in the sandbox.';
   const circuitIssue = circuitRunIssue(design, level);
   if (circuitIssue) return circuitIssue;
   const springIssue = springRunIssue(design, springBudget(level));

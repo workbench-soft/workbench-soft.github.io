@@ -1,5 +1,5 @@
 import { isPart, type Blueprint, type Link, type Part } from './machine.ts';
-import { copyPart } from './machine-part-settings.ts';
+import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { locked } from './machine-levels.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
@@ -32,7 +32,7 @@ export function applyEdit(
   const links = design.links;
   let changed = false;
   if ((msg.t === 'put' || msg.t === 'edit') && isPart(msg.part) && !locked(msg.part.id)) {
-    if (level !== -1 && msg.part.driveSpeed !== undefined) return false;
+    if (level !== -1 && hasMechanicalSettings(msg.part)) return false;
     const index = parts.findIndex((p) => p.id === msg.part?.id);
     if (index >= 0 && msg.t === 'edit' && parts[index].kind === msg.part.kind) {
       if (!matchesEditBase(parts[index], msg.base)) return false;
