@@ -6,6 +6,7 @@ import { SoundEffects } from './sound.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { GridStep } from './grid-snap.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
+import { sendDurable } from './outbox-ui.ts';
 
 import type { Participant } from '../shared/machine-participant.ts';
 
@@ -86,6 +87,8 @@ export class EditorState {
       updateFeedback('notice', 'View-only member cannot edit.');
       return false;
     }
+    const queued = sendDurable(this, value);
+    if (queued !== undefined) return queued;
     this.socket.send(JSON.stringify(value));
     return true;
   }
