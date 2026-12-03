@@ -5,6 +5,7 @@ on:
       - 'public/paint/smart-selection-worker.js'
       - 'public/paint/smart-selection-mask.js'
       - 'scripts/paint-browser-ai-real.mjs'
+      - 'scripts/paint-browser-ai-photos.mjs'
       - '.github/workflows/paint-ai-real.yml'
   workflow_dispatch:
 permissions:
@@ -25,3 +26,12 @@ jobs:
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
         run: node scripts/paint-browser-ai-real.mjs
+      - name: Download annotated Penn-Fudan photo fixtures
+        run: |
+          curl --fail --location --retry 2 --max-time 180 https://www.cis.upenn.edu/~jshi/ped_html/PennFudanPed.zip --output "$RUNNER_TEMP/PennFudanPed.zip"
+          unzip -q "$RUNNER_TEMP/PennFudanPed.zip" 'PennFudanPed/PNGImages/FudanPed00001.png' 'PennFudanPed/PNGImages/FudanPed00046.png' 'PennFudanPed/PedMasks/FudanPed00001_mask.png' 'PennFudanPed/PedMasks/FudanPed00046_mask.png' -d "$RUNNER_TEMP"
+      - name: Measure actual photo segmentation mask IoU
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_PHOTO_FIXTURES: ${{ runner.temp }}/PennFudanPed
+        run: node scripts/paint-browser-ai-photos.mjs
