@@ -7,11 +7,7 @@ export function GridSnap({ step, onChange }: Props) {
   return (
     <label class="grid-snap-setting">
       Grid snap
-      <select
-        id="grid-snap"
-        value={String(step)}
-        onChange={(event) => onChange(parseGridStep(event.currentTarget.value))}
-      >
+      <select id="grid-snap" value={String(step)} onChange={(event) => onChange(parseGridStep(event.currentTarget.value))}>
         <option value="0">Off</option>
         <option value="12">12 px</option>
         <option value="24">24 px</option>
