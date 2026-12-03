@@ -1,0 +1,35 @@
+.part-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.part-tile[hidden] {
+  display: none;
+}
+.part-tile > .part {
+  flex: 1;
+}
+.part-favorite {
+  min-height: 44px;
+  color: #dbe7f1;
+  font-size: 19px;
+}
+.part-favorite[aria-pressed='true'] {
+  color: #f6d78b;
+}
+@media (max-width: 560px) {
+  .part-tile {
+    flex-direction: row;
+    flex: none;
+    align-items: stretch;
+  }
+  .part-favorite {
+    min-width: 44px;
+    padding: 4px;
+  }
+  .library-filter {
+    width: 340px;
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
