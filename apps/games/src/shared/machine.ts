@@ -13,6 +13,8 @@ export type Part = {
   delayTicks?: number;
   switchOn?: boolean;
   driveSpeed?: number;
+  driveTorque?: number;
+  springFrequency?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
