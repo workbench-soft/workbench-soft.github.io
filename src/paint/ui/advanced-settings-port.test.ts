@@ -62,5 +62,13 @@ describe('Paint advanced settings bridge', () => {
     expect(recovery.checked).toBe(true);
     recovery.dispatchEvent(new Event('input'));
     expect(setRecovery).toHaveBeenLastCalledWith(true);
+    port.claimReact();
+    const lookup = vi.spyOn(target, 'getElementById');
+    smart.value = 'fast';
+    smart.dispatchEvent(new Event('change'));
+    expect(port.getValue('smartMethod')).toBe('ai');
+    port.update('smartX', { value: '30' });
+    expect(port.getValue('smartX')).toBe('30');
+    expect(lookup).not.toHaveBeenCalled();
   });
 });

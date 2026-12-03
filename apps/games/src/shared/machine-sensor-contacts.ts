@@ -27,9 +27,8 @@ export function trackSignalSensors(world: World, entries: Entry[], active: Set<s
   }
   function update(sensor: Body, touching: Map<Contact, PhysicsBody>) {
     const threshold = PARTS[sensor.kind].sensorMass;
-    const mass = threshold === undefined
-      ? 0
-      : [...new Set(touching.values())].reduce((sum, body) => sum + body.getMass(), 0);
+    const mass =
+      threshold === undefined ? 0 : [...new Set(touching.values())].reduce((sum, body) => sum + body.getMass(), 0);
     const on = touching.size > 0 && (threshold === undefined || mass >= threshold);
     if (on) {
       active.add(sensor.id);

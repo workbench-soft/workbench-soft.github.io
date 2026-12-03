@@ -6,6 +6,7 @@ import { beginEventTick } from './machine-physics-events.ts';
 import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
 import { connectTransmissions } from './machine-transmission-physics.ts';
+import { connectHoists } from './machine-hoist-physics.ts';
 import { connectRopes } from './machine-rope-physics.ts';
 import { configureSignals } from './machine-signals.ts';
 
@@ -34,6 +35,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
     world.createJoint(joint);
   }
   connectRopes(world, entries, links);
+  connectHoists(world, entries, links);
   connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
   trackImpacts(world, items);

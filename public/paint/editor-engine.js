@@ -70,6 +70,7 @@ import { bindAdvancedSettings } from './modules/advanced-settings-port.js';
 import { createPropertyActions } from './modules/property-actions-port.js';
 import { requestLayerName, normalizeLayerName } from './modules/layer-rename.js';
 import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.js';
+import { patchLayer, toggleLayer, moveLayer as reorderLayer, insertLayer, deleteLayer } from './modules/layer-stack.js';
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -285,7 +286,7 @@ function renderDocument(region = null) {
   renderLayersToCanvas(displayCtx, image, layers, region);
 }
 function replaceActive(patch) {
-  layers = layers.map((item) => (item.id === activeId ? { ...item, ...patch } : item));
+  layers = patchLayer(layers, activeId, patch);
   bindActive();
 }
 // Copy on write: undo snapshots share unchanged layer canvases.
@@ -347,12 +348,9 @@ function selectLayer(id) {
 }
 function moveLayer(id, targetId) {
   changeLayers(() => {
-    const from = layers.findIndex((item) => item.id === id);
-    const to = layers.findIndex((item) => item.id === targetId);
-    if (from < 0 || to < 0 || from === to) return false;
-    layers = layers.slice();
-    const [item] = layers.splice(from, 1);
-    layers.splice(to, 0, item);
+    const next = reorderLayer(layers, id, targetId);
+    if (!next) return false;
+    layers = next;
   });
 }
 function renameLayer() {
@@ -365,7 +363,7 @@ function renameLayer() {
     changeLayers(() => {
       const current = layers.find((item) => item.id === layer.id);
       if (!current || current.name === name) return false;
-      layers = layers.map((item) => (item.id === layer.id ? { ...item, name } : item));
+      layers = patchLayer(layers, layer.id, { name });
     });
   });
 }
@@ -380,7 +378,7 @@ const layerActions = {
   },
   toggle: (id, property) =>
     changeLayers(() => {
-      layers = layers.map((item) => (item.id === id ? { ...item, [property]: !item[property] } : item));
+      layers = toggleLayer(layers, id, property);
     }),
 };
 const renderLayerList = createLayerList($('layerList'), layerActions);
@@ -426,8 +424,7 @@ function addLayer(canvas, name) {
     if (!layerRoom()) return false;
     const item = newLayer(name || 'Layer ' + nextLayerId);
     if (canvas) item.canvas.getContext('2d').drawImage(canvas, 0, 0);
-    layers = layers.slice();
-    layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+    layers = insertLayer(layers, activeId, item);
     activeId = item.id;
   });
 }
@@ -439,8 +436,7 @@ const layerControlCommands = {
       const original = activeLayer();
       const item = { ...original, id: nextLayerId++, name: original.name + ' copy', locked: false };
       delete item.objectSourceKey;
-      layers = layers.slice();
-      layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+      layers = insertLayer(layers, activeId, item);
       activeId = item.id;
     }),
   layerRename: renameLayer,
@@ -454,10 +450,10 @@ const layerControlCommands = {
     }),
   layerDelete: () =>
     changeLayers(() => {
-      if (layers.length === 1 || activeLayer().locked) return false;
-      const index = layers.findIndex((item) => item.id === activeId);
-      layers = layers.filter((item) => item.id !== activeId);
-      activeId = layers[Math.min(index, layers.length - 1)].id;
+      const next = deleteLayer(layers, activeId);
+      if (!next) return false;
+      layers = next.layers;
+      activeId = next.activeId;
     }),
   layerUp: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) + 1]?.id),
   layerDown: () => moveLayer(activeId, layers[layers.findIndex((l) => l.id === activeId) - 1]?.id),
@@ -1233,8 +1229,7 @@ function placeText(p) {
       text: metadata,
       opacity: value('opacity') / 100,
     };
-    layers = layers.slice();
-    layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+    layers = insertLayer(layers, activeId, item);
     activeId = item.id;
   });
   clearMask();
@@ -1512,8 +1507,7 @@ function extractSelection(cut) {
     ctx.putImageData(pixels, x, y);
     replaceActive({ text: null, objectSourceKey: origin });
   } else replaceActive({ objectSourceKey: origin });
-  layers = layers.slice();
-  layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+  layers = insertLayer(layers, activeId, item);
   activeId = item.id;
   bindActive();
   source = null;
@@ -1585,8 +1579,7 @@ async function editText(create) {
     const canvas = textCanvas(metadata);
     if (create) {
       const item = { ...newLayer(value.trim().slice(0, 40)), canvas, text: metadata };
-      layers = layers.slice();
-      layers.splice(layers.findIndex((l) => l.id === activeId) + 1, 0, item);
+      layers = insertLayer(layers, activeId, item);
       activeId = item.id;
     } else replaceActive({ canvas, text: metadata });
   });

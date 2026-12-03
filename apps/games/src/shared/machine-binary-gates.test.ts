@@ -18,13 +18,12 @@ function run(kind: Kind, a: boolean, b: boolean, complete = true) {
   };
   if (a) design.parts.push(part('ball-a', 'ball', 100, 80));
   if (b) design.parts.push(part('ball-b', 'ball', 230, 80));
-  const connect = (from: string, to: string) =>
-    applyEdit(design, -1, { t: 'link', from, to }, () => from + '-' + to);
+  const connect = (from: string, to: string) => applyEdit(design, -1, { t: 'link', from, to }, () => from + '-' + to);
   expect(connect('a', 'gate')).toBe(true);
-  if (complete) {
-    expect(connect('b', 'gate')).toBe(true);
-    expect(connect('extra', 'gate')).toBe(false);
-  }
+  const second = complete ? connect('b', 'gate') : false;
+  const third = complete ? connect('extra', 'gate') : false;
+  expect(second).toBe(complete);
+  expect(third).toBe(false);
   expect(connect('gate', 'wheel')).toBe(true);
   const live = bodies(design);
   for (let i = 0; i < 90; i++) step(live, design.links);
@@ -49,7 +48,7 @@ describe('Two-input binary gates', () => {
     const live = run(kind, a, b);
     expect(activeSignals(live).includes('wheel')).toBe(expected);
     expect(live[3].spin).toBeCloseTo(expected ? -2.4 : 0);
-    if (expected) expect(signalPath(live, live[3]).map((p) => p.id)).toEqual(['a', 'b', 'gate']);
+    expect(signalPath(live, live[3]).map((p) => p.id)).toEqual(expected ? ['a', 'b', 'gate'] : []);
   });
   it.each(['xorGate', 'nandGate', 'norGate'] as const)('%s fails closed with a missing wire', (kind) => {
     for (const a of [false, true]) {

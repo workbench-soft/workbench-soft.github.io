@@ -35,10 +35,7 @@ describe('Physical contact switches', () => {
   });
 
   it('combines simultaneous loads that would not independently meet the threshold', () => {
-    const { live } = run('pressureSwitch', [
-      part('a', 'crate', 220, 140),
-      part('b', 'crate', 280, 140),
-    ]);
+    const { live } = run('pressureSwitch', [part('a', 'crate', 220, 140), part('b', 'crate', 280, 140)]);
     expect(activeSignals(live)).toContain('switch');
     expect(live[1].spin).toBeCloseTo(-2.4);
   });
