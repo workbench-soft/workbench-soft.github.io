@@ -27,10 +27,34 @@ Pages run 47041333603 success. #371: Games run 47039895919 deploy success.
 CI подтверждает сборку и deployment, не заменяет live smoke на реальных
 устройствах. Не объявлять все критерии релиза выполненными.
 
-Текущий открытый PR #375 (N02): per-part edit preconditions для drag,
-nudge, rotation, precise pose; требует зелёного CI, merge и deploy.
-Защита legacy clients, полноценный versioned protocol, command IDs,
-idempotency, transaction history и права ещё не закрыты.
+### Последующие подтверждённые slices
+
+- #375 (N02): server-side per-part edit preconditions для drag/nudge/rotate/precise.
+  Merged; Games 47046741511 и Pages 47046741517 success. Legacy clients могут
+  не передавать base; полноценные receipts, права и history не готовы.
+- #409 (PRG-S01): room record schema v1, validation, legacy backup/migration,
+  atomic legacy mirror. Merged; Games 47047440932 и Pages 47047440926 success.
+  Это сохранение текущей конструкции/level/rev/won, не всего PRG01.
+- #411 (U02): Preact favorites и recent (12 типов), локальное сохранение,
+  фильтры и reload regression. Merged; Games 47047157541 и Pages 47047157460 success.
+- #413 (C05/W11): stable series boundaries, сохранение mission draft при remote
+  updates. Merged; Games 47047910567 и Pages 47047910503 success.
+- #414 (PRG-S02): serialized operations, staged edits, commit before broadcast,
+  failure handling и durable victory. Merged; PR Games 47048072852 и browser
+  47048072983 success; push Games 47048410426 и Pages 47048410531 на момент сверки
+  выполнялись. Нет полной idempotency/receipts/identity/history.
+
+### Незакрытые PR на момент сверки
+
+- #416 (E01/W11): Preact mission jump, connected state и draft focus.
+  Games 47048111063 success; browser 47048111008 failure: assertion
+  rangeOverflow при смене серии. Исправить синхронизацию и повторить smoke.
+- #418 (PRG-S08): resume last successfully connected room, explicit invite
+  priority, explicit New workshop. CI выполнялся; не считать готовым.
+  Не заменяет IndexedDB, профиль, autosave и physics recovery.
+
+Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
+Ни один открытый parent issue не закрывается по этому срезу.
 
 ## Что остаётся
 
@@ -42,10 +66,10 @@ idempotency, transaction history и права ещё не закрыты.
 | W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты                |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений                     |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus           |
-| W07   | PARTIAL | Preact remaining panels, favorites, snap, multi-select, undo, step/replay |
+| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay            |
 | W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle                |
 | W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition        |
-| W10   | OPEN    | Versioned local projects, IndexedDB, import/export, recovery              |
+| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery              |
 | W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                      |
 | W12   | OPEN    | Authoring, validation, publish/fork, moderation                           |
 | W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                     |
