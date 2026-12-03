@@ -1,3 +1,4 @@
+import { mechanicalRunIssue } from '../src/shared/machine-run-validation.ts';
 import { seed } from '../src/shared/machine.ts';
 import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
@@ -22,6 +23,11 @@ export async function transportRoom(
   } else if (msg.t === 'pause') {
     await session.pause();
   } else if (msg.t === 'play') {
+    const issue = mechanicalRunIssue(record.design, record.level);
+    if (issue) {
+      hooks.broadcast({ t: 'notice', message: issue });
+      return true;
+    }
     if (record.won) await reset({ ...record, rev: record.rev + 1, won: false });
     if (!hooks.hasPeers() || sim.running || sim.won || sim.clock.expired) return true;
     const initial = !sim.clock.runId;
