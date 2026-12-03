@@ -2,6 +2,7 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { nudge, rotate, remove } from './actions.ts';
 import { setTool } from './inspector.ts';
+import { simulationAction } from './transport-ui.ts';
 
 const preferenceKey = 'kinetic.keyboard-shortcuts';
 
@@ -35,7 +36,7 @@ export function bindShortcuts(s: EditorState) {
       el('place-center').click();
     } else if (e.key === ' ') {
       e.preventDefault();
-      if (!e.repeat) s.send({ t: s.running ? 'pause' : 'play' });
+      if (!e.repeat) simulationAction(s, s.running ? 'pause' : 'play');
     } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool(s, 'select');
     else if (e.key.toLowerCase() === 'h') setTool(s, 'pan');
     else if (e.key.toLowerCase() === 'r' && !e.repeat) rotate(s, 1);

@@ -64,8 +64,16 @@ canvas {
   white-space: nowrap;
 }
 .transport button {
-  min-height: 42px;
+  min-height: 44px;
 }
+.transport-mode {
+  align-self: center;
+  color: #a9f3ba;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 3px;
+}
+
 #notice {
   position: absolute;
   bottom: 80px;

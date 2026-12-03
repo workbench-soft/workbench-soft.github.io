@@ -17,7 +17,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: active');
   await b.locator('#pause').click();
-  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await b.locator('#disconnect-selected').click();
   await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
   a.once('dialog', (dialog) => void dialog.accept());

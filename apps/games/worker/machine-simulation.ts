@@ -4,6 +4,7 @@ import { step } from '../src/shared/machine-physics.ts';
 import { contacted } from '../src/shared/machine-contacts.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
 import { drainImpact } from '../src/shared/machine-impacts.ts';
+import type { MachinePhase } from '../src/shared/machine-phase.ts';
 import { framePoses } from './machine-frame.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 
@@ -21,6 +22,14 @@ export class MachineSimulation {
   private frame = 0;
   private started = 0;
   private elapsed = 0;
+  private hasRun = false;
+
+  get phase(): MachinePhase {
+    if (this.won) return 'victory';
+    if (this.running) return 'running';
+    if (this.elapsed >= RUN_LIMIT_MS) return 'timeout';
+    return this.hasRun ? 'paused' : 'edit';
+  }
 
   get outcome() {
     return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
@@ -29,6 +38,7 @@ export class MachineSimulation {
   reset(design: Blueprint) {
     this.stop();
     this.elapsed = 0;
+    this.hasRun = false;
     this.live = bodies(design);
     this.won = false;
   }
@@ -49,6 +59,7 @@ export class MachineSimulation {
       return;
     }
     this.running = true;
+    this.hasRun = true;
     this.started = Date.now();
     this.timer = setInterval(() => {
       if (!hooks.hasPeers() || this.elapsed + Math.max(0, Date.now() - this.started) >= RUN_LIMIT_MS) {

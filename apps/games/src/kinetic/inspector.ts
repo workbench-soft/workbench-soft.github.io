@@ -10,6 +10,7 @@ import { updatePreciseEdit } from './precise-edit.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
+import { updateTransport } from './transport-ui.ts';
 
 export function inspector(s: EditorState) {
   const p = s.design.parts.find((item) => item.id === s.selected);
@@ -30,7 +31,7 @@ export function inspector(s: EditorState) {
   text('pos-y', p ? String(Math.round(p.y)) : '—');
   text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
   text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
-  text('mode', s.running ? 'RUNNING' : 'EDIT');
+  updateTransport(s);
   for (const id of [
     'rotate-left',
     'rotate-right',
@@ -44,9 +45,6 @@ export function inspector(s: EditorState) {
     el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || s.running || !s.connected;
   }
   el<HTMLButtonElement>('duplicate').disabled ||= !p || !canAdd(p.kind);
-  el<HTMLButtonElement>('play').disabled = s.running || !s.connected;
-  el<HTMLButtonElement>('pause').disabled = !s.running || !s.connected;
-  el<HTMLButtonElement>('reset').disabled = !s.connected;
   s.invalidate();
 }
 

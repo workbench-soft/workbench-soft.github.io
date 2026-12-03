@@ -1,3 +1,4 @@
+import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Blueprint, Kind, Part } from '../shared/machine.ts';
 import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
@@ -12,6 +13,7 @@ export class EditorState {
   activePointer: number | null = null;
   retry = 0;
   running = false;
+  phase: MachinePhase = 'edit';
   level = -1;
   won = false;
   goalProgress: number[] = [];

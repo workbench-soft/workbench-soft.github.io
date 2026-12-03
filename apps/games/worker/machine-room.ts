@@ -68,11 +68,10 @@ export class MachineRoom extends DurableObject<Env> {
         victory: () => void this.ctx.storage.put('won', true),
       });
     } else if (msg.t === 'pause' || msg.t === 'reset') {
-      this.sim.stop();
       if (msg.t === 'reset') {
         this.sim.reset(this.design);
         await this.ctx.storage.put('won', false);
-      }
+      } else this.sim.stop();
     } else return false;
     this.sendState();
     return true;
@@ -93,6 +92,7 @@ export class MachineRoom extends DurableObject<Env> {
       level: this.level,
       ...this.sim.outcome,
       running: this.sim.running,
+      phase: this.sim.phase,
       count: this.peers.sockets().length,
     };
     this.peers.send(value, ws);

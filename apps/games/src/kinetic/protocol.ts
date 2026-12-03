@@ -1,3 +1,4 @@
+import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
@@ -6,6 +7,7 @@ export type Incoming =
       design: Blueprint;
       live: Body[];
       running: boolean;
+      phase?: MachinePhase;
       count: number;
       level: number;
       won: boolean;

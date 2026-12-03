@@ -14,6 +14,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
   s.running = msg.running;
+  s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
   if (s.level !== msg.level) {
     el<HTMLDetailsElement>('mission-hint').open = false;
     s.firstLink = '';
