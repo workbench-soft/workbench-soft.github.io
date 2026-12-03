@@ -34,7 +34,9 @@ export function paintGoals(s: EditorState) {
           ? 'TOPPLE'
           : goal.kind === 'spin'
             ? 'DRIVE RECEIVER'
-            : 'B / RECEIVER',
+            : goal.kind === 'stop'
+              ? 'STOP RECEIVER'
+              : 'B / RECEIVER',
       goal.x - 30,
       goal.y - 36,
     );

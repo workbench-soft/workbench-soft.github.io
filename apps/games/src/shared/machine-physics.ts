@@ -1,5 +1,6 @@
 import { DistanceJoint, World } from 'planck';
 import { STEP, WORLD, type Body, type Link } from './machine.ts';
+import { trackImpacts } from './machine-impacts.ts';
 import { trackContacts } from './machine-contacts.ts';
 import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
@@ -32,6 +33,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   }
   connectTransmissions(world, entries, links);
   trackContacts(world, items, entries);
+  trackImpacts(world, items);
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
   const fields = fieldUpdater(entries, items);
