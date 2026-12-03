@@ -30,6 +30,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installViewportControls } from '../../paint/ui/mount-viewport-controls';
       import { installLayerList } from '../../paint/ui/mount-layer-list';
       import { installLayerControls } from '../../paint/ui/mount-layer-controls';
+      import { installToolPalette } from '../../paint/ui/mount-tool-palette';
+      installToolPalette();
       installLayerControls();
       installLayerList();
       installFileToolbar();

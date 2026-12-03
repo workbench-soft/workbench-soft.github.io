@@ -7,6 +7,7 @@ import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyReactTools } from './paint-browser-react-tools.mjs';
 import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
@@ -42,6 +43,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await page.locator('#new[data-paint-react]').waitFor();
     await page.locator('#fit[data-paint-react]').waitFor();
+    await page.locator('.tools[data-paint-react] [data-tool="brush"]').waitFor();
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
     assert.equal(await page.locator('#undo').isDisabled(), true);
     assert.equal(await page.locator('#redo').isDisabled(), true);
@@ -67,6 +69,7 @@ try {
     console.log(label + ' accessibility:', JSON.stringify(violations));
     assert.deepEqual(violations, [], label + ' accessibility violations');
   }
+  if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactTools(browser, url);
   await audit('Editor');
   await page.locator('#recentFiles').click();
   await audit('Recent files dialog');
