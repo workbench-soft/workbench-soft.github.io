@@ -46,7 +46,9 @@ export function connectPart(s: EditorState, id: string) {
             ? 'Gears meshed.'
             : link.type === 'belt'
               ? 'Drive belt connected.'
-              : 'Spring connected.',
+              : link.type === 'rope'
+                ? 'Rope connected. Its maximum length is fixed.'
+                : 'Spring connected.',
       );
     }
   } else {

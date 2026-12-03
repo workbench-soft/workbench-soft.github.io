@@ -6,6 +6,7 @@ function linkLabel(link: Link, selected: string, names: Map<string, string>) {
   const outgoing = link.from === selected;
   const other = names.get(outgoing ? link.to : link.from) ?? 'Missing part';
   if (link.type === 'wire') return (outgoing ? 'Wire to ' : 'Wire from ') + other;
+  if (link.type === 'rope') return 'Rope (' + Math.round(link.length) + ' px) to ' + other;
   return (link.type === 'gear' ? 'Gear to ' : link.type === 'belt' ? 'Belt to ' : 'Spring to ') + other;
 }
 

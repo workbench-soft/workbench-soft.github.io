@@ -1,4 +1,5 @@
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
+import { validRopeLength } from './machine-rope-rules.ts';
 
 export const BLUEPRINT_SCHEMA_VERSION = 1;
 export type BlueprintRecord = { schemaVersion: typeof BLUEPRINT_SCHEMA_VERSION; design: Blueprint };
@@ -22,7 +23,11 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
     Number.isFinite(length) &&
     length >= 0 &&
     length <= 3 * WORLD &&
-    (type === undefined || type === 'wire' || type === 'gear' || type === 'belt')
+    (type === undefined ||
+      type === 'wire' ||
+      type === 'gear' ||
+      type === 'belt' ||
+      (type === 'rope' && validRopeLength(length)))
   );
 }
 
