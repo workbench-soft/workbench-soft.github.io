@@ -1,7 +1,7 @@
 import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
-import type { RunHooks } from './machine-simulation.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
 
 export function checkpointHooks(
   session: MachineRoomSession,
