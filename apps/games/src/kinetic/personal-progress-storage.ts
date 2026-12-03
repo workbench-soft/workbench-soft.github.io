@@ -32,6 +32,7 @@ export class PersonalProgressStorage {
       if (marker.result === true) return;
       try {
         for (const entry of migrateDeviceHistory(raw)) missions.put(entry);
+        meta.put(raw, 'legacy-backup-v1');
         meta.put(true, MIGRATED);
       } catch (error) {
         migrationError = error;
