@@ -163,7 +163,7 @@
             <path
               d="M8 13c2-3 1-4 1-6a3 3 0 0 1 6 0c0 2-1 3 1 6m-10 0h12a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2ZM4 21h16"
             /></svg
-          ><span>Clone stamp</span><kbd>C</kbd><kbd class="clone-key">Alt</kbd>
+          ><span>Clone stamp</span><kbd>C</kbd>
         </button>
         <button data-tool="text" aria-pressed="false" aria-label="Text · T" title="Text · T">
           <svg
@@ -1606,7 +1606,6 @@
       };
       const altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
       const cloneButton = document.querySelector('[data-tool="clone"]');
-      cloneButton.querySelector('.clone-key').textContent = altKey === 'Option' ? '⌥' : 'Alt';
       cloneButton.title = 'Clone stamp (C) · use Set source';
       cloneButton.setAttribute('aria-label', cloneButton.title);
       const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
@@ -1809,8 +1808,12 @@
       function choose(t, temporary = false) {
         if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
         if (!temporary && t !== 'transform') lastNonMoveTool = t;
-        smartRequest++;
-        if (smartPending) finishSmart('Recognition cancelled.');
+        const keepRecognition =
+          temporary && smartPending && ['smart', 'transform'].includes(tool) && ['smart', 'transform'].includes(t);
+        if (!keepRecognition) {
+          smartRequest++;
+          if (smartPending) finishSmart('Recognition cancelled.');
+        }
         hoverLock.axis = null;
         tool = t;
         transformBounds =
@@ -2003,7 +2006,8 @@
       }
       function refreshTransformFrame() {
         const frame = $('transformFrame');
-        const b = gesture?.kind === 'transform' ? gesture.bounds : transformBounds;
+        const b =
+          gesture?.kind === 'transform' ? gesture.bounds : selected && selectionBounds ? selectionBounds : transformBounds;
         frame.hidden = tool !== 'transform' || !b || touchNavigation;
         if (frame.hidden) return;
         frame.style.left = b.x * zoom + 'px';
@@ -2136,7 +2140,11 @@
         const layerId = activeId;
         const key = version + ':' + layerId;
         const valid = () =>
-          id === smartRequest && version === smartImageVersion && layerId === activeId && tool === 'smart' && !gesture;
+          id === smartRequest &&
+          version === smartImageVersion &&
+          layerId === activeId &&
+          ['smart', 'transform'].includes(tool) &&
+          !gesture;
         const scale = Math.min(1, 1024 / Math.max(w, h));
         const pw = Math.max(1, Math.round(w * scale));
         const ph = Math.max(1, Math.round(h * scale));
@@ -2322,7 +2330,18 @@
       function startTransform(e, p, target = e.target) {
         const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
         const rotate = Boolean(target.closest('[data-transform-rotate]'));
+        if (smartPending) {
+          say('Wait for object recognition to finish, then drag.');
+          return;
+        }
         const pendingSelection = Boolean(selected && selectionBounds && canEdit());
+        if (pendingSelection && explicitCorner === undefined && !rotate) {
+          const { x, y, w, h } = selectionBounds;
+          if (p.x < x || p.x >= x + w || p.y < y || p.y >= y + h) {
+            say('Drag inside the selected object or deselect it first.');
+            return;
+          }
+        }
         if (explicitCorner === undefined && !rotate && !pendingSelection) {
           const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, $('moveAutoSelect').checked);
           if (!hit) {
@@ -2362,7 +2381,14 @@
         if (!g.documentBefore && Math.hypot(dx, dy) * zoom < 2) return;
         if (!g.documentBefore) {
           if (g.pendingSelection) {
-            const extracted = extractSelection(true);
+            let extracted;
+            try {
+              extracted = extractSelection(true);
+            } catch (error) {
+              g.blocked = true;
+              say('Could not repair the selected object: ' + error.message);
+              return;
+            }
             if (!extracted) {
               g.blocked = true;
               say('Could not separate the selected object.');
