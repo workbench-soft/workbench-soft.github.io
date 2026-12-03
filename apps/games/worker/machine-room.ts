@@ -11,6 +11,7 @@ export class MachineRoom extends DurableObject<Env> {
   private readonly peers: MachinePeers;
   private rev = 0;
   private level = -2;
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.peers = new MachinePeers(ctx);
@@ -67,11 +68,10 @@ export class MachineRoom extends DurableObject<Env> {
         victory: () => void this.ctx.storage.put('won', true),
       });
     } else if (msg.t === 'pause' || msg.t === 'reset') {
-      this.sim.stop();
       if (msg.t === 'reset') {
         this.sim.reset(this.design);
         await this.ctx.storage.put('won', false);
-      }
+      } else this.sim.stop();
     } else return false;
     this.sendState();
     return true;
