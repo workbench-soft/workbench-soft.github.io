@@ -1,0 +1,24 @@
+import { describe, expect, it, vi } from 'vitest';
+import { publishRecentRows } from '../../../public/paint/modules/recent-rows-port.js';
+
+describe('Paint recent rows UI boundary', () => {
+  it('publishes visible entries and busy state independently, with unsubscribe', () => {
+    const target = new EventTarget();
+    const published = publishRecentRows(target);
+    const receive = vi.fn();
+    target.dispatchEvent(new CustomEvent('paint:request-recent-rows', { detail: receive }));
+    const port = receive.mock.calls[0][0];
+    const listener = vi.fn();
+    const stop = port.subscribe(listener);
+    const entries = [{ id: 'a', name: 'Ink', updated: 1 }];
+    published.update(entries);
+    published.setBusy(true);
+    published.setBusy(true);
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(port.getState()).toEqual({ entries, busy: true });
+    expect(port.getState().entries).toBe(entries);
+    stop();
+    published.setBusy(false);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+});

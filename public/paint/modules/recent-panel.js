@@ -13,7 +13,9 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
   function busy(value) {
     pending = value;
     list.setAttribute('aria-busy', String(value));
-    for (const button of [close, more, ...list.querySelectorAll('button')]) {
+    view.setBusy(value);
+    const rows = list.hasAttribute('data-paint-react') ? [] : [...list.querySelectorAll('button')];
+    for (const button of [close, more, ...rows]) {
       button.setAttribute('aria-disabled', String(value));
     }
   }
