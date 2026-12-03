@@ -8,8 +8,9 @@ completion of W02 or the full solver.
 `machine-physics-events.ts` records directed source/target IDs, contact or
 field type and the 1-based fixed solver tick. Contacts are recorded in both
 directions; fields are directed from emitter to recipient. The trace records
-episode starts (consecutive observed ticks are coalesced), not continuous
-duration or force magnitude. Reset creates an independent trace. Replay
+episode starts (consecutive observed ticks are coalesced). The solver
+also retains inclusive end ticks internally for duration checks. These
+represent observed ticks, not continuous contact or force magnitude. Reset creates an independent trace. Replay
 reconstructs it using the same solver, not client-supplied events.
 
 The additive `signal-high` variant records a high input observed on a
@@ -36,12 +37,19 @@ by live server simulation and replay. It is additional to existing geometry,
 motion, speed and legacy kind-based `via` checks.
 
 - `schemaVersion: 1`.
-- `sequence`: one or more exact `type/sourceId/targetId` patterns.
+- `sequence`: one or more exact `type/sourceId/targetId` patterns, or
+  `alternatives`: a nonempty array of nonempty sequences. Exactly one
+  complete route must match (multiple matching routes are also valid).
+  A mixture of incomplete routes does not qualify.
 - Signal-high patterns require both exact port roles; contact and field
   patterns do not accept port fields.
 - `forbidden`: optional patterns that must never match through victory.
 - `minTick` and `maxTick`: optional inclusive absolute episode-start windows.
-- At most 32 patterns total; IDs follow the existing part ID grammar.
+- `minDuration`: minimum consecutive observed ticks, inclusive of the start.
+- `minDelay` and `maxDelay`: inclusive positive tick differences from the
+  previous matched episode start. Only subsequent required patterns may
+  specify them; forbidden patterns and the first pattern may not.
+- At most 32 patterns across all routes and forbidden rules; IDs follow the existing part ID grammar.
 - Required events must match strictly increasing ticks; same-tick callback
   order does not prove causality. Extra unrelated events are allowed.
 - Invalid rules, missing traces, and truncated traces fail closed.
@@ -53,8 +61,7 @@ their semantics, level IDs and checkpoint compatibility are unchanged.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
 
-Remaining C04: low-state and directional power evidence, duration and
-relative timing constraints, alternate causal routes, authoring validation,
+Remaining C04: low-state and directional power evidence, authoring validation,
 versioned published missions, reference-solution corpus and performance
 measurements. Do not interpret a recorded contact as proof of torque or
 electrical causation.
