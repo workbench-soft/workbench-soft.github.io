@@ -1,6 +1,17 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 
-const directPorts = new Set(['file-port', 'viewport-port', 'editor-status']);
+const directPorts = new Set([
+  'file-port',
+  'viewport-port',
+  'editor-status',
+  'tool-palette',
+  'layer-controls',
+  'layer-port',
+  'tool-settings',
+  'advanced-settings',
+  'property-actions',
+  'property-presentation',
+]);
 
 type Dispose = () => void;
 
