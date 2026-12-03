@@ -836,6 +836,7 @@
       import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
       import { publishFileCommandPort } from './modules/file-command-port.js';
       import { publishViewportPort } from './modules/viewport-command-port.js';
+      import { publishLayerPort } from './modules/layer-command-port.js';
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { extractManualObject } from './modules/selection-move.js';
       import { extractSmartObject } from './modules/smart-object-extraction.js';
@@ -1086,7 +1087,7 @@
         const name = prompt('Layer name', activeLayer().name);
         if (name?.trim()) changeLayers(() => replaceActive({ name: name.trim().slice(0, 120) }));
       }
-      const renderLayerList = createLayerList($('layerList'), {
+      const layerActions = {
         busy: () => Boolean(gesture || loadingProject),
         select: selectLayer,
         move: moveLayer,
@@ -1099,10 +1100,13 @@
           changeLayers(() => {
             layers = layers.map((item) => (item.id === id ? { ...item, [property]: !item[property] } : item));
           }),
-      });
+      };
+      const renderLayerList = createLayerList($('layerList'), layerActions);
+      const layerPort = publishLayerPort(document, layerActions);
       function renderLayers(refreshActive = false) {
         if (refreshActive) layerBounds.invalidate(activeLayer().canvas);
-        renderLayerList(layers, activeId, refreshActive);
+        if (!$('layerList').hasAttribute('data-paint-react')) renderLayerList(layers, activeId, refreshActive);
+        layerPort.update(layers, activeId, refreshActive);
         const item = activeLayer();
         $('layerBlend').value = item.blend;
         $('layerOpacity').value = Math.round(item.opacity * 100);

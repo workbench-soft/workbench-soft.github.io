@@ -7,6 +7,7 @@ import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
@@ -41,6 +42,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await page.locator('#new[data-paint-react]').waitFor();
     await page.locator('#fit[data-paint-react]').waitFor();
+    await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
     assert.equal(await page.locator('#undo').isDisabled(), true);
     assert.equal(await page.locator('#redo').isDisabled(), true);
   }
@@ -75,6 +77,7 @@ try {
   await page.locator('[data-tool="transform"]').click();
   await audit('Move tool');
   await page.locator('[data-tool="brush"]').click();
+  if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactLayers(browser, url);
   await verifyAlignment(page);
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
