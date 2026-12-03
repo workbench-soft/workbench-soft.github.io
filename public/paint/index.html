@@ -781,6 +781,11 @@
       import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
       import { repairRegion, separateObjectPixels } from './modules/selection-move.js';
       import { createLayerList } from './modules/layer-list.js';
+      import { renderLayersToCanvas } from './modules/layer-compositor.js';
+      import { createStrokeCompositor } from './modules/stroke-compositor.js';
+      import { stroke, selectionPath, shape } from './modules/drawing-paths.js';
+      import { createCloneStamp } from './modules/clone-stamp.js';
+      import { modifierHints } from './modules/modifier-hints.js';
       const $ = (id) => document.getElementById(id);
       const image = $('image'),
         displayCtx = image.getContext('2d'),
@@ -931,23 +936,7 @@
       function renderDocument(region = null) {
         smartImageVersion++;
         if (smartPending) finishSmart('Image changed. Select an object again.');
-        displayCtx.save();
-        if (region) {
-          displayCtx.beginPath();
-          displayCtx.rect(region.x, region.y, region.w, region.h);
-          displayCtx.clip();
-          displayCtx.clearRect(region.x, region.y, region.w, region.h);
-        } else displayCtx.clearRect(0, 0, image.width, image.height);
-        for (const item of layers) {
-          if (!item.visible) continue;
-          displayCtx.globalAlpha = item.opacity;
-          displayCtx.globalCompositeOperation = item.blend;
-          if (region) {
-            const { x, y, w, h } = region;
-            displayCtx.drawImage(item.canvas, x, y, w, h, x, y, w, h);
-          } else displayCtx.drawImage(item.canvas, 0, 0);
-        }
-        displayCtx.restore();
+        renderLayersToCanvas(displayCtx, image, layers, region);
       }
       function replaceActive(patch) {
         layers = layers.map((item) => (item.id === activeId ? { ...item, ...patch } : item));
@@ -1633,34 +1622,12 @@
       cloneButton.title = 'Clone stamp (C) · use Set source';
       cloneButton.setAttribute('aria-label', cloneButton.title);
       const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
-      function modifierHints(t) {
-        const hints = [];
-        if (t !== 'hand') hints.push(['shift', 'Shift', 'Lock cursor to 45°']);
-        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift + click', 'Add to selection']);
-        else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
-          hints.push(['shift', 'Shift + drag', 'Equal sides']);
-        else if (t === 'transform') hints.push(['shift', 'Shift + drag', 'Keep ratio / snap rotation']);
-        else if (t === 'hand') hints.push(['shift', 'Shift + drag', 'Lock pan direction']);
-        hints.push(['alt', altKey, 'Temporarily switch Move / previous tool']);
-        if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
-          hints.push(['command', commandKey, 'Draw from center']);
-        if (selections.has(t) || ['wand', 'smart'].includes(t)) {
-          hints.push(['shift', 'Shift', 'Resize proportionally']);
-          hints.push(['command', commandKey, 'Resize from center']);
-        }
-        hints.push(['space', 'Space', 'Pan']);
-        hints.push(['shift', 'Shift + wheel', 'Horizontal pan']);
-        hints.push(['command', commandKey + ' + wheel', 'Zoom']);
-        if (t === 'hand') hints.push(['shift', 'Shift + arrows', 'Pan faster']);
-        if (t === 'transform') hints.push(['shift', 'Shift + arrows', 'Move 10 px']);
-        return hints;
-      }
       function refreshModifierHints() {
         const active = { shift: shiftHeld, alt: altHeld, command: commandHeld, space };
         for (const hint of $('modifierHints').children) hint.dataset.active = String(active[hint.dataset.modifier]);
       }
       function renderModifierHints() {
-        const hints = modifierHints(tool).map(([modifier, key, label]) => {
+        const hints = modifierHints(tool, altKey, commandKey, selections.has(tool)).map(([modifier, key, label]) => {
           const hint = document.createElement('span');
           hint.dataset.modifier = modifier;
           const kbd = document.createElement('kbd');
@@ -1999,24 +1966,6 @@
         refreshSelectionHandles();
         refreshTransformFrame();
         refreshSelectionActions();
-      }
-      function selectionPath(c, t, a, b, points) {
-        c.beginPath();
-        if (t === 'lasso') {
-          c.moveTo(a.x, a.y);
-          for (const p of points) c.lineTo(p.x, p.y);
-          c.closePath();
-        } else if (t === 'ellipseSelect') {
-          c.ellipse(
-            (a.x + b.x) / 2,
-            (a.y + b.y) / 2,
-            Math.abs(b.x - a.x) / 2,
-            Math.abs(b.y - a.y) / 2,
-            0,
-            0,
-            Math.PI * 2,
-          );
-        } else c.rect(a.x, a.y, b.x - a.x, b.y - a.y);
       }
       function wand(p, mode) {
         const w = image.width,
@@ -2499,142 +2448,17 @@
       function clearLayer() {
         lc.clearRect(0, 0, layer.width, layer.height);
       }
-      // Reuse the immutable undo canvas, avoiding a full ImageData copy per gesture.
-      // Mask only a temporary surface, not the accumulating stroke (soft edges must not fade).
-      const maskedStroke = makeCanvas();
+      const compositeStroke = createStrokeCompositor(makeCanvas, layer, mask);
       function composite(before, erase, opacity, region = null) {
-        if (region) {
-          const { x, y, w, h } = region;
-          if (!w || !h) return;
-          ctx.clearRect(x, y, w, h);
-          ctx.drawImage(before, x, y, w, h, x, y, w, h);
-          let patch = layer;
-          if (selected) {
-            if (maskedStroke.width !== w || maskedStroke.height !== h) {
-              maskedStroke.width = w;
-              maskedStroke.height = h;
-            }
-            const scratch = maskedStroke.getContext('2d');
-            scratch.clearRect(0, 0, w, h);
-            scratch.drawImage(layer, x, y, w, h, 0, 0, w, h);
-            scratch.globalCompositeOperation = 'destination-in';
-            scratch.drawImage(mask, x, y, w, h, 0, 0, w, h);
-            scratch.globalCompositeOperation = 'source-over';
-            patch = maskedStroke;
-          }
-          ctx.save();
-          ctx.globalAlpha = opacity;
-          ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-          if (selected) ctx.drawImage(patch, x, y);
-          else ctx.drawImage(patch, x, y, w, h, x, y, w, h);
-          ctx.restore();
-          renderDocument(region);
-          return;
-        }
-        ctx.clearRect(0, 0, image.width, image.height);
-        ctx.drawImage(before, 0, 0);
-        let strokeCanvas = layer;
-        if (selected) {
-          if (maskedStroke.width !== image.width || maskedStroke.height !== image.height) {
-            maskedStroke.width = image.width;
-            maskedStroke.height = image.height;
-          }
-          const maskContext = maskedStroke.getContext('2d');
-          maskContext.clearRect(0, 0, image.width, image.height);
-          maskContext.drawImage(layer, 0, 0);
-          maskContext.globalCompositeOperation = 'destination-in';
-          maskContext.drawImage(mask, 0, 0);
-          maskContext.globalCompositeOperation = 'source-over';
-          strokeCanvas = maskedStroke;
-        }
-        ctx.save();
-        ctx.globalAlpha = opacity;
-        ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-        ctx.drawImage(strokeCanvas, 0, 0);
-        ctx.restore();
-        renderDocument();
-      }
-      function stroke(c, a, b, width, color) {
-        c.strokeStyle = color;
-        c.fillStyle = color;
-        c.lineWidth = width;
-        c.lineCap = 'round';
-        c.lineJoin = 'round';
-        c.beginPath();
-        c.moveTo(a.x, a.y);
-        c.lineTo(b.x, b.y);
-        c.stroke();
-        if (a.x === b.x && a.y === b.y) {
-          c.beginPath();
-          c.arc(a.x, a.y, width / 2, 0, Math.PI * 2);
-          c.fill();
-        }
+        if (region && (!region.w || !region.h)) return;
+        compositeStroke(ctx, before, erase, opacity, selected, region);
+        renderDocument(region);
       }
       function freehandStroke(a, b, g) {
         if (g.kind === 'brush' && g.feather > 0) paintFeatheredSegment(lc, a, b, g.width, g.color, g.feather);
         else stroke(lc, a, b, g.width, g.color);
       }
-      function cloneDab(p, g) {
-        const r = g.width / 2,
-          d = Math.ceil(g.width) + 2;
-        if (dab.width !== d || dab.height !== d) {
-          dab.width = d;
-          dab.height = d;
-        }
-        const dc = dab.getContext('2d');
-        dc.clearRect(0, 0, d, d);
-        const center = d / 2;
-        dc.drawImage(snapshot, -(p.x + g.offset.x - center), -(p.y + g.offset.y - center));
-        dc.globalCompositeOperation = 'destination-in';
-        const inner = r * (1 - g.feather);
-        if (inner < r) {
-          const gradient = dc.createRadialGradient(center, center, inner, center, center, r);
-          gradient.addColorStop(0, '#fff');
-          gradient.addColorStop(1, '#ffffff00');
-          dc.fillStyle = gradient;
-          dc.fillRect(0, 0, d, d);
-        } else {
-          dc.fillStyle = '#fff';
-          dc.beginPath();
-          dc.arc(center, center, r, 0, Math.PI * 2);
-          dc.fill();
-        }
-        dc.globalCompositeOperation = 'source-over';
-        lc.drawImage(dab, p.x - center, p.y - center);
-      }
-      function cloneLine(a, b, g) {
-        const distance = Math.hypot(b.x - a.x, b.y - a.y),
-          steps = Math.max(1, Math.ceil(distance / Math.max(1, g.width * 0.12)));
-        for (let i = 1; i <= steps; i++) {
-          const t = i / steps;
-          cloneDab({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, g);
-        }
-      }
-      function shape(c, t, a, b, g) {
-        c.strokeStyle = g.color;
-        c.fillStyle = g.color;
-        c.lineWidth = g.width;
-        c.lineCap = 'round';
-        c.lineJoin = 'round';
-        const w = layer.width,
-          h = layer.height,
-          kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
-        const normalize = (p) => ({ x: p.x / w, y: p.y / h });
-        const points = shapePoints(kind, normalize(a), normalize(b), w / h, {
-          clamp: false,
-          circleSteps: 256,
-          headShare: 1,
-          headMax: Math.max(10, g.width * 3) / h,
-        });
-        c.beginPath();
-        for (const [i, p] of points.entries()) {
-          if (i === 0) c.moveTo(p.x * w, p.y * h);
-          else c.lineTo(p.x * w, p.y * h);
-        }
-        if (t === 'rect' || t === 'ellipse') c.closePath();
-        if (g.filled && (t === 'rect' || t === 'ellipse')) c.fill();
-        else c.stroke();
-      }
+      const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
       function start(e) {
         if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
         settleOpacity();
@@ -2800,7 +2624,7 @@
           if (g.kind === 'lasso') g.points.push(p);
         } else if (shapes.has(g.kind)) {
           clearLayer();
-          shape(lc, g.kind, g.from ?? g.start, p, g);
+          shape(lc, g.kind, g.from ?? g.start, p, g, layer.width, layer.height, shapePoints);
         } else {
           g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, p, g.width, image.width, image.height));
           if (g.kind === 'clone') cloneLine(g.last, p, g);
@@ -4183,12 +4007,18 @@
         const key = e.key.toLowerCase(),
           mod = e.ctrlKey || e.metaKey;
         if (aiDialog.open || upscaleDialog.open || e.isComposing || e.defaultPrevented) return;
-        if (key === 'alt' && !exportDialog.open) {
+        if (key === 'alt' && !exportDialog.open && !e.target.closest('input,textarea,select,[contenteditable]')) {
           e.preventDefault();
           syncModifiers(e);
           return;
         }
-        if (e.key === 'Shift' && !gesture && !exportDialog.open) syncModifiers(e);
+        if (
+          e.key === 'Shift' &&
+          !gesture &&
+          !exportDialog.open &&
+          !e.target.closest('input,textarea,select,[contenteditable]')
+        )
+          syncModifiers(e);
         const editingText = Boolean(
           e.target.closest(
             'textarea,[contenteditable]:not([contenteditable="false"]),input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="tel"],input[type="password"],input[type="number"]',
@@ -4270,7 +4100,14 @@
       });
       document.addEventListener('keyup', (e) => {
         if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
-        syncModifiers(e);
+        if (
+          !e.target.closest('input,textarea,select,[contenteditable]') ||
+          gesture ||
+          altHeld ||
+          shiftHeld ||
+          commandHeld
+        )
+          syncModifiers(e);
         refreshDragModifiers(e);
         if (e.code === 'Space') {
           space = false;
