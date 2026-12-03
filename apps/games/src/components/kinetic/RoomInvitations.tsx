@@ -43,11 +43,18 @@ export function RoomInvitations({ room }: { room: string }) {
           <option value="viewer">Viewer (read only)</option>
         </select>
       </label>
-      <button type="button" disabled={busy} onClick={() => void issue()}>Create invitation</button>
+      <button type="button" disabled={busy} onClick={() => void issue()}>
+        Create invitation
+      </button>
       {link && (
         <>
-          <label>Invitation link<input readOnly value={link} onFocus={(event) => event.currentTarget.select()} /></label>
-          <button type="button" onClick={() => void copy()}>Copy invitation</button>
+          <label>
+            Invitation link
+            <input readOnly value={link} onFocus={(event) => event.currentTarget.select()} />
+          </label>
+          <button type="button" onClick={() => void copy()}>
+            Copy invitation
+          </button>
         </>
       )}
       <output>{status}</output>
