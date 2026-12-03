@@ -27,7 +27,9 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
     <Fragment set:html={body} />
     <script>
       import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
+      import { installViewportControls } from '../../paint/ui/mount-viewport-controls';
       installFileToolbar();
+      installViewportControls();
     </script>
   </body>
 </html>

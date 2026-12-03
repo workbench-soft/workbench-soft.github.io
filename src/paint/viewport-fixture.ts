@@ -24,6 +24,7 @@ export function setup(reducedMotion = true) {
   let time = 0;
   const api = runInNewContext(
     `
+    let viewportCommandPort;
     let zoom = 1, viewX = 0, viewY = 0, viewFrame = 0, fitMode = true;
     let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
     let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
