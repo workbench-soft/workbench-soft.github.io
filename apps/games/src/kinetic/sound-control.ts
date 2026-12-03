@@ -8,7 +8,10 @@ export function bindSound(s: EditorState) {
     text('sound', s.sound.enabled ? 'Sound effects: on' : 'Sound effects: off');
   };
   button.disabled = !('AudioContext' in window);
-  button.addEventListener('click', () => { s.sound.toggle(); update(); });
+  button.addEventListener('click', () => {
+    s.sound.toggle();
+    update();
+  });
   document.addEventListener('pointerdown', () => s.sound.unlock(), { passive: true });
   document.addEventListener('keydown', () => s.sound.unlock());
   update();

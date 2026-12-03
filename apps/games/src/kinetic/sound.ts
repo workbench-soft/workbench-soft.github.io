@@ -5,12 +5,20 @@ export class SoundEffects {
   private output?: GainNode;
 
   constructor() {
-    try { this.enabled = localStorage.getItem('kinetic-sound') === 'on'; } catch { /* Storage is optional. */ }
+    try {
+      this.enabled = localStorage.getItem('kinetic-sound') === 'on';
+    } catch {
+      /* Storage is optional. */
+    }
   }
 
   toggle() {
     this.enabled = !this.enabled;
-    try { localStorage.setItem('kinetic-sound', this.enabled ? 'on' : 'off'); } catch { /* Storage is optional. */ }
+    try {
+      localStorage.setItem('kinetic-sound', this.enabled ? 'on' : 'off');
+    } catch {
+      /* Storage is optional. */
+    }
     if (this.enabled) this.unlock();
     else if (this.output && this.context) this.output.gain.setValueAtTime(0, this.context.currentTime);
   }
@@ -25,12 +33,22 @@ export class SoundEffects {
       }
       this.output?.gain.setValueAtTime(0.16, this.context.currentTime);
       if (this.context.state === 'suspended') void this.context.resume().catch(() => {});
-    } catch { /* Audio must never prevent editing. */ }
+    } catch {
+      /* Audio must never prevent editing. */
+    }
   }
 
   impact(level: number) {
     const ctx = this.context;
-    if (!this.enabled || !ctx || ctx.state !== 'running' || !Number.isFinite(level) || level <= 0 || ctx.currentTime - this.last < 0.08) return;
+    if (
+      !this.enabled ||
+      !ctx ||
+      ctx.state !== 'running' ||
+      !Number.isFinite(level) ||
+      level <= 0 ||
+      ctx.currentTime - this.last < 0.08
+    )
+      return;
     this.last = ctx.currentTime;
     const amount = Math.min(1, level);
     this.tone(110 + amount * 130, 0.055 + amount * 0.08, amount * 0.7, 0, 'triangle');
@@ -56,6 +74,9 @@ export class SoundEffects {
     gain.connect(this.output);
     oscillator.start(start);
     oscillator.stop(start + duration);
-    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
   }
 }

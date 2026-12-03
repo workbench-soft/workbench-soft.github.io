@@ -16,7 +16,11 @@ export function updateSignalStatus(s: EditorState) {
         : signal === 'or'
           ? ' · ' + count + ' / ' + inputs.length + ' inputs active'
           : signal === 'not'
-            ? inputs.length ? (count ? ' · input on' : ' · input off') : ' · connect one input'
+            ? inputs.length
+              ? count
+                ? ' · input on'
+                : ' · input off'
+              : ' · connect one input'
             : '';
     text('signal-state', (active ? 'Signal: active' : 'Signal: waiting') + progress);
   }

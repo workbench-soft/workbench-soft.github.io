@@ -7,7 +7,16 @@ import { drainImpact } from './machine-impacts.ts';
 
 describe('Live physics frames', () => {
   it('streams rotors, actuators and dynamic objects, but not stationary structures', () => {
-    const live = bodies({ parts: [part('gear', 'gearSmall', 100, 100), part('pulley', 'pulleyDrive', 300, 100), part('motor', 'switchedWheel', 450, 100), part('ball', 'ball', 500, 100), part('beam', 'beam', 500, 300)], links: [] });
+    const live = bodies({
+      parts: [
+        part('gear', 'gearSmall', 100, 100),
+        part('pulley', 'pulleyDrive', 300, 100),
+        part('motor', 'switchedWheel', 450, 100),
+        part('ball', 'ball', 500, 100),
+        part('beam', 'beam', 500, 300),
+      ],
+      links: [],
+    });
     for (let i = 0; i < 20; i++) step(live, []);
     const frame = framePoses(live);
     expect(frame.map((pose) => pose[0])).toEqual(['gear', 'pulley', 'motor', 'ball']);
