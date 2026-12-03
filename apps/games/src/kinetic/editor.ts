@@ -6,7 +6,6 @@ import { bindViewport } from './viewport.ts';
 import { bindPointers } from './pointer-input.ts';
 import { bindControls } from './controls.ts';
 import { bindShortcuts } from './shortcuts.ts';
-import { bindPreciseEdit } from './precise-edit.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
 
@@ -28,7 +27,6 @@ export function start() {
   bindViewport(state);
   bindPointers(state);
   bindControls(state);
-  bindPreciseEdit(state);
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
