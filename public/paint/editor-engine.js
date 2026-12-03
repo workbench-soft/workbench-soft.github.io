@@ -1679,7 +1679,13 @@ function getSnapTargets() {
     const b = layerBounds.get(item.canvas);
     if (b) objects.push(b);
   }
-  return snapTargets(image.width, image.height, Number(advancedValue('snapMargin')) || 0, objects, manualGuides.values());
+  return snapTargets(
+    image.width,
+    image.height,
+    Number(advancedValue('snapMargin')) || 0,
+    objects,
+    manualGuides.values(),
+  );
 }
 function applyTransformSnap(g, next, bypass) {
   g.snapGuides = null;
@@ -3310,15 +3316,16 @@ function changeSmartMethod(method) {
     smartWorker = null;
     smartSentKey = null;
   }
-  say(
-    method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.',
-  );
+  say(method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.');
 }
 $('smartSelectPoint').onclick = () => {
   const x = $('smartX'),
     y = $('smartY');
   if (!x.reportValidity() || !y.reportValidity()) return;
-  smartSelect({ x: Number(advancedValue('smartX')), y: Number(advancedValue('smartY')) }, advancedValue('selectionMode'));
+  smartSelect(
+    { x: Number(advancedValue('smartX')), y: Number(advancedValue('smartY')) },
+    advancedValue('selectionMode'),
+  );
 };
 $('deselect').onclick = clearMask;
 $('clear').onclick = deleteSelection;
