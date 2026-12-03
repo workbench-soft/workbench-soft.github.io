@@ -28,7 +28,7 @@ describe('Kinetic room storage', () => {
     const record = await loadRoom(storage);
     expect(record).toEqual({ schemaVersion: 1, ...legacy });
     expect(storage.values.get('room-legacy-backup')).toEqual(legacy);
-    expect(storage.writes.at(-1)).toEqual({ 'room-v1': record, ...legacy });
+    expect(storage.writes.at(-1)).toEqual({ 'room-v1': record, ...legacy, 'room-run-checkpoint-v1': null });
     const count = storage.writes.length;
     expect(await loadRoom(storage)).toEqual(record);
     expect(storage.writes).toHaveLength(count);

@@ -1,0 +1,37 @@
+import { seed } from '../src/shared/machine.ts';
+import { isLevel, levelBlueprint } from '../src/shared/machine-levels.ts';
+import type { Command } from '../src/shared/machine-commands.ts';
+import type { RoomRecord } from '../src/shared/machine-room-record.ts';
+import type { MachineRoomSession } from './machine-room-session.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
+
+export async function transportRoom(
+  session: MachineRoomSession,
+  msg: Command,
+  hooks: RunHooks,
+  reset: (next: RoomRecord) => Promise<void>,
+): Promise<boolean> {
+  const { record, sim } = session;
+  if (msg.t === 'level' && isLevel(msg.level)) {
+    const level = msg.level;
+    const design = level === -1 ? seed() : levelBlueprint(level);
+    await reset({ ...record, level, design, rev: record.rev + 1, won: false });
+  } else if (msg.t === 'reset') {
+    await reset({ ...record, rev: record.rev + 1, won: false });
+  } else if (msg.t === 'pause') {
+    await session.pause();
+  } else if (msg.t === 'play') {
+    if (record.won) await reset({ ...record, rev: record.rev + 1, won: false });
+    if (!hooks.hasPeers() || sim.running || sim.won) return true;
+    const initial = !sim.clock.runId;
+    sim.clock.prepare();
+    try {
+      await session.checkpoint();
+    } catch (error) {
+      if (initial) sim.clock.reset();
+      throw error;
+    }
+    if (hooks.hasPeers()) sim.play(session.record.design, session.record.level, hooks);
+  } else return false;
+  return true;
+}

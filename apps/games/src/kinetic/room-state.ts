@@ -7,6 +7,7 @@ import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
+  if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
   s.connected = true;
   updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);
