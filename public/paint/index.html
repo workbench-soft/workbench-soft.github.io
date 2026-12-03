@@ -1613,11 +1613,12 @@
       const commandKey = altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
       function modifierHints(t) {
         const hints = [];
-        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift', 'Add to selection']);
+        if (t !== 'hand') hints.push(['shift', 'Shift', 'Lock cursor to 45°']);
+        if (['wand', 'smart'].includes(t)) hints.push(['shift', 'Shift + click', 'Add to selection']);
         else if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
-          hints.push(['shift', 'Shift', 'Equal sides']);
-        else if (t === 'transform') hints.push(['shift', 'Shift', 'Lock move / keep ratio / snap rotation']);
-        else if (t !== 'text') hints.push(['shift', 'Shift', 'Lock to 45° before dragging']);
+          hints.push(['shift', 'Shift + drag', 'Equal sides']);
+        else if (t === 'transform') hints.push(['shift', 'Shift + drag', 'Keep ratio / snap rotation']);
+        else if (t === 'hand') hints.push(['shift', 'Shift + drag', 'Lock pan direction']);
         hints.push(['alt', altKey, 'Temporarily switch Move / previous tool']);
         if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
           hints.push(['command', commandKey, 'Draw from center']);
