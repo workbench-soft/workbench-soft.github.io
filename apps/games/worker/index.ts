@@ -13,9 +13,11 @@ export default {
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
-    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})\/?$/);
+    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/)?$/);
     if (machine) {
-      if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+      if (machine[2] !== '/membership' && request.headers.get('Upgrade') !== 'websocket') {
+        return new Response('Expected a WebSocket', { status: 426 });
+      }
       if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
       const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
       return binding.get(binding.idFromName(machine[1])).fetch(request);
