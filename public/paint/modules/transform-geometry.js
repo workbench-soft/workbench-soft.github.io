@@ -33,6 +33,9 @@ export function transformGeometry(g, p, preserve, width, height, snap = (bounds)
 }
 
 function resizeBounds(b, handle, dx, dy, preserve, width, height) {
+  if (dx === 0 && dy === 0) return { ...b };
+  const maxWidth = Math.max(width, b.w);
+  const maxHeight = Math.max(height, b.h);
   const next = { ...b };
   const left = handle % 2 === 0;
   const top = handle < 2;
@@ -40,15 +43,15 @@ function resizeBounds(b, handle, dx, dy, preserve, width, height) {
   next.h = Math.max(1, b.h + (top ? -dy : dy));
   if (preserve) {
     const scale = Math.abs(next.w / b.w - 1) > Math.abs(next.h / b.h - 1) ? next.w / b.w : next.h / b.h;
-    const safe = Math.min(scale, width / b.w, height / b.h);
+    const safe = Math.min(scale, maxWidth / b.w, maxHeight / b.h);
     next.w = b.w * safe;
     next.h = b.h * safe;
   }
-  next.w = Math.min(width, next.w);
-  next.h = Math.min(height, next.h);
+  next.w = Math.min(maxWidth, next.w);
+  next.h = Math.min(maxHeight, next.h);
   if (left) next.x = b.x + b.w - next.w;
   if (top) next.y = b.y + b.h - next.h;
-  next.x = Math.max(0, Math.min(width - next.w, next.x));
-  next.y = Math.max(0, Math.min(height - next.h, next.y));
+  // Preserve the opposite corner, even outside the document. The raster source
+  // retains the hidden pixels; the display canvas clips only the preview.
   return next;
 }
