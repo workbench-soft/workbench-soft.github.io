@@ -40,7 +40,9 @@ export function createInpaintDialogPort(native, title) {
         view = show;
         return true;
       };
-      target.addEventListener('paint:request-inpaint-dialog', (event) => event.detail?.({ register, actions, cancel: actions.cancel }));
+      target.addEventListener('paint:request-inpaint-dialog', (event) =>
+        event.detail?.({ register, actions, cancel: actions.cancel }),
+      );
       target.dispatchEvent(new Event('paint:inpaint-dialog-ready'));
     },
   };
