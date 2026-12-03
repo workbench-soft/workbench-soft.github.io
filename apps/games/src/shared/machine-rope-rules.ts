@@ -6,7 +6,8 @@ export const validRopeLength = (length: number) => Number.isFinite(length) && le
 export function ropeEndpoints(a: Part, b: Part): [Part, Part] | undefined {
   const anchor = isRopeAnchor(a) ? a : isRopeAnchor(b) ? b : undefined;
   const payload = anchor === a ? b : a;
-  if (!anchor || PARTS[payload.kind].fixed || PARTS[payload.kind].pivot || PARTS[payload.kind].signal) return;
+  const spec = PARTS[payload.kind];
+  if (!anchor || spec.fixed || spec.pivot || spec.slide || spec.signal) return;
   return [anchor, payload];
 }
 

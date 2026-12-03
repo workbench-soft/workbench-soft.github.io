@@ -40,6 +40,11 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.lineTo(x - 4 * dir, 6);
       g.stroke();
     }
+  } else if (d.slide) {
+    g.beginPath();
+    g.moveTo(-d.w / 2 + 4, 0);
+    g.lineTo(d.w / 2 - 4, 0);
+    g.stroke();
   } else if (d.pivot) {
     g.beginPath();
     g.arc(d.pivotOffset ?? 0, 0, 7, 0, Math.PI * 2);
