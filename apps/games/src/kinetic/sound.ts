@@ -74,9 +74,9 @@ export class SoundEffects {
     gain.connect(this.output);
     oscillator.start(start);
     oscillator.stop(start + duration);
-    oscillator.onended = () => {
+    oscillator.addEventListener('ended', () => {
       oscillator.disconnect();
       gain.disconnect();
-    };
+    });
   }
 }
