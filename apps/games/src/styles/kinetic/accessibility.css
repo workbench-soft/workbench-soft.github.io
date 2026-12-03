@@ -19,6 +19,9 @@ select:focus-visible {
   outline-offset: 2px;
 }
 .nudge {
+  border: 0;
+  padding: 0;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(44px, 1fr));
   gap: 4px;
