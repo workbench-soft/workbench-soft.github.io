@@ -524,8 +524,12 @@
         <div class="eyebrow section-label">Selection</div>
         <button id="liftCopy">Copy selection to layer</button>
         <label>
-          Fill source on move
-          <input id="liftFill" type="checkbox" />
+          Source after move
+          <select id="liftFill">
+            <option value="repair">Repair background locally</option>
+            <option value="color">Fill with color</option>
+            <option value="transparent">Leave transparent</option>
+          </select>
         </label>
         <label id="liftColorOption" hidden>
           Background color <input id="liftColor" type="color" value="#000000" />
@@ -1829,8 +1833,8 @@
         const available = Boolean(selected && selectionBounds && canEdit());
         $('liftCopy').disabled = $('liftCut').disabled = !available;
         $('liftFill').disabled = !available;
-        $('liftColor').disabled = !available || !$('liftFill').checked;
-        $('liftColorOption').hidden = !$('liftFill').checked;
+        $('liftColor').disabled = !available || $('liftFill').value !== 'color';
+        $('liftColorOption').hidden = $('liftFill').value !== 'color';
       }
       $('liftFill').onchange = refreshSelectionActions;
       function clearMask() {
@@ -2203,14 +2207,59 @@
           failed(error.message || 'Could not start object recognition.');
         }
       }
-      function liftSelection(cut) {
+      async function repairLiftSource(original, selection, bounds) {
+        const { x, y, w, h } = bounds;
+        const pad = Math.max(16, Math.ceil(Math.max(w, h) * 0.2));
+        const left = Math.max(0, x - pad);
+        const top = Math.max(0, y - pad);
+        const width = Math.min(image.width, x + w + pad) - left;
+        const height = Math.min(image.height, y + h + pad) - top;
+        const scale = Math.min(1, 512 / Math.max(width, height));
+        const crop = makeCanvas();
+        const stencil = makeCanvas();
+        crop.width = stencil.width = Math.max(1, Math.round(width * scale));
+        crop.height = stencil.height = Math.max(1, Math.round(height * scale));
+        crop.getContext('2d').drawImage(original.canvas, left, top, width, height, 0, 0, crop.width, crop.height);
+        stencil.getContext('2d').drawImage(selection, left, top, width, height, 0, 0, crop.width, crop.height);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+          await runLocalInpaint(crop, stencil, controller.signal);
+          const patch = makeCanvas();
+          patch.width = w;
+          patch.height = h;
+          const c = patch.getContext('2d');
+          c.drawImage(crop, left - x, top - y, width, height);
+          return c.getImageData(0, 0, w, h);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      async function liftSelection(cut) {
         if (gesture || loadingProject || !selected || !canEdit() || !layerRoom()) {
           say('Select pixels on a visible, unlocked layer first.');
           return;
         }
         settleOpacity();
-        const before = cut ? prepareEdit() : documentState();
         const original = activeLayer();
+        const fillMode = $('liftFill').value;
+        const bounds = { ...selectionBounds };
+        const before = documentState();
+        const selectionVersion = smartRequest;
+        let repair = null;
+        if (cut && fillMode === 'repair') {
+          loadingProject = true;
+          say('Repairing the source locally…');
+          try {
+            repair = await repairLiftSource(original, mask, bounds);
+          } catch (error) {
+            say('Could not repair the source: ' + error.message + ' Choose a color or transparency instead.');
+            return;
+          } finally {
+            loadingProject = false;
+          }
+          if (revision !== before.revision || activeId !== before.activeId || smartRequest !== selectionVersion) return;
+        }
         const item = { ...newLayer(original.name + ' selection'), opacity: original.opacity, blend: original.blend };
         const c = item.canvas.getContext('2d');
         c.drawImage(activeLayer().canvas, 0, 0);
@@ -2218,12 +2267,19 @@
         c.drawImage(mask, 0, 0);
         c.globalCompositeOperation = 'source-over';
         if (!pixelBounds(item.canvas)) {
-          if (cut) restore(before);
           say('Selection contains no visible pixels.');
           return;
         }
         if (cut) {
-          if ($('liftFill').checked) {
+          prepareEdit();
+          if (repair) {
+            const { x, y, w, h } = bounds;
+            const pixels = ctx.getImageData(x, y, w, h);
+            const coverage = mc.getImageData(x, y, w, h);
+            for (let i = 0; i < pixels.data.length; i += 4)
+              blendMaskedPixel(pixels.data, i, repair.data, i, coverage.data[i + 3] / 255);
+            ctx.putImageData(pixels, x, y);
+          } else if (fillMode === 'color') {
             const { x, y, w, h } = selectionBounds;
             const pixels = ctx.getImageData(x, y, w, h);
             const coverage = mc.getImageData(x, y, w, h);
@@ -2249,7 +2305,7 @@
         renderLayers();
         choose('transform');
         say(
-          cut && $('liftFill').checked
+          cut && fillMode !== 'transparent'
             ? 'Object lifted and source filled. Drag to move or resize.'
             : 'Object lifted to its own layer. Drag to move or resize.',
         );
