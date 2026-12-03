@@ -1,7 +1,6 @@
-import { PARTS, type Kind } from '../shared/machine.ts';
+import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
-import type { Part } from '../shared/machine.ts';
 
 export type LibraryRow = { kind: Kind; allowed: boolean; available: number; label: string };
 export type LibraryFilter = { query: string; category: string; availableOnly: boolean };
