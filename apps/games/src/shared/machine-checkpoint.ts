@@ -48,5 +48,6 @@ export async function blueprintHash(record: RoomRecord): Promise<string> {
 }
 
 export async function matchesCheckpoint(checkpoint: RunCheckpoint, record: RoomRecord): Promise<boolean> {
-  return !record.won && checkpoint.revision === record.rev && checkpoint.blueprintHash === (await blueprintHash(record));
+  if (record.won || checkpoint.revision !== record.rev) return false;
+  return checkpoint.blueprintHash === (await blueprintHash(record));
 }
