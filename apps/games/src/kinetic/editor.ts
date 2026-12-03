@@ -7,7 +7,6 @@ import { bindPointers } from './pointer-input.ts';
 import { bindControls } from './controls.ts';
 import { bindShortcuts } from './shortcuts.ts';
 import { bindPreciseEdit } from './precise-edit.ts';
-import { bindLinkPicker } from './link-picker.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
 
@@ -30,7 +29,6 @@ export function start() {
   bindPointers(state);
   bindControls(state);
   bindPreciseEdit(state);
-  bindLinkPicker(state);
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
