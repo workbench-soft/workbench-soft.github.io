@@ -8,6 +8,7 @@ import { inverterSmoke } from './kinetic-inverter-smoke.ts';
 import { librarySmoke } from './kinetic-library-smoke.ts';
 import { selectionSmoke } from './kinetic-selection-smoke.ts';
 import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
+import { resumeSmoke } from './kinetic-resume-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -87,6 +88,7 @@ try {
       'No page-level horizontal overflow',
     );
   }
+  await resumeSmoke(a);
   assert.deepEqual(errors, []);
   console.log(
     'Kinetic browser smoke passed: two clients, keyboard editing, run/pause, GPU orbit, responsive layout and axe.',
