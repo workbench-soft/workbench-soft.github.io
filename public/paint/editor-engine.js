@@ -1870,6 +1870,9 @@ function applyPointTool(p) {
     toolSettingsPort.getValue('contiguous'),
     toolValue('color'),
     selected ? selectionBounds : null,
+    selected && selectionBounds
+      ? mc.getImageData(selectionBounds.x, selectionBounds.y, selectionBounds.w, selectionBounds.h).data
+      : null,
   );
   if (!patch) return;
   const { bounds, pixels } = patch;
