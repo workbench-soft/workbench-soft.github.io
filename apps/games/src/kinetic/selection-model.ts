@@ -1,4 +1,5 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { fieldProfile } from '../shared/machine-field-force.ts';
 import { locked } from '../shared/machine-levels.ts';
 
 export type SelectionOption = { id: string; label: string };
@@ -20,6 +21,8 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 
 function movement(kind: Kind): string {
   const p = PARTS[kind];
+  const field = fieldProfile(kind);
+  if (field) return (field.kind === 'magnet' ? 'Magnet' : 'Blower') + ' · ' + field.range * 40 + ' px range';
   if (p.winch) return 'Winch (' + p.winch.speed + ' px/s, ' + p.winch.force + ' N maximum)';
   if (p.slide) return (p.slide.speed ? 'Powered slide' : 'Free slide') + ' (' + p.slide.travel + ' px travel)';
   if (p.pivotOffset !== undefined)

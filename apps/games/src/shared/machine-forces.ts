@@ -5,9 +5,7 @@ import { recordInteraction } from './machine-contacts.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 
 import { isPowered } from './machine-signals.ts';
-
-const RANGE = 5.5;
-const STEEL = new Set(['steel', 'weight']);
+import { fieldForce, fieldProfile } from './machine-field-force.ts';
 
 export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].belt !== undefined)) return;
@@ -34,28 +32,21 @@ export function fieldUpdater(entries: Entry[], items: Body[]) {
   return () => {
     for (const emitter of fields) {
       if (!isPowered(items, emitter.model)) continue;
-      const kind = PARTS[emitter.model.kind].field;
+      const profile = fieldProfile(emitter.model.kind);
+      if (!profile) continue;
       const origin = emitter.body.getPosition();
       const ux = Math.cos(emitter.model.a);
       const uy = Math.sin(emitter.model.a);
       for (const target of targets) {
-        if (kind === 'magnet' && !STEEL.has(target.model.kind)) continue;
         const point = target.body.getPosition();
-        const dx = point.x - origin.x;
-        const dy = point.y - origin.y;
-        const d = Math.hypot(dx, dy);
-        if (d < 0.2 || d >= RANGE) continue;
-        if (kind === 'fan' && (dx * ux + dy * uy) / d < 0.65) continue;
-        const acceleration = (kind === 'magnet' ? 48 : 35) * (1 - d / RANGE);
-        const scale = target.body.getMass() * acceleration;
-        target.body.applyForceToCenter(
-          {
-            x: scale * (kind === 'magnet' ? -dx / d : ux),
-            y: scale * (kind === 'magnet' ? -dy / d : uy),
-          },
-          true,
-        );
-        if (acceleration > 1) {
+        const velocity = target.body.getLinearVelocity();
+        const force = fieldForce(profile, target.model.kind, point.x - origin.x, point.y - origin.y, ux, uy, {
+          mass: target.body.getMass(),
+          speed: velocity.x * ux + velocity.y * uy,
+        });
+        if (!force) continue;
+        target.body.applyForceToCenter(force, true);
+        if (Math.hypot(force.x, force.y) > target.body.getMass()) {
           recordPhysicsEvent(items, 'field', emitter.model.id, target.model.id);
           recordInteraction(items, target.model, emitter.model);
         }
