@@ -5,6 +5,7 @@ import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifySelectionMove } from './paint-browser-selection-move.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -45,6 +46,7 @@ try {
   await verifyRecovery(page);
   await verifyInpaintWorker(page);
   await verifyMoveTool(browser, url);
+  await verifySelectionMove(browser, url);
   const stage = page.locator('#stage');
   await stage.focus();
   await page.keyboard.press('e');
