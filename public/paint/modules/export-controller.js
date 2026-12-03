@@ -12,7 +12,7 @@ export function createExportController({
   beforeOpen,
   say,
   saveBlob,
-  eventTarget = null,
+  eventTarget = /** @type {EventTarget | null} */ (null),
 }) {
   const dialog = $('exportDialog');
   const confirm = $('exportConfirm');
