@@ -93,6 +93,33 @@ describe('Paint Yjs raster convergence', () => {
     doc.destroy();
   });
 
+  it('reports changed regions for remote insertions, undo deletions and redo', () => {
+    const a = new Y.Doc();
+    const b = new Y.Doc();
+    const first = createSharedRasterDocument(a);
+    const second = createSharedRasterDocument(b);
+    const regions: unknown[] = [];
+    const stop = second.subscribeRegions(4, 3, (change) => regions.push(Array.from(change.entries())));
+    first.append('ink', { pixelCount: 12, runs: [{ start: 5, rgba: new Uint8Array([20, 0, 0, 255]) }] });
+    sync(a, b);
+    const expected = [['ink', { x: 1, y: 1, w: 1, h: 1 }]];
+    expect(regions).toEqual([expected]);
+    first.undo();
+    sync(a, b);
+    expect(regions).toEqual([expected, expected]);
+    first.redo();
+    sync(a, b);
+    expect(regions).toEqual([expected, expected, expected]);
+    stop();
+    first.undo();
+    sync(a, b);
+    expect(regions).toHaveLength(3);
+    first.destroy();
+    second.destroy();
+    a.destroy();
+    b.destroy();
+  });
+
   it('copies local patch bytes and rejects invalid input before changing the CRDT', () => {
     const doc = new Y.Doc();
     const editor = createSharedRasterDocument(doc);
