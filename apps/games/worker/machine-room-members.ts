@@ -28,12 +28,12 @@ export class RoomMembers {
     return this.records;
   }
 
-  private async save(records: MemberRecord[]) {
-    await this.storage.put({ [MEMBERS_KEY]: records });
+  private async save(records: MemberRecord[], extra: Record<string, unknown> = {}) {
+    await this.storage.put({ ...extra, [MEMBERS_KEY]: records });
     this.records = records;
   }
 
-  issue(role: RoomRole): Promise<{ member: Participant; token: string }> {
+  issue(role: RoomRole, extra?: Record<string, unknown>): Promise<{ member: Participant; token: string }> {
     return this.queue.run(async () => {
       if (!validRole(role)) throw new Error('Invalid Kinetic room role');
       const records = await this.load();
@@ -42,7 +42,7 @@ export class RoomMembers {
         throw new Error('Kinetic room already has an owner');
       const token = newMemberToken();
       const record = { participantId: crypto.randomUUID(), role, tokenHash: await hashMemberToken(token) };
-      await this.save([...records, record]);
+      await this.save([...records, record], extra);
       return { member: publicMember(record), token };
     });
   }
