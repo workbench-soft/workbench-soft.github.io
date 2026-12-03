@@ -3,13 +3,14 @@ import type { InstanceParameter } from '../../shared/machine-instance-parameters
 
 type Props = {
   parameter: InstanceParameter;
+  fieldId?: string;
   initial: number;
   enabled: boolean;
   live?: boolean;
   onApply: (value: number) => string;
 };
 
-export function PartSettingsPanel({ parameter, initial, enabled, live, onApply }: Props) {
+export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial, enabled, live, onApply }: Props) {
   const [value, setValue] = useState(String(initial));
   const [status, setStatus] = useState('');
   const manual = parameter.kind === 'boolean';
@@ -22,10 +23,10 @@ export function PartSettingsPanel({ parameter, initial, enabled, live, onApply }
       }}
     >
       <div class="precise-field">
-        <label htmlFor="part-setting">{live ? 'Live switch state' : parameter.label}</label>
+        <label htmlFor={fieldId}>{live ? 'Live switch state' : parameter.label}</label>
         {manual ? (
           <select
-            id="part-setting"
+            id={fieldId}
             value={value}
             disabled={!enabled}
             onChange={(event) => setValue(event.currentTarget.value)}
@@ -35,7 +36,7 @@ export function PartSettingsPanel({ parameter, initial, enabled, live, onApply }
           </select>
         ) : (
           <input
-            id="part-setting"
+            id={fieldId}
             type="number"
             min={parameter.min}
             max={parameter.max}

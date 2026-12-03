@@ -7,7 +7,10 @@ export function springProfile(a: Part, b: Part) {
   const anchor = springAnchor(a, b);
   const profile = anchor && PARTS[anchor.kind].spring;
   if (!anchor || !profile) return DEFAULT_SPRING;
-  return anchor.springFrequency === undefined ? profile : { ...profile, frequency: anchor.springFrequency };
+  return {
+    frequency: anchor.springFrequency ?? profile.frequency,
+    damping: anchor.springDamping ?? profile.damping,
+  };
 }
 
 function springAnchor(a: Part, b: Part) {

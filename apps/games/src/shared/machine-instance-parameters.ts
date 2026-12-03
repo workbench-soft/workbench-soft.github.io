@@ -17,10 +17,10 @@ export type InstanceParameter =
     }>
   | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>
   | Readonly<{
-      key: 'driveSpeed' | 'driveTorque' | 'springFrequency';
+      key: 'driveSpeed' | 'driveTorque' | 'springFrequency' | 'springDamping';
       kind: 'number';
       label: string;
-      unit: 'rad/s' | 'N m' | 'Hz';
+      unit: 'rad/s' | 'N m' | 'Hz' | 'ratio';
       min: number;
       max: number;
       defaultValue: number;
