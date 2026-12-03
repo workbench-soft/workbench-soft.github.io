@@ -1,6 +1,7 @@
 import { isPart, LIMIT, PARTS, WORLD, type Part } from './machine.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import type { Goal } from './machine-level-types.ts';
+import { resolveEvidenceRoles, validEvidenceRoles } from './machine-evidence-roles.ts';
 import { validReferenceWire } from './machine-reference-wire.ts';
 import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { validRouteIds } from './machine-route-identity.ts';
@@ -9,7 +10,7 @@ import { isGoalEvidence } from './machine-goal-evidence.ts';
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
 const coordinate = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD;
 
-function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | undefined {
+function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>, roles: Set<string>): string | undefined {
   if (!validGoalTolerance(goal)) return 'invalid goal tolerance';
   if (!ids.has(goal.id)) return 'unknown goal part ' + goal.id;
   if (!coordinate(goal.x) || !coordinate(goal.y)) return 'invalid goal coordinates';
@@ -30,9 +31,11 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>): string | u
     if (!isGoalEvidence(evidence)) return 'invalid goal evidence';
     const routes = evidence.sequence === undefined ? evidence.alternatives : [evidence.sequence];
     for (const rule of [...routes.flat(), ...(evidence.forbidden ?? [])]) {
-      if (!known.has(rule.sourceId) || !known.has(rule.targetId)) return 'unknown evidence endpoint';
-      // Players receive fresh UUIDs, not the IDs of the reference recipe.
-      if (!ids.has(rule.sourceId) || !ids.has(rule.targetId)) return 'evidence endpoint requires a locked part';
+      for (const id of [rule.sourceId, rule.targetId]) {
+        if (roles.has(id) || ids.has(id)) continue;
+        if (!known.has(id)) return 'unknown evidence endpoint';
+        return 'evidence endpoint requires a locked part';
+      }
     }
   }
   return undefined;
@@ -69,8 +72,11 @@ export function authoredMissionIssue(puzzle: Authored): string | undefined {
   for (const [kind, count] of Object.entries(inventory)) {
     if (!Object.hasOwn(PARTS, kind) || !bounded(count)) return 'invalid inventory entry';
   }
+  if (!validEvidenceRoles(level)) return 'invalid evidence roles';
+  if (!resolveEvidenceRoles(level, [...level.parts, ...solution])) return 'missing or ambiguous reference role';
+  const roles = new Set((level.evidenceRoles ?? []).map((role) => role.id));
   for (const goal of level.goals) {
-    const issue = goalIssue(goal, ids, known);
+    const issue = goalIssue(goal, ids, known, roles);
     if (issue) return issue;
   }
   if (solutionWires.length > LIMIT) return 'too many reference connections';

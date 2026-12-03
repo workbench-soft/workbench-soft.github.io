@@ -5,6 +5,7 @@ import { hasPhysicsEvidence } from './machine-physics-events.ts';
 import { hasSignal, wasSignalActive } from './machine-signal-graph.ts';
 import { contactedRouteIds } from './machine-route-identity.ts';
 import { drivenThrough, drivenThroughIds } from './machine-transmission-evidence.ts';
+import { bindGoalEvidence, resolveEvidenceRoles } from './machine-evidence-roles.ts';
 import { getLevel } from './machine-levels.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
@@ -53,9 +54,15 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
   const accumulate = level.completion === 'accumulate';
   // Only actual simulation arrays can accumulate a win; blueprint previews are pure.
   if (accumulate && !parts.every((part) => 'vx' in part)) return false;
+  const roles = level.evidenceRoles === undefined ? undefined : resolveEvidenceRoles(level, parts);
   const done = (accumulate && progress.get(parts)) || new Set<number>();
+  if (level.evidenceRoles !== undefined && !roles) {
+    progress.delete(parts);
+    return false;
+  }
   for (const [i, goal] of level.goals.entries()) {
-    if (goal.evidence !== undefined && !hasPhysicsEvidence(parts as Body[], goal.evidence)) {
+    const evidence = goal.evidence && (roles ? bindGoalEvidence(goal.evidence, roles) : goal.evidence);
+    if (goal.evidence !== undefined && (!evidence || !hasPhysicsEvidence(parts as Body[], evidence))) {
       // A later forbidden event or truncated trace invalidates even a previously accumulated goal.
       done.delete(i);
       continue;

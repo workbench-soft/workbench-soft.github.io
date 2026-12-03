@@ -60,10 +60,17 @@ not trust claimed client events. Existing published missions do not opt in;
 their semantics, level IDs and checkpoint compatibility are unchanged.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
-Exact evidence endpoints currently must be locked `challenge-*` parts.
-Reference-only `solution-*` IDs are not player identities: the editor
-assigns fresh UUIDs. Binding placed parts to authored roles requires a
-separate authoritative contract; do not publish such exact-ID goals yet.
+Exact evidence endpoints must be locked `challenge-*` parts or declared
+`role-*` evidence roles. Reference-only `solution-*` IDs are not player
+identities: the editor assigns fresh UUIDs. A level may declare up to 16
+`evidenceRoles` with distinct role IDs and distinct part kinds, each with
+inventory exactly one. Each role resolves to the sole editable instance
+of its kind in the authoritative run. Missing or ambiguous bindings fail
+closed, including forbidden rules; the authored reference must also
+contain exactly one instance. Role definitions enter the mission revision.
+The trace retains actual part IDs. No changes to published missions or
+saved blueprint formats are required. Multiple same-kind roles and role
+selectors in `viaIds` remain outside this first contract.
 
 Remaining C04: low-state and directional power evidence, authoring validation,
 versioned published missions, reference-solution corpus and performance
