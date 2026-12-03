@@ -52,11 +52,7 @@ describe('W03 pre-run mechanical validation', () => {
 
   it('requires both hoist ports and rejects moving the connected load', () => {
     const design: Blueprint = {
-      parts: [
-        part('h', 'liftingBlock', 480, 100),
-        part('a', 'weight', 432, 300),
-        part('b', 'ball', 528, 300),
-      ],
+      parts: [part('h', 'liftingBlock', 480, 100), part('a', 'weight', 432, 300), part('b', 'ball', 528, 300)],
       links: [],
     };
     link(design, 'h', 'a', 'left');
