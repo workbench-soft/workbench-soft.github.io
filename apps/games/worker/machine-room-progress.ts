@@ -1,26 +1,28 @@
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { RoomCampaign } from './machine-room-campaign.ts';
-import { emptyParticipation, joined, nextParticipation, readParticipation, PARTICIPATION_KEY } from './machine-participation.ts';
+import * as participation from './machine-participation.ts';
+import { saveCheckpoint } from './machine-checkpoint-storage.ts';
+import type { MachineSimulation } from './machine-simulation.ts';
 import { creditWrites } from './machine-personal-credit.ts';
 
 export class RoomProgress extends RoomCampaign {
-  private participation = emptyParticipation({ level: -1, rev: 0 });
+  private participation = participation.emptyParticipation({ level: -1, rev: 0 });
 
   override async load(storage: RoomStorage, record: RoomRecord) {
     await super.load(storage, record);
-    const saved = (await storage.get([PARTICIPATION_KEY])).get(PARTICIPATION_KEY);
-    this.participation = readParticipation(saved, record);
+    const saved = (await storage.get([participation.PARTICIPATION_KEY])).get(participation.PARTICIPATION_KEY);
+    this.participation = participation.readParticipation(saved, record);
   }
 
   async prepare(storage: RoomStorage, before: RoomRecord, next: RoomRecord, actor?: string) {
-    const participation = nextParticipation(this.participation, before, next, actor);
+    const roster = participation.nextParticipation(this.participation, before, next, actor);
     const campaign = next.won ? this.next(next.level) : undefined;
-    const credits = next.won ? await creditWrites(storage, next.level, participation.actors) : {};
+    const credits = next.won ? await creditWrites(storage, next.level, roster.actors) : {};
     return {
-      participation,
+      participation: roster,
       campaign,
-      writes: { [PARTICIPATION_KEY]: participation, ...credits },
+      writes: { [participation.PARTICIPATION_KEY]: roster, ...credits },
     };
   }
 
@@ -29,10 +31,9 @@ export class RoomProgress extends RoomCampaign {
     if (plan.campaign) this.accept(plan.campaign);
   }
 
-  async join(storage: RoomStorage, actor?: string) {
-    const next = joined(this.participation, actor);
-    if (next === this.participation) return;
-    await storage.put({ [PARTICIPATION_KEY]: next });
-    this.participation = next;
+  async checkpoint(storage: RoomStorage, record: RoomRecord, sim: MachineSimulation, actor?: string) {
+    const next = participation.joined(this.participation, actor);
+    const extra = next === this.participation ? {} : { [participation.PARTICIPATION_KEY]: next };
+    if (await saveCheckpoint(storage, record, sim, extra)) this.participation = next;
   }
 }
