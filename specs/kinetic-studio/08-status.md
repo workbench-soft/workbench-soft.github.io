@@ -81,10 +81,23 @@ CI подтверждает сборку и deployment, не заменяет li
 - #471 (E01/A01): Preact connection status, participant count, notices;
   Games 47076671361 and Pages 47076671235 success.
 
-Все указанные slices merged; CI/deploy evidence не означает прохождение
-manual device acceptance. Для #471 остаётся прямой typed feedback cleanup
-(#473 на момент сверки), а room access UI (#447) и client outbox (#450)
-ещё не merged. Не считать полностью закрытыми E01, W07, W09, PRG01.
+- #473/#480 (E01/A01): typed feedback cleanup, migration audit and observer
+  simulation parity; merged. Games 47077983745 success; #480 push cancelled,
+  subsequent cumulative Games 47080799312 success.
+- #477 (PRG-S03/E01): private workshop UI, invites, roster and revoke;
+  Games 47079221960 and Pages 47079221864 success. Supersedes #447.
+- #450 (PRG-S04): IndexedDB single-flight storage and multi-tab exclusion;
+  Games 47080799312 and Pages 47080799448 success.
+- #482/#484 (PRG-S04): validated snapshot revisions, persist-before-send,
+  receipt plus snapshot settlement and exact envelope replay after lost ack;
+  Games 47081590030 and 47082574668 success; browser dropped-ack test passed.
+- #486/#487 (PRG-S04/S08): accessible save status and durable rejected drafts;
+  Games 47084282194 and 47085092727 success.
+- #489 (PRG-S04/S08): explicit safe draft retry; merged, PR Games 47086693676
+  and browser 47086693748 success. Production verification pending at this cut.
+
+All listed slices are merged. CI/deploy evidence does not replace manual
+device acceptance. E01, W07, W09 and PRG01 remain partial.
 
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
@@ -117,7 +130,8 @@ Preact миграция не означает перенос physics, 3D rendere
 в компоненты. Мигрированы library, selection/physical properties, precise pose, transport,
 mission selector/jump/objectives/victory, view tools, grid snap, sound,
 shortcuts, part actions, connection controls, signals, progress и feedback.
-Остаются room access/invite/new workshop и финальный архитектурный аудит.
+Room access/invite/new workshop также мигрированы (#477); финальная
+приёмка архитектуры и устройств остаётся.
 Сохранять IDs, UX, focus и browser tests.
 EditorState — один источник истины клиента; local draft/presentation
 state допускается, не дублировать серверный blueprint.
@@ -125,7 +139,8 @@ state допускается, не дублировать серверный blu
 Текущая сеть: до 12 участников, один общий blueprint, общая
 симуляция и победа, независимая камера, курсоры, link invite.
 Серверная participant identity, owner/editor/viewer access и revocation
-реализованы частично; private room UI и полноценные роли/ходы/competition
+реализованы для браузерных комнат, включая private room UI;
+нативные credentials, owner recovery, специализации/ходы/competition
 ещё не завершены.
 Мультиплеерные режимы N05–N08 — обязательный новый scope, не готовые
 функции. Ни один исходный критерий P/M/C/U/V/A/N/S/E/Q/R не снят.
