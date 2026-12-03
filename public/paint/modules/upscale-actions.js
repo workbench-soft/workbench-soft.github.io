@@ -10,7 +10,7 @@ const clickActions = {
 };
 
 // A shared action contract; no copying handlers from legacy DOM nodes.
-export function dispatchUpscaleAction(actions, type, id, value) {
+export function dispatchUpscaleAction(actions, type, id, value = undefined) {
   if (type === 'click' && Object.hasOwn(clickActions, id)) {
     void actions[clickActions[id]]();
   } else if (
