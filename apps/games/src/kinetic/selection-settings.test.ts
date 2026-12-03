@@ -12,12 +12,10 @@ describe('W02 effective mechanical inspector summaries', () => {
   it('shows configured values rather than stale catalog defaults', () => {
     expect(movement({ ...base, kind: 'gearDrive', driveSpeed: -4 })).toContain('-4 rad/s');
     expect(movement({ ...base, kind: 'gearTorqueHeavy', driveTorque: 80 })).toContain('80 N m');
-    expect(movement({ ...base, kind: 'softSpring', springFrequency: 4, springDamping: 0 })).toContain(
-      '4 Hz, damping 0',
-    );
-    expect(movement({ ...base, kind: 'heavyWinch', winchSpeed: 20, winchForce: 50 })).toContain(
-      '20 px/s, 50 N',
-    );
+    const spring = movement({ ...base, kind: 'softSpring', springFrequency: 4, springDamping: 0 });
+    expect(spring).toContain('4 Hz, damping 0');
+    const winch = movement({ ...base, kind: 'heavyWinch', winchSpeed: 20, winchForce: 50 });
+    expect(winch).toContain('20 px/s, 50 N');
     expect(movement({ ...base, kind: 'linearPusher', slideTravel: 80 })).toContain('80 px travel');
   });
 });
