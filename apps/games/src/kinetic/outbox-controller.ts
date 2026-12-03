@@ -1,26 +1,25 @@
 import { EditFlight, type Receipt, type Revision } from './outbox-flight.ts';
-import type { OutboxStorage } from './outbox-storage.ts';
-import type { EditEnvelope } from '../shared/machine-edit-envelope.ts';
-type Storage = Pick<OutboxStorage, 'read' | 'stage' | 'settle'>;
-type Link = { send: (command: EditEnvelope) => void; reconnect: () => void };
+import { stagePending, settlePending, type Storage } from './outbox-operations.ts';
+import { saveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
+import { sendWithTimeout, type Link } from './outbox-link.ts';
+
 export class DurableEditController {
-  private ready = false;
-  private busy = false;
-  private failed = false;
+  private readonly flags: SaveFlags = { ready: false, busy: false, failed: false };
   private link?: Link;
   private timer?: ReturnType<typeof setTimeout>;
   constructor(
     private readonly flight: EditFlight,
     private readonly storage: Storage,
     private readonly notice: (message: string) => void,
+    private readonly onStatus?: (status: SaveStatus) => void,
   ) {}
   get blocked() {
-    return !this.ready || this.busy || this.failed || !!this.flight.pending;
+    return !this.flags.ready || this.flags.busy || this.flags.failed || !!this.flight.pending;
   }
   async load() {
     try {
       this.flight.restore(await this.storage.read(this.flight.room, this.flight.actor));
-      this.ready = true;
+      this.flags.ready = true;
       this.pump();
     } catch {
       this.fail();
@@ -36,24 +35,27 @@ export class DurableEditController {
     this.flight.revision = undefined;
     clearTimeout(this.timer);
     this.timer = undefined;
+    this.pump();
   }
   submit(edit: object, id = crypto.randomUUID()): boolean {
     if (this.blocked || !this.link) return false;
     const entry = this.flight.create(structuredClone(edit), id);
     if (!entry) return false;
-    this.busy = true;
+    this.flags.outcome = undefined;
+    this.flags.busy = true;
+    this.pump();
     void this.stage(entry);
     return true;
   }
   private async stage(entry: NonNullable<EditFlight['pending']>) {
     try {
-      const inserted = await this.storage.stage(entry);
-      this.flight.restore(inserted ? entry : await this.storage.read(this.flight.room, this.flight.actor));
+      const { inserted, pending } = await stagePending(this.storage, entry);
+      this.flight.restore(pending);
       if (!inserted) this.notice('Another tab has a pending edit. Please retry after synchronization.');
     } catch {
       this.fail();
     } finally {
-      this.busy = false;
+      this.flags.busy = false;
       this.pump();
     }
   }
@@ -61,40 +63,36 @@ export class DurableEditController {
     if (this.flight.accept(receipt)) this.pump();
   }
   private pump() {
-    if (!this.ready || this.busy || this.failed || !this.link) return;
+    this.onStatus?.(saveStatus(this.flags, !!this.link, this.flight.status));
+    if (!this.flags.ready || this.flags.busy || this.flags.failed || !this.link) return;
     if (this.flight.canSettle) {
       clearTimeout(this.timer);
       this.timer = undefined;
-      this.busy = true;
+      this.flags.busy = true;
       void this.settle();
       return;
     }
     const command = this.flight.replay;
     if (!command || this.timer) return;
-    try {
-      this.link.send(command);
-      this.timer = setTimeout(() => this.link?.reconnect(), 5000);
-    } catch {
-      this.link.reconnect();
-    }
+    this.timer = sendWithTimeout(this.link, command);
   }
   private async settle() {
-    const command = this.flight.pending!.command;
+    const pending = this.flight.pending!;
     const status = this.flight.status;
     try {
-      await this.storage.settle(this.flight.room, this.flight.actor, command.commandId);
-      this.flight.restore(await this.storage.read(this.flight.room, this.flight.actor));
-      if (this.flight.pending?.command.commandId === command.commandId) throw new Error('Unsettled edit');
+      this.flight.restore(await settlePending(this.storage, pending));
+      this.flags.outcome = status === 'conflict' || status === 'rejected' ? status : undefined;
       if (status !== 'saved') this.notice('Edit rejected. Review the current blueprint and retry your change.');
     } catch {
       this.fail();
     } finally {
-      this.busy = false;
+      this.flags.busy = false;
       this.pump();
     }
   }
   private fail() {
-    this.failed = true;
+    this.flags.failed = true;
+    this.pump();
     this.notice('Local edit storage is unavailable. Reload to recover pending edits before editing again.');
   }
 }

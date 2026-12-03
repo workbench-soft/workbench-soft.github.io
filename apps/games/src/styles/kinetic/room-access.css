@@ -53,3 +53,11 @@
     max-width: 280px;
   }
 }
+
+#save-status {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
