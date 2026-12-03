@@ -22,11 +22,15 @@ export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(x, y, w, h);
   ctx.drawImage(sourceCanvas, x, y, w, h, x, y, w, h);
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.drawImage(stencil, bounds.x, bounds.y);
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(pixels, next.x, next.y, next.w, next.h);
+  // Recombining a feathered cut with source-over cannot reproduce its original alpha.
+  const unchanged = next.x === bounds.x && next.y === bounds.y && next.w === bounds.w && next.h === bounds.h;
+  if (!unchanged) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(stencil, bounds.x, bounds.y);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(pixels, next.x, next.y, next.w, next.h);
+  }
   ctx.restore();
   maskCtx.clearRect(x, y, w, h);
   maskCtx.drawImage(stencil, next.x, next.y, next.w, next.h);
