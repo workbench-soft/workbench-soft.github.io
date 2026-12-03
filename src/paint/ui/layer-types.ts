@@ -19,6 +19,7 @@ export type LayerActions = {
 };
 
 export type LayerPort = {
+  claimReact?: () => void;
   actions: LayerActions;
   getState: () => LayerListState;
   subscribe: (listener: (state: LayerListState) => void) => () => unknown;

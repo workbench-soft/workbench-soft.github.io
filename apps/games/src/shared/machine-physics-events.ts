@@ -3,12 +3,12 @@ import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
-export type PhysicsEvent = Readonly<{
-  type: 'contact' | 'field';
-  sourceId: string;
-  targetId: string;
-  tick: number;
-}>;
+type EventIdentity = Readonly<{ sourceId: string; targetId: string; tick: number }>;
+export type PhysicsEvent = EventIdentity &
+  (
+    | { readonly type: 'contact' | 'field' }
+    | { readonly type: 'signal-high'; readonly sourcePort: 'signal-out'; readonly targetPort: 'signal-in' }
+  );
 type Trace = {
   tick: number;
   events: PhysicsEvent[];
@@ -45,7 +45,12 @@ export function recordPhysicsEvent(items: Body[], type: PhysicsEvent['type'], so
     return;
   }
   trace.lastSeen.set(key, trace.tick);
-  trace.events.push({ type, sourceId, targetId, tick: trace.tick });
+  const identity = { sourceId, targetId, tick: trace.tick };
+  trace.events.push(
+    type === 'signal-high'
+      ? { ...identity, type, sourcePort: 'signal-out', targetPort: 'signal-in' }
+      : { ...identity, type },
+  );
 }
 
 export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {

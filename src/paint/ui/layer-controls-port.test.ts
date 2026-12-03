@@ -14,10 +14,16 @@ describe('Paint layer controls port', () => {
       canMoveDown: false,
     };
     const commands = { setOpacity: vi.fn() };
-    const published = publishLayerControls(target, commands, initial);
+    const releaseNative = vi.fn();
+    const published = publishLayerControls(target, commands, initial, releaseNative);
     const receive = vi.fn();
     awaitPaintPort(target, 'layer-controls', receive);
     const port = receive.mock.calls[0][0];
+    expect(published.isReactOwned()).toBe(false);
+    port.claimReact();
+    port.claimReact();
+    expect(published.isReactOwned()).toBe(true);
+    expect(releaseNative).toHaveBeenCalledOnce();
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     published.update({ ...initial });
