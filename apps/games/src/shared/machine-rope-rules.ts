@@ -1,11 +1,11 @@
-import { PARTS, type Link, type Part } from './machine.ts';
+import type { Link, Part } from './machine.ts';
+import { hasRopeAnchor, hasRopeLoad } from './machine-cable-ports.ts';
 
-export const isRopeAnchor = (p: Part) => p.kind === 'ropeAnchor' || !!PARTS[p.kind].winch;
+export const isRopeAnchor = (p: Part) => hasRopeAnchor(p.kind);
 export const validRopeLength = (length: number) => Number.isFinite(length) && length >= 40 && length <= 480;
 
 export function loosePayload(p: Part) {
-  const spec = PARTS[p.kind];
-  return !spec.fixed && !spec.pivot && !spec.slide && !spec.signal;
+  return hasRopeLoad(p.kind);
 }
 
 export function ropeEndpoints(a: Part, b: Part): [Part, Part] | undefined {
