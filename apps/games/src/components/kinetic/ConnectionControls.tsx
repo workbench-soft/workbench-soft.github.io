@@ -1,0 +1,40 @@
+import type { ConnectionModel } from '../../kinetic/connection-model.ts';
+
+type Props = { model: ConnectionModel; onAction: () => void };
+
+export function ConnectAction({ model, onAction }: Props) {
+  return (
+    <>
+      <button id="connect-selected" disabled={!model.canConnect} onClick={onAction}>
+        {model.label}
+      </button>
+      <output id="connection-status" hidden={!model.first}>
+        {model.first}
+      </output>
+    </>
+  );
+}
+
+export function DisconnectAction({ model, onAction }: Props) {
+  return (
+    <button id="disconnect-selected" disabled={!model.canDisconnect} onClick={onAction}>
+      Disconnect all links from selected part
+    </button>
+  );
+}
+
+export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
+  return (
+    <>
+      <div class="field">
+        Wires <output id="wire-count">{model.wires}</output>
+      </div>
+      <div class="field">
+        Drives <output id="transmission-count">{model.drives}</output>
+      </div>
+      <output id="transmission-warning" hidden={!model.invalid}>
+        Some gears or pulleys are out of range. Adjust their spacing before running.
+      </output>
+    </>
+  );
+}
