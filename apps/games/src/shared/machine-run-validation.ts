@@ -14,6 +14,8 @@ import {
 
 // Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
+  if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined))
+    return 'Custom drive speeds are available only in the sandbox.';
   const circuitIssue = circuitRunIssue(design, level);
   if (circuitIssue) return circuitIssue;
   const springIssue = springRunIssue(design, springBudget(level));
