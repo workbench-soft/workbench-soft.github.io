@@ -40,17 +40,11 @@ describe('typed drawing paths', () => {
 
   it('normalizes shape coordinates and fills closed shapes', () => {
     const { mock, ctx } = context();
-    const points = vi.fn(() => [{ x: 0.1, y: 0.2 }, { x: 0.3, y: 0.4 }]);
-    shape(
-      ctx,
-      'rect',
-      { x: 10, y: 20 },
-      { x: 30, y: 40 },
-      { color: '#000', width: 2, filled: true },
-      100,
-      100,
-      points,
-    );
+    const points = vi.fn(() => [
+      { x: 0.1, y: 0.2 },
+      { x: 0.3, y: 0.4 },
+    ]);
+    shape(ctx, 'rect', { x: 10, y: 20 }, { x: 30, y: 40 }, { color: '#000', width: 2, filled: true }, 100, 100, points);
     expect(points).toHaveBeenCalledWith('rectangle', { x: 0.1, y: 0.2 }, { x: 0.3, y: 0.4 }, 1, {
       clamp: false,
       circleSteps: 256,
