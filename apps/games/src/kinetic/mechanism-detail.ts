@@ -1,6 +1,7 @@
 import { PARTS, type Part } from '../shared/machine.ts';
 import { isLogicGate } from '../shared/machine-logic-gates.ts';
 import { paintHamster } from './hamster-detail.ts';
+import { paintFieldRange } from './field-range.ts';
 import { paintRotor } from './transmission-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
@@ -79,20 +80,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     }
     g.rotate(-Math.PI * 2);
   }
-  if (selected && d.field) {
-    g.strokeStyle = '#86d7ed';
-    g.setLineDash([5, 5]);
-    g.lineWidth = 1.5;
-    g.beginPath();
-    if (d.field === 'magnet') g.arc(0, 0, 220, 0, Math.PI * 2);
-    else {
-      const angle = Math.acos(0.65);
-      g.moveTo(0, 0);
-      g.arc(0, 0, 220, -angle, angle);
-      g.closePath();
-    }
-    g.stroke();
-  }
+  if (selected && d.field) paintFieldRange(g, p.kind);
   paintRotor(g, p);
   g.restore();
 }
