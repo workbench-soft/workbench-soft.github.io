@@ -1,22 +1,23 @@
 import { DistanceJoint, type World } from 'planck';
 import type { Link } from './machine.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { springProfile, validSpringEndpoints } from './machine-spring-rules.ts';
 
-// Spring links retain their existing untyped link representation. Their
-// physical connection hook runs before ropes, hoists and transmissions.
 export function connectSprings(world: World, entries: Entry[], links: Link[]) {
-  const byId = new Map(entries.map(({ model, body }) => [model.id, body]));
+  const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
   for (const link of links) {
     if (link.type) continue;
     const a = byId.get(link.from);
     const b = byId.get(link.to);
-    if (!a || !b || a === b || (!a.isDynamic() && !b.isDynamic())) continue;
+    if (!a || !b || a === b || (!a.body.isDynamic() && !b.body.isDynamic())) continue;
+    if (!validSpringEndpoints(a.model, b.model)) continue;
+    const profile = springProfile(a.model, b.model);
     const joint = new DistanceJoint(
-      { frequencyHz: 3, dampingRatio: 0.55, collideConnected: true },
-      a,
-      b,
-      a.getWorldCenter(),
-      b.getWorldCenter(),
+      { frequencyHz: profile.frequency, dampingRatio: profile.damping, collideConnected: true },
+      a.body,
+      b.body,
+      a.body.getWorldCenter(),
+      b.body.getWorldCenter(),
     );
     joint.setLength(Math.max(12, link.length) / PPM);
     world.createJoint(joint);

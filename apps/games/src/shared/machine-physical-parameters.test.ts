@@ -26,6 +26,9 @@ describe('W02 physical parameter contracts', () => {
     [{ restitution: 1.01 }, 'restitution'],
     [{ motor: Infinity }, 'motor'],
     [{ drive: 31 }, 'drive'],
+    [{ driveTorque: -1 }, 'driveTorque'],
+    [{ driveTorque: Infinity }, 'driveTorque'],
+    [{ driveTorque: 20 }, 'driveTorque motor'],
     [{ belt: -31 }, 'belt'],
     [{ pivotLimit: 0 }, 'pivotLimit'],
     [{ pivotOffset: 1000 }, 'pivotOffset'],
@@ -37,6 +40,9 @@ describe('W02 physical parameter contracts', () => {
     [{ winch: { speed: 100, force: Infinity, minimum: 60 } }, 'winch.force'],
     [{ winch: { speed: 100, force: 45, minimum: 0 } }, 'winch.minimum'],
     [{ winch: { speed: 100, force: 45, minimum: 60 } }, 'winch fixed anchor'],
+    [{ spring: { frequency: 0, damping: 0.5 } }, 'spring.frequency'],
+    [{ spring: { frequency: 3, damping: Infinity } }, 'spring.damping'],
+    [{ spring: { frequency: 3, damping: 0.5 } }, 'spring fixed anchor'],
   ];
 
   it.each(invalid)('rejects invalid parameter %j', (patch, error) => {
