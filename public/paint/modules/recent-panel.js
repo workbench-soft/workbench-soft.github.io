@@ -15,11 +15,12 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     pending = value;
     list.setAttribute('aria-busy', String(value));
     view.setBusy(value);
-    const rows = list.hasAttribute('data-paint-react') ? [] : [...list.querySelectorAll('button')];
-    const controls = list.hasAttribute('data-paint-react') ? [close] : [close, more, ...rows];
-    for (const button of controls) {
-      button.setAttribute('aria-disabled', String(value));
+    if (!list.hasAttribute('data-paint-react')) {
+      for (const button of [more, ...list.querySelectorAll('button')]) {
+        button.setAttribute('aria-disabled', String(value));
+      }
     }
+    if (close.isConnected) close.setAttribute('aria-disabled', String(value));
   }
   async function refresh() {
     const token = ++request;
@@ -43,6 +44,7 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     trigger,
     close,
     canDismiss: () => !pending,
+    subscribe: view.subscribe,
     onShow: () => {
       view.reset();
       view.update(entries);

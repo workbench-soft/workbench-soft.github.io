@@ -17,17 +17,24 @@ describe('Paint recent modal bridge', () => {
     const originalWindow = globalThis.window;
     vi.stubGlobal('window', new EventTarget());
     try {
-      const popup = attachRecentDialog({ dialog: native, trigger, close, canDismiss: () => !pending, onShow });
+      const unsubscribe = vi.fn();
+      const subscribe = vi.fn(() => unsubscribe);
+      const popup = attachRecentDialog({ dialog: native, trigger, close, canDismiss: () => !pending, onShow, subscribe });
       popup.publish(target);
       const receive = vi.fn();
       target.dispatchEvent(new CustomEvent('paint:request-recent-dialog', { detail: receive }));
       const port = receive.mock.calls[0][0];
+      const listener = vi.fn();
+      expect(port.subscribe(listener)).toBe(unsubscribe);
+      expect(subscribe).toHaveBeenCalledExactlyOnceWith(listener);
       const show = vi.fn();
       expect(port.register(show)).toBe(true);
       trigger.onclick();
       expect(popup.isOpen()).toBe(true);
       expect(onShow).toHaveBeenCalledOnce();
       pending = true;
+      port.requestClose();
+      expect(popup.isOpen()).toBe(true);
       close.onclick();
       expect(popup.isOpen()).toBe(true);
       popup.dismiss();

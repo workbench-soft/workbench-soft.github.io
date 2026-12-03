@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { positionRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
 import type { RecentDialogPort } from './recent-dialog-types';
 
@@ -7,25 +7,20 @@ type Props = {
   open: boolean;
   port: RecentDialogPort;
   trigger: HTMLElement;
-  close: HTMLElement;
   body: HTMLElement;
   parking: HTMLElement;
 };
 
-export function RecentDialog({ open, port, trigger, close, body, parking }: Props) {
+export function RecentDialog({ open, port, trigger, body, parking }: Props) {
   const content = useRef<HTMLDivElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const canDismiss = useSyncExternalStore(port.subscribe, port.canDismiss);
   const attachContent = useCallback(
     (node: HTMLDivElement | null) => {
       content.current = node;
       if (node) positionRecentDialog(node, trigger);
     },
     [trigger],
-  );
-  const attachClose = useCallback(
-    (slot: HTMLSpanElement | null) => {
-      (slot || parking).append(close);
-    },
-    [close, parking],
   );
   const attachBody = useCallback(
     (slot: HTMLDivElement | null) => {
@@ -61,7 +56,7 @@ export function RecentDialog({ open, port, trigger, close, body, parking }: Prop
           }}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            close.focus({ preventScroll: true });
+            close.current?.focus({ preventScroll: true });
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -70,7 +65,17 @@ export function RecentDialog({ open, port, trigger, close, body, parking }: Prop
         >
           <div className="recent-heading">
             <Dialog.Title>Recent files</Dialog.Title>
-            <span ref={attachClose} />
+            <button
+              ref={close}
+              id="recentClose"
+              type="button"
+              aria-label="Close recent files"
+              aria-disabled={!canDismiss}
+              data-paint-react=""
+              onClick={port.requestClose}
+            >
+              Close
+            </button>
           </div>
           <div ref={attachBody} />
         </Dialog.Content>
