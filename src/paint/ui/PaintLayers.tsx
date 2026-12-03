@@ -15,7 +15,7 @@ type Props = {
   list?: ReactNode;
   actions?: ReactNode;
   projectActions?: ReactNode;
-  status?: string;
+  status?: ReactNode;
   openLayerFile?: (file: File) => void;
   openProjectFile?: (file: File) => void;
 };
