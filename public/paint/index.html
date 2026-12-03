@@ -855,6 +855,7 @@
       import { modifierHints } from './modules/modifier-hints.js';
       import { createViewportMotion } from './modules/viewport-motion.js';
       import { createExportController } from './modules/export-controller.js';
+      import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
       import { downloadBlob } from './modules/download-blob.js';
       const $ = (id) => document.getElementById(id);
       let fileCommandPort,
@@ -3548,7 +3549,8 @@
           }
         }
       };
-      const upscaleDialog = $('upscaleDialog');
+      const nativeUpscaleDialog = $('upscaleDialog');
+      const upscaleDialog = createUpscaleDialogPort(nativeUpscaleDialog);
       const { modelKey, openModelCache, detectModelStorage, getModelBytes, getRuntimeFiles } = createModelStore();
       let localModelStorage = null;
       let seedvr2Available = false;
@@ -3822,7 +3824,7 @@
       $('upscaleModel').onchange = upscaleOptions;
       $('upscaleFactor').onchange = upscaleOptions;
       $('upscaleClose').onclick = closeUpscale;
-      upscaleDialog.addEventListener('cancel', (event) => {
+      nativeUpscaleDialog.addEventListener('cancel', (event) => {
         event.preventDefault();
         closeUpscale();
       });
@@ -4340,6 +4342,7 @@
         },
         layerControlState(),
       );
+      upscaleDialog.publish(document, closeUpscale);
       toolPalettePort = publishToolPalette(document, { activate: activateTool, upscale: $('upscale').onclick }, tool);
       advancedSettingsPort = bindAdvancedSettings(document);
       propertyActionsPort = bindPropertyActions(document);

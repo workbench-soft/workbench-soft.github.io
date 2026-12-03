@@ -82,15 +82,15 @@ progress {
 .inpaint-floating #aiTitle:active {
   cursor: grabbing;
 }
-.paint-modal-content.paint-export-dialog label.check {
+.paint-modal-content:is(.paint-export-dialog, .paint-upscale-dialog) label.check {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
 }
-.paint-modal-content.paint-export-dialog .check input {
+.paint-modal-content:is(.paint-export-dialog, .paint-upscale-dialog) .check input {
   width: auto;
 }
-.paint-export-dialog select {
+:is(.paint-export-dialog, .paint-upscale-dialog) select {
   width: 100%;
   min-width: 0;
 }

@@ -1,0 +1,40 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createUpscaleDialogPort } from '../../../public/paint/modules/upscale-dialog-port.js';
+
+describe('Paint upscale dialog port', () => {
+  it('preserves native behavior until claimed and tracks React open state', () => {
+    const native = {
+      open: false,
+      showModal() {
+        this.open = true;
+      },
+      close() {
+        this.open = false;
+      },
+    };
+    const dialog = createUpscaleDialogPort(native);
+    dialog.showModal();
+    expect(dialog.open).toBe(true);
+    dialog.close();
+    expect(dialog.open).toBe(false);
+    const target = new EventTarget();
+    const cancel = vi.fn();
+    const show = vi.fn();
+    dialog.publish(target, cancel);
+    const receive = vi.fn();
+    target.dispatchEvent(new CustomEvent('paint:request-upscale-dialog', { detail: receive }));
+    const port = receive.mock.calls[0][0];
+    expect(port.register(show)).toBe(true);
+    expect(port.register(show)).toBe(false);
+    dialog.showModal();
+    dialog.showModal();
+    expect(dialog.open).toBe(true);
+    expect(native.open).toBe(false);
+    expect(show).toHaveBeenCalledExactlyOnceWith(true);
+    port.cancel();
+    expect(cancel).toHaveBeenCalledOnce();
+    dialog.close();
+    expect(dialog.open).toBe(false);
+    expect(show).toHaveBeenLastCalledWith(false);
+  });
+});

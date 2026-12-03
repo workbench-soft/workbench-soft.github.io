@@ -38,6 +38,8 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
       import { installRecentProjects } from '../../paint/ui/mount-recent-projects';
       import { installPropertyActions } from '../../paint/ui/mount-property-actions';
       import { installExportDialog } from '../../paint/ui/mount-export-dialog';
+      import { installUpscaleDialog } from '../../paint/ui/mount-upscale-dialog';
+      installUpscaleDialog();
       installExportDialog();
       installPropertyActions();
       installRecentProjects();
