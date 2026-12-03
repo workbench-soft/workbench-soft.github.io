@@ -73,6 +73,22 @@ export async function verifyBoundedMove(browser, url) {
     await page.keyboard.press('Control+z');
     assert.deepEqual(await pixel(page, 210, 160), [255, 0, 0, 255], 'second move undo');
     assert.deepEqual(await pixel(page, 310, 210), [255, 255, 255, 255]);
+    const beforeCancel = await snapshot();
+    const box = await page.locator('#stage').boundingBox();
+    const x = box.x + (210 * box.width) / 800;
+    const y = box.y + (160 * box.height) / 600;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 40, y + 30, { steps: 4 });
+    await page.waitForFunction(() => {
+      const ctx = document.getElementById('image').getContext('2d');
+      return ctx.getImageData(210, 160, 1, 1).data[1] === 255;
+    });
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    assert.equal(await snapshot(), beforeCancel, 'cancelled drag restores exact image');
+    await page.keyboard.press('Control+z');
+    assert.deepEqual(await pixel(page, 110, 110), [255, 0, 0, 255], 'cancel creates no undo entry');
     assert.deepEqual(errors, []);
     console.log('Bounded move source/display max pixel area:', Math.max(...source), Math.max(...display));
   } finally {
