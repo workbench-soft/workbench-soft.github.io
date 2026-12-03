@@ -5,6 +5,9 @@ import { openBackups, type SavedBackup } from './blueprint-backup-storage.ts';
 import { readBackupFile, exportBackup } from './blueprint-backup-file.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { forkPrivateRoom } from './private-room-api.ts';
+import { roomLink } from './room-address.ts';
+import { supportsMembership } from './member-connect.ts';
 
 const panels = new WeakMap<EditorState, () => void>();
 
@@ -29,12 +32,14 @@ export function updateBlueprintBackups(s: EditorState) {
   };
   show = () => {
     const canSave = s.connected && !!s.revision && s.member?.role !== 'viewer';
-    const key = String(canSave);
+    const canFork = supportsMembership(new URL(location.href)) && navigator.onLine;
+    const key = JSON.stringify([canSave, canFork]);
     if (rendered === key) return;
     rendered = key;
     render(
       h(BlueprintBackups, {
         canSave,
+        canFork,
         backups,
         onSave: async (name) => {
           if (!s.connected || !s.revision || s.member?.role === 'viewer') throw new Error('Workshop not ready');
@@ -53,6 +58,10 @@ export function updateBlueprintBackups(s: EditorState) {
           await run((db) => db.add(backup));
         },
         onExport: (entry) => exportBackup(entry.backup),
+        onFork: async (entry) => {
+          const room = await forkPrivateRoom(entry.backup);
+          location.assign(roomLink(new URL(location.href), room));
+        },
         onRemove: (id) => run((db) => db.remove(id)),
         onRefresh: () => run(),
       }),
@@ -60,6 +69,8 @@ export function updateBlueprintBackups(s: EditorState) {
     );
   };
   panels.set(s, show);
+  window.addEventListener('online', show);
+  window.addEventListener('offline', show);
   show();
   void run().catch(() => undefined);
 }
