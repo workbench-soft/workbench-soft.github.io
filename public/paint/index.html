@@ -48,7 +48,9 @@
             <path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-9h16l-3 9Z" /></svg
           ><span>Open</span>
         </button>
-        <button id="recentFiles" aria-label="Recent files" title="Recent files">Recent</button>
+        <button id="recentFiles" aria-label="Recent files" aria-controls="recoveryPanel" aria-expanded="false" title="Recent files">
+          Recent
+        </button>
         <input id="file" type="file" accept="image/*" hidden />
       </div>
       <div class="commands history" role="group" aria-label="History">
@@ -428,7 +430,10 @@
               ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save editable projects
               locally</label
             >
-            <select id="recoveryDraft" aria-label="Recent file" disabled></select>
+            <label for="recoveryDraft">Recent project</label>
+            <select id="recoveryDraft" aria-label="Recent file" disabled>
+              <option value="">No other recent projects</option>
+            </select>
             <div class="layer-actions">
               <button id="recoveryOpen" disabled>Open recent</button>
               <button id="recoveryDelete" disabled>Remove recent</button>
@@ -750,6 +755,7 @@
       } from './modules/recovery-store.js';
       import { createProjectEncoder } from './modules/project-encoding.js';
       import { decodeProjectState } from './modules/project-decoding.js';
+      import { createRecentPanel } from './modules/recent-panel.js';
       import { flood } from './modules/flood-fill.js';
       import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
       import { createModelStore } from './modules/model-store.js';
@@ -1131,21 +1137,16 @@
       function recoveryError() {
         recoveryStatus('Local autosave failed. Save a project file to keep your work.');
       }
-      async function refreshRecoveryDrafts() {
-        if (!recoveryReady) return 0;
-        const entries = await listRecoveryDrafts(recoveryDb, recoveryId);
-        const select = $('recoveryDraft');
-        const selectedId = select.value;
-        select.replaceChildren(
-          ...entries.map(
-            ({ id, name, updated }) =>
-              new Option((name || 'Recovered artwork') + ' · ' + new Date(updated).toLocaleString(), id),
-          ),
-        );
-        if (entries.some(({ id }) => id === selectedId)) select.value = selectedId;
-        select.disabled = $('recoveryOpen').disabled = $('recoveryDelete').disabled = !entries.length;
-        return entries.length;
-      }
+      const recentPanel = createRecentPanel({
+        details: $('recoveryPanel'),
+        trigger: $('recentFiles'),
+        select: $('recoveryDraft'),
+        open: $('recoveryOpen'),
+        remove: $('recoveryDelete'),
+        load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, recoveryId) : []),
+        onError: recoveryError,
+      });
+      const refreshRecoveryDrafts = recentPanel.refresh;
       const encodeRecoveryState = createProjectEncoder(resizeHistory);
       function queueRecovery(action) {
         recoveryQueue = recoveryQueue.then(action).catch(recoveryError);
@@ -1273,27 +1274,21 @@
           recoveryError();
         }
       }
-      $('recentFiles').onclick = () => {
-        $('recoveryPanel').open = true;
-        $('recoveryPanel').scrollIntoView({ block: 'nearest' });
-        $('recoveryDraft').focus();
-      };
       $('recoveryEnabled').onchange = () => {
         try {
           localStorage.setItem('paint-local-recovery', $('recoveryEnabled').checked ? 'on' : 'off');
         } catch {
           // The setting still applies for this tab.
         }
-        if ($('recoveryEnabled').checked) scheduleRecovery();
-        else {
+        if ($('recoveryEnabled').checked) {
+          if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
+          else scheduleRecovery();
+        } else {
           clearTimeout(recoveryTimer);
           recoveryTimer = 0;
           recoveryStatus('Autosave paused. Existing recent projects are retained.');
         }
       };
-      $('recoveryPanel').addEventListener('toggle', () => {
-        if ($('recoveryPanel').open) refreshRecoveryDrafts().catch(recoveryError);
-      });
       $('recoveryOpen').onclick = () => {
         const id = $('recoveryDraft').value;
         if (id) openProject(null, id);
@@ -1325,7 +1320,6 @@
           maxLayerPixels,
           blendModes,
           newLayer,
-          validText,
           resizeHistory,
         });
       }
@@ -1354,7 +1348,10 @@
           projectName = record?.name || file?.name || 'Recovered artwork';
           if (draftId) {
             recoveryId = draftId;
-            if (record.baseline) setRecoveryCheckpoint(current, past, next);
+            if (record.baseline) {
+              setRecoveryCheckpoint(current, past, next);
+              recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
+            }
           } else recoverySavedRevision = null;
           $('resetOriginal').disabled = false;
           markSaved();
