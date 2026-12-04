@@ -5,6 +5,7 @@ import { SURFACE_EXAMPLES } from './machine-authored-surface-examples.ts';
 import { ROTOR_EXAMPLES } from './machine-authored-rotor-examples.ts';
 import { SENSOR_EXAMPLES } from './machine-authored-sensor-examples.ts';
 import { PASSIVE_FIELD_EXAMPLES } from './machine-authored-passive-field-examples.ts';
+import { PAYLOAD_BELT_EXAMPLES } from './machine-authored-payload-belt-examples.ts';
 
 // Append only: these offsets are already persisted by authored mission ID.
 export const CATALOGUE_EXAMPLES = [
@@ -15,4 +16,5 @@ export const CATALOGUE_EXAMPLES = [
   ...ROTOR_EXAMPLES,
   ...SENSOR_EXAMPLES,
   ...PASSIVE_FIELD_EXAMPLES,
+  ...PAYLOAD_BELT_EXAMPLES,
 ];
