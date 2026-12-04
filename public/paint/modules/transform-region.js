@@ -1,7 +1,6 @@
+// Generated from src/paint/engine/transform-region.ts. Do not edit directly.
 import { unionRegion } from './dirty-region.js';
 
-// The layer and the display canvas share document coordinates. Include both
-// the old and new footprint, plus a small guard for fractional interpolation.
 export function translationRegion(source, previous, next, width, height) {
   if (!source || !isTranslation(next) || (previous && !isTranslation(previous))) return null;
   const position = (matrix) => {
