@@ -1,0 +1,23 @@
+import type { Authored } from './machine-puzzle-builder.ts';
+
+export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type MissionDifficulty = 'Foundation' | 'Apprentice' | 'Engineer' | 'Inventor' | 'Master';
+export type CuratedMetadata = {
+  chapter: ChapterId;
+  difficulty: MissionDifficulty;
+  concepts: string[];
+  estimateMinutes: number;
+  twist: string;
+  hints: [string, string, string];
+  alternatives: string[];
+  forbidden: string[];
+  perturbation: { position: number; angle: number };
+};
+export type CuratedMission = Authored & { metadata: CuratedMetadata };
+export type CampaignMission = Omit<CuratedMetadata, 'hints'> & {
+  hints: [string, string];
+  id: number;
+  version: 1;
+  title: string;
+  fingerprint: string;
+};

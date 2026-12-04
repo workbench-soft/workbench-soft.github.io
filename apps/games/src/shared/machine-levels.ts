@@ -1,9 +1,10 @@
 import { LIMIT, type Blueprint, type Part } from './machine.ts';
 import { LEVELS } from './machine-classics.ts';
 import { campaignLevel, FIRST_CAMPAIGN, MAX_LEVEL } from './machine-campaign.ts';
-import { authoredAt } from './machine-authored.ts';
-import { REMIX_START, remixLevel } from './machine-remix.ts';
-import { isPowerLevel, powerRemix } from './machine-power-remix.ts';
+import { authoredLevelAt } from './machine-authored-public.ts';
+import { REMIX_START } from './machine-remix-builder.ts';
+import { isPowerLevel } from './machine-power-remix-builder.ts';
+import { remixMission, powerMission } from './machine-generated-public.ts';
 import { isV2Level } from './machine-v2-id.ts';
 import { generateV2 } from './machine-v2-generator.ts';
 import type { Level } from './machine-level-types.ts';
@@ -14,16 +15,16 @@ export { SOURCE, RECEIVER } from './machine-classics.ts';
 let cachedIndex = -1;
 let cached: Level | undefined;
 export function getLevel(index: number): Level | undefined {
-  if (index < -1 && !isPowerLevel(index) && !isV2Level(index)) return authoredAt(index)?.level;
+  if (index < -1 && !isPowerLevel(index) && !isV2Level(index)) return authoredLevelAt(index);
   if (index >= -1 && index < FIRST_CAMPAIGN) return LEVELS[index];
   if (!isLevel(index)) return undefined;
   if (cachedIndex !== index) {
     cached = isV2Level(index)
       ? generateV2(index).level
       : isPowerLevel(index)
-        ? powerRemix(index).level
+        ? powerMission(index)
         : index >= REMIX_START
-          ? remixLevel(index).level
+          ? remixMission(index)
           : campaignLevel(index).level;
     cachedIndex = index;
   }
@@ -34,7 +35,7 @@ export function isLevel(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isSafeInteger(value) &&
-    (value >= -1 ? value <= MAX_LEVEL : isV2Level(value) || isPowerLevel(value) || !!authoredAt(value))
+    (value >= -1 ? value <= MAX_LEVEL : isV2Level(value) || isPowerLevel(value) || !!authoredLevelAt(value))
   );
 }
 

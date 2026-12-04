@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CURATED_CAMPAIGN, curatedMission } from '../shared/machine-curated-campaign.ts';
 import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
 import { FIRST_CAMPAIGN, MAX_LEVEL } from '../shared/machine-levels.ts';
 import { POWER_START } from '../shared/machine-power-remix.ts';
@@ -33,11 +34,15 @@ describe('Campaign navigation', () => {
       expect(nextMission(last)).toBe(last);
     }
     expect(nextMission(REMIX_START - 1)).toBe(REMIX_START - 1);
+    expect(campaignAddress(V2_START + 1)).toBeUndefined();
+    expect(campaignAddress(V2_END - 1)).toBeUndefined();
   });
 
   it('advances authored and classic missions without changing stable IDs', () => {
-    expect(nextMission(authoredId(0))).toBe(authoredId(1));
-    expect(nextMission(authoredId(AUTHORED.length - 1))).toBe(POWER_START);
+    for (const [index, mission] of CURATED_CAMPAIGN.entries())
+      expect(nextMission(mission.id)).toBe(CURATED_CAMPAIGN[index + 1]?.id ?? mission.id);
+    const legacy = AUTHORED.findIndex((_mission, index) => !curatedMission(authoredId(index)));
+    expect(nextMission(authoredId(legacy))).toBe(authoredId(legacy + 1));
     expect(nextMission(2)).toBe(FIRST_CAMPAIGN);
     expect(nextMission(POWER_START)).toBe(POWER_START - 1);
     expect(nextMission(V2_START)).toBe(V2_START - 1);

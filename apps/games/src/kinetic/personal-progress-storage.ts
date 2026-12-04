@@ -1,5 +1,5 @@
 import { completed, result } from './outbox-idb.ts';
-import { deviceCompletion, migrateDeviceHistory } from './personal-progress-record.ts';
+import { deviceCompletion, migrateDeviceHistory, type DeviceCompletion } from './personal-progress-record.ts';
 
 export const PROGRESS_DB = 'kinetic-personal-progress-v1';
 const MISSIONS = 'missions';
@@ -69,6 +69,10 @@ export class PersonalProgressStorage {
 
   count() {
     return result(this.db.transaction(MISSIONS, 'readonly').objectStore(MISSIONS).count());
+  }
+
+  async list(): Promise<DeviceCompletion[]> {
+    return result(this.db.transaction(MISSIONS, 'readonly').objectStore(MISSIONS).getAll());
   }
 
   close() {

@@ -1,9 +1,9 @@
 import { PARTS } from './machine.ts';
-import { authoredMissionIssue } from './machine-authored-validation.ts';
+import { missionIssue } from './machine-mission-validation.ts';
 import type { V2Build } from './machine-v2-build.ts';
 
 export function v2StructureIssue(build: V2Build): string | undefined {
-  const issue = authoredMissionIssue(build.puzzle);
+  const issue = missionIssue(build.puzzle);
   if (issue) return issue;
   const parts = [...build.puzzle.level.parts, ...build.puzzle.solution];
   const byRef = new Map(

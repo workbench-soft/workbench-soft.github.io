@@ -608,6 +608,45 @@ historical solver execution.
 User guide and reproduction commands:
 [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
 
+## W05 — Curated campaign implementation, acceptance pending
+
+The W05 implementation selects 115 missions in ten chapters, including 60
+new physical, electrical, hybrid and master challenges. All 133 previously
+published authored IDs and mission-rule hashes are preserved from the
+integrated main baseline, including W04's strengthened logic bypass rules.
+Repeated catalogue examples and exact-route copies remain accessible under their old
+IDs but are not used to inflate the curated count.
+
+The selected content has versioned chapter metadata, concept fingerprints,
+author-estimated difficulty/time, staged hints, alternatives and bypass notes.
+Fingerprints ignore text, coordinates, mirroring, identity spelling and
+definition ordering; content review additionally removed two semantic
+duplicates that a structural fingerprint alone could not identify.
+Every selected user component has independent ±4 px / ±0.03 rad authoritative
+perturbation checks. New regression cases reject direct belt backdrive,
+early signal shortcuts, wrong material and incorrectly ordered arrivals.
+
+C05 adds a searchable/filterable chapter browser, generated seed access,
+saved-workshop navigation, recommendations, progressive hints, server-run
+observation receipts, version-aware device attempts/best-part counts, replay
+and durable design checkpoints. These device observations do not grant
+personal server credit or replace W10/PRG profile integration. Final curated
+hint text is fetched only after explicit reveal. Public level data excludes
+reference recipes, with import-graph and emitted-asset build gates.
+
+Local corpus, integration, CI and deployment evidence must be attached to the
+merged release before declaring the runtime slice released. W05 remains
+PARTIAL until independent C02 playtests involve at least five participants
+unfamiliar with implementation per chapter, including completion/attempt/
+hint/dropout evidence and the tutorial unaided-completion target. No human
+results are fabricated. The report rejects absent, duplicate or mixed-release
+evidence and keeps incomplete acceptance explicit.
+
+User guide and release notes:
+[kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
+Playtest procedure and evidence format:
+[kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
+
 ## Что остаётся
 
 | Пакет | Статус   | Следующие обязательные результаты                                    |
@@ -616,7 +655,7 @@ User guide and reproduction commands:
 | W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation              |
 | W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты             |
 | W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance |
-| W05   | PARTIAL  | 100 authored missions с независимой проверкой решений                |
+| W05   | PARTIAL  | 115 curated: CI/deploy и независимые playtests C02                   |
 | W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                   |
 | W07   | PARTIAL  | Preact remaining panels, snap, multi-select, undo, step/replay       |
 | W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
