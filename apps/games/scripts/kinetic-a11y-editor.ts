@@ -8,6 +8,7 @@ import { computedEditorTree } from './kinetic-a11y-tree.ts';
 import { nativeLibraryChecks } from './kinetic-a11y-library.ts';
 import { nativeRunControls } from './kinetic-a11y-run-controls.ts';
 import { readablePhaseLabel } from './kinetic-a11y-phase-label.ts';
+import { nativePlacementPreview } from './kinetic-placement-preview-a11y.ts';
 
 export async function accessibleEditor(
   page: Page,
@@ -20,6 +21,7 @@ export async function accessibleEditor(
     targets[id] = await accessibleTarget(page, '#' + id, 44);
   await nativeOpenPanel(page, 'inspector');
   await nativeAccessibleEditing(page, watch, ids.ball);
+  await nativePlacementPreview(page, watch, label);
   await nativeSelectLatch(page, ids.latch);
   for (const id of ['copy-selection', 'paste-selection', 'duplicate', 'delete']) {
     await nativeTabTo(page, '#' + id);

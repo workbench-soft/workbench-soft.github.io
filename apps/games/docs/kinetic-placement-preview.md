@@ -26,6 +26,7 @@ last valid pose while showing an invalid outline, so typing does not make a
 shape jump. Changing kind starts that kind's default draft and reports any
 discarded unfinished angle. Reselecting or dragging the same kind retains
 the chosen angle. Escape on the canvas or Cancel placement disarms the draft.
+The Cancel button returns keyboard focus to the canvas without scrolling.
 Starting the simulation also cancels placement; choose a part again after Reset.
 
 ## Position, geometry and availability
@@ -99,3 +100,11 @@ placement refusal and recovery, peer-revision touch cancellation,
 running/paused guards, eight viewport sizes, minimum panel width, axe and
 forced colors. Screenshots use `w07-placement-preview-*.png` and require
 actual visual review after the hosted run.
+
+`kinetic-placement-preview-a11y.ts` also runs in the headed native browser
+matrix at 100%, 200% and 400% zoom, both forced-color palettes, increased
+contrast and reduced motion. Native Tab, typing and Enter exercise the angle,
+both rotation buttons and cancellation. The matrix checks full 44px target
+visibility, centre-button access, focus return, axe and an unchanged design
+and edit-command count. Its angle and centre screenshots use the existing
+accessibility artifact and require the same actual visual review.

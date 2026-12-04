@@ -68,7 +68,9 @@ export function updatePlacement(s: EditorState) {
       },
       onPlace: () => placeAtCentre(s, context),
       onCancel: () => {
-        if (current()) setTool(s, 'select');
+        if (!current()) return;
+        setTool(s, 'select');
+        s.board.focus({ preventScroll: true });
       },
     }),
     el('place-panel'),

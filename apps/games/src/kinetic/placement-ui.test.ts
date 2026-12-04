@@ -7,6 +7,7 @@ import { armPlacement, placementDraft } from './placement-draft.ts';
 import { observeEditSettlement } from './edit-settlement.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { setTool } from './inspector.ts';
 
 vi.mock('preact', async (original) => ({
   ...(await original<typeof import('preact')>()),
@@ -66,5 +67,18 @@ describe('Placement Preact island', () => {
     expect(props().model.status).toContain('bounds');
     updatePlacement(s);
     expect(render).toHaveBeenCalledTimes(count + 1);
+  });
+  it('returns valid cancellation to the board without letting a retained handler move focus', () => {
+    const s = placementState();
+    updatePlacement(s);
+    const stale = props();
+    armPlacement(s, 'ball');
+    updatePlacement(s);
+    stale.onCancel();
+    expect(setTool).not.toHaveBeenCalled();
+    expect(s.board.focus).not.toHaveBeenCalled();
+    props().onCancel();
+    expect(setTool).toHaveBeenCalledWith(s, 'select');
+    expect(s.board.focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
   });
 });
