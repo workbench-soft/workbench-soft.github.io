@@ -10,10 +10,12 @@ load through a spring connection. A heavy load can pull it down.
 2. Place a Cork ball below it, leaving space between the two parts.
 3. Select the balloon and connect it to the cork ball. The ordinary
    spring connection transfers the load to the balloon.
-4. Run. The cork rises with the balloon. Replace the cork with an Iron
-   weight to see a load that exceeds the available lift.
-5. Add a blower to steer the balloon, or a platform above it to stop it.
-   Reset restores the original positions and velocities.
+4. Run. The cork rises with the balloon. Reset, replace the cork with
+   an Iron weight, then Run again to see a load that exceeds the
+   available lift.
+5. Reset before adding a blower to steer the balloon, or a platform
+   above it to stop it. Reset restores the original positions and
+   velocities.
 
 The knot and short string in the icon, 2D view and 3D view identify the
 balloon. That string is decorative; use an explicit connection to attach
@@ -42,6 +44,9 @@ connections rather than arbitrary gas or density settings.
 Try **Lighter than air** for the lifting lesson and **Airborne permission**
 for a combined sensor, blower and balloon challenge. The combined mission
 requires the powered airflow to interact with the balloon.
+
+See [W04 troubleshooting](kinetic-w04-troubleshooting.md) for detached
+loads, limited lift and blocked ascent.
 
 ## Воздушный шар
 

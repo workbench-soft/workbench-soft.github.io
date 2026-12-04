@@ -699,6 +699,9 @@ User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),
 [repulsion](../../apps/games/docs/kinetic-repulsion.md),
 [balloon](../../apps/games/docs/kinetic-balloon.md),
 [pulse button](../../apps/games/docs/kinetic-pulse-button.md).
+The [W04 troubleshooting guide](../../apps/games/docs/kinetic-w04-troubleshooting.md)
+explains inspector states, shared live-input limits, pressure/load
+diagnostics and required mission routes.
 Software implementation, automated acceptance and production release
 for this continuation are verified by the evidence above. The
 [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
