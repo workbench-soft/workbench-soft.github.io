@@ -28,6 +28,7 @@ try {
   await connected(a);
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await connected(b);
+  await placementPreviewSmoke(a);
   await cameraSmoke(a, b);
   await mechanicalSnapSmoke(a, b);
   await panelSmoke(a, b);
@@ -35,7 +36,6 @@ try {
   await historySmoke(a);
   await fragmentSmoke(a);
   await libraryDiscoverySmoke(a);
-  await placementPreviewSmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(

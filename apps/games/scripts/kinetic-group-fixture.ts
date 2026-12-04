@@ -14,6 +14,7 @@ export async function groupFixture(a: Page, watches: GroupWatch[]) {
   await openPanel(a, 'inspector');
   await a.locator('#place-center').click();
   await until(() => latest(watches[0]).design.parts.length === fixed.length + 1, 'One editable mission part placed');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const hamster = await a.locator('#part-picker').inputValue();
   assert.ok(hamster && !fixed.includes(hamster));
   await openGroup(a);
