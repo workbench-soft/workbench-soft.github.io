@@ -40,7 +40,6 @@ import { finishLayerTransform } from './modules/transform-lifecycle.js';
 import { createRasterTransformCache } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
-import { strokeRegion } from './modules/dirty-region.js';
 import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
