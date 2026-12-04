@@ -31,8 +31,8 @@ import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
 import { transformGeometry } from './modules/transform-geometry.js';
-import { translationRegion } from './modules/transform-region.js';
-import { createRasterTransformCache, composeAffine } from './modules/raster-transform-source.js';
+import { planRasterTransform } from './modules/transform-region.js';
+import { createRasterTransformCache } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
 import { drawRasterTransform } from './modules/raster-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
@@ -1727,14 +1727,8 @@ function moveTransform(g, p, preserve, bypass) {
   }
   const { matrix, bounds, angle, changed } = next;
   g.rasterSource ??= rasterTransforms.get(g.sourceCanvas, g.sourceBounds || g.original);
-  const prior = g.rasterSource.matrix;
-  const translated = prior[0] === 1 && prior[1] === 0 && prior[2] === 0 && prior[3] === 1;
-  const footprint = {
-    ...g.rasterSource.bounds,
-    x: g.rasterSource.bounds.x + prior[4],
-    y: g.rasterSource.bounds.y + prior[5],
-  };
-  const region = translated ? translationRegion(footprint, g.matrix, matrix, image.width, image.height) : null;
+  const plan = planRasterTransform(g.rasterSource, g.matrix, matrix, image.width, image.height);
+  const { region } = plan;
   g.matrix = matrix;
   g.angle = angle;
   g.changed = changed;
@@ -1743,7 +1737,7 @@ function moveTransform(g, p, preserve, bypass) {
     const text = transformText(originalText, ...matrix);
     replaceActive({ canvas: textCanvas(text), text });
   } else {
-    drawRasterTransform(ctx, g.rasterSource.canvas, composeAffine(matrix, prior), region, g.rasterSource.bounds);
+    drawRasterTransform(ctx, g.rasterSource.canvas, plan.matrix, region, g.rasterSource.bounds);
     rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
   }
   g.bounds = bounds;
