@@ -1,12 +1,17 @@
 import type { Part } from './machine.ts';
 
-export type RoleZone = Readonly<{ x: number; y: number; radius: number }>;
+export type RoleZone = Readonly<{
+  x: number;
+  y: number;
+  radius: number;
+}>;
 
 const starts = new WeakMap<Part[], readonly Part[]>();
 
 // Preserve initial placements independently of moving simulation bodies.
 export function rememberRolePlacements(items: Part[], design: readonly Part[]) {
-  starts.set(items, design.map((part) => ({ ...part })));
+  const initial = design.map((part) => ({ ...part }));
+  starts.set(items, initial);
 }
 
 export function rolePlacements(items: readonly Part[]): readonly Part[] | undefined {
