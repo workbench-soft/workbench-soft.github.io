@@ -3,12 +3,7 @@ import ts from 'typescript';
 import { snapDirection } from '@workbench-soft/drawing-core';
 import { directionalPoint } from './engine/gesture-modifiers';
 import { describe, expect, it } from 'vitest';
-import {
-  projectHoverPoint,
-  pointerOffset,
-  offsetPoint,
-  hasPointerOffset,
-} from './engine/axis-hover';
+import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from './engine/axis-hover';
 
 const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 
