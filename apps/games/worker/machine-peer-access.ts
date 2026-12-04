@@ -1,5 +1,7 @@
 import type { Participant } from './machine-member-capability.ts';
 
+import { reserveFrame, type FrameWindow } from './machine-frame-window.ts';
+
 export type Peer = {
   id: string;
   last: number;
@@ -7,6 +9,7 @@ export type Peer = {
   tokens?: number;
   member?: Participant;
   revoked?: boolean;
+  frameWindow?: FrameWindow;
 };
 
 export function activePeer(ws: WebSocket): boolean {
@@ -40,4 +43,18 @@ export function finishPeerClose(ws: WebSocket) {
   } catch {
     // Already closed or failed sockets still need room cleanup.
   }
+}
+
+export function allowPeerFrame(ws: WebSocket): boolean {
+  const peer = ws.deserializeAttachment() as Peer;
+  if (!peer.frameWindow) return true;
+  if (!reserveFrame(peer.frameWindow)) {
+    peer.revoked = true;
+    ws.serializeAttachment(peer);
+    console.warn('KINETIC_FRAME_BACKPRESSURE', { pendingFrames: peer.frameWindow.sent - peer.frameWindow.acknowledged });
+    ws.close(1013, 'Frame acknowledgement stalled');
+    return false;
+  }
+  ws.serializeAttachment(peer);
+  return true;
 }
