@@ -1,4 +1,5 @@
-import { PARTS, type Part } from '../shared/machine.ts';
+import { PARTS, type Link, type Part } from '../shared/machine.ts';
+import { winchMovement } from './winch-inspector.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldProfile } from '../shared/machine-field-force.ts';
 import { locked } from '../shared/machine-levels.ts';
@@ -21,7 +22,7 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
   }));
 }
 
-function movement(part: Part): string {
+function movement(part: Part, links: readonly Link[]): string {
   const { kind } = part;
   const p = PARTS[kind];
   const pneumatic = pneumaticDescription(part);
@@ -45,11 +46,8 @@ function movement(part: Part): string {
     const damping = part.springDamping ?? p.spring.damping;
     return `Spring (${frequency} Hz, damping ${damping})`;
   }
-  if (p.winch) {
-    const speed = part.winchSpeed ?? p.winch.speed;
-    const force = part.winchForce ?? p.winch.force;
-    return `Winch (${speed} px/s, ${force} N maximum)`;
-  }
+  const winch = winchMovement(part, links);
+  if (winch) return winch;
   if (p.weldMount)
     return p.slide ? 'Rigid lift · ' + (part.slideTravel ?? p.slide.travel) + ' px travel' : 'Rigid mounting bracket';
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';
@@ -72,7 +70,7 @@ function movement(part: Part): string {
   return p.fixed ? 'Fixed' : 'Dynamic';
 }
 
-export function selectionDetails(part: Part | undefined): SelectionDetails | null {
+export function selectionDetails(part: Part | undefined, links: readonly Link[] = []): SelectionDetails | null {
   if (!part) return null;
   const p = PARTS[part.kind];
   const contract = mechanismContract(part.kind);
@@ -80,7 +78,7 @@ export function selectionDetails(part: Part | undefined): SelectionDetails | nul
     name: contract.displayName,
     locked: locked(part.id),
     size: p.w + ' × ' + p.h + ' px',
-    movement: movement(part),
+    movement: movement(part, links),
     friction: contract.material.friction,
     restitution: contract.material.restitution,
   };

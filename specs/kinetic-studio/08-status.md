@@ -211,7 +211,7 @@ client/worker typechecks and lint passed. The existing 240-part memory
 profile completed 100 reset cycles with 270,536 bytes retained against
 the 16 MiB gate. Hosted browser CI, runtime merge/deployment and the
 new post-deployment W04 smoke remain pending for this continuation.
-Replay engine is `kinetic-planck-1.5.1-replay-v31-w04-pneumatics-fields`;
+Replay engine is `kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`;
 old incompatible running checkpoints reset without discarding designs.
 
 User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),

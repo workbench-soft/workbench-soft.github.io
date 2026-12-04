@@ -58,11 +58,11 @@ export function makeConnection(
   if (PARTS[a.kind].pneumatic && PARTS[b.kind].pneumatic) return makeHose(a, b, links, hoseBudget(level), id);
   if (PARTS[a.kind].weldMount || PARTS[b.kind].weldMount)
     return targetPort === undefined ? makeWeldLink(a, b, links, weldBudget(level), id) : undefined;
+  const direction = wireDirection(a, b);
   if (isHoist(a) || isHoist(b)) return makeHoistLink(a, b, links, ropeBudget(level), id);
-  if (isRopeAnchor(a) || isRopeAnchor(b)) return makeRope(a, b, links, ropeBudget(level), id);
+  if (!direction && (isRopeAnchor(a) || isRopeAnchor(b))) return makeRope(a, b, links, ropeBudget(level), id);
   if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id);
   if (PARTS[a.kind].transmission && PARTS[b.kind].transmission) return transmissionLink(a, b, links, level, id);
-  const direction = wireDirection(a, b);
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;

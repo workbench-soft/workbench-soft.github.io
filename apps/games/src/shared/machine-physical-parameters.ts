@@ -23,6 +23,7 @@ export const PHYSICAL_PARAMETERS = {
   winchSpeed: { unit: 'px/s', min: 1, max: 500 },
   winchForce: { unit: 'N', min: 1, max: 1000 },
   winchMinimum: { unit: 'px', min: 40, max: 480 },
+  winchPayout: { unit: 'px', min: 1, max: 440 },
   springFrequency: { unit: 'Hz', min: 0.5, max: 12 },
   springDamping: { unit: 'ratio', min: 0, max: 1 },
 } as const;
@@ -71,6 +72,10 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!spec.winch || !inRange('winchSpeed', spec.winch.speed)) return 'winch.speed';
     if (!inRange('winchForce', spec.winch.force)) return 'winch.force';
     if (!inRange('winchMinimum', spec.winch.minimum)) return 'winch.minimum';
+    if (spec.winch.payout !== undefined) {
+      if (!inRange('winchPayout', spec.winch.payout)) return 'winch.payout';
+      if (spec.signal !== 'actuator') return 'winch direction input';
+    }
     if (!spec.fixed || spec.motor !== undefined || spec.transmission) return 'winch fixed anchor';
   }
   if (spec.spring !== undefined) {

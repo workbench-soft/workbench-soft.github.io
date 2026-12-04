@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rackGeometry } from './gpu-rack-detail.ts';
+import { winchGeometry } from './gpu-winch-detail.ts';
 import { rotorGeometry } from './gpu-rotor-detail.ts';
 import { magneticGeometry } from './gpu-magnetic-detail.ts';
 import { balloonGeometry } from './gpu-balloon-detail.ts';
@@ -40,7 +41,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     return detail;
   }
   if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
-  if (spec.winch) return new CylinderGeometry(14, 14, 8, 24).rotateX(Math.PI / 2);
+  if (spec.winch) return winchGeometry(!!spec.winch.payout);
   if (kind === 'liftingBlock') {
     const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));
     const detail = mergeGeometries(wheels);

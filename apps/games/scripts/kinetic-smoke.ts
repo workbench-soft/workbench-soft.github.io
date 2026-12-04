@@ -15,6 +15,7 @@ import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
+import { winchSmoke } from './kinetic-winch-smoke.ts';
 import { weldSmoke } from './kinetic-weld-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
@@ -74,6 +75,7 @@ try {
   await manualSwitchSmoke(a, b);
   await pneumaticSmoke(a, b);
   await pulseButtonSmoke(a, b);
+  await winchSmoke(a, b);
   await idleFrameSmoke(a);
   for (const page of [a, b]) {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

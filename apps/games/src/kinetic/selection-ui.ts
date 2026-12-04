@@ -8,7 +8,10 @@ const rendered = new WeakMap<EditorState, string>();
 
 export function updateSelection(s: EditorState, onSelect: (id: string) => void) {
   const options = selectionOptions(s.design.parts);
-  const details = selectionDetails(s.design.parts.find((part) => part.id === s.selected));
+  const details = selectionDetails(
+    s.design.parts.find((part) => part.id === s.selected),
+    s.design.links,
+  );
   const selected = details ? s.selected : '';
   const key = JSON.stringify([options, selected, details]);
   if (rendered.get(s) === key) return;

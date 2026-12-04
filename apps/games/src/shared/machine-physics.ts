@@ -24,7 +24,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const entries = createEntries(world, items);
   connectWelds(world, entries, links);
   connectSprings(world, entries, links);
-  const updateWinches = connectRopes(world, entries, links);
+  const updateWinches = connectRopes(world, entries, links, items);
   connectHoists(world, entries, links);
   const updateClutches = connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
