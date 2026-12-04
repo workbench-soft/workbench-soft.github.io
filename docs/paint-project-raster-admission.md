@@ -64,8 +64,9 @@ gate, generated-runtime parity, and both production builds. The complete
 browser/axe suite passed on Chromium 134.0.6998.35 in standalone, published React
 and externally disconnected local React modes. Six rejected candidates never reached
 native image decoding, and exact pixels, persistent layer keys, active selection
-and both history directions survived each failure. PR checks and deployment are
-separate evidence; physical-device acceptance and the rest of P10 remain open.
+and both history directions survived each failure. Hosted checks and production
+verification are recorded in [PR #833](https://github.com/workbench-soft/workbench-soft.github.io/pull/833);
+physical-device acceptance and the rest of P10 remain open.
 
 Operation-cache ownership, cooperative scheduling and real
 keyboard/loading/error/cancellation regressions also pass. The compiled
