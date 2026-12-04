@@ -3,7 +3,7 @@ import type { Blueprint } from './machine.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { locked } from './machine-levels.ts';
 import { hasMechanicalSettings } from './machine-part-settings.ts';
-import { makeConnection } from './machine-wires.ts';
+import { validStoredConnection } from './machine-stored-link.ts';
 import { patchEntities, patchMatches, restoring } from './machine-history-entities.ts';
 import { sameHistoryPart, sameHistoryLink, type HistoryPatch } from './machine-history-patch.ts';
 
@@ -34,15 +34,7 @@ export function applyHistoryPatch(design: Blueprint, level: number, patch: Histo
   for (const { value } of desiredLinks.toSorted((a, b) => a.index - b.index)) {
     const a = byId.get(value.from),
       b = byId.get(value.to);
-    const next = a && b && makeConnection(a, b, links, level, value.id, parts, value.targetPort);
-    if (
-      !next ||
-      next.type !== value.type ||
-      next.from !== value.from ||
-      next.to !== value.to ||
-      next.targetPort !== value.targetPort
-    )
-      return { reason: 'limits' };
+    if (!validStoredConnection(a, b, links, level, value, parts)) return { reason: 'limits' };
     links.push(value);
   }
   const next = { parts, links: patchEntities(design.links, patch.links, undo) };

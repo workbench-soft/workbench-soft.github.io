@@ -5,12 +5,15 @@ import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
 import { matchesEditBase } from './machine-edit-base.ts';
 import { applyTranslateParts, TRANSLATE_PARTS } from './machine-translate.ts';
+import { applyDeleteParts, applyInsertFragment } from './machine-fragment-apply.ts';
+import { DELETE_PARTS, INSERT_FRAGMENT } from './machine-fragment-command.ts';
 
 export type Command = {
   t: string;
   part?: Part;
   base?: Part;
   bases?: Part[];
+  fragment?: Blueprint;
   dx?: number;
   dy?: number;
   id?: string;
@@ -33,6 +36,8 @@ export function applyEdit(
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
   if (msg.t === TRANSLATE_PARTS) return applyTranslateParts(design, level, msg);
+  if (msg.t === DELETE_PARTS) return applyDeleteParts(design, msg);
+  if (msg.t === INSERT_FRAGMENT) return applyInsertFragment(design, level, msg);
   const parts = design.parts;
   const links = design.links;
   let changed = false;

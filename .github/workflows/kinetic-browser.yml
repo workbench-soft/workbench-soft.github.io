@@ -72,7 +72,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w07-browser
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
+          path: |
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Preserve W03 clutch acceptance evidence

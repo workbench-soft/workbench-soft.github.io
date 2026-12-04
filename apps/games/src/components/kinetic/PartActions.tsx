@@ -76,12 +76,6 @@ export function EditPart({ model, onAction }: Props) {
           ↷ 15°
         </button>
       </div>
-      <button id="duplicate" disabled={!model.canDuplicate} onClick={() => onAction('duplicate')}>
-        Duplicate
-      </button>
-      <button id="delete" class="danger" disabled={!model.canChange} onClick={() => onAction('delete')}>
-        Delete part
-      </button>
     </>
   );
 }

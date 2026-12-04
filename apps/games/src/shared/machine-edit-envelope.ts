@@ -4,6 +4,7 @@ import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
 import { isTranslateParts, translatePartsSignature, TRANSLATE_PARTS } from './machine-translate.ts';
 import { isHistoryEdit } from './machine-history-command.ts';
+import { isFragmentEdit, fragmentEditSignature } from './machine-fragment-command.ts';
 
 export const EDIT_PROTOCOL = 1;
 export const EDIT_COMMAND = 'edit-command';
@@ -33,6 +34,9 @@ export const isCommandId = (value: unknown): value is string => typeof value ===
 function validEdit(value: unknown): value is Command {
   if (!object(value)) return false;
   switch (value.t) {
+    case 'delete-parts':
+    case 'insert-fragment':
+      return isFragmentEdit(value);
     case 'history-undo':
     case 'history-redo':
       return isHistoryEdit(value);
@@ -72,17 +76,19 @@ const pose = partSignature;
 
 export async function editFingerprint(envelope: EditEnvelope): Promise<string> {
   const { edit, expectedRev } = envelope;
-  const payload = isTranslateParts(edit)
-    ? translatePartsSignature(edit)
-    : edit.t === 'put'
-      ? [pose(edit.part!)]
-      : edit.t === 'edit'
-        ? [pose(edit.part!), pose(edit.base!)]
-        : edit.t === 'link'
-          ? edit.targetPort === undefined
-            ? [edit.from, edit.to]
-            : [edit.from, edit.to, edit.targetPort]
-          : [edit.id];
+  const payload = isFragmentEdit(edit)
+    ? fragmentEditSignature(edit)
+    : isTranslateParts(edit)
+      ? translatePartsSignature(edit)
+      : edit.t === 'put'
+        ? [pose(edit.part!)]
+        : edit.t === 'edit'
+          ? [pose(edit.part!), pose(edit.base!)]
+          : edit.t === 'link'
+            ? edit.targetPort === undefined
+              ? [edit.from, edit.to]
+              : [edit.from, edit.to, edit.targetPort]
+            : [edit.id];
   const bytes = new TextEncoder().encode(JSON.stringify([expectedRev, edit.t, payload]));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');

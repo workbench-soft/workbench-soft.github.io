@@ -32,7 +32,10 @@ export const emptyHistoryWatch = (): HistoryWatch => ({
 
 export function recordHistory(watch: HistoryWatch, direction: 'sent' | 'received', payload: string | Buffer) {
   const value = JSON.parse(String(payload));
-  if (direction === 'sent' && (value.t === 'edit-command' || value.t === 'history-undo' || value.t === 'history-redo'))
+  if (
+    direction === 'sent' &&
+    ['edit-command', 'history-undo', 'history-redo', 'delete-parts', 'insert-fragment'].includes(value.t)
+  )
     watch.commands.push(value);
   if (direction !== 'received') return;
   if (value.t === 'state') watch.states.push(value);

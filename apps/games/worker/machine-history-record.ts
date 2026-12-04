@@ -17,6 +17,8 @@ export const historyLabels = {
   unlink: 'Remove connection',
   disconnect: 'Disconnect part',
   'translate-parts': 'Move selection',
+  'delete-parts': 'Delete selection',
+  'insert-fragment': 'Insert selection',
 } as const;
 export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {

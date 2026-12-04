@@ -11,6 +11,7 @@ import type { RunHooks } from './machine-run-hooks.ts';
 import { RoomProgress } from './machine-room-progress.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryEdit, isHistoryType } from '../src/shared/machine-history-command.ts';
+import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { RoomEditHistory } from './machine-edit-history.ts';
 import { HISTORY_KEY } from './machine-history-record.ts';
 import { versionedRoomEdit } from './machine-versioned-edit.ts';
@@ -59,7 +60,7 @@ export class MachineRoomSession {
     this.sim.reset(next.design);
   }
   async edit(msg: Command, receipt?: journal.EditReceipt) {
-    const special = msg.t === TRANSLATE_PARTS || isHistoryType(msg.t);
+    const special = msg.t === TRANSLATE_PARTS || isHistoryType(msg.t) || isFragmentType(msg.t);
     if (this.sim.running || (special && (!editProtocol.isCommandId(receipt?.actorId) || this.sim.phase !== 'edit')))
       return false;
     const history = isHistoryEdit(msg);

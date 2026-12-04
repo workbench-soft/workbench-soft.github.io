@@ -3,23 +3,13 @@ import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
-import { editCapability } from './edit-capability.ts';
+import { capabilityNotice, editCapability, isDurableEdit } from './edit-capability.ts';
+import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
-const edits = new Set([
-  'put',
-  'edit',
-  'delete',
-  'disconnect',
-  'unlink',
-  'link',
-  'translate-parts',
-  'history-undo',
-  'history-redo',
-]);
 const notice = (message: string) => updateFeedback('notice', message);
 
 export async function prepareOutbox(s: EditorState) {
@@ -28,7 +18,13 @@ export async function prepareOutbox(s: EditorState) {
   try {
     const storage = await openOutbox();
     const flight = new EditFlight(s.room, s.member.participantId);
-    const controller = new DurableEditController(flight, storage, notice, (status) => showSaveStatus(s, status));
+    const controller = new DurableEditController(
+      flight,
+      storage,
+      notice,
+      (status) => showSaveStatus(s, status),
+      (edit, accepted) => emitEditSettlement(s, edit, accepted),
+    );
     controllers.set(s, controller);
     await controller.load();
   } catch {
@@ -71,8 +67,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     capability &&
     (!s.member || !supportsVersionedEdits(s.revision) || !s.revision?.editCapabilities?.includes(capability))
   ) {
-    const label = capability === 'translate-parts' ? 'Group movement is' : 'Undo and redo are';
-    notice(label + ' unavailable in this room. Reconnect before trying again.');
+    notice(capabilityNotice(capability));
     return false;
   }
   if (!s.member) return;
@@ -85,7 +80,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     notice('Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
-  if (typeof value.t !== 'string' || !edits.has(value.t)) return;
+  if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
     notice('Edit could not be queued. Review your change and try again.');
     return false;
