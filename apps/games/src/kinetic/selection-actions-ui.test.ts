@@ -16,6 +16,7 @@ vi.mock('./dom.ts', () => ({ el: () => ({}) }));
 vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>(), setTool: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./history-ui.ts', () => ({ updateHistory: vi.fn<() => void>() }));
+vi.mock('./placement-ui.ts', () => ({ updatePlacement: vi.fn<() => void>() }));
 vi.mock('./edit-settlement.ts', () => ({ observeEditSettlement: vi.fn<() => () => void>(() => () => {}) }));
 const props = () =>
   vi

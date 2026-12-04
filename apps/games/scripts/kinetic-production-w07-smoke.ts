@@ -10,6 +10,7 @@ import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
+import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
 
 // Only fresh browser contexts and disposable rooms, never a user's workshop.
 const origin = 'https://games.workbench-soft.com';
@@ -34,6 +35,7 @@ try {
   await historySmoke(a);
   await fragmentSmoke(a);
   await libraryDiscoverySmoke(a);
+  await placementPreviewSmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
@@ -60,6 +62,7 @@ try {
           'native clipboard/fallback, async-context guards, lost insertion ACK and exact replay',
           '30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence',
           'catalogue material/purpose search, unavailable discovery, accessible details and measured DOM costs',
+          'angle and size preview, visible-centre placement, native drag/touch, durable confirmation and stale-intent guards',
           'live build identity before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],

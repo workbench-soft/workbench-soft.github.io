@@ -9,12 +9,14 @@ const state: Parameters<typeof partActionModel>[0] = {
   placement: 'hamster',
   connected: true,
   running: false,
-  member: undefined,
+  phase: 'edit',
+  member: { participantId: 'builder', role: 'editor' },
+  revision: { editProtocol: 1, rev: 0 },
 };
 
 describe('Inspector part actions', () => {
   it('shows selected position and enables sandbox editing', () => {
-    expect(partActionModel(state)).toMatchObject({
+    expect(partActionModel(state, 'saved')).toMatchObject({
       canPlace: true,
       canChange: true,
       canDuplicate: true,

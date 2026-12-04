@@ -48,7 +48,7 @@ export class Inspector extends Component {
           <br />
           <kbd>V</kbd> Select <kbd>H</kbd> Pan
           <br />
-          <kbd>R</kbd> Rotate <kbd>Del</kbd> Delete
+          <kbd>R</kbd> Rotate preview or selection (Shift: reverse) <kbd>Del</kbd> Delete
           <br />
           <kbd>Space</kbd> Run / pause
           <br />
@@ -60,7 +60,7 @@ export class Inspector extends Component {
           <br />
           <kbd>Ctrl/Cmd+D</kbd> Duplicate selection
           <br />
-          <kbd>Enter</kbd> Place at centre
+          <kbd>Enter</kbd> Place at visible centre <kbd>Esc</kbd> Cancel placement
           <br />
           <kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> Move (Shift: 1 px)
         </p>

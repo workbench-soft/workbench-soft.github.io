@@ -26,6 +26,7 @@ import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
 import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
+import { armPlacement } from './placement-draft.ts';
 
 export function inspector(s: EditorState) {
   updateHistory(s);
@@ -63,21 +64,22 @@ export function inspector(s: EditorState) {
 export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   cancelPointers(s);
   s.tool = next;
-  s.placement = kind;
+  const discarded = armPlacement(s, kind);
   s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
   updateFeedback(
     'notice',
-    kind
-      ? 'Click the workbench to place a ' + kind + '.'
-      : next === 'link'
-        ? 'Select two parts to connect.'
-        : next === 'pan'
-          ? s.orbit
-            ? 'Drag to orbit. Middle-drag to pan.'
-            : 'Drag to pan.'
-          : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.',
+    (discarded ? 'Unfinished preview angle discarded. ' : '') +
+      (kind
+        ? 'Click the workbench to place a ' + kind + '.'
+        : next === 'link'
+          ? 'Select two parts to connect.'
+          : next === 'pan'
+            ? s.orbit
+              ? 'Drag to orbit. Middle-drag to pan.'
+              : 'Drag to pan.'
+            : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.'),
   );
   inspector(s);
 }

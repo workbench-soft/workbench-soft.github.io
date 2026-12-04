@@ -6,11 +6,11 @@ import { paintSlideTracks } from './slide-overlay.ts';
 import { paintFieldRange } from './field-range.ts';
 import { shape } from './shape.ts';
 import { paintOverlapWarnings } from './overlap-overlay.ts';
-import { defaultOrientation } from '../shared/machine-mechanism-actions.ts';
 import { placementSnap } from './placement-snap.ts';
 import { paintSnap } from './snap-overlay.ts';
 import { isSelected } from './selection-state.ts';
 import { paintCursors } from './cursor-overlay.ts';
+import { paintPlacementPreview } from './placement-overlay.ts';
 
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
@@ -83,11 +83,6 @@ export function paintParts(s: EditorState, accelerated: boolean) {
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);
   if (dragged) paintSnap(s, placementSnap(s, dragged));
-  if (s.ghost && s.placement && !s.running) {
-    const preview = { id: '', kind: s.placement, ...s.ghost, a: defaultOrientation(s.placement) };
-    const position = placementSnap(s, preview);
-    shape(s, { ...preview, x: position.x, y: position.y }, 0.55);
-    paintSnap(s, position);
-  }
+  paintPlacementPreview(s);
   paintCursors(s);
 }
