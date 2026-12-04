@@ -464,7 +464,7 @@ manual smoke or accelerated live-3D verification. Accelerated 3D passed remote
 CI; real-device acceptance and performance remain unverified.
 
 The [catalogue source audit](catalogue-audit.md) assigns the 112 kinds in its
-#774 snapshot once across the normative M03 rows. Later W04 work added 11
+PR #774 snapshot once across the normative M03 rows. Later W04 work added 11
 kinds; the friction-clutch slice adds 2 more for 125 in the current source.
 The raw gap is 75 to the 200-kind minimum and 87 to the 212-variant matrix.
 There is no verified behavior-family registry/count yet. Neither the kind
