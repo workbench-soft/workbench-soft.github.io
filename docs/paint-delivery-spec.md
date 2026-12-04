@@ -91,6 +91,8 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 
 - P03.1/P03.2 implementation slice: pen pressure normalization and variable-width stroke interpolation now have a canonical TypeScript implementation. Existing pressure behavior and sample continuity tests import the typed kernel directly; standalone parity protects the offline runtime.
 
+- P03.1 implementation slice: hover-axis projection, logical pointer offsets, directional snapping and modifier transitions now have canonical TypeScript sources. Existing Shift-hover regression tests exercise the typed implementation, and generated runtime parity protects the standalone entrypoint. The browser adapter continues to own pointer capture and rendering effects.
+
 - P03.2: Retain Canvas 2D, copy-on-write, dirty rectangles, reusable buffers and gesture batching. Prefer modules at most 100 handwritten lines; eliminate circular dependencies and unnecessary global state.
 - P03.3: Reconcile #426; test unsaved revision tracking, beforeunload, autosave-before-discard success/failure. Replace source-slicing VM tests incrementally with direct imports and behavioral tests.
 
