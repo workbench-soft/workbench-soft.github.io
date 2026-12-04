@@ -62,7 +62,7 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
     return false;
   }
   for (const [i, goal] of level.goals.entries()) {
-    const evidence = goal.evidence && (roles ? bindGoalEvidence(goal.evidence, roles) : goal.evidence);
+    const evidence = goal.evidence && bindGoalEvidence(goal.evidence, roles);
     if (goal.evidence !== undefined && (!evidence || !hasPhysicsEvidence(parts as Body[], evidence))) {
       // A later forbidden event or truncated trace invalidates even a previously accumulated goal.
       done.delete(i);
