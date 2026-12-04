@@ -1,0 +1,112 @@
+# 12 — W01 operations, capacity and acceptance
+
+Status: PARTIAL, 2026-12-04 AEDT. Parent [#379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379).
+Normative budgets remain in [06-engineering](06-engineering.md). This is a
+runbook and evidence register, not a production SLO claim.
+
+## Verified slices
+
+| PR   | Evidence                                 | PR Games / browser        |
+| ---- | ---------------------------------------- | ------------------------- |
+| #510 | Bounded fixed-step catch-up              | 47111922683 / 47111922671 |
+| #513 | Reproducible physics and reset benchmark | 47114106055 / 47114106012 |
+| #532 | Frame bandwidth baseline                 | 47206842040 / 47206842037 |
+| #574 | Delta poses and periodic keyframes       | 47207142857 / 47207142644 |
+| #524 | Spatial field candidates                 | 47210500456 / 47210500348 |
+| #587 | Adaptive frame pacing                    | 47210282791 / 47210282907 |
+| #603 | Aggregated run telemetry                 | 47211413854 / 47211413919 |
+| #606 | Post-GC retained heap regression         | 47211666715 / 47211666708 |
+| #594 | 12 sockets, reconnect and reset          | 47212417975 / 47212418066 |
+
+All listed PRs merged. Games deployment job in run 47212353720
+succeeded for #606 and its ancestors, including #603, #524 and #587.
+PR #594 merged at `421ac40fcceed3d9e423f6f49e1d4345aeab1510`;
+its cumulative deployment is not verified at this cut.
+
+## Baselines and limits of evidence
+
+- Node runner mixed-v1 (240 parts, 96 links), original p95 2.549 ms;
+  later #524 p95 4.376 ms on a different runner/build. Do not attribute
+  the difference to one optimization or claim a controlled speedup.
+- Four-second fake-clock frame benchmark #587: mixed 41,404 B/s at 15 Hz;
+  all-moving 240 long IDs 59,419 B/s at 3.75 Hz, previously 238,738 B/s
+  at 15 Hz. JSON payload only; excludes other traffic and framing.
+- #606: 100 heavy resets, 30 ticks per reset, retained heap +111,632 B
+  after forced GC, provisional ceiling 16 MiB. Not client or isolate heap.
+- #594: 12 live WebSockets against a local Worker, not 12 separate
+  accounts under WAN or sustained heavy production load.
+- Open #610 overload pause, #739 frame ACK window and #742 heavy socket
+  soak are not verified or merged at this cut.
+
+## Capacity model (not a measured capacity)
+
+Cloudflare [pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/),
+[limits](https://developers.cloudflare.com/durable-objects/platform/limits/)
+and [lifecycle](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/)
+checked 2026-12-04. Recheck before making a release or billing decision.
+
+A running room schedules callbacks and cannot hibernate. Duration is
+metered at an allocated 0.128 GB per active object, not its observed heap.
+One continuously active room-hour consumes 460.8 GB-s. At 13,000 GB-s/day
+on Free, the duration-only upper bound is about 28.2 active room-hours/day
+across the account, or 1.18 continuously active rooms on average.
+That is a quota arithmetic ceiling, not a concurrency recommendation.
+Other games, storage, join/edit traffic and non-hibernating idle time
+reduce the available capacity.
+
+If the negotiated ACK proposal #739 ships, 15 frames/s and one ACK per
+four frames give 3.75 incoming messages/s per active client. Cloudflare
+applies a 20:1 billing ratio to incoming WebSocket messages. At 12 clients
+this is approximately 8,100 metered requests per room-hour from ACKs
+alone; the Free 100,000/day request allowance then permits at most 12.3
+such room-hours/day before other traffic. A smaller frame rate reduces
+this cost. Do not treat the billing ratio as a CPU reduction.
+
+On Paid, the marginal duration charge beyond included allocation is
+approximately USD 0.00576 per active room-hour before billing rounding,
+request/storage charges and plan fees. The proposed 12-client ACK rate
+adds approximately USD 0.001215 per room-hour in marginal requests
+before rounding. No account plan, actual bill or reserved capacity is
+verified. Default Durable Object CPU budget is 30 seconds per invocation;
+incoming messages renew the budget, but this is not a substitute for
+measuring runtime CPU and eviction/recovery.
+
+## Incident and rollback
+
+1. Identify deployed Worker version and main commit from the Games
+   deployment run; record UTC time, browser/device and public fixture seed.
+2. In Workers observability, filter the workbench-games Worker for
+   `KINETIC_RUN_METRICS`, catch-up warnings and save errors. Proposed
+   overload/backpressure warnings are only available after their PRs ship.
+3. Inspect ticks per elapsed window, pending maximum, payload rate,
+   frame skips and platform CPU/error/duration metrics. Runtime clock
+   resolution can conceal synchronous CPU cost; use platform CPU data.
+   Do not include private blueprints, cookies, invite tokens or personal
+   identifiers in logs or support reports.
+4. Provisional investigation triggers: sustained tick backlog, payload
+   above 64 KiB/s per client, repeated reconnects, any failed save or
+   replay mismatch. Stop further rollout if data integrity is in doubt.
+5. For a regression, identify a previously verified Worker version and
+   check persisted schema/replay compatibility before rolling back.
+   Use the existing Games deployment process or Cloudflare's Worker
+   rollback controls with authorized access; do not delete user storage.
+   If a prior engine cannot restore a new checkpoint, use the existing
+   explicit recovery policy instead of claiming exact resume.
+6. Repeat isolated-room HTTP, join/play/pause/reset/reconnect smoke and
+   verify the new deployment version. Record results and unresolved
+   limitations on #379. No rollback rehearsal or time objective has
+   been established yet.
+
+## Remaining acceptance
+
+- Run open PR checks and merge only green, compatible changes.
+- Verify actual latest cumulative deployment, live smoke and logs.
+- Measure 1/4/12 distinct clients across 0/30/100/240 parts including
+  heavy links, fields and signals, full-duration run and reconnect storm.
+- Record CPU, memory, bandwidth p95, active room capacity and quota usage;
+  measure reference desktop and actual Android/iPhone rendering, startup,
+  input latency and GPU/audio cleanup, including the 100-cycle test.
+- Establish production join/save/crash-free baselines, alert thresholds,
+  retention, dashboard and rollback rehearsal with account access.
+- Verify dependencies W02/W09 and recovery acceptance #403/#408 before
+  closing #379. Do not use local smoke as proof of production SLOs.
