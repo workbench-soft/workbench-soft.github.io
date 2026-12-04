@@ -17,7 +17,7 @@ import { fillPatch, sampledColor } from './modules/paint-fill.js';
 import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
 import { createModelStore } from './modules/model-store.js';
 import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
-import { previewSelectionResize } from './modules/selection-resize.js';
+import { captureSelectionRaster, previewSelectionResize } from './modules/selection-resize.js';
 import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
@@ -1169,17 +1169,7 @@ function refreshSelectionHandles() {
 function startResize(e, p, corner) {
   if (!selectionBounds || !canEdit()) return;
   const b = selectionBounds;
-  const pixels = makeCanvas();
-  const stencil = makeCanvas();
-  for (const c of [pixels, stencil]) {
-    c.width = b.w;
-    c.height = b.h;
-  }
-  stencil.getContext('2d').drawImage(mask, -b.x, -b.y);
-  const pc = pixels.getContext('2d');
-  pc.drawImage(activeLayer().canvas, -b.x, -b.y);
-  pc.globalCompositeOperation = 'destination-in';
-  pc.drawImage(stencil, 0, 0);
+  const { pixels, stencil } = captureSelectionRaster(makeCanvas, activeLayer().canvas, mask, b);
   const documentBefore = prepareEdit();
   replaceActive({ text: null });
   gesture = {
