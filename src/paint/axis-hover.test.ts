@@ -92,7 +92,7 @@ describe('Paint Shift hover cursor', () => {
 
   it('passes the hover axis and projected start into the gesture', () => {
     expect(engine).toContain('const p = hover ?? raw;');
-    expect(engine).toContain('axis: hover ? hoverLock.axis : null');
+    expect(engine).toContain('hover ? hoverLock.axis : null,');
     expect(engine).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
   });
 });

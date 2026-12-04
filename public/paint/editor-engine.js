@@ -40,11 +40,11 @@ import { finishLayerTransform } from './modules/transform-lifecycle.js';
 import { createRasterTransformCache } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
-import { strokeRegion } from './modules/dirty-region.js';
 import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
+import { beginDrawingGesture } from './modules/drawing-start.js';
 import { drawingSamples, gestureCommitRegion } from './modules/drawing-gesture.js';
 import { finishDrawingGesture, changedSelectionBounds } from './modules/gesture-finalization.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
@@ -1933,40 +1933,44 @@ function start(e) {
     say('Select a visible, unlocked layer to edit.');
     return;
   }
-  const g = {
-    kind: tool,
-    pressure: strokePressure(tool, e),
-    axis: hover ? hoverLock.axis : null,
-    start: p,
-    last: p,
-    points: [p],
-    mode: maskMode(e),
-    width: tool === 'pencil' ? Math.min(3, value('size')) : value('size'),
-    color: toolValue('color'),
-    opacity: value('opacity') / 100,
-    feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
-    filled: toolSettingsPort.getValue('filled'),
-    pointerId: e.pointerId,
-  };
-  gesture = g;
-  stage.setPointerCapture(e.pointerId);
-  if (selections.has(tool)) {
-    refreshSelectionHandles();
-    return;
-  }
-  g.documentBefore = prepareEdit();
-  replaceActive({ text: null });
-  g.before = g.documentBefore.layers.find((item) => item.id === activeId).canvas;
-  clearLayer();
-  if (tool === 'clone') {
-    sc.clearRect(0, 0, snapshot.width, snapshot.height);
-    sc.drawImage(activeLayer().canvas, 0, 0);
-    g.offset = { x: source.x - p.x, y: source.y - p.y };
-    refreshCloneIndicators();
-    cloneDab(p, g);
-  } else if (!shapes.has(tool)) freehandStroke(p, p, g);
-  g.commitRegion = strokeRegion(p, p, g.width, image.width, image.height);
-  composite(g.before, tool === 'eraser', g.opacity, g.commitRegion);
+  beginDrawingGesture(
+    tool,
+    p,
+    e,
+    hover ? hoverLock.axis : null,
+    maskMode(e),
+    {
+      size: value('size'),
+      color: toolValue('color'),
+      opacity: value('opacity') / 100,
+      feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
+      filled: toolSettingsPort.getValue('filled'),
+    },
+    {
+      width: image.width,
+      height: image.height,
+      isSelection: (kind) => selections.has(kind),
+      isShape: (kind) => shapes.has(kind),
+      setGesture: (next) => {
+        gesture = next;
+      },
+      capture: (pointerId) => stage.setPointerCapture(pointerId),
+      refreshSelection: refreshSelectionHandles,
+      prepareEdit,
+      sourceCanvas: (state) => state.layers.find((item) => item.id === activeId).canvas,
+      clearText: () => replaceActive({ text: null }),
+      clearLayer,
+      captureClone() {
+        sc.clearRect(0, 0, snapshot.width, snapshot.height);
+        sc.drawImage(activeLayer().canvas, 0, 0);
+        return source;
+      },
+      refreshClone: refreshCloneIndicators,
+      cloneDab,
+      freehandStroke,
+      composite,
+    },
+  );
 }
 const directionalPoint = (g, p, held, origin) => projectDirection(g, p, held, origin, snapDirection);
 function initializeDragModifiers(e) {
