@@ -54,7 +54,7 @@ jobs:
           deployed_sha=$(jq -r '.head_sha' "$RUNNER_TEMP/kinetic-deployment.json")
           [[ "$deployed_sha" =~ ^[a-f0-9]{40}$ ]]
           echo "sha=$deployed_sha" >> "$GITHUB_OUTPUT"
-          printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: `%s`\n' "$GITHUB_REPOSITORY" "$DEPLOYMENT_RUN_ID" "$deployed_sha" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: %s\n' "$GITHUB_REPOSITORY" "$DEPLOYMENT_RUN_ID" "$deployed_sha" >> "$GITHUB_STEP_SUMMARY"
   production-v2:
     needs: deployment
     if: needs.deployment.outputs.sha != ''
