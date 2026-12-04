@@ -5,6 +5,7 @@ import { installAudioProbe } from './kinetic-audio-probe.ts';
 import { audioFixture, audioConnection } from './kinetic-audio-fixture.ts';
 import { audioControls } from './kinetic-audio-controls.ts';
 import { audioLifecycle, audioTeardown } from './kinetic-audio-lifecycle.ts';
+import { localAudioSmoke } from './kinetic-audio-local.ts';
 
 export async function audioSmoke(browser: Browser, origin: string) {
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
@@ -33,6 +34,8 @@ export async function audioSmoke(browser: Browser, origin: string) {
     const resources = [await audioLifecycle(a, connections[0])];
     console.log('Audio: mobile loop/music limits and lifecycle');
     resources.push(await audioLifecycle(b, connections[1]));
+    console.log('Audio: local projects, offline checkpoint restore and device loops at both viewports');
+    const localResources = [await localAudioSmoke(a), await localAudioSmoke(b)];
     await audioTeardown(a, origin);
     await audioTeardown(b, origin);
     assert.deepEqual(errors, []);
@@ -42,6 +45,7 @@ export async function audioSmoke(browser: Browser, origin: string) {
         origin,
         passed: true,
         resources,
+        localResources,
         viewports: ['1280x800 desktop', '390x844 touch emulation'],
         lifecycle: ['pause', 'reset', 'mute', 'disconnect/reconnect', 'visibility fixture', 'page navigation'],
         limits: 'Headless WebAudio verifies scheduling and resources; physical listening remains manual.',

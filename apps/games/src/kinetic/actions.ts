@@ -7,6 +7,7 @@ import { canAddPart } from '../shared/machine-inventory.ts';
 import { placementSnap } from './placement-snap.ts';
 import { selectOnly, selectionCount } from './selection-state.ts';
 import { translateSelection } from './group-translation.ts';
+import { localRoom } from './local-route.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -53,6 +54,9 @@ export function duplicate(s: EditorState) {
 
 export function chooseLevel(s: EditorState, next: number) {
   if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
-  if (!s.connected || !confirm('Start a new mission? This replaces the shared blueprint for everyone.')) return;
+  const message = localRoom(s.room)
+    ? 'Start a new mission in this local project? This replaces its current design. Earlier revisions remain recoverable.'
+    : 'Start a new mission? This replaces the shared blueprint for everyone.';
+  if (!s.connected || !confirm(message)) return;
   s.send({ t: 'level', level: next });
 }

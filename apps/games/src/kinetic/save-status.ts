@@ -1,6 +1,13 @@
 import type { FlightStatus } from './outbox-flight.ts';
 
 export type SaveStatus =
+  | 'local-saving'
+  | 'local-saved'
+  | 'local-conflict'
+  | 'local-conflict-saved'
+  | 'local-error'
+  | 'local-unavailable'
+  | 'local-run-error'
   | 'loading'
   | 'offline'
   | 'saving'
@@ -25,6 +32,14 @@ export function saveStatus(flags: SaveFlags, online: boolean, flight: FlightStat
 }
 
 export const saveLabels: Record<SaveStatus, string> = {
+  'local-saving': 'Saving local project…',
+  'local-saved': 'Project saved on this device.',
+  'local-conflict': 'Project changed in another tab. Your attempted edit is available to export or save separately.',
+  'local-conflict-saved':
+    'Project changed in another tab. Your attempted edit was saved as a separate recovered project.',
+  'local-error': 'Local save failed. Export your attempted edit or save it as a separate project.',
+  'local-unavailable': 'Local project unavailable. Choose another project or restore a saved revision.',
+  'local-run-error': 'The run checkpoint could not be saved. Your saved blueprint is intact.',
   loading: 'Opening local edit storage…',
   offline: 'Offline — waiting for room connection.',
   saving: 'Saving edit — awaiting confirmation…',

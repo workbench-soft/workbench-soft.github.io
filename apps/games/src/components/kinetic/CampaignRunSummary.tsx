@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadCampaignRecords, type CampaignRecord } from '../../kinetic/campaign-notebook.ts';
+import { CampaignResultMetrics } from './CampaignResultMetrics.tsx';
 
 type Props = {
   level: number;
@@ -31,7 +32,7 @@ export function CampaignRunSummary({ level, won, canReplay, onReplay, onCheckpoi
     let revision = 0;
     const refresh = () => {
       const request = ++revision;
-      void loadCampaignRecords()
+      void loadCampaignRecords(level)
         .then((records) => {
           if (active && request === revision) {
             setRecord(records.find((entry) => entry.level === level));
@@ -61,6 +62,7 @@ export function CampaignRunSummary({ level, won, canReplay, onReplay, onCheckpoi
         </p>
       )}
       {failed && <p>Attempt history unavailable on this device.</p>}
+      {record?.bestResult && <CampaignResultMetrics result={record.bestResult} />}
       <p>Retry keeps your blueprint. Local autosave preserves committed edits; named backups keep a checkpoint.</p>
       {won && (
         <button type="button" disabled={!canReplay} onClick={onReplay}>

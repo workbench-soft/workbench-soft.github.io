@@ -1137,25 +1137,102 @@ User guide and release notes:
 Playtest procedure and evidence format:
 [kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
 
+## W10 — Local projects and portable progress
+
+[PR #800](https://github.com/workbench-soft/workbench-soft.github.io/pull/800)
+implements the local project, offline practice and portable personal-progress
+slice of S01/P03/P05 and PRG01/03/04. Final reviewed head:
+`121336fa7545310e89853cfbd971e93234534b92`. Merged source:
+`3a8d5411033aba93b54709d9944c3a6a35e7297e`.
+
+Named IndexedDB projects support create/reopen, rename, duplicate, validated
+import preview, export, explicit deletion and publication as a separate private
+workshop. Edits commit before the editor adopts their new revision. Compare-and-
+swap protects concurrent tabs; conflicting edits become separate recovered
+projects when storage permits, with an exportable in-tab fallback on quota or
+capacity failure. Corrupt projects are isolated. The v1 upgrade preserves each
+original record independently of the rolling history. Retention is 64 projects
+and 10 prior revisions per project, with no silent project eviction.
+
+Local simulation uses the shared engine and a replay checkpoint tied to the
+saved project revision, run identity and solver version. Compatible interrupted
+runs reopen paused. Recovery validates the actual winning tick and the mission's
+fixed parts, inventory and connection rules before restoring a victory. Invalid
+or incompatible designs remain available for editing/export. The shared fork
+validator now preserves registered feedback and exact named latch ports. Saves
+compare checkpoint stamps; project deletion removes its run in the same
+transaction. Active runs request checkpoints every four seconds and on explicit
+transitions. Four seconds is a scheduling target, not a guarantee against browser
+termination or storage failure.
+
+A versioned service worker prepares the static editor for cold offline reopening.
+Readiness requires a complete cache matching the loaded page, with a 32 MB build
+budget. Preparation omits credentials and does not cache room/API state. Local
+projects run without opening a room socket. Camera/2D–3D view preferences stay
+local. Offline reopening requires a previously prepared, retained cache and a
+supported secure browser context.
+
+Personal progress preserves the mission identities returned by authenticated room
+credits. Guest exports offer validation, preview, confirmation, version-aware
+idempotent merging and an interrupted-import journal. Import/clear uses a browser
+Web Lock across the separate databases; destructive clearing is refused before
+writing if that coordination is unavailable. Imported results remain personal and
+unverified. Best practice results retain placed parts, elapsed time and inventory
+as one result for one mission/solver version. Legacy data does not receive invented
+revision metadata. Exports exclude room credentials, participant identities,
+command receipts and verification claims. Deleting a project leaves personal
+completion history intact.
+
+### W10 release evidence — 2026-12-04 AEDT
+
+| Gate                              | Evidence                                                                                                                                                                                                                                                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games checks             | [47333679628](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679628), successful; 2,142 tests across 345 files, app/worker types, lint, build and retained-heap gates                                                                                                        |
+| Final PR browser regression       | [47333679599](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679599), successful; collaboration/history plus local projects, progress transfer and desktop/mobile offline recovery                                                                                           |
+| Final PR Pages checks             | [47333679542](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679542), successful                                                                                                                                                                                             |
+| Games production deployment       | [47334354258](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334354258), successful [deploy job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334354258/job/145046592854); Cloudflare version `c66a8c82-ea68-451f-b3b9-ba8e4aab1ce9`               |
+| Exact-source W10 production smoke | [47334675928](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334675928), successful [production-w10 job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334675928/job/145046959302); live release marker checked before and after the recovery flows |
+| Deployed source and live marker   | `3a8d5411033aba93b54709d9944c3a6a35e7297e`; independently read from the live `release.json` after deployment                                                                                                                                                                                               |
+
+Recovery coverage includes 20 real circuit/physical fixtures, protected migration
+copies, corrupt history fallback, aborted/quota writes, competing tabs,
+interrupted imports, paused physics continuation and rejection of forged wins.
+All 195 authored reference designs and the 20 legacy fixtures passed the shared
+mission validator during the final review. Browser checks cover offline cold
+reload, checkpoint continuity, resumed physics, earned mission victory and
+restored-victory progress backfill at 1280×800 and 390×844, without room sockets
+or page errors. These are desktop browser and mobile-emulation results.
+
+**Status:** VERIFIED for the delivered local-project, offline-recovery and portable-progress slice. W10 remains PARTIAL as a parent workstream.
+Account authentication, an authenticated cross-device profile service and profile
+outage/delivery acceptance are not implemented here. Physical-device reboot,
+real browser termination/eviction, native lifecycle/credential handling, manual
+accessibility and independent acceptance remain open. Cross-mode room recovery,
+roles/turns/timers/competition and 2/4/12-player fault/performance gates remain with
+W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
+[Local project documentation](../../apps/games/docs/kinetic-local-projects.md)
+records retention, file limits and recovery paths. Earlier PR #550 is closed as
+superseded by #800.
+
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                       |
-| ----- | -------- | ----------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening     |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                 |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance    |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial           |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                      |
-| W07   | PARTIAL  | Group copy/delete, endpoint/rotation, step/replay, project/device gates |
-| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle              |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition      |
-| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery            |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                    |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                         |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                   |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                       |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke             |
+| Пакет | Статус   | Следующие обязательные результаты                                                        |
+| ----- | -------- | ---------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
+| W07   | PARTIAL  | Group copy/delete, endpoint/rotation, step/replay, project/device gates                  |
+| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                               |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                     |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
 
 ## Текущий стек и границы
 
@@ -1200,8 +1277,9 @@ PRs, branches and local file claims were checked before the first spec commit.
 - At most 8 transient, 4 device and 2 music voices are active. The configured
   full-volume peak sum is bounded by 0.352. Optional frame observations fit the
   existing 60 KiB/s budget before sacrificing motion cadence.
-- Local verification: 328 files / 2,078 Games tests pass; lint, both TypeScript
-  projects and build pass. Independent native-Web-Audio browser acceptance passes
+- Local verification after W10 integration: 361 files / 2,198 Games tests pass;
+  lint, both TypeScript projects and build pass. The original room-only
+  native-Web-Audio browser acceptance passes
   at 1280×800 and 390×844, including separate peer settings, gestures, channel
   muting, pause/reset/background/disconnect and page teardown. Both screenshots
   were reviewed. The full Kinetic browser regression also passes, including
@@ -1209,10 +1287,14 @@ PRs, branches and local file claims were checked before the first spec commit.
   The visibility transition uses an explicit lifecycle fixture.
 - Existing bandwidth gates remain unchanged: mixed 240-part scene yields
   60 frames / 4 s, 0 skips and 44,704 bytes/s; maximum-ID dynamic scene remains
-  at 59,419 bytes/s. Initial script changes from 460,960 to 471,781 bytes
-  (gzip 120,180 to 123,516) in the local production-build comparison.
+  at 59,419 bytes/s. Against W10 main `6c7750c`, the initial script changes
+  from 511,692 to 529,323 bytes (gzip 135,095 to 141,068) in local production
+  builds. This includes the local/offline integration.
+- W10 local projects now share the mixer, material/power observations and cleanup.
+  Real local-run tests cover power, signals, collisions, pause/reset and recovered
+  victories. Desktop/mobile offline-reload audio checks join the browser suite.
 
-**Status:** implementation verified locally; final-head hosted gates, merge and
-matching-source production acceptance are pending. Full W08 remains PARTIAL.
+**Status:** unit, type and build checks pass; combined W10/W08 browser regression,
+final-head hosted gates, merge and matching-source production acceptance are pending. Full W08 remains PARTIAL.
 V01/V02 art and LOD, reference-device listening and native interruption
 acceptance remain open. See the [audio guide](../../apps/games/docs/kinetic-audio.md).

@@ -8,11 +8,15 @@ authoritative power for up to 4 device loops. `FrameSender` includes this
 optional `audio` data within the existing payload-rate budget.
 
 `SoundEffects` owns local mixer preferences and eligibility. Trusted page
-gestures create one Web Audio context. Room state controls run eligibility;
+gestures create one Web Audio context. Room or local-run state controls eligibility;
 document/page lifecycle silences, suspends or closes that context.
 `SoundEngine` bounds the transient, device and music pools separately and
 routes effects/music through the master gain. Source cleanup also runs if
 the context is suspended. An original optional score needs no audio asset.
+
+`sound-local.ts` observes the local simulation directly without opening a room
+connection. It shares material and powered-device selectors, drops reconstructed
+impacts, and only plays a victory when a running session reaches that result.
 
 No sound preference or synthesized audio enters room storage or the protocol.
 The additive observations leave old clients, saves and deterministic replay

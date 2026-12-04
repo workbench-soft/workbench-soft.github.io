@@ -2,6 +2,27 @@
 
 The repo serves <https://workbench-soft.com> from GitHub Pages. The site has no server. The build downloads its 2 fonts from Google Fonts, and the site serves them itself.
 
+## Kinetic local persistence
+
+Kinetic is a separate application in `apps/games` with a Cloudflare room backend.
+An explicit local project route uses an IndexedDB command adapter instead of a room connection.
+The same validated edit rules and physics engine run in both paths.
+The browser imports the local physics module only when a local project opens.
+
+The project database atomically commits each design with bounded revision history.
+The same database owns replay checkpoints, so deleting a project removes its run in the same transaction.
+Checkpoint writes check the project revision and the previous checkpoint stamp.
+A stale tab cannot replace a newer saved design or run.
+Separate personal-progress and campaign-notebook stores retain their existing formats.
+A durable import journal and a cross-tab lock coordinate progress transfers and deletion.
+
+The build produces an offline worker and a matching page identifier.
+The worker caches only static application files with credentials omitted.
+Cache installation and repair reject pages from another build.
+API responses and private-room state remain outside the offline cache.
+
+See the [local persistence guide](../apps/games/docs/kinetic-local-projects.md) for limits and recovery behavior.
+
 ## Parts
 
 | Part            | Folder                      | Built by            |

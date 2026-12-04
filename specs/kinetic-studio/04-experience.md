@@ -228,3 +228,7 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
 - **Docs:** add app audio guidance and release notes, then update the W08 status
   and task register with release evidence. Full W08 remains open for V01/V02 art,
   models, LOD and manual visual/audio acceptance on the reference devices.
+- **Integration:** W10 PR #800 landed during implementation. Its local/offline
+  runs use the same material observations, power-aware loops and channel mixer.
+  Local committed revisions click only after storage adoption; recovered victories
+  do not replay a result chime. Preserve the W10 and W08 browser suites together.

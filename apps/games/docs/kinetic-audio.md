@@ -24,7 +24,7 @@ usable. The simulation, goal labels and signal status work with sound off.
 - **Devices:** motors, fans, hamsters, conveyors and transmission wheels have
   distinct loops. Rotation follows actual motion; signal-controlled devices
   stop sounding when their power goes LOW. At most 4 devices sound together.
-- **Feedback:** committed room edits click, signal changes pulse, and a new
+- **Feedback:** committed room or local edits click, signal changes pulse, and a new
   victory plays a short rising phrase. Reconnecting to an existing result
   does not replay the victory.
 - **Music:** an original generated phrase plays only while running and its
@@ -33,6 +33,11 @@ usable. The simulation, goal labels and signal status work with sound off.
 The sound palette groups catalogue parts by audible material. For a contact
 between different materials, the dynamic participant supplies the timbre.
 Stable part IDs break ties. This is a stylized palette, not acoustic physics.
+
+Local projects use the same mixer and device sounds, including offline runs
+after the workshop has been prepared for offline use. Restoring a checkpoint
+waits for a gesture and fresh simulation events. A recovered victory remains
+quiet. Local audio does not open a room connection.
 
 ## Pause and leave
 
@@ -67,8 +72,9 @@ goals, command validation and saved records are unchanged.
 Unit tests cover actual material contacts, resting-contact suppression,
 powered devices, channel persistence, denied storage, polyphony and lifecycle
 races. `scripts/kinetic-audio-acceptance.ts` exercises native Web Audio in
-desktop and mobile Chromium, with optional screenshots. The main Kinetic
-browser suite includes the same acceptance.
+desktop and mobile Chromium, with optional screenshots. It checks shared rooms
+and local projects, including offline checkpoint reload and resume. The main
+Kinetic browser suite includes the same acceptance.
 
 Browser viewport checks do not replace listening on physical hardware.
 Speaker/headphone balance, Safari/iOS interruptions, Android app switching
