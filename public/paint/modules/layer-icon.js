@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/layer-icon.ts. Do not edit directly.
 const paths = {
   visible: ['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
   hidden: [
@@ -8,7 +9,6 @@ const paths = {
   locked: ['M6 11h12v10H6Z', 'M8 11V7a4 4 0 0 1 8 0v4'],
   unlocked: ['M6 11h12v10H6Z', 'M8 11V7a4 4 0 0 1 7.5-2'],
 };
-
 export function setLayerIcon(button, kind) {
   if (button.dataset.icon === kind) return;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

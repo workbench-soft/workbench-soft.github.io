@@ -1,10 +1,14 @@
 import type { BrowserContext, Page } from 'playwright';
+import { localService } from './services';
 
 export async function guardBrowser(context: BrowserContext, page: Page, address: string, errors: string[]) {
   const origin = new URL(address).origin;
   await context.route('**/*', async (route) => {
     const request = route.request();
-    if (new URL(request.url()).origin === origin) return route.continue();
+    if (new URL(request.url()).origin === origin) {
+      if (await localService(route, errors)) return;
+      if (['GET', 'HEAD'].includes(request.method())) return route.continue();
+    }
     errors.push('Unexpected request: ' + request.method() + ' ' + request.url());
     await route.abort('blockedbyclient');
   });

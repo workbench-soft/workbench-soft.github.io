@@ -26,8 +26,11 @@ export async function* dialogStates(page: Page) {
 
   await page.locator('#upscale').click();
   await page.locator('#upscaleDialog').waitFor();
+  await page.locator('#seedvr2Availability').filter({ hasText: 'Start ComfyUI with SeedVR2 installed' }).waitFor();
   yield { page, label: 'AI upscale settings' };
   await page.locator('#upscaleModelManager summary').click();
+  await page.locator('#modelCacheList > div').nth(2).waitFor();
+  expect(await page.locator('#modelStorageInfo').textContent()).not.toBe('Checking model storage…');
   yield { page, label: 'Model inventory and download controls' };
   await page.keyboard.press('Escape');
   await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
