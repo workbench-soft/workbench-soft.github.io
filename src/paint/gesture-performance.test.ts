@@ -62,7 +62,7 @@ describe('Paint accessible input', () => {
   it('exposes canvas instructions and unambiguous selection tool names', () => {
     expect(html).toContain('aria-describedby="canvasHelp toolGuide"');
     expect(html).toContain('id="canvasHelp"');
-    expect(html).toContain('aria-label="Rectangle selection · M"');
+    expect(html).toContain('aria-label="Rectangle M selection"');
     expect(html).toContain('aria-label="Ellipse selection"');
     expect(palette).toContain("b.setAttribute('aria-keyshortcuts'");
   });
