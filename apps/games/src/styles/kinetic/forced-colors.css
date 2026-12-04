@@ -27,11 +27,18 @@
     background: Highlight !important;
     border-color: Highlight !important;
   }
+  .part[aria-pressed='true']:not(:disabled) > :is(span, small) {
+    color: HighlightText !important;
+    background: Highlight !important;
+  }
   :is(button, input, select, textarea):disabled,
   button[aria-disabled='true'] {
     color: GrayText !important;
     border-color: GrayText !important;
     opacity: 1 !important;
+  }
+  button:is(:disabled, [aria-disabled='true']) {
+    background: ButtonFace !important;
   }
   :focus-visible {
     outline-color: Highlight !important;
