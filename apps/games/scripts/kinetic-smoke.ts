@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { chromium } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
@@ -20,16 +21,9 @@ import { winchSmoke } from './kinetic-winch-smoke.ts';
 import { weldSmoke } from './kinetic-weld-smoke.ts';
 import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
-import { cameraSmoke } from './kinetic-camera-smoke.ts';
-import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
-import { panelSmoke } from './kinetic-panel-smoke.ts';
-import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
-import { historySmoke } from './kinetic-history-smoke.ts';
-import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
-import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -63,13 +57,7 @@ try {
   await a.locator('#reset').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await toolbarSmoke(a, b);
-  await cameraSmoke(a, b);
-  await mechanicalSnapSmoke(a, b);
-  await panelSmoke(a, b);
-  await groupSmoke(a, b);
-  await historySmoke(a);
-  await fragmentSmoke(a);
-  await libraryDiscoverySmoke(a);
+  await editorSmoke(a, b);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);

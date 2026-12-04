@@ -11,6 +11,7 @@ import { placementSnap } from './placement-snap.ts';
 import { paintSnap } from './snap-overlay.ts';
 import { isSelected } from './selection-state.ts';
 import { paintCursors } from './cursor-overlay.ts';
+import { paintPortPreview } from './port-authoring-overlay.ts';
 
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
@@ -90,4 +91,5 @@ export function paintParts(s: EditorState, accelerated: boolean) {
     paintSnap(s, position);
   }
   paintCursors(s);
+  paintPortPreview(s);
 }
