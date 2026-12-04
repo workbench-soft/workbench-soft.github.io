@@ -290,3 +290,14 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
 - Verify zero upstream telemetry with a controlled parser/preload fixture, then
   repeat the browser and exact-source production gates. Keep the completion
   release unverified until all three production engine reports pass.
+
+### 2026-12-04 W08 release: peer-command readiness in acceptance
+
+- Release `e7450ddb` exposed a separate W07 production fixture race: the test
+  observed one peer's new revision, then sent the inverse edit before its sender
+  finished durable acknowledgement and local storage settlement. The sender
+  correctly declined that input; the restore command was never transmitted.
+- Wait for the sender's existing public `saved` state before the inverse keypress.
+  Preserve every revision, geometry, cancellation and peer-agreement assertion.
+  Product code and persistence behavior remain unchanged. Verify the correction
+  through CI and exact-source production before final release evidence is recorded.
