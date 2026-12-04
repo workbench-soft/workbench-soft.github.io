@@ -10,6 +10,8 @@ import { updatePartActions } from './part-actions-ui.ts';
 import { forgetGroupCopies } from './group-action-result.ts';
 import { forgetLocalGroupCopies } from './local-group-result.ts';
 import { updateTransport } from './transport-ui.ts';
+import { updateConnectionControls } from './connection-ui.ts';
+import { updateLinkPicker } from './link-picker.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
   if (status === 'error') forgetGroupCopies(s);
@@ -20,5 +22,7 @@ export function showSaveStatus(s: EditorState, status: Status) {
   updateHistory(s);
   updateSelectionActions(s);
   updatePartActions(s);
+  updateConnectionControls(s);
+  updateLinkPicker(s);
   updateTransport(s);
 }

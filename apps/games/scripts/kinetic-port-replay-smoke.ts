@@ -39,7 +39,7 @@ export async function portReplaySmoke(page: Page, watches: HistoryWatch[], fault
   historyAtomic(before, expected, watches, starts);
   const count = watches[0].commands.length;
   await portReload(page, watches[0], false);
-  await page.locator('#save-status[data-status="waiting"]').waitFor({ state: 'attached' });
+  await page.locator('#save-status[data-status="unsupported"]').waitFor({ state: 'attached' });
   await page.waitForTimeout(200);
   assert.equal(watches[0].commands.length, count, 'Unsupported protocol retains the durable edit without raw fallback');
   faults.dropAck = false;
