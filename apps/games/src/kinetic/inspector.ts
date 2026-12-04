@@ -19,6 +19,8 @@ import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
 import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
+import { updateLocalDrafts } from './local-drafts-ui.ts';
+import { updateProgressBackups } from './progress-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
@@ -51,6 +53,8 @@ export function inspector(s: EditorState) {
   updateRoomAccess(s);
   updateRejectedEdits(s);
   updateBlueprintBackups(s);
+  updateLocalDrafts(s);
+  updateProgressBackups(s);
   s.invalidate();
 }
 

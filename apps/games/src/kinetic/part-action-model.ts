@@ -8,7 +8,7 @@ type ActionState = Pick<
   EditorState,
   'design' | 'level' | 'selected' | 'placement' | 'connected' | 'running' | 'member'
 > &
-  Partial<Pick<EditorState, 'phase' | 'revision' | 'selectedIds'>>;
+  Partial<Pick<EditorState, 'phase' | 'revision' | 'selectedIds' | 'localSend'>>;
 
 export function partActionModel(s: ActionState) {
   const p = s.design.parts.find((part) => part.id === s.selected);

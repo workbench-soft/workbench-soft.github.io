@@ -8,7 +8,7 @@ import { updateFeedback } from './feedback-ui.ts';
 
 type GroupState = SelectionState &
   Pick<EditorState, 'design' | 'connected' | 'running' | 'member'> &
-  Partial<Pick<EditorState, 'phase' | 'revision'>>;
+  Partial<Pick<EditorState, 'phase' | 'revision' | 'localSend'>>;
 
 export function selectedBases(s: GroupState): Part[] {
   const ids = selectionIds(s);
@@ -21,9 +21,8 @@ export function groupMoveAvailable(s: GroupState): boolean {
     s.connected &&
     !s.running &&
     s.phase === 'edit' &&
-    !!s.member &&
-    s.member.role !== 'viewer' &&
-    supportsGroupEdits(s.revision) &&
+    s.member?.role !== 'viewer' &&
+    (!!s.localSend || (!!s.member && supportsGroupEdits(s.revision))) &&
     selectedBases(s).length > 0
   );
 }

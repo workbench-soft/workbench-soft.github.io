@@ -24,6 +24,7 @@ import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
+import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 
@@ -80,6 +81,8 @@ try {
   await accessibilitySmoke([a, b]);
   await loadSmoke(a);
   await resumeSmoke(a);
+  await offlineProjectSmoke(a);
+  await offlineProjectSmoke(b);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
 } finally {

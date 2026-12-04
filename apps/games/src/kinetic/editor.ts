@@ -12,16 +12,23 @@ import { draw } from './render.ts';
 import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
+import { draftId, resumeLocalRoute } from './local-route.ts';
+import { startLocalEditor } from './local-editor.ts';
+import { setupOffline } from './offline-client.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
   const context = board.getContext('2d');
   if (!context) return;
-  const url = new URL(location.href);
-  const room = roomFor(url, readLastRoom(), newRoomId);
-  url.searchParams.set('room', room);
-  url.searchParams.delete('new');
-  history.replaceState(null, '', url);
+  const url = resumeLocalRoute(new URL(location.href));
+  const local = url.searchParams.has('draft');
+  const id = draftId(url);
+  const room = local ? 'local-' + (id ?? 'invalid') : roomFor(url, readLastRoom(), newRoomId);
+  if (!local) {
+    url.searchParams.set('room', room);
+    url.searchParams.delete('new');
+    history.replaceState(null, '', url);
+  } else if (url.href !== location.href) history.replaceState(null, '', url);
   const state = new EditorState(board, context, room);
   state.requestFrame = () => {
     if (state.frameRequest === null) state.frameRequest = requestAnimationFrame((now) => draw(state, now));
@@ -33,8 +40,12 @@ export function start() {
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
-  updateRecentProjects(state, false);
-  updateAutosave(state);
-  void connect(state);
+  void setupOffline();
+  if (local) void startLocalEditor(state, id);
+  else {
+    updateRecentProjects(state, false);
+    updateAutosave(state);
+    void connect(state);
+  }
   state.invalidate();
 }

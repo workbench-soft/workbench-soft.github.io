@@ -1,0 +1,47 @@
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) label {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  min-width: 0;
+}
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: #202b39;
+  border: 1px solid #65798d;
+  border-radius: 6px;
+  padding: 8px;
+}
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) :is(button, summary) {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) :is(summary, input, select):focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+#local-drafts-panel .room-members li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid #65798d;
+}
+#local-drafts-panel .room-members li > div {
+  min-width: 0;
+}
+:is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) output {
+  display: block;
+  margin: 8px 0;
+}

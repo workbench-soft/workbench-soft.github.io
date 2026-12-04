@@ -18,6 +18,13 @@ const state: Parameters<typeof partActionModel>[0] = {
 };
 
 describe('Group movement availability', () => {
+  it('supports local project translation without a room identity or online edit protocol', () => {
+    const local = { ...state, member: undefined, revision: { rev: 1, editProtocol: 0 }, localSend: () => true };
+    expect(partActionModel(local).canMove).toBe(true);
+    expect(partActionModel({ ...local, connected: false }).canMove).toBe(false);
+    expect(partActionModel({ ...local, phase: 'paused' }).canMove).toBe(false);
+    expect(partActionModel({ ...local, localSend: undefined }).canMove).toBe(false);
+  });
   it('enables translation without exposing primary-part mutation actions', () => {
     expect(partActionModel(state)).toMatchObject({
       group: true,
