@@ -1,0 +1,65 @@
+// Generated from src/paint/engine/pointer-movement.ts. Do not edit directly.
+import { offsetPoint } from './axis-hover.js';
+import { strokePressure } from './stroke-pressure.js';
+export function routePointerMovement(g, e, deferPreview, ports) {
+  if (!g || g.pointerId !== e.pointerId) return;
+  const previousEvent = g.lastEvent;
+  const pressure = strokePressure(g.kind, e, g.pressure);
+  g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
+  const wasConstrained = g.constrained;
+  g.constrained = e.shiftKey;
+  if (g.kind === 'pan') {
+    const raw = { x: e.clientX, y: e.clientY };
+    if (wasConstrained && !e.shiftKey && previousEvent) {
+      g.x = previousEvent.clientX;
+      g.y = previousEvent.clientY;
+    }
+    const p = ports.direction(g, raw, e.shiftKey, g.last);
+    ports.pan(p.x - g.x, p.y - g.y);
+    g.x = p.x;
+    g.y = p.y;
+    g.last = p;
+    return;
+  }
+  let p = offsetPoint(ports.point(e), g.pointerOffset);
+  if (g.kind === 'inpaintBrush') {
+    ports.maskStroke(g, ports.direction(g, p, e.shiftKey, g.last));
+    if (!deferPreview) ports.paint(g);
+    return;
+  }
+  if (g.kind === 'inpaintMaskTransform') {
+    ports.maskTransform(g, p, e);
+    ports.overlay();
+    return;
+  }
+  if (g.kind === 'transform') {
+    if (g.handle < 0 && !g.rotate) p = ports.direction(g, p, e.shiftKey, g.start);
+    ports.transform(g, p, e.shiftKey, e.altKey);
+    if (g.handle >= 0 && e.shiftKey) {
+      const b = g.original;
+      const next = g.bounds;
+      p = {
+        x: g.start.x + next.x - b.x + (g.handle % 2 ? next.w - b.w : 0),
+        y: g.start.y + next.y - b.y + (g.handle >= 2 ? next.h - b.h : 0),
+      };
+    }
+    g.last = p;
+    ports.refreshIndicators();
+    return;
+  }
+  if (g.kind === 'resize') {
+    ports.resize(g, p, e);
+    if (e.shiftKey) {
+      const b = g.bounds;
+      const next = g.target;
+      p = {
+        x: g.start.x + next.x - b.x + (g.corner.endsWith('e') ? next.w - b.w : 0),
+        y: g.start.y + next.y - b.y + (g.corner.startsWith('s') ? next.h - b.h : 0),
+      };
+    }
+    g.last = p;
+    ports.refreshIndicators();
+    return;
+  }
+  ports.draw(g, p, e, previousEvent, pressure, deferPreview);
+}
