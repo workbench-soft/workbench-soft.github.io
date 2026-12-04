@@ -7,6 +7,7 @@ for (const module of [
   'autosave-record',
   'autosave-controller',
   'history',
+  'opacity-transaction',
   'gesture-queue',
   'layer-stack',
   'layer-transform',
