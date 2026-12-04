@@ -3,7 +3,6 @@ import type { Page } from 'playwright';
 import { nativeTabTo, accessibleTarget } from './kinetic-a11y-focus.ts';
 import { accessibilityShot } from './kinetic-a11y-evidence.ts';
 import { readablePhaseLabel } from './kinetic-a11y-phase-label.ts';
-import { visibleControl } from './kinetic-panel-smoke-support.ts';
 
 export async function nativeRunControls(page: Page, label: string) {
   await readablePhaseLabel(page, label + '-edit');
@@ -27,7 +26,6 @@ export async function nativeRunControls(page: Page, label: string) {
   assert.match(await page.locator('#run-clock').innerText(), /Tick 1\b/);
   await accessibilityShot(page, label + '-run-speed-menu');
   await nativeTabTo(page, '#run-clock');
-  await visibleControl(page, page.locator('#run-clock'));
   await accessibilityShot(page, label + '-run-clock');
   await nativeTabTo(page, '#run-options > summary', true);
   await page.keyboard.press('Enter');

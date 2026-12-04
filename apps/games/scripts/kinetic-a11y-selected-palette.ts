@@ -33,7 +33,7 @@ export async function selectedPartPalette(page: Page, kind = 'ball') {
   assert.equal(palette.labels.length, 3, 'Name, inventory and dimensions are all exposed');
   for (const label of palette.labels) {
     assert.ok(label.text?.trim());
-    assert.equal(label.adjustment, 'auto');
+    assert.equal(label.adjustment, 'none', 'Only selected labels preserve the explicit user system-colour pair');
     assert.equal(label.foreground, palette.foreground, 'Selected labels use the system HighlightText colour');
     assert.equal(label.fill, palette.foreground, 'Actual text fill matches the selected foreground');
     assert.equal(label.background, palette.background, 'Text backplates use the matching system Highlight background');
