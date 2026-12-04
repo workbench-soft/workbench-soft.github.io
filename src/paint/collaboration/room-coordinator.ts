@@ -1,14 +1,16 @@
 import { createRoomApi, SharedRoomFailure, type RoomApi } from './room-api';
 import { openRoomStorage } from './room-storage';
-import { acquireRoomLease } from './room-lock';
 import { createRoomControlsState } from './room-controls-state';
 import { createRoomActions } from './room-actions';
 import { createOwnerActions } from './room-owner-actions';
-import { attachRoom, type ActiveRoom } from './room-active';
+import { createCoordinatorLeases } from './room-coordinator-leases';
+import { createCoordinatorActive } from './room-coordinator-active';
+import { createCoordinatorPort } from './room-coordinator-port';
+import { createRoomGenerationControls } from './room-generation-controls';
+import { createRoomReplacementControls } from './room-replacement-controls';
+import { registerSharedRoomReplacement } from './shared-room-replacement';
 import { sharedRoomErrorCode } from './shared-room-errors';
 import type { RoomStorage } from './room-storage-types';
-import type { PreparedRoom } from './room-project-types';
-import type { SharedRoomControlsPort } from './shared-room-types';
 
 export async function createSharedRoomCoordinator(options: {
   target: Document;
@@ -25,84 +27,22 @@ export async function createSharedRoomCoordinator(options: {
     throw new SharedRoomFailure('storage');
   }
   const state = createRoomControlsState();
-  let active: ActiveRoom | null = null,
-    disposed = false;
-  let lease: { id: string; release: () => Promise<void> } | null = null;
-  let work: Promise<unknown> | null = null;
+  let disposed = false,
+    work: Promise<unknown> | null = null;
   const assertLive = () => {
     if (disposed) throw new SharedRoomFailure('operation');
   };
-  const local = () => {
-    assertLive();
-    if (active) throw new SharedRoomFailure('operation');
-  };
-  async function release() {
-    const previous = lease;
-    lease = null;
-    await previous?.release();
-  }
-  async function claim(id: string) {
-    assertLive();
-    if (lease?.id === id) return;
-    if (lease) throw new SharedRoomFailure('tab');
-    const stop = await acquireRoomLease(id, options.locks);
-    if (disposed) {
-      await stop();
-      assertLive();
-    }
-    lease = { id, release: stop };
-  }
-  const refresh = () => {
-    if (disposed || !active) return;
-    const snapshot = active.session?.statusSource.getSnapshot();
-    let role = 'viewer' as 'viewer' | 'editor' | 'owner';
-    try {
-      role = active.session?.role() ?? 'viewer';
-    } catch {
-      /* Access loss keeps recovery read-only. */
-    }
-    const error = snapshot?.error;
-    state.update({
-      mode: 'shared',
-      role,
-      projectName: snapshot?.projectName ?? active.record.name,
-      error: error ? sharedRoomErrorCode(error === 'connection' ? 'network' : error) : null,
-      canReconnect: Boolean(active.session?.canReconnect() && snapshot?.connection !== 'connected'),
-    });
-  };
-  async function attach(prepared: PreparedRoom) {
-    if (disposed) {
-      prepared.dispose();
-      assertLive();
-    }
-    let attached: ActiveRoom | undefined;
-    attached = await attachRoom({
-      target: options.target,
-      api,
-      storage,
-      prepared,
-      changed: refresh,
-      left: async (error) => {
-        if (!attached || active !== attached) return;
-        active = null;
-        await release();
-        if (!disposed)
-          state.update({
-            mode: 'local',
-            role: undefined,
-            projectName: undefined,
-            canReconnect: false,
-            error: error ? sharedRoomErrorCode(error) : null,
-          });
-      },
-    });
-    if (disposed) {
-      await attached.dispose();
-      assertLive();
-    }
-    active = attached;
-    refresh();
-  }
+  const leases = createCoordinatorLeases(assertLive, options.locks);
+  const active = createCoordinatorActive({
+    ...options,
+    api,
+    storage,
+    state,
+    assertLive,
+    alive: () => !disposed,
+    retainLeases: () => !!work,
+    releaseExcept: leases.releaseExcept,
+  });
   function mutate<T>(action: () => Promise<T>, mode?: 'creating' | 'joining'): Promise<T> {
     assertLive();
     if (work) return Promise.reject(new SharedRoomFailure('operation'));
@@ -114,48 +54,45 @@ export async function createSharedRoomCoordinator(options: {
         throw error;
       })
       .finally(async () => {
-        if (!active) await release();
+        await leases.releaseExcept(active.get()?.prepared.record.id);
         work = null;
-        if (!disposed) state.update({ busy: false, mode: active ? 'shared' : 'local' });
+        if (!disposed) state.update({ busy: false, mode: active.get() ? 'shared' : 'local' });
       });
     work = current;
     return current;
   }
-  const actions = createRoomActions({ ...options, api, storage, signal: abort.signal, local, claim, attach });
-  const owner = createOwnerActions(api, () => (disposed ? null : active));
-  const port: SharedRoomControlsPort = {
-    getSnapshot: state.getSnapshot,
-    subscribe: state.subscribe,
-    preview: actions.preview,
-    create: (input) => mutate(() => actions.create(input), 'creating'),
-    join: (invitation, identity) => mutate(() => actions.join(invitation, identity), 'joining'),
-    members: owner.members,
-    invites: owner.invites,
-    invite: (role, expiry) => mutate(() => owner.invite(role, expiry)),
-    updateMember: (id, role) => mutate(() => owner.updateMember(id, role)),
-    revokeMember: (id) => mutate(() => owner.revokeMember(id)),
-    revokeInvite: (id) => mutate(() => owner.revokeInvite(id)),
-    recoveries: actions.recoveries,
-    resume: (id) => mutate(() => actions.resume(id), 'joining'),
-    recover: (id) => mutate(() => actions.recover(id), 'joining'),
-    forget: (id) => mutate(() => actions.forget(id)),
-    reconnect: () =>
-      mutate(async () => {
-        if (!active?.session) throw new SharedRoomFailure('access');
-        await active.session.reconnect();
-      }),
-  };
+  const context = { ...options, api, storage, signal: abort.signal, claim: leases.claim, attach: active.attach };
+  const generationContext = { ...context, active: active.get, detach: active.detach, assertLive };
+  const actions = createRoomActions({ ...context, local: active.local });
+  const generations = createRoomGenerationControls(generationContext);
+  const replacements = createRoomReplacementControls({ ...generationContext, busy: () => disposed || !!work, mutate });
+  const unregister = registerSharedRoomReplacement(options.target, replacements.port);
+  const owner = createOwnerActions(api, () => (disposed ? null : active.get()));
+  const port = createCoordinatorPort({
+    state,
+    actions,
+    owner,
+    generations,
+    mutate,
+    reconnect: async () => {
+      const current = active.get();
+      if (!current?.session) throw new SharedRoomFailure('access');
+      await current.session.reconnect();
+    },
+  });
   return {
     port,
     async dispose() {
       if (disposed) return;
       disposed = true;
+      unregister();
+      replacements.dispose();
       abort.abort();
       try {
         await work?.catch(() => {});
-        await active?.dispose();
+        await active.dispose();
       } finally {
-        await release();
+        await leases.releaseExcept();
         if (!options.storage) storage.close();
         state.clear();
       }

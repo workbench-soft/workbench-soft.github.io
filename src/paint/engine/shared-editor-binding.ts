@@ -16,6 +16,7 @@ type Ports<Local, Prepared> = {
   restore: (local: Local) => void;
   apply: (updates: readonly SharedProjection[]) => void;
   updateLayers?: (layers: readonly SharedLayer[]) => void;
+  replaceDocument?: (document: Prepared) => void;
   cancelRestrictedGesture?: (layers: readonly SharedLayer[]) => void;
   cancel: () => void;
   refresh: () => void;
@@ -28,6 +29,7 @@ export function createSharedEditorBinding<Local, Prepared>(ports: Ports<Local, P
   let binding: { local: Local; commands: SharedEditorCommands } | null = null;
   const port: SharedEditorPort = {
     ...(ports.updateLayers ? { layerMetadata: true as const } : {}),
+    ...(ports.replaceDocument ? { documentV2: true as const } : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
@@ -49,6 +51,14 @@ export function createSharedEditorBinding<Local, Prepared>(ports: Ports<Local, P
         throw error;
       }
       return {
+        replaceDocument(document) {
+          if (binding !== current || ports.busy() || !ports.replaceDocument)
+            throw new Error('The editor cannot replace the shared document now.');
+          ports.replaceDocument(ports.prepare(document));
+        },
+        cancelGesture() {
+          if (binding === current) ports.cancel();
+        },
         apply(updates) {
           if (binding !== current) throw new Error('Shared editor attachment has ended.');
           if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared changes.');

@@ -42,6 +42,7 @@ function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
       <SharedRoomDialog
         kind={current}
         port={port}
+        state={state}
         busy={busy}
         close={() => setDialog(null)}
         trigger={trigger}

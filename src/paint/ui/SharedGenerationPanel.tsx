@@ -1,0 +1,75 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { SharedGenerations } from '../collaboration/shared-generation-types';
+import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/shared-room-types';
+import { SharedGenerationRows } from './SharedGenerationRows';
+import { SharedRevokeButton } from './SharedRevokeButton';
+import { useSharedRoomAction } from './use-shared-room-action';
+
+export function SharedGenerationPanel({
+  port,
+  state,
+  busy,
+  close,
+}: {
+  port: SharedRoomControlsPort;
+  state: SharedRoomState;
+  busy: boolean;
+  close: () => void;
+}) {
+  const [versions, setVersions] = useState<SharedGenerations | null>(null);
+  const action = useSharedRoomAction();
+  const refresh = useCallback(async () => {
+    if (!port.generations) return;
+    const result = await action.run(port.generations);
+    if (result) setVersions(result.value);
+  }, [port, action.run]);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+  async function act(operation: () => Promise<void>, leave: boolean) {
+    const result = await action.run(operation);
+    if (result) {
+      if (leave) close();
+      else await refresh();
+    }
+  }
+  const pending = busy || action.busy;
+  return (
+    <section aria-label="Shared project versions" aria-busy={pending}>
+      <p>Current version {versions?.epoch ?? state.epoch ?? '—'}.</p>
+      <p className="guide">
+        All changes must be confirmed by the server before saving a checkpoint or restoring artwork. Only the previous
+        server version is retained; save an export for a lasting backup.
+      </p>
+      {state.role === 'owner' && port.checkpoint && (
+        <SharedRevokeButton
+          label="Save a checkpoint"
+          confirm="Save checkpoint and reset undo history"
+          warning="A checkpoint keeps the current pixels and editable objects while starting a new shared version. It clears shared undo history and other participants must reopen the project."
+          disabled={pending || !state.canCheckpoint}
+          run={() => act(port.checkpoint!, true)}
+        />
+      )}
+      {port.generations && (
+        <button type="button" disabled={pending} onClick={() => void refresh()}>
+          Refresh previous version
+        </button>
+      )}
+      {port.generations && !versions && !action.error && <p role="status">Loading previous version…</p>}
+      {versions?.retained.length === 0 && <p>No previous server version is available.</p>}
+      {versions && (
+        <SharedGenerationRows items={versions.retained} port={port} state={state} busy={pending} act={act} />
+      )}
+      {action.error && (
+        <p role="alert" className="paint-form-error">
+          {action.error}
+        </p>
+      )}
+      <div className="dialog-actions">
+        <button type="button" disabled={pending} onClick={close}>
+          Close
+        </button>
+      </div>
+    </section>
+  );
+}

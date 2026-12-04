@@ -6,7 +6,9 @@ import type { SharedRole } from './editor-port';
 import type { RoomSessionCache } from './room-session-cache';
 import { readRoomTicket } from './room-session-messages';
 import { openRoomSocket, type RoomConnection } from './room-session-socket';
+import { RoomGenerationChanged } from './room-load-identity';
 import type { RoomPauseReason, RoomScheduler, RoomSocket } from './room-session-types';
+import type { PendingRoomUpdate } from './room-storage-types';
 
 export function createRoomTransport(options: {
   api: RoomApi;
@@ -19,6 +21,8 @@ export function createRoomTransport(options: {
   disabled: () => boolean;
   role: () => SharedRole;
   pause: (reason: RoomPauseReason) => Promise<void>;
+  generation: (epoch: number) => Promise<void>;
+  prepare?: (entry: PendingRoomUpdate, signal: AbortSignal) => Promise<void>;
   state: (value: unknown) => Promise<void>;
   update: (value: Extract<ServerMessage, { type: 'update' }>) => Promise<void>;
   acknowledge: (id: string, revision: number) => Promise<void>;
@@ -28,7 +32,8 @@ export function createRoomTransport(options: {
   changed: (connection: 'connecting' | 'connected' | 'offline', synced: boolean) => void;
 }) {
   let socket: RoomConnection | undefined, connecting: Promise<void> | undefined;
-  let flight: { id: string; acknowledging: boolean } | null = null;
+  let flight: { id: string; acknowledging: boolean; sent: boolean } | null = null;
+  let preparation: AbortController | undefined;
   let epoch = 0,
     stopped = false,
     synced = false,
@@ -44,6 +49,8 @@ export function createRoomTransport(options: {
     epoch++;
     synced = false;
     flight = null;
+    preparation?.abort();
+    preparation = undefined;
     cancelTimers();
     socket?.close();
     socket = undefined;
@@ -63,7 +70,10 @@ export function createRoomTransport(options: {
   const failed = (error: unknown, code?: number) => {
     if (stopped || options.disabled()) return;
     disconnect();
-    if (
+    if (error instanceof RoomGenerationChanged) void options.generation(error.latestEpoch).catch(() => {});
+    else if (error instanceof SharedRoomFailure && error.code === 'storage')
+      void options.pause('storage').catch(() => {});
+    else if (
       (code !== undefined && code >= 4400 && code < 4500) ||
       (error instanceof SharedRoomFailure && error.code === 'access')
     )
@@ -97,11 +107,37 @@ export function createRoomTransport(options: {
         }, 50);
       return;
     }
-    flight = { id: entry.id, acknowledging: false };
-    try {
-      socket.send({ v: 1, type: 'commit', id: entry.id, update: encodeRoomBytes(entry.update) });
-    } catch {
-      failed(new SharedRoomFailure('network'));
+    flight = { id: entry.id, acknowledging: false, sent: false };
+    const generation = epoch;
+    const send = () => {
+      if (generation !== epoch || stopped || options.disabled() || !socket?.open || flight?.id !== entry.id) return;
+      if (socket.buffered > 262_144) {
+        flight = null;
+        pump();
+        return;
+      }
+      try {
+        if (options.role() === 'viewer') throw new SharedRoomFailure('access');
+        flight.sent = true;
+        socket.send({
+          v: 1,
+          type: 'commit',
+          id: entry.id,
+          update: encodeRoomBytes(entry.update),
+          ...(entry.epoch !== undefined ? { epoch: entry.epoch } : {}),
+          ...(entry.expectedRevision !== undefined ? { expectedRevision: entry.expectedRevision } : {}),
+          ...(entry.guards ? { guards: structuredClone(entry.guards) } : {}),
+        });
+      } catch (error) {
+        failed(error instanceof SharedRoomFailure ? error : new SharedRoomFailure('network'));
+      }
+    };
+    if (!options.prepare) send();
+    else {
+      preparation = new AbortController();
+      void options.prepare(entry, preparation.signal).then(send, (error) => {
+        if (generation === epoch && !stopped && !options.disabled()) failed(error);
+      });
     }
   }
   const receive = async (message: ServerMessage) => {
@@ -110,6 +146,21 @@ export function createRoomTransport(options: {
     if (message.type === 'presence' || message.type === 'leave') {
       options.presence(message);
       return;
+    }
+    if (message.type === 'generation') {
+      if (options.cache.record.documentVersion !== 2) throw new SharedRoomFailure('operation');
+      if (message.epoch > options.cache.record.epoch!) return options.generation(message.epoch);
+      if (message.epoch !== options.cache.record.epoch || message.revision > options.cache.record.revision)
+        throw new SharedRoomFailure('operation');
+      return;
+    }
+    if (message.type === 'ack' && (!flight || !flight.sent || flight.id !== message.id || flight.acknowledging)) return;
+    if (message.type !== 'reject' || message.id === '' || message.id === flight?.id) {
+      if (options.cache.record.documentVersion === 2) {
+        if (message.epoch === undefined || message.epoch < options.cache.record.epoch!)
+          throw new SharedRoomFailure('operation');
+        if (message.epoch > options.cache.record.epoch!) return options.generation(message.epoch);
+      } else if (message.epoch !== undefined) throw new SharedRoomFailure('operation');
     }
     if (message.type === 'reject') {
       if (message.id === '' || flight?.id === message.id) await options.pause('commit');

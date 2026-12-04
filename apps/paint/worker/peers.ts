@@ -9,6 +9,7 @@ import { publicMember, type MemberRecord } from './record';
 import { consume, type Rate } from './rate';
 import { commit } from './commit';
 import type { SharedHeader } from '../../../src/paint/collaboration/layer-metadata';
+import { documentV2Roots } from '../../../src/paint/collaboration/document-v2-types';
 
 type Peer = { id: string; memberId: string; presenceRate: Rate; editRate: Rate; byteRate: Rate };
 export class Peers {
@@ -110,7 +111,9 @@ export class Peers {
           Object.keys(value).some((key) => !['v', 'type', 'presence'].includes(key))
         )
           fail(400, 'invalid-presence');
-        const size = this.room.doc.getMap('paint:metadata:v1').get('header') as SharedHeader;
+        const size = this.room.doc
+          .getMap(this.room.record?.documentVersion === 2 ? documentV2Roots.metadata : 'paint:metadata:v1')
+          .get('header') as SharedHeader;
         const presence = value.presence === null ? null : validatePaintPresence(value.presence, size);
         if (value.presence !== null && !presence) fail(400, 'invalid-presence');
         const previous = this.presence.get(peer.id) ?? null;
@@ -142,8 +145,21 @@ export class Peers {
             ? 'invalid-json'
             : 'storage-unavailable';
       try {
-        ws.send(JSON.stringify({ v: 1, type: 'reject', id, reason, revision: this.room.record?.revision ?? 0 }));
+        ws.send(
+          JSON.stringify({
+            v: 1,
+            type: 'reject',
+            id,
+            reason,
+            revision: this.room.record?.revision ?? 0,
+            ...(this.room.record?.documentVersion === 2 ? { epoch: this.room.record.epoch } : {}),
+          }),
+        );
       } catch {}
     }
+  }
+  clearPresence() {
+    this.presence.clear();
+    for (const peer of this.roster()) this.broadcast({ v: 1, type: 'presence', member: peer.member, presence: null });
   }
 }

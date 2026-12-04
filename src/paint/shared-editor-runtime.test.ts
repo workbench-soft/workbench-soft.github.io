@@ -7,7 +7,17 @@ it('keeps shared editor engine modules identical across compiled and static laun
     ts.transpileModule(source, {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true },
     }).outputText;
-  for (const name of ['shared-editor-binding', 'shared-editor-surface', 'shared-layer-projection', 'share-source']) {
+  for (const name of [
+    'shared-editor-binding',
+    'shared-editor-surface',
+    'shared-layer-projection',
+    'share-source',
+    'shared-source-capture',
+    'shared-document-diff',
+    'shared-document-edits',
+    'shared-masked-result',
+    'shared-object-surface',
+  ]) {
     const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
     expect(compile(runtime)).toBe(compile(source));

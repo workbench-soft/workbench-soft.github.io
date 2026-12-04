@@ -9,9 +9,10 @@ import { authorizeCapability, issueCapability } from './capability';
 const day = 24 * 60 * 60 * 1000;
 export async function reserve(room: PaintRoom, request: Request) {
   const body = await jsonBody(request);
-  exactKeys(body, ['v', 'room', 'token', 'name']);
+  exactKeys(body, ['v', 'room', 'token', 'name', 'documentVersion']);
   if (
     body.v !== 1 ||
+    (body.documentVersion !== undefined && body.documentVersion !== 1 && body.documentVersion !== 2) ||
     typeof body.room !== 'string' ||
     !roomPattern.test(body.room) ||
     typeof body.token !== 'string' ||
@@ -28,6 +29,7 @@ export async function reserve(room: PaintRoom, request: Request) {
       (member) => member.hash === digest && member.role === 'owner' && activeMember(room.record, member.id),
     );
     if (!owner || room.record.deleted) fail(409, 'room-unavailable');
+    if ((room.record.documentVersion ?? 1) !== (body.documentVersion ?? 1)) fail(409, 'document-version-conflict');
     return room.info(owner);
   }
   const owner: MemberRecord = {
@@ -36,7 +38,7 @@ export async function reserve(room: PaintRoom, request: Request) {
     hash: digest,
     expiresAt: Date.now() + 365 * day,
   };
-  await room.save(freshRecord(body.room, body.name.trim(), owner));
+  await room.save(freshRecord(body.room, body.name.trim(), owner, (body.documentVersion as 1 | 2 | undefined) ?? 1));
   await room.schedule();
   return room.info(owner, 201);
 }

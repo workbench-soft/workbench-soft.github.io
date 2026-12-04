@@ -2,6 +2,13 @@
 // module. A shared symbol on the editor target gives both the same registry.
 const key = Symbol.for('workbench-soft.paint.port-registry.v1');
 
+/** Read an installed capability without retaining a stale registration.
+ * @param {EventTarget} target @param {string} name
+ */
+export function getPaintPort(target, name) {
+  return registry(target).ports.get(name);
+}
+
 function registry(target) {
   let value = Reflect.get(target, key);
   if (!value) {

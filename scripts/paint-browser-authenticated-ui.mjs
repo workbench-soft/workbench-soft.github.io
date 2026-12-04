@@ -42,7 +42,7 @@ export async function waitRoomPixels(page, expected) {
   );
 }
 
-export async function shareRoom(page) {
+export async function shareRoom(page, { expectedLayers = 1 } = {}) {
   const writes = [];
   const observe = (request) => {
     if (request.url().includes('/v1/rooms') && ['POST', 'PUT'].includes(request.method()))
@@ -51,7 +51,7 @@ export async function shareRoom(page) {
   page.on('request', observe);
   await page.getByRole('button', { name: 'Share', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Share this project' });
-  await dialog.getByText('1, including hidden layers', { exact: true }).waitFor();
+  await dialog.getByText(`${expectedLayers}, including hidden layers`, { exact: true }).waitFor();
   await dialog.getByLabel('Shared project name').fill('Authenticated browser artwork');
   await dialog.getByLabel('Display name').fill('Owner');
   assert.equal(await dialog.getByRole('button', { name: 'Upload and create' }).isDisabled(), true);

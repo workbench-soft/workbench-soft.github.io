@@ -3,6 +3,7 @@ export function createSharedEditorBinding(ports) {
   let binding = null;
   const port = {
     ...(ports.updateLayers ? { layerMetadata: true } : {}),
+    ...(ports.replaceDocument ? { documentV2: true } : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
@@ -24,6 +25,14 @@ export function createSharedEditorBinding(ports) {
         throw error;
       }
       return {
+        replaceDocument(document) {
+          if (binding !== current || ports.busy() || !ports.replaceDocument)
+            throw new Error('The editor cannot replace the shared document now.');
+          ports.replaceDocument(ports.prepare(document));
+        },
+        cancelGesture() {
+          if (binding === current) ports.cancel();
+        },
         apply(updates) {
           if (binding !== current) throw new Error('Shared editor attachment has ended.');
           if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared changes.');

@@ -70,11 +70,31 @@ export function coordinatorFixture() {
     let commands: SharedEditorCommands | undefined;
     const attach = vi.fn<SharedEditorPort['attach']>((_document, incoming) => {
       commands = incoming;
-      return { apply: vi.fn(), refresh: vi.fn(), detach };
+      return {
+        apply: vi.fn(),
+        refresh: vi.fn(),
+        detach,
+        updateLayers: vi.fn(),
+        cancelRestrictedGesture: vi.fn(),
+        replaceDocument: vi.fn(),
+        cancelGesture: vi.fn(),
+      };
     });
-    registerPaintPort(target, 'collaboration-editor', { busy: () => false, prepare, attach, exportProject: exported });
+    registerPaintPort(target, 'collaboration-editor', {
+      busy: () => false,
+      prepare,
+      attach,
+      exportProject: exported,
+      documentV2: true,
+      layerMetadata: true,
+    });
     registerPaintPort(target, 'raster-commits', { subscribe: () => () => {} });
-    registerPaintPort(target, 'sharing-source', { preview: vi.fn(), capture: vi.fn() });
+    registerPaintPort(target, 'sharing-source', {
+      preview: vi.fn(),
+      capture: vi.fn(),
+      captureCurrent: vi.fn(),
+      hold: () => () => {},
+    });
     return { target, detach, prepare, attach, exported, commands: () => commands! };
   };
   return { record, records, storage, api, request, locks, held, editor };

@@ -10,6 +10,7 @@ import { verifyAuthorizedRevocation, verifyAuthorizedViewer } from './paint-brow
 import { verifyAuthorizedPresence } from './paint-browser-authenticated-presence.mjs';
 import { drag } from './paint-browser-move.mjs';
 import { authenticatedHarness } from './paint-browser-authenticated-harness.mjs';
+import { verifyVersionedPaint } from './paint-browser-versioned.mjs';
 
 export async function verifyAuthenticatedPaint(browser, url) {
   const harness = await authenticatedHarness(browser, url);
@@ -82,6 +83,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const browser = await chromium.launch({ headless: true });
   try {
     await verifyAuthenticatedPaint(browser, url);
+    await verifyVersionedPaint(browser, url);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

@@ -1,4 +1,12 @@
 export { createSharedRoom } from './room-project-create';
 export { joinSharedRoom } from './room-project-join';
 export { loadSharedRoom, recoverSharedRoom } from './room-load';
+export { loadCurrentSharedRoom } from './room-load-current';
+export { recoverServerGeneration } from './room-load-generation';
+export { listRoomGenerations } from './room-generations';
+export { captureRoomGeneration, type RoomGenerationDraft } from './room-project-generation';
+export { persistRoomGeneration } from './room-generation-persist';
+export { recoverRoomGenerationDraft } from './room-generation-recover';
+export { discardRoomGenerationDraft } from './room-generation-storage';
+export { submitRoomGeneration } from './room-generation-submit';
 export type { PreparedRoom } from './room-project-types';
