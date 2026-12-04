@@ -1,0 +1,151 @@
+# W03 / M03–M04 — catalogue source audit
+
+Audit date: 2026-12-04 AEDT. Source snapshot:
+`32a270691e13004755a03b6b8844fd9676c3addc`, merged
+[PR #774](https://github.com/workbench-soft/workbench-soft.github.io/pull/774),
+including merged rigid-joint
+[PR #755](https://github.com/workbench-soft/workbench-soft.github.io/pull/755).
+PR #774's Games, browser and Pages checks passed, and its Games production
+deployment succeeded. This is a source inventory, not full feature acceptance.
+The [release ledger](08-status.md) records production cloud-browser victories,
+reset and saved-joint recovery for the rigid lift and reversible winch. Live
+graphics used the compatible orbit fallback because WebGL was unavailable;
+a later tab crash recovered with the saved room intact. Accelerated 3D evidence
+comes from remote CI. Real-device acceptance and performance remain unverified.
+The normative requirements remain [M03–M04](02-mechanisms.md) and
+[R04–R05](07-execution.md): at least 200 useful variants, at least 60 genuine
+behavior families, and the 212-variant category matrix. W03 remains PARTIAL.
+
+## Count and provenance
+
+The inspected `PARTS` registry contains **112 stable kinds** on `main`, including
+`rigidMount`, `rigidLift` and `reversibleWinch` from the two merged slices.
+This leaves a raw numerical gap of **88 to 200**, or **100 to the
+matrix's 212**. A registered kind still needs the specified physical, visual, inspector,
+validation, mission and release evidence before it qualifies as accepted.
+
+**There is no verified behavior-family registry or family count yet.** Catalog
+modules, the three UI categories, and differently sized or powered instances
+are not independent behavior-family counts. No claim of meeting 60 families
+can be made from the kind total. Editable parameter values also do not create
+additional catalog kinds automatically.
+
+The [catalog barrel](../../apps/games/src/shared/machine-catalog.ts) composes
+the following actual imports. The ownership groups in this table describe
+source layout; the M03 assignment below describes product behavior.
+
+| Source                                                                       |   Kinds | Composition                                                                      |
+| ---------------------------------------------------------------------------- | ------: | -------------------------------------------------------------------------------- |
+| [Catalog-local definitions](../../apps/games/src/shared/machine-catalog.ts)  |      43 | Payloads, basic structures, motors, conveyors, fields and central levers         |
+| [FIELD_PARTS](../../apps/games/src/shared/machine-field-catalog.ts)          |       6 | Selective magnets, directional fans and two switched variants                    |
+| [LEVERS](../../apps/games/src/shared/machine-lever-catalog.ts)               |       3 | Offset and angle-limited hinges                                                  |
+| [LINEAR_PARTS](../../apps/games/src/shared/machine-linear-catalog.ts)        |       6 | Four carriages/rack and two rigid brackets                                       |
+| [HOIST_PARTS](../../apps/games/src/shared/machine-hoist-catalog.ts)          |       4 | Two legacy winches, the lifting block and the signal-controlled reversible winch |
+| [SPRING_PARTS](../../apps/games/src/shared/machine-spring-catalog.ts)        |       3 | Soft, stiff and damped suspension anchors                                        |
+| [CIRCUIT_PARTS](../../apps/games/src/shared/machine-circuit-catalog.ts)      |      30 | 14 local definitions, 2 contact switches, 6 timing parts, 8 stateful parts       |
+| [TRANSMISSIONS](../../apps/games/src/shared/machine-transmission-catalog.ts) |      17 | 13 local definitions and 4 torque drives                                         |
+| **Total**                                                                    | **112** | **112 unique keys; no overlapping imports in this snapshot**                     |
+
+Nested sources are [contact switches](../../apps/games/src/shared/machine-contact-switch-catalog.ts),
+[timing parts](../../apps/games/src/shared/machine-timing-catalog.ts),
+[stateful parts](../../apps/games/src/shared/machine-stateful-catalog.ts) and
+[torque drives](../../apps/games/src/shared/machine-torque-catalog.ts).
+
+## Non-overlapping M03 assignment
+
+Each stable kind is assigned once, according to its primary role for this
+audit. Signal-controlled actuators are assigned to combined devices; ordinary
+hamsters to animals; the pressure switch and signal counter to electrical;
+the spring-capable peg to ropes/springs. These choices prevent double counting.
+They do not change the editor's existing categories or remove cross-category
+behavior. The matrix's 13 rows are not a proposed set of 13 behavior families.
+
+| M03 category             |  Target | Source kinds | Row shortfall | Remaining behavior or breadth                                                                                                               |
+| ------------------------ | ------: | -----------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Payloads                 |      20 |           10 |            10 | Wooden balls, cylinders, rings, distinct centers of mass, further measured material/size variants                                           |
+| Guides                   |      24 |            6 |            18 | Curved chutes, funnels, tunnels, corners and physically one-way passages                                                                    |
+| Materials and elasticity |      16 |            7 |             9 | Spring bumpers, soft stops, braking surfaces and meaningful coating/compliance variants                                                     |
+| Levers and joints        |      18 |            6 |            12 | Doors, mechanical latches, lever/counterweight assemblies and additional bounded pivot geometries                                           |
+| Rotation                 |      24 |           22 |             2 | Flywheel/inertia behavior and ratchets; free rotors already support idler roles                                                             |
+| Linear transmissions     |      14 |            7 |             7 | Cam followers, cyclic or reversing lift mechanisms and further useful transport geometries                                                  |
+| Ropes and springs        |      14 |            8 |             6 | Articulated chains, multi-sheave/slack pulley systems and releasable spring mechanisms; reversible payout is counted under combined devices |
+| Dominoes and triggers    |      12 |            3 |             9 | Impact panels, rocking mechanical triggers, catches and additional physical domino variants                                                 |
+| Air and magnets          |      14 |            6 |             8 | Repulsion, controllable valves, balloons and additional measured field/flow behavior; coordinate W04                                        |
+| Electrical               |      20 |           25 |             0 | Numerical breadth exceeds this row; M05 behavior, controls and acceptance still need their own evidence                                     |
+| Animals and toys         |      12 |            1 |            11 | Bait-triggered actors, toy vehicles, wind-up toys and bounded moving characters; coordinate W04/W08                                         |
+| Goals and special        |      12 |            0 |            12 | Physical baskets, bells, flags, scales, finish devices, sorting containers and safe effects                                                 |
+| Combined devices         |      12 |           11 |             1 | Controlled doors, automatic loaders/sorting gates and friction-slip coupling                                                                |
+| **Total**                | **212** |      **112** |       **105** | **Electrical's five-kind surplus does not implement another row's missing behavior**                                                        |
+
+Row shortfalls use `max(0, target - source kinds)`, so they sum to 105 rather
+than the net difference of 100. This does not change the normative targets.
+The examples in the last column identify missing breadth; two new kinds do
+not automatically satisfy every remaining behavior in a near-full row.
+
+### Exact assigned kinds
+
+| M03 category             | Stable kinds counted                                                                                                                                                                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Payloads                 | `ball`, `crate`, `marble`, `steel`, `rubber`, `bowling`, `cork`, `weight`, `brick`, `block`                                                                                                                                                                                                                                                       |
+| Guides                   | `beam`, `ramp`, `rail`, `shortBeam`, `longBeam`, `wall`                                                                                                                                                                                                                                                                                           |
+| Materials and elasticity | `bumper`, `timber`, `grip`, `ice`, `post`, `trampoline`, `cushion`                                                                                                                                                                                                                                                                                |
+| Levers and joints        | `lever`, `seesaw`, `offsetLever`, `reverseOffsetLever`, `limitedHinge`, `rigidMount`                                                                                                                                                                                                                                                              |
+| Rotation                 | `wheel`, `paddle`, `reverseWheel`, `fastWheel`, `slowWheel`, `reverseArm`, `longArm`, `spinner`, `gearTorqueLight`, `gearTorqueHeavy`, `pulleyTorqueLight`, `pulleyTorqueHeavy`, `gearDrive`, `gearSmall`, `gearLarge`, `pulleyDrive`, `pulleySmall`, `pulleyLarge`, `gearPinion`, `gearGiant`, `pulleyCompact`, `pulleyGiant`                    |
+| Linear transmissions     | `conveyor`, `reverseBelt`, `rackRail`, `slideCarriage`, `linearPusher`, `liftingCarriage`, `rigidLift`                                                                                                                                                                                                                                            |
+| Ropes and springs        | `ropeAnchor`, `peg`, `lightWinch`, `heavyWinch`, `liftingBlock`, `softSpring`, `stiffSpring`, `dampedSpring`                                                                                                                                                                                                                                      |
+| Dominoes and triggers    | `domino`, `dominoTall`, `dominoHeavy`                                                                                                                                                                                                                                                                                                             |
+| Air and magnets          | `magnet`, `fan`, `steelMagnet`, `ironMagnet`, `narrowFan`, `wideFan`                                                                                                                                                                                                                                                                              |
+| Electrical               | `pressureSwitch`, `limitSwitch`, `adjustableTimer`, `manualSwitch`, `relay`, `timerFast`, `timerSecond`, `timerLong`, `setResetLatch`, `tickRegister`, `clock`, `edgeDetector`, `pulseGenerator`, `toggleLatch`, `counterThree`, `debounce`, `sensor`, `contactSensor`, `timer`, `andGate`, `orGate`, `xorGate`, `nandGate`, `norGate`, `notGate` |
+| Animals and toys         | `hamster`                                                                                                                                                                                                                                                                                                                                         |
+| Goals and special        | None. Delivery/spin/stop/topple goal overlays are mission rules, not registered physical parts.                                                                                                                                                                                                                                                   |
+| Combined devices         | `switchedSteelMagnet`, `switchedNarrowFan`, `switchedFan`, `switchedMagnet`, `switchedBelt`, `switchedHamster`, `switchedWheel`, `beltClutch`, `switchedGear`, `switchedPulley`, `reversibleWinch`                                                                                                                                                |
+
+The assignment was compared directly with `Object.keys(PARTS)`:
+112 entries, 112 unique, zero unknown and zero unassigned kinds. The existing
+[catalog example gate](../../apps/games/src/shared/machine-catalog-coverage.test.ts)
+also covers 112/112 kinds in this source snapshot. That gate proves an authored
+example exists; it does not count behavior families or certify every render,
+mission combination, accessibility or device criterion.
+
+## M04: correct the stale backlog before implementation
+
+The earlier W03 backlog listed rack joints and adjustable spring/torque
+parameters as unfinished. [08-status.md](08-status.md) now distinguishes the
+merged work below from the remaining gaps; do not duplicate it.
+
+| Existing behavior             | Source evidence and limits                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gear-rack conversion          | [`machine-rack-physics.ts`](../../apps/games/src/shared/machine-rack-physics.ts) connects a native Planck `GearJoint` to the rack's prismatic joint; [`machine-rack.test.ts`](../../apps/games/src/shared/machine-rack.test.ts) exercises it. `rackRail` is already on `main` from [PR #600](https://github.com/workbench-soft/workbench-soft.github.io/pull/600).                                                                                                         |
+| Adjustable drive speed        | [`machine-mechanical-settings.ts`](../../apps/games/src/shared/machine-mechanical-settings.ts): `gearDrive`, `switchedGear`, `pulleyDrive`, `switchedPulley`, −6 to 6 rad/s. This is not a speed control for every motor kind.                                                                                                                                                                                                                                             |
+| Adjustable torque             | Same registry: four `gearTorque*`/`pulleyTorque*` kinds, 1–240 N m. Other rotors retain their own bounds/defaults.                                                                                                                                                                                                                                                                                                                                                         |
+| Adjustable suspension         | Same registry: `softSpring`, `stiffSpring`, `dampedSpring`, 0.5–12 Hz and damping ratio 0–1. Legacy spring defaults remain compatible.                                                                                                                                                                                                                                                                                                                                     |
+| Adjustable slide travel/drive | [`machine-linear-settings.ts`](../../apps/games/src/shared/machine-linear-settings.ts): travel 10–300 px for the existing free carriage and two powered carriages; powered speed 1–200 px/s, force 1–240 N. `rackRail` is not in this editable registry. The rigid-joint slice extends these controls to `rigidLift`.                                                                                                                                                      |
+| Adjustable existing winches   | [`machine-winch-settings.ts`](../../apps/games/src/shared/machine-winch-settings.ts): `lightWinch`/`heavyWinch`, reeling speed 1–200 px/s, force 1–240 N, minimum target 40–480 px. These positive-speed profiles reel in only.                                                                                                                                                                                                                                            |
+| Persistence and validation    | [`machine-instance-parameters.ts`](../../apps/games/src/shared/machine-instance-parameters.ts), [`machine-part-settings.ts`](../../apps/games/src/shared/machine-part-settings.ts) and [`machine-commands.ts`](../../apps/games/src/shared/machine-commands.ts) share validation and append-only signatures. Mechanical overrides are editable in the sandbox; authored missions retain fixed rules. W02 ledger records #602/#624/#629/#633 and parameter acceptance #654. |
+
+Still open or limited in this snapshot:
+
+- Fixed native weld joints are implemented by the merged two-kind rigid-joint
+  slice; its production evidence belongs in the release ledger.
+- [`liftingBlock`](../../apps/games/src/shared/machine-hoist-physics.ts) is a
+  two-load, fixed 1:1 native pulley with a taut cable constraint. It is not a
+  general multi-sheave, variable-ratio or slack cable solver.
+- [`beltClutch`](../../apps/games/src/shared/machine-clutch-physics.ts) creates
+  or destroys a rigid gear coupling when the input changes. Friction slip and
+  bounded engagement torque remain separate work.
+- [`rope-overlay.ts`](../../apps/games/src/kinetic/rope-overlay.ts) explicitly
+  draws illustrative sag; the solver constrains endpoints rather than
+  collision-enabled rope segments.
+- `reversibleWinch` in [PR #774](https://github.com/workbench-soft/workbench-soft.github.io/pull/774)
+  is included as the 112th source kind, under combined devices. High reels in,
+  connected low pays out, and a disconnected signal holds the spool target.
+  Payout adds at most 180 px to the initial cable, capped at 480 px. Motor
+  pulling force is capped by `winchForce` and never pushes a slack load. The
+  native `RopeJoint` independently enforces the hard maximum; its reaction
+  force is not capped by that motor setting. The slice is merged and deployed;
+  the live cloud-browser lesson reached both objectives and retained its links
+  through recovery/reset. The graphics and device limits above still apply.
+- A stable family registry with measurable behavior distinctions, the missing
+  M03 breadth above, and full per-variant 2D/3D, inspector, learning/combined
+  mission and acceptance evidence remain required. Coordinate the shared
+  catalog with W02/W04/W08 and preserve all published kind and mission IDs.
