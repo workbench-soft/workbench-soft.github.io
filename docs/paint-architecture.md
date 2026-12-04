@@ -103,3 +103,10 @@ Use pinned `idb` 8.0.4 (ISC) for promise-based IndexedDB transactions and cursor
 - `layer-compositor` renders the visible layer stack and `stroke-compositor` handles full and dirty-region stroke blending using a reusable scratch mask.
 - `drawing-paths`, `clone-stamp` and `modifier-hints` isolate tool geometry and input presentation. `history-budget` counts unique copy-on-write canvases in one reverse traversal and retains the most recent undo state.
 - The keyed layer list owns row identity; retain it across selection and metadata changes rather than replacing the list DOM.
+
+## Project and asynchronous job ownership
+
+- `project-session` owns the active local project ID, name, original snapshot and load lease. A document reset changes identity while retaining the lease until its owning open command finishes. Document revisions and raster/history storage remain in their existing controllers.
+- `project-open` loads and validates all project/history data before discard protection and document replacement. It adopts recovery identity/history before checkpoint marking. `project-commands`, `new-project` and `recovery-lifecycle` coordinate save, undoable revert, size validation, startup restoration and browser preferences through explicit ports; file pickers, downloads, storage objects and rendering stay in the browser adapter.
+- `smart-selection-jobs` owns each worker request, timeout and image cache. Cancellation and late callbacks cannot release a replacement job's resources. Completed recognition retains the worker cache, while worker failure or cancellation requires a fresh pixel transfer.
+- Direct controller tests verify stale operations, failures and cleanup; browser project-session/checkpoint fixtures verify the actual editor wiring. Generated standalone modules remain synchronized with the TypeScript sources until the P19 local cutover gate is satisfied.
