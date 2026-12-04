@@ -4,7 +4,13 @@ import { loosePayload } from './machine-rope-rules.ts';
 
 export const DEFAULT_SPRING = { frequency: 3, damping: 0.55 };
 export function springProfile(a: Part, b: Part) {
-  return PARTS[a.kind].spring ?? PARTS[b.kind].spring ?? DEFAULT_SPRING;
+  const anchor = springAnchor(a, b);
+  const profile = anchor && PARTS[anchor.kind].spring;
+  if (!anchor || !profile) return DEFAULT_SPRING;
+  return {
+    frequency: anchor.springFrequency ?? profile.frequency,
+    damping: anchor.springDamping ?? profile.damping,
+  };
 }
 
 function springAnchor(a: Part, b: Part) {

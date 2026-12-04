@@ -1,36 +1,53 @@
 import type { Part } from './machine.ts';
+import { instanceParameters, validInstanceParameter } from './machine-instance-parameters.ts';
+export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
-export const MAX_DELAY_TICKS = 600;
-export const DEFAULT_DELAY_TICKS = 60;
+// Append only: these positions are persisted in receipt and checkpoint hashes.
+const keys = [
+  'delayTicks',
+  'switchOn',
+  'driveSpeed',
+  'driveTorque',
+  'springFrequency',
+  'springDamping',
+  'slideSpeed',
+  'slideForce',
+  'slideTravel',
+  'winchSpeed',
+  'winchForce',
+  'winchMinimum',
+] as const;
 
-// Optional additive fields keep unconfigured legacy blueprints readable.
 export function validPartSettings(part: Part): boolean {
-  return (
-    (part.delayTicks === undefined ||
-      (part.kind === 'adjustableTimer' &&
-        Number.isInteger(part.delayTicks) &&
-        part.delayTicks >= 1 &&
-        part.delayTicks <= MAX_DELAY_TICKS)) &&
-    (part.switchOn === undefined || (part.kind === 'manualSwitch' && typeof part.switchOn === 'boolean'))
-  );
+  const parameters = instanceParameters(part.kind);
+  for (const key of keys) {
+    const value = part[key];
+    if (value === undefined) continue;
+    const parameter = parameters.find((item) => item.key === key);
+    if (!parameter || !validInstanceParameter(parameter, value)) return false;
+  }
+  return true;
 }
 
-export function copyPart({ id, kind, x, y, a, delayTicks, switchOn }: Part): Part {
-  return {
-    id,
-    kind,
-    x,
-    y,
-    a,
-    ...(delayTicks === undefined ? {} : { delayTicks }),
-    ...(switchOn === undefined ? {} : { switchOn }),
-  };
+export function copyPart(part: Part): Part {
+  const { id, kind, x, y, a } = part;
+  const result: Part = { id, kind, x, y, a };
+  for (const key of keys) {
+    if (part[key] !== undefined) Object.assign(result, { [key]: part[key] });
+  }
+  return result;
 }
 
-// Preserve historic receipt fingerprints for designs without new fields.
+// Preserve the original pose-only signature and the historical two-slot
+// electrical suffix. Later parameters occupy fixed, append-only slots.
 export function partSignature(part: Part) {
   const pose = [part.id, part.kind, part.x, part.y, part.a];
-  return part.delayTicks === undefined && part.switchOn === undefined
-    ? pose
-    : [...pose, part.delayTicks ?? null, part.switchOn ?? null];
+  const settings = keys.map((key) => part[key] ?? null);
+  while (settings.length && settings.at(-1) === null) settings.pop();
+  if (settings.length === 1) settings.push(null);
+  return [...pose, ...settings];
+}
+
+export function hasMechanicalSettings(part: Part): boolean {
+  return keys.slice(2).some((key) => part[key] !== undefined);
 }

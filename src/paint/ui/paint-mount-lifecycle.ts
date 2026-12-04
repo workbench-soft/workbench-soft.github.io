@@ -2,19 +2,59 @@ import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registr
 
 type Dispose = () => void;
 
-// A persisted page remains live in the back/forward cache.
+type PageScope = {
+  stops: Set<Dispose>;
+  exiting: boolean;
+  detach: Dispose;
+};
+const pageScopes = new WeakMap<EventTarget, PageScope>();
+
+function getPageScope(lifetime: EventTarget): PageScope {
+  const existing = pageScopes.get(lifetime);
+  if (existing) return existing;
+  const scope: PageScope = {
+    stops: new Set(),
+    exiting: false,
+    detach() {
+      lifetime.removeEventListener('pagehide', onHide);
+      if (pageScopes.get(lifetime) === scope) pageScopes.delete(lifetime);
+    },
+  };
+  function onHide(event: Event) {
+    if ((event as PageTransitionEvent).persisted || scope.exiting) return;
+    scope.exiting = true;
+    const errors: unknown[] = [];
+    for (const stop of scope.stops) {
+      try {
+        stop();
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    scope.detach();
+    if (errors.length) throw new AggregateError(errors, 'Paint UI cleanup failed');
+  }
+  lifetime.addEventListener('pagehide', onHide);
+  pageScopes.set(lifetime, scope);
+  return scope;
+}
+
+// All roots share one page lifetime; persisted pages remain live in the back/forward cache.
 export function onPaintPageExit(lifetime: EventTarget, dispose: Dispose): Dispose {
+  const scope = getPageScope(lifetime);
   let active = true;
   function stop() {
     if (!active) return;
     active = false;
-    lifetime.removeEventListener('pagehide', onHide);
-    dispose();
+    scope.stops.delete(stop);
+    try {
+      dispose();
+    } finally {
+      if (!scope.exiting && !scope.stops.size) scope.detach();
+    }
   }
-  function onHide(event: Event) {
-    if (!(event as PageTransitionEvent).persisted) stop();
-  }
-  lifetime.addEventListener('pagehide', onHide);
+  if (scope.exiting) stop();
+  else scope.stops.add(stop);
   return stop;
 }
 

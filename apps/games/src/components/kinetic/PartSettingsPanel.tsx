@@ -1,17 +1,19 @@
 import { useState } from 'preact/hooks';
-import { MAX_DELAY_TICKS } from '../../shared/machine-part-settings.ts';
+import type { InstanceParameter } from '../../shared/machine-instance-parameters.ts';
 
 type Props = {
-  kind: 'manualSwitch' | 'adjustableTimer';
+  parameter: InstanceParameter;
+  fieldId?: string;
   initial: number;
   enabled: boolean;
+  live?: boolean;
   onApply: (value: number) => string;
 };
 
-export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
+export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial, enabled, live, onApply }: Props) {
   const [value, setValue] = useState(String(initial));
   const [status, setStatus] = useState('');
-  const manual = kind === 'manualSwitch';
+  const manual = parameter.kind === 'boolean';
   return (
     <form
       class="precise-panel"
@@ -21,10 +23,10 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
       }}
     >
       <div class="precise-field">
-        <label htmlFor="part-setting">{manual ? 'Initial switch state' : 'Delay (60 ticks = 1 second)'}</label>
+        <label htmlFor={fieldId}>{live ? 'Live switch state' : parameter.label}</label>
         {manual ? (
           <select
-            id="part-setting"
+            id={fieldId}
             value={value}
             disabled={!enabled}
             onChange={(event) => setValue(event.currentTarget.value)}
@@ -34,11 +36,11 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
           </select>
         ) : (
           <input
-            id="part-setting"
+            id={fieldId}
             type="number"
-            min={1}
-            max={MAX_DELAY_TICKS}
-            step={1}
+            min={parameter.min}
+            max={parameter.max}
+            step={parameter.kind === 'integer' ? 1 : 'any'}
             required
             value={value}
             disabled={!enabled}
@@ -46,11 +48,11 @@ export function PartSettingsPanel({ kind, initial, enabled, onApply }: Props) {
           />
         )}
       </div>
-      {!manual && value.trim() && Number.isFinite(Number(value)) ? (
+      {parameter.key === 'delayTicks' && value.trim() && Number.isFinite(Number(value)) ? (
         <output>{Math.round((Number(value) / 60) * 1000) / 1000} s</output>
       ) : null}
       <button type="submit" disabled={!enabled || value === String(initial)}>
-        Apply setting
+        {live ? 'Set switch' : 'Apply setting'}
       </button>
       <output>{status}</output>
     </form>

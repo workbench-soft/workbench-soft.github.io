@@ -1,3 +1,4 @@
+import { copyLink, validNamedPort } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
@@ -12,8 +13,9 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function isLink(value: unknown, ids: Set<string>): value is Link {
   if (!isObject(value)) return false;
-  const { id, from, to, length, type } = value;
+  const { id, from, to, length, type, targetPort } = value;
   return (
+    validNamedPort(type, targetPort) &&
     typeof id === 'string' &&
     /^[a-zA-Z0-9-]{1,48}$/.test(id) &&
     typeof from === 'string' &&
@@ -57,9 +59,7 @@ function snapshot(design: Blueprint): BlueprintRecord {
     schemaVersion: BLUEPRINT_SCHEMA_VERSION,
     design: {
       parts: design.parts.map(copyPart),
-      links: design.links.map(({ id, from, to, length, type }) =>
-        type === undefined ? { id, from, to, length } : { id, from, to, length, type },
-      ),
+      links: design.links.map(copyLink),
     },
   };
 }

@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/raster-transform-source.ts. Do not edit directly.
 const identity = [1, 0, 0, 1, 0, 0];
 
 export function composeAffine(next, previous) {
@@ -21,8 +22,6 @@ export function transformedBounds(bounds, matrix) {
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
 }
 
-// Each committed canvas is copy-on-write. A weak key retains its first
-// raster source only while that version is reachable by the document/history.
 export function createRasterTransformCache() {
   const sources = new WeakMap();
   return {

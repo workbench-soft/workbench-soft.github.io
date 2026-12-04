@@ -1,10 +1,12 @@
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
+import { SIGNAL_FAN_OUT, hasSignalOutput } from '../shared/machine-ports.ts';
 import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
 import { ropeBudget, wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
+import { cachedOverlaps } from './overlap-overlay.ts';
 import type { EditorState } from './state.ts';
 
 type ConnectionState = Pick<
@@ -18,7 +20,18 @@ export function connectionModel(s: ConnectionState) {
   const enabled = s.connected && !s.running && s.member?.role !== 'viewer';
   const available = canConnect(s.design.links, s.level);
   const compatible =
-    !!p && (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview'));
+    !!p &&
+    (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts));
+  const namedPorts =
+    first && p && enabled && p.kind === 'setResetLatch'
+      ? (['set', 'reset'] as const).filter(
+          (port) => !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
+        )
+      : [];
+  const outputs =
+    p && hasSignalOutput(p.kind)
+      ? s.design.links.filter((link) => link.type === 'wire' && link.from === p.id).length + ' / ' + SIGNAL_FAN_OUT
+      : '';
   const transmissions = s.design.links.filter(isTransmission);
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
   const invalid = transmissions.some((link) => {
@@ -33,6 +46,8 @@ export function connectionModel(s: ConnectionState) {
     return !a || !b || !validRopePose(a, b, link.length);
   });
   return {
+    namedPorts,
+    outputs,
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),
     label: first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part',
@@ -41,6 +56,7 @@ export function connectionModel(s: ConnectionState) {
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
     ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
     runIssue: mechanicalRunIssue(s.design, s.level),
+    overlapCount: s.running ? 0 : cachedOverlaps(s.design).length,
     invalidHoist: hasInvalidHoist(s.design.parts, s.design.links),
     invalidRope,
     invalid,

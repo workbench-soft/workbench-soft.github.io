@@ -6,6 +6,18 @@ function stateful(name: string, signal: StatefulSignal, color: string, detail: s
 }
 
 export const STATEFUL_PARTS = {
+  setResetLatch: {
+    ...structure('Set/reset latch', 76, 40, '#c6ade6'),
+    category: 'Power',
+    signal: 'setReset',
+    detail: 'Connect SET and RESET separately. Starts low, holds when both are low. RESET wins if both are high.',
+  } as PartSpec,
+  tickRegister: {
+    ...structure('Tick register', 76, 40, '#b7c9ee'),
+    category: 'Power',
+    signal: 'register',
+    detail: 'Outputs the previous tick’s sampled input. Starts low. Feedback is allowed only through a register.',
+  } as PartSpec,
   clock: stateful('Clock · 1 Hz', 'clock', '#a5d9df', 'Generates a square wave: 0.5 s high and 0.5 s low.'),
   edgeDetector: stateful('Rising edge detector', 'edge', '#e3c48a', 'One simulation tick high on each rising edge.'),
   pulseGenerator: stateful(

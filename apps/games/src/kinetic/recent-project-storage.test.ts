@@ -60,7 +60,7 @@ describe('Kinetic recent workshops', () => {
   });
 
   it('rejects malformed room IDs, level IDs, revisions and schema versions', () => {
-    for (const invalid of [{ room: 'secret' }, { level: -100 }, { rev: -1 }, { schemaVersion: 2 }]) {
+    for (const invalid of [{ room: 'secret' }, { level: Number.MIN_SAFE_INTEGER }, { rev: -1 }, { schemaVersion: 2 }]) {
       expect(() => decodeRecent({ ...project(1), ...invalid })).toThrow('Invalid recent project');
     }
   });

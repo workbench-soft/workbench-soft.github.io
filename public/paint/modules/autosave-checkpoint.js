@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/autosave-checkpoint.ts. Do not edit directly.
 const same = (left, right) => left.length === right.length && left.every((item, i) => item === right[i]);
 
 export function createAutosaveCheckpoint() {

@@ -1,10 +1,11 @@
+// Generated from src/paint/engine/transform-geometry.ts. Do not edit directly.
 import { moveLayerBounds, rotationDelta } from './layer-transform.js';
 
-// Pure geometry: Canvas rendering and history are intentionally kept outside this module.
 export function transformGeometry(g, p, preserve, width, height, snap = (bounds) => bounds) {
   const b = g.original;
   const dx = p.x - g.start.x;
   const dy = p.y - g.start.y;
+  if (dx === 0 && dy === 0) return { bounds: { ...b }, matrix: [1, 0, 0, 1, 0, 0], angle: 0, changed: false };
   let bounds = { ...b };
   let angle = 0;
   let matrix;
@@ -33,7 +34,6 @@ export function transformGeometry(g, p, preserve, width, height, snap = (bounds)
 }
 
 function resizeBounds(b, handle, dx, dy, preserve, width, height) {
-  if (dx === 0 && dy === 0) return { ...b };
   const maxWidth = Math.max(width, b.w);
   const maxHeight = Math.max(height, b.h);
   const next = { ...b };
@@ -51,7 +51,5 @@ function resizeBounds(b, handle, dx, dy, preserve, width, height) {
   next.h = Math.min(maxHeight, next.h);
   if (left) next.x = b.x + b.w - next.w;
   if (top) next.y = b.y + b.h - next.h;
-  // Preserve the opposite corner, even outside the document. The raster source
-  // retains the hidden pixels; the display canvas clips only the preview.
   return next;
 }

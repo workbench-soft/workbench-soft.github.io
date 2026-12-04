@@ -1,6 +1,8 @@
+import { chooseWireRole, validNamedPort } from './machine-wire-roles.ts';
+import { closesCombinationalCycle } from './machine-circuit-validation.ts';
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
 import { isTransmission, transmissionLink } from './machine-transmission-rules.ts';
-import { hasSignalOutput, signalInputCapacity } from './machine-ports.ts';
+import { hasSignalOutput, signalInputCapacity, SIGNAL_FAN_OUT } from './machine-ports.ts';
 import { isHoist, isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
 import { makeSpringLink } from './machine-spring-rules.ts';
@@ -22,9 +24,26 @@ export function canConnect(links: Link[], level: number) {
   );
 }
 
-export function makeConnection(a: Part, b: Part, links: Link[], level: number, id: string): Link | undefined {
-  if (a.id === b.id || !canConnect(links, level)) return undefined;
-  if (links.some((l) => (l.from === a.id && l.to === b.id) || (l.from === b.id && l.to === a.id))) return undefined;
+export function makeConnection(
+  a: Part,
+  b: Part,
+  links: Link[],
+  level: number,
+  id: string,
+  parts: readonly Part[] = [a, b],
+  targetPort?: Link['targetPort'],
+): Link | undefined {
+  if (!validNamedPort('wire', targetPort) || a.id === b.id || !canConnect(links, level)) return undefined;
+  const feedbackPair = a.kind === 'tickRegister' || b.kind === 'tickRegister';
+  if (
+    links.some(
+      (l) =>
+        (l.from === a.id && l.to === b.id) ||
+        (l.from === b.id && l.to === a.id && !(feedbackPair && l.type === 'wire')),
+    )
+  )
+    return undefined;
+  if (targetPort !== undefined && b.kind !== 'setResetLatch' && a.kind !== 'setResetLatch') return undefined;
   if (isHoist(a) || isHoist(b)) return makeHoistLink(a, b, links, ropeBudget(level), id);
   if (isRopeAnchor(a) || isRopeAnchor(b)) return makeRope(a, b, links, ropeBudget(level), id);
   if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id);
@@ -33,19 +52,14 @@ export function makeConnection(a: Part, b: Part, links: Link[], level: number, i
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;
+    if (links.filter((l) => l.type === 'wire' && l.from === from.id).length >= SIGNAL_FAN_OUT) return undefined;
     const maxInputs = signalInputCapacity(to.kind);
     if (links.filter((l) => l.type === 'wire' && l.to === to.id).length >= maxInputs) return undefined;
-    // Reject cycles so every circuit has a clear upstream path.
-    const seen = new Set<string>();
-    const stack = [to.id];
-    while (stack.length) {
-      const current = stack.pop()!;
-      if (current === from.id) return undefined;
-      if (seen.has(current)) continue;
-      seen.add(current);
-      for (const link of links) if (link.type === 'wire' && link.from === current) stack.push(link.to);
-    }
-    return { id, from: from.id, to: to.id, length: 0, type: 'wire' };
+    if (links.some((l) => l.type === 'wire' && l.from === from.id && l.to === to.id)) return undefined;
+    if (closesCombinationalCycle(from.id, to.id, links, parts)) return undefined;
+    const role = chooseWireRole(to, links, targetPort);
+    if (role === false) return undefined;
+    return { id, from: from.id, to: to.id, length: 0, type: 'wire', ...(role ? { targetPort: role } : {}) };
   }
   if (PARTS[a.kind].signal || PARTS[b.kind].signal || PARTS[a.kind].transmission || PARTS[b.kind].transmission)
     return undefined;

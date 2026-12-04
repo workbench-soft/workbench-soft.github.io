@@ -1,9 +1,12 @@
-export function flood(data, w, h, x, y, tolerance, contiguous) {
+/** @param {(index: number) => boolean} [allowed] */
+export function flood(data, w, h, x, y, tolerance, contiguous, allowed) {
   const result = new Uint8Array(w * h);
   if (x < 0 || x >= w || y < 0 || y >= h) return result;
   const seed = y * w + x,
     offset = seed * 4;
+  if (allowed && !allowed(seed)) return result;
   const matches = (i) => {
+    if (allowed && !allowed(i)) return false;
     const p = i * 4;
     return (
       Math.max(

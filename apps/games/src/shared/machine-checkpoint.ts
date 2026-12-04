@@ -1,9 +1,11 @@
+import { decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-events.ts';
+import { linkSignature } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v18-w03-rack';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v28-w02-goal-duration-tolerances';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
@@ -16,6 +18,7 @@ export type RunCheckpoint = {
   tick: number;
   elapsedMs: number;
   phase: 'paused' | 'timeout';
+  switchEvents?: RunSwitchEvent[];
 };
 
 const integer = (value: unknown, max: number): value is number =>
@@ -37,12 +40,14 @@ export function decodeCheckpoint(value: unknown): RunCheckpoint | undefined {
     (c.phase === 'timeout') !== (c.elapsedMs === RUN_BUDGET_MS || c.tick === MAX_RUN_TICKS)
   )
     return;
-  return c;
+  const events = decodeSwitchEvents(c.switchEvents, c.tick);
+  if (!events) return;
+  return c.switchEvents === undefined ? c : { ...c, switchEvents: events };
 }
 
 export async function blueprintHash(record: RoomRecord): Promise<string> {
   const parts = record.design.parts.map(partSignature);
-  const links = record.design.links.map(({ id, from, to, length, type }) => [id, from, to, length, type ?? null]);
+  const links = record.design.links.map(linkSignature);
   const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links]));
   const hash = await crypto.subtle.digest('SHA-256', input);
   return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
@@ -50,5 +55,11 @@ export async function blueprintHash(record: RoomRecord): Promise<string> {
 
 export async function matchesCheckpoint(checkpoint: RunCheckpoint, record: RoomRecord): Promise<boolean> {
   if (record.won || checkpoint.revision !== record.rev) return false;
+  if (
+    checkpoint.switchEvents?.some(
+      (event) => !record.design.parts.some((part) => part.id === event.partId && part.kind === 'manualSwitch'),
+    )
+  )
+    return false;
   return checkpoint.blueprintHash === (await blueprintHash(record));
 }

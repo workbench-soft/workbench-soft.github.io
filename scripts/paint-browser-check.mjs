@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
+import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
@@ -15,11 +16,22 @@ import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
 import { verifyReactTools } from './paint-browser-react-tools.mjs';
 import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
+import { verifyDisconnectedIllustration } from './paint-browser-illustration.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
+import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
+import { verifySmartFallback } from './paint-browser-smart-fallback.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
 import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
+import { verifyImportOriginal } from './paint-browser-import-original.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
+import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyLargeHistory } from './paint-browser-large-history.mjs';
+import { verifyInputLatency } from './paint-browser-input-latency.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
+import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
+import { verifyShapePixels } from './paint-browser-shapes.mjs';
+import { verifyRasterCommits } from './paint-browser-raster-commits.mjs';
+import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -70,10 +82,15 @@ try {
     assert.equal(await page.locator('#image').count(), 1);
     assert.equal(await page.locator('#overlay').count(), 1);
     await page.locator('#new[data-paint-react]').waitFor();
-    await page.waitForFunction(() => !document.querySelector('dialog[data-paint-bootstrap]'));
-    for (const name of ['editor', 'inpaint', 'upscale', 'recent']) {
+    for (const name of ['editor', 'inpaint', 'upscale', 'recent', 'export']) {
+      await page.locator('[data-paint-dialog-root="' + name + '"]').waitFor({ state: 'attached' });
       assert.equal(await page.locator('[data-paint-dialog-root="' + name + '"]').count(), 1);
     }
+    assert.equal(await page.locator('dialog[data-paint-bootstrap]').count(), 0);
+    assert.equal(
+      await page.locator('dialog#aiDialog, dialog#upscaleDialog, dialog#recoveryPanel, dialog#exportDialog').count(),
+      0,
+    );
     assert.equal(await page.locator('#aiForm').count(), 1);
     assert.equal(await page.locator('#upscaleForm').count(), 1);
     assert.equal(await page.locator('#recoveryEnabled').count(), 1);
@@ -141,6 +158,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactLayers(browser, url);
   await verifyAlignment(page);
   await verifyRecovery(page);
+  await verifyProjectionSurface(page);
   await verifyInpaintWorker(page);
   await verifyInpaintBrush(browser, url);
   await verifyRasterCompositing(page);
@@ -148,10 +166,21 @@ try {
   await verifyRecentDialog(browser, url);
   await verifyMoveTool(browser, url);
   await verifySelectionMove(browser, url);
+  await verifyDisconnectedIllustration(browser, url);
+  await verifySelectionMask(browser, url);
+  await verifySmartFallback(browser, url);
   await verifyBoundedMove(browser, url);
   await verifyOffCanvasMove(browser, url);
+  await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
+  await verifyRecoveryIdentity(browser, url);
   await verifyBrushFeather(browser, url);
+  await verifyInputLatency(browser, url);
+  await verifyLargeHistory(browser, url);
+  await verifyFillAndEyedropper(browser, url);
+  await verifyShapePixels(browser, url);
+  await verifyRasterCommits(browser, url);
+  await verifyPenAndTouch(browser, url);
   const stage = page.locator('#stage');
   await stage.focus();
   await page.keyboard.press('e');

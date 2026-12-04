@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { AxeBuilder } from '@axe-core/playwright';
+import { idleAccessibilitySmoke } from './kinetic-idle-accessibility-smoke.ts';
+import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
@@ -10,6 +11,7 @@ import { selectionSmoke } from './kinetic-selection-smoke.ts';
 import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
+import { loadSmoke } from './kinetic-load-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -64,32 +66,9 @@ try {
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
   await precisionSmoke(a, b);
-  const idleFrames = await a.evaluate(async () => {
-    let count = 0;
-    const original = window.requestAnimationFrame;
-    window.requestAnimationFrame = (callback) => {
-      count++;
-      return original.call(window, callback);
-    };
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      return count;
-    } finally {
-      window.requestAnimationFrame = original;
-    }
-  });
-  assert.ok(idleFrames <= 2, 'Idle editor does not schedule continuous frames: ' + idleFrames);
-  for (const page of [a, b]) {
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(
-      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-      [],
-    );
-    assert.ok(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      'No page-level horizontal overflow',
-    );
-  }
+  await manualSwitchSmoke(a, b);
+  await idleAccessibilitySmoke([a, b]);
+  await loadSmoke(a);
   await resumeSmoke(a);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');

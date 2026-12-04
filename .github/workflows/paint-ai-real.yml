@@ -1,0 +1,37 @@
+name: Paint real AI inference
+on:
+  pull_request:
+    paths:
+      - 'public/paint/smart-selection-worker.js'
+      - 'public/paint/smart-selection-mask.js'
+      - 'scripts/paint-browser-ai-real.mjs'
+      - 'scripts/paint-browser-ai-photos.mjs'
+      - '.github/workflows/paint-ai-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Install pinned browser tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Run actual SlimSAM model in Chromium worker
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+        run: node scripts/paint-browser-ai-real.mjs
+      - name: Download annotated Penn-Fudan photo fixtures
+        run: |
+          curl --fail --location --retry 2 --max-time 180 https://www.cis.upenn.edu/~jshi/ped_html/PennFudanPed.zip --output "$RUNNER_TEMP/PennFudanPed.zip"
+          unzip -q "$RUNNER_TEMP/PennFudanPed.zip" 'PennFudanPed/PNGImages/FudanPed00001.png' 'PennFudanPed/PNGImages/FudanPed00046.png' 'PennFudanPed/PedMasks/FudanPed00001_mask.png' 'PennFudanPed/PedMasks/FudanPed00046_mask.png' -d "$RUNNER_TEMP"
+      - name: Measure actual photo segmentation mask IoU
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_PHOTO_FIXTURES: ${{ runner.temp }}/PennFudanPed
+        run: node scripts/paint-browser-ai-photos.mjs

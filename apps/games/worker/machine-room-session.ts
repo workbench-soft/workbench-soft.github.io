@@ -5,6 +5,7 @@ import * as journal from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
 import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
 import { restoreCheckpoint } from './machine-checkpoint-storage.ts';
+import { commitRunSwitch } from './machine-room-switch.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { RoomProgress } from './machine-room-progress.ts';
@@ -78,6 +79,7 @@ export class MachineRoomSession {
     return { t: 'edit-ack', commandId, rev: receipt.rev };
   }
   transport(msg: Command, hooks: RunHooks, actor?: string) {
+    if (msg.t === 'run-switch') return commitRunSwitch(this.storage, this.current, this.sim, msg, hooks);
     return transportRoom(this, msg, hooks, (next) => this.resetTo(next), actor);
   }
   async victory() {

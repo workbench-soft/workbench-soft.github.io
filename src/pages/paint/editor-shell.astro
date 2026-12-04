@@ -4,7 +4,6 @@ import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
 import { PaintHeader } from '../../paint/ui/PaintHeader';
 import { PaintTools } from '../../paint/ui/ToolPaletteContent';
 import { PaintProperties } from '../../paint/ui/PaintProperties';
-import { PaintDialogBootstrap } from '../../paint/ui/PaintDialogBootstrap';
 ---
 
 <!doctype html>
@@ -31,27 +30,10 @@ import { PaintDialogBootstrap } from '../../paint/ui/PaintDialogBootstrap';
       <PaintProperties />
     </main>
     <PaintStatusBar />
-    <PaintDialogBootstrap />
     <script is:inline type="module" src="/paint/editor-engine.js"></script>
     <script>
-      import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
-      import { installViewportControls } from '../../paint/ui/mount-viewport-controls';
-      import { installSidebar } from '../../paint/ui/mount-sidebar';
-      import { installToolPalette } from '../../paint/ui/mount-tool-palette';
-      import { installEditorDialogs } from '../../paint/ui/mount-editor-dialogs';
-      import { installExportDialog } from '../../paint/ui/mount-export-dialog';
-      import { installUpscaleDialog } from '../../paint/ui/mount-upscale-dialog';
-      import { installRecentDialog } from '../../paint/ui/mount-recent-dialog';
-      import { installInpaintDialog } from '../../paint/ui/mount-inpaint-dialog';
-      installInpaintDialog();
-      installRecentDialog();
-      installUpscaleDialog();
-      installExportDialog();
-      installEditorDialogs();
-      installToolPalette();
-      installSidebar();
-      installFileToolbar();
-      installViewportControls();
+      import { installPaintEditor } from '../../paint/ui/install-paint-editor';
+      installPaintEditor();
     </script>
   </body>
 </html>

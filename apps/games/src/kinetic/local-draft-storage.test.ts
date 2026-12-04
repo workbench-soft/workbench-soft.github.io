@@ -76,7 +76,7 @@ describe('Kinetic local drafts', () => {
       expect(await db.edit(a.id, 0, { t: 'level', level: 1 })).toMatchObject({ kind: 'saved' });
       expect((await db.read(a.id))?.backup.design).toEqual(levelBlueprint(1));
       expect((await db.read(b.id))?.backup).toEqual(backup);
-      expect(await db.edit(a.id, 1, { t: 'level', level: -100 })).toMatchObject({ kind: 'invalid' });
+      expect(await db.edit(a.id, 1, { t: 'level', level: Number.MIN_SAFE_INTEGER })).toMatchObject({ kind: 'invalid' });
     } finally {
       db.close();
     }

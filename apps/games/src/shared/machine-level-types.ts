@@ -1,5 +1,7 @@
 import type { Kind, Part } from './machine.ts';
+import type { GoalTolerance } from './machine-goal-tolerances.ts';
 import type { GoalEvidence } from './machine-goal-evidence.ts';
+import type { EvidenceRole } from './machine-evidence-roles.ts';
 
 export type Goal = {
   kind: 'deliver' | 'topple' | 'spin' | 'stop';
@@ -7,7 +9,9 @@ export type Goal = {
   x: number;
   y: number;
   via?: Kind | readonly Kind[];
+  viaIds?: readonly string[];
   evidence?: GoalEvidence;
+  tolerance?: GoalTolerance;
   maxSpeed?: number;
   spin?: number;
   motion?: 'up';
@@ -23,6 +27,7 @@ export type Level = {
   difficulty?: string;
   hint?: string;
   completion?: 'accumulate';
+  evidenceRoles?: readonly EvidenceRole[];
   wires?: number;
   transmissions?: number;
   ropes?: number;

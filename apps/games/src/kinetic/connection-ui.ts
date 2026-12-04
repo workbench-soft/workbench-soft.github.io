@@ -14,8 +14,8 @@ export function updateConnectionControls(s: EditorState) {
   render(
     h(ConnectAction, {
       model,
-      onAction: () => {
-        if (connectionModel(s).canConnect) connectPart(s, s.selected);
+      onAction: (port) => {
+        if (connectionModel(s).canConnect) connectPart(s, s.selected, port);
       },
     }),
     el('connect-action'),

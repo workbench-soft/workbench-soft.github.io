@@ -21,7 +21,7 @@ export const TIMING_PARTS = {
     ...structure('Manual switch', 60, 40, '#d9c68e'),
     signal: 'manual',
     category: 'Power',
-    detail: 'Set the initial switch state in the inspector. It remains fixed throughout each run.',
+    detail: 'Set the initial state in edit mode or change the live switch during a run in the inspector.',
   } as PartSpec,
   relay: timingPart('Relay · 0 s', 0, '#b2d3bd'),
   timerFast: timingPart('Timer · 0.1 s', 6, '#c2b8ed'),

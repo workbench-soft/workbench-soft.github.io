@@ -1,5 +1,6 @@
 import { createRecentList } from './recent-list.js';
 import { attachRecentDialog } from './recent-dialog.js';
+import { bindNativeRecentPanel } from './native-recent-panel.js';
 // Keep storage refresh and action state separate from native dialog positioning.
 export function createRecentPanel({
   dialog,
@@ -17,21 +18,18 @@ export function createRecentPanel({
   let request = 0;
   let entries = [];
   let pending = false;
-  const view = createRecentList(list, more, close, runAction, recovery);
+  const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
+  let native = dialog
+    ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
+    : null;
   function status(text) {
     view.setMessage(text);
-    if (!view.isReact()) message.textContent = text;
+    native?.status(text);
   }
   function busy(value) {
     pending = value;
     view.setBusy(value);
-    if (!view.isReact()) {
-      list.setAttribute('aria-busy', String(value));
-      for (const button of [more, ...list.querySelectorAll('button')]) {
-        button.setAttribute('aria-disabled', String(value));
-      }
-    }
-    if (close.isConnected) close.setAttribute('aria-disabled', String(value));
+    native?.busy(value);
   }
   async function refresh() {
     const token = ++request;
@@ -63,9 +61,6 @@ export function createRecentPanel({
       refresh().catch(onError);
     },
   });
-  more.onclick = () => {
-    if (!pending) view.expand();
-  };
   async function runAction(action, id) {
     if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
     if (action !== 'open' && action !== 'remove') return;
@@ -83,12 +78,11 @@ export function createRecentPanel({
       busy(false);
     }
   }
-  list.addEventListener('click', (event) => {
-    if (view.isReact()) return;
-    const button = event.target.closest('button[data-project]');
-    if (button) void runAction(button.dataset.action, button.dataset.project);
+  popup.publish(trigger.ownerDocument, view.rows, () => {
+    view.claim();
+    native?.dispose();
+    native = null;
   });
-  popup.publish(dialog.ownerDocument, view.rows, view.claim);
   return {
     refresh,
     dismiss: popup.dismiss,

@@ -3,6 +3,31 @@ import { describe, expect, it, vi } from 'vitest';
 import { attachRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
 
 describe('Paint recent modal bridge', () => {
+  it('can register without native markup and replay an early open command', async () => {
+    const trigger = { onclick: () => {}, setAttribute: vi.fn(), removeAttribute: vi.fn() };
+    const target = new EventTarget();
+    const onShow = vi.fn();
+    vi.stubGlobal('window', new EventTarget());
+    try {
+      const popup = attachRecentDialog({ dialog: null, trigger, close: null, canDismiss: () => true, onShow });
+      popup.toggle();
+      expect(popup.isOpen()).toBe(false);
+      popup.publish(target, {}, vi.fn());
+      const receive = vi.fn();
+      awaitPaintPort(target, 'recent-dialog', receive);
+      const show = vi.fn();
+      expect(receive.mock.calls[0][0].register(show)).toBe(true);
+      await Promise.resolve();
+      expect(show).toHaveBeenCalledExactlyOnceWith(true);
+      expect(onShow).toHaveBeenCalledOnce();
+      expect(popup.isOpen()).toBe(true);
+      popup.dismiss();
+      expect(show.mock.calls).toEqual([[true], [false]]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('preserves the pending guard and allows a completed open to dismiss', () => {
     const native = Object.assign(new EventTarget(), { open: false, showModal: vi.fn(), close: vi.fn() });
     const trigger = {
@@ -43,6 +68,7 @@ describe('Paint recent modal bridge', () => {
       expect(port.register(show)).toBe(true);
       expect(port.register(show)).toBe(false);
       expect(claim).toHaveBeenCalledOnce();
+      expect(close.onclick).toBeNull();
       const openChanged = vi.fn();
       const stopOpen = popup.subscribeOpen(openChanged);
       expect(port.getTrigger()).toBe(trigger);
@@ -53,7 +79,11 @@ describe('Paint recent modal bridge', () => {
       pending = true;
       port.requestClose();
       expect(popup.isOpen()).toBe(true);
-      close.onclick();
+      const cancel = new Event('cancel', { cancelable: true });
+      native.dispatchEvent(cancel);
+      expect(cancel.defaultPrevented).toBe(false);
+      native.dispatchEvent(new Event('close'));
+      expect(trigger.focus).not.toHaveBeenCalled();
       expect(popup.isOpen()).toBe(true);
       popup.dismiss();
       expect(popup.isOpen()).toBe(false);

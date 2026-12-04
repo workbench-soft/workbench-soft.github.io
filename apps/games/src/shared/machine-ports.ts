@@ -5,8 +5,9 @@ import { springPort, type SpringPort } from './machine-spring-ports.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
 
 export const PORT_SCHEMA_VERSION = 1;
+export const SIGNAL_FAN_OUT = 16;
 export type SignalPort = Readonly<{
-  id: 'signal-in' | 'signal-out';
+  id: 'signal-in' | 'signal-out' | 'set' | 'reset';
   channel: 'wire';
   direction: 'input' | 'output';
   capacity: number;
@@ -24,12 +25,14 @@ export type RackPort = Readonly<{
 }>;
 export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort | RackPort;
 
-// V1 describes the existing implicit ports; it does not add endpoint fields
-// to saved links. IDs are stable within a part, not globally unique.
+// IDs are stable within a part, not globally unique. Named latch ports are
+// persisted explicitly; ordinary signal links retain implicit endpoints.
 export function signalInputCapacity(kind: Kind): number {
   const signal = PARTS[kind].signal;
   if (!signal || signal === 'sensor' || signal === 'clock' || signal === 'manual') return 0;
-  if (signal === 'not' || PARTS[kind].timerTicks !== undefined || isStatefulSignal(signal)) return 1;
+  if (signal === 'setReset') return 2;
+  if (signal === 'register' || signal === 'not' || PARTS[kind].timerTicks !== undefined || isStatefulSignal(signal))
+    return 1;
   return signal === 'and' || signal === 'or' || signal === 'xor' || signal === 'nand' || signal === 'nor' ? 2 : LIMIT;
 }
 
@@ -45,9 +48,12 @@ export function mechanicalChannel(kind: Kind): MechanicalPort['channel'] | undef
 export function partPorts(kind: Kind): readonly PartPort[] {
   const ports: PartPort[] = [];
   const capacity = signalInputCapacity(kind);
-  if (capacity) ports.push({ id: 'signal-in', channel: 'wire', direction: 'input', capacity });
+  if (PARTS[kind].signal === 'setReset') {
+    ports.push({ id: 'set', channel: 'wire', direction: 'input', capacity: 1 });
+    ports.push({ id: 'reset', channel: 'wire', direction: 'input', capacity: 1 });
+  } else if (capacity) ports.push({ id: 'signal-in', channel: 'wire', direction: 'input', capacity });
   if (hasSignalOutput(kind)) {
-    ports.push({ id: 'signal-out', channel: 'wire', direction: 'output', capacity: LIMIT });
+    ports.push({ id: 'signal-out', channel: 'wire', direction: 'output', capacity: SIGNAL_FAN_OUT });
   }
   const channel = mechanicalChannel(kind);
   if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });

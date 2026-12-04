@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/drawing-paths.ts. Do not edit directly.
 export function stroke(c, a, b, width, color) {
   c.strokeStyle = color;
   c.fillStyle = color;

@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-export async function startPaintServer() {
+export async function startPaintServer({ instrumentWorker } = {}) {
   const built = process.env.PAINT_BROWSER_DIST === '1';
   const root = built ? process.env.PAINT_BROWSER_ROOT || 'dist' : 'public';
   const routes = {
@@ -25,7 +25,10 @@ export async function startPaintServer() {
       return;
     }
     try {
-      const data = await readFile(route[0]);
+      let data = await readFile(route[0]);
+      if (instrumentWorker && path === '/paint/smart-selection-worker.js') {
+        data = instrumentWorker(data.toString('utf8'));
+      }
       res.writeHead(200, { 'Content-Type': route[1] }).end(data);
     } catch {
       res.writeHead(500).end();

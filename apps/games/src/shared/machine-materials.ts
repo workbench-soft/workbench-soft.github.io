@@ -30,7 +30,20 @@ export type PartSpec = {
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
   timerTicks?: number;
-  signal?: 'sensor' | 'manual' | 'timer' | 'actuator' | 'and' | 'or' | 'not' | 'xor' | 'nand' | 'nor' | StatefulSignal;
+  signal?:
+    | 'sensor'
+    | 'manual'
+    | 'register'
+    | 'setReset'
+    | 'timer'
+    | 'actuator'
+    | 'and'
+    | 'or'
+    | 'not'
+    | 'xor'
+    | 'nand'
+    | 'nor'
+    | StatefulSignal;
 };
 
 export function payload(

@@ -1,4 +1,4 @@
-// Shared keyboard geometry: the same transform path handles pointer and key input.
+// Generated from src/paint/engine/keyboard-transform.ts. Do not edit directly.
 export function keyboardTransform(bounds, key, shift = false, resize = false) {
   const step = shift ? 10 : 1;
   const dx = key === 'ArrowLeft' ? -step : key === 'ArrowRight' ? step : 0;

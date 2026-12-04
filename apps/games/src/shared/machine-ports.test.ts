@@ -16,12 +16,13 @@ describe('Kinetic implicit ports v1', () => {
       let capacity = LIMIT;
       if (!spec.signal || spec.signal === 'sensor' || spec.signal === 'clock' || spec.signal === 'manual') capacity = 0;
       else if (
+        spec.signal === 'register' ||
         spec.signal === 'not' ||
         spec.timerTicks !== undefined ||
         ['edge', 'pulse', 'toggle', 'counter', 'debounce'].includes(spec.signal)
       )
         capacity = 1;
-      else if (['and', 'or', 'xor', 'nand', 'nor'].includes(spec.signal ?? '')) capacity = 2;
+      else if (['and', 'or', 'xor', 'nand', 'nor', 'setReset'].includes(spec.signal ?? '')) capacity = 2;
       expect(signalInputCapacity(kind)).toBe(capacity);
       expect(mechanicalChannel(kind)).toBe(spec.transmission);
     }

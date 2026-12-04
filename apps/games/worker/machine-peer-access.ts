@@ -32,3 +32,12 @@ export function removeInactiveMembers(sockets: WebSocket[], members: Participant
     if (peer?.member && !allowed.has(peer.member.participantId)) revokePeer(ws);
   }
 }
+
+// Complete the reciprocal close on runtimes without automatic replies.
+export function finishPeerClose(ws: WebSocket) {
+  try {
+    ws.close();
+  } catch {
+    // Already closed or failed sockets still need room cleanup.
+  }
+}

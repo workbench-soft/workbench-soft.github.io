@@ -3,20 +3,21 @@ import { toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
 
 export function toolOptionVisibility(tool, selection) {
-  const drawing = !selection && !['wand', 'hand', 'smart', 'transform'].includes(tool);
+  const drawing = !selection && !['wand', 'hand', 'smart', 'transform', 'eyedropper'].includes(tool);
   return {
     colorOption: !drawing || ['clone', 'eraser', 'inpaint'].includes(tool),
-    sizeOption: !drawing,
+    sizeOption: !drawing || tool === 'fill',
     opacityOption: !drawing || tool === 'inpaint',
     inpaintOptions: tool !== 'inpaint',
     textOptions: tool !== 'text',
     selectionModeOption: !selection && !['wand', 'smart'].includes(tool),
+    selectionFeatherOption: !selection && !['wand', 'smart'].includes(tool),
     smartControls: tool !== 'smart',
     moveAutoSelectOption: tool !== 'transform',
     featherOption: tool !== 'clone',
     brushFeatherOption: tool !== 'brush',
-    toleranceOption: tool !== 'wand',
-    contiguousOption: tool !== 'wand',
+    toleranceOption: !['wand', 'fill'].includes(tool),
+    contiguousOption: !['wand', 'fill'].includes(tool),
     filledOption: !['rect', 'ellipse'].includes(tool),
   };
 }

@@ -1,6 +1,7 @@
 import { type Body as PhysicsBody, Box, Circle, type RevoluteJoint, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import { prepareMechanism } from './machine-mechanism-handlers.ts';
+import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
 import { checkedMaterial } from './machine-physical-parameters.ts';
 
 export const PPM = 40;
@@ -10,9 +11,9 @@ export function createEntries(world: World, items: Body[]): Entry[] {
   return items.map((model) => {
     const part = PARTS[model.kind];
     const material = checkedMaterial(model.kind, part);
-    const motor = part.motor !== undefined;
+    const proxy = collisionProxy(part);
     const body = world.createBody({
-      type: part.transmission ? 'dynamic' : motor ? 'kinematic' : part.fixed ? 'static' : 'dynamic',
+      type: bodyType(part),
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },
@@ -21,10 +22,11 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       linearDamping: 0.06,
       angularDamping: 0.12,
     });
-    body.createFixture(part.round ? new Circle(part.w / (2 * PPM)) : new Box(part.w / (2 * PPM), part.h / (2 * PPM)), {
-      isSensor: part.signal === 'sensor' && part.sensorMode !== 'limit' && part.sensorMode !== 'pressure',
-      ...material,
-    });
+    const shape =
+      proxy.shape === 'circle'
+        ? new Circle(proxy.radius / PPM)
+        : new Box(proxy.width / (2 * PPM), proxy.height / (2 * PPM));
+    body.createFixture(shape, { isSensor: sensorFixture(part), ...material });
     const axle = prepareMechanism({ world, body, model, spec: part, ppm: PPM });
     if (part.transmission) return { model, body, axle };
     return { model, body };

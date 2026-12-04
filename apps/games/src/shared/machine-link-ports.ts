@@ -26,7 +26,7 @@ export function resolveLinkPorts(link: Link, parts: Parts): ResolvedLinkPorts | 
   };
   switch (link.type) {
     case 'wire':
-      return pair('signal-out', 'signal-in', 'wire');
+      return pair('signal-out', link.targetPort ?? 'signal-in', 'wire');
     case 'gear':
     case 'belt':
       return pair('axle', 'axle', link.type);

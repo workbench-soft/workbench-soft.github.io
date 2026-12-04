@@ -5,6 +5,7 @@ import type { Command } from '../src/shared/machine-commands.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import { generatedAdmissionIssue } from './machine-generated-admission.ts';
 
 export async function transportRoom(
   session: MachineRoomSession,
@@ -12,10 +13,16 @@ export async function transportRoom(
   hooks: RunHooks,
   reset: (next: RoomRecord) => Promise<void>,
   actor?: string,
+  admit = generatedAdmissionIssue,
 ): Promise<boolean> {
   const { record, sim } = session;
   if (msg.t === 'level' && isLevel(msg.level)) {
     const level = msg.level;
+    const admissionIssue = await admit(level);
+    if (admissionIssue) {
+      hooks.broadcast({ t: 'notice', message: admissionIssue });
+      return true;
+    }
     const design = level === -1 ? seed() : levelBlueprint(level);
     await reset({ ...record, level, design, rev: record.rev + 1, won: false });
   } else if (msg.t === 'reset') {

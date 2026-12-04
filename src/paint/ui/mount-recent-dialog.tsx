@@ -8,7 +8,7 @@ import type { RecentDialogPort } from './recent-dialog-types';
 
 function mount(port: RecentDialogPort) {
   const legacy = document.getElementById('recoveryPanel');
-  if (!(legacy instanceof HTMLDialogElement) || legacy.open || !port.rows?.recovery) return;
+  if ((legacy instanceof HTMLDialogElement && legacy.open) || !port.rows?.recovery) return;
   const parking = document.createElement('div');
   parking.hidden = true;
   const body = document.createElement('div');
@@ -32,8 +32,9 @@ function mount(port: RecentDialogPort) {
     root.unmount();
     return;
   }
+  port.rows.recovery.claimReact();
   parking.append(body);
-  legacy.remove();
+  legacy?.remove();
   document.body.append(parking, host);
   store.setState(port.rows.getState());
   show(false);

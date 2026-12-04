@@ -1,5 +1,6 @@
 import { RopeJoint, type World } from 'planck';
 import { PARTS, type Link } from './machine.ts';
+import { effectiveWinch } from './machine-winch-settings.ts';
 import { winchUpdater } from './machine-winch-physics.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
@@ -29,7 +30,7 @@ export function connectRopes(world: World, entries: Entry[], links: Link[]) {
     if (spec) {
       const anchor = byId.get(endpoints[0].id)!;
       const load = byId.get(endpoints[1].id)!;
-      update.push(winchUpdater(anchor.body, load.body, spec, link.length));
+      update.push(winchUpdater(anchor.body, load.body, effectiveWinch(anchor.model, spec), link.length));
     }
     used.add(endpoints[0].id);
   }

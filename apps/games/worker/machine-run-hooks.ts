@@ -13,5 +13,8 @@ export const TIMEOUT_NOTICE = {
 
 export function reportOverload(pendingTicks: number, hooks: RunHooks) {
   console.warn('KINETIC_RUN_OVERLOAD', { pendingTicks });
-  hooks.broadcast({ t: 'notice', message: 'Simulation paused due to server overload. Resume or simplify the machine.' });
+  hooks.broadcast({
+    t: 'notice',
+    message: 'Simulation paused due to server overload. Resume or simplify the machine.',
+  });
 }

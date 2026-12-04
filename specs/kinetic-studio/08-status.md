@@ -147,6 +147,255 @@ inspector/mission evidence and acceptance. The hoist uses a taut cable,
 rope sag is illustrative rather than collision-enabled, and the clutch
 is a binary coupling that can impart an engagement impulse.
 
+### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
+
+Ниже подтверждённые merged slices W04 (#382), с успешным PR CI:
+
+| PR   | Реализованный slice                                                                           |
+| ---- | --------------------------------------------------------------------------------------------- |
+| #517 | Momentary contact sensor; legacy optical latch preserved                                      |
+| #529 | Pressure/limit switches, XOR/NAND/NOR                                                         |
+| #555 | Immediate relay, fixed timer presets and reset                                                |
+| #559 | Clock, edge, pulse, toggle, counter, debounce                                                 |
+| #565 | Material-selective magnets and directional air fields                                         |
+| #573 | Triggered hamster and two authored challenges                                                 |
+| #578 | Four field training and combined missions                                                     |
+| #581 | Persisted adjustable delay and initial manual switch                                          |
+| #583 | Authoritative live switch commands, tick journal, checkpoint replay                           |
+| #604 | Explicit one-tick feedback register, combinational cycle rejection                            |
+| #609 | Three electrical training missions                                                            |
+| #613 | Named SET/RESET ports, persistence and reset-priority latch                                   |
+| #618 | Fan-out bound, endpoint highlight, diagnostics, seeded DAG verification                       |
+| #622 | Field inspector, causal acceptance regressions, desktop/mobile browser switch/reconnect/reset |
+
+Все 14 PR подтверждены merged. Для #618: Games/Edge/Lint/build/browser
+успешны; финальный PR head `e75440ba8c1603a531ef0078fcc080922592b9b1`.
+Cumulative main SHA `6340b2a16dc3128259c0a601a8bdaa438fa9740c`:
+[deploy run 47215619992](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47215619992/job/144645128679)
+и [deploy run 47215620106](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47215620106/job/144644852624)
+успешны. Девять новых authored missions (2 hamster, 4 fields, 3 electrical);
+порядок опубликованных ID сохранён.
+
+Ограничения: fan-out 16, live switch journal 256 событий на run;
+pressure threshold 2 кг, fixed clock/pulse/counter/debounce presets,
+reset priority SET/RESET, поля с фиксированными профилями материала и
+силы. Это игровая модель, не CFD. #622 merged, final PR head `0fd5a4ca78779980b7ad6620fafcf77b49849081`;
+[Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs) job 144645411044,
+Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
+Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
+[Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
+Проверка live production на реальном устройстве
+не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
+последних runtime изменений.
+
+### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
+
+Confirmed merged slices of #380 (PR Games and browser checks passed):
+
+- #516: versioned blueprint schema and legacy migration.
+- #519/#531: stable-ID physics events and ordered goal evidence.
+- #541/#569/#577: shared typed signal, axle, cable and spring ports.
+- #557/#556/#558/#564: physical parameter validation, run lifecycle,
+  mechanism preparation and fixed tick stages.
+- #582/#584/#586: observed signal reads and native transmission load evidence.
+- #592: timed sequences, duration and alternative evidence routes.
+- #614/#617/#621: authored validation, mission/reference revision hashes and
+  deterministic authoritative reference corpus.
+- #602/#624/#629/#633: editable mechanical parameters, validated persistence,
+  compatible signatures and multi-parameter inspector.
+- #636: version-aware authored progress identity and compatibility contract.
+- #638/#639: versioned episode diagnostics, failure reproduction recipes,
+  bounded closed-event durations and explicit delivery tolerances.
+- #641: numerical free fall, rebound, friction, density, CCD and 100 resets.
+
+Recent exact evidence (Games / browser PR run IDs):
+
+- #629: 47217115245 / 47217115200; merge
+  `dd078b8674fdcca7c762f9503e49b08b7d731302`; push Games 47218144485
+  and Pages 47218144547 success.
+- #633: 47218401837 / 47218402183; merge
+  `be40c699ecf02a75c1f6d2257e85fb43e59501ba`; push Games 47218716000
+  and Pages 47218716264 success.
+- #636: 47218804933 / 47218804709; PR Pages 47218804817 success;
+  merge `63086b49560ef1a9e339f35d612eafe38f2845f9`; push Games
+  47219121347 and Pages 47219121175 success.
+- #638: 47218959055 / 47218958408; merge
+  `c51a7d92b1a1417fea3f3c08e781d5f242a0b758`.
+- #639: 47219865083 / 47219864280; merge
+  `ef70f89f84b45f17bfcf4d447a2f5ec753ef9179`.
+- #641: 47219900938 / 47219901042; merge
+  `7d07477fcad50a6904e124caa3e605cfa6c49733`.
+
+Further merged slices (Games / browser PR run IDs):
+
+- #644: 12-axle chain, load and rope stability; 47220543438 / 47220543240;
+  merge `de2fd68161507457ff47c4e9ecc06e143f91237b`.
+- #646: actual native body/constraint counts; 47220890697 / 47220890624;
+  merge `756fab2322e302b8cffacec93fb07083d2ef2d09`.
+- #648: catalog geometry/material/port/parameter metadata and effective
+  inspector settings; 47221682903 / 47221682929;
+  merge `ebb576585cc51a2876c932cc7d49ff6604031c7d`.
+- #649: conservative resource reservations and pre-run guard;
+  47222030441 / 47222030430; merge `1206aef35564b6c2e233bcaf2ef7863dccae14b8`.
+- #651: mechanism actions and orientation; 47222154280 / 47222154377;
+  merge `b159672f5dbcb8fbb47e421b91396958ac35907b`.
+- #652: authored example coverage index, including missing kinds;
+  47222454814 / 47222454858; merge `7cf8188513ecfd24ba070046227869533833bc47`.
+- #654: all instance parameter protocol/backup/receipt/hash acceptance;
+  47222628478 / 47222628519; merge `0ee78ec13c08b698b973032db227a9978ddb6485`.
+- #655: legacy Gravity/Remix/Power reference verification contract;
+  47222995368 / 47222995251; merge `62911e42dc5bb1da99faa2c5fea75f80522b84f9`.
+
+Additional confirmed W02 slices (Games / browser PR run IDs):
+
+- #657: committed geometry overlap advisory; 47224745143 / 47224744794;
+  merge `a6742f5ef41d903d7047bbeb25ae409170096522`.
+- #661: exact powered interaction and locked route IDs;
+  47225337232 / 47225337090; merge `18587fc4c17f031352dd9fdcfe30b2a16f3c4312`.
+- #662: reference recipe bound to published rules;
+  47225494840 / 47225494856; merge `c3085b1a5b8740e73c147fc748e4f9553b270b3c`.
+- #663: caller snapshot across asynchronous hashes;
+  47225868419 / 47225868773; merge `451160e693012514de94643e59e7028008ef2eee`.
+- #664: atomic reference revision capture;
+  47226097509 / 47226097541; merge `8b8050c32ab145b71ff90061c2c9577ee5ab59ac`.
+- #666: named SET/RESET recipe ports;
+  47226514294 / 47226514209; merge `d08a38e65b453507cfadb1963a4a63c2ba38dc1b`.
+- #668: authoritative named-port acceptance fixture;
+  47226801784 / 47226801722; merge `7cef5cada1e621281660010ab9f80f3a5e0fa986`.
+- #669: reject reference-only evidence IDs;
+  47227142030 / 47227142068; PR Pages 47227142018;
+  merge `5d587d98d31fa4567772d4214d5c9111859ec919`.
+- #670: opt-in single-instance logical evidence roles;
+  47228136907 / 47228136921; PR Pages 47228137024;
+  merge `479a7401769d359eaf00246411742532821801ee`.
+- #672: contact and powered route role resolution;
+  47228529996 / 47228530288; PR Pages 47228530161;
+  merge `f110c27107ddf67dbc91dfdfc9cf5f6a2f690469`.
+
+Confirmed cumulative post-merge workflows (Games / Pages):
+
+- #641: 47220320450 / 47220320398 (includes #638 and #639).
+- #646: 47221474697 / 47221475146.
+- #648: 47221957954 / 47221957949.
+- #651: 47222492594 / 47222492584 (includes #649).
+- #654: 47223065870 / 47223065764.
+- #655: 47223329983 / 47223329998.
+- #657: 47225106680 / 47225106639.
+- #662: 47225749758 / 47225749768 (includes #661).
+- #663: 47226118375 / 47226118364.
+- #664: 47226315583 / 47226315662.
+- #666: 47226737564 / 47226737566.
+- #668: 47227033808 / 47227033724.
+- #669: 47227514326 / 47227514439.
+- #670: Pages 47228652741 passed; Games 47228652668 cancelled.
+  #672 Pages 47228843485 and cumulative Games 47228843600 passed.
+
+Further verified W02 merges (Games / browser PR run IDs):
+
+- #674: exact installed mechanical paths; 47228776444 / 47228776258
+  (browser rerun passed); merge `b3ad342f834c3a15f6d2a90a495c1af10361daff`.
+- #679: independent observed low-signal episodes and V3 diagnostics;
+  47229669484 / 47229669643, Pages 47229669718; merge
+  `b7cd60090d01853fcda4b6f28daf4eb270e511e0`.
+- #682: authoritative low-state reference and replay acceptance;
+  47229835141 / 47229834834, Pages 47229834948; merge
+  `2fa7ad2e1705827e711e225e0343e7e1f5f906f1`.
+- #684: 240-part signal benchmark; 47230101189 / 47230101197;
+  merge `79037672f2d14f8a57031a2e59b9bab15c4d1cc2`.
+  Runner p95 physics 0.137 ms, high query 0.010 ms, combined 0.028 ms.
+- #687: five material examples; 47230469727 / 47230469854;
+  merge `a3ee0e77eed67ab578695ad29ac2a964015a7da8`.
+- #691/#693/#695/#698: logic, timing, support and transmission examples;
+  cumulative 47231662399 / 47231662217 passed, merge
+  `14bc1ccb76c5d6b2c90b2cb99b69e0c828539641`.
+- #699: pressure/contact/limit sensor examples; 47232000089 / 47232000216;
+  merge `58256bf74b328b143d87863589249afe92462955`.
+- #702/#704: passive, field, payload and reverse belt examples;
+  cumulative 47232461794 / 47232461730 passed, merge
+  `e309fe37d6be4363b72d2f82ef390b558bcd45df`.
+- #706: final motor/carriage examples and strict no-missing-kind CI gate;
+  47232902483 / 47232902506 passed; merge
+  `5c73c3f56806d0b47718b3d995522571435ddff0`.
+  109/109 registered kinds, 928/928 tests in 183 files.
+
+Confirmed cumulative main Games / Pages:
+
+- #672: 47228843600 / 47228843485.
+- #679: 47229945571 / 47229945450.
+- #699: 47232206704 / 47232206701.
+- #704: 47232756243 / 47232756201.
+- #706: 47233135523 / 47233135506.
+
+Stacked merges preserved append-only authored IDs. Earlier cancelled or
+pending dependency checks are not reported as individually successful.
+
+Further W02 verified merges (Games / browser PR runs):
+
+- #707: undeclared evidence roles fail closed; 47233106811 / 47233106863;
+  merge `733dea9c5a10b1965078d542208820078cd0e252`.
+- #711: strict 300-seed generated reference regression;
+  47234781012 / 47234780987; merge
+  `43868fe60563c1fda9dcdc472674bc1d51610276`.
+- #715: bounded generated admission for room level changes and private
+  forks; 47235005023 / 47235005056; merge
+  `8c1dcb9b0c1a80d6a9d7ac527ee5c09f21f5f21f`.
+- #720: signed rotational power reader; 47235264311 / 47235264123;
+  merge `50cbbcdc48c2b67b905fb87aca64cb8f888d34af`.
+- #723: directed power goal events, separate capacity and V4 diagnostics;
+  47235882563 / 47235882482; merge
+  `91723fed7ef524c040538d8b2f44483b22dadb4d`.
+
+Cumulative main Games / Pages runs passed:
+
+- #707: 47233400634 / 47233400568.
+- #711: 47235027360 / 47235027336.
+- #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
+
+Acceptance and ownership boundaries:
+
+- M01: versioned catalog metadata, native collision geometry, typed ports,
+  validated parameters, editor actions and run lifecycle implemented.
+  Resource reservation counts auxiliary bodies and potential joints;
+  actual world counts are measured. The 720/720 caps preserve the
+  existing 240-part/240-link envelope, not a measured device benchmark.
+  All 109 registered kinds have authored examples; strict CI coverage
+  gate #706 rejects missing kinds.
+  Actual per-kind audio mapping and localized text need W08/W13 review.
+- M02: fixed-step solver, numerical material tests, CCD, 12-axle chain,
+  loaded rope and 100 reset acceptance passed. Pre-run overlap warning
+  #657 passed CI and is advisory for committed geometry.
+  Finite-state/force and collision-exemption regressions remain ongoing
+  requirements as W03/W04 extend the catalogue.
+- C04: current authored corpus verified twice through the authoritative
+  solver; first 100 published seeds in each of the three legacy
+  generated namespaces verified with strict regression coverage. Stable seed ranges and authored IDs preserved.
+  Versioned failure recipes include bounded episode traces. Exact
+  ID/port evidence supports ordered routes, duration and forbidden
+  events. Named SET/RESET recipes and single-instance editable roles
+  now have authoritative acceptance tests using player UUIDs; roles
+  also resolve in exact contact/powered routes. V3 low-input evidence
+  and installed intermediate rotor paths are verified. Multiple same-kind
+  editable roles remain unsupported. Measured directed rotational power
+  is available for gear/belt axle evidence with isolated V4 diagnostics;
+  linear power measurement is not implemented.
+  Legacy kind-based goals still exist. Their migration
+  must preserve historical mission behavior and completion credit.
+  Server generated level selection and private fork require reference
+  verification (#715). Remaining offline/publication paths and V2 generator
+  integration require W06/W12.
+  Bounded alternative search and custom authoring validation remain
+  dependent on W06/W12.
+- W09/W10: parameter signatures, edit envelopes, room/backup schemas
+  and checkpoint compatibility share validation and tested roundtrips.
+  Authored progress identity is not a persisted credit migration or
+  historical solver implementation. Integrate with durable progress.
+- Production: the cumulative workflow runs above passed; manual
+  production/device acceptance and final cumulative deployment
+  remain unverified.
+
+W02 remains PARTIAL. Do not close #380 until the open normative criteria
+and relevant integration/production acceptance are verified.
+
 ## Что остаётся
 
 | Пакет | Статус  | Следующие обязательные результаты                                   |
@@ -154,7 +403,7 @@ is a binary coupling that can impart an engagement impulse.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | Полная электрическая/пневматическая/field механика и тесты          |
+| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
