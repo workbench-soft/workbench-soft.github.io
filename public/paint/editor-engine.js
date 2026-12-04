@@ -25,7 +25,7 @@ import { validText } from './modules/text-metadata.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
-import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
+import { createDocumentRevisions, createLayerFactory, hasLayerRoom, countRetainedLayerPixels } from './modules/document-model.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
@@ -304,16 +304,10 @@ function prepareEdit() {
   replaceActive({ canvas });
   return before;
 }
-function currentLayerPixels() {
-  const surfaces = new Set(
-    layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
-  );
-  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
-}
 function layerRoom() {
   if (
     !hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels) ||
-    currentLayerPixels() + image.width * image.height > maxLayerPixels
+    countRetainedLayerPixels(layers, rasterTransforms.retained) + image.width * image.height > maxLayerPixels
   ) {
     say('Layer limit reached for this canvas size.');
     return false;
