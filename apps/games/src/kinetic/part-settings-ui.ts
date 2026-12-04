@@ -11,6 +11,7 @@ import { locked } from '../shared/machine-levels.ts';
 import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { buttonPanel } from './button-controls-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const editable = (s: EditorState, part: Part) =>
@@ -58,6 +59,13 @@ function setting(s: EditorState, part: Part, parameter: InstanceParameter, index
 
 export function updatePartSettings(s: EditorState) {
   const part = s.design.parts.find((p) => p.id === s.selected);
+  if (part?.kind === 'manualButton') {
+    const { key, panel } = buttonPanel(s, part.id);
+    if (rendered.get(s) === key) return;
+    render(panel, el('part-settings-panel'));
+    rendered.set(s, key);
+    return;
+  }
   const all = part ? instanceParameters(part.kind) : [];
   const parameters = all.filter((p) => p.kind !== 'number' || s.level === -1);
   if (!part || !parameters.length) {

@@ -3,6 +3,7 @@ import { copyPart } from './machine-part-settings.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
 import { validRopeLength } from './machine-rope-rules.ts';
+import { MAX_HOSE_LENGTH } from './machine-pneumatic-profile.ts';
 
 export const BLUEPRINT_SCHEMA_VERSION = 1;
 export type BlueprintRecord = { schemaVersion: typeof BLUEPRINT_SCHEMA_VERSION; design: Blueprint };
@@ -32,6 +33,7 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
       type === 'gear' ||
       type === 'belt' ||
       type === 'rack' ||
+      (type === 'hose' && length >= 12 && length <= MAX_HOSE_LENGTH) ||
       ((type === 'rope' || isHoistType(type)) && validRopeLength(length)))
   );
 }

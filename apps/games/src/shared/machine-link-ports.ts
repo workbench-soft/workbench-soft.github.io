@@ -25,6 +25,8 @@ export function resolveLinkPorts(link: Link, parts: Parts): ResolvedLinkPorts | 
     return from && to ? { linkId: link.id, from, to } : undefined;
   };
   switch (link.type) {
+    case 'hose':
+      return pair('air-out', 'air-in', 'pneumatic');
     case 'wire':
       return pair('signal-out', link.targetPort ?? 'signal-in', 'wire');
     case 'gear':

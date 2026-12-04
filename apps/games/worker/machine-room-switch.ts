@@ -1,6 +1,6 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
-import { applySwitchEvent, MAX_SWITCH_EVENTS } from '../src/shared/machine-run-switch-events.ts';
+import { applySwitchEvent, MAX_SWITCH_EVENTS, validSwitchTarget } from '../src/shared/machine-run-switch-events.ts';
 import { saveCheckpoint } from './machine-checkpoint-storage.ts';
 import { restoreSwitchEvents, runSwitchEvents } from './machine-switch-journal.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
@@ -29,9 +29,9 @@ export async function commitRunSwitch(
     record.won
   )
     return false;
-  const part = sim.live.find((p) => p.id === msg.id && p.kind === 'manualSwitch');
-  if (!part) return false;
-  if ((part.switchOn ?? false) === msg.on) return true;
+  const part = sim.live.find((p) => p.id === msg.id);
+  if (!part || !validSwitchTarget(part, msg.on)) return false;
+  if (part.kind === 'manualSwitch' && (part.switchOn ?? false) === msg.on) return true;
   if (journal.length >= MAX_SWITCH_EVENTS) return false;
   const resume = sim.running;
   sim.stop();

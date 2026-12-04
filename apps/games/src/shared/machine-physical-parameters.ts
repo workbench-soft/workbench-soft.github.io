@@ -1,4 +1,5 @@
 import type { PartSpec } from './machine-materials.ts';
+import { fluidSpecError } from './machine-fluid-parameters.ts';
 
 export const PHYSICAL_PARAMETER_VERSION = 1;
 export const MATERIAL_DEFAULTS = { density: 1, friction: 0.45, restitution: 0.18 } as const;
@@ -34,6 +35,8 @@ function inRange(name: Parameter, value: unknown): boolean {
 }
 
 export function physicalSpecError(spec: PartSpec): string | undefined {
+  const fluidIssue = fluidSpecError(spec);
+  if (fluidIssue) return fluidIssue;
   for (const name of ['w', 'h'] as const) {
     if (!inRange(name, spec[name])) return name;
   }

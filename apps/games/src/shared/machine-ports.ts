@@ -3,6 +3,7 @@ import { LIMIT, PARTS, type Kind } from './machine.ts';
 import { cablePorts, type CablePort } from './machine-cable-ports.ts';
 import { springPort, type SpringPort } from './machine-spring-ports.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
+import { pneumaticPorts, type PneumaticPort } from './machine-pneumatic-ports.ts';
 
 export const PORT_SCHEMA_VERSION = 1;
 export const SIGNAL_FAN_OUT = 16;
@@ -23,13 +24,13 @@ export type RackPort = Readonly<{
   direction: 'bidirectional';
   capacity: 1;
 }>;
-export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort | RackPort;
+export type PartPort = SignalPort | MechanicalPort | CablePort | SpringPort | RackPort | PneumaticPort;
 
 // IDs are stable within a part, not globally unique. Named latch ports are
 // persisted explicitly; ordinary signal links retain implicit endpoints.
 export function signalInputCapacity(kind: Kind): number {
   const signal = PARTS[kind].signal;
-  if (!signal || signal === 'sensor' || signal === 'clock' || signal === 'manual') return 0;
+  if (!signal || signal === 'sensor' || signal === 'clock' || signal === 'manual' || signal === 'button') return 0;
   if (signal === 'setReset') return 2;
   if (signal === 'register' || signal === 'not' || PARTS[kind].timerTicks !== undefined || isStatefulSignal(signal))
     return 1;
@@ -58,5 +59,5 @@ export function partPorts(kind: Kind): readonly PartPort[] {
   const channel = mechanicalChannel(kind);
   if (channel) ports.push({ id: 'axle', channel, direction: 'bidirectional' });
   if (PARTS[kind].rack) ports.push({ id: 'rack', channel: 'gear', direction: 'bidirectional', capacity: 1 });
-  return [...ports, ...cablePorts(kind), springPort(kind)];
+  return [...ports, ...cablePorts(kind), springPort(kind), ...pneumaticPorts(kind)];
 }

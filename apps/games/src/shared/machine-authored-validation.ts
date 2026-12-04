@@ -6,6 +6,7 @@ import { validReferenceWire } from './machine-reference-wire.ts';
 import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
+import { referenceInputEvents } from './machine-reference-inputs.ts';
 
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
 const coordinate = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD;
@@ -59,7 +60,7 @@ export function authoredMissionIssue(puzzle: Authored): string | undefined {
   if (!bounded(level.budget) || level.parts.length + solution.length > LIMIT) return 'invalid part budget';
   if (!level.goals.length || level.goals.length > LIMIT) return 'invalid goals';
   if (level.completion !== undefined && level.completion !== 'accumulate') return 'invalid completion policy';
-  for (const limit of [level.wires, level.transmissions, level.ropes, level.springs]) {
+  for (const limit of [level.wires, level.transmissions, level.ropes, level.springs, level.hoses]) {
     if (limit !== undefined && !bounded(limit)) return 'invalid connection budget';
   }
   const ids = new Set<string>();
@@ -82,6 +83,7 @@ export function authoredMissionIssue(puzzle: Authored): string | undefined {
   }
   if (solutionWires.length > LIMIT) return 'too many reference connections';
   const referenceParts = [...level.parts, ...solution];
+  if (!referenceInputEvents(puzzle.solutionEvents, referenceParts)) return 'invalid reference input events';
   for (const wire of solutionWires) {
     if (!validReferenceWire(wire, referenceParts)) return 'invalid reference connection';
   }

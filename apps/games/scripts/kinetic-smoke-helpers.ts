@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import type { Page, WebSocket } from 'playwright';
+
+export const connected = (page: Page) =>
+  page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+export const pressure = (page: Page, value: number) =>
+  page.waitForFunction(
+    (text) => (' ' + document.getElementById('signal-state')?.textContent).includes(' ' + text),
+    value + ' kPa',
+  );
+export async function until(check: () => boolean, message: string) {
+  const end = Date.now() + 15000;
+  while (!check() && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.ok(check(), message);
+}
+export async function place(page: Page, kind: string, name: string, x: number, y: number) {
+  await page.locator('[data-kind="' + kind + '"]').click();
+  await page.locator('#place-center').click();
+  const option = page.locator('#part-picker option').filter({ hasText: name });
+  await option.waitFor({ state: 'attached' });
+  const id = await option.getAttribute('value');
+  assert.ok(id);
+  await page.locator('#part-picker').selectOption(id);
+  const precise = page.locator('#precise-panel details');
+  if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
+  await page.locator('#precise-x').fill(String(x));
+  await page.locator('#precise-y').fill(String(y));
+  await page.locator('#apply-pose').click();
+  await page.waitForFunction(
+    (expected) =>
+      Number(document.getElementById('pos-x')?.textContent) === expected.x &&
+      Number(document.getElementById('pos-y')?.textContent) === expected.y,
+    { x, y },
+  );
+  return id;
+}
+export async function link(page: Page, from: string, to: string) {
+  const count = (await page.locator('#hose-count, #wire-count').allTextContents()).reduce(
+    (sum, text) => sum + Number.parseInt(text),
+    0,
+  );
+  await page.locator('#part-picker').selectOption(from);
+  await page.locator('#connect-selected').click();
+  await page.locator('#part-picker').selectOption(to);
+  await page.locator('#connect-selected').click();
+  await page.locator('#connection-status').waitFor({ state: 'hidden' });
+  await page.waitForFunction(
+    (expected) =>
+      Array.from(document.querySelectorAll('#hose-count, #wire-count')).reduce(
+        (sum, element) => sum + Number.parseInt(element.textContent ?? '0'),
+        0,
+      ) === expected,
+    count + 1,
+  );
+}
+export async function switchTo(page: Page, on: boolean) {
+  await page.locator('#part-setting').selectOption(on ? '1' : '0');
+  await page.getByRole('button', { name: 'Set switch', exact: true }).click();
+}
+
+export function watchPositions(page: Page) {
+  const positions = new Map<string, number>();
+  const observe = (socket: WebSocket) =>
+    socket.on('framereceived', ({ payload }) => {
+      const message = JSON.parse(String(payload)) as {
+        t: string;
+        live?: ([string, number, number, number] | { id: string; x: number })[];
+      };
+      if (message.t === 'frame' || message.t === 'state')
+        for (const pose of message.live ?? [])
+          positions.set(Array.isArray(pose) ? pose[0] : pose.id, Array.isArray(pose) ? pose[1] : pose.x);
+    });
+  page.on('websocket', observe);
+  return { positions, stop: () => page.off('websocket', observe) };
+}

@@ -14,7 +14,7 @@ describe('Kinetic implicit ports v1', () => {
       expect(new Set(ports.map((port) => port.id)).size).toBe(ports.length);
       expect(hasSignalOutput(kind)).toBe(!!spec.signal && spec.signal !== 'actuator');
       let capacity = LIMIT;
-      if (!spec.signal || spec.signal === 'sensor' || spec.signal === 'clock' || spec.signal === 'manual') capacity = 0;
+      if (!spec.signal || ['sensor', 'clock', 'manual', 'button'].includes(spec.signal)) capacity = 0;
       else if (
         spec.signal === 'register' ||
         spec.signal === 'not' ||
