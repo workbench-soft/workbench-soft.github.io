@@ -1,136 +1,1276 @@
 {
-  "schemaVersion": 1,
-  "verifiedAt": "2026-12-04T19:03:29.495138+00:00",
-  "status": "locally verified; hosted release pending publication",
-  "baseRevision": "c70a17f96b9b3489a2b39a77bd448d73cf5dadce",
-  "integratedUpstreamPullRequest": 829,
-  "implementationCommit": "066f8d1e385b319f7f551d66ad67061c242e20d3",
-  "implementationTree": "7507eefee4481b485495440ddff0fac22b523788",
-  "environment": {
-    "node": "24.22.3",
-    "pnpm": "12.16.1",
-    "playwright": "1.51.1",
-    "chromium": "134.0.6998.35",
-    "wrangler": "4.166.0"
+  "schemaVersion": 2,
+  "status": "released and production verified",
+  "verifiedAt": "2026-12-04T21:50:51.945626+00:00",
+  "initialLocalVerification": {
+    "schemaVersion": 1,
+    "verifiedAt": "2026-12-04T19:03:29.495138+00:00",
+    "status": "locally verified; hosted release pending publication",
+    "baseRevision": "c70a17f96b9b3489a2b39a77bd448d73cf5dadce",
+    "integratedUpstreamPullRequest": 829,
+    "implementationCommit": "066f8d1e385b319f7f551d66ad67061c242e20d3",
+    "implementationTree": "7507eefee4481b485495440ddff0fac22b523788",
+    "environment": {
+      "node": "24.22.3",
+      "pnpm": "12.16.1",
+      "playwright": "1.51.1",
+      "chromium": "134.0.6998.35",
+      "wrangler": "4.166.0"
+    },
+    "checks": [
+      {
+        "name": "Unit and integration tests",
+        "status": "passed",
+        "summary": "Tests  2333 passed (2333)",
+        "logSha256": "e3db2c14f8b004c481c851f9135344e2973e01dcbdf06a4cf2efad71221ea8a4"
+      },
+      {
+        "name": "Strict TypeScript and Astro",
+        "status": "passed",
+        "summary": "- 0 errors",
+        "logSha256": "cd58ca5344d0da6ab3193615440b37b082331c7402a80a4f451a14a6d3c642b3"
+      },
+      {
+        "name": "Repository formatting",
+        "status": "passed",
+        "summary": "All matched files use the correct format.",
+        "logSha256": "ae46abeeb8301dc104799c2cc306aaef97352bfb2860a6cc1b0d9abfb5b2ca0b"
+      },
+      {
+        "name": "Production build",
+        "status": "passed",
+        "summary": "949 page(s) built",
+        "logSha256": "de7bacf620de945467abf1d37fb6e5438b6166bfb6d37ca36989604815e997d3"
+      },
+      {
+        "name": "Paint-only build",
+        "status": "passed",
+        "summary": "1 page(s) built",
+        "logSha256": "d40b94e333ed46d3c064809e35277c700355c68e0702f7487ba4f202e6935e5c"
+      },
+      {
+        "name": "Standalone browser suite",
+        "status": "passed",
+        "summary": "Paint browser checks passed",
+        "logSha256": "b8681c2bc2b6c8362e2612f2a37357eee16111f330121f30c062b6a227839b76",
+        "resourceAccessibilityScans": 6,
+        "uncaughtPageErrors": 0
+      },
+      {
+        "name": "Published React browser suite",
+        "status": "passed",
+        "summary": "Paint browser checks passed",
+        "logSha256": "275077891a091184d086e71dc27b995ae31e2685e14501c6857cede8e0a0b3b0",
+        "resourceAccessibilityScans": 6,
+        "uncaughtPageErrors": 0
+      },
+      {
+        "name": "Disconnected compiled React browser suite",
+        "status": "passed",
+        "summary": "Paint browser checks passed",
+        "logSha256": "a45c89113db7d6e49c42832bcd3153ea85db34f163b1429efe0e37c4ecfe720b",
+        "resourceAccessibilityScans": 6,
+        "uncaughtPageErrors": 0
+      },
+      {
+        "name": "Frozen service installation",
+        "status": "passed",
+        "summary": "using pnpm v12.16.1",
+        "logSha256": "cfa5af79ad9a9a0f1293cf3f5f1fa326c7fc8f8183dc3aa52eb726102c40d42d"
+      },
+      {
+        "name": "Service lint, types and 44 runtime tests",
+        "status": "passed",
+        "summary": "ℹ pass 44",
+        "logSha256": "8ae5190a4baee1f29f2cc6821255934444c6337d81b6377d1efdaa228d980e0d"
+      },
+      {
+        "name": "Service build",
+        "status": "passed",
+        "summary": "node scripts/build.mjs",
+        "logSha256": "97d8a05ab7b0d68de4cdbbb1808e314fcb9948adb2bf71f71b26e0eb8ecb520e"
+      },
+      {
+        "name": "Service deployment dry run",
+        "status": "passed",
+        "summary": "--dry-run: exiting now.",
+        "logSha256": "5dcb3fc42eb92aeb71d9d29f77c1cb62dbc666eec58261bdcf57ad0aec705685"
+      },
+      {
+        "name": "Authenticated browser v1 and v2 integration",
+        "status": "passed",
+        "summary": "Versioned Paint: actual UI/service metadata",
+        "logSha256": "0d9655d8574ffc6847f7f2a94c099097d2b742e06908c8503e3f41b6c494dfb7"
+      },
+      {
+        "name": "Markdown lint",
+        "status": "passed",
+        "summary": "Summary: 0 issues in 0 files",
+        "logSha256": "fc7f4f83d603177121fdcf7bd6de0ae0458eefd19ccbb9bf9b1ef7d4a79b9c5b"
+      }
+    ],
+    "additionalChecks": [
+      "oxlint --deny-warnings passed",
+      "git diff --check passed",
+      "independent implementation, packaging and release-gate reviews found no blockers",
+      "all changed code files at most 100 physical lines"
+    ],
+    "diagnosticNotes": [
+      "One pre-existing Astro deprecation hint for BeforeUnloadEvent.returnValue; zero errors and warnings."
+    ],
+    "artifacts": {
+      "public/paint/editor-engine.js": {
+        "sha256": "e2f7c0b438de85f86b1fc8708ba8ece282fe30a466727e98b1930028294aa013",
+        "bytes": 242086,
+        "matchingBuilds": ["dist", "dist-paint"]
+      },
+      "public/paint/upscale-worker.js": {
+        "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
+        "bytes": 6509,
+        "matchingBuilds": ["dist", "dist-paint"]
+      }
+    },
+    "benchmark": {
+      "path": "paint-upscale-resources.json",
+      "candidateRuntimeHashesMatch": true
+    },
+    "scope": "Actual editor, worker, transport, resource cleanup and UI with deterministic inference assets. Real neural model quality, GPU/VRAM, physical devices and manual assistive technology remain outside this slice.",
+    "hostedCi": "not run",
+    "productionDeployment": "not performed"
   },
-  "checks": [
-    {
-      "name": "Unit and integration tests",
-      "status": "passed",
-      "summary": "Tests  2333 passed (2333)",
-      "logSha256": "e3db2c14f8b004c481c851f9135344e2973e01dcbdf06a4cf2efad71221ea8a4"
+  "integrationVerification": {
+    "commit": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+    "base": "4058a301fe09b5cc9b7330ae268b96acf26caeda",
+    "checks": {
+      "tests": {
+        "logSha256": "55a0c19e631154e532be42fcc62e2bede59e6d412db425e32de9c4fd20e0901e",
+        "status": "passed"
+      },
+      "types": {
+        "logSha256": "38852319e6f2268a33461a400485a5ece3f620fe8577c5af1d9bca966b2e3ef0",
+        "status": "passed"
+      },
+      "lint": {
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "passed"
+      },
+      "format": {
+        "logSha256": "b167d3cf1e4f9cdcbaf9decd4eee6bb6ac34ef6bf019d3c07caccfcc6b60af62",
+        "status": "passed"
+      },
+      "productionBuild": {
+        "logSha256": "470bb7539bd0d41ef8a3dca59f74b8703db97ef549b1864a3e66cc49846d691c",
+        "status": "passed"
+      },
+      "paintBuild": {
+        "logSha256": "7151789b525d7db5b4314d52462aedce4feffbdc3524729d4fea03a39c412f02",
+        "status": "passed"
+      }
     },
-    {
-      "name": "Strict TypeScript and Astro",
-      "status": "passed",
-      "summary": "- 0 errors",
-      "logSha256": "cd58ca5344d0da6ab3193615440b37b082331c7402a80a4f451a14a6d3c642b3"
+    "testFiles": 365,
+    "tests": 2435,
+    "typeErrors": 0,
+    "typeWarnings": 0,
+    "existingTypeHints": 1,
+    "productionPages": 949,
+    "paintPages": 1,
+    "assets": {
+      "public/paint/editor-engine.js": {
+        "bytes": 245496,
+        "gzipBytes": 84779,
+        "sha256": "83e5cb73303e35152c96dcc3553dc93286e083c7b6d47f4338afd6823b06cd30",
+        "matchingBuilds": ["dist", "dist-paint"]
+      },
+      "public/paint/upscale-worker.js": {
+        "bytes": 6509,
+        "gzipBytes": 2940,
+        "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
+        "matchingBuilds": ["dist", "dist-paint"]
+      }
     },
-    {
-      "name": "Repository formatting",
-      "status": "passed",
-      "summary": "All matched files use the correct format.",
-      "logSha256": "ae46abeeb8301dc104799c2cc306aaef97352bfb2860a6cc1b0d9abfb5b2ca0b"
-    },
-    {
-      "name": "Production build",
-      "status": "passed",
-      "summary": "949 page(s) built",
-      "logSha256": "de7bacf620de945467abf1d37fb6e5438b6166bfb6d37ca36989604815e997d3"
-    },
-    {
-      "name": "Paint-only build",
-      "status": "passed",
-      "summary": "1 page(s) built",
-      "logSha256": "d40b94e333ed46d3c064809e35277c700355c68e0702f7487ba4f202e6935e5c"
-    },
-    {
-      "name": "Standalone browser suite",
-      "status": "passed",
-      "summary": "Paint browser checks passed",
-      "logSha256": "b8681c2bc2b6c8362e2612f2a37357eee16111f330121f30c062b6a227839b76",
-      "resourceAccessibilityScans": 6,
-      "uncaughtPageErrors": 0
-    },
-    {
-      "name": "Published React browser suite",
-      "status": "passed",
-      "summary": "Paint browser checks passed",
-      "logSha256": "275077891a091184d086e71dc27b995ae31e2685e14501c6857cede8e0a0b3b0",
-      "resourceAccessibilityScans": 6,
-      "uncaughtPageErrors": 0
-    },
-    {
-      "name": "Disconnected compiled React browser suite",
-      "status": "passed",
-      "summary": "Paint browser checks passed",
-      "logSha256": "a45c89113db7d6e49c42832bcd3153ea85db34f163b1429efe0e37c4ecfe720b",
-      "resourceAccessibilityScans": 6,
-      "uncaughtPageErrors": 0
-    },
-    {
-      "name": "Frozen service installation",
-      "status": "passed",
-      "summary": "using pnpm v12.16.1",
-      "logSha256": "cfa5af79ad9a9a0f1293cf3f5f1fa326c7fc8f8183dc3aa52eb726102c40d42d"
-    },
-    {
-      "name": "Service lint, types and 44 runtime tests",
-      "status": "passed",
-      "summary": "\u2139 pass 44",
-      "logSha256": "8ae5190a4baee1f29f2cc6821255934444c6337d81b6377d1efdaa228d980e0d"
-    },
-    {
-      "name": "Service build",
-      "status": "passed",
-      "summary": "node scripts/build.mjs",
-      "logSha256": "97d8a05ab7b0d68de4cdbbb1808e314fcb9948adb2bf71f71b26e0eb8ecb520e"
-    },
-    {
-      "name": "Service deployment dry run",
-      "status": "passed",
-      "summary": "--dry-run: exiting now.",
-      "logSha256": "5dcb3fc42eb92aeb71d9d29f77c1cb62dbc666eec58261bdcf57ad0aec705685"
-    },
-    {
-      "name": "Authenticated browser v1 and v2 integration",
-      "status": "passed",
-      "summary": "Versioned Paint: actual UI/service metadata",
-      "logSha256": "0d9655d8574ffc6847f7f2a94c099097d2b742e06908c8503e3f41b6c494dfb7"
-    },
-    {
-      "name": "Markdown lint",
-      "status": "passed",
-      "summary": "Summary: 0 issues in 0 files",
-      "logSha256": "fc7f4f83d603177121fdcf7bd6de0ae0458eefd19ccbb9bf9b1ef7d4a79b9c5b"
+    "changedCodeFiles": 66,
+    "maximumChangedCodeFileLines": 95,
+    "gzipMeasurement": {
+      "implementation": "Python gzip.compress",
+      "compressionLevel": 9,
+      "mtime": 0,
+      "zlibVersion": "1.3.2"
     }
-  ],
-  "additionalChecks": [
-    "oxlint --deny-warnings passed",
-    "git diff --check passed",
-    "independent implementation, packaging and release-gate reviews found no blockers",
-    "all changed code files at most 100 physical lines"
-  ],
-  "diagnosticNotes": [
-    "One pre-existing Astro deprecation hint for BeforeUnloadEvent.returnValue; zero errors and warnings."
-  ],
-  "artifacts": {
-    "public/paint/editor-engine.js": {
-      "sha256": "e2f7c0b438de85f86b1fc8708ba8ece282fe30a466727e98b1930028294aa013",
-      "bytes": 242086,
-      "matchingBuilds": ["dist", "dist-paint"]
+  },
+  "releaseVerification": {
+    "pullRequest": 837,
+    "pullRequestUrl": "https://github.com/workbench-soft/workbench-soft.github.io/pull/837",
+    "sourceHead": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+    "baseRevision": "4058a301fe09b5cc9b7330ae268b96acf26caeda",
+    "mergedRevision": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+    "mergedTree": "0103aba4e28639b21abe9da27761fc677ee50d51",
+    "hostedCi": {
+      "schema": 1,
+      "observed_at_utc": "2026-12-04 21:45:38 UTC",
+      "repository": "workbench-soft/workbench-soft.github.io",
+      "pull_request": {
+        "number": 837,
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/pull/837",
+        "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+        "base_sha": "4058a301fe09b5cc9b7330ae268b96acf26caeda",
+        "state": "open",
+        "draft": false,
+        "mergeable": true,
+        "mergeable_state": "clean"
+      },
+      "workflow_runs": [
+        {
+          "id": 47430973290,
+          "name": "Pages",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973290",
+          "event": "pull_request",
+          "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:40:57Z",
+          "updated_at": "2026-12-04T21:42:14Z",
+          "jobs": [
+            {
+              "id": 145383849835,
+              "name": "build",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973290/job/145383849835",
+              "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:40:59Z",
+              "completed_at": "2026-12-04T21:42:14Z"
+            },
+            {
+              "id": 145383850357,
+              "name": "checks",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973290/job/145383850357",
+              "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:40:59Z",
+              "completed_at": "2026-12-04T21:41:54Z"
+            }
+          ]
+        },
+        {
+          "id": 47430973539,
+          "name": "Paint browser quality",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973539",
+          "event": "pull_request",
+          "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:40:57Z",
+          "updated_at": "2026-12-04T21:45:18Z",
+          "jobs": [
+            {
+              "id": 145383849684,
+              "name": "browser",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973539/job/145383849684",
+              "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:40:59Z",
+              "completed_at": "2026-12-04T21:45:18Z"
+            }
+          ]
+        },
+        {
+          "id": 47430973508,
+          "name": "Paint service",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973508",
+          "event": "pull_request",
+          "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:40:57Z",
+          "updated_at": "2026-12-04T21:42:01Z",
+          "jobs": [
+            {
+              "id": 145383849113,
+              "name": "browser",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973508/job/145383849113",
+              "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:40:59Z",
+              "completed_at": "2026-12-04T21:42:00Z"
+            },
+            {
+              "id": 145383849970,
+              "name": "check",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47430973508/job/145383849970",
+              "head_sha": "f32949e4d502fee4e614ee4c72f16f8a5d325269",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:41:00Z",
+              "completed_at": "2026-12-04T21:41:27Z"
+            }
+          ]
+        }
+      ],
+      "reviews": [],
+      "requested_reviewers": [],
+      "requested_teams": []
     },
-    "public/paint/upscale-worker.js": {
-      "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
-      "bytes": 6509,
-      "matchingBuilds": ["dist", "dist-paint"]
+    "deployments": {
+      "schema": 1,
+      "observed_at_utc": "2026-12-04 21:50:18 UTC",
+      "repository": "workbench-soft/workbench-soft.github.io",
+      "pull_request": 837,
+      "release_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+      "current_main_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+      "workflow_runs": [
+        {
+          "id": 47431767833,
+          "name": "Pages",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833",
+          "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:45:55Z",
+          "updated_at": "2026-12-04T21:47:39Z",
+          "jobs": [
+            {
+              "id": 145386594670,
+              "name": "affected",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145386594670",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:45:58Z",
+              "completed_at": "2026-12-04T21:46:13Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:45:59Z",
+                  "completed_at": "2026-12-04T21:46:00Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:01Z",
+                  "completed_at": "2026-12-04T21:46:03Z"
+                },
+                {
+                  "name": "Run workbench-soft/ci/actions/affected@main",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:03Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                },
+                {
+                  "name": "Post Run workbench-soft/ci/actions/affected@main",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:46:09Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:46:09Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:46:09Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                }
+              ]
+            },
+            {
+              "id": 145386596208,
+              "name": "redeploy",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145386596208",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-04T21:45:56Z",
+              "completed_at": "2026-12-04T21:45:56Z",
+              "steps": []
+            },
+            {
+              "id": 145386751398,
+              "name": "checks",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145386751398",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:46:14Z",
+              "completed_at": "2026-12-04T21:47:18Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:46:15Z",
+                  "completed_at": "2026-12-04T21:46:16Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:16Z",
+                  "completed_at": "2026-12-04T21:46:18Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:18Z",
+                  "completed_at": "2026-12-04T21:46:20Z"
+                },
+                {
+                  "name": "Run mise x -- pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:46:20Z",
+                  "completed_at": "2026-12-04T21:47:17Z"
+                },
+                {
+                  "name": "Show formatter suggestions if checks fail",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:47:17Z",
+                  "completed_at": "2026-12-04T21:47:17Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-12-04T21:47:17Z",
+                  "completed_at": "2026-12-04T21:47:17Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-12-04T21:47:17Z",
+                  "completed_at": "2026-12-04T21:47:17Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-12-04T21:47:17Z",
+                  "completed_at": "2026-12-04T21:47:17Z"
+                }
+              ]
+            },
+            {
+              "id": 145386751404,
+              "name": "build",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145386751404",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:46:15Z",
+              "completed_at": "2026-12-04T21:47:16Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:46:15Z",
+                  "completed_at": "2026-12-04T21:46:18Z"
+                },
+                {
+                  "name": "Pull ghcr.io/actions/jekyll-build-pages:v1.0.13",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:18Z",
+                  "completed_at": "2026-12-04T21:46:23Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:23Z",
+                  "completed_at": "2026-12-04T21:46:28Z"
+                },
+                {
+                  "name": "Run actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:46:28Z",
+                  "completed_at": "2026-12-04T21:46:29Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:46:29Z",
+                  "completed_at": "2026-12-04T21:46:31Z"
+                },
+                {
+                  "name": "Count the code on GitHub",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:46:31Z",
+                  "completed_at": "2026-12-04T21:46:44Z"
+                },
+                {
+                  "name": "Build the home page",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:46:44Z",
+                  "completed_at": "2026-12-04T21:46:53Z"
+                },
+                {
+                  "name": "Build the Memories site",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-12-04T21:46:53Z",
+                  "completed_at": "2026-12-04T21:46:55Z"
+                },
+                {
+                  "name": "Build the Shuttrix pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-12-04T21:46:55Z",
+                  "completed_at": "2026-12-04T21:46:57Z"
+                },
+                {
+                  "name": "Build the Sky Altar pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-12-04T21:46:57Z",
+                  "completed_at": "2026-12-04T21:46:58Z"
+                },
+                {
+                  "name": "Build the Tripforge pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-12-04T21:46:58Z",
+                  "completed_at": "2026-12-04T21:47:00Z"
+                },
+                {
+                  "name": "Build the Lumiere pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12,
+                  "started_at": "2026-12-04T21:47:00Z",
+                  "completed_at": "2026-12-04T21:47:01Z"
+                },
+                {
+                  "name": "Build the Memoire pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-12-04T21:47:01Z",
+                  "completed_at": "2026-12-04T21:47:03Z"
+                },
+                {
+                  "name": "Build the SongCatcher pages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-12-04T21:47:03Z",
+                  "completed_at": "2026-12-04T21:47:04Z"
+                },
+                {
+                  "name": "Add the home page and the root files",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-12-04T21:47:04Z",
+                  "completed_at": "2026-12-04T21:47:04Z"
+                },
+                {
+                  "name": "Add Property Trends",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 16,
+                  "started_at": "2026-12-04T21:47:04Z",
+                  "completed_at": "2026-12-04T21:47:09Z"
+                },
+                {
+                  "name": "Run actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17,
+                  "started_at": "2026-12-04T21:47:09Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 33,
+                  "started_at": "2026-12-04T21:47:15Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 34,
+                  "started_at": "2026-12-04T21:47:15Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 35,
+                  "started_at": "2026-12-04T21:47:15Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                }
+              ]
+            },
+            {
+              "id": 145387350364,
+              "name": "deploy",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145387350364",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:47:23Z",
+              "completed_at": "2026-12-04T21:47:38Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:47:23Z",
+                  "completed_at": "2026-12-04T21:47:24Z"
+                },
+                {
+                  "name": "Run main=$(gh api \"repos/$GITHUB_REPOSITORY/commits/main\" --jq .sha)",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:47:24Z",
+                  "completed_at": "2026-12-04T21:47:25Z"
+                },
+                {
+                  "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:47:25Z",
+                  "completed_at": "2026-12-04T21:47:37Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:47:37Z",
+                  "completed_at": "2026-12-04T21:47:37Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 47431767769,
+          "name": "Paint service",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767769",
+          "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:45:55Z",
+          "updated_at": "2026-12-04T21:47:17Z",
+          "jobs": [
+            {
+              "id": 145386593610,
+              "name": "check",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767769/job/145386593610",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:45:58Z",
+              "completed_at": "2026-12-04T21:46:21Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:45:58Z",
+                  "completed_at": "2026-12-04T21:46:00Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:00Z",
+                  "completed_at": "2026-12-04T21:46:04Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:04Z",
+                  "completed_at": "2026-12-04T21:46:07Z"
+                },
+                {
+                  "name": "Run mise x -- pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:46:07Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                },
+                {
+                  "name": "Run mise run check",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:46:09Z",
+                  "completed_at": "2026-12-04T21:46:18Z"
+                },
+                {
+                  "name": "Run mise x -- pnpm build",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:46:18Z",
+                  "completed_at": "2026-12-04T21:46:18Z"
+                },
+                {
+                  "name": "Validate deployment bundle",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:46:18Z",
+                  "completed_at": "2026-12-04T21:46:19Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-12-04T21:46:19Z",
+                  "completed_at": "2026-12-04T21:46:19Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-12-04T21:46:19Z",
+                  "completed_at": "2026-12-04T21:46:19Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-12-04T21:46:19Z",
+                  "completed_at": "2026-12-04T21:46:19Z"
+                }
+              ]
+            },
+            {
+              "id": 145386594133,
+              "name": "browser",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767769/job/145386594133",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:45:58Z",
+              "completed_at": "2026-12-04T21:46:56Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:45:58Z",
+                  "completed_at": "2026-12-04T21:46:01Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:01Z",
+                  "completed_at": "2026-12-04T21:46:06Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:06Z",
+                  "completed_at": "2026-12-04T21:46:09Z"
+                },
+                {
+                  "name": "Install pinned client and service dependencies",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:46:09Z",
+                  "completed_at": "2026-12-04T21:46:13Z"
+                },
+                {
+                  "name": "Check Paint contracts and module boundaries",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:46:13Z",
+                  "completed_at": "2026-12-04T21:46:15Z"
+                },
+                {
+                  "name": "Install pinned browser test tools",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:46:15Z",
+                  "completed_at": "2026-12-04T21:46:22Z"
+                },
+                {
+                  "name": "Build the published editor",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:46:22Z",
+                  "completed_at": "2026-12-04T21:46:30Z"
+                },
+                {
+                  "name": "Test authenticated rooms through independent browsers",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-12-04T21:46:30Z",
+                  "completed_at": "2026-12-04T21:46:55Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-12-04T21:46:55Z",
+                  "completed_at": "2026-12-04T21:46:55Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 16,
+                  "started_at": "2026-12-04T21:46:55Z",
+                  "completed_at": "2026-12-04T21:46:55Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17,
+                  "started_at": "2026-12-04T21:46:55Z",
+                  "completed_at": "2026-12-04T21:46:55Z"
+                }
+              ]
+            },
+            {
+              "id": 145387139659,
+              "name": "deploy",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767769/job/145387139659",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:46:58Z",
+              "completed_at": "2026-12-04T21:47:17Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:46:59Z",
+                  "completed_at": "2026-12-04T21:47:00Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:47:00Z",
+                  "completed_at": "2026-12-04T21:47:02Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:47:02Z",
+                  "completed_at": "2026-12-04T21:47:05Z"
+                },
+                {
+                  "name": "Run mise x -- pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:47:05Z",
+                  "completed_at": "2026-12-04T21:47:08Z"
+                },
+                {
+                  "name": "Confirm checked service inputs still match main",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:47:08Z",
+                  "completed_at": "2026-12-04T21:47:08Z"
+                },
+                {
+                  "name": "Provision private assets and deploy authenticated rooms",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:47:08Z",
+                  "completed_at": "2026-12-04T21:47:14Z"
+                },
+                {
+                  "name": "Verify the exact published service release",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:47:14Z",
+                  "completed_at": "2026-12-04T21:47:14Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-12-04T21:47:14Z",
+                  "completed_at": "2026-12-04T21:47:14Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-12-04T21:47:14Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-12-04T21:47:15Z",
+                  "completed_at": "2026-12-04T21:47:15Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 47431767692,
+          "name": "Paint browser quality",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767692",
+          "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-04T21:45:55Z",
+          "updated_at": "2026-12-04T21:50:12Z",
+          "jobs": [
+            {
+              "id": 145386593654,
+              "name": "browser",
+              "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767692/job/145386593654",
+              "head_sha": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-04T21:45:58Z",
+              "completed_at": "2026-12-04T21:50:12Z",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-12-04T21:45:58Z",
+                  "completed_at": "2026-12-04T21:46:00Z"
+                },
+                {
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-12-04T21:46:00Z",
+                  "completed_at": "2026-12-04T21:46:02Z"
+                },
+                {
+                  "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-04T21:46:02Z",
+                  "completed_at": "2026-12-04T21:46:06Z"
+                },
+                {
+                  "name": "Run mise x -- pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-12-04T21:46:06Z",
+                  "completed_at": "2026-12-04T21:46:08Z"
+                },
+                {
+                  "name": "Install pinned browser test tools",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-12-04T21:46:08Z",
+                  "completed_at": "2026-12-04T21:46:16Z"
+                },
+                {
+                  "name": "Browser pixel and accessibility regression tests",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-12-04T21:46:16Z",
+                  "completed_at": "2026-12-04T21:47:24Z"
+                },
+                {
+                  "name": "Build the published React-enhanced editor",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-12-04T21:47:24Z",
+                  "completed_at": "2026-12-04T21:47:33Z"
+                },
+                {
+                  "name": "Test the published editor and React command controls",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-12-04T21:47:33Z",
+                  "completed_at": "2026-12-04T21:48:49Z"
+                },
+                {
+                  "name": "Build Paint without the rest of the website",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-12-04T21:48:49Z",
+                  "completed_at": "2026-12-04T21:48:52Z"
+                },
+                {
+                  "name": "Test the shared local React editor without external network",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-12-04T21:48:52Z",
+                  "completed_at": "2026-12-04T21:50:09Z"
+                },
+                {
+                  "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 19,
+                  "started_at": "2026-12-04T21:50:09Z",
+                  "completed_at": "2026-12-04T21:50:09Z"
+                },
+                {
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 20,
+                  "started_at": "2026-12-04T21:50:09Z",
+                  "completed_at": "2026-12-04T21:50:09Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 21,
+                  "started_at": "2026-12-04T21:50:09Z",
+                  "completed_at": "2026-12-04T21:50:09Z"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "actual_deployments": {
+        "pages": {
+          "run_id": 47431767833,
+          "job_id": 145387350364,
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767833/job/145387350364",
+          "step": {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T21:47:25Z",
+            "completed_at": "2026-12-04T21:47:37Z"
+          }
+        },
+        "service": {
+          "run_id": 47431767769,
+          "job_id": 145387139659,
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47431767769/job/145387139659",
+          "steps": [
+            {
+              "name": "Provision private assets and deploy authenticated rooms",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-04T21:47:08Z",
+              "completed_at": "2026-12-04T21:47:14Z"
+            },
+            {
+              "name": "Verify the exact published service release",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-04T21:47:14Z",
+              "completed_at": "2026-12-04T21:47:14Z"
+            }
+          ]
+        }
+      },
+      "health": {
+        "url": "https://paint-sync.workbench-soft.com/health",
+        "observed_at_utc": "2026-12-04T21:48:17Z",
+        "method": "GET using curl",
+        "status": 200,
+        "cache_control": "no-store",
+        "body": {
+          "v": 1,
+          "service": "paint",
+          "release": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc"
+        }
+      }
+    },
+    "productionVerification": {
+      "release": "9a8b0da321aa4ea3da0e5bb44854d6018d501cfc",
+      "startedAt": "2026-12-04T21:48:00.633Z",
+      "completedAt": "2026-12-04T21:48:32.895Z",
+      "result": "pass",
+      "browser": "134.0.6998.35",
+      "playwright": "1.51.1",
+      "network": {
+        "mode": "configured environment proxy",
+        "scopedProxySpkiException": true,
+        "trustScope": "This browser process only; exact configured proxy CA public key.",
+        "persistentTrustChanged": false,
+        "blanketCertificateBypass": false
+      },
+      "untouched": {
+        "url": "https://workbench-soft.com/paint/",
+        "status": 200,
+        "engineVerified": true,
+        "pageErrors": []
+      },
+      "assetsBefore": [
+        {
+          "name": "editor-engine.js",
+          "bytes": 245496,
+          "sha256": "83e5cb73303e35152c96dcc3553dc93286e083c7b6d47f4338afd6823b06cd30",
+          "url": "https://workbench-soft.com/paint/editor-engine.js",
+          "verifiedAt": "2026-12-04T21:48:06.384Z"
+        },
+        {
+          "name": "upscale-worker.js",
+          "bytes": 6509,
+          "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
+          "url": "https://workbench-soft.com/paint/upscale-worker.js",
+          "verifiedAt": "2026-12-04T21:48:10.842Z"
+        }
+      ],
+      "assetsAfter": [
+        {
+          "name": "editor-engine.js",
+          "bytes": 245496,
+          "sha256": "83e5cb73303e35152c96dcc3553dc93286e083c7b6d47f4338afd6823b06cd30",
+          "url": "https://workbench-soft.com/paint/editor-engine.js",
+          "verifiedAt": "2026-12-04T21:48:28.275Z"
+        },
+        {
+          "name": "upscale-worker.js",
+          "bytes": 6509,
+          "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
+          "url": "https://workbench-soft.com/paint/upscale-worker.js",
+          "verifiedAt": "2026-12-04T21:48:32.894Z"
+        }
+      ],
+      "scans": [
+        {
+          "state": "Upscale fail recovery",
+          "violations": []
+        },
+        {
+          "state": "Upscale malformed recovery",
+          "violations": []
+        },
+        {
+          "state": "Upscale result after retry",
+          "violations": []
+        },
+        {
+          "state": "Upscale running with cancellation",
+          "violations": []
+        },
+        {
+          "state": "Upscale successful restart",
+          "violations": []
+        },
+        {
+          "state": "Upscale malformed reply recovery",
+          "violations": []
+        }
+      ],
+      "scenarios": [
+        "Actual shipped worker failure and malformed prediction retry",
+        "Tensor disposal and awaited session release before result publication",
+        "Exact 2x RGBA result with unchanged source artwork and history",
+        "Keyboard cancellation, worker termination, focus restoration and successful restart",
+        "Cancelled output suppression and malformed oversized reply rejection"
+      ],
+      "limitations": [
+        "Production shell and worker; canonical editor source rebuilt with only integrity-pinned fixture assets.",
+        "Synthetic inference verifies resource ownership and integration, not neural quality or physical GPU memory.",
+        "Automated axe scans do not establish full manual WCAG or assistive-technology acceptance."
+      ]
     }
-  },
-  "benchmark": {
-    "path": "paint-upscale-resources.json",
-    "candidateRuntimeHashesMatch": true
-  },
-  "scope": "Actual editor, worker, transport, resource cleanup and UI with deterministic inference assets. Real neural model quality, GPU/VRAM, physical devices and manual assistive technology remain outside this slice.",
-  "hostedCi": "not run",
-  "productionDeployment": "not performed"
+  }
 }
