@@ -8,7 +8,9 @@ export async function verifyLargeHistory(browser, url) {
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+    await page.locator('#recentFiles').click();
     await page.locator('#recoveryEnabled').uncheck();
+    await page.locator('#recentClose').click();
     const project = await page.evaluate(() => {
       const canvas = document.createElement('canvas');
       canvas.width = 3200;
@@ -22,7 +24,9 @@ export async function verifyLargeHistory(browser, url) {
         width: canvas.width,
         height: canvas.height,
         active: 0,
-        layers: [{ name: 'Paper', png: canvas.toDataURL(), visible: true, locked: false, opacity: 1, blend: 'source-over' }],
+        layers: [
+          { name: 'Paper', png: canvas.toDataURL(), visible: true, locked: false, opacity: 1, blend: 'source-over' },
+        ],
       };
     });
     await page.locator('#projectFile').setInputFiles({
@@ -64,7 +68,10 @@ export async function verifyLargeHistory(browser, url) {
     assert.deepEqual(await pixel(page, 1500, 1580), white, 'discarded stroke stays undone');
     assert.deepEqual(await pixel(page, 1500, 1700), black);
     assert.deepEqual(errors, []);
-    console.log('Large history: 12 sequential 7.68 MP strokes, 3 retained undo states, exact redo and divergence; driver elapsed ms:', timings.map(Math.round));
+    console.log(
+      'Large history: 12 sequential 7.68 MP strokes, 3 retained undo states, exact redo and divergence; driver elapsed ms:',
+      timings.map(Math.round),
+    );
   } finally {
     await page.close();
   }
