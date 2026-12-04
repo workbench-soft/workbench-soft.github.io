@@ -102,76 +102,141 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
-### W07 / U03 — persisted author-specific Undo/Redo (AWAITING RELEASE, 2026-12-04 AEDT)
+### W07 / U03 — persisted author-specific Undo/Redo (VERIFIED slice, 2026-12-04 AEDT)
 
-This slice adds Undo/Redo for authenticated design edits: placement, part edits,
-settings, deletion, link/unlink/disconnect and atomic group translation. The
-bottom editor bar and Inspector expose the same guarded controls, retained
-counts and unavailable reasons. Canvas-only Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and
-Ctrl+Y preserve native text undo and the existing shortcut opt-out. Buttons
-recheck the history target they rendered before submitting it.
+[PR #798](https://github.com/workbench-soft/workbench-soft.github.io/pull/798) merged after all checks passed
+at final head `860a496c252cb1a2534da329ce0bbd8639879339`. The merged and deployed source
+is `ec55c3145593f72750a21630b29f1e9d0d63c3e0`; Cloudflare Worker version
+`a6cd2b4f-e8c1-42ee-8f2c-ec3d20116cba`. The Games deployment job and its
+**Deploy the games** step both succeeded. Final-source production checks and
+screenshot review passed. This verifies the author-history slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) remains **PARTIAL**.
 
-The existing v1 envelope gains `history-undo` / `history-redo`, targeting the
-original recorded command ID, behind the additive `undo-redo` capability. New
-reversals require the authenticated author's current head, exact room revision,
-Edit phase and all restoration rules. Design, journal, revision and receipt are
-written atomically before publication. Replayed receipts precede new-action
-phase/revision checks; capability loss retains the exact locally saved envelope
-without a legacy fallback or automatic rebase.
+| Gate                                                      | Successful evidence                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games types, tests, lint, architecture and build | [47330554841 / 145032795360](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795360)                                                                                              |
+| Final PR Edge and repository formatting                   | [Edge](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795000), [site-lint](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795274) |
+| Final PR Pages checks and build                           | [checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554912/job/145032794336), [build](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554912/job/145032794958)   |
+| Full desktop/mobile browser suite                         | [47330554840 / 145032795091](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554840/job/145032795091)                                                                                              |
+| Actual Games deployment                                   | [47331369373 / 145036209266](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331369373/job/145036209266)                                                                                              |
+| Main Pages workflow — publication jobs skipped            | [47331369442](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331369442)                                                                                                                              |
+| Live W07 editor acceptance                                | [47331655966 / 145036631002](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655966/job/145036631002)                                                                                              |
+| Live V2 regression                                        | [47331656055 / 145036599259](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656055/job/145036599259)                                                                                              |
+| Live campaign regression                                  | [47331655970 / 145036547281](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655970/job/145036547281)                                                                                              |
+| Live W04 regression                                       | [47331656018 / 145036546394](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656018/job/145036546394)                                                                                              |
+| Live W03 friction-clutch regression                       | [47331656087 / 145036618797](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656087/job/145036618797)                                                                                              |
+| 1,000-seed V2 corpus                                      | [47331655974 / 145036547179](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655974/job/145036547179)                                                                                              |
 
-The separately versioned `room-edit-history-v1` journal retains at most 32 steps
-per author, 128 per room and 512 KiB serialized. Snapshots expose only the
-recipient's heads/counts/labels. Unrelated peer edits survive a reversal;
+W07 deployment-validation job `145036546534`
+selected Games deployment `47331369373`. Its production job checked
+out the exact deployed source and verified the live release marker before and
+after all editor flows using unique, uncached probes. V2 and W03 selected the
+same deployment and passed before/after identity checks. Campaign independently
+confirmed the checkout, deployment run and both live probes, with 115 curated
+and 195 authored missions. W04 ran from the same source without independent
+marker probes. The Node corpus verified **1,000 distinct seeds / 14,229 cases**
+with no failures; it is not a live-browser probe.
+
+Scope: Undo/Redo for authenticated placement, part position/rotation/settings,
+deletion, link/unlink/disconnect and atomic group translation. The bottom editor
+bar and Inspector expose guarded controls, retained counts and unavailable
+reasons. Canvas-only Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and Ctrl+Y preserve native text
+undo and the existing shortcut preference. Buttons recheck their rendered
+target before sending; a stale callback cannot silently target another step.
+
+The additive `undo-redo` capability uses `history-undo` / `history-redo` inside
+the existing v1 envelope. Each action targets the original recorded command ID
+at the authenticated author's current head and exact room revision. New
+reversals require Edit phase. Design, revision, history transition and receipt
+are written atomically before publication. Replayed receipts precede new-action
+phase/revision checks. Capability loss retains the exact locally saved command
+without raw legacy fallback; rejected history requires explicit review and a
+fresh user choice rather than automatic rebasing.
+
+The separately versioned `room-edit-history-v1` journal retains at most
+**32 steps per author**, **128 per room** and **512 KiB serialized**. Oldest
+entries are compacted first. Personalized snapshots contain only the recipient's
+heads, labels, counts and availability. Unrelated peer edits survive reversal;
 overlapping foreign or legacy edits permanently block affected entries, including
-move-away-and-back changes. Restored identities, settings, link ports/rest
-lengths and entity ordering are preserved or the entire operation refuses.
-Reset retains history; mission/design replacement clears it. Missing or invalid
-history starts empty while the saved blueprint remains intact.
+move-away-and-back changes and changed-link endpoints. Restored parts and links
+retain identity, settings, ports, rest lengths and ordering, subject to current
+inventory and connection rules. Reset retains history; mission/design replacement
+clears it. Missing, stale or invalid history starts empty without changing the
+saved design.
 
-Local validation passed **314 files / 2,027 tests**, including **63 new tests in
-17 files**, client and Worker TypeScript, strict lint, repository formatting,
-both architecture checks and the production build. All source, test and
-registered browser modules remain within 100 lines. No new dependency or room,
-blueprint, IndexedDB or edit-protocol version migration is introduced; history
-uses its own new validated storage key. The independent local workshop in
-PR #550 retains its separate adapter/UI scope.
+The browser suite observed one envelope and revision per reversal, exact
+blueprint/peer agreement and all-old/all-new snapshots. Placement/settings,
+connected-part restoration, separate authors, permanent ABA conflicts, reload,
+Run/Pause/Reset/mission boundaries, native keyboard/text/touch controls, six
+standard viewports and 390×360 focused short-sheet acceptance all passed.
+Lost Undo acknowledgement plus reload recovered the exact original command
+without a second mutation; capability loss held it pending. A stale-revision
+rejection retained the action for review and required an explicitly chosen
+fresh Undo. Existing viewer and axe assertions remain intact.
 
-The initial main baseline was `791e0362bd02d8abd25c3f98384ab365413e132b`
-(runtime `cf597e9745469c776cfe02fba45dd293e7b053e9`). Concurrent W03
-friction-clutch source `1a5dcc85d7fa24a1184083e9df8c4947559d63da` was
-integrated while release checks ran. Both browser suites and architecture
-registrations are preserved. Three focused tests additionally verify clutch
-settings through history, Worker reconstruction and torque-only peer conflicts.
-Against that updated main, the Kinetic entry grows 455,584 → 460,960 bytes
-(+5,376, 1.18%); gzip 118,334 → 120,180 bytes (+1,846, 1.56%).
-A warm Node v24.22.3 profile, after 40 priming edits and
-40 warm-up reversals, measured 200 alternating Undo/Redo actions per fixture:
+Worker tests separately cover reconstruction, failed atomic storage, retained-ID
+reuse after receipt eviction, restoration limits and connection roles/cycles,
+journal corruption/ordering and byte bounds, and broken-peer snapshot isolation.
+Browser reload is not presented as a Worker restart test. Maximum 240-part
+checks do not establish the wider 100-part project workflow.
+
+Initial head `caf4d149590cb9c14c6bc181a9e727530c0f3ee8` passed CI/browser
+checks and screenshot review. Concurrent W03 source
+`1a5dcc85d7fa24a1184083e9df8c4947559d63da` was then integrated, preserving
+both browser suites and architecture registrations. Three added regressions
+verify friction torque settings through Undo/Redo and Worker reconstruction,
+plus torque-only peer ABA conflicts. The final combined head passed all gates.
+The subsequent pre-merge main change `a72c8189242862e616a0e12d103688c2dfec6eac`
+only updated release notes.
+
+The final PR artifact [15839842602](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554840/artifacts/15839842602) and production artifact
+[15839019192](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655966/artifacts/15839019192) were downloaded and SHA-256 verified. Ten final PR
+history views and twelve production history views were inspected, covering
+desktop, portrait, landscape, tablet, short height, linked restoration,
+separate authors, peer conflicts and lost-ACK recovery. Native tap highlighting
+fades before screenshots while keyboard focus is retained. The production
+archive contains **46 PNGs / 12,193,335 bytes**, SHA-256
+`198c164643b44bafb416bc51a9024a81793fd12931ec569d185463dcaec99f05`, retained for 14 days until
+`2026-12-18T12:11:52Z`.
+Machine-readable details: [release evidence](evidence/w07-history-ec55c314.json).
+
+Validation passed **314 files / 2,027 tests**, including **63 new tests across
+17 files**, client/Worker TypeScript, strict lint, repository formatting, both
+architecture checks and the production build. All source/test/registered
+browser modules remain within 100 lines. No dependency or room, blueprint,
+IndexedDB or edit-protocol version migration is introduced; the journal has its
+own new key/version and validation. Existing operation fingerprints and the
+ordinary 4096-character message cap remain unchanged.
+
+The initial baseline was main `791e0362bd02d8abd25c3f98384ab365413e132b`
+(runtime `cf597e9745469c776cfe02fba45dd293e7b053e9`). Against the integrated
+W03 main above, the entry grows 455,584 → 460,960 bytes (+5,376, 1.18%);
+gzip 118,334 → 120,180 (+1,846, 1.56%). The final PR mixed 240-part/96-link
+Node benchmark measured **5.575 ms p95**; its 100-cycle heap check retained
+**88,448 bytes** within the 16 MiB budget. The separate 240-part friction
+heap check reported zero positive retained growth after 100 cycles.
+
+A warm Node v24.22.3 history profile measured 200 alternating reversals after
+40 priming edits and 40 warm-ups:
 
 | Fixture               | Retained entries / journal bytes | Median / p95 / max (ms) |
 | --------------------- | -------------------------------- | ----------------------- |
 | 100 parts / 50 links  | 25 / 520,601                     | 2.90 / 6.06 / 11.02     |
 | 240 parts / 120 links | 10 / 499,516                     | 3.85 / 5.56 / 7.89      |
 
-The profile includes inverse patch application, bounded journal preparation and
-hashing, one personalized summary and room/history JSON serialization. It
-excludes storage I/O, network, rendering and envelope fingerprinting, and does
-not establish physical-device latency. Byte compaction encodes retained entries
-once and accounts for exact serialized overhead while evicting oldest entries.
-
-The full and production W07 browser suites now include atomic restoration,
-author isolation, permanent ABA conflict, reload identity, phase/reset/mission
-boundaries, native keyboard/text/touch controls, seven viewports, pending/offline/
-capability guards, lost-ACK exact replay and explicit stale-revision review.
-Existing viewer and axe assertions remain intact. Browser execution, final-head
-CI, actual deployment, exact-source production acceptance and screenshot review
-are still pending; this slice is not yet verified.
+This includes inverse application, bounded journal preparation/hash, one
+personalized summary and room/history JSON serialization. It excludes storage
+I/O, network, rendering and envelope fingerprinting. Neither Node measurement
+establishes physical-device input/GPU latency.
 
 Details: [history contract and controls](../../apps/games/docs/kinetic-editor-history.md).
-W07 remains PARTIAL. Remaining work includes group duplicate/delete, clipboard,
-alignment/distribution, rotation/endpoint and library tools, simulation step/
-speed/trace/replay, full project workflows and physical-device/manual accessibility/
-zoom acceptance. Wider N02 activity history and named project snapshots retain
-W09/W10 ownership.
+W07 remains PARTIAL for group duplicate/delete, clipboard, alignment/distribution,
+rotation/endpoint and library tools, simulation step/speed/trace/replay, complete
+project workflows and the 30-part keyboard/touch and 100-part project scenarios.
+Physical devices, real virtual keyboards, manual assistive technology/high
+contrast, actual 200% zoom/400% reflow and real GPU/input latency remain open.
+Wider N02 activity history, named snapshots and project recovery retain W09/W10
+ownership. PR #550's independent local workshop remains separate.
 
 ### W07 / U03 — multi-selection and atomic translation (VERIFIED slice, 2026-12-04 AEDT)
 
@@ -1074,23 +1139,23 @@ Playtest procedure and evidence format:
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                           |
-| ----- | -------- | --------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening         |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                     |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                    |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance        |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial               |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                          |
-| W07   | PARTIAL  | Group actions/history, endpoint/rotation, step/replay, project/device gates |
-| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                  |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition          |
-| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery                |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                        |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                             |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                       |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                           |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                 |
+| Пакет | Статус   | Следующие обязательные результаты                                       |
+| ----- | -------- | ----------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening     |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                 |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance    |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial           |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                      |
+| W07   | PARTIAL  | Group copy/delete, endpoint/rotation, step/replay, project/device gates |
+| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle              |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition      |
+| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery            |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                    |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                         |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                   |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                       |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke             |
 
 ## Текущий стек и границы
 
