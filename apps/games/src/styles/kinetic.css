@@ -33,6 +33,10 @@
 @import './kinetic/history.css';
 @import './kinetic/selection-actions.css';
 @import './kinetic/run-controls.css';
+@import './kinetic/inspection.css';
+@import './kinetic/replay-dialog.css';
+@import './kinetic/replay-library.css';
+@import './kinetic/replay-player.css';
 @import './kinetic/run-controls-short.css';
 @import './kinetic/sound.css';
 @import './kinetic/panel-reflow.css';

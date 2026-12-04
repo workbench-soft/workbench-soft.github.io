@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - 'apps/games/scripts/kinetic-a11y-*'
+      - 'apps/games/scripts/kinetic-trace-*'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/src/components/kinetic/**'
       - 'apps/games/src/styles/kinetic/**'
@@ -16,6 +17,8 @@ on:
       - 'apps/games/src/kinetic/panel-*.ts'
       - 'apps/games/src/kinetic/selection-*.ts'
       - 'apps/games/src/kinetic/toolbar-*.ts'
+      - 'apps/games/src/kinetic/inspection-*.ts'
+      - 'apps/games/src/kinetic/replay-*.ts'
       - '.github/workflows/kinetic-accessibility.yml'
   workflow_dispatch:
     inputs:

@@ -16,6 +16,7 @@ import { applyHistoryView } from './history-state.ts';
 import { applyRunSnapshot, runSnapshotFollows } from './run-control-state.ts';
 import { applySoundState } from './sound-state.ts';
 import { leaveSceneEditing } from './run-phase-ui.ts';
+import { inspectionState } from './inspection-state.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!runSnapshotFollows(s, msg)) return;
@@ -25,6 +26,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
   const reconnected = !s.connected;
   applyRunSnapshot(s, msg);
+  inspectionState(s).supported = msg.inspectionProtocol === 1;
   s.connected = true;
   updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);

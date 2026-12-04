@@ -8,12 +8,14 @@ import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { roomCommand } from './machine-room-command.ts';
+import { MachineInspection } from './machine-inspection-session.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
   private readonly peers: MachinePeers;
   private readonly queue = new RoomQueue();
   private readonly members: RoomMembers;
+  private readonly inspection = new MachineInspection();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -23,6 +25,7 @@ export class MachineRoom extends DurableObject<Env> {
     void ctx.blockConcurrencyWhile(async () => {
       await this.session.load();
       this.peers.prune(await this.members.roster());
+      this.inspection.restore(this.peers);
     });
   }
 
@@ -38,6 +41,7 @@ export class MachineRoom extends DurableObject<Env> {
     await this.queue.run(async () => {
       if (!activePeer(ws)) return;
       try {
+        if (await this.inspection.handle(this.session, this.peers, ws, msg)) return;
         await roomCommand(this.session, this.peers, ws, msg, this.hooks(), (target) => this.sendState(target));
       } catch {
         this.saveFailed();
@@ -46,13 +50,17 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private hooks() {
-    return checkpointHooks(
-      this.session,
-      this.peers,
-      this.queue,
-      () => this.sendState(),
-      () => this.saveFailed(),
-    );
+    return {
+      ...checkpointHooks(
+        this.session,
+        this.peers,
+        this.queue,
+        () => this.sendState(),
+        () => this.saveFailed(),
+      ),
+      observed: (force = false) => this.inspection.capture(this.session, this.peers, force),
+      frameBudget: () => this.inspection.frameBudget,
+    };
   }
   private saveFailed() {
     this.peers.broadcast({ t: 'notice', message: 'Room save failed. Last saved design retained; try again.' });
@@ -60,6 +68,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
+    this.inspection.remove(ws);
     finishPeerClose(ws);
     await this.queue.run(async () => {
       if (this.peers.disconnect(ws)) return;
@@ -75,5 +84,6 @@ export class MachineRoom extends DurableObject<Env> {
 
   private sendState(ws?: WebSocket) {
     sendRoomSnapshot(this.session, this.peers, ws);
+    this.inspection.capture(this.session, this.peers, true, ws);
   }
 }

@@ -16,6 +16,8 @@ export class Inspector extends Component {
         <div id="connection-panel"></div>
         <div id="disconnect-action"></div>
         <div id="signal-panel"></div>
+        <div id="inspection-panel"></div>
+        <div id="replay-panel"></div>
         <div id="part-settings-panel"></div>
         <div id="connection-metrics"></div>
         <div id="move-panel"></div>

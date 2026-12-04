@@ -26,6 +26,8 @@ import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
 import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
 
 export function inspector(s: EditorState) {
   updateHistory(s);
@@ -45,6 +47,8 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
+  updateInspection(s);
+  updateReplayControls(s);
   updatePartSettings(s);
   updatePartBudget(s);
   updateToolbar(s);

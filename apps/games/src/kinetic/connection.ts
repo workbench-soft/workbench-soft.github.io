@@ -9,6 +9,7 @@ import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
 import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
 import { receiveRoomMessage } from './connection-message.ts';
+import { disconnectReplay } from './replay-capture.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -43,6 +44,7 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('close', () => {
     if (s.socket !== socket) return;
+    disconnectReplay(s);
     disconnectOutbox(s);
     disconnectRunOutbox(s);
     s.socket = undefined;

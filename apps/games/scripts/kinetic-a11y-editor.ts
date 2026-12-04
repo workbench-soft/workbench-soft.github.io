@@ -7,6 +7,7 @@ import { auditAccessibility } from './kinetic-a11y-axe.ts';
 import { computedEditorTree } from './kinetic-a11y-tree.ts';
 import { nativeLibraryChecks } from './kinetic-a11y-library.ts';
 import { nativeRunControls } from './kinetic-a11y-run-controls.ts';
+import { nativeTraceReplay } from './kinetic-trace-a11y.ts';
 import { readablePhaseLabel } from './kinetic-a11y-phase-label.ts';
 
 export async function accessibleEditor(
@@ -29,6 +30,7 @@ export async function accessibleEditor(
   await auditAccessibility(page, label + '-inspector');
   await accessibilityShot(page, label + '-inspector');
   await nativeRunControls(page, label);
+  await nativeTraceReplay(page, label);
   await nativeTabTo(page, '#play');
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');

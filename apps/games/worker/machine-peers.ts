@@ -4,6 +4,8 @@ import type { Participant } from './machine-member-capability.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
 import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
 import { consumePeerEdit } from './machine-peer-quota.ts';
+import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
+import { consumeInspection } from './machine-peer-inspection.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -40,6 +42,8 @@ export class MachinePeers {
     if (large && !consumePeerEdit(ws, peer, now)) return;
     const msg = parsePeerMessage(raw);
     if (!msg) return;
+    const inspection = parseInspectionCommand(msg);
+    if (inspection) return consumeInspection(ws, peer, inspection, now) ? inspection : undefined;
     if (msg.t === 'cursor') {
       if (
         now - peer.cursor < 80 ||

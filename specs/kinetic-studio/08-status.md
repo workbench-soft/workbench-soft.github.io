@@ -102,6 +102,29 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U02 — library discovery (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #817](https://github.com/workbench-soft/workbench-soft.github.io/pull/817)
+merged and deployed as `3ee6b27918284da9428d9bfef990a594327ee162`.
+The [release evidence](evidence/w07-library-discovery-3ee6b279.json) records final
+head CI, the actual Games deploy job, exact-source production W07 and associated
+regressions, artifact digest, all 14 reviewed library screenshots and the real
+100-part / 99-link exported file.
+
+All 125 catalogue kinds have curated material/purpose/synonym discovery, native
+About controls, visible dimensions and mission availability reasons. Keyed
+controls retain focus, scroll and favorites/recent state. The same-runner search
+p95 changed from 23.3 to 22.3 ms; the live production query p95 was 31.4 ms.
+A synthetic 256-row DOM mount took 41.9 ms in production acceptance. That fixture
+clones DOM, not catalogue functionality or Preact commits. Native nonvirtualized
+controls remain appropriate at the measured catalogue size.
+
+This evidence applies to the released library slice. The subsequent accessibility
+change exposed an unreadable selected-card backplate in forced-colors screenshots;
+its correction remains under final visual acceptance. Placement, endpoints,
+arrange tools, simulation/trace/replay integration and physical-device/manual
+accessibility gates remain separate unfinished W07 work.
+
 ### W07 / U03–P03 — clipboard and complete project workflows (VERIFIED slice, 2026-12-05 AEDT)
 
 [PR #811](https://github.com/workbench-soft/workbench-soft.github.io/pull/811)
@@ -1345,23 +1368,23 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                               |
-| ----- | -------- | ----------------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                             |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                         |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                        |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                            |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                   |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                              |
-| W07   | PARTIAL  | Endpoint/rotation/alignment, library/placement, step/speed/trace/replay and manual device gates |
-| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance             |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                              |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance        |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                            |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                 |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                           |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                               |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                     |
+| Пакет | Статус   | Следующие обязательные результаты                                                        |
+| ----- | -------- | ---------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
+| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates  |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                     |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
 
 ## Текущий стек и границы
 

@@ -75,6 +75,7 @@ jobs:
           path: |
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-trace-*.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Preserve W03 clutch acceptance evidence
