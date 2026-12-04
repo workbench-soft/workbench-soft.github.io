@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { chromium, type Page } from 'playwright';
-import { AxeBuilder } from '@axe-core/playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { v2FailureEvidence, v2Step } from './kinetic-v2-smoke-evidence.ts';
@@ -49,11 +49,7 @@ try {
   await v2Smoke(a, b);
   v2Step('Validate production accessibility, layout, network errors and live release');
   for (const page of [a, b]) {
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(
-      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-      [],
-    );
+    await accessibilitySmoke([page]);
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       'No horizontal overflow',

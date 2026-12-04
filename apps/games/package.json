@@ -11,6 +11,9 @@
     "icons": "node scripts/render-images.ts",
     "cap:sync": "pnpm build && cap sync",
     "test": "vitest run",
+    "test:a11y:coverage": "wbs-a11y check browser a11y",
+    "test:coverage": "node scripts/check-accessibility.mjs",
+    "test:a11y": "vitest run --config vitest.a11y.config.ts",
     "test:kinetic-browser": "node scripts/kinetic-smoke.ts",
     "generate:kinetic-missions": "node scripts/kinetic-public-missions.ts --write && node scripts/kinetic-curated-campaign.ts --write",
     "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts"
@@ -32,11 +35,12 @@
   "devDependencies": {
     "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.6",
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "@capacitor/cli": "^8.6.2",
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz",
     "astro": "^7.4.13",
     "fake-indexeddb": "6.2.5",
     "oxlint": "^1.94.0",

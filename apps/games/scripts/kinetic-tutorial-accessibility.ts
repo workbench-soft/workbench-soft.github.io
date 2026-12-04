@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { AxeBuilder } from '@axe-core/playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import type { Browser, Page } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { visibleTutorialControl, tutorialNoOverflow } from './kinetic-tutorial-control.ts';
@@ -13,11 +13,8 @@ import {
 } from './kinetic-tutorial-support.ts';
 
 async function auditTutorial(page: Page, selector: string) {
-  const result = await new AxeBuilder({ page })
-    .include(selector)
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  assert.deepEqual(result.violations, [], 'Tutorial accessibility: ' + selector);
+  await page.locator(selector).waitFor();
+  await accessibilitySmoke([page]);
 }
 
 export async function tutorialAccessibility(browser: Browser, origin: string) {

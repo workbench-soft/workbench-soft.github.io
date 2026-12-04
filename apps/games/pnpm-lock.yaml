@@ -52,8 +52,8 @@ importers:
         specifier: ^3.7.6
         version: 3.7.6
       '@axe-core/playwright':
-        specifier: 4.13.0
-        version: 4.13.0(playwright-core@1.65.1)
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.65.1)
       '@capacitor/cli':
         specifier: ^8.6.2
         version: 8.6.2(supports-color@10.2.2)
@@ -66,6 +66,9 @@ importers:
       '@types/three':
         specifier: 0.187.0
         version: 0.187.0
+      '@workbench-soft/accessibility-checks':
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
@@ -200,8 +203,9 @@ packages:
     peerDependencies:
       vite: ^8.3.3
 
-  '@axe-core/playwright@4.13.0':
-    resolution: {integrity: sha512-6YLx+kxXu5GJceG4ozFg+33a2EMTdjYwWGloJ3sb9Kta5pp+ZNS53uxGVog5JetIY8s++P5UrtX+cri+u0VAVg==}
+  '@axe-core/playwright@4.14.1':
+    resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       playwright-core: '>= 1.0.0'
 
@@ -1616,6 +1620,11 @@ packages:
       '@ionic/core':
         optional: true
 
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz':
+    resolution: {integrity: sha512-P/GKyQUDTjNZU0u+RzFb8iygJmM3un9pAQI1uI9eVUekIXzJ3WoIBNGap1BebIcYe6pgSaLUI1G7CC/TA3ORsg==, tarball: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz}
+    version: 0.1.7
+    hasBin: true
+
   '@xmldom/xmldom@0.9.12':
     resolution: {integrity: sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==}
     engines: {node: '>=14.6'}
@@ -1673,8 +1682,8 @@ packages:
     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
     engines: {node: '>= 4.0.0'}
 
-  axe-core@4.13.0:
-    resolution: {integrity: sha512-UzGt8zg7Ny8djbYMhxl2zuEevVa7r2gJjYY5Lwr1xM7+XU2nd6CkIWFTVcCIbAP63vSz71NaVyyuSk9lHKcy0A==}
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
   axobject-query@4.1.0:
@@ -2757,6 +2766,11 @@ packages:
     engines: {node: '>=4.2.0'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -3229,9 +3243,9 @@ snapshots:
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
       zod: 4.6.7
 
-  '@axe-core/playwright@4.13.0(playwright-core@1.65.1)':
+  '@axe-core/playwright@4.14.1(playwright-core@1.65.1)':
     dependencies:
-      axe-core: 4.13.0
+      axe-core: 4.14.1
       playwright-core: 1.65.1
 
   '@babel/code-frame@7.29.7':
@@ -4368,6 +4382,10 @@ snapshots:
     optionalDependencies:
       '@capacitor/core': 8.6.2
 
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz':
+    dependencies:
+      typescript: 6.0.3
+
   '@xmldom/xmldom@0.9.12': {}
 
   abort-controller@3.0.0:
@@ -4492,7 +4510,7 @@ snapshots:
 
   at-least-node@1.0.0: {}
 
-  axe-core@4.13.0: {}
+  axe-core@4.14.1: {}
 
   axobject-query@4.1.0: {}
 
@@ -5560,6 +5578,8 @@ snapshots:
   tslib@2.9.1: {}
 
   typescript@4.2.4: {}
+
+  typescript@6.0.3: {}
 
   typescript@7.0.2:
     optionalDependencies:

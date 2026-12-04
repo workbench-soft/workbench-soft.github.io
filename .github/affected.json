@@ -22,7 +22,15 @@
         ".github/workflows/pages.yml"
       ]
     },
-    "games": { "paths": ["apps/**", "registry.json", ".github/workflows/games.yml"] },
+    "games": {
+      "paths": [
+        "apps/**",
+        "registry.json",
+        ".github/workflows/games.yml",
+        ".github/workflows/games-accessibility.yml",
+        "specs/games-accessibility.md"
+      ]
+    },
     "shuttrix-native": {
       "paths": ["native/**", ".github/workflows/shuttrix-native.yml"],
       "tag": "shuttrix-native-*"

@@ -4,10 +4,24 @@ name: Games
 # The repo is public, so the hosted runner spends no Actions minutes.
 on:
   pull_request:
-    paths: ['apps/**', 'registry.json', '.github/workflows/games.yml']
+    paths:
+      [
+        'apps/**',
+        'registry.json',
+        '.github/workflows/games.yml',
+        '.github/workflows/games-accessibility.yml',
+        'specs/games-accessibility.md',
+      ]
   push:
     branches: [main]
-    paths: ['apps/**', 'registry.json', '.github/workflows/games.yml']
+    paths:
+      [
+        'apps/**',
+        'registry.json',
+        '.github/workflows/games.yml',
+        '.github/workflows/games-accessibility.yml',
+        'specs/games-accessibility.md',
+      ]
   workflow_dispatch:
 
 permissions:
@@ -78,9 +92,14 @@ jobs:
       - if: matrix.app == 'games'
         run: mise run build
 
+  accessibility:
+    needs: affected
+    if: ${{ !cancelled() && needs.affected.outputs.run != 'false' }}
+    uses: ./.github/workflows/games-accessibility.yml
+
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
-    needs: check
+    needs: [check, site-lint, accessibility]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15

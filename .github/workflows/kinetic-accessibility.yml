@@ -4,6 +4,10 @@ on:
     paths:
       - 'apps/games/scripts/kinetic-a11y-*'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
+      - 'apps/games/a11y/**'
+      - 'apps/games/vendor/**'
+      - 'apps/games/package.json'
+      - 'apps/games/pnpm-lock.yaml'
       - 'apps/games/src/components/kinetic/**'
       - 'apps/games/src/styles/kinetic/**'
       - 'apps/games/src/styles/kinetic.css'
@@ -63,5 +67,13 @@ jobs:
         with:
           name: kinetic-editor-accessibility
           path: ${{ runner.temp }}/kinetic-accessibility
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve full-page shared accessibility scans
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-native-window-shared-scans
+          path: apps/games/artifacts/accessibility
           if-no-files-found: ignore
           retention-days: 14

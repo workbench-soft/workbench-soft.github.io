@@ -83,3 +83,25 @@ archive, scripts, harness and workflow inputs in affected-path detection.
 Before acceptance, require reviewed exact-head checks, the main workflow, and
 the actual Worker deployment. Record unfinished native or source-proof work
 explicitly; implementation, green PR checks and verified delivery are distinct.
+
+## Implementation evidence
+
+The candidate registers 52 independent browser cases in 11 test files across
+four theme/width projects. Complete browser discovery passes. Its actual
+15-page production build and owned Worker serve the public home, Kinetic and
+room pages successfully, and the server closes after verification. Both
+TypeScript programs, JavaScript lint, formatting and workflow validation pass.
+TypeScript 7 uses its supported single-threaded mode for bounded local memory;
+the complete programs remain included.
+
+The unchanged ordinary test scope still contains all 459 baseline files. The
+baseline executed 2,792 tests successfully; registration lists contain 1,325
+declarations before parameterized expansion. Protocol checks reject malformed
+operations and reach all three games' final states through the production Room
+engine. Independent review verifies expanded host and guest settings and owned
+startup failure cleanup.
+
+The complete installed 0.1.7 codemod preview for `src` and `scripts` reaches its
+180-second bound. No successful apply, idempotence result or source acceptance
+is claimed. Both complete roots remain required in CI, without per-file
+exceptions. Actual browser execution and Android/iOS acceptance remain pending.
