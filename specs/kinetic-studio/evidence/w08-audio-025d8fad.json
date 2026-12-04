@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "workstream": "W08/V03",
+  "parentStatus": "PARTIAL",
+  "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/805",
+  "headSha": "d645b02a955b9516cd73849b97469a0563bfbd82",
+  "treeSha": "272e0319139de48f7d86fedefb97959c9314d784",
+  "local": {
+    "testFiles": 361,
+    "tests": 2198,
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "markdown": "passed",
+    "format": "passed",
+    "workflowLint": "passed",
+    "fullBrowserRegression": "passed",
+    "browserLogSha256": "d39e789299945b763c5874a25812b577dd0d938cef75e65bfccc2cd28eb25ecf",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 800,
+        "touch": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "touch": true
+      }
+    ],
+    "note": "One initial camera-selector timeout during competing local builds passed unchanged on rerun; assertions and timeouts were not weakened."
+  },
+  "bundle": {
+    "baselineSha": "6c7750cac1a25f8ef1d616a6903ded9a164e08f7",
+    "baselineBytes": 511692,
+    "baselineGzipBytes": 135095,
+    "featureBytes": 529323,
+    "featureGzipBytes": 141068,
+    "addedBytes": 17631,
+    "addedGzipBytes": 5973,
+    "measurement": "Local production builds; initial Kinetic entry script."
+  },
+  "budgets": {
+    "transientVoices": 8,
+    "deviceVoices": 4,
+    "musicVoices": 2,
+    "maximumConfiguredPeakSum": 0.352,
+    "frameBudgetBytesPerSecond": 61440,
+    "mixed240BytesPerSecond": 44704,
+    "mixed240FramesIn4Seconds": 60,
+    "mixed240SkippedFrames": 0,
+    "maxIdDynamic240BytesPerSecond": 59419
+  },
+  "coverage": [
+    "Local saved master/effects/music levels and mute",
+    "Gesture-gated native WebAudio creation",
+    "Real contact material and powered device observations",
+    "Separate browser preferences",
+    "Pause, reset, mute, background and disconnect cleanup",
+    "Reconnect without duplicate sources or historical events",
+    "Page navigation closes context",
+    "Local/offline projects without room sockets",
+    "Offline checkpoint reload and resume",
+    "Recovered victories remain quiet"
+  ],
+  "remaining": [
+    "W08 V01/V02 art, models and LOD",
+    "Physical speakers/headphones listening and balance",
+    "Safari/iOS interruptions and Android app switching",
+    "Native assistive-technology and reference-device acceptance"
+  ],
+  "limits": "Headless Chromium validates native audio scheduling, channels and resource cleanup. Visibility uses an explicit lifecycle fixture. Automated results do not claim physical listening or manual acceptance.",
+  "mergeSha": "025d8fadffd9c278db7c082235d3c6a129f22487",
+  "ci": [
+    {
+      "id": 47336706344,
+      "name": "Games",
+      "headSha": "d645b02a955b9516cd73849b97469a0563bfbd82",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706344"
+    },
+    {
+      "id": 47336706332,
+      "name": "Pages",
+      "headSha": "d645b02a955b9516cd73849b97469a0563bfbd82",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706332"
+    },
+    {
+      "id": 47336705956,
+      "name": "Kinetic browser quality",
+      "headSha": "d645b02a955b9516cd73849b97469a0563bfbd82",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336705956"
+    }
+  ],
+  "screenshotArtifact": {
+    "id": 15842002933,
+    "name": "kinetic-w08-audio",
+    "size_in_bytes": 948272,
+    "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15842002933",
+    "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15842002933/zip",
+    "expired": false,
+    "created_at": "2026-12-04T12:45:43Z",
+    "expires_at": "2026-12-18T12:45:42Z",
+    "updated_at": "2026-12-04T12:45:43Z",
+    "digest": "sha256:c74fcb79c8e0c7963cb3cbcb2cbdbc7ea11df681115b7689e191bdb9708f6e48",
+    "workflow_run": {
+      "id": 47336705956,
+      "repository_id": 1436611195,
+      "head_repository_id": 1436611195,
+      "head_branch": "kinetic/w08-audio-mixer",
+      "head_sha": "d645b02a955b9516cd73849b97469a0563bfbd82"
+    }
+  },
+  "deployment": {
+    "runId": 47337447946,
+    "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47337447946",
+    "jobId": 145057370015,
+    "jobUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47337447946/job/145057370015",
+    "step": "Deploy the games",
+    "stepResult": "success",
+    "sourceSha": "025d8fadffd9c278db7c082235d3c6a129f22487",
+    "workerVersion": "0d7e2a0a-aa2f-434f-b497-bb0af7a5d6b7"
+  },
+  "ciTests": {
+    "files": 361,
+    "tests": 2198,
+    "jobId": 145053821968,
+    "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706344/job/145053821968"
+  },
+  "retainedHeap": {
+    "machineRetainedBytes": 79112,
+    "frictionRetainedBytes": 0,
+    "limitBytes": 16777216
+  },
+  "status": "VERIFIED automated V03 runtime slice",
+  "production": {
+    "report": {
+      "check": "kinetic-audio",
+      "origin": "https://games.workbench-soft.com",
+      "passed": true,
+      "resources": [
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 25,
+          "peak": 4,
+          "suspended": 3,
+          "closed": 0
+        },
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 26,
+          "peak": 4,
+          "suspended": 4,
+          "closed": 0
+        }
+      ],
+      "localResources": [
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 8,
+          "peak": 4,
+          "suspended": 0,
+          "closed": 0
+        },
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 8,
+          "peak": 4,
+          "suspended": 0,
+          "closed": 0
+        }
+      ],
+      "viewports": ["1280x800 desktop", "390x844 touch emulation"],
+      "lifecycle": ["pause", "reset", "mute", "disconnect/reconnect", "visibility fixture", "page navigation"],
+      "limits": "Headless WebAudio verifies scheduling and resources; physical listening remains manual."
+    },
+    "logSha256": "343b6684725b5e1aeb25ed46ef4c67c7f7b1e319f5a53a8029f7686405f6c893",
+    "screenshots": [
+      {
+        "name": "kinetic-audio-desktop.png",
+        "sha256": "299390823d20ec4a329aa0b20c7261fe2e24dffb42e1f1bb9e461a02c180abd6"
+      },
+      {
+        "name": "kinetic-audio-local-1280.png",
+        "sha256": "b181af7d8e652e2a632892c6b8d89a76f1a7f5d27e77fe03d709508e396eadf6"
+      },
+      {
+        "name": "kinetic-audio-local-390.png",
+        "sha256": "7b8d4a5efd2e9eefb76936b1abfbdef8d3ee2009f11cbb7e0994e079a6ae7127"
+      },
+      {
+        "name": "kinetic-audio-mobile.png",
+        "sha256": "d7a824d0d6cc4bcd8d06228e883effbaa0df846c907f10c87c400abb099f63d6"
+      }
+    ],
+    "sourceSha": "025d8fadffd9c278db7c082235d3c6a129f22487",
+    "exitCode": 0,
+    "entryPoint": "apps/games/scripts/kinetic-audio-acceptance.ts",
+    "liveSourceVerifiedBefore": true,
+    "liveSourceVerifiedAfter": true,
+    "independentMarkerBefore": {
+      "checkedAt": "2026-12-04T12:50:37.821Z",
+      "status": 200,
+      "schemaVersion": 1,
+      "commit": "025d8fadffd9c278db7c082235d3c6a129f22487"
+    },
+    "independentMarkerAfter": {
+      "checkedAt": "2026-12-04T12:53:04.555Z",
+      "status": 200,
+      "schemaVersion": 1,
+      "commit": "025d8fadffd9c278db7c082235d3c6a129f22487"
+    },
+    "navigationClosedContexts": true,
+    "imagesReviewed": true,
+    "environment": "Scratch runner used the provided HTTPS proxy and pinned SPKI for its known NODE_EXTRA_CA_CERTS key. Tracked product and acceptance code were unchanged; no broad certificate-ignore setting was used."
+  }
+}

@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/inpaint-crop.ts. Do not edit directly.
 import { blendMaskedPixel } from './pixel-blending.js';
-
 export function planInpaintCrop(bounds, w, h, texture, gemini) {
   const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
   const side = Math.max(bounds.width, bounds.height) + pad * 2;
@@ -13,7 +12,6 @@ export function planInpaintCrop(bounds, w, h, texture, gemini) {
   const height = Math.max(1, Math.round(cropHeight * scale));
   return { x, y, cropWidth, cropHeight, width, height };
 }
-
 export function applyInpaintPatch(original, generated, coverage, bounds, w) {
   for (let row = 0; row < bounds.height; row++)
     for (let col = 0; col < bounds.width; col++) {

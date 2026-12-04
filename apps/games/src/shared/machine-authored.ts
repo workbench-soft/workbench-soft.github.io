@@ -1,4 +1,5 @@
-import { mission, part, source, deliver, type Authored } from './machine-puzzle-builder.ts';
+import type { Authored } from './machine-puzzle-builder.ts';
+import { STARTER_MISSIONS } from './machine-authored-starter.ts';
 import { HYBRID } from './machine-authored-hybrid.ts';
 import { INVERTER } from './machine-authored-inverter.ts';
 import { MECHANICAL } from './machine-authored-transmissions.ts';
@@ -25,48 +26,11 @@ import { W04_MISSIONS } from './machine-authored-w04.ts';
 import { REVERSIBLE_WINCH_MISSION } from './machine-authored-reversible-winch.ts';
 import { CURATED_CIRCUIT_MISSIONS } from './machine-curated-circuits.ts';
 import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
+import { FRICTION_CLUTCH_MISSIONS } from './machine-authored-friction-clutch.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
-  mission(
-    'Hamster express',
-    'Use one spinning hamster wheel to redirect the falling brass ball to the receiver on the right. Direct delivery does not count.',
-    'Place the wheel below and slightly left of the falling ball. Its curved edge sends the ball sideways.',
-    [source(520, 110)],
-    [deliver('challenge-ball', 574, 344, 'hamster')],
-    { hamster: 1 },
-    [part('solution-wheel', 'hamster', 480, 300)],
-  ),
-  mission(
-    'Against gravity',
-    'Send the ball back UP through the target. It must bounce off your trampoline first.',
-    'Put the trampoline directly under the falling ball, with enough space for it to build speed.',
-    [source(480, 100)],
-    [deliver('challenge-ball', 480, 175, 'trampoline', 'up')],
-    { trampoline: 1 },
-    [part('solution-trampoline', 'trampoline', 480, 350)],
-  ),
-  mission(
-    'Bank shot',
-    'Use the bouncer like a billiards cushion. The ball must strike it and enter the side receiver.',
-    'Rotate the bouncer so the ball strikes an inclined face instead of a horizontal surface.',
-    [source(480, 110)],
-    [deliver('challenge-ball', 562, 220, 'bumper')],
-    { bumper: 1 },
-    [part('solution-bumper', 'bumper', 480, 300, 0.65)],
-  ),
-  mission(
-    'The twins',
-    'Bounce both balls back up into their individual receivers at the same time. Only two trampolines are available.',
-    'Keep the two bounce paths independent and at the same height.',
-    [source(300, 100), source(660, 100, 'challenge-ball-b')],
-    [
-      deliver('challenge-ball', 300, 175, 'trampoline', 'up'),
-      deliver('challenge-ball-b', 660, 175, 'trampoline', 'up'),
-    ],
-    { trampoline: 2 },
-    [part('solution-left', 'trampoline', 300, 350), part('solution-right', 'trampoline', 660, 350)],
-  ),
+  ...STARTER_MISSIONS,
   ...ADVANCED,
   ...POWERED,
   ...CIRCUITS,
@@ -94,6 +58,7 @@ export const AUTHORED = [
   ...W04_MISSIONS,
   ...CURATED_CIRCUIT_MISSIONS,
   ...CURATED_PHYSICAL_MISSIONS,
+  ...FRICTION_CLUTCH_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

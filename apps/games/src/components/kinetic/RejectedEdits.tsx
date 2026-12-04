@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { RejectedEdit } from '../../kinetic/rejected-edit.ts';
 
 type Props = { onLoad: () => Promise<RejectedEdit[]>; onRetry: (draft: RejectedEdit) => string };
+const historyName = (type?: string) => (type === 'history-undo' ? 'Undo' : type === 'history-redo' ? 'Redo' : '');
 
 export function RejectedEdits({ onLoad, onRetry }: Props) {
   const [busy, setBusy] = useState(false);
@@ -9,6 +10,9 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
   const [records, setRecords] = useState<RejectedEdit[]>([]);
   const [selected, setSelected] = useState('');
   const json = records.length ? JSON.stringify(records, null, 2) : '';
+  const selectedHistory = historyName(
+    records.find((record) => record.entry.command.commandId === selected)?.entry.command.edit.t,
+  );
 
   async function load() {
     setBusy(true);
@@ -41,8 +45,11 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
               <option value="">Choose an edit</option>
               {records.map(({ entry, receipt }) => (
                 <option key={entry.command.commandId} value={entry.command.commandId}>
-                  {entry.command.edit.t} · {entry.command.edit.part?.kind ?? 'connection or part'} · {receipt.reason} ·{' '}
-                  {entry.command.commandId.slice(0, 8)}
+                  {historyName(entry.command.edit.t) || entry.command.edit.t} ·{' '}
+                  {historyName(entry.command.edit.t)
+                    ? 'saved history action'
+                    : (entry.command.edit.part?.kind ?? 'connection or part')}{' '}
+                  · {receipt.reason} · {entry.command.commandId.slice(0, 8)}
                 </option>
               ))}
             </select>
@@ -55,7 +62,7 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
               if (draft) setMessage(onRetry(draft));
             }}
           >
-            Review and retry edit
+            {selectedHistory ? 'Review history action' : 'Review and retry edit'}
           </button>
         </>
       )}

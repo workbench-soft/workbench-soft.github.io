@@ -2,8 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { advancedFields, initialAdvancedState } from '../../../public/paint/modules/advanced-field-schema.js';
 import { PaintProperties } from './PaintProperties';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('Paint advanced field schema', () => {
+  it('is accessible', async () => {
+    const document = renderDocument(renderToStaticMarkup(<PaintProperties />));
+    await expect(document.body).toBeAccessible();
+  });
+
   it('renders each field once in the compiled startup shell', () => {
     const html = renderToStaticMarkup(<PaintProperties />);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);

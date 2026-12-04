@@ -1,4 +1,5 @@
 import { privateRoom } from './room-address.ts';
+import { rememberDraft } from './local-route.ts';
 
 const KEY = 'kinetic-last-room-v1';
 
@@ -23,6 +24,7 @@ export function readLastRoom(): string | null {
 
 export function rememberRoom(room: string) {
   if (!validRoom(room)) return;
+  rememberDraft();
   try {
     localStorage.setItem(KEY, room);
   } catch {

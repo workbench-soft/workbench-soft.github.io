@@ -24,14 +24,19 @@ A manual switch keeps its chosen ON/OFF state. To keep a pulse button's
 effect after release, connect it to a Toggle latch. To create another
 rising edge, wait for the first pulse to finish before pressing again.
 
-Viewers cannot press buttons. The same limits as live manual switches
-apply: at most 256 accepted switch changes and button presses in a run,
-with stale run IDs and revisions rejected. A storage failure does not
-activate the button. Buttons have no input and may drive up to 16 wires.
+The live control is available with a single part selected while
+connected as an owner or editor. All switches, buttons and editors
+share a limit of 256 accepted switch changes and button presses per
+run; Reset starts a fresh allowance. Stale run IDs and revisions are
+rejected. A storage failure does not activate the button. Buttons have
+no input and may drive up to 16 wires.
 
 Try **Press and release** to run a motor for six ticks and stop it,
 then **Remember a press** to combine a pulse, a latch and a hamster wheel.
 These missions require you to press the button after starting the run.
+
+See [W04 troubleshooting](kinetic-w04-troubleshooting.md) for disabled
+controls, paused pulses and shared-control limits.
 
 ## Импульсная кнопка
 

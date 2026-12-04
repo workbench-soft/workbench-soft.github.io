@@ -5,7 +5,6 @@ export function resizeDocumentSurfaces(surfaces, width, height) {
     canvas.height = height;
   }
 }
-
 export function restoreDocument(state, ports) {
   const size = ports.size();
   const sizeChanged = size.width !== state.width || size.height !== state.height;
@@ -29,7 +28,6 @@ export function restoreDocument(state, ports) {
   if (sizeChanged) ports.fit();
   ports.refreshDirtyState();
 }
-
 export function resetDocument(width, height, ports) {
   ports.resetRecovery();
   ports.resetRevision();

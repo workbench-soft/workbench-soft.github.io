@@ -26,6 +26,7 @@ export function updateBlueprintBackups(s: EditorState) {
       backups = await db.list();
       rendered = '';
       show?.();
+      if (action) window.dispatchEvent(new Event('kinetic-backups-updated'));
     } finally {
       db.close();
     }
@@ -53,8 +54,8 @@ export function updateBlueprintBackups(s: EditorState) {
           });
           await run((db) => db.add(backup));
         },
-        onImport: async (file) => {
-          const backup = await readBackupFile(file);
+        onRead: readBackupFile,
+        onImport: async (backup) => {
           await run((db) => db.add(backup));
         },
         onExport: (entry) => exportBackup(entry.backup),

@@ -12,7 +12,6 @@ export function gestureStartRoute(state) {
   if (!state.isSelection && !state.canEdit()) return 'locked';
   return 'drawing';
 }
-
 export function canStartMaskGesture(mode, corner, bounds, point) {
   if (!corner && mode !== 'move') return true;
   if (!bounds) return false;
@@ -21,7 +20,6 @@ export function canStartMaskGesture(mode, corner, bounds, point) {
     (point.x >= bounds.x && point.x <= bounds.x + bounds.w && point.y >= bounds.y && point.y <= bounds.y + bounds.h)
   );
 }
-
 export function shouldStartPan(tool, space, button, insideStage) {
   return tool === 'hand' || space || button === 1 || !insideStage;
 }

@@ -33,8 +33,9 @@ export async function runNeuralUpscale(request, jobs, ports) {
         error: task.fail,
         result({ width, height, pixels }) {
           try {
+            const image = ports.imageData(pixels, width, height);
             const result = createRasterSurface(ports.makeCanvas, width, height);
-            result.context.putImageData(ports.imageData(pixels, width, height), 0, 0);
+            result.context.putImageData(image, 0, 0);
             task.complete(
               result.canvas,
               before.canvas,

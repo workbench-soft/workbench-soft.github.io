@@ -1,31 +1,9 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
-import { describe, expect, it, vi } from 'vitest';
-import { startNeuralUpscaleWorker } from './engine/neural-upscale-worker';
+import { describe, expect, it } from 'vitest';
+import { neuralWorkerFixture as fixture } from './neural-upscale-worker-fixture';
 
-function fixture() {
-  const request = {
-    model: {},
-    bytes: new ArrayBuffer(4),
-    runtime: { wasm: new ArrayBuffer(8) },
-    pixels: new Uint8ClampedArray(4),
-    w: 1,
-    h: 1,
-    scale: 2,
-  };
-  const worker = {
-    onmessage: null as ((event: MessageEvent) => void) | null,
-    onerror: null as (() => void) | null,
-    onmessageerror: null as (() => void) | null,
-    postMessage: vi.fn(),
-  };
-  const events = { current: vi.fn(() => true), result: vi.fn(), progress: vi.fn(), error: vi.fn() };
-  startNeuralUpscaleWorker(worker, request, events);
-  const send = (data: unknown) => worker.onmessage?.(new MessageEvent('message', { data }));
-  return { request, worker, events, send };
-}
-
-describe('Paint neural upscale worker', () => {
+describe('Paint neural upscale worker transfer and progress', () => {
   it('transfers model, runtime and pixel buffers without cloning', () => {
     const { request, worker } = fixture();
     expect(worker.postMessage).toHaveBeenCalledWith(request, [
@@ -35,39 +13,46 @@ describe('Paint neural upscale worker', () => {
     ]);
   });
 
-  it('dispatches progress, results and worker errors', () => {
-    const { events, send, worker } = fixture();
-    const result = { width: 2, height: 2, pixels: new Uint8ClampedArray(16) };
-    send({ message: 'Running', value: 50 });
-    send({ result });
-    send({ error: 'Model failed' });
-    worker.onmessageerror?.();
-    expect(events.progress).toHaveBeenCalledWith('Running', 50);
-    expect(events.result).toHaveBeenCalledWith(result);
-    expect(events.error).toHaveBeenCalledWith('Model failed');
-    expect(events.error).toHaveBeenCalledWith(
-      'The neural runtime could not start. Try another browser or smaller image.',
-    );
+  it('transfers aliased runtime buffers only once', () => {
+    const f = fixture(false);
+    f.request.runtime.second = f.request.runtime.wasm;
+    f.start();
+    expect(f.worker.postMessage.mock.calls[0][1]).toHaveLength(3);
   });
 
-  it('ignores late messages and failures after the active job changes', () => {
-    const { events, send, worker } = fixture();
-    events.current.mockReturnValue(false);
-    send({ message: 'Stale', value: 100 });
-    send({ error: 'Stale' });
-    send({ result: {} });
-    worker.onerror?.();
-    expect(events.progress).not.toHaveBeenCalled();
-    expect(events.result).not.toHaveBeenCalled();
+  it('accepts status-only messages and progress across the complete fraction range', () => {
+    const { events, send } = fixture();
+    send({ message: 'Loading saved neural runtime…', value: undefined });
+    expect(events.progress).toHaveBeenLastCalledWith('Loading saved neural runtime…', undefined);
+    for (const value of [0, 0.5, 1]) {
+      send({ message: 'Running', value });
+      expect(events.progress).toHaveBeenLastCalledWith('Running', value);
+    }
     expect(events.error).not.toHaveBeenCalled();
   });
 
-  it('keeps the standalone runtime synchronized with TypeScript', () => {
-    const source = readFileSync(new URL('./engine/neural-upscale-worker.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(
-      new URL('../../public/paint/modules/neural-upscale-worker.js', import.meta.url),
-      'utf8',
-    );
+  it('keeps expected output dimensions independent of later request changes', () => {
+    const f = fixture();
+    f.request.scale = 4;
+    f.send({ result: f.result });
+    expect(f.events.result).toHaveBeenCalledWith(f.result);
+  });
+
+  it('detaches handlers when posting fails and preserves the original failure', () => {
+    const f = fixture(false);
+    const failure = new Error('Data clone failed');
+    f.worker.postMessage.mockImplementation(() => {
+      throw failure;
+    });
+    expect(f.start).toThrow(failure);
+    expect(f.worker.onmessage).toBeNull();
+    expect(f.worker.onerror).toBeNull();
+    expect(f.worker.onmessageerror).toBeNull();
+  });
+
+  it.each(['neural-upscale-worker', 'neural-upscale-protocol'])('keeps %s synchronized with TypeScript', (name) => {
+    const source = readFileSync(new URL(`./engine/${name}.ts`, import.meta.url), 'utf8');
+    const runtime = readFileSync(new URL(`../../public/paint/modules/${name}.js`, import.meta.url), 'utf8');
     const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
     const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
     expect(compile(runtime)).toBe(compile(source));

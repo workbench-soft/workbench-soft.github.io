@@ -1,0 +1,15 @@
+# Games changelog
+
+## Unreleased
+
+- **Kinetic audio recovery:** adds a preview, explicit Retry and accessible
+  playback and storage feedback. Audio loads on the first eligible gesture;
+  unchanged frames no longer reschedule parameters or quiet-state timers.
+  Chromium, Firefox and WebKit acceptance checks cover native synthesis,
+  shared/local playback, recovery, keyboard controls and adaptive layouts.
+  Focus stays visible through panel reflow; forced-colour buttons retain
+  readable normal, pressed and disabled states.
+- **Kinetic sound:** adds a local master/effects/music mixer with mute and
+  optional original music. Material impacts and powered-device loops follow
+  shared and local/offline simulations. Pause, reset, disconnect and page
+  lifecycle release audio resources. Existing sound settings remain compatible.

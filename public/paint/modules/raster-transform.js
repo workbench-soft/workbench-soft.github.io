@@ -17,7 +17,6 @@ export function drawRasterTransform(ctx, source, matrix, region, footprint) {
     ctx.restore();
   }
 }
-
 export function sourceCrop(bounds, width, height) {
   const x = Math.max(0, Math.floor(bounds.x) - 2);
   const y = Math.max(0, Math.floor(bounds.y) - 2);

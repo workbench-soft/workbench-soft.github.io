@@ -1,4 +1,5 @@
 import { decodeMissionProgressIdentity, type MissionProgressIdentity } from '../shared/machine-mission-progress.ts';
+import { betterCampaignScore, decodeCampaignResult, type CampaignResult } from './campaign-notebook-result.ts';
 
 export type CampaignRecord = {
   schemaVersion: 1;
@@ -9,6 +10,7 @@ export type CampaignRecord = {
   hintsUsed: number;
   completed: boolean;
   bestParts?: number;
+  bestResult?: CampaignResult;
 };
 
 export function notebookKey(identity: MissionProgressIdentity): string {
@@ -30,20 +32,51 @@ export function newCampaignRecord(identity: MissionProgressIdentity): CampaignRe
 
 export function decodeCampaignRecord(value: unknown): CampaignRecord {
   const record = value as CampaignRecord;
+  const identity = decodeMissionProgressIdentity(record?.identity);
   if (
     !record ||
+    Array.isArray(record) ||
     record.schemaVersion !== 1 ||
-    !decodeMissionProgressIdentity(record.identity) ||
-    record.key !== notebookKey(record.identity) ||
-    record.level !== record.identity.missionId ||
+    !identity ||
+    record.key !== notebookKey(identity) ||
+    record.level !== identity.missionId ||
     !Number.isSafeInteger(record.attempts) ||
     record.attempts < 0 ||
     !Number.isInteger(record.hintsUsed) ||
     record.hintsUsed < 0 ||
     record.hintsUsed > 3 ||
     typeof record.completed !== 'boolean' ||
-    (record.bestParts !== undefined && (!Number.isSafeInteger(record.bestParts) || record.bestParts < 0))
+    (record.bestParts !== undefined &&
+      (!record.completed || !Number.isSafeInteger(record.bestParts) || record.bestParts < 0 || record.bestParts > 240))
   )
     throw Error('Invalid campaign notebook record');
-  return record;
+  const bestResult = record.bestResult === undefined ? undefined : decodeCampaignResult(record.bestResult);
+  if (bestResult && bestResult.parts !== record.bestParts) throw Error('Mismatched campaign best result');
+  return {
+    schemaVersion: 1,
+    key: record.key,
+    level: record.level,
+    identity,
+    attempts: record.attempts,
+    hintsUsed: record.hintsUsed,
+    completed: record.completed,
+    ...(record.bestParts !== undefined ? { bestParts: record.bestParts } : {}),
+    ...(bestResult ? { bestResult } : {}),
+  };
+}
+
+export function mergeCampaignRecord(previous: unknown, incoming: CampaignRecord): CampaignRecord {
+  const next = decodeCampaignRecord(incoming);
+  if (previous === undefined) return next;
+  const before = decodeCampaignRecord(previous);
+  if (before.key !== next.key) throw Error('Mismatched campaign versions');
+  const score = betterCampaignScore(before, next);
+  return decodeCampaignRecord({
+    ...before,
+    completed: before.completed || next.completed,
+    attempts: Math.max(before.attempts, next.attempts),
+    hintsUsed: Math.max(before.hintsUsed, next.hintsUsed),
+    bestParts: score.bestParts,
+    bestResult: score.bestResult,
+  });
 }

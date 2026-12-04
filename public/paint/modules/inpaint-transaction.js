@@ -17,7 +17,6 @@ export function createInpaintRequest(ports) {
     },
   };
 }
-
 export function assertInpaintTarget(before, current, samePixels) {
   if (
     !current.editable ||

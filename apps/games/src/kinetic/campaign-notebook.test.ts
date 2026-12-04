@@ -53,4 +53,20 @@ describe('W05 authoritative run observations', () => {
     await observeCampaign(s);
     expect(await loadCampaignRecords()).toEqual([]);
   });
+
+  it('stores metrics for generated local missions without treating them as curated campaign results', async () => {
+    vi.stubGlobal('indexedDB', new IDBFactory());
+    vi.stubGlobal('window', new EventTarget());
+    const s = state();
+    Object.assign(s, { level: 3, running: false, phase: 'victory', won: true, member: undefined });
+    await observeCampaign(s, { elapsedMs: 500, inventory: { ball: 1 } });
+    expect(await loadCampaignRecords(3)).toMatchObject([
+      {
+        level: 3,
+        completed: true,
+        bestResult: { parts: 1, elapsedMs: 500, inventory: { ball: 1 } },
+      },
+    ]);
+    expect(await loadCampaignRecords()).toEqual([]);
+  });
 });

@@ -93,8 +93,19 @@ other applications or native platforms in the repository.
 
 ## Current status
 
-The source and route/component inventory are prepared. A four-state diagnostic
-against the existing production build is ready for the first desktop/narrow,
-light/dark baseline. No public-site accessibility acceptance or product repair
-has yet been claimed. Implementation will record concrete findings and their
-verified repairs here as the actual matrices run.
+The candidate contains 20 independent browser suites: navigation, projects,
+palette, contact and public routes, each in light/dark mode at desktop/narrow
+width. The route matrix covers every supported locale, localized content
+templates, all application detail pages and the astrology/404 presentations.
+The harness serves the actual production build and preserves JSON audit results
+and screenshots on failure. FormSubmit requests are intercepted, their complete
+payload and headers verified, and pending/success/rejected/malformed responses
+are owned by the fixture. No test can send a live contact message.
+
+The public browser gate runs independently alongside Paint in Pages; deployment
+requires both gates, the normal checks and the build. Complete browser-directory
+discovery currently passes. The production build still creates 949 pages and
+strict types pass. The shared source classifier's unresolved Paint reviews and
+the first hosted public-site browser matrix remain required pending gates.
+No public-site accessibility acceptance is claimed until those exact-revision
+checks and the merged-main deployment are verified.

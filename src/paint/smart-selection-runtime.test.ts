@@ -9,6 +9,7 @@ for (const module of [
   'smart-selection-raster',
   'smart-keyboard',
   'smart-object-selection',
+  'smart-request-queue',
 ]) {
   it(`keeps ${module} standalone runtime synchronized with TypeScript`, () => {
     const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');

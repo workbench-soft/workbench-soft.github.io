@@ -14,7 +14,7 @@ export function downloadModels(ids, catalogue, operations, ports) {
       if (!task.current()) return;
     }
     task.update({ downloadStatus: 'Preparing shared neural runtime…', downloadProgress: null });
-    await ports.runtime(task.signal, report('Neural runtime'));
+    await ports.runtime(task.signal, report('Neural runtime'), { requireCache: true });
     task.update({ downloadStatus: 'Selected models and runtime are saved on this device.' });
   });
 }

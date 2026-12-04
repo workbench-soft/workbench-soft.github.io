@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- **Paint project loading** checks embedded PNG sizes and headers before image
+  decoding, including retained original images and recovered projects. Rejected
+  files leave the current artwork and Undo/Redo history intact.
+
+- **Kinetic guided practice** teaches eleven editor actions in a separate
+  private workshop, with English and Russian instructions, keyboard guidance,
+  explicit skipping and resumable progress. Help remains available in the
+  editor, and learners can return to their original workshop. The guide checks
+  saved actions, live motor signals and successful invitation creation.
+
+- **Kinetic group actions** duplicate or delete an entire selection in one
+  saved operation in shared rooms and local projects. Copies keep relative
+  positions, settings and internal connections. Shared-room Undo and Redo
+  restore the complete group; local projects use saved revision recovery.
+  Keyboard and touch controls explain inventory, connection, permission and
+  recovery limits.
+
+- **Kinetic W04 troubleshooting** adds a guide to signal diagnostics,
+  shared live-control limits, pneumatic stalls, fields and mission
+  requirements. Mechanism instructions clarify piston target speeds
+  and returning to edit mode before changing a construction.
+
 - **Kinetic electricity, pneumatics and fields** regulated compressors,
   venting valves and force-limited pistons join magnetic repellers,
   buoyant balloons and a pulse button. Ten new missions teach these

@@ -23,10 +23,20 @@ import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
+import { groupSmoke } from './kinetic-group-smoke.ts';
+import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
+import { historySmoke } from './kinetic-history-smoke.ts';
+import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
+import { audioSmoke } from './kinetic-audio-smoke.ts';
+import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
+import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();
@@ -39,6 +49,7 @@ try {
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
   await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
@@ -59,6 +70,10 @@ try {
   await cameraSmoke(a, b);
   await mechanicalSnapSmoke(a, b);
   await panelSmoke(a, b);
+  await groupSmoke(a, b);
+  await historySmoke(a);
+  await fragmentSmoke(a);
+  await libraryDiscoverySmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
@@ -69,11 +84,15 @@ try {
   await pneumaticSmoke(a, b);
   await pulseButtonSmoke(a, b);
   await winchSmoke(a, b);
+  await frictionClutchSmoke(a, b);
   await campaignSmoke(a, b, hintRequests);
   await idleFrameSmoke(a);
   await accessibilitySmoke([a, b]);
   await loadSmoke(a);
   await resumeSmoke(a);
+  await offlineProjectSmoke(a);
+  await offlineProjectSmoke(b);
+  await audioSmoke(browser, origin);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
 } finally {

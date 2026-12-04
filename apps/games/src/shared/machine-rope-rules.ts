@@ -19,14 +19,21 @@ export function validRopePose(a: Part, b: Part, length: number) {
   return !!ropeEndpoints(a, b) && validRopeLength(length) && Math.hypot(a.x - b.x, a.y - b.y) <= length + 1;
 }
 
-export function makeRope(a: Part, b: Part, links: Link[], budget: number, id: string): Link | undefined {
+export function makeRope(
+  a: Part,
+  b: Part,
+  links: Link[],
+  budget: number,
+  id: string,
+  length = Math.hypot(a.x - b.x, a.y - b.y),
+): Link | undefined {
   const endpoints = ropeEndpoints(a, b);
   const used = links.filter((link) => link.type === 'rope' || link.type === 'hoistLeft' || link.type === 'hoistRight');
   if (!endpoints || a.id === b.id || used.length >= budget) return;
   const [anchor, payload] = endpoints;
   if (links.some((l) => (l.type === 'hoistLeft' || l.type === 'hoistRight') && l.to === payload.id)) return;
   if (links.some((link) => link.type === 'rope' && [link.from, link.to].includes(anchor.id))) return;
-  const length = Math.hypot(a.x - b.x, a.y - b.y);
-  if (!validRopeLength(length)) return;
+  // History restores the saved maximum length; slack is not a new short rope.
+  if (!validRopePose(a, b, length)) return;
   return { id, from: anchor.id, to: payload.id, type: 'rope', length };
 }

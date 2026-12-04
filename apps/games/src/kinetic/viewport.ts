@@ -4,9 +4,11 @@ import { unproject } from './camera.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitCamera, sceneBounds, resizeCamera, MIN_VIEW_SCALE, MAX_VIEW_SCALE } from './viewport-fit.ts';
+import { isSelected } from './selection-state.ts';
+import { bindViewStorage, restoreView } from './view-storage.ts';
 
 export function fit(s: EditorState, selection = false) {
-  const parts = [...s.current.values()].filter((part) => !selection || part.id === s.selected);
+  const parts = [...s.current.values()].filter((part) => !selection || isSelected(s, part.id));
   if (selection && !parts.length) return false;
   const goals = selection ? [] : (getLevel(s.level)?.goals ?? []);
   const view = fitCamera(sceneBounds(parts, goals, s.orbit ? s : undefined), s.width, s.height);
@@ -52,6 +54,7 @@ export function hit(s: EditorState, x: number, y: number) {
 }
 
 export function bindViewport(s: EditorState) {
+  bindViewStorage(s);
   let initial = true;
   new ResizeObserver(() => {
     const width = Math.max(1, s.board.clientWidth);
@@ -65,6 +68,7 @@ export function bindViewport(s: EditorState) {
     if (initial) {
       initial = false;
       resetView(s);
+      restoreView(s);
     }
     s.invalidate();
   }).observe(s.board);

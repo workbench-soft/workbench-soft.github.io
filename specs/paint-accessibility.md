@@ -1,0 +1,101 @@
+# Paint accessibility regression coverage
+
+## Goal
+
+Every rendered Paint test suite has its own asynchronous `is accessible` test
+with an awaited, no-argument `toBeAccessible()` assertion. Existing behavior,
+document processing, raster and storage tests remain independent.
+
+This slice covers Paint's authored web editor. The organization rollout also
+tracks the website's other authored surfaces, Games and native interfaces; a
+passing Paint matrix does not complete those separate acceptance items.
+
+## Current rendered suites
+
+The source snapshot at `59d5632697c4cb427a5e0554377c498547a6296f` contains six
+confirmed SSR suites:
+
+- Advanced property fields and their labels.
+- Property command buttons.
+- Initial and live layer controls.
+- Export fields for the supported image formats.
+- Viewport buttons and wheel mode.
+- Shared-project presentation, permissions and failure feedback.
+
+Directory-wide discovery must include new tests under `src/` and the dedicated
+browser directory. Unresolved setup is a review failure, not an exemption.
+Pure processing and business logic remain outside the rendered-suite requirement.
+
+## Independent fixtures
+
+Render the real React components into the shared isolated SSR harness. Keep
+meaningful visible content, authored accessible names and the legitimate state
+used by each suite. Empty or hidden output cannot satisfy a dedicated audit.
+Clean up every temporary document; do not install a global browser or replace the
+existing behavioral assertions.
+
+## Real browser coverage
+
+Audit the standalone editor, the published React build and the local React build
+with their actual production styles. Keep the existing browser pixel, recovery,
+storage, collaboration and interaction programs. Dedicated accessibility suites
+exercise the visible states those interfaces expose, including initial and
+populated documents, tool properties, layer controls, dialogs, menus, keyboard
+focus, hover, validation and failure feedback, shared-project controls and narrow
+layouts. Check both browser color preferences wherever the product supports them.
+
+Keep model, file and collaboration fixtures at their external boundaries. Do not
+replace the rendered editor, omit visible controls or change production styling
+only for a test. Unexpected external operations and browser errors fail.
+
+Wait for an observable ready state before scanning. The shared matcher then
+settles DOM activity, fonts, transitions, animations and visible frames. Use the
+product's supported reduced-motion presentation. Timeouts and renderer crashes
+remain failures; do not add arbitrary delays, automatic retries or rule exclusions.
+
+Retain contrast checks and fail unresolved contrast as well as violations. Fix
+actual interface problems, and verify any scanner geometry correction separately
+with positive and negative real-browser regressions in the shared package.
+
+## CI and delivery
+
+Use an immutable released accessibility-checks archive as a development dependency
+under `vendor/`, with its checksum, source manifest and binary Git attributes.
+A standalone checkout must install with the frozen lockfile.
+
+Run directory coverage in the normal checks and the dedicated browser audits
+against each built editor presentation in the existing browser workflow. Include
+all new harness, configuration and vendor inputs in workflow and affected-path
+discovery. Keep lint, formatting, type checking, existing tests and builds.
+
+Deliver through a reviewed PR with green required checks, then verify main's
+browser workflow and deployment. Native accessibility remains a separate platform
+acceptance requirement.
+
+## Progress
+
+The continuation integrates main `4058a301fe09b5cc9b7330ae268b96acf26caeda`
+without removing its editor, collaboration or Games changes. Ten current rendered
+SSR suites now have independent owned-document audits; all original assertions
+remain. The first run found the zoom button's visible percentage missing from
+its accessible name. Both React and standalone presentations now include it and
+update the name when zoom changes.
+
+The complete unit run passes 351 files / 2,342 tests, including all ten new
+accessibility tests. Strict types, lint, formatting, workflow validation and the
+949-page production build pass locally. The browser fixture runs real editor
+tools, layers, export validation, recent projects and model controls in both
+color preferences, with narrow-screen cases. It owns every context and rejects
+unexpected network operations, resource failures and browser errors.
+
+Pages calls the existing browser workflow as a required deployment dependency.
+That workflow retains the original behavior programs and runs dedicated audits
+for standalone, published React and compiled local React presentations.
+
+Complete directory discovery remains a failing acceptance item: official 0.1.6
+reports unresolved processing fixtures and spends excessive time resolving an
+SSR fixture's imports. These findings are being investigated in the shared
+package; the consumer does not suppress them or narrow its discovery roots.
+Hosted browser validation, any findings it reveals, review, merge and deployment
+remain pending. Local Chromium installation was denied by the environment's
+download policy, so no local browser result is claimed.

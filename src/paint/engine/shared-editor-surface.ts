@@ -1,4 +1,5 @@
 import type { SharedCanvasDocument } from '../collaboration/editor-port';
+import { createSharedObjectSurface, type SharedObjectSurfacePorts } from './shared-object-surface.js';
 
 type CanvasLayer = { id: number; canvas: HTMLCanvasElement };
 
@@ -7,6 +8,7 @@ export function prepareSharedSurface<L extends CanvasLayer>(
   document: SharedCanvasDocument,
   newLayer: (name: string, width: number, height: number) => L,
   blends: ReadonlySet<string>,
+  objects?: SharedObjectSurfacePorts,
 ) {
   const { width, height, layers } = document;
   if (
@@ -21,6 +23,7 @@ export function prepareSharedSurface<L extends CanvasLayer>(
   )
     throw new RangeError('Invalid shared canvas dimensions or layer capacity.');
   const ids = new Set<string>();
+  const sources = createSharedObjectSurface(objects);
   const prepared = layers.map((layer) => {
     if (
       !/^[a-f0-9]{32}$/.test(layer.id) ||
@@ -46,12 +49,17 @@ export function prepareSharedSurface<L extends CanvasLayer>(
     return {
       ...item,
       layerKey: layer.id,
+      sharedAsset: layer.asset,
+      sharedOrder: layer.order,
       name: layer.name,
       visible: layer.visible,
       locked: layer.locked,
       opacity: layer.opacity,
       blend: layer.blend,
+      ...sources.apply(layer, item.canvas),
     };
   });
+  if (layers.length * width * height + sources.pixels > 32_000_000)
+    throw new RangeError('Shared retained originals exceed the document pixel limit.');
   return { width, height, layers: prepared, activeId: prepared.at(-1)!.id, revision: Symbol() };
 }

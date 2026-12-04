@@ -12,18 +12,15 @@ on:
       - 'apps/games/worker/**'
       - 'apps/games/package.json'
       - 'apps/games/pnpm-lock.yaml'
-      - 'apps/games/scripts/kinetic-smoke.ts'
       - '.github/workflows/kinetic-browser.yml'
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: { contents: read }
 jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     defaults:
-      run:
-        working-directory: apps/games
+      run: { working-directory: apps/games }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
@@ -72,6 +69,32 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w07-browser
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
+          path: |
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
           if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve W03 clutch acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-w03-browser
+          path: ${{ runner.temp }}/kinetic-browser-screenshots/w03-*.png
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve W08 audio acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-w08-audio
+          path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-audio-*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve W11 tutorial acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-w11-tutorial
+          path: ${{ runner.temp }}/kinetic-browser-screenshots/w11-tutorial-*.png
+          if-no-files-found: error
           retention-days: 14

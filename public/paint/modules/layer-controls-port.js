@@ -2,7 +2,7 @@ import { registerPaintPort } from './paint-port-registry.js';
 
 // Publish only changes to controls, never the raster or gesture state.
 /**
- * @typedef {{blend: string, opacity: number, canDelete: boolean, canMerge: boolean, canMoveUp: boolean, canMoveDown: boolean}} LayerControlsState
+ * @typedef {{blend: string, opacity: number, canEditProperties?: boolean, canAdd?: boolean, canDuplicate?: boolean, canRename?: boolean, canDelete: boolean, canMerge: boolean, canMoveUp: boolean, canMoveDown: boolean}} LayerControlsState
  * @param {EventTarget} target
  * @param {object} commands
  * @param {LayerControlsState} initial

@@ -18,12 +18,19 @@ function portLength(hoist: Part, load: Part, side: HoistSide) {
   return validRopeLength(length) ? length : undefined;
 }
 
-export function makeHoistLink(a: Part, b: Part, links: Link[], budget: number, id: string): Link | undefined {
+export function makeHoistLink(
+  a: Part,
+  b: Part,
+  links: Link[],
+  budget: number,
+  id: string,
+  requested?: HoistSide,
+): Link | undefined {
   const hoist = isHoist(a) ? a : b;
   const load = hoist === a ? b : a;
   const ropes = links.filter((l) => l.type === 'rope' || isHoistType(l.type));
   if (ropes.length >= budget || ropes.some((l) => l.from === load.id || l.to === load.id)) return;
-  for (const side of ['hoistLeft', 'hoistRight'] as const) {
+  for (const side of requested ? [requested] : (['hoistLeft', 'hoistRight'] as const)) {
     if (links.some((l) => l.type === side && l.from === hoist.id)) continue;
     const length = portLength(hoist, load, side);
     if (length !== undefined) return { id, from: hoist.id, to: load.id, length, type: side };

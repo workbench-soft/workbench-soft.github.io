@@ -2,11 +2,13 @@ import { runSwitchEvents } from './machine-switch-journal.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { EDIT_PROTOCOL } from '../src/shared/machine-edit-envelope.ts';
+import { EDIT_CAPABILITIES } from '../src/shared/machine-translate.ts';
 
 export function roomState(record: RoomRecord, sim: MachineSimulation, count: number, roomCompleted = 0) {
   return {
     t: 'state',
     editProtocol: EDIT_PROTOCOL,
+    editCapabilities: EDIT_CAPABILITIES,
     design: record.design,
     live: sim.live,
     rev: record.rev,

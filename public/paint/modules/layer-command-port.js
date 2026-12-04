@@ -2,7 +2,7 @@ import { registerPaintPort } from './paint-port-registry.js';
 
 // Stable row snapshots let React skip unaffected layer rows and thumbnails.
 /**
- * @typedef {{id: number, name: string, visible: boolean, locked: boolean, canvas: object, active: boolean, version: number}} LayerRow
+ * @typedef {{id: number, name: string, visible: boolean, locked: boolean, canvas: object, active: boolean, version: number, editable: boolean}} LayerRow
  * @typedef {{rows: LayerRow[], activeId: number | null}} LayerState
  */
 export function createLayerPresentation() {
@@ -12,7 +12,7 @@ export function createLayerPresentation() {
   let previous = new Map();
   return {
     getState: () => state,
-    update(layers, activeId, refreshActive = false) {
+    update(layers, activeId, refreshActive = false, editable = true) {
       const rows = [...layers].reverse().map((item) => {
         const old = previous.get(item.id);
         const active = item.id === activeId;
@@ -24,6 +24,7 @@ export function createLayerPresentation() {
           old.locked === item.locked &&
           old.canvas === item.canvas &&
           old.active === active &&
+          old.editable === editable &&
           old.version === version
         )
           return old;
@@ -35,6 +36,7 @@ export function createLayerPresentation() {
           canvas: item.canvas,
           active,
           version,
+          editable,
         };
       });
       if (
@@ -70,8 +72,8 @@ export function publishLayerPort(target, actions, releaseNative = () => {}) {
   registerPaintPort(target, 'layer-port', port);
   return {
     isReactOwned: () => reactOwned,
-    update(layers, activeId, refreshActive) {
-      if (!presentation.update(layers, activeId, refreshActive)) return;
+    update(layers, activeId, refreshActive, editable) {
+      if (!presentation.update(layers, activeId, refreshActive, editable)) return;
       for (const listener of listeners) listener(port.getState());
     },
   };

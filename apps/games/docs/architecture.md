@@ -1,5 +1,65 @@
 # Architecture
 
+## Kinetic audio
+
+Contact observers collect the strongest 3 fresh material impacts without
+changing physics or goals. `machine-sound-loops.ts` reads actual motion and
+authoritative power for up to 4 device loops. `FrameSender` includes this
+optional `audio` data within the existing payload-rate budget.
+
+`SoundEffects` is the local mixer facade. Separate preference, eligibility,
+activation and playback modules keep persistence and lifecycle state explicit.
+Trusted page gestures synchronously create and resume one Web Audio context,
+then dynamically import its engine. Generation guards discard late loads;
+an eight-second deadline exposes a recoverable failure. Room or local-run state
+controls eligibility; page lifecycle silences, suspends or closes that context.
+`SoundEngine` bounds the transient, device and music pools separately and
+routes effects/music through the master gain. Source cleanup also runs if
+the context is suspended. An original optional score needs no audio asset.
+Equal levels, run state, loop observations and voice tuning return without
+rescheduling native automation. Interruption discards active and desired
+scene voices; a fresh frame is required before they resume. The facade
+publishes changed mixer snapshots rather than rendering on every frame.
+
+`sound-local.ts` observes the local simulation directly without opening a room
+connection. It shares material and powered-device selectors, drops reconstructed
+impacts, and only plays a victory when a running session reaches that result.
+Muted effects skip audio selectors while still draining old contacts. A
+music-only run supplies an empty fresh frame to the same engine lifecycle.
+
+No sound preference or synthesized audio enters room storage or the protocol.
+The additive observations leave old clients, saves and deterministic replay
+compatible. [Audio guidance](kinetic-audio.md) records controls, budgets
+and the remaining physical-device acceptance.
+
+## Kinetic friction coupling
+
+The shared friction catalogue defines passive belt rotors with per-shaft
+torque limits. Instance descriptors validate the optional `clutchTorque`
+setting and append it to saved signatures without changing older slots.
+
+`machine-friction-physics.ts` installs a torque-limited angular constraint
+inside Planck's velocity solver. The accumulated impulse accounts for both
+shaft inertias and the signed pulley ratio. Warm starting lets loaded
+chains settle alongside native motors. The constraint has no position
+correction, so slipping shafts do not snap to previous angles. LOW or a
+missing signal removes the joint and its active transmission path.
+Legacy binary clutches continue to use native gear joints.
+
+Planck's native friction joint only synchronizes equal angular speeds.
+Adding a geared auxiliary shaft would add inertia even while released.
+The isolated custom Joint supports unequal diameters without extra native
+bodies. Each engaged belt uses one counted joint. A guarded typed adapter
+accesses the solver velocity buffer in pinned Planck 1.5.1; focused tests
+cover that boundary. Existing resource reservations cover every joint.
+
+Each live joint owns its accumulated friction impulse. The load
+and power readers use the completed step's reaction impulse and shaft
+velocities. Opposite signed power establishes the direction of transfer;
+a connected graph alone does not generate evidence.
+Reset releases the old world and joints. Replay identity v33 includes the
+new physics and preserves saved blueprints when old checkpoints restart.
+
 ## Shape
 
 Each app in `apps/` builds and deploys alone, so the apps share no runtime code. The games Worker owns `games.workbench-soft.com`, and its root leads to `/games/`. The studio site stays on GitHub Pages at the apex.

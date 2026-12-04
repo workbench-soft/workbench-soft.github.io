@@ -13,6 +13,14 @@ mise run dev
 
 ## Check and build
 
+Kinetic's [sound guide](docs/kinetic-audio.md) explains the local mixer,
+simulation sounds, optional music and pause/background behavior.
+
+Kinetic's [friction-clutch guide](docs/kinetic-friction-clutches.md) explains
+torque limits, overload slip, signal controls and the teaching missions.
+The [mechanical-joint guide](docs/kinetic-mechanical-joints.md) covers rigid
+brackets and cargo lifts.
+
 ```bash
 mise run check
 ```

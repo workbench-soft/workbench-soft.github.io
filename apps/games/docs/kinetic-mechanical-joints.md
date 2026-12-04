@@ -52,6 +52,7 @@ lessons. Lift settings use the existing validated inspector controls. Existing
 part and published mission IDs are unchanged. Earlier paused simulations restart
 under the updated solver while retaining their blueprints.
 
-The wider mechanical catalogue is still in development. The existing belt
-clutch is a binary coupling, the existing hoist uses a taut 1:1 cable, and the
-legacy winches reel in only.
+The wider mechanical catalogue is still in development. The original belt
+clutch keeps its binary coupling; the new [friction clutches](kinetic-friction-clutches.md)
+add torque limits and overload slip. The existing hoist uses a taut 1:1
+cable. [Winches](kinetic-winches.md) include reeling and reversible variants.

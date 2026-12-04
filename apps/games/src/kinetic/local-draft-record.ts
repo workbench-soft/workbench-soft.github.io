@@ -30,7 +30,7 @@ export function decodeDraft(value: unknown): LocalDraft {
   };
 }
 
-export function newDraft(backup: BlueprintBackup, id = crypto.randomUUID()): LocalDraft {
+export function newDraft(backup: BlueprintBackup, id: string = crypto.randomUUID()): LocalDraft {
   return decodeDraft({ schemaVersion: 1, id, revision: 0, backup });
 }
 
@@ -41,6 +41,7 @@ export function editDraft(draft: LocalDraft, command: Command, now: number): Loc
   if (command.t === 'level' && isLevel(command.level) && command.level !== backup.level) {
     backup.level = command.level;
     backup.design = command.level === -1 ? seed() : levelBlueprint(command.level);
+    delete backup.mission;
   } else if (!applyEdit(backup.design, backup.level, command)) {
     return;
   }

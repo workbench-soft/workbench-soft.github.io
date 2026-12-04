@@ -14,11 +14,11 @@ run = "pnpm astro dev"
 
 [tasks.build]
 description = "Build the home page into dist/"
-run = "pnpm astro build"
+run = "pnpm build"
 
 [tasks.check]
-description = "Type check the Astro pages and scripts"
-run = "pnpm astro check"
+description = "Type check Astro pages and strict Paint contracts"
+run = "pnpm check"
 
 [tasks.preview]
 description = "Serve the built dist/ folder"
