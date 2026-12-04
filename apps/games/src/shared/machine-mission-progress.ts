@@ -1,4 +1,4 @@
-import { missionRevision, MISSION_CONTRACT_VERSION } from './machine-mission-contract.ts';
+import { missionRevision as hashMissionRules, MISSION_CONTRACT_VERSION } from './machine-mission-contract.ts';
 import { getLevel, isLevel } from './machine-levels.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 
@@ -49,7 +49,7 @@ export async function currentMissionProgressIdentity(missionId: number): Promise
   if (!isLevel(missionId) || missionId === -1) return;
   const level = getLevel(missionId);
   if (!level) return;
-  const revision = await missionRevision({ level, solution: [] });
+  const revision = await hashMissionRules({ level, solution: [] });
   return {
     schemaVersion: MISSION_CONTRACT_VERSION,
     missionId,
