@@ -1,5 +1,6 @@
 import { createRoomHttp, type RoomCredential, type RoomHttpOptions } from './room-http';
 import { SharedRoomFailure } from './room-failure';
+import { createRoomAssetApi } from './room-api-asset';
 export { SharedRoomFailure } from './room-failure';
 export type { RoomCredential } from './room-http';
 
@@ -34,42 +35,7 @@ export function createRoomApi(options: RoomHttpOptions = {}) {
     json,
     room: (credential: RoomCredential, suffix: string, method = 'GET', value?: unknown) =>
       json(path(credential, suffix), method, value, credential),
-    async asset(
-      credential: RoomCredential,
-      digest: string,
-      size: { width: number; height: number },
-      bytes?: Uint8Array,
-    ) {
-      if (!/^[a-f0-9]{64}$/.test(digest)) throw new SharedRoomFailure('operation');
-      return send(
-        path(credential, '/assets/' + digest),
-        bytes ? 'PUT' : 'GET',
-        bytes ? new Uint8Array(bytes) : undefined,
-        credential,
-        bytes
-          ? {
-              'Content-Type': 'application/vnd.paint.rgba',
-              'X-Paint-Width': String(size.width),
-              'X-Paint-Height': String(size.height),
-            }
-          : {},
-        async (response) => {
-          if (bytes) {
-            await response.body?.cancel();
-            return bytes;
-          }
-          if (
-            response.headers.get('Content-Type')?.split(';')[0] !== 'application/vnd.paint.rgba' ||
-            Number(response.headers.get('X-Paint-Width')) !== size.width ||
-            Number(response.headers.get('X-Paint-Height')) !== size.height
-          ) {
-            await response.body?.cancel();
-            throw new SharedRoomFailure('operation');
-          }
-          return read(response, size.width * size.height * 4);
-        },
-      );
-    },
+    asset: createRoomAssetApi({ send, read }, path),
   };
 }
 export type RoomApi = ReturnType<typeof createRoomApi>;

@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/drawing-gesture.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
-
 export function drawingSamples(event, freehand) {
   const samples = freehand ? event.getCoalescedEvents?.() : null;
   return samples?.length
@@ -20,7 +19,6 @@ export function drawingSamples(event, freehand) {
       ]
     : [event];
 }
-
 export function gestureCommitRegion(gesture, shape, width, height) {
   return shape
     ? strokeRegion(

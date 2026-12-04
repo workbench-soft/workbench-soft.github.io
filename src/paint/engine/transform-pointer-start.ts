@@ -1,3 +1,4 @@
+import type { TransformSnapshot } from './transform-update-types.js';
 import { pickMoveLayer } from './layer-transform.js';
 import { createTransformGesture } from './transform-gesture.js';
 import type { TransformPoint, TransformSources } from './transform-command-types.js';
@@ -5,7 +6,11 @@ import type { TransformPoint, TransformSources } from './transform-command-types
 type Input = { point: TransformPoint; pointerId: number; corner?: number; rotate: boolean };
 type State = { recognizing: boolean; autoSelect: boolean; loading: boolean };
 
-export function beginPointerTransform(input: Input, state: State, sources: TransformSources) {
+export function beginPointerTransform<S extends TransformSnapshot = TransformSnapshot>(
+  input: Input,
+  state: State,
+  sources: TransformSources,
+) {
   if (state.loading) return null;
   if (state.recognizing) {
     sources.say('Wait for object recognition to finish, then drag.');
@@ -43,7 +48,7 @@ export function beginPointerTransform(input: Input, state: State, sources: Trans
   const layer = sources.active();
   const bounds = pendingSelection ? selection.bounds : sources.frame() || sources.bounds(layer.canvas);
   if (!bounds) return null;
-  return createTransformGesture(layer, bounds, {
+  return createTransformGesture<S>(layer, bounds, {
     start: input.point,
     pointerId: input.pointerId,
     pendingSelection,

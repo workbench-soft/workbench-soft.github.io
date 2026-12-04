@@ -1,27 +1,29 @@
 import * as Y from 'yjs';
 import type { State } from '../../../apps/paint/src/protocol';
-import { createRoomBaseReader } from './room-assets-reader';
-import type { PreparedRoom, RoomDocument } from './room-project-types';
-import type { StoredRoom, StoredRoomAsset } from './room-storage-types';
+import type { PreparedRoom, PreparedRoomAssets } from './room-project-types';
+import type { StoredRoom } from './room-storage-types';
 
 export function preparedRoom(
   record: StoredRoom,
   doc: Y.Doc,
   state: State | null,
-  document: RoomDocument,
-  assets: Map<string, StoredRoomAsset>,
+  assets: PreparedRoomAssets,
 ): PreparedRoom {
-  const base = createRoomBaseReader(document, assets);
   let disposed = false;
   return {
     record,
     doc,
     state,
-    readBase: base.readBase,
+    documentVersion: record.documentVersion ?? 1,
+    readBase: assets.readBase,
+    ensureAssets: assets.ensureAssets,
+    readAsset: assets.readAsset,
+    stageAsset: assets.stageAsset,
+    uploadAssets: assets.uploadAssets,
     dispose() {
       if (disposed) return;
       disposed = true;
-      base.dispose();
+      assets.dispose();
       doc.destroy();
     },
   };

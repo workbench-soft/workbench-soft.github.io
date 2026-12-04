@@ -1,7 +1,6 @@
 // Generated from src/paint/engine/autosave-controller.ts. Do not edit directly.
 import { createAutosaveCheckpoint } from './autosave-checkpoint.js';
 import { encodeAutosaveRecord } from './autosave-record.js';
-
 export function createAutosaveController(options) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
   const checkpoint = createAutosaveCheckpoint();

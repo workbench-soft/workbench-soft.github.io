@@ -3,46 +3,21 @@ import { shouldStartTransform } from './transform-lifecycle.js';
 import { planRasterTransform } from './transform-region.js';
 import { drawRasterTransform } from './raster-transform.js';
 import { transformText } from './layer-transform.js';
-import type { DirtyRegion } from './dirty-region.js';
-import type { AffineMatrix, createRasterTransformCache } from './raster-transform-source.js';
+import type {
+  LayerTransformGesture,
+  TransformSnapshot,
+  TransformText,
+  TransformPoint,
+  TransformUpdatePorts,
+} from './transform-update-types.js';
 
-type Point = { x: number; y: number };
-type Text = Point & { sx: number; sy: number; matrix?: readonly number[] | null };
-type Snapshot = { layers: readonly { id: number; text?: Text | null }[] };
-type Cache = ReturnType<typeof createRasterTransformCache<HTMLCanvasElement>>;
-type Gesture = Parameters<typeof transformGeometry>[0] & {
-  layerId: number;
-  blocked?: boolean;
-  documentBefore?: Snapshot;
-  keyboard?: boolean;
-  pendingSelection?: boolean;
-  sourceCanvas: HTMLCanvasElement;
-  sourceBounds?: DirtyRegion;
-  rasterSource?: ReturnType<Cache['get']>;
-  matrix?: AffineMatrix;
-  angle?: number;
-  changed?: boolean;
-  bounds?: DirtyRegion;
-};
-type Ports = {
-  activeId(): number;
-  activeCanvas(): HTMLCanvasElement;
-  context(): CanvasRenderingContext2D;
-  zoom: number;
-  width: number;
-  height: number;
-  snap(bounds: DirtyRegion, bypass: boolean): DirtyRegion;
-  guides(): void;
-  extract(): { before: Snapshot; item: { canvas: HTMLCanvasElement }; bounds: DirtyRegion } | null;
-  prepareEdit(): Snapshot;
-  rasterTransforms: Cache;
-  replaceText(text: Text): void;
-  renderDocument(region: DirtyRegion | null): void;
-  refreshFrame(): void;
-  say(message: string): void;
-};
-
-export function updateLayerTransform(g: Gesture, p: Point, preserve: boolean, bypass: boolean, ports: Ports) {
+export function updateLayerTransform<S extends TransformSnapshot<T>, T extends TransformText = TransformText>(
+  g: LayerTransformGesture<S>,
+  p: TransformPoint,
+  preserve: boolean,
+  bypass: boolean,
+  ports: TransformUpdatePorts<S, T>,
+) {
   if (g.layerId !== ports.activeId() || g.blocked) return;
   if (!shouldStartTransform(g, p, ports.zoom)) return;
   const next = transformGeometry(g, p, preserve, ports.width, ports.height, (bounds) =>

@@ -2,6 +2,7 @@ import { sharedExpiry } from '../collaboration/shared-room-input';
 import type { SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedMembers } from './use-shared-members';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPort; busy: boolean }) {
   const state = useSharedMembers(port);
@@ -13,7 +14,7 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
         Changing a role ends the member’s current session so they can reconnect with the new role. Revoking access
         disconnects them from this project.
       </p>
-      <button type="button" disabled={pending} onClick={() => void state.refresh()}>
+      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void state.refresh()}>
         Refresh members
       </button>
       {!state.members && !state.error && <p role="status">Loading members…</p>}
@@ -48,11 +49,7 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
           </li>
         ))}
       </ul>
-      {state.error && (
-        <p role="alert" className="paint-form-error">
-          {state.error}
-        </p>
-      )}
+      <SharedRoomActionError error={state.error} />
     </section>
   );
 }

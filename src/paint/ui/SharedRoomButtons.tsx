@@ -16,6 +16,13 @@ export function SharedRoomButtons({ state, port, busy, dialog, open, reconnect }
     choices.push(['share', 'Share'], ['join', 'Join']);
     if (port.recoveries) choices.push(['recovery', 'Saved shared projects']);
   } else if (state.role === 'owner') choices.push(['manage', 'Manage sharing']);
+  if (
+    state.mode === 'shared' &&
+    state.documentVersion === 2 &&
+    state.canReadGenerations !== false &&
+    (port.generations || port.checkpoint)
+  )
+    choices.push(['versions', 'Project versions']);
   return (
     <div className="commands" role="group" aria-label="Shared project actions">
       {choices.map(([kind, label]) => (

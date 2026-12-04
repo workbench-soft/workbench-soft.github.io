@@ -2,7 +2,7 @@
 
 This Worker is the private service for the existing Paint editor. It does not serve another editor or activate public sharing by itself. The fixed API origin is `https://paint-sync.workbench-soft.com`, and the editor remains at `https://workbench-soft.com/paint/`.
 
-`src/protocol.ts` is the shared, data-only HTTP/socket contract. The current document is the existing version 1 Yjs metadata/layers/raster schema. Membership is server state and cannot appear inside a client Yjs document.
+`src/protocol.ts` is the shared, data-only HTTP/socket contract. Existing rooms and default creation use the version 1 Yjs metadata/layers/raster schema. Explicit `documentVersion:2` creation enables immutable result assets, retained editable objects, guarded layer lifecycle and durable epoch generations; see [the version 2 contract](V2.md). There is no automatic migration. Membership is server state and cannot appear inside a client Yjs document.
 
 The pure capability policy and its tests are reconciled from [PR #527](https://github.com/workbench-soft/workbench-soft.github.io/pull/527) into `worker/capability.ts`. The service uses that policy for bearer authorization and invitation redemption; the Durable Object adds atomic issuance, expiry, active revocation and room scoping. The old unmerged server module is not a second deployed authorization path.
 
@@ -73,7 +73,7 @@ Each room is one SQLite-backed Durable Object. All room reads and mutations shar
 
 The append log folds into a full Yjs snapshot at 64 updates or 4 MiB. Snapshots use bounded 64 KiB storage chunks. Checkpoints retain Yjs causal identities and deletion sets; they are not an epoch reset or a serialized client UndoManager. Accepted member/operation-ID fingerprints and original ACK revisions survive checkpoint/restart. The service does not discard receipts or rewrite offline updates to make room.
 
-`limits` documents the current budgets: 8 million canvas pixels, 32 million total layer pixels, 32 layers, 4 MiB per ordinary update, 8 MiB encoded document, 6 MiB visible raster patches, 8192 raster operations, 16384 durable receipts, 64 members, 32 sockets and 128 million bytes of private assets per room. Large immutable RGBA assets stream up to 32 million bytes each. Larger raster operations must receive explicit recoverable rejection until immutable-output operations are supported; the client must not claim all 8-million-pixel edits fit the raster message budget.
+`limits` documents the version 1 budgets: 8 million canvas pixels, 32 million total layer pixels, 32 layers, 4 MiB per ordinary update, 8 MiB encoded document, 6 MiB visible raster patches, 8192 raster operations, 16384 durable receipts, 64 members, 32 sockets and 128 million bytes of private assets per room. Large immutable RGBA assets stream up to 32 million bytes each. Larger v1 raster operations receive explicit recoverable rejection; version 2 uses typed private result assets for larger outputs and has separately documented retention/staging budgets. The client must not claim all 8-million-pixel edits fit a raster message.
 
 Creation and HTTP ingress have persistent IP-scoped quotas. Commits have persistent member-scoped operation and byte limits, shared by HTTP and sockets; reconnecting cannot reset them. Hashes of source addresses are retained only for the rate window, not request bodies or capabilities. WebSocket presence uses separate bounded rates.
 

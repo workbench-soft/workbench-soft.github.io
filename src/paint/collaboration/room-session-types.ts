@@ -2,6 +2,7 @@ import type * as Y from 'yjs';
 import type { State } from '../../../apps/paint/src/protocol';
 import type { RoomApi } from './room-api';
 import type { RoomStorage, StoredRoom } from './room-storage-types';
+import type { DocumentV2Snapshot } from './document-v2-read';
 
 export type RoomPauseReason = 'access' | 'storage' | 'commit';
 export type RoomSocket = Pick<
@@ -19,6 +20,8 @@ export type RoomSessionOptions = {
   doc: Y.Doc;
   state: State;
   offline?: boolean;
+  ensureAssets?: (snapshot: DocumentV2Snapshot, signal?: AbortSignal) => Promise<void>;
+  uploadAssets?: (snapshot: DocumentV2Snapshot, signal?: AbortSignal) => Promise<void>;
   websocket?: (url: string, protocols: string[]) => RoomSocket;
   events?: Pick<EventTarget, 'addEventListener' | 'removeEventListener'>;
   online?: () => boolean;

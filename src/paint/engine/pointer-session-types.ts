@@ -1,5 +1,5 @@
 export type SessionPointer = { pointerId: number; pointerType: string };
-export type SessionGesture = { pointerId: number; kind: string };
+export type SessionGesture = { pointerId?: number; kind: string };
 type Touches = { size: number; has(id: number): boolean; keys(): Iterable<number>; clear(): void };
 export type PointerSessionPorts<E extends SessionPointer> = {
   state(): { loading: boolean; gesture: SessionGesture | null };

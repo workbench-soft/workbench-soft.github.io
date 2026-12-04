@@ -3,6 +3,10 @@ import type { SharedRoomError } from './shared-room-types';
 export const sharedRoomErrors: Readonly<Record<SharedRoomError, string>> = Object.freeze({
   preview: 'The upload preview is unavailable. Complete the current edit and try again.',
   changed: 'Your local project changed. Refresh the preview and review it again before sharing.',
+  conflict:
+    'The shared project changed before this action was confirmed. Your draft is saved for export. Reopen the current project before trying again.',
+  generation:
+    'The shared project was resized or restored. Your saved copy and pending changes are preserved for export. Open the current project explicitly to continue.',
   invitation: 'This invitation is invalid, expired or already used. Ask the owner for a new link.',
   access: 'This action is not permitted. Your access may have changed. Export a copy of any unsaved artwork.',
   network: 'The collaboration service could not be reached. Check your connection and try again.',

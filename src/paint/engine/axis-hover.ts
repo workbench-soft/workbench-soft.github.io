@@ -1,12 +1,18 @@
 export type Point = { x: number; y: number };
-export type AxisLock = { axis: { origin: Point; angle: number | null } | null };
-type Project = (lock: AxisLock, raw: Point, held: boolean, origin: Point) => Point;
+export type AxisLock = { axis?: { origin: Point; angle: number | null } | null };
+type Project<G extends AxisLock> = (lock: G, raw: Point, held: boolean, origin: Point) => Point;
 
 /**
  * Project a hover point along the existing drawing axis, stopping at image edges.
  * The supplied projector is shared with active drawing gestures.
  */
-export function projectHoverPoint(lock: AxisLock, raw: Point | null, width: number, height: number, project: Project) {
+export function projectHoverPoint<G extends AxisLock>(
+  lock: G,
+  raw: Point | null,
+  width: number,
+  height: number,
+  project: Project<G>,
+) {
   if (!raw || raw.x < 0 || raw.y < 0 || raw.x >= width || raw.y >= height) {
     lock.axis = null;
     return null;

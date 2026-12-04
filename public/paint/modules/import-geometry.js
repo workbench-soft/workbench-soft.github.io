@@ -5,7 +5,6 @@ export function fitImportedLayer(sourceWidth, sourceHeight, width, height) {
   const y = (height - sourceHeight * scale) / 2;
   return { scale, x, y };
 }
-
 export function canRetainImportedSource(currentPixels, sourceWidth, sourceHeight, width, height, maxLayerPixels) {
   return currentPixels + sourceWidth * sourceHeight + width * height <= maxLayerPixels;
 }

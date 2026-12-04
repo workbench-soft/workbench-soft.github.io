@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
+import { expectRoomFocus, roomConfirmationKeyboard } from './paint-browser-room-focus.mjs';
 
 export async function verifyRoomManagement(page) {
   const manage = page.getByRole('button', { name: 'Manage sharing' });
@@ -32,13 +33,18 @@ export async function verifyRoomManagement(page) {
   await dialog.getByRole('button', { name: 'Copy invitation' }).click();
   await dialog.getByText('Invitation copied.', { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => window.paintCopiedInvitation), await invitation.inputValue());
-  await dialog.getByRole('button', { name: 'Revoke viewer invitation viewer-0' }).click();
+  await roomConfirmationKeyboard(
+    page,
+    dialog.getByRole('button', { name: 'Revoke viewer invitation viewer-0' }),
+    'Revoke invitation',
+  );
   assert.deepEqual(
     await page.evaluate(() => window.paintRoomControls.calls().filter(([kind]) => kind === 'revokeInvite')),
     [],
   );
   await dialog.getByRole('button', { name: 'Revoke invitation', exact: true }).click();
   await invitation.waitFor({ state: 'hidden' });
+  await expectRoomFocus(page, dialog.getByRole('button', { name: 'Refresh invitations' }));
   assert.deepEqual(
     await page.evaluate(() => window.paintRoomControls.calls().find(([kind]) => kind === 'revokeInvite')),
     ['revokeInvite', 'viewer-0'],
@@ -54,12 +60,17 @@ export async function verifyRoomManagement(page) {
     await page.evaluate(() => window.paintRoomControls.calls().find(([kind]) => kind === 'updateMember')),
     ['updateMember', 'editor-member', 'viewer'],
   );
-  await dialog.getByRole('button', { name: 'Revoke access for viewer-m' }).click();
+  await roomConfirmationKeyboard(
+    page,
+    dialog.getByRole('button', { name: 'Revoke access for viewer-m' }),
+    'Revoke member access',
+  );
   assert.deepEqual(
     await page.evaluate(() => window.paintRoomControls.calls().filter(([kind]) => kind === 'revokeMember')),
     [],
   );
   await dialog.getByRole('button', { name: 'Revoke member access' }).click();
+  await expectRoomFocus(page, dialog.getByRole('button', { name: 'Make editor-m an editor' }));
   assert.deepEqual(
     await page.evaluate(() => window.paintRoomControls.calls().find(([kind]) => kind === 'revokeMember')),
     ['revokeMember', 'viewer-member'],

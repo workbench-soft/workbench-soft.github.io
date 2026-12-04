@@ -1,19 +1,19 @@
 type FilePort = { size: number; text(): Promise<string> };
 type Draft<P> = { project: P; baseline?: P; undo?: P[]; redo?: P[]; name?: string };
-type Ports<P, S, I, C> = {
+type Ports<P, S, I, C, K> = {
   readDraft(id: I): Promise<Draft<P> | null | undefined>;
-  decode(project: P | undefined, draftId: I | null, pixels: Map<string, C>): Promise<S>;
+  decode(project: P | undefined, draftId: I | null, pixels: Map<K, C>): Promise<S>;
 };
 
-export async function loadProjectHistory<P, S, I, C>(
+export async function loadProjectHistory<P, S, I, C, K = number>(
   file: FilePort | null,
   draftId: I | null,
-  ports: Ports<P, S, I, C>,
+  ports: Ports<P, S, I, C, K>,
 ) {
   if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
   const record = draftId ? await ports.readDraft(draftId) : null;
   const project: P | undefined = draftId ? record?.project : JSON.parse(await file!.text());
-  const pixels = new Map<string, C>();
+  const pixels = new Map<K, C>();
   const current = await ports.decode(project, draftId, pixels);
   const baseline = record?.baseline ? await ports.decode(record.baseline, draftId, pixels) : current;
   const past: S[] = [];

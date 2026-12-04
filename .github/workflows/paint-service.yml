@@ -7,7 +7,11 @@ on:
       - 'src/paint/**'
       - 'src/pages/paint/**'
       - 'public/paint/**'
-      - 'scripts/paint-browser-*.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
       - 'astro*.config.mjs'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -22,7 +26,11 @@ on:
       - 'src/paint/**'
       - 'src/pages/paint/**'
       - 'public/paint/**'
-      - 'scripts/paint-browser-*.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
       - 'astro*.config.mjs'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -67,6 +75,10 @@ jobs:
         run: |
           mise x -- pnpm install --frozen-lockfile
           mise x -- pnpm --dir apps/paint install --frozen-lockfile
+      - name: Check Paint contracts and module boundaries
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec vitest run src/paint/module-boundaries.test.ts
       - name: Install pinned browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
