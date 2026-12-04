@@ -99,6 +99,7 @@ import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
 import { selectionPath, shape } from './modules/drawing-paths.js';
+import { renderGesturePreview } from './modules/gesture-preview.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
@@ -2061,29 +2062,16 @@ function move(e, deferPreview = false) {
   if (!deferPreview) paintGesture(g);
 }
 function paintGesture(g) {
-  if (g.kind === 'inpaintBrush') {
-    previewMaskStroke(g, mask, layer);
-    renderOverlay();
-    return;
-  }
-  if (selections.has(g.kind)) {
-    renderOverlay();
-    oc.save();
-    oc.strokeStyle = '#fff';
-    oc.lineWidth = 2 / zoom;
-    selectionPath(oc, g.kind, g.from ?? g.start, g.last, g.points);
-    oc.stroke();
-    oc.strokeStyle = '#111';
-    oc.lineWidth = 1 / zoom;
-    oc.setLineDash([5 / zoom, 4 / zoom]);
-    oc.stroke();
-    oc.restore();
-  } else if (shapes.has(g.kind)) composite(g.before, g.kind === 'eraser', g.opacity);
-  else if (g.dirtyRegion) {
-    composite(g.before, g.kind === 'eraser', g.opacity, g.dirtyRegion);
-    g.dirtyRegion = null;
-  }
-  refreshCloneIndicators();
+  renderGesturePreview(g, {
+    zoom,
+    overlay: oc,
+    previewMask: (gesture) => previewMaskStroke(gesture, mask, layer),
+    renderOverlay,
+    isSelection: (kind) => selections.has(kind),
+    isShape: (kind) => shapes.has(kind),
+    composite,
+    refreshIndicators: refreshCloneIndicators,
+  });
 }
 // Preserve every freehand sample while limiting expensive previews to one per frame.
 const gestureQueue = createGestureQueue(requestAnimationFrame, cancelAnimationFrame, (batch) => {
