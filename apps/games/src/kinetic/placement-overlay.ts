@@ -40,9 +40,20 @@ export function paintPlacementPreview(s: EditorState) {
     const lines = [valid ? '✓ Ready' : '× Cannot place', `${description.size} · ${description.angle}`];
     const width = Math.max(...lines.map((line) => s.g.measureText(line).width)) + 10;
     if (area.right - area.left >= width + 8 && area.bottom - area.top >= 46) {
-      const left = Math.max(area.left + 4, Math.min(area.right - width - 4, (screen.left + screen.right - width) / 2));
-      const preferred = screen.top - 44 >= area.top + 4 ? screen.top - 44 : screen.bottom + 8;
-      const top = Math.max(area.top + 4, Math.min(area.bottom - 42, preferred));
+      const centreX = Math.max(
+        area.left + 4,
+        Math.min(area.right - width - 4, (screen.left + screen.right - width) / 2),
+      );
+      const centreY = Math.max(area.top + 4, Math.min(area.bottom - 42, (screen.top + screen.bottom - 38) / 2));
+      const candidates = [
+        [centreX, screen.top - 44],
+        [centreX, screen.bottom + 8],
+        [screen.right + 8, centreY],
+        [screen.left - width - 8, centreY],
+      ];
+      const [left, top] = candidates.find(
+        ([x, y]) => x >= area.left + 4 && x + width <= area.right - 4 && y >= area.top + 4 && y + 38 <= area.bottom - 4,
+      ) ?? [centreX, centreY];
       s.g.fillStyle = '#111e2c';
       s.g.fillRect(left, top, width, 38);
       s.g.fillStyle = color;

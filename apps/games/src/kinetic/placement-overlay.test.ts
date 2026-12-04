@@ -3,6 +3,7 @@ import { paintPlacementPreview } from './placement-overlay.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { shape } from './shape.ts';
 import { visibleSceneRegion } from './visible-scene-centre.ts';
+import { armPlacement } from './placement-draft.ts';
 
 vi.mock('./shape.ts', () => ({ shape: vi.fn<typeof shape>() }));
 vi.mock('./snap-overlay.ts', () => ({ paintSnap: vi.fn<() => void>() }));
@@ -34,6 +35,8 @@ function fixture() {
 describe('Readable placement ghost', () => {
   it('keeps the complete caption between a mobile toolbar and sheet, hiding it if no readable space remains', () => {
     const { s, drawing } = fixture();
+    armPlacement(s, 'ball');
+    s.ghost = { x: 195, y: 108 };
     vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 64, right: 390, bottom: 154 });
     paintPlacementPreview(s);
     const [left, top, width, height] = drawing.fillRect.mock.calls[0];
@@ -41,6 +44,7 @@ describe('Readable placement ghost', () => {
     expect(left + width).toBeLessThanOrEqual(386);
     expect(top).toBeGreaterThanOrEqual(68);
     expect(top + height).toBeLessThanOrEqual(150);
+    expect(left).toBeGreaterThanOrEqual(225); // Keep the caption beside the 44px ball when vertical room is tight.
     vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 64, right: 390, bottom: 100 });
     paintPlacementPreview(s);
     expect(drawing.fillRect).toHaveBeenCalledTimes(1);
