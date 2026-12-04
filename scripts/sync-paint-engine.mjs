@@ -49,6 +49,7 @@ for (const module of [
   'recovery-transaction',
   'drawing-gesture',
   'drawing-start',
+  'gesture-start-routing',
   'drawing-movement',
   'pointer-movement',
   'gesture-finalization',

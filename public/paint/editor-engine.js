@@ -45,6 +45,7 @@ import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { pressureSegments } from './modules/stroke-pressure.js';
 import { beginDrawingGesture } from './modules/drawing-start.js';
+import { gestureStartRoute, canStartMaskGesture, shouldStartPan } from './modules/gesture-start-routing.js';
 import { drawingSamples, gestureCommitRegion } from './modules/drawing-gesture.js';
 import { finishDrawingGesture, changedSelectionBounds } from './modules/gesture-finalization.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
@@ -1853,7 +1854,7 @@ function start(e) {
   trackClonePointer(e);
   stage.focus({ preventScroll: true });
   const raw = point(e);
-  if (tool === 'hand' || space || e.button === 1 || !stage.contains(e.target)) {
+  if (shouldStartPan(tool, space, e.button, stage.contains(e.target))) {
     e.preventDefault();
     viewportMotion.begin();
     gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
@@ -1868,7 +1869,16 @@ function start(e) {
     : e.target;
   if (hover && !stage.contains(target)) return;
   const handle = target.closest('[data-corner]');
-  if (tool === 'inpaint') {
+  const route = gestureStartRoute({
+    tool,
+    button: e.button,
+    handle: Boolean(handle),
+    sampling,
+    hasSource: Boolean(source),
+    isSelection: selections.has(tool),
+    canEdit,
+  });
+  if (route === 'inpaint') {
     if (!canEdit() || aiRequest) {
       say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
       return;
@@ -1876,11 +1886,7 @@ function start(e) {
     const mode = advancedValue('inpaintMaskMode');
     const corner = handle?.dataset.corner;
     const b = selectionBounds;
-    if (
-      (corner || mode === 'move') &&
-      (!b || (!corner && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)))
-    )
-      return;
+    if (!canStartMaskGesture(mode, corner, b, p)) return;
     gesture = beginMaskGesture(mask, layer, b, p, mode, corner, value('size'));
     gesture.pointerId = e.pointerId;
     stage.setPointerCapture(e.pointerId);
@@ -1891,21 +1897,21 @@ function start(e) {
     }
     return;
   }
-  if (handle && e.button === 0) {
+  if (route === 'resize') {
     smartRequest++;
     if (smartPending) finishSmart('Recognition cancelled.');
     startResize(e, p, handle.dataset.corner);
     return;
   }
-  if (tool === 'fill' || tool === 'eyedropper') {
+  if (route === 'point') {
     applyPointTool(p);
     return;
   }
-  if (tool === 'text') {
+  if (route === 'text') {
     placeText(p);
     return;
   }
-  if (tool === 'clone' && sampling) {
+  if (route === 'sample') {
     source = p;
     sampling = false;
     updateGuide();
@@ -1913,24 +1919,24 @@ function start(e) {
     renderOverlay();
     return;
   }
-  if (tool === 'transform') {
+  if (route === 'transform') {
     startTransform(e, p, target);
     if (gesture && gesture.handle < 0 && hover) gesture.axis = hoverLock.axis;
     return;
   }
-  if (tool === 'smart') {
+  if (route === 'smart') {
     smartSelect(p, maskMode(e));
     return;
   }
-  if (tool === 'wand') {
+  if (route === 'wand') {
     wand(p, maskMode(e));
     return;
   }
-  if (tool === 'clone' && !source) {
+  if (route === 'missing-source') {
     say('Press Set source and click the image first.');
     return;
   }
-  if (!selections.has(tool) && !canEdit()) {
+  if (route === 'locked') {
     say('Select a visible, unlocked layer to edit.');
     return;
   }
