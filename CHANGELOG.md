@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Kinetic W04 troubleshooting** adds a guide to signal diagnostics,
+  shared live-control limits, pneumatic stalls, fields and mission
+  requirements. Mechanism instructions clarify piston target speeds
+  and returning to edit mode before changing a construction.
+
 - **Kinetic electricity, pneumatics and fields** regulated compressors,
   venting valves and force-limited pistons join magnetic repellers,
   buoyant balloons and a pulse button. Ten new missions teach these

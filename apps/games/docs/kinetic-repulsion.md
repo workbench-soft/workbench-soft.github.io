@@ -10,14 +10,15 @@ Existing attractive magnets keep their original behavior.
 1. Open Free workshop and place a Steel bearing from Payload.
 2. Add a Steel repeller from Power, about 100 px to its left.
 3. Run. The bearing moves away from the repeller while gravity still
-   pulls it downward. Move the repeller above, below or to the other
-   side to change the direction of the push.
+   pulls it downward. Reset, move the repeller above, below or to the
+   other side, then Run again to change the direction of the push.
 4. Select the repeller to see its range and outward arrows. The
    inspector shows the affected material and maximum force.
 5. Reset to restore the initial construction.
 
-The force acts in every direction within the circular range. It gets
-weaker with distance and stops outside the range. Outward arrows in the
+The force acts in every direction within the circular range. Rotating
+the repeller does not aim this circular field. It gets weaker with
+distance and stops outside the range. Outward arrows in the
 library icon, 2D view, 3D view and selected range distinguish repellers
 from attractive magnets.
 
@@ -41,6 +42,9 @@ Try **Steel repulsion** and **Iron repulsion** for the basic lessons.
 falling trigger, an optical sensor, a 0.1-second timer and a switched
 repeller. The required timer and actual field interaction must occur;
 bypassing the timer does not complete these missions.
+
+See [W04 troubleshooting](kinetic-w04-troubleshooting.md) for inactive
+fields, material selection and weak motion.
 
 ## Магнитное отталкивание
 
