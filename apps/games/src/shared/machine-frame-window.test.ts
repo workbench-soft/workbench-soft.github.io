@@ -5,11 +5,13 @@ describe('Kinetic per-connection frame credits', () => {
   it('bounds stalled clients without affecting independent healthy clients', () => {
     const stalled = { sent: 0, acknowledged: 0 };
     const healthy = { sent: 0, acknowledged: 0 };
+    const accepted: boolean[] = [];
     for (let i = 1; i <= MAX_UNACKED_FRAMES; i++) {
       expect(reserveFrame(stalled)).toBe(true);
       expect(reserveFrame(healthy)).toBe(true);
-      if (i % 4 === 0) expect(acknowledgeFrame(healthy, i)).toBe(true);
+      if (i % 4 === 0) accepted.push(acknowledgeFrame(healthy, i));
     }
+    expect(accepted).toEqual(Array.from({ length: Math.floor(MAX_UNACKED_FRAMES / 4) }, () => true));
     expect(reserveFrame(stalled)).toBe(false);
     expect(reserveFrame(healthy)).toBe(true);
     expect(stalled.sent).toBe(MAX_UNACKED_FRAMES);
