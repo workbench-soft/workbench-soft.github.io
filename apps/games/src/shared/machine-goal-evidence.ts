@@ -37,7 +37,7 @@ function id(value: unknown): value is string {
 function validPorts(type: unknown, source: unknown, target: unknown): boolean {
   if (type === 'signal-high' || type === 'signal-low')
     return source === 'signal-out' && (target === 'signal-in' || target === 'set' || target === 'reset');
-  if (type === 'transmission-load') return source === 'axle' && target === 'axle';
+  if (type === 'transmission-load' || type === 'transmission-power') return source === 'axle' && target === 'axle';
   return (type === 'contact' || type === 'field') && source === undefined && target === undefined;
 }
 

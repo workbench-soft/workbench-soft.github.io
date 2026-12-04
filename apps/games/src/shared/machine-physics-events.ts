@@ -1,6 +1,7 @@
 import type { Body } from './machine.ts';
 import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 import { combinedSignalTrace, recordLowSignal, requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
+import { combinedPowerTrace, recordDirectedPower, requiresPowerEvidence } from './machine-power-trace.ts';
 import type { PhysicsEvent, Trace } from './machine-physics-event-types.ts';
 export type { PhysicsEvent } from './machine-physics-event-types.ts';
 
@@ -9,7 +10,6 @@ export const EVENT_LIMIT = 4096;
 
 const traces = new WeakMap<Body[], Trace>();
 
-// A new body array is a new run, just as it is for the Planck world.
 export function beginEventTick(items: Body[]) {
   let trace = traces.get(items);
   if (!trace) {
@@ -29,9 +29,9 @@ export function recordPhysicsEvent(
   const trace = traces.get(items);
   if (!trace || sourceId === targetId) return;
   if (type === 'signal-low') return recordLowSignal(items, trace.tick, sourceId, targetId, signalPort);
+  if (type === 'transmission-power') return recordDirectedPower(items, trace.tick, sourceId, targetId);
   if (trace.truncated) return;
-  // IDs exclude the separator. Sustained interaction is one episode; a
-  // subsequent interaction after a gap gets its own start tick.
+  // Adjacent observed ticks share one episode.
   if (type === 'transmission-load' && sourceId > targetId) [sourceId, targetId] = [targetId, sourceId];
   const key = [type, sourceId, targetId, signalPort].join(':');
   const last = trace.lastEpisode.get(key);
@@ -59,9 +59,10 @@ export function recordPhysicsEvent(
 export function hasPhysicsEvidence(items: Body[], rule: unknown): boolean {
   const trace = traces.get(items);
   if (!trace) return false;
-  const data = requiresLowSignalEvidence(rule)
+  const base = requiresLowSignalEvidence(rule)
     ? combinedSignalTrace(items, trace.events, trace.endTicks, trace.truncated)
     : trace;
+  const data = requiresPowerEvidence(rule) ? combinedPowerTrace(items, base) : base;
   return matchesGoalEvidence(rule, data.events, data.truncated, data.endTicks, trace.tick);
 }
 
@@ -75,7 +76,6 @@ export function physicsEventTrace(items: Body[]) {
   };
 }
 
-// V2 retains episode duration without changing V1 snapshots.
 export function physicsEpisodeTrace(items: Body[]) {
   const trace = traces.get(items);
   return {
@@ -86,11 +86,12 @@ export function physicsEpisodeTrace(items: Body[]) {
   };
 }
 
-export function physicsCombinedEpisodeTrace(items: Body[]) {
+export function physicsCombinedEpisodeTrace(items: Body[], includePower = false) {
   const trace = traces.get(items);
-  const data = combinedSignalTrace(items, trace?.events ?? [], trace?.endTicks ?? [], trace?.truncated ?? false);
+  const base = combinedSignalTrace(items, trace?.events ?? [], trace?.endTicks ?? [], trace?.truncated ?? false);
+  const data = includePower ? combinedPowerTrace(items, base) : base;
   return {
-    schemaVersion: 3 as const,
+    schemaVersion: includePower ? (4 as const) : (3 as const),
     tick: trace?.tick ?? 0,
     truncated: data.truncated,
     events: data.events.map((event, index) => ({ ...event, endTick: data.endTicks[index] })),
