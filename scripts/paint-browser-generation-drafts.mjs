@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
+import { expectRoomFocus } from './paint-browser-room-focus.mjs';
 
 export async function verifyGenerationDrafts(page) {
   const dialog = page.getByRole('dialog', { name: 'Saved shared projects' });
@@ -44,6 +45,7 @@ export async function verifyGenerationDrafts(page) {
   await row.getByRole('button', { name: 'Delete only this replacement draft' }).click();
   await row.waitFor({ state: 'hidden' });
   await dialog.getByRole('heading', { name: 'Saved resized drawing' }).waitFor();
+  await expectRoomFocus(page, dialog.getByRole('button', { name: 'Open cached copy for export', exact: true }));
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });

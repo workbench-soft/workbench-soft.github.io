@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
+import { roomConfirmationKeyboard } from './paint-browser-room-focus.mjs';
 
 export async function verifyGenerationRecovery(page) {
   await page.getByRole('button', { name: 'Saved shared projects' }).click();
@@ -8,7 +9,11 @@ export async function verifyGenerationRecovery(page) {
   await saved.waitFor();
   assert.equal(await saved.getByRole('button', { name: /Reconnect/ }).count(), 0);
   assert.equal(await saved.getByRole('button', { name: 'Open cached copy for export' }).count(), 1);
-  await saved.getByRole('button', { name: 'Open current shared project' }).click();
+  await roomConfirmationKeyboard(
+    page,
+    saved.getByRole('button', { name: 'Open current shared project' }),
+    'Open current version',
+  );
   await saved.getByText('Those changes will not be sent.', { exact: false }).waitFor();
   assert.deepEqual(await page.evaluate(() => window.paintGenerations.calls()), []);
   await roomDialogAccessibility(page);

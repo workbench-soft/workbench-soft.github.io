@@ -14,6 +14,8 @@
 @import './kinetic/gpu.css';
 @import './kinetic/campaign.css';
 @import './kinetic/library-preferences.css';
+@import './kinetic/library-discovery.css';
+@import './kinetic/library-compact.css';
 @import './kinetic/grid-snap.css';
 @import './kinetic/room-access.css';
 @import './kinetic/local-projects.css';
@@ -29,4 +31,5 @@
 @import './kinetic/panel-workbench.css';
 @import './kinetic/panel-header-compact.css';
 @import './kinetic/history.css';
+@import './kinetic/selection-actions.css';
 @import './kinetic/sound.css';

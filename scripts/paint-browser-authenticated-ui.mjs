@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { waitForBrowser } from './paint-browser-wait.mjs';
 
 export async function authorizedPage(context, url, content, serviceOrigin, errors) {
   const page = await context.newPage();
@@ -30,7 +31,8 @@ export async function waitRoomSaved(page) {
 }
 
 export async function waitRoomPixels(page, expected) {
-  await page.waitForFunction(
+  await waitForBrowser(
+    page,
     async (expected) => {
       const canvas = document.querySelector('#image');
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
@@ -38,7 +40,7 @@ export async function waitRoomPixels(page, expected) {
       return Array.from(hash, (byte) => byte.toString(16).padStart(2, '0')).join('') === expected;
     },
     expected,
-    { timeout: 20000, polling: 100 },
+    { label: 'Exact rendered peer pixels' },
   );
 }
 

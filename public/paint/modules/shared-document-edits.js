@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/shared-document-edits.ts. Do not edit directly.
 import { sharedDocumentDiff } from './shared-document-diff.js';
+import { rollbackSharedDocumentEdit } from './shared-document-rollback.js';
 export function createSharedDocumentEdits(ports) {
   let held,
     starting = false;
@@ -56,20 +57,7 @@ export function createSharedDocumentEdits(ports) {
           });
       } catch (error) {
         held = undefined;
-        const failures = [error];
-        for (const action of [
-          () => ports.restore(current.before),
-          () => current.commands.cancel(current.ticket),
-          ports.changed,
-        ])
-          try {
-            action();
-          } catch (failure) {
-            failures.push(failure);
-          }
-        ports.failed(
-          failures.length === 1 ? error : new AggregateError(failures, 'The shared result could not be captured.'),
-        );
+        rollbackSharedDocumentEdit(current, ports, error);
       }
       return true;
     },

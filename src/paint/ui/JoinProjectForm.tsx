@@ -3,6 +3,7 @@ import { initialSharedIdentity, sharedRoomIdentity } from '../collaboration/shar
 import type { SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedIdentityFields } from './SharedIdentityFields';
 import { useSharedRoomAction } from './use-shared-room-action';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function JoinProjectForm({
   port,
@@ -50,11 +51,7 @@ export function JoinProjectForm({
         are accepted. Joining keeps your local project ready for your return.
       </p>
       <SharedIdentityFields value={identity} change={setIdentity} disabled={pending} />
-      {action.error && (
-        <p role="alert" className="paint-form-error">
-          {action.error}
-        </p>
-      )}
+      <SharedRoomActionError error={action.error} />
       {busy && <p role="status">Joining shared project…</p>}
       <div className="dialog-actions">
         <button type="button" disabled={pending} onClick={close}>

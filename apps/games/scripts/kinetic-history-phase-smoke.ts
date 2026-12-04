@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { until } from './kinetic-smoke-helpers.ts';
 import { paint, selectPart } from './kinetic-panel-smoke-support.ts';
+import { selectGroup } from './kinetic-group-support.ts';
 import { historyNudge } from './kinetic-history-fixture.ts';
 import { historyPeers, historyState, historyView, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit, historyReverse, historyShot, historyUi } from './kinetic-history-support.ts';
@@ -28,6 +29,10 @@ export async function historyPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[
   await b.locator('#pause').click();
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   assert.match((await a.locator('#history-undo-reason').textContent()) ?? '', /Reset the simulation/);
+  await selectGroup(a, ids.slice(0, 2));
+  for (const id of ['duplicate', 'delete']) assert.equal(await a.locator('#' + id).isDisabled(), true);
+  assert.match((await a.locator('#group-duplicate-note').textContent()) ?? '', /Reset the simulation/);
+  await a.locator('#board').press('Delete');
   await a.locator('#board').press('ControlOrMeta+Shift+z');
   await paint(a);
   assert.deepEqual(

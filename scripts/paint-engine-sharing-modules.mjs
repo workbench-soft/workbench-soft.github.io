@@ -1,0 +1,16 @@
+export const sharingModules = [
+  'share-source',
+  'shared-source-capture',
+  'shared-document-diff',
+  'shared-document-edits',
+  'shared-masked-result',
+  'shared-object-surface',
+  'shared-editor-binding',
+  'shared-editor-surface',
+  'shared-presence-input',
+  'shared-presence-render',
+  'shared-presence-surface',
+  'shared-layer-projection',
+  'shared-editor-attachment',
+  'shared-document-rollback',
+];

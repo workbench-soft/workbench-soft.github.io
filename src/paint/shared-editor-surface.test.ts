@@ -1,29 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { prepareSharedSurface } from './engine/shared-editor-surface';
-import { createRasterTransformCache } from './engine/raster-transform-source';
-import { sharedCanvas, stubSharedImageData } from './shared-canvas-fixture';
 import { v2LayerValue } from './collaboration/document-v2-fixture';
 import type { SharedCanvasDocument } from './collaboration/editor-port';
+import { sharedSurfaceFixture as fixture, sharedSurfaceBlends as blends } from './shared-editor-surface-fixture';
 
 afterEach(() => vi.unstubAllGlobals());
-const blends = new Set(['source-over']);
-function fixture() {
-  stubSharedImageData();
-  let id = 0;
-  const surfaces: ReturnType<typeof sharedCanvas>[] = [];
-  const makeCanvas = vi.fn(() => {
-    const surface = sharedCanvas();
-    surfaces.push(surface);
-    return surface.canvas;
-  });
-  const newLayer = (name: string, width: number, height: number) => ({
-    id: ++id,
-    name,
-    canvas: sharedCanvas(width, height).canvas,
-  });
-  const rasterTransforms = createRasterTransformCache();
-  return { surfaces, makeCanvas, newLayer, rasterTransforms };
-}
 
 describe('shared canvas surface materialization', () => {
   it('uses authoritative pixels and restores styled text and one deduplicated off-canvas original', () => {

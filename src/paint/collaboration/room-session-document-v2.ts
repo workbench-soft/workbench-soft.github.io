@@ -2,12 +2,10 @@ import * as Y from 'yjs';
 import { limits, type State } from '../../../apps/paint/src/protocol';
 import { decodeRoomBytes } from './room-bytes';
 import { readDocumentV2, type DocumentV2Snapshot } from './document-v2-read';
-import { validateDocumentV2Transition } from './document-v2-transition';
-import { validateRoomPending } from './room-load-pending';
 import { SharedRoomFailure } from './room-api';
 import type { PendingRoomUpdate, StoredRoom } from './room-storage-types';
 
-const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((byte, index) => byte === b[index]);
+import { createRoomDocumentV2Candidates, sameRoomDocumentBytes as same } from './room-session-document-v2-candidate';
 
 // Remote assets are verified into the private cache before the live Y.Doc or its
 // persisted canonical checkpoint changes. An obsolete async stage never applies.
@@ -23,46 +21,10 @@ export function createRoomDocumentV2Projection(
 ) {
   let current = readDocumentV2(doc);
   let changes = 0;
-  const read = (candidate: Y.Doc) => {
-    const snapshot = readDocumentV2(candidate);
-    if (snapshot.epoch !== options.record.epoch || JSON.stringify(snapshot.header) !== JSON.stringify(current.header))
-      throw new SharedRoomFailure('operation');
-    return snapshot;
-  };
-  const validate = (candidate: Y.Doc) => {
-    const snapshot = read(candidate);
-    validateDocumentV2Transition(current, snapshot);
-    return snapshot;
-  };
+  const { validate, canonical, merged } = createRoomDocumentV2Candidates(doc, options.record, () => current);
   const ensure = async (snapshot: DocumentV2Snapshot) => {
     await options.ensureAssets(snapshot, options.signal);
     if (!options.active() || options.signal.aborted) throw new SharedRoomFailure('network');
-  };
-  const canonical = (base: Uint8Array, update?: Uint8Array) => {
-    const candidate = new Y.Doc();
-    try {
-      Y.applyUpdate(candidate, base);
-      if (update) Y.applyUpdate(candidate, update);
-      const snapshot = read(candidate);
-      return { bytes: Y.encodeStateAsUpdate(candidate), snapshot };
-    } finally {
-      candidate.destroy();
-    }
-  };
-  const merged = (server: Uint8Array, pending: readonly PendingRoomUpdate[]) => {
-    validateRoomPending({ ...options.record, pending: [...pending] });
-    const candidate = new Y.Doc();
-    try {
-      Y.applyUpdate(candidate, server);
-      for (const entry of pending) Y.applyUpdate(candidate, entry.update);
-      const snapshot = validate(candidate);
-      const bytes = Y.encodeStateAsUpdate(candidate);
-      Y.applyUpdate(candidate, Y.encodeStateAsUpdate(doc));
-      if (!same(bytes, Y.encodeStateAsUpdate(candidate))) throw new SharedRoomFailure('operation');
-      return { bytes, snapshot };
-    } finally {
-      candidate.destroy();
-    }
   };
   return {
     size: () => ({ width: current.header.width, height: current.header.height }),

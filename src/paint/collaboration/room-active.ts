@@ -4,18 +4,10 @@ import { createRoomSession } from './room-session';
 import { roomActiveDocument } from './room-active-v2';
 import { createRoomActiveCleanup } from './room-active-cleanup';
 import { recoveredRoomStatus } from './room-active-status';
-import { SharedRoomFailure, type RoomApi } from './room-api';
-import type { RoomStorage } from './room-storage-types';
-import type { PreparedRoom } from './room-project-types';
+import { SharedRoomFailure } from './room-api';
+import type { AttachRoomOptions } from './room-active-types';
 
-export async function attachRoom(options: {
-  target: Document;
-  api: RoomApi;
-  storage: RoomStorage;
-  prepared: PreparedRoom;
-  changed: () => void;
-  left: (error?: unknown) => void | Promise<void>;
-}) {
+export async function attachRoom(options: AttachRoomOptions) {
   const { target, api, storage, prepared } = options;
   let session: ReturnType<typeof createRoomSession> | null = null;
   let connection: ReturnType<typeof connectSharedEditor> | undefined;

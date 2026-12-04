@@ -1,21 +1,7 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
-import { source, snapshot, select, sameSource, reloadShared } from './paint-browser-versioned-utils.mjs';
-
-async function reopenCurrent(page, content, serviceOrigin, epoch, current) {
-  await page.reload();
-  await page.locator('#layerList .layer-row').waitFor();
-  await page.addScriptTag({ content });
-  await page.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
-  await page.getByRole('button', { name: 'Saved shared projects' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Saved shared projects' });
-  const row = dialog.locator('li').filter({ hasText: `Saved version ${epoch}; current version ${current}.` });
-  await row.getByRole('button', { name: 'Open current shared project' }).click();
-  await row.getByRole('button', { name: 'Open current version', exact: true }).click();
-  await dialog.waitFor({ state: 'hidden' });
-  await waitRoomSaved(page);
-}
+import { source, snapshot, select, sameSource, reloadShared, reopenCurrent } from './paint-browser-versioned-utils.mjs';
+import { waitVersionedEpoch, waitVersionedQuarantine } from './paint-browser-versioned-state.mjs';
 
 export async function verifyVersionedGenerations({ owner, editor, content, serviceOrigin }) {
   const original = await source(owner),
@@ -35,32 +21,35 @@ export async function verifyVersionedGenerations({ owner, editor, content, servi
   await dialog.getByRole('button', { name: 'Save a checkpoint', exact: true }).click();
   await dialog.getByRole('button', { name: 'Save checkpoint and reset undo history' }).click();
   await dialog.waitFor({ state: 'hidden' });
-  await waitRoomSaved(owner);
-  const checkpoint = await snapshot(owner);
+  const checkpoint = await waitVersionedEpoch(owner, previous.epoch + 1);
   assert.equal(checkpoint.epoch, previous.epoch + 1);
   assert.equal(checkpoint.operations.length, 0);
   assert.deepEqual(await source(owner), original, 'Checkpoint preserves exact pixels, stable IDs and editable objects');
   assert.equal(await owner.locator('#undo').isDisabled(), true, 'New generation has an explicit fresh undo history');
   await editor.context().setOffline(false);
-  await editor.waitForFunction(
-    async (epoch) => (await window.paintAuthorized.records()).some((record) => record.latestEpoch === epoch),
-    checkpoint.epoch,
-  );
+  await waitVersionedQuarantine(editor, {
+    id: oldRecord.id,
+    epoch: previous.epoch,
+    latestEpoch: checkpoint.epoch,
+    pending: oldRecord.pending,
+  });
   assert.equal(await digest(editor), offline, 'Rejected old-epoch pixels remain available for export');
   const preserved = (await editor.evaluate(() => window.paintAuthorized.records())).find(
     (record) => record.id === oldRecord.id,
   );
   assert.equal(preserved.rejected, 'commit');
   assert.ok(preserved.pending > 0);
+  assert.equal(preserved.pending, oldRecord.pending);
+  assert.equal(preserved.epoch, previous.epoch);
   await reopenCurrent(editor, content, serviceOrigin, previous.epoch, checkpoint.epoch);
   assert.deepEqual(await sameSource(owner, editor), original);
   const records = await editor.evaluate(() => window.paintAuthorized.records());
   assert.ok(
     records.some((record) => record.id === oldRecord.id && record.pending > 0 && record.epoch === previous.epoch),
   );
-  assert.ok(
-    records.some((record) => record.id !== oldRecord.id && record.epoch === checkpoint.epoch && !record.pending),
-  );
+  const currentRecord = records.find((record) => record.id !== oldRecord.id && record.epoch === checkpoint.epoch);
+  assert.ok(currentRecord);
+  assert.equal(currentRecord.pending, 0);
   await reloadShared(owner, content, serviceOrigin);
   assert.deepEqual(await source(owner), original);
   await owner.locator('#upscale').click();
@@ -72,17 +61,18 @@ export async function verifyVersionedGenerations({ owner, editor, content, servi
   owner.once('dialog', (confirmation) => confirmation.accept());
   await upscale.locator('#upscaleUse').click();
   await upscale.waitFor({ state: 'hidden' });
-  await waitRoomSaved(owner);
-  const resized = await snapshot(owner);
+  const resized = await waitVersionedEpoch(owner, checkpoint.epoch + 1);
   assert.equal(resized.epoch, checkpoint.epoch + 1);
   assert.deepEqual(resized.header, { version: 1, width: 160, height: 120 });
   assert.equal(resized.operations.length, 0);
   assert.equal(resized.layers.length, 1);
   const expected = await source(owner);
-  await editor.waitForFunction(
-    async (epoch) => (await window.paintAuthorized.records()).some((record) => record.latestEpoch === epoch),
-    resized.epoch,
-  );
+  await waitVersionedQuarantine(editor, {
+    id: currentRecord.id,
+    epoch: checkpoint.epoch,
+    latestEpoch: resized.epoch,
+    pending: 0,
+  });
   await reopenCurrent(editor, content, serviceOrigin, checkpoint.epoch, resized.epoch);
   assert.deepEqual(await sameSource(owner, editor), expected);
   await reloadShared(owner, content, serviceOrigin);

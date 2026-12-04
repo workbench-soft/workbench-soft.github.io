@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { SharedRecovery, SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedRecoveryRows } from './SharedRecoveryRows';
 import { useSharedRoomAction } from './use-shared-room-action';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedRecoveryPanel({
   port,
@@ -54,7 +55,7 @@ export function SharedRecoveryPanel({
         Opening a cached copy is read only and sends no artwork to the service. Reconnecting checks your access and can
         send pending changes.
       </p>
-      <button type="button" disabled={pending} onClick={() => void refresh()}>
+      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void refresh()}>
         Refresh saved projects
       </button>
       {!items && !action.error && <p role="status">Loading saved shared projects…</p>}
@@ -62,11 +63,7 @@ export function SharedRecoveryPanel({
       {items && (
         <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} discard={discard} />
       )}
-      {action.error && (
-        <p role="alert" className="paint-form-error">
-          {action.error}
-        </p>
-      )}
+      <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
         <button type="button" disabled={pending} onClick={close}>
           Close

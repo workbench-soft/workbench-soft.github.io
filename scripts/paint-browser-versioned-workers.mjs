@@ -1,15 +1,13 @@
-import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { versionedModelFixture } from './paint-browser-versioned-models.mjs';
 
 // Deterministic test workers exercise result capture/storage/projection only.
 // They are not model inference and provide no provider or image-quality evidence.
 export async function installVersionedWorkers(context, url) {
   const origin = new URL(url).origin;
-  const model = Buffer.from('Paint versioned browser fixture model');
-  const hash = createHash('sha256').update(model).digest('hex');
-  const catalogue = (await readFile('public/paint/modules/model-config.js', 'utf8'))
-    .replace(/hash: '[a-f0-9]{64}'/g, `hash: '${hash}'`)
-    .replace(/bytes:\s*\d+/g, `bytes: ${model.byteLength}`);
+  const { model, catalogue, code } = await versionedModelFixture();
+  await context.route(origin + '/paint/editor-engine.js', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: code }),
+  );
   await context.route(origin + '/paint/modules/model-config.js', (route) =>
     route.fulfill({ contentType: 'text/javascript', body: catalogue }),
   );

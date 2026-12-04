@@ -7,6 +7,7 @@ import {
   type SharedRoomDialogKind,
 } from './shared-room-dialog-labels';
 import { SharedRoomDialogBody } from './SharedRoomDialogBody';
+import { SharedRoomFeedback } from './SharedRoomFeedback';
 export type { SharedRoomDialogKind } from './shared-room-dialog-labels';
 type Props = {
   kind: SharedRoomDialogKind | null;
@@ -52,7 +53,9 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
             >
               <Dialog.Title>{titles[kind]}</Dialog.Title>
               <Dialog.Description className="guide">{descriptions[kind]}</Dialog.Description>
-              <SharedRoomDialogBody kind={kind} port={port} state={state} busy={busy} close={close} />
+              <SharedRoomFeedback error={state.error}>
+                <SharedRoomDialogBody kind={kind} port={port} state={state} busy={busy} close={close} />
+              </SharedRoomFeedback>
             </Dialog.Content>
           </>
         )}

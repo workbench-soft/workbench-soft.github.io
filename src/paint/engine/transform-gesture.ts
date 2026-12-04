@@ -1,3 +1,4 @@
+import type { TransformSnapshot } from './transform-update-types.js';
 import type { DirtyRegion } from './dirty-region.js';
 import type { TransformLayer, TransformGesture, TransformPoint } from './transform-command-types.js';
 
@@ -11,11 +12,11 @@ type Input = {
   returnSourceId?: number | null;
 };
 
-export function createTransformGesture(
+export function createTransformGesture<S extends TransformSnapshot = TransformSnapshot>(
   layer: Pick<TransformLayer, 'id' | 'canvas'>,
   bounds: DirtyRegion,
   input: Input,
-): TransformGesture {
+): TransformGesture<S> {
   return {
     kind: 'transform',
     layerId: layer.id,

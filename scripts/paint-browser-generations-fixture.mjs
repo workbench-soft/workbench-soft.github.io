@@ -3,9 +3,9 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SharedRoomControls } from '../src/paint/ui/SharedRoomControls.tsx';
 import { registerSharedRoomControls } from '../src/paint/collaboration/shared-room-port.ts';
+import { generationHistoryFixture } from './paint-browser-generation-history-fixture.mjs';
 
 let state = Object.freeze({ mode: 'local', busy: false });
-let retained = true;
 let candidate = null;
 const listeners = new Set();
 const calls = [];
@@ -24,6 +24,7 @@ const shared = (role = 'owner', epoch = 2) =>
     canReplaceGeneration: false,
   });
 const port = {
+  ...generationHistoryFixture({ calls, shared, state: () => state }),
   getSnapshot: () => state,
   subscribe: (listener) => {
     listeners.add(listener);
@@ -72,39 +73,6 @@ const port = {
   openCurrent: async (id) => {
     calls.push(['openCurrent', id]);
     shared();
-  },
-  checkpoint: async () => {
-    calls.push(['checkpoint']);
-    shared('owner', state.epoch + 1);
-  },
-  generations: async () => ({
-    epoch: state.epoch ?? 2,
-    revision: 10,
-    retained: retained
-      ? [
-          {
-            epoch: (state.epoch ?? 2) - 1,
-            revision: 8,
-            expiresAt: 2000000000000,
-            reason: 'resize',
-            width: 640,
-            height: 480,
-            layers: 3,
-          },
-        ]
-      : [],
-  }),
-  recoverGeneration: async (epoch) => {
-    calls.push(['recoverGeneration', epoch]);
-    shared('viewer', epoch);
-  },
-  restoreGeneration: async (epoch) => {
-    calls.push(['restoreGeneration', epoch]);
-    shared('editor', state.epoch + 1);
-  },
-  retireGeneration: async (epoch) => {
-    calls.push(['retireGeneration', epoch]);
-    retained = false;
   },
 };
 const root = createRoot(document.querySelector('header'));

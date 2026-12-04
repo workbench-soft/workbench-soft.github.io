@@ -2,17 +2,17 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Blueprint, Part } from '../src/shared/machine.ts';
 import { until } from './kinetic-smoke-helpers.ts';
+import { observedEditTypes } from './kinetic-fragment-observer-support.ts';
 
 export type GroupSnapshot = { t: 'state'; rev: number; design: Blueprint; editCapabilities?: string[] };
 type Edit = { t: string; bases?: Part[]; dx?: number; dy?: number };
 type Command = { t: string; v?: number; commandId?: string; expectedRev?: number; edit?: Edit };
 export type GroupWatch = { states: GroupSnapshot[]; edits: Command[]; rejected: unknown[]; acknowledgements: string[] };
-const mutations = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link', 'translate-parts']);
 const byId = (parts: Part[]) => parts.toSorted((a, b) => a.id.localeCompare(b.id));
 
 export function recordGroup(watch: GroupWatch, direction: 'sent' | 'received', payload: string | Buffer) {
   const value = JSON.parse(String(payload));
-  if (direction === 'sent' && mutations.has(value.edit?.t ?? value.t)) watch.edits.push(value);
+  if (direction === 'sent' && observedEditTypes.has(value.edit?.t ?? value.t)) watch.edits.push(value);
   if (direction === 'received' && value.t === 'state') watch.states.push(value);
   if (direction === 'received' && value.t === 'edit-reject') watch.rejected.push(value);
   if (direction === 'received' && value.t === 'edit-ack') watch.acknowledgements.push(value.commandId);

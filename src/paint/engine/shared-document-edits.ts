@@ -1,26 +1,13 @@
-import type {
-  DocumentV2EditorCommands,
-  DocumentV2Edit,
-  DocumentV2EditKind,
-  DocumentV2Ticket,
-} from '../collaboration/document-v2-editor-types';
+import type { DocumentV2Edit, DocumentV2EditKind } from '../collaboration/document-v2-editor-types';
 import { sharedDocumentDiff } from './shared-document-diff.js';
-import type { SharedSourceCache, SharedSourceState } from './shared-source-capture';
-
-type Held<S> = { commands: DocumentV2EditorCommands; ticket: DocumentV2Ticket; before: S; committing: boolean };
+import { rollbackSharedDocumentEdit } from './shared-document-rollback.js';
+import type { HeldSharedDocumentEdit, SharedDocumentEditPorts } from './shared-document-edit-types';
+import type { SharedSourceState } from './shared-source-capture';
 
 // Hold the shared base before an interactive/async edit, then hand the complete
 // result to durable staging before allowing another edit or a remote projection.
-export function createSharedDocumentEdits<S extends SharedSourceState>(ports: {
-  active: () => boolean;
-  commands: () => DocumentV2EditorCommands | undefined;
-  snapshot: () => S;
-  restore: (before: S) => void;
-  cache: SharedSourceCache;
-  failed: (error: unknown) => void;
-  changed: () => void;
-}) {
-  let held: Held<S> | undefined,
+export function createSharedDocumentEdits<S extends SharedSourceState>(ports: SharedDocumentEditPorts<S>) {
+  let held: HeldSharedDocumentEdit<S> | undefined,
     starting = false;
   const completed = new WeakSet<object>();
   return {
@@ -75,20 +62,7 @@ export function createSharedDocumentEdits<S extends SharedSourceState>(ports: {
           });
       } catch (error) {
         held = undefined;
-        const failures = [error];
-        for (const action of [
-          () => ports.restore(current.before),
-          () => current.commands.cancel(current.ticket),
-          ports.changed,
-        ])
-          try {
-            action();
-          } catch (failure) {
-            failures.push(failure);
-          }
-        ports.failed(
-          failures.length === 1 ? error : new AggregateError(failures, 'The shared result could not be captured.'),
-        );
+        rollbackSharedDocumentEdit(current, ports, error);
       }
       return true;
     },

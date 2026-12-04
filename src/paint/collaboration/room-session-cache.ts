@@ -1,78 +1,34 @@
+import { createRoomCheckpoint } from './room-session-checkpoint';
+import type { RoomCacheOptions } from './room-session-cache-types';
+import type { StoredRoom } from './room-storage-types';
 import * as Y from 'yjs';
 import { limits, type State } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
-import type { RoomStorage, StoredRoom } from './room-storage-types';
 import { roomUpdateId, type RoomPauseReason } from './room-session-types';
 import type { DocumentV2Conditions } from './document-v2-context';
 import { validateRoomPending } from './room-load-pending';
 
-export function createRoomSessionCache(options: {
-  doc: Y.Doc;
-  record: StoredRoom;
-  storage: RoomStorage;
-  now: () => number;
-  uuid: () => string;
-  changed: () => void;
-  failed: () => void;
-}) {
+export function createRoomSessionCache(options: RoomCacheOptions) {
   const record = structuredClone(options.record);
-  let tail = Promise.resolve(),
-    writes = 0,
-    saved = false,
-    failed = false,
-    uncached = false;
-  let persisted = new Set<string>();
   const document = () => {
     const bytes = Y.encodeStateAsUpdate(options.doc);
     if (bytes.length > limits.documentBytes) throw new SharedRoomFailure('limit');
     record.document = bytes;
   };
-  const checkpoint = (removeId?: string) => {
-    if (failed) return Promise.reject(new SharedRoomFailure('storage'));
-    writes++;
-    options.changed();
-    const task = tail
-      .then(async () => {
-        if (failed) throw new SharedRoomFailure('storage');
-        const snapshot = structuredClone(record);
-        if (removeId) snapshot.pending = snapshot.pending.filter((entry) => entry.id !== removeId);
-        snapshot.updatedAt = options.now();
-        await options.storage.save(snapshot);
-        if (removeId) record.pending = record.pending.filter((entry) => entry.id !== removeId);
-        record.updatedAt = snapshot.updatedAt;
-        persisted = new Set(snapshot.pending.map((entry) => entry.id));
-        saved = true;
-      })
-      .catch(() => {
-        if (!failed) {
-          failed = true;
-          record.rejected = 'storage';
-          options.failed();
-        }
-        throw new SharedRoomFailure('storage');
-      })
-      .finally(() => {
-        writes--;
-        options.changed();
-      });
-    tail = task.catch(() => {});
-    return task;
-  };
+  const writer = createRoomCheckpoint(options, record);
+  const { checkpoint } = writer;
   document();
   return {
     record,
     checkpoint,
     get localReady() {
-      return saved && !writes && !failed && !uncached;
+      return writer.localReady;
     },
     get failed() {
-      return failed;
+      return writer.failed;
     },
-    unrecorded() {
-      uncached = true;
-      options.changed();
-    },
-    persisted: (id: string) => persisted.has(id),
+    unrecorded: writer.unrecorded,
+    persisted: writer.persisted,
     append(update: Uint8Array, conditions?: DocumentV2Conditions) {
       document();
       const id = options.uuid();
@@ -132,10 +88,7 @@ export function createRoomSessionCache(options: {
       record.rejected ??= 'commit';
       return checkpoint();
     },
-    async flush() {
-      await tail;
-      if (failed) throw new SharedRoomFailure('storage');
-    },
+    flush: writer.flush,
   };
 }
 export type RoomSessionCache = ReturnType<typeof createRoomSessionCache>;

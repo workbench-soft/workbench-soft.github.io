@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
+import { expectRoomFocus } from './paint-browser-room-focus.mjs';
 
 export async function verifyGenerationManagement(page) {
   await page.evaluate(() =>
@@ -44,6 +45,7 @@ export async function verifyGenerationManagement(page) {
   );
   await dialog.getByRole('button', { name: 'Permanently delete this server copy' }).click();
   await dialog.getByText('No previous server version is available.', { exact: true }).waitFor();
+  await expectRoomFocus(page, dialog.getByRole('button', { name: 'Refresh previous version' }));
   assert.deepEqual(
     await page.evaluate(() => window.paintGenerations.calls().find(([name]) => name === 'retireGeneration')),
     ['retireGeneration', 3],

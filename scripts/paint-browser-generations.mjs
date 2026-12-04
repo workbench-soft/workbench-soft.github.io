@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { verifyGenerationRecovery } from './paint-browser-generation-recovery.mjs';
 import { verifyGenerationManagement } from './paint-browser-generation-management.mjs';
 import { verifyGenerationDrafts } from './paint-browser-generation-drafts.mjs';
+import { verifyGenerationFeedback } from './paint-browser-generation-feedback.mjs';
 
 export async function verifyGenerationControls(browser) {
   const require = createRequire(import.meta.url);
@@ -35,6 +36,7 @@ export async function verifyGenerationControls(browser) {
     await page.addScriptTag({ content: result.outputFiles[0].text });
     await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
     await page.getByRole('button', { name: 'Saved shared projects' }).waitFor();
+    await verifyGenerationFeedback(page);
     await verifyGenerationRecovery(page);
     await verifyGenerationManagement(page);
     await verifyGenerationDrafts(page);

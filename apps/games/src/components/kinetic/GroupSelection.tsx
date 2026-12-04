@@ -41,8 +41,8 @@ export function GroupSelection({ model, onToggle, onSelectAll, onClear }: Props)
       </details>
       {model.count > 1 && (
         <p class="group-selection-help">
-          Move the selected parts together. Select one part to rotate, duplicate, delete, change settings or edit
-          connections. Properties below describe the primary part.
+          Move, copy, duplicate or delete the selected parts together. Select one part to rotate, change settings or
+          edit connections. Properties below describe the primary part.
         </p>
       )}
     </div>

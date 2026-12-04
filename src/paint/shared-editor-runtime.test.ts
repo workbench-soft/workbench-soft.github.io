@@ -9,12 +9,14 @@ it('keeps shared editor engine modules identical across compiled and static laun
     }).outputText;
   for (const name of [
     'shared-editor-binding',
+    'shared-editor-attachment',
     'shared-editor-surface',
     'shared-layer-projection',
     'share-source',
     'shared-source-capture',
     'shared-document-diff',
     'shared-document-edits',
+    'shared-document-rollback',
     'shared-masked-result',
     'shared-object-surface',
   ]) {

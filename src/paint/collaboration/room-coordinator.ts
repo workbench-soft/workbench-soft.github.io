@@ -1,4 +1,4 @@
-import { createRoomApi, SharedRoomFailure, type RoomApi } from './room-api';
+import { createRoomApi, SharedRoomFailure } from './room-api';
 import { openRoomStorage } from './room-storage';
 import { createRoomControlsState } from './room-controls-state';
 import { createRoomActions } from './room-actions';
@@ -11,13 +11,9 @@ import { createRoomReplacementControls } from './room-replacement-controls';
 import { registerSharedRoomReplacement } from './shared-room-replacement';
 import { sharedRoomErrorCode } from './shared-room-errors';
 import type { RoomStorage } from './room-storage-types';
+import type { SharedRoomCoordinatorOptions } from './room-coordinator-types';
 
-export async function createSharedRoomCoordinator(options: {
-  target: Document;
-  api?: RoomApi;
-  storage?: RoomStorage;
-  locks?: LockManager;
-}) {
+export async function createSharedRoomCoordinator(options: SharedRoomCoordinatorOptions) {
   const abort = new AbortController();
   const api = options.api ?? createRoomApi({ signal: abort.signal });
   let storage: RoomStorage;

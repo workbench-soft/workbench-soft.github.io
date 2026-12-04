@@ -50,7 +50,7 @@ export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
         visible: true,
         locked: false,
         opacity: 1,
-        blend: 'source-over',
+        blend: 'source-over' as const,
         canvas,
       };
     },

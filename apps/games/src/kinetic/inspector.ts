@@ -25,6 +25,7 @@ import { updateRejectedEdits } from './rejected-edits-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
 import { updateHistory } from './history-ui.ts';
+import { updateSelectionActions } from './selection-actions-ui.ts';
 
 export function inspector(s: EditorState) {
   updateHistory(s);
@@ -36,6 +37,7 @@ export function inspector(s: EditorState) {
     },
     () => inspector(s),
   );
+  updateSelectionActions(s);
   updatePartActions(s);
   updateConnectionControls(s);
   updatePreciseEdit(s);

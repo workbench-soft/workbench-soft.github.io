@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { waitRoomSaved, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { source, snapshot, select } from './paint-browser-versioned-utils.mjs';
+import { waitVersionedQuarantine } from './paint-browser-versioned-state.mjs';
+import { verifyVersionedExportRecovery } from './paint-browser-versioned-export-recovery.mjs';
 
 export async function verifyVersionedStaleResult({ owner, editor, content, serviceOrigin }) {
   const initial = await source(owner),
@@ -49,18 +50,25 @@ export async function verifyVersionedStaleResult({ owner, editor, content, servi
       return s?.localReady && s.pendingOperations > 0;
     });
     const pending = (await snapshot(owner)).operations.at(-1);
+    const pendingRecord = (await owner.evaluate(() => window.paintAuthorized.records())).find(
+      (record) => record.pending > 0,
+    );
+    assert.ok(pendingRecord);
     assert.equal(pending.kind, 'result');
     await select(editor, layer.name);
     await draw(editor, '#e53377', { x: 80, y: 100 }, { x: 110, y: 100 });
     await waitRoomSaved(editor);
     release();
-    await owner.waitForFunction(() => {
-      const s = window.paintAuthorized.status();
-      return s?.error === 'commit' && s.localReady && s.pendingOperations > 0;
+    await waitVersionedQuarantine(owner, {
+      id: pendingRecord.id,
+      epoch: pendingRecord.epoch,
+      pending: pendingRecord.pending,
     });
     const records = await owner.evaluate(() => window.paintAuthorized.records());
-    assert.equal(records[0].rejected, 'commit');
-    assert.ok(records[0].pending > 0);
+    const record = records.find((record) => record.id === pendingRecord.id);
+    assert.equal(record.rejected, 'commit');
+    assert.ok(record.pending > 0);
+    assert.equal(record.pending, pendingRecord.pending);
     const canonical = await editor.evaluate(() => window.paintAuthorized.serverDocument());
     assert.ok(
       !canonical.operations.some((operation) => operation.id === pending.id),
@@ -75,23 +83,7 @@ export async function verifyVersionedStaleResult({ owner, editor, content, servi
     const recovery = await digest(owner),
       peer = await digest(editor);
     assert.notEqual(recovery, peer);
-    const downloaded = owner.waitForEvent('download');
-    await owner.locator('#projectSave').click();
-    const saved = JSON.parse(await readFile(await (await downloaded).path(), 'utf8'));
-    assert.ok(saved.layers[0].originalRaster, 'Export retains the completed result original for later re-edit');
-    await owner.reload();
-    await owner.locator('#layerList .layer-row').waitFor();
-    await owner.addScriptTag({ content });
-    await owner.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
-    await owner.getByRole('button', { name: 'Saved shared projects' }).click();
-    const dialog = owner.getByRole('dialog', { name: 'Saved shared projects' });
-    assert.equal(await dialog.getByRole('button', { name: /^Reconnect/ }).count(), 0);
-    await dialog.getByRole('button', { name: 'Open cached copy for export' }).click();
-    await dialog.waitFor({ state: 'hidden' });
-    await waitRoomPixels(owner, recovery);
-    await waitRoomPixels(editor, peer);
-    assert.equal(await owner.evaluate(() => window.paintAuthorized.status().role), 'viewer');
-    assert.equal((await owner.evaluate(() => window.paintAuthorized.records()))[0].pending, records[0].pending);
+    await verifyVersionedExportRecovery({ owner, editor, content, serviceOrigin, record, recovery, peer });
   } finally {
     release();
     await owner.context().unroute(pattern, route);

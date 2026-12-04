@@ -14,6 +14,7 @@ import { historyKeyboardSmoke } from './kinetic-history-keyboard-smoke.ts';
 import { historyMobileSmoke } from './kinetic-history-mobile-smoke.ts';
 import { historyNetworkSmoke } from './kinetic-history-network-smoke.ts';
 import { historyConflictSmoke } from './kinetic-history-conflict-smoke.ts';
+import { historyGroupSmoke } from './kinetic-history-group-smoke.ts';
 
 export async function historySmoke(source: Page) {
   const browser = source.context().browser();
@@ -45,6 +46,7 @@ export async function historySmoke(source: Page) {
     const ids = await historyFixture(a, b, watches);
     await historyBasicSmoke(a, watches, ids);
     await historyLinksSmoke(a, watches, ids);
+    await historyGroupSmoke(a, b, watches, ids);
     await historyPeerSmoke(a, b, watches, ids);
     await historyPhaseSmoke(a, b, watches, ids);
     await historyKeyboardSmoke(a, watches, ids[2]);

@@ -1,23 +1,9 @@
-import assert from 'node:assert/strict';
 import { digest } from './paint-browser-collaboration-utils.mjs';
 import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitVersionedEpoch } from './paint-browser-versioned-state.mjs';
+import { sameSource, snapshot } from './paint-browser-versioned-source.mjs';
+export { sameSource, snapshot, source } from './paint-browser-versioned-source.mjs';
 
-export async function source(page) {
-  await page.waitForFunction(
-    async () => {
-      try {
-        window.paintVersionedSource = await window.paintAuthorized.source();
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    undefined,
-    { timeout: 20000, polling: 100 },
-  );
-  return page.evaluate(() => window.paintVersionedSource);
-}
-export const snapshot = (page, which) => page.evaluate((value) => window.paintAuthorized.document(value), which);
 export const row = (page, name) =>
   page.locator('#layerList .layer-row').filter({
     has: page
@@ -30,52 +16,8 @@ export async function settled(owner, peer) {
   if (peer) {
     await waitRoomSaved(peer);
     await waitRoomPixels(peer, await digest(owner));
+    await sameSource(owner, peer);
   }
-}
-export async function sameSource(first, second) {
-  const a = await source(first),
-    { epoch, revision } = await snapshot(first, 'confirmed');
-  // A peer's saved revision can precede an incoming update's asset staging.
-  try {
-    await second.waitForFunction(
-      async ({ expected, epoch, revision }) => {
-        const canonical = (value) =>
-          JSON.stringify(value, (_key, item) =>
-            item && typeof item === 'object' && !Array.isArray(item)
-              ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)))
-              : item,
-          );
-        try {
-          const current = await window.paintAuthorized.document('confirmed');
-          window.paintVersionedSourceCheckpoint = { epoch: current.epoch, revision: current.revision };
-          window.paintVersionedSource = await window.paintAuthorized.source();
-          return (
-            current.epoch === epoch &&
-            current.revision >= revision &&
-            canonical(window.paintVersionedSource) === canonical(expected)
-          );
-        } catch {
-          return false;
-        }
-      },
-      { expected: a, epoch, revision },
-      { timeout: 20000, polling: 100 },
-    );
-  } catch (error) {
-    const last = await second.evaluate(() => ({
-      source: window.paintVersionedSource,
-      checkpoint: window.paintVersionedSourceCheckpoint,
-    }));
-    assert.deepEqual(
-      { source: last.source, epoch: last.checkpoint?.epoch, received: last.checkpoint?.revision >= revision },
-      { source: a, epoch, received: true },
-      `Peer source did not converge by the deadline: expected revision >= ${revision}, last ${last.checkpoint?.revision}`,
-    );
-    throw error;
-  }
-  const b = await second.evaluate(() => window.paintVersionedSource);
-  assert.deepEqual(b, a, 'Pixels, stable layer order and editable metadata match on independent engines');
-  return a;
 }
 export async function rename(page, name) {
   await page.locator('#layerRename').click();
@@ -85,6 +27,7 @@ export async function rename(page, name) {
   await dialog.waitFor({ state: 'hidden' });
 }
 export async function reloadShared(page, content, serviceOrigin) {
+  const { epoch, revision } = await snapshot(page, 'confirmed');
   await page.reload();
   await page.locator('#layerList .layer-row').waitFor();
   await page.addScriptTag({ content });
@@ -94,4 +37,19 @@ export async function reloadShared(page, content, serviceOrigin) {
   await dialog.getByRole('button', { name: /^Reconnect (?:and retry changes|to project)$/ }).click();
   await dialog.waitFor({ state: 'hidden' });
   await waitRoomSaved(page);
+  await waitVersionedEpoch(page, epoch, revision);
+}
+
+export async function reopenCurrent(page, content, serviceOrigin, epoch, current) {
+  await page.reload();
+  await page.locator('#layerList .layer-row').waitFor();
+  await page.addScriptTag({ content });
+  await page.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
+  await page.getByRole('button', { name: 'Saved shared projects' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Saved shared projects' });
+  const row = dialog.locator('li').filter({ hasText: `Saved version ${epoch}; current version ${current}.` });
+  await row.getByRole('button', { name: 'Open current shared project' }).click();
+  await row.getByRole('button', { name: 'Open current version', exact: true }).click();
+  await dialog.waitFor({ state: 'hidden' });
+  await waitVersionedEpoch(page, current);
 }

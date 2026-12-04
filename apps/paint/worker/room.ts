@@ -1,19 +1,16 @@
 import { DurableObject } from 'cloudflare:workers';
 import * as Y from 'yjs';
 import type { Env } from './env';
-import { base64 } from './bytes';
-import { errorResponse, fail } from './errors';
+import { fail } from './errors';
 import { Store } from './store';
 import { Queue } from './queue';
 import { Peers } from './peers';
-import { route } from './routes';
-import { limitIngress, limitReservations } from './rate';
-import { requestOrigin } from './origin';
+import { roomRequest } from './room-request';
 import { maintain, scheduleMaintenance } from './maintenance';
-import { publicMember, type MemberRecord, type RoomRecord } from './record';
+import type { MemberRecord, RoomRecord } from './record';
 import { validateDocument } from './schema';
 import { validateV2 } from './schema-v2';
-import type { State } from '../src/protocol';
+import { roomInfo, roomState } from './room-response';
 
 export class PaintRoom extends DurableObject<Env> {
   record: RoomRecord | null = null;
@@ -63,55 +60,16 @@ export class PaintRoom extends DurableObject<Env> {
     }
   }
   info(member: MemberRecord, status = 200) {
-    const record = this.required();
-    return Response.json(
-      {
-        v: 1,
-        room: record.room,
-        name: record.name,
-        member: publicMember(member),
-        initialized: record.initialized,
-        revision: record.revision,
-        documentVersion: record.documentVersion ?? 1,
-        ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
-      },
-      { status },
-    );
+    return roomInfo(this, member, status);
   }
-  state(member: MemberRecord): State {
-    const record = this.required();
-    return {
-      v: 1,
-      type: 'state',
-      room: record.room,
-      name: record.name,
-      member: publicMember(member),
-      revision: record.revision,
-      documentVersion: record.documentVersion ?? 1,
-      ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
-      update: base64(Y.encodeStateAsUpdate(this.doc)),
-      durable: true,
-      participants: this.peers.roster(),
-    };
+  state(member: MemberRecord) {
+    return roomState(this, member);
   }
   schedule() {
     return scheduleMaintenance(this);
   }
   fetch(request: Request): Promise<Response> {
-    return this.queue.run(async () => {
-      try {
-        if (this.unavailable) fail(503, 'storage-unavailable');
-        const url = new URL(request.url);
-        if (url.hostname === 'paint-internal')
-          return url.pathname === '/ingress-limit'
-            ? limitIngress(this.ctx.storage)
-            : limitReservations(this.ctx.storage);
-        requestOrigin(request, this.env);
-        return await route(this, request);
-      } catch (error) {
-        return errorResponse(error);
-      }
-    });
+    return this.queue.run(() => roomRequest(this, request, this.unavailable));
   }
   webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
     return this.queue.run(() => this.peers.message(ws, raw));

@@ -6,8 +6,10 @@ import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
+import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
+import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
 
 // Only fresh browser contexts and disposable rooms, never a user's workshop.
 const origin = 'https://games.workbench-soft.com';
@@ -30,6 +32,8 @@ try {
   await panelSmoke(a, b);
   await groupSmoke(a, b);
   await historySmoke(a);
+  await fragmentSmoke(a);
+  await libraryDiscoverySmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
@@ -51,6 +55,11 @@ try {
           'author-safe Undo/Redo, atomic linked restoration, unrelated peers and ABA conflict protection',
           'persistent history, lost Undo ACK and capability return, explicit revision-conflict review',
           'native history keyboard/touch controls, text isolation, phase guards and responsive accessibility',
+          'atomic Delete/Duplicate/Copy/Paste with exact internal links/settings and author-safe history',
+          'deployed group copy/delete recovery, keyboard/touch and responsive viewports',
+          'native clipboard/fallback, async-context guards, lost insertion ACK and exact replay',
+          '30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence',
+          'catalogue material/purpose search, unavailable discovery, accessible details and measured DOM costs',
           'live build identity before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],

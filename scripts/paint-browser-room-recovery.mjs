@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
+import { expectRoomFocus, roomConfirmationKeyboard } from './paint-browser-room-focus.mjs';
 
 export async function verifyRoomRecovery(page) {
   await page.evaluate(() => window.paintRoomControls.local());
@@ -10,13 +11,18 @@ export async function verifyRoomRecovery(page) {
   assert.equal(await rejected.getByRole('button', { name: /Reconnect/ }).count(), 0);
   const offline = recovery.locator('li').filter({ hasText: 'Offline artwork' });
   assert.equal(await offline.getByRole('button', { name: 'Reconnect and retry changes' }).count(), 1);
-  await offline.getByRole('button', { name: 'Forget local shared project' }).click();
+  await roomConfirmationKeyboard(
+    page,
+    offline.getByRole('button', { name: 'Forget local shared project' }),
+    'Delete local copy and pending changes',
+  );
   assert.deepEqual(
     await page.evaluate(() => window.paintRoomControls.calls().filter(([kind]) => kind === 'forget')),
     [],
   );
   await offline.getByRole('button', { name: 'Delete local copy and pending changes' }).click();
   await offline.waitFor({ state: 'hidden' });
+  await expectRoomFocus(page, rejected.getByRole('button', { name: 'Open cached copy for export' }));
   assert.deepEqual(await page.evaluate(() => window.paintRoomControls.calls().find(([kind]) => kind === 'forget')), [
     'forget',
     'offline',

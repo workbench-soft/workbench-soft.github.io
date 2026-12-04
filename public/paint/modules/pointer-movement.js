@@ -14,7 +14,7 @@ export function routePointerMovement(g, e, deferPreview, ports) {
       g.x = previousEvent.clientX;
       g.y = previousEvent.clientY;
     }
-    const p = ports.direction(g, raw, e.shiftKey, g.last);
+    const p = ports.direction(g, raw, Boolean(e.shiftKey), g.last);
     ports.pan(p.x - g.x, p.y - g.y);
     g.x = p.x;
     g.y = p.y;
@@ -23,7 +23,7 @@ export function routePointerMovement(g, e, deferPreview, ports) {
   }
   let p = offsetPoint(ports.point(e), g.pointerOffset);
   if (g.kind === 'inpaintBrush') {
-    ports.maskStroke(g, ports.direction(g, p, e.shiftKey, g.last));
+    ports.maskStroke(g, ports.direction(g, p, Boolean(e.shiftKey), g.last));
     if (!deferPreview) ports.paint(g);
     return;
   }
@@ -33,11 +33,12 @@ export function routePointerMovement(g, e, deferPreview, ports) {
     return;
   }
   if (g.kind === 'transform') {
-    if (g.handle < 0 && !g.rotate) p = ports.direction(g, p, e.shiftKey, g.start);
-    ports.transform(g, p, e.shiftKey, e.altKey);
+    if (g.handle < 0 && !g.rotate) p = ports.direction(g, p, Boolean(e.shiftKey), g.start);
+    ports.transform(g, p, Boolean(e.shiftKey), e.altKey);
     if (g.handle >= 0 && e.shiftKey) {
       const b = g.original;
       const next = g.bounds;
+      if (!('x' in b)) throw new Error('A transform requires rectangular source bounds.');
       p = {
         x: g.start.x + next.x - b.x + (g.handle % 2 ? next.w - b.w : 0),
         y: g.start.y + next.y - b.y + (g.handle >= 2 ? next.h - b.h : 0),

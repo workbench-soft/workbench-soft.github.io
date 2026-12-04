@@ -1,16 +1,8 @@
 import * as Y from 'yjs';
 import { documentV2Roots, type DocumentV2Guard, type DocumentV2Operation } from './document-v2-types';
 
-const fields = new Set<DocumentV2Guard['field']>(['name', 'visible', 'locked', 'opacity', 'blend', 'order', 'deleted']);
-export type DocumentV2Inverse = {
-  id: string;
-  entry: Y.Map<unknown>;
-  key: DocumentV2Guard['field'];
-  value: unknown;
-  expected: object;
-  restored: object;
-  contribution?: object;
-};
+import { fields, type DocumentV2Inverse } from './document-v2-inverse';
+export type { DocumentV2Inverse } from './document-v2-inverse';
 
 export function createDocumentV2FieldHistory(doc: Y.Doc, local: symbol, replay: (origin: unknown) => boolean) {
   const layers = doc.getMap<Y.Map<unknown>>(documentV2Roots.layers);

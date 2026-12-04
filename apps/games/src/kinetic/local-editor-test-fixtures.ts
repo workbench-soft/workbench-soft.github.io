@@ -25,6 +25,7 @@ export async function setup() {
     status: vi.fn<(status: SaveStatus) => void>(),
     notice: vi.fn<(message: string) => void>(),
     changed: vi.fn<() => void>(),
+    settled: vi.fn<(edit: object, accepted: boolean) => void>(),
   };
   const controller = new LocalDraftController(draft, () => openLocalDrafts(factory), hooks);
   return { db, draft, hooks, controller, factory };

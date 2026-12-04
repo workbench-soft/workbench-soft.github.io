@@ -4,6 +4,7 @@ import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/s
 import { SharedGenerationRows } from './SharedGenerationRows';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedRoomAction } from './use-shared-room-action';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedGenerationPanel({
   port,
@@ -51,7 +52,7 @@ export function SharedGenerationPanel({
         />
       )}
       {port.generations && (
-        <button type="button" disabled={pending} onClick={() => void refresh()}>
+        <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void refresh()}>
           Refresh previous version
         </button>
       )}
@@ -60,11 +61,7 @@ export function SharedGenerationPanel({
       {versions && (
         <SharedGenerationRows items={versions.retained} port={port} state={state} busy={pending} act={act} />
       )}
-      {action.error && (
-        <p role="alert" className="paint-form-error">
-          {action.error}
-        </p>
-      )}
+      <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
         <button type="button" disabled={pending} onClick={close}>
           Close

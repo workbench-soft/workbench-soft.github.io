@@ -28,6 +28,12 @@ type Ports = {
   say(message: string): void;
 };
 
+// Raster gestures clear editable text only when a text object existed. Adding a
+// null field to an ordinary raster layer would create unsynchronized metadata.
+export function clearEditableText(layer: { text?: TextMetadata | null }, replace: (patch: { text: null }) => void) {
+  if (layer.text) replace({ text: null });
+}
+
 export function renderTextSurface(
   metadata: TextMetadata,
   width: number,

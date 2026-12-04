@@ -3,6 +3,7 @@ import type { SharedRoomControlsPort } from '../collaboration/shared-room-types'
 import { SharedIdentityFields } from './SharedIdentityFields';
 import { SharedUploadPreview } from './SharedUploadPreview';
 import { useShareProject } from './use-share-project';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function ShareProjectForm({
   port,
@@ -55,11 +56,7 @@ export function ShareProjectForm({
         />
         I agree to upload this artwork and create a shared project.
       </label>
-      {state.error && (
-        <p role="alert" className="paint-form-error">
-          {state.error}
-        </p>
-      )}
+      <SharedRoomActionError error={state.error} />
       {busy && <p role="status">Creating shared project…</p>}
       <div className="dialog-actions">
         <button type="button" disabled={pending} onClick={close}>

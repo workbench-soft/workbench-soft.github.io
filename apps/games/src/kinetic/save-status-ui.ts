@@ -5,10 +5,18 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { readSaveStatus, rememberSaveStatus } from './save-status-state.ts';
 import { updateHistory } from './history-ui.ts';
+import { updateSelectionActions } from './selection-actions-ui.ts';
+import { updatePartActions } from './part-actions-ui.ts';
+import { forgetGroupCopies } from './group-action-result.ts';
+import { forgetLocalGroupCopies } from './local-group-result.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
+  if (status === 'error') forgetGroupCopies(s);
+  if (status.startsWith('local-') && status !== 'local-saving') forgetLocalGroupCopies(s);
   if (readSaveStatus(s) === status) return;
   render(h(SaveStatus, { status }), el('save-status-panel'));
   rememberSaveStatus(s, status);
   updateHistory(s);
+  updateSelectionActions(s);
+  updatePartActions(s);
 }
