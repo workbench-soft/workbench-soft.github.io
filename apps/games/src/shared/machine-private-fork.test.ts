@@ -56,6 +56,22 @@ describe('Kinetic private fork bootstrap', () => {
     expect(session.record.won).toBe(false);
   });
 
+  it('rejects an unverified generated fork before creating an owner or writing the room', async () => {
+    const { members, session, storage } = await setup();
+    const before = structuredClone(session.record);
+    const level = FIRST_CAMPAIGN;
+    const body = { ...payload, level, design: levelBlueprint(level) };
+    const response = await bootstrapFork(request(body), members, session, async () => 'Unverified seed');
+    expect(response.status).toBe(422);
+    expect(await response.text()).toBe('Unverified seed');
+    expect(response.headers.get('Set-Cookie')).toBeNull();
+    expect(await members.roster()).toEqual([]);
+    expect(session.record).toEqual(before);
+    const restored = new MachineRoomSession(storage);
+    await restored.load();
+    expect(restored.record).toEqual(before);
+  });
+
   it('rejects invalid, cross-origin and oversized input without issuing ownership', async () => {
     const { members, session } = await setup();
     expect((await bootstrapFork(request({}, 'https://other.example.test'), members, session)).status).toBe(403);
