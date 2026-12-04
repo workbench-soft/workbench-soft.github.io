@@ -38,8 +38,8 @@ export function decodeCampaign(value: unknown): CampaignLedger {
       throw new Error('Invalid room campaign identities');
     const identities: MissionProgressIdentity[] = [];
     const seen = new Set<number>();
-    for (const value of ledger.identities) {
-      const identity = decodeMissionProgressIdentity(value);
+    for (const entry of ledger.identities) {
+      const identity = decodeMissionProgressIdentity(entry);
       if (!identity || !ledger.completed.includes(identity.missionId) || seen.has(identity.missionId))
         throw new Error('Invalid room campaign identities');
       seen.add(identity.missionId);
