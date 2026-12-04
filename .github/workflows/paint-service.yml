@@ -19,6 +19,7 @@ on:
       - 'tsconfig.json'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
       - '.github/workflows/paint-service.yml'
+      - '.github/actions/astro-assets/**'
   push:
     branches: [main]
     paths:
@@ -38,6 +39,7 @@ on:
       - 'tsconfig.json'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
       - '.github/workflows/paint-service.yml'
+      - '.github/actions/astro-assets/**'
   workflow_dispatch:
 
 permissions:
@@ -75,6 +77,7 @@ jobs:
         run: |
           mise x -- pnpm install --frozen-lockfile
           mise x -- pnpm --dir apps/paint install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
       - name: Check Paint contracts and module boundaries
         run: |
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json

@@ -70,9 +70,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
       - run: |
-          mise x -- pnpm install --frozen-lockfile
           mise run lint
           mise run test
           mise run check
@@ -113,14 +112,15 @@ jobs:
             exit 0
           fi
           mise run code-stats
+      - name: Install website dependencies
+        run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
       - name: Build the home page
         # The astrology ad slots stay empty until both repo variables exist.
         env:
           PUBLIC_ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_ARTICLE: ${{ vars.ADSENSE_SLOT_ARTICLE }}
-        run: |
-          mise x -- pnpm install --frozen-lockfile
-          mise run build
+        run: mise run build
       - name: Build the Memories site
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
