@@ -1,4 +1,4 @@
-// Cache compressed copy-on-write canvases. Failed encodes may be retried.
+// Generated from src/paint/engine/recovery-encoder.ts. Do not edit directly.
 export function createRecoveryEncoder() {
   const pngs = new WeakMap();
   return async function encodeRecoveryLayer({ canvas, id: _id, ...metadata }) {
