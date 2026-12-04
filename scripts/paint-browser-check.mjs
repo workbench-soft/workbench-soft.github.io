@@ -10,6 +10,7 @@ import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyUpscaleDialog } from './paint-browser-upscale-dialog.mjs';
+import { verifyUpscaleResults } from './paint-browser-upscale-results.mjs';
 import { verifyExportDialog } from './paint-browser-export.mjs';
 import { verifyEditorForms } from './paint-browser-editor-forms.mjs';
 import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
@@ -175,6 +176,7 @@ try {
   await verifyOffCanvasMove(browser, url);
   await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
+  await verifyUpscaleResults(browser, url);
   await verifyRecoveryIdentity(browser, url);
   await verifyBrushFeather(browser, url);
   await verifyInputLatency(browser, url);

@@ -113,6 +113,8 @@ import { downloadModels } from './modules/model-download.js';
 import { removeModel, removeRuntime } from './modules/model-removal.js';
 import { persistModels } from './modules/model-persistence.js';
 import { createUpscaleJobs } from './modules/upscale-job.js';
+import { createUpscaleResultExport } from './modules/upscale-result-export.js';
+import { applyUpscaleResult } from './modules/upscale-result-apply.js';
 import { runSeedVR2Upscale } from './modules/seedvr2-upscale.js';
 import { runNeuralUpscale } from './modules/neural-upscale.js';
 import { routeKeyDown, routeKeyUp } from './modules/keyboard-routing.js';
@@ -2616,8 +2618,14 @@ function removeCachedModel(id) {
 const upscaleResultView = createUpscaleResultView((state) => {
   if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
 });
+const upscaleResultExport = createUpscaleResultExport({
+  result: () => upscaleResultView.getSnapshot().result,
+  encode: (canvas) => new Promise((resolve) => canvas.toBlob(resolve, 'image/png')),
+  download: downloadBlob,
+  status: (status) => upscaleFeedback.update({ status }),
+});
 const upscaleJobs = createUpscaleJobs({
-  clear: () => upscaleResultView.clear(),
+  clear: discardUpscaleResult,
   running(running) {
     upscaleSettings.update({ busy: running, running });
     upscaleFeedback.update({ running, progress: null });
@@ -2627,6 +2635,7 @@ const upscaleJobs = createUpscaleJobs({
   stopped: () => void refreshModelManager(),
 });
 function discardUpscaleResult() {
+  upscaleResultExport.cancel();
   upscaleResultView.clear();
 }
 function upscaleOptions() {
@@ -2672,39 +2681,22 @@ function compareUpscale() {
   upscaleResultView.compare();
 }
 function saveUpscale() {
-  const canvas = upscaleResultView.getSnapshot().result;
-  if (!canvas) return;
-  canvas.toBlob((blob) => {
-    if (!blob) {
-      upscaleFeedback.update({ status: 'Could not encode the PNG.' });
-      return;
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'paint-upscaled-' + canvas.width + 'x' + canvas.height + '.png';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, 'image/png');
+  return upscaleResultExport.save();
 }
 function useUpscale() {
-  if (blockSharedChange()) return;
-  const canvas = upscaleResultView.getSnapshot().result;
-  if (!canvas || canvas.width * canvas.height > maxPixels) return;
-  if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
-  const before = documentState();
-  const item = newLayer('Upscaled image', canvas.width, canvas.height);
-  item.canvas.getContext('2d').drawImage(canvas, 0, 0);
-  restore({
-    width: canvas.width,
-    height: canvas.height,
-    layers: [item],
-    activeId: item.id,
-    revision: Symbol(),
+  return applyUpscaleResult({
+    blocked: blockSharedChange,
+    result: () => upscaleResultView.getSnapshot().result,
+    maxPixels,
+    confirm: (message) => confirm(message),
+    snapshot: documentState,
+    newLayer,
+    restore,
+    remember,
+    close: closeUpscale,
+    say,
+    status: (status) => upscaleFeedback.update({ status }),
   });
-  remember(before);
-  closeUpscale();
-  say('Opened upscaled image. Save or export to keep it.');
 }
 async function upscaleWithSeedVR2() {
   const settings = upscaleSettings.getSnapshot();
