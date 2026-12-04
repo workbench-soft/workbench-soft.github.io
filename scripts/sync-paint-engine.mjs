@@ -26,6 +26,8 @@ for (const module of [
   'transform-region',
   'selection-resize',
   'keyboard-transform',
+  'import-geometry',
+  'export-image',
   'clone-stamp',
   'drawing-paths',
   'layer-compositor',

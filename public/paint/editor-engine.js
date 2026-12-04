@@ -103,6 +103,7 @@ import {
   modelDownloadFeedback,
 } from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
+import { fitImportedLayer, canRetainImportedSource } from './modules/import-geometry.js';
 import { createEditorStatus } from './modules/editor-status.js';
 const $ = (id) => document.getElementById(id);
 const editorStatus = createEditorStatus((id, message) => {
@@ -2504,12 +2505,10 @@ function openFile(file, asLayer = false) {
         const canvas = makeCanvas();
         canvas.width = image.width;
         canvas.height = image.height;
-        const scale = Math.min(1, image.width / w, image.height / h);
-        const x = (image.width - w * scale) / 2;
-        const y = (image.height - h * scale) / 2;
+        const { scale, x, y } = fitImportedLayer(w, h, image.width, image.height);
         let original = null;
         if (scale < 1) {
-          if (currentLayerPixels() + w * h + image.width * image.height > maxLayerPixels) {
+          if (!canRetainImportedSource(currentLayerPixels(), w, h, image.width, image.height, maxLayerPixels)) {
             say('Not enough layer memory to preserve the original image.');
             return;
           }
