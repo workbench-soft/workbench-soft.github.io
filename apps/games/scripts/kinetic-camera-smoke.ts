@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import type { Page } from 'playwright';
 import { clearWorkshop, connected, place } from './kinetic-smoke-helpers.ts';
 import { cameraTouchSmoke } from './kinetic-camera-touch-smoke.ts';
@@ -12,8 +14,10 @@ export async function cameraSmoke(source: Page, peer: Page) {
   assert.ok(browser);
   const touch = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const desktop = await browser.newContext({ viewport: peer.viewportSize() ?? { width: 1280, height: 800 } });
+  let failurePage: Page | undefined;
   try {
     const a = await touch.newPage();
+    failurePage = a;
     const b = await desktop.newPage();
     const errors: string[] = [];
     const origin = new URL(source.url()).origin;
@@ -52,6 +56,14 @@ export async function cameraSmoke(source: Page, peer: Page) {
     console.log(
       'Kinetic camera smoke: native touch, cancellation, peer safety, fit/reset, inertia and six viewports passed.',
     );
+  } catch (error) {
+    console.error('Kinetic camera smoke failed:', error);
+    const directory = process.env.KINETIC_SCREENSHOT_DIR;
+    if (directory && failurePage) {
+      await mkdir(directory, { recursive: true }).catch(() => undefined);
+      await failurePage.screenshot({ path: join(directory, 'w07-camera-failure.png') }).catch(() => undefined);
+    }
+    throw error;
   } finally {
     await touch.close();
     await desktop.close();

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { boardCentre, dispatchTouch, expectPose, partCount, renderedBoard } from './kinetic-camera-support.ts';
+import { withCameraTouch } from './kinetic-camera-support.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
 
 async function placeAtCentre(a: Page, b: Page, x: number, y: number) {
@@ -18,6 +19,7 @@ async function placeAtCentre(a: Page, b: Page, x: number, y: number) {
 }
 
 export async function cameraViewSmoke(a: Page, b: Page, driver: string) {
+  console.log('Camera view: keyboard fit selection and reset');
   const more = a.locator('#view-options');
   await a.locator('#part-picker').selectOption(driver);
   await more.focus();
@@ -32,9 +34,9 @@ export async function cameraViewSmoke(a: Page, b: Page, driver: string) {
   await a.keyboard.press('Enter');
   await placeAtCentre(a, b, 480, 310);
 
-  const session = await a.context().newCDPSession(a);
-  try {
+  await withCameraTouch(a, async (session) => {
     for (const reduced of [false, true]) {
+      console.log('Camera view: pan inertia with reduced motion ' + reduced);
       await a.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
       await more.selectOption('reset-view');
       await a.locator('#pan').click();
@@ -57,9 +59,6 @@ export async function cameraViewSmoke(a: Page, b: Page, driver: string) {
       assert.equal(await renderedBoard(a), stopped, 'Camera coasting settles to a stationary image');
       await idleFrameSmoke(a);
     }
-  } finally {
-    await dispatchTouch(session, 'touchCancel');
-    await session.detach();
-    await a.emulateMedia({ reducedMotion: 'no-preference' });
-  }
+  });
+  await a.emulateMedia({ reducedMotion: 'no-preference' });
 }

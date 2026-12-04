@@ -39,7 +39,7 @@ export function bindPointers(s: EditorState) {
     'wheel',
     (e) => {
       e.preventDefault();
-      if (s.drag || s.touch.points.size) cancelPointers(s, 'Move cancelled while zooming.');
+      if (s.activePointer !== null || s.touch.points.size) cancelPointers(s, 'Gesture cancelled while zooming.');
       s.velocity = { x: 0, y: 0 };
       const r = s.board.getBoundingClientRect();
       zoom(s, Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);

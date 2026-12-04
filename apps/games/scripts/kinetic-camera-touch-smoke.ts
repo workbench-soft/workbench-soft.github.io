@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { boardCentre, dispatchTouch, expectPose, fitPart, partCount, renderedBoard } from './kinetic-camera-support.ts';
+import { withCameraTouch } from './kinetic-camera-support.ts';
 
 export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: string, edits: string[]) {
-  const session = await a.context().newCDPSession(a);
-  const send = (type: Parameters<typeof dispatchTouch>[1], points?: Parameters<typeof dispatchTouch>[2]) =>
-    dispatchTouch(session, type, points);
-  try {
+  await withCameraTouch(a, async (session) => {
+    const send = (type: Parameters<typeof dispatchTouch>[1], points?: Parameters<typeof dispatchTouch>[2]) =>
+      dispatchTouch(session, type, points);
+    console.log('Camera touch: three-finger placement suppression and resumed pinch');
     await fitPart(a, driver);
     await a.locator('[data-kind="ball"]').click();
     const center = await boardCentre(a);
@@ -30,6 +31,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     await partCount(a, 2);
     await partCount(b, 2);
 
+    console.log('Camera touch: fresh single tap');
     const tap = { id: 4, ...(await boardCentre(a)) };
     await send('touchStart', [tap]);
     await send('touchEnd');
@@ -43,6 +45,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     await partCount(b, 2);
 
     for (const cancel of ['second-finger', 'pointercancel', 'view-change'] as const) {
+      console.log('Camera touch: drag cancellation by ' + cancel);
       const point = { id: 5, ...(await fitPart(a, driver)) };
       const saved = edits.length;
       const restored = await renderedBoard(a);
@@ -65,6 +68,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
       await expectPose(b, driver, 400, 300);
     }
 
+    console.log('Camera touch: link-mode pinch suppression');
     const target = await fitPart(a, gear);
     await a.locator('#link').click();
     assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'true');
@@ -80,8 +84,5 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     assert.equal(edits.length, saved, 'Pinching over a compatible endpoint never creates a link');
     assert.match((await b.locator('#transmission-count').textContent()) ?? '', /^0 \//);
     await a.locator('#select').click();
-  } finally {
-    await send('touchCancel');
-    await session.detach();
-  }
+  });
 }

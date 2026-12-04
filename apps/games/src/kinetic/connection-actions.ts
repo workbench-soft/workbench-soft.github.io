@@ -21,7 +21,7 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
         'These parts cannot connect. Check the input, output, rotor spacing and available connectors.',
       );
     else {
-      s.send({ t: 'link', from: s.firstLink, to: id, targetPort: link.targetPort });
+      if (!s.send({ t: 'link', from: s.firstLink, to: id, targetPort: link.targetPort })) return;
       s.firstLink = '';
       updateFeedback(
         'notice',

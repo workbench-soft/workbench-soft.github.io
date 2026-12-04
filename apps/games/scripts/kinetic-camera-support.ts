@@ -3,8 +3,39 @@ import type { CDPSession, Page } from 'playwright';
 
 export type Contact = { id: number; x: number; y: number };
 export type TouchType = 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel';
-export const dispatchTouch = (session: CDPSession, type: TouchType, points: Contact[] = []) =>
-  session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+const activeTouches = new WeakMap<CDPSession, boolean>();
+export async function dispatchTouch(session: CDPSession, type: TouchType, points: Contact[] = []) {
+  await session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  activeTouches.set(session, type === 'touchStart' || type === 'touchMove');
+}
+
+export async function withCameraTouch(page: Page, run: (session: CDPSession) => Promise<void>) {
+  const session = await page.context().newCDPSession(page);
+  let failed = false;
+  let failure: unknown;
+  try {
+    await run(session);
+  } catch (error) {
+    failed = true;
+    failure = error;
+  }
+  for (const cleanup of [
+    async () => {
+      if (activeTouches.get(session)) await dispatchTouch(session, 'touchCancel');
+    },
+    () => session.detach(),
+  ]) {
+    try {
+      await cleanup();
+    } catch (error) {
+      if (!failed) {
+        failed = true;
+        failure = error;
+      } else console.error('Touch cleanup after original test failure:', error);
+    }
+  }
+  if (failed) throw failure;
+}
 
 export async function boardCentre(page: Page) {
   const board = page.locator('#board');
