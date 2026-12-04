@@ -45,7 +45,7 @@ export function finishPeerClose(ws: WebSocket) {
   }
 }
 
-export function allowPeerFrame(ws: WebSocket): boolean {
+function allowPeerFrame(ws: WebSocket): boolean {
   const peer = ws.deserializeAttachment() as Peer;
   if (!peer.frameWindow) return true;
   if (!reserveFrame(peer.frameWindow)) {
@@ -79,5 +79,17 @@ export function acceptCursor(peer: Peer, msg: Command, now: number): boolean {
 export function acceptFrameAck(ws: WebSocket, peer: Peer, msg: Command) {
   if (peer.frameWindow && acknowledgeFrame(peer.frameWindow, 'count' in msg ? msg.count : undefined)) {
     ws.serializeAttachment(peer);
+  }
+}
+
+export function sendPeerBroadcast(ws: WebSocket, text: string, frame: boolean) {
+  try {
+    if (!frame || allowPeerFrame(ws)) ws.send(text);
+  } catch {
+    try {
+      ws.close(1011, 'Socket unavailable');
+    } catch {
+      // Socket may already be closed.
+    }
   }
 }
