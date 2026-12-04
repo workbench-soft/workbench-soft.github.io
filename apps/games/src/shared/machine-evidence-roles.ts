@@ -2,7 +2,6 @@ import { PARTS, WORLD, type Kind, type Part } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
 import { isGoalEvidence, type EventPattern, type GoalEvidence } from './machine-goal-evidence.ts';
 import { validRouteIds } from './machine-route-identity.ts';
-
 import { inRoleZone, rolePlacements, validRoleZone, zonesOverlap, type RoleZone } from './machine-role-placement.ts';
 
 export type EvidenceRole = Readonly<{ id: string; kind: Kind; zone?: RoleZone }>;
@@ -36,8 +35,9 @@ export function resolveEvidenceRoles(level: Level, parts: readonly Part[]): Map<
   if (!placed) return;
   const assigned = new Set<string>();
   for (const role of level.evidenceRoles ?? []) {
+    const zone = role.zone;
     const matches = placed.filter(
-      (part) => part.kind === role.kind && !part.id.startsWith('challenge-') && (!role.zone || inRoleZone(part, role.zone)),
+      (part) => part.kind === role.kind && !part.id.startsWith('challenge-') && (!zone || inRoleZone(part, zone)),
     );
     if (matches.length !== 1 || parts.filter((part) => part.id === matches[0].id).length !== 1) return;
     const id = matches[0].id;
