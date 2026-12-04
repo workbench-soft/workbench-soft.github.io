@@ -1,0 +1,32 @@
+{
+  "expectedSha": "ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4",
+  "checkoutSha": "ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4",
+  "origin": "https://games.workbench-soft.com",
+  "gamesWorkflowRunId": "47283767215",
+  "liveReleaseVerifiedBefore": true,
+  "liveReleaseVerifiedAfter": true,
+  "startedAt": "2026-12-04T06:47:27.860Z",
+  "status": "passed",
+  "error": "",
+  "catalogue": {
+    "curated": 115,
+    "authored": 193
+  },
+  "hints": [
+    {
+      "missionId": -136,
+      "title": "Remember a passing visitor",
+      "hintLength": 109
+    },
+    {
+      "missionId": -165,
+      "title": "Continuous downhill handoff",
+      "hintLength": 104
+    },
+    {
+      "missionId": -193,
+      "title": "Two stage belt delivery",
+      "hintLength": 137
+    }
+  ]
+}
