@@ -121,3 +121,13 @@ These repairs still require the next hosted scan in every supported theme and
 width. The latest Paint fixes are integrated without removing its tests or gates.
 No public-site accessibility acceptance is claimed until those exact-revision
 checks and the merged-main deployment are verified.
+
+## Follow-up on the production hero
+
+Hosted run 47436656022 retained no reported contrast violations at the initial
+home state, but its scans could not determine hero contrast because the ancestor
+pseudo-element supplied a fade behind the copy. The fade is now an ordinary
+decorative element, with the same position, paint and stacking order. The actual
+canvas, opaque text panel, controls and production style tokens remain in place.
+The run's JSON and screenshots were inspected; all 20 cases remain unaccepted
+until the revised production rendering and later interaction states pass CI.

@@ -42,7 +42,7 @@
     "@types/node": "24.10.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.6.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz",
     "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.5",

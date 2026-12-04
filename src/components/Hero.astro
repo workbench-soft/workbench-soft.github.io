@@ -20,6 +20,7 @@ const lines = t.hero.lines;
 
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-fade" aria-hidden="true"></div>
   <div class="hud tl" aria-hidden="true">WS://studio <b>online</b></div>
   <div class="hud tr" aria-hidden="true">Local <b id="clock">--:--:--</b><br />Render <b id="renderer">CSS</b></div>
   <div class="wrap">
@@ -109,8 +110,7 @@ const lines = t.hero.lines;
   }
   #field:global(.live) { opacity: 1; }
   @media (scripting: none) { #field { opacity: 1; } }
-  .hero::after {
-    content: "";
+  .hero-fade {
     position: absolute;
     inset: auto 0 0;
     height: 45%;

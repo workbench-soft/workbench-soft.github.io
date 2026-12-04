@@ -12,5 +12,6 @@ for (const [mode, directory] of [
   });
   if (result.error)
     throw new Error('Accessibility discovery did not complete for ' + directory, { cause: result.error });
-  if (result.signal || result.status !== 0) process.exit(result.status || 1);
+  if (result.signal) throw new Error('Accessibility discovery terminated for ' + directory + ': ' + result.signal);
+  if (result.status !== 0) process.exit(result.status || 1);
 }
