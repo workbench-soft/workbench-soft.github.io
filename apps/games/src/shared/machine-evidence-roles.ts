@@ -35,11 +35,12 @@ export function resolveEvidenceRoles(level: Level, parts: readonly Part[]): Map<
   return resolved;
 }
 
-export function bindGoalEvidence(rule: GoalEvidence, roles: ReadonlyMap<string, string>): GoalEvidence | undefined {
+export function bindGoalEvidence(rule: GoalEvidence, roles?: ReadonlyMap<string, string>): GoalEvidence | undefined {
   if (!isGoalEvidence(rule)) return;
   const routes = rule.sequence === undefined ? rule.alternatives : [rule.sequence];
   const patterns = [...routes.flat(), ...(rule.forbidden ?? [])];
-  if (patterns.some((p) => [p.sourceId, p.targetId].some((id) => roleId(id) && !roles.has(id)))) return;
+  if (patterns.some((p) => [p.sourceId, p.targetId].some((id) => roleId(id) && !roles?.has(id)))) return;
+  if (!roles?.size) return rule;
   const bind = (p: EventPattern): EventPattern => ({
     ...p,
     sourceId: roles.get(p.sourceId) ?? p.sourceId,
