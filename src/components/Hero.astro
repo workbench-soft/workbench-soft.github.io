@@ -55,8 +55,24 @@ const lines = t.hero.lines;
 
   const clock = document.querySelector("#clock")!;
   const tick = () => (clock.textContent = new Date().toLocaleTimeString("en-GB"));
-  tick();
-  setInterval(tick, 1000);
+  let clockVisible = false;
+  let timer: number | undefined;
+  function updateClock() {
+    if (clockVisible && !document.hidden) {
+      if (timer === undefined) {
+        tick();
+        timer = window.setInterval(tick, 1000);
+      }
+    } else if (timer !== undefined) {
+      window.clearInterval(timer);
+      timer = undefined;
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    clockVisible = entry.isIntersecting;
+    updateClock();
+  }).observe(clock);
+  document.addEventListener("visibilitychange", updateClock);
 
   if (!still) {
     // The headline decodes from random signs.
