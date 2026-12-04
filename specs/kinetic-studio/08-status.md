@@ -102,6 +102,53 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03 — multi-selection and atomic translation (AWAITING RELEASE VERIFICATION, 2026-12-04 AEDT)
+
+This slice implements Shift add/remove, projected box and additive box selection,
+select-all editable, native Inspector checkboxes, whole-selection Fit and atomic
+group drag/nudge. Locked mission fixtures remain inspectable alone. Group
+movement uses one common snap/bounds displacement and preserves angles, settings,
+relative positions, internal links and all unselected parts. Single-part-only
+mutations are disabled and handler-guarded for groups.
+
+The additive `translate-parts` operation uses full original bases inside the
+existing authenticated v1 durable envelope. All targets validate before one
+revision/design/participant-receipt commit. New group commits require Edit phase;
+previous receipts remain recoverable in later phases. Existing operation hashes,
+ordinary 4096-character limits and legacy single-edit behavior remain unchanged.
+Only valid group envelopes receive the 131072-character ceiling, with large
+payloads charged to the existing edit quota before parsing. Optional snapshot
+capabilities gate group creation and original-envelope replay without a schema or
+protocol-version migration. Shared pure rules preserve the local adapter boundary
+of the independently open PR #550.
+
+Peer changes cancel the entire affected preview; unrelated snapshots preserve it.
+Late release and additive boxes cannot restore deleted members. Capability loss
+holds a pending group locally, while a received ACK still retains its reconnect
+watchdog until the matching authoritative state arrives. Existing native single
+selection preserves the two-endpoint connection workflow.
+
+Baseline: main `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`, with Kinetic runtime
+matching published source `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`.
+Local validation passes **287 test files / 1,909 tests**, client/Worker types,
+strict lint, repository formatting, both architecture checks and the production
+build. The local entry script grows 443,015 → 451,711 bytes (+8,696, 1.96%);
+gzip grows 114,800 → 117,513 bytes (+2,713, 2.36%). No dependency is added.
+
+The hosted browser/production runners now include native 2D/3D selection,
+all-old/all-new snapshots, one group revision, peer edit/deletion cancellation,
+keyboard/touch and short-height Inspector acceptance, plus deliberately lost-ACK
+reload recovery with exact original command replay. These new browser gates,
+screenshot review, merge and actual deployment have not yet been verified at
+this ledger cut. This section must receive exact-source release evidence before
+being marked VERIFIED.
+
+Details: [group release notes](../../apps/games/docs/kinetic-editor-groups.md).
+W07/#385 remains PARTIAL for group duplicate/delete, clipboard, alignment,
+author/revision-safe history, remaining endpoint/rotation tools,
+step/speed/trace/replay, complete project scenarios and manual device/accessibility/
+zoom acceptance. W02/W09/PRG-S02 and W10/PRG-S08 retain their wider scope.
+
 ### W07 / U01 — responsive editor panels (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #790](https://github.com/workbench-soft/workbench-soft.github.io/pull/790)

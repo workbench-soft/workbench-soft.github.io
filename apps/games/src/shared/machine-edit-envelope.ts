@@ -2,6 +2,7 @@ import { validNamedPort } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
+import { isTranslateParts, translatePartsSignature, TRANSLATE_PARTS } from './machine-translate.ts';
 
 export const EDIT_PROTOCOL = 1;
 export const EDIT_COMMAND = 'edit-command';
@@ -31,6 +32,8 @@ export const isCommandId = (value: unknown): value is string => typeof value ===
 function validEdit(value: unknown): value is Command {
   if (!object(value)) return false;
   switch (value.t) {
+    case TRANSLATE_PARTS:
+      return isTranslateParts(value);
     case 'put':
       return isPart(value.part);
     case 'edit':
@@ -65,8 +68,9 @@ const pose = partSignature;
 
 export async function editFingerprint(envelope: EditEnvelope): Promise<string> {
   const { edit, expectedRev } = envelope;
-  const payload =
-    edit.t === 'put'
+  const payload = isTranslateParts(edit)
+    ? translatePartsSignature(edit)
+    : edit.t === 'put'
       ? [pose(edit.part!)]
       : edit.t === 'edit'
         ? [pose(edit.part!), pose(edit.base!)]

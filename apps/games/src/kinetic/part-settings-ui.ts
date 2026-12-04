@@ -12,10 +12,16 @@ import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { buttonPanel } from './button-controls-ui.ts';
+import { selectionCount } from './selection-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const editable = (s: EditorState, part: Part) =>
-  s.connected && s.phase === 'edit' && !s.running && !locked(part.id) && s.member?.role !== 'viewer';
+  s.connected &&
+  selectionCount(s) <= 1 &&
+  s.phase === 'edit' &&
+  !s.running &&
+  !locked(part.id) &&
+  s.member?.role !== 'viewer';
 
 function setting(s: EditorState, part: Part, parameter: InstanceParameter, index: number) {
   const live = parameter.key === 'switchOn' ? liveSwitchSetting(s, part.id) : undefined;

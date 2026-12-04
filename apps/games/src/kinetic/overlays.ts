@@ -9,6 +9,8 @@ import { paintOverlapWarnings } from './overlap-overlay.ts';
 import { defaultOrientation } from '../shared/machine-mechanism-actions.ts';
 import { placementSnap } from './placement-snap.ts';
 import { paintSnap } from './snap-overlay.ts';
+import { isSelected } from './selection-state.ts';
+import { paintCursors } from './cursor-overlay.ts';
 
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
@@ -65,7 +67,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
     )
       continue;
     if (accelerated) {
-      if (p.id === s.selected || p.id === s.firstLink) {
+      if (isSelected(s, p.id) || p.id === s.firstLink) {
         s.g.save();
         s.g.translate(p.x, p.y);
         s.g.rotate(p.a);
@@ -87,14 +89,5 @@ export function paintParts(s: EditorState, accelerated: boolean) {
     shape(s, { ...preview, x: position.x, y: position.y }, 0.55);
     paintSnap(s, position);
   }
-  for (const [id, p] of s.cursors) {
-    s.g.fillStyle = 'hsl(' + (parseInt(id.slice(0, 4), 16) % 360) + ' 85% 70%)';
-    s.g.beginPath();
-    s.g.moveTo(p.x, p.y);
-    s.g.lineTo(p.x + 11 / s.scale, p.y + 24 / s.scale);
-    s.g.lineTo(p.x + 17 / s.scale, p.y + 13 / s.scale);
-    s.g.fill();
-    s.g.font = 11 / s.scale + 'px system-ui';
-    s.g.fillText('Builder ' + id.slice(0, 4), p.x + 21 / s.scale, p.y + 15 / s.scale);
-  }
+  paintCursors(s);
 }

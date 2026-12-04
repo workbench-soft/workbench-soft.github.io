@@ -9,6 +9,7 @@ import { commitRunSwitch } from './machine-room-switch.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { RoomProgress } from './machine-room-progress.ts';
+import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
@@ -50,7 +51,8 @@ export class MachineRoomSession {
     this.sim.reset(next.design);
   }
   async edit(msg: Command, receipt?: journal.EditReceipt) {
-    if (this.sim.running) return false;
+    const group = msg.t === TRANSLATE_PARTS;
+    if (this.sim.running || (group && (!receipt?.actorId || this.sim.phase !== 'edit'))) return false;
     const design = structuredClone(this.current.design);
     if (!applyEdit(design, this.current.level, msg)) return false;
     await this.resetTo({ ...this.current, design, rev: this.current.rev + 1, won: false }, receipt);
@@ -67,6 +69,7 @@ export class MachineRoomSession {
       rev: this.current.rev,
       reason,
     });
+    if (envelope.edit.t === TRANSLATE_PARTS && !editProtocol.isCommandId(actorId)) return reject('invalid');
     const wasRunning = this.sim.running;
     const fingerprint = await editProtocol.editFingerprint(envelope);
     const previous = journal.matchReceipt(this.receipts, envelope, fingerprint, actorId);

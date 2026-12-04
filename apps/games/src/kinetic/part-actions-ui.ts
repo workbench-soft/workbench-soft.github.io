@@ -18,13 +18,20 @@ export function performPartAction(s: EditorState, action: PartAction) {
     place(s, point.x + 480, point.y + 310);
     return;
   }
+  if (action === 'left' || action === 'right' || action === 'up' || action === 'down') {
+    if (model.canMove)
+      nudge(
+        s,
+        action === 'left' ? -10 : action === 'right' ? 10 : 0,
+        action === 'up' ? -10 : action === 'down' ? 10 : 0,
+      );
+    return;
+  }
   if (!model.canChange) return;
   if (action === 'duplicate') {
     if (model.canDuplicate) duplicate(s);
   } else if (action === 'delete') remove(s);
   else if (action === 'rotate-left' || action === 'rotate-right') rotate(s, action === 'rotate-left' ? -1 : 1);
-  else
-    nudge(s, action === 'left' ? -10 : action === 'right' ? 10 : 0, action === 'up' ? -10 : action === 'down' ? 10 : 0);
 }
 
 export function updatePartActions(s: EditorState) {

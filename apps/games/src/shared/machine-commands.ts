@@ -4,11 +4,15 @@ import { locked } from './machine-levels.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
 import { matchesEditBase } from './machine-edit-base.ts';
+import { applyTranslateParts, TRANSLATE_PARTS } from './machine-translate.ts';
 
 export type Command = {
   t: string;
   part?: Part;
   base?: Part;
+  bases?: Part[];
+  dx?: number;
+  dy?: number;
   id?: string;
   from?: string;
   to?: string;
@@ -28,6 +32,7 @@ export function applyEdit(
   msg: Command,
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
+  if (msg.t === TRANSLATE_PARTS) return applyTranslateParts(design, level, msg);
   const parts = design.parts;
   const links = design.links;
   let changed = false;

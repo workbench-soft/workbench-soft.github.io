@@ -1,7 +1,8 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
-import { consumeEdit } from './machine-rate-limit.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
+import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, TRANSLATION_MESSAGE_LIMIT } from './machine-peer-message.ts';
+import { consumePeerEdit } from './machine-peer-quota.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -30,17 +31,14 @@ export class MachinePeers {
   }
 
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
-    if (!activePeer(ws)) return;
-    if (typeof raw !== 'string' || raw.length > 4096) return;
-    let msg: Command;
-    try {
-      msg = JSON.parse(raw);
-    } catch {
-      return;
-    }
-    if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
+    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > TRANSLATION_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
+    const large = raw.length > ORDINARY_MESSAGE_LIMIT;
+    // Charge enlarged parsing work even when the payload turns out to be invalid.
+    if (large && !consumePeerEdit(ws, peer, now)) return;
+    const msg = parsePeerMessage(raw);
+    if (!msg) return;
     if (msg.t === 'cursor') {
       if (
         now - peer.cursor < 80 ||
@@ -55,15 +53,7 @@ export class MachinePeers {
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
-    if (peer.member?.role === 'viewer') {
-      this.send({ t: 'notice', message: 'View-only member cannot edit.' }, ws);
-      return;
-    }
-    if (!consumeEdit(peer, now)) {
-      ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
-      return;
-    }
-    ws.serializeAttachment(peer);
+    if (!large && !consumePeerEdit(ws, peer, now)) return;
     return msg;
   }
 

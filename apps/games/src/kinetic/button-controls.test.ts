@@ -44,4 +44,12 @@ describe('Pulse button controls', () => {
     s.phase = 'edit';
     expect(liveButtonSetting(s, 'button')).toBeUndefined();
   });
+
+  it('refuses a pulse after selection changes from the primary button to a group', () => {
+    const s = { ...state(), selectedIds: new Set(['button']) };
+    expect(runButtonCommand(s, 'button', control)).toBeDefined();
+    s.selectedIds.add('other');
+    expect(liveButtonSetting(s, 'button')?.enabled).toBe(false);
+    expect(runButtonCommand(s, 'button', control)).toBeUndefined();
+  });
 });

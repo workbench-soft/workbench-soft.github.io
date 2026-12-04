@@ -41,6 +41,18 @@ const specificFiles = [
   'scripts/kinetic-panel-mobile-smoke.ts',
   'scripts/kinetic-panel-layout-smoke.ts',
   'scripts/kinetic-panel-reveal-smoke.ts',
+  'scripts/kinetic-group-smoke.ts',
+  'scripts/kinetic-group-fixture.ts',
+  'scripts/kinetic-group-support.ts',
+  'scripts/kinetic-group-observer.ts',
+  'scripts/kinetic-group-selection-smoke.ts',
+  'scripts/kinetic-group-camera-smoke.ts',
+  'scripts/kinetic-group-move-smoke.ts',
+  'scripts/kinetic-group-cancel-smoke.ts',
+  'scripts/kinetic-group-mobile-smoke.ts',
+  'scripts/kinetic-group-remote-smoke.ts',
+  'scripts/kinetic-group-replay-smoke.ts',
+  'scripts/kinetic-group-notice-smoke.ts',
 ];
 
 function sources() {

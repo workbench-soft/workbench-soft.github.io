@@ -73,7 +73,7 @@ export async function renderedBoard(page: Page) {
 
 export function watchCameraEdits(page: Page) {
   const edits: string[] = [];
-  const actions = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
+  const actions = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link', 'translate-parts']);
   page.on('websocket', (socket) => {
     socket.on('framesent', ({ payload }) => {
       const value = JSON.parse(String(payload)) as { t: string; edit?: { t: string } };

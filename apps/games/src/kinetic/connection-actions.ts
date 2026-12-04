@@ -4,9 +4,10 @@ import { updateFeedback } from './feedback-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
+import { selectionCount } from './selection-state.ts';
 
 export function connectPart(s: EditorState, id: string, targetPort?: Link['targetPort']) {
-  if (!id || s.running || !s.connected || s.member?.role === 'viewer') return;
+  if (!id || selectionCount(s) > 1 || s.running || !s.connected || s.member?.role === 'viewer') return;
   if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
   if (s.firstLink === id) {
     s.firstLink = '';

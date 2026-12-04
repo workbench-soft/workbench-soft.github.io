@@ -1,7 +1,7 @@
 import { EDIT_PROTOCOL, isCommandId, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
 
-export type SnapshotRevision = { rev: number; editProtocol: number };
-type SnapshotMetadata = { rev?: unknown; editProtocol?: unknown };
+export type SnapshotRevision = { rev: number; editProtocol: number; editCapabilities?: readonly string[] };
+type SnapshotMetadata = { rev?: unknown; editProtocol?: unknown; editCapabilities?: unknown };
 type RevisionResult =
   | { kind: 'accept'; revision?: SnapshotRevision }
   | { kind: 'ignore'; reason: 'invalid' | 'stale' | 'downgrade' };
@@ -18,11 +18,21 @@ export function acceptRevision(previous: SnapshotRevision | undefined, value: Sn
     return { kind: 'ignore', reason: 'invalid' };
   }
   if (previous && rev < previous.rev) return { kind: 'ignore', reason: 'stale' };
-  return { kind: 'accept', revision: { rev, editProtocol } };
+  const capabilities = value.editCapabilities;
+  if (capabilities !== undefined && (!Array.isArray(capabilities) || !capabilities.every((c) => typeof c === 'string')))
+    return { kind: 'ignore', reason: 'invalid' };
+  return {
+    kind: 'accept',
+    revision: { rev, editProtocol, ...(capabilities === undefined ? {} : { editCapabilities: [...capabilities] }) },
+  };
 }
 
 export function supportsVersionedEdits(revision?: SnapshotRevision): boolean {
   return revision?.editProtocol === EDIT_PROTOCOL;
+}
+
+export function supportsGroupEdits(revision?: SnapshotRevision): boolean {
+  return supportsVersionedEdits(revision) && !!revision?.editCapabilities?.includes('translate-parts');
 }
 
 export function parseEditResult(value: unknown): EditAck | EditReject | undefined {

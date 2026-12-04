@@ -65,16 +65,15 @@ export class DurableEditController {
   private pump() {
     this.onStatus?.(saveStatus(this.flags, !!this.link, this.flight.status));
     if (!this.flags.ready || this.flags.busy || this.flags.failed || !this.link) return;
-    if (this.flight.canSettle) {
+    const command = this.flight.replay;
+    if (!command && this.flight.status !== 'pending') {
       clearTimeout(this.timer);
       this.timer = undefined;
+    }
+    if (this.flight.canSettle) {
       this.flags.busy = true;
       void this.settle();
-      return;
-    }
-    const command = this.flight.replay;
-    if (!command || this.timer) return;
-    this.timer = sendWithTimeout(this.link, command);
+    } else if (command && !this.timer) this.timer = sendWithTimeout(this.link, command);
   }
   private async settle() {
     const pending = this.flight.pending!;

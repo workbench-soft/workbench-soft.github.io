@@ -4,9 +4,10 @@ import { unproject } from './camera.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitCamera, sceneBounds, resizeCamera, MIN_VIEW_SCALE, MAX_VIEW_SCALE } from './viewport-fit.ts';
+import { isSelected } from './selection-state.ts';
 
 export function fit(s: EditorState, selection = false) {
-  const parts = [...s.current.values()].filter((part) => !selection || part.id === s.selected);
+  const parts = [...s.current.values()].filter((part) => !selection || isSelected(s, part.id));
   if (selection && !parts.length) return false;
   const goals = selection ? [] : (getLevel(s.level)?.goals ?? []);
   const view = fitCamera(sceneBounds(parts, goals, s.orbit ? s : undefined), s.width, s.height);
