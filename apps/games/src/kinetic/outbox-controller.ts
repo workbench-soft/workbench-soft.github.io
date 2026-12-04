@@ -2,7 +2,7 @@ import { EditFlight, type Receipt, type Revision } from './outbox-flight.ts';
 import { stagePending, settlePending, type Storage, type SettledEdit } from './outbox-operations.ts';
 import { saveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
 import { sendWithTimeout, type Link } from './outbox-link.ts';
-
+import { rejectStage, reportEditSettlement, settlementOutcome, type EditSettlement } from './outbox-settlement.ts';
 export class DurableEditController {
   private readonly flags: SaveFlags = { ready: false, busy: false, failed: false };
   private link?: Link;
@@ -12,7 +12,8 @@ export class DurableEditController {
     private readonly storage: Storage,
     private readonly notice: (message: string) => void,
     private readonly onStatus?: (status: SaveStatus) => void,
-    private readonly onSettled?: SettledEdit,
+    private readonly onCommitted?: SettledEdit,
+    private readonly onSettled?: EditSettlement,
   ) {}
   get blocked() {
     return !this.flags.ready || this.flags.busy || this.flags.failed || !!this.flight.pending;
@@ -52,7 +53,7 @@ export class DurableEditController {
     try {
       const { inserted, pending } = await stagePending(this.storage, entry);
       this.flight.restore(pending);
-      if (!inserted) this.notice('Another tab has a pending edit. Please retry after synchronization.');
+      if (!inserted) rejectStage(this.notice, this.onSettled, entry.command.edit);
     } catch {
       this.fail();
     } finally {
@@ -79,12 +80,11 @@ export class DurableEditController {
   private async settle() {
     const pending = this.flight.pending!;
     const receipt = this.flight.receipt!;
-    const status = this.flight.status;
     try {
       this.flight.restore(await settlePending(this.storage, pending, receipt));
-      this.flags.outcome = status === 'conflict' || status === 'rejected' ? status : undefined;
-      if (status !== 'saved') this.notice('Edit rejected. Your original change was retained locally.');
-      this.onSettled?.(pending, receipt);
+      this.flags.outcome = settlementOutcome(receipt);
+      if (this.flags.outcome) this.notice('Edit rejected. Your original change was retained locally.');
+      reportEditSettlement(this.onCommitted, this.onSettled, pending, receipt);
     } catch {
       this.fail();
     } finally {

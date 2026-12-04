@@ -24,33 +24,6 @@ export function EditPart({ model, onAction }: Props) {
           ↷ 15°
         </button>
       </div>
-      <button
-        id="duplicate"
-        disabled={!model.canDuplicate}
-        aria-describedby={model.group ? 'group-duplicate-note' : undefined}
-        onClick={() => onAction('duplicate')}
-      >
-        {model.group ? 'Duplicate selection' : 'Duplicate'}
-      </button>
-      {model.group && (
-        <p id="group-duplicate-note" class="group-selection-help">
-          {model.duplicateNote}
-        </p>
-      )}
-      <button
-        id="delete"
-        class="danger"
-        disabled={!model.canDelete}
-        aria-describedby={model.group ? 'group-delete-note' : undefined}
-        onClick={() => onAction('delete')}
-      >
-        {model.group ? 'Delete selection' : 'Delete part'}
-      </button>
-      {model.group && (
-        <p id="group-delete-note" class="group-selection-help">
-          {model.deleteNote}
-        </p>
-      )}
     </>
   );
 }

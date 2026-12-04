@@ -26,6 +26,7 @@ import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
+import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
 
@@ -66,6 +67,7 @@ try {
   await panelSmoke(a, b);
   await groupSmoke(a, b);
   await historySmoke(a);
+  await fragmentSmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);

@@ -9,6 +9,7 @@ import { LocalDraftController } from './local-editor-controller.ts';
 import { localProjectsChanged, setLocalController } from './local-edit-session.ts';
 import { applyLocalDraft } from './local-editor-state.ts';
 import { rememberDraft } from './local-route.ts';
+import { emitEditSettlement } from './edit-settlement.ts';
 import { settleLocalGroupCopies } from './local-group-result.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
@@ -56,6 +57,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
     status: (status) => showSaveStatus(s, status),
     notice: (message) => updateFeedback('notice', message),
     changed: localProjectsChanged,
+    settled: (edit, accepted) => emitEditSettlement(s, edit, accepted),
   });
   setLocalController(s, controller);
   s.localSend = (value) => {

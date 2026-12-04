@@ -63,6 +63,12 @@ export async function historyGroupSmoke(a: Page, b: Page, watches: HistoryWatch[
 
   // Leave the original history fixture intact for the remaining peer/phase scenarios.
   await selectPart(a, external);
-  await historyCommit(a, watches, () => a.locator('#delete').click(), withoutGroup(baseline, [external]), 'delete');
+  await historyCommit(
+    a,
+    watches,
+    () => a.locator('#delete').click(),
+    withoutGroup(baseline, [external]),
+    'delete-parts',
+  );
   await until(() => historyState(watches[1]).design.links.length === 1, 'The temporary external link is removed');
 }

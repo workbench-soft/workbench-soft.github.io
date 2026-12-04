@@ -3,7 +3,8 @@ import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
-import { editCapability, durableEditTypes, unavailableEdit } from './edit-capability.ts';
+import { capabilityNotice, editCapability, isDurableEdit } from './edit-capability.ts';
+import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 import { settleGroupCopies } from './group-action-result.ts';
@@ -27,6 +28,7 @@ export async function prepareOutbox(s: EditorState) {
       (entry, receipt) => {
         if (settleGroupCopies(s, entry, receipt)) inspector(s);
       },
+      (edit, accepted) => emitEditSettlement(s, edit, accepted),
     );
     controllers.set(s, controller);
     await controller.load();
@@ -70,7 +72,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     capability &&
     (!s.member || !supportsVersionedEdits(s.revision) || !s.revision?.editCapabilities?.includes(capability))
   ) {
-    notice(unavailableEdit(capability));
+    notice(capabilityNotice(capability));
     return false;
   }
   if (!s.member) return;
@@ -83,7 +85,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     notice('Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
-  if (typeof value.t !== 'string' || !durableEditTypes.has(value.t)) return;
+  if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
     notice('Edit could not be queued. Review your change and try again.');
     return false;

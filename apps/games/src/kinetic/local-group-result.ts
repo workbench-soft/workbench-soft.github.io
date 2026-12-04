@@ -5,6 +5,7 @@ import type { LocalDraft } from './local-draft-record.ts';
 import type { LocalDraftController } from './local-editor-controller.ts';
 import { localController } from './local-edit-session.ts';
 import { applyCopySelection, captureCopySelection, type CopySelection } from './group-copy-selection.ts';
+import { selectionFeedback } from './selection-action-feedback.ts';
 
 type Intent = {
   selection: CopySelection;
@@ -46,5 +47,7 @@ export function settleLocalGroupCopies(s: EditorState, draft: LocalDraft, comman
     s.revision?.rev !== draft.revision
   )
     return false;
-  return applyCopySelection(s, command, intent.selection);
+  const applied = applyCopySelection(s, command, intent.selection);
+  if (applied) selectionFeedback(s, `Duplicated ${command.bases.length} parts. Saved on this device.`);
+  return applied;
 }

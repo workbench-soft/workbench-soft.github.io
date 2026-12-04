@@ -1,6 +1,7 @@
 import { closePanels, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { CDPSession, Page } from 'playwright';
+import { observedEditTypes } from './kinetic-fragment-observer-support.ts';
 
 export type Contact = { id: number; x: number; y: number };
 export type TouchType = 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel';
@@ -73,12 +74,11 @@ export async function renderedBoard(page: Page) {
 
 export function watchCameraEdits(page: Page) {
   const edits: string[] = [];
-  const actions = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link', 'translate-parts']);
   page.on('websocket', (socket) => {
     socket.on('framesent', ({ payload }) => {
       const value = JSON.parse(String(payload)) as { t: string; edit?: { t: string } };
       const action = value.edit?.t ?? value.t;
-      if (actions.has(action)) edits.push(action);
+      if (observedEditTypes.has(action)) edits.push(action);
     });
   });
   return edits;

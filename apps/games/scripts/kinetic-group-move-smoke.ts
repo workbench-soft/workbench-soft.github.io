@@ -25,9 +25,8 @@ export async function groupMoveSmoke(page: Page, watches: GroupWatch[], ids: str
     assert.equal(await page.locator('#' + id).isDisabled(), true, id + ' is unavailable for a group');
   const baseline = watches[0].edits.length;
   await page.locator('#board').press('r');
-  assert.equal(watches[0].edits.length, baseline, 'Single-part shortcuts cannot bypass group guards');
+  assert.equal(watches[0].edits.length, baseline, 'Single-part rotation cannot bypass group guards');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-  for (const id of ['duplicate', 'delete'])
-    assert.equal(await page.locator('#' + id).isEnabled(), true, id + ' supports the complete group');
+  for (const id of ['delete', 'duplicate']) assert.equal(await page.locator('#' + id).isEnabled(), true);
   await groupShot(page, 'atomic-translation');
 }

@@ -6,7 +6,7 @@ import { makeSpringLink } from './machine-spring-rules.ts';
 import { makeWeldLink } from './machine-weld-rules.ts';
 import { ropeBudget, springBudget, weldBudget } from './machine-inventory.ts';
 
-export function restoreHistoryLink(link: Link, a: Part, b: Part, links: Link[], level: number, parts: Part[]) {
+export function restoreHistoryLink(link: Link, a: Part, b: Part, links: Link[], level: number, parts: readonly Part[]) {
   const savedMechanical =
     link.type === undefined || link.type === 'rope' || link.type === 'weld' || isHoistType(link.type);
   if (!savedMechanical) return makeConnection(a, b, links, level, link.id, parts, link.targetPort);

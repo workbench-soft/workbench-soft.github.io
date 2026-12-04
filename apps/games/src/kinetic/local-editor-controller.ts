@@ -4,6 +4,7 @@ import { editDraft, type LocalDraft } from './local-draft-record.ts';
 import type { LocalDraftStorage } from './local-draft-storage.ts';
 import type { SaveStatus } from './save-status.ts';
 import { preserveLocalConflict } from './local-edit-recovery.ts';
+import { reportSettlement, type EditSettlement } from './outbox-settlement.ts';
 
 type Hooks = {
   apply: (draft: LocalDraft) => Promise<void> | void;
@@ -11,6 +12,7 @@ type Hooks = {
   status: (status: SaveStatus) => void;
   notice: (message: string) => void;
   changed: () => void;
+  settled?: EditSettlement;
 };
 
 export class LocalDraftController {
@@ -58,6 +60,7 @@ export class LocalDraftController {
     try {
       await this.hooks.apply(this.draft);
       if (status === 'local-saved') this.hooks.committed?.(this.draft, command);
+      reportSettlement(this.hooks.settled, command, status === 'local-saved');
     } catch {
       this.hooks.notice('The saved design could not be displayed. Reopen the local project to recover it.');
     } finally {

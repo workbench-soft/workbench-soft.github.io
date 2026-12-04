@@ -1,6 +1,7 @@
 import * as protocol from '../src/shared/machine-edit-envelope.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
+import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
 import { matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
@@ -18,8 +19,11 @@ export async function versionedRoomEdit(
     rev: session.record.rev,
     reason,
   });
-  const type = envelope.edit.t;
-  const authenticated = type === TRANSLATE_PARTS || isGroupActionType(type) || isHistoryType(type);
+  const authenticated =
+    envelope.edit.t === TRANSLATE_PARTS ||
+    isHistoryType(envelope.edit.t) ||
+    isFragmentType(envelope.edit.t) ||
+    isGroupActionType(envelope.edit.t);
   if (authenticated && !protocol.isCommandId(actorId)) return reject('invalid');
   const wasRunning = session.sim.running;
   const fingerprint = await protocol.editFingerprint(envelope);
