@@ -2,7 +2,6 @@
 export function createDocumentRevisions() {
   let revision = Symbol();
   let generation = Symbol();
-
   return {
     get revision() {
       return revision;
@@ -25,14 +24,11 @@ export function createDocumentRevisions() {
     },
   };
 }
-
 function createLayerKey() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
-
 export function createLayerFactory(makeCanvas) {
   let nextId = 1;
-
   return {
     get nextName() {
       return 'Layer ' + nextId;
@@ -65,7 +61,15 @@ export function createLayerFactory(makeCanvas) {
     },
   };
 }
-
 export function hasLayerRoom(count, width, height, maxLayers, maxPixels) {
   return count < maxLayers && (count + 1) * width * height <= maxPixels;
+}
+export function countRetainedLayerPixels(layers, retained) {
+  const surfaces = new Set();
+  for (const layer of layers) {
+    surfaces.add(layer.canvas);
+    const source = retained(layer.canvas);
+    if (source) surfaces.add(source);
+  }
+  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
 }

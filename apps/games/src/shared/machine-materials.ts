@@ -30,6 +30,7 @@ export type PartSpec = {
   driveTorque?: number;
   clutch?: boolean;
   rack?: boolean;
+  weldMount?: boolean;
   detail?: string;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;

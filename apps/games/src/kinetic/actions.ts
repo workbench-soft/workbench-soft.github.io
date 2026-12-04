@@ -5,7 +5,6 @@ import { locked, isLevel } from '../shared/machine-levels.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { snapPoint } from './grid-snap.ts';
-
 import { updateConnectionControls } from './connection-ui.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
@@ -56,7 +55,9 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
                     ? 'Rope connected. Its maximum length is fixed.'
                     : isHoistType(link.type)
                       ? 'Hoist side connected. Connect a load to the other side as well.'
-                      : 'Spring connected.',
+                      : link.type === 'weld'
+                        ? 'Rigid joint connected.'
+                        : 'Spring connected.',
       );
     }
   } else {

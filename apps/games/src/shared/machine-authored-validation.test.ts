@@ -37,6 +37,16 @@ describe('W02 authored mission contracts', () => {
     );
   });
 
+  it('validates the independent rigid joint budget before accepting authored content', () => {
+    const base = fixture();
+    for (const welds of [-1, 0.5, 241, NaN, Infinity]) {
+      expect(authoredMissionIssue({ ...base, level: { ...base.level, welds } })).toBe('invalid connection budget');
+    }
+    for (const welds of [0, 1, 240]) {
+      expect(authoredMissionIssue({ ...base, level: { ...base.level, welds } })).toBeUndefined();
+    }
+  });
+
   it('requires evidence endpoints to be stable locked identities, not reference-only IDs', () => {
     const base = fixture();
     const goal = base.level.goals[0];

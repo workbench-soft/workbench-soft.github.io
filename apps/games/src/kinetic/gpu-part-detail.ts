@@ -47,6 +47,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const wheel of wheels) wheel.dispose();
     return detail;
   }
+  if (spec.weldMount) return new BoxGeometry(18, 12, 7);
   if (spec.rack) return rackGeometry(spec.w, spec.h);
   if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);
   if (spec.pivot) {

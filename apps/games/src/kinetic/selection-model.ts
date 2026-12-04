@@ -50,6 +50,8 @@ function movement(part: Part): string {
     const force = part.winchForce ?? p.winch.force;
     return `Winch (${speed} px/s, ${force} N maximum)`;
   }
+  if (p.weldMount)
+    return p.slide ? 'Rigid lift · ' + (part.slideTravel ?? p.slide.travel) + ' px travel' : 'Rigid mounting bracket';
   if (p.rack) return 'Rack · pinion-driven, 120 px travel';
   if (p.slide) {
     const travel = part.slideTravel ?? p.slide.travel;

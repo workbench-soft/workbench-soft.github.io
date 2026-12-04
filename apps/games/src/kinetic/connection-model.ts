@@ -4,7 +4,7 @@ import { PARTS } from '../shared/machine.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
-import { hoseBudget, ropeBudget, wireBudget, transmissionBudget } from '../shared/machine-inventory.ts';
+import { hoseBudget, ropeBudget, wireBudget, transmissionBudget, weldBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
 import { cachedOverlaps } from './overlap-overlay.ts';
 import type { EditorState } from './state.ts';
@@ -54,6 +54,7 @@ export function connectionModel(s: ConnectionState) {
     first: first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '',
     wires: s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level),
     hoses: s.design.links.filter((l) => l.type === 'hose').length + ' / ' + hoseBudget(s.level),
+    welds: s.design.links.filter((l) => l.type === 'weld').length + ' / ' + weldBudget(s.level),
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
     ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
     runIssue: mechanicalRunIssue(s.design, s.level),

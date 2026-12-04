@@ -1,4 +1,5 @@
 import { unionRegion, type DirtyRegion } from './dirty-region.js';
+import { composeAffine, type AffineMatrix } from './raster-transform-source.js';
 
 type Matrix = readonly number[];
 
@@ -30,4 +31,21 @@ export function translationRegion(
 
 function isTranslation(matrix: Matrix) {
   return matrix[0] === 1 && matrix[1] === 0 && matrix[2] === 0 && matrix[3] === 1;
+}
+
+export function planRasterTransform(
+  source: { bounds: DirtyRegion; matrix: AffineMatrix },
+  previous: AffineMatrix | null | undefined,
+  next: AffineMatrix,
+  width: number,
+  height: number,
+) {
+  const prior = source.matrix;
+  const footprint = {
+    ...source.bounds,
+    x: source.bounds.x + prior[4],
+    y: source.bounds.y + prior[5],
+  };
+  const region = isTranslation(prior) ? translationRegion(footprint, previous, next, width, height) : null;
+  return { region, matrix: composeAffine(next, prior) };
 }

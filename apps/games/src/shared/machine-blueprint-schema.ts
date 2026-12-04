@@ -34,6 +34,7 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
       type === 'belt' ||
       type === 'rack' ||
       (type === 'hose' && length >= 12 && length <= MAX_HOSE_LENGTH) ||
+      type === 'weld' ||
       ((type === 'rope' || isHoistType(type)) && validRopeLength(length)))
   );
 }

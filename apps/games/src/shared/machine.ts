@@ -31,7 +31,7 @@ export type Link = {
   to: string;
   length: number;
   targetPort?: 'set' | 'reset';
-  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'hose';
+  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
 };
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;

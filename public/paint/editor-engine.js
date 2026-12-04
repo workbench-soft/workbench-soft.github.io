@@ -21,6 +21,7 @@ import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
 import { captureSelectionRaster, previewSelectionResize } from './modules/selection-resize.js';
 import { eraseSelectedPixels, invertSelectionPixels } from './modules/selection-lifecycle.js';
 import { snapBounds, snapTargets } from './modules/smart-snap.js';
+import { resolveTransformSnap } from './modules/transform-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
@@ -28,9 +29,15 @@ import { renderTextSurface, editTextLayer } from './modules/text-lifecycle.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
-import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
+import {
+  createDocumentRevisions,
+  createLayerFactory,
+  hasLayerRoom,
+  countRetainedLayerPixels,
+} from './modules/document-model.js';
 import { resizeDocumentSurfaces, restoreDocument, resetDocument } from './modules/document-lifecycle.js';
 import { createHistory } from './modules/history.js';
+import { createOpacityTransaction } from './modules/opacity-transaction.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
@@ -59,10 +66,7 @@ import {
   initializeDragModifiers as initializeGestureModifiers,
   refreshDragModifiers as refreshGestureModifiers,
 } from './modules/gesture-modifiers.js';
-import { aiSelectionBounds, samePixels } from './modules/pixel-blending.js';
-import { planInpaintCrop, applyInpaintPatch } from './modules/inpaint-crop.js';
-import { requestGeminiInpaint } from './modules/inpaint-transport.js';
-import { createInpaintRequest, assertInpaintTarget } from './modules/inpaint-transaction.js';
+import { runInpaint } from './modules/inpaint-workflow.js';
 import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
   beginMaskGesture,
@@ -77,10 +81,10 @@ import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpai
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
 import { runRepairWorker } from './modules/repair-worker.js';
 import { upscalePlan } from './modules/upscale-plan.js';
-import { startNeuralUpscaleWorker } from './modules/neural-upscale-worker.js';
-import { extendTransparentRgb } from './modules/upscale-alpha.js';
-import { historyShortcut } from './modules/history-shortcut.js';
-import { modifiedKeyboardCommand, keyboardPanDelta, isGestureModifier } from './modules/keyboard-commands.js';
+import { createUpscaleJobs } from './modules/upscale-job.js';
+import { runSeedVR2Upscale } from './modules/seedvr2-upscale.js';
+import { runNeuralUpscale } from './modules/neural-upscale.js';
+import { routeKeyDown, routeKeyUp } from './modules/keyboard-routing.js';
 import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
 import { publishFileCommandPort } from './modules/file-command-port.js';
 import { publishViewportPort } from './modules/viewport-command-port.js';
@@ -248,8 +252,8 @@ const maxLayers = 32;
 let layers = [],
   activeId = 0,
   ctx;
-let opacityEdit = null,
-  loadingProject = false;
+let loadingProject = false;
+const opacityTransaction = createOpacityTransaction(documentState);
 const documentRevisions = createDocumentRevisions();
 const layerFactory = createLayerFactory(makeCanvas);
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
@@ -267,15 +271,12 @@ function newLayer(name, w = image.width, h = image.height) {
 }
 const unsavedProject = createUnsavedProjectGuard({
   getRevision: () => documentRevisions.revision,
-  isOpacityDirty: () => {
-    const previous = opacityEdit?.layers.find((item) => item.id === activeId);
-    return !!(previous && previous.opacity !== activeLayer().opacity);
-  },
+  isOpacityDirty: () => opacityTransaction.isDirty(activeLayer()),
   hasOriginal: () => !!originalState,
   isRecoveryReady: () => recoveryReady,
   isRecoveryCurrent: () => recoveryIsCurrent(),
   isRecoveryEnabled: () => recoveryView.getSnapshot().enabled,
-  hasPendingOpacity: () => !!opacityEdit,
+  hasPendingOpacity: () => !!opacityTransaction.pending,
   settleOpacity,
   flushRecovery: () => flushRecovery(true),
   confirm: (message) => confirm(message),
@@ -320,16 +321,10 @@ function prepareEdit() {
   replaceActive({ canvas });
   return before;
 }
-function currentLayerPixels() {
-  const surfaces = new Set(
-    layers.flatMap((item) => [item.canvas, rasterTransforms.retained(item.canvas)].filter(Boolean)),
-  );
-  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
-}
 function layerRoom() {
   if (
     !hasLayerRoom(layers.length, image.width, image.height, maxLayers, maxLayerPixels) ||
-    currentLayerPixels() + image.width * image.height > maxLayerPixels
+    countRetainedLayerPixels(layers, rasterTransforms.retained) + image.width * image.height > maxLayerPixels
   ) {
     say('Layer limit reached for this canvas size.');
     return false;
@@ -337,11 +332,9 @@ function layerRoom() {
   return true;
 }
 function settleOpacity() {
-  if (!opacityEdit) return;
-  const before = opacityEdit;
-  opacityEdit = null;
-  const previous = before.layers.find((item) => item.id === activeId);
-  if (previous && previous.opacity !== activeLayer().opacity) remember(before);
+  const result = opacityTransaction.settle(activeLayer());
+  if (!result) return;
+  if (result.changed) remember(result.before);
   else refreshDirtyState();
 }
 function changeLayers(action) {
@@ -495,7 +488,7 @@ function setLayerBlend(blend) {
 }
 function setLayerOpacity(percent) {
   if (gesture || loadingProject || !Number.isFinite(percent)) return;
-  opacityEdit ||= documentState();
+  opacityTransaction.begin();
   replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
   refreshLayerControls();
   renderDocument();
@@ -572,7 +565,7 @@ const autosave = createAutosaveController({
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
-    opacityEdit,
+    opacityEdit: opacityTransaction.pending,
   }),
   snapshot: documentState,
   encode: createProjectEncoder(resizeHistory, rasterTransforms),
@@ -587,7 +580,7 @@ const autosave = createAutosaveController({
     }
   },
   onCommit: () => {
-    if (autosave.current() && !opacityEdit) window.removeEventListener('beforeunload', warnBeforeUnload);
+    if (autosave.current() && !opacityTransaction.pending) window.removeEventListener('beforeunload', warnBeforeUnload);
   },
 });
 const recoveryIsCurrent = autosave.current;
@@ -737,9 +730,7 @@ function resetCanvas(w, h) {
     },
     resetRevision: documentRevisions.reset,
     resize: resizeSurfaces,
-    resetOpacity() {
-      opacityEdit = null;
-    },
+    resetOpacity: opacityTransaction.reset,
     createBackground() {
       layers = [newLayer('Background')];
       activeId = layers[0].id;
@@ -1651,24 +1642,17 @@ function getSnapTargets() {
   );
 }
 function applyTransformSnap(g, next, bypass) {
-  g.snapGuides = null;
-  if (!advancedValue('snapEnabled') || bypass) {
-    g.previousSnap = {};
-    return next;
-  }
-  g.snapTargets ??= getSnapTargets();
-  const result = snapBounds(next, g.snapTargets, zoom, g.handle, g.previousSnap);
-  const b = result.bounds;
-  const outside =
-    g.handle < 0
-      ? b.x + b.w < 1 || b.y + b.h < 1 || b.x > image.width - 1 || b.y > image.height - 1
-      : b.x < 0 || b.y < 0 || b.x + b.w > image.width || b.y + b.h > image.height;
-  if (outside) {
-    g.previousSnap = {};
-    return next;
-  }
-  g.previousSnap = g.snapGuides = result.guides;
-  return b;
+  return resolveTransformSnap(
+    g,
+    next,
+    advancedValue('snapEnabled'),
+    bypass,
+    image.width,
+    image.height,
+    zoom,
+    getSnapTargets,
+    snapBounds,
+  );
 }
 function moveTransform(g, p, preserve, bypass) {
   updateLayerTransform(g, p, preserve, bypass, {
@@ -2327,7 +2311,7 @@ function openFile(file, asLayer = false) {
     maxLayerPixels,
     documentSize: () => ({ width: image.width, height: image.height }),
     makeCanvas,
-    currentLayerPixels,
+    currentLayerPixels: () => countRetainedLayerPixels(layers, rasterTransforms.retained),
     pixelBounds,
     addLayer,
     confirmDiscard,
@@ -2469,155 +2453,79 @@ nativeAiDialog?.addEventListener(
   },
   { signal: nativeAiEvents.signal },
 );
-async function generateInpaint() {
+function generateInpaint() {
   const form = aiFormState.getSnapshot();
-  if (aiRequest || gesture || form.generateDisabled) return;
-  if (!selected || !selectionBounds) {
-    aiStatus('Paint a mask first.');
-    return;
-  }
-  const gemini = form.mode === 'gemini';
-  const prompt = form.prompt.trim();
-  if (gemini && (!prompt || !form.geminiAvailable || location.hostname !== '127.0.0.1')) return;
-  const request = createInpaintRequest({
-    current: () => aiRequest,
-    set: (controller) => {
-      aiRequest = controller;
-    },
-    busy: (busy) => aiFormState.update({ busy }),
-    error: aiStatus,
-  });
-  const blend = form.blend;
-  aiFormState.update({ busy: true, status: 'Preparing selected region…' });
-  try {
-    settleOpacity();
-    const beforeState = documentState(),
-      before = capture(),
-      w = before.width,
-      h = before.height,
-      selection = mc.getImageData(0, 0, w, h),
-      bounds = aiSelectionBounds(selection.data, w, h);
-    if (!bounds) throw new Error('The selection is empty.');
-    const coverage =
-      aiFloating && value('inpaintFeather') > 0
-        ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
-        : selection.data;
-    const texture = form.mode === 'texture';
-    const { x, y, cropWidth, cropHeight, width, height } = planInpaintCrop(bounds, w, h, texture, gemini);
-    const crop = makeCanvas(),
-      cropMask = makeCanvas();
-    crop.width = cropMask.width = width;
-    crop.height = cropMask.height = height;
-    const cropContext = crop.getContext('2d'),
-      maskContext = cropMask.getContext('2d');
-    const sx = crop.width / cropWidth,
-      sy = crop.height / cropHeight;
-    cropContext.drawImage(activeLayer().canvas, -x * sx, -y * sy, w * sx, h * sy);
-    maskContext.drawImage(mask, -x * sx, -y * sy, w * sx, h * sy);
-    let generated;
-    if (gemini) {
-      const seamMask = maskContext.getImageData(0, 0, crop.width, crop.height);
-      const originalPixels = cropContext.getImageData(0, 0, crop.width, crop.height);
-      cropContext.globalCompositeOperation = 'destination-over';
-      cropContext.fillStyle = '#fff';
-      cropContext.fillRect(0, 0, crop.width, crop.height);
-      maskContext.globalCompositeOperation = 'source-in';
-      maskContext.fillStyle = '#fff';
-      maskContext.fillRect(0, 0, crop.width, crop.height);
-      maskContext.globalCompositeOperation = 'destination-over';
-      maskContext.fillStyle = '#000';
-      maskContext.fillRect(0, 0, crop.width, crop.height);
-      aiStatus('Generating with private Workbench Gemini…');
-      generated = await requestGeminiInpaint(
-        {
-          prompt,
-          image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
-          mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
-          signal: request.signal,
+  return runInpaint(
+    { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
+    {
+      busy: () => Boolean(aiRequest || gesture),
+      hasSelection: () => Boolean(selected && selectionBounds),
+      request: {
+        current: () => aiRequest,
+        set: (controller) => {
+          aiRequest = controller;
         },
-        {
-          fetch,
-          async decode(source) {
-            const image = new Image();
-            image.src = source;
-            await image.decode();
-            return image;
-          },
-          current: request.current,
-        },
-      );
-      if (!generated) return;
-      aiStatus('Matching the generated edges to the image…');
-      const aligned = makeCanvas();
-      aligned.width = crop.width;
-      aligned.height = crop.height;
-      const alignedContext = aligned.getContext('2d');
-      alignedContext.drawImage(generated, 0, 0, aligned.width, aligned.height);
-      const generatedPixels = alignedContext.getImageData(0, 0, aligned.width, aligned.height);
-      const radius = seamRadius(Math.min(bounds.width * sx, bounds.height * sy), blend);
-      const blended = matchInpaintSeam(
-        crop.width,
-        crop.height,
-        originalPixels.data,
-        generatedPixels.data,
-        seamMask.data,
-        radius,
-        true,
-      );
-      alignedContext.putImageData(new ImageData(blended, aligned.width, aligned.height), 0, 0);
-      generated = aligned;
-    } else {
-      aiStatus('Repairing locally — nothing is uploaded…');
-      generated = await runLocalInpaint(crop, cropMask, request.signal, texture, blend);
-    }
-    if (!request.current()) return;
-    assertInpaintTarget(
-      {
-        activeId: beforeState.activeId,
-        layers: beforeState.layers,
-        width: w,
-        height: h,
-        pixels: before.data,
-        selection: selection.data,
+        busy: (busy) => aiFormState.update({ busy }),
+        error: aiStatus,
       },
-      {
+      status: aiStatus,
+      settle: settleOpacity,
+      snapshot() {
+        const state = documentState();
+        const pixels = capture();
+        const selection = mc.getImageData(0, 0, pixels.width, pixels.height);
+        const coverage =
+          aiFloating && value('inpaintFeather') > 0
+            ? featherMask(mask, value('inpaintFeather'))
+                .getContext('2d')
+                .getImageData(0, 0, pixels.width, pixels.height).data
+            : selection.data;
+        return { state, pixels, selection, coverage, source: activeLayer().canvas, mask };
+      },
+      target: () => ({
         editable: canEdit(),
         activeId,
         layers,
         width: image.width,
         height: image.height,
+        selected,
         get pixels() {
           return capture().data;
         },
-        selected,
         get selection() {
-          return mc.getImageData(0, 0, w, h).data;
+          return mc.getImageData(0, 0, image.width, image.height).data;
         },
+      }),
+      context: () => ctx,
+      generation: {
+        makeCanvas,
+        fetch,
+        async decode(source) {
+          const image = new Image();
+          image.src = source;
+          await image.decode();
+          return image;
+        },
+        local: runLocalInpaint,
+        seamRadius,
+        matchSeam: matchInpaintSeam,
+        imageData: (pixels, width, height) => new ImageData(pixels, width, height),
       },
-      samePixels,
-    );
-    const patch = makeCanvas();
-    patch.width = bounds.width;
-    patch.height = bounds.height;
-    const patchContext = patch.getContext('2d');
-    patchContext.drawImage(generated, x - bounds.left, y - bounds.top, cropWidth, cropHeight);
-    const resultPixels = patchContext.getImageData(0, 0, patch.width, patch.height),
-      original = ctx.getImageData(bounds.left, bounds.top, patch.width, patch.height);
-    applyInpaintPatch(original.data, resultPixels.data, coverage, bounds, w);
-    prepareEdit();
-    replaceActive({ text: null });
-    ctx.putImageData(original, bounds.left, bounds.top);
-    remember(beforeState);
-    renderDocument();
-    renderLayers();
-    clearMask();
-    aiDialog.close();
-    say((gemini ? 'Gemini fill' : 'Local repair') + ' applied. Undo restores the original.');
-  } catch (error) {
-    request.fail(error);
-  } finally {
-    request.finish();
-  }
+      commit(state, pixels, bounds) {
+        prepareEdit();
+        replaceActive({ text: null });
+        ctx.putImageData(pixels, bounds.left, bounds.top);
+        remember(state);
+        renderDocument();
+        renderLayers();
+      },
+      complete(gemini) {
+        clearMask();
+        aiDialog.close();
+        say((gemini ? 'Gemini fill' : 'Local repair') + ' applied. Undo restores the original.');
+      },
+    },
+  );
 }
 // Native and React forms invoke the same engine actions without copying DOM handlers.
 const inpaintActions = {
@@ -2664,7 +2572,7 @@ async function refreshSeedVR2() {
   }
   if (revision !== seedStatusRevision || !upscaleDialog.open) return;
   upscaleSettings.update({ seedVisible: true, seedAvailable: available, seedReason: available ? '' : reason });
-  if (!available && upscaleSettings.getSnapshot().model === 'seedvr2' && !upscaleJob && !modelDownload) {
+  if (!available && upscaleSettings.getSnapshot().model === 'seedvr2' && !upscaleJobs.busy() && !modelDownload) {
     upscaleSettings.update({ model: 'photo' });
     upscaleOptions();
   }
@@ -2674,7 +2582,7 @@ const modelView = createUpscaleModelView((state, previous) => {
   if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleModels($, state, modelAction, previous);
 });
 function modelAction(row) {
-  if (modelDownload || upscaleJob) return;
+  if (modelDownload || upscaleJobs.busy()) return;
   return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
 }
 let modelRefreshRevision = 0;
@@ -2721,7 +2629,7 @@ async function refreshModelManager() {
       ' · runtime ' +
       formatModelSize(runtimeSize) +
       (runtimeCount === runtimeFiles.length ? ' ready' : ' not fully downloaded');
-    const busy = Boolean(modelDownload || upscaleJob);
+    const busy = Boolean(modelDownload || upscaleJobs.busy());
     modelView.update({
       rows,
       info,
@@ -2748,7 +2656,7 @@ async function requestModelPersistence() {
   await refreshModelManager();
 }
 async function prepareModels(ids) {
-  if (modelDownload || upscaleJob) return;
+  if (modelDownload || upscaleJobs.busy()) return;
   const controller = new AbortController();
   modelDownload = controller;
   modelView.update({ downloading: true, downloadProgress: null, busy: true });
@@ -2780,7 +2688,7 @@ async function prepareModels(ids) {
   }
 }
 async function removeCachedModel(id) {
-  if (modelDownload || upscaleJob) return;
+  if (modelDownload || upscaleJobs.busy()) return;
   const controller = new AbortController();
   modelDownload = controller;
   upscaleSettings.update({ busy: true });
@@ -2801,17 +2709,24 @@ async function removeCachedModel(id) {
     await refreshModelManager();
   }
 }
-let upscaleJob = null;
-let upscaleBefore = null;
 const upscaleResultView = createUpscaleResultView((state) => {
   if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
 });
+const upscaleJobs = createUpscaleJobs({
+  clear: () => upscaleResultView.clear(),
+  running(running) {
+    upscaleSettings.update({ busy: running, running });
+    upscaleFeedback.update({ running, progress: null });
+  },
+  feedback: (patch) => upscaleFeedback.update(patch),
+  complete: (result, original) => upscaleResultView.complete(result, original, maxPixels),
+  stopped: () => void refreshModelManager(),
+});
 function discardUpscaleResult() {
-  upscaleBefore = null;
   upscaleResultView.clear();
 }
 function upscaleOptions() {
-  if (upscaleJob || modelDownload) return;
+  if (upscaleJobs.busy() || modelDownload) return;
   discardUpscaleResult();
   const settings = upscaleSettings.getSnapshot();
   if (settings.model === 'seedvr2') {
@@ -2844,14 +2759,7 @@ function upscaleOptions() {
   }
 }
 function stopUpscale() {
-  const job = upscaleJob;
-  if (!job) return;
-  upscaleJob = null;
-  job.controller?.abort();
-  job.worker?.terminate();
-  upscaleSettings.update({ busy: false, running: false });
-  upscaleFeedback.update({ running: false, progress: null });
-  void refreshModelManager();
+  upscaleJobs.stop();
 }
 function closeUpscale() {
   seedStatusRevision++;
@@ -2871,7 +2779,7 @@ function openUpscale() {
   void refreshSeedVR2();
 }
 async function deleteUpscaleRuntime() {
-  if (modelDownload || upscaleJob) return;
+  if (modelDownload || upscaleJobs.busy()) return;
   modelDownload = new AbortController();
   upscaleSettings.update({ busy: true });
   try {
@@ -2934,154 +2842,44 @@ function useUpscale() {
 }
 async function upscaleWithSeedVR2() {
   const settings = upscaleSettings.getSnapshot();
-  if (!settings.seedAvailable || location.hostname !== '127.0.0.1') return;
-  const controller = new AbortController();
-  const job = { controller, worker: null, url: null };
-  try {
-    discardUpscaleResult();
-    upscaleJob = job;
-    upscaleSettings.update({ busy: true, running: true });
-    upscaleFeedback.update({ running: true, progress: null });
-    upscaleFeedback.update({ status: 'Sending image to your ComfyUI SeedVR2 workflow…' });
-    const before = copyRasterSurface(makeCanvas, image, image.width, image.height);
-    upscaleBefore = before.canvas;
-    const context = before.context;
-    const opaque = makeCanvas();
-    opaque.width = image.width;
-    opaque.height = image.height;
-    const oc = opaque.getContext('2d');
-    const inputPixels = context.getImageData(0, 0, opaque.width, opaque.height);
-    const hasTransparency = !extendTransparentRgb(inputPixels.data, opaque.width, opaque.height);
-    if (hasTransparency) {
-      for (let i = 3; i < inputPixels.data.length; i += 4) inputPixels.data[i] = 255;
-    }
-    oc.putImageData(inputPixels, 0, 0);
-    const png = await new Promise((resolve) => opaque.toBlob(resolve, 'image/png'));
-    if (!png) throw new Error('Could not prepare the SeedVR2 input.');
-    if (upscaleJob !== job) return;
-    const query = new URLSearchParams({
+  await runSeedVR2Upscale(
+    {
+      image,
+      hostname: location.hostname,
+      available: settings.seedAvailable,
       resolution: settings.resolution,
-      max: settings.maximum,
-      half: settings.half ? '1' : '0',
-    });
-    upscaleFeedback.update({ status: 'SeedVR2 is processing in ComfyUI…' });
-    const response = await fetch('/paint/seedvr2/upscale?' + query, {
-      method: 'POST',
-      headers: { ...modelHeaders, 'Content-Type': 'image/png' },
-      body: png,
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error((await response.json()).error || 'SeedVR2 failed.');
-    const bitmap = await createImageBitmap(await response.blob());
-    try {
-      if (upscaleJob !== job) return;
-      if (!bitmap.width || !bitmap.height || bitmap.width > 4096 || bitmap.height > 4096)
-        throw new Error('SeedVR2 returned an image outside the supported dimensions.');
-      const canvas = makeCanvas();
-      canvas.width = bitmap.width;
-      canvas.height = bitmap.height;
-      const resultContext = canvas.getContext('2d');
-      resultContext.drawImage(bitmap, 0, 0);
-      if (hasTransparency) {
-        resultContext.globalCompositeOperation = 'destination-in';
-        resultContext.imageSmoothingQuality = 'high';
-        resultContext.drawImage(upscaleBefore, 0, 0, canvas.width, canvas.height);
-        resultContext.globalCompositeOperation = 'source-over';
-      }
-      stopUpscale();
-      upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
-      upscaleBefore = null;
-      upscaleFeedback.update({ status: 'SeedVR2 ready: ' + canvas.width + ' × ' + canvas.height + ' px.' });
-    } finally {
-      bitmap.close();
-    }
-  } catch (error) {
-    if (upscaleJob !== job) return;
-    stopUpscale();
-    discardUpscaleResult();
-    upscaleFeedback.update({ status: error.message });
-  }
+      maximum: settings.maximum,
+      half: settings.half,
+    },
+    upscaleJobs,
+    {
+      makeCanvas,
+      fetch: (url, init) => fetch(url, init),
+      headers: modelHeaders,
+      encode: (canvas) => new Promise((resolve) => canvas.toBlob(resolve, 'image/png')),
+      decode: (blob) => createImageBitmap(blob),
+    },
+  );
 }
 async function startUpscale() {
   const settings = upscaleSettings.getSnapshot();
-  if (upscaleJob || modelDownload || settings.startDisabled) return;
+  if (upscaleJobs.busy() || modelDownload || settings.startDisabled) return;
   if (settings.model === 'seedvr2') {
     await upscaleWithSeedVR2();
     return;
   }
-  const scale = Number(settings.factor);
   const id = settings.model;
   const model = upscaleModels[id];
   void navigator.storage?.persist?.().catch(() => false);
-  const controller = new AbortController();
-  const job = { controller, worker: null, url: null };
-  let worker;
-  try {
-    upscalePlan(image.width, image.height, scale);
-    discardUpscaleResult();
-    upscaleJob = job;
-    upscaleSettings.update({ busy: true, running: true });
-    upscaleFeedback.update({ running: true, progress: null });
-    upscaleFeedback.update({ status: 'Preparing saved model…' });
-    await refreshModelManager();
-    const report = (label) => (bytes, total) => {
-      if (upscaleJob !== job) return;
-      const feedback = modelDownloadFeedback(label, bytes, total);
-      upscaleFeedback.update({ status: feedback.downloadStatus, progress: feedback.downloadProgress });
-    };
-    const bytes = await getModelBytes(id, model, localModelStorage, controller.signal, report(modelLabels[id]));
-    if (upscaleJob !== job) return;
-    const runtime = await getRuntimeFiles(controller.signal, report('Neural runtime'));
-    if (upscaleJob !== job) return;
-    const before = copyRasterSurface(makeCanvas, image, image.width, image.height, true);
-    upscaleBefore = before.canvas;
-    const context = before.context;
-    const pixels = context.getImageData(0, 0, image.width, image.height).data;
-    worker = new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' });
-    job.worker = worker;
-    upscaleSettings.update({ busy: true, running: true });
-    upscaleFeedback.update({ running: true, progress: null });
-    upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
-    startNeuralUpscaleWorker(
-      worker,
-      { model, bytes, runtime, pixels, w: image.width, h: image.height, scale },
-      {
-        current: () => upscaleJob === job,
-        error(message) {
-          stopUpscale();
-          discardUpscaleResult();
-          upscaleFeedback.update({ status: message });
-        },
-        result({ width, height, pixels }) {
-          try {
-            const canvas = makeCanvas();
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-            stopUpscale();
-            upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
-            upscaleBefore = null;
-            upscaleFeedback.update({
-              status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
-            });
-          } catch (error) {
-            stopUpscale();
-            discardUpscaleResult();
-            upscaleFeedback.update({ status: error.message });
-          }
-        },
-        progress(message, value) {
-          upscaleFeedback.update({ status: message, progress: value });
-        },
-      },
-    );
-  } catch (error) {
-    if (upscaleJob !== job) return;
-    if (worker && !job.worker) worker.terminate();
-    stopUpscale();
-    discardUpscaleResult();
-    upscaleFeedback.update({ status: error.message });
-  }
+  await runNeuralUpscale({ image, model, scale: Number(settings.factor), label: modelLabels[id] }, upscaleJobs, {
+    refresh: refreshModelManager,
+    model: (signal, progress) => getModelBytes(id, model, localModelStorage, signal, progress),
+    runtime: getRuntimeFiles,
+    downloadFeedback: modelDownloadFeedback,
+    makeCanvas,
+    imageData: (pixels, width, height) => new ImageData(pixels, width, height),
+    worker: () => new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' }),
+  });
 }
 const upscaleActions = {
   setOption: (key, value) => {
@@ -3249,118 +3047,72 @@ document.addEventListener('paste', (e) => {
 function refreshDragModifiers(e) {
   refreshGestureModifiers(gesture, e, point, refreshCloneIndicators, move);
 }
-document.addEventListener('keydown', (e) => {
-  const key = e.key.toLowerCase(),
-    mod = e.ctrlKey || e.metaKey;
-  if (
+const keyboardPorts = {
+  blocked: (e) =>
     (aiDialog.open && (!aiFloating || aiDialog.contains(e.target))) ||
     upscaleDialog.open ||
     recentPanel.isOpen() ||
-    document.querySelector('[data-paint-modal]') ||
-    e.isComposing ||
-    e.defaultPrevented
-  )
-    return;
-  if (key === 'alt' && !exporter.isOpen() && !e.target.closest('input,textarea,select,[contenteditable]')) {
-    e.preventDefault();
-    syncModifiers(e);
-    return;
-  }
-  if (
-    e.key === 'Shift' &&
-    !gesture &&
-    !exporter.isOpen() &&
-    !e.target.closest('input,textarea,select,[contenteditable]')
-  )
-    syncModifiers(e);
-  const editingText = Boolean(
-    e.target.closest(
-      'textarea,[contenteditable]:not([contenteditable="false"]),input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="tel"],input[type="password"],input[type="number"]',
-    ),
-  );
-  const historyAction = historyShortcut(e, editingText);
-  if (!exporter.isOpen() && historyAction) {
-    e.preventDefault();
-    if (historyAction === 'undo') undo();
-    else redo();
-    return;
-  }
-  if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
-  if (mod && key === 's') {
-    e.preventDefault();
-    if (!exporter.isOpen()) download();
-    return;
-  }
-  if (exporter.isOpen()) return;
-  if (isGestureModifier(e.key)) gestureQueue.flush();
-  syncModifiers(e);
-  refreshDragModifiers(e);
-  if (key === 'escape' && smartPending) {
-    e.preventDefault();
-    cancelSmart();
-    return;
-  }
-  if (e.target.closest('input,textarea,select,[contenteditable],summary')) return;
-  if (e.target.closest('button,a') && e.code === 'Space') return;
-  if (smartKeyboard(e)) return;
-  if (moveKeyboard(e)) return;
-  if (mod) {
-    const command = modifiedKeyboardCommand(key);
-    if (command) {
-      e.preventDefault();
-      if (command === 'selectAll') selectAll();
-      else if (command === 'clearMask') clearMask();
-      else if (!gesture && !touches.size) {
-        if (command === 'fit') fit();
-        else if (command === 'actual') actualSize();
-        else setZoom(zoom * (command === 'zoomOut' ? 0.8 : 1.25));
-      }
-    }
-    return;
-  }
-  if (e.code === 'Space') {
-    e.preventDefault();
-    space = true;
+    Boolean(document.querySelector('[data-paint-modal]')),
+  target(e) {
+    const input = Boolean(e.target.closest('input,textarea,select,[contenteditable]'));
+    return {
+      input,
+      editingText: Boolean(
+        e.target.closest(
+          'textarea,[contenteditable]:not([contenteditable="false"]),input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="tel"],input[type="password"],input[type="number"]',
+        ),
+      ),
+      control: input || Boolean(e.target.closest('summary')),
+      spaceControl: Boolean(e.target.closest('button,a')),
+      canvas: e.target === stage,
+      palette: Boolean(e.target.closest('.tools')),
+    };
+  },
+  state: () => ({
+    exporting: exporter.isOpen(),
+    gesture: Boolean(gesture),
+    touches: touches.size > 0,
+    smartPending,
+    space,
+    modifiersHeld: altHeld || shiftHeld || commandHeld,
+    floatingInpaint: tool === 'inpaint' && aiDialog.open && aiFloating,
+  }),
+  flushGesture: () => gestureQueue.flush(),
+  syncModifiers,
+  refreshDragModifiers,
+  smart: smartKeyboard,
+  transform: moveKeyboard,
+  commands: {
+    undo,
+    redo,
+    export: download,
+    selectAll,
+    clearMask,
+    fit,
+    actual: actualSize,
+    zoomOut: () => setZoom(zoom * 0.8),
+    zoomIn: () => setZoom(zoom * 1.25),
+    cancelSmart,
+    cancelNavigation,
+    cancelInpaint: cancelAi,
+    clearSampling() {
+      sampling = false;
+      updateGuide();
+    },
+    deleteSelection,
+  },
+  setSpace(held) {
+    space = held;
     refreshModifierHints();
     refreshCloneIndicators();
-    return;
-  }
-  if (!gesture && !touches.size && (e.target === stage || space) && key.startsWith('arrow')) {
-    e.preventDefault();
-    const delta = keyboardPanDelta(key, e.shiftKey);
-    viewportMotion.scroll(delta.x, delta.y);
-    return;
-  }
-  if (key === 'escape') {
-    const wasMoving = viewportMotion.stop();
-    if (gesture || touches.size) {
-      cancelNavigation();
-      return;
-    }
-    if (wasMoving) return;
-    if (tool === 'inpaint' && aiDialog.open && aiFloating) cancelAi();
-    clearMask();
-    sampling = false;
-    updateGuide();
-  } else if (key === 'delete' || key === 'backspace') {
-    e.preventDefault();
-    deleteSelection();
-  } else {
-    if (toolShortcuts[key] && !e.altKey && (e.target === stage || e.target.closest('.tools')))
-      choose(toolShortcuts[key]);
-  }
-});
-document.addEventListener('keyup', (e) => {
-  if (isGestureModifier(e.key)) gestureQueue.flush();
-  if (!e.target.closest('input,textarea,select,[contenteditable]') || gesture || altHeld || shiftHeld || commandHeld)
-    syncModifiers(e);
-  refreshDragModifiers(e);
-  if (e.code === 'Space') {
-    space = false;
-    refreshModifierHints();
-    refreshCloneIndicators();
-  }
-});
+  },
+  scroll: (x, y) => viewportMotion.scroll(x, y),
+  stopMotion: () => viewportMotion.stop(),
+  shortcuts: toolShortcuts,
+  choose,
+};
+document.addEventListener('keydown', (e) => routeKeyDown(e, keyboardPorts));
+document.addEventListener('keyup', (e) => routeKeyUp(e, keyboardPorts));
 window.addEventListener('blur', () => {
   cancelNavigation();
   space = false;
