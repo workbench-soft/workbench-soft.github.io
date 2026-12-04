@@ -45,10 +45,15 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await a.locator('#play').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await signal(b, 'Signal: input low');
-    await a.waitForFunction(() => !(document.getElementById('press-pulse-button') as HTMLButtonElement)?.disabled);
+    await a.waitForFunction(() => {
+      const control = document.getElementById('press-pulse-button') as HTMLButtonElement | null;
+      return control && !control.disabled;
+    });
     await a.locator('#press-pulse-button').press('Enter');
     await receipt(1);
     await signal(b, 'Signal: powered');
+    await b.locator('#part-picker').selectOption(button);
+    await signal(b, 'Button: LOW · press during Run or Pause');
     await signal(a, 'Button: LOW · press during Run or Pause');
     await a.locator('#pause').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');

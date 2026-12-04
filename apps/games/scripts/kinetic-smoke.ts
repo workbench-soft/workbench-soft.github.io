@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
+import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
@@ -72,6 +73,7 @@ try {
   await weldSmoke(a, b);
   await manualSwitchSmoke(a, b);
   await pneumaticSmoke(a, b);
+  await pulseButtonSmoke(a, b);
   await idleFrameSmoke(a);
   for (const page of [a, b]) {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

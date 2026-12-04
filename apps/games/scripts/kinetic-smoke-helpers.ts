@@ -54,7 +54,7 @@ export async function link(page: Page, from: string, to: string) {
   );
 }
 export async function switchTo(page: Page, on: boolean) {
-  await page.locator('#part-setting').selectOption(on ? '1' : '0');
+  await page.getByLabel('Live switch state', { exact: true }).selectOption(on ? '1' : '0');
   await page.getByRole('button', { name: 'Set switch', exact: true }).click();
 }
 
