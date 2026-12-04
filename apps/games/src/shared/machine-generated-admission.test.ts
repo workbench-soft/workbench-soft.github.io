@@ -5,7 +5,10 @@ import { createGeneratedAdmission, GENERATED_PENDING_LIMIT } from '../../worker/
 
 describe('W02 generated level admission', () => {
   it('verifies generated seeds, retains accepted and rejected outcomes, and skips authored levels', async () => {
-    const verify = vi.fn(async (id: number) => ({ won: id === FIRST_CAMPAIGN, traceTruncated: false }));
+    const verify = vi.fn<(id: number) => Promise<{ won: boolean; traceTruncated: boolean }>>(async (id) => ({
+      won: id === FIRST_CAMPAIGN,
+      traceTruncated: false,
+    }));
     const check = createGeneratedAdmission(verify);
     expect(await check(-1)).toBeUndefined();
     expect(await check(0)).toBeUndefined();
@@ -20,7 +23,7 @@ describe('W02 generated level admission', () => {
 
   it('deduplicates pending checks, caps concurrent work and rejects a truncated trace', async () => {
     const gate = Promise.withResolvers<{ won: boolean; traceTruncated: boolean }>();
-    const verify = vi.fn(() => gate.promise);
+    const verify = vi.fn<() => Promise<{ won: boolean; traceTruncated: boolean }>>(() => gate.promise);
     const check = createGeneratedAdmission(verify);
     const checks = Array.from({ length: GENERATED_PENDING_LIMIT }, (_, i) => check(FIRST_CAMPAIGN + i));
     const duplicate = check(FIRST_CAMPAIGN);
