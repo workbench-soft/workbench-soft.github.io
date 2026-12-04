@@ -3,7 +3,14 @@ import type { Page } from 'playwright';
 
 export async function loadSmoke(page: Page) {
   const report = await page.evaluate(async () => {
-    type Message = { t: string; frame?: number; level?: number; phase?: string; count?: number };
+    type Message = {
+      t: string;
+      frame?: number;
+      level?: number;
+      phase?: string;
+      count?: number;
+      frameAck?: boolean;
+    };
     const url = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const peers: { socket: WebSocket; messages: Message[] }[] = [];
@@ -15,16 +22,26 @@ export async function loadSmoke(page: Page) {
         await new Promise((resolve) => setTimeout(resolve, 25));
       }
     }
-    async function join() {
-      const socket = new WebSocket(url);
+    async function join(mode: 'legacy' | 'healthy' | 'stalled' = 'healthy') {
+      const endpoint = new URL(url);
+      if (mode !== 'legacy') endpoint.searchParams.set('frameAck', '1');
+      const socket = new WebSocket(endpoint);
       const peer = { socket, messages: [] as Message[] };
       peers.push(peer);
-      socket.addEventListener('message', (event) => peer.messages.push(JSON.parse(String(event.data))));
+      let frames = 0;
+      socket.addEventListener('message', (event) => {
+        const message: Message = JSON.parse(String(event.data));
+        peer.messages.push(message);
+        if (mode === 'healthy' && message.t === 'frame' && ++frames % 4 === 0) {
+          socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
+        }
+      });
       await until(() => peer.messages.some((m) => m.t === 'state'), 'initial state');
       return peer;
     }
     try {
       const owner = await join();
+      await join('legacy');
       const counts: number[] = [];
       for (const size of [2, 4, 12]) {
         while (peers.length < size) await join();
@@ -39,12 +56,21 @@ export async function loadSmoke(page: Page) {
       const dropped = peers.pop()!;
       dropped.socket.close(1000, 'Load smoke reconnect');
       await until(() => owner.messages.some((m) => m.t === 'peers' && m.count === 11), 'disconnect fanout');
+      const stalled = await join('stalled');
+      const negotiated = stalled.messages.some((m) => m.t === 'welcome' && m.frameAck === true);
+      let closeCode = 0;
+      stalled.socket.addEventListener('close', (event) => (closeCode = event.code));
+      await until(() => closeCode !== 0, 'stalled consumer close');
+      peers.pop();
+      const stalledFrames = stalled.messages.filter((m) => m.t === 'frame').length;
+      const healthyFrames = owner.messages.filter((m) => m.t === 'frame').length;
+      await until(() => owner.messages.filter((m) => m.t === 'frame').length > healthyFrames, 'healthy continuation');
       const resumed = await join();
       const resumedRunning = resumed.messages.some((m) => m.t === 'state' && m.phase === 'running');
       await until(() => resumed.messages.some((m) => m.t === 'frame'), 'rejoined frames');
       owner.socket.send(JSON.stringify({ t: 'reset' }));
       await until(() => peers.every((p) => p.messages.at(-1)?.phase === 'edit'), 'reset fanout');
-      return { counts, firstFrames, resumedRunning };
+      return { counts, firstFrames, resumedRunning, negotiated, closeCode, stalledFrames };
     } finally {
       for (const { socket } of peers) socket.close();
     }
@@ -52,5 +78,10 @@ export async function loadSmoke(page: Page) {
   assert.deepEqual(report.counts, [2, 4, 12]);
   for (const frames of report.firstFrames) assert.deepEqual(frames, report.firstFrames[0]);
   assert.equal(report.resumedRunning, true);
-  console.log('Kinetic load smoke passed: 2/4/12 sockets, identical frames, reconnect and reset.');
+  assert.equal(report.negotiated, true);
+  assert.equal(report.closeCode, 1013);
+  assert.equal(report.stalledFrames, 30);
+  console.log(
+    'Kinetic load smoke passed: 2/4/12 sockets, identical frames, stalled-client isolation, legacy compatibility, reconnect and reset.',
+  );
 }

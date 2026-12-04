@@ -22,7 +22,7 @@ export async function admitRoomSocket(
   if (privateRoomRoute(new URL(request.url).pathname) && !member) return denied();
   if (peers.sockets().length >= 12) return new Response('Room full', { status: 429 });
   const [client, server] = Object.values(new WebSocketPair());
-  peers.accept(server, member);
+  peers.accept(server, member, new URL(request.url).searchParams.get('frameAck') === '1');
   sendState(server);
   peers.announce();
   return new Response(null, { status: 101, webSocket: client });
