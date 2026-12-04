@@ -33,7 +33,12 @@ contract without changing authentication, release selection or download behavior
 
 ## Acceptance evidence
 
-The unmodified baseline has 32 passing tests and a successful frozen install.
-Implementation, complete runtime matrices and final official archive verification
-are pending. This slice does not claim acceptance of Paint, Astro public pages,
+The unmodified baseline has 32 passing tests. The implementation has 33 passing
+tests, including the independent full-document locale audit; complete authored UI
+discovery, Worker/browser type checks, lint and the frozen install pass. The full
+Chromium matrix passes all 39 audits: nine locales at two widths in both themes,
+two unconditional initial audits, and keyboard language navigation. It uses the
+official verified 0.1.3 archive documented beside the vendor files. Read-only peer
+review found no blocker. Exact-head CI, merge and deployment verification remain
+pending. This slice does not claim acceptance of Paint, Astro public pages,
 Games, legacy Jekyll pages or native wrappers.
