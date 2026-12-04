@@ -59,6 +59,12 @@ The release jobs push with the `RELEASES_TOKEN` secret of each app repo. It is a
 
 The browser image editor lives in [public/paint/](public/paint/). See the [Paint architecture and dependency policy](docs/paint-architecture.md) for shared libraries, candidate replacements and quality requirements.
 
+## Kinetic local projects
+
+Kinetic in `apps/games` supports named local projects with revision recovery and portable progress backups.
+Prepared local projects reopen and run offline with the shared physics engine.
+The [local project guide](apps/games/docs/kinetic-local-projects.md) explains saving, transfer, recovery and retention.
+
 ## Langflip
 
 The page sits in [langflip/](langflip/) and is served at <https://workbench-soft.com/langflip/>. Its download link opens the [Langflip releases](https://github.com/workbench-soft/workbench-soft.github.io/releases?q=langflip&expanded=true), where the Langflip CI publishes `Langflip-<version>-windows-x64.exe`.

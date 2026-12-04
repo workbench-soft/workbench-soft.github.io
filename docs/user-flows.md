@@ -1,5 +1,30 @@
 # User flows
 
+## Kinetic local projects
+
+1. Open Kinetic's inspector and expand Local projects.
+2. Name a sandbox, copy the current design or open an imported backup locally.
+3. Edit the project. Saved appears after the IndexedDB transaction commits.
+4. Use Run, Pause and Reset to test with the shared physics engine.
+5. Reopen the project to recover its design and compatible paused checkpoint.
+
+The last opened local project resumes from Kinetic's plain address.
+An explicit room link or New workshop action opens the requested online workshop.
+Prepared local files allow reopening without a network connection.
+The offline status identifies pending updates and incomplete caches.
+
+## Kinetic transfer and recovery
+
+1. Export a project or personal progress before clearing browser storage.
+2. Choose an import file and review its preview before confirming.
+3. Restore a prior project revision when a design needs recovery.
+4. Keep or export a rejected edit when another tab changes the project.
+5. Confirm deletion to remove a local project or local progress.
+
+Project imports create separate copies. Progress imports merge personal history by mission version.
+Imported progress does not grant verified online credit.
+See the [local project guide](../apps/games/docs/kinetic-local-projects.md) for quota and damaged-data recovery.
+
 ## A visitor reads the page in their language
 
 1. A search result or a link opens the page in one of the 9 languages.

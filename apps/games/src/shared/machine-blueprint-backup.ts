@@ -2,6 +2,8 @@ import { copyLink } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { isRoomBlueprint } from './machine-room-record.ts';
 import { isLevel } from './machine-levels.ts';
+import { isCommandId } from './machine-edit-envelope.ts';
+import { decodeMissionProgressIdentity, type MissionProgressIdentity } from './machine-mission-progress.ts';
 import type { Blueprint } from './machine.ts';
 
 export const BACKUP_BYTES = 256 * 1024;
@@ -12,6 +14,8 @@ export type BlueprintBackup = {
   savedAt: number;
   level: number;
   design: Blueprint;
+  projectId?: string;
+  mission?: MissionProgressIdentity;
 };
 
 export function decodeBackup(value: unknown): BlueprintBackup {
@@ -27,7 +31,9 @@ export function decodeBackup(value: unknown): BlueprintBackup {
     b.savedAt < 0 ||
     b.savedAt > 8640000000000000 ||
     !isLevel(b.level) ||
-    !isRoomBlueprint(b.design)
+    !isRoomBlueprint(b.design) ||
+    (b.projectId !== undefined && !isCommandId(b.projectId)) ||
+    (b.mission !== undefined && (!decodeMissionProgressIdentity(b.mission) || b.mission.missionId !== b.level))
   ) {
     throw new Error('Invalid blueprint backup');
   }
@@ -41,6 +47,8 @@ export function decodeBackup(value: unknown): BlueprintBackup {
     savedAt: b.savedAt,
     level: b.level,
     design: { parts, links },
+    ...(b.projectId === undefined ? {} : { projectId: b.projectId }),
+    ...(b.mission === undefined ? {} : { mission: decodeMissionProgressIdentity(b.mission)! }),
   };
 }
 
