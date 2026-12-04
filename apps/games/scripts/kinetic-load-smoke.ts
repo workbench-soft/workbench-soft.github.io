@@ -3,7 +3,14 @@ import type { Page } from 'playwright';
 
 export async function loadSmoke(page: Page) {
   const report = await page.evaluate(async () => {
-    type Message = { t: string; frame?: number; level?: number; phase?: string; count?: number; frameAck?: boolean };
+    type Message = {
+      t: string;
+      frame?: number;
+      level?: number;
+      phase?: string;
+      count?: number;
+      frameAck?: boolean;
+    };
     const url = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const peers: { socket: WebSocket; messages: Message[] }[] = [];
@@ -74,5 +81,7 @@ export async function loadSmoke(page: Page) {
   assert.equal(report.negotiated, true);
   assert.equal(report.closeCode, 1013);
   assert.equal(report.stalledFrames, 30);
-  console.log('Kinetic load smoke passed: 2/4/12 sockets, identical frames, stalled-client isolation, legacy compatibility, reconnect and reset.');
+  console.log(
+    'Kinetic load smoke passed: 2/4/12 sockets, identical frames, stalled-client isolation, legacy compatibility, reconnect and reset.',
+  );
 }
