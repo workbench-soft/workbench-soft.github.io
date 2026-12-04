@@ -1,9 +1,16 @@
 import { completeMission, decodeCampaign, isCampaignMission } from '../src/shared/machine-campaign-ledger.ts';
-import { currentMissionProgressIdentity, type MissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
+import {
+  currentMissionProgressIdentity,
+  type MissionProgressIdentity,
+} from '../src/shared/machine-mission-progress.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 export const creditKey = (actor: string) => 'room-personal-credit-v1:' + actor;
-type CreditLedger = { schemaVersion: 1; completed: number[]; identities?: MissionProgressIdentity[] };
+type CreditLedger = {
+  schemaVersion: 1;
+  completed: number[];
+  identities?: MissionProgressIdentity[];
+};
 
 export function decodeCredit(value: unknown): CreditLedger {
   if (value === undefined) return { schemaVersion: 1, completed: [] };
