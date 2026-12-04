@@ -1,5 +1,6 @@
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
+import { rememberRolePlacements } from './machine-role-placement.ts';
 
 export { PARTS };
 
@@ -76,5 +77,7 @@ export function seed(): Blueprint {
 }
 
 export function bodies(blueprint: Blueprint): Body[] {
-  return blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  const items = blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  rememberRolePlacements(items, blueprint.parts);
+  return items;
 }
