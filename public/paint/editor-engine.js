@@ -11,6 +11,11 @@ import { createProjectEncoder } from './modules/project-encoding.js';
 import { createAutosaveController } from './modules/autosave-controller.js';
 import { decodeProjectState } from './modules/project-decoding.js';
 import { loadProjectHistory } from './modules/project-history-loader.js';
+import { createProjectSession } from './modules/project-session.js';
+import { createProjectOpener } from './modules/project-open.js';
+import { createProjectCommands } from './modules/project-commands.js';
+import { createBlankProject } from './modules/new-project.js';
+import { createRecoveryLifecycle } from './modules/recovery-lifecycle.js';
 import { createRecentPanel } from './modules/recent-panel.js';
 import { createRecoveryView } from './modules/recovery-view.js';
 import { flood } from './modules/flood-fill.js';
@@ -103,7 +108,8 @@ import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-op
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSelectionLayer } from './modules/selection-extraction.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
-import { smartPromptGeometry, dispatchSmartReply } from './modules/smart-worker-dispatch.js';
+import { smartPromptGeometry } from './modules/smart-worker-dispatch.js';
+import { createSmartSelectionJobs } from './modules/smart-selection-jobs.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
@@ -180,11 +186,9 @@ const layer = makeCanvas(),
   snapshot = makeCanvas(),
   sc = snapshot.getContext('2d'),
   dab = makeCanvas();
-let smartWorker = null;
+const smartRecognition = createSmartSelectionJobs();
 let smartRequest = 0;
 let smartImageVersion = 0;
-let smartTimeout = 0;
-let smartSentKey = null;
 let smartPending = false;
 let smartKeyboardPoint = null;
 let tool = 'brush',
@@ -252,14 +256,11 @@ const maxLayers = 32;
 let layers = [],
   activeId = 0,
   ctx;
-let loadingProject = false;
 const opacityTransaction = createOpacityTransaction(documentState);
 const documentRevisions = createDocumentRevisions();
 const layerFactory = createLayerFactory(makeCanvas);
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
-let recoveryId = makeProjectId(),
-  projectName = 'Untitled',
-  originalState = null;
+const projectSession = createProjectSession(makeProjectId);
 let recoveryDb,
   recoveryReady = false;
 const recoveryView = createRecoveryView($('recoveryEnabled'), $('resetOriginal'), setRecoveryEnabled, resetOriginal);
@@ -272,7 +273,7 @@ function newLayer(name, w = image.width, h = image.height) {
 const unsavedProject = createUnsavedProjectGuard({
   getRevision: () => documentRevisions.revision,
   isOpacityDirty: () => opacityTransaction.isDirty(activeLayer()),
-  hasOriginal: () => !!originalState,
+  hasOriginal: () => !!projectSession.original,
   isRecoveryReady: () => recoveryReady,
   isRecoveryCurrent: () => recoveryIsCurrent(),
   isRecoveryEnabled: () => recoveryView.getSnapshot().enabled,
@@ -338,7 +339,7 @@ function settleOpacity() {
   else refreshDirtyState();
 }
 function changeLayers(action) {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   settleOpacity();
   const before = documentState();
   if (action() === false) return;
@@ -354,7 +355,7 @@ function changeLayers(action) {
   renderLayers();
 }
 function selectLayer(id) {
-  if (gesture || loadingProject || !layers.some((item) => item.id === id)) return;
+  if (gesture || projectSession.loading || !layers.some((item) => item.id === id)) return;
   settleOpacity();
   if (activeId === id) return;
   smartPickedLayer = null;
@@ -377,7 +378,7 @@ function moveLayer(id, targetId) {
   });
 }
 function renameLayer() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   const layer = activeLayer();
   const generation = documentRevisions.generation;
   requestLayerName(document, layer.name, (value) => {
@@ -391,11 +392,11 @@ function renameLayer() {
   });
 }
 const layerActions = {
-  busy: () => Boolean(gesture || loadingProject),
+  busy: () => Boolean(gesture || projectSession.loading),
   select: selectLayer,
   move: moveLayer,
   rename: (id) => {
-    if (gesture || loadingProject) return;
+    if (gesture || projectSession.loading) return;
     selectLayer(id);
     renameLayer();
   },
@@ -487,7 +488,7 @@ function setLayerBlend(blend) {
   if (blendModes.has(blend)) changeLayers(() => replaceActive({ blend }));
 }
 function setLayerOpacity(percent) {
-  if (gesture || loadingProject || !Number.isFinite(percent)) return;
+  if (gesture || projectSession.loading || !Number.isFinite(percent)) return;
   opacityTransaction.begin();
   replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
   refreshLayerControls();
@@ -505,21 +506,7 @@ const layerControls = {
 };
 const releaseNativeLayerControls = bindNativeLayerControls($, layerControls);
 function saveProject() {
-  if (gesture || loadingProject) return;
-  settleOpacity();
-  try {
-    const payload = encodeProject(image.width, image.height, layers, activeId, rasterTransforms);
-    const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'artwork.paint.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    markSaved();
-    say('Layered project saved.');
-  } catch {
-    say('Could not save the layered project.');
-  }
+  return projectCommands.save();
 }
 // Local projects keep their original, current state and bounded undo/redo history.
 function recoveryRequest(mode, action) {
@@ -539,7 +526,7 @@ const recentPanel = createRecentPanel({
   more: $('recentMore'),
   message: $('recentMessage'),
   recovery: recoveryView,
-  load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, recoveryId) : []),
+  load: () => (recoveryReady ? listRecoveryDrafts(recoveryDb, projectSession.id) : []),
   onOpen: (id) => openProject(null, id),
   onRemove: async (id) => {
     if (!confirm('Permanently remove this local project and its edit history?')) return false;
@@ -553,9 +540,9 @@ const recentPanel = createRecentPanel({
 const refreshRecoveryDrafts = recentPanel.refresh;
 const autosave = createAutosaveController({
   read: () => ({
-    id: recoveryId,
-    name: projectName,
-    original: originalState,
+    id: projectSession.id,
+    name: projectSession.name,
+    original: projectSession.original,
     generation: documentRevisions.generation,
     revision: documentRevisions.revision,
     activeId,
@@ -564,7 +551,7 @@ const autosave = createAutosaveController({
     enabled: recoveryView.getSnapshot().enabled,
     ready: recoveryReady,
     gesture,
-    loading: loadingProject,
+    loading: projectSession.loading,
     opacityEdit: opacityTransaction.pending,
   }),
   snapshot: documentState,
@@ -572,13 +559,7 @@ const autosave = createAutosaveController({
   write: (record) => recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
   onStatus: recoveryStatus,
   onError: recoveryError,
-  onCheckpoint: () => {
-    try {
-      sessionStorage.setItem('paint-recent-project', recoveryId);
-    } catch {
-      // Recent files are still available without session storage.
-    }
-  },
+  onCheckpoint: () => recoveryLifecycle.checkpoint(projectSession.id),
   onCommit: () => {
     if (autosave.current() && !opacityTransaction.pending) window.removeEventListener('beforeunload', warnBeforeUnload);
   },
@@ -586,68 +567,67 @@ const autosave = createAutosaveController({
 const recoveryIsCurrent = autosave.current;
 const scheduleRecovery = autosave.schedule;
 const flushRecovery = autosave.flush;
+const recoveryLifecycle = createRecoveryLifecycle({
+  preferences: {
+    getItem: (key) => localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value),
+  },
+  sessionStorage: {
+    getItem: (key) => sessionStorage.getItem(key),
+    setItem: (key, value) => sessionStorage.setItem(key, value),
+  },
+  openDatabase: openRecoveryDatabase,
+  ready(database) {
+    recoveryDb = database;
+    recoveryReady = Boolean(database);
+  },
+  hasOriginal: () => Boolean(projectSession.original),
+  busy: () => Boolean(gesture || projectSession.loading),
+  generation: () => documentRevisions.generation,
+  refreshRecent: refreshRecoveryDrafts,
+  hasRecent: recentPanel.has,
+  openRecent: (id) => openProject(null, id),
+  setEnabled: (enabled) => recoveryView.update({ enabled }),
+  current: recoveryIsCurrent,
+  name: () => projectSession.name,
+  schedule: scheduleRecovery,
+  cancel: autosave.cancel,
+  status: recoveryStatus,
+  error: recoveryError,
+});
+const projectCommands = createProjectCommands({
+  session: projectSession,
+  busy: () => Boolean(gesture),
+  settleOpacity,
+  download() {
+    const payload = encodeProject(image.width, image.height, layers, activeId, rasterTransforms);
+    downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), 'artwork.paint.json');
+  },
+  markSaved,
+  confirm: (message) => confirm(message),
+  snapshot: documentState,
+  restore,
+  clearSelection: clearMask,
+  remember,
+  dismissRecent: recentPanel.dismiss,
+  flushRecovery,
+  recoveryError,
+  say,
+});
 function startRecent(name) {
-  projectName = name || 'Untitled';
-  originalState = documentState();
+  projectSession.adopt(documentState(), name);
   autosave.reset();
   recoveryView.update({ canReset: true });
   refreshDirtyState();
 }
-async function initRecovery() {
-  try {
-    recoveryView.update({ enabled: localStorage.getItem('paint-local-recovery') !== 'off' });
-  } catch {
-    // Browser preferences may be blocked while IndexedDB is available.
-  }
-  try {
-    recoveryDb = await openRecoveryDatabase(() => {
-      recoveryReady = false;
-      recoveryError();
-    });
-    recoveryReady = true;
-    const count = await refreshRecoveryDrafts();
-    let previousId;
-    try {
-      previousId = sessionStorage.getItem('paint-recent-project');
-    } catch {
-      // Session restoration is optional.
-    }
-    if (previousId && !originalState && !gesture && !loadingProject && recentPanel.has(previousId)) {
-      await openProject(null, previousId);
-    }
-    if (!originalState)
-      recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
-    scheduleRecovery();
-  } catch {
-    recoveryError();
-  }
+function initRecovery() {
+  return recoveryLifecycle.initialize();
 }
 function setRecoveryEnabled(enabled) {
-  recoveryView.update({ enabled });
-  try {
-    localStorage.setItem('paint-local-recovery', enabled ? 'on' : 'off');
-  } catch {
-    // The setting still applies for this tab.
-  }
-  if (enabled) {
-    if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
-    else scheduleRecovery();
-  } else {
-    autosave.cancel();
-    recoveryStatus('Autosave paused. Existing recent projects are retained.');
-  }
+  recoveryLifecycle.setEnabled(enabled);
 }
 function resetOriginal() {
-  if (!originalState || gesture || loadingProject) return;
-  settleOpacity();
-  if (!confirm('Revert to the original? You can undo this action.')) return;
-  const before = documentState();
-  restore(originalState);
-  clearMask();
-  remember(before);
-  recentPanel.dismiss();
-  say('Reverted to original. Undo restores your edits.');
-  void flushRecovery();
+  return projectCommands.revert();
 }
 function decodeRecoveryState(project, draftId, pixels) {
   return decodeProjectState(project, draftId, pixels, {
@@ -660,46 +640,34 @@ function decodeRecoveryState(project, draftId, pixels) {
     rasterTransforms,
   });
 }
-async function openProject(file, draftId = null) {
-  if (gesture || loadingProject) return;
-  loadingProject = true;
-  try {
-    const { record, current, baseline, past, next } = await loadProjectHistory(file, draftId, {
+const openProjectCommand = createProjectOpener({
+  session: projectSession,
+  busy: () => Boolean(gesture),
+  generation: () => documentRevisions.generation,
+  confirmDiscard,
+  load: (file, draftId) =>
+    loadProjectHistory(file, draftId, {
       readDraft: (id) => recoveryRequest('readonly', (store) => store.get(id)),
       decode: decodeRecoveryState,
-    });
-    if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
-    resetCanvas(current.width, current.height);
-    restore(current);
-    originalState = baseline;
-    history.replace(past, next);
-    projectName = record?.name || file?.name || 'Recovered artwork';
-    if (draftId) {
-      recoveryId = draftId;
-      if (record.baseline) {
-        autosave.mark(current, past, next);
-        recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
-      }
-    }
-    recoveryView.update({ canReset: true });
-    markSaved();
-    refreshHistory();
-    await refreshRecoveryDrafts();
-    say(
-      draftId
-        ? record.baseline
-          ? 'Recent project opened with its edit history.'
-          : 'Legacy draft opened. Its recovered state is the new original.'
-        : 'Layered project opened.',
-    );
-    return true;
-  } catch (err) {
-    say(err.message || 'Could not open project.');
-    if (draftId && recentPanel.isOpen()) throw err;
-  } finally {
-    loadingProject = false;
-    scheduleRecovery();
-  }
+    }),
+  replaceDocument(state) {
+    resetCanvas(state.width, state.height);
+    restore(state);
+  },
+  replaceHistory: history.replace,
+  markRecovery: autosave.mark,
+  canReset: (canReset) => recoveryView.update({ canReset }),
+  markSaved,
+  refreshHistory,
+  refreshRecent: refreshRecoveryDrafts,
+  recentIsOpen: recentPanel.isOpen,
+  recoveryStatus,
+  recoveryError,
+  scheduleRecovery,
+  say,
+});
+function openProject(file, draftId = null) {
+  return openProjectCommand(file, draftId);
 }
 function refreshHistory() {
   const { canUndo, canRedo } = history;
@@ -710,10 +678,7 @@ function capture() {
   return ctx.getImageData(0, 0, image.width, image.height);
 }
 function remember(before) {
-  if (!originalState) {
-    originalState = before;
-    recoveryView.update({ canReset: true });
-  }
+  if (projectSession.rememberOriginal(before)) recoveryView.update({ canReset: true });
   documentRevisions.advance();
   history.remember(before, (states) => trimHistory(states, layers, undefined, undefined, rasterTransforms.retained));
   refreshHistory();
@@ -723,9 +688,7 @@ function resetCanvas(w, h) {
   resetDocument(w, h, {
     resetRecovery() {
       autosave.reset();
-      recoveryId = makeProjectId();
-      originalState = null;
-      projectName = 'Untitled';
+      projectSession.reset();
       recoveryView.update({ canReset: false });
     },
     resetRevision: documentRevisions.reset,
@@ -794,7 +757,7 @@ function restore(state) {
   });
 }
 function undo() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   settleOpacity();
   const change = history.undo(documentState);
   if (!change) return;
@@ -803,7 +766,7 @@ function undo() {
   refreshHistory();
 }
 function redo() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   settleOpacity();
   const change = history.redo(documentState);
   if (!change) return;
@@ -1123,7 +1086,7 @@ function refreshSelectionActions() {
   propertyPresentation.setLiftFill(advancedValue('liftFill'));
 }
 function clearMask() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   smartRequest++;
   if (smartPending) finishSmart('Recognition cancelled.');
   mc.clearRect(0, 0, mask.width, mask.height);
@@ -1337,7 +1300,7 @@ function smartKeyboard(e) {
   return true;
 }
 function finishSmart(message) {
-  clearTimeout(smartTimeout);
+  smartRecognition.finish();
   smartPending = false;
   if (document.activeElement === $('smartCancel')) {
     (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
@@ -1347,9 +1310,7 @@ function finishSmart(message) {
 }
 function cancelSmart() {
   smartRequest++;
-  smartWorker?.terminate();
-  smartWorker = null;
-  smartSentKey = null;
+  smartRecognition.cancel();
   finishSmart('Recognition cancelled.');
   say('Recognition cancelled. Previous selection preserved.');
 }
@@ -1403,87 +1364,60 @@ function smartSelect(p, mode) {
     ['smart', 'transform'].includes(tool) &&
     !gesture;
   const { pw, ph, x, y } = smartPromptGeometry(p, w, h);
-  function failed(message) {
-    smartWorker?.terminate();
-    smartWorker = null;
-    smartSentKey = null;
-    if (valid()) {
-      finishSmart('Recognition failed. Retry or use Magic Wand.');
-      say('Smart selection unavailable: ' + message + ' You can retry or use Magic Wand.');
-    }
-  }
-  try {
-    if (!smartWorker) {
-      smartWorker = new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' });
-    }
-    smartWorker.onerror = (event) => {
-      event.preventDefault();
-      failed(event.message || 'Could not load the local AI model.');
-    };
-    smartWorker.onmessage = ({ data }) => {
-      dispatchSmartReply(data, id, valid(), pw, ph, {
-        progress(message) {
-          propertyPresentation.setSmartProgress(message);
-          say(message);
-        },
-        error(message) {
-          smartSentKey = null;
-          finishSmart('Recognition failed. Try again.');
-          say('Smart selection: ' + message + ' Try again or use Magic Wand.');
-        },
-        invalidMask() {
-          failed('Unexpected mask size.');
-        },
-        result(coverage, fallback) {
-          const preview = makeCanvas();
-          preview.width = pw;
-          preview.height = ph;
-          const pc = preview.getContext('2d');
-          const pixels = pc.createImageData(pw, ph);
-          for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
-          pc.putImageData(pixels, 0, 0);
-          finishSmart('Object selected.');
-          applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
-          // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-          smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
-          say(
-            selected
-              ? fallback
-                ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-                : 'Object selected. Press V or hold Alt and drag it.'
-              : 'No pixels selected.',
-          );
-        },
-      });
-    };
-    const method = advancedValue('smartMethod');
-    clearTimeout(smartTimeout);
-    smartTimeout = setTimeout(
-      () => {
-        if (valid()) failed('Recognition timed out.');
+  const method = advancedValue('smartMethod');
+  smartRecognition.start(
+    { id, key, w: pw, h: ph, x, y, method },
+    {
+      current: valid,
+      createWorker: () => new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' }),
+      pixels() {
+        const preview = makeCanvas();
+        preview.width = pw;
+        preview.height = ph;
+        const pc = preview.getContext('2d', { willReadFrequently: true });
+        pc.drawImage(activeLayer().canvas, 0, 0, pw, ph);
+        return pc.getImageData(0, 0, pw, ph).data;
       },
-      method === 'ai' ? 180000 : 15000,
-    );
-    smartPending = true;
-    setPropertyButton('smartCancel', { disabled: false });
-    propertyPresentation.setSmartProgress('Identifying object…');
-    say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
-    const prompt = { id, key, w: pw, h: ph, x, y, method };
-    if (smartSentKey === key) {
-      smartWorker.postMessage(prompt);
-    } else {
-      const preview = makeCanvas();
-      preview.width = pw;
-      preview.height = ph;
-      const pc = preview.getContext('2d', { willReadFrequently: true });
-      pc.drawImage(activeLayer().canvas, 0, 0, pw, ph);
-      const rgba = pc.getImageData(0, 0, pw, ph).data;
-      smartWorker.postMessage({ ...prompt, rgba }, [rgba.buffer]);
-      smartSentKey = key;
-    }
-  } catch (error) {
-    failed(error.message || 'Could not start object recognition.');
-  }
+      started() {
+        smartPending = true;
+        setPropertyButton('smartCancel', { disabled: false });
+        propertyPresentation.setSmartProgress('Identifying object…');
+        say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
+      },
+      failed(message) {
+        finishSmart('Recognition failed. Retry or use Magic Wand.');
+        say('Smart selection unavailable: ' + message + ' You can retry or use Magic Wand.');
+      },
+      progress(message) {
+        propertyPresentation.setSmartProgress(message);
+        say(message);
+      },
+      error(message) {
+        finishSmart('Recognition failed. Try again.');
+        say('Smart selection: ' + message + ' Try again or use Magic Wand.');
+      },
+      result(coverage, fallback) {
+        const preview = makeCanvas();
+        preview.width = pw;
+        preview.height = ph;
+        const pc = preview.getContext('2d');
+        const pixels = pc.createImageData(pw, ph);
+        for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
+        pc.putImageData(pixels, 0, 0);
+        finishSmart('Object selected.');
+        applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
+        // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+        smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
+        say(
+          selected
+            ? fallback
+              ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
+              : 'Object selected. Press V or hold Alt and drag it.'
+            : 'No pixels selected.',
+        );
+      },
+    },
+  );
 }
 function extractSelection(cut) {
   if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
@@ -1516,7 +1450,7 @@ function extractSelection(cut) {
   );
 }
 function liftSelection(cut) {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   let extracted;
   try {
     extracted = extractSelection(cut);
@@ -1540,7 +1474,7 @@ function textCanvas(metadata) {
 }
 async function editText(create) {
   await editTextLayer(create, {
-    busy: () => Boolean(gesture || loadingProject),
+    busy: () => Boolean(gesture || projectSession.loading),
     canEdit,
     currentText: () => activeLayer().text,
     layerRoom,
@@ -1680,7 +1614,7 @@ function moveKeyboard(e) {
   const rotate = key === '[' || key === ']';
   if (!arrow && !rotate) return false;
   e.preventDefault();
-  if (!canEdit() || loadingProject) return true;
+  if (!canEdit() || projectSession.loading) return true;
   const b = selectionBounds || transformBounds || layerBounds.get(activeLayer().canvas);
   if (!b) return true;
   const { start, end, handle, rotate: rotating } = keyboardTransform(b, key, e.shiftKey, e.ctrlKey || e.metaKey);
@@ -1715,7 +1649,7 @@ function runKeyboardTransform(g, end) {
   }
 }
 function centerMoveLayer() {
-  if (tool !== 'transform' || gesture || loadingProject || selected || !canEdit()) return;
+  if (tool !== 'transform' || gesture || projectSession.loading || selected || !canEdit()) return;
   const b = layerBounds.get(activeLayer().canvas);
   if (!b) return;
   const start = { x: b.x, y: b.y };
@@ -1834,7 +1768,7 @@ function applyPointTool(p) {
   );
 }
 function start(e) {
-  if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
+  if (gesture || projectSession.loading || (e.button !== 0 && e.button !== 1)) return;
   settleOpacity();
   flushView();
   trackClonePointer(e);
@@ -2142,7 +2076,7 @@ function shouldDeferTouch(e) {
   );
 }
 viewport.addEventListener('pointerdown', (e) => {
-  if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
+  if (projectSession.loading || (e.pointerType !== 'touch' && touches.size)) return;
   if (e.pointerType === 'touch') {
     if (gesture && !touches.has(gesture.pointerId)) return;
     const action = navigation.begin(
@@ -2261,7 +2195,7 @@ function deleteSelection() {
     say('Select an area before deleting.');
     return;
   }
-  if (!canEdit() || loadingProject) {
+  if (!canEdit() || projectSession.loading) {
     say('Select a visible, unlocked layer to edit.');
     return;
   }
@@ -2274,14 +2208,14 @@ function deleteSelection() {
   renderLayers();
 }
 function selectAll() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   applySelection((c) => {
     c.fillStyle = '#fff';
     c.fillRect(0, 0, mask.width, mask.height);
   }, 'replace');
 }
 function invert() {
-  if (gesture || loadingProject) return;
+  if (gesture || projectSession.loading) return;
   smartSelectionLayer = null;
   smartPickedLayer = null;
   smartRequest++;
@@ -2296,7 +2230,7 @@ function invert() {
 }
 function openFile(file, asLayer = false) {
   void importImageFile(file, asLayer, {
-    busy: () => Boolean(gesture || loadingProject),
+    busy: () => Boolean(gesture || projectSession.loading),
     generation: () => documentRevisions.generation,
     createUrl: (file) => URL.createObjectURL(file),
     revokeUrl: (url) => URL.revokeObjectURL(url),
@@ -2326,26 +2260,25 @@ function openFile(file, asLayer = false) {
     say,
   });
 }
-async function newImage() {
-  if (gesture || loadingProject) return;
-  const generation = documentRevisions.generation;
-  const fields = await requestEditorForm(document, canvasForm(maxPixels));
-  if (!fields || generation !== documentRevisions.generation || gesture || loadingProject) return;
-  const w = Number(fields.width),
-    h = Number(fields.height);
-  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > maxPixels || w > 8192 || h > 8192) {
-    say('Enter a valid size, up to 8 megapixels.');
-    return;
-  }
-  if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
-  if (generation !== documentRevisions.generation || gesture || loadingProject) return;
-  resetCanvas(w, h);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, w, h);
-  renderDocument();
-  renderLayers(true);
-  startRecent('Untitled ' + w + ' × ' + h);
-  void refreshRecoveryDrafts().catch(recoveryError);
+function newImage() {
+  return createBlankProject({
+    busy: () => Boolean(gesture || projectSession.loading),
+    generation: () => documentRevisions.generation,
+    requestSize: () => requestEditorForm(document, canvasForm(maxPixels)),
+    maxPixels,
+    confirmDiscard,
+    create(w, h, name) {
+      resetCanvas(w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      renderDocument();
+      renderLayers(true);
+      startRecent(name);
+    },
+    refreshRecent: refreshRecoveryDrafts,
+    recoveryError,
+    say,
+  });
 }
 let nativeAiDialog = $('aiDialog');
 const nativeAiEvents = new AbortController();
@@ -2374,7 +2307,7 @@ async function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 
   return crop;
 }
 function openAi(floating = false) {
-  if (gesture || touches.size || loadingProject || aiDialog.open) return;
+  if (gesture || touches.size || projectSession.loading || aiDialog.open) return;
   if (!canEdit()) {
     say('Select a visible, unlocked layer to edit.');
     return;
@@ -2769,7 +2702,8 @@ function closeUpscale() {
   upscaleDialog.close();
 }
 function openUpscale() {
-  if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
+  if (gesture || touches.size || projectSession.loading || exporter.isBusy() || aiDialog.open || upscaleDialog.open)
+    return;
   settleOpacity();
   space = false;
   setAltHeld(false);
@@ -2904,7 +2838,7 @@ const exporter = createExportController({
   image,
   makeCanvas,
   maxPixels,
-  busy: () => gesture || loadingProject,
+  busy: () => gesture || projectSession.loading,
   beforeOpen() {
     clonePointer = null;
     setAltHeld(false);
@@ -3006,11 +2940,7 @@ function toggleCloneSampling() {
 }
 function changeSmartMethod(method) {
   if (smartPending) cancelSmart();
-  else {
-    smartWorker?.terminate();
-    smartWorker = null;
-    smartSentKey = null;
-  }
+  else smartRecognition.cancel();
   say(method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.');
 }
 function selectSmartCoordinates() {

@@ -25,6 +25,8 @@ import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyImportOriginal } from './paint-browser-import-original.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyProjectSession } from './paint-browser-project-session.mjs';
+import { verifyRecoveryCheckpoint } from './paint-browser-recovery-checkpoint.mjs';
 import { verifyLargeHistory } from './paint-browser-large-history.mjs';
 import { verifyInputLatency } from './paint-browser-input-latency.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
@@ -174,6 +176,8 @@ try {
   await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
   await verifyRecoveryIdentity(browser, url);
+  await verifyProjectSession(browser, url);
+  await verifyRecoveryCheckpoint(browser, url);
   await verifyBrushFeather(browser, url);
   await verifyInputLatency(browser, url);
   await verifyLargeHistory(browser, url);

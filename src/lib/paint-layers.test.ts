@@ -73,7 +73,7 @@ describe('Paint selection interaction', () => {
     const layerCode = engine.slice(engine.indexOf('function selectLayer('), engine.indexOf('function moveLayer('));
     const context = {
       gesture: null,
-      loadingProject: false,
+      projectSession: { loading: false },
       layers: [{ id: 1 }, { id: 2 }],
       activeId: 1,
       selected: false,

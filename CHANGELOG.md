@@ -6,6 +6,7 @@
   reels in on high input, with bounded force and a native maximum cable
   length. Its two-stage teaching mission requires lowering and retrieving
   the load. Existing winches retain their behavior.
+- **Paint project recovery** project opening, saving, new canvases and original-state recovery now use typed lifecycle controllers. Corrupt or cancelled replacements preserve the current artwork and history, and a Recent-list refresh failure no longer misreports a successfully opened project. Smart Selection ignores late callbacks from cancelled jobs so they cannot stop a newer recognition request.
 
 - **Install Lumiere across devices** the Archon page lists the shared Windows launcher in all 9 languages.
 
