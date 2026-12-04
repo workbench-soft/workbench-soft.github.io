@@ -3,9 +3,11 @@ import { linkSignature } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
+import { getLevel } from './machine-levels.ts';
+import { hashMissionRules } from './machine-mission-rule-digest.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v29-w03-weld';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v30-w03-weld';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
@@ -48,13 +50,16 @@ export function decodeCheckpoint(value: unknown): RunCheckpoint | undefined {
 export async function blueprintHash(record: RoomRecord): Promise<string> {
   const parts = record.design.parts.map(partSignature);
   const links = record.design.links.map(linkSignature);
-  const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links]));
+  const level = getLevel(record.level);
+  if (!level && record.level !== -1) throw Error('Unknown checkpoint mission');
+  const rules = level ? await hashMissionRules(level) : null;
+  const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links, rules]));
   const hash = await crypto.subtle.digest('SHA-256', input);
   return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
 }
 
 export async function matchesCheckpoint(checkpoint: RunCheckpoint, record: RoomRecord): Promise<boolean> {
-  if (record.won || checkpoint.revision !== record.rev) return false;
+  if (record.won || checkpoint.engine !== REPLAY_ENGINE || checkpoint.revision !== record.rev) return false;
   if (
     checkpoint.switchEvents?.some(
       (event) => !record.design.parts.some((part) => part.id === event.partId && part.kind === 'manualSwitch'),

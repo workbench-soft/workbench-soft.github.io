@@ -184,9 +184,17 @@ reset priority SET/RESET, поля с фиксированными профил�
 Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
 Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 [Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
-Проверка live production на реальном устройстве
-не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
-последних runtime изменений.
+PR #628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
+[production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216846078/job/144648495753)
+успешно проверил реальный Games Worker после deployment #622: новая
+изолированная комната, два браузерных клиента, питание двигателя,
+live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
+Физические мобильные устройства и независимая ручная приёмка остаются
+непроверенными; эмуляция мобильного браузера их не заменяет.
+Аудит текущего кода также выявил незавершённые pneumatic source/valve/cylinder,
+магнитное отталкивание и воздушный шар из scope W04/M03.
+Они требуют физических взаимодействий, миссий, визуализации и тестов.
+W04 остаётся PARTIAL до реализации этих семейств и финальной приёмки.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
@@ -351,6 +359,18 @@ Cumulative main Games / Pages runs passed:
 - #711: 47235027360 / 47235027336.
 - #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
 
+Further confirmed main merges and deployments:
+
+- #731: initial-placement role zones and two-role reference;
+  merge `7d4bdfb5bd18cd5a395cd1ac507974bb67680437`.
+  PR Games / browser: 47242651664 / 47242651528.
+  Main Games / Pages: 47244056713 / 47244056611.
+- #749: smoke architecture regression fixed; main Games / Pages
+  47243148322 / 47243148375.
+- #757: gameplay-rule-bound checkpoints and replay engine v29;
+  merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
+  Main Games / Pages: 47244435285 / 47244435057.
+
 Acceptance and ownership boundaries:
 
 - M01: versioned catalog metadata, native collision geometry, typed ports,
@@ -375,7 +395,7 @@ Acceptance and ownership boundaries:
   now have authoritative acceptance tests using player UUIDs; roles
   also resolve in exact contact/powered routes. V3 low-input evidence
   and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles remain unsupported. Measured directed rotational power
+  editable roles bind to distinct initial placement zones (#731). Measured directed rotational power
   is available for gear/belt axle evidence with isolated V4 diagnostics;
   linear power measurement is not implemented.
   Legacy kind-based goals still exist. Their migration
@@ -387,8 +407,9 @@ Acceptance and ownership boundaries:
   dependent on W06/W12.
 - W09/W10: parameter signatures, edit envelopes, room/backup schemas
   and checkpoint compatibility share validation and tested roundtrips.
-  Authored progress identity is not a persisted credit migration or
-  historical solver implementation. Integrate with durable progress.
+  Checkpoints bind gameplay rules and engine version (#757); incompatible
+  paused runs restart with the saved blueprint retained. Historical solver
+  execution is not implemented. Durable progress integration remains open.
 - Production: the cumulative workflow runs above passed; manual
   production/device acceptance and final cumulative deployment
   remain unverified.
@@ -403,7 +424,7 @@ and relevant integration/production acceptance are verified.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
+| W04   | PARTIAL | Pneumatics, repulsion, balloon; manual/device acceptance            |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |

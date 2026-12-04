@@ -1,76 +1,53 @@
-import { runInNewContext } from 'node:vm';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { engine } from './viewport-fixture';
 import { shouldDeferPointerAction } from './engine/pointer-input';
+import { transformFramePresentation } from './engine/transform-frame';
 
 describe('Paint viewport overlays and touch routing', () => {
   it('positions transform controls in screen coordinates without repainting a canvas', () => {
-    const attributes = new Set<string>();
-    const frame = {
-      hidden: true,
-      style: {},
-      toggleAttribute(name: string, force: boolean) {
-        if (force) attributes.add(name);
-        else attributes.delete(name);
-        return force;
-      },
-    };
-    const code = engine.slice(
-      engine.indexOf('function refreshTransformFrame()'),
-      engine.indexOf('function renderOverlay()'),
-    );
-    const api = runInNewContext(
-      `
-      let tool = 'transform', zoom = 1, gesture = null, touchNavigation = false, selected = false;
-      const selectionBounds = null;
-      const transformBounds = { x: 10, y: 20, w: 60, h: 30 };
-      ${code}
-      ({ refreshTransformFrame, setZoom: (value) => { zoom = value; },
-        setNavigation: (value) => { touchNavigation = value; } });
-      `,
-      { $: () => frame, image: { width: 960, height: 600 }, canEdit: () => true, setPropertyButton: () => {} },
-    );
-    api.refreshTransformFrame();
-    expect(attributes.has('data-smart-picked')).toBe(false);
-    expect(frame).toMatchObject({ hidden: false, style: { left: '10px', top: '20px', width: '60px', height: '30px' } });
-    api.setZoom(8);
-    api.refreshTransformFrame();
-    expect(frame).toMatchObject({
+    const bounds = { x: 10, y: 20, w: 60, h: 30 };
+    const at = (zoom: number, navigating = false) =>
+      transformFramePresentation(bounds, false, 'transform', navigating, zoom, 960, 600, 0);
+    expect(at(1)).toMatchObject({
+      hidden: false,
+      style: { left: '10px', top: '20px', width: '60px', height: '30px' },
+    });
+    expect(at(8)).toMatchObject({
       hidden: false,
       style: { left: '80px', top: '160px', width: '480px', height: '240px' },
     });
-    api.setNavigation(true);
-    api.refreshTransformFrame();
-    expect(frame.hidden).toBe(true);
+    expect(at(8, true)).toMatchObject({ hidden: true, style: null });
+  });
+
+  it('keeps selected smart object frames visible and identifies off-canvas bounds', () => {
+    const bounds = { x: -60, y: 0, w: 50, h: 30 };
+    expect(transformFramePresentation(bounds, true, 'smart', false, 1, 960, 600, 0.5)).toMatchObject({
+      hidden: false,
+      offCanvas: true,
+      style: { transform: 'rotate(0.5rad)' },
+    });
+    expect(transformFramePresentation(bounds, false, 'smart', false, 1, 960, 600, 0)).toMatchObject({
+      hidden: true,
+      style: null,
+    });
   });
 
   it('starts corner drags immediately instead of treating them as deferred taps', () => {
-    const code = engine.slice(
-      engine.indexOf('function shouldDeferTouch(e)'),
-      engine.indexOf('function pinchMetrics()'),
-    );
-    const api = runInNewContext(
-      `
-      let tool = 'wand', space = false, sampling = false;
-      ${code}
-      ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; }, setSampling: (value) => { sampling = value; } });
-      `,
-      { stage: { contains: () => true }, shouldDeferPointerAction },
-    );
-    const tap = { target: { closest: () => null } };
-    const corner = { target: { closest: () => ({}) } };
-    expect(api.shouldDeferTouch(tap)).toBe(true);
-    expect(api.shouldDeferTouch(corner)).toBe(false);
-    api.setTool('smart');
-    expect(api.shouldDeferTouch(corner)).toBe(false);
-    api.setTool('text');
-    expect(api.shouldDeferTouch(tap)).toBe(true);
-    api.setSpace(true);
-    expect(api.shouldDeferTouch(tap)).toBe(false);
-    api.setSpace(false);
-    api.setTool('clone');
-    expect(api.shouldDeferTouch({ ...tap, altKey: true })).toBe(false);
-    api.setSampling(true);
-    expect(api.shouldDeferTouch(tap)).toBe(true);
+    expect(shouldDeferPointerAction(true, false, false, 'wand', false)).toBe(true);
+    expect(shouldDeferPointerAction(true, true, false, 'wand', false)).toBe(false);
+    expect(shouldDeferPointerAction(true, true, false, 'smart', false)).toBe(false);
+    expect(shouldDeferPointerAction(true, false, false, 'text', false)).toBe(true);
+    expect(shouldDeferPointerAction(true, false, true, 'text', false)).toBe(false);
+    expect(shouldDeferPointerAction(true, false, false, 'clone', false)).toBe(false);
+    expect(shouldDeferPointerAction(true, false, false, 'clone', true)).toBe(true);
+  });
+
+  it('keeps transform frame runtime synchronized with TypeScript', () => {
+    const source = readFileSync(new URL('./engine/transform-frame.ts', import.meta.url), 'utf8');
+    const runtime = readFileSync(new URL('../../public/paint/modules/transform-frame.js', import.meta.url), 'utf8');
+    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+    expect(compile(runtime)).toBe(compile(source));
   });
 });

@@ -59,7 +59,7 @@ export function authoredMissionIssue(puzzle: Authored): string | undefined {
   if (!bounded(level.budget) || level.parts.length + solution.length > LIMIT) return 'invalid part budget';
   if (!level.goals.length || level.goals.length > LIMIT) return 'invalid goals';
   if (level.completion !== undefined && level.completion !== 'accumulate') return 'invalid completion policy';
-  for (const limit of [level.wires, level.transmissions, level.ropes, level.springs]) {
+  for (const limit of [level.wires, level.transmissions, level.ropes, level.springs, level.welds]) {
     if (limit !== undefined && !bounded(limit)) return 'invalid connection budget';
   }
   const ids = new Set<string>();

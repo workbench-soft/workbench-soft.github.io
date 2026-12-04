@@ -10,6 +10,7 @@ import {
 import { createProjectEncoder } from './modules/project-encoding.js';
 import { createAutosaveController } from './modules/autosave-controller.js';
 import { decodeProjectState } from './modules/project-decoding.js';
+import { loadProjectHistory } from './modules/project-history-loader.js';
 import { createRecentPanel } from './modules/recent-panel.js';
 import { createRecoveryView } from './modules/recovery-view.js';
 import { flood } from './modules/flood-fill.js';
@@ -17,39 +18,51 @@ import { fillPatch, sampledColor } from './modules/paint-fill.js';
 import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
 import { createModelStore } from './modules/model-store.js';
 import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
-import { previewSelectionResize } from './modules/selection-resize.js';
+import { captureSelectionRaster, previewSelectionResize } from './modules/selection-resize.js';
+import { eraseSelectedPixels, invertSelectionPixels } from './modules/selection-lifecycle.js';
 import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
+import { renderTextSurface, editTextLayer } from './modules/text-lifecycle.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
 import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
+import { resizeDocumentSurfaces, restoreDocument, resetDocument } from './modules/document-lifecycle.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
-import { pickMoveLayer, transformText } from './modules/layer-transform.js';
+import { pickMoveLayer } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
-import { transformGeometry } from './modules/transform-geometry.js';
-import { translationRegion } from './modules/transform-region.js';
-import { createRasterTransformCache, composeAffine } from './modules/raster-transform-source.js';
+import { updateLayerTransform } from './modules/transform-update.js';
+import { transformFramePresentation } from './modules/transform-frame.js';
+import { finishLayerTransform } from './modules/transform-lifecycle.js';
+import { createRasterTransformCache } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
-import { drawRasterTransform } from './modules/raster-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
-import { strokeRegion, unionRegion } from './modules/dirty-region.js';
+import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
-import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
+import { pressureSegments } from './modules/stroke-pressure.js';
+import { beginDrawingGesture } from './modules/drawing-start.js';
+import { gestureStartRoute, canStartMaskGesture, shouldStartPan } from './modules/gesture-start-routing.js';
+import { drawingSamples, gestureCommitRegion } from './modules/drawing-gesture.js';
+import { finishDrawingGesture, changedSelectionBounds } from './modules/gesture-finalization.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
-import { createTouchTracker, shouldDeferPointerAction, exceedsTouchSlop } from './modules/pointer-input.js';
-import { projectHoverPoint, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
+import { createTouchTracker, shouldDeferPointerAction } from './modules/pointer-input.js';
+import { createTouchNavigation } from './modules/touch-navigation.js';
+import { projectHoverPoint, hasPointerOffset } from './modules/axis-hover.js';
+import { routePointerMovement } from './modules/pointer-movement.js';
 import {
   directionalPoint as projectDirection,
   incrementalDrag,
   initializeDragModifiers as initializeGestureModifiers,
   refreshDragModifiers as refreshGestureModifiers,
 } from './modules/gesture-modifiers.js';
-import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
+import { aiSelectionBounds, samePixels } from './modules/pixel-blending.js';
+import { planInpaintCrop, applyInpaintPatch } from './modules/inpaint-crop.js';
+import { requestGeminiInpaint } from './modules/inpaint-transport.js';
+import { createInpaintRequest, assertInpaintTarget } from './modules/inpaint-transaction.js';
 import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
   beginMaskGesture,
@@ -62,9 +75,12 @@ import {
 import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
+import { runRepairWorker } from './modules/repair-worker.js';
 import { upscalePlan } from './modules/upscale-plan.js';
+import { startNeuralUpscaleWorker } from './modules/neural-upscale-worker.js';
 import { extendTransparentRgb } from './modules/upscale-alpha.js';
 import { historyShortcut } from './modules/history-shortcut.js';
+import { modifiedKeyboardCommand, keyboardPanDelta, isGestureModifier } from './modules/keyboard-commands.js';
 import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
 import { publishFileCommandPort } from './modules/file-command-port.js';
 import { publishViewportPort } from './modules/viewport-command-port.js';
@@ -81,15 +97,19 @@ import { requestEditorForm, canvasForm, textForm } from './modules/editor-forms.
 import { patchLayer, toggleLayer, moveLayer as reorderLayer, insertLayer, deleteLayer } from './modules/layer-stack.js';
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
 import { extractManualObject } from './modules/selection-move.js';
+import { extractSelectionLayer } from './modules/selection-extraction.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
+import { smartPromptGeometry, dispatchSmartReply } from './modules/smart-worker-dispatch.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
 import { selectionPath, shape } from './modules/drawing-paths.js';
+import { renderGesturePreview } from './modules/gesture-preview.js';
 import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
+import { createViewScheduler, createViewChanges } from './modules/view-scheduler.js';
 import { constrainViewport, zoomViewport, fitViewportGeometry, imagePoint } from './modules/viewport-geometry.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
@@ -103,7 +123,7 @@ import {
   modelDownloadFeedback,
 } from './modules/upscale-model-view.js';
 import { downloadBlob } from './modules/download-blob.js';
-import { fitImportedLayer, canRetainImportedSource } from './modules/import-geometry.js';
+import { importImageFile } from './modules/image-import.js';
 import { createEditorStatus } from './modules/editor-status.js';
 const $ = (id) => document.getElementById(id);
 const editorStatus = createEditorStatus((id, message) => {
@@ -167,7 +187,6 @@ let tool = 'brush',
   zoom = 1,
   viewX = 0,
   viewY = 0,
-  viewFrame = 0,
   fitMode = true,
   selected = false,
   selectionBounds = null,
@@ -188,7 +207,7 @@ const viewportMotion = createViewportMotion({
   move: (dx, dy) => {
     const x = viewX,
       y = viewY;
-    panTo(x + dx, y + dy, !gesture && !touchNavigation);
+    panTo(x + dx, y + dy, !gesture && !navigation.navigating);
     return { x: viewX - x, y: viewY - y };
   },
 });
@@ -201,14 +220,11 @@ const hoverLock = { axis: null };
 const touches = createTouchTracker();
 const history = createHistory();
 const resizeHistory = history.resized;
-let pinch = null;
-let touchNavigation = false;
-let pendingTouch = null;
+const navigation = createTouchNavigation(touches);
 let viewportWidth = 0;
 let viewportHeight = 0;
-let renderedZoom = 0;
-let renderedWidth = 0;
-let renderedHeight = 0;
+const viewChanges = createViewChanges();
+const viewScheduler = createViewScheduler(requestAnimationFrame, cancelAnimationFrame, paintView);
 let wheelMode = 'zoom';
 let wheelAxis = null;
 let lastWheelAt = -Infinity;
@@ -655,16 +671,10 @@ async function openProject(file, draftId = null) {
   if (gesture || loadingProject) return;
   loadingProject = true;
   try {
-    if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
-    const record = draftId ? await recoveryRequest('readonly', (store) => store.get(draftId)) : null;
-    const project = draftId ? record?.project : JSON.parse(await file.text());
-    const pixels = new Map();
-    const current = await decodeRecoveryState(project, draftId, pixels);
-    const baseline = record?.baseline ? await decodeRecoveryState(record.baseline, draftId, pixels) : current;
-    const past = [];
-    const next = [];
-    for (const entry of (record?.undo || []).slice(-25)) past.push(await decodeRecoveryState(entry, draftId, pixels));
-    for (const entry of (record?.redo || []).slice(-25)) next.push(await decodeRecoveryState(entry, draftId, pixels));
+    const { record, current, baseline, past, next } = await loadProjectHistory(file, draftId, {
+      readDraft: (id) => recoveryRequest('readonly', (store) => store.get(id)),
+      decode: decodeRecoveryState,
+    });
     if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
     resetCanvas(current.width, current.height);
     restore(current);
@@ -717,67 +727,80 @@ function remember(before) {
   refreshDirtyState();
 }
 function resetCanvas(w, h) {
-  autosave.reset();
-  recoveryId = makeProjectId();
-  originalState = null;
-  projectName = 'Untitled';
-  recoveryView.update({ canReset: false });
-  documentRevisions.reset();
-  for (const c of [image, overlay, layer, mask, snapshot]) {
-    c.width = w;
-    c.height = h;
-  }
-  opacityEdit = null;
-  layers = [newLayer('Background')];
-  activeId = layers[0].id;
-  bindActive();
+  resetDocument(w, h, {
+    resetRecovery() {
+      autosave.reset();
+      recoveryId = makeProjectId();
+      originalState = null;
+      projectName = 'Untitled';
+      recoveryView.update({ canReset: false });
+    },
+    resetRevision: documentRevisions.reset,
+    resize: resizeSurfaces,
+    resetOpacity() {
+      opacityEdit = null;
+    },
+    createBackground() {
+      layers = [newLayer('Background')];
+      activeId = layers[0].id;
+      bindActive();
+    },
+    clearSelection: clearSelectionState,
+    resetClone: resetCloneState,
+    updateGuide,
+    resetHistory: history.reset,
+    refreshHistory,
+    markSaved,
+    renderDocument,
+    renderLayers,
+    renderOverlay,
+    fit,
+  });
+}
+function resizeSurfaces(w, h) {
+  resizeDocumentSurfaces([image, overlay, layer, mask, snapshot], w, h);
+}
+function clearSelectionState() {
   selected = false;
   selectionBounds = null;
   smartSelectionLayer = null;
   smartPickedLayer = null;
+}
+function resetCloneState() {
   source = null;
   sampling = false;
-  updateGuide();
-  history.reset();
-  refreshHistory();
-  markSaved();
-  renderDocument();
-  renderLayers();
-  renderOverlay();
-  fit();
 }
 function restore(state) {
-  const sizeChanged = image.width !== state.width || image.height !== state.height;
-  if (sizeChanged) {
-    for (const c of [image, overlay, layer, mask, snapshot]) {
-      c.width = state.width;
-      c.height = state.height;
-    }
-    selected = false;
-    selectionBounds = null;
-    smartSelectionLayer = null;
-    smartPickedLayer = null;
-  }
-  smartPickedLayer = null;
-  documentRevisions.restore(state.revision);
-  layers = state.layers.slice();
-  for (const item of layers) {
-    if (item.text) {
+  restoreDocument(state, {
+    size: () => image,
+    resize: resizeSurfaces,
+    clearSelection: clearSelectionState,
+    clearPickedObject() {
+      smartPickedLayer = null;
+    },
+    restoreRevision: documentRevisions.restore,
+    replaceLayers(next) {
+      layers = next;
+    },
+    restoreTextBounds(item) {
       textBounds.remember(item.canvas, item.text);
       layerBounds.invalidate(item.canvas);
-    }
-  }
-  activeId = state.activeId;
-  bindActive();
-  source = null;
-  sampling = false;
-  updateGuide();
-  renderDocument();
-  renderLayers();
-  if (tool === 'transform') transformBounds = layerBounds.get(activeLayer().canvas);
-  renderOverlay();
-  if (sizeChanged) fit();
-  refreshDirtyState();
+    },
+    activate(id) {
+      activeId = id;
+      bindActive();
+    },
+    resetClone: resetCloneState,
+    updateGuide,
+    renderDocument,
+    renderLayers,
+    refreshTransform() {
+      if (tool === 'transform') transformBounds = layerBounds.get(activeLayer().canvas);
+    },
+    renderOverlay,
+    fit,
+    refreshDirtyState,
+  });
 }
 function undo() {
   if (gesture || loadingProject) return;
@@ -811,16 +834,13 @@ function constrainView() {
   viewY = next.y;
 }
 function paintView() {
-  viewFrame = 0;
-  const sizeChanged = renderedWidth !== image.width || renderedHeight !== image.height;
+  const { sizeChanged, zoomChanged } = viewChanges(image.width, image.height, zoom);
   if (sizeChanged) {
     $('rasterSurface').style.width = image.width + 'px';
     $('rasterSurface').style.height = image.height + 'px';
     editorStatus.set('dimensions', image.width + ' × ' + image.height + ' px');
-    renderedWidth = image.width;
-    renderedHeight = image.height;
   }
-  if (renderedZoom !== zoom || sizeChanged) {
+  if (zoomChanged) {
     stage.style.width = image.width * zoom + 'px';
     stage.style.height = image.height * zoom + 'px';
     viewportCommandPort?.setView(zoom, wheelMode);
@@ -832,7 +852,6 @@ function paintView() {
     $('rasterSurface').style.transform = 'scale(' + zoom + ')';
     $('rasterSurface').dataset.pixels = String(zoom >= 4);
     stage.dataset.enlarged = String(zoom >= 2);
-    renderedZoom = zoom;
   }
   stage.style.transform = 'translate3d(' + viewX + 'px, ' + viewY + 'px, 0)';
   refreshSmartCursor();
@@ -856,14 +875,13 @@ function clearManualGuides() {
   say('Guides cleared.');
 }
 function scheduleView() {
-  if (!viewFrame) viewFrame = requestAnimationFrame(paintView);
+  viewScheduler.schedule();
 }
 function flushView() {
-  if (viewFrame) cancelAnimationFrame(viewFrame);
-  paintView();
+  viewScheduler.flush();
 }
 function setZoom(z, anchor = viewCenter(), destination = anchor) {
-  if (gesture || (touchNavigation && !pinch) || !Number.isFinite(z)) return;
+  if (gesture || (navigation.navigating && !navigation.pinch) || !Number.isFinite(z)) return;
   viewportMotion.stop();
   const next = zoomViewport({ x: viewX, y: viewY }, zoom, z, anchor, destination);
   if (!next) return;
@@ -986,7 +1004,7 @@ function refreshCloneIndicators(updateHandles = true) {
       : null;
   const p = raw && ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.last : (hover ?? raw);
   const inside = p && p.x >= 0 && p.y >= 0 && p.x < image.width && p.y < image.height;
-  const panning = space || gesture?.kind === 'pan' || touchNavigation;
+  const panning = space || gesture?.kind === 'pan' || navigation.navigating;
   cursor.hidden = !inside || panning || !!hover;
   anchor.hidden = !active || !source;
   const diameter = ['clone', 'inpaintBrush'].includes(gesture?.kind) ? gesture.width : value('size');
@@ -1019,7 +1037,7 @@ function refreshCloneIndicators(updateHandles = true) {
     axisCursor.style.width = diameter + 'px';
     axisCursor.style.height = diameter + 'px';
   }
-  const moving = gesture?.kind === 'pan' || touchNavigation;
+  const moving = gesture?.kind === 'pan' || navigation.navigating;
   viewport.style.cursor = !axisCursor.hidden ? 'none' : moving ? 'grabbing' : 'grab';
   if (!axisCursor.hidden || !cursor.hidden) stage.style.cursor = 'none';
   else if (moving) stage.style.cursor = 'grabbing';
@@ -1157,7 +1175,7 @@ function refreshSelectionHandles() {
   handles.hidden =
     !b ||
     !(selections.has(tool) || ['wand', 'smart', 'inpaint'].includes(tool)) ||
-    touchNavigation ||
+    navigation.navigating ||
     (!!gesture && !['resize', 'inpaintMaskTransform'].includes(gesture.kind));
   if (handles.hidden) return;
   for (const handle of handles.querySelectorAll('[data-corner]')) {
@@ -1169,17 +1187,7 @@ function refreshSelectionHandles() {
 function startResize(e, p, corner) {
   if (!selectionBounds || !canEdit()) return;
   const b = selectionBounds;
-  const pixels = makeCanvas();
-  const stencil = makeCanvas();
-  for (const c of [pixels, stencil]) {
-    c.width = b.w;
-    c.height = b.h;
-  }
-  stencil.getContext('2d').drawImage(mask, -b.x, -b.y);
-  const pc = pixels.getContext('2d');
-  pc.drawImage(activeLayer().canvas, -b.x, -b.y);
-  pc.globalCompositeOperation = 'destination-in';
-  pc.drawImage(stencil, 0, 0);
+  const { pixels, stencil } = captureSelectionRaster(makeCanvas, activeLayer().canvas, mask, b);
   const documentBefore = prepareEdit();
   replaceActive({ text: null });
   gesture = {
@@ -1251,16 +1259,20 @@ function refreshTransformFrame() {
       ? gesture.bounds
       : selectionBounds || transformBounds;
   frame.toggleAttribute('data-smart-picked', picked);
-  const offCanvas = b && (b.x + b.w <= 0 || b.y + b.h <= 0 || b.x >= image.width || b.y >= image.height);
-  frame.toggleAttribute('data-offcanvas', Boolean(offCanvas));
+  const presentation = transformFramePresentation(
+    b,
+    picked,
+    tool,
+    navigation.navigating,
+    zoom,
+    image.width,
+    image.height,
+    gesture?.kind === 'transform' ? gesture.angle || 0 : 0,
+  );
+  frame.toggleAttribute('data-offcanvas', presentation.offCanvas);
   setPropertyButton('centerMoveLayer', { disabled: !b || !canEdit() || selected || Boolean(gesture) });
-  frame.hidden = (!picked && tool !== 'transform') || !b || touchNavigation;
-  if (frame.hidden) return;
-  frame.style.left = b.x * zoom + 'px';
-  frame.style.top = b.y * zoom + 'px';
-  frame.style.width = b.w * zoom + 'px';
-  frame.style.height = b.h * zoom + 'px';
-  frame.style.transform = 'rotate(' + (gesture?.kind === 'transform' ? gesture.angle || 0 : 0) + 'rad)';
+  frame.hidden = presentation.hidden;
+  if (presentation.style) Object.assign(frame.style, presentation.style);
 }
 function renderOverlay() {
   oc.clearRect(0, 0, overlay.width, overlay.height);
@@ -1399,11 +1411,7 @@ function smartSelect(p, mode) {
     layerId === activeId &&
     ['smart', 'transform'].includes(tool) &&
     !gesture;
-  const scale = Math.min(1, 1024 / Math.max(w, h));
-  const pw = Math.max(1, Math.round(w * scale));
-  const ph = Math.max(1, Math.round(h * scale));
-  const x = Math.min(pw - 1, Math.floor((p.x * pw) / w));
-  const y = Math.min(ph - 1, Math.floor((p.y * ph) / h));
+  const { pw, ph, x, y } = smartPromptGeometry(p, w, h);
   function failed(message) {
     smartWorker?.terminate();
     smartWorker = null;
@@ -1422,48 +1430,40 @@ function smartSelect(p, mode) {
       failed(event.message || 'Could not load the local AI model.');
     };
     smartWorker.onmessage = ({ data }) => {
-      if (data.id !== id || !valid()) return;
-      if (data.phase) {
-        const phases = {
-          loading: 'Loading local AI model…',
-          encoding: 'Analyzing image…',
-          decoding: 'Finding object outline…',
-        };
-        const message = phases[data.phase];
-        if (message) {
+      dispatchSmartReply(data, id, valid(), pw, ph, {
+        progress(message) {
           propertyPresentation.setSmartProgress(message);
           say(message);
-        }
-        return;
-      }
-      if (data.error) {
-        smartSentKey = null;
-        finishSmart('Recognition failed. Try again.');
-        say('Smart selection: ' + data.error + ' Try again or use Magic Wand.');
-        return;
-      }
-      if (data.w !== pw || data.h !== ph || data.mask?.length !== pw * ph) {
-        failed('Unexpected mask size.');
-        return;
-      }
-      const preview = makeCanvas();
-      preview.width = pw;
-      preview.height = ph;
-      const pc = preview.getContext('2d');
-      const pixels = pc.createImageData(pw, ph);
-      for (let i = 0; i < data.mask.length; i++) pixels.data[i * 4 + 3] = data.mask[i];
-      pc.putImageData(pixels, 0, 0);
-      finishSmart('Object selected.');
-      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
-      // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-      smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
-      say(
-        selected
-          ? data.fallback
-            ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-            : 'Object selected. Press V or hold Alt and drag it.'
-          : 'No pixels selected.',
-      );
+        },
+        error(message) {
+          smartSentKey = null;
+          finishSmart('Recognition failed. Try again.');
+          say('Smart selection: ' + message + ' Try again or use Magic Wand.');
+        },
+        invalidMask() {
+          failed('Unexpected mask size.');
+        },
+        result(coverage, fallback) {
+          const preview = makeCanvas();
+          preview.width = pw;
+          preview.height = ph;
+          const pc = preview.getContext('2d');
+          const pixels = pc.createImageData(pw, ph);
+          for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
+          pc.putImageData(pixels, 0, 0);
+          finishSmart('Object selected.');
+          applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
+          // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+          smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
+          say(
+            selected
+              ? fallback
+                ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
+                : 'Object selected. Press V or hold Alt and drag it.'
+              : 'No pixels selected.',
+          );
+        },
+      });
     };
     const method = advancedValue('smartMethod');
     clearTimeout(smartTimeout);
@@ -1496,38 +1496,33 @@ function smartSelect(p, mode) {
 }
 function extractSelection(cut) {
   if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
-  const original = activeLayer();
-  const refine = smartSelectionLayer === activeId;
-  const solid = cut && advancedValue('liftFill');
-  const extracted = refine
-    ? extractSmartObject(original.canvas, mask, selectionBounds, makeCanvas)
-    : extractManualObject(original.canvas, mask, selectionBounds, makeCanvas, cut);
-  if (!extracted.count) return null;
-  const { bounds, pixels, coverage, object, background } = extracted;
-  const { x, y, w, h } = bounds;
-  const before = cut ? prepareEdit() : documentState();
-  const origin = original.objectSourceKey || makeProjectId();
-  const item = {
-    ...newLayer(original.name + ' selection'),
-    opacity: original.opacity,
-    blend: original.blend,
-    objectLayer: true,
-    objectOrigin: origin,
-  };
-  item.canvas.getContext('2d').putImageData(new ImageData(object, w, h), x, y);
-  if (cut) {
-    if (solid) {
-      fillSelectionPixels(pixels.data, coverage.data, advancedValue('liftColor'));
-    } else pixels.data.set(background);
-    ctx.putImageData(pixels, x, y);
-    replaceActive({ text: null, objectSourceKey: origin });
-  } else replaceActive({ objectSourceKey: origin });
-  layers = insertLayer(layers, activeId, item);
-  activeId = item.id;
-  bindActive();
-  source = null;
-  sampling = false;
-  return { before, item, bounds };
+  return extractSelectionLayer(
+    cut,
+    smartSelectionLayer === activeId,
+    cut && advancedValue('liftFill'),
+    selectionBounds,
+    activeLayer(),
+    {
+      extractSmart: (canvas, bounds) => extractSmartObject(canvas, mask, bounds, makeCanvas),
+      extractManual: (canvas, bounds, cut) => extractManualObject(canvas, mask, bounds, makeCanvas, cut),
+      prepareEdit,
+      documentState,
+      makeProjectId,
+      newLayer,
+      writeObject(canvas, pixels, w, h, x, y) {
+        canvas.getContext('2d').putImageData(new ImageData(pixels, w, h), x, y);
+      },
+      fillPixels: (pixels, coverage) => fillSelectionPixels(pixels, coverage, advancedValue('liftColor')),
+      writeBackground: (pixels, x, y) => ctx.putImageData(pixels, x, y),
+      replaceActive,
+      insertAndActivate(item) {
+        layers = insertLayer(layers, activeId, item);
+        activeId = item.id;
+        bindActive();
+      },
+      resetClone: resetCloneState,
+    },
+  );
 }
 function liftSelection(cut) {
   if (gesture || loadingProject) return;
@@ -1550,58 +1545,41 @@ function liftSelection(cut) {
   say(cut ? 'Object lifted and background repaired. Drag to move.' : 'Object copied to its own layer.');
 }
 function textCanvas(metadata) {
-  const canvas = makeCanvas();
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const c = canvas.getContext('2d');
-  c.translate(metadata.x, metadata.y);
-  if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
-  else c.scale(metadata.sx, metadata.sy);
-  c.font = textFont(metadata);
-  c.fillStyle = metadata.color;
-  c.textBaseline = 'top';
-  metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
-  textBounds.remember(canvas, metadata);
-  return canvas;
+  return renderTextSurface(metadata, image.width, image.height, makeCanvas, textFont, textBounds.remember);
 }
 async function editText(create) {
-  if (gesture || loadingProject || (!create && (!canEdit() || !activeLayer().text))) return;
-  if (create && !layerRoom()) return;
-  const previous = create
-    ? {
-        value: '',
-        font: 'sans-serif',
-        size: 48,
-        color: toolValue('color'),
-        x: image.width / 4,
-        y: image.height / 4,
-        sx: 1,
-        sy: 1,
-      }
-    : activeLayer().text;
-  const generation = documentRevisions.generation;
-  const targetId = activeId;
-  const fields = await requestEditorForm(document, textForm(previous));
-  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId)
-    return;
-  if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
-  const { value, font } = fields;
-  if (!value.trim()) return;
-  const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size: Number(fields.size) };
-  if (!validText(metadata)) {
-    say('Invalid text or font size.');
-    return;
-  }
-  changeLayers(() => {
-    const canvas = textCanvas(metadata);
-    if (create) {
-      const item = { ...newLayer(value.trim().slice(0, 40)), canvas, text: metadata };
-      layers = insertLayer(layers, activeId, item);
-      activeId = item.id;
-    } else replaceActive({ canvas, text: metadata });
+  await editTextLayer(create, {
+    busy: () => Boolean(gesture || loadingProject),
+    canEdit,
+    currentText: () => activeLayer().text,
+    layerRoom,
+    defaultText: () => ({
+      value: '',
+      font: 'sans-serif',
+      size: 48,
+      color: toolValue('color'),
+      x: image.width / 4,
+      y: image.height / 4,
+      sx: 1,
+      sy: 1,
+    }),
+    generation: () => documentRevisions.generation,
+    activeId: () => activeId,
+    request: (previous) => requestEditorForm(document, textForm(previous)),
+    validText,
+    commit(metadata, create) {
+      changeLayers(() => {
+        const canvas = textCanvas(metadata);
+        if (create) {
+          const item = { ...newLayer(metadata.value.trim().slice(0, 40)), canvas, text: metadata };
+          layers = insertLayer(layers, activeId, item);
+          activeId = item.id;
+        } else replaceActive({ canvas, text: metadata });
+      });
+    },
+    chooseTransform: () => choose('transform'),
+    say,
   });
-  choose('transform');
-  say('Editable text layer. Use Edit text layer to change the wording or font.');
 }
 function smartMoveSource() {
   if (selected && smartSelectionLayer === activeId) return activeId;
@@ -1693,63 +1671,23 @@ function applyTransformSnap(g, next, bypass) {
   return b;
 }
 function moveTransform(g, p, preserve, bypass) {
-  if (g.layerId !== activeId || g.blocked) return;
-  const dx = p.x - g.start.x;
-  const dy = p.y - g.start.y;
-  if (!g.documentBefore && !g.keyboard && Math.hypot(dx, dy) * zoom < 2) return;
-  const next = transformGeometry(g, p, preserve, image.width, image.height, (bounds) =>
-    applyTransformSnap(g, bounds, preserve || bypass || g.keyboard),
-  );
-  alignment.guides(advancedValue('guidesEnabled') ? g.snapGuides : null, zoom);
-  if (!g.documentBefore && !next.changed) return;
-  if (g.matrix?.every((value, i) => value === next.matrix[i])) return;
-  if (!g.documentBefore) {
-    if (g.pendingSelection) {
-      let extracted;
-      try {
-        extracted = extractSelection(true);
-      } catch (error) {
-        g.blocked = true;
-        say('Could not repair the selected object: ' + error.message);
-        return;
-      }
-      if (!extracted) {
-        g.blocked = true;
-        say('Could not separate the selected object.');
-        return;
-      }
-      g.documentBefore = extracted.before;
-      g.layerId = activeId;
-      g.sourceCanvas = extracted.item.canvas;
-      g.sourceBounds = extracted.bounds;
-      prepareEdit();
-    } else g.documentBefore = prepareEdit();
-  }
-  const { matrix, bounds, angle, changed } = next;
-  g.rasterSource ??= rasterTransforms.get(g.sourceCanvas, g.sourceBounds || g.original);
-  const prior = g.rasterSource.matrix;
-  const translated = prior[0] === 1 && prior[1] === 0 && prior[2] === 0 && prior[3] === 1;
-  const footprint = {
-    ...g.rasterSource.bounds,
-    x: g.rasterSource.bounds.x + prior[4],
-    y: g.rasterSource.bounds.y + prior[5],
-  };
-  const region = translated ? translationRegion(footprint, g.matrix, matrix, image.width, image.height) : null;
-  g.matrix = matrix;
-  g.angle = angle;
-  g.changed = changed;
-  const originalText = g.documentBefore.layers.find((l) => l.id === activeId)?.text;
-  if (originalText) {
-    const text = transformText(originalText, ...matrix);
-    replaceActive({ canvas: textCanvas(text), text });
-  } else {
-    drawRasterTransform(ctx, g.rasterSource.canvas, composeAffine(matrix, prior), region, g.rasterSource.bounds);
-    rasterTransforms.remember(activeLayer().canvas, g.rasterSource, matrix);
-  }
-  g.bounds = bounds;
-  renderDocument(originalText ? null : region);
-  // Move has no raster selection overlay; only the DOM frame changes.
-  refreshTransformFrame();
+  updateLayerTransform(g, p, preserve, bypass, {
+    activeId: () => activeId,
+    activeCanvas: () => activeLayer().canvas,
+    context: () => ctx,
+    zoom,
+    width: image.width,
+    height: image.height,
+    snap: (bounds, bypass) => applyTransformSnap(g, bounds, bypass),
+    guides: () => alignment.guides(advancedValue('guidesEnabled') ? g.snapGuides : null, zoom),
+    extract: () => extractSelection(true),
+    prepareEdit,
+    rasterTransforms,
+    replaceText: (text) => replaceActive({ canvas: textCanvas(text), text }),
+    renderDocument,
+    refreshFrame: refreshTransformFrame,
+    say,
+  });
 }
 function moveKeyboard(e) {
   if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending) return false;
@@ -1814,26 +1752,21 @@ function centerMoveLayer() {
   stage.focus({ preventScroll: true });
 }
 function finishTransform(g, cancel) {
-  if (g.documentBefore) {
-    if (cancel || !g.changed) restore(g.documentBefore);
-    else {
-      clearMask();
-      if (g.returnSourceId !== null && g.returnSourceId !== undefined) {
-        selectLayer(g.returnSourceId);
-        if (altReturnTool === null) choose('smart');
-      }
-      remember(g.documentBefore);
-      renderLayers();
-      say(
-        g.returnSourceId != null
-          ? 'Object moved. Click another object to select it.'
-          : 'Layer transformed. Undo restores the previous position.',
-      );
-    }
-  }
-  if (g.documentBefore) transformBounds = selectionBounds || layerBounds.get(activeLayer().canvas);
-  renderOverlay();
-  resizeViewport();
+  finishLayerTransform(g, cancel, {
+    restore,
+    clearMask,
+    selectLayer,
+    shouldReturnToSmart: () => altReturnTool === null,
+    chooseSmart: () => choose('smart'),
+    remember,
+    renderLayers,
+    say,
+    refreshBounds() {
+      transformBounds = selectionBounds || layerBounds.get(activeLayer().canvas);
+    },
+    renderOverlay,
+    resizeViewport,
+  });
 }
 function clearLayer() {
   lc.clearRect(0, 0, layer.width, layer.height);
@@ -1923,7 +1856,7 @@ function start(e) {
   trackClonePointer(e);
   stage.focus({ preventScroll: true });
   const raw = point(e);
-  if (tool === 'hand' || space || e.button === 1 || !stage.contains(e.target)) {
+  if (shouldStartPan(tool, space, e.button, stage.contains(e.target))) {
     e.preventDefault();
     viewportMotion.begin();
     gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
@@ -1938,7 +1871,16 @@ function start(e) {
     : e.target;
   if (hover && !stage.contains(target)) return;
   const handle = target.closest('[data-corner]');
-  if (tool === 'inpaint') {
+  const route = gestureStartRoute({
+    tool,
+    button: e.button,
+    handle: Boolean(handle),
+    sampling,
+    hasSource: Boolean(source),
+    isSelection: selections.has(tool),
+    canEdit,
+  });
+  if (route === 'inpaint') {
     if (!canEdit() || aiRequest) {
       say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
       return;
@@ -1946,11 +1888,7 @@ function start(e) {
     const mode = advancedValue('inpaintMaskMode');
     const corner = handle?.dataset.corner;
     const b = selectionBounds;
-    if (
-      (corner || mode === 'move') &&
-      (!b || (!corner && (p.x < b.x || p.x > b.x + b.w || p.y < b.y || p.y > b.y + b.h)))
-    )
-      return;
+    if (!canStartMaskGesture(mode, corner, b, p)) return;
     gesture = beginMaskGesture(mask, layer, b, p, mode, corner, value('size'));
     gesture.pointerId = e.pointerId;
     stage.setPointerCapture(e.pointerId);
@@ -1961,21 +1899,21 @@ function start(e) {
     }
     return;
   }
-  if (handle && e.button === 0) {
+  if (route === 'resize') {
     smartRequest++;
     if (smartPending) finishSmart('Recognition cancelled.');
     startResize(e, p, handle.dataset.corner);
     return;
   }
-  if (tool === 'fill' || tool === 'eyedropper') {
+  if (route === 'point') {
     applyPointTool(p);
     return;
   }
-  if (tool === 'text') {
+  if (route === 'text') {
     placeText(p);
     return;
   }
-  if (tool === 'clone' && sampling) {
+  if (route === 'sample') {
     source = p;
     sampling = false;
     updateGuide();
@@ -1983,180 +1921,122 @@ function start(e) {
     renderOverlay();
     return;
   }
-  if (tool === 'transform') {
+  if (route === 'transform') {
     startTransform(e, p, target);
     if (gesture && gesture.handle < 0 && hover) gesture.axis = hoverLock.axis;
     return;
   }
-  if (tool === 'smart') {
+  if (route === 'smart') {
     smartSelect(p, maskMode(e));
     return;
   }
-  if (tool === 'wand') {
+  if (route === 'wand') {
     wand(p, maskMode(e));
     return;
   }
-  if (tool === 'clone' && !source) {
+  if (route === 'missing-source') {
     say('Press Set source and click the image first.');
     return;
   }
-  if (!selections.has(tool) && !canEdit()) {
+  if (route === 'locked') {
     say('Select a visible, unlocked layer to edit.');
     return;
   }
-  const g = {
-    kind: tool,
-    pressure: strokePressure(tool, e),
-    axis: hover ? hoverLock.axis : null,
-    start: p,
-    last: p,
-    points: [p],
-    mode: maskMode(e),
-    width: tool === 'pencil' ? Math.min(3, value('size')) : value('size'),
-    color: toolValue('color'),
-    opacity: value('opacity') / 100,
-    feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
-    filled: toolSettingsPort.getValue('filled'),
-    pointerId: e.pointerId,
-  };
-  gesture = g;
-  stage.setPointerCapture(e.pointerId);
-  if (selections.has(tool)) {
-    refreshSelectionHandles();
-    return;
-  }
-  g.documentBefore = prepareEdit();
-  replaceActive({ text: null });
-  g.before = g.documentBefore.layers.find((item) => item.id === activeId).canvas;
-  clearLayer();
-  if (tool === 'clone') {
-    sc.clearRect(0, 0, snapshot.width, snapshot.height);
-    sc.drawImage(activeLayer().canvas, 0, 0);
-    g.offset = { x: source.x - p.x, y: source.y - p.y };
-    refreshCloneIndicators();
-    cloneDab(p, g);
-  } else if (!shapes.has(tool)) freehandStroke(p, p, g);
-  g.commitRegion = strokeRegion(p, p, g.width, image.width, image.height);
-  composite(g.before, tool === 'eraser', g.opacity, g.commitRegion);
+  beginDrawingGesture(
+    tool,
+    p,
+    e,
+    hover ? hoverLock.axis : null,
+    maskMode(e),
+    {
+      size: value('size'),
+      color: toolValue('color'),
+      opacity: value('opacity') / 100,
+      feather: value(tool === 'brush' ? 'brushFeather' : 'feather') / 100,
+      filled: toolSettingsPort.getValue('filled'),
+    },
+    {
+      width: image.width,
+      height: image.height,
+      isSelection: (kind) => selections.has(kind),
+      isShape: (kind) => shapes.has(kind),
+      setGesture: (next) => {
+        gesture = next;
+      },
+      capture: (pointerId) => stage.setPointerCapture(pointerId),
+      refreshSelection: refreshSelectionHandles,
+      prepareEdit,
+      sourceCanvas: (state) => state.layers.find((item) => item.id === activeId).canvas,
+      clearText: () => replaceActive({ text: null }),
+      clearLayer,
+      captureClone() {
+        sc.clearRect(0, 0, snapshot.width, snapshot.height);
+        sc.drawImage(activeLayer().canvas, 0, 0);
+        return source;
+      },
+      refreshClone: refreshCloneIndicators,
+      cloneDab,
+      freehandStroke,
+      composite,
+    },
+  );
 }
 const directionalPoint = (g, p, held, origin) => projectDirection(g, p, held, origin, snapDirection);
 function initializeDragModifiers(e) {
   initializeGestureModifiers(gesture, e, point, refreshCloneIndicators);
 }
 function move(e, deferPreview = false) {
-  const g = gesture;
-  if (!g) return;
-  if (g.pointerId !== e.pointerId) return;
-  const previousEvent = g.lastEvent;
-  const pressure = strokePressure(g.kind, e, g.pressure);
-  g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
-  const wasConstrained = g.constrained;
-  g.constrained = e.shiftKey;
-  if (g.kind === 'pan') {
-    const raw = { x: e.clientX, y: e.clientY };
-    if (wasConstrained && !e.shiftKey && previousEvent) {
-      g.x = previousEvent.clientX;
-      g.y = previousEvent.clientY;
-    }
-    const p = directionalPoint(g, raw, e.shiftKey, g.last);
-    viewportMotion.drag(p.x - g.x, p.y - g.y);
-    g.x = p.x;
-    g.y = p.y;
-    g.last = p;
-    return;
-  }
-  let p = offsetPoint(point(e), g.pointerOffset);
-  if (g.kind === 'inpaintBrush') {
-    strokeMask(g, layer, directionalPoint(g, p, e.shiftKey, g.last));
-    if (!deferPreview) paintGesture(g);
-    return;
-  }
-  if (g.kind === 'inpaintMaskTransform') {
-    previewMaskTransform(g, mask, p, resizeGeometry, e);
-    renderOverlay();
-    return;
-  }
-  if (g.kind === 'transform') {
-    if (g.handle < 0 && !g.rotate) p = directionalPoint(g, p, e.shiftKey, g.start);
-    moveTransform(g, p, e.shiftKey, e.altKey);
-    if (g.handle >= 0 && e.shiftKey) {
-      const b = g.original;
-      const next = g.bounds;
-      p = {
-        x: g.start.x + next.x - b.x + (g.handle % 2 ? next.w - b.w : 0),
-        y: g.start.y + next.y - b.y + (g.handle >= 2 ? next.h - b.h : 0),
-      };
-    }
-    g.last = p;
-    refreshCloneIndicators();
-    return;
-  }
-  if (g.kind === 'resize') {
-    previewResize(g, p, e);
-    if (e.shiftKey) {
-      const b = g.bounds;
-      const next = g.target;
-      p = {
-        x: g.start.x + next.x - b.x + (g.corner.endsWith('e') ? next.w - b.w : 0),
-        y: g.start.y + next.y - b.y + (g.corner.startsWith('s') ? next.h - b.h : 0),
-      };
-    }
-    g.last = p;
-    refreshCloneIndicators();
-    return;
-  }
-  const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
-  if (box || shapes.has(g.kind)) {
-    if (!box) p = directionalPoint(g, p, e.shiftKey, g.start);
-    const geometry = dragGeometry(g.start, p, box && e.shiftKey, e.ctrlKey || e.metaKey, box);
-    g.from = geometry.from;
-    p = geometry.to;
-  } else {
-    if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY && pressure === (g.pressure ?? 1)) {
-      if (!deferPreview) refreshCloneIndicators();
-      return;
-    }
-    p = directionalPoint(g, p, e.shiftKey, g.last);
-  }
-  if (selections.has(g.kind)) {
-    if (g.kind === 'lasso') g.points.push(p);
-  } else if (shapes.has(g.kind)) {
-    clearLayer();
-    shape(lc, g.kind, g.from ?? g.start, p, g, layer.width, layer.height, shapePoints);
-  } else {
-    const region = strokeRegion(g.last, p, g.width, image.width, image.height);
-    g.dirtyRegion = unionRegion(g.dirtyRegion, region);
-    g.commitRegion = unionRegion(g.commitRegion, region);
-    if (g.kind === 'clone') cloneLine(g.last, p, g);
-    else freehandStroke(g.last, p, g, pressure);
-  }
-  g.last = p;
-  if (!deferPreview) paintGesture(g);
+  routePointerMovement(gesture, e, deferPreview, {
+    point,
+    direction: directionalPoint,
+    pan: (dx, dy) => viewportMotion.drag(dx, dy),
+    maskStroke: (gesture, point) => strokeMask(gesture, layer, point),
+    maskTransform: (gesture, point, event) => previewMaskTransform(gesture, mask, point, resizeGeometry, event),
+    overlay: renderOverlay,
+    transform: moveTransform,
+    resize: previewResize,
+    paint: paintGesture,
+    refreshIndicators: refreshCloneIndicators,
+    draw(g, p, e, previousEvent, pressure, deferPreview) {
+      moveDrawingGesture(g, p, e, previousEvent, pressure, deferPreview, {
+        width: image.width,
+        height: image.height,
+        isShape: (kind) => shapes.has(kind),
+        isSelection: (kind) => selections.has(kind),
+        direction: (point, held, origin) => directionalPoint(g, point, held, origin),
+        geometry: dragGeometry,
+        drawShape(gesture, point) {
+          clearLayer();
+          shape(
+            lc,
+            gesture.kind,
+            gesture.from ?? gesture.start,
+            point,
+            gesture,
+            layer.width,
+            layer.height,
+            shapePoints,
+          );
+        },
+        cloneLine,
+        freehandStroke,
+        paint: paintGesture,
+        refreshIndicators: refreshCloneIndicators,
+      });
+    },
+  });
 }
 function paintGesture(g) {
-  if (g.kind === 'inpaintBrush') {
-    previewMaskStroke(g, mask, layer);
-    renderOverlay();
-    return;
-  }
-  if (selections.has(g.kind)) {
-    renderOverlay();
-    oc.save();
-    oc.strokeStyle = '#fff';
-    oc.lineWidth = 2 / zoom;
-    selectionPath(oc, g.kind, g.from ?? g.start, g.last, g.points);
-    oc.stroke();
-    oc.strokeStyle = '#111';
-    oc.lineWidth = 1 / zoom;
-    oc.setLineDash([5 / zoom, 4 / zoom]);
-    oc.stroke();
-    oc.restore();
-  } else if (shapes.has(g.kind)) composite(g.before, g.kind === 'eraser', g.opacity);
-  else if (g.dirtyRegion) {
-    composite(g.before, g.kind === 'eraser', g.opacity, g.dirtyRegion);
-    g.dirtyRegion = null;
-  }
-  refreshCloneIndicators();
+  renderGesturePreview(g, {
+    zoom,
+    overlay: oc,
+    previewMask: (gesture) => previewMaskStroke(gesture, mask, layer),
+    renderOverlay,
+    isSelection: (kind) => selections.has(kind),
+    isShape: (kind) => shapes.has(kind),
+    composite,
+    refreshIndicators: refreshCloneIndicators,
+  });
 }
 // Preserve every freehand sample while limiting expensive previews to one per frame.
 const gestureQueue = createGestureQueue(requestAnimationFrame, cancelAnimationFrame, (batch) => {
@@ -2172,23 +2052,7 @@ function queueGestureMove(e) {
   const g = gesture;
   if (!g) return;
   const freehand = incrementalDrag(g) && g.kind !== 'pan';
-  const samples = freehand ? e.getCoalescedEvents?.() : null;
-  const events = samples?.length
-    ? [
-        ...samples.map((sample) => ({
-          clientX: sample.clientX,
-          clientY: sample.clientY,
-          pointerId: e.pointerId,
-          pointerType: e.pointerType,
-          pressure: sample.pressure,
-          type: 'pointermove',
-          shiftKey: e.shiftKey,
-          ctrlKey: e.ctrlKey,
-          metaKey: e.metaKey,
-        })),
-        e,
-      ]
-    : [e];
+  const events = drawingSamples(e, freehand);
   gestureQueue.enqueue(events, freehand);
 }
 function finish(e, cancel = false) {
@@ -2235,8 +2099,7 @@ function finishGesture(e, cancel = false) {
   }
   refreshCloneIndicators();
   if (g.kind === 'resize') {
-    const changed =
-      g.target.x !== g.bounds.x || g.target.y !== g.bounds.y || g.target.w !== g.bounds.w || g.target.h !== g.bounds.h;
+    const changed = changedSelectionBounds(g.bounds, g.target);
     if (cancel || !changed) {
       restore(g.documentBefore);
       mc.clearRect(0, 0, mask.width, mask.height);
@@ -2256,8 +2119,8 @@ function finishGesture(e, cancel = false) {
     finishTransform(g, cancel);
     return;
   }
-  if (selections.has(g.kind)) {
-    if (!cancel)
+  finishDrawingGesture(g, cancel, selections.has(g.kind), {
+    applySelection(g) {
       applySelection(
         (c) => {
           selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
@@ -2267,31 +2130,23 @@ function finishGesture(e, cancel = false) {
         g.mode,
         selectionFeatherRadius(),
       );
-    else renderOverlay();
-  } else if (cancel) {
-    restore(g.documentBefore);
-  } else {
-    remember(g.documentBefore);
-    renderLayers();
-    const region = shapes.has(g.kind)
-      ? strokeRegion(
-          g.from ?? g.start,
-          g.last,
-          g.kind === 'arrow' ? Math.max(20, g.width * 8) : g.width,
-          image.width,
-          image.height,
-        )
-      : g.commitRegion;
-    publishRasterCommit(
-      g.kind,
-      g.documentBefore.layers.find((item) => item.id === activeId),
-      activeLayer(),
-      region,
-    );
-  }
-  clearLayer();
-  renderOverlay();
-  resizeViewport();
+    },
+    restore,
+    remember,
+    renderLayers,
+    publish(g) {
+      const region = gestureCommitRegion(g, shapes.has(g.kind), image.width, image.height);
+      publishRasterCommit(
+        g.kind,
+        g.documentBefore.layers.find((item) => item.id === activeId),
+        activeLayer(),
+        region,
+      );
+    },
+    clearLayer,
+    renderOverlay,
+    resizeViewport,
+  });
 }
 function shouldDeferTouch(e) {
   return shouldDeferPointerAction(
@@ -2302,31 +2157,26 @@ function shouldDeferTouch(e) {
     sampling,
   );
 }
-function pinchMetrics() {
-  return touches.metrics();
-}
 viewport.addEventListener('pointerdown', (e) => {
   if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
   if (e.pointerType === 'touch') {
     if (gesture && !touches.has(gesture.pointerId)) return;
-    touches.set(e.pointerId, localPoint(e));
-    if (touches.size >= 2 || touchNavigation) {
-      e.preventDefault();
-      pendingTouch = null;
-      if (gesture) finish({ pointerId: gesture.pointerId }, true);
-      touchNavigation = true;
-      clonePointer = null;
-      if (touches.size === 2) pinch = pinchMetrics();
+    const action = navigation.begin(
+      e,
+      localPoint(e),
+      () => shouldDeferTouch(e),
+      () => {
+        if (gesture) finish({ pointerId: gesture.pointerId }, true);
+      },
+    );
+    if (action !== 'draw') {
+      if (action === 'navigate') clonePointer = null;
       viewport.setPointerCapture(e.pointerId);
-      refreshCloneIndicators();
-      refreshSelectionHandles();
-      refreshTransformFrame();
-      return;
-    }
-    // Click-only tools must not sample or select before a possible pinch.
-    if (shouldDeferTouch(e)) {
-      pendingTouch = e;
-      viewport.setPointerCapture(e.pointerId);
+      if (action === 'navigate') {
+        refreshCloneIndicators();
+        refreshSelectionHandles();
+        refreshTransformFrame();
+      }
       return;
     }
   }
@@ -2338,30 +2188,20 @@ stage.addEventListener('focus', refreshSmartCursor);
 stage.addEventListener('blur', refreshSmartCursor);
 viewport.addEventListener('pointermove', (e) => {
   if (touches.has(e.pointerId)) {
-    const current = localPoint(e);
-    const previous = touches.update(e.pointerId, current);
-    if (pendingTouch?.pointerId === e.pointerId) {
-      const origin = localPoint(pendingTouch);
-      if (exceedsTouchSlop(origin, current)) {
-        pendingTouch = null;
-        touchNavigation = true;
-        clonePointer = null;
-        viewportMotion.begin();
-        panTo(viewX + current.x - origin.x, viewY + current.y - origin.y);
-        refreshCloneIndicators();
-      }
+    if (
+      navigation.move(e, localPoint(e), {
+        localPoint,
+        beginPan(dx, dy) {
+          clonePointer = null;
+          viewportMotion.begin();
+          panTo(viewX + dx, viewY + dy);
+          refreshCloneIndicators();
+        },
+        zoom: (ratio, from, to) => setZoom(zoom * ratio, from, to),
+        drag: viewportMotion.drag,
+      })
+    )
       return;
-    }
-    if (touchNavigation) {
-      if (touches.size >= 2 && pinch) {
-        const next = pinchMetrics();
-        setZoom(zoom * (next.distance / pinch.distance), pinch.center, next.center);
-        pinch = next;
-      } else if (touches.size === 1) {
-        viewportMotion.drag(current.x - previous.x, current.y - previous.y);
-      }
-      return;
-    }
   } else if (touches.size || (e.pointerType === 'touch' && !gesture)) return;
   if (gesture && gesture.pointerId !== e.pointerId) return;
   if (gesture?.kind === 'pan') {
@@ -2375,7 +2215,7 @@ viewport.addEventListener('pointermove', (e) => {
 stage.addEventListener('pointerleave', () => {
   clonePointer = null;
   hoverLock.axis = null;
-  if (!viewFrame) refreshCloneIndicators();
+  if (!viewScheduler.pending()) refreshCloneIndicators();
 });
 function cancelNavigation() {
   viewportMotion.stop();
@@ -2389,9 +2229,7 @@ function cancelNavigation() {
     if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
     if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
   }
-  pinch = null;
-  pendingTouch = null;
-  touchNavigation = false;
+  navigation.reset();
   clonePointer = null;
   hoverLock.axis = null;
   refreshCloneIndicators();
@@ -2400,28 +2238,21 @@ function cancelNavigation() {
   resizeViewport();
 }
 function endPointer(e, cancel = false) {
-  if (touches.delete(e.pointerId)) {
-    if (touchNavigation) {
-      pinch = touches.size >= 2 ? pinchMetrics() : null;
-      if (touches.size === 1) viewportMotion.begin();
-      if (!touches.size) {
-        touchNavigation = false;
+  if (
+    navigation.end(e, cancel, {
+      begin: viewportMotion.begin,
+      finishPan(cancel) {
         clonePointer = null;
         flushView();
         resizeViewport();
         if (cancel) viewportMotion.stop();
         else viewportMotion.release();
-      }
-      return;
-    }
-    if (pendingTouch?.pointerId === e.pointerId) {
-      const down = pendingTouch;
-      pendingTouch = null;
-      if (!cancel) start(down);
-      resizeViewport();
-      return;
-    }
-  }
+      },
+      start,
+      resize: resizeViewport,
+    })
+  )
+    return;
   finish(e, cancel);
 }
 viewport.addEventListener('pointerup', (e) => {
@@ -2453,10 +2284,7 @@ function deleteSelection() {
   settleOpacity();
   const before = prepareEdit();
   replaceActive({ text: null });
-  ctx.save();
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.drawImage(mask, 0, 0);
-  ctx.restore();
+  eraseSelectedPixels(ctx, mask);
   remember(before);
   renderDocument();
   renderLayers();
@@ -2478,69 +2306,41 @@ function invert() {
     selectAll();
     return;
   }
-  mc.save();
-  mc.globalCompositeOperation = 'xor';
-  mc.fillStyle = '#fff';
-  mc.fillRect(0, 0, mask.width, mask.height);
-  mc.restore();
+  invertSelectionPixels(mc, mask.width, mask.height);
   updateSelectionBounds();
   renderOverlay();
 }
 function openFile(file, asLayer = false) {
-  if (!file || !file.type.startsWith('image/')) return;
-  if (gesture || loadingProject) return;
-  const generation = documentRevisions.generation;
-  const url = URL.createObjectURL(file);
-  const img = new Image();
-  img.onload = async () => {
-    try {
-      const w = img.naturalWidth,
-        h = img.naturalHeight;
-      if (w * h > maxPixels || w > 8192 || h > 8192) {
-        say('Image too large. Maximum 8 megapixels and 8192 px per side.');
-        return;
-      }
-      if (gesture || loadingProject || generation !== documentRevisions.generation) return;
-      if (asLayer) {
-        const canvas = makeCanvas();
-        canvas.width = image.width;
-        canvas.height = image.height;
-        const { scale, x, y } = fitImportedLayer(w, h, image.width, image.height);
-        let original = null;
-        if (scale < 1) {
-          if (!canRetainImportedSource(currentLayerPixels(), w, h, image.width, image.height, maxLayerPixels)) {
-            say('Not enough layer memory to preserve the original image.');
-            return;
-          }
-          const sourceCanvas = makeCanvas();
-          sourceCanvas.width = w;
-          sourceCanvas.height = h;
-          sourceCanvas.getContext('2d').drawImage(img, 0, 0);
-          original = { canvas: sourceCanvas, bounds: pixelBounds(sourceCanvas), matrix: [scale, 0, 0, scale, x, y] };
-          if (!original.bounds) original = null;
-        }
-        canvas.getContext('2d').drawImage(img, x, y, w * scale, h * scale);
-        addLayer(canvas, file.name || 'Imported image', original);
-        return;
-      }
-      if (!(await confirmDiscard('Replace the current image? Unsaved changes will be lost.'))) return;
-      if (generation !== documentRevisions.generation || gesture || loadingProject) return;
+  void importImageFile(file, asLayer, {
+    busy: () => Boolean(gesture || loadingProject),
+    generation: () => documentRevisions.generation,
+    createUrl: (file) => URL.createObjectURL(file),
+    revokeUrl: (url) => URL.revokeObjectURL(url),
+    load: (url) =>
+      new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      }),
+    maxPixels,
+    maxLayerPixels,
+    documentSize: () => ({ width: image.width, height: image.height }),
+    makeCanvas,
+    currentLayerPixels,
+    pixelBounds,
+    addLayer,
+    confirmDiscard,
+    replaceDocument(img, w, h, name) {
       resetCanvas(w, h);
       ctx.drawImage(img, 0, 0);
       renderDocument();
       renderLayers(true);
-      startRecent(file.name);
+      startRecent(name);
       void refreshRecoveryDrafts().catch(recoveryError);
-      say('Image opened locally.');
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    say('Could not open that image.');
-  };
-  img.src = url;
+    },
+    say,
+  });
 }
 async function newImage() {
   if (gesture || loadingProject) return;
@@ -2575,50 +2375,19 @@ const aiFormState = createInpaintFormState((state) => {
 function aiStatus(message) {
   aiFormState.update({ status: message });
 }
-function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new Error('Repair cancelled.'));
-      return;
-    }
-    const w = crop.width,
-      h = crop.height;
-    const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
-    const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
-    let worker;
-    const cleanup = () => {
-      worker?.terminate();
-      signal.removeEventListener('abort', cancel);
-    };
-    const cancel = () => {
-      cleanup();
-      reject(new Error('Repair cancelled.'));
-    };
-    try {
-      worker = new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' });
-      signal.addEventListener('abort', cancel, { once: true });
-      worker.onmessage = ({ data }) => {
-        cleanup();
-        if (data.error) reject(new Error(data.error));
-        else {
-          try {
-            crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
-            resolve(crop);
-          } catch (error) {
-            reject(error);
-          }
-        }
-      };
-      worker.onerror = worker.onmessageerror = () => {
-        cleanup();
-        reject(new Error('Local repair worker failed.'));
-      };
-      worker.postMessage({ w, h, pixels, coverage, texture, blend }, [pixels.buffer, coverage.buffer]);
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
-  });
+async function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
+  if (signal.aborted) throw new Error('Repair cancelled.');
+  const w = crop.width,
+    h = crop.height;
+  const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
+  const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
+  const result = await runRepairWorker(
+    { w, h, pixels, coverage, texture, blend },
+    signal,
+    () => new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' }),
+  );
+  crop.getContext('2d').putImageData(new ImageData(result, w, h), 0, 0);
+  return crop;
 }
 function openAi(floating = false) {
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
@@ -2710,8 +2479,14 @@ async function generateInpaint() {
   const gemini = form.mode === 'gemini';
   const prompt = form.prompt.trim();
   if (gemini && (!prompt || !form.geminiAvailable || location.hostname !== '127.0.0.1')) return;
-  const controller = new AbortController();
-  aiRequest = controller;
+  const request = createInpaintRequest({
+    current: () => aiRequest,
+    set: (controller) => {
+      aiRequest = controller;
+    },
+    busy: (busy) => aiFormState.update({ busy }),
+    error: aiStatus,
+  });
   const blend = form.blend;
   aiFormState.update({ busy: true, status: 'Preparing selected region…' });
   try {
@@ -2728,17 +2503,11 @@ async function generateInpaint() {
         ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
         : selection.data;
     const texture = form.mode === 'texture';
-    const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
-    const side = Math.max(bounds.width, bounds.height) + pad * 2;
-    const x = gemini ? Math.floor(bounds.left + bounds.width / 2 - side / 2) : Math.max(0, bounds.left - pad);
-    const y = gemini ? Math.floor(bounds.top + bounds.height / 2 - side / 2) : Math.max(0, bounds.top - pad);
-    const cropWidth = gemini ? side : Math.min(w, bounds.left + bounds.width + pad) - x;
-    const cropHeight = gemini ? side : Math.min(h, bounds.top + bounds.height + pad) - y;
-    const scale = Math.min(1, 1024 / Math.max(cropWidth, cropHeight));
+    const { x, y, cropWidth, cropHeight, width, height } = planInpaintCrop(bounds, w, h, texture, gemini);
     const crop = makeCanvas(),
       cropMask = makeCanvas();
-    crop.width = cropMask.width = Math.max(1, Math.round(cropWidth * scale));
-    crop.height = cropMask.height = Math.max(1, Math.round(cropHeight * scale));
+    crop.width = cropMask.width = width;
+    crop.height = cropMask.height = height;
     const cropContext = crop.getContext('2d'),
       maskContext = cropMask.getContext('2d');
     const sx = crop.width / cropWidth,
@@ -2759,26 +2528,25 @@ async function generateInpaint() {
       maskContext.fillStyle = '#000';
       maskContext.fillRect(0, 0, crop.width, crop.height);
       aiStatus('Generating with private Workbench Gemini…');
-      const response = await fetch('/paint/ai/inpaint', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
+      generated = await requestGeminiInpaint(
+        {
           prompt,
           image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
           mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'AI generation failed.');
-      if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType))
-        throw new Error('The AI returned an invalid image.');
-      generated = new Image();
-      generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
-      await generated.decode();
-      if (aiRequest !== controller || controller.signal.aborted) return;
-      if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
-        throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
+          signal: request.signal,
+        },
+        {
+          fetch,
+          async decode(source) {
+            const image = new Image();
+            image.src = source;
+            await image.decode();
+            return image;
+          },
+          current: request.current,
+        },
+      );
+      if (!generated) return;
       aiStatus('Matching the generated edges to the image…');
       const aligned = makeCanvas();
       aligned.width = crop.width;
@@ -2800,21 +2568,34 @@ async function generateInpaint() {
       generated = aligned;
     } else {
       aiStatus('Repairing locally — nothing is uploaded…');
-      generated = await runLocalInpaint(crop, cropMask, controller.signal, texture, blend);
+      generated = await runLocalInpaint(crop, cropMask, request.signal, texture, blend);
     }
-    if (aiRequest !== controller || controller.signal.aborted) return;
-    if (
-      !canEdit() ||
-      activeId !== beforeState.activeId ||
-      layers.length !== beforeState.layers.length ||
-      layers.some((item, i) => item !== beforeState.layers[i]) ||
-      image.width !== w ||
-      image.height !== h ||
-      !samePixels(capture().data, before.data) ||
-      !selected ||
-      !samePixels(mc.getImageData(0, 0, w, h).data, selection.data)
-    )
-      throw new Error('The image or selection changed. Generate again.');
+    if (!request.current()) return;
+    assertInpaintTarget(
+      {
+        activeId: beforeState.activeId,
+        layers: beforeState.layers,
+        width: w,
+        height: h,
+        pixels: before.data,
+        selection: selection.data,
+      },
+      {
+        editable: canEdit(),
+        activeId,
+        layers,
+        width: image.width,
+        height: image.height,
+        get pixels() {
+          return capture().data;
+        },
+        selected,
+        get selection() {
+          return mc.getImageData(0, 0, w, h).data;
+        },
+      },
+      samePixels,
+    );
     const patch = makeCanvas();
     patch.width = bounds.width;
     patch.height = bounds.height;
@@ -2822,12 +2603,7 @@ async function generateInpaint() {
     patchContext.drawImage(generated, x - bounds.left, y - bounds.top, cropWidth, cropHeight);
     const resultPixels = patchContext.getImageData(0, 0, patch.width, patch.height),
       original = ctx.getImageData(bounds.left, bounds.top, patch.width, patch.height);
-    for (let row = 0; row < patch.height; row++)
-      for (let col = 0; col < patch.width; col++) {
-        const i = (row * patch.width + col) * 4,
-          maskIndex = ((row + bounds.top) * w + col + bounds.left) * 4;
-        blendMaskedPixel(original.data, i, resultPixels.data, i, coverage[maskIndex + 3] / 255);
-      }
+    applyInpaintPatch(original.data, resultPixels.data, coverage, bounds, w);
     prepareEdit();
     replaceActive({ text: null });
     ctx.putImageData(original, bounds.left, bounds.top);
@@ -2838,13 +2614,9 @@ async function generateInpaint() {
     aiDialog.close();
     say((gemini ? 'Gemini fill' : 'Local repair') + ' applied. Undo restores the original.');
   } catch (error) {
-    if (aiRequest === controller && !controller.signal.aborted)
-      aiStatus(error instanceof Error ? error.message : 'AI generation failed.');
+    request.fail(error);
   } finally {
-    if (aiRequest === controller) {
-      aiRequest = null;
-      aiFormState.update({ busy: false });
-    }
+    request.finish();
   }
 }
 // Native and React forms invoke the same engine actions without copying DOM handlers.
@@ -3270,45 +3042,39 @@ async function startUpscale() {
     upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
-    worker.onmessage = ({ data }) => {
-      if (upscaleJob !== job) return;
-      if (data.error) {
-        stopUpscale();
-        discardUpscaleResult();
-        upscaleFeedback.update({ status: data.error });
-      } else if (data.result) {
-        try {
-          const { width, height, pixels } = data.result;
-          const canvas = makeCanvas();
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-          stopUpscale();
-          upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
-          upscaleBefore = null;
-          upscaleFeedback.update({
-            status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
-          });
-        } catch (error) {
+    startNeuralUpscaleWorker(
+      worker,
+      { model, bytes, runtime, pixels, w: image.width, h: image.height, scale },
+      {
+        current: () => upscaleJob === job,
+        error(message) {
           stopUpscale();
           discardUpscaleResult();
-          upscaleFeedback.update({ status: error.message });
-        }
-      } else {
-        upscaleFeedback.update({ status: data.message, progress: data.value });
-      }
-    };
-    worker.onerror = worker.onmessageerror = () => {
-      if (upscaleJob !== job) return;
-      stopUpscale();
-      discardUpscaleResult();
-      upscaleFeedback.update({ status: 'The neural runtime could not start. Try another browser or smaller image.' });
-    };
-    worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
-      pixels.buffer,
-      bytes,
-      ...Object.values(runtime),
-    ]);
+          upscaleFeedback.update({ status: message });
+        },
+        result({ width, height, pixels }) {
+          try {
+            const canvas = makeCanvas();
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+            stopUpscale();
+            upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
+            upscaleBefore = null;
+            upscaleFeedback.update({
+              status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
+            });
+          } catch (error) {
+            stopUpscale();
+            discardUpscaleResult();
+            upscaleFeedback.update({ status: error.message });
+          }
+        },
+        progress(message, value) {
+          upscaleFeedback.update({ status: message, progress: value });
+        },
+      },
+    );
   } catch (error) {
     if (upscaleJob !== job) return;
     if (worker && !job.worker) worker.terminate();
@@ -3526,7 +3292,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (exporter.isOpen()) return;
-  if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
+  if (isGestureModifier(e.key)) gestureQueue.flush();
   syncModifiers(e);
   refreshDragModifiers(e);
   if (key === 'escape' && smartPending) {
@@ -3539,18 +3305,16 @@ document.addEventListener('keydown', (e) => {
   if (smartKeyboard(e)) return;
   if (moveKeyboard(e)) return;
   if (mod) {
-    if (['+', '=', '-', '0', '1'].includes(key)) {
+    const command = modifiedKeyboardCommand(key);
+    if (command) {
       e.preventDefault();
-      if (gesture || touches.size) return;
-      if (key === '0') fit();
-      else if (key === '1') actualSize();
-      else setZoom(zoom * (key === '-' ? 0.8 : 1.25));
-    } else if (key === 'a') {
-      e.preventDefault();
-      selectAll();
-    } else if (key === 'd') {
-      e.preventDefault();
-      clearMask();
+      if (command === 'selectAll') selectAll();
+      else if (command === 'clearMask') clearMask();
+      else if (!gesture && !touches.size) {
+        if (command === 'fit') fit();
+        else if (command === 'actual') actualSize();
+        else setZoom(zoom * (command === 'zoomOut' ? 0.8 : 1.25));
+      }
     }
     return;
   }
@@ -3563,11 +3327,8 @@ document.addEventListener('keydown', (e) => {
   }
   if (!gesture && !touches.size && (e.target === stage || space) && key.startsWith('arrow')) {
     e.preventDefault();
-    const step = e.shiftKey ? 120 : 40;
-    viewportMotion.scroll(
-      key === 'arrowleft' ? step : key === 'arrowright' ? -step : 0,
-      key === 'arrowup' ? step : key === 'arrowdown' ? -step : 0,
-    );
+    const delta = keyboardPanDelta(key, e.shiftKey);
+    viewportMotion.scroll(delta.x, delta.y);
     return;
   }
   if (key === 'escape') {
@@ -3590,7 +3351,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 document.addEventListener('keyup', (e) => {
-  if (['Shift', 'Control', 'Meta'].includes(e.key)) gestureQueue.flush();
+  if (isGestureModifier(e.key)) gestureQueue.flush();
   if (!e.target.closest('input,textarea,select,[contenteditable]') || gesture || altHeld || shiftHeld || commandHeld)
     syncModifiers(e);
   refreshDragModifiers(e);

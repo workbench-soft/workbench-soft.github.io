@@ -59,4 +59,22 @@ describe('W03 rigid mounts', () => {
     design.parts[1].x += 200;
     expect(mechanicalRunIssue(design, -1)).toContain('rigid joint spacing');
   });
+
+  it.each(['beam', 'rigidMount', 'rigidLift', 'lever'] as const)('rejects a %s as a rigid load', (kind) => {
+    const design: Blueprint = {
+      parts: [part('mount', 'rigidMount', 430, 340), part('load', kind, 480, 340)],
+      links: [],
+    };
+    expect(applyEdit(design, -1, { t: 'link', from: 'mount', to: 'load' })).toBe(false);
+    design.links.push({ id: 'forged', type: 'weld', from: 'mount', to: 'load', length: 50 });
+    expect(mechanicalRunIssue(design, -1)).toContain('compatible endpoints');
+  });
+
+  it('rejects a second bracket for the same load and refuses dangling endpoints', () => {
+    const design = fixture();
+    design.parts.push(part('second', 'rigidMount', 530, 340));
+    expect(applyEdit(design, -1, { t: 'link', from: 'second', to: 'load' })).toBe(false);
+    design.links[0].to = 'missing';
+    expect(mechanicalRunIssue(design, -1)).toContain('compatible endpoints');
+  });
 });
