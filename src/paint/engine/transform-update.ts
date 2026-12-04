@@ -1,7 +1,6 @@
 import { transformGeometry } from './transform-geometry.js';
 import { shouldStartTransform } from './transform-lifecycle.js';
-import { translationRegion } from './transform-region.js';
-import { composeAffine } from './raster-transform-source.js';
+import { planRasterTransform } from './transform-region.js';
 import { drawRasterTransform } from './raster-transform.js';
 import { transformText } from './layer-transform.js';
 import type { DirtyRegion } from './dirty-region.js';
@@ -76,14 +75,8 @@ export function updateLayerTransform(g: Gesture, p: Point, preserve: boolean, by
   }
   const { matrix, bounds, angle, changed } = next;
   g.rasterSource ??= ports.rasterTransforms.get(g.sourceCanvas, g.sourceBounds || g.original);
-  const prior = g.rasterSource.matrix;
-  const translated = prior[0] === 1 && prior[1] === 0 && prior[2] === 0 && prior[3] === 1;
-  const footprint = {
-    ...g.rasterSource.bounds,
-    x: g.rasterSource.bounds.x + prior[4],
-    y: g.rasterSource.bounds.y + prior[5],
-  };
-  const region = translated ? translationRegion(footprint, g.matrix, matrix, ports.width, ports.height) : null;
+  const plan = planRasterTransform(g.rasterSource, g.matrix, matrix, ports.width, ports.height);
+  const { region } = plan;
   g.matrix = matrix;
   g.angle = angle;
   g.changed = changed;
@@ -91,13 +84,7 @@ export function updateLayerTransform(g: Gesture, p: Point, preserve: boolean, by
   if (originalText) {
     ports.replaceText(transformText(originalText, ...matrix));
   } else {
-    drawRasterTransform(
-      ports.context(),
-      g.rasterSource.canvas,
-      composeAffine(matrix, prior),
-      region,
-      g.rasterSource.bounds,
-    );
+    drawRasterTransform(ports.context(), g.rasterSource.canvas, plan.matrix, region, g.rasterSource.bounds);
     ports.rasterTransforms.remember(ports.activeCanvas(), g.rasterSource, matrix);
   }
   g.bounds = bounds;
