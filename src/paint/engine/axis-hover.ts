@@ -6,13 +6,7 @@ type Project = (lock: AxisLock, raw: Point, held: boolean, origin: Point) => Poi
  * Project a hover point along the existing drawing axis, stopping at image edges.
  * The supplied projector is shared with active drawing gestures.
  */
-export function projectHoverPoint(
-  lock: AxisLock,
-  raw: Point | null,
-  width: number,
-  height: number,
-  project: Project,
-) {
+export function projectHoverPoint(lock: AxisLock, raw: Point | null, width: number, height: number, project: Project) {
   if (!raw || raw.x < 0 || raw.y < 0 || raw.x >= width || raw.y >= height) {
     lock.axis = null;
     return null;
