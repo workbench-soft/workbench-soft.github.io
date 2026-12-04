@@ -109,6 +109,9 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
   (up to eight fixed steps per frame), warning once per run, clock tests.
   Production device smoke and measured CPU/capacity remain unverified.
 
+Confirmed W01 implementation, benchmark evidence, capacity model and
+remaining acceptance: [12-operations](12-operations.md). W01 remains PARTIAL.
+
 ### W03 / M03–M04 — механический каталог и связи
 
 Все шесть slices ниже merged; Games, Edge, Site Lint и browser прошли на
