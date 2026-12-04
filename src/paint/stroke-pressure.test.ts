@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { pressureSegments, strokePressure } from '../../public/paint/modules/stroke-pressure.js';
+import { pressureSegments, strokePressure } from './engine/stroke-pressure';
 
 describe('Pen pressure', () => {
   it('uses pressure only for supported pen drawing tools', () => {
@@ -30,4 +32,12 @@ describe('Pen pressure', () => {
     pressureSegments({ x: 0, y: 0 }, { x: 20, y: 0 }, 12, 1, 1, (_a, _b, width) => segments.push(width));
     expect(segments).toEqual([12]);
   });
+});
+
+it('keeps standalone pressure handling synchronized with TypeScript', () => {
+  const source = readFileSync(new URL('./engine/stroke-pressure.ts', import.meta.url), 'utf8');
+  const runtime = readFileSync(new URL('../../public/paint/modules/stroke-pressure.js', import.meta.url), 'utf8');
+  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+  expect(compile(runtime)).toBe(compile(source));
 });

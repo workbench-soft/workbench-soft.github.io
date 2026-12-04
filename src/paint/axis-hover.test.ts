@@ -1,13 +1,9 @@
 import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { snapDirection } from '@workbench-soft/drawing-core';
-import { directionalPoint } from '../../public/paint/modules/gesture-modifiers.js';
+import { directionalPoint } from './engine/gesture-modifiers';
 import { describe, expect, it } from 'vitest';
-import {
-  projectHoverPoint,
-  pointerOffset,
-  offsetPoint,
-  hasPointerOffset,
-} from '../../public/paint/modules/axis-hover.js';
+import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from './engine/axis-hover';
 
 const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 
@@ -99,4 +95,12 @@ describe('Paint Shift hover cursor', () => {
     expect(engine).toContain('axis: hover ? hoverLock.axis : null');
     expect(engine).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
   });
+});
+
+it.each(['axis-hover', 'gesture-modifiers'])('keeps standalone %s synchronized with TypeScript', (name) => {
+  const source = readFileSync(new URL(`./engine/${name}.ts`, import.meta.url), 'utf8');
+  const runtime = readFileSync(new URL(`../../public/paint/modules/${name}.js`, import.meta.url), 'utf8');
+  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+  expect(compile(runtime)).toBe(compile(source));
 });

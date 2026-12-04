@@ -8,6 +8,8 @@ for (const module of [
   'autosave-controller',
   'history',
   'gesture-queue',
+  'axis-hover',
+  'gesture-modifiers',
   'layer-stack',
   'layer-transform',
   'transform-geometry',
@@ -23,10 +25,13 @@ for (const module of [
   'inpaint-mask',
   'dirty-region',
   'pixel-blending',
+  'pixel-bounds',
   'selection-mask',
   'transform-region',
   'selection-resize',
   'keyboard-transform',
+  'import-geometry',
+  'export-image',
   'clone-stamp',
   'drawing-paths',
   'layer-compositor',
@@ -34,7 +39,10 @@ for (const module of [
   'viewport-geometry',
   'viewport-motion',
   'brush-feather',
+  'stroke-pressure',
   'pointer-input',
+  'project-validation',
+  'recovery-transaction',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);

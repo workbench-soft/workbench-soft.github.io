@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/gesture-modifiers.ts. Do not edit directly.
 import { pointerOffset } from './axis-hover.js';
 
 export function directionalPoint(g, p, held, origin, snapDirection) {
@@ -29,7 +30,7 @@ export function initializeDragModifiers(g, e, point, refreshCloneIndicators) {
 export function refreshDragModifiers(g, e, point, refreshCloneIndicators, move) {
   if (!g?.lastEvent || !['Shift', 'Control', 'Meta'].includes(e.key) || e.repeat) return;
   if (incrementalDrag(g)) {
-    if (e.key !== 'Shift' || g.constrained === e.shiftKey) return;
+    if (!g.last || e.key !== 'Shift' || g.constrained === e.shiftKey) return;
     g.constrained = e.shiftKey;
     g.axis = e.shiftKey ? { origin: g.last, angle: null } : null;
     if (!e.shiftKey) {
