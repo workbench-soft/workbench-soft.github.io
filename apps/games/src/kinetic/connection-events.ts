@@ -4,6 +4,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { readSoundFrame } from './sound-frame.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (msg.t === 'frame') {
@@ -14,6 +15,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
     if (changed) {
       s.signals = new Set(signals);
       updateSignalStatus(s);
+      updateTutorial(s);
     }
     for (const [id, x, y, a] of msg.live) {
       const p = s.targets.get(id);

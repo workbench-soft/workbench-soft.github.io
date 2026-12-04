@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
 import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 // Only newly created disposable rooms; never consume a user room or browser profile.
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -15,6 +16,7 @@ try {
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto('https://games.workbench-soft.com/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
   assert.ok(new URL(a.url()).searchParams.get('room'), 'Created an isolated workshop');
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
