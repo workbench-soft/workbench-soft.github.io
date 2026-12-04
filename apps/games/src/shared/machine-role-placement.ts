@@ -10,7 +10,9 @@ export function rememberRolePlacements(items: Part[], design: readonly Part[]) {
 }
 
 export function rolePlacements(items: readonly Part[]): readonly Part[] | undefined {
-  return starts.get(items as Part[]) ?? (items.some((part) => 'vx' in part) ? undefined : items);
+  const initial = starts.get(items as Part[]);
+  if (initial) return initial;
+  return items.some((part) => 'vx' in part) ? undefined : items;
 }
 
 export function validRoleZone(zone: unknown, world: number): zone is RoleZone {
