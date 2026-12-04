@@ -116,6 +116,7 @@ for (const module of [
   'view-scheduler',
   'touch-navigation',
   'text-lifecycle',
+  'text-placement',
   'text-bounds',
 ]) {
   const path = `src/paint/engine/${module}.ts`;

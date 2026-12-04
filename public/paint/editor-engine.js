@@ -33,6 +33,7 @@ import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
 import { renderTextSurface, editTextLayer } from './modules/text-lifecycle.js';
+import { placeEditableText } from './modules/text-placement.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
@@ -1254,38 +1255,40 @@ function previewResize(g, p, e) {
   renderOverlay();
 }
 function placeText(p) {
-  if (blockSharedChange()) return;
-  const message = advancedValue('textContent');
-  if (!message.trim()) {
-    $('textContent').focus();
-    say('Type text in the properties panel first.');
-    return;
-  }
-  const metadata = {
-    value: message,
-    font: advancedValue('textFont').trim() || 'sans-serif',
-    color: toolValue('color'),
-    x: p.x,
-    y: p.y,
-    sx: 1,
-    sy: 1,
-    size: value('size'),
-    bold: advancedValue('textBold'),
-    italic: advancedValue('textItalic'),
-  };
-  if (!validText(metadata) || !layerRoom()) return;
-  changeLayers(() => {
-    const item = {
-      ...newLayer(message.trim().slice(0, 40)),
-      canvas: textCanvas(metadata),
-      text: metadata,
-      opacity: value('opacity') / 100,
-    };
-    layers = insertLayer(layers, activeId, item);
-    activeId = item.id;
-  });
-  clearMask();
-  say('Editable text layer created.');
+  placeEditableText(
+    p,
+    {
+      get message() {
+        return advancedValue('textContent');
+      },
+      font: () => advancedValue('textFont'),
+      color: () => toolValue('color'),
+      size: () => value('size'),
+      bold: () => advancedValue('textBold'),
+      italic: () => advancedValue('textItalic'),
+      opacity: () => value('opacity') / 100,
+    },
+    {
+      blocked: blockSharedChange,
+      focusText: () => $('textContent').focus(),
+      validText,
+      layerRoom,
+      commit(metadata, name, opacity) {
+        changeLayers(() => {
+          const item = {
+            ...newLayer(name),
+            canvas: textCanvas(metadata),
+            text: metadata,
+            opacity: opacity(),
+          };
+          layers = insertLayer(layers, activeId, item);
+          activeId = item.id;
+        });
+      },
+      clearMask,
+      say,
+    },
+  );
 }
 function refreshTransformFrame() {
   const frame = $('transformFrame');
