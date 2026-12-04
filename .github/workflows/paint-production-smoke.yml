@@ -1,0 +1,52 @@
+name: Paint production smoke
+on:
+  workflow_run:
+    workflows: [Pages]
+    types: [completed]
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/paint-production-smoke.yml'
+      - 'scripts/paint-browser-production.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Require an actual successful main deployment for Pages-triggered runs
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$EVENT" != workflow_run ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          deployed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[] | select(.name == "deploy") | .steps[] | select((.name | startswith("Run actions/deploy-pages@")) and .conclusion == "success")] | length')
+          if printf '%s\n' "$deployed" | grep -q '^1$'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Pages did not publish; no production acceptance result."
+          fi
+      - if: steps.published.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - if: steps.published.outputs.run == 'true'
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - name: Install pinned browser
+        if: steps.published.outputs.run == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Smoke test the public URL independently of the build artifact
+        if: steps.published.outputs.run == 'true'
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+        run: node scripts/paint-browser-production.mjs
