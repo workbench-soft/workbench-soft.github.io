@@ -1,3 +1,4 @@
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Part } from '../src/shared/machine.ts';
@@ -7,9 +8,12 @@ import { v2Step } from './kinetic-v2-smoke-evidence.ts';
 export async function placeV2Part(page: Page, peer: Page, part: Part) {
   v2Step('Place ' + part.id + ' (' + part.kind + ')');
   await v2Saved(page);
+  await openPanel(page, 'inspector');
   await page.locator('#grid-snap').selectOption('0');
   const previous = await page.locator('#part-picker').inputValue();
+  await openPanel(page, 'library');
   await page.locator('[data-kind="' + part.kind + '"]').click();
+  await openPanel(page, 'inspector');
   await page.locator('#place-center').click();
   await page.waitForFunction((old) => {
     const id = (document.getElementById('part-picker') as HTMLSelectElement)?.value;
@@ -26,7 +30,7 @@ export async function placeV2Part(page: Page, peer: Page, part: Part) {
   await page.locator('#precise-y').fill(String(part.y));
   await page.locator('#precise-angle').fill(String((part.a * 180) / Math.PI));
   await page.locator('#apply-pose').click();
-  await peer.locator('#part-picker').selectOption(id);
+  await selectPart(peer, id);
   await peer.waitForFunction(
     ([x, y]) =>
       Math.abs(Number((document.getElementById('precise-x') as HTMLInputElement)?.value) - x) < 0.01 &&

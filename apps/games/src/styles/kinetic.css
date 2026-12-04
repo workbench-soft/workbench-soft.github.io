@@ -20,3 +20,9 @@
 @import './kinetic/campaign-browser-controls.css';
 @import './kinetic/campaign-browser-mobile.css';
 @import './kinetic/view-options.css';
+@import './kinetic/panel-layout.css';
+@import './kinetic/panel-surface.css';
+@import './kinetic/panel-compact.css';
+@import './kinetic/panel-short.css';
+@import './kinetic/panel-workbench.css';
+@import './kinetic/panel-header-compact.css';

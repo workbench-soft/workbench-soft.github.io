@@ -1,44 +1,8 @@
 @media (max-width: 850px) {
-  main {
-    grid-template-columns: 160px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+  body {
+    grid-template-rows: 64px minmax(0, 1fr);
   }
-  .inspector {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px;
-    overflow: auto;
-  }
-  .inspector > *,
-  #selection-panel > *,
-  #connection-panel > * {
-    flex: none;
-  }
-  #connection-metrics > output {
-    flex: 0 0 240px;
-    max-width: calc(100vw - 24px);
-  }
-  .inspector > button,
-  #place-panel > button,
-  #edit-panel > button,
-  #connection-panel > button {
-    width: auto;
-    margin: 0;
-  }
-  .inspector .eyebrow,
-  .inspector h2,
-  .inspector .field,
-  .inspector hr,
-  .inspector .keys,
-  .inspector p:not(#selection),
-  .inspector a {
-    display: none;
-  }
-  .two {
-    margin: 0;
-  }
+  body > footer,
   .project {
     display: none;
   }

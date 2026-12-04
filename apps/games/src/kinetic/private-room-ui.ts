@@ -8,6 +8,7 @@ import { supportsMembership } from './member-connect.ts';
 import { createPrivateRoom } from './private-room-api.ts';
 import { newRoomId } from './room-resume.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { revealPanel } from './panel-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -16,6 +17,7 @@ async function share(s: EditorState) {
     if (!s.connected || s.member?.role !== 'owner') return;
     const details = document.querySelector<HTMLDetailsElement>('#private-invitations');
     if (details) {
+      revealPanel('inspector');
       details.open = true;
       details.scrollIntoView({ block: 'nearest' });
       details.querySelector('summary')?.focus();

@@ -1,3 +1,4 @@
+import { closePanels, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { CDPSession, Page } from 'playwright';
 
@@ -38,6 +39,7 @@ export async function withCameraTouch(page: Page, run: (session: CDPSession) => 
 }
 
 export async function boardCentre(page: Page) {
+  await closePanels(page);
   const board = page.locator('#board');
   await board.scrollIntoViewIfNeeded();
   const rect = await board.boundingBox();
@@ -55,7 +57,7 @@ export async function partCount(page: Page, count: number) {
 }
 
 export async function expectPose(page: Page, id: string, x: number, y: number) {
-  await page.locator('#part-picker').selectOption(id);
+  await selectPart(page, id);
   await page.waitForFunction(
     (expected) =>
       Math.abs(Number(document.getElementById('pos-x')?.textContent) - expected.x) < 0.01 &&
@@ -83,7 +85,7 @@ export function watchCameraEdits(page: Page) {
 }
 
 export async function fitPart(page: Page, id: string) {
-  await page.locator('#part-picker').selectOption(id);
+  await selectPart(page, id);
   await page.locator('#select').click();
   await page.locator('#view-options').selectOption('fit-selection');
   return boardCentre(page);

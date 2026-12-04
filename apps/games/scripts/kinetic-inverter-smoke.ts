@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -16,13 +17,13 @@ export async function inverterSmoke(a: Page, b: Page) {
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   const inverter = await a.locator('#part-picker').inputValue();
-  await a.locator('#part-picker').selectOption('challenge-sensor');
+  await selectPart(a, 'challenge-sensor');
   await a.locator('#connect-selected').click();
-  await a.locator('#part-picker').selectOption(inverter);
+  await selectPart(a, inverter);
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 2');
   await a.locator('#connect-selected').click();
-  await a.locator('#part-picker').selectOption('challenge-receiver');
+  await selectPart(a, 'challenge-receiver');
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '2 / 2');
   await a.locator('#play').click();

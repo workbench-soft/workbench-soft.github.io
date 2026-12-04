@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -13,7 +14,7 @@ export async function selectionSmoke(a: Page, b: Page, partId: string) {
   assert.equal(await move.isEnabled(), true);
   await picker.focus();
   const x = Number(await a.locator('#pos-x').textContent());
-  await b.locator('#part-picker').selectOption(partId);
+  await selectPart(b, partId);
   await b.locator('#move-right').click();
   await a.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x + 10);
   assert.equal(await picker.inputValue(), partId);

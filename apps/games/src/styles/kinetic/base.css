@@ -16,8 +16,8 @@ body {
   grid-template-rows: 64px minmax(0, 1fr) 28px;
   overflow: hidden;
 }
-header,
-footer {
+body > header,
+body > footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,11 +25,11 @@ footer {
   background: #1a2430;
   gap: 10px;
 }
-header {
+body > header {
   min-width: 0;
   border-bottom: 1px solid #354353;
 }
-footer {
+body > footer {
   border-top: 1px solid #354353;
   font-size: 9px;
   color: #9eb1c3;

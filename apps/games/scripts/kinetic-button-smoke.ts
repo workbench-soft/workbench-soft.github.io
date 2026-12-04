@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
 import { clearWorkshop, connected, link, place } from './kinetic-pneumatic-smoke.ts';
@@ -47,8 +48,8 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await link(a, latch, wheel);
     await b.goto(await invite(a, 'editor'));
     await connected(b);
-    await a.locator('#part-picker').selectOption(button);
-    await b.locator('#part-picker').selectOption(wheel);
+    await selectPart(a, button);
+    await selectPart(b, wheel);
     await a.locator('#play').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await signal(b, 'Signal: input low');
@@ -59,19 +60,19 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await a.locator('#press-pulse-button').press('Enter');
     await receipt(1);
     await signal(b, 'Signal: powered');
-    await b.locator('#part-picker').selectOption(button);
+    await selectPart(b, button);
     await signal(b, 'Button: LOW · press during Run or Pause');
     await signal(a, 'Button: LOW · press during Run or Pause');
     await a.locator('#pause').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
-    await b.locator('#part-picker').selectOption(button);
+    await selectPart(b, button);
     await b.locator('#press-pulse-button').tap();
     await receipt(2);
     await b.reload();
     await connected(b);
     assert.equal(await b.locator('#mode').textContent(), 'PAUSED');
-    await b.locator('#part-picker').selectOption(button);
-    await a.locator('#part-picker').selectOption(wheel);
+    await selectPart(b, button);
+    await selectPart(a, wheel);
     await signal(a, 'Signal: powered');
     await b.locator('#play').click();
     await signal(a, 'Signal: input low');
@@ -83,7 +84,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await b.context().clearCookies({ name: 'kinetic_member_v1', path: '/games/ws/machine-private/' + room.slice(2) });
     await b.goto(viewerInvite);
     await connected(b);
-    await b.locator('#part-picker').selectOption(button);
+    await selectPart(b, button);
     assert.equal(await b.locator('#press-pulse-button').isDisabled(), true);
     await a.locator('#reset').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');

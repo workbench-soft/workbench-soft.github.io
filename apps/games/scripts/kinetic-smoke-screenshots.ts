@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -12,7 +13,7 @@ export async function pneumaticScreenshots(a: Page, b: Page, piston: string) {
     if ((await invitations.count()) && (await invitations.getAttribute('open')) !== null)
       await invitations.locator('summary').click();
     assert.equal(await page.getByLabel('Invitation link').isVisible(), false);
-    await page.locator('#part-picker').selectOption(piston);
+    await selectPart(page, piston);
     await page.locator('#signal-state').scrollIntoViewIfNeeded();
   }
   if ((await a.locator('#orbit').getAttribute('aria-pressed')) === 'true') await a.locator('#orbit').click();

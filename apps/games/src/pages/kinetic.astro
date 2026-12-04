@@ -1,7 +1,5 @@
 ---
-import PartsLibrary from '../components/kinetic/PartsLibrary.astro';
-import Workbench from '../components/kinetic/Workbench.astro';
-import Inspector from '../components/kinetic/Inspector.astro';
+import { EditorLayout } from '../components/kinetic/EditorLayout.tsx';
 import '../styles/kinetic.css';
 ---
 
@@ -9,7 +7,7 @@ import '../styles/kinetic.css';
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#111923" />
     <meta name="description" content="Build impossible chain reactions together in a shared physics workshop." />
     <title>Kinetic Studio — Workbench Games</title>
@@ -20,15 +18,13 @@ import '../styles/kinetic.css';
       <div class="mission"><div class="mission" id="mission-selector"></div><div id="campaign-browser-panel"></div></div>
       <div class="session"><span id="session-feedback"></span><span id="share-panel"></span></div>
     </header>
-    <main>
-      <PartsLibrary />
-      <Workbench />
-      <Inspector />
-    </main>
+    <main id="editor-layout"><EditorLayout /></main>
     <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
     <script>
       import { start } from '../kinetic/editor.ts';
       import { mountFeedback } from '../kinetic/feedback-ui.ts';
+      import { mountPanels } from '../kinetic/panel-ui.ts';
+      mountPanels();
       mountFeedback();
       start();
     </script>

@@ -48,6 +48,11 @@ canvas {
   padding: 4px;
   gap: 3px;
 }
+.tools,
+.transport {
+  margin: 0;
+  min-inline-size: 0;
+}
 .tools button {
   border-color: transparent;
   padding: 7px 12px;

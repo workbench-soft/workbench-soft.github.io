@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
+import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 
@@ -24,6 +25,7 @@ try {
   await connected(b);
   await cameraSmoke(a, b);
   await mechanicalSnapSmoke(a, b);
+  await panelSmoke(a, b);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
@@ -36,6 +38,9 @@ try {
           'mechanical placement and drag',
           'peer coordinates',
           'local preferences',
+          'desktop panel resize, collapse and persistence',
+          'mobile sheets, native touch cancellation and public reveals',
+          'mounted DOM, draft state, focus, six viewports and narrow reflow',
           'live build identity before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],
