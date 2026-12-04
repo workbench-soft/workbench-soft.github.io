@@ -2,6 +2,8 @@ import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../src/shared/machine-checkpoint.t
 
 // Four ticks per nominal 15 Hz frame; allow one extra frame of catch-up.
 export const MAX_STEPS_PER_FRAME = 8;
+export const OVERLOAD_PENDING_TICKS = 60;
+export const OVERLOAD_CALLBACKS = 15;
 
 export class RunClock {
   runId?: string;
@@ -9,6 +11,7 @@ export class RunClock {
   private elapsed = 0;
   private started?: number;
   private lagReported = false;
+  private overloadedFrames = 0;
 
   prepare() {
     this.runId ??= crypto.randomUUID();
@@ -41,8 +44,15 @@ export class RunClock {
     return Math.min(MAX_STEPS_PER_FRAME, pending);
   }
 
+  // A sustained backlog is a diagnostic pause, never a skipped physics tick.
+  overloaded() {
+    this.overloadedFrames = this.pendingSteps >= OVERLOAD_PENDING_TICKS ? this.overloadedFrames + 1 : 0;
+    return this.overloadedFrames >= OVERLOAD_CALLBACKS;
+  }
+
   start() {
     this.prepare();
+    if (this.started === undefined) this.overloadedFrames = 0;
     this.started ??= Date.now();
   }
 
@@ -57,6 +67,7 @@ export class RunClock {
     this.tick = 0;
     this.runId = undefined;
     this.lagReported = false;
+    this.overloadedFrames = 0;
   }
 
   restore(runId: string, tick: number, elapsedMs: number) {
@@ -64,5 +75,7 @@ export class RunClock {
     this.runId = runId;
     this.tick = tick;
     this.elapsed = elapsedMs;
+    this.overloadedFrames = 0;
+    this.lagReported = false;
   }
 }

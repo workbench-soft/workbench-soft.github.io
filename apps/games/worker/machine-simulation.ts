@@ -7,12 +7,8 @@ import { FrameSender } from './machine-frame-sender.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import { RunMetrics } from './machine-run-metrics.ts';
-import type { RunHooks } from './machine-run-hooks.ts';
+import { TIMEOUT_NOTICE, reportOverload, type RunHooks } from './machine-run-hooks.ts';
 
-const TIMEOUT_NOTICE = {
-  t: 'notice',
-  message: 'Time limit reached. Reset the machine or edit your design to try again.',
-};
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
@@ -62,9 +58,11 @@ export class MachineSimulation {
   }
 
   private advance(design: Blueprint, level: number, hooks: RunHooks) {
-    if (!hooks.hasPeers() || this.clock.expired) {
+    const overloaded = !this.clock.expired && this.clock.overloaded();
+    if (!hooks.hasPeers() || this.clock.expired || overloaded) {
       this.stop();
       if (this.clock.expired) hooks.broadcast(TIMEOUT_NOTICE);
+      else if (overloaded) reportOverload(this.clock.pendingSteps, hooks);
       hooks.changed();
       return;
     }
