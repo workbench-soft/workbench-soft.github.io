@@ -351,6 +351,19 @@ Cumulative main Games / Pages runs passed:
 - #711: 47235027360 / 47235027336.
 - #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
 
+Additional verified merges (Games / browser PR runs):
+
+- #729/#731: disjoint placement zones bind independent same-kind roles to
+  initial positions; the authored two-trampoline reference verifies both
+  contact paths. #729 alone had a failing Games run; cumulative #731
+  Games 47242651664 and browser 47242651528 passed, merge
+  `7d4bdfb5bd18cd5a395cd1ac507974bb67680437`. Main Games 47244056713
+  and Pages 47244056611 passed.
+- #757: checkpoint identity includes canonical mission gameplay rules and
+  rejects old replay-engine versions. Games 47244207299 and browser
+  47244207606 passed; merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
+  Main Games 47244435285 and Pages 47244435057 were not yet verified.
+
 Acceptance and ownership boundaries:
 
 - M01: versioned catalog metadata, native collision geometry, typed ports,
@@ -375,7 +388,8 @@ Acceptance and ownership boundaries:
   now have authoritative acceptance tests using player UUIDs; roles
   also resolve in exact contact/powered routes. V3 low-input evidence
   and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles remain unsupported. Measured directed rotational power
+  editable roles support disjoint initial placement zones (#729/#731);
+  visual zone overlays remain outstanding. Measured directed rotational power
   is available for gear/belt axle evidence with isolated V4 diagnostics;
   linear power measurement is not implemented.
   Legacy kind-based goals still exist. Their migration
@@ -387,8 +401,10 @@ Acceptance and ownership boundaries:
   dependent on W06/W12.
 - W09/W10: parameter signatures, edit envelopes, room/backup schemas
   and checkpoint compatibility share validation and tested roundtrips.
-  Authored progress identity is not a persisted credit migration or
-  historical solver implementation. Integrate with durable progress.
+  Authored progress identity is not yet a verified persisted credit
+  migration; #734/#738/#740 cover the pending ledger integration. #757
+  restarts incompatible paused runs without removing saved designs or
+  earned progress; it does not provide historical solver execution.
 - Production: the cumulative workflow runs above passed; manual
   production/device acceptance and final cumulative deployment
   remain unverified.
