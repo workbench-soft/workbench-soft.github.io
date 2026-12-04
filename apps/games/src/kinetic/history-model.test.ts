@@ -63,6 +63,9 @@ describe('Undo and redo availability', () => {
       expect(historyModel(s, status, view).redo.enabled).toBe(false);
     }
     expect(historyModel(s, 'saving', view).status).toContain('pending edit');
+    expect(historyModel(s, 'saving', view).pending).toBe(true);
+    expect(historyModel(s, 'waiting', view).pending).toBe(true);
+    expect(historyModel(s, 'saved', view).pending).toBe(false);
     expect(historyModel(s, 'error', view).status).toContain('Reload');
   });
 

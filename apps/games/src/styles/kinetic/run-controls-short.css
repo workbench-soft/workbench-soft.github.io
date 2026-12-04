@@ -1,0 +1,26 @@
+@container studio (max-height: 220px) and (width < 600px) {
+  .studio-layout[data-layout='compact'] > .workbench {
+    --transport-clearance: 72px;
+  }
+  .studio-layout[data-layout='compact'] .transport {
+    flex-direction: row;
+    gap: 4px;
+  }
+  .studio-layout[data-layout='compact'] .transport-mode {
+    max-width: 44px;
+    padding-inline: 1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .studio-layout[data-layout='compact'] .run-options > summary {
+    min-width: 48px;
+    padding-inline: 4px;
+  }
+  .studio-layout[data-layout='compact'] .run-options-panel {
+    bottom: calc(100% + 4px);
+    max-height: calc(100cqh - 64px);
+  }
+}
+.workbench-overlays:has(.run-options[open]) {
+  z-index: 7;
+}

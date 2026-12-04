@@ -58,7 +58,7 @@
   z-index: 6;
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-layout > .editor-panel {
+  .studio-layout[data-layout='compact'] > .editor-panel {
     transition: none;
   }
 }

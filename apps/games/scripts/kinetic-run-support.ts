@@ -21,6 +21,7 @@ export async function runOptions(page: Page) {
   const details = page.locator('#run-options');
   if ((await details.getAttribute('open')) === null) await details.locator('summary').click();
   await visibleControl(page, page.locator('#run-speed'));
+  await page.locator('#run-clock span').waitFor();
 }
 export async function chooseRunSpeed(page: Page, speed: RunSpeed) {
   await runOptions(page);

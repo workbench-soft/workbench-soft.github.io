@@ -10,7 +10,8 @@ export function HistoryButtons({ model, onAction, detailed = false }: Props) {
           key={action}
           id={(detailed ? 'inspector-' : '') + 'history-' + action}
           type="button"
-          disabled={!model[action].enabled}
+          disabled={!model[action].enabled && !model.pending}
+          aria-disabled={!model[action].enabled || undefined}
           aria-label={model[action].label}
           aria-describedby={'history-' + action + '-reason'}
           aria-keyshortcuts={action === 'undo' ? 'Control+z Meta+z' : 'Control+Shift+z Meta+Shift+z Control+y'}
