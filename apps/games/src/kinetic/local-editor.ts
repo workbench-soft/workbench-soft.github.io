@@ -28,6 +28,7 @@ export async function startLocalEditor(s: EditorState, id?: string) {
     rememberDraft(draft.id);
   } catch {
     s.connected = false;
+    s.sound.sync(false, false);
     showSaveStatus(s, 'local-unavailable');
     updateFeedback('status', 'Local project unavailable');
     updateFeedback('notice', 'Choose or recover another local project. No online workshop was opened.');

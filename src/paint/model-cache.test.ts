@@ -1,34 +1,7 @@
-import { createHash, webcrypto } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
+import { model, payload, weightCacheFixture } from './model-weight-cache-fixture';
 
-import { createModelStore } from '../../public/paint/modules/model-store.js';
-
-const payload = new Uint8Array([5, 9, 20, 1]);
-const model = { repo: 'test-model', hash: createHash('sha256').update(payload).digest('hex') };
-
-function setup(hostname = 'workbench-soft.com') {
-  const store = new Map<string, Response>();
-  const cache = {
-    match: async (key: string) => store.get(key)?.clone(),
-    put: async (key: string, response: Response) => {
-      store.set(key, response.clone());
-    },
-    delete: async (key: string) => store.delete(key),
-  };
-  const fetch = vi.fn(
-    async (_url: string, _init?: RequestInit) =>
-      new Response(payload, {
-        headers: { 'Content-Length': String(payload.length) },
-      }),
-  );
-  const api = createModelStore({
-    caches: { open: async () => cache },
-    crypto: webcrypto,
-    location: { hostname, origin: 'https://' + hostname },
-    fetch,
-  });
-  return { api, store, fetch, cache };
-}
+const setup = (hostname = 'workbench-soft.com') => weightCacheFixture(hostname);
 
 describe('Persistent AI model storage', () => {
   it('downloads anonymously, saves verified bytes and reuses them offline', async () => {
@@ -78,41 +51,14 @@ describe('Persistent AI model storage', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('keeps every pinned runtime asset and loads it again without network', async () => {
-    const { api, fetch, store } = setup();
-    const initial = await api.getRuntimeFiles();
-    expect(Object.keys(initial)).toHaveLength(3);
-    expect(store.size).toBe(3);
-    expect(fetch).toHaveBeenCalledTimes(3);
-    fetch.mockRejectedValue(new Error('Offline'));
-    const again = await api.getRuntimeFiles();
-    expect(new Uint8Array(again['ort-wasm-simd-threaded.jsep.wasm'])).toEqual(payload);
-    expect(fetch).toHaveBeenCalledTimes(3);
-  });
-
-  it('repairs a corrupted cached runtime and saves the corrected file for offline use', async () => {
-    const { api, fetch, store } = setup();
-    await api.getRuntimeFiles();
-    const key = [...store.keys()][0];
-    const original = store.get(key)!;
-    store.set(key, new Response(new Uint8Array([99]), { headers: original.headers }));
-    await api.getRuntimeFiles();
-    expect(fetch).toHaveBeenCalledTimes(4);
-    expect(new Uint8Array(await store.get(key)!.clone().arrayBuffer())).toEqual(payload);
-    fetch.mockRejectedValue(new Error('Offline'));
-    await api.getRuntimeFiles();
-    expect(fetch).toHaveBeenCalledTimes(4);
-  });
-
-  it('passes cancellation to the network and does not save a cancelled download', async () => {
+  it('rejects a cancelled download before fetching or saving anything', async () => {
     const { api, fetch, store } = setup();
     const controller = new AbortController();
     controller.abort();
-    fetch.mockImplementation(async (_url, init) => {
-      expect(init?.signal?.aborted).toBe(true);
-      throw new DOMException('Download cancelled.', 'AbortError');
+    await expect(api.getModelBytes('video', model, null, controller.signal)).rejects.toMatchObject({
+      name: 'AbortError',
     });
-    await expect(api.getModelBytes('video', model, null, controller.signal)).rejects.toThrow('cancelled');
+    expect(fetch).not.toHaveBeenCalled();
     expect(store.size).toBe(0);
   });
 

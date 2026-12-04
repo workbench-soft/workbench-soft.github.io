@@ -27,6 +27,7 @@ import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
+import { audioSmoke } from './kinetic-audio-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -83,6 +84,7 @@ try {
   await resumeSmoke(a);
   await offlineProjectSmoke(a);
   await offlineProjectSmoke(b);
+  await audioSmoke(browser, origin);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
 } finally {

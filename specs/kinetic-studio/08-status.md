@@ -113,6 +113,10 @@ explicitly disabled. The separate local-project work in PR #800 merged as
 its saved-revision adapter for local group actions and preserves its recovery
 boundaries instead of creating another local storage system.
 
+The final integration includes current main through `b28426d`, including W08
+simulation audio from #805. The combined architecture gate retains both the audio
+and local-group browser helpers; local group saves retain the audio lifecycle.
+
 The additive `group-actions` capability provides two authoritative commands:
 `duplicate-parts` preserves relative poses, instance settings and internal link
 records under new IDs; `delete-parts` removes the selected parts and every incident
@@ -128,16 +132,17 @@ overrides a newer intentional selection.
 Focused coverage includes complete limits and invalid-payload rejection, exact
 link restoration, server restart and failed writes, author conflicts, capability
 loss, lost copy acknowledgement, keyboard/touch controls and responsive layouts.
-Local integrated verification passes **367 files / 2,238 tests**, client and
+Local integrated verification passes **383 files / 2,294 tests**, client and
 Worker TypeScript checks, strict lint, repository formatting, architecture gates
 and the production build. The local-project path has explicit post-save selection
 and saved-revision recovery coverage. Browser acceptance is included in both the
 full CI suite and the existing W07/W10 production runners; local browser execution
 is unavailable because the pinned Chromium download is blocked in this workspace.
 
-Compared with Kinetic source at `3a8d541`, the entry script grows from 511,692 to
-522,223 bytes (+10,531; 2.06%); gzip grows from 135,095 to 138,011 bytes (+2,916;
-2.16%). No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
+Compared with Kinetic source at `b28426d`, the entry script grows from 529,323 to
+539,850 bytes (+10,527; 1.99%); gzip grows from 141,068 to 143,876 bytes (+2,808;
+1.99%), measured with Python gzip level 9 and `mtime=0` for both builds.
+No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
 sample of 120 selected parts with 60 internal wires, copied to the 240-part limit,
 measures median 1.14 ms and p95 1.65 ms across 100 samples after 20 warm-up calls.
 These are local build/domain measurements, not physical-device latency results.
@@ -1309,3 +1314,40 @@ state допускается, не дублировать серверный blu
 N05 full cooperative UX, N06 roles, N07 turns, N08 independent
 competition; остальные workstreams идут параллельно при отсутствии
 конфликтов файлов. Не закрывать W09 после одного режима.
+
+## 2026-12-04 W08/V03: mixer and audio lifecycle implementation
+
+[PR #805](https://github.com/workbench-soft/workbench-soft.github.io/pull/805)
+claims the unoccupied W08 audio slice against main `098c0fd`. The issue, open
+PRs, branches and local file claims were checked before the first spec commit.
+
+- Local master/effects/music controls preserve existing preferences and remain
+  silent until a gesture. Sound preferences stay on each device.
+- Actual fresh contact impulses supply material timbres. Powered motion supplies
+  bounded device loops. Original optional music uses no external recording.
+- Pause/reset stop loops and music. Mute/disconnect/background suspend output;
+  teardown closes the context. Checkpoint reconstruction clears historic impacts.
+- At most 8 transient, 4 device and 2 music voices are active. The configured
+  full-volume peak sum is bounded by 0.352. Optional frame observations fit the
+  existing 60 KiB/s budget before sacrificing motion cadence.
+- Local verification after W10 integration: 361 files / 2,198 Games tests pass;
+  lint, both TypeScript projects and build pass. The original room-only
+  native-Web-Audio browser acceptance passes
+  at 1280×800 and 390×844, including separate peer settings, gestures, channel
+  muting, pause/reset/background/disconnect and page teardown. Both screenshots
+  were reviewed. The full Kinetic browser regression also passes, including
+  2/4/12-client load, physics, campaign, editor/history, accessibility and resume.
+  The visibility transition uses an explicit lifecycle fixture.
+- Existing bandwidth gates remain unchanged: mixed 240-part scene yields
+  60 frames / 4 s, 0 skips and 44,704 bytes/s; maximum-ID dynamic scene remains
+  at 59,419 bytes/s. Against W10 main `6c7750c`, the initial script changes
+  from 511,692 to 529,323 bytes (gzip 135,095 to 141,068) in local production
+  builds. This includes the local/offline integration.
+- W10 local projects now share the mixer, material/power observations and cleanup.
+  Real local-run tests cover power, signals, collisions, pause/reset and recovered
+  victories. Desktop/mobile offline-reload audio checks join the browser suite.
+
+**Status:** unit, type and build checks pass; combined W10/W08 browser regression,
+final-head hosted gates, merge and matching-source production acceptance are pending. Full W08 remains PARTIAL.
+V01/V02 art and LOD, reference-device listening and native interruption
+acceptance remain open. See the [audio guide](../../apps/games/docs/kinetic-audio.md).

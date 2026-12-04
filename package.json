@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "astro check",
+    "check": "astro check && tsc -p tsconfig.paint-model-cache.json",
     "preview": "astro preview",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",

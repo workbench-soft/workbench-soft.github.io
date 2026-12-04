@@ -1,5 +1,18 @@
 # Features
 
+## Kinetic sound mixer
+
+- **Behavior:** local master/effects/music levels control material impacts,
+  powered-device loops, brief edit/signal feedback and optional original music.
+- **Where:** Sound in the Kinetic inspector, with keyboard and touch sliders,
+  in shared rooms and local/offline projects.
+- **Limits:** sound starts muted and waits for a gesture after reload. Pause,
+  reset, disconnect and background transitions release active sounds. Audio
+  remains supplementary; other players retain their own levels.
+
+Guide: [sound](kinetic-audio.md).
+Spec: [Kinetic experience](../../../specs/kinetic-studio/04-experience.md).
+
 ## Kinetic friction clutches
 
 - **Behavior:** light and heavy passive clutches limit torque on each belt.

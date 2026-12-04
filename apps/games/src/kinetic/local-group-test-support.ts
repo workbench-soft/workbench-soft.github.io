@@ -11,13 +11,20 @@ import { applyLocalDraft } from './local-editor-state.ts';
 import { forgetLocalGroupCopies, settleLocalGroupCopies } from './local-group-result.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import type { SaveStatus } from './save-status.ts';
+import type { SoundEffects } from './sound.ts';
 
 export async function localGroupSetup(failSave = false) {
   const factory = new IDBFactory();
   const db = await openLocalDrafts(factory);
   const s = actionState();
   const draft = await db.create({ ...backup(), design: s.design });
-  Object.assign(s, { room: 'local-' + draft.id, member: undefined, signals: new Set<string>(), selectedLink: '' });
+  Object.assign(s, {
+    room: 'local-' + draft.id,
+    member: undefined,
+    signals: new Set<string>(),
+    selectedLink: '',
+    sound: { sync: vi.fn<SoundEffects['sync']>(), effect: vi.fn<SoundEffects['effect']>() },
+  });
   applyLocalDraft(s, draft);
   rememberSaveStatus(s, 'local-saved');
   const hooks = {

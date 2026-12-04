@@ -187,3 +187,48 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
 - Локализация EN/RU как минимум, затем языки Games: строки вынесены
   из JS/Astro, pluralization, locale numbers, длинные подписи,
   направление текста где необходимо, fallback без missing key.
+
+## Changes
+
+### 2026-12-04 W08/V03: local mixer and simulation audio
+
+- **Why:** V03 has only a saved master slider and generic impact/victory tones.
+  Main `098c0fd` has no channel mixer, working-device loops or audio teardown.
+  Issue #386 has no active claim and no open W08 PR was found. W01/W02/W03/W04,
+  W05/W07/W10 and the separate accessibility rollout retain their current scope.
+- **Scope:** finish the V03 audio slice with local master/effects/music levels,
+  mute and gesture-gated playback. Keep the existing master and mute keys readable.
+  Music is an original optional procedural phrase, initially at zero volume.
+  Audio remains supplementary to the existing visual and textual feedback.
+- **Events:** observe actual fresh contact impulses with material-aware timbres.
+  Suppress resting contacts and select at most three impacts per frame.
+  Add optional bounded audio data to live frames without changing physics, goals,
+  command validation, solver versions or saved records. Older frames still play
+  the existing aggregate collision sound. Optional observations fit the existing
+  frame cadence budget; excess impacts and lower-priority loops are dropped.
+  Checkpoint replay clears historical impacts before any resumed frame.
+  Device loops follow actual powered
+  motion or belt/fan operation; signal changes and committed edits have brief cues.
+- **Lifecycle:** use a bounded voice pool and conservative gain limits. Fade and
+  stop device loops/music on pause, reset, victory and timeout. Silence and suspend
+  audio on disconnect, hidden document and page hide; close and disconnect nodes
+  on teardown. Returning to the page must not replay old impacts or stack loops.
+  No AudioContext or audible playback is created before a user gesture.
+- **Steps:** commit this plan; publish a scoped draft PR; add bounded physics
+  observations and the Web Audio engine in independent modules; connect the local
+  mixer and lifecycle; verify behavior and document actual remaining limits.
+- **Acceptance:** prove channel persistence and denied-storage fallback; actual
+  material collisions and resting-contact suppression; powered/stopped loops;
+  cooldown/polyphony/gain bounds; pause/reset/disconnect/background cleanup;
+  resumed playback without duplicate nodes; gesture gating; keyboard/touch mixer
+  use at desktop/mobile widths; and compatibility with the full Games test suite.
+  Run lint, both TypeScript checks, build and browser smoke. Measure bundle and
+  frame overhead. Require final-head CI, merged PR, actual Games deployment and
+  matching-release production checks before recording this slice as verified.
+- **Docs:** add app audio guidance and release notes, then update the W08 status
+  and task register with release evidence. Full W08 remains open for V01/V02 art,
+  models, LOD and manual visual/audio acceptance on the reference devices.
+- **Integration:** W10 PR #800 landed during implementation. Its local/offline
+  runs use the same material observations, power-aware loops and channel mixer.
+  Local committed revisions click only after storage adoption; recovered victories
+  do not replay a result chime. Preserve the W10 and W08 browser suites together.

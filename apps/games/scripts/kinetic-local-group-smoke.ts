@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { localReady, localSaved, newLocalProject } from './kinetic-local-project-support.ts';
-import { selectPart, paint } from './kinetic-panel-smoke-support.ts';
+import { selectPart, paint, openPanel } from './kinetic-panel-smoke-support.ts';
 import { groupIds, expectGroup, selectGroup } from './kinetic-group-support.ts';
 import {
   localGroupSnapshot,
@@ -58,7 +58,6 @@ export async function localGroupSmoke(source: Page) {
     const duplicated = await localGroupSnapshot(page);
     assert.equal(duplicated.rev, before.rev + 1, 'A complete local group copy is one revision');
     assertLocalGroupCopy(before.design, duplicated.design, [driver, gear], copies);
-
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.studio-layout[data-layout="compact"]').waitFor();
     await paint(page);
@@ -77,6 +76,7 @@ export async function localGroupSmoke(source: Page) {
     const address = page.url();
     await page.reload();
     await localReady(page);
+    await openPanel(page, 'inspector');
     await localSaved(page);
     assert.equal(page.url(), address);
     assert.deepEqual(
