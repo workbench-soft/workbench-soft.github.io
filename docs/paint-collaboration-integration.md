@@ -2,7 +2,7 @@
 
 Implementation notes for delivery sequence **step 6**, covering parts of P14/P15/P17/P18.
 The [delivery register](paint-delivery-spec.md) and [architecture](paint-architecture.md) remain normative.
-The adapter was merged in #780. The next [authorized room integration](paint-authorized-rooms.md) adds a durable authenticated transport, private assets, Share/Join/consent, presence and existing-layer metadata commands. Step 6 remains partial until all structural/transform/AI and recovery acceptance gates are met. Historical verification below describes #780; it is not evidence for the later implementation or its deployment.
+The adapter was merged in #780. The [authorized room integration](paint-authorized-rooms.md), released in [#802](https://github.com/workbench-soft/workbench-soft.github.io/pull/802), adds a durable authenticated transport, private assets, Share/Join/consent, presence and existing-layer metadata commands. Step 6 remains partial until all structural/transform/AI and recovery acceptance gates are met. The historical verification below describes #780; the delivery register separately records #802's verified release.
 
 ## Entry point and ownership
 
@@ -86,7 +86,7 @@ The panel identifies viewer limitations and supported tools, provides a layered 
 A bare in-memory attachment offers no promise of surviving tab closure. The authorized room coordinator adds confirmed-state/offline reconstruction and explicit cached export recovery as documented above.
 Connection/save feedback uses live regions; Escape closes the panel and restores focus to its summary.
 
-## Verification and evidence
+## Historical #780 verification and evidence
 
 - Audited baseline: [`bbd87ecbcd65b91c9df4a5c7b1f15d7805d286c9`](https://github.com/workbench-soft/workbench-soft.github.io/commit/bbd87ecbcd65b91c9df4a5c7b1f15d7805d286c9). [Pages 47277553210](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277553210) included a successful actual deployment; [Paint browser 47277553207](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277553207) passed. These runs precede this implementation.
 - Merged [#780](https://github.com/workbench-soft/workbench-soft.github.io/pull/780) as [`8b9132bb0254ac8d5046da3353085ee759f761f2`](https://github.com/workbench-soft/workbench-soft.github.io/commit/8b9132bb0254ac8d5046da3353085ee759f761f2), retaining the pointer/project lifecycle extraction in #775. Local Node 24.22.3 / pnpm 12.16.1 validation: frozen install, lint and formatting passed; 205 test files / 1,789 tests passed; Astro reported zero errors, warnings or hints; the full site and Paint-only builds succeeded. The complete static, published React and compiled offline browser suites passed, including the immediate-attachment recovery regression.
@@ -101,11 +101,15 @@ Connection/save feedback uses live regions; Escape closes the panel and restores
 The browser fixture injects a test-only Yjs relay. It is not imported by the published editor and opens no production room service.
 The runner explicitly retains serialized bytes after closing the original clients. Restoring those bytes proves client replay; it does not prove server persistence, server restart recovery, authenticated reconnect or fresh-device production restoration.
 
+## Authorized v1 release evidence
+
+The [delivery register](paint-delivery-spec.md) records #802's exact public revision and passing CI/deployment runs. Its additional production QA used the shipped editor and service with synthetic artwork in independent Chromium contexts. Share/Join, private-asset denial, durable editing, author-local history, offline replay, viewer restrictions, active revocation and fresh-viewer restoration after all earlier clients closed passed. Test artwork was removed afterward. Forced complete service restart is verified in local workerd tests; physical devices and a forced production restart remain unclaimed.
+
 ## Remaining delivery gates
 
-- **P12/P13/P14:** verify the new authenticated service, private assets, roles/invites/consent, Share/Join and presence against the actual deployed revision. Local implementation/tests are recorded separately from production evidence.
-- **P16/P17:** shared layer membership/object/selection/transform/AI operations, destructive-operation revision checks, structural concurrency and checkpoint/restart undo semantics. Existing-layer properties/order and mixed raster/metadata history are implemented in the next integration.
+- **P12/P13/P14:** preserve the verified v1 authorization, private assets, roles/invites/consent, Share/Join and presence boundaries as structural and generation support is added; validate that broader scope before release.
+- **P16/P17:** shared layer membership/object/selection/transform/AI operations, destructive-operation revision checks, structural concurrency and checkpoint/restart undo semantics. Existing-layer properties/order and mixed raster/metadata history are verified in #802's supported scope.
 - **P18:** logical compaction, old-generation offline recovery and retained structural history. The new transport supplies persisted pending queues, authorized reconnect and explicit durable receipts for the current generation.
-- **P18/P22/P23:** actual all-client closure, server restart and fresh-device recovery, unauthorized assets/writes, active revocation, independent production devices, browser/device accessibility and performance acceptance.
+- **P18/P22/P23:** extend all-client closure, restart, fresh-browser recovery and security verification to the new generation contract; complete independent physical-device, browser/accessibility and performance acceptance.
 
 Step 6 and P14–P18 remain incomplete until these requirements are implemented and verified with the actual service.

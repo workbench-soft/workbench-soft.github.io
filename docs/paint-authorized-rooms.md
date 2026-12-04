@@ -2,6 +2,8 @@
 
 This is the next delivery-sequence step 6 implementation after [#780](https://github.com/workbench-soft/workbench-soft.github.io/pull/780). It connects the existing editor adapter to an authenticated service, private assets and a persistent client outbox. The [delivery register](paint-delivery-spec.md) remains authoritative; structural/transform/AI parity and generation compaction are still separate required work.
 
+The supported v1 milestone was merged and deployed in [#802](https://github.com/workbench-soft/workbench-soft.github.io/pull/802). The delivery register records its exact public revision and successful PR, deployment and browser runs. Step 6 remains partial.
+
 ## User flow
 
 The compiled public and local editor install the same Share, Join and Shared recovery controls. Local projects remain local until the user submits Share with upload consent. Opening the Share dialog only inspects dimensions, layer count and upload size. Its one-use preview identifies the exact document revision: changing the artwork invalidates consent and requires another preview. Hidden layers are included. Text and retained raster objects are rejected by this version's preview rather than flattened implicitly.
@@ -74,4 +76,6 @@ Direct client tests cover consent revision capture, fixed-origin invitation pars
 
 The service tests use actual local workerd, SQLite Durable Objects, R2 emulation and WebSockets, including complete runtime restarts. A dedicated authenticated browser journey connects real editor contexts to that service. Local results, exact PR/CI revisions and actual deployed results must be recorded separately in the delivery register; a configured domain is not proof of deployment.
 
-The current v1 safe boundary still rejects post-initialization layer membership, base identity and dimensions changes. Layer creation/deletion/merge, text/import, clone/selection transforms, AI/upscale results and canvas resizing require immutable result and document-generation contracts. Large raster updates can hit explicit service limits even within the document pixel limit. Logical compaction, retained structural undo and old-generation offline recovery are required follow-up work. Actual production sharing and physical two-device acceptance are not established by local test contexts.
+The deployed #802 milestone also passed a synthetic production journey through the shipped editor and service: consent/share/join, private-asset denial, durable peer edits, author-local Undo/Redo, full-canvas fill, offline replay, viewer restrictions, active revocation and exact restoration in a fresh viewer after all earlier clients closed. This used independent Chromium contexts and removed its test artwork afterward. It does not claim physical-device acceptance or a forced production service restart.
+
+The current v1 safe boundary still rejects post-initialization layer membership, base identity and dimensions changes. Layer creation/deletion/merge, text/import, clone/selection transforms, AI/upscale results and canvas resizing require immutable result and document-generation contracts. Large raster updates can hit explicit service limits even within the document pixel limit. Logical compaction, retained structural undo and old-generation offline recovery remain required follow-up work, alongside physical two-device acceptance.
