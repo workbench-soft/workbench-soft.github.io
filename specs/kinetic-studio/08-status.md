@@ -102,52 +102,107 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
-### W07 / U03 — multi-selection and atomic translation (AWAITING RELEASE VERIFICATION, 2026-12-04 AEDT)
+### W07 / U03 — multi-selection and atomic translation (VERIFIED slice, 2026-12-04 AEDT)
 
-This slice implements Shift add/remove, projected box and additive box selection,
-select-all editable, native Inspector checkboxes, whole-selection Fit and atomic
-group drag/nudge. Locked mission fixtures remain inspectable alone. Group
-movement uses one common snap/bounds displacement and preserves angles, settings,
-relative positions, internal links and all unselected parts. Single-part-only
-mutations are disabled and handler-guarded for groups.
+[PR #793](https://github.com/workbench-soft/workbench-soft.github.io/pull/793)
+merged after all required checks passed at final head
+`dd201a26d3ce6a416702c00c4a55cbfdd6e23eb9`. The merged and deployed source is
+`cf597e9745469c776cfe02fba45dd293e7b053e9`; Cloudflare Worker version
+`6b652aab-b079-473a-8b80-168162074d81`. The Games deploy job and its
+**Deploy the games** step both succeeded. Final-source production checks and
+screenshot review passed. This verifies the selection/translation slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains **PARTIAL**.
 
-The additive `translate-parts` operation uses full original bases inside the
-existing authenticated v1 durable envelope. All targets validate before one
-revision/design/participant-receipt commit. New group commits require Edit phase;
-previous receipts remain recoverable in later phases. Existing operation hashes,
-ordinary 4096-character limits and legacy single-edit behavior remain unchanged.
-Only valid group envelopes receive the 131072-character ceiling, with large
-payloads charged to the existing edit quota before parsing. Optional snapshot
-capabilities gate group creation and original-envelope replay without a schema or
-protocol-version migration. Shared pure rules preserve the local adapter boundary
-of the independently open PR #550.
+| Gate                                                      | Successful evidence                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games types, tests, lint, architecture and build | [47313872169 / games 144975805381](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975805381)                                                                                                                              |
+| Final PR Edge and repository formatting                   | [edge 144975805480](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975805480), [site-lint 144975804928](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975804928)             |
+| Final PR Pages checks/build                               | [47313872406 / checks 144975805027](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872406/job/144975805027), [build 144975805431](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872406/job/144975805431) |
+| Full desktop/mobile browser suite                         | [47313872299 / browser 144975805058](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872299/job/144975805058)                                                                                                                            |
+| Actual Games deployment                                   | [47314750699 / deploy 144979689875](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47314750699/job/144979689875)                                                                                                                             |
+| Main Pages workflow — publication jobs skipped            | [47314750661](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47314750661)                                                                                                                                                                    |
+| Live W07 editor acceptance                                | [47315105490 / production-w07 144980071399](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105490/job/144980071399)                                                                                                                     |
+| Live V2 regression                                        | [47315105537 / production-v2 144980054309](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105537/job/144980054309)                                                                                                                      |
+| Live campaign regression                                  | [47315105614 / campaign 144980008148](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105614/job/144980008148)                                                                                                                           |
+| Live W04 regression                                       | [47315105711 / production 144980008558](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105711/job/144980008558)                                                                                                                         |
+| 1,000-seed V2 corpus                                      | [47315105428 / corpus 144980007567](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105428/job/144980007567)                                                                                                                             |
 
-Peer changes cancel the entire affected preview; unrelated snapshots preserve it.
-Late release and additive boxes cannot restore deleted members. Capability loss
-holds a pending group locally, while a received ACK still retains its reconnect
-watchdog until the matching authoritative state arrives. Existing native single
-selection preserves the two-endpoint connection workflow.
+W07 deployment-validation job `144980007469` selected the successful Games
+deployment above; the production job checked out that exact source and verified
+the uncached live release marker before and after all editor flows. V2 validation
+job `144980007573` selected the same deployment; V2 and campaign also passed
+before/after identity checks. W04 ran from the same source without independent
+marker probes. The Node corpus verified **1,000/1,000 seeds and 14,229 cases**
+with no failures; it is not a live-browser probe.
 
-Baseline: main `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`, with Kinetic runtime
-matching published source `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`.
-Local validation passes **287 test files / 1,909 tests**, client/Worker types,
-strict lint, repository formatting, both architecture checks and the production
-build. The local entry script grows 443,015 → 451,711 bytes (+8,696, 1.96%);
-gzip grows 114,800 → 117,513 bytes (+2,713, 2.36%). No dependency is added.
+Scope: Shift add/remove, replacing/additive projected box selection, select-all
+editable, native Inspector checkboxes, whole-selection Fit and atomic drag/nudge.
+Locked fixtures remain inspectable alone. One common snap/bounds displacement
+preserves angles, settings, relative positions, links and unselected parts.
+Single-part mutations are disabled and handler-guarded for groups. Peer changes
+cancel the whole affected preview; late release or additive boxes cannot restore
+deleted members. Pan and right-drag preserve the separate 3D orbit gesture.
 
-The hosted browser/production runners now include native 2D/3D selection,
-all-old/all-new snapshots, one group revision, peer edit/deletion cancellation,
-keyboard/touch and short-height Inspector acceptance, plus deliberately lost-ACK
-reload recovery with exact original command replay. These new browser gates,
-screenshot review, merge and actual deployment have not yet been verified at
-this ledger cut. This section must receive exact-source release evidence before
-being marked VERIFIED.
+The additive `translate-parts` command validates 1–240 full original bases inside
+the existing authenticated v1 envelope, then commits one design, revision and
+participant receipt before publication. New group commits require Edit phase;
+earlier receipts remain recoverable in later phases. Optional capabilities gate
+submission and replay; capability loss holds the pending original envelope.
+Ordinary 4096-character limits and old fingerprints remain intact. Only valid
+group envelopes receive the 131072-character ceiling, charged to the existing
+quota before parsing. No dependency or room, blueprint, IndexedDB or protocol-
+version migration is introduced. Shared pure rules preserve the local adapter
+boundary of the independently open PR #550.
+
+The browser suite observed every authoritative snapshot as all-old or all-new,
+one envelope/revision per move and exact peer agreement. Native keyboard/touch,
+cancellation, paused guards, six target viewport sizes and 390×360 focused-input
+acceptance passed. Deliberately losing a group ACK then reloading replayed the
+exact original command without a second move or revision; the outbox settled
+only after its receipt and covering state. These receipts provide recovery,
+not author-safe undo history. The browser fixture has three parts and two main
+peers plus a routed recovery guest; maximum-size validation is covered by unit
+and Worker tests.
+
+Acceptance exposed a scrollable mobile notice without keyboard focus. The
+native output now has a keyboard stop, accessible name and visible inset focus;
+Tab reaches it and End scrolls its content without changing selection or the
+shared design. Notice, Inspector and Run remain separate. Earlier harness
+corrections established empty selection before Select all and waited for the
+rendered compact layout before opening its sheet. Behavioral and axe assertions
+were preserved; the final full browser suite and live W07 suite passed.
+
+The [final PR artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872299/artifacts/15831040596)
+and [production artifact 15830242328](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105490/artifacts/15830242328)
+were inspected. Eight live group views were reviewed: Fit selection, projected
+selection, atomic translation, lost-ACK reload, ordinary portrait (390×844),
+landscape (844×390), short portrait (390×360), and the keyboard-scrolled notice.
+The production archive contains **30 PNGs / 6,904,171 bytes**, SHA-256
+`278a9855c97013657016301665753a149da7d59aa3c635d081a0b5bd4f01754b`, retained
+for 14 days until `2026-12-18T10:22:54Z`.
+Machine-readable details: [release evidence](evidence/w07-groups-cf597e97.json).
+
+Baseline main is `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`, whose Kinetic
+runtime matched published source `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`.
+Validation passed **287 files / 1,909 tests**, including **68 new tests across
+25 files**, client/Worker types, strict lint, formatting, both architecture
+checks and production build. Entry size grows 443,015 → 451,711 bytes
+(+8,696, 1.96%); gzip 114,800 → 117,513 (+2,713, 2.36%). The final PR Node
+mixed 240-part/96-link benchmark measured **4.97 ms p95**; the 100-cycle heap
+check retained **104,304 bytes** within its 16 MiB cap. These measurements do
+not establish real-device input/GPU latency.
 
 Details: [group release notes](../../apps/games/docs/kinetic-editor-groups.md).
-W07/#385 remains PARTIAL for group duplicate/delete, clipboard, alignment,
-author/revision-safe history, remaining endpoint/rotation tools,
-step/speed/trace/replay, complete project scenarios and manual device/accessibility/
-zoom acceptance. W02/W09/PRG-S02 and W10/PRG-S08 retain their wider scope.
+W07 remains PARTIAL for group duplicate/delete, clipboard, alignment/distribution,
+author/revision-safe history, rotation/placement preview and full endpoint tools;
+U02 synonym/material discovery, unavailable-mission-part reveal and 200+ item
+cost acceptance; server-defined step/speed, full trace/debugging and bounded
+replay. The 30-part keyboard/touch construction and 100-part save/export/restore/
+group-copy/history scenarios remain open, alongside physical devices, real
+virtual keyboards, manual assistive technology/high contrast, actual 200% zoom/
+400% reflow and real GPU/input latency. W02/W09/PRG-S02 and W10/PRG-S08 retain
+their wider scope.
 
 ### W07 / U01 — responsive editor panels (VERIFIED slice, 2026-12-04 AEDT)
 
@@ -893,23 +948,23 @@ Playtest procedure and evidence format:
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                         |
-| ----- | -------- | ------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening       |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                   |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                  |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance      |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial             |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                        |
-| W07   | PARTIAL  | Endpoint tools, atomic group/history, step/replay, device/zoom acceptance |
-| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition        |
-| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery              |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                      |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                           |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                     |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                         |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke               |
+| Пакет | Статус   | Следующие обязательные результаты                                           |
+| ----- | -------- | --------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening         |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                     |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                    |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance        |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial               |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                          |
+| W07   | PARTIAL  | Group actions/history, endpoint/rotation, step/replay, project/device gates |
+| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                  |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition          |
+| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery                |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                        |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                             |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                       |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                           |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                 |
 
 ## Текущий стек и границы
 
