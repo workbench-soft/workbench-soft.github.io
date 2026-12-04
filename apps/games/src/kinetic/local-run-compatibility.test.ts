@@ -3,6 +3,7 @@ import { localRunCompatibility } from './local-run-compatibility.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { decodeBackup } from '../shared/machine-blueprint-backup.ts';
 import { getLevel, levelBlueprint, locked } from '../shared/machine-levels.ts';
+import { authoredId } from '../shared/machine-authored.ts';
 
 const project = () =>
   decodeBackup({
@@ -38,9 +39,12 @@ describe('stored project mission compatibility', () => {
     expect(await localRunCompatibility(backup)).toMatch(/fixed parts, inventory or connection rules/);
   });
   it('blocks a structurally valid imported mission that exceeds its inventory', async () => {
-    const backup = project();
-    const count = (getLevel(backup.level)!.inventory.beam ?? 0) + 1;
-    for (let i = 0; i < count; i++) backup.design.parts.push({ id: 'extra-' + i, kind: 'beam', x: 100, y: 100, a: 0 });
+    const level = authoredId(0);
+    const backup = decodeBackup({ ...project(), level, design: levelBlueprint(level) });
+    const available = getLevel(level)!.inventory?.hamster;
+    expect(available).toBeDefined();
+    for (let i = 0; i <= available!; i++)
+      backup.design.parts.push({ id: 'extra-' + i, kind: 'hamster', x: 100, y: 100, a: 0 });
     expect(decodeBackup(backup)).toEqual(backup);
     expect(await localRunCompatibility(backup)).toMatch(/fixed parts, inventory or connection rules/);
   });
