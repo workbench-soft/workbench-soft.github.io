@@ -73,10 +73,10 @@ describe('Paint local inpainting engine', () => {
     const { crop, mask, worker, putImageData, pixels, coverage } = fixture();
     const signal = new AbortController().signal;
     const promise = runLocalInpaint(crop, mask, signal, true, 'auto');
-    expect(worker.postMessage).toHaveBeenCalledWith(
-      { w: 2, h: 2, pixels, coverage, texture: true, blend: 'auto' },
-      [pixels.buffer, coverage.buffer],
-    );
+    expect(worker.postMessage).toHaveBeenCalledWith({ w: 2, h: 2, pixels, coverage, texture: true, blend: 'auto' }, [
+      pixels.buffer,
+      coverage.buffer,
+    ]);
     const result = new Uint8ClampedArray(16);
     worker.onmessage?.({ data: { result } });
     expect(await promise).toBe(crop);
