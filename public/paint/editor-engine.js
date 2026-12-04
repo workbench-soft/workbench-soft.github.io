@@ -61,6 +61,7 @@ import {
 } from './modules/gesture-modifiers.js';
 import { aiSelectionBounds, samePixels } from './modules/pixel-blending.js';
 import { planInpaintCrop, applyInpaintPatch } from './modules/inpaint-crop.js';
+import { createInpaintRequest, assertInpaintTarget } from './modules/inpaint-transaction.js';
 import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
   beginMaskGesture,
@@ -2477,8 +2478,14 @@ async function generateInpaint() {
   const gemini = form.mode === 'gemini';
   const prompt = form.prompt.trim();
   if (gemini && (!prompt || !form.geminiAvailable || location.hostname !== '127.0.0.1')) return;
-  const controller = new AbortController();
-  aiRequest = controller;
+  const request = createInpaintRequest({
+    current: () => aiRequest,
+    set: (controller) => {
+      aiRequest = controller;
+    },
+    busy: (busy) => aiFormState.update({ busy }),
+    error: aiStatus,
+  });
   const blend = form.blend;
   aiFormState.update({ busy: true, status: 'Preparing selected region…' });
   try {
@@ -2523,7 +2530,7 @@ async function generateInpaint() {
       const response = await fetch('/paint/ai/inpaint', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
+        signal: request.signal,
         body: JSON.stringify({
           prompt,
           image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
@@ -2537,7 +2544,7 @@ async function generateInpaint() {
       generated = new Image();
       generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
       await generated.decode();
-      if (aiRequest !== controller || controller.signal.aborted) return;
+      if (!request.current()) return;
       if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
         throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
       aiStatus('Matching the generated edges to the image…');
@@ -2561,21 +2568,34 @@ async function generateInpaint() {
       generated = aligned;
     } else {
       aiStatus('Repairing locally — nothing is uploaded…');
-      generated = await runLocalInpaint(crop, cropMask, controller.signal, texture, blend);
+      generated = await runLocalInpaint(crop, cropMask, request.signal, texture, blend);
     }
-    if (aiRequest !== controller || controller.signal.aborted) return;
-    if (
-      !canEdit() ||
-      activeId !== beforeState.activeId ||
-      layers.length !== beforeState.layers.length ||
-      layers.some((item, i) => item !== beforeState.layers[i]) ||
-      image.width !== w ||
-      image.height !== h ||
-      !samePixels(capture().data, before.data) ||
-      !selected ||
-      !samePixels(mc.getImageData(0, 0, w, h).data, selection.data)
-    )
-      throw new Error('The image or selection changed. Generate again.');
+    if (!request.current()) return;
+    assertInpaintTarget(
+      {
+        activeId: beforeState.activeId,
+        layers: beforeState.layers,
+        width: w,
+        height: h,
+        pixels: before.data,
+        selection: selection.data,
+      },
+      {
+        editable: canEdit(),
+        activeId,
+        layers,
+        width: image.width,
+        height: image.height,
+        get pixels() {
+          return capture().data;
+        },
+        selected,
+        get selection() {
+          return mc.getImageData(0, 0, w, h).data;
+        },
+      },
+      samePixels,
+    );
     const patch = makeCanvas();
     patch.width = bounds.width;
     patch.height = bounds.height;
@@ -2594,13 +2614,9 @@ async function generateInpaint() {
     aiDialog.close();
     say((gemini ? 'Gemini fill' : 'Local repair') + ' applied. Undo restores the original.');
   } catch (error) {
-    if (aiRequest === controller && !controller.signal.aborted)
-      aiStatus(error instanceof Error ? error.message : 'AI generation failed.');
+    request.fail(error);
   } finally {
-    if (aiRequest === controller) {
-      aiRequest = null;
-      aiFormState.update({ busy: false });
-    }
+    request.finish();
   }
 }
 // Native and React forms invoke the same engine actions without copying DOM handlers.
