@@ -7,7 +7,7 @@
 }
 @media (max-width: 850px) {
   .brand > span,
-  .mission label,
+  #mission-selector > label,
   #people {
     display: none;
   }
