@@ -68,17 +68,56 @@ No blueprint, mission, participant, progress, receipt or checkpoint schema chang
 Old clients retain the existing single-part edit protocol and pose preconditions.
 
 Unit tests cover gesture consumption, midpoint anchoring, zoom limits, third
-contacts, cancellation, refused edit enqueue, bounded inertia, reduced motion,
-rotated/projected fit, gear/rack spacing and 1,000 rotated rack endpoint angles.
-The browser suite uses fresh rooms and real pointer/touch events to verify
-placement, dragging, camera controls, peer coordinates and local preferences.
-Production acceptance verifies the exact live release marker before and after
-the W07 browser checks. CI and deployment evidence are recorded in the status
-ledger after those checks actually complete.
+contacts, cancellation, refused edit/link enqueue, bounded inertia, reduced
+motion, rotated/projected fit, gear/rack spacing and 1,000 rotated rack endpoint
+angles. Numeric 3D fitting checks the actual body/detail geometry for all 123
+catalogue kinds. The final hosted heap check retained 106,064 bytes across
+100 cycles at 240 parts, within its 16 MiB cap.
+
+The full browser suite passed at PR head
+`bbbb4f42bce2f069d1a4c9a86ad0de774c67372b`. It uses fresh rooms and native
+browser-generated pointer/touch input to verify placement, dragging, camera
+controls, peer coordinates and local preferences, alongside the existing
+collaboration, simulation, orbit, accessibility and resume scenarios.
+The camera controls are reachable without page overflow at 360×640, 390×844,
+844×390, 768×1024, 1280×800 and 1920×1080. Desktop/mobile camera views and the
+mechanical preview were inspected in the
+[browser artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827161/artifacts/15821434807).
+
+Native HTML drag coordinates can round a half-pixel canvas centre. The drop
+test therefore verifies the physical 80 px mesh radius within the inspector's
+three-decimal precision, then requires identical authoritative peer coordinates.
+Touch browser acceptance exercises 2D gestures; 3D geometry and existing orbit
+checks are separate. Chromium emulation and SwiftShader do not establish
+physical-device touch feel, a complete accessibility matrix, or real-GPU speed.
+
+## Release evidence — 4 December 2026 (AEDT)
+
+[PR #787](https://github.com/workbench-soft/workbench-soft.github.io/pull/787)
+is merged and deployed at source
+`2c936f004dc3986c20dbf05d742c9f2efb30de83`, Cloudflare Worker version
+`d4678335-5e3a-44ea-99ba-c8be2bfe239e`.
+
+| Gate                                               | Successful evidence                                                                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Games deployment, including the actual deploy step | [47297316646](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297316646/job/144920595621)                        |
+| Live W07 editing and camera acceptance             | [47297604644](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/job/144920949211)                        |
+| Inspected production screenshots                   | [Camera and mechanical preview](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/artifacts/15822848136) |
+
+The production runner checked out the successful deployment's exact source and
+verified the uncached live release marker both before and after its camera,
+touch, snapping and two-client agreement flows. The screenshots have 14-day
+retention. Same-release V2 and campaign browser regressions also verified the
+marker before and after; existing W04 production checks passed from that source.
+The [status ledger](../../../specs/kinetic-studio/08-status.md) records all run links.
+
+## Remaining W07 scope
 
 This is one U02/U03 slice. W07 remains open for responsive/resizable panels,
-multi-selection and atomic group operations, author/revision-safe undo/redo,
-remaining connection/rotation tools, simulation step/speed/trace/replay, and
-the complete keyboard/touch/device acceptance matrix. Group/history operations
-need compatible W02/W09/PRG-S02 contracts; local project UI remains coordinated
-with W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
+multi-selection and atomic group operations, copy/paste and alignment,
+author/revision-safe undo/redo, remaining connection/rotation tools, simulation
+step/speed/trace/replay, and the complete keyboard/touch/device acceptance
+matrix. This includes the 30-part keyboard/touch construction and 100-part
+save/export/restore/group/undo scenarios. Group/history operations need
+compatible W02/W09/PRG-S02 contracts; local project UI remains coordinated with
+W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
