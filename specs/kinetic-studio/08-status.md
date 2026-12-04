@@ -1433,3 +1433,120 @@ listening, Safari/iOS and native interruption handling, and manual assistive-dev
 acceptance remain open. Chromium touch emulation and the explicit visibility
 fixture do not satisfy those physical-device gates.
 See the [audio guide](../../apps/games/docs/kinetic-audio.md).
+
+## 2026-12-04 W08/V03: audio recovery, measured performance and acceptance
+
+[PR #815](https://github.com/workbench-soft/workbench-soft.github.io/pull/815)
+completes the software improvements to the V03 mixer and simulation audio.
+[PR #825](https://github.com/workbench-soft/workbench-soft.github.io/pull/825)
+strengthens the production acceptance runner after Chromium disproved its
+original assumption that an injected meta policy always blocks analytics first.
+The follow-up changes testing and documentation; the released application,
+worker, assets and dependency objects are identical to the feature release.
+[PR #827](https://github.com/workbench-soft/workbench-soft.github.io/pull/827)
+corrects a separate W07 acceptance-fixture sequencing error: the peer waits
+for completed durable-save status before sending its restoring keypress.
+Application behavior and every existing assertion remain unchanged.
+
+### Behavior and defaults
+
+- Sound starts off; Master and Effects start at 100%, Music at 0%. Settings
+  remain local to the device. Remembered preferences still require a gesture.
+- Context creation/resume occurs inside that gesture, then synthesis loads
+  lazily. Concurrent starts are deduplicated; stale starts are cancelled.
+- Starting, ready, interrupted, unavailable and failed playback have explicit
+  feedback. Retry recovers failed starts, and Preview sound works in an empty
+  workshop while editing or paused. A stalled start times out after eight seconds.
+- Failed preference writes retain working session values and show session-only
+  status until that same setting is successfully saved.
+- Pause, reset, disconnect, backgrounding, reconnect and offline checkpoint
+  recovery dispose stale voices and wait for fresh scene observations. Local
+  projects and shared rooms use the same bounded engine.
+- Native labelled sliders expose percentages and muted values. Controls have
+  visible focus, 44 px targets, polite status feedback and reduced-motion support.
+  Adaptive panel scrolling keeps focused controls visible in short layouts.
+
+### Verified source and release
+
+The feature's final head `9eebd5d3c363e078b7c8fc73c818ae2878990f73`
+passed its five required workflows on identical tree
+`ebd8bec1be2bdf47d3ee7b4a0aa45473b94d11e0` and merged as
+`f5c6784d656822d4a65fcb67da7c7df2ff97fcd2`.
+Its actual Games deployment succeeded. The first production matrix passed
+Firefox and WebKit; Chromium stopped at the safely intercepted analytics request
+before its audio suites. That incomplete matrix is retained as historical evidence.
+
+All three production audio engines subsequently passed on deployed source
+`e7450ddb7670be6a35b2db1d82e5388ae82d9c67`, including the original privacy path.
+The separate W07 fixture failure is retained in the evidence and corrected by
+PR #827. The final release-verification source is `6584a28107a3b006b73559042f975a1819c74829`.
+Its actual **Deploy the games** step passed, and Chromium, Firefox and WebKit
+each verified that exact live source before and after their complete audio runs.
+Source identities, workflow/jobs, reports, artifact links, bounds and measurement
+limits are recorded in the [completion evidence](evidence/w08-audio-completion-6584a281.json).
+
+| Gate                                             | Successful evidence                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Feature Games, Pages and full browser regression | [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009034), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009186), [browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354008985)                                                                                                                               |
+| Feature audio and native editor accessibility    | [Three audio engines](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009003), [eight native editor cases](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009069)                                                                                                                                                                                             |
+| Follow-up final-head CI                          | [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316112), [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316144), [Kinetic audio quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086), [Kinetic browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083) |
+| Actual final Games deployment                    | [Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47366627891/job/145159544313)                                                                                                                                                                                                                                                                                                 |
+| Exact-source three-browser production acceptance | [Three audio engines](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359)                                                                                                                                                                                                                                                                                                               |
+| Exact-source W07 group-restore acceptance        | [W07 production acceptance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150475)                                                                                                                                                                                                                                                                                                         |
+
+Feature Games checks passed 2,635 tests across 434 files; Pages passed 2,039
+tests across 250 files with zero Astro diagnostics. The follow-up Games checks
+passed 2,662 tests across 440 files, plus lint,
+application/worker types, build and memory gates. All 97 feature code/workflow
+files remain within 100 lines. PR #825 changes 19 code/workflow files, at most
+96 lines each; PR #827 changes one 87-line test file. No application package
+or recorded audio asset was added.
+
+### Measured performance and sound
+
+| Workload                                              |        Before | Completed implementation |
+| ----------------------------------------------------- | ------------: | -----------------------: |
+| Native parameter writes across 1,500 unchanged frames |        54,000 |                        0 |
+| Extra suspension timers across 150 quiet frames       |           150 |                        0 |
+| Initial entry, matched gzip builds                    | 153,293 bytes |            153,112 bytes |
+
+The deferred synthesis module is 10,874 bytes raw / 3,374 bytes gzip.
+The initial entry saves 181 gzip bytes; loading the complete feature adds
+3,193 gzip bytes relative to the matched baseline. Document import waits for a
+gesture; offline preparation intentionally caches the module. Scheduling p95
+batch means stay below the 1 ms gate. These measurements describe synchronous
+native-API scheduling, not speaker latency or physical-device rendering cost.
+
+Native rendered samples cover five materials, five devices and four cues,
+channel scaling/isolation, mute, voice limits and cleanup. Chromium and WebKit
+also pass timed fades and the full 14-voice mix, with maximum observed peak
+about 0.294515 below the configured 0.352 bound. Initial stop/mute renders are
+silent. The Firefox version tested lacks offline suspend/resume; its timed
+cases are explicitly unsupported, and its initial mix covers 13 voices.
+The runtime keeps the 8 effects + 4 devices + 2 music voice cap and the existing
+60 KiB/s sender budget, physics and save/protocol compatibility.
+
+### Accessibility and acceptance boundaries
+
+Automated browser checks cover keyboard operation and focus restoration,
+supported WCAG 2.2 AA Axe rules, 320 px reflow, enlarged text, short panels,
+forced colors and reduced motion. Native editor coverage is carried from
+PR #815 because all nine checked product objects remain identical; PR #825 and
+PR #827 do not claim a fresh native-editor run. That eight-case gate passes
+100%, 200% and 400% browser zoom, light/dark forced colors, increased contrast,
+reduced motion and native fullscreen exit. Native zoom is a completed automated
+gate, not an outstanding manual task. Six final WebKit screenshots covering
+desktop/mobile, startup/failure/storage feedback and forced colors were reviewed.
+
+The strengthened runner installs known-endpoint interception before navigation,
+keeps normal production TLS, verifies counted local parser/preload traffic and
+preserves Firefox's actual worker/cache offline recovery. Reports state the
+limits around redirected initial URLs and service-worker-controlled resources;
+the built Kinetic worker scope is separately checked for telemetry additions.
+
+**Status:** the software release and supported automated V03 acceptance are
+verified. Physical speaker/headphone listening and output latency, actual
+iOS/Android OS interruptions, and NVDA/VoiceOver/TalkBack sessions still require
+device acceptance. No full WCAG conformance or physical pass is inferred from
+automation. W08 remains PARTIAL for those checks and the separate V01/V02
+art/models/LOD work. See the [audio guide](../../apps/games/docs/kinetic-audio.md).
