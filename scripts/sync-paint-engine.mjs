@@ -11,6 +11,7 @@ for (const module of [
   'layer-stack',
   'layer-transform',
   'transform-geometry',
+  'transform-snap',
   'document-model',
   'project-layer-decoder',
   'project-snapshot',
