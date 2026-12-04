@@ -7,6 +7,7 @@ import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyUpscaleDialog } from './paint-browser-upscale-dialog.mjs';
 import { verifyUpscaleResults } from './paint-browser-upscale-results.mjs';
+import { verifyUpscaleResources } from './paint-browser-upscale-resources.mjs';
 import { verifyExportDialog } from './paint-browser-export.mjs';
 import { verifyEditorForms } from './paint-browser-editor-forms.mjs';
 import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
@@ -74,6 +75,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
   await verifyUpscaleResults(browser, url);
+  await verifyUpscaleResources(browser, url);
   await verifyRecoveryIdentity(browser, url);
   await verifyProjectRasterAdmission(browser, url);
   await verifyBrushFeather(browser, url);
