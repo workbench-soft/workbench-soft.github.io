@@ -22,25 +22,28 @@ describe('W02 bounded generated reference audit', () => {
     });
   });
 
-  it.each([
+  const windows = [
     ['gravity', FIRST_CAMPAIGN, CAMPAIGN_COUNT, 1],
     ['remix', REMIX_START, REMIX_COUNT, 1],
     ['power', POWER_START, POWER_COUNT, -1],
-  ] as const)('audits the first published %s seed window', async (namespace, start, count, direction) => {
-    const seeds = Array.from({ length: count }, (_, i) => start + direction * i);
-    const audit = await auditGeneratedReferences(seeds);
-    expect(audit.results.map((row) => row.seed)).toEqual(seeds);
-    const failures = audit.results.filter((row) => row.status !== 'verified');
-    console.info(
-      'KINETIC_GENERATED_AUDIT',
-      JSON.stringify({
-        namespace,
-        count,
-        verified: audit.verified,
-        failures: failures.map(({ seed, status }) => ({ seed, status })),
-      }),
-    );
-    expect(audit.verified + failures.length).toBe(count);
-    expect(audit.verified).toBeGreaterThan(0);
-  }, 30000);
+  ] as const;
+  for (const [namespace, start, count, direction] of windows) {
+    it('audits the first published ' + namespace + ' seed window', async () => {
+      const seeds = Array.from({ length: count }, (_, i) => start + direction * i);
+      const audit = await auditGeneratedReferences(seeds);
+      expect(audit.results.map((row) => row.seed)).toEqual(seeds);
+      const failures = audit.results.filter((row) => row.status !== 'verified');
+      console.info(
+        'KINETIC_GENERATED_AUDIT',
+        JSON.stringify({
+          namespace,
+          count,
+          verified: audit.verified,
+          failures: failures.map(({ seed, status }) => ({ seed, status })),
+        }),
+      );
+      expect(audit.verified + failures.length).toBe(count);
+      expect(audit.verified).toBeGreaterThan(0);
+    }, 30000);
+  }
 });
