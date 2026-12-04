@@ -2264,9 +2264,14 @@ viewport.addEventListener('pointerdown', (e) => {
   if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
   if (e.pointerType === 'touch') {
     if (gesture && !touches.has(gesture.pointerId)) return;
-    const action = navigation.begin(e, localPoint(e), () => shouldDeferTouch(e), () => {
-      if (gesture) finish({ pointerId: gesture.pointerId }, true);
-    });
+    const action = navigation.begin(
+      e,
+      localPoint(e),
+      () => shouldDeferTouch(e),
+      () => {
+        if (gesture) finish({ pointerId: gesture.pointerId }, true);
+      },
+    );
     if (action !== 'draw') {
       if (action === 'navigate') clonePointer = null;
       viewport.setPointerCapture(e.pointerId);

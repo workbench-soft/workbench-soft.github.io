@@ -35,7 +35,10 @@ function fixture() {
     width: 100,
     height: 50,
     revision: Symbol(),
-    layers: [{ id: 1, text: null }, { id: 2, text: 'text' }],
+    layers: [
+      { id: 1, text: null },
+      { id: 2, text: 'text' },
+    ],
     activeId: 2,
   };
   return { calls, ports, state };
@@ -96,9 +99,15 @@ describe('Paint document lifecycle', () => {
   });
 
   it('resizes every supplied canvas surface', () => {
-    const surfaces = [{ width: 1, height: 1 }, { width: 2, height: 2 }];
+    const surfaces = [
+      { width: 1, height: 1 },
+      { width: 2, height: 2 },
+    ];
     resizeDocumentSurfaces(surfaces, 40, 60);
-    expect(surfaces).toEqual([{ width: 40, height: 60 }, { width: 40, height: 60 }]);
+    expect(surfaces).toEqual([
+      { width: 40, height: 60 },
+      { width: 40, height: 60 },
+    ]);
   });
 
   it('keeps standalone runtime synchronized with TypeScript', () => {

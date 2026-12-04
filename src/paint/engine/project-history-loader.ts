@@ -5,10 +5,14 @@ type Ports<P, S, I, C> = {
   decode(project: P | undefined, draftId: I | null, pixels: Map<string, C>): Promise<S>;
 };
 
-export async function loadProjectHistory<P, S, I, C>(file: FilePort | null, draftId: I | null, ports: Ports<P, S, I, C>) {
+export async function loadProjectHistory<P, S, I, C>(
+  file: FilePort | null,
+  draftId: I | null,
+  ports: Ports<P, S, I, C>,
+) {
   if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
   const record = draftId ? await ports.readDraft(draftId) : null;
-  const project = draftId ? record?.project : JSON.parse(await file!.text()) as P;
+  const project: P | undefined = draftId ? record?.project : JSON.parse(await file!.text());
   const pixels = new Map<string, C>();
   const current = await ports.decode(project, draftId, pixels);
   const baseline = record?.baseline ? await ports.decode(record.baseline, draftId, pixels) : current;

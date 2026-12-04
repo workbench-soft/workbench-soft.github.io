@@ -45,7 +45,7 @@ export function shouldStartTransform(
 ) {
   return Boolean(
     gesture.documentBefore ||
-      gesture.keyboard ||
-      Math.hypot(point.x - gesture.start.x, point.y - gesture.start.y) * zoom >= 2,
+    gesture.keyboard ||
+    Math.hypot(point.x - gesture.start.x, point.y - gesture.start.y) * zoom >= 2,
   );
 }
