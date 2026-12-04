@@ -1,3 +1,16 @@
+.arrange-panel {
+  margin: 12px 0;
+}
+.arrange-panel summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 14px 0;
+}
+.arrange-panel summary:focus-visible,
+.arrange-rotation input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
 .arrange-panel fieldset {
   min-width: 0;
   margin: 12px 0;
@@ -31,6 +44,13 @@
   width: 100%;
   min-width: 0;
   min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+  color: #edf1f7;
+  background: #293544;
+  border: 1px solid #65788b;
+  border-radius: 6px;
+  padding: 10px;
 }
 .arrange-rotation output {
   display: block;

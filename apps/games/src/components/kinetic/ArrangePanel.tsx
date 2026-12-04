@@ -13,7 +13,7 @@ export function ArrangePanel({
   onAction: (operation: ArrangeOperation) => string;
 }) {
   return (
-    <details class="arrange-panel precise-panel" id="arrange-options">
+    <details class="arrange-panel" id="arrange-options">
       <summary>Arrange selection</summary>
       <p id="arrange-note">
         {model.reason || `${model.count} selected. Connections keep their original settings and rest lengths.`}
