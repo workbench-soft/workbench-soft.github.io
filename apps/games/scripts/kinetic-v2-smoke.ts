@@ -5,6 +5,7 @@ import { generateV2 } from '../src/shared/machine-v2-generator.ts';
 import { v2ReferenceSmoke } from './kinetic-v2-reference-smoke.ts';
 import { v2Credits, v2Saved } from './kinetic-v2-smoke-sync.ts';
 import { v2FailureEvidence, v2Step } from './kinetic-v2-smoke-evidence.ts';
+import { closePanels } from './kinetic-panel-smoke-support.ts';
 
 function waitForLevel(page: Page, id: number) {
   return page.waitForFunction(
@@ -15,6 +16,7 @@ function waitForLevel(page: Page, id: number) {
 
 async function checkV2(a: Page, b: Page) {
   v2Step('Drain startup or previous smoke requests');
+  await Promise.all([a, b].map(closePanels));
   await Promise.all([a, b].map((page) => page.waitForLoadState('networkidle')));
   await Promise.all([a, b].map(v2Saved));
   v2Step('Select seed 1 and finish both credit refreshes');
