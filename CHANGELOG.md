@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Kinetic guided practice** teaches eleven editor actions in a separate
+  private workshop, with English and Russian instructions, keyboard guidance,
+  explicit skipping and resumable progress. Help remains available in the
+  editor, and learners can return to their original workshop. The guide checks
+  saved actions, live motor signals and successful invitation creation.
+
 - **Kinetic group actions** duplicate or delete an entire selection in one
   saved operation in shared rooms and local projects. Copies keep relative
   positions, settings and internal connections. Shared-room Undo and Redo
