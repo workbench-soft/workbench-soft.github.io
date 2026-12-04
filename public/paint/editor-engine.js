@@ -62,7 +62,9 @@ import {
 import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
+import { runRepairWorker } from './modules/repair-worker.js';
 import { upscalePlan } from './modules/upscale-plan.js';
+import { startNeuralUpscaleWorker } from './modules/neural-upscale-worker.js';
 import { extendTransparentRgb } from './modules/upscale-alpha.js';
 import { historyShortcut } from './modules/history-shortcut.js';
 import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
@@ -82,6 +84,7 @@ import { patchLayer, toggleLayer, moveLayer as reorderLayer, insertLayer, delete
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
+import { smartPromptGeometry, dispatchSmartReply } from './modules/smart-worker-dispatch.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
@@ -1399,11 +1402,7 @@ function smartSelect(p, mode) {
     layerId === activeId &&
     ['smart', 'transform'].includes(tool) &&
     !gesture;
-  const scale = Math.min(1, 1024 / Math.max(w, h));
-  const pw = Math.max(1, Math.round(w * scale));
-  const ph = Math.max(1, Math.round(h * scale));
-  const x = Math.min(pw - 1, Math.floor((p.x * pw) / w));
-  const y = Math.min(ph - 1, Math.floor((p.y * ph) / h));
+  const { pw, ph, x, y } = smartPromptGeometry(p, w, h);
   function failed(message) {
     smartWorker?.terminate();
     smartWorker = null;
@@ -1422,48 +1421,40 @@ function smartSelect(p, mode) {
       failed(event.message || 'Could not load the local AI model.');
     };
     smartWorker.onmessage = ({ data }) => {
-      if (data.id !== id || !valid()) return;
-      if (data.phase) {
-        const phases = {
-          loading: 'Loading local AI model…',
-          encoding: 'Analyzing image…',
-          decoding: 'Finding object outline…',
-        };
-        const message = phases[data.phase];
-        if (message) {
+      dispatchSmartReply(data, id, valid(), pw, ph, {
+        progress(message) {
           propertyPresentation.setSmartProgress(message);
           say(message);
-        }
-        return;
-      }
-      if (data.error) {
-        smartSentKey = null;
-        finishSmart('Recognition failed. Try again.');
-        say('Smart selection: ' + data.error + ' Try again or use Magic Wand.');
-        return;
-      }
-      if (data.w !== pw || data.h !== ph || data.mask?.length !== pw * ph) {
-        failed('Unexpected mask size.');
-        return;
-      }
-      const preview = makeCanvas();
-      preview.width = pw;
-      preview.height = ph;
-      const pc = preview.getContext('2d');
-      const pixels = pc.createImageData(pw, ph);
-      for (let i = 0; i < data.mask.length; i++) pixels.data[i * 4 + 3] = data.mask[i];
-      pc.putImageData(pixels, 0, 0);
-      finishSmart('Object selected.');
-      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
-      // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-      smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
-      say(
-        selected
-          ? data.fallback
-            ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-            : 'Object selected. Press V or hold Alt and drag it.'
-          : 'No pixels selected.',
-      );
+        },
+        error(message) {
+          smartSentKey = null;
+          finishSmart('Recognition failed. Try again.');
+          say('Smart selection: ' + message + ' Try again or use Magic Wand.');
+        },
+        invalidMask() {
+          failed('Unexpected mask size.');
+        },
+        result(coverage, fallback) {
+          const preview = makeCanvas();
+          preview.width = pw;
+          preview.height = ph;
+          const pc = preview.getContext('2d');
+          const pixels = pc.createImageData(pw, ph);
+          for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
+          pc.putImageData(pixels, 0, 0);
+          finishSmart('Object selected.');
+          applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
+          // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+          smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
+          say(
+            selected
+              ? fallback
+                ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
+                : 'Object selected. Press V or hold Alt and drag it.'
+              : 'No pixels selected.',
+          );
+        },
+      });
     };
     const method = advancedValue('smartMethod');
     clearTimeout(smartTimeout);
@@ -2576,49 +2567,18 @@ function aiStatus(message) {
   aiFormState.update({ status: message });
 }
 function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new Error('Repair cancelled.'));
-      return;
-    }
-    const w = crop.width,
-      h = crop.height;
-    const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
-    const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
-    let worker;
-    const cleanup = () => {
-      worker?.terminate();
-      signal.removeEventListener('abort', cancel);
-    };
-    const cancel = () => {
-      cleanup();
-      reject(new Error('Repair cancelled.'));
-    };
-    try {
-      worker = new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' });
-      signal.addEventListener('abort', cancel, { once: true });
-      worker.onmessage = ({ data }) => {
-        cleanup();
-        if (data.error) reject(new Error(data.error));
-        else {
-          try {
-            crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
-            resolve(crop);
-          } catch (error) {
-            reject(error);
-          }
-        }
-      };
-      worker.onerror = worker.onmessageerror = () => {
-        cleanup();
-        reject(new Error('Local repair worker failed.'));
-      };
-      worker.postMessage({ w, h, pixels, coverage, texture, blend }, [pixels.buffer, coverage.buffer]);
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
-  });
+  if (signal.aborted) throw new Error('Repair cancelled.');
+  const w = crop.width,
+    h = crop.height;
+  const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
+  const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
+  const result = await runRepairWorker(
+    { w, h, pixels, coverage, texture, blend },
+    signal,
+    () => new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' }),
+  );
+  crop.getContext('2d').putImageData(new ImageData(result, w, h), 0, 0);
+  return crop;
 }
 function openAi(floating = false) {
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
@@ -3270,45 +3230,39 @@ async function startUpscale() {
     upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
-    worker.onmessage = ({ data }) => {
-      if (upscaleJob !== job) return;
-      if (data.error) {
-        stopUpscale();
-        discardUpscaleResult();
-        upscaleFeedback.update({ status: data.error });
-      } else if (data.result) {
-        try {
-          const { width, height, pixels } = data.result;
-          const canvas = makeCanvas();
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-          stopUpscale();
-          upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
-          upscaleBefore = null;
-          upscaleFeedback.update({
-            status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
-          });
-        } catch (error) {
+    startNeuralUpscaleWorker(
+      worker,
+      { model, bytes, runtime, pixels, w: image.width, h: image.height, scale },
+      {
+        current: () => upscaleJob === job,
+        error(message) {
           stopUpscale();
           discardUpscaleResult();
-          upscaleFeedback.update({ status: error.message });
-        }
-      } else {
-        upscaleFeedback.update({ status: data.message, progress: data.value });
-      }
-    };
-    worker.onerror = worker.onmessageerror = () => {
-      if (upscaleJob !== job) return;
-      stopUpscale();
-      discardUpscaleResult();
-      upscaleFeedback.update({ status: 'The neural runtime could not start. Try another browser or smaller image.' });
-    };
-    worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
-      pixels.buffer,
-      bytes,
-      ...Object.values(runtime),
-    ]);
+          upscaleFeedback.update({ status: message });
+        },
+        result({ width, height, pixels }) {
+          try {
+            const canvas = makeCanvas();
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+            stopUpscale();
+            upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
+            upscaleBefore = null;
+            upscaleFeedback.update({
+              status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
+            });
+          } catch (error) {
+            stopUpscale();
+            discardUpscaleResult();
+            upscaleFeedback.update({ status: error.message });
+          }
+        },
+        progress(message, value) {
+          upscaleFeedback.update({ status: message, progress: value });
+        },
+      },
+    );
   } catch (error) {
     if (upscaleJob !== job) return;
     if (worker && !job.worker) worker.terminate();

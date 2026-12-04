@@ -37,6 +37,9 @@ for (const module of [
   'viewport-motion',
   'brush-feather',
   'pointer-input',
+  'smart-worker-dispatch',
+  'neural-upscale-worker',
+  'repair-worker',
   'project-validation',
   'recovery-transaction',
 ]) {
