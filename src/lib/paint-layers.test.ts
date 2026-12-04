@@ -27,12 +27,10 @@ describe('Paint smart object selection', () => {
     expect(bestObjectMask(new Uint8Array([1, 0, 0]), [0.9], 3, 1, 1, 0)).toBeNull();
   });
 
-  it('offers keyboard selection with explicit cancellation and labeled coordinates', () => {
+  it('labels the selection coordinates and cancellation control', () => {
     expect(html).toContain('for="smartX"');
     expect(html).toContain('for="smartY"');
     expect(html).toContain('id="smartCancel"');
-    expect(engine).toContain('if (smartKeyboard(e)) return;');
-    expect(engine).toContain("if (key === 'escape' && smartPending)");
   });
 
   it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {

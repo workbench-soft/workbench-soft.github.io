@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { upscalePlan } from '../../public/paint/modules/upscale-plan.js';
-import { extendTransparentRgb, sampleUpscaleAlpha } from '../../public/paint/modules/upscale-alpha.js';
+import { upscalePlan } from './engine/upscale-plan';
+import { extendTransparentRgb, sampleUpscaleAlpha } from './engine/upscale-alpha';
 import { upscaleTiles } from '../../public/paint/modules/upscale-tiles.js';
 import { upscaleAttempts } from '../../public/paint/modules/upscale-attempts.js';
 

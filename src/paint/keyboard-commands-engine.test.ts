@@ -45,7 +45,7 @@ describe('Paint keyboard command engine', () => {
   });
 });
 
-for (const module of ['keyboard-commands', 'history-shortcut']) {
+for (const module of ['keyboard-commands', 'history-shortcut', 'keyboard-navigation', 'keyboard-routing']) {
   it(`keeps ${module} standalone runtime synchronized with TypeScript`, () => {
     const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');
     const runtime = readFileSync(new URL(`../../public/paint/modules/${module}.js`, import.meta.url), 'utf8');
