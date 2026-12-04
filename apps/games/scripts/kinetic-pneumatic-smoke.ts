@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { connected, link, place, pressure, switchTo, until, watchPositions } from './kinetic-smoke-helpers.ts';
+import {
+  clearWorkshop,
+  connected,
+  link,
+  place,
+  pressure,
+  switchTo,
+  until,
+  watchPositions,
+} from './kinetic-smoke-helpers.ts';
 import { pneumaticScreenshots } from './kinetic-smoke-screenshots.ts';
-export { connected, link, place } from './kinetic-smoke-helpers.ts';
+export { clearWorkshop, connected, link, place } from './kinetic-smoke-helpers.ts';
 
 export async function pneumaticSmoke(a: Page, b: Page) {
   const originals = [a.url(), b.url()];
@@ -14,6 +23,7 @@ export async function pneumaticSmoke(a: Page, b: Page) {
     a.once('dialog', (dialog) => void dialog.accept());
     await a.locator('#level').selectOption('-1');
     await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1');
+    await clearWorkshop(a);
     const supply = await place(a, 'airCompressor', 'Air compressor', 120, 220);
     assert.match((await a.locator('#part-properties').textContent()) ?? '', /120 kPa/);
     const valve = await place(a, 'airValve', 'Venting air valve', 280, 220);

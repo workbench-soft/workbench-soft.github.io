@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
-import { connected, link, place } from './kinetic-pneumatic-smoke.ts';
+import { clearWorkshop, connected, link, place } from './kinetic-pneumatic-smoke.ts';
 
 const signal = (page: Page, value: string) =>
   page.waitForFunction((expected) => document.getElementById('signal-state')?.textContent === expected, value);
@@ -33,6 +33,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await connected(a);
     a.once('dialog', (dialog) => void dialog.accept());
     await a.locator('#level').selectOption('-1');
+    await clearWorkshop(a);
     const button = await place(a, 'manualButton', 'Pulse button', 100, 80);
     const latch = await place(a, 'toggleLatch', 'Toggle latch', 300, 80);
     const wheel = await place(a, 'switchedWheel', 'Switched motor wheel', 500, 80);

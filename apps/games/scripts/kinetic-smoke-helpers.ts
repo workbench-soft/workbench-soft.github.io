@@ -13,6 +13,23 @@ export async function until(check: () => boolean, message: string) {
   while (!check() && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
   assert.ok(check(), message);
 }
+export async function clearWorkshop(page: Page) {
+  await page.locator('#objective').waitFor({ state: 'detached' });
+  const ids = await page
+    .locator('#part-picker option')
+    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter(Boolean));
+  for (const id of ids) {
+    await page.locator('#part-picker').selectOption(id);
+    await page.locator('#delete').click();
+    await page.waitForFunction(
+      (deleted) =>
+        !Array.from((document.getElementById('part-picker') as HTMLSelectElement).options).some(
+          (option) => option.value === deleted,
+        ),
+      id,
+    );
+  }
+}
 export async function place(page: Page, kind: string, name: string, x: number, y: number) {
   await page.locator('[data-kind="' + kind + '"]').click();
   await page.locator('#place-center').click();
