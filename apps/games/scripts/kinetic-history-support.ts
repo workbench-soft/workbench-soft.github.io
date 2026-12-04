@@ -80,6 +80,9 @@ export const movedDesign = (design: Blueprint, ids: string[], dx: number, dy: nu
 });
 
 export async function historyShot(page: Page, name: string) {
-  if (process.env.KINETIC_SCREENSHOT_DIR)
+  if (process.env.KINETIC_SCREENSHOT_DIR) {
+    // Preserve native focus while allowing the browser's transient tap highlight to fade.
+    await page.waitForTimeout(350);
     await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + '/w07-history-' + name + '.png' });
+  }
 }

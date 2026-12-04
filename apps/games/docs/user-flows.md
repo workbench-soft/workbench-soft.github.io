@@ -1,5 +1,17 @@
 # User flows
 
+## Control a Kinetic friction clutch
+
+1. Open Free workshop and place a friction clutch from Power.
+2. Connect the motor through the clutch to a receiver using the part picker.
+3. Wire a manual switch to the clutch and set the torque in the inspector.
+4. Run and switch ON. The load accelerates within the torque limit.
+5. Switch OFF to release the belts. Reset returns to the saved design.
+
+The same controls support keyboard and touch. A room reload retains the
+kind, torque and connections. The [friction-clutch guide](kinetic-friction-clutches.md)
+explains overload, belt ratios and the learning missions.
+
 ## Start a room
 
 ```mermaid

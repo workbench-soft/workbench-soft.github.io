@@ -128,24 +128,29 @@ lengths and entity ordering are preserved or the entire operation refuses.
 Reset retains history; mission/design replacement clears it. Missing or invalid
 history starts empty while the saved blueprint remains intact.
 
-Local validation passed **303 files / 1,969 tests**, including **60 new tests in
-16 files**, client and Worker TypeScript, strict lint, repository formatting,
+Local validation passed **314 files / 2,027 tests**, including **63 new tests in
+17 files**, client and Worker TypeScript, strict lint, repository formatting,
 both architecture checks and the production build. All source, test and
 registered browser modules remain within 100 lines. No new dependency or room,
 blueprint, IndexedDB or edit-protocol version migration is introduced; history
 uses its own new validated storage key. The independent local workshop in
 PR #550 retains its separate adapter/UI scope.
 
-Against main `791e0362bd02d8abd25c3f98384ab365413e132b`, whose runtime is
-`cf597e9745469c776cfe02fba45dd293e7b053e9`, the Kinetic entry grows
-451,711 → 457,087 bytes (+5,376, 1.19%); gzip 117,513 → 119,339 bytes
-(+1,826, 1.55%). A warm Node v24.22.3 profile, after 40 priming edits and
+The initial main baseline was `791e0362bd02d8abd25c3f98384ab365413e132b`
+(runtime `cf597e9745469c776cfe02fba45dd293e7b053e9`). Concurrent W03
+friction-clutch source `1a5dcc85d7fa24a1184083e9df8c4947559d63da` was
+integrated while release checks ran. Both browser suites and architecture
+registrations are preserved. Three focused tests additionally verify clutch
+settings through history, Worker reconstruction and torque-only peer conflicts.
+Against that updated main, the Kinetic entry grows 455,584 → 460,960 bytes
+(+5,376, 1.18%); gzip 118,334 → 120,180 bytes (+1,846, 1.56%).
+A warm Node v24.22.3 profile, after 40 priming edits and
 40 warm-up reversals, measured 200 alternating Undo/Redo actions per fixture:
 
 | Fixture               | Retained entries / journal bytes | Median / p95 / max (ms) |
 | --------------------- | -------------------------------- | ----------------------- |
-| 100 parts / 50 links  | 25 / 520,601                     | 2.94 / 8.45 / 16.21     |
-| 240 parts / 120 links | 10 / 499,516                     | 3.98 / 5.90 / 28.40     |
+| 100 parts / 50 links  | 25 / 520,601                     | 2.90 / 6.06 / 11.02     |
+| 240 parts / 120 links | 10 / 499,516                     | 3.85 / 5.56 / 7.89      |
 
 The profile includes inverse patch application, bounded journal preparation and
 hashing, one personalized summary and room/history JSON serialization. It
@@ -529,18 +534,30 @@ the saved room intact, and reset then succeeded. This was not an error-free
 manual smoke or accelerated live-3D verification. Accelerated 3D passed remote
 CI; real-device acceptance and performance remain unverified.
 
-The [catalogue source audit](catalogue-audit.md) assigns the 112 merged kinds
-once across the normative M03 rows. The
-raw gap is 88 to the 200-kind minimum and 100 to the 212-variant matrix;
-there is no verified behavior-family registry/count yet. Neither the kind
+The [catalogue source audit](catalogue-audit.md) assigns the 112 kinds in its
+PR #774 snapshot once across the normative M03 rows. Later W04 work added 11
+kinds; the friction-clutch slice adds 2 more for 125 in the current source.
+The raw gap is 75 to the 200-kind minimum and 87 to the 212-variant matrix.
+There is no verified behavior-family registry/count yet. Neither the kind
 total nor authored-example coverage proves the required 60 behavior families.
 
+The current W03 slice adds light/heavy friction clutches with 4/24 N m
+defaults and validated 0.5–120 N m per-belt shaft controls. A torque-limited
+constraint runs inside Planck's velocity solver; LOW/disconnected removes
+the joint. It adds no auxiliary body. Existing binary-clutch behavior
+and published mission IDs are retained. Teaching and combined missions
+require actual power through the specified clutch, with a timed reversal
+against an opposing motor in the combined lesson. Replay identity is v33.
+The source includes numerical, persistence, browser and release checks;
+exact PR/CI/deployment evidence is recorded after those gates complete.
+
 W03 and #381 remain PARTIAL. Required work still includes the missing M03
-families/variants, friction-slip clutch, multi-sheave/slack pulley systems,
+families/variants, multi-sheave/slack pulley systems,
 lever/counterweight assemblies, complete per-variant rendering, inspector,
 learning/combined-mission evidence and final acceptance. The existing hoist
 uses a taut 1:1 cable, rope sag is illustrative rather than collision-enabled,
-and the clutch is a binary coupling that can impart an engagement impulse.
+and the legacy clutch remains a binary coupling. The new friction-clutch
+slice still needs its release gates evidenced before acceptance.
 
 ### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
 
