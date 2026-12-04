@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
+import { verifyModelCache } from './paint-browser-model-cache.mjs';
 import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
@@ -160,6 +161,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyReactLayers(browser, url);
   await verifyAlignment(page);
   await verifyRecovery(page);
+  await verifyModelCache(browser, url);
   await verifyProjectionSurface(page);
   await verifyInpaintWorker(page);
   await verifyInpaintBrush(browser, url);
