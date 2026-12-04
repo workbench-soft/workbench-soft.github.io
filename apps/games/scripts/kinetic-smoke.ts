@@ -12,6 +12,7 @@ import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
+import { heavySoak } from './kinetic-heavy-soak.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -94,6 +95,7 @@ try {
     );
   }
   await loadSmoke(a);
+  await heavySoak(a);
   await resumeSmoke(a);
   assert.deepEqual(errors, []);
   console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
