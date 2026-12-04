@@ -233,3 +233,58 @@ PR #622 добавляет проверку параметров и GPU-геом
 эпизодов реального воздействия при high/low и replay, а также проверку
 конкретного источника сигнала и действительной механической связи для
 switched gear. Пользовательское руководство: [Electrical and fields](../../apps/games/docs/kinetic-electrical-fields.md).
+
+## Changes
+
+### 2026-12-04 Bounded friction clutches (W03 / M03–M04, #381)
+
+The next W03 slice adds `lightFrictionClutch` and `heavyFrictionClutch`.
+Both are passive belt rotors with a signal input. HIGH permits bounded
+torque transfer; LOW or a disconnected input releases the coupling.
+Excess load causes slip. Existing `beltClutch` and published solutions
+retain their rigid on/off coupling.
+
+- **Profiles:** 64 px rotors with default limits of 4 and 24 N m at the
+  clutch shaft, per connected belt. Free workshop permits 0.5–120 N m
+  overrides through the validated `clutchTorque` instance parameter.
+  Branches each receive their own limit; this is not a shared motor budget.
+- **Physics:** preserve the existing signed belt ratio `r = -diameterB /
+  diameterA`. With shaft inertias `IA`, `IB`, solve the passive angular
+  impulse `P = -(omegaA + r * omegaB) / (1/IA + r*r/IB)` and clamp it to
+  the timestep times each clutch endpoint's torque limit, transformed by
+  the ratio. Apply `P` and `r * P` through Planck. Each impulse dissipates
+  or preserves kinetic energy; it cannot add energy at engagement.
+- **Native alternatives:** Planck's friction joint supports only equal
+  angular speeds. An auxiliary geared shaft adds inertia and transfers
+  energy even while released. The isolated impulse adapter preserves
+  unequal-radius belts and exact endpoint limits without hidden bodies.
+  The existing pre-step phase gives a bounded one-tick motor response.
+- **Evidence:** measure actual angular impulse and its midpoint work.
+  Opposite signed shaft work establishes directed transferred power;
+  topology or HIGH alone does not count as physical transfer. Zero force
+  while released produces no new load/power evidence. Native resource
+  reservations remain conservative; actual counts include no extra joint.
+- **Integration:** add a separate catalogue and physics/evidence modules,
+  an append-only setting/signature slot, inspector limits and state,
+  distinct 2D/icon/GPU friction details, and appended learning/combined
+  missions after the current curated missions. Update generated public
+  mission data and advance replay identity from v32. Blueprints survive
+  incompatible running-checkpoint recovery.
+- **Acceptance:** numerical torque caps at both endpoints, passive energy,
+  overload slip, unequal-radius ratios, conflicting motors, HIGH/LOW,
+  disconnected inputs, deterministic reset/replay and actual resources.
+  Mission tests reject removed links, missing signals and direct-drive
+  bypasses. Browser coverage includes keyboard/touch, inspector edits,
+  collaboration, 2D/3D, saved-room recovery, reset and mission victory.
+- **Delivery:** commit this plan first, then physics, editor/content and
+  acceptance. Run Games/Edge/lint/browser gates before merge. Confirm
+  Games deployment and production smoke against the deployed SHA, then
+  record exact evidence in `08-status.md`. Update the mechanical guide,
+  feature/architecture/user-flow documentation and release notes.
+
+Baseline: main `791e0362bd02d8abd25c3f98384ab365413e132b`; 123 registered
+kinds including W04 additions. No open W03 mechanics PR was present.
+W02 #762 can overlap appended mission data; preserve existing IDs when
+integrating. W03 remains PARTIAL after this slice: full catalogue breadth,
+behavior-family evidence, other mechanical assemblies and device acceptance
+are still separate requirements.
