@@ -56,7 +56,7 @@ const specificFiles = [
   'scripts/kinetic-production-friction-clutch-smoke.ts',
   ...readdirSync(new URL('scripts/', root))
     .filter((name) =>
-      /^kinetic-(?:history|friction|fragment|audio|local-group|library|placement-preview)-.*\.ts$/.test(name),
+      /^kinetic-(?:history|friction|fragment|audio|local-group|library|placement-preview|a11y)-.*\.ts$/.test(name),
     )
     .map((name) => 'scripts/' + name),
 ];

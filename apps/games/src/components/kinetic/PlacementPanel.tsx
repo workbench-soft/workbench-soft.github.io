@@ -9,6 +9,7 @@ type Props = {
 };
 
 export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: Props) {
+  const statusIsError = !!model.error && model.status === model.error;
   return (
     <section class="placement-panel" aria-label="Place a part" data-preview-state={model.state}>
       {model.name && (
@@ -34,7 +35,10 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
               maxLength={32}
               value={model.text}
               aria-invalid={!!model.error}
-              aria-describedby={'placement-angle-help placement-status' + (model.error ? ' placement-angle-error' : '')}
+              aria-describedby={
+                'placement-angle-help placement-status' +
+                (model.error && !statusIsError ? ' placement-angle-error' : '')
+              }
               onInput={(event) => onAngle(event.currentTarget.value)}
             />
             <button
@@ -47,11 +51,11 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
             </button>
           </div>
           <p id="placement-angle-help">Use a dot or comma for decimals. Angles wrap at 360°.</p>
-          {model.error && <p id="placement-angle-error">{model.error}</p>}
+          {model.error && !statusIsError && <p id="placement-angle-error">{model.error}</p>}
         </>
       )}
       <output id="placement-status" aria-live="polite">
-        {model.status}
+        {statusIsError ? <span id="placement-angle-error">{model.status}</span> : model.status}
       </output>
       <button
         id="place-center"

@@ -34,3 +34,5 @@
 @import './kinetic/selection-actions.css';
 @import './kinetic/placement-preview.css';
 @import './kinetic/sound.css';
+@import './kinetic/panel-reflow.css';
+@import './kinetic/forced-colors.css';

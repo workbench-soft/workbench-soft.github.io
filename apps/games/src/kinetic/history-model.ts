@@ -46,6 +46,7 @@ export function historyModel(s: State, status?: SaveStatus, view?: HistoryView) 
   return {
     undo,
     redo,
+    pending: status === 'saving' || status === 'waiting',
     status: blocked || counts,
     undoCount: ownView?.undoCount ?? 0,
     redoCount: ownView?.redoCount ?? 0,

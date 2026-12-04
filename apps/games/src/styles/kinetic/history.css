@@ -9,6 +9,10 @@
   border: 0;
   min-inline-size: 0;
 }
+.history-buttons button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .panel-controls .history-buttons button {
   flex: none;
   width: 52px;
