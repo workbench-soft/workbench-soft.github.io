@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { clearWorkshop, connected, place } from './kinetic-smoke-helpers.ts';
@@ -29,7 +30,7 @@ export async function mechanicalSnapSmoke(a: Page, b: Page) {
     await connected(owner);
     assert.equal(await owner.locator('#mechanical-snap').isChecked(), true);
     const anchor = await place(owner, 'gearDrive', 'Motor gear', 400, 300);
-    await owner.locator('#part-picker').selectOption(anchor);
+    await selectPart(owner, anchor);
     await owner.locator('#view-options').selectOption('fit-selection');
     await mechanicalSnapInput(owner, peer);
     assert.deepEqual(errors, []);

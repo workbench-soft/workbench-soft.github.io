@@ -33,6 +33,14 @@ const specificFiles = [
   'scripts/kinetic-mechanical-snap-smoke.ts',
   'scripts/kinetic-mechanical-snap-input.ts',
   'scripts/kinetic-production-w07-smoke.ts',
+  'scripts/kinetic-placement-smoke.ts',
+  'scripts/kinetic-panel-smoke.ts',
+  'scripts/kinetic-panel-smoke-support.ts',
+  'scripts/kinetic-panel-desktop-smoke.ts',
+  'scripts/kinetic-panel-state-smoke.ts',
+  'scripts/kinetic-panel-mobile-smoke.ts',
+  'scripts/kinetic-panel-layout-smoke.ts',
+  'scripts/kinetic-panel-reveal-smoke.ts',
 ];
 
 function sources() {

@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { boardCentre, dispatchTouch, expectPose, fitPart, partCount, renderedBoard } from './kinetic-camera-support.ts';
@@ -73,7 +74,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     const target = await fitPart(a, gear);
     await a.locator('#link').click();
     assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'true');
-    await a.locator('#part-picker').selectOption(driver);
+    await selectPart(a, driver);
     await a.locator('#connect-selected').click();
     const saved = edits.length;
     await boardCentre(a);

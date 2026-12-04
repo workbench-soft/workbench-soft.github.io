@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
@@ -26,14 +27,14 @@ export async function winchSmoke(a: Page, b: Page) {
     ['challenge-switch', 'challenge-timer'],
     ['challenge-timer', winch],
   ]) {
-    await a.locator('#part-picker').selectOption(from);
+    await selectPart(a, from);
     await a.locator('#connect-selected').click();
-    await a.locator('#part-picker').selectOption(to);
+    await selectPart(a, to);
     await a.locator('#connect-selected').click();
   }
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '2 / 2');
-  await a.locator('#part-picker').selectOption(winch);
-  await b.locator('#part-picker').selectOption(winch);
+  await selectPart(a, winch);
+  await selectPart(b, winch);
   const properties = a.locator('#part-properties');
   if (!(await properties.evaluate((element) => (element as HTMLDetailsElement).open)))
     await properties.locator('summary').click();

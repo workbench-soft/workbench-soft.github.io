@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Authored } from '../src/shared/machine-puzzle-builder.ts';
@@ -16,9 +17,9 @@ export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level
   for (const [from, to, port] of puzzle.solutionWires ?? []) {
     v2Step('Connect link ' + (connected + 1) + ': ' + from + ' → ' + to + (port ? ' / ' + port : ''));
     await v2Saved(a);
-    await a.locator('#part-picker').selectOption(ids.get(from) ?? from);
+    await selectPart(a, ids.get(from) ?? from);
     await a.locator('#connect-selected').click();
-    await a.locator('#part-picker').selectOption(ids.get(to) ?? to);
+    await selectPart(a, ids.get(to) ?? to);
     if (port) await a.getByRole('button', { name: 'Connect to ' + port.toUpperCase(), exact: true }).click();
     else await a.locator('#connect-selected').click();
     await b.waitForFunction(

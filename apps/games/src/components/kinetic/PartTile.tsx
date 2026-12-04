@@ -2,6 +2,7 @@ import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
 import { beginPartDrag } from '../../kinetic/library-drop.ts';
+import { closeCompactPanels } from '../../kinetic/panel-ui.ts';
 
 type Props = {
   row: LibraryRow;
@@ -34,7 +35,10 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
           }
           onSelect(kind);
         }}
-        onClick={() => onSelect(kind)}
+        onClick={() => {
+          onSelect(kind);
+          closeCompactPanels(true);
+        }}
       >
         <PartIcon kind={kind} />
         <span>{name}</span>

@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { boardCentre, dispatchTouch, expectPose, partCount, renderedBoard } from './kinetic-camera-support.ts';
@@ -21,7 +22,7 @@ async function placeAtCentre(a: Page, b: Page, x: number, y: number) {
 export async function cameraViewSmoke(a: Page, b: Page, driver: string) {
   console.log('Camera view: keyboard fit selection and reset');
   const more = a.locator('#view-options');
-  await a.locator('#part-picker').selectOption(driver);
+  await selectPart(a, driver);
   await more.focus();
   await a.keyboard.press('Space');
   await a.keyboard.press('f');

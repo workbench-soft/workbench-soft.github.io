@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -14,7 +15,7 @@ async function peerSelection(owner: Page, peer: Page, x: number, y: number) {
   await pose(owner, x, y);
   const id = await owner.locator('#part-picker').inputValue();
   assert.ok(id);
-  await peer.locator('#part-picker').selectOption(id);
+  await selectPart(peer, id);
   await pose(peer, x, y);
 }
 
@@ -61,7 +62,7 @@ export async function mechanicalSnapInput(owner: Page, peer: Page) {
   await option.waitFor({ state: 'attached', timeout: 10000 });
   const dropped = await option.getAttribute('value');
   assert.ok(dropped);
-  await owner.locator('#part-picker').selectOption(dropped);
+  await selectPart(owner, dropped);
   const dropX = Number(await owner.locator('#precise-x').inputValue());
   const dropY = Number(await owner.locator('#precise-y').inputValue());
   console.log('Mechanical snap: dropped pose ' + JSON.stringify({ dropX, dropY, board: rect }));

@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -19,26 +20,26 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   const fan = await a.locator('#part-picker').inputValue();
-  await a.locator('#part-picker').selectOption('challenge-sensor');
+  await selectPart(a, 'challenge-sensor');
   await a.locator('#connect-selected').click();
   assert.match((await a.locator('#connection-status').textContent()) ?? '', /^First:/);
   assert.equal(await a.locator('#connect-selected').textContent(), 'Cancel connection');
   await a.locator('#connect-selected').click();
   await a.locator('#connection-status').waitFor({ state: 'hidden' });
   await a.locator('#connect-selected').click();
-  await a.locator('#part-picker').selectOption(fan);
+  await selectPart(a, fan);
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('wire-count')?.textContent === '1 / 1');
   await a.locator('#connection-status').waitFor({ state: 'hidden' });
   assert.equal(await b.locator('#link').isDisabled(), true);
-  await b.locator('#part-picker').selectOption(fan);
+  await selectPart(b, fan);
   await a.locator('#play').click();
   await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: powered');
   await b.locator('#pause').click();
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await b.locator('#disconnect-selected').click();
   await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
-  await b.locator('#part-picker').selectOption('');
+  await selectPart(b, '');
   await b.locator('#signal-state').waitFor({ state: 'hidden' });
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#level').selectOption('-1000000000075');

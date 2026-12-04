@@ -1,0 +1,53 @@
+@container studio (max-height: 400px) and (min-width: 600px) {
+  .studio-layout[data-layout='compact'] > .editor-panel {
+    top: 0;
+    right: 0;
+    bottom: var(--panel-rail);
+    left: auto;
+    width: min(360px, 42%);
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+    border-width: 0 0 0 1px;
+  }
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) > .workbench {
+    width: calc(100% - min(360px, 42%));
+  }
+  .studio-layout[data-layout='compact'] #notice {
+    bottom: 80px;
+    max-height: max(44px, calc(100% - 152px));
+  }
+}
+@container studio (max-height: 320px) and (width < 600px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) > .workbench {
+    grid-row: 1 / -1;
+  }
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) > .panel-controls,
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) #board,
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .canvas-top {
+    visibility: hidden;
+  }
+  .studio-layout[data-layout='compact'] > .editor-panel {
+    top: 0;
+    right: 0;
+    bottom: calc(72px + var(--panel-notice-band) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    height: auto;
+    max-height: none;
+    border-radius: 8px;
+  }
+  .studio-layout[data-layout='compact'] .panel-header {
+    min-height: 56px;
+    padding: 6px 10px;
+  }
+  .studio-layout[data-layout='compact'] .panel-grip {
+    height: 12px;
+  }
+  .studio-layout[data-layout='compact'] #notice {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100% - 16px);
+  }
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}

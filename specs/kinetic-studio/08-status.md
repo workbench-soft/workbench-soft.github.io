@@ -102,6 +102,26 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U01 — responsive editor panels (IN PROGRESS, 2026-12-04 AEDT)
+
+This slice adds independently collapsible and resizable desktop Parts/Inspector
+panels, locally saved widths/collapse preferences, and one-at-a-time compact
+sheets with Close, Escape and grip swipe dismissal. Short landscape uses a
+side drawer; short portrait keeps the focused field, Close and Run reachable.
+The canvas and existing Preact island roots stay mounted across layout changes.
+Private invitations and saved-blueprint actions reveal their target panel.
+
+Baseline: published source `d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0`.
+Local Games checks pass: 262 test files / 1,841 tests, client/Worker types,
+lint, architecture and build. Browser coverage is integrated into the full
+suite and exact-source W07 production runner; hosted browser, screenshots,
+merge, actual deployment and live acceptance are pending. This section does
+not establish a verified release. W07 / #385 remains PARTIAL.
+
+Details and compatibility: [panel release notes](../../apps/games/docs/kinetic-editor-panels.md).
+Physical devices, assistive technology and actual 200%/400% browser zoom
+acceptance remain separate from automated Chromium viewport emulation.
+
 ### W07 / U02–U03 — camera and precision editing (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #787](https://github.com/workbench-soft/workbench-soft.github.io/pull/787)
