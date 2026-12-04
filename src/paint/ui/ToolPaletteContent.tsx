@@ -20,14 +20,19 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
       data-paint-react={run ? '' : undefined}
       data-sampling={item.id === 'clone' ? String(sampling) : undefined}
       aria-pressed={upscale ? undefined : active}
-      aria-label={item.title}
+      aria-label={item.label + (shortcut && item.id !== 'inpaint' ? ' ' + shortcut : '')}
       aria-keyshortcuts={shortcut}
       title={item.title}
       onClick={run ? (event) => run(event.detail > 0) : undefined}
     >
       <item.icon aria-hidden="true" strokeWidth={1.6} />
       <span>{item.label}</span>
-      {shortcut && item.id !== 'inpaint' && <kbd>{shortcut}</kbd>}
+      {shortcut && item.id !== 'inpaint' && (
+        <>
+          {' '}
+          <kbd>{shortcut}</kbd>
+        </>
+      )}
     </button>
   );
 }

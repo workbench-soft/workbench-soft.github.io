@@ -51,7 +51,7 @@ export function initializePointerModifiers() {
   ui.cloneButton = document.querySelector<HTMLElement>('[data-tool="clone"]');
   if (ui.cloneButton) {
     ui.cloneButton.title = 'Clone stamp (C) · use Set source';
-    ui.cloneButton.setAttribute('aria-label', ui.cloneButton.title);
+    ui.cloneButton.setAttribute('aria-label', 'Clone stamp C');
   }
   ui.commandKey = ui.altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';
 }
