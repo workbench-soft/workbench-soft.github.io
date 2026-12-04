@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { constrainViewport, fitViewportGeometry, imagePoint, zoomViewport } from './engine/viewport-geometry';
 import { createViewportMotion } from './engine/viewport-motion';
+import { createViewChanges, createViewScheduler } from './engine/view-scheduler';
 
 export const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 const viewportCode = engine.slice(engine.indexOf('function localPoint(e)'), engine.indexOf('const altKey'));
@@ -26,9 +27,12 @@ export function setup(reducedMotion = true) {
   const api = runInNewContext(
     `
     let viewportCommandPort;
-    let zoom = 1, viewX = 0, viewY = 0, viewFrame = 0, fitMode = true;
-    let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
-    let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
+    let zoom = 1, viewX = 0, viewY = 0, fitMode = true;
+    let viewportWidth = 0, viewportHeight = 0;
+    const viewChanges = createViewChanges();
+    const viewScheduler = createViewScheduler(requestAnimationFrame, cancelAnimationFrame, paintView);
+    let gesture = null, tool = 'brush', clonePointer = null;
+    const navigation = { navigating: false, pinch: null };
     const touches = new Map();
     const hoverLock = { axis: null };
     let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
@@ -36,7 +40,7 @@ export function setup(reducedMotion = true) {
       request: requestAnimationFrame, cancel: cancelAnimationFrame, now: clock, reduced: () => reducedMotion,
       move: (dx, dy) => {
         const x = viewX, y = viewY;
-        panTo(x + dx, y + dy, !gesture && !touchNavigation);
+        panTo(x + dx, y + dy, !gesture && !navigation.navigating);
         return { x: viewX - x, y: viewY - y };
       },
     });
@@ -47,6 +51,8 @@ export function setup(reducedMotion = true) {
     `,
     {
       createViewportMotion,
+      createViewChanges,
+      createViewScheduler,
       constrainViewport,
       fitViewportGeometry,
       imagePoint,
