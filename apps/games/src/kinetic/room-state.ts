@@ -13,8 +13,10 @@ import { reconcileSelection, selectOnly } from './selection-state.ts';
 import { restoreGroupDrag } from './group-drag.ts';
 import { finishMarquee } from './selection-marquee.ts';
 import { applyHistoryView } from './history-state.ts';
+import { applySoundState } from './sound-state.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
+  applySoundState(s, msg);
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
   const reconnected = !s.connected;
   s.connected = true;

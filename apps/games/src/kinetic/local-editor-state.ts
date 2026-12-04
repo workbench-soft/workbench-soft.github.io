@@ -2,8 +2,10 @@ import type { EditorState } from './state.ts';
 import type { LocalDraft } from './local-draft-record.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
+import { applyLocalDraftSound } from './sound-local.ts';
 
 export function applyLocalDraft(s: EditorState, draft: LocalDraft) {
+  applyLocalDraftSound(s, draft);
   cancelPointers(s);
   const { design, level } = draft.backup;
   const changedLevel = s.level !== level;

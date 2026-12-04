@@ -5,6 +5,7 @@ import { newDraft } from './local-draft-record.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import type { EditorState } from './state.ts';
+vi.mock('./sound-local.ts', () => ({ applyLocalDraftSound: vi.fn<() => void>() }));
 vi.mock('./pointer-edit.ts', () => ({ cancelPointers: vi.fn<(state: EditorState) => void>() }));
 
 const draftFor = (design: ReturnType<typeof groupState>['design'], level = -1) =>

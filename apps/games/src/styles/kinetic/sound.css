@@ -1,0 +1,38 @@
+.sound-settings {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #566170;
+  border-radius: 8px;
+}
+
+.sound-settings legend {
+  padding: 0 4px;
+  color: #dce5f3;
+  font-weight: 700;
+}
+
+.sound-settings button {
+  min-height: 44px;
+  width: 100%;
+}
+
+.sound-channel {
+  margin-top: 8px;
+}
+
+.sound-channel input[type='range'] {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  accent-color: #ffe39a;
+}
+
+.sound-help {
+  margin: 8px 0 0;
+  color: #c8d1e0;
+  font-size: 12px;
+  line-height: 1.5;
+}

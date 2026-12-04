@@ -48,6 +48,7 @@ function openSocket(s: EditorState) {
     disconnectOutbox(s);
     s.socket = undefined;
     s.connected = false;
+    s.sound.sync(false, false);
     s.running = false;
     s.signals.clear();
     s.firstLink = '';
@@ -80,7 +81,6 @@ function openSocket(s: EditorState) {
     if (!welcomed) return;
     if (msg.t === 'state') {
       if (!acceptRoomSnapshot(s, msg)) return;
-      if (s.connected && !s.won && msg.won) s.sound.victory();
       s.retry = 0;
       if (!s.connected) rememberRoom(s.room);
       applyState(s, msg);

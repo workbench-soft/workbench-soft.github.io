@@ -2,6 +2,7 @@ import { h, render } from 'preact';
 import type { EditorState } from './state.ts';
 import { SoundSettings } from '../components/kinetic/SoundSettings.tsx';
 import { el } from './dom.ts';
+import { bindSoundLifecycle } from './sound-lifecycle.ts';
 
 export function bindSound(s: EditorState) {
   const mount = el('sound-panel');
@@ -11,19 +12,19 @@ export function bindSound(s: EditorState) {
       h(SoundSettings, {
         enabled: s.sound.enabled,
         available,
-        volume: s.sound.volume,
+        levels: s.sound.preferences,
         onToggle: () => {
           s.sound.toggle();
+          s.sound.effect('click');
           update();
         },
-        onVolume: (volume) => {
-          s.sound.setVolume(volume);
+        onLevel: (channel, volume) => {
+          s.sound.setLevel(channel, volume);
           update();
         },
       }),
       mount,
     );
-  document.addEventListener('pointerdown', () => s.sound.unlock(), { passive: true });
-  document.addEventListener('keydown', () => s.sound.unlock());
+  bindSoundLifecycle(s.sound, () => render(null, mount));
   update();
 }
