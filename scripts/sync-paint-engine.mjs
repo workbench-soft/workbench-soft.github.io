@@ -23,6 +23,7 @@ for (const module of [
   'inpaint-mask',
   'dirty-region',
   'pixel-blending',
+  'pixel-bounds',
   'selection-mask',
   'transform-region',
   'selection-resize',
