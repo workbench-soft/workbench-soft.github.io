@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MachineRoomSession } from '../../worker/machine-room-session.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
 import { FIRST_CAMPAIGN } from './machine-campaign.ts';
+import { transportRoom } from '../../worker/machine-room-transport.ts';
 
 class MemoryStorage implements RoomStorage {
   private readonly values = new Map<string, unknown>();
@@ -59,6 +60,31 @@ describe('Kinetic durable room commits', () => {
     const recovered = new MachineRoomSession(storage);
     await recovered.load();
     expect(recovered.record).toEqual(session.record);
+  });
+
+  it('rejects an unverified generated transition without replacing the current room', async () => {
+    const storage = new MemoryStorage();
+    const session = new MachineRoomSession(storage);
+    await session.load();
+    const before = session.record;
+    const live = session.sim.live;
+    const reset = async () => {
+      throw Error('Unexpected room reset');
+    };
+    const result = await transportRoom(
+      session,
+      { t: 'level', level: FIRST_CAMPAIGN },
+      hooks,
+      reset,
+      undefined,
+      async () => 'Unverified seed',
+    );
+    expect(result).toBe(true);
+    expect(session.record).toBe(before);
+    expect(session.sim.live).toBe(live);
+    const restored = new MachineRoomSession(storage);
+    await restored.load();
+    expect(restored.record).toEqual(before);
   });
 
   it('keeps the last committed design and revision after a failed edit or level change', async () => {
