@@ -11,6 +11,7 @@ import { POWER_EVIDENCE_EXAMPLE } from './machine-authored-power-evidence.ts';
 import { TWO_ROLE_EXAMPLE } from './machine-authored-two-role-example.ts';
 import { EXACT_LEGACY_EXAMPLES } from './machine-authored-exact-legacy-examples.ts';
 import { EXACT_POWERED_EXAMPLES } from './machine-authored-exact-powered-examples.ts';
+import { EXACT_MECHANICAL_EXAMPLES } from './machine-authored-exact-mechanical-examples.ts';
 
 // Append only: these offsets are already persisted by authored mission ID.
 export const CATALOGUE_EXAMPLES = [
@@ -27,4 +28,5 @@ export const CATALOGUE_EXAMPLES = [
   TWO_ROLE_EXAMPLE,
   ...EXACT_LEGACY_EXAMPLES,
   ...EXACT_POWERED_EXAMPLES,
+  ...EXACT_MECHANICAL_EXAMPLES,
 ];
