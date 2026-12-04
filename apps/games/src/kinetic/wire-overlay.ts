@@ -36,7 +36,7 @@ export function paintConnections(s: EditorState) {
       continue;
     }
     if (l.type === 'rope') {
-      paintRope(g, a, b, l.length, s.scale);
+      paintRope(g, a, b, l.length, s.scale, s.phase);
       continue;
     }
     if (!l.type && (PARTS[a.kind].spring || PARTS[b.kind].spring)) {

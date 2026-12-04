@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Kinetic reversible winch** a new cable winch pays out on low input and
+  reels in on high input, with bounded force and a native maximum cable
+  length. Its two-stage teaching mission requires lowering and retrieving
+  the load. Existing winches retain their behavior.
+
 - **Install Lumiere across devices** the Archon page lists the shared Windows launcher in all 9 languages.
 
 - **Lumiere Playing button** the music bar returns to the current song, and the tree follows each different song automatically. The feature description covers this in all 9 languages.

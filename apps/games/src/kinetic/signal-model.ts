@@ -13,6 +13,8 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;
+  if (part.kind === 'reversibleWinch')
+    return 'Winch: ' + (!inputs.length ? 'disconnected · spool held' : active ? 'reeling in' : 'paying out');
   if (signal === 'setReset') {
     const states = (['set', 'reset'] as const).map((role) => {
       const link = inputs.find((item) => item.targetPort === role);

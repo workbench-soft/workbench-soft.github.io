@@ -53,6 +53,11 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.beginPath();
       g.arc(x, 0, d.winch ? 14 : 7, 0, Math.PI * 2);
       g.stroke();
+      if (d.winch?.payout) {
+        g.beginPath();
+        g.arc(0, 0, 7, 0, Math.PI * 2);
+        g.stroke();
+      }
     }
   } else if (d.weldMount) {
     g.strokeRect(-9, -6, 18, 12);
