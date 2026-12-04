@@ -61,6 +61,7 @@ import {
 } from './modules/gesture-modifiers.js';
 import { aiSelectionBounds, samePixels } from './modules/pixel-blending.js';
 import { planInpaintCrop, applyInpaintPatch } from './modules/inpaint-crop.js';
+import { requestGeminiInpaint } from './modules/inpaint-transport.js';
 import { createInpaintRequest, assertInpaintTarget } from './modules/inpaint-transaction.js';
 import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
@@ -2527,26 +2528,25 @@ async function generateInpaint() {
       maskContext.fillStyle = '#000';
       maskContext.fillRect(0, 0, crop.width, crop.height);
       aiStatus('Generating with private Workbench Gemini…');
-      const response = await fetch('/paint/ai/inpaint', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: request.signal,
-        body: JSON.stringify({
+      generated = await requestGeminiInpaint(
+        {
           prompt,
           image: crop.toDataURL('image/jpeg', 0.92).split(',')[1],
           mask: cropMask.toDataURL('image/jpeg', 1).split(',')[1],
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'AI generation failed.');
-      if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType))
-        throw new Error('The AI returned an invalid image.');
-      generated = new Image();
-      generated.src = 'data:' + result.image.mimeType + ';base64,' + result.image.data;
-      await generated.decode();
-      if (!request.current()) return;
-      if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
-        throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
+          signal: request.signal,
+        },
+        {
+          fetch,
+          async decode(source) {
+            const image = new Image();
+            image.src = source;
+            await image.decode();
+            return image;
+          },
+          current: request.current,
+        },
+      );
+      if (!generated) return;
       aiStatus('Matching the generated edges to the image…');
       const aligned = makeCanvas();
       aligned.width = crop.width;
