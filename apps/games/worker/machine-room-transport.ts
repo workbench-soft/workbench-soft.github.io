@@ -13,11 +13,12 @@ export async function transportRoom(
   hooks: RunHooks,
   reset: (next: RoomRecord) => Promise<void>,
   actor?: string,
+  admit = generatedAdmissionIssue,
 ): Promise<boolean> {
   const { record, sim } = session;
   if (msg.t === 'level' && isLevel(msg.level)) {
     const level = msg.level;
-    const admissionIssue = await generatedAdmissionIssue(level);
+    const admissionIssue = await admit(level);
     if (admissionIssue) {
       hooks.broadcast({ t: 'notice', message: admissionIssue });
       return true;
