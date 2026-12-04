@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { EditorState } from '../../kinetic/state.ts';
 import { ReplaySession } from '../../kinetic/replay-session.ts';
 import { captureReplay } from '../../kinetic/replay-capture.ts';
@@ -11,6 +11,7 @@ import { ReplaySave } from './ReplaySave.tsx';
 import { ReplayLibrary } from './ReplayLibrary.tsx';
 import { ReplaySourceControls } from './ReplaySourceControls.tsx';
 import type { ReplayView } from '../../kinetic/replay-session.ts';
+import { replayDialogKey } from '../../kinetic/replay-dialog-focus.ts';
 
 export function ReplayStudio({
   state,
@@ -30,7 +31,7 @@ export function ReplayStudio({
     busy = view.status === 'loading' || view.status === 'preparing';
   const reason = useReplayAvailability(state);
   const openCapture = () => void session.current!.open((signal) => captureReplay(state, signal));
-  useEffect(() => {
+  useLayoutEffect(() => {
     dialog.current?.showModal();
     title.current?.focus();
     if (capture) void session.current!.open((signal) => captureReplay(state, signal));
@@ -42,6 +43,7 @@ export function ReplayStudio({
       ref={dialog}
       aria-labelledby="replay-title"
       aria-describedby="replay-description"
+      onKeyDown={(event) => replayDialogKey(event, event.currentTarget)}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

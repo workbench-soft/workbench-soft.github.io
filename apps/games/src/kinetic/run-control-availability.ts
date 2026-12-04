@@ -8,6 +8,7 @@ import { updatePartSettings } from './part-settings-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
+import { updateLinkPicker } from './link-picker.ts';
 
 export function updateRunAvailability(s: EditorState) {
   updateTransport(s);
@@ -19,4 +20,5 @@ export function updateRunAvailability(s: EditorState) {
   updateConnectionControls(s);
   updateInspection(s);
   updateReplayControls(s);
+  updateLinkPicker(s);
 }

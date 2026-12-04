@@ -41,10 +41,17 @@ export async function tracePlayback(page: Page, replay: ReplayDocument) {
   await page.keyboard.type('Native ');
   assert.equal(await page.locator('#replay-name').inputValue(), 'Native Keyboard replay');
   assert.equal(await timeline.inputValue(), '0', 'Native text keys do not leak into the replay timeline');
-  for (let step = 0; step < 24; step++) {
-    await page.keyboard.press('Tab');
-    assert.equal(await page.locator('#replay-dialog').evaluate((node) => node.contains(document.activeElement)), true);
-  }
+  for (const key of ['Tab', 'Shift+Tab'])
+    for (let step = 0; step < 24; step++) {
+      await page.keyboard.press(key);
+      const focus = await page.locator('#replay-dialog').evaluate((node) => ({
+        inside: node.contains(document.activeElement),
+        active: document.activeElement?.outerHTML.slice(0, 500),
+        modal: node.matches(':modal'),
+        pageFocused: document.hasFocus(),
+      }));
+      assert.ok(focus.inside, key + ' step ' + step + ' retains replay focus: ' + JSON.stringify(focus));
+    }
   await timeline.press('End');
   await traceShot(page, 'captured-playback-end');
 }
