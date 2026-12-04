@@ -1,8 +1,7 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-import { activePeer, revokePeer, removeInactiveMembers, allowPeerFrame, type Peer } from './machine-peer-access.ts';
-
+import { activePeer, revokePeer, removeInactiveMembers, allowPeerFrame, acceptCursor, type Peer } from './machine-peer-access.ts';
 import { acknowledgeFrame } from './machine-frame-window.ts';
 
 export class MachinePeers {
@@ -50,15 +49,7 @@ export class MachinePeers {
     }
     const now = Date.now();
     if (msg.t === 'cursor') {
-      if (
-        now - peer.cursor < 80 ||
-        !Number.isFinite(msg.x) ||
-        !Number.isFinite(msg.y) ||
-        Math.abs(msg.x ?? 0) > 16384 ||
-        Math.abs(msg.y ?? 0) > 16384
-      )
-        return;
-      peer.cursor = now;
+      if (!acceptCursor(peer, msg, now)) return;
       ws.serializeAttachment(peer);
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
