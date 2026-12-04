@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/layer-transform.ts. Do not edit directly.
 export function layerAtPoint(layers, x, y) {
   x = Math.floor(x);
   y = Math.floor(y);
@@ -31,7 +32,6 @@ export function transformText(text, a, b, c, d, e, f) {
 }
 
 export function moveLayerBounds(bounds, dx, dy, width, height) {
-  // Permit fully off-canvas positioning while bounding coordinates for safe recovery.
   const x = Math.max(-width - bounds.w, Math.min(width * 2, bounds.x + Math.round(dx)));
   const y = Math.max(-height - bounds.h, Math.min(height * 2, bounds.y + Math.round(dy)));
   return { ...bounds, x, y };
@@ -43,8 +43,6 @@ export function pickMoveLayer(layers, activeId, bounds, x, y, autoSelect = true,
   const hit = layerAtPoint(layers, x, y);
   if (forcePick || !active?.visible || active.locked || !bounds) return hit;
   const inside = x >= bounds.x && x < bounds.x + bounds.w && y >= bounds.y && y < bounds.y + bounds.h;
-  // Transparent gaps within an existing transform frame belong to that selection,
-  // unless a visible layer above it was explicitly hit.
   if (inside && (!hit || layers.indexOf(hit) <= layers.indexOf(active))) return active;
   return hit;
 }
