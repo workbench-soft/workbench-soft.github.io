@@ -9,6 +9,7 @@ import { updateSelectionActions } from './selection-actions-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { forgetGroupCopies } from './group-action-result.ts';
 import { forgetLocalGroupCopies } from './local-group-result.ts';
+import { updateTransport } from './transport-ui.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
   if (status === 'error') forgetGroupCopies(s);
@@ -19,4 +20,5 @@ export function showSaveStatus(s: EditorState, status: Status) {
   updateHistory(s);
   updateSelectionActions(s);
   updatePartActions(s);
+  updateTransport(s);
 }

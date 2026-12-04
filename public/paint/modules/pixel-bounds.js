@@ -19,7 +19,6 @@ export function pixelBounds(canvas) {
     }
   return right < left ? null : { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
 }
-
 export function createLayerBoundsCache(read = pixelBounds) {
   const cache = new WeakMap();
   return {

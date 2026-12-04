@@ -3,18 +3,15 @@ export function createHistory() {
   let past = [];
   let next = [];
   const resized = new WeakSet();
-
   function replace(undo, redo) {
     past = undo;
     next = redo;
   }
-
   function remember(before, trim) {
     past.push(before);
     next = [];
     trim(past);
   }
-
   function move(from, to, capture) {
     const state = from.pop();
     if (!state) return null;
@@ -24,7 +21,6 @@ export function createHistory() {
     to.push(current);
     return { state, clearMask: resize || current.activeId !== state.activeId };
   }
-
   return {
     get past() {
       return past;

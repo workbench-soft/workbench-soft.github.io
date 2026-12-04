@@ -7,6 +7,7 @@ import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
@@ -28,6 +29,7 @@ try {
   await connected(a);
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await connected(b);
+  await runControlSmoke(a);
   await placementPreviewSmoke(a);
   await cameraSmoke(a, b);
   await mechanicalSnapSmoke(a, b);

@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/touch-navigation.ts. Do not edit directly.
 import { exceedsTouchSlop } from './pointer-input.js';
-
 export function createTouchNavigation(touches) {
   let pinch = null;
   let navigating = false;

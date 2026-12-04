@@ -18,26 +18,32 @@ function readChannel(storage: StorageReader, channel: SoundChannel) {
   }
 }
 
-export function readSoundPreferences(storage: StorageReader): SoundPreferences {
-  let enabled = false;
-  try {
-    enabled = storage?.getItem('kinetic-sound') === 'on';
-  } catch {
-    // Denied storage leaves sound muted.
-  }
+export function readSoundPreferences(storage: StorageReader, failed?: (key: string) => void): SoundPreferences {
+  const reader = storage && {
+    getItem(key: string) {
+      try {
+        return storage.getItem(key);
+      } catch {
+        failed?.(key);
+        return null;
+      }
+    },
+  };
   return {
-    enabled,
-    master: readVolume(storage),
-    effects: readChannel(storage, 'effects'),
-    music: readChannel(storage, 'music'),
+    enabled: reader?.getItem('kinetic-sound') === 'on',
+    master: readVolume(reader),
+    effects: readChannel(reader, 'effects'),
+    music: readChannel(reader, 'music'),
   };
 }
 
 export function saveSoundSetting(storage: StorageWriter, key: SoundChannel | 'enabled', value: number | boolean) {
+  if (!storage) return false;
   try {
-    if (key === 'enabled') storage?.setItem('kinetic-sound', value ? 'on' : 'off');
-    else storage?.setItem(SOUND_KEYS[key], String(normalizeVolume(Number(value))));
+    if (key === 'enabled') storage.setItem('kinetic-sound', value ? 'on' : 'off');
+    else storage.setItem(SOUND_KEYS[key], String(normalizeVolume(Number(value))));
+    return true;
   } catch {
-    // The mixer remains usable without storage.
+    return false;
   }
 }

@@ -27,6 +27,7 @@ import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
@@ -51,6 +52,7 @@ try {
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
+  await runControlSmoke(a);
   await placementPreviewSmoke(a);
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
   const partId = await initialPlacementSmoke(a, b);

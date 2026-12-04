@@ -22,7 +22,6 @@ export function finishLayerTransform(gesture, cancel, ports) {
   ports.renderOverlay();
   ports.resizeViewport();
 }
-
 export function shouldStartTransform(gesture, point, zoom) {
   return Boolean(
     gesture.documentBefore ||

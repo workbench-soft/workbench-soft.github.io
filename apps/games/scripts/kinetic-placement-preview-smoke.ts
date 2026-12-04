@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { historyReady, historySaved } from './kinetic-history-support.ts';
-import { emptyHistoryWatch, historyPeers, watchHistory } from './kinetic-history-observer.ts';
+import { historyPeers } from './kinetic-history-observer.ts';
+import { emptyRunWatch, watchRun } from './kinetic-run-observer.ts';
 import { placementHoldRoute } from './kinetic-placement-preview-route.ts';
 import { placementAngleSmoke } from './kinetic-placement-preview-angle.ts';
 import { placementCentreSmoke } from './kinetic-placement-preview-centre.ts';
@@ -10,6 +11,7 @@ import { placementInputSmoke } from './kinetic-placement-preview-input.ts';
 import { placementLayoutSmoke } from './kinetic-placement-preview-layout.ts';
 import { placementPendingSmoke, placementPhaseSmoke } from './kinetic-placement-preview-pending.ts';
 import { placementShot } from './kinetic-placement-preview-support.ts';
+import { placementRunPendingSmoke } from './kinetic-placement-preview-run-pending.ts';
 
 export async function placementPreviewSmoke(source: Page) {
   const browser = source.context().browser();
@@ -18,7 +20,7 @@ export async function placementPreviewSmoke(source: Page) {
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();
   const b = await mobile.newPage();
-  const watches = [emptyHistoryWatch(), watchHistory(b)];
+  const watches = [emptyRunWatch(), watchRun(b)];
   const hold = await placementHoldRoute(a, watches[0]);
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
@@ -39,6 +41,7 @@ export async function placementPreviewSmoke(source: Page) {
     await placementCentreSmoke(a, watches);
     await placementInputSmoke(a, b, watches);
     await placementPendingSmoke(a, watches, hold);
+    await placementRunPendingSmoke(a, watches, hold);
     await placementPhaseSmoke(a, watches[0]);
     await placementLayoutSmoke(b);
     assert.deepEqual(errors, []);

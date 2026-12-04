@@ -5,6 +5,7 @@
   "ignorePatterns": [
     "public/paint/vendor/**",
     "public/paint/styles/paint.css",
+    "public/paint/editor-engine.js",
     "**/pnpm-lock.yaml",
     "apps/games/worker/worker-configuration.d.ts",
     "/design/",

@@ -6,6 +6,7 @@ import { selectionIds } from './selection-state.ts';
 import type { SaveStatus } from './save-status.ts';
 import type { EditorState } from './state.ts';
 import { groupActionModel } from './group-action-plan.ts';
+import { runBlocked } from './run-control-state.ts';
 
 export type SelectionAction = 'copy' | 'paste' | 'duplicate' | 'delete';
 export const partCount = (count: number) => `${count} ${count === 1 ? 'part' : 'parts'}`;
@@ -20,6 +21,7 @@ export function selectedEditableParts(s: Pick<EditorState, 'design' | 'selected'
 export function selectionEditReason(s: EditorState, status?: SaveStatus) {
   if (!s.connected)
     return s.localSend ? 'Reopen the local project before changing parts.' : 'Reconnect before changing the selection.';
+  if (runBlocked(s)) return 'Wait for the saved simulation action before changing the selection.';
   if (s.phase !== 'edit') return 'Reset the simulation before changing parts.';
   if (s.localSend)
     return status === 'local-saved'
@@ -53,6 +55,7 @@ function duplicateLimit(s: EditorState, parts: Part[], links: number) {
 }
 
 export function selectionActionModel(s: EditorState, status?: SaveStatus, busy = false) {
+  const simulationPending = runBlocked(s);
   const parts = selectedEditableParts(s);
   const ids = new Set(parts.map((part) => part.id));
   const internal = s.design.links.filter((link) => ids.has(link.from) && ids.has(link.to)).length;
@@ -60,12 +63,20 @@ export function selectionActionModel(s: EditorState, status?: SaveStatus, busy =
   const selectionReason = parts.length ? '' : 'Select one or more editable parts to copy, duplicate or delete.';
   const editReason = selectionEditReason(s, status);
   const group = parts.length > 1 ? groupActionModel(s, status) : undefined;
-  const duplicateReason = group
-    ? group.canDuplicate
-      ? ''
-      : group.duplicateReason
-    : editReason || selectionReason || duplicateLimit(s, parts, internal);
-  const deleteReason = group ? (group.canDelete ? '' : group.deleteReason) : editReason || selectionReason;
+  const duplicateReason = simulationPending
+    ? editReason
+    : group
+      ? group.canDuplicate
+        ? ''
+        : group.duplicateReason
+      : editReason || selectionReason || duplicateLimit(s, parts, internal);
+  const deleteReason = simulationPending
+    ? editReason
+    : group
+      ? group.canDelete
+        ? ''
+        : group.deleteReason
+      : editReason || selectionReason;
   const copyNote = parts.length
     ? `${partCount(parts.length)} · ${connectionCount(internal)} inside the selection. ` +
       (external

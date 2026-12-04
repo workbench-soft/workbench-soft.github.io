@@ -7,6 +7,7 @@ import type { EditorState } from './state.ts';
 
 function setup() {
   const sound = {
+    needsEffects: true,
     sync: vi.fn<SoundEffects['sync']>(),
     frame: vi.fn<SoundEffects['frame']>(),
     effect: vi.fn<SoundEffects['effect']>(),

@@ -1,10 +1,10 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
-import type { PoseSnapshot, PoseValues } from '../../kinetic/precise-model.ts';
+import type { PoseSnapshot, PoseValues, PoseChanges } from '../../kinetic/precise-model.ts';
 
 type Props = {
   pose: PoseSnapshot;
   enabled: boolean;
-  onApply: (key: string, values: PoseValues) => string;
+  onApply: (key: string, values: PoseValues, changes: PoseChanges) => string;
 };
 
 const fields = [
@@ -16,6 +16,7 @@ const fields = [
 export function PrecisePanel({ pose, enabled, onApply }: Props) {
   const [draft, setDraft] = useState(pose);
   const [dirty, setDirty] = useState(false);
+  const [changes, setChanges] = useState<PoseChanges>([false, false, false]);
   const [status, setStatus] = useState('');
   const changed = draft.key !== pose.key;
   const values = changed ? pose.values : draft.values;
@@ -25,6 +26,7 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
     setDraft(pose);
     setStatus(dirty ? 'Position changed. Unsubmitted values were refreshed.' : '');
     setDirty(false);
+    setChanges([false, false, false]);
   }, [changed, dirty, pose]);
 
   return (
@@ -35,7 +37,7 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
         onSubmit={(event) => {
           event.preventDefault();
           if (!enabled || changed) return;
-          const message = onApply(pose.key, values);
+          const message = onApply(pose.key, values, changes);
           setStatus(message);
           if (message === 'Position change sent.') setDirty(false);
         }}
@@ -55,6 +57,9 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
               onInput={(event) => {
                 const next: PoseValues = [...values];
                 next[index] = event.currentTarget.value;
+                const edited: PoseChanges = [...changes];
+                edited[index] = true;
+                setChanges(edited);
                 setDraft({ key: pose.key, values: next });
                 setDirty(true);
                 setStatus('');

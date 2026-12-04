@@ -1,5 +1,10 @@
 name: Kinetic editor accessibility
 on:
+  workflow_call:
+    inputs:
+      release_sha:
+        type: string
+        required: true
   pull_request:
     paths:
       - 'apps/games/scripts/kinetic-a11y-*'

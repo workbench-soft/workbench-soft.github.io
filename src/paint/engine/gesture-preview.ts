@@ -4,7 +4,7 @@ import type { DirtyRegion } from './dirty-region.js';
 type Point = { x: number; y: number };
 type Gesture<B> = {
   kind: string;
-  before: B;
+  before?: B;
   opacity: number;
   start: Point;
   last: Point;
@@ -19,7 +19,7 @@ type Ports<B, G extends Gesture<B>> = {
   renderOverlay(): void;
   isSelection(kind: string): boolean;
   isShape(kind: string): boolean;
-  composite(before: B, erase: boolean, opacity: number, region?: DirtyRegion): void;
+  composite(before: B | undefined, erase: boolean, opacity: number, region?: DirtyRegion): void;
   refreshIndicators(): void;
 };
 
@@ -29,6 +29,10 @@ export function renderGesturePreview<B, G extends Gesture<B>>(g: G, ports: Ports
     ports.renderOverlay();
     return;
   }
+  renderDrawingPreview(g, ports);
+}
+
+export function renderDrawingPreview<B, G extends Gesture<B>>(g: G, ports: Omit<Ports<B, G>, 'previewMask'>) {
   if (ports.isSelection(g.kind)) {
     ports.renderOverlay();
     const oc = ports.overlay;

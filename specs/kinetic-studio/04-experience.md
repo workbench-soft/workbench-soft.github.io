@@ -163,6 +163,13 @@ preview; 10 эталонных моделей проходят ручное ср
 - Web Audio API; Howler.js рассмотреть только при необходимости
   robust asset playback/cross-platform, не переписывать рабочий
   код без причины.
+- Audio startup, interruption and failure have truthful accessible feedback and
+  an explicit retry. A short test sound works without building a machine.
+  Failed preference writes are identified as session-only settings.
+- Load synthesis only after activation; unchanged frames must not reschedule
+  audio parameters or suspension timers. Muted local runs drain historical
+  impacts without selecting device loops. Measure actual rendered samples,
+  scheduling cost and bundle size, alongside keyboard and WCAG 2.2 checks.
 
 ## A01 — Accessibility (P0)
 
@@ -232,3 +239,41 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
   runs use the same material observations, power-aware loops and channel mixer.
   Local committed revisions click only after storage adoption; recovered victories
   do not replay a result chime. Preserve the W10 and W08 browser suites together.
+
+### 2026-12-04 W08/V03: finish performance, recovery and mixer acceptance
+
+- **Why:** the user requests end-to-end completion at the highest performance,
+  UX and accessibility bar. The shipped controls cannot explain constructor or
+  resume failures, a closed context cannot be replaced, and failed storage still
+  displays a saved claim. Measurement found 54,000 AudioParam calls across 1,500
+  unchanged four-device frames and 151 suspension timers across 150 muted frames.
+- **Defaults:** retain sound off, master/effects 100%, music 0%, device-local
+  preferences, gesture-gated playback and supplementary visual/text feedback.
+  Add a short explicit test sound; keep a calm, static panel with native sliders,
+  clear percentages, 44 px targets, visible focus and forced-colors support.
+- **Implementation:** split preference/status, lazy engine activation and playback
+  eligibility by responsibility. Create/resume the context inside the gesture,
+  then load synthesis; deduplicate concurrent starts and cancel stale results.
+  Publish startup/ready/interrupted/error states and retry closed/failed contexts.
+  Return storage outcomes without losing in-memory preferences or falsely clearing
+  an unsaved setting. Deduplicate gains, run state and unchanged loop tuning;
+  skip unneeded local selectors while draining both historical impact queues.
+- **Measurement:** preserve existing voice/gain and network budgets. Unchanged
+  frames should schedule no AudioParam writes; already-suspended mute should add
+  no timers. Compare entry/chunk bytes and browser scheduling percentiles against
+  main `6e3cf7c`. Render production synthesis with native OfflineAudioContext to
+  verify finite audible output, channel scaling, material/device distinctions,
+  fades and the conservative peak bound; no duplicated substitute sound graph.
+- **Acceptance:** add real Tab/Shift+Tab paths, stable focus and percentages,
+  supported WCAG 2.2 rules, measured targets/contrast, 320 px reflow, enlarged text,
+  reduced motion and forced colors. Exercise unavailable, pending, failed and
+  recovered audio, denied storage, zero channels and empty workshop preview.
+  Run the audio acceptance on Chromium, Firefox and WebKit where supported,
+  keeping engine names distinct from physical-device acceptance. Preserve the
+  full Games and Kinetic regressions and the 100-line code-file gate.
+- **Shipping:** commit this plan first, publish a scoped draft PR, implement and
+  review independent modules, measure and run the app, then require green checks,
+  merge, actual Games deployment and exact-source production acceptance.
+  Store reproducible reports and update the audio guide, changelog and W08 ledger.
+  Physical listening, native OS interruptions and actual assistive-technology
+  checks remain explicit human acceptance; unrelated W08 art work is unchanged.

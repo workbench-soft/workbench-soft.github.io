@@ -9,6 +9,8 @@ import { admitSocket, issueTicket } from './tickets';
 import { commit } from './commit';
 import { limits } from '../src/protocol';
 import { removeRoom } from './maintenance';
+import { generation } from './generation';
+import { generationRecovery } from './generation-recovery';
 
 export async function route(room: PaintRoom, request: Request) {
   const path = new URL(request.url).pathname;
@@ -20,6 +22,12 @@ export async function route(room: PaintRoom, request: Request) {
   if (action === '/join' && request.method === 'POST') return join(room, request);
   if (action === '/socket') return admitSocket(room, request);
   const member = await authorize(record, request);
+  if (action === '/generations' && request.method === 'POST')
+    return Response.json(
+      await generation(room, member, await jsonBody(request, Math.ceil(limits.documentBytes / 3) * 4 + 1024)),
+    );
+  if (action === '/generations' || action.startsWith('/generations/'))
+    return generationRecovery(room, member, request, action.slice('/generations'.length));
   if (action === '/session' && request.method === 'GET') return room.info(member);
   if (action === '/state' && request.method === 'GET') {
     if (!record.initialized) fail(409, 'not-initialized');

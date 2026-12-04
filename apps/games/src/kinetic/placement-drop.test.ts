@@ -3,6 +3,7 @@ import { bindLibraryDrop } from './library-drop-input.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { partDragType } from './library-drop.ts';
 import { place } from './actions.ts';
+import { runClient } from './run-control-state.ts';
 
 const library = vi.hoisted(() => new Map<string, (event: DragEvent) => void>());
 vi.mock('./dom.ts', () => ({
@@ -56,5 +57,17 @@ describe('Native library drag placement', () => {
     events.get('drop')!(event);
     expect(place).not.toHaveBeenCalled();
     expect(s.ghost).toBeNull();
+  });
+  it('marks a held drag unavailable until a pending simulation operation settles', () => {
+    const { s, events, transfer, event } = fixture();
+    runClient(s).status = 'pending';
+    events.get('dragover')!(event);
+    expect(transfer.dropEffect).toBe('none');
+    expect(place).not.toHaveBeenCalled();
+    runClient(s).status = 'idle';
+    events.get('dragover')!(event);
+    expect(transfer.dropEffect).toBe('copy');
+    events.get('drop')!(event);
+    expect(place).toHaveBeenCalledOnce();
   });
 });

@@ -52,6 +52,10 @@ physical limits. The room remains the final authority.
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,
 offline, viewer, storage-error, running and paused states show a reason.
+The same scene-edit guard also blocks placement while a Step or speed command
+is loading, saving, pending, offline or awaiting recovery. A speed change in
+Edit preserves the current angle draft; placement becomes available again
+after its durable receipt and covering run state have settled.
 Local-saved and local-conflict-saved projects use the existing local edit
 controller; local saving and recovery errors block a new placement.
 
@@ -90,7 +94,8 @@ exact-source deployed W07 acceptance. It uses native public controls and
 observes real command/receipt/state traffic in a fresh disposable room. Its
 2D/3D test compares keyboard placement with a pointer at an independently
 measured clear DOM region. It also exercises native drag/touch, held-request
-confirmation, a newer angle during saving, peer-revision touch cancellation,
+confirmation, a newer angle during saving, an actual held speed command with
+placement refusal and recovery, peer-revision touch cancellation,
 running/paused guards, eight viewport sizes, minimum panel width, axe and
 forced colors. Screenshots use `w07-placement-preview-*.png` and require
 actual visual review after the hosted run.

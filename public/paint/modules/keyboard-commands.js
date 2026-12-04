@@ -9,7 +9,6 @@ export function modifiedKeyboardCommand(key) {
   if (key === 'd') return 'clearMask';
   return null;
 }
-
 export function keyboardPanDelta(key, shift) {
   const step = shift ? 120 : 40;
   return {
@@ -17,7 +16,6 @@ export function keyboardPanDelta(key, shift) {
     y: key === 'arrowup' ? step : key === 'arrowdown' ? -step : 0,
   };
 }
-
 export function isGestureModifier(key) {
   return ['Shift', 'Control', 'Meta'].includes(key);
 }

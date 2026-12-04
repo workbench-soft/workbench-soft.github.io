@@ -11,6 +11,7 @@ import { applyLocalDraft } from './local-editor-state.ts';
 import { rememberDraft } from './local-route.ts';
 import { emitEditSettlement } from './edit-settlement.ts';
 import { settleLocalGroupCopies } from './local-group-result.ts';
+import { localEditorSender } from './local-editor-send.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
   updateFeedback('status', 'Opening local project…');
@@ -60,14 +61,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
     settled: (edit, accepted) => emitEditSettlement(s, edit, accepted),
   });
   setLocalController(s, controller);
-  s.localSend = (value) => {
-    if ('t' in value && value.t === 'cursor') return true;
-    if (!ready || controller.blocked) {
-      updateFeedback('notice', 'Finish saving or recover your attempted edit before continuing.');
-      return false;
-    }
-    return simulation.dispatch(value) || controller.submit(value);
-  };
+  s.localSend = localEditorSender(s, controller, simulation, () => ready);
   updateFeedback('notice', 'Edits and practice results stay on this device. Export a backup to keep another copy.');
   s.connected = true;
   try {
@@ -90,7 +84,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
     if (event.persisted) location.reload();
   });
   window.addEventListener('beforeunload', (event) => {
-    if (!controller.blocked) return;
+    if (!controller.blocked && !simulation.blocked) return;
     event.preventDefault();
     event.returnValue = '';
   });
