@@ -18,7 +18,7 @@ behavior families, and the 212-variant category matrix. W03 remains PARTIAL.
 
 ## Count and provenance
 
-The inspected `PARTS` registry contains **112 stable kinds** on `main`, including
+The inspected `PARTS` registry contains **112 stable kinds** at that snapshot, including
 `rigidMount`, `rigidLift` and `reversibleWinch` from the two merged slices.
 This leaves a raw numerical gap of **88 to 200**, or **100 to the
 matrix's 212**. A registered kind still needs the specified physical, visual, inspector,
@@ -149,3 +149,31 @@ Still open or limited in this snapshot:
   M03 breadth above, and full per-variant 2D/3D, inspector, learning/combined
   mission and acceptance evidence remain required. Coordinate the shared
   catalog with W02/W04/W08 and preserve all published kind and mission IDs.
+
+## Friction-clutch update: 4 December 2026
+
+The original matrix above remains a record of the #774 source snapshot.
+The current source contains **125 stable kinds** after W04 and this W03
+slice. The raw gap is **75 to 200**, or **87 to 212**. This count does not
+establish 60 behavior families or complete per-variant acceptance.
+
+| Addition after #774      | Kinds | Source                                                                              |
+| ------------------------ | ----: | ----------------------------------------------------------------------------------- |
+| Selective repellers      |     4 | `steelRepeller`, `ironRepeller`, `switchedSteelRepeller`, `switchedIronRepeller`    |
+| Pneumatics               |     5 | `airCompressor`, `strongCompressor`, `airValve`, `pneumaticPiston`, `pneumaticLift` |
+| Buoyancy and pulse input |     2 | `balloon`, `manualButton`                                                           |
+| Friction clutches        |     2 | `lightFrictionClutch`, `heavyFrictionClutch`                                        |
+
+The new clutches live in
+[`machine-friction-catalog.ts`](../../apps/games/src/shared/machine-friction-catalog.ts)
+and join the existing transmission subcatalogue. They add bounded torque,
+overload slip, editable per-belt shaft limits and measured power evidence.
+The original binary `beltClutch` retains its behavior. The light and heavy
+variants each have an appended authored lesson and separate 2D/GPU detail.
+Both belong to the combined-devices row; configurable torque values are
+not additional registered kinds.
+
+The custom friction constraint runs inside the pinned Planck solver.
+Each engaged belt adds one counted joint and no additional body. LOW
+destroys the coupling. Release evidence belongs in [08-status.md](08-status.md);
+the source count alone is not a deployment claim.

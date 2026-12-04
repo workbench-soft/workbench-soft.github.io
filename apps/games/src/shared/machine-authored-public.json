@@ -9936,5 +9936,156 @@
     ],
     "ropes": 1,
     "completion": "accumulate"
+  },
+  {
+    "title": "Gentle clutch engagement",
+    "description": "Accelerate the large receiver through a light friction clutch. Its torque limit makes the large pulley gather speed gradually.",
+    "hint": "Place the light clutch at (480, 300). Belt the motor through the clutch to the large receiver, then wire the switch to the clutch.",
+    "parts": [
+      {
+        "id": "challenge-drive",
+        "kind": "pulleyTorqueHeavy",
+        "x": 260,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-receiver",
+        "kind": "pulleyGiant",
+        "x": 700,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 360,
+        "y": 100,
+        "a": 0,
+        "switchOn": true
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-receiver",
+        "kind": "spin",
+        "x": 700,
+        "y": 300,
+        "spin": 1.25,
+        "viaIds": ["challenge-drive", "role-clutch"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "transmission-power",
+              "sourceId": "role-clutch",
+              "targetId": "challenge-receiver",
+              "sourcePort": "axle",
+              "targetPort": "axle",
+              "minDuration": 12
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "lightFrictionClutch": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "transmissions": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-clutch",
+        "kind": "lightFrictionClutch"
+      }
+    ]
+  },
+  {
+    "title": "Clutch against resistance",
+    "description": "Wait for the timer, then use the heavy friction clutch to reverse the opposing motor. Power must pass through the clutch.",
+    "hint": "Place the heavy clutch at (480, 300). Belt the motor through the clutch to the receiver. Wire the switch to the timer, then the timer to the clutch.",
+    "parts": [
+      {
+        "id": "challenge-drive",
+        "kind": "pulleyDrive",
+        "x": 260,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-receiver",
+        "kind": "pulleyTorqueLight",
+        "x": 700,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 360,
+        "y": 100,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-timer",
+        "kind": "timerSecond",
+        "x": 600,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-receiver",
+        "kind": "spin",
+        "x": 700,
+        "y": 300,
+        "spin": -2.6,
+        "viaIds": ["challenge-drive", "role-clutch"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-low",
+              "sourceId": "challenge-timer",
+              "targetId": "role-clutch",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in",
+              "minDuration": 30
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-timer",
+              "targetId": "role-clutch",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in",
+              "minTick": 61
+            },
+            {
+              "type": "transmission-power",
+              "sourceId": "role-clutch",
+              "targetId": "challenge-receiver",
+              "sourcePort": "axle",
+              "targetPort": "axle",
+              "minDuration": 12
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "heavyFrictionClutch": 1
+    },
+    "budget": 1,
+    "wires": 2,
+    "transmissions": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-clutch",
+        "kind": "heavyFrictionClutch"
+      }
+    ]
   }
 ]

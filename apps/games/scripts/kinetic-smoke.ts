@@ -25,6 +25,7 @@ import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
+import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -72,6 +73,7 @@ try {
   await pneumaticSmoke(a, b);
   await pulseButtonSmoke(a, b);
   await winchSmoke(a, b);
+  await frictionClutchSmoke(a, b);
   await campaignSmoke(a, b, hintRequests);
   await idleFrameSmoke(a);
   await accessibilitySmoke([a, b]);

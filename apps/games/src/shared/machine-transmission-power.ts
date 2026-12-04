@@ -1,6 +1,7 @@
 import { GearJoint, type World } from 'planck';
 import { STEP } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
+import { frictionSamples } from './machine-friction-evidence.ts';
 
 export const MIN_TRANSFER_POWER = 0.01;
 export type DirectedPower = Readonly<{ sourceId: string; targetId: string; watts: number }>;
@@ -13,6 +14,12 @@ export function transmissionPowerReader(world: World, entries: Entry[]) {
   const byBody = new Map(entries.filter((entry) => entry.axle).map((entry) => [entry.body, entry]));
   return (): DirectedPower[] => {
     const result: DirectedPower[] = [];
+    for (const { partA, partB, powerA, powerB } of frictionSamples(world)) {
+      const watts = Math.min(Math.abs(powerA), Math.abs(powerB));
+      if (watts < MIN_TRANSFER_POWER || Math.sign(powerA) === Math.sign(powerB)) continue;
+      const [sourceId, targetId] = powerA < 0 ? [partA, partB] : [partB, partA];
+      result.push({ sourceId, targetId, watts });
+    }
     for (let joint = world.getJointList(); joint; joint = joint.getNext()) {
       if (!(joint instanceof GearJoint)) continue;
       const a = byBody.get(joint.getBodyA());
