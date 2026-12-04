@@ -1,11 +1,11 @@
-import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { HistoryWatch } from './kinetic-history-observer.ts';
 import { nativeTabTo, nativeOpenPanel, nativeClosePanel, accessibleTarget } from './kinetic-a11y-focus.ts';
 import { nativeAccessibleEditing, nativeSelectLatch } from './kinetic-a11y-editing.ts';
-import { accessibilityShot, accessibilityObservations, saveAccessibilityEvidence } from './kinetic-a11y-evidence.ts';
+import { accessibilityShot, accessibilityObservations } from './kinetic-a11y-evidence.ts';
 import { auditAccessibility } from './kinetic-a11y-axe.ts';
 import { computedEditorTree } from './kinetic-a11y-tree.ts';
+import { nativeLibraryChecks } from './kinetic-a11y-library.ts';
 
 export async function accessibleEditor(
   page: Page,
@@ -38,18 +38,7 @@ export async function accessibleEditor(
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await nativeClosePanel(page, 'inspector');
   await nativeOpenPanel(page, 'library');
-  await nativeTabTo(page, '#parts-search');
-  await page.keyboard.press('ControlOrMeta+a');
-  await page.keyboard.type('Ball');
-  assert.equal(await page.locator('#parts-search').inputValue(), 'Ball');
-  await nativeTabTo(page, '[data-kind="ball"]');
-  targets.ball = await accessibleTarget(page, '[data-kind="ball"]', 44);
-  const library = await page.locator('#library-panel').ariaSnapshot();
-  assert.match(library, /searchbox "Find parts"/);
-  assert.match(library, /button "Brass ball,/);
-  await saveAccessibilityEvidence(label + '-library-tree', { tree: library });
-  await auditAccessibility(page, label + '-library');
-  await accessibilityShot(page, label + '-library');
+  await nativeLibraryChecks(page, label, targets);
   await nativeClosePanel(page, 'library');
   accessibilityObservations.push({ check: 'native-editor-keyboard-and-targets', label, targets });
 }

@@ -13,6 +13,10 @@ panel selector has the specificity needed to override its compact transition.
 Forced-colour styles use system text, field, button, selection and disabled
 colours explicitly, keeping computed text colours consistent with native paint.
 The user's palette remains active; no `forced-color-adjust: none` override is used.
+The integrated library exposed tiles taller than their scrollport at native 200%
+and 400% zoom. Short compact panels now use horizontal tiles; very short panels
+keep the icon, full name, availability and dimensions within the same focused
+target. Native checks also cover About, Favorite and the longest catalogue name.
 
 ## Status and evidence
 
