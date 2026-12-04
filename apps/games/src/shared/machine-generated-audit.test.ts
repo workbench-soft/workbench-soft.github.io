@@ -21,23 +21,26 @@ describe('W02 bounded generated reference audit', () => {
     });
   });
 
-  const windows = [
-    ['gravity', FIRST_CAMPAIGN, CAMPAIGN_COUNT, 1],
-    ['remix', REMIX_START, REMIX_COUNT, 1],
-    ['power', POWER_START, POWER_COUNT, -1],
-  ] as const;
-  for (const [namespace, start, count, direction] of windows) {
-    const name = 'audits the first published ' + namespace + ' seed window';
-    async function auditWindow() {
-      const seeds = Array.from({ length: count }, (_, i) => start + direction * i);
-      const audit = await auditGeneratedReferences(seeds);
-      expect(audit.results.map((row) => row.seed)).toEqual(seeds);
-      const failures = audit.results.filter((row) => row.status !== 'verified');
-      const summary = { namespace, count, verified: audit.verified, failures };
-      console.info('KINETIC_GENERATED_AUDIT', JSON.stringify(summary));
-      expect(failures).toEqual([]);
-      expect(audit.verified).toBe(count);
-    }
-    it(name, auditWindow, 30000);
+  async function auditWindow(namespace: string, start: number, count: number, direction: number) {
+    const seeds = Array.from({ length: count }, (_, i) => start + direction * i);
+    const audit = await auditGeneratedReferences(seeds);
+    expect(audit.results.map((row) => row.seed)).toEqual(seeds);
+    const failures = audit.results.filter((row) => row.status !== 'verified');
+    const summary = { namespace, count, verified: audit.verified, failures };
+    console.info('KINETIC_GENERATED_AUDIT', JSON.stringify(summary));
+    expect(failures).toEqual([]);
+    expect(audit.verified).toBe(count);
   }
+
+  it('audits the first published gravity seed window', async () => {
+    await auditWindow('gravity', FIRST_CAMPAIGN, CAMPAIGN_COUNT, 1);
+  });
+
+  it('audits the first published remix seed window', async () => {
+    await auditWindow('remix', REMIX_START, REMIX_COUNT, 1);
+  });
+
+  it('audits the first published power seed window', async () => {
+    await auditWindow('power', POWER_START, POWER_COUNT, -1);
+  });
 });
