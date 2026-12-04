@@ -1,3 +1,4 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { PARTS, type Link } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -7,7 +8,7 @@ import { canConnect, makeConnection } from '../shared/machine-wires.ts';
 import { selectionCount } from './selection-state.ts';
 
 export function connectPart(s: EditorState, id: string, targetPort?: Link['targetPort']) {
-  if (!id || selectionCount(s) > 1 || s.running || !s.connected || s.member?.role === 'viewer') return;
+  if (!id || selectionCount(s) > 1 || !canEditScene(s)) return;
   if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
   if (s.firstLink === id) {
     s.firstLink = '';

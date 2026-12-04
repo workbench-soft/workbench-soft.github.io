@@ -9,6 +9,7 @@ import { ROTATION_TARGET_RADIUS } from './rotation-anchor.ts';
 import { rotationDrags } from './rotation-state.ts';
 import { finishRotationDrag } from './rotation-finish.ts';
 import { world } from './viewport.ts';
+import { canEditScene } from './scene-edit-guard.ts';
 
 export function beginRotationDrag(s: EditorState, event: PointerEvent) {
   const handle = rotationHandle(s);
@@ -36,7 +37,12 @@ export function beginRotationDrag(s: EditorState, event: PointerEvent) {
 export function moveRotationDrag(s: EditorState, point: { x: number; y: number }, snap = false) {
   const drag = rotationDrags.get(s);
   if (!drag) return false;
-  if (drag.context !== arrangementContext(s) || !Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+  if (
+    !canEditScene(s) ||
+    drag.context !== arrangementContext(s) ||
+    !Number.isFinite(point.x) ||
+    !Number.isFinite(point.y)
+  ) {
     finishRotationDrag(s, false, 'Rotation cancelled because the selection or workshop changed.');
     return true;
   }

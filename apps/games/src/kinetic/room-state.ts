@@ -13,13 +13,19 @@ import { reconcileSelection, selectOnly } from './selection-state.ts';
 import { restoreGroupDrag } from './group-drag.ts';
 import { finishMarquee } from './selection-marquee.ts';
 import { applyHistoryView } from './history-state.ts';
+import { applyRunSnapshot, runSnapshotFollows } from './run-control-state.ts';
 import { applySoundState } from './sound-state.ts';
 import { restoreRotationDrag } from './rotation-finish.ts';
+import { leaveSceneEditing } from './run-phase-ui.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
+  if (!runSnapshotFollows(s, msg)) return;
+  const phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
+  leaveSceneEditing(s, phase);
   applySoundState(s, msg);
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
   const reconnected = !s.connected;
+  applyRunSnapshot(s, msg);
   s.connected = true;
   updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);
@@ -27,7 +33,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.design = msg.design;
   s.running = msg.running;
   s.runControl = readRunControl(msg);
-  s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
+  s.phase = phase;
   applyHistoryView(s, msg.history);
   const replaced = s.level !== msg.level;
   if (replaced) {

@@ -114,6 +114,11 @@ the saved command with no legacy fallback. Receipt and authoritative revision
 coverage are both required before settlement. A revision conflict retains the
 original attempt; a deliberate new action captures fresh bases and a new UUID.
 
+Arrangement shares the simulation transaction guard. Pending Step or speed actions
+disable every arrangement intent while retaining native focus, and cancel any active
+rotation preview before another pointer event. Paused, running, victory, and timeout
+phases require Reset before building. Local and shared projects use the same guard.
+
 Local projects apply the same pure admission/geometry through their serialized
 IndexedDB commit. Each complete action creates one saved revision. Reload and
 saved-revision recovery retain exact identities and connection records. A failed
@@ -129,6 +134,9 @@ session reconstruction, author-safe history, exact receipt replay, phase/actor
 guards, 240-part payloads, and quota charging. Client/local tests cover stale
 rendered callbacks, locale/clamp input, 2D/orbit geometry, second-touch cancellation,
 immutable recovery, IndexedDB failure, and one saved revision per complete action.
+Combined-source regressions also cover simulation-pending buttons, numeric and
+keyboard callbacks, pointer start/move/release, immediate preview restoration, and
+non-Edit phases without sending an edit.
 
 `kinetic-arrange-smoke.ts` is registered in the existing browser and W07 production
 runners. It uses public controls, native mouse/keyboard/touch, exported local

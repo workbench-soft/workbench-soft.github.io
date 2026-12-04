@@ -3,6 +3,7 @@ import type { Body, Blueprint } from '../shared/machine.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
 import type { HistoryView } from '../shared/machine-history-command.ts';
+import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-control-command.ts';
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
@@ -14,6 +15,9 @@ export type Incoming =
       editProtocol?: number;
       editCapabilities?: readonly string[];
       history?: HistoryView;
+      runProtocol?: number;
+      runCapabilities?: readonly string[];
+      runControl?: RunControlView;
       design: Blueprint;
       live: Body[];
       running: boolean;
@@ -26,11 +30,37 @@ export type Incoming =
       progress?: number[];
       signals?: string[];
     }
-  | { t: 'frame'; live: Pose[]; progress?: number[]; signals?: string[]; impact?: number; audio?: MachineSoundFrame }
+  | {
+      t: 'frame';
+      live: Pose[];
+      progress?: number[];
+      signals?: string[];
+      impact?: number;
+      audio?: MachineSoundFrame;
+      runId?: string;
+      tick?: number;
+      controlRev?: number;
+      frame?: number;
+      elapsedMs?: number;
+    }
+  | {
+      t: 'run-state';
+      rev: number;
+      runControl: RunControlView;
+      runId?: string;
+      switchRevision: number;
+      running: boolean;
+      phase: MachinePhase;
+      won: boolean;
+      progress: number[];
+      signals: string[];
+    }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }
   | { t: 'leave'; id: string }
   | { t: 'welcome'; id: string; member?: Participant }
   | EditAck
-  | EditReject;
+  | EditReject
+  | RunAck
+  | RunReject;
