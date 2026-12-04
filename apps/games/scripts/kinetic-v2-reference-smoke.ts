@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Authored } from '../src/shared/machine-puzzle-builder.ts';
 import { placeV2Part } from './kinetic-v2-place-smoke.ts';
+import { v2Credits, v2Saved } from './kinetic-v2-smoke-sync.ts';
+import { v2Step } from './kinetic-v2-smoke-evidence.ts';
 
 // The recipe stays in the Node test runner. Every edit uses the real player UI.
 export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level: number) {
@@ -12,6 +14,8 @@ export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level
   }
   let connected = 0;
   for (const [from, to, port] of puzzle.solutionWires ?? []) {
+    v2Step('Connect link ' + (connected + 1) + ': ' + from + ' → ' + to + (port ? ' / ' + port : ''));
+    await v2Saved(a);
     await a.locator('#part-picker').selectOption(ids.get(from) ?? from);
     await a.locator('#connect-selected').click();
     await a.locator('#part-picker').selectOption(ids.get(to) ?? to);
@@ -25,7 +29,9 @@ export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level
         ) === count,
       ++connected,
     );
+    await v2Saved(a);
   }
+  v2Step('Run seed 1 and verify victory plus personal credit on both clients');
   await a.locator('#play').click();
   await Promise.all([
     a.locator('#victory').waitFor({ state: 'visible' }),
@@ -41,12 +47,15 @@ export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level
       level,
     );
   }
-  await b.reload();
+  v2Step('Reload mobile after victory');
+  await v2Credits([b], () => b.reload());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await b.locator('#victory').waitFor({ state: 'visible' });
-  await a.locator('#reset').click();
+  v2Step('Reset won mission and finish both credit refreshes');
+  await v2Credits([a, b], () => a.locator('#reset').click());
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
-  await a.reload();
+  v2Step('Reload desktop after reset');
+  await v2Credits([a], () => a.reload());
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   for (const page of [a, b]) {
     assert.equal(await page.locator('#level').inputValue(), String(level));

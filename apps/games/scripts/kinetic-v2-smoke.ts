@@ -3,6 +3,8 @@ import type { Page } from 'playwright';
 import { V2_COUNT, v2LevelId } from '../src/shared/machine-v2-id.ts';
 import { generateV2 } from '../src/shared/machine-v2-generator.ts';
 import { v2ReferenceSmoke } from './kinetic-v2-reference-smoke.ts';
+import { v2Credits, v2Saved } from './kinetic-v2-smoke-sync.ts';
+import { v2FailureEvidence, v2Step } from './kinetic-v2-smoke-evidence.ts';
 
 function waitForLevel(page: Page, id: number) {
   return page.waitForFunction(
@@ -11,9 +13,13 @@ function waitForLevel(page: Page, id: number) {
   );
 }
 
-export async function v2Smoke(a: Page, b: Page) {
+async function checkV2(a: Page, b: Page) {
+  v2Step('Drain startup or previous smoke requests');
+  await Promise.all([a, b].map((page) => page.waitForLoadState('networkidle')));
+  await Promise.all([a, b].map(v2Saved));
+  v2Step('Select seed 1 and finish both credit refreshes');
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption(String(v2LevelId(1)));
+  await v2Credits([a, b], () => a.locator('#level').selectOption(String(v2LevelId(1))));
   await Promise.all([waitForLevel(a, v2LevelId(1)), waitForLevel(b, v2LevelId(1))]);
   assert.equal(await a.locator('#campaign-kind').inputValue(), 'v2');
   assert.equal(await b.locator('#mission-number').inputValue(), '1');
@@ -21,16 +27,19 @@ export async function v2Smoke(a: Page, b: Page) {
   for (const page of [a, b])
     assert.equal(await page.locator('#mission-hint').evaluate((node) => (node as HTMLDetailsElement).open), false);
   await v2ReferenceSmoke(a, b, generateV2(v2LevelId(1)), v2LevelId(1));
+  v2Step('Select seed 101 and finish both credit refreshes');
   await a.locator('#mission-number').fill('101');
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#mission-number').press('Enter');
+  await v2Credits([a, b], () => a.locator('#mission-number').press('Enter'));
   await Promise.all([waitForLevel(a, v2LevelId(101)), waitForLevel(b, v2LevelId(101))]);
   assert.equal(await b.locator('#level option:checked').textContent(), 'Generator V2 · seed 101');
-  await b.reload();
+  v2Step('Reload mobile on seed 101');
+  await v2Credits([b], () => b.reload());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await waitForLevel(b, v2LevelId(101));
   assert.equal(await b.locator('#campaign-kind').inputValue(), 'v2');
   assert.equal(await b.locator('#mission-number').inputValue(), '101');
+  v2Step('Reject out-of-range seed and preserve seed 101 through reset');
   await a.locator('#mission-number').fill(String(V2_COUNT + 1));
   assert.equal(
     await a.locator('#mission-number').evaluate((input) => (input as HTMLInputElement).validity.rangeOverflow),
@@ -43,4 +52,13 @@ export async function v2Smoke(a: Page, b: Page) {
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   assert.equal(await b.locator('#level').inputValue(), String(v2LevelId(101)));
   if (process.env.KINETIC_V2_SCREENSHOT) await a.screenshot({ path: process.env.KINETIC_V2_SCREENSHOT });
+}
+
+export async function v2Smoke(a: Page, b: Page) {
+  try {
+    await checkV2(a, b);
+  } catch (error) {
+    await v2FailureEvidence([a, b], error);
+    throw error;
+  }
 }
