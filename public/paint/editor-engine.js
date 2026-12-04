@@ -50,6 +50,7 @@ import {
   refreshDragModifiers as refreshGestureModifiers,
 } from './modules/gesture-modifiers.js';
 import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
+import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
   beginMaskGesture,
   strokeMask,
@@ -1123,25 +1124,14 @@ function clearMask() {
   renderOverlay();
 }
 function selectionFeatherRadius() {
-  return Math.max(0, Math.min(64, Math.round(Number(advancedValue('selectionFeather')) || 0)));
+  return normalizeSelectionFeather(advancedValue('selectionFeather'));
 }
 function applySelection(draw, mode, radius = 0) {
   smartSelectionLayer = null;
   smartPickedLayer = null;
   smartRequest++;
   if (smartPending) finishSmart('Recognition cancelled.');
-  mc.save();
-  if (mode === 'replace') mc.clearRect(0, 0, mask.width, mask.height);
-  mc.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
-  if (radius > 0) {
-    // Feather each new operand, not the accumulated mask: existing coverage stays intact.
-    const operand = makeCanvas();
-    operand.width = mask.width;
-    operand.height = mask.height;
-    draw(operand.getContext('2d'));
-    mc.drawImage(featherMask(operand, radius), 0, 0);
-  } else draw(mc);
-  mc.restore();
+  compositeSelection(mask, mc, draw, mode, radius, makeCanvas, featherMask);
   selected = true;
   updateSelectionBounds();
   renderOverlay();
