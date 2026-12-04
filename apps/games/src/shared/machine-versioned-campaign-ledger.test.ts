@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { authoredId } from './machine-authored.ts';
-import { completeMission, decodeCampaign, emptyCampaign } from './machine-campaign-ledger.ts';
+import { CAMPAIGN_LIMIT, completeMission, decodeCampaign, emptyCampaign } from './machine-campaign-ledger.ts';
 import { currentMissionProgressIdentity, missionProgressCompatibility } from './machine-mission-progress.ts';
 
 describe('W02 durable authored completion identity', () => {
@@ -34,5 +34,14 @@ describe('W02 durable authored completion identity', () => {
     const duplicate = { ...ledger, identities: [identity, identity] };
     expect(() => decodeCampaign(duplicate)).toThrow('Invalid room campaign identities');
     expect(() => completeMission(emptyCampaign(), authoredId(1), identity)).toThrow('Invalid room campaign identities');
+  });
+
+  it('roundtrips the full capped versioned history without dropping any completion', async () => {
+    const identity = (await currentMissionProgressIdentity(3))!;
+    const completed = Array.from({ length: CAMPAIGN_LIMIT }, (_, index) => index + 3);
+    const identities = completed.map((missionId) => ({ ...identity, missionId }));
+    const ledger = { ...emptyCampaign(), completed, identities };
+    expect(decodeCampaign(JSON.parse(JSON.stringify(ledger)))).toEqual(ledger);
+    expect(completeMission(ledger, CAMPAIGN_LIMIT + 3)).toBe(ledger);
   });
 });
