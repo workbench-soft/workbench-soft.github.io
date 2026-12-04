@@ -29,6 +29,7 @@ export type PartSpec = {
   drive?: number;
   driveTorque?: number;
   clutch?: boolean;
+  clutchTorque?: number;
   rack?: boolean;
   weldMount?: boolean;
   detail?: string;

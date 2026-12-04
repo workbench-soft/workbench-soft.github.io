@@ -252,18 +252,22 @@ retain their rigid on/off coupling.
   diameterA`. With shaft inertias `IA`, `IB`, solve the passive angular
   impulse `P = -(omegaA + r * omegaB) / (1/IA + r*r/IB)` and clamp it to
   the timestep times each clutch endpoint's torque limit, transformed by
-  the ratio. Apply `P` and `r * P` through Planck. Each impulse dissipates
-  or preserves kinetic energy; it cannot add energy at engagement.
+  the ratio. Accumulate and cap impulses inside Planck's velocity solver,
+  alongside motors and rigid transmissions. Use warm starting and no
+  position correction so overload can slip without snapping shaft angles.
 - **Native alternatives:** Planck's friction joint supports only equal
   angular speeds. An auxiliary geared shaft adds inertia and transfers
-  energy even while released. The isolated impulse adapter preserves
+  energy even while released. An isolated custom Joint preserves
   unequal-radius belts and exact endpoint limits without hidden bodies.
-  The existing pre-step phase gives a bounded one-tick motor response.
-- **Evidence:** measure actual angular impulse and its midpoint work.
-  Opposite signed shaft work establishes directed transferred power;
+  A guarded typed adapter accesses the solver velocity buffer of pinned
+  Planck 1.5.1. Integration tests cover that dependency boundary.
+- **Evidence:** measure the completed step's reaction impulse and shaft
+  velocities, using the existing transmission evidence convention.
+  Opposite signed shaft power establishes directed transferred power;
   topology or HIGH alone does not count as physical transfer. Zero force
   while released produces no new load/power evidence. Native resource
-  reservations remain conservative; actual counts include no extra joint.
+  reservations include one joint per engaged belt. Release destroys that
+  joint; there are no additional native bodies.
 - **Integration:** add a separate catalogue and physics/evidence modules,
   an append-only setting/signature slot, inspector limits and state,
   distinct 2D/icon/GPU friction details, and appended learning/combined
@@ -288,3 +292,8 @@ W02 #762 can overlap appended mission data; preserve existing IDs when
 integrating. W03 remains PARTIAL after this slice: full catalogue breadth,
 behavior-family evidence, other mechanical assemblies and device acceptance
 are still separate requirements.
+
+Implementation review rejected the initial once-per-tick impulse adapter:
+long under-limit chains lost speed before native motors ran. The final
+design solves the torque-limited constraint inside Planck's iterations.
+Acceptance therefore also covers long loaded chains in both link orders.

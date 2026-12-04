@@ -16,6 +16,7 @@ const keys = [
   'winchSpeed',
   'winchForce',
   'winchMinimum',
+  'clutchTorque',
 ] as const;
 
 export function validPartSettings(part: Part): boolean {

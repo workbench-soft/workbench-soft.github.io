@@ -463,18 +463,30 @@ the saved room intact, and reset then succeeded. This was not an error-free
 manual smoke or accelerated live-3D verification. Accelerated 3D passed remote
 CI; real-device acceptance and performance remain unverified.
 
-The [catalogue source audit](catalogue-audit.md) assigns the 112 merged kinds
-once across the normative M03 rows. The
-raw gap is 88 to the 200-kind minimum and 100 to the 212-variant matrix;
-there is no verified behavior-family registry/count yet. Neither the kind
+The [catalogue source audit](catalogue-audit.md) assigns the 112 kinds in its
+#774 snapshot once across the normative M03 rows. Later W04 work added 11
+kinds; the friction-clutch slice adds 2 more for 125 in the current source.
+The raw gap is 75 to the 200-kind minimum and 87 to the 212-variant matrix.
+There is no verified behavior-family registry/count yet. Neither the kind
 total nor authored-example coverage proves the required 60 behavior families.
 
+The current W03 slice adds light/heavy friction clutches with 4/24 N m
+defaults and validated 0.5–120 N m per-belt shaft controls. A torque-limited
+constraint runs inside Planck's velocity solver; LOW/disconnected removes
+the joint. It adds no auxiliary body. Existing binary-clutch behavior
+and published mission IDs are retained. Teaching and combined missions
+require actual power through the specified clutch, with a timed reversal
+against an opposing motor in the combined lesson. Replay identity is v33.
+The source includes numerical, persistence, browser and release checks;
+exact PR/CI/deployment evidence is recorded after those gates complete.
+
 W03 and #381 remain PARTIAL. Required work still includes the missing M03
-families/variants, friction-slip clutch, multi-sheave/slack pulley systems,
+families/variants, multi-sheave/slack pulley systems,
 lever/counterweight assemblies, complete per-variant rendering, inspector,
 learning/combined-mission evidence and final acceptance. The existing hoist
 uses a taut 1:1 cable, rope sag is illustrative rather than collision-enabled,
-and the clutch is a binary coupling that can impart an engagement impulse.
+and the legacy clutch remains a binary coupling. The new friction-clutch
+slice still needs its release gates evidenced before acceptance.
 
 ### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
 

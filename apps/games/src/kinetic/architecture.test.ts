@@ -53,6 +53,13 @@ const specificFiles = [
   'scripts/kinetic-group-remote-smoke.ts',
   'scripts/kinetic-group-replay-smoke.ts',
   'scripts/kinetic-group-notice-smoke.ts',
+  'scripts/kinetic-friction-clutch-observer.ts',
+  'scripts/kinetic-friction-clutch-setup.ts',
+  'scripts/kinetic-friction-clutch-screenshots.ts',
+  'scripts/kinetic-friction-clutch-smoke.ts',
+  'scripts/kinetic-friction-clutch-mission.ts',
+  'scripts/kinetic-production-friction-clutch-smoke.ts',
+  'scripts/kinetic-friction-memory-profile.ts',
 ];
 
 function sources() {
