@@ -1,8 +1,8 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-import { activePeer, revokePeer, removeInactiveMembers, allowPeerFrame, acceptCursor, type Peer } from './machine-peer-access.ts';
-import { acknowledgeFrame } from './machine-frame-window.ts';
+import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
+import { allowPeerFrame, acceptCursor, acceptFrameAck } from './machine-peer-access.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -43,8 +43,7 @@ export class MachinePeers {
     if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
     const peer = ws.deserializeAttachment() as Peer;
     if (msg.t === 'frame-ack') {
-      if (peer.frameWindow && acknowledgeFrame(peer.frameWindow, 'count' in msg ? msg.count : undefined))
-        ws.serializeAttachment(peer);
+      acceptFrameAck(ws, peer, msg);
       return;
     }
     const now = Date.now();
