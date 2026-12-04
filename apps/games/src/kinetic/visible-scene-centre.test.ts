@@ -11,6 +11,16 @@ describe('Visible placement region', () => {
     ]);
     expect(area).toEqual({ left: 0, top: 60, right: 400, bottom: 350 });
   });
+  it('preserves native DOMRect coordinates inherited from browser accessors', () => {
+    const native = Object.create(board) as typeof board;
+    expect(Object.keys(native)).toEqual([]);
+    expect(clearSceneRegion(native, [{ left: 40, top: 0, right: 400, bottom: 60 }])).toEqual({
+      left: 0,
+      top: 60,
+      right: 400,
+      bottom: 700,
+    });
+  });
   it('uses the unobscured left canvas in a short landscape layout', () => {
     expect(
       clearSceneRegion({ ...board, right: 844, bottom: 340 }, [{ left: 490, top: 0, right: 844, bottom: 340 }]),

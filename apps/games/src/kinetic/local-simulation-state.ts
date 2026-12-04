@@ -1,6 +1,4 @@
-import { activeSignals } from '../shared/machine-signals.ts';
 import { completedGoals } from '../shared/machine-objectives.ts';
-import { drainImpact } from '../shared/machine-impacts.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { observeCampaign } from './campaign-notebook.ts';
@@ -10,16 +8,17 @@ import type { EditorState } from './state.ts';
 import type { LocalRun } from './local-run.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { Inventory } from '../shared/machine-level-types.ts';
+import { applyLocalRunSound } from './sound-local.ts';
 
 export function showLocalRun(s: EditorState, run: LocalRun) {
+  const signals = applyLocalRunSound(s, run);
   const changed = s.phase !== run.phase || s.runControl?.switchRevision !== run.events.length;
   const won = run.phase === 'victory';
-  if (won && !s.won) s.sound.victory();
   s.running = run.phase === 'running';
   s.phase = run.phase;
   s.won = won;
   s.runControl = run.runId ? { runId: run.runId, switchRevision: run.events.length } : undefined;
-  s.signals = new Set(activeSignals(run.live));
+  s.signals = new Set(signals);
   updateGoalProgress(s, completedGoals(run.live));
   s.current.clear();
   s.targets.clear();
@@ -27,7 +26,6 @@ export function showLocalRun(s: EditorState, run: LocalRun) {
     s.current.set(part.id, { ...part });
     s.targets.set(part.id, { ...part });
   }
-  s.sound.impact(drainImpact(run.live));
   updateSignalStatus(s);
   if (changed) {
     updateCampaign(s);

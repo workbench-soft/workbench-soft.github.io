@@ -4,7 +4,8 @@ import type { EditorState } from './state.ts';
 export type Rectangle = { left: number; top: number; right: number; bottom: number };
 
 export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[]) {
-  let regions = [board];
+  // Native DOMRect coordinates are inherited accessors, so object spread loses them.
+  let regions = [{ left: board.left, top: board.top, right: board.right, bottom: board.bottom }];
   for (const block of blockers) {
     regions = regions.flatMap((region) => {
       const left = Math.max(region.left, block.left),

@@ -1261,3 +1261,40 @@ state допускается, не дублировать серверный blu
 N05 full cooperative UX, N06 roles, N07 turns, N08 independent
 competition; остальные workstreams идут параллельно при отсутствии
 конфликтов файлов. Не закрывать W09 после одного режима.
+
+## 2026-12-04 W08/V03: mixer and audio lifecycle implementation
+
+[PR #805](https://github.com/workbench-soft/workbench-soft.github.io/pull/805)
+claims the unoccupied W08 audio slice against main `098c0fd`. The issue, open
+PRs, branches and local file claims were checked before the first spec commit.
+
+- Local master/effects/music controls preserve existing preferences and remain
+  silent until a gesture. Sound preferences stay on each device.
+- Actual fresh contact impulses supply material timbres. Powered motion supplies
+  bounded device loops. Original optional music uses no external recording.
+- Pause/reset stop loops and music. Mute/disconnect/background suspend output;
+  teardown closes the context. Checkpoint reconstruction clears historic impacts.
+- At most 8 transient, 4 device and 2 music voices are active. The configured
+  full-volume peak sum is bounded by 0.352. Optional frame observations fit the
+  existing 60 KiB/s budget before sacrificing motion cadence.
+- Local verification after W10 integration: 361 files / 2,198 Games tests pass;
+  lint, both TypeScript projects and build pass. The original room-only
+  native-Web-Audio browser acceptance passes
+  at 1280×800 and 390×844, including separate peer settings, gestures, channel
+  muting, pause/reset/background/disconnect and page teardown. Both screenshots
+  were reviewed. The full Kinetic browser regression also passes, including
+  2/4/12-client load, physics, campaign, editor/history, accessibility and resume.
+  The visibility transition uses an explicit lifecycle fixture.
+- Existing bandwidth gates remain unchanged: mixed 240-part scene yields
+  60 frames / 4 s, 0 skips and 44,704 bytes/s; maximum-ID dynamic scene remains
+  at 59,419 bytes/s. Against W10 main `6c7750c`, the initial script changes
+  from 511,692 to 529,323 bytes (gzip 135,095 to 141,068) in local production
+  builds. This includes the local/offline integration.
+- W10 local projects now share the mixer, material/power observations and cleanup.
+  Real local-run tests cover power, signals, collisions, pause/reset and recovered
+  victories. Desktop/mobile offline-reload audio checks join the browser suite.
+
+**Status:** unit, type and build checks pass; combined W10/W08 browser regression,
+final-head hosted gates, merge and matching-source production acceptance are pending. Full W08 remains PARTIAL.
+V01/V02 art and LOD, reference-device listening and native interruption
+acceptance remain open. See the [audio guide](../../apps/games/docs/kinetic-audio.md).

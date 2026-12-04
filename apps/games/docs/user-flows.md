@@ -1,5 +1,16 @@
 # User flows
 
+## Set Kinetic sound
+
+1. Open the inspector and turn Sound on.
+2. Set Master and Effects to a comfortable level. Raise Music to hear the optional phrase during runs.
+3. Run the machine. Collisions, powered devices and signal changes produce bounded feedback.
+4. Pause or reset to stop loops and music. Turn Sound off to mute while keeping the levels.
+5. Reload to restore the settings. Sound waits for a pointer or keyboard gesture before playback.
+
+Disconnecting or leaving the tab silences audio. A separate browser keeps
+its own mixer levels. See [sound](kinetic-audio.md) for controls and limits.
+
 ## Control a Kinetic friction clutch
 
 1. Open Free workshop and place a friction clutch from Power.

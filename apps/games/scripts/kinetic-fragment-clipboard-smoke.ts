@@ -5,6 +5,7 @@ import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyReverse } from './kinetic-history-support.ts';
 import { fragmentInsert, fragmentShot, fragmentText, selectedFragment } from './kinetic-fragment-support.ts';
+import { assertFragmentCentred, resetFragmentPasteView } from './kinetic-fragment-placement-smoke.ts';
 
 export async function fragmentClipboardSmoke(a: Page, b: Page, watches: HistoryWatch[], ids: string[]) {
   console.log('Fragments clipboard: real system clipboard, native copy/paste and text-field isolation');
@@ -22,9 +23,12 @@ export async function fragmentClipboardSmoke(a: Page, b: Page, watches: HistoryW
     'Copy changes no shared revision',
   );
   await b.bringToFront();
+  const placement = await resetFragmentPasteView(b);
   const pasted = await fragmentInsert(b, [watches[1], watches[0]], source, () =>
     b.locator('#board').press('ControlOrMeta+v'),
   );
+  assertFragmentCentred(pasted.fragment, placement);
+  await paint(b);
   await fragmentShot(b, 'native-clipboard-paste');
   await historyReverse(b, [watches[1], watches[0]], 'undo', pasted.before.design);
   await historyReverse(b, [watches[1], watches[0]], 'redo', pasted.after.design);
