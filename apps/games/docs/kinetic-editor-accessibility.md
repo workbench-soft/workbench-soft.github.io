@@ -11,8 +11,11 @@ tools. Very short compact layouts now keep 44 px controls, a scrollable notice a
 all view actions in the existing More view controls menu. The reduced-motion
 panel selector has the specificity needed to override its compact transition.
 Forced-colour styles use system text, field, button, selection and disabled
-colours explicitly, keeping computed text colours consistent with native paint.
-The user's palette remains active; no `forced-color-adjust: none` override is used.
+colours explicitly. The user's palette remains active. Only the selected card's
+three text labels use `forced-color-adjust: none` with the explicit system
+`HighlightText`/`Highlight` pair, preventing Chromium's Canvas-colour backplates
+from obscuring the text. Computed styles alone do not establish visible contrast;
+both selected light and dark palette screenshots must also be reviewed.
 The integrated library exposed tiles taller than their scrollport at native 200%
 and 400% zoom. Short compact panels now use horizontal tiles; very short panels
 keep the icon, full name, availability and dimensions within the same focused
