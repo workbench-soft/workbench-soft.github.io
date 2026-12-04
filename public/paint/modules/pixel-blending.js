@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/pixel-blending.ts. Do not edit directly.
 export function aiSelectionBounds(data, w, h) {
   let left = w,
     top = h,
