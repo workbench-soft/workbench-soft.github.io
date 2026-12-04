@@ -35,6 +35,7 @@ jobs:
       - name: Run browser checks against the local Worker
         env:
           KINETIC_V2_SCREENSHOT: /tmp/kinetic-v2.png
+          KINETIC_SCREENSHOT_DIR: /tmp/kinetic-w04-screenshots
         run: |
           mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-worker.log 2>&1 &
           worker=$!
@@ -49,3 +50,11 @@ jobs:
           path: /tmp/kinetic-v2.png
           if-no-files-found: ignore
           retention-days: 14
+      - name: Preserve W04 visual acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kinetic-w04-browser
+          path: /tmp/kinetic-w04-screenshots
+          if-no-files-found: ignore
+          retention-days: 7

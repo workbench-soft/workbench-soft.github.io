@@ -9,15 +9,24 @@ import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
 import { paintWireEndpoint, wireAppearance } from './wire-highlight.ts';
 import { PARTS } from '../shared/machine.ts';
+import { paintHose } from './hose-overlay.ts';
+import { pneumaticNetwork } from '../shared/machine-pneumatic-network.ts';
 
 export function paintConnections(s: EditorState) {
   const g = s.g;
   g.save();
   g.lineWidth = 1.7 / s.scale;
+  const pressures = s.design.links.some((link) => link.type === 'hose')
+    ? pneumaticNetwork(s.design.parts, s.design.links)(s.signals)
+    : new Map<string, number>();
   for (const l of s.design.links) {
     const a = s.current.get(l.from);
     const b = s.current.get(l.to);
     if (!a || !b) continue;
+    if (l.type === 'hose') {
+      paintHose(g, a, b, s.scale, pressures.get(a.id) ?? 0, s.selected === a.id || s.selected === b.id);
+      continue;
+    }
     if (l.type === 'weld') {
       paintWeldConnection(g, a, b, s.scale);
       continue;

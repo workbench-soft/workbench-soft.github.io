@@ -150,18 +150,19 @@ browser profile and does not run the separate multiplayer load suite.
 
 ## Measured implementation cost
 
-The pre-V2 baseline is commit `b98069f507802896934c1cdbec575c84b1120a78`.
+The pre-V2 baseline is commit `8b9132bb0254ac8d5046da3353085ee759f761f2`,
+including the W04 pneumatics/fields solver v32.
 Both builds used the same lockfiles and installed dependencies. Summing the
 five initial JavaScript assets gives the following sizes; gzip measurements
 compress each emitted file separately.
 
 | Initial JavaScript | Baseline | V2      | Increase |
 | ------------------ | -------- | ------- | -------- |
-| Minified bytes     | 197,812  | 218,291 | 20,479   |
-| Gzip bytes         | 65,079   | 71,888  | 6,809    |
+| Minified bytes     | 214,916  | 236,048 | 21,132   |
+| Gzip bytes         | 69,983   | 76,955  | 6,972    |
 
-V2 adds about 20.0 KiB minified / 6.65 KiB gzip to the initial load. The
-552,783-byte lazy scene remains separate; the initial asset count stays five.
+V2 adds about 20.64 KiB minified / 6.81 KiB gzip to the initial load. The
+553,896-byte lazy scene remains separate; the initial asset count stays five.
 
 A warm Node 24.22.3 process on Linux x64 measured the 100-seed stratified
 corpus after 20 reference warmups. The following times exclude module import,
@@ -169,9 +170,9 @@ network, production Worker overhead and device rendering.
 
 | Operation                            | Measurements | Median    | p95       |
 | ------------------------------------ | ------------ | --------- | --------- |
-| Generate V2                          | 1,000        | 0.0366 ms | 0.1302 ms |
-| Authoritative reference verification | 300          | 1.038 ms  | 3.626 ms  |
-| Admission with an empty result cache | 300          | 0.849 ms  | 2.256 ms  |
+| Generate V2                          | 1,000        | 0.0374 ms | 0.1252 ms |
+| Authoritative reference verification | 300          | 1.046 ms  | 3.864 ms  |
+| Admission with an empty result cache | 300          | 0.894 ms  | 3.155 ms  |
 | Admission cache hit                  | 300          | <0.001 ms | <0.001 ms |
 
 An empty result cache is a fresh admission instance in the warm process,
@@ -179,4 +180,4 @@ not a Worker cold start. Verification and admission were separate batches;
 their small timing difference does not imply less work in admission.
 All measured references passed, taking at most 181 simulation ticks. The
 offline recommendation sampler scanned 256 candidates for 100 suggestions
-(13.34 ms median across ten runs); the browser loads the pinned result.
+(12.95 ms median across ten runs); the browser loads the pinned result.

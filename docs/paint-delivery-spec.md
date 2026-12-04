@@ -54,6 +54,15 @@ Audited main: [`045435cb52081a148cc8c24f5cd7dcfff200eb5d`](https://github.com/wo
 | P23 | partial | Pages and Paint browser workflows; #365 review, backend pipeline and final release verification outstanding.                          |
 | P24 | partial | Normative spec and evidence register; independent final acceptance and complete documentation outstanding.                            |
 
+### Step 6 client integration — 2026-12-04 (partial; pending merge and production verification)
+
+The current implementation connects the existing Canvas editor to initialized Yjs raster documents through an explicit trusted attachment. See [shared editor integration](paint-collaboration-integration.md) for its API, supported actions, recovery semantics and acceptance limits. The historical checkpoint/table above remains unchanged.
+
+- P14/P15/P17: completed raster commits and remote dirty-region projection now share one editor lifecycle; engine command gates enforce viewer/unsupported-tool restrictions, shared undo/redo tracks local origin, and leaving restores suspended local artwork/history. Attachment first protects unsaved local work with a recovery checkpoint. The React header provides shared identity, role/error/save status, export and explicit leave recovery.
+- P18 visibility: local changes awaiting confirmation are counted without equating provider sync with durable storage. There is no connected persistent/authenticated transport or server acknowledgement path; the existing unauthenticated provider foundation is not activated.
+- Evidence: rebased onto `b98069f507802896934c1cdbec575c84b1120a78` (#775), preserving its extracted engine responsibilities. Node 24.22.3 / pnpm 12.16.1 frozen install, lint, formatting, 205 test files / 1,789 tests, zero-error/warning/hint Astro checks, full-site and Paint-only builds, and the complete static browser suite pass locally. Complete compiled/offline browser and hosted CI evidence is tracked in this change's PR. The test-only serialized relay is not server durability evidence; no new production deployment is claimed by this checkpoint.
+- Remaining gates: P12/P13 service and private assets, share/join/upload consent, invitations/presence, P16 structural/transform/AI operations, persistent offline queues, server restart/all-client closure and actual fresh-device production restoration. Step 6 and P14–P18 are not complete.
+
 ## Workstreams and requirements
 
 ### P01 — React UI completion (P0; partial)

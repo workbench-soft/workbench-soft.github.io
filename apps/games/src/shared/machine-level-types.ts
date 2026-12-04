@@ -33,4 +33,5 @@ export type Level = {
   ropes?: number;
   springs?: number;
   welds?: number;
+  hoses?: number;
 };

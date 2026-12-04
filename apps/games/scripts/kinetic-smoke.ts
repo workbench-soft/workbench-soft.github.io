@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
+import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
+import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
@@ -73,6 +75,8 @@ try {
   await weldSmoke(a, b);
   await v2Smoke(a, b);
   await manualSwitchSmoke(a, b);
+  await pneumaticSmoke(a, b);
+  await pulseButtonSmoke(a, b);
   await winchSmoke(a, b);
   await idleFrameSmoke(a);
   for (const page of [a, b]) {

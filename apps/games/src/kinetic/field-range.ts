@@ -6,7 +6,7 @@ export function paintFieldRange(g: CanvasRenderingContext2D, kind: Kind) {
   if (!profile) return;
   const radius = profile.range * 40;
   g.save();
-  g.strokeStyle = '#86d7ed';
+  g.strokeStyle = profile.polarity === 'repel' ? '#c3a4ff' : '#86d7ed';
   g.setLineDash([5, 5]);
   g.lineWidth = 1.5;
   g.beginPath();
@@ -18,5 +18,18 @@ export function paintFieldRange(g: CanvasRenderingContext2D, kind: Kind) {
     g.closePath();
   }
   g.stroke();
+  if (profile.polarity === 'repel') {
+    g.setLineDash([]);
+    for (let i = 0; i < 4; i++) {
+      g.rotate(Math.PI / 2);
+      g.beginPath();
+      g.moveTo(radius - 22, 0);
+      g.lineTo(radius - 8, 0);
+      g.lineTo(radius - 14, -6);
+      g.moveTo(radius - 8, 0);
+      g.lineTo(radius - 14, 6);
+      g.stroke();
+    }
+  }
   g.restore();
 }

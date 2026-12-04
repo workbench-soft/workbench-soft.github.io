@@ -1,4 +1,4 @@
-import { decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-events.ts';
+import { decodeSwitchEvents, validSwitchTarget, type RunSwitchEvent } from './machine-run-switch-events.ts';
 import { linkSignature } from './machine-wire-roles.ts';
 import { partSignature } from './machine-part-settings.ts';
 import type { RoomRecord } from './machine-room-record.ts';
@@ -7,7 +7,7 @@ import { getLevel } from './machine-levels.ts';
 import { hashMissionRules } from './machine-mission-rule-digest.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v31-w03-reversible-winch';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 
@@ -62,7 +62,11 @@ export async function matchesCheckpoint(checkpoint: RunCheckpoint, record: RoomR
   if (record.won || checkpoint.engine !== REPLAY_ENGINE || checkpoint.revision !== record.rev) return false;
   if (
     checkpoint.switchEvents?.some(
-      (event) => !record.design.parts.some((part) => part.id === event.partId && part.kind === 'manualSwitch'),
+      (event) =>
+        !validSwitchTarget(
+          record.design.parts.find((part) => part.id === event.partId),
+          event.on,
+        ),
     )
   )
     return false;

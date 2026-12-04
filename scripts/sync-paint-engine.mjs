@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import ts from 'typescript';
 
 for (const module of [
+  'shared-editor-binding',
+  'shared-editor-surface',
   'unsaved-project-guard',
   'autosave-checkpoint',
   'autosave-record',
