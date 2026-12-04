@@ -9,6 +9,7 @@ for (const module of [
   'layer-transform',
   'transform-geometry',
   'document-model',
+  'project-snapshot',
   'raster-surface',
   'recovery-encoder',
   'recovery-pixel-budget',
