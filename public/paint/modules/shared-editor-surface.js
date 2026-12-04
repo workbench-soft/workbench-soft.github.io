@@ -38,6 +38,7 @@ export function prepareSharedSurface(document, newLayer, blends) {
     return {
       ...item,
       layerKey: layer.id,
+      sharedAsset: layer.asset,
       name: layer.name,
       visible: layer.visible,
       locked: layer.locked,

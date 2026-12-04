@@ -5,6 +5,8 @@ import { verifySharedLifecycle } from './paint-browser-collaboration-lifecycle.m
 import { verifySharedInteractions } from './paint-browser-collaboration-interactions.mjs';
 import { verifySharedStatus } from './paint-browser-collaboration-status.mjs';
 import { verifyLocalRecoveryBeforeSharing } from './paint-browser-collaboration-recovery.mjs';
+import { verifySharedLayers } from './paint-browser-collaboration-layers.mjs';
+import { verifySharedPresence } from './paint-browser-collaboration-presence.mjs';
 import {
   collaborationBundle,
   collaborationPage,
@@ -56,6 +58,8 @@ export async function verifyCollaboration(browser, url) {
     assert.equal(await fresh.locator('#undo').isDisabled(), true);
     assert.deepEqual(errors, [], 'No uncaught browser collaboration errors');
     await verifyLocalRecoveryBeforeSharing(browser, url, content);
+    await verifySharedLayers(browser, url, content);
+    await verifySharedPresence(browser, url, content);
     console.log(
       'Two isolated Paint engines: raster convergence, local-only undo, queued projection, reconnect, viewer gates and local restoration passed (test relay; no production service claim)',
     );

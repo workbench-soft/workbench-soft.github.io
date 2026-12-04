@@ -2,7 +2,7 @@
 
 Implementation notes for delivery sequence **step 6**, covering parts of P14/P15/P17/P18.
 The [delivery register](paint-delivery-spec.md) and [architecture](paint-architecture.md) remain normative.
-This client integration is partial: public sharing and production multiplayer acceptance remain blocked on P12/P13 and the gates below.
+The adapter was merged in #780. The next [authorized room integration](paint-authorized-rooms.md) adds a durable authenticated transport, private assets, Share/Join/consent, presence and existing-layer metadata commands. Step 6 remains partial until all structural/transform/AI and recovery acceptance gates are met. Historical verification below describes #780; it is not evidence for the later implementation or its deployment.
 
 ## Entry point and ownership
 
@@ -56,16 +56,17 @@ Undo across restart or checkpoint boundaries still requires P17/P18 contracts an
 
 ## Supported actions and conflict handling
 
-| Action                                                                                              | Attached owner/editor               | Viewer                         |
-| --------------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------ |
-| Brush, pencil, eraser, rectangle, ellipse, line, arrow and fill                                     | Completed raster patches are shared | Blocked                        |
-| Pan, zoom, eyedropper, layer selection and export                                                   | Available locally                   | Available locally              |
-| Shared raster undo/redo                                                                             | Own attachment's changes only       | Blocked                        |
-| Layer structure/properties, text, imports, selection edits, clone, transforms, AI and canvas resize | Gated pending P16                   | Blocked                        |
-| New/open local project and local recovery changes                                                   | Leave the shared project first      | Leave the shared project first |
+| Action                                                                                          | Attached owner/editor               | Viewer                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------ |
+| Brush, pencil, eraser, rectangle, ellipse, line, arrow and fill                                 | Completed raster patches are shared | Blocked                        |
+| Pan, zoom, eyedropper, layer selection and export                                               | Available locally                   | Available locally              |
+| Shared raster undo/redo                                                                         | Own attachment's changes only       | Blocked                        |
+| Existing-layer name, opacity, blend, visibility, lock and order                                 | Shared metadata with guarded undo   | Blocked                        |
+| Layer membership/merge, text, imports, selection edits, clone, transforms, AI and canvas resize | Gated pending immutable operations  | Blocked                        |
+| New/open local project and local recovery changes                                               | Leave the shared project first      | Leave the shared project first |
 
 Unsupported tools are checked at the engine command boundary, including direct port calls and keyboard paths.
-Unexpected metadata/structure changes or malformed remote raster operations pause editing and preserve the last coherent displayed artwork for export.
+Unexpected layer membership/base/dimension changes or malformed remote raster operations pause editing and preserve the last coherent displayed artwork for export. Supported metadata changes project in place; new locks and visibility restrictions cancel conflicting provisional gestures before projection.
 Rejected local commit pixels are reconstructed from the valid shared document; the error is shown rather than treated as a successful edit.
 After resolving the document/service problem, the caller must leave and attach a coherent snapshot again.
 
@@ -77,12 +78,12 @@ Its implementation is `editor-status.ts`; the existing header renders `SharedPro
 
 Defaults are offline, no confirmed local storage, and no confirmed server durability.
 Accepted local commits and shared undo/redo increment the count of changes awaiting server confirmation.
-These counts are attachment-local visibility, not an acknowledged, persistent transport queue.
+Without a `statusSource`, these counts are attachment-local visibility. The authorized room coordinator supplies a persistent outbox status source whose exact queue and matching durable receipts control the counters.
 `providerSynced` never sets `durable`; new pending changes and errors invalidate a supplied durability flag.
-No transport acknowledgement/decrement path is connected in this implementation.
+The low-level adapter does not produce transport acknowledgements. The separate room session owns authenticated receipt validation and persistence.
 
 The panel identifies viewer limitations and supported tools, provides a layered project export, and requires explicit confirmation before leaving unconfirmed shared work.
-It offers no promise that an in-memory document survives tab closure. Export remains the available recovery action until persistent transport is integrated.
+A bare in-memory attachment offers no promise of surviving tab closure. The authorized room coordinator adds confirmed-state/offline reconstruction and explicit cached export recovery as documented above.
 Connection/save feedback uses live regions; Escape closes the panel and restores focus to its summary.
 
 ## Verification and evidence
@@ -102,10 +103,9 @@ The runner explicitly retains serialized bytes after closing the original client
 
 ## Remaining delivery gates
 
-- **P12/P13:** authenticated durable rooms, server-enforced roles/revocation/expiry, quotas and canonical update validation; authorized immutable asset reads/uploads and integrity checks. Existing capability-policy work does not supply this service.
-- **P14:** production share/join, explicit upload consent, separate invites and revocation controls, participants and validated/throttled awareness, cursor/selection/stroke presence and service-backed connection states.
-- **P16/P17:** shared layer/object/selection/transform/AI operations, destructive-operation revision checks, structural concurrency, compensating operations and checkpoint/restart undo semantics.
-- **P18:** authenticated provider and local persistence attachment, durable operation acknowledgements, idempotent pending queues, offline replay, rejected-edit recovery and bounded compaction.
+- **P12/P13/P14:** verify the new authenticated service, private assets, roles/invites/consent, Share/Join and presence against the actual deployed revision. Local implementation/tests are recorded separately from production evidence.
+- **P16/P17:** shared layer membership/object/selection/transform/AI operations, destructive-operation revision checks, structural concurrency and checkpoint/restart undo semantics. Existing-layer properties/order and mixed raster/metadata history are implemented in the next integration.
+- **P18:** logical compaction, old-generation offline recovery and retained structural history. The new transport supplies persisted pending queues, authorized reconnect and explicit durable receipts for the current generation.
 - **P18/P22/P23:** actual all-client closure, server restart and fresh-device recovery, unauthorized assets/writes, active revocation, independent production devices, browser/device accessibility and performance acceptance.
 
 Step 6 and P14–P18 remain incomplete until these requirements are implemented and verified with the actual service.

@@ -46,6 +46,7 @@ export function prepareSharedSurface<L extends CanvasLayer>(
     return {
       ...item,
       layerKey: layer.id,
+      sharedAsset: layer.asset,
       name: layer.name,
       visible: layer.visible,
       locked: layer.locked,

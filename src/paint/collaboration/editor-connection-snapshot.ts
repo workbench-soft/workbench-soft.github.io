@@ -4,6 +4,7 @@ import type { DirtyRegion } from '../engine/dirty-region';
 import type { SharedCanvasDocument } from './editor-port';
 import { createSharedMetadata } from './shared-metadata';
 import type { createSharedRasterDocument, RasterPatch } from './shared-raster';
+import { compatibleSharedLayers } from './editor-layer-snapshot';
 
 // Own immutable base bytes for the lifetime of this attachment. Displayed Canvas
 // pixels and caller-owned buffers must never become the source for undo/replay.
@@ -11,8 +12,9 @@ export function captureSharedEditorDocument(
   doc: Y.Doc,
   raster: ReturnType<typeof createSharedRasterDocument>,
   readBase: (layerId: string, region: DirtyRegion) => Uint8ClampedArray,
+  metadataOrigin?: unknown,
 ) {
-  const metadata = createSharedMetadata(doc);
+  const metadata = createSharedMetadata(doc, metadataOrigin);
   const snapshot = metadata.snapshot();
   if (!snapshot.header || !snapshot.layers.length) throw new Error('Shared document is not initialized.');
   const { width, height } = snapshot.header;
@@ -48,6 +50,7 @@ export function captureSharedEditorDocument(
     document,
     metadata,
     validateRaster,
+    validateLayers: () => compatibleSharedLayers(document, metadata.snapshot()),
     signature,
     readBase(id: string, area: DirtyRegion) {
       const base = bases.get(id);

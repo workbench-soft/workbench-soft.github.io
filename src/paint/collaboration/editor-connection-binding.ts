@@ -9,6 +9,9 @@ import { watchSharedEditor } from './editor-connection-watch';
 import type { SharedEditorLease, SharedEditorPort } from './editor-port';
 import { createRasterProjection } from './raster-projection';
 import { createSharedRasterDocument } from './shared-raster';
+import { createSharedHistory } from './shared-history';
+import { createSharedLayerCommands } from './editor-layer-commands';
+import { createLayerMetadataProjection } from './editor-layer-projection';
 
 export function bindSharedEditor(
   options: SharedEditorConnectionOptions,
@@ -16,14 +19,16 @@ export function bindSharedEditor(
   onBlocked: (error: unknown) => void,
   leave: () => void,
 ) {
-  const raster = createSharedRasterDocument(options.doc);
+  const history = createSharedHistory(options.doc, port.layerMetadata === true);
+  const raster = createSharedRasterDocument(options.doc, history);
   let lease: SharedEditorLease | undefined;
   let projection: ReturnType<typeof createRasterProjection> | undefined;
+  let layerProjection: ReturnType<typeof createLayerMetadataProjection> | undefined;
   const presentation = createSharedEditorPresentation(options, port, leave);
   let blocked = false;
   let setupChanged = false;
   let stopWatch = () => {};
-  const stops: (() => void)[] = [() => raster.destroy()];
+  const stops: (() => void)[] = [() => history.destroy(), () => raster.destroy()];
   const block = (error: unknown) => {
     if (blocked) return;
     blocked = true;
@@ -32,21 +37,26 @@ export function bindSharedEditor(
     onBlocked(error);
   };
   const freeze = (error: unknown) => {
+    layerProjection?.dispose();
     projection?.dispose();
     block(error);
   };
   const dispose = () => {
     const observers = stopWatch;
     stopWatch = () => {};
-    disposeEditorResources([observers, ...stops.splice(0).reverse()]);
+    disposeEditorResources([observers, () => layerProjection?.dispose(), ...stops.splice(0).reverse()]);
   };
   try {
     presentation.role();
-    const initial = captureSharedEditorDocument(options.doc, raster, options.readBase);
+    const initial = captureSharedEditorDocument(options.doc, raster, options.readBase, history.origin);
     const { width, height, layers } = initial.document;
+    const flush = () => {
+      layerProjection?.flush();
+      projection?.flush();
+    };
     const invalidate = () => {
       for (const layer of layers) projection?.invalidate(layer.id, { x: 0, y: 0, w: width, h: height });
-      projection?.flush();
+      flush();
     };
     const refresh = () => {
       setupChanged ||= !projection;
@@ -58,18 +68,41 @@ export function bindSharedEditor(
       }
       lease?.refresh();
     };
-    stopWatch = watchSharedEditor(options.doc, initial, freeze, refresh);
+    if (port.layerMetadata)
+      layerProjection = createLayerMetadataProjection({
+        busy: () => !lease || port.busy(),
+        apply: (layers) => lease!.updateLayers!(layers),
+        restrict: (layers) => lease?.cancelRestrictedGesture?.(layers),
+        failed: freeze,
+      });
+    stopWatch = watchSharedEditor(options.doc, initial, freeze, refresh, layerProjection?.queue);
     const commands = createSharedEditorCommands({
       raster,
       role: options.role,
       blocked: () => blocked,
       busy: port.busy,
-      flush: () => projection?.flush(),
+      flush,
+      refresh,
       changed: presentation.changed,
       failed: freeze,
     });
+    if (port.layerMetadata)
+      commands.layers = createSharedLayerCommands({
+        metadata: initial.metadata,
+        history,
+        role: options.role,
+        blocked: () => blocked,
+        busy: port.busy,
+        read: initial.validateLayers,
+        changed: presentation.changed,
+      });
     lease = port.attach(initial.document, commands);
     stops.push(() => lease!.detach());
+    if (
+      port.layerMetadata &&
+      (typeof lease.updateLayers !== 'function' || typeof lease.cancelRestrictedGesture !== 'function')
+    )
+      throw new Error('The editor does not support safe shared layer projection.');
     presentation.publish();
     stops.push(presentation.dispose);
     if (blocked) return { dispose, refresh };

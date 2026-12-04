@@ -27,7 +27,7 @@ export function setup(reducedMotion = true) {
   let time = 0;
   const api = runInNewContext(
     `
-    let viewportCommandPort;
+    let viewportCommandPort, sharedPresence;
     let zoom = 1, viewX = 0, viewY = 0, fitMode = true;
     let viewportWidth = 0, viewportHeight = 0;
     const viewChanges = createViewChanges();

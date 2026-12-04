@@ -6,6 +6,7 @@ import type { SharedEditorConnectionOptions } from './editor-connection-types';
 import type { SharedEditorCommands, SharedEditorPort, SharedProjection, SharedRole } from './editor-port';
 import type { RasterPatch } from './shared-raster';
 import { createSharedMetadata } from './shared-metadata';
+import type { SharedLayer } from './layer-metadata';
 
 export const inkId = '0123456789abcdef0123456789abcdef';
 type Commit = { kind: string; layerKey: string; rasterizedText: boolean; patch: RasterPatch };
@@ -27,7 +28,7 @@ export function sharedFixtureDocument() {
   return doc;
 }
 
-export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectionOptions> = {}) {
+export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectionOptions> = {}, layerMetadata = false) {
   const target = new EventTarget();
   const listeners = new Set<(commit: Commit) => void>();
   const pixels = new Map<string, Uint8ClampedArray>();
@@ -35,6 +36,8 @@ export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectio
   let busy = false;
   let role: SharedRole = 'editor';
   let width = 4;
+  let layers: readonly SharedLayer[] = [];
+  let activeKey = inkId;
   const apply = vi.fn((updates: readonly SharedProjection[]) => {
     for (const { layerId, region, pixels: update } of updates) {
       const current = pixels.get(layerId)!;
@@ -48,11 +51,23 @@ export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectio
   const detach = vi.fn();
   const refresh = vi.fn();
   const exportProject = vi.fn();
+  const updateLayers = vi.fn((next: readonly SharedLayer[]) => {
+    layers = next;
+  });
+  const cancelRestrictedGesture = vi.fn((next: readonly SharedLayer[]) => {
+    const active = next.find((layer) => layer.id === activeKey);
+    if (busy && active && (!active.visible || active.locked)) {
+      busy = false;
+      commands.flush();
+    }
+  });
   const attach = vi.fn<SharedEditorPort['attach']>((snapshot, incoming) => {
     width = snapshot.width;
     commands = incoming;
+    layers = snapshot.layers.map(({ pixels: _pixels, ...layer }) => layer);
+    activeKey = layers.at(-1)!.id;
     for (const layer of snapshot.layers) pixels.set(layer.id, new Uint8ClampedArray(layer.pixels));
-    return { apply, detach, refresh };
+    return { apply, detach, refresh, ...(layerMetadata ? { updateLayers, cancelRestrictedGesture } : {}) };
   });
   const errors = vi.fn();
   const connection = connectSharedEditor({
@@ -68,6 +83,7 @@ export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectio
       busy: () => busy,
       attach,
       exportProject,
+      ...(layerMetadata ? { layerMetadata: true as const } : {}),
       ...(prepare ? { prepare } : {}),
     } satisfies SharedEditorPort);
   const mountCommits = () =>
@@ -88,6 +104,12 @@ export function editorFixture(doc: Y.Doc, options: Partial<SharedEditorConnectio
     attach,
     errors,
     exportProject,
+    updateLayers,
+    cancelRestrictedGesture,
+    layers: () => layers,
+    activate: (key: string) => {
+      activeKey = key;
+    },
     mountEditor,
     mountCommits,
     commands: () => commands,
