@@ -1,5 +1,4 @@
-// Permanent feature boundaries. Legacy Paint scenarios outside these families
-// are audited separately; every module added inside a family inherits the budget.
+// Permanent feature boundaries; every matching module inherits the physical-line budget.
 export const budgetTrees = [
   'src/paint/editor',
   'src/paint/collaboration',
@@ -34,6 +33,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'model-runtime-storage',
       'model-runtime-cancellation',
       'model-runtime-progress',
+      'project-raster-',
     ],
   ],
   [
@@ -52,7 +52,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'neural-upscale-worker',
       'pointer-movement',
       'pointer-session',
-      'project-history-loader',
+      'project-',
       'repair-worker',
       'smart-request-queue',
       'stroke-pressure',
@@ -88,6 +88,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'paint-browser-wait.',
       'paint-browser-model-cache.',
       'paint-browser-storage.',
+      'paint-browser-project-admission',
       'paint-model-cache-benchmark',
       'paint-engine-',
       'sync-paint-',

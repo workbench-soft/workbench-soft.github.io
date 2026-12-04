@@ -7,6 +7,7 @@ export const documentModules = [
   'opacity-transaction',
   'document-model',
   'project-layer-decoder',
+  'project-raster-admission',
   'project-snapshot',
   'recovery-encoder',
   'recovery-pixel-budget',

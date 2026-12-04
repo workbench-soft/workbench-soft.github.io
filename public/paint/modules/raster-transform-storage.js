@@ -1,4 +1,5 @@
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
+import { validateProjectRaster } from './project-raster-admission.js';
 
 export function encodeRasterSource(canvas, cache) {
   const source = cache?.record(canvas);
@@ -65,6 +66,7 @@ export async function restoreRasterSource(item, source, width, height, options) 
   const key = recovery && Number.isInteger(source.pixelId) ? source.pixelId : null;
   let canvas = key === null ? null : pixels.get(key);
   if (!canvas) {
+    await validateProjectRaster(source.png, width, height);
     reserveRecoveryPixels(pixels, width, height);
     const bitmap = new Image();
     const url = recovery ? URL.createObjectURL(source.png) : source.png;

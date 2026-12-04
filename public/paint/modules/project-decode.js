@@ -2,6 +2,7 @@ import { validateProject, validateLayer, layerMetadata } from './project-format.
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { validateRasterSource, restoreRasterSource } from './raster-transform-storage.js';
 import { decodeProjectLayers } from './project-layer-decoder.js';
+import { validateProjectRaster } from './project-raster-admission.js';
 
 export async function decodeProject(p, { limits, blendModes, recovery, newLayer, pixels = new Map(), cache }) {
   return decodeProjectLayers(p, pixels, {
@@ -9,6 +10,11 @@ export async function decodeProject(p, { limits, blendModes, recovery, newLayer,
     validateProject: (project) => validateProject(project, limits),
     validateLayer: (layer) => validateLayer(layer, blendModes, recovery),
     validateSource: (source, width, height) => validateRasterSource(source, width, height, recovery),
+    validateImages: async (layer, width, height) => {
+      await validateProjectRaster(layer.png, width, height);
+      const source = layer.originalRaster;
+      if (source) await validateProjectRaster(source.png, source.width ?? width, source.height ?? height);
+    },
     reserve: reserveRecoveryPixels,
     newLayer,
     decodeRaster: async (png, canvas, width, height) => {
