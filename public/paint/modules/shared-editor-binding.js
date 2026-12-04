@@ -7,6 +7,8 @@ export function createSharedEditorBinding(ports) {
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
+      if (binding) throw new Error('Finish the current edit before joining a shared project.');
+      await ports.ready?.();
       if (binding || ports.busy()) throw new Error('Finish the current edit before joining a shared project.');
       await ports.prepareLocal?.();
     },

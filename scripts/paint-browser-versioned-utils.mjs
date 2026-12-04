@@ -34,7 +34,46 @@ export async function settled(owner, peer) {
 }
 export async function sameSource(first, second) {
   const a = await source(first),
-    b = await source(second);
+    { epoch, revision } = await snapshot(first, 'confirmed');
+  // A peer's saved revision can precede an incoming update's asset staging.
+  try {
+    await second.waitForFunction(
+      async ({ expected, epoch, revision }) => {
+        const canonical = (value) =>
+          JSON.stringify(value, (_key, item) =>
+            item && typeof item === 'object' && !Array.isArray(item)
+              ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)))
+              : item,
+          );
+        try {
+          const current = await window.paintAuthorized.document('confirmed');
+          window.paintVersionedSourceCheckpoint = { epoch: current.epoch, revision: current.revision };
+          window.paintVersionedSource = await window.paintAuthorized.source();
+          return (
+            current.epoch === epoch &&
+            current.revision >= revision &&
+            canonical(window.paintVersionedSource) === canonical(expected)
+          );
+        } catch {
+          return false;
+        }
+      },
+      { expected: a, epoch, revision },
+      { timeout: 20000, polling: 100 },
+    );
+  } catch (error) {
+    const last = await second.evaluate(() => ({
+      source: window.paintVersionedSource,
+      checkpoint: window.paintVersionedSourceCheckpoint,
+    }));
+    assert.deepEqual(
+      { source: last.source, epoch: last.checkpoint?.epoch, received: last.checkpoint?.revision >= revision },
+      { source: a, epoch, received: true },
+      `Peer source did not converge by the deadline: expected revision >= ${revision}, last ${last.checkpoint?.revision}`,
+    );
+    throw error;
+  }
+  const b = await second.evaluate(() => window.paintVersionedSource);
   assert.deepEqual(b, a, 'Pixels, stable layer order and editable metadata match on independent engines');
   return a;
 }

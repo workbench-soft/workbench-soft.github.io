@@ -3221,6 +3221,7 @@ viewportCommandPort = publishViewportPort(
   releaseNativeViewport,
 );
 sharedEditor = createSharedEditorBinding({
+  ready: () => recoveryStartup,
   busy: () =>
     Boolean(
       gesture ||
@@ -3235,7 +3236,6 @@ sharedEditor = createSharedEditorBinding({
   canAttach: () =>
     !aiDialog.open && !upscaleDialog.open && !exporter.isOpen() && (!hasUnsavedChanges() || recoveryIsCurrent()),
   async prepareLocal() {
-    await recoveryStartup;
     if (hasUnsavedChanges() && !recoveryIsCurrent()) {
       await flushRecovery(true);
       if (hasUnsavedChanges() && !recoveryIsCurrent())

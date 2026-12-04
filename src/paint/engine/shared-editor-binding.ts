@@ -7,6 +7,7 @@ import type {
 import type { SharedLayer } from '../collaboration/layer-metadata';
 
 type Ports<Local, Prepared> = {
+  ready?: () => Promise<void>;
   busy: () => boolean;
   canAttach?: () => boolean;
   prepareLocal?: () => Promise<void>;
@@ -33,6 +34,8 @@ export function createSharedEditorBinding<Local, Prepared>(ports: Ports<Local, P
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
+      if (binding) throw new Error('Finish the current edit before joining a shared project.');
+      await ports.ready?.();
       if (binding || ports.busy()) throw new Error('Finish the current edit before joining a shared project.');
       await ports.prepareLocal?.();
     },
