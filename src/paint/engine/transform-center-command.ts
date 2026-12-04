@@ -1,10 +1,18 @@
+import type { TransformSnapshot } from './transform-update-types.js';
 import { createTransformGesture } from './transform-gesture.js';
 import type { TransformGesture, TransformPoint, TransformSources } from './transform-command-types.js';
 
 type State = { tool: string; gesture: boolean; loading: boolean; width: number; height: number };
-type Ports = { run(gesture: TransformGesture, point: TransformPoint): void; focus(): void };
+type Ports<S extends TransformSnapshot> = {
+  run(gesture: TransformGesture<S>, point: TransformPoint): void;
+  focus(): void;
+};
 
-export function centerTransformLayer(state: State, sources: TransformSources, ports: Ports) {
+export function centerTransformLayer<S extends TransformSnapshot = TransformSnapshot>(
+  state: State,
+  sources: TransformSources,
+  ports: Ports<S>,
+) {
   if (
     state.tool !== 'transform' ||
     state.gesture ||
@@ -16,7 +24,7 @@ export function centerTransformLayer(state: State, sources: TransformSources, po
   const layer = sources.active();
   const bounds = sources.bounds(layer.canvas);
   if (!bounds) return false;
-  const gesture = createTransformGesture(layer, bounds, {
+  const gesture = createTransformGesture<S>(layer, bounds, {
     keyboard: true,
     start: { x: bounds.x, y: bounds.y },
     handle: -1,

@@ -1,5 +1,5 @@
 type Input = { pointerId: number; pointerType?: string; clientX?: number; clientY?: number; shiftKey?: boolean };
-type Gesture<A> = { kind: string; pointerId: number; axis?: A | null };
+type Gesture<A> = { kind: string; pointerId?: number; axis?: A | null };
 type Ports<A, G> = {
   current(): G | null;
   discard(): void;

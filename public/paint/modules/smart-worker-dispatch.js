@@ -4,7 +4,6 @@ const phases = {
   encoding: 'Analyzing image…',
   decoding: 'Finding object outline…',
 };
-
 export function smartPromptGeometry(point, w, h) {
   const scale = Math.min(1, 1024 / Math.max(w, h));
   const pw = Math.max(1, Math.round(w * scale));
@@ -13,7 +12,6 @@ export function smartPromptGeometry(point, w, h) {
   const y = Math.min(ph - 1, Math.floor((point.y * ph) / h));
   return { pw, ph, x, y };
 }
-
 export function dispatchSmartReply(data, id, valid, pw, ph, events) {
   if (data.id !== id || !valid) return;
   if (data.phase) {

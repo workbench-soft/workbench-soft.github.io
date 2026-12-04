@@ -1,10 +1,9 @@
 import * as Y from 'yjs';
 import { vi } from 'vitest';
-import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { createRoomApi } from './room-api';
 import { sharedFixtureDocument } from './editor-connection-fixture';
 import type { RoomStorage, StoredRoom } from './room-storage-types';
-import type { SharedEditorCommands, SharedEditorPort } from './editor-port';
+import { coordinatorEditorFixture } from './room-coordinator-editor-fixture';
 
 export function coordinatorFixture() {
   const doc = sharedFixtureDocument();
@@ -62,20 +61,6 @@ export function coordinatorFixture() {
       }
     },
   } as LockManager;
-  const editor = () => {
-    const target = new EventTarget() as Document;
-    const detach = vi.fn(),
-      prepare = vi.fn(async () => {}),
-      exported = vi.fn();
-    let commands: SharedEditorCommands | undefined;
-    const attach = vi.fn<SharedEditorPort['attach']>((_document, incoming) => {
-      commands = incoming;
-      return { apply: vi.fn(), refresh: vi.fn(), detach };
-    });
-    registerPaintPort(target, 'collaboration-editor', { busy: () => false, prepare, attach, exportProject: exported });
-    registerPaintPort(target, 'raster-commits', { subscribe: () => () => {} });
-    registerPaintPort(target, 'sharing-source', { preview: vi.fn(), capture: vi.fn() });
-    return { target, detach, prepare, attach, exported, commands: () => commands! };
-  };
+  const editor = coordinatorEditorFixture;
   return { record, records, storage, api, request, locks, held, editor };
 }

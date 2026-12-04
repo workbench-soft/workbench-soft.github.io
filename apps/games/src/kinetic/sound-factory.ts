@@ -1,16 +1,10 @@
-import { SoundEngine } from './sound-engine.ts';
+import type { SoundEngineState } from './sound-engine-state.ts';
+import type { SoundRuntime } from './sound-runtime.ts';
 
-export function createSoundEngine(): SoundEngine | undefined {
-  let context: AudioContext | undefined;
-  try {
-    context = new AudioContext();
-    return new SoundEngine(context);
-  } catch {
-    try {
-      void context?.close().catch(() => {});
-    } catch {
-      /* A failed context may already be closed. */
-    }
-    return;
-  }
+export async function createSoundEngine(
+  context: AudioContext,
+  state: (value: SoundEngineState) => void,
+): Promise<SoundRuntime> {
+  const { SoundEngine } = await import('./sound-engine.ts');
+  return new SoundEngine(context, state);
 }

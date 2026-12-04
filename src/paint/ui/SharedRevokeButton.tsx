@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useId } from 'react';
+import { focusAfterSharedRemoval } from './shared-action-focus';
+import { useSharedConfirmation } from './use-shared-confirmation';
 
 export function SharedRevokeButton({
   label,
@@ -13,27 +15,35 @@ export function SharedRevokeButton({
   disabled: boolean;
   run: () => Promise<void>;
 }) {
-  const [confirming, setConfirming] = useState(false);
+  const { confirming, trigger, cancel, change } = useSharedConfirmation();
+  const description = useId();
   if (!confirming)
     return (
-      <button type="button" disabled={disabled} onClick={() => setConfirming(true)}>
+      <button type="button" ref={trigger} disabled={disabled} onClick={() => change(true)}>
         {label}
       </button>
     );
   return (
     <div className="shared-revoke-confirm">
-      <p role="alert">{warning}</p>
+      <p role="alert" id={description}>
+        {warning}
+      </p>
       <div className="shared-project-actions">
         <button
           type="button"
           disabled={disabled}
-          onClick={() => {
-            void run().then(() => setConfirming(false));
+          aria-describedby={description}
+          onClick={(event) => {
+            const restore = focusAfterSharedRemoval(event.currentTarget);
+            void run().then(() => {
+              change(false);
+              restore();
+            });
           }}
         >
           {confirm}
         </button>
-        <button type="button" disabled={disabled} onClick={() => setConfirming(false)}>
+        <button type="button" ref={cancel} disabled={disabled} onClick={() => change(false)}>
           Cancel
         </button>
       </div>

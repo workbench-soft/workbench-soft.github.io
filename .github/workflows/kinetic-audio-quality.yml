@@ -1,0 +1,94 @@
+name: Kinetic audio quality
+on:
+  pull_request:
+    paths:
+      - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/src/shared/machine*'
+      - 'apps/games/src/shared/paths.ts'
+      - 'apps/games/src/pages/kinetic.astro'
+      - 'apps/games/src/styles/kinetic.css'
+      - 'apps/games/src/site/routes.ts'
+      - 'apps/games/worker/**'
+      - 'apps/games/public/kinetic/**'
+      - 'apps/games/scripts/kinetic-*.ts'
+      - 'apps/games/scripts/finish-build.ts'
+      - 'apps/games/package.json'
+      - 'apps/games/pnpm-lock.yaml'
+      - 'apps/games/mise.toml'
+      - 'apps/games/wrangler.jsonc'
+      - 'apps/games/astro.config.mjs'
+      - 'apps/games/tsconfig.json'
+      - '.github/workflows/kinetic-audio-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kinetic-audio-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: apps/games
+    env:
+      CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+      WRANGLER_SEND_METRICS: 'false'
+      KINETIC_AUDIO_BROWSER: ${{ matrix.browser }}
+      KINETIC_TEST_ORIGIN: https://127.0.0.1:8787
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps "$KINETIC_AUDIO_BROWSER"
+      - name: Prepare and verify silent native audio output
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=kinetic_audio rate=48000 channels=2
+          pactl set-default-sink kinetic_audio
+          test "$(pactl get-default-sink)" = kinetic_audio
+      - run: mise run build
+      - name: Measure native audio and exercise the local Worker
+        env:
+          KINETIC_AUDIO_REPORT: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/report.json
+          KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/screenshots
+          KINETIC_AUDIO_LOG: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/worker.log
+          KINETIC_AUDIO_TLS_CERT: ${{ runner.temp }}/kinetic-audio-tls/cert.pem
+        run: |
+          set -euo pipefail
+          umask 077
+          kinetic_tls_dir="$RUNNER_TEMP/kinetic-audio-tls"
+          mkdir -p "$KINETIC_SCREENSHOT_DIR" "$kinetic_tls_dir"
+          openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1 \
+            -keyout "$kinetic_tls_dir/key.pem" -out "$kinetic_tls_dir/cert.pem" \
+            -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+          mise x -- pnpm exec wrangler dev --local --port 8787 --local-protocol https \
+            --https-key-path "$kinetic_tls_dir/key.pem" --https-cert-path "$kinetic_tls_dir/cert.pem" \
+            > "$KINETIC_AUDIO_LOG" 2>&1 &
+          kinetic_worker_pid=$!
+          trap 'kill "$kinetic_worker_pid" 2>/dev/null || true; cat "$KINETIC_AUDIO_LOG"' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 --max-time 5 --cacert "$kinetic_tls_dir/cert.pem" "$KINETIC_TEST_ORIGIN/games/kinetic/" > /dev/null
+          mise x -- node scripts/kinetic-audio-acceptance.ts
+          test -s "$KINETIC_AUDIO_REPORT"
+      - name: Preserve audio measurements, screenshots and Worker log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-audio-quality-${{ matrix.browser }}
+          path: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/
+          if-no-files-found: error
+          retention-days: 14

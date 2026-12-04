@@ -9,6 +9,8 @@ type Ports = {
   summary: () => Omit<SharePreview, 'id'>;
   capture: () => ShareSource;
   id: () => string;
+  hold?: (recovery?: boolean) => () => void;
+  captureCurrent?: () => ShareSource;
 };
 
 // Previewing never reads or uploads pixel buffers. Capture consumes the exact
@@ -16,6 +18,8 @@ type Ports = {
 export function createShareSource(ports: Ports): ShareSourcePort {
   let preview: { id: string; revision: unknown } | null = null;
   return {
+    ...(ports.hold ? { hold: ports.hold } : {}),
+    ...(ports.captureCurrent ? { captureCurrent: ports.captureCurrent } : {}),
     preview() {
       preview = null;
       if (!ports.busy() && ports.local()) ports.settle();

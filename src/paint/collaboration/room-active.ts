@@ -1,47 +1,20 @@
 import { connectSharedEditor } from './editor-connection';
 import { connectSharedPresence } from './presence-controller';
 import { createRoomSession } from './room-session';
-import { createSharedMetadata } from './shared-metadata';
-import { SharedRoomFailure, type RoomApi } from './room-api';
-import type { RoomStorage } from './room-storage-types';
-import type { PreparedRoom } from './room-project-types';
-import type { EditorStatusSnapshot } from './editor-status-types';
+import { roomActiveDocument } from './room-active-v2';
+import { createRoomActiveCleanup } from './room-active-cleanup';
+import { recoveredRoomStatus } from './room-active-status';
+import { SharedRoomFailure } from './room-api';
+import type { AttachRoomOptions } from './room-active-types';
 
-export async function attachRoom(options: {
-  target: Document;
-  api: RoomApi;
-  storage: RoomStorage;
-  prepared: PreparedRoom;
-  changed: () => void;
-  left: (error?: unknown) => void | Promise<void>;
-}) {
+export async function attachRoom(options: AttachRoomOptions) {
   const { target, api, storage, prepared } = options;
   let session: ReturnType<typeof createRoomSession> | null = null;
   let connection: ReturnType<typeof connectSharedEditor> | undefined;
   let presence: ReturnType<typeof connectSharedPresence> | undefined;
   const stops: (() => void)[] = [];
-  let closing: Promise<void> | undefined;
-  const dispose = () => {
-    if (closing) return closing;
-    closing = Promise.resolve().then(async () => {
-      let failure: unknown;
-      const run = async (action: () => unknown) => {
-        try {
-          await action();
-        } catch (error) {
-          failure ??= error;
-        }
-      };
-      for (const stop of stops.splice(0)) await run(stop);
-      await run(() => presence?.dispose());
-      await run(() => connection?.dispose());
-      await run(() => session?.dispose());
-      if (prepared.state) await run(() => storage.save({ ...(session?.record ?? prepared.record), active: false }));
-      await run(prepared.dispose);
-      await run(() => options.left(failure));
-    });
-    return closing;
-  };
+  const cleanup = createRoomActiveCleanup({ ...options, stops, resources: () => ({ session, presence, connection }) });
+  const dispose = cleanup.dispose;
   try {
     if (prepared.state) {
       try {
@@ -57,28 +30,29 @@ export async function attachRoom(options: {
         doc: prepared.doc,
         state: prepared.state,
         offline: prepared.offline,
+        ensureAssets: prepared.ensureAssets,
+        uploadAssets: prepared.uploadAssets,
       });
     }
     await session?.ready;
-    const recovered: Partial<EditorStatusSnapshot> = {
-      projectName: prepared.record.name + ' (recovered copy)',
-      role: 'viewer' as const,
-      connection: 'offline' as const,
-      localReady: true,
-      pendingOperations: prepared.record.pending.length,
-      durable: false,
-      error: prepared.record.rejected ?? 'connection',
-    };
+    const document = roomActiveDocument(prepared, session);
     connection = connectSharedEditor({
       target,
       doc: prepared.doc,
       role: session ? session.role : () => 'viewer',
       readBase: prepared.readBase,
-      status: session ? { projectName: prepared.record.name } : recovered,
+      documentV2: document.capability,
+      status: session ? { projectName: prepared.record.name } : recoveredRoomStatus(prepared),
       statusSource: session?.statusSource,
-      onError: () => {
+      onError: (error) => {
         void session
-          ?.pause(session.statusSource.getSnapshot().error === 'access' ? 'access' : 'commit')
+          ?.pause(
+            error instanceof SharedRoomFailure && error.code === 'storage'
+              ? 'storage'
+              : session.statusSource.getSnapshot().error === 'access'
+                ? 'access'
+                : 'commit',
+          )
           .catch(() => {});
         options.changed();
       },
@@ -101,12 +75,17 @@ export async function attachRoom(options: {
         target,
         awareness: session.awareness,
         identity: prepared.record.identity,
-        size: () => createSharedMetadata(prepared.doc).header()!,
+        size: () => document.header,
         visibility: target,
       });
     return {
       session,
       connection,
+      prepared,
+      epoch: document.epoch,
+      get failure() {
+        return cleanup.failure();
+      },
       dispose,
       get record() {
         return session?.record ?? prepared.record;

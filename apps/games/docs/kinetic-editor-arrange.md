@@ -138,6 +138,18 @@ short-height focus, reduced motion, and automated WCAG 2.2 AA rules. These scrip
 must pass in hosted Chromium before this slice is marked verified. Browser reload
 is distinct from the Worker reconstruction exercised by server tests.
 
+Independent geometric invariants allow tight cross-runtime floating-point
+tolerance. Authoritative peer snapshots, Undo/Redo, and persisted command replay
+still require exact full-blueprint equality. Unsnapped native touch verifies its
+quarter-turn endpoint within 0.01 CSS pixel, accounting for browser input rounding.
+
+The native accessibility runner also invokes `kinetic-arrange-accessibility.ts`.
+It exercises every arrangement control through Tab/Enter, checks 44px targets and
+computed accessible groups/names, and performs atomic alignment, distribution,
+button rotation, numeric rotation, and exact keyboard Undo at 100%, 200%, and 400%
+browser zoom, forced colours, increased contrast, and reduced motion. It preserves
+screenshots and automated WCAG 2.2 AA reports for these actual native browser modes.
+
 `node scripts/kinetic-arrange-bench.ts` measures 40 warmups and 300 samples per
 operation on 100 and 240 parts from 100 and 125 catalogue kinds, including varied
 angles and physical settings. A local Node v24.22.3 run measured:

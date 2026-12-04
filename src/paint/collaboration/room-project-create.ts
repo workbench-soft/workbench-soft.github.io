@@ -14,6 +14,7 @@ export async function createSharedRoom({
   identity,
   consent,
   onRecord,
+  documentVersion = 1,
 }: {
   api: RoomApi;
   storage: RoomStorage;
@@ -22,10 +23,13 @@ export async function createSharedRoom({
   identity: PresenceIdentity;
   consent: true;
   onRecord?: (record: StoredRoom) => Promise<void>;
+  documentVersion?: 1 | 2;
 }) {
-  if (consent !== true) throw new SharedRoomFailure('operation');
+  if (consent !== true || ![1, 2].includes(documentVersion)) throw new SharedRoomFailure('operation');
   const record = newStoredRoom(api, name, identity);
-  const captured = await captureRoomSource(source, record.id);
+  record.documentVersion = documentVersion;
+  if (documentVersion === 2) record.epoch = 1;
+  const captured = await captureRoomSource(source, record.id, documentVersion);
   record.document = captured.document;
   record.initializationId = crypto.randomUUID();
   await onRecord?.(record);

@@ -1,0 +1,100 @@
+name: Kinetic audio production
+on:
+  workflow_run:
+    workflows: ['Games']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deployment_run_id:
+        description: 'Successful Games deployment run ID on main'
+        required: true
+        type: string
+permissions: { contents: read, actions: read }
+concurrency:
+  group: kinetic-audio-production
+  cancel-in-progress: false
+jobs:
+  deployment:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { sha: '${{ steps.deployment.outputs.sha }}' }
+    steps:
+      - name: Verify the exact Games deployment and successful deploy step
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_RUN_ID: ${{ github.event.workflow_run.id || inputs.deployment_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOYMENT_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOYMENT_RUN_ID" > "$RUNNER_TEMP/kinetic-audio-run.json"
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg id "$DEPLOYMENT_RUN_ID" '
+            (.id | tostring) == $id and .path == ".github/workflows/games.yml" and
+            .repository.full_name == $repo and .head_repository.full_name == $repo and
+            .head_branch == "main" and .status == "completed" and .conclusion == "success" and
+            (.event == "push" or .event == "workflow_dispatch")' "$RUNNER_TEMP/kinetic-audio-run.json" > /dev/null
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOYMENT_RUN_ID/jobs?filter=latest&per_page=100" |
+            jq -s '[.[] | .jobs[] | select(.name == "deploy")]' > "$RUNNER_TEMP/kinetic-audio-deploy.json"
+          if [[ "$GITHUB_EVENT_NAME" == 'workflow_run' ]] && jq -e 'length == 1 and .[0].conclusion == "skipped"' "$RUNNER_TEMP/kinetic-audio-deploy.json" > /dev/null; then
+            echo 'Production audio checks skipped: Games did not deploy this run.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          jq -e 'length == 1 and .[0].conclusion == "success" and any(.[0].steps[]?; .name == "Deploy the games" and .conclusion == "success")' "$RUNNER_TEMP/kinetic-audio-deploy.json" > /dev/null
+          deployed_sha=$(jq -r '.head_sha' "$RUNNER_TEMP/kinetic-audio-run.json")
+          [[ "$deployed_sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$deployed_sha" >> "$GITHUB_OUTPUT"
+          printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: %s\n' "$GITHUB_REPOSITORY" "$DEPLOYMENT_RUN_ID" "$deployed_sha" >> "$GITHUB_STEP_SUMMARY"
+  audio:
+    needs: deployment
+    if: needs.deployment.outputs.sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    defaults: { run: { working-directory: apps/games } }
+    env:
+      KINETIC_AUDIO_BROWSER: ${{ matrix.browser }}
+      KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+      KINETIC_RELEASE_SHA: ${{ needs.deployment.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.deployment.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+        with: { working_directory: apps/games }
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps "$KINETIC_AUDIO_BROWSER"
+      - name: Prepare and verify silent native audio output
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=kinetic_audio rate=48000 channels=2
+          pactl set-default-sink kinetic_audio
+          test "$(pactl get-default-sink)" = kinetic_audio
+      - name: Verify the deployed release in the selected browser
+        env:
+          KINETIC_AUDIO_REPORT: ${{ runner.temp }}/kinetic-audio-production-${{ matrix.browser }}/report.json
+          KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-audio-production-${{ matrix.browser }}/screenshots
+        run: |
+          mkdir -p "$KINETIC_SCREENSHOT_DIR"
+          mise x -- node scripts/kinetic-audio-acceptance.ts
+          test -s "$KINETIC_AUDIO_REPORT"
+      - name: Preserve production audio measurements and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-audio-production-${{ matrix.browser }}-${{ needs.deployment.outputs.sha }}
+          path: ${{ runner.temp }}/kinetic-audio-production-${{ matrix.browser }}/
+          if-no-files-found: error
+          retention-days: 14

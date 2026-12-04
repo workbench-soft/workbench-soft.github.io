@@ -4,6 +4,7 @@ import { sharedProjectName, sharedRoomIdentity } from './shared-room-input';
 import type { PresenceIdentity } from './presence-types';
 import type { RoomPreparation } from './room-project-types';
 import type { StoredRoom } from './room-storage-types';
+import { RoomGenerationChanged } from './room-load-identity';
 export { validateStoredRoom } from './room-load-record';
 
 export function newStoredRoom(
@@ -51,7 +52,12 @@ export async function preserveRoomFailure(context: RoomPreparation, cause: unkno
           ? 'storage'
           : 'commit';
     // Retain the full last cached artwork and original FIFO. A failed reconstruction must never replace either.
-    await savePreparedRecord(context, { ...context.record, rejected, updatedAt: Date.now() });
+    await savePreparedRecord(context, {
+      ...context.record,
+      rejected,
+      ...(cause instanceof RoomGenerationChanged ? { latestEpoch: cause.latestEpoch } : {}),
+      updatedAt: Date.now(),
+    });
   }
   throw error;
 }

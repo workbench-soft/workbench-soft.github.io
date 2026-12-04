@@ -29,6 +29,7 @@
 }
 .arrange-panel button {
   min-height: 44px;
+  padding-inline: 6px;
   white-space: normal;
   overflow-wrap: anywhere;
 }

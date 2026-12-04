@@ -12,8 +12,8 @@ type Settings = {
   feather: number;
   filled: boolean;
 };
-type Gesture<C, S> = {
-  kind: string;
+type Gesture<C, S, K extends string = string> = {
+  kind: K;
   pressure: number;
   axis: Axis | null;
   start: Point;
@@ -31,12 +31,12 @@ type Gesture<C, S> = {
   offset?: Point;
   commitRegion?: DirtyRegion;
 };
-type Ports<C, S> = {
+type Ports<C, S, K extends string = string> = {
   width: number;
   height: number;
   isSelection(kind: string): boolean;
   isShape(kind: string): boolean;
-  setGesture(gesture: Gesture<C, S>): void;
+  setGesture(gesture: Gesture<C, S, K>): void;
   capture(pointerId: number): void;
   refreshSelection(): void;
   prepareEdit(): S;
@@ -45,21 +45,21 @@ type Ports<C, S> = {
   clearLayer(): void;
   captureClone(): Point;
   refreshClone(): void;
-  cloneDab(point: Point, gesture: Gesture<C, S>): void;
-  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S>): void;
+  cloneDab(point: Point, gesture: Gesture<C, S, K>): void;
+  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S, K>): void;
   composite(source: C, erase: boolean, opacity: number, region: DirtyRegion): void;
 };
 
-export function beginDrawingGesture<C, S>(
-  kind: string,
+export function beginDrawingGesture<C, S, K extends string = string>(
+  kind: K,
   p: Point,
   e: Input,
   axis: Axis | null,
   mode: string,
   settings: Settings,
-  ports: Ports<C, S>,
+  ports: Ports<C, S, K>,
 ) {
-  const g: Gesture<C, S> = {
+  const g: Gesture<C, S, K> = {
     kind,
     pressure: strokePressure(kind, e),
     axis,

@@ -3,7 +3,9 @@ import type { SoundEffects } from './sound.ts';
 export function bindSoundLifecycle(sound: SoundEffects, cleanup: () => void) {
   let disposed = false;
   const unlock = (event: Event) => {
-    if (event.isTrusted) sound.unlock();
+    if (!event.isTrusted) return;
+    if (event.target instanceof Element && event.target.closest('#sound, #sound-retry, #sound-preview')) return;
+    sound.unlock();
   };
   const visibility = () => sound.setForeground(!document.hidden);
   const hide = (event: PageTransitionEvent) => {

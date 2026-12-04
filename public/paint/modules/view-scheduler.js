@@ -16,7 +16,6 @@ export function createViewScheduler(request, cancel, paint) {
     },
   };
 }
-
 export function createViewChanges() {
   let renderedWidth = 0;
   let renderedHeight = 0;

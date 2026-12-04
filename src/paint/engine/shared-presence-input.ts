@@ -25,6 +25,15 @@ export function createPresenceInput(size: () => PresenceSize) {
     sample = next;
     for (const listener of listeners) listener(next, immediate);
   };
+  const clipSelection = (selection?: PresenceSelection | null) => {
+    if (!selection) return null;
+    const { width, height } = size();
+    const x = Math.max(0, selection.x),
+      y = Math.max(0, selection.y);
+    const w = Math.min(width, selection.x + selection.w) - x;
+    const h = Math.min(height, selection.y + selection.h) - y;
+    return w > 0 && h > 0 ? { x, y, w, h } : null;
+  };
   return {
     getLocal: () => sample,
     subscribe(listener: (sample: PresenceSample, immediate: boolean) => void) {
@@ -54,19 +63,15 @@ export function createPresenceInput(size: () => PresenceSize) {
           points: !freehand.has(options.tool) && previous ? [previous.points[0], bounded] : points,
         };
       }
-      const selection = options.selection;
-      const clipped = selection
-        ? {
-            x: Math.max(0, selection.x),
-            y: Math.max(0, selection.y),
-            w: Math.min(width, selection.x + selection.w) - Math.max(0, selection.x),
-            h: Math.min(height, selection.y + selection.h) - Math.max(0, selection.y),
-          }
-        : null;
-      publish(
-        { tool: options.tool, cursor, stroke, selection: clipped && clipped.w > 0 && clipped.h > 0 ? clipped : null },
-        false,
-      );
+      publish({ tool: options.tool, cursor, stroke, selection: clipSelection(options.selection) }, false);
+    },
+    setSelection(value: PresenceSelection | null) {
+      if (!listeners.size) return;
+      const next = clipSelection(value),
+        previous = sample.selection;
+      if (next?.x === previous?.x && next?.y === previous?.y && next?.w === previous?.w && next?.h === previous?.h)
+        return;
+      publish({ ...sample, selection: next }, next === null);
     },
     end() {
       if (sample.stroke) publish({ ...sample, stroke: null }, true);

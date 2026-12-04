@@ -8,7 +8,6 @@ export function projectHeader(width, height, layers, activeId) {
     active: layers.findIndex((item) => item.id === activeId),
   };
 }
-
 export function validateProject(p, limits) {
   if (!p || typeof p !== 'object') throw Error('Invalid project.');
   const { width: w, height: h, layers } = p;
@@ -35,11 +34,9 @@ export function validateProject(p, limits) {
     keys.add(layer.layerKey);
   }
 }
-
 export function validLayerKey(key) {
   return typeof key === 'string' && /^[a-f0-9]{32}$/.test(key);
 }
-
 export function validateLayer(m, blendModes, recovery) {
   if (
     !m ||
