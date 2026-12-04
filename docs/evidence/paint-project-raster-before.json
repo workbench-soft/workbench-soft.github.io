@@ -1,0 +1,274 @@
+{
+  "measuredAt": "2026-12-04T18:48:04.984Z",
+  "sourceCommit": "d8e535257c99389f055499ade895d43f9a318a43",
+  "helperSha256": "82698413a99a66d2e04c2f324e83a4357751467c67bca3f4592267ebb242844a",
+  "engineSha256": "06d4a4c0a3f238a4c0a4e1a4aa7e4a6bc74a2beaaf8b6a6b71a247432c87f4bd",
+  "moduleSha256": {
+    "public/paint/modules/project-decode.js": "3c550181e7e4ea183820e4d257461e8c05e2a88d1d6cfea3159ce1f477171899",
+    "public/paint/modules/project-history-loader.js": "e9ff48540eeee6ee95f33034aa28d5d5877c265b89d1c636d42bf11db5addeb5",
+    "public/paint/modules/project-layer-decoder.js": "a00b9d1651b4154682e995061bc9f961572b6fd3dad0a8cfd61c2954ac338e09",
+    "public/paint/modules/project-raster-admission.js": "82698413a99a66d2e04c2f324e83a4357751467c67bca3f4592267ebb242844a",
+    "public/paint/modules/raster-transform-storage.js": "1598f966fa70ace0d1212be398074ed20b0e4eee77a3ddc04d8cf0ddf29956f5"
+  },
+  "usesWorkingTreeModules": false,
+  "workingTreeDirty": false,
+  "startupResources": [
+    "/paint/styles/paint.css",
+    "/paint/styles/alignment.css",
+    "/paint/styles/recent-dialog.css",
+    "/paint/icon.svg",
+    "/paint/editor-engine.js"
+  ],
+  "environment": {
+    "browser": "134.0.6998.35",
+    "node": "v24.22.3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "platform": "linux"
+  },
+  "fixtures": {
+    "typical": {
+      "width": 960,
+      "height": 600,
+      "encodedBytes": 217157,
+      "dataUrlCharacters": 289566
+    },
+    "large": {
+      "width": 4000,
+      "height": 2000,
+      "encodedBytes": 32058730,
+      "dataUrlCharacters": 42744998
+    }
+  },
+  "admission": [
+    {
+      "name": "typical-blob",
+      "repeatsPerSample": 10,
+      "samplesMs": [
+        0.35, 0.5099999999860302, 0.4800000000046566, 0.39000000001396984, 0.47999999998137355, 0.46000000000931324,
+        0.5, 0.6600000000093132, 0.6600000000093132
+      ],
+      "medianMs": 0.4800000000046566,
+      "maxMs": 0.6600000000093132,
+      "frameGapsMs": [
+        16.59999999999991, 16.59999999999991, 16.700000000000273, 16.699999999999818, 16.699999999999818,
+        16.700000000000273, 16.699999999999818, 16.799999999999727, 16.700000000000273
+      ]
+    },
+    {
+      "name": "typical-data-url",
+      "repeatsPerSample": 20,
+      "samplesMs": [
+        2.410000000009313, 2.175, 2.75, 2.340000000002328, 2.25, 2.125, 2.725, 2.4449999999953436, 2.410000000009313
+      ],
+      "medianMs": 2.410000000009313,
+      "maxMs": 2.75,
+      "frameGapsMs": [
+        33.40000000000009, 33.40000000000009, 50, 33.40000000000009, 33.30000000000018, 33.30000000000018, 50,
+        33.29999999999973, 33.19999999999982
+      ]
+    },
+    {
+      "name": "large-blob",
+      "repeatsPerSample": 10,
+      "samplesMs": [
+        0.5300000000046566, 0.4300000000046566, 0.4, 0.46999999999534336, 0.4, 0.3800000000046566, 0.4399999999906868,
+        0.5800000000046566, 0.4
+      ],
+      "medianMs": 0.4300000000046566,
+      "maxMs": 0.5800000000046566,
+      "frameGapsMs": [
+        16.799999999999727, 16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.600000000000364
+      ]
+    },
+    {
+      "name": "large-data-url",
+      "repeatsPerSample": 1,
+      "samplesMs": [
+        323.80000000004657, 339.39999999990687, 320.60000000009313, 340.5, 325.30000000004657, 419.5999999998603,
+        325.70000000018626, 322.80000000004657, 332.69999999995343
+      ],
+      "medianMs": 325.70000000018626,
+      "maxMs": 419.5999999998603,
+      "frameGapsMs": [
+        333.3000000000002, 333.3000000000002, 316.6999999999998, 333.39999999999964, 316.6999999999998,
+        416.7000000000007, 316.6999999999998, 316.59999999999945, 316.60000000000036
+      ]
+    },
+    {
+      "name": "large-dimension-rejection-blob",
+      "repeatsPerSample": 10,
+      "samplesMs": [
+        0.4899999999906868, 0.65, 0.4300000000046566, 0.5899999999906868, 0.45, 0.3800000000046566, 0.5800000000046566,
+        0.37999999998137357, 0.4199999999953434
+      ],
+      "medianMs": 0.45,
+      "maxMs": 0.65,
+      "frameGapsMs": [
+        16.700000000000728, 16.600000000000364, 16.699999999999818, 16.600000000000364, 16.699999999999818, 16.5,
+        16.600000000000364, 16.600000000000364, 16.699999999999818
+      ]
+    },
+    {
+      "name": "large-dimension-rejection-data-url",
+      "repeatsPerSample": 1,
+      "samplesMs": [
+        337.9000000001397, 344.80000000004657, 438.60000000009313, 365, 342, 413.29999999981374, 365.80000000004657,
+        365.20000000018626, 381.80000000004657
+      ],
+      "medianMs": 365.20000000018626,
+      "maxMs": 438.60000000009313,
+      "frameGapsMs": [
+        349.89999999999964, 333.2999999999993, 433.2999999999993, 350, 333.39999999999964, 400, 349.90000000000146,
+        366.60000000000036, 366.6999999999989
+      ]
+    },
+    {
+      "name": "oversize-rejection-blob",
+      "repeatsPerSample": 100,
+      "samplesMs": [
+        0.009000000001396984, 0.007999999998137355, 0.01, 0.006999999999534339, 0.01, 0.008999999999068677,
+        0.011999999999534338, 0.008999999999068677, 0.008999999999068677
+      ],
+      "medianMs": 0.008999999999068677,
+      "maxMs": 0.011999999999534338,
+      "frameGapsMs": [
+        16.600000000000364, 16.600000000000364, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.80000000000109, 16.69999999999891
+      ]
+    },
+    {
+      "name": "oversize-rejection-data-url",
+      "repeatsPerSample": 100,
+      "samplesMs": [
+        0.009000000001396984, 0.008999999999068677, 0.013000000000465662, 0.008999999999068677, 0.009000000001396984,
+        0.007000000001862645, 0.01, 0.011000000000931322, 0.008999999999068677
+      ],
+      "medianMs": 0.009000000001396984,
+      "maxMs": 0.013000000000465662,
+      "frameGapsMs": [
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728
+      ]
+    }
+  ],
+  "sharedRecovery": {
+    "samples": [
+      {
+        "elapsedMs": 392.19999999995343,
+        "headerReads": 105,
+        "nativeDecodes": 2,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 909.5999999998603,
+        "headerReads": 105,
+        "nativeDecodes": 2,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 241.19999999995343,
+        "headerReads": 105,
+        "nativeDecodes": 2,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 491.30000000004657,
+        "headerReads": 105,
+        "nativeDecodes": 2,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 295.30000000004657,
+        "headerReads": 105,
+        "nativeDecodes": 2,
+        "snapshots": 52,
+        "uniquePngs": 2
+      }
+    ],
+    "medianMs": 392.19999999995343,
+    "maxMs": 909.5999999998603
+  },
+  "cachedSurfaceReuse": {
+    "samples": [
+      {
+        "elapsedMs": 394,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 51.9000000001397,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 46.5,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 48.300000000046566,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 47.799999999813735,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 47.10000000009313,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 47.699999999953434,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 50.800000000046566,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      },
+      {
+        "elapsedMs": 45.299999999813735,
+        "headerReads": 104,
+        "snapshots": 52,
+        "uniquePngs": 2
+      }
+    ],
+    "medianMs": 47.799999999813735,
+    "maxMs": 394
+  },
+  "bundle": {
+    "baselineRef": "4d14b7e3b2ffe35b7d723935c1f47510c90267f3",
+    "baseline": {
+      "bytes": 240271,
+      "gzipBytes": 83210
+    },
+    "current": {
+      "bytes": 242389,
+      "gzipBytes": 84004
+    }
+  },
+  "limits": [
+    "Shared Linux host; no throttling. Nine samples per admission case; five complete history restores.",
+    "Fixture PNG encoding and server startup are excluded. Genuine Canvas-generated PNGs and native image decoding are used.",
+    "Timing distributions describe this machine; no physical-device or whole-process peak-memory claim.",
+    "The 52 snapshots intentionally share two immutable Blob objects and pixel IDs to expose redundant admission work.",
+    "Frame gaps come from a continuous requestAnimationFrame heartbeat; cached-surface reuse isolates admission without native decoding."
+  ]
+}

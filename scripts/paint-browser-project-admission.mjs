@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
+import { verifyProjectAdmissionFeedback } from './paint-browser-project-admission-feedback.mjs';
 import {
   invalidAdmissionProjects,
   projectAdmissionFixture,
@@ -78,6 +79,7 @@ export async function verifyProjectRasterAdmission(browser, url) {
       assert.deepEqual(await readAdmissionPixels(page), expected, 'Redo retains each exact pixel checkpoint');
     }
     assert.deepEqual(errors, []);
+    await verifyProjectAdmissionFeedback(browser, url);
     console.log('PNG admission rejects corrupt portable/recovery layers before decode and preserves exact history');
   } finally {
     await page.close();

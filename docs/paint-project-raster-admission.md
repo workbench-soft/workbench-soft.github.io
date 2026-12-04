@@ -7,7 +7,7 @@ version-one project files and PNG Blobs read from existing recovery records.
 ## Loading boundary
 
 Project metadata and retained-original geometry are validated first. Every
-visible layer PNG and retained original in a snapshot then passes the same typed
+layer PNG and retained original in a snapshot then passes the same typed
 admission helper. Only after all images in that snapshot pass does layer
 allocation begin. Retained originals use their own stored dimensions, including
 legacy records that inherit the document dimensions.
@@ -18,7 +18,15 @@ header fields and exact expected dimensions. The existing 8,192-pixel side and
 which leaves room above the 32,000,000 raw RGBA bytes of the largest supported
 image. Oversized input is rejected before reading a Blob or decoding base64.
 Blob inspection reads only the 33-byte header; portable data URLs decode only
-that header after bounded encoding validation.
+that header. Incorrect dimensions fail before scanning the payload. Valid data
+URLs retain strict encoding checks in 128 KiB chunks, yielding after a 6 ms work
+budget so large images keep the interface responsive.
+
+Admission results are cached only for the current open operation, keyed by exact
+immutable PNG bytes and expected dimensions. Its pixel map scopes the weakly
+held cache across current, baseline and undo/redo snapshots. Rejected checks are
+evicted, replacement checks retain ownership, and untrusted pixel IDs never
+authorize different bytes. Retained-original restore shares the same admission.
 
 Admission does not decode pixels or replace the browser's PNG decoder. The
 browser still validates the remaining compressed image, and the existing
@@ -34,7 +42,10 @@ Valid existing project and recovery images remain readable. Cached recovery
 pixel identities do not bypass image admission for an incoming snapshot.
 
 A rejected file or recovery record never reaches document replacement. The
-current artwork and its Undo/Redo history remain available. This boundary is
+current artwork and its Undo/Redo history remain available. Opening announces
+its loading state through the existing live status bar, repeated failures remain
+announceable, and declining discard confirmation reports cancellation. Keyboard
+focus stays on the initiating control. This boundary is
 separate from the project lifecycle work in #776 and does not change sharing,
 model downloads, text placement, viewport behavior or accessibility ownership.
 
@@ -46,7 +57,7 @@ canvas allocation, cached identities and native decoder cleanup. Browser
 regressions exercise actual project import, Recent recovery, retained-original
 roundtrips and preservation of artwork, layer identity and Undo/Redo.
 
-Local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,262 tests in 337 files,
+The first local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,262 tests in 337 files,
 repository lint/format, Astro and strict TypeScript checks, the 100-line module
 gate, generated-runtime parity, and both production builds. The complete
 browser/axe suite passed on Chromium 134.0.6998.35 in standalone, published React
@@ -54,3 +65,8 @@ and externally disconnected local React modes. Six rejected candidates never rea
 native image decoding, and exact pixels, persistent layer keys, active selection
 and both history directions survived each failure. PR checks and deployment are
 separate evidence; physical-device acceptance and the rest of P10 remain open.
+
+The subsequent performance and feedback changes add operation-cache ownership,
+cooperative-scheduling and real keyboard/loading/error/cancellation regressions.
+See [the reproducible performance measurements](paint-project-raster-performance.md)
+for the measured tradeoffs and final release evidence in the delivery register.

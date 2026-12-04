@@ -1,15 +1,5 @@
 // Permanent feature boundaries; every matching module inherits the physical-line budget.
-export const budgetTrees = [
-  'src/paint/editor',
-  'src/paint/collaboration',
-  'src/paint/ui',
-  'src/paint/styles',
-  'apps/paint/src',
-  'apps/paint/worker',
-  'apps/paint/test',
-  'apps/paint/scripts',
-  'public/paint/modules',
-];
+export { budgetTrees } from './module-budget-trees';
 
 export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
   [
@@ -89,6 +79,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'paint-browser-model-cache.',
       'paint-browser-storage.',
       'paint-browser-project-admission',
+      'paint-project-raster-benchmark',
       'paint-model-cache-benchmark',
       'paint-engine-',
       'sync-paint-',
