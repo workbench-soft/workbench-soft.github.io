@@ -23,6 +23,7 @@ for (const module of [
   'raster-transform-source',
   'raster-transform',
   'inpaint-mask',
+  'inpaint-crop',
   'dirty-region',
   'pixel-blending',
   'pixel-bounds',
@@ -41,6 +42,9 @@ for (const module of [
   'brush-feather',
   'stroke-pressure',
   'pointer-input',
+  'smart-worker-dispatch',
+  'neural-upscale-worker',
+  'repair-worker',
   'project-validation',
   'recovery-transaction',
 ]) {
