@@ -204,7 +204,10 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
   Suppress resting contacts and select at most three impacts per frame.
   Add optional bounded audio data to live frames without changing physics, goals,
   command validation, solver versions or saved records. Older frames still play
-  the existing aggregate collision sound. Device loops follow actual powered
+  the existing aggregate collision sound. Optional observations fit the existing
+  frame cadence budget; excess impacts and lower-priority loops are dropped.
+  Checkpoint replay clears historical impacts before any resumed frame.
+  Device loops follow actual powered
   motion or belt/fan operation; signal changes and committed edits have brief cues.
 - **Lifecycle:** use a bounded voice pool and conservative gain limits. Fade and
   stop device loops/music on pause, reset, victory and timeout. Silence and suspend

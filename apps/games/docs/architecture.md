@@ -1,5 +1,24 @@
 # Architecture
 
+## Kinetic audio
+
+Contact observers collect the strongest 3 fresh material impacts without
+changing physics or goals. `machine-sound-loops.ts` reads actual motion and
+authoritative power for up to 4 device loops. `FrameSender` includes this
+optional `audio` data within the existing payload-rate budget.
+
+`SoundEffects` owns local mixer preferences and eligibility. Trusted page
+gestures create one Web Audio context. Room state controls run eligibility;
+document/page lifecycle silences, suspends or closes that context.
+`SoundEngine` bounds the transient, device and music pools separately and
+routes effects/music through the master gain. Source cleanup also runs if
+the context is suspended. An original optional score needs no audio asset.
+
+No sound preference or synthesized audio enters room storage or the protocol.
+The additive observations leave old clients, saves and deterministic replay
+compatible. [Audio guidance](kinetic-audio.md) records controls, budgets
+and the remaining physical-device acceptance.
+
 ## Kinetic friction coupling
 
 The shared friction catalogue defines passive belt rotors with per-shaft
