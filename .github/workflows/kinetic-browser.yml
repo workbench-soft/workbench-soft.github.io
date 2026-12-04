@@ -42,6 +42,7 @@ jobs:
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-production-smoke.ts
           mise x -- pnpm test:kinetic-browser
       - name: Upload campaign screenshots
         if: always()
