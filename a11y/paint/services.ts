@@ -1,7 +1,9 @@
 import type { Route } from 'playwright';
 
+export const modelDirectory = '/fixtures/paint/models';
+
 const responses = new Map<string, object>([
-  ['/paint/models/status', { version: 1, sizes: { photo: 0, video: 0, general: 0 } }],
+  ['/paint/models/status', { version: 1, directory: modelDirectory, sizes: { photo: 0, video: 0, general: 0 } }],
   [
     '/paint/seedvr2/status',
     { available: false, reason: 'Start ComfyUI with SeedVR2 installed, then reopen AI upscale.' },

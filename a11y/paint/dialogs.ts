@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import { expect } from 'vitest';
+import { modelDirectory } from './services';
 
 export async function* dialogStates(page: Page) {
   await page.locator('#recentFiles').click();
@@ -30,7 +31,7 @@ export async function* dialogStates(page: Page) {
   yield { page, label: 'AI upscale settings' };
   await page.locator('#upscaleModelManager summary').click();
   await page.locator('#modelCacheList > div').nth(2).waitFor();
-  expect(await page.locator('#modelStorageInfo').textContent()).not.toBe('Checking model storage…');
+  expect(await page.locator('#modelStorageInfo').textContent()).toContain('Shared disk: ' + modelDirectory);
   yield { page, label: 'Model inventory and download controls' };
   await page.keyboard.press('Escape');
   await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
