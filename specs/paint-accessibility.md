@@ -152,3 +152,11 @@ bound. The independently reviewed performance candidate completes all 365 files
 in 68 seconds and retains 163 explicit source reviews; it is not released.
 Neither result accepts the source gate. Full browser programs, discovery, main
 checks and deployment remain pending.
+
+Public-site integration run 47447868793 passes the complete shared-room program
+with these fixes, then reaches the equivalent generation-dialog focus assertion.
+That check and the React layer-rename dialog now wait for their exact restoration
+targets. Both use Radix focus-scope cleanup, which queues its close autofocus.
+Generation failures also preserve a screenshot before cleanup. Other focus
+assertions were checked against their production handlers; synchronous focus
+paths retain their existing checks. No focus is assigned by these waits.

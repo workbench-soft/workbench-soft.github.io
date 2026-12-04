@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
+import { expectRoomFocus } from './paint-browser-room-focus.mjs';
 
 export async function verifyReactLayers(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -36,7 +37,7 @@ export async function verifyReactLayers(browser, url) {
     await dialog.getByRole('textbox', { name: 'Layer name' }).fill('Ink layer');
     await dialog.getByRole('button', { name: 'Rename', exact: true }).click();
     assert.equal(await active.locator('.layer-select span').textContent(), 'Ink layer');
-    assert.equal(await page.locator('#layerRename').evaluate((el) => el === document.activeElement), true);
+    await expectRoomFocus(page, page.locator('#layerRename'));
     await page.locator('#undo').click();
     assert.notEqual(await active.locator('.layer-select span').textContent(), 'Ink layer');
     await page.locator('#redo').click();
