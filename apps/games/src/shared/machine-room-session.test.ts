@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MachineRoomSession } from '../../worker/machine-room-session.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
+import { FIRST_CAMPAIGN } from './machine-campaign.ts';
 
 class MemoryStorage implements RoomStorage {
   private readonly values = new Map<string, unknown>();
@@ -42,6 +43,19 @@ describe('Kinetic durable room commits', () => {
     expect(await edit).toBe(true);
     expect(session.record.rev).toBe(before.rev + 1);
     expect(session.sim.live.some((p) => p.id === part.id)).toBe(true);
+    const recovered = new MachineRoomSession(storage);
+    await recovered.load();
+    expect(recovered.record).toEqual(session.record);
+  });
+
+  it('commits an admitted generated level with its original seed after verification', async () => {
+    const storage = new MemoryStorage();
+    const session = new MachineRoomSession(storage);
+    await session.load();
+    const before = session.record.rev;
+    expect(await session.transport({ t: 'level', level: FIRST_CAMPAIGN }, hooks)).toBe(true);
+    expect(session.record.level).toBe(FIRST_CAMPAIGN);
+    expect(session.record.rev).toBe(before + 1);
     const recovered = new MachineRoomSession(storage);
     await recovered.load();
     expect(recovered.record).toEqual(session.record);
