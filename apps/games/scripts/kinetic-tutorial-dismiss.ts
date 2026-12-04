@@ -9,6 +9,8 @@ export async function dismissFirstVisitTutorial(page: Page) {
   const original = page.url();
   await page.keyboard.press('Escape');
   await page.locator('#tutorial-start').waitFor({ state: 'hidden' });
+  // Visibility changes before the queued close event restores keyboard focus.
+  await page.waitForFunction(() => document.activeElement?.id === 'tutorial-help');
   assert.equal(page.url(), original, 'Dismissed welcome keeps the current workshop');
   assert.equal(await page.locator('#tutorial-help').evaluate((node) => node === document.activeElement), true);
 }
