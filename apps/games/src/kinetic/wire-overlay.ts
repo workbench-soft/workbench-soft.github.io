@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { paintWeldConnection } from './weld-overlay.ts';
 import { paintRackConnection } from './rack-overlay.ts';
 import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
@@ -17,6 +18,10 @@ export function paintConnections(s: EditorState) {
     const a = s.current.get(l.from);
     const b = s.current.get(l.to);
     if (!a || !b) continue;
+    if (l.type === 'weld') {
+      paintWeldConnection(g, a, b, s.scale);
+      continue;
+    }
     if (l.type === 'rack') {
       paintRackConnection(g, a, b, s.design.parts, s.scale);
       continue;

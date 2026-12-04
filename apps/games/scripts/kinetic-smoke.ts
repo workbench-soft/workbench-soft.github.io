@@ -13,6 +13,7 @@ import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
+import { weldSmoke } from './kinetic-weld-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -67,6 +68,7 @@ try {
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
   await precisionSmoke(a, b);
+  await weldSmoke(a, b);
   await manualSwitchSmoke(a, b);
   await idleFrameSmoke(a);
   for (const page of [a, b]) {

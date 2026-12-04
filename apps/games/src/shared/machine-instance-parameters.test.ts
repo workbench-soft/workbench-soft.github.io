@@ -32,6 +32,7 @@ describe('W02 instance parameter registry', () => {
       'pulleyDrive',
       'pulleyTorqueHeavy',
       'pulleyTorqueLight',
+      'rigidLift',
       'slideCarriage',
       'softSpring',
       'stiffSpring',
