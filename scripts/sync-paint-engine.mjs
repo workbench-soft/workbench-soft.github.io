@@ -8,6 +8,8 @@ for (const module of [
   'autosave-controller',
   'history',
   'gesture-queue',
+  'axis-hover',
+  'gesture-modifiers',
   'layer-stack',
   'layer-transform',
   'transform-geometry',
