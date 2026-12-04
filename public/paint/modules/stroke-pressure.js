@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/stroke-pressure.ts. Do not edit directly.
 // Pressure changes the footprint, not the gesture opacity. Mouse and touch keep their existing width.
 export function strokePressure(kind, event, previous = 1) {
   if (!['brush', 'pencil', 'eraser'].includes(kind)) return 1;
