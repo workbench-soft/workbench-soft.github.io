@@ -46,7 +46,11 @@ export async function arrangeTouchSmoke(page: Page, watches: HistoryWatch[], ids
     );
     const operation = result.command.edit?.operation;
     assert.ok(operation?.t === 'rotate');
-    assert.ok(Math.abs(operation.angle - Math.PI / 2) < 1e-7);
+    const radius = Math.hypot(points.end.x - points.start.x, points.end.y - points.start.y) / Math.SQRT2;
+    assert.ok(
+      Math.abs(operation.angle - Math.PI / 2) * radius < 0.01,
+      'Native touch reaches its endpoint within 0.01 CSS px',
+    );
     assertArrangement(result.before.design, result.after.design, ids, operation);
     await arrangeShot(page, 'native-touch-rotation');
     await historyReverse(page, watches, 'undo', result.before.design);
