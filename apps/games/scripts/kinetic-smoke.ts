@@ -12,9 +12,11 @@ import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
+import { campaignSmoke } from './kinetic-campaign-smoke.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
 import { winchSmoke } from './kinetic-winch-smoke.ts';
 import { weldSmoke } from './kinetic-weld-smoke.ts';
+import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -23,6 +25,10 @@ try {
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();
   const b = await mobile.newPage();
+  const hintRequests: string[] = [];
+  a.on('request', (request) => {
+    if (new URL(request.url()).pathname === CAMPAIGN_HINT_PATH) hintRequests.push(request.url());
+  });
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
@@ -72,6 +78,7 @@ try {
   await weldSmoke(a, b);
   await manualSwitchSmoke(a, b);
   await winchSmoke(a, b);
+  await campaignSmoke(a, b, hintRequests);
   await idleFrameSmoke(a);
   for (const page of [a, b]) {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

@@ -1,5 +1,5 @@
 import { FIRST_CAMPAIGN, isLevel } from '../shared/machine-levels.ts';
-import { REMIX_START } from '../shared/machine-remix.ts';
+import { REMIX_START } from '../shared/machine-remix-builder.ts';
 
 export type DeviceCompletion = {
   schemaVersion: 1;

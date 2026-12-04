@@ -11,6 +11,7 @@ export function victoryModel(s: VictoryState) {
     title: getLevel(s.level)?.title ?? 'Mission complete',
     next,
     hasNext: next !== s.level,
+    canReplay: s.connected && s.member?.role !== 'viewer',
     canAdvance: s.connected && s.member?.role !== 'viewer' && next !== s.level,
   };
 }

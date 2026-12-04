@@ -2,6 +2,7 @@ import type { EditorState } from './state.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
+import { observeCampaign } from './campaign-notebook.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { readRunControl } from './run-switch-model.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
@@ -31,6 +32,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
   updateGoalProgress(s, msg.progress);
   updateCampaign(s, msg.roomCompleted, reconnected);
+  observeCampaign(s);
   updateRecentProjects(s, reconnected);
   updateAutosave(s);
   s.current.clear();

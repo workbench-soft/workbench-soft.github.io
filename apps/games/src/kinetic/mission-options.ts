@@ -1,7 +1,7 @@
 import { LEVELS, FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
-import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
-import { POWER_START, POWER_COUNT } from '../shared/machine-power-remix.ts';
-import { REMIX_START, REMIX_COUNT } from '../shared/machine-remix.ts';
+import { AUTHORED_LEVELS, authoredId } from '../shared/machine-authored-public.ts';
+import { POWER_START, POWER_COUNT } from '../shared/machine-power-remix-builder.ts';
+import { REMIX_START, REMIX_COUNT } from '../shared/machine-remix-builder.ts';
 import { CAMPAIGN_COUNT } from '../shared/machine-campaign.ts';
 import { campaignAddress } from './campaign-navigation.ts';
 
@@ -14,7 +14,7 @@ const series = (count: number, start: number, prefix: string, direction = 1) =>
 export const missionGroups: Group[] = [
   {
     label: 'Inventor stories · authored',
-    options: AUTHORED.map(({ level }, i) => ({ id: authoredId(i), label: level.title })),
+    options: AUTHORED_LEVELS.map((level, i) => ({ id: authoredId(i), label: level.title })),
   },
   { label: 'Power lab · endless', options: series(POWER_COUNT, POWER_START, 'Power lab ', -1) },
   { label: 'Invention remix · endless', options: series(REMIX_COUNT, REMIX_START, 'Remix ') },

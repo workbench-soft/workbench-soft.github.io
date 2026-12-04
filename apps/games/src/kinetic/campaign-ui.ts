@@ -56,6 +56,7 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
     progress.last = undefined;
   }
   show(progress);
+  window.dispatchEvent(new Event('kinetic-campaign-updated'));
 }
 
 export function updateCampaign(s: EditorState, roomCompleted?: number, reconnected = false) {

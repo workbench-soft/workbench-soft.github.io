@@ -1,4 +1,4 @@
-import { missionRevision as hashMissionRules, MISSION_CONTRACT_VERSION } from './machine-mission-contract.ts';
+import { missionRevision as hashMissionRules, MISSION_CONTRACT_VERSION } from './machine-mission-identity.ts';
 import { getLevel, isLevel } from './machine-levels.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 

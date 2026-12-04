@@ -69,6 +69,7 @@ export function updateBlueprintBackups(s: EditorState) {
     );
   };
   panels.set(s, show);
+  window.addEventListener('kinetic-backups-updated', () => void run().catch(() => undefined));
   window.addEventListener('online', show);
   window.addEventListener('offline', show);
   show();

@@ -11,6 +11,8 @@ import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
+import { updateGoalProgress } from './goal-progress.ts';
+import { updateCampaignBrowser } from './campaign-browser-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateToolbar } from './toolbar-ui.ts';
@@ -36,6 +38,8 @@ export function inspector(s: EditorState) {
   updateToolbar(s);
   updateTransport(s);
   updateCampaignJump(s);
+  updateCampaignBrowser(s);
+  updateGoalProgress(s, s.goalProgress);
   updateRoomAccess(s);
   updateRejectedEdits(s);
   updateBlueprintBackups(s);
