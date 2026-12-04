@@ -62,6 +62,8 @@ import {
 import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
+import { runLocalInpaint } from './modules/local-inpaint-job.js';
+import { inpaintCropGeometry } from './modules/inpaint-crop.js';
 import { upscalePlan } from './modules/upscale-plan.js';
 import { extendTransparentRgb } from './modules/upscale-alpha.js';
 import { historyShortcut } from './modules/history-shortcut.js';
@@ -2576,51 +2578,6 @@ const aiFormState = createInpaintFormState((state) => {
 function aiStatus(message) {
   aiFormState.update({ status: message });
 }
-function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new Error('Repair cancelled.'));
-      return;
-    }
-    const w = crop.width,
-      h = crop.height;
-    const pixels = crop.getContext('2d').getImageData(0, 0, w, h).data;
-    const coverage = cropMask.getContext('2d').getImageData(0, 0, w, h).data;
-    let worker;
-    const cleanup = () => {
-      worker?.terminate();
-      signal.removeEventListener('abort', cancel);
-    };
-    const cancel = () => {
-      cleanup();
-      reject(new Error('Repair cancelled.'));
-    };
-    try {
-      worker = new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' });
-      signal.addEventListener('abort', cancel, { once: true });
-      worker.onmessage = ({ data }) => {
-        cleanup();
-        if (data.error) reject(new Error(data.error));
-        else {
-          try {
-            crop.getContext('2d').putImageData(new ImageData(data.result, w, h), 0, 0);
-            resolve(crop);
-          } catch (error) {
-            reject(error);
-          }
-        }
-      };
-      worker.onerror = worker.onmessageerror = () => {
-        cleanup();
-        reject(new Error('Local repair worker failed.'));
-      };
-      worker.postMessage({ w, h, pixels, coverage, texture, blend }, [pixels.buffer, coverage.buffer]);
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
-  });
-}
 function openAi(floating = false) {
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
   if (!canEdit()) {
@@ -2729,13 +2686,7 @@ async function generateInpaint() {
         ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
         : selection.data;
     const texture = form.mode === 'texture';
-    const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
-    const side = Math.max(bounds.width, bounds.height) + pad * 2;
-    const x = gemini ? Math.floor(bounds.left + bounds.width / 2 - side / 2) : Math.max(0, bounds.left - pad);
-    const y = gemini ? Math.floor(bounds.top + bounds.height / 2 - side / 2) : Math.max(0, bounds.top - pad);
-    const cropWidth = gemini ? side : Math.min(w, bounds.left + bounds.width + pad) - x;
-    const cropHeight = gemini ? side : Math.min(h, bounds.top + bounds.height + pad) - y;
-    const scale = Math.min(1, 1024 / Math.max(cropWidth, cropHeight));
+    const { x, y, cropWidth, cropHeight, scale } = inpaintCropGeometry(bounds, w, h, texture, gemini);
     const crop = makeCanvas(),
       cropMask = makeCanvas();
     crop.width = cropMask.width = Math.max(1, Math.round(cropWidth * scale));

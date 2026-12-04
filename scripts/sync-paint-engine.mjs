@@ -20,6 +20,8 @@ for (const module of [
   'raster-transform-source',
   'raster-transform',
   'inpaint-mask',
+  'local-inpaint-job',
+  'inpaint-crop',
   'dirty-region',
   'pixel-blending',
   'selection-mask',
