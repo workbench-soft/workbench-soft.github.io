@@ -14,6 +14,7 @@ function hasHiddenContent(layer, getBounds) {
   );
 }
 
+/** @param {(canvas: HTMLCanvasElement) => {x: number, y: number, w: number, h: number} | null | undefined} [getBounds] */
 export function canMergeDown(layers, activeId, getBounds) {
   const index = layers.findIndex((layer) => layer.id === activeId);
   if (index <= 0) return false;
@@ -22,6 +23,7 @@ export function canMergeDown(layers, activeId, getBounds) {
   );
 }
 
+/** @param {(canvas: HTMLCanvasElement) => {x: number, y: number, w: number, h: number} | null | undefined} [getBounds] */
 export function mergeDown(layers, activeId, makeCanvas, getBounds) {
   if (!canMergeDown(layers, activeId, getBounds)) return null;
   const index = layers.findIndex((layer) => layer.id === activeId);
