@@ -57,12 +57,15 @@ canvas allocation, cached identities and native decoder cleanup. Browser
 regressions exercise actual project import, Recent recovery, retained-original
 roundtrips and preservation of artwork, layer identity and Undo/Redo.
 
-Local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,312 tests in 348 files
-after integration with current main (`119e2d9`), alongside
+Local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,332 tests in 351 files
+after integration with current main (`ad6ab24`), alongside
 repository lint/format, Astro and strict TypeScript checks, the 100-line module
 gate, generated-runtime parity, and both production builds. The complete
 browser/axe suite passed on Chromium 134.0.6998.35 in standalone, published React
-and externally disconnected local React modes. Six rejected candidates never reached
+and externally disconnected local React modes on the prior `119e2d9` integration.
+After `ad6ab24`, the combined temporary-tool, admission and feedback regressions
+pass in those same three modes; the final full hosted matrix is tracked in the PR.
+Six rejected candidates never reached
 native image decoding, and exact pixels, persistent layer keys, active selection
 and both history directions survived each failure. Hosted checks and production
 verification are recorded in [PR #833](https://github.com/workbench-soft/workbench-soft.github.io/pull/833);

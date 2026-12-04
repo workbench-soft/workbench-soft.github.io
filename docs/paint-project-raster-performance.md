@@ -50,7 +50,7 @@ retain their measured local commit and record `publishedEquivalentCommit` and
 | ------------------------ | --------------------- | ------------------------------------------ |
 | Initial admission        | `d8e5352`             | `82a47af1ce800cb37be8ba094c4e651ebe754f3e` |
 | Optimized admission      | `62c48b2`             | `2d30db01ee7acd8f5bff06f54d49e7b82645ffeb` |
-| Current-main integration | `a0a5b00`             | `cfff290682e2cb146f6d497b67c3d02f7f9d809f` |
+| Current-main integration | `caa77fa`             | `73d63c936025f0e5b6c4b2877a523cff399b01c5` |
 
 ## Measurements
 
@@ -90,10 +90,10 @@ Evidence: [before](evidence/paint-project-raster-before.json),
 
 ## Current-main integration
 
-After integrating the independent temporary-tool release at `119e2d9`, the
-editor bundle is 243,913 bytes / 84,538 gzip at `cfff290`, compared with
-240,816 bytes / 83,410 gzip on that main revision. This feature therefore adds
-3,097 raw bytes / 1,128 gzip bytes to the current editor and remains below the
+After integrating temporary-tool focus/access recovery at `ad6ab24`, the
+editor bundle is 244,226 bytes / 84,635 gzip at `73d63c9`, compared with
+241,129 bytes / 83,543 gzip on that main revision. This feature therefore adds
+3,097 raw bytes / 1,092 gzip bytes to the current editor and remains below the
 90,000-byte gzip budget. All seven measured admission/storage modules match
 the archived benchmark byte for byte. The timing measurements above retain
 their original source revision; the separate

@@ -1,17 +1,19 @@
 {
-  "measuredAt": "2026-12-04T18:59:59.582Z",
-  "sourceCommit": "a0a5b001845c9b6ff3a58bda61e9ea0a8625c88c",
-  "baselineRef": "119e2d930a291264ae137f78a2e2171e798a573f",
+  "measuredAt": "2026-12-04T19:17:21.634Z",
+  "sourceCommit": "caa77fa6ec9e2280eb871984cc8f316642cc0aa1",
+  "publishedEquivalentCommit": "73d63c936025f0e5b6c4b2877a523cff399b01c5",
+  "sourceTree": "f2accc0cc81e820e1a530213eb19c01c9ca09c9d",
+  "baselineRef": "ad6ab24ee3db9ebd03d865f93b1f914404b51271",
   "bundle": {
     "before": {
-      "bytes": 240816,
-      "gzipBytes": 83410,
-      "sha256": "4b8277fd5c382339eac6dd0979a71be159b6671fc9aee38c8f154864389bc3b3"
+      "bytes": 241129,
+      "gzipBytes": 83543,
+      "sha256": "4f38fe1773782c93d0b8255162d883da84c5509bfa769035def734a7928aa324"
     },
     "after": {
-      "bytes": 243913,
-      "gzipBytes": 84538,
-      "sha256": "c77094014db5ebbfd41db7ee2553d5772e0a1f31ae56f8fe29f5e1dd45da0cab"
+      "bytes": 244226,
+      "gzipBytes": 84635,
+      "sha256": "cd7baab203d08bf5d1cff2cb85ba45f22f743ce39d85c865925a3e45bbab4ea8"
     }
   },
   "admissionBenchmarkSource": "62c48b28d3dbeb43a7356058d6d13d1de1b07d17",
@@ -26,8 +28,6 @@
   },
   "admissionModulesUnchanged": true,
   "limits": [
-    "Bundle comparison after merging the independent temporary-tool release. Admission timings remain pinned to the archived benchmark source, with all admission module hashes matching this integration."
-  ],
-  "publishedEquivalentCommit": "cfff290682e2cb146f6d497b67c3d02f7f9d809f",
-  "sourceTree": "bc62d447889706e2a128327b50b4e904e11c036e"
+    "Bundle comparison after merging temporary-tool focus/access recovery. Admission timings remain pinned to the archived benchmark source; every admission module hash matches this integration."
+  ]
 }
