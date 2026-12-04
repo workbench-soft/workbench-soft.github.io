@@ -3,6 +3,7 @@ import { verifyTemporaryMouse } from './paint-browser-temporary-tools-mouse.mjs'
 import { verifyTemporaryTouch } from './paint-browser-temporary-tools-touch.mjs';
 import { verifyTemporaryCapture } from './paint-browser-temporary-tools-capture.mjs';
 import { verifyTemporaryAccess } from './paint-browser-temporary-tools-access.mjs';
+import { verifyTemporaryFocus } from './paint-browser-temporary-tools-focus.mjs';
 
 export async function verifyTemporaryTools(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, hasTouch: true });
@@ -14,12 +15,13 @@ export async function verifyTemporaryTools(browser, url) {
     await page.locator('[data-tool="brush"]').click();
     await page.locator('#stage').focus();
     const original = await page.locator('#image').evaluate((canvas) => canvas.toDataURL());
+    await verifyTemporaryFocus(page, original);
     await verifyTemporaryMouse(page, original);
     await verifyTemporaryTouch(page, original);
     await verifyTemporaryCapture(page, original);
     assert.deepEqual(errors, [], 'Temporary-tool gestures report no uncaught errors');
     await verifyTemporaryAccess(browser, url);
-    console.log('Temporary tools: native mouse, touch, capture cancellation and denied shared activation passed');
+    console.log('Temporary tools: keyboard focus, mouse, touch, capture cancellation and shared rejection passed');
   } finally {
     await page.close();
   }

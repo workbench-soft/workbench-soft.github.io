@@ -21,6 +21,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'model-runtime-',
       'temporary-',
       'project-raster-',
+      'keyboard-temporary-',
     ],
   ],
   [

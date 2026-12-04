@@ -2,17 +2,27 @@
 import { historyShortcut } from './history-shortcut.js';
 import { isGestureModifier } from './keyboard-commands.js';
 import { routeKeyboardNavigation } from './keyboard-navigation.js';
+function ownsTemporaryTool(event, ports) {
+  const target = ports.target(event);
+  const state = ports.state();
+  return state.gesture || state.touches || (!target.input && (target.canvas || target.palette));
+}
+function syncKeyboardModifiers(event, ports) {
+  if (!event.altKey || ownsTemporaryTool(event, ports)) ports.syncModifiers(event);
+}
 export function routeKeyDown(event, ports) {
   if (ports.blocked(event) || event.isComposing || event.defaultPrevented) return;
   const key = event.key.toLowerCase();
   const target = ports.target(event);
-  if (key === 'alt' && !ports.state().exporting && !target.input) {
-    event.preventDefault();
-    ports.syncModifiers(event);
+  if (key === 'alt') {
+    if (!ports.state().exporting && ownsTemporaryTool(event, ports)) {
+      event.preventDefault();
+      ports.syncModifiers(event);
+    }
     return;
   }
   const state = ports.state();
-  if (event.key === 'Shift' && !state.gesture && !state.exporting && !target.input) ports.syncModifiers(event);
+  if (event.key === 'Shift' && !state.gesture && !state.exporting && !target.input) syncKeyboardModifiers(event, ports);
   const history = historyShortcut(event, target.editingText);
   if (!ports.state().exporting && history) {
     event.preventDefault();
@@ -27,7 +37,7 @@ export function routeKeyDown(event, ports) {
   }
   if (ports.state().exporting) return;
   if (isGestureModifier(event.key)) ports.flushGesture();
-  ports.syncModifiers(event);
+  syncKeyboardModifiers(event, ports);
   ports.refreshDragModifiers(event);
   if (key === 'escape' && ports.state().smartPending) {
     event.preventDefault();
@@ -42,7 +52,7 @@ export function routeKeyDown(event, ports) {
 export function routeKeyUp(event, ports) {
   if (isGestureModifier(event.key)) ports.flushGesture();
   const state = ports.state();
-  if (!ports.target(event).input || state.gesture || state.modifiersHeld) ports.syncModifiers(event);
+  if (!ports.target(event).input || state.gesture || state.modifiersHeld) syncKeyboardModifiers(event, ports);
   ports.refreshDragModifiers(event);
   if (event.code === 'Space') ports.setSpace(false);
 }
