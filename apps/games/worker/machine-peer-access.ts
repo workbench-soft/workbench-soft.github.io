@@ -1,6 +1,6 @@
 import type { Participant } from './machine-member-capability.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
-import { reserveFrame, type FrameWindow } from './machine-frame-window.ts';
+import { acknowledgeFrame, reserveFrame, type FrameWindow } from './machine-frame-window.ts';
 
 export type Peer = {
   id: string;
@@ -74,4 +74,10 @@ export function acceptCursor(peer: Peer, msg: Command, now: number): boolean {
     return false;
   peer.cursor = now;
   return true;
+}
+
+export function acceptFrameAck(ws: WebSocket, peer: Peer, msg: Command) {
+  if (peer.frameWindow && acknowledgeFrame(peer.frameWindow, 'count' in msg ? msg.count : undefined)) {
+    ws.serializeAttachment(peer);
+  }
 }
