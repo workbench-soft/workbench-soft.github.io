@@ -262,6 +262,32 @@ live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
 Они требуют физических взаимодействий, миссий, визуализации и тестов.
 W04 остаётся PARTIAL до реализации этих семейств и финальной приёмки.
 
+### W04 continuation — pressure, repulsion, buoyancy and button
+
+The implementation now adds four material-selective repellers, regulated
+120/240 kPa compressors, a venting valve, two force-limited pneumatic
+pistons with typed air hoses, a buoyant balloon and a six-tick pulse
+button. Ten appended missions cover these additions; published IDs are
+preserved. XOR/NAND/NOR/SET-RESET reference missions now reject direct
+source-to-motor bypasses. Explicit reference input recipes exercise the
+button without scripting runtime play.
+
+Local cumulative validation: 1,121 tests across 208 files passed;
+client/worker typechecks and lint passed. The existing 240-part memory
+profile completed 100 reset cycles with 270,536 bytes retained against
+the 16 MiB gate. Hosted browser CI, runtime merge/deployment and the
+new post-deployment W04 smoke remain pending for this continuation.
+Replay engine is `kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`;
+old incompatible running checkpoints reset without discarding designs.
+
+User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),
+[repulsion](../../apps/games/docs/kinetic-repulsion.md),
+[balloon](../../apps/games/docs/kinetic-balloon.md),
+[pulse button](../../apps/games/docs/kinetic-pulse-button.md).
+The [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
+remains unverified; W04 stays PARTIAL until the release and manual gates
+are supported by actual evidence.
+
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
 Confirmed merged slices of #380 (PR Games and browser checks passed):
@@ -490,7 +516,7 @@ and relevant integration/production acceptance are verified.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | Pneumatics, repulsion, balloon; manual/device acceptance            |
+| W04   | PARTIAL | New runtime CI/deploy/smoke; manual/device acceptance               |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |

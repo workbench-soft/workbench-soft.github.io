@@ -7,7 +7,6 @@ export type { PhysicsEvent } from './machine-physics-event-types.ts';
 
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
-
 const traces = new WeakMap<Body[], Trace>();
 
 export function beginEventTick(items: Body[]) {
@@ -48,11 +47,13 @@ export function recordPhysicsEvent(
   trace.endTicks.push(trace.tick);
   const identity = { sourceId, targetId, tick: trace.tick };
   trace.events.push(
-    type === 'signal-high'
-      ? { ...identity, type, sourcePort: 'signal-out', targetPort: signalPort }
-      : type === 'transmission-load'
-        ? { ...identity, type, sourcePort: 'axle', targetPort: 'axle' }
-        : { ...identity, type },
+    type === 'pneumatic-pressure'
+      ? { ...identity, type, sourcePort: 'air-out', targetPort: 'air-in' }
+      : type === 'signal-high'
+        ? { ...identity, type, sourcePort: 'signal-out', targetPort: signalPort }
+        : type === 'transmission-load'
+          ? { ...identity, type, sourcePort: 'axle', targetPort: 'axle' }
+          : { ...identity, type },
   );
 }
 

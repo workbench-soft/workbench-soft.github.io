@@ -79,3 +79,18 @@ is recovered by deterministic checkpoint replay; older incompatible
 replay versions may reset the run while preserving its blueprint.
 See [implementation evidence](../../../specs/kinetic-studio/08-status.md)
 for verification and remaining acceptance gates.
+
+## Additional W04 mechanisms
+
+- [Repelling magnets](kinetic-repulsion.md): material-selective outward
+  force, including electrically switched steel and iron variants.
+- [Pneumatics](kinetic-pneumatics.md): regulated compressors, venting
+  valves, typed air hoses and pressure-driven pistons with limited force.
+- [Balloon](kinetic-balloon.md): bounded buoyancy, drag, collisions and
+  suspended payload behavior.
+- [Pulse button](kinetic-pulse-button.md): authoritative six-tick presses
+  with automatic release and deterministic replay.
+
+These additions include ten further authored missions. Published mission
+IDs are unchanged. The W04 replay version changes, so incompatible
+running checkpoints reset while their blueprints remain available.

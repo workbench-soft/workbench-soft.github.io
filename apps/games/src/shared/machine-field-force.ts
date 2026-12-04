@@ -6,6 +6,7 @@ type Profile = {
   strength: number;
   cone: number;
   materials?: readonly Kind[];
+  polarity?: 'repel';
   legacy?: boolean;
 };
 
@@ -20,6 +21,10 @@ const profiles: Partial<Record<Kind, Profile>> = {
   narrowFan: narrow,
   switchedNarrowFan: narrow,
   wideFan: wide,
+  steelRepeller: { ...steel, polarity: 'repel' },
+  switchedSteelRepeller: { ...steel, polarity: 'repel' },
+  ironRepeller: { ...iron, polarity: 'repel' },
+  switchedIronRepeller: { ...iron, polarity: 'repel' },
 };
 const legacyMagnet: Profile = {
   kind: 'magnet',
@@ -57,7 +62,8 @@ export function fieldForce(
   const airflow = profile.kind === 'fan' && !profile.legacy ? Math.max(0, Math.min(1, 1 - body.speed / 12)) : 1;
   const magnitude = profile.strength * radial * angular * airflow * (profile.legacy ? body.mass : 1);
   if (magnitude <= 0) return;
+  const radialForce = profile.polarity === 'repel' ? magnitude : -magnitude;
   return profile.kind === 'magnet'
-    ? { x: (-magnitude * dx) / distance, y: (-magnitude * dy) / distance }
+    ? { x: (radialForce * dx) / distance, y: (radialForce * dy) / distance }
     : { x: magnitude * ux, y: magnitude * uy };
 }

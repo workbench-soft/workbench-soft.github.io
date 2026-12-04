@@ -1,4 +1,6 @@
 import type { StatefulSignal } from './machine-stateful-kinds.ts';
+import type { BuoyancyProfile } from './machine-balloon-profile.ts';
+import type { PneumaticProfile } from './machine-pneumatic-profile.ts';
 
 export type PartSpec = {
   w: number;
@@ -15,6 +17,8 @@ export type PartSpec = {
   sphere?: boolean;
   belt?: number;
   field?: 'magnet' | 'fan';
+  buoyancy?: BuoyancyProfile;
+  pneumatic?: PneumaticProfile;
   pivot?: boolean;
   pivotOffset?: number;
   pivotLimit?: number;
@@ -34,6 +38,7 @@ export type PartSpec = {
   signal?:
     | 'sensor'
     | 'manual'
+    | 'button'
     | 'register'
     | 'setReset'
     | 'timer'

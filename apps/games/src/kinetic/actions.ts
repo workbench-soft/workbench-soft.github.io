@@ -5,7 +5,6 @@ import { locked, isLevel } from '../shared/machine-levels.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { snapPoint } from './grid-snap.ts';
-
 import { updateConnectionControls } from './connection-ui.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { canConnect, makeConnection } from '../shared/machine-wires.ts';
@@ -44,19 +43,21 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
         'notice',
         link.type === 'wire'
           ? 'Signal wire connected' + (link.targetPort ? ' to ' + link.targetPort.toUpperCase() : '') + '.'
-          : link.type === 'gear'
-            ? 'Gears meshed.'
-            : link.type === 'rack'
-              ? 'Rack and pinion connected.'
-              : link.type === 'belt'
-                ? 'Drive belt connected.'
-                : link.type === 'rope'
-                  ? 'Rope connected. Its maximum length is fixed.'
-                  : isHoistType(link.type)
-                    ? 'Hoist side connected. Connect a load to the other side as well.'
-                    : link.type === 'weld'
-                      ? 'Rigid joint connected.'
-                      : 'Spring connected.',
+          : link.type === 'hose'
+            ? 'Air hose connected: AIR OUT to AIR IN.'
+            : link.type === 'gear'
+              ? 'Gears meshed.'
+              : link.type === 'rack'
+                ? 'Rack and pinion connected.'
+                : link.type === 'belt'
+                  ? 'Drive belt connected.'
+                  : link.type === 'rope'
+                    ? 'Rope connected. Its maximum length is fixed.'
+                    : isHoistType(link.type)
+                      ? 'Hoist side connected. Connect a load to the other side as well.'
+                      : link.type === 'weld'
+                        ? 'Rigid joint connected.'
+                        : 'Spring connected.',
       );
     }
   } else {

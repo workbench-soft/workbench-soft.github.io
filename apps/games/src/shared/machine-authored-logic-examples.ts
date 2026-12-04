@@ -37,7 +37,19 @@ function logic(kind: LogicKind, title: string, description: string, hint: string
         x: 500,
         y: 100,
         spin: -1,
-        evidence: { schemaVersion: 1, sequence: evidence },
+        evidence: {
+          schemaVersion: 1,
+          sequence: evidence,
+          ...(register
+            ? {}
+            : {
+                forbidden: [
+                  // These fixed switches are the only sources that can bypass the placed logic.
+                  read('signal-high', 'challenge-a', 'challenge-motor'),
+                  read('signal-high', 'challenge-b', 'challenge-motor'),
+                ],
+              }),
+        },
       },
     ],
     { [kind]: 1 },
