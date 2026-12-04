@@ -14,6 +14,7 @@ import { restoreGroupDrag } from './group-drag.ts';
 import { finishMarquee } from './selection-marquee.ts';
 import { applyHistoryView } from './history-state.ts';
 import { applySoundState } from './sound-state.ts';
+import { restoreRotationDrag } from './rotation-finish.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   applySoundState(s, msg);
@@ -56,6 +57,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
     s.design.parts.map((part) => part.id),
   );
   const group = restoreGroupDrag(s, replaced);
+  restoreRotationDrag(s, replaced);
   if (
     !group &&
     s.drag &&

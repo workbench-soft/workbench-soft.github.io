@@ -4,6 +4,7 @@ import { moveTouch } from './pointer-touch.ts';
 import { movePartDrag } from './part-drag.ts';
 import { moveGroupDrag } from './group-drag.ts';
 import { moveMarquee } from './selection-marquee.ts';
+import { moveRotationDrag } from './rotation-drag.ts';
 
 export function bindPointerMove(s: EditorState) {
   s.board.addEventListener('pointermove', (e) => {
@@ -20,7 +21,7 @@ export function bindPointerMove(s: EditorState) {
     } else if (s.pan) {
       s.ox = e.clientX - s.pan.x;
       s.oy = e.clientY - s.pan.y;
-    } else if (!moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
+    } else if (!moveRotationDrag(s, p, e.shiftKey) && !moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
     s.ghost = p;
     const now = performance.now();
     if (now - s.lastCursor > 90 && s.connected) {

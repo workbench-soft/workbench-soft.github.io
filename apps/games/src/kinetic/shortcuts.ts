@@ -82,6 +82,6 @@ export function bindShortcuts(s: EditorState) {
       if (!e.repeat) simulationAction(s, s.running ? 'pause' : 'play');
     } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool(s, 'select');
     else if (e.key.toLowerCase() === 'h') setTool(s, 'pan');
-    else if (e.key.toLowerCase() === 'r' && !e.repeat) rotate(s, 1);
+    else if (e.key.toLowerCase() === 'r' && !e.repeat) rotate(s, e.shiftKey ? -1 : 1);
   });
 }

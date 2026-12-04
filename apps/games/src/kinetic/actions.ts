@@ -9,6 +9,7 @@ import { selectOnly, selectionCount } from './selection-state.ts';
 import { translateSelection } from './group-translation.ts';
 import { performGroupAction } from './group-actions.ts';
 import { localRoom } from './local-route.ts';
+import { performArrangement } from './arrange-actions.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -35,7 +36,7 @@ export function nudge(s: EditorState, x: number, y: number) {
 }
 
 export function rotate(s: EditorState, direction: number) {
-  if (selectionCount(s) > 1) return;
+  if (selectionCount(s) > 1) return void performArrangement(s, { t: 'rotate', angle: direction * ROTATION_STEP });
   const p = s.design.parts.find((item) => item.id === s.selected);
   if (p && !locked(p.id) && !s.running)
     s.send({ t: 'edit', base: p, part: { ...p, a: p.a + direction * ROTATION_STEP } });

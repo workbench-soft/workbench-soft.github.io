@@ -12,7 +12,8 @@ type GroupState = SelectionState &
 
 export function selectedBases(s: GroupState): Part[] {
   const ids = selectionIds(s);
-  const parts = ids.map((id) => s.design.parts.find((part) => part.id === id));
+  const current = new Map(s.design.parts.map((part) => [part.id, part]));
+  const parts = ids.map((id) => current.get(id));
   return parts.every((part): part is Part => !!part && !locked(part.id)) ? parts.map((part) => ({ ...part })) : [];
 }
 

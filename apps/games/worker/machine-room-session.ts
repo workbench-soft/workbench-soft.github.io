@@ -13,6 +13,7 @@ import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryEdit, isHistoryType } from '../src/shared/machine-history-command.ts';
 import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
+import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
 import { RoomEditHistory } from './machine-edit-history.ts';
 import { HISTORY_KEY } from './machine-history-record.ts';
 import { versionedRoomEdit } from './machine-versioned-edit.ts';
@@ -62,7 +63,11 @@ export class MachineRoomSession {
   }
   async edit(msg: Command, receipt?: journal.EditReceipt) {
     const special =
-      msg.t === TRANSLATE_PARTS || isHistoryType(msg.t) || isFragmentType(msg.t) || isGroupActionType(msg.t);
+      msg.t === ARRANGE_PARTS ||
+      msg.t === TRANSLATE_PARTS ||
+      isHistoryType(msg.t) ||
+      isFragmentType(msg.t) ||
+      isGroupActionType(msg.t);
     if (this.sim.running || (special && (!editProtocol.isCommandId(receipt?.actorId) || this.sim.phase !== 'edit')))
       return false;
     const history = isHistoryEdit(msg);

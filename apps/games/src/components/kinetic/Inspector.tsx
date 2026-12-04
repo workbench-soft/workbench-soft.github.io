@@ -11,6 +11,7 @@ export class Inspector extends Component {
         <div id="history-panel"></div>
         <div id="selection-panel"></div>
         <div id="selection-actions-panel"></div>
+        <div id="arrange-panel"></div>
         <div id="place-panel"></div>
         <div id="connect-action"></div>
         <div id="connection-panel"></div>
@@ -48,7 +49,7 @@ export class Inspector extends Component {
           <br />
           <kbd>V</kbd> Select <kbd>H</kbd> Pan
           <br />
-          <kbd>R</kbd> Rotate <kbd>Del</kbd> Delete
+          <kbd>R</kbd> Rotate (Shift: reverse) <kbd>Del</kbd> Delete
           <br />
           <kbd>Space</kbd> Run / pause
           <br />
