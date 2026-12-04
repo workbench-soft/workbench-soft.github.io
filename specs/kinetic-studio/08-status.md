@@ -540,55 +540,93 @@ Acceptance and ownership boundaries:
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
+### W06 / C03–C04 — Generator V2 VERIFIED (2026-12-04 AEDT)
+
+[PR #778](https://github.com/workbench-soft/workbench-soft.github.io/pull/778)
+merged after all required checks passed on final head
+`31833297593be8e3e9da3ed5ccbe0c36b81596de`. The deployed merge commit is
+`2f7fca3420d7eb1333e37e087b5df7125510e674`. W06-assigned C03–C04 criteria and
+the applicable integration, compatibility, documentation and production gates are verified.
+This completes [W06 / #384](https://github.com/workbench-soft/workbench-soft.github.io/issues/384).
+
+| Gate                                     | Successful evidence                                                                                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Final PR Games, Edge and repository lint | [47281787440](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787440)                                               |
+| Final PR Pages checks/build              | [47281787148](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787148)                                               |
+| Combined desktop/mobile browser suite    | [47281787214](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787214)                                               |
+| Production Games deployment              | [47282140868 / deploy 144870543910](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282140868/job/144870543910)        |
+| Hosted 1,000-seed V2 corpus              | [47282365864 / corpus 144870792705](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365864/job/144870792705)        |
+| Live V2 browser acceptance               | [47282365854 / production-v2 144870841429](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365854/job/144870841429) |
+| Existing W04 production regression       | [47282365899](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365899)                                               |
+
+The hosted corpus report names the deployed commit above and solver
+`kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`. It verified
+**1,000/1,000 seeds and 14,229 cases with no failures**: 34 causal fragments,
+12 objective patterns, 36 mechanism-family combinations and 308 exact
+semantic fingerprints. The longest winning reference took 181 ticks within
+the 900-tick cap. There were 128 explicitly flagged deterministic fallback
+selections. Hosted duration was 80.353 seconds; the equivalent local run
+took 49.736 seconds. [Audit artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365864/artifacts/15814789885).
+
+The separate `v2` namespace supports seeds 1–1,000,000,000 while preserving
+Gravity/Remix/Power mappings, authored IDs and completion credit. The 100
+pinned recommendations exclude timing/switch-only near duplicates. The
+address space is not a claim of one billion distinct puzzle ideas.
+Generation considers at most four structural candidates and a same-graph
+fallback. Authoritative room changes and forks verify the exact reference;
+simulation failure cannot silently substitute another mission for a seed.
+
+The final local suite passed **227 test files / 1,203 tests**, app/Worker
+types, lint, formatting and production build. The 100-seed PR corpus and
+1,000-seed nightly/manual/post-Games runner share diversity gates. Cases
+cover legal references, empty/incomplete constructions, legal shortcuts,
+exact replay, arbitrary player UUIDs/creation order and bounded placement
+alternatives. Golden mission/reference hashes protect the V2 mapping.
+
+Live production checks used a fresh room with two browser clients and
+normal placement/wiring controls. Shared victory, completion credit,
+reload/reset, arbitrary seed entry and invalid bounds passed. Both page
+loads returned HTTP 200; same-origin request/HTTP failures, page/console
+errors, horizontal overflow and axe violations were absent. An uncached
+live build marker matched the deployed commit both before and after the
+flow. The [production screenshot](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365854/artifacts/15815124041)
+was retained and inspected. Mobile evidence is browser emulation.
+
+Compared with pre-V2 main `8b9132bb0254ac8d5046da3353085ee759f761f2`,
+initial JavaScript adds 21,132 minified bytes / 6,972 gzip bytes; its total
+is 236,048 / 76,955 bytes across five initial assets. In warm Node 24.22.3
+measurements, generation p95 was 0.1252 ms and empty-cache admission p95
+was 3.1547 ms. These measurements exclude network, Worker cold starts and
+physical-device rendering. Recommendation sampling remains offline.
+
+No W06-assigned C03–C04 requirement remains open. W05 playtesting, W13 manual/device
+accessibility and W15 global release acceptance remain with their owning
+workstreams. V2 difficulty is still labelled structural complexity; this
+entry does not claim player calibration, general custom-puzzle solving or
+historical solver execution.
+
+User guide and reproduction commands:
+[Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
+
 ## Что остаётся
 
-### W06 / C03–C04 — Generator V2 implementation
-
-The W06 branch implements the separate `v2` namespace with one billion
-stable seed addresses, 34 composable causal fragments, 12 objective patterns,
-connected branching, material-selective delivery and a causal landing barrier.
-The 100 recommended designs exclude timing/switch-only near duplicates and
-load from pinned data without runtime recommendation search in the browser.
-Legacy Gravity/Remix/Power mappings and authored IDs remain unchanged.
-
-Generation uses at most four deterministic structural candidates and a
-flagged nominal fallback of the same graph/class. Authoritative room changes
-and forks verify the exact published reference; no server-only fallback can
-change the meaning of a saved seed. Regression validation checks empty and
-incomplete designs, shortcuts, exact replay, player UUIDs/creation order and
-bounded placement alternatives. Rule/reference hash fixtures protect the
-new mapping; the nightly workflow preserves bounded failure recipes.
-
-Local combined-main checks: 227 test files / 1,203 tests passed, application
-and Worker types, lint, formatting and production build passed. The 100-seed
-PR corpus and the 1,000-seed extended runner share coverage gates. Hosted
-browser CI, merge, production deployment and live smoke evidence are pending.
-This entry is implementation evidence, not a release-completion claim.
-
-Player difficulty calibration and physical-device/manual accessibility
-acceptance remain unverified. Historical solver execution and general custom
-puzzle solving remain outside this implementation. Keep #384 open until
-the required W06 acceptance and production evidence are recorded.
-
-User guide: [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
-
-| Пакет | Статус  | Следующие обязательные результаты                                    |
-| ----- | ------- | -------------------------------------------------------------------- |
-| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening  |
-| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation              |
-| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты             |
-| W04   | PARTIAL | Runtime deployed; physical devices and independent manual acceptance |
-| W05   | PARTIAL | 100 authored missions с независимой проверкой решений                |
-| W06   | PARTIAL | V2 implemented; hosted CI, production smoke and final acceptance     |
-| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay       |
-| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
-| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition   |
-| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery         |
-| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                 |
-| W12   | OPEN    | Authoring, validation, publish/fork, moderation                      |
-| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                |
-| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                    |
-| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke          |
+| Пакет | Статус   | Следующие обязательные результаты                                    |
+| ----- | -------- | -------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening  |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation              |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты             |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance |
+| W05   | PARTIAL  | 100 authored missions с независимой проверкой решений                |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                   |
+| W07   | PARTIAL  | Preact remaining panels, snap, multi-select, undo, step/replay       |
+| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition   |
+| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery         |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                 |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                      |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                    |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke          |
 
 ## Текущий стек и границы
 
