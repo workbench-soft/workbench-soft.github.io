@@ -34,7 +34,9 @@ export async function verifyRoomControls(browser) {
     });
     await page.addScriptTag({ content: result.outputFiles[0].text });
     await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
-    await page.getByRole('link', { name: 'Workbench Soft home' }).waitFor();
+    const home = page.getByRole('link', { name: /^WORKBENCH SOFT\s+Paint\s*\/\s*Studio$/i });
+    await home.waitFor();
+    assert.equal(await home.getAttribute('href'), '/');
     assert.equal(await page.getByRole('button', { name: 'Share', exact: true }).count(), 0);
     await page.evaluate(() => window.paintRoomControls.attach());
     await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
