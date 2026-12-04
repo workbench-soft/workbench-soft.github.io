@@ -9,7 +9,12 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 
 const headers = { 'Cache-Control': 'no-store' };
 
-export async function bootstrapFork(request: Request, members: RoomMembers, session: MachineRoomSession) {
+export async function bootstrapFork(
+  request: Request,
+  members: RoomMembers,
+  session: MachineRoomSession,
+  admit = generatedAdmissionIssue,
+) {
   const path = new URL(request.url).pathname.replace(/\/bootstrap-fork$/, '');
   const route = privateRoomRoute(path);
   if (!route || route.action || request.method !== 'POST' || !membershipOrigin(request)) {
@@ -25,7 +30,7 @@ export async function bootstrapFork(request: Request, members: RoomMembers, sess
     return new Response('Invalid blueprint', { status: 400, headers });
   }
   if (!record) return new Response('Blueprint violates current mission rules', { status: 400, headers });
-  const issue = await generatedAdmissionIssue(record.level);
+  const issue = await admit(record.level);
   if (issue) return new Response(issue, { status: 422, headers });
   const issued = await members.issue('owner', roomWrites(record));
   await session.load();
