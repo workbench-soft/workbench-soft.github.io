@@ -1204,11 +1204,13 @@ PRs, branches and local file claims were checked before the first spec commit.
   projects and build pass. Independent native-Web-Audio browser acceptance passes
   at 1280×800 and 390×844, including separate peer settings, gestures, channel
   muting, pause/reset/background/disconnect and page teardown. Both screenshots
-  were reviewed. The visibility transition uses an explicit lifecycle fixture.
+  were reviewed. The full Kinetic browser regression also passes, including
+  2/4/12-client load, physics, campaign, editor/history, accessibility and resume.
+  The visibility transition uses an explicit lifecycle fixture.
 - Existing bandwidth gates remain unchanged: mixed 240-part scene yields
   60 frames / 4 s, 0 skips and 44,704 bytes/s; maximum-ID dynamic scene remains
-  at 59,419 bytes/s. Initial script changes from 460,960 to 471,766 bytes
-  (gzip 120,180 to 123,508) in the local production-build comparison.
+  at 59,419 bytes/s. Initial script changes from 460,960 to 471,781 bytes
+  (gzip 120,180 to 123,516) in the local production-build comparison.
 
 **Status:** implementation verified locally; final-head hosted gates, merge and
 matching-source production acceptance are pending. Full W08 remains PARTIAL.
