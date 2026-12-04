@@ -42,7 +42,10 @@ export function runLocalInpaint(
         cleanup();
         reject(new Error('Local repair worker failed.'));
       };
-      worker.postMessage({ w, h, pixels, coverage, texture, blend }, [pixels.buffer as ArrayBuffer, coverage.buffer as ArrayBuffer]);
+      worker.postMessage({ w, h, pixels, coverage, texture, blend }, [
+        pixels.buffer as ArrayBuffer,
+        coverage.buffer as ArrayBuffer,
+      ]);
     } catch (error) {
       cleanup();
       reject(error);
