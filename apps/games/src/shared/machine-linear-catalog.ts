@@ -1,6 +1,18 @@
-import { payload, type PartSpec } from './machine-materials.ts';
+import { payload, structure, type PartSpec } from './machine-materials.ts';
 
 export const LINEAR_PARTS = {
+  rigidMount: {
+    ...structure('Rigid mounting bracket', 44, 20, '#c1b7a3'),
+    weldMount: true,
+    detail: 'Fix one loose load to this bracket at its current relative position and angle.',
+  } as PartSpec,
+  rigidLift: {
+    ...payload('Rigid lifting bracket', 32, 80, '#a7c5b5'),
+    category: 'Power',
+    weldMount: true,
+    slide: { travel: 120, speed: 60, force: 240 },
+    detail: 'Weld a loose load to the powered bracket to lift it without relative motion.',
+  } as PartSpec,
   rackRail: {
     ...payload('Toothed rack carriage', 360, 20, '#9aacc3'),
     category: 'Structure',
