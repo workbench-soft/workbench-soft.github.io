@@ -35,7 +35,7 @@ screenshot and does not prevent independent cases from providing diagnostics.
 | Reflow and usable controls      | No horizontal document overflow. Critical controls fit their viewport and clipping ancestors, receive pointer hit tests and meet the project's 44 CSS px target where checked.                                                            |
 | Native keyboard operation       | Tab/Shift+Tab, Enter and native form keys navigate the editor. Tests edit decimal coordinates, undo, duplicate, undo, inspect a named-port connection, run, pause, reset, search the library and close panels.                            |
 | Focus and retained drafts       | Focus has a visible outline and is unobscured. Zoom preserves the same mounted input and decimal draft; a responsive panel closure returns focus to its own toggle. Closing panels through the keyboard restores their toggle focus.      |
-| Browser fullscreen exit         | Real X11 F11 input enters and exits browser fullscreen. Chrome independently reports both window states. The editor's Close and Run controls remain reachable, focus/draft survive and no scene command is sent by the window transition. |
+| Browser fullscreen exit         | Chrome confirms actual fullscreen and restored window states, with a larger viewport and fullscreen display mode. Each transition records whether F11 or the native window API completed it. Close/Run remain reachable, focus/draft survive and no scene command is sent. |
 | Forced colours and contrast     | Chromium runs light and dark forced-colours palettes and the increased-contrast media preference; recorded media-query values confirm each condition. Screenshots and keyboard checks remain required.                                    |
 | Reduced motion                  | The reduced-motion preference is observed and editor panel/button/tile animations and transitions are disabled. Existing camera acceptance separately checks inertia cancellation.                                                        |
 | Computed accessible UI          | Chromium's accessibility tree exposes the placed-part selector, position fields, connection selector, signal-port state, action names and descriptions. Running mode exposes disabled editing controls with an explanation.               |
@@ -54,7 +54,7 @@ scripts**. It runs only in the isolated CI browser and is removed with the profi
 after the run. Nothing is copied into production assets or application bundles.
 
 The extension reads the sole test tab's identifier, reads/sets its native zoom,
-and reads/restores that browser window. It refuses to operate if more than one
+and reads/changes that browser window between normal and fullscreen states. It refuses to operate if more than one
 tab exists. Only zoom factors 1, 2 and 4 are accepted. It cannot read the page URL,
 editor state, cookies or document contents through the extension API.
 
@@ -62,8 +62,11 @@ All editor setup and actions use public controls in fresh disposable workshops.
 WebSocket messages are observed to establish committed scene results. DOM and
 accessibility-tree reads provide geometry and semantic evidence. Axe and
 Playwright accessibility reads are test instrumentation, not application state
-setters. Fullscreen entry/exit uses `xdotool` native F11 input in its own Xvfb
-display; it does not call a fabricated Kinetic fullscreen action.
+setters. Fullscreen entry/exit attempts `xdotool` native F11 input in its own Xvfb
+display. If that environment shortcut does not change the window, the harness uses
+Chrome's native window API and records the shortcut failure and actual mechanism.
+The same fullscreen state, viewport, focus and restoration assertions remain required.
+This does not call a fabricated Kinetic fullscreen action or claim a passing F11 shortcut.
 The harness starts a disposable native Chromium process and attaches with
 Playwright's documented `noDefaults` option. This avoids creating the synthetic
 focus-capture state that suppresses native fullscreen; a second CDP session cannot

@@ -12,7 +12,7 @@ type Chrome = {
     update: (id: number, options: object) => Promise<NativeWindow>;
   };
 };
-export type NativeChange = { zoom?: 1 | 2 | 4; normalWindow?: boolean };
+export type NativeChange = { zoom?: 1 | 2 | 4; normalWindow?: boolean; windowState?: 'normal' | 'fullscreen' };
 
 // Runs only inside the permission-free CI extension, never in an application document.
 // Its persistent profile contains exactly one disposable test tab.
@@ -29,6 +29,10 @@ export async function nativeBrowserState(worker: Worker, change: NativeChange = 
     if (request.normalWindow) {
       await chrome.windows.update(windowId, { state: 'normal' });
       await chrome.windows.update(windowId, { left: 0, top: 0, width: 1280, height: 1024, focused: true });
+    }
+    if (request.windowState) {
+      if (!['normal', 'fullscreen'].includes(request.windowState)) throw new Error('Unsupported native window state');
+      await chrome.windows.update(windowId, { state: request.windowState });
     }
     return { zoom: await chrome.tabs.getZoom(id), window: await chrome.windows.get(windowId) };
   }, change);

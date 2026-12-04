@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import type { Page, Worker } from 'playwright';
-import { nativeBrowserState } from './kinetic-a11y-native.ts';
+import { nativeBrowserState, waitNativeWindow } from './kinetic-a11y-native.ts';
 import { accessibilityDirectory, saveAccessibilityEvidence, viewportEvidence } from './kinetic-a11y-evidence.ts';
 
 export function nativeWindowKeys(keys: string[]) {
@@ -13,6 +13,20 @@ export function nativeWindowKeys(keys: string[]) {
   execFileSync('xdotool', ['windowactivate', '--sync', window]);
   execFileSync('xdotool', ['windowfocus', '--sync', window]);
   execFileSync('xdotool', ['key', '--clearmodifiers', ...keys]);
+}
+
+export async function nativeWindowTransition(worker: Worker, state: 'normal' | 'fullscreen') {
+  nativeWindowKeys(['F11']);
+  try {
+    return { observed: await waitNativeWindow(worker, state), mechanism: 'F11' };
+  } catch (error) {
+    await nativeBrowserState(worker, { windowState: state });
+    return {
+      observed: await waitNativeWindow(worker, state),
+      mechanism: 'chrome.windows.update',
+      shortcutError: String(error),
+    };
+  }
 }
 
 export async function nativeWindowEvidence(page: Page, worker: Worker, name: string) {

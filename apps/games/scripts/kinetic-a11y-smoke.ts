@@ -74,7 +74,7 @@ try {
       observations: accessibilityObservations,
       limitations: [
         'Headed Linux Chromium on a virtual X11 display; no physical touch device or GPU latency claim.',
-        'Actual native browser zoom and F11 window entry/exit; no application fullscreen feature is introduced.',
+        'Actual native window fullscreen; each transition records F11 or Chrome window API, without an app fullscreen feature.',
         'Forced-colors and contrast media emulation do not certify Windows system themes.',
         'Computed accessibility trees and axe are not NVDA, VoiceOver or TalkBack acceptance.',
         'No mobile operating-system virtual keyboard is present in this environment.',

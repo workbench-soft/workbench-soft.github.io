@@ -8,6 +8,7 @@ import { nativeTabTo } from './kinetic-a11y-focus.ts';
 export async function nativeAccessibleEditing(page: Page, watch: HistoryWatch, ball: string) {
   await nativeTabTo(page, '#part-picker');
   await page.keyboard.press('End');
+  await page.waitForFunction((id) => (document.getElementById('part-picker') as HTMLSelectElement).value === id, ball);
   assert.equal(await page.locator('#part-picker').inputValue(), ball);
   await nativeTabTo(page, '#precise-x');
   await page.keyboard.press('ControlOrMeta+a');
@@ -36,6 +37,7 @@ export async function nativeSelectLatch(page: Page, latch: string) {
   await page.keyboard.press('Home');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
+  await page.waitForFunction((id) => (document.getElementById('part-picker') as HTMLSelectElement).value === id, latch);
   assert.equal(await page.locator('#part-picker').inputValue(), latch);
   const details = page.locator('#group-selection');
   if ((await details.getAttribute('open')) === null) {
@@ -45,5 +47,6 @@ export async function nativeSelectLatch(page: Page, latch: string) {
   assert.equal(await page.locator('#group-selection input:checked').count(), 1);
   await nativeTabTo(page, '#connection-picker');
   await page.keyboard.press('End');
+  await page.waitForFunction(() => !!(document.getElementById('connection-picker') as HTMLSelectElement).value);
   assert.ok(await page.locator('#connection-picker').inputValue());
 }
