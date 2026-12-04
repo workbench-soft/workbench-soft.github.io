@@ -42,6 +42,8 @@ describe('W05 browser reference boundary', () => {
     const modules = graph(['kinetic/editor.ts', 'kinetic/feedback-ui.ts']);
     expect(modules).toContain('shared/machine-authored-public.ts');
     expect(modules).toContain('shared/machine-generated-public.ts');
+    expect(modules).toContain('shared/machine-v2-generator.ts');
+    expect(modules).toContain('shared/machine-mission-validation.ts');
     const privateModules = modules.filter(
       (path) =>
         /machine-authored(?:\.ts|-(?!public)[^/]+\.ts)$/.test(path) ||

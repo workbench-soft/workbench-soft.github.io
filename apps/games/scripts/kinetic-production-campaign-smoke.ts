@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { campaignSmoke } from './kinetic-campaign-smoke.ts';
 import { productionCampaignCatalogue, productionCampaignHints } from './kinetic-production-campaign-checks.ts';
+import { verifyProductionRelease } from './kinetic-production-release.ts';
 
 // Never accept an existing room URL, browser profile, or alternate production origin.
 const origin = 'https://games.workbench-soft.com';
@@ -21,6 +22,8 @@ const report = {
   checkoutSha,
   origin,
   gamesWorkflowRunId: process.env.KINETIC_GAMES_RUN_ID || null,
+  liveReleaseVerifiedBefore: false,
+  liveReleaseVerifiedAfter: false,
   startedAt: new Date().toISOString(),
   status: 'running',
   error: '',
@@ -36,6 +39,8 @@ const b = await mobile.newPage();
 const errors: string[] = [];
 const hintRequests: string[] = [];
 try {
+  await verifyProductionRelease(expectedSha);
+  report.liveReleaseVerifiedBefore = true;
   for (const page of [a, b]) {
     page.setDefaultTimeout(20_000);
     page.on('pageerror', (error) => errors.push(error.message));
@@ -53,6 +58,8 @@ try {
   report.hints = await productionCampaignHints(desktop.request, origin);
   await campaignSmoke(a, b, hintRequests);
   assert.deepEqual(errors, []);
+  await verifyProductionRelease(expectedSha);
+  report.liveReleaseVerifiedAfter = true;
   report.status = 'passed';
 } catch (error) {
   report.status = 'failed';

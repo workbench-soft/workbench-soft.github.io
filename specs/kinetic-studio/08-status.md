@@ -581,6 +581,36 @@ Playtest procedure and evidence format:
 
 ## Что остаётся
 
+### W06 / C03–C04 — Generator V2 implementation
+
+The W06 branch implements the separate `v2` namespace with one billion
+stable seed addresses, 34 composable causal fragments, 12 objective patterns,
+connected branching, material-selective delivery and a causal landing barrier.
+The 100 recommended designs exclude timing/switch-only near duplicates and
+load from pinned data without runtime recommendation search in the browser.
+Legacy Gravity/Remix/Power mappings and authored IDs remain unchanged.
+
+Generation uses at most four deterministic structural candidates and a
+flagged nominal fallback of the same graph/class. Authoritative room changes
+and forks verify the exact published reference; no server-only fallback can
+change the meaning of a saved seed. Regression validation checks empty and
+incomplete designs, shortcuts, exact replay, player UUIDs/creation order and
+bounded placement alternatives. Rule/reference hash fixtures protect the
+new mapping; the nightly workflow preserves bounded failure recipes.
+
+Local combined-main checks: 227 test files / 1,203 tests passed, application
+and Worker types, lint, formatting and production build passed. The 100-seed
+PR corpus and the 1,000-seed extended runner share coverage gates. Hosted
+browser CI, merge, production deployment and live smoke evidence are pending.
+This entry is implementation evidence, not a release-completion claim.
+
+Player difficulty calibration and physical-device/manual accessibility
+acceptance remain unverified. Historical solver execution and general custom
+puzzle solving remain outside this implementation. Keep #384 open until
+the required W06 acceptance and production evidence are recorded.
+
+User guide: [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
+
 | Пакет | Статус  | Следующие обязательные результаты                                    |
 | ----- | ------- | -------------------------------------------------------------------- |
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening  |
@@ -588,7 +618,7 @@ Playtest procedure and evidence format:
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты             |
 | W04   | PARTIAL | Runtime deployed; physical devices and independent manual acceptance |
 | W05   | PARTIAL | 115 curated: CI/deploy и независимые playtests C02                   |
-| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus      |
+| W06   | PARTIAL | V2 implemented; hosted CI, production smoke and final acceptance     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay       |
 | W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
 | W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition   |

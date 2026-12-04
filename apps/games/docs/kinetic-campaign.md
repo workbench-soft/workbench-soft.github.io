@@ -45,8 +45,10 @@ remain stored. Hint usage is also saved. A winning blueprint can be replayed,
 and a checkpoint uses the existing durable blueprint backup system. Reset
 keeps the blueprint for another attempt.
 
-The generated tab retains the published Gravity, Remix and Power Lab seed
-ranges. The custom tab opens saved workshops and existing checkpoint tools;
+The Generated tab includes Generator V2, with seeds 1 to 1,000,000,000 in its
+own versioned range. The published Gravity training, Remix and Power Lab series
+retain their original seed numbers, ranges and mappings. The custom tab opens
+saved workshops and existing checkpoint tools;
 publishing custom mission definitions remains the separate W12 authoring flow.
 Changing a shared room's mission continues to warn that it replaces the
 blueprint for everyone.

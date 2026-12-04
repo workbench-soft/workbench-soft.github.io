@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
+import { generatedCampaignSmoke } from './kinetic-campaign-generated-smoke.ts';
 import { campaignFailureEvidence, campaignFilterLabels, campaignScreenshot } from './kinetic-campaign-smoke-support.ts';
 
 const open = async (page: Page) => {
@@ -42,14 +43,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   await dialog.locator('[data-campaign-card="-3"]').waitFor();
   assert.match((await dialog.locator('[data-campaign-card="-3"]').textContent()) ?? '', /Best: 1 part/);
   await dialog.getByRole('tab', { name: 'Generated', exact: true }).click();
-  await dialog.getByLabel('Generated series', { exact: true }).waitFor();
-  await dialog.getByLabel('Generated mission number', { exact: true }).fill('999999999998');
-  assert.equal(
-    await dialog
-      .getByLabel('Generated mission number', { exact: true })
-      .evaluate((input: HTMLInputElement) => input.validity.rangeOverflow),
-    true,
-  );
+  await generatedCampaignSmoke(dialog);
   await dialog.getByRole('tab', { name: 'Custom', exact: true }).click();
   await dialog.getByRole('button', { name: 'Current workshop', exact: true }).waitFor();
   await dialog.getByRole('button', { name: 'Open saved blueprints' }).click();

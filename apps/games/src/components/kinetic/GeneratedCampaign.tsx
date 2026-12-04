@@ -31,6 +31,7 @@ export function GeneratedCampaign({ connected, onChoose }: Props) {
           <option value="training">Gravity training</option>
           <option value="remix">Invention remix</option>
           <option value="power">Power lab</option>
+          <option value="v2">Generator V2</option>
         </select>
       </label>
       <label>
