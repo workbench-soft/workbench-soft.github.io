@@ -257,36 +257,67 @@ PR #628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
 live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
 Физические мобильные устройства и независимая ручная приёмка остаются
 непроверенными; эмуляция мобильного браузера их не заменяет.
-Аудит текущего кода также выявил незавершённые pneumatic source/valve/cylinder,
-магнитное отталкивание и воздушный шар из scope W04/M03.
-Они требуют физических взаимодействий, миссий, визуализации и тестов.
-W04 остаётся PARTIAL до реализации этих семейств и финальной приёмки.
+Повторная сверка перед PR #773 выявила незавершённые pneumatic
+source/valve/cylinder, магнитное отталкивание и воздушный шар из scope
+W04/M03. Реализация и доказательства их выпуска приведены ниже.
+Физические устройства и независимая ручная приёмка остаются отдельным
+неподтверждённым gate; прежний production smoke их не заменяет.
 
 ### W04 continuation — pressure, repulsion, buoyancy and button
 
-The implementation now adds four material-selective repellers, regulated
-120/240 kPa compressors, a venting valve, two force-limited pneumatic
-pistons with typed air hoses, a buoyant balloon and a six-tick pulse
-button. Ten appended missions cover these additions; published IDs are
-preserved. XOR/NAND/NOR/SET-RESET reference missions now reject direct
-source-to-motor bypasses. Explicit reference input recipes exercise the
-button without scripting runtime play.
+[PR #773](https://github.com/workbench-soft/workbench-soft.github.io/pull/773)
+merged as `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`; final PR head `3430672dc4a763e685ab07589752879bcb1ff7c5`.
+The release adds four material-selective repellers, regulated 120/240 kPa
+compressors, a venting valve, two force-limited pneumatic pistons with
+typed air hoses, a buoyant balloon and a six-tick pulse button. Ten
+appended missions cover these additions. Integration preserves the
+published W03/W04 mission IDs, including the earlier weld missions.
+XOR/NAND/NOR/SET-RESET reference missions reject direct source-to-motor
+bypasses. Explicit reference input recipes exercise the button without
+scripting runtime play.
 
-Local cumulative validation: 1,121 tests across 208 files passed;
-client/worker typechecks and lint passed. The existing 240-part memory
-profile completed 100 reset cycles with 270,536 bytes retained against
-the 16 MiB gate. Hosted browser CI, runtime merge/deployment and the
-new post-deployment W04 smoke remain pending for this continuation.
+Integrated local validation at `2cdb224ebb2d637d24a4ca1c1ead6c13c46af3ca`:
+**1,170 tests across 217 files passed**. Client/worker typechecks, lint,
+format and architecture checks passed. Final-head hosted checks:
+[Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896973), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896822), and
+[Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896820) — success. Browser evidence covers
+private owner/viewer permissions, pressure-driven extension and spring
+return, switching, fresh reconnect poses, reset, 2D/3D and screenshots.
+Pulse coverage includes keyboard and touch presses, automatic release,
+paused recovery, authoritative receipts and fresh viewer enrollment.
+The exact production release `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b` was confirmed by
+[Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280166453) and
+[production browser smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280388509) — success.
+The production smoke ran from `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`;
+record its deployed runtime SHA separately rather than assuming they
+are the same commit.
+
+A separate mixed W04 memory check used 240 parts and 132 links, with
+264 native bodies and 48 constraints: compressor/valve/piston networks,
+button/latch controls, balloon/cork suspensions, blowers and all four
+repellers. At the same local integration SHA, after 20 warm-up resets,
+100 resets of 30 ticks retained **86,632 bytes** against the **16 MiB**
+limit. All **120/120** abandoned run arrays were collected. Each run
+included 72 button presses to open, vent and reopen the networks.
+Measured simulation time was 1,886 ms, or 1,956 ms including GC sampling,
+in this hosted Node process. These are local runtime observations, not
+physical-device frame-rate or latency evidence.
+
 Replay engine is `kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`;
 old incompatible running checkpoints reset without discarding designs.
+Pneumatics use ideal regulated pressure without stored gas volume,
+pressure loss or hose collision. Force, travel, speed, return spring,
+connection capacity and event history remain bounded.
 
 User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),
 [repulsion](../../apps/games/docs/kinetic-repulsion.md),
 [balloon](../../apps/games/docs/kinetic-balloon.md),
 [pulse button](../../apps/games/docs/kinetic-pulse-button.md).
-The [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
-remains unverified; W04 stays PARTIAL until the release and manual gates
-are supported by actual evidence.
+Software implementation, automated acceptance and production release
+for this continuation are verified by the evidence above. The
+[physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
+remains **unverified**. W04 and issue #382 stay PARTIAL/open until actual
+manual/device results are recorded; no manual pass is inferred from CI.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
@@ -541,23 +572,23 @@ the required W06 acceptance and production evidence are recorded.
 
 User guide: [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
 
-| Пакет | Статус  | Следующие обязательные результаты                                   |
-| ----- | ------- | ------------------------------------------------------------------- |
-| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
-| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
-| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | New runtime CI/deploy/smoke; manual/device acceptance               |
-| W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
-| W06   | PARTIAL | V2 implemented; hosted CI, production smoke and final acceptance    |
-| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
-| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle          |
-| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition  |
-| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery        |
-| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                |
-| W12   | OPEN    | Authoring, validation, publish/fork, moderation                     |
-| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity               |
-| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                   |
-| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke         |
+| Пакет | Статус  | Следующие обязательные результаты                                    |
+| ----- | ------- | -------------------------------------------------------------------- |
+| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening  |
+| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation              |
+| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты             |
+| W04   | PARTIAL | Runtime deployed; physical devices and independent manual acceptance |
+| W05   | PARTIAL | 100 authored missions с независимой проверкой решений                |
+| W06   | PARTIAL | V2 implemented; hosted CI, production smoke and final acceptance     |
+| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay       |
+| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
+| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition   |
+| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery         |
+| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                 |
+| W12   | OPEN    | Authoring, validation, publish/fork, moderation                      |
+| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                |
+| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                    |
+| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke          |
 
 ## Текущий стек и границы
 
