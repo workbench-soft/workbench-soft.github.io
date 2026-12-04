@@ -13,9 +13,9 @@
     color: LinkText !important;
   }
   button {
-    color: ButtonText !important;
-    background: ButtonFace !important;
-    border-color: ButtonText !important;
+    color: CanvasText !important;
+    background: Canvas !important;
+    border-color: CanvasText !important;
   }
   :is(input, select, textarea, option) {
     color: FieldText !important;
@@ -23,13 +23,14 @@
     border-color: FieldText !important;
   }
   button[aria-pressed='true'] {
-    color: HighlightText !important;
-    background: Highlight !important;
-    border-color: Highlight !important;
+    color: Canvas !important;
+    background: CanvasText !important;
+    border-color: CanvasText !important;
   }
   :is(button, input, select, textarea):disabled,
   button[aria-disabled='true'] {
     color: GrayText !important;
+    background: Canvas !important;
     border-color: GrayText !important;
     opacity: 1 !important;
   }

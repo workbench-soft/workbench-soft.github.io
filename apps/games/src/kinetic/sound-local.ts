@@ -1,6 +1,7 @@
 import { activeSignals } from '../shared/machine-signals.ts';
 import { drainImpact } from '../shared/machine-impacts.ts';
 import { machineSoundFrame } from '../shared/machine-sound-frame.ts';
+import { drainSoundImpacts } from '../shared/machine-sound-impacts.ts';
 import type { EditorState } from './state.ts';
 import type { LocalRun } from './local-run.ts';
 import type { LocalDraft } from './local-draft-record.ts';
@@ -13,7 +14,12 @@ export function applyLocalRunSound(s: RunState, run: Pick<LocalRun, 'phase' | 'l
   const changed = signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id));
   s.sound.sync(s.connected, run.phase === 'running');
   if (run.phase === 'victory' && !s.won && s.phase === 'running') s.sound.victory();
-  s.sound.frame(machineSoundFrame(run.live), drainImpact(run.live), changed);
+  const impact = drainImpact(run.live);
+  if (s.sound.needsEffects) s.sound.frame(machineSoundFrame(run.live), impact, changed);
+  else {
+    drainSoundImpacts(run.live);
+    s.sound.frame(undefined);
+  }
   return signals;
 }
 

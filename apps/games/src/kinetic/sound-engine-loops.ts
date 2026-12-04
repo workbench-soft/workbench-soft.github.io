@@ -7,6 +7,7 @@ export const MAX_DEVICE_VOICES = 4;
 export class SoundLoops {
   private desired: MachineSoundLoop[] = [];
   private active = false;
+  private dirty = false;
   private readonly voices = new Map<string, { kind: MachineSoundLoop['kind']; voice: SoundVoice }>();
   private readonly retiring = new Set<SoundVoice>();
 
@@ -16,13 +17,24 @@ export class SoundLoops {
   ) {}
 
   set(values: MachineSoundLoop[]) {
+    if (
+      this.desired.length === Math.min(values.length, MAX_DEVICE_VOICES) &&
+      this.desired.every(
+        (value, i) => value.id === values[i].id && value.kind === values[i].kind && value.speed === values[i].speed,
+      )
+    )
+      return;
     this.desired = values
       .slice(0, MAX_DEVICE_VOICES)
-      .filter((value) => typeof value.id === 'string' && loopTone(value));
+      .filter((value) => typeof value.id === 'string' && loopTone(value))
+      .map(({ id, kind, speed }) => ({ id, kind, speed }));
+    this.dirty = true;
   }
 
   sync(active: boolean) {
+    if (this.active === active && !this.dirty) return;
     this.active = active;
+    this.dirty = false;
     const desired = new Map((active ? this.desired : []).map((value) => [value.id, value]));
     for (const [id, entry] of this.voices) {
       if (desired.get(id)?.kind === entry.kind) continue;
@@ -44,6 +56,7 @@ export class SoundLoops {
           if (!voice) return;
           if (this.voices.get(id)?.voice === voice) this.voices.delete(id);
           this.retiring.delete(voice);
+          this.dirty = true;
           if (this.active) this.sync(true);
         });
         this.voices.set(id, { kind: value.kind, voice });
@@ -54,6 +67,8 @@ export class SoundLoops {
   }
 
   clear() {
+    if (!this.active && !this.desired.length) return;
+    this.dirty = true;
     this.desired = [];
     this.sync(false);
   }
@@ -63,5 +78,6 @@ export class SoundLoops {
     this.desired = [];
     for (const { voice } of this.voices.values()) voice.dispose();
     for (const voice of this.retiring) voice.dispose();
+    this.dirty = false;
   }
 }

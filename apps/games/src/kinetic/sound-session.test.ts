@@ -1,93 +1,91 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SoundEffects } from './sound.ts';
-import type { SoundLevels } from './sound-settings.ts';
-import type { MachineSoundImpact, MachineSoundLoop } from '../shared/machine-sound-types.ts';
+import { sessionEngine as engine, sessionFactory as create, sessionFixture } from './sound-session-fixture.ts';
 
-const fake = vi.hoisted(() => {
-  const engine = {
-    setLevels: vi.fn<(levels: SoundLevels) => void>(),
-    wake: vi.fn<() => void>(),
-    setRunning: vi.fn<(running: boolean) => void>(),
-    setLoops: vi.fn<(loops: MachineSoundLoop[]) => void>(),
-    impact: vi.fn<(impact: MachineSoundImpact) => void>(),
-    play: vi.fn<(kind: 'click' | 'signal' | 'victory') => void>(),
-    silence: vi.fn<() => void>(),
-    dispose: vi.fn<() => void>(),
-  };
-  return { engine, create: vi.fn<() => typeof engine>(() => engine) };
-});
-vi.mock('./sound-factory.ts', () => ({ createSoundEngine: fake.create }));
-let saved: Map<string, string>;
+vi.mock('./sound-factory.ts', async () => ({
+  createSoundEngine: (await import('./sound-session-fixture.ts')).sessionFactory,
+}));
+let fixture: ReturnType<typeof sessionFixture>;
 beforeEach(() => {
-  vi.clearAllMocks();
-  saved = new Map();
-  vi.stubGlobal('window', {
-    AudioContext: vi.fn<() => void>(),
-    localStorage: {
-      getItem: (key: string) => saved.get(key) ?? null,
-      setItem: (key: string, value: string) => saved.set(key, value),
-    },
-  });
+  fixture = sessionFixture();
 });
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Gesture-gated local sound session', () => {
-  it('does not allocate audio until enabled and a gesture unlocks the remembered preference', () => {
+  it('defers synthesis, starts one context, and preserves remembered gesture gating', async () => {
     const muted = new SoundEffects();
     muted.sync(true, true);
     muted.unlock();
-    expect(fake.create).not.toHaveBeenCalled();
-    saved.set('kinetic-sound', 'on');
+    expect(create).not.toHaveBeenCalled();
+    fixture.saved.set('kinetic-sound', 'on');
     const sound = new SoundEffects();
     sound.sync(true, true);
-    sound.setForeground(true);
     sound.frame(undefined, 0.8, true);
-    expect(fake.create).not.toHaveBeenCalled();
+    expect(sound.status).toBe('waiting');
+    expect(fixture.contexts).toHaveLength(0);
     sound.unlock();
     sound.unlock();
-    expect(fake.create).toHaveBeenCalledTimes(1);
+    expect(fixture.contexts).toHaveLength(1);
+    expect(fixture.contexts[0].resumes).toBe(1);
+    expect(sound.status).toBe('loading');
+    await vi.waitFor(() => expect(sound.status).toBe('ready'));
+    expect(create).toHaveBeenCalledOnce();
     sound.frame(undefined, 0.8, true);
-    expect(fake.engine.impact).toHaveBeenCalledWith({ id: 'legacy-impact', material: 'metal', level: 0.8 });
-    expect(fake.engine.play).toHaveBeenCalledWith('signal');
+    expect(engine.impact).toHaveBeenCalledWith({ id: 'legacy-impact', material: 'metal', level: 0.8 });
+    expect(engine.play).toHaveBeenCalledWith('signal');
+    muted.dispose();
+    sound.dispose();
   });
 
-  it('drops paused, hidden and disconnected observations and resumes one existing engine', () => {
+  it('drops paused/hidden/disconnected observations and reuses one engine', async () => {
     const sound = new SoundEffects();
     sound.sync(true, true);
     sound.toggle();
+    await vi.waitFor(() => expect(sound.status).toBe('ready'));
     sound.setForeground(false);
     sound.frame(undefined, 1);
-    expect(fake.engine.silence).toHaveBeenCalledOnce();
-    expect(fake.engine.impact).not.toHaveBeenCalled();
+    expect(engine.silence).toHaveBeenCalledOnce();
+    expect(engine.impact).not.toHaveBeenCalled();
     sound.setForeground(true);
     sound.sync(true, false);
     sound.frame(undefined, 1);
-    expect(fake.engine.impact).not.toHaveBeenCalled();
+    expect(engine.impact).not.toHaveBeenCalled();
     sound.victory();
-    expect(fake.engine.play).toHaveBeenCalledWith('victory');
+    expect(engine.play).toHaveBeenCalledWith('victory');
     sound.sync(false, false);
     sound.unlock();
     sound.frame(undefined, 1);
     sound.sync(true, true);
-    expect(fake.create).toHaveBeenCalledTimes(1);
+    expect(create).toHaveBeenCalledOnce();
     sound.dispose();
     sound.unlock();
     sound.sync(true, true);
-    expect(fake.engine.dispose).toHaveBeenCalledTimes(1);
-    expect(fake.create).toHaveBeenCalledTimes(1);
+    expect(engine.dispose).toHaveBeenCalledOnce();
+    expect(create).toHaveBeenCalledOnce();
   });
 
-  it('preserves independent levels while muted without waking playback', () => {
+  it('does not reconfigure, wake or rerender on unchanged run observations', async () => {
     const sound = new SoundEffects();
     sound.sync(true, true);
     sound.toggle();
+    await vi.waitFor(() => expect(sound.status).toBe('ready'));
+    const render = vi.fn<() => void>();
+    const unsubscribe = sound.subscribe(render);
+    vi.clearAllMocks();
+    for (let frame = 0; frame < 1500; frame++) sound.sync(true, true);
+    expect(engine.setLevels).not.toHaveBeenCalled();
+    expect(engine.setRunning).not.toHaveBeenCalled();
+    expect(engine.wake).not.toHaveBeenCalled();
+    expect(render).not.toHaveBeenCalled();
     sound.toggle();
-    fake.engine.wake.mockClear();
+    engine.wake.mockClear();
     sound.setLevel('effects', 25);
     sound.setLevel('music', 0);
     sound.setVolume(35);
     sound.frame(undefined, 1, true);
-    expect(fake.engine.wake).not.toHaveBeenCalled();
+    expect(engine.wake).not.toHaveBeenCalled();
     expect(new SoundEffects().preferences).toEqual({ enabled: false, master: 35, effects: 25, music: 0 });
+    unsubscribe();
+    sound.dispose();
   });
 });
