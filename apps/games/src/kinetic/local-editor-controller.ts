@@ -8,6 +8,7 @@ import { reportSettlement, type EditSettlement } from './outbox-settlement.ts';
 
 type Hooks = {
   apply: (draft: LocalDraft) => Promise<void> | void;
+  committed?: (draft: LocalDraft, command: Command) => void;
   status: (status: SaveStatus) => void;
   notice: (message: string) => void;
   changed: () => void;
@@ -58,6 +59,7 @@ export class LocalDraftController {
     this.recovery = status === 'local-saved' || status === 'local-conflict-saved' ? undefined : attempted.backup;
     try {
       await this.hooks.apply(this.draft);
+      if (status === 'local-saved') this.hooks.committed?.(this.draft, command);
       reportSettlement(this.hooks.settled, command, status === 'local-saved');
     } catch {
       this.hooks.notice('The saved design could not be displayed. Reopen the local project to recover it.');

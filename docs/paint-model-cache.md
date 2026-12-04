@@ -35,6 +35,8 @@ Do not replace the manifest with a checksum computed from an unverified download
 - A shared bounded reader handles network, CacheStorage and local disk responses.
   Runtime files have individual byte limits; model weights retain the existing
   80 MiB ceiling and their pinned model hash.
+- Runtime progress uses pinned decoded byte counts. Generic compressed responses
+  use an unknown total; received bytes never exceed a smaller positive total.
 - HTTP failures, size overflow, interrupted streams and cancellation release the
   reader and initiate response cancellation. Cleanup never waits for an unread
   sibling of a cloned response before reporting the original failure.
@@ -64,7 +66,7 @@ See [measured performance and source cost](paint-model-cache-performance.md) for
 the reproducible real-artifact benchmark and its limits.
 
 Local validation on the implementation branch: Node 24.22.3, pinned pnpm 12.16.1
-with a frozen lockfile, 2,029 tests across 248 files (81 model-cache/transport
+with a frozen lockfile, 2,039 tests across 250 files (91 model-cache/transport
 tests), lint and formatting, and Astro diagnostics with zero errors, warnings
 or hints. Full-site and Paint-only production builds passed. Browser CI and
 release evidence are recorded separately in the implementing PR.

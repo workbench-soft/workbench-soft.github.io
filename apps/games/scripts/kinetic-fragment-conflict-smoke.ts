@@ -9,6 +9,7 @@ import { emptyHistoryWatch, historyState, type HistoryWatch } from './kinetic-hi
 import { fragmentFaultRoute } from './kinetic-fragment-fault-route.ts';
 import { fragmentInsert, fragmentReady, fragmentShot, selectedFragment } from './kinetic-fragment-support.ts';
 import { historyReverse } from './kinetic-history-support.ts';
+import { pasteFragmentText } from './kinetic-fragment-text-paste.ts';
 
 export async function fragmentConflictSmoke(a: Page, b: Page, peers: HistoryWatch[], ids: string[]) {
   const context = await a
@@ -24,7 +25,7 @@ export async function fragmentConflictSmoke(a: Page, b: Page, peers: HistoryWatc
     const source = selectedFragment(historyState(watch).design, ids.slice(0, 8));
     await selectGroup(page, ids.slice(0, 8));
     faults.holdInsert = true;
-    await page.locator('#duplicate').click();
+    await pasteFragmentText(page, source);
     await until(() => !!faults.held, 'Bulk insertion is held before delivery');
     const held = faults.held!;
     const foreign = await historyNudge(b, [peers[1], peers[0], watch], ids[9], 'right');
@@ -36,7 +37,7 @@ export async function fragmentConflictSmoke(a: Page, b: Page, peers: HistoryWatc
     assert.deepEqual(historyState(watch).design, foreign.after.design, 'Rejected group inserts nothing');
     await paint(page);
     assert.equal(watch.commands.length, 1, 'A stale fragment is not silently rebased');
-    const retry = await fragmentInsert(page, [watch, ...peers], source, () => page.locator('#duplicate').click());
+    const retry = await fragmentInsert(page, [watch, ...peers], source, () => pasteFragmentText(page, source));
     assert.notEqual(retry.command.commandId, held.command.commandId);
     assert.equal(retry.command.expectedRev, foreign.after.rev);
     const old = new Set((held.command.edit as { fragment: Blueprint }).fragment.parts.map((part) => part.id));

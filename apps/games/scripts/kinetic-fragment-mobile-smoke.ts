@@ -10,7 +10,13 @@ import { fragmentInsert, fragmentShot, fragmentText, selectedFragment } from './
 export async function fragmentMobileSmoke(page: Page, watches: HistoryWatch[], ids: string[]) {
   await selectGroup(page, ids);
   const source = selectedFragment(historyState(watches[0]).design, ids);
-  const inserted = await fragmentInsert(page, watches, source, () => page.locator('#duplicate').tap());
+  const inserted = await fragmentInsert(
+    page,
+    watches,
+    source,
+    () => page.locator('#duplicate').tap(),
+    'duplicate-parts',
+  );
   await historyReverse(page, watches, 'undo', inserted.before.design, () =>
     page.locator('#inspector-history-undo').tap(),
   );

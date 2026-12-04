@@ -1,3 +1,6 @@
+.part-tile {
+  align-self: start;
+}
 .part {
   font-size: 12px;
 }

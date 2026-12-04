@@ -20,8 +20,11 @@ export async function libraryMissionSmoke(page: Page) {
   assert.equal(await page.locator('[data-kind="crate"] [data-stock]').textContent(), 'Not in this mission');
   const about = page.getByLabel('About Wooden crate', { exact: true });
   await libraryTarget(page, about);
+  const neighbor = page.locator('[data-kind="timber"]');
+  const neighborHeight = await neighbor.evaluate((node) => node.getBoundingClientRect().height);
   await about.press('Enter');
   await page.locator('#part-purpose-crate').waitFor({ state: 'visible' });
+  assert.equal(await neighbor.evaluate((node) => node.getBoundingClientRect().height), neighborHeight);
   assert.match((await page.locator('#part-purpose-crate').textContent()) ?? '', /wooden box/);
   assert.equal(await page.locator('#part-material-crate').textContent(), 'Material: Wood.');
   assert.equal(await page.locator('#part-size-crate').textContent(), '48 × 48 px');

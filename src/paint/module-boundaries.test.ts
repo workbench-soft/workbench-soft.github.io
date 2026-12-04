@@ -35,7 +35,7 @@ describe('Paint module boundaries', () => {
       'scripts/paint-browser-storage.mjs',
     ];
     for (const [directory, pattern] of [
-      ['src/paint/', /^model-(download|weight|disk|runtime-(cache|integrity|storage|cancellation))[-.]/],
+      ['src/paint/', /^model-(download|weight|disk|runtime-(cache|integrity|storage|cancellation|progress))[-.]/],
       ['scripts/', /^paint-model-cache-benchmark.*\.mjs$/],
     ] as const) {
       for (const name of readdirSync(new URL('../../' + directory, import.meta.url))) {

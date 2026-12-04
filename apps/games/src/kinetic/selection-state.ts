@@ -3,6 +3,7 @@ import { locked } from '../shared/machine-levels.ts';
 export type SelectionState = { selected: string; selectedIds?: Set<string> };
 const versions = new WeakMap<SelectionState, number>();
 export const selectionVersion = (s: SelectionState) => versions.get(s) ?? 0;
+export const selectionEpoch = selectionVersion;
 
 export function selectionIds(s: SelectionState): string[] {
   if (!s.selected) return [];

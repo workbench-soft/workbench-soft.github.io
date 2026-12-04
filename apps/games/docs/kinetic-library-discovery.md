@@ -67,7 +67,19 @@ The **Kinetic library profile** workflow runs the deployed baseline before build
 
 The default remains keyed, nonvirtualized rendering. Before acceptance, compare the deployed baseline and candidate on the same hosted browser, including the synthetic supplement. A repeatable actual-library input-to-paint p95 above 100ms, or an individual synchronous synthetic mount/layout above 50ms, warrants investigation. These are review thresholds, not flaky timing assertions. Do not add virtualization solely from a synthetic result: first identify whether indexing, reconciliation, layout, icons or another workload causes the delay. Any future virtualization must preserve native keyboard discovery and a usable accessible alternative.
 
-No local Chromium binary is available in this execution workspace. Browser timings and screenshots must therefore be recorded from hosted acceptance; this document does not claim those measurements have passed before that run.
+No local Chromium binary is available in this execution workspace; browser evidence comes from hosted acceptance. The first [profile run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47341125305) passed on PR head `f1c5496`, using Chromium 159.0.8154.6. Its deployed baseline was `07bd79f`, and its candidate CI merge marker was `3440a6e`.
+
+| First measured result                         | Deployed baseline |   Candidate |
+| --------------------------------------------- | ----------------: | ----------: |
+| Actual kinds / mounted DOM elements           |       125 / 1,042 | 125 / 1,794 |
+| Actual input-to-paint median                  |            23.8ms |      24.3ms |
+| Actual input-to-paint p95                     |            25.6ms |      25.7ms |
+| Actual input-to-paint maximum                 |            30.2ms |      29.1ms |
+| Placement-to-stock paint, including transport |          121.13ms |    131.54ms |
+| Synthetic 256-replica DOM elements            |             2,096 |       3,632 |
+| Synthetic synchronous mount/layout            |            17.2ms |      27.9ms |
+
+The added descriptions increase DOM size, while the actual query p95 changes by 0.1ms and stays well below the review threshold. The synthetic layout result is also below its threshold. These results support retaining keyed, nonvirtualized controls. Artifact `15843143451` was downloaded and checked against SHA256 `82846d0fb65135057e4de79ab1657b06d74d2da1409988b2a95e4d558b2fa1ba`. This is preceding-head evidence when later parent integration runs exist; final acceptance still uses the latest required checks and screenshots.
 
 ## Acceptance coverage
 

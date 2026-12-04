@@ -5,8 +5,9 @@ import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
 import { matchesEditBase } from './machine-edit-base.ts';
 import { applyTranslateParts, TRANSLATE_PARTS } from './machine-translate.ts';
-import { applyDeleteParts, applyInsertFragment } from './machine-fragment-apply.ts';
-import { DELETE_PARTS, INSERT_FRAGMENT } from './machine-fragment-command.ts';
+import { applyInsertFragment } from './machine-fragment-apply.ts';
+import { INSERT_FRAGMENT } from './machine-fragment-command.ts';
+import { applyGroupAction, isGroupActionType } from './machine-group-actions.ts';
 
 export type Command = {
   t: string;
@@ -14,6 +15,7 @@ export type Command = {
   base?: Part;
   bases?: Part[];
   fragment?: Blueprint;
+  ids?: string[];
   dx?: number;
   dy?: number;
   id?: string;
@@ -35,8 +37,8 @@ export function applyEdit(
   msg: Command,
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
+  if (isGroupActionType(msg.t)) return applyGroupAction(design, level, msg, makeId);
   if (msg.t === TRANSLATE_PARTS) return applyTranslateParts(design, level, msg);
-  if (msg.t === DELETE_PARTS) return applyDeleteParts(design, msg);
   if (msg.t === INSERT_FRAGMENT) return applyInsertFragment(design, level, msg);
   const parts = design.parts;
   const links = design.links;
