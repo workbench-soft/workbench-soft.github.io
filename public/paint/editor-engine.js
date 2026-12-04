@@ -25,7 +25,12 @@ import { validText } from './modules/text-metadata.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
-import { createDocumentRevisions, createLayerFactory, hasLayerRoom, countRetainedLayerPixels } from './modules/document-model.js';
+import {
+  createDocumentRevisions,
+  createLayerFactory,
+  hasLayerRoom,
+  countRetainedLayerPixels,
+} from './modules/document-model.js';
 import { createHistory } from './modules/history.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
