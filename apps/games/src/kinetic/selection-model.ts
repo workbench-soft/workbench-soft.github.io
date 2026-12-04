@@ -57,6 +57,12 @@ function movement(part: Part, links: readonly Link[]): string {
   }
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
+  if (p.clutchTorque !== undefined)
+    return (
+      'Friction clutch · ' +
+      (part.clutchTorque ?? p.clutchTorque) +
+      ' N m per belt at clutch shaft · HIGH engages, LOW releases'
+    );
   if (p.clutch) return 'Clutch · high engages, low releases';
   if (p.transmission && p.drive !== undefined) {
     const speed = part.driveSpeed ?? p.drive;

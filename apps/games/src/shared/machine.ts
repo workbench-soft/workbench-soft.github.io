@@ -23,6 +23,7 @@ export type Part = {
   winchSpeed?: number;
   winchForce?: number;
   winchMinimum?: number;
+  clutchTorque?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
