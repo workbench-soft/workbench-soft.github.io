@@ -277,3 +277,16 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
   Store reproducible reports and update the audio guide, changelog and W08 ledger.
   Physical listening, native OS interruptions and actual assistive-technology
   checks remain explicit human acceptance; unrelated W08 art work is unchanged.
+
+### 2026-12-04 W08/V03: production acceptance network guards
+
+- Production acceptance on release `f5c6784d` passed Firefox and WebKit.
+  Chromium observed an analytics request reaching the safe fallback before the
+  injected meta policy; that disproved the policy-first timing assertion.
+- Install test network guards before navigation, including parser/preload traffic.
+  Preserve actual application responses, strict production TLS and Firefox's
+  service-worker offline recovery. Keep content security policy as an additional
+  layer and report which guard blocks a request.
+- Verify zero upstream telemetry with a controlled parser/preload fixture, then
+  repeat the browser and exact-source production gates. Keep the completion
+  release unverified until all three production engine reports pass.
