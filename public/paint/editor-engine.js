@@ -22,7 +22,7 @@ import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
-import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
+import { createTextBoundsCache, renderTextRaster } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
 import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
@@ -1550,17 +1550,7 @@ function liftSelection(cut) {
   say(cut ? 'Object lifted and background repaired. Drag to move.' : 'Object copied to its own layer.');
 }
 function textCanvas(metadata) {
-  const canvas = makeCanvas();
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const c = canvas.getContext('2d');
-  c.translate(metadata.x, metadata.y);
-  if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
-  else c.scale(metadata.sx, metadata.sy);
-  c.font = textFont(metadata);
-  c.fillStyle = metadata.color;
-  c.textBaseline = 'top';
-  metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
+  const canvas = renderTextRaster(makeCanvas, image.width, image.height, metadata);
   textBounds.remember(canvas, metadata);
   return canvas;
 }
