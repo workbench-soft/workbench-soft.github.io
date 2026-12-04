@@ -67,7 +67,9 @@
   color: #c6f3d0;
   font-variant-numeric: tabular-nums;
 }
-.run-options > summary:focus-visible {
+.run-options > summary:focus-visible,
+.run-options-panel:focus-visible,
+#run-clock:focus-visible {
   outline: 3px solid #a9f3ba;
   outline-offset: 2px;
 }

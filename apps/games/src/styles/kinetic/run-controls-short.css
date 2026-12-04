@@ -18,9 +18,12 @@
     width: 44px;
     padding-inline: 2px;
   }
+  .studio-layout[data-layout='compact'] .transport-main {
+    gap: 2px;
+  }
   .studio-layout[data-layout='compact'] .run-options > summary {
-    width: 44px;
-    min-width: 44px;
+    width: 50px;
+    min-width: 50px;
     padding-inline: 2px;
     list-style: none;
   }

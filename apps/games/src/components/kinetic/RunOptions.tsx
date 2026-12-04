@@ -13,7 +13,8 @@ export function RunOptions({
   return (
     <details class="run-options" id="run-options" onToggle={onTiming}>
       <summary aria-label="Simulation speed and timing">{model.value}×</summary>
-      <div class="run-options-panel">
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Focus enables native keyboard scrolling of bounded timing details. */}
+      <section id="run-options-panel" class="run-options-panel" tabIndex={0} aria-label="Simulation timing">
         <label htmlFor="run-speed">Simulation speed</label>
         <select
           id="run-speed"
@@ -33,12 +34,13 @@ export function RunOptions({
           <option value="2">2× · Double speed</option>
         </select>
         <p id="run-speed-help">{model.speedReason || 'Physics stays at 60 fixed steps per second of simulation.'}</p>
-        <output id="run-clock" aria-label="Simulation timing" aria-live="off"></output>
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard focus reveals the complete clock inside the short scrolling panel. */}
+        <output id="run-clock" tabIndex={0} aria-label="Simulation timing" aria-live="off"></output>
         <p>
           Step advances 1/60 second while paused. Runs end at 120 active or simulated seconds. Reset returns to editing
           at 1× speed.
         </p>
-      </div>
+      </section>
     </details>
   );
 }
