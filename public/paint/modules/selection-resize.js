@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/selection-resize.ts. Do not edit directly.
 import { unionRegion } from './dirty-region.js';
 
 export function resizeDirtyRegion(original, previous, next, width, height) {
@@ -9,8 +10,6 @@ export function resizeDirtyRegion(original, previous, next, width, height) {
   return { x, y, w: right - x, h: bottom - y };
 }
 
-// The original layer is immutable during the gesture (copy-on-write).
-// Rebuild only the dirty rectangle, not a full-canvas ImageData on every move.
 export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   const { sourceCanvas, bounds, target, pixels, stencil } = gesture;
   const region = resizeDirtyRegion(bounds, target, next, sourceCanvas.width, sourceCanvas.height);
@@ -22,7 +21,6 @@ export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(x, y, w, h);
   ctx.drawImage(sourceCanvas, x, y, w, h, x, y, w, h);
-  // Recombining a feathered cut with source-over cannot reproduce its original alpha.
   const unchanged = next.x === bounds.x && next.y === bounds.y && next.w === bounds.w && next.h === bounds.h;
   if (!unchanged) {
     ctx.globalCompositeOperation = 'destination-out';

@@ -12,6 +12,7 @@ for (const module of [
   'raster-surface',
   'dirty-region',
   'transform-region',
+  'selection-resize',
   'keyboard-transform',
   'clone-stamp',
   'drawing-paths',
