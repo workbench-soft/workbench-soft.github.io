@@ -108,9 +108,9 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
   inertia, reduced motion, explicit drag cancellation and refused-send restore;
   opt-in gear/rack spacing with matching placement/drag/ghost calculations.
 - Baseline `59d5632697c4cb427a5e0554377c498547a6296f`: 250 files / 1,784 tests.
-  Local implementation checks: 257 files / 1,819 tests, lint, client/Worker types,
+  Hosted implementation checks: 258 files / 1,821 tests, lint, client/Worker types,
   architecture and build passed. No dependencies, protocols or save migrations.
-- Initial Kinetic script gzip: 107,746 → 110,643 bytes (+2,897, 2.69%);
+- Initial Kinetic script gzip: 107,746 → 110,650 bytes (+2,904, 2.70%);
   the mechanical snap model at 240 anchors measured 0.0323 ms median /
   0.0598 ms p95 in Node 24.22.3. No real-device latency claim.
 - Browser and production acceptance remain pending until the scoped PR's

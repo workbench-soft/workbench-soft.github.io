@@ -33,7 +33,7 @@ link creation and edit acceptance remain server-authoritative.
 
 ### Mechanical spacing
 
-Enable **Snap gears and racks** beside the existing Grid snap setting. It is an
+Enable **Gear / rack snap** beside the existing Grid snap setting. It is an
 opt-in device preference and is not shared with the room. Grid snapping retains
 its existing default and off/12/24/48 settings.
 
@@ -60,10 +60,10 @@ real-device input latency result.
 
 The starting revision was `59d5632697c4cb427a5e0554377c498547a6296f`:
 250 test files / 1,784 tests passed and the production build succeeded.
-The implementation passes 257 files / 1,819 tests, lint, client/Worker types,
-architecture checks and the production build locally. The initial Kinetic
-script grows from 422,174 to 430,647 bytes; gzip grows from 107,746 to
-110,643 bytes (+2,897 bytes, 2.69%). Three.js remains lazy-loaded.
+The hosted Games checks pass 258 files / 1,821 tests, lint, client/Worker types,
+architecture checks and the production build. The local production build
+initial Kinetic script grows from 422,174 to 430,685 bytes; gzip grows from
+107,746 to 110,650 bytes (+2,904 bytes, 2.70%). Three.js remains lazy-loaded.
 No blueprint, mission, participant, progress, receipt or checkpoint schema changes.
 Old clients retain the existing single-part edit protocol and pose preconditions.
 
