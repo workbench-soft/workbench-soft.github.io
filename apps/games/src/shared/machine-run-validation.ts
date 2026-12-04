@@ -1,9 +1,10 @@
 import type { Blueprint, Link } from './machine.ts';
+import { weldRunIssue } from './machine-weld-rules.ts';
 import { physicsBudgetIssue } from './machine-resource-budget.ts';
 import { rackOccupied } from './machine-rack-rules.ts';
 import { circuitRunIssue } from './machine-circuit-validation.ts';
 import { springRunIssue } from './machine-spring-rules.ts';
-import { ropeBudget, springBudget, transmissionBudget } from './machine-inventory.ts';
+import { ropeBudget, springBudget, transmissionBudget, weldBudget } from './machine-inventory.ts';
 import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
 import {
@@ -35,6 +36,8 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
   if (level !== -1 && customWinch) return 'Custom winch settings are available only in the sandbox.';
   const circuitIssue = circuitRunIssue(design, level);
   if (circuitIssue) return circuitIssue;
+  const weldIssue = weldRunIssue(design, weldBudget(level));
+  if (weldIssue) return weldIssue;
   const springIssue = springRunIssue(design, springBudget(level));
   if (springIssue) return springIssue;
   const parts = new Map(design.parts.map((p) => [p.id, p]));
