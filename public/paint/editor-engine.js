@@ -1999,7 +1999,16 @@ function move(e, deferPreview = false) {
         geometry: dragGeometry,
         drawShape(gesture, point) {
           clearLayer();
-          shape(lc, gesture.kind, gesture.from ?? gesture.start, point, gesture, layer.width, layer.height, shapePoints);
+          shape(
+            lc,
+            gesture.kind,
+            gesture.from ?? gesture.start,
+            point,
+            gesture,
+            layer.width,
+            layer.height,
+            shapePoints,
+          );
         },
         cloneLine,
         freehandStroke,
