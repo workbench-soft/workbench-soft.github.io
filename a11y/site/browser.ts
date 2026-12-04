@@ -39,6 +39,7 @@ export function sitePage(colorScheme: 'light' | 'dark', width: number) {
     boundary = undefined;
     if (!site || !browser) throw new Error('Site fixture is not ready');
     const context = await browser.newContext({
+      serviceWorkers: 'block',
       colorScheme,
       reducedMotion: 'reduce',
       viewport: { width, height: 900 },

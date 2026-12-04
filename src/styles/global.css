@@ -1,9 +1,3 @@
-@property --spin {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
 :root {
   color-scheme: dark;
   --bg: #04060b;
@@ -80,8 +74,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-body::before {
-  content: '';
+.site-grid {
   position: fixed;
   inset: 0;
   z-index: -2;
@@ -94,11 +87,10 @@ body::before {
   mask-image: linear-gradient(#000 0 30%, rgb(0 0 0 / 0.35));
   opacity: 0.55;
 }
-body::after {
-  content: '';
+.site-grain {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -119,6 +111,8 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 p {
   text-wrap: pretty;
@@ -206,25 +200,10 @@ kbd {
   border-color: transparent;
   box-shadow: 0 10px 40px -10px rgb(92 242 255 / 0.7);
 }
-.btn.pri::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  border-radius: 14px;
-  background: conic-gradient(from var(--spin), var(--cyan), var(--violet), var(--lime), var(--cyan));
-  filter: blur(10px);
-  opacity: 0;
-  transition: opacity 0.3s;
-  animation: spin 3s linear infinite;
-}
-.btn.pri:hover::after {
-  opacity: 0.8;
-}
-@keyframes spin {
-  to {
-    --spin: 360deg;
-  }
+.btn.pri:hover {
+  box-shadow:
+    0 0 28px -6px var(--cyan),
+    0 10px 40px -10px var(--violet);
 }
 
 .kbtn {
@@ -277,27 +256,14 @@ h2 {
   margin: 0 0 48px;
 }
 
-/* Light that follows the pointer. */
+/* Hover light stays outside the readable surface. */
 .spot {
   position: relative;
   isolation: isolate;
+  transition: box-shadow 0.3s;
 }
-.spot::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    var(--glow, rgb(92 242 255 / 0.1)),
-    transparent 60%
-  );
-}
-.spot:hover::before {
-  opacity: 1;
+.spot:hover {
+  box-shadow: 0 0 28px var(--glow, rgb(92 242 255 / 0.1));
 }
 
 /* Reveal: the scroll position drives it where the browser can, a script elsewhere. */

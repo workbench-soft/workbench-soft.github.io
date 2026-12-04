@@ -37,3 +37,21 @@ describe('Public site navigation in dark mode at 390px', () => {
     for await (const state of navigationStates(page)) await expect.soft(state).toBeAccessible();
   });
 });
+
+describe('Public site navigation in light mode at 520px', () => {
+  const open = sitePage('light', 520);
+  it('is accessible', async () => {
+    const { page } = await open('/es/');
+    await expect(page).toBeAccessible();
+    for await (const state of navigationStates(page)) await expect.soft(state).toBeAccessible();
+  });
+});
+
+describe('Public site navigation in dark mode at 520px', () => {
+  const open = sitePage('dark', 520);
+  it('is accessible', async () => {
+    const { page } = await open('/es/');
+    await expect(page).toBeAccessible();
+    for await (const state of navigationStates(page)) await expect.soft(state).toBeAccessible();
+  });
+});

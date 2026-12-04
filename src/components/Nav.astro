@@ -182,13 +182,15 @@ const links = [
   }
   @media (max-width: 640px) {
     .label, .kbtn[data-palette] kbd { display: none; }
+    .wrap { gap: 10px; }
+    .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .games, .lang { margin-left: 0; }
+    .brand, .sections, .lang { flex-shrink: 0; }
+    .games { min-width: 0; }
+    .games summary { white-space: normal; overflow-wrap: anywhere; hyphens: auto; line-height: 1.25; }
+    .games summary svg { flex: none; }
     /* A list hung from its button ran off the left edge, so on a phone it spans the screen under the header. */
     .games ul, .sections ul { position: fixed; top: 72px; left: var(--gutter); right: var(--gutter); min-width: 0; }
-  }
-  /* Phones from 320 px: the mark stands for the name, so the language button stays on screen. */
-  @media (max-width: 480px) {
-    .wrap { gap: 14px; }
-    .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 360px) {
     .wrap { padding-inline: 8px; }

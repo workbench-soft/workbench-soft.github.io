@@ -123,3 +123,17 @@ records its immutable release proof. All 365 normal files and 2,445 tests pass.
 Complete discovery and the remaining standalone/published/local React behavior
 runs still require a green final-head result. Process termination now receives an
 explicit diagnostic instead of looking like a completed review result.
+
+Run 47441492385 again passed the four dedicated standalone audits. The original
+room-controls program then exposed a stale expected home-link name; it now
+checks the visible studio brand and its actual home URL. Service run 47441492402
+also found that sequential requests could refill the edit quota before testing
+its limit. The fixture now sends one finite concurrent burst for a fresh member
+and verifies that HTTP and socket edits share the same real quota. All 44 Worker
+tests pass locally, including the complete oversized-upload response. Owned
+browser contexts block service workers so all fixture traffic stays observable.
+
+Complete source discovery still fails: official 0.1.7 reaches its 180-second
+bound, and the unreleased candidate was terminated by signal 9. These are
+incomplete checks, not successful classification results. Full browser programs,
+discovery, main checks and deployment remain pending.

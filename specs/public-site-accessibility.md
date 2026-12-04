@@ -93,9 +93,9 @@ other applications or native platforms in the repository.
 
 ## Current status
 
-The candidate contains 20 independent browser suites: navigation, projects,
+The candidate contains 22 independent browser suites: navigation, projects,
 palette, contact and public routes, each in light/dark mode at desktop/narrow
-width. The route matrix covers every supported locale, localized content
+width, plus two intermediate-width Spanish navigation cases. The route matrix covers every supported locale, localized content
 templates, all application detail pages and the astrology/404 presentations.
 The harness serves the actual production build and preserves JSON audit results
 and screenshots on failure. FormSubmit requests are intercepted, their complete
@@ -121,6 +121,15 @@ These repairs still require the next hosted scan in every supported theme and
 width. The latest Paint fixes are integrated without removing its tests or gates.
 No public-site accessibility acceptance is claimed until those exact-revision
 checks and the merged-main deployment are verified.
+
+Hosted run 47441677713 reached later interaction states. It found language-code
+name mismatches, weak selected-result captions, an astrology button background
+overridden by the shared button style, and long translated text outside its
+painted surface. The follow-up retains every audit and repairs those production
+styles. Decorative paint must remain behind readable surfaces; hover decoration
+must not change the background under the text. Failure evidence also records
+text rectangles and ancestor styles, so unresolved scanner findings can be
+distinguished from actual clipping without weakening the matcher.
 
 ## Follow-up on the production hero
 

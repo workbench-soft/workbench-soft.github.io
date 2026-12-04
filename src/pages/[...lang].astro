@@ -51,15 +51,6 @@ const t = ui(lang);
 </Base>
 
 <script>
-  // Light follows the pointer over cards and feature tiles.
-  document.addEventListener("pointermove", (e) => {
-    const el = (e.target as Element).closest<HTMLElement>(".spot");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-
   // Browsers without scroll timelines reveal blocks through an observer.
   if (typeof IntersectionObserver !== "undefined" && !CSS.supports("animation-timeline: view()")) {
     const io = new IntersectionObserver(

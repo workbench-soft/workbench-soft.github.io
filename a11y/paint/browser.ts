@@ -42,7 +42,12 @@ export function paintPage(colorScheme: 'light' | 'dark', width = 1280) {
   return async () => {
     await context?.close();
     if (!browser || !server) throw new Error('Paint fixture is not ready');
-    context = await browser.newContext({ colorScheme, reducedMotion: 'reduce', viewport: { width, height: 900 } });
+    context = await browser.newContext({
+      colorScheme,
+      serviceWorkers: 'block',
+      reducedMotion: 'reduce',
+      viewport: { width, height: 900 },
+    });
     const page = await context.newPage();
     page.setDefaultTimeout(15_000);
     await guardBrowser(context, page, server.url, errors);
