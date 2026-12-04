@@ -1,0 +1,92 @@
+.part {
+  font-size: 12px;
+}
+.part small {
+  font-size: 12px;
+  letter-spacing: normal;
+}
+.part:disabled {
+  opacity: 1;
+  color: #a9b9ca;
+  background: #202b39;
+  border-color: #405064;
+}
+.part:disabled svg {
+  opacity: 0.55;
+}
+.part[aria-pressed='true'] {
+  border-color: #a9f3ba;
+}
+.part-info {
+  position: relative;
+  min-width: 0;
+}
+.part-info summary {
+  min-height: 44px;
+  margin-right: 48px;
+  padding: 12px 2px;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  color: #dbe7f1;
+  font-size: 12px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.part-info summary:focus-visible,
+.library-filter select:focus-visible,
+.available-filter input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+.part-info .part-favorite {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  min-height: 44px;
+  padding: 6px;
+}
+.part-info p {
+  margin: 8px 0;
+  color: #d0dce7;
+  overflow-wrap: anywhere;
+}
+.library-filter p,
+.library-availability-help {
+  margin: 0 0 6px;
+  color: #b8c8d8;
+  font-size: 11px;
+}
+.library-results {
+  display: block;
+  margin-bottom: 8px;
+  color: #d0dce7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.library-filter input::placeholder {
+  color: #b8c8d8;
+  opacity: 1;
+}
+@container panel (max-width: 219px) {
+  .part-info summary {
+    margin-right: 0;
+  }
+  .part-info .part-favorite {
+    position: static;
+    width: 100%;
+    margin-top: 3px;
+  }
+}
+@media (forced-colors: active) {
+  .part:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .part-info summary {
+    border-color: ButtonText;
+  }
+  .part[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

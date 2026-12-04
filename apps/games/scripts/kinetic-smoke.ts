@@ -29,6 +29,7 @@ import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
+import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -68,6 +69,7 @@ try {
   await groupSmoke(a, b);
   await historySmoke(a);
   await fragmentSmoke(a);
+  await libraryDiscoverySmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
