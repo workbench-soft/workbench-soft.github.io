@@ -36,6 +36,7 @@ describe('Kinetic implicit ports v1', () => {
     ]);
     expect(partPorts('ball')).toEqual([
       { id: 'rope-load', channel: 'rope', direction: 'load', capacity: LIMIT, offsetX: 0 },
+      { id: 'weld-load', channel: 'weld', direction: 'bidirectional', capacity: 1 },
       { id: 'spring', channel: 'spring', direction: 'bidirectional', capacity: LIMIT },
     ]);
   });
