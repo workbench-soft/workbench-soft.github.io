@@ -17,6 +17,7 @@ for (const module of [
   'raster-surface',
   'recovery-encoder',
   'recovery-pixel-budget',
+  'recovery-drafts',
   'raster-transform-source',
   'raster-transform',
   'inpaint-mask',
