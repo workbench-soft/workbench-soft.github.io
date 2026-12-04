@@ -10,6 +10,7 @@ import { completedGoals } from './machine-objectives.ts';
 import { physicsResourceUsage } from './machine-physics-resources.ts';
 import { physicsCombinedEpisodeTrace, physicsEpisodeTrace } from './machine-physics-events.ts';
 import { requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
+import { requiresPowerEvidence } from './machine-power-trace.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
@@ -43,8 +44,9 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
     tick++;
     won = advanceRun(live, design, id);
   }
-  const trace = puzzle.level.goals.some((goal) => requiresLowSignalEvidence(goal.evidence))
-    ? physicsCombinedEpisodeTrace(live)
+  const power = puzzle.level.goals.some((goal) => requiresPowerEvidence(goal.evidence));
+  const trace = power || puzzle.level.goals.some((goal) => requiresLowSignalEvidence(goal.evidence))
+    ? physicsCombinedEpisodeTrace(live, power)
     : physicsEpisodeTrace(live);
   return {
     ...contract,
