@@ -32,9 +32,9 @@ require returning to a single selected part.
 
 ## Confirmation, selection and Undo
 
-Each accepted group action is one room transaction, one revision and one history
-step. Use Undo or Redo in the editor bar or Inspector to reverse the complete
-operation. Undoing deletion restores all removed parts and incident links with
+In a shared room, each accepted group action is one transaction, one revision and
+one author-history step. Use Undo or Redo in the editor bar or Inspector to reverse
+the complete operation. Undoing deletion restores all removed parts and incident links with
 their original IDs, order, settings and rest lengths. Redoing duplication restores
 the same copied IDs and connections rather than creating another set.
 

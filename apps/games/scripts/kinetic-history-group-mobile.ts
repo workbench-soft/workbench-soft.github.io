@@ -36,7 +36,10 @@ export async function historyGroupMobile(page: Page, watches: HistoryWatch[], id
       await control.scrollIntoViewIfNeeded();
       await visibleControl(page, control);
       const box = await control.boundingBox();
-      assert.ok(box && box.width >= 44 && box.height >= 44, 'Group actions have 44px touch targets');
+      assert.ok(
+        box && box.width >= 44 && box.height >= 44,
+        `${id} must have a 44px touch target: ${JSON.stringify({ width, height, box })}`,
+      );
       assert.equal(await control.isEnabled(), true);
     }
     if (width <= 850) {
