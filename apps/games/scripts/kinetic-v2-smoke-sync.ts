@@ -2,8 +2,12 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { decodePersonalCredit } from '../src/kinetic/personal-credit-client.ts';
 import { roomEndpoint } from '../src/kinetic/room-address.ts';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 
-export const v2Saved = (page: Page) => page.locator('#save-status[data-status="saved"]').waitFor();
+export async function v2Saved(page: Page) {
+  await openPanel(page, 'inspector');
+  await page.locator('#save-status[data-status="saved"]').waitFor();
+}
 
 // Arm before the action; a rendered room snapshot can precede its credit refresh.
 export async function v2Credits(pages: Page[], action: () => Promise<unknown>) {
