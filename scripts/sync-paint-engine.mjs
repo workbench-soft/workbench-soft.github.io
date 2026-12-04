@@ -49,6 +49,7 @@ for (const module of [
   'recovery-transaction',
   'drawing-gesture',
   'gesture-finalization',
+  'gesture-preview',
   'transform-lifecycle',
   'transform-frame',
   'document-lifecycle',
