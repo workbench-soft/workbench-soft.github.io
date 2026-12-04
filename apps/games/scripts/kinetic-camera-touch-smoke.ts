@@ -9,6 +9,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
       dispatchTouch(session, type, points);
     console.log('Camera touch: three-finger placement suppression and resumed pinch');
     await fitPart(a, driver);
+    await a.locator('#zoom-out').click({ clickCount: 2 });
     await a.locator('[data-kind="ball"]').click();
     const center = await boardCentre(a);
     const first = { id: 1, x: center.x - 45, y: center.y + 60 };
@@ -21,8 +22,8 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     await send('touchMove', [first, second]);
     const before = await renderedBoard(a);
     await send('touchMove', [
-      { ...first, x: first.x - 30 },
-      { ...second, x: second.x + 45 },
+      { ...first, x: first.x - 35 },
+      { ...second, x: second.x + 35 },
     ]);
     assert.notEqual(await renderedBoard(a), before, 'The remaining pair still zooms after a third finger lifts');
     await send('touchEnd');
