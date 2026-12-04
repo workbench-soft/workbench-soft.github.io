@@ -2,7 +2,7 @@ import { h, render } from 'preact';
 import { ConnectAction, DisconnectAction, ConnectionMetrics } from '../components/kinetic/ConnectionControls.tsx';
 import { connectionModel } from './connection-model.ts';
 import type { EditorState } from './state.ts';
-import { connectPart } from './actions.ts';
+import { connectPart } from './connection-actions.ts';
 import { el } from './dom.ts';
 
 const rendered = new WeakMap<EditorState, string>();

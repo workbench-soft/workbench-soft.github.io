@@ -1,0 +1,20 @@
+.tools .view-options {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 4px;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  background: #263544;
+  color: #edf1f7;
+  font: inherit;
+}
+.tools .view-options option {
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .tools button {
+    padding-inline: 7px;
+  }
+}

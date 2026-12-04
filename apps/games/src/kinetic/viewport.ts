@@ -1,16 +1,30 @@
 import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
 import { unproject } from './camera.ts';
+import { getLevel } from '../shared/machine-levels.ts';
+import { cancelPointers } from './pointer-edit.ts';
+import { fitCamera, sceneBounds, resizeCamera, MIN_VIEW_SCALE, MAX_VIEW_SCALE } from './viewport-fit.ts';
 
-export function fit(s: EditorState) {
-  s.scale = Math.min(1, s.width / 960, s.height / 620);
-  s.ox = (s.width - 960 * s.scale) / 2;
-  s.oy = (s.height - 620 * s.scale) / 2;
+export function fit(s: EditorState, selection = false) {
+  const parts = [...s.current.values()].filter((part) => !selection || part.id === s.selected);
+  if (selection && !parts.length) return false;
+  const goals = selection ? [] : (getLevel(s.level)?.goals ?? []);
+  const view = fitCamera(sceneBounds(parts, goals, s.orbit ? s : undefined), s.width, s.height);
+  Object.assign(s, { scale: view.scale, ox: view.ox, oy: view.oy, velocity: { x: 0, y: 0 } });
+  s.invalidate();
+  return view.limited;
+}
+
+export function resetView(s: EditorState) {
+  s.yaw = 0.32;
+  s.pitch = 0.38;
+  const view = fitCamera(sceneBounds([], [], s.orbit ? s : undefined), s.width, s.height, 1);
+  Object.assign(s, { scale: view.scale, ox: view.ox, oy: view.oy, velocity: { x: 0, y: 0 } });
   s.invalidate();
 }
 
 export function zoom(s: EditorState, amount: number, x = s.width / 2, y = s.height / 2) {
-  const next = Math.max(0.15, Math.min(3, s.scale * amount));
+  const next = Math.max(MIN_VIEW_SCALE, Math.min(MAX_VIEW_SCALE, s.scale * amount));
   s.ox = x - ((x - s.ox) / s.scale) * next;
   s.oy = y - ((y - s.oy) / s.scale) * next;
   s.scale = next;
@@ -40,14 +54,17 @@ export function hit(s: EditorState, x: number, y: number) {
 export function bindViewport(s: EditorState) {
   let initial = true;
   new ResizeObserver(() => {
-    s.width = Math.max(1, s.board.clientWidth);
-    s.height = Math.max(1, s.board.clientHeight);
+    const width = Math.max(1, s.board.clientWidth);
+    const height = Math.max(1, s.board.clientHeight);
+    if (!initial && (width !== s.width || height !== s.height))
+      cancelPointers(s, 'Move cancelled because the workbench resized.');
+    Object.assign(s, resizeCamera(s, width, height), { width, height });
     const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(6_000_000 / (s.width * s.height)));
     s.board.width = Math.round(s.width * dpr);
     s.board.height = Math.round(s.height * dpr);
     if (initial) {
       initial = false;
-      fit(s);
+      resetView(s);
     }
     s.invalidate();
   }).observe(s.board);

@@ -20,6 +20,7 @@ import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
 import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
+import { cancelPointers } from './pointer-edit.ts';
 
 export function inspector(s: EditorState) {
   updateSelection(s, (id) => {
@@ -47,6 +48,7 @@ export function inspector(s: EditorState) {
 }
 
 export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
+  cancelPointers(s);
   s.tool = next;
   s.placement = kind;
   s.firstLink = '';
