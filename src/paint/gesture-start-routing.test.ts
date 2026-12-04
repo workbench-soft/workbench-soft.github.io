@@ -57,14 +57,14 @@ describe('Paint gesture start routing', () => {
     expect(shouldStartPan('brush', false, 0, true)).toBe(false);
   });
 
-  it('keeps standalone runtime synchronized with TypeScript', () => {
-    const source = readFileSync(new URL('./engine/gesture-start-routing.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(
-      new URL('../../public/paint/modules/gesture-start-routing.js', import.meta.url),
-      'utf8',
-    );
-    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-    expect(compile(runtime)).toBe(compile(source));
-  });
+  it.each(['gesture-start-routing', 'gesture-input-start', 'mask-input-start'])(
+    'keeps %s runtime synchronized',
+    (name) => {
+      const source = readFileSync(new URL(`./engine/${name}.ts`, import.meta.url), 'utf8');
+      const runtime = readFileSync(new URL(`../../public/paint/modules/${name}.js`, import.meta.url), 'utf8');
+      const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+      const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+      expect(compile(runtime)).toBe(compile(source));
+    },
+  );
 });
