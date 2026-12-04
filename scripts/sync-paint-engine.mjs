@@ -6,6 +6,8 @@ for (const module of [
   'history',
   'gesture-queue',
   'layer-stack',
+  'layer-transform',
+  'transform-geometry',
   'document-model',
   'raster-surface',
   'dirty-region',
