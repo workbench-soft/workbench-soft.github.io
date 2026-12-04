@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Kinetic electricity, pneumatics and fields** regulated compressors,
+  venting valves and force-limited pistons join magnetic repellers,
+  buoyant balloons and a pulse button. Ten new missions teach these
+  mechanisms, with readable pressure and signal state in 2D and 3D.
+  Existing blueprints survive the physics upgrade; incompatible active
+  runs restart. Electrical logic missions now reject direct-power bypasses.
+
 - **Kinetic reversible winch** a new cable winch pays out on low input and
   reels in on high input, with bounded force and a native maximum cable
   length. Its two-stage teaching mission requires lowering and retrieving
