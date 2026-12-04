@@ -1,16 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
-import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
-import { shouldStartTransform } from '../paint/engine/transform-lifecycle';
-import { translationRegion } from '../../public/paint/modules/transform-region.js';
-import { drawRasterTransform } from '../../public/paint/modules/raster-transform.js';
-import { composeAffine, createRasterTransformCache } from '../../public/paint/modules/raster-transform-source.js';
-import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
-
-const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
-const source = engine.slice(engine.indexOf('function getSnapTargets('), engine.indexOf('function clearLayer('));
+import { createRasterTransformCache } from '../paint/engine/raster-transform-source';
+import { updateLayerTransform } from '../paint/engine/transform-update';
 
 function layer(id: number, alpha: number) {
   return {
@@ -44,8 +37,8 @@ describe('Move tool drag regression', () => {
   });
 
   it('draws the original layer pixels with the translation matrix on every drag preview', () => {
-    const original = {};
-    const output = {};
+    const original = {} as HTMLCanvasElement;
+    const output = {} as HTMLCanvasElement;
     const before = { layers: [{ id: 2, canvas: original, text: null }] };
     const ctx = {
       canvas: { width: 100, height: 100 },
@@ -58,43 +51,60 @@ describe('Move tool drag regression', () => {
     };
     const prepareEdit = vi.fn(() => before);
     const renderDocument = vi.fn();
-    const { moveTransform } = runInNewContext(source + '({ moveTransform });', {
-      activeId: 2,
-      image: { width: 100, height: 100 },
+    const ports = {
+      activeId: () => 2,
+      activeCanvas: () => output,
+      context: () => ctx as unknown as CanvasRenderingContext2D,
+      width: 100,
+      height: 100,
       zoom: 1,
-      transformGeometry,
-      shouldStartTransform,
-      translationRegion,
-      drawRasterTransform,
-      composeAffine,
-      rasterTransforms: createRasterTransformCache(),
-      activeLayer: () => ({ canvas: output }),
-      snapBounds,
-      snapTargets,
-      advancedValue: () => false,
-      alignment: { guides: vi.fn() },
+      snap: (bounds: { x: number; y: number; w: number; h: number }) => bounds,
+      guides: vi.fn(),
+      extract: () => null,
       prepareEdit,
-      ctx,
+      rasterTransforms: createRasterTransformCache(),
+      replaceText: vi.fn(),
       renderDocument,
-      refreshTransformFrame: vi.fn(),
-    });
+      refreshFrame: vi.fn(),
+      say: vi.fn(),
+    };
     const bounds = { x: 0, y: 0, w: 100, h: 100 };
-    const g = { layerId: 2, original: bounds, start: { x: 10, y: 10 }, handle: -1, sourceCanvas: original };
-    moveTransform(g, { x: 10, y: 10 }, false);
+    const g = {
+      layerId: 2,
+      original: bounds,
+      start: { x: 10, y: 10 },
+      handle: -1,
+      rotate: false,
+      sourceCanvas: original,
+    };
+    updateLayerTransform(g, { x: 10, y: 10 }, false, false, ports);
     expect(prepareEdit).not.toHaveBeenCalled();
-    moveTransform(g, { x: 30, y: 40 }, false);
+    updateLayerTransform(g, { x: 30, y: 40 }, false, false, ports);
     expect(ctx.transform).toHaveBeenLastCalledWith(1, 0, 0, 1, 20, 30);
     expect(ctx.drawImage).toHaveBeenLastCalledWith(original, 0, 0);
-    moveTransform(g, { x: 40, y: 20 }, false);
+    updateLayerTransform(g, { x: 40, y: 20 }, false, false, ports);
     expect(ctx.transform).toHaveBeenLastCalledWith(1, 0, 0, 1, 30, 10);
     expect(prepareEdit).toHaveBeenCalledTimes(1);
     expect(renderDocument).toHaveBeenCalledTimes(2);
+    updateLayerTransform(g, { x: 40, y: 20 }, false, false, ports);
+    expect(renderDocument).toHaveBeenCalledTimes(2);
+    updateLayerTransform(g, { x: 10, y: 10 }, false, false, ports);
+    expect(ctx.transform).toHaveBeenLastCalledWith(1, 0, 0, 1, 0, 0);
   });
 
   it('ignores a drag targeting a different layer', () => {
     const prepareEdit = vi.fn();
-    const { moveTransform } = runInNewContext(source + '({ moveTransform });', { activeId: 2, prepareEdit });
-    moveTransform({ layerId: 1 }, { x: 50, y: 50 }, false);
+    const g = { layerId: 1 } as Parameters<typeof updateLayerTransform>[0];
+    const ports = { activeId: () => 2, prepareEdit } as unknown as Parameters<typeof updateLayerTransform>[4];
+    updateLayerTransform(g, { x: 50, y: 50 }, false, false, ports);
     expect(prepareEdit).not.toHaveBeenCalled();
+  });
+
+  it('keeps the transform update runtime synchronized with TypeScript', () => {
+    const source = readFileSync(new URL('../paint/engine/transform-update.ts', import.meta.url), 'utf8');
+    const runtime = readFileSync(new URL('../../public/paint/modules/transform-update.js', import.meta.url), 'utf8');
+    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+    expect(compile(runtime)).toBe(compile(source));
   });
 });

@@ -50,6 +50,7 @@ for (const module of [
   'drawing-gesture',
   'gesture-finalization',
   'transform-lifecycle',
+  'transform-update',
   'transform-frame',
   'document-lifecycle',
   'project-history-loader',
