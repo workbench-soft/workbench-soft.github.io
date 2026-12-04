@@ -1,7 +1,10 @@
 // Permanent feature boundaries; every matching module inherits the physical-line budget.
+import { upscaleBudgetGroups } from './module-budget-upscale';
+
 export { budgetTrees } from './module-budget-trees';
 
 export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
+  ...upscaleBudgetGroups,
   [
     'src/paint',
     [
@@ -37,7 +40,6 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'gesture-finalization',
       'gesture-modifiers',
       'gesture-preview',
-      'neural-upscale-worker',
       'pointer-movement',
       'pointer-session',
       'project-',
