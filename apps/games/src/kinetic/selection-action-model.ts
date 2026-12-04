@@ -19,9 +19,9 @@ export function selectedEditableParts(s: Pick<EditorState, 'design' | 'selected'
 }
 
 export function selectionEditReason(s: EditorState, status?: SaveStatus) {
-  if (runBlocked(s)) return 'Wait for the saved simulation action before changing the selection.';
   if (!s.connected)
     return s.localSend ? 'Reopen the local project before changing parts.' : 'Reconnect before changing the selection.';
+  if (runBlocked(s)) return 'Wait for the saved simulation action before changing the selection.';
   if (s.phase !== 'edit') return 'Reset the simulation before changing parts.';
   if (s.localSend)
     return status === 'local-saved'

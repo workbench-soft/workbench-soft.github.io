@@ -33,4 +33,11 @@ describe('shared design and simulation action guards', () => {
     state.phase = 'edit';
     expect(partActionModel(state, 'saved').canChange).toBe(true);
   });
+  it('explains disconnection before a saved simulation outbox wait', () => {
+    const state = selectionActionState();
+    state.connected = false;
+    runClient(state).status = 'offline';
+    expect(historyModel(state, 'offline').status).toContain('Reconnect');
+    expect(selectionActionModel(state, 'offline').deleteReason).toContain('Reconnect');
+  });
 });

@@ -51,6 +51,7 @@ try {
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
+  await runControlSmoke(a);
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
   const partId = await initialPlacementSmoke(a, b);
   await selectionSmoke(a, b, partId);
@@ -71,7 +72,6 @@ try {
   await historySmoke(a);
   await fragmentSmoke(a);
   await libraryDiscoverySmoke(a);
-  await runControlSmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
