@@ -34,7 +34,7 @@ export async function fragmentProjectSmoke(source: Page) {
     const chain = await buildFragmentChain(page, [watch], 100, false);
     const original = page.url(),
       started = performance.now();
-    await page.locator('#view-options').selectOption('fit-scene');
+    await page.locator('#zoom-reset').click();
     await fragmentShot(page, '100-part-chain');
     const backup = await fragmentBackupRoundTrip(page, '100-part spring chain');
     await fragmentReady(page, watch);

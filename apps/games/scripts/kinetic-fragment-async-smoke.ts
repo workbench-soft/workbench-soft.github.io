@@ -62,7 +62,7 @@ export async function fragmentAsyncSmoke(
     assert.equal(watches[0].commands.length, sent, name + ' cancels the asynchronous mutation');
     assert.deepEqual(historyState(watches[0]).design, beforeRelease.design);
     if (name === 'phase') {
-      await a.locator('.selection-actions[aria-busy="false"]').waitFor({ state: 'attached' });
+      await a.locator('.selection-action-grid[aria-busy="false"]').waitFor({ state: 'attached' });
       await a
         .locator('#selection-edit-note')
         .filter({ hasText: 'Reset the simulation' })

@@ -5,6 +5,7 @@ import { emptyFragmentWorkshop } from './kinetic-fragment-fixture-support.ts';
 import { fragmentReady, fragmentShot } from './kinetic-fragment-support.ts';
 import { buildFragmentChain, normalizedChain } from './kinetic-fragment-chain.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
+import { fragmentTab } from './kinetic-fragment-keyboard-support.ts';
 
 export async function fragmentConstructionSmoke(source: Page) {
   const browser = source.context().browser()!;
@@ -27,7 +28,11 @@ export async function fragmentConstructionSmoke(source: Page) {
           (index ? 'native touch controls' : 'only native keyboard navigation'),
       );
       designs.push(normalizedChain(await buildFragmentChain(page, [watch], 30, index === 0)));
-      await page.locator('#view-options').selectOption('fit-scene');
+      if (index) await page.locator('#zoom-reset').tap();
+      else {
+        await fragmentTab(page, '#zoom-reset');
+        await page.keyboard.press('Enter');
+      }
       await fragmentShot(page, index ? '30-parts-touch' : '30-parts-keyboard');
       await accessibilitySmoke([page]);
       assert.deepEqual(watch.rejected, []);
