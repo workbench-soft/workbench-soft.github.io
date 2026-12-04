@@ -26,6 +26,28 @@ describe('Paint module boundaries', () => {
     }
   });
 
+  it('keeps cache tests, fixtures, contracts and benchmarks within the 100-line budget', () => {
+    const paths = [
+      'src/paint/model-cache.test.ts',
+      'src/paint/engine/model-cache-types.ts',
+      'src/paint/engine/model-download.ts',
+      'scripts/paint-browser-model-cache.mjs',
+      'scripts/paint-browser-storage.mjs',
+    ];
+    for (const [directory, pattern] of [
+      ['src/paint/', /^model-(download|weight|disk|runtime-(cache|integrity|storage|cancellation))[-.]/],
+      ['scripts/', /^paint-model-cache-benchmark.*\.mjs$/],
+    ] as const) {
+      for (const name of readdirSync(new URL('../../' + directory, import.meta.url))) {
+        if (pattern.test(name)) paths.push(directory + name);
+      }
+    }
+    for (const path of paths) {
+      const source = readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+      expect(source.trimEnd().split('\n').length, path).toBeLessThanOrEqual(100);
+    }
+  });
+
   it('loads the same external engine from the HTML shell', () => {
     const html = readFileSync(new URL('index.html', root), 'utf8');
     expect(html).toContain('<script type="module" src="./editor-engine.js"></script>');

@@ -1,4 +1,5 @@
 import type { ModelOperations } from './model-operation.js';
+import type { RuntimeLoadOptions } from './model-cache-types.js';
 import type {
   ModelCatalogue,
   ModelDefinition,
@@ -17,7 +18,7 @@ type Ports = Pick<ModelStoragePorts, 'refresh' | 'storage'> & {
     signal: AbortSignal,
     progress: ModelProgress,
   ): Promise<ArrayBuffer>;
-  runtime(signal: AbortSignal, progress: ModelProgress): Promise<unknown>;
+  runtime(signal: AbortSignal, progress: ModelProgress, options?: RuntimeLoadOptions): Promise<unknown>;
   feedback(label: string, bytes: number, total: number): ModelViewPatch;
 };
 
@@ -44,7 +45,7 @@ export function downloadModels(
       if (!task.current()) return;
     }
     task.update({ downloadStatus: 'Preparing shared neural runtime…', downloadProgress: null });
-    await ports.runtime(task.signal, report('Neural runtime'));
+    await ports.runtime(task.signal, report('Neural runtime'), { requireCache: true });
     task.update({ downloadStatus: 'Selected models and runtime are saved on this device.' });
   });
 }
