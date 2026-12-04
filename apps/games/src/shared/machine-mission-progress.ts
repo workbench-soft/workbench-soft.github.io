@@ -1,5 +1,6 @@
-import { authoredMissionContract, MISSION_CONTRACT_VERSION } from './machine-mission-contract.ts';
-import { isLevel } from './machine-levels.ts';
+import { missionRevision, MISSION_CONTRACT_VERSION } from './machine-mission-contract.ts';
+import { getLevel, isLevel } from './machine-levels.ts';
+import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 
 export type MissionProgressIdentity = Readonly<{
   schemaVersion: typeof MISSION_CONTRACT_VERSION;
@@ -16,7 +17,7 @@ export function decodeMissionProgressIdentity(value: unknown): MissionProgressId
   if (
     identity.schemaVersion !== MISSION_CONTRACT_VERSION ||
     !Number.isSafeInteger(identity.missionId) ||
-    identity.missionId > -2 ||
+    identity.missionId === -1 ||
     !isLevel(identity.missionId) ||
     typeof identity.missionRevision !== 'string' ||
     !/^[a-f0-9]{64}$/.test(identity.missionRevision) ||
@@ -34,7 +35,7 @@ export async function missionProgressCompatibility(
   missionId: number,
   identity: unknown,
 ): Promise<MissionProgressCompatibility> {
-  const current = await authoredMissionContract(missionId);
+  const current = await currentMissionProgressIdentity(missionId);
   if (!current) return 'invalid';
   if (identity === undefined) return 'legacy';
   const saved = decodeMissionProgressIdentity(identity);
@@ -45,8 +46,14 @@ export async function missionProgressCompatibility(
 }
 
 export async function currentMissionProgressIdentity(missionId: number): Promise<MissionProgressIdentity | undefined> {
-  const contract = await authoredMissionContract(missionId);
-  if (!contract) return;
-  const { schemaVersion, missionRevision, solverVersion } = contract;
-  return { schemaVersion, missionId, missionRevision, solverVersion };
+  if (!isLevel(missionId) || missionId === -1) return;
+  const level = getLevel(missionId);
+  if (!level) return;
+  const revision = await missionRevision({ level, solution: [] });
+  return {
+    schemaVersion: MISSION_CONTRACT_VERSION,
+    missionId,
+    missionRevision: revision,
+    solverVersion: REPLAY_ENGINE,
+  };
 }
