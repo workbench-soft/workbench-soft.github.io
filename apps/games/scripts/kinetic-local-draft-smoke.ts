@@ -10,6 +10,7 @@ import {
   placeLocalBall,
 } from './kinetic-local-project-support.ts';
 import { localDraftFaultSmoke } from './kinetic-local-draft-fault-smoke.ts';
+import { localGroupSmoke } from './kinetic-local-group-smoke.ts';
 
 export async function localDraftSmoke(page: Page) {
   const context = await page
@@ -87,4 +88,5 @@ export async function localDraftSmoke(page: Page) {
   } finally {
     await context.close();
   }
+  await localGroupSmoke(page);
 }

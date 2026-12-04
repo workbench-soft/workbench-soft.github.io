@@ -54,34 +54,3 @@ export function MovePart({ model, onAction }: Props) {
     </>
   );
 }
-
-export function EditPart({ model, onAction }: Props) {
-  return (
-    <>
-      <div class="two">
-        <button
-          id="rotate-left"
-          aria-label="Rotate left"
-          disabled={!model.canChange}
-          onClick={() => onAction('rotate-left')}
-        >
-          ↶ 15°
-        </button>
-        <button
-          id="rotate-right"
-          aria-label="Rotate right"
-          disabled={!model.canChange}
-          onClick={() => onAction('rotate-right')}
-        >
-          ↷ 15°
-        </button>
-      </div>
-      <button id="duplicate" disabled={!model.canDuplicate} onClick={() => onAction('duplicate')}>
-        Duplicate
-      </button>
-      <button id="delete" class="danger" disabled={!model.canChange} onClick={() => onAction('delete')}>
-        Delete part
-      </button>
-    </>
-  );
-}

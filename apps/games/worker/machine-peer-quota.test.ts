@@ -3,6 +3,7 @@ import { MachinePeers } from './machine-peers.ts';
 import type { Peer } from './machine-peer-access.ts';
 import { ORDINARY_MESSAGE_LIMIT, TRANSLATION_MESSAGE_LIMIT } from './machine-peer-message.ts';
 import { TRANSLATE_ACTOR, richTranslationParts, translationEnvelope } from './machine-translate-fixture.ts';
+import { GROUP_OPERATIONS, groupAction } from './machine-group-fixture.ts';
 
 function peer(role: 'editor' | 'viewer' = 'editor') {
   let state: Peer = {
@@ -40,19 +41,25 @@ describe('Bounded peer parsing work', () => {
     expect(parse).toHaveBeenCalledTimes(8);
   });
 
-  it('refuses large viewer payloads before parsing and does not double-charge a valid large group', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(1000);
-    const viewer = peer('viewer');
-    const editor = peer();
-    const raw = JSON.stringify(translationEnvelope(richTranslationParts(), 5));
-    const parse = vi.spyOn(JSON, 'parse');
-    expect(viewer.peers.parse(viewer.ws, raw)).toBeUndefined();
-    expect(parse).not.toHaveBeenCalled();
-    expect(viewer.state().tokens).toBe(8);
-    expect(editor.peers.parse(editor.ws, raw)).toMatchObject({ t: 'edit-command' });
-    expect(editor.state().tokens).toBe(7);
-    expect(parse).toHaveBeenCalledTimes(1);
-  });
+  it.each(['translate-parts', ...GROUP_OPERATIONS] as const)(
+    'charges %s once and refuses viewer payloads before parsing',
+    (operation) => {
+      vi.spyOn(Date, 'now').mockReturnValue(1000);
+      const viewer = peer('viewer');
+      const editor = peer();
+      const parts = richTranslationParts(),
+        envelope = translationEnvelope(parts, 5);
+      if (operation !== 'translate-parts') envelope.edit = groupAction(operation, parts);
+      const raw = JSON.stringify(envelope);
+      const parse = vi.spyOn(JSON, 'parse');
+      expect(viewer.peers.parse(viewer.ws, raw)).toBeUndefined();
+      expect(parse).not.toHaveBeenCalled();
+      expect(viewer.state().tokens).toBe(8);
+      expect(editor.peers.parse(editor.ws, raw)).toMatchObject({ t: 'edit-command' });
+      expect(editor.state().tokens).toBe(7);
+      expect(parse).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it('keeps ordinary cursor semantics and charges an ordinary edit once', () => {
     vi.spyOn(Date, 'now').mockReturnValue(1000);

@@ -1,5 +1,5 @@
 import { EditFlight, type Receipt, type Revision } from './outbox-flight.ts';
-import { stagePending, settlePending, type Storage } from './outbox-operations.ts';
+import { stagePending, settlePending, type Storage, type SettledEdit } from './outbox-operations.ts';
 import { saveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
 import { sendWithTimeout, type Link } from './outbox-link.ts';
 
@@ -12,6 +12,7 @@ export class DurableEditController {
     private readonly storage: Storage,
     private readonly notice: (message: string) => void,
     private readonly onStatus?: (status: SaveStatus) => void,
+    private readonly onSettled?: SettledEdit,
   ) {}
   get blocked() {
     return !this.flags.ready || this.flags.busy || this.flags.failed || !!this.flight.pending;
@@ -77,11 +78,13 @@ export class DurableEditController {
   }
   private async settle() {
     const pending = this.flight.pending!;
+    const receipt = this.flight.receipt!;
     const status = this.flight.status;
     try {
-      this.flight.restore(await settlePending(this.storage, pending, this.flight.receipt!));
+      this.flight.restore(await settlePending(this.storage, pending, receipt));
       this.flags.outcome = status === 'conflict' || status === 'rejected' ? status : undefined;
       if (status !== 'saved') this.notice('Edit rejected. Your original change was retained locally.');
+      this.onSettled?.(pending, receipt);
     } catch {
       this.fail();
     } finally {

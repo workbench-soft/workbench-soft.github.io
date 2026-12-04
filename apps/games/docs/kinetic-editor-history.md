@@ -4,7 +4,8 @@
 
 This U03 slice adds saved, author-specific undo and redo for design edits. It
 includes placement, part position/rotation/settings, deletion, individual link
-removal, disconnection, connection creation and atomic group translation. One
+removal, disconnection, connection creation, atomic group translation and
+[group duplication/deletion](kinetic-editor-group-actions.md). One
 reversal changes the complete original transaction in one room revision.
 
 History belongs to the room and authenticated participant. A reload with the
@@ -100,7 +101,7 @@ Redo uses `history-redo` with the same target-ID contract. The server resolves
 the target inside the authenticated actor's history and rechecks head identity,
 revision, phase, conflicts and domain limits. Raw legacy history messages are
 rejected. History commands retain the ordinary 4096-character message limit;
-the larger group-translation allowance does not apply to them.
+the larger group-edit allowance does not apply to them.
 
 The room writes the design, next revision, participant receipt and history
 journal atomically before acknowledgement or publication. Failed storage does
@@ -140,9 +141,10 @@ are recorded in the [W07 status ledger](../../../specs/kinetic-studio/08-status.
 after the release gates finish. Worker reconstruction/storage-failure checks and
 browser reload checks establish different guarantees and are recorded separately.
 
-W07 remains partial. Group duplicate/delete, clipboard, alignment/distribution,
+W07 remains partial. Clipboard, alignment/distribution,
 remaining rotation/endpoint and library tools, simulation step/speed/trace/replay,
 full project workflows and manual device/accessibility/zoom acceptance remain.
-The wider N02 history activity panel, named snapshots and project recovery retain
-their W09/W10 scope. This slice does not implement the independent local workshop
-UI in PR #550 or infer a client-only undo path for it.
+The wider N02 history activity panel and named snapshots retain their W09/W10
+scope. [Local projects](kinetic-local-projects.md) use their own saved revision
+recovery; these author-specific room controls do not infer a separate local Undo
+stack.

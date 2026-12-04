@@ -51,6 +51,8 @@ try {
           'author-safe Undo/Redo, atomic linked restoration, unrelated peers and ABA conflict protection',
           'persistent history, lost Undo ACK and capability return, explicit revision-conflict review',
           'native history keyboard/touch controls, text isolation, phase guards and responsive accessibility',
+          'atomic group copy/delete, exact internal links/settings, external-link deletion and one-step history',
+          'group copy lost-ack recovery, capability return, keyboard/touch and six responsive viewports',
           'live build identity before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],

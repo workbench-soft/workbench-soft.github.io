@@ -21,19 +21,13 @@ export async function groupMoveSmoke(page: Page, watches: GroupWatch[], ids: str
   await atomicTranslation(watches, pair, () => page.locator('#board').press('ArrowRight'), { dx: 10, dy: 0 });
   await atomicTranslation(watches, pair, () => page.locator('#board').press('Shift+ArrowUp'), { dx: 0, dy: -1 });
   await expectGroup(page, pair);
-  for (const id of [
-    'rotate-left',
-    'rotate-right',
-    'delete',
-    'duplicate',
-    'precise-x',
-    'apply-pose',
-    'connect-selected',
-  ])
+  for (const id of ['rotate-left', 'rotate-right', 'precise-x', 'apply-pose', 'connect-selected'])
     assert.equal(await page.locator('#' + id).isDisabled(), true, id + ' is unavailable for a group');
   const baseline = watches[0].edits.length;
   await page.locator('#board').press('r');
-  await page.locator('#board').press('Delete');
   assert.equal(watches[0].edits.length, baseline, 'Single-part shortcuts cannot bypass group guards');
+  await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+  for (const id of ['duplicate', 'delete'])
+    assert.equal(await page.locator('#' + id).isEnabled(), true, id + ' supports the complete group');
   await groupShot(page, 'atomic-translation');
 }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Kinetic group actions** duplicate or delete an entire selection in one
+  saved operation. Copies keep relative positions, settings and internal
+  connections; Undo and Redo restore the complete group. Keyboard and touch
+  controls explain inventory, connection, permission and recovery limits.
+
 - **Kinetic W04 troubleshooting** adds a guide to signal diagnostics,
   shared live-control limits, pneumatic stalls, fields and mission
   requirements. Mechanism instructions clarify piston target speeds
