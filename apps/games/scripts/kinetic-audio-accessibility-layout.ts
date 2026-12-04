@@ -40,6 +40,12 @@ export async function audioAdaptiveLayout(page: Page) {
   await spacing.evaluate((node) => node.parentNode?.removeChild(node));
   await page.setViewportSize({ width: 390, height: 360 });
   await audioKeyboardEntry(page);
+  await tabToAudio(page, 'close-inspector', true);
+  await audioFocus(page, 'close-inspector');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'toggle-inspector');
+  await audioKeyboardEntry(page);
   for (const id of ['sound', 'sound-volume', 'sound-effects-volume', 'sound-music-volume', 'sound-preview']) {
     await tabToAudio(page, id);
     await audioFocus(page, id);

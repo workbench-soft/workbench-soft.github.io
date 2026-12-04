@@ -66,9 +66,10 @@ cache restoration keeps the session recoverable without replaying old events.
 Use Tab to reach each slider and arrow keys to adjust by 5%.
 Each slider exposes its name and current percentage, including a muted label
 at 0%. Home and End select 0% and 100%. Touch controls have 44-pixel targets,
-and keyboard focus stays visible after a retry. Status messages use polite
-live regions. Forced colors retain control outlines; the mixer adds no
-decorative motion. The panels retain the editor's existing mobile behavior.
+and keyboard focus stays visible after a retry, text enlargement or panel resize.
+Escape closes the compact inspector and returns focus to its toggle. Status
+messages use polite live regions. Forced colors retain control outlines;
+the mixer adds no decorative motion, and compact panels respect reduced motion.
 
 ## Resource limits and compatibility
 
@@ -117,8 +118,12 @@ It cannot establish speaker quality or physical output latency.
 
 Local browser checks use HTTPS so the production Secure membership cookie
 works consistently. The generated certificate is accepted only in fresh
-loopback fixtures. Production requires an exact source SHA and normal TLS
-verification. A test-only content security policy blocks third-party analytics;
+loopback fixtures. Chromium requires `KINETIC_AUDIO_TLS_CERT` to point to that
+exact generated certificate; its public-key pin covers page and service-worker
+requests while context TLS verification stays enabled. A wrong pin fails the
+native browser check. Production rejects this fixture option and requires an
+exact source SHA with normal TLS verification.
+A test-only content security policy blocks third-party analytics;
 acceptance verifies that the real beacon is blocked before a network fallback.
 
 Firefox offline acceptance also closes a dedicated HTTPS transport, including
@@ -146,7 +151,8 @@ Kinetic browser regression retains room/local audio lifecycle coverage.
 
 Use the [quality workflow](../../../.github/workflows/kinetic-audio-quality.yml)
 for the reproducible native-sink and local HTTPS setup. With that Worker
-running, execute from `apps/games`:
+running, set `KINETIC_AUDIO_TLS_CERT` to the same generated certificate path
+passed to Wrangler, then execute from `apps/games`:
 
 ```sh
 KINETIC_TEST_ORIGIN=https://127.0.0.1:8787 \

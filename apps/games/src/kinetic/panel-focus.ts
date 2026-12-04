@@ -1,8 +1,6 @@
-function revealPanelFocus(event: FocusEvent) {
-  const target = event.target;
-  if (!(target instanceof HTMLElement)) return;
+function revealPanelFocus(target: HTMLElement) {
   const panel = target.closest<HTMLElement>('.panel-body');
-  if (!panel) return;
+  if (!panel || panel === target) return;
   const box = target.getBoundingClientRect();
   const viewport = panel.getBoundingClientRect();
   const margin = 8;
@@ -17,13 +15,49 @@ function revealPanelFocus(event: FocusEvent) {
 
 export function bindPanelFocus(root: HTMLElement) {
   const controller = new AbortController();
-  // Some engines focus a control beyond a short panel's clipped viewport.
-  // Keep that control and its ring visible without moving keyboard focus.
-  root.addEventListener('focusin', revealPanelFocus, { signal: controller.signal });
+  let frame = 0;
+  let target: HTMLElement | undefined;
+  const reveal = () => {
+    if (target && document.activeElement === target && root.contains(target)) revealPanelFocus(target);
+  };
+  const observer = new ResizeObserver(reveal);
+  const release = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    observer.disconnect();
+    target = undefined;
+  };
+  const watch = (candidate: EventTarget | null) => {
+    release();
+    if (!(candidate instanceof HTMLElement) || !root.contains(candidate)) return;
+    const panel = candidate.closest<HTMLElement>('.panel-body');
+    if (!panel || panel === candidate) return;
+    target = candidate;
+    observer.observe(panel);
+    observer.observe(target);
+    for (const section of panel.children) observer.observe(section);
+    // Native focus scrolling must finish before we correct the panel clip.
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      reveal();
+    });
+  };
+  root.addEventListener('focusin', (event) => watch(event.target), { signal: controller.signal });
+  root.addEventListener('focusout', release, { signal: controller.signal });
+  window.addEventListener(
+    'pageshow',
+    (event) => {
+      if (event.persisted) watch(document.activeElement);
+    },
+    { signal: controller.signal },
+  );
   window.addEventListener(
     'pagehide',
     (event) => {
-      if (!event.persisted) controller.abort();
+      if (!event.persisted) {
+        release();
+        controller.abort();
+      }
     },
     { signal: controller.signal },
   );

@@ -67,6 +67,7 @@ jobs:
           KINETIC_AUDIO_REPORT: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/report.json
           KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/screenshots
           KINETIC_AUDIO_LOG: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/worker.log
+          KINETIC_AUDIO_TLS_CERT: ${{ runner.temp }}/kinetic-audio-tls/cert.pem
         run: |
           set -euo pipefail
           umask 077
