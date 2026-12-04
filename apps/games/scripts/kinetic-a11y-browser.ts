@@ -40,14 +40,14 @@ export async function launchAccessibilityBrowser() {
           await native!.browser.close();
         } finally {
           await native!.stop();
-          await rm(directory, { recursive: true, force: true });
+          await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
         }
       },
     };
   } catch (error) {
     await native?.browser.close().catch(() => undefined);
     await native?.stop();
-    await rm(directory, { recursive: true, force: true });
+    await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     throw error;
   }
 }

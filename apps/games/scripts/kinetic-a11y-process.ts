@@ -15,6 +15,8 @@ export async function nativeChromium(profile: string, extension: string) {
       '--no-sandbox',
       '--no-first-run',
       '--no-default-browser-check',
+      '--disable-infobars',
+      '--test-type=',
       '--disable-dev-shm-usage',
       '--enable-unsafe-swiftshader',
       '--window-size=1280,1024',

@@ -13,17 +13,19 @@ export async function nativeReflowTools(page: Page, watch: HistoryWatch) {
     .evaluateAll((nodes) => nodes.map((node) => (node as HTMLOptionElement).value));
   assert.deepEqual(values, [
     '',
+    'fit-selection',
     'select',
     'pan',
     'orbit',
     'zoom-out',
     'zoom-reset',
     'zoom-in',
-    'fit-selection',
     'reset-view',
   ]);
   await page.keyboard.press('p');
   await page.waitForFunction(() => document.getElementById('pan')?.getAttribute('aria-pressed') === 'true');
+  // Home performs Fit selection and clears the native select's incremental typeahead buffer.
+  await page.keyboard.press('Home');
   await page.keyboard.press('s');
   await page.waitForFunction(() => document.getElementById('select')?.getAttribute('aria-pressed') === 'true');
   await page.keyboard.press('End');

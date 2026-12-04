@@ -25,7 +25,7 @@ export async function nativeAccessibleEditing(page: Page, watch: HistoryWatch, b
     [watch],
     { parts: [source], links: [] },
     () => page.keyboard.press('Enter'),
-    'duplicate-parts',
+    'insert-fragment',
   );
   await nativeTabTo(page, '#inspector-history-undo');
   await historyReverse(page, [watch], 'undo', copy.before.design, () => page.keyboard.press('Enter'));

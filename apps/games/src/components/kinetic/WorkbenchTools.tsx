@@ -59,6 +59,9 @@ export function WorkbenchTools({ model, onAction }: Props) {
         <option value="" disabled>
           ⋯
         </option>
+        <option value="fit-selection" disabled={!model.canFitSelection}>
+          Fit selection
+        </option>
         <optgroup label="View and editing">
           {menuActions.map(([value, label]) => (
             <option key={value} value={value}>
@@ -66,9 +69,6 @@ export function WorkbenchTools({ model, onAction }: Props) {
             </option>
           ))}
         </optgroup>
-        <option value="fit-selection" disabled={!model.canFitSelection}>
-          Fit selection
-        </option>
         <option value="reset-view">Reset view</option>
       </select>
     </>

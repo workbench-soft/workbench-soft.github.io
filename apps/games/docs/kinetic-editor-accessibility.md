@@ -73,7 +73,11 @@ against the measured viewport and device pixel ratio.
 
 ## Running the harness
 
-The workflow installs bundled Chromium plus Xvfb, Openbox and xdotool. For pull
+Native-window diagnostics also retain X11 focus/state and a complete screenshot
+of the disposable Xvfb desktop. Chrome for Testing's own infobar is suppressed;
+the measured native window and content viewport remain part of the evidence.
+
+The workflow installs bundled Chromium plus Xvfb, Openbox, xdotool and ImageMagick. For pull
 requests it builds and starts the local Worker, then runs:
 
 ```sh
