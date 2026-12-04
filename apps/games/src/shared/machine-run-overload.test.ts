@@ -33,9 +33,9 @@ describe('Kinetic sustained overload policy', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const sim = new MachineSimulation();
     const design = { parts: [], links: [] };
-    const changed = vi.fn();
-    const broadcast = vi.fn();
-    const hooks: RunHooks = { hasPeers: () => true, changed, broadcast, victory: vi.fn() };
+    const changed = vi.fn<RunHooks['changed']>();
+    const broadcast = vi.fn<RunHooks['broadcast']>();
+    const hooks: RunHooks = { hasPeers: () => true, changed, broadcast, victory: vi.fn<RunHooks['victory']>() };
     sim.reset(design);
     sim.play(design, -1, hooks);
     vi.setSystemTime(10000);
