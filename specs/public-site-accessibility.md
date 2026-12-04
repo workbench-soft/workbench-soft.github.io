@@ -131,6 +131,13 @@ must not change the background under the text. Failure evidence also records
 text rectangles and ancestor styles, so unresolved scanner findings can be
 distinguished from actual clipping without weakening the matcher.
 
+Run 47444532947 builds the revised site and passes browser discovery, but its
+public browser job is cancelled without retained results. The 22-case matrix,
+including both 520-pixel Spanish navigation cases, therefore remains pending.
+Evidence upload now runs on every completed job path, including cancellation
+when the runner can still execute cleanup. The latest independently reviewed
+Paint focus-readiness fixes are integrated for the next exact-revision run.
+
 ## Follow-up on the production hero
 
 Hosted run 47436656022 retained no reported contrast violations at the initial

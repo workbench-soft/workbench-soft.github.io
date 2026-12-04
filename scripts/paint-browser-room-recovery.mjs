@@ -38,7 +38,7 @@ export async function verifyRoomRecovery(page) {
     await page.evaluate(() => window.paintRoomControls.calls().filter(([kind]) => kind === 'resume')),
     [],
   );
-  assert.equal(await page.locator('#stage').evaluate((element) => document.activeElement === element), true);
+  await expectRoomFocus(page, page.locator('#stage'));
   await page.evaluate(() => window.paintRoomControls.local());
   const join = page.getByRole('button', { name: 'Join', exact: true });
   await join.focus();
@@ -52,5 +52,5 @@ export async function verifyRoomRecovery(page) {
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
-  assert.equal(await join.evaluate((element) => document.activeElement === element), true);
+  await expectRoomFocus(page, join);
 }
