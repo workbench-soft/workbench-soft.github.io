@@ -18,15 +18,9 @@ export function rolePlacements(items: readonly Part[]): readonly Part[] | undefi
 export function validRoleZone(zone: unknown, world: number): zone is RoleZone {
   if (!zone || typeof zone !== 'object') return false;
   const { x, y, radius } = zone as RoleZone;
-  return (
-    Number.isFinite(x) &&
-    Number.isFinite(y) &&
-    Number.isFinite(radius) &&
-    radius > 0 &&
-    radius <= world &&
-    Math.abs(x) + radius <= world &&
-    Math.abs(y) + radius <= world
-  );
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(radius)) return false;
+  if (radius <= 0 || radius > world) return false;
+  return Math.abs(x) + radius <= world && Math.abs(y) + radius <= world;
 }
 
 export function zonesOverlap(a: RoleZone, b: RoleZone): boolean {
