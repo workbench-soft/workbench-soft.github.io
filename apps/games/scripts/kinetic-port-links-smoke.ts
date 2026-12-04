@@ -43,6 +43,7 @@ export async function portLinksSmoke(a: Page, b: Page, watches: HistoryWatch[], 
     'unlink',
   );
   assert.equal(removed.after.design.links[0].id, reset.link.id, 'Removing SET preserves RESET and its identity');
+  assert.equal(await a.locator('#unlink-selected').evaluate((node) => node === document.activeElement), true);
   await portStart(a, ids.third, 'signal-out');
   await portDestination(a, ids.latch, 'set');
   await portStart(b, ids.peer, 'signal-out', 'touch');

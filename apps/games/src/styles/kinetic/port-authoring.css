@@ -8,7 +8,8 @@
   gap: 5px;
   font-size: 12px;
 }
-.port-field select {
+.port-field select,
+#connection-picker {
   width: 100%;
   min-height: 44px;
   font: inherit;
@@ -18,10 +19,12 @@
   border-radius: 8px;
   padding: 6px;
 }
-.port-authoring button {
+.port-authoring button,
+#unlink-selected {
   min-height: 44px;
 }
 #connect-action button[aria-disabled='true'],
+#unlink-selected[aria-disabled='true'],
 #disconnect-action button[aria-disabled='true'] {
   opacity: 0.4;
   cursor: not-allowed;

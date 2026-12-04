@@ -6,6 +6,7 @@ import type { PrecisePanel } from '../components/kinetic/PrecisePanel.tsx';
 import type { ConnectionPicker } from '../components/kinetic/ConnectionPicker.tsx';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import type { EditorState } from './state.ts';
+import { rememberSaveStatus } from './save-status-state.ts';
 
 vi.mock('preact', async (original) => ({
   ...(await original<typeof import('preact')>()),
@@ -58,5 +59,22 @@ describe('Group precise and connection handler guards', () => {
     s.selectedIds.delete('b');
     original.onRemove();
     expect(s.send).toHaveBeenCalledExactlyOnceWith({ t: 'unlink', id: 'link' });
+  });
+
+  it.each(['pending', 'paused', 'offline', 'viewer'] as const)('rechecks %s before removing one connection', (mode) => {
+    const s = state();
+    updateLinkPicker(s);
+    const original = props<ComponentProps<typeof ConnectionPicker>>();
+    if (mode === 'pending') rememberSaveStatus(s, 'waiting');
+    if (mode === 'paused') s.phase = 'paused';
+    if (mode === 'offline') s.connected = false;
+    if (mode === 'viewer') s.member = { role: 'viewer' } as EditorState['member'];
+    original.onRemove();
+    expect(s.send).not.toHaveBeenCalled();
+    updateLinkPicker(s);
+    expect(props<ComponentProps<typeof ConnectionPicker>>()).toMatchObject({
+      enabled: false,
+      reason: expect.any(String),
+    });
   });
 });

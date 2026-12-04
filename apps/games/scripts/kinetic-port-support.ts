@@ -3,7 +3,6 @@ import type { Page } from 'playwright';
 import type { PortId } from '../src/kinetic/port-authoring-state.ts';
 import { fragmentTab } from './kinetic-fragment-keyboard-support.ts';
 import { accessibleTarget } from './kinetic-a11y-focus.ts';
-import { openPanel } from './kinetic-panel-smoke-support.ts';
 
 export type PortInput = 'keyboard' | 'touch';
 export const portEndpoint = (id: string, port: PortId) => JSON.stringify([id, port]);
@@ -46,11 +45,12 @@ export async function portActivate(page: Page, selector: string, input: PortInpu
 }
 
 export async function portStart(page: Page, part: string, port: PortId | '', input: PortInput = 'keyboard') {
-  if ((await page.locator('#toggle-library').getAttribute('aria-expanded')) === 'true')
-    await page.locator('#close-library').click();
-  await openPanel(page, 'inspector');
+  for (const panel of ['library', 'inspector'])
+    if ((await page.locator('#toggle-' + panel).getAttribute('aria-expanded')) === 'true')
+      await portActivate(page, '#close-' + panel, input);
   await fragmentTab(page, '#board', true);
   await page.keyboard.press('Escape');
+  await portActivate(page, '#toggle-inspector', input);
   await portSelect(page, '#part-picker', part, input);
   await portSelect(page, '#connection-port', port, input);
   await portActivate(page, '#connect-selected', input);

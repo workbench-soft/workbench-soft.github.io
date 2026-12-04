@@ -23,6 +23,7 @@ export async function nativePortAuthoring(
     { ...before, links: [] },
     'unlink',
   );
+  assert.equal(await page.locator('#unlink-selected').evaluate((node) => node === document.activeElement), true);
   await portStart(page, ids.latch, 'reset');
   await portDestination(page, ids.source, 'signal-out');
   assert.match((await page.locator('#connection-preview').textContent()) ?? '', /Signal OUT → RESET input/);

@@ -28,6 +28,8 @@
     border-color: Highlight !important;
   }
   .part[aria-pressed='true']:not(:disabled) > :is(span, small) {
+    /* Preserve the user's system pair without Chromium's Canvas-colour text backplates. */
+    forced-color-adjust: none;
     color: HighlightText !important;
     background: Highlight !important;
   }
