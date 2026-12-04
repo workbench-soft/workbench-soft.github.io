@@ -40,7 +40,8 @@ import { finishLayerTransform } from './modules/transform-lifecycle.js';
 import { createRasterTransformCache } from './modules/raster-transform-source.js';
 import { keyboardTransform } from './modules/keyboard-transform.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
-import { strokeRegion, unionRegion } from './modules/dirty-region.js';
+import { strokeRegion } from './modules/dirty-region.js';
+import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
@@ -2033,33 +2034,22 @@ function move(e, deferPreview = false) {
     refreshCloneIndicators();
     return;
   }
-  const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
-  if (box || shapes.has(g.kind)) {
-    if (!box) p = directionalPoint(g, p, e.shiftKey, g.start);
-    const geometry = dragGeometry(g.start, p, box && e.shiftKey, e.ctrlKey || e.metaKey, box);
-    g.from = geometry.from;
-    p = geometry.to;
-  } else {
-    if (previousEvent?.clientX === e.clientX && previousEvent.clientY === e.clientY && pressure === (g.pressure ?? 1)) {
-      if (!deferPreview) refreshCloneIndicators();
-      return;
-    }
-    p = directionalPoint(g, p, e.shiftKey, g.last);
-  }
-  if (selections.has(g.kind)) {
-    if (g.kind === 'lasso') g.points.push(p);
-  } else if (shapes.has(g.kind)) {
-    clearLayer();
-    shape(lc, g.kind, g.from ?? g.start, p, g, layer.width, layer.height, shapePoints);
-  } else {
-    const region = strokeRegion(g.last, p, g.width, image.width, image.height);
-    g.dirtyRegion = unionRegion(g.dirtyRegion, region);
-    g.commitRegion = unionRegion(g.commitRegion, region);
-    if (g.kind === 'clone') cloneLine(g.last, p, g);
-    else freehandStroke(g.last, p, g, pressure);
-  }
-  g.last = p;
-  if (!deferPreview) paintGesture(g);
+  moveDrawingGesture(g, p, e, previousEvent, pressure, deferPreview, {
+    width: image.width,
+    height: image.height,
+    isShape: (kind) => shapes.has(kind),
+    isSelection: (kind) => selections.has(kind),
+    direction: (point, held, origin) => directionalPoint(g, point, held, origin),
+    geometry: dragGeometry,
+    drawShape(gesture, point) {
+      clearLayer();
+      shape(lc, gesture.kind, gesture.from ?? gesture.start, point, gesture, layer.width, layer.height, shapePoints);
+    },
+    cloneLine,
+    freehandStroke,
+    paint: paintGesture,
+    refreshIndicators: refreshCloneIndicators,
+  });
 }
 function paintGesture(g) {
   renderGesturePreview(g, {

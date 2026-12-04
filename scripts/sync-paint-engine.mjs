@@ -48,6 +48,7 @@ for (const module of [
   'project-validation',
   'recovery-transaction',
   'drawing-gesture',
+  'drawing-movement',
   'gesture-finalization',
   'gesture-preview',
   'transform-lifecycle',
