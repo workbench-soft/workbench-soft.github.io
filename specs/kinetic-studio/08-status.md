@@ -191,7 +191,10 @@ PR #628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
 live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
 Физические мобильные устройства и независимая ручная приёмка остаются
 непроверенными; эмуляция мобильного браузера их не заменяет.
-W04 остаётся PARTIAL по этим ограничениям.
+Аудит текущего кода также выявил незавершённые pneumatic source/valve/cylinder,
+магнитное отталкивание и воздушный шар из scope W04/M03.
+Они требуют физических взаимодействий, миссий, визуализации и тестов.
+W04 остаётся PARTIAL до реализации этих семейств и финальной приёмки.
 
 ## Что остаётся
 
@@ -200,7 +203,7 @@ W04 остаётся PARTIAL по этим ограничениям.
 | W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
 | W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
 | W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | Ручная приёмка на физических устройствах; M05–M06 runtime deployed  |
+| W04   | PARTIAL | Pneumatics, repulsion, balloon; manual/device acceptance            |
 | W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
 | W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
 | W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
