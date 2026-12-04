@@ -470,23 +470,63 @@ The raw gap is 75 to the 200-kind minimum and 87 to the 212-variant matrix.
 There is no verified behavior-family registry/count yet. Neither the kind
 total nor authored-example coverage proves the required 60 behavior families.
 
-The current W03 slice adds light/heavy friction clutches with 4/24 N m
-defaults and validated 0.5–120 N m per-belt shaft controls. A torque-limited
+#### Friction clutches (2026-12-04 AEDT)
+
+[#797](https://github.com/workbench-soft/workbench-soft.github.io/pull/797)
+merged as `1a5dcc85d7fa24a1184083e9df8c4947559d63da` after all final-head
+checks passed at `a8305410833ebb82337182d30cddcabe87567a78`.
+The slice adds light/heavy friction clutches with 4/24 N m defaults and
+validated 0.5–120 N m per-belt shaft controls. A torque-limited
 constraint runs inside Planck's velocity solver; LOW/disconnected removes
 the joint. It adds no auxiliary body. Existing binary-clutch behavior
 and published mission IDs are retained. Teaching and combined missions
 require actual power through the specified clutch, with a timed reversal
 against an opposing motor in the combined lesson. Replay identity is v33.
-The source includes numerical, persistence, browser and release checks;
-exact PR/CI/deployment evidence is recorded after those gates complete.
+
+[Games/Edge/lint/build run 47329099065](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099065),
+[browser run 47329099062](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099062)
+and [Pages checks/build 47329099058](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099058)
+passed. Hosted Games ran 1,964 tests across 297 files. The 240-part friction
+profile exercised 120 couplings over 100 measured resets after 20 warmups;
+retained heap stayed within 16 MiB and all 120 discarded run arrays were
+collected. Numerical coverage includes under-limit chains, torque caps,
+pulley ratios, bounded passive-network energy and decay, actual power,
+resource accounting, mission shortcuts and fresh Worker recovery.
+
+The final PR browser job passed desktop and mobile-touch engagement,
+overload slip, LOW coasting, renewed HIGH acceleration, peer settings,
+pause/reload/reset, both lesson victories and persistent WebGL2 rendering.
+Its `kinetic-w03-browser` screenshot artifact is retained for 14 days.
+
+Main [Games deployment 47329574239 / job 145030215482](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329574239/job/145030215482)
+succeeded for the merged source. Cloudflare published `workbench-games`
+version `233c4093-a2de-45ce-ac28-ece4db44d273` to
+`games.workbench-soft.com`. Main [Pages run 47329574203](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329574203)
+completed affected detection successfully; checks/build/deploy were skipped.
+
+[Production W03 run 47329877482 / job 145030553220](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329877482/job/145030553220)
+passed against `https://games.workbench-soft.com`, verifying the exact
+merged release SHA before and after the browser checks. Fresh desktop and
+mobile contexts verified torque controls and peer synchronization,
+engagement/slip, release/coasting, renewed acceleration, paused reconnect,
+Reset, 2D and persistent accelerated WebGL2, and both authored victories.
+The `kinetic-w03-production` screenshot artifact (15839761074) is retained
+until 2026-12-18. This is automated Chromium and mobile-touch emulation;
+physical-device acceptance is separate.
+
+The solver adapter is guarded and pinned to Planck 1.5.1. Its internal
+velocity-buffer contract must be checked when that dependency is upgraded.
+Finite solver iterations permit small local energy residuals; the tests
+establish bounded passive-network energy and decay, not exact per-step
+energy monotonicity for arbitrary networks.
 
 W03 and #381 remain PARTIAL. Required work still includes the missing M03
 families/variants, multi-sheave/slack pulley systems,
 lever/counterweight assemblies, complete per-variant rendering, inspector,
 learning/combined-mission evidence and final acceptance. The existing hoist
 uses a taut 1:1 cable, rope sag is illustrative rather than collision-enabled,
-and the legacy clutch remains a binary coupling. The new friction-clutch
-slice still needs its release gates evidenced before acceptance.
+and the legacy clutch remains a binary coupling. Physical Android/iOS device
+acceptance and measured real-device performance remain unverified.
 
 ### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
 
