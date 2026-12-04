@@ -1,46 +1,60 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
+import { libraryMetadata, libraryNormalize } from './library-metadata.ts';
 
 export type LibraryRow = { kind: Kind; allowed: boolean; available: number; label: string };
-export type LibraryFilter = { query: string; category: string; availableOnly: boolean };
+export type LibraryFilter = { query: string; category: string; availableOnly: boolean; showUnavailable: boolean };
+export const defaultLibraryFilter: LibraryFilter = {
+  query: '',
+  category: 'all',
+  availableOnly: false,
+  showUnavailable: false,
+};
 
 const kinds = Object.keys(PARTS) as Kind[];
-const normalize = (value: string) =>
-  value
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim();
-
-const searchIndex = new Map(
-  kinds.map((kind) => {
-    const p = PARTS[kind];
-    return [kind, normalize([kind, p.name, p.category, p.detail ?? ''].join(' '))];
-  }),
-);
 
 export function libraryRows(parts: Part[], level: number): LibraryRow[] {
   const inventory = getLevel(level)?.inventory;
   const remaining = inventorySnapshot(parts, level);
   return kinds.map((kind) => {
     const available = remaining(kind);
+    const allowed = !inventory || Object.hasOwn(inventory, kind);
     return {
       kind,
-      allowed: !inventory || Object.hasOwn(inventory, kind),
+      allowed,
       available,
-      label: inventory ? available + ' left' : PARTS[kind].category,
+      label: !allowed
+        ? 'Not in this mission'
+        : inventory
+          ? available + ' left'
+          : available
+            ? PARTS[kind].category
+            : 'Scene limit reached',
     };
   });
 }
 
 export function libraryMatches(row: LibraryRow, filter: LibraryFilter): boolean {
-  if (!row.allowed || (filter.availableOnly && row.available === 0)) return false;
-  if (filter.category !== 'all' && PARTS[row.kind].category !== filter.category) return false;
-  const searchable = searchIndex.get(row.kind) ?? '';
-  return normalize(filter.query)
-    .split(' ')
-    .every((token) => searchable.includes(token));
+  return libraryMatcher(filter)(row);
+}
+
+export function libraryMatcher(filter: LibraryFilter): (row: LibraryRow) => boolean {
+  const tokens = libraryNormalize(filter.query).split(' ');
+  return (row) => {
+    if ((!row.allowed && !filter.showUnavailable) || (filter.availableOnly && (!row.allowed || !row.available)))
+      return false;
+    if (filter.category !== 'all' && PARTS[row.kind].category !== filter.category) return false;
+    return tokens.every((token) => libraryMetadata(row.kind).searchable.includes(token));
+  };
+}
+
+const availability = (row: LibraryRow) => (!row.allowed ? 2 : row.available ? 0 : 1);
+
+export function libraryOrder(rows: LibraryRow[], recent: Kind[] = []): LibraryRow[] {
+  const rank = new Map(recent.map((kind, index) => [kind, index]));
+  return rows.toSorted(
+    (a, b) =>
+      availability(a) - availability(b) || (rank.get(a.kind) ?? recent.length) - (rank.get(b.kind) ?? recent.length),
+  );
 }
