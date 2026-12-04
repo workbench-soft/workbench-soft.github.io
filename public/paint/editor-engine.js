@@ -19,6 +19,7 @@ import { createModelStore } from './modules/model-store.js';
 import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
 import { previewSelectionResize } from './modules/selection-resize.js';
 import { snapBounds, snapTargets } from './modules/smart-snap.js';
+import { resolveTransformSnap } from './modules/transform-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
@@ -1673,24 +1674,17 @@ function getSnapTargets() {
   );
 }
 function applyTransformSnap(g, next, bypass) {
-  g.snapGuides = null;
-  if (!advancedValue('snapEnabled') || bypass) {
-    g.previousSnap = {};
-    return next;
-  }
-  g.snapTargets ??= getSnapTargets();
-  const result = snapBounds(next, g.snapTargets, zoom, g.handle, g.previousSnap);
-  const b = result.bounds;
-  const outside =
-    g.handle < 0
-      ? b.x + b.w < 1 || b.y + b.h < 1 || b.x > image.width - 1 || b.y > image.height - 1
-      : b.x < 0 || b.y < 0 || b.x + b.w > image.width || b.y + b.h > image.height;
-  if (outside) {
-    g.previousSnap = {};
-    return next;
-  }
-  g.previousSnap = g.snapGuides = result.guides;
-  return b;
+  return resolveTransformSnap(
+    g,
+    next,
+    advancedValue('snapEnabled'),
+    bypass,
+    image.width,
+    image.height,
+    zoom,
+    getSnapTargets,
+    snapBounds,
+  );
 }
 function moveTransform(g, p, preserve, bypass) {
   if (g.layerId !== activeId || g.blocked) return;
