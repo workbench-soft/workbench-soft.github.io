@@ -24,6 +24,7 @@ import { snapBounds, snapTargets } from './modules/smart-snap.js';
 import { createAlignmentOverlay } from './modules/alignment-overlay.js';
 import { createManualGuides } from './modules/manual-guides.js';
 import { validText } from './modules/text-metadata.js';
+import { renderTextSurface, editTextLayer } from './modules/text-lifecycle.js';
 import { createTextBoundsCache, textFont } from './modules/text-bounds.js';
 import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
@@ -1540,58 +1541,41 @@ function liftSelection(cut) {
   say(cut ? 'Object lifted and background repaired. Drag to move.' : 'Object copied to its own layer.');
 }
 function textCanvas(metadata) {
-  const canvas = makeCanvas();
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const c = canvas.getContext('2d');
-  c.translate(metadata.x, metadata.y);
-  if (metadata.matrix) c.transform(...metadata.matrix, 0, 0);
-  else c.scale(metadata.sx, metadata.sy);
-  c.font = textFont(metadata);
-  c.fillStyle = metadata.color;
-  c.textBaseline = 'top';
-  metadata.value.split('\n').forEach((line, i) => c.fillText(line, 0, i * metadata.size * 1.2));
-  textBounds.remember(canvas, metadata);
-  return canvas;
+  return renderTextSurface(metadata, image.width, image.height, makeCanvas, textFont, textBounds.remember);
 }
 async function editText(create) {
-  if (gesture || loadingProject || (!create && (!canEdit() || !activeLayer().text))) return;
-  if (create && !layerRoom()) return;
-  const previous = create
-    ? {
-        value: '',
-        font: 'sans-serif',
-        size: 48,
-        color: toolValue('color'),
-        x: image.width / 4,
-        y: image.height / 4,
-        sx: 1,
-        sy: 1,
-      }
-    : activeLayer().text;
-  const generation = documentRevisions.generation;
-  const targetId = activeId;
-  const fields = await requestEditorForm(document, textForm(previous));
-  if (!fields || gesture || loadingProject || generation !== documentRevisions.generation || activeId !== targetId)
-    return;
-  if (create ? !layerRoom() : !canEdit() || activeLayer().text !== previous) return;
-  const { value, font } = fields;
-  if (!value.trim()) return;
-  const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size: Number(fields.size) };
-  if (!validText(metadata)) {
-    say('Invalid text or font size.');
-    return;
-  }
-  changeLayers(() => {
-    const canvas = textCanvas(metadata);
-    if (create) {
-      const item = { ...newLayer(value.trim().slice(0, 40)), canvas, text: metadata };
-      layers = insertLayer(layers, activeId, item);
-      activeId = item.id;
-    } else replaceActive({ canvas, text: metadata });
+  await editTextLayer(create, {
+    busy: () => Boolean(gesture || loadingProject),
+    canEdit,
+    currentText: () => activeLayer().text,
+    layerRoom,
+    defaultText: () => ({
+      value: '',
+      font: 'sans-serif',
+      size: 48,
+      color: toolValue('color'),
+      x: image.width / 4,
+      y: image.height / 4,
+      sx: 1,
+      sy: 1,
+    }),
+    generation: () => documentRevisions.generation,
+    activeId: () => activeId,
+    request: (previous) => requestEditorForm(document, textForm(previous)),
+    validText,
+    commit(metadata, create) {
+      changeLayers(() => {
+        const canvas = textCanvas(metadata);
+        if (create) {
+          const item = { ...newLayer(metadata.value.trim().slice(0, 40)), canvas, text: metadata };
+          layers = insertLayer(layers, activeId, item);
+          activeId = item.id;
+        } else replaceActive({ canvas, text: metadata });
+      });
+    },
+    chooseTransform: () => choose('transform'),
+    say,
   });
-  choose('transform');
-  say('Editable text layer. Use Edit text layer to change the wording or font.');
 }
 function smartMoveSource() {
   if (selected && smartSelectionLayer === activeId) return activeId;
