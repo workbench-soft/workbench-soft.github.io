@@ -9,6 +9,7 @@ for (const module of [
   'history',
   'gesture-queue',
   'layer-stack',
+  'layer-raster-operations',
   'layer-transform',
   'transform-geometry',
   'document-model',
