@@ -60,6 +60,7 @@ for (const module of [
   'image-import',
   'view-scheduler',
   'touch-navigation',
+  'text-lifecycle',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);
