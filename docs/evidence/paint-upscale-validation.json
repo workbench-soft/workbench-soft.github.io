@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T19:03:29.495138+00:00",
+  "status": "locally verified; hosted release pending publication",
+  "baseRevision": "c70a17f96b9b3489a2b39a77bd448d73cf5dadce",
+  "integratedUpstreamPullRequest": 829,
+  "implementationCommit": "066f8d1e385b319f7f551d66ad67061c242e20d3",
+  "implementationTree": "7507eefee4481b485495440ddff0fac22b523788",
+  "environment": {
+    "node": "24.22.3",
+    "pnpm": "12.16.1",
+    "playwright": "1.51.1",
+    "chromium": "134.0.6998.35",
+    "wrangler": "4.166.0"
+  },
+  "checks": [
+    {
+      "name": "Unit and integration tests",
+      "status": "passed",
+      "summary": "Tests  2333 passed (2333)",
+      "logSha256": "e3db2c14f8b004c481c851f9135344e2973e01dcbdf06a4cf2efad71221ea8a4"
+    },
+    {
+      "name": "Strict TypeScript and Astro",
+      "status": "passed",
+      "summary": "- 0 errors",
+      "logSha256": "cd58ca5344d0da6ab3193615440b37b082331c7402a80a4f451a14a6d3c642b3"
+    },
+    {
+      "name": "Repository formatting",
+      "status": "passed",
+      "summary": "All matched files use the correct format.",
+      "logSha256": "ae46abeeb8301dc104799c2cc306aaef97352bfb2860a6cc1b0d9abfb5b2ca0b"
+    },
+    {
+      "name": "Production build",
+      "status": "passed",
+      "summary": "949 page(s) built",
+      "logSha256": "de7bacf620de945467abf1d37fb6e5438b6166bfb6d37ca36989604815e997d3"
+    },
+    {
+      "name": "Paint-only build",
+      "status": "passed",
+      "summary": "1 page(s) built",
+      "logSha256": "d40b94e333ed46d3c064809e35277c700355c68e0702f7487ba4f202e6935e5c"
+    },
+    {
+      "name": "Standalone browser suite",
+      "status": "passed",
+      "summary": "Paint browser checks passed",
+      "logSha256": "b8681c2bc2b6c8362e2612f2a37357eee16111f330121f30c062b6a227839b76",
+      "resourceAccessibilityScans": 6,
+      "uncaughtPageErrors": 0
+    },
+    {
+      "name": "Published React browser suite",
+      "status": "passed",
+      "summary": "Paint browser checks passed",
+      "logSha256": "275077891a091184d086e71dc27b995ae31e2685e14501c6857cede8e0a0b3b0",
+      "resourceAccessibilityScans": 6,
+      "uncaughtPageErrors": 0
+    },
+    {
+      "name": "Disconnected compiled React browser suite",
+      "status": "passed",
+      "summary": "Paint browser checks passed",
+      "logSha256": "a45c89113db7d6e49c42832bcd3153ea85db34f163b1429efe0e37c4ecfe720b",
+      "resourceAccessibilityScans": 6,
+      "uncaughtPageErrors": 0
+    },
+    {
+      "name": "Frozen service installation",
+      "status": "passed",
+      "summary": "using pnpm v12.16.1",
+      "logSha256": "cfa5af79ad9a9a0f1293cf3f5f1fa326c7fc8f8183dc3aa52eb726102c40d42d"
+    },
+    {
+      "name": "Service lint, types and 44 runtime tests",
+      "status": "passed",
+      "summary": "\u2139 pass 44",
+      "logSha256": "8ae5190a4baee1f29f2cc6821255934444c6337d81b6377d1efdaa228d980e0d"
+    },
+    {
+      "name": "Service build",
+      "status": "passed",
+      "summary": "node scripts/build.mjs",
+      "logSha256": "97d8a05ab7b0d68de4cdbbb1808e314fcb9948adb2bf71f71b26e0eb8ecb520e"
+    },
+    {
+      "name": "Service deployment dry run",
+      "status": "passed",
+      "summary": "--dry-run: exiting now.",
+      "logSha256": "5dcb3fc42eb92aeb71d9d29f77c1cb62dbc666eec58261bdcf57ad0aec705685"
+    },
+    {
+      "name": "Authenticated browser v1 and v2 integration",
+      "status": "passed",
+      "summary": "Versioned Paint: actual UI/service metadata",
+      "logSha256": "0d9655d8574ffc6847f7f2a94c099097d2b742e06908c8503e3f41b6c494dfb7"
+    },
+    {
+      "name": "Markdown lint",
+      "status": "passed",
+      "summary": "Summary: 0 issues in 0 files",
+      "logSha256": "fc7f4f83d603177121fdcf7bd6de0ae0458eefd19ccbb9bf9b1ef7d4a79b9c5b"
+    }
+  ],
+  "additionalChecks": [
+    "oxlint --deny-warnings passed",
+    "git diff --check passed",
+    "independent implementation, packaging and release-gate reviews found no blockers",
+    "all changed code files at most 100 physical lines"
+  ],
+  "diagnosticNotes": [
+    "One pre-existing Astro deprecation hint for BeforeUnloadEvent.returnValue; zero errors and warnings."
+  ],
+  "artifacts": {
+    "public/paint/editor-engine.js": {
+      "sha256": "e2f7c0b438de85f86b1fc8708ba8ece282fe30a466727e98b1930028294aa013",
+      "bytes": 242086,
+      "matchingBuilds": ["dist", "dist-paint"]
+    },
+    "public/paint/upscale-worker.js": {
+      "sha256": "01f901e9dcb284e5426fea5873f856d9692d843ac356eb60ca7debca4b3ed569",
+      "bytes": 6509,
+      "matchingBuilds": ["dist", "dist-paint"]
+    }
+  },
+  "benchmark": {
+    "path": "paint-upscale-resources.json",
+    "candidateRuntimeHashesMatch": true
+  },
+  "scope": "Actual editor, worker, transport, resource cleanup and UI with deterministic inference assets. Real neural model quality, GPU/VRAM, physical devices and manual assistive technology remain outside this slice.",
+  "hostedCi": "not run",
+  "productionDeployment": "not performed"
+}
