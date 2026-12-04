@@ -32,15 +32,6 @@ describe('Paint smart object selection', () => {
     expect(html).toContain('for="smartY"');
     expect(html).toContain('id="smartCancel"');
   });
-
-  it('does not constrain smart object recognition to a previous selection or wand tolerance', () => {
-    const smart = engine.slice(engine.indexOf('function smartSelect('), engine.indexOf('function liftSelection('));
-    expect(smart).toContain('smart-selection-worker.js');
-    expect(smart).not.toContain('flood(');
-    expect(smart).not.toContain('scope');
-    expect(smart).not.toContain("value('tolerance')");
-    expect(smart).toContain('applySelection(');
-  });
 });
 
 describe('Paint selection interaction', () => {

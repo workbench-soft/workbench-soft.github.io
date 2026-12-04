@@ -7,8 +7,14 @@ const signal = (page: Page, value: string) =>
 async function invite(page: Page, role: 'editor' | 'viewer') {
   await page.getByRole('button', { name: 'Manage invitations' }).click();
   await page.getByLabel('Invitation permission').selectOption(role);
+  const issued = page.waitForResponse((response) => response.url().endsWith('/invite'));
   await page.getByRole('button', { name: 'Create invitation' }).click();
-  await page.getByLabel('Invitation link').waitFor();
+  const invitation = await (await issued).json();
+  assert.equal(invitation.role, role, 'The server issues the requested invitation role');
+  await page.waitForFunction(
+    (hash) => document.querySelector<HTMLInputElement>('#private-invitations input[readonly]')?.value.endsWith(hash),
+    '#invite=' + invitation.token,
+  );
   return page.getByLabel('Invitation link').inputValue();
 }
 
@@ -72,6 +78,8 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await signal(b, 'Button: LOW · press during Run or Pause');
     const viewerInvite = await invite(a, 'viewer');
     const room = new URL(a.url()).searchParams.get('room')!;
+    // A hash-only navigation would retain the current editor socket and state.
+    await b.goto('about:blank');
     await b.context().clearCookies({ name: 'kinetic_member_v1', path: '/games/ws/machine-private/' + room.slice(2) });
     await b.goto(viewerInvite);
     await connected(b);

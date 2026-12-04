@@ -1,0 +1,50 @@
+import { describe, expect, it, vi } from 'vitest';
+import { saveLayeredProject } from './engine/project-commands';
+
+function fixture() {
+  const payload = { format: 'workbench-paint', layers: [{ opacity: 0.5 }] };
+  const ports = {
+    busy: vi.fn(() => false),
+    settleOpacity: vi.fn(),
+    encode: vi.fn(() => payload),
+    download: vi.fn(),
+    markSaved: vi.fn(),
+    say: vi.fn(),
+  };
+  return { payload, ports };
+}
+
+describe('Paint layered project saving', () => {
+  it('settles pending opacity before encoding and marks a successful download saved', () => {
+    const { payload, ports } = fixture();
+    ports.settleOpacity.mockImplementationOnce(() => {
+      payload.layers[0]!.opacity = 0.75;
+    });
+    saveLayeredProject(ports);
+    expect(ports.download).toHaveBeenCalledWith(JSON.stringify(payload));
+    expect(JSON.parse(ports.download.mock.calls[0]![0]).layers[0].opacity).toBe(0.75);
+    expect(ports.markSaved).toHaveBeenCalledOnce();
+    expect(ports.say).toHaveBeenCalledWith('Layered project saved.');
+  });
+
+  it('preserves unsaved state after encoding or download failure', () => {
+    for (const method of ['encode', 'download'] as const) {
+      const { ports } = fixture();
+      ports[method].mockImplementationOnce(() => {
+        throw new Error('Failed');
+      });
+      saveLayeredProject(ports);
+      expect(ports.markSaved).not.toHaveBeenCalled();
+      expect(ports.say).toHaveBeenCalledWith('Could not save the layered project.');
+    }
+  });
+
+  it('does not serialize a document during a gesture or project load', () => {
+    const { ports } = fixture();
+    ports.busy.mockReturnValue(true);
+    saveLayeredProject(ports);
+    expect(ports.settleOpacity).not.toHaveBeenCalled();
+    expect(ports.encode).not.toHaveBeenCalled();
+    expect(ports.download).not.toHaveBeenCalled();
+  });
+});
