@@ -10,6 +10,9 @@ Native 400% acceptance also exposed clipped Inspector fields and overlapping vie
 tools. Very short compact layouts now keep 44 px controls, a scrollable notice and
 all view actions in the existing More view controls menu. The reduced-motion
 panel selector has the specificity needed to override its compact transition.
+Forced-colour styles use system text, field, button, selection and disabled
+colours explicitly, keeping computed text colours consistent with native paint.
+The user's palette remains active; no `forced-color-adjust: none` override is used.
 
 ## Status and evidence
 
@@ -77,7 +80,8 @@ Native-window diagnostics also retain X11 focus/state and a complete screenshot
 of the disposable Xvfb desktop. Chrome for Testing's own infobar is suppressed;
 the measured native window and content viewport remain part of the evidence.
 
-The workflow installs bundled Chromium plus Xvfb, Openbox, xdotool and ImageMagick. For pull
+The workflow installs bundled Chromium plus Xvfb, Openbox, xdotool, X11 utilities
+and ImageMagick. For pull
 requests it builds and starts the local Worker, then runs:
 
 ```sh

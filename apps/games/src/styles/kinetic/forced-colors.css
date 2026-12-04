@@ -1,0 +1,39 @@
+@media (forced-colors: active) {
+  :root {
+    color: CanvasText !important;
+    background: Canvas;
+  }
+  * {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  a {
+    color: LinkText !important;
+  }
+  button {
+    color: ButtonText !important;
+    background: ButtonFace !important;
+    border-color: ButtonText !important;
+  }
+  :is(input, select, textarea, option) {
+    color: FieldText !important;
+    background: Field !important;
+    border-color: FieldText !important;
+  }
+  button[aria-pressed='true'] {
+    color: HighlightText !important;
+    background: Highlight !important;
+    border-color: Highlight !important;
+  }
+  :is(button, input, select, textarea):disabled,
+  button[aria-disabled='true'] {
+    color: GrayText !important;
+    border-color: GrayText !important;
+    opacity: 1 !important;
+  }
+  :focus-visible {
+    outline-color: Highlight !important;
+  }
+}

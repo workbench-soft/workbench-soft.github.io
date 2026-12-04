@@ -4,7 +4,7 @@ import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { nativeBrowserState, waitNativeWindow } from './kinetic-a11y-native.ts';
 import { nativeOpenPanel, nativeTabTo, nativeClosePanel, accessibleTarget } from './kinetic-a11y-focus.ts';
 import { accessibilityObservations, accessibilityShot, viewportEvidence } from './kinetic-a11y-evidence.ts';
-import { nativeFullscreenKey, nativeWindowEvidence } from './kinetic-a11y-window.ts';
+import { nativeWindowKeys, nativeWindowEvidence } from './kinetic-a11y-window.ts';
 
 export async function nativeFullscreen(page: Page, worker: Worker, watch: HistoryWatch) {
   const before = await nativeBrowserState(worker);
@@ -20,7 +20,7 @@ export async function nativeFullscreen(page: Page, worker: Worker, watch: Histor
   assert.ok(field);
   try {
     await nativeWindowEvidence(page, worker, 'native-fullscreen-before');
-    nativeFullscreenKey();
+    nativeWindowKeys(['F11']);
     const fullscreen = await waitNativeWindow(worker, 'fullscreen');
     await page.waitForFunction(() => innerWidth > 1280);
     assert.equal(await field.evaluate((node) => node.isConnected && node === document.activeElement), true);
@@ -29,7 +29,7 @@ export async function nativeFullscreen(page: Page, worker: Worker, watch: Histor
     await accessibilityShot(page, 'native-fullscreen');
     const viewport = await viewportEvidence(page);
     await nativeClosePanel(page, 'library');
-    nativeFullscreenKey();
+    nativeWindowKeys(['F11']);
     const restored = await waitNativeWindow(worker, 'normal');
     assert.deepEqual([restored.window.width, restored.window.height], [before.window.width, before.window.height]);
     await nativeTabTo(page, '#toggle-library');

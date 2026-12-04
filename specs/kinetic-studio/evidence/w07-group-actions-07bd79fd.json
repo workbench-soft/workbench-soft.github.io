@@ -1,0 +1,311 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U03 atomic group Duplicate/Delete",
+    "status": "verified"
+  },
+  "baselineSha": "098c0fd8faaf65048d3afc9edd68e5846723e018",
+  "integrationBaseSha": "b28426dbe0da6f80dfda7b4d92e351b2955e8a76",
+  "pullRequest": {
+    "number": 810,
+    "headSha": "3b5f3cabd940df7b6bbf1c9c952540a5675c7518",
+    "treeSha": "46be657c4c6f92d90e882d04e7a6d202b3d7a67a",
+    "mergeSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e"
+  },
+  "validation": {
+    "testFiles": 383,
+    "tests": 2294,
+    "clientAndWorkerTypes": true,
+    "strictLint": true,
+    "repositoryFormatting": true,
+    "architecture": true,
+    "productionBuild": true,
+    "viewports": [
+      [360, 640],
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [1280, 800],
+      [1920, 1080]
+    ],
+    "additionalViewports": [[390, 360]],
+    "browserFixture": {
+      "sharedSelectedParts": 3,
+      "temporaryExternalPart": 1,
+      "mainPeers": 2,
+      "recoveryGuest": 1,
+      "localSelectedParts": 2,
+      "localConstructedExternalPart": 1,
+      "localBase": "Current local sandbox plus three newly constructed linked gears"
+    },
+    "browserAcceptance": [
+      "One complete room revision and author-history step per group duplicate/delete, with exact part order, poses, settings and internal connection records.",
+      "Copies do not reconnect to unselected originals; deletion removes every incident link and author Undo/Redo restores exact identities and topology.",
+      "Native keyboard, canvas deletion and touch controls; six standard viewports plus a 390x360 short Inspector; 44 CSS pixel targets and no horizontal overflow.",
+      "Lost copy acknowledgement, capability loss and browser reload preserve the original command envelope and recover one receipt without a second copy or history entry.",
+      "Pending or unsupported group commands never fall back to legacy edits; delayed completion does not replace a newer intentional selection.",
+      "Local public-control construction and export verify one saved revision per copy/delete, exact saved-revision restoration and reload, with zero room sockets.",
+      "Full existing browser suite and current W08 audio acceptance passed on the integrated final head."
+    ],
+    "unitAndWorkerAcceptance": [
+      "Dense unique bounded group inputs; stale, missing, locked or changed bases and malformed settings reject atomically.",
+      "Copy ID pairing, canonical fingerprints, world bounds, mission inventory, part/link limits and per-type/resource budgets.",
+      "Internal connection type, direction, rest length and named ports; invalid partial hoist topology rejects the entire copy.",
+      "Saved constraint restoration for slack ropes, reversed undirected rope/weld endpoints, legacy springs and explicit hoist sides; endpoint, length, occupancy, side and budget guards remain enforced.",
+      "Authenticated editor/owner, Edit phase, versioned-envelope, capability, quota and ordinary/bulk message-size admission.",
+      "One persisted room design/revision/actor receipt/history entry before publication; failed writes and Worker restart preserve all-or-nothing behavior.",
+      "Same command replay returns the original receipt; stale or overlapping author history respects existing conflict boundaries.",
+      "Shared outbox settlement requires receipt, covering authoritative state and durable local settlement; local selection completion requires a successful save and awaited design application.",
+      "Selection intent is scoped to actor or local project/controller/sender/revision and selection epoch; rejection, failed save, failed application and newer intentional selection cannot select stale copies.",
+      "Local group recovery continues through the W08 audio hooks without changing commit ordering."
+    ]
+  },
+  "checks": {
+    "featureGames": {
+      "runId": 47338838840,
+      "jobId": 145061085988,
+      "edgeJobId": 145061086321,
+      "siteLintJobId": 145061086219,
+      "result": "passed"
+    },
+    "featurePages": {
+      "runId": 47338838704,
+      "checksJobId": 145061085535,
+      "buildJobId": 145061084986,
+      "result": "passed"
+    },
+    "featureBrowser": {
+      "runId": 47338838801,
+      "jobId": 145061085956,
+      "result": "passed"
+    },
+    "finalDeploy": {
+      "runId": 47339787730,
+      "jobId": 145065259531,
+      "result": "success",
+      "sourceSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+      "deployStep": "Deploy the games",
+      "deployStepResult": "success"
+    },
+    "mainPages": {
+      "runId": 47339787836,
+      "result": "success"
+    },
+    "w07Production": {
+      "runId": 47340149353,
+      "jobId": 145065636622,
+      "deploymentValidationJobId": 145065586726,
+      "result": "passed",
+      "sourceSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "uncachedUniqueProbe": true
+    },
+    "w10Production": {
+      "runId": 47340149382,
+      "jobId": 145065641836,
+      "deploymentValidationJobId": 145065586956,
+      "result": "passed",
+      "sourceSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "uncachedUniqueProbe": true
+    }
+  },
+  "localEntryBundle": {
+    "baselineSha": "b28426dbe0da6f80dfda7b4d92e351b2955e8a76",
+    "featureTree": "46be657c4c6f92d90e882d04e7a6d202b3d7a67a",
+    "beforeBytes": 529323,
+    "afterBytes": 539850,
+    "deltaBytes": 10527,
+    "deltaPercent": 1.99,
+    "beforeGzipBytes": 141068,
+    "afterGzipBytes": 143876,
+    "gzipDeltaBytes": 2808,
+    "gzipDeltaPercent": 1.99,
+    "gzipMethod": "Python gzip.compress(data, compresslevel=9, mtime=0)",
+    "node": "v24.22.3"
+  },
+  "localPreflightBenchmark": {
+    "sourceHead": "4f959787bfce64594b3b17ef20ad8b946059da77",
+    "node": "v24.22.3",
+    "selectedParts": 120,
+    "internalWires": 60,
+    "resultParts": 240,
+    "resultWires": 120,
+    "warmups": 20,
+    "samples": 100,
+    "medianMs": 1.141311,
+    "p95Ms": 1.646635,
+    "maxMs": 1.774184,
+    "scope": "Local domain planning; excludes storage, network, rendering and physical-device latency"
+  },
+  "screenshots": [
+    {
+      "runId": 47338838801,
+      "artifactId": 15843136722,
+      "name": "kinetic-w07-browser",
+      "sourceSha": "3b5f3cabd940df7b6bbf1c9c952540a5675c7518",
+      "files": 56,
+      "bytes": 14816007,
+      "sha256": "910fe9b552da1d4469deaab773c414181c0f9e4b343888ebb9c743a2ff8870af",
+      "createdAtUtc": "2026-12-04T12:59:36Z",
+      "expiresAtUtc": "2026-12-18T12:59:34Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewed": true,
+      "reviewedFiles": [
+        "w07-history-group-actions-1280x800.png",
+        "w07-history-group-actions-1920x1080.png",
+        "w07-history-group-actions-360x640.png",
+        "w07-history-group-actions-390x360.png",
+        "w07-history-group-actions-390x844.png",
+        "w07-history-group-actions-768x1024.png",
+        "w07-history-group-actions-844x390.png",
+        "w07-history-group-copy-recovered.png",
+        "w07-history-group-duplicated.png",
+        "w07-local-group-recovered.png"
+      ],
+      "observations": [
+        "No blocking visual issue in group action, room recovery, local recovery or responsive views.",
+        "At 360x640, Duplicate is partly above the scrolled content boundary after bringing Delete into view; target dimensions and visibility are independently asserted.",
+        "Current Sound controls remain contained in the Inspector without crowding the group actions."
+      ]
+    },
+    {
+      "runId": 47340149353,
+      "artifactId": 15842578020,
+      "name": "kinetic-w07-production",
+      "sourceSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+      "files": 55,
+      "bytes": 14725889,
+      "sha256": "eb0afed67555e8855780ccc2848f543ca47eda6bb27b6e79c6a479ae077a4ee2",
+      "createdAtUtc": "2026-12-04T13:06:46Z",
+      "expiresAtUtc": "2026-12-18T13:06:45Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewed": true,
+      "reviewedFiles": [
+        "w07-history-group-actions-1280x800.png",
+        "w07-history-group-actions-1920x1080.png",
+        "w07-history-group-actions-390x360.png",
+        "w07-history-group-actions-360x640.png",
+        "w07-history-group-actions-390x844.png",
+        "w07-history-group-actions-768x1024.png",
+        "w07-history-group-actions-844x390.png",
+        "w07-history-group-copy-recovered.png",
+        "w07-history-group-duplicated.png"
+      ],
+      "observations": [
+        "No blocking visual issue in nine production group-action, responsive and recovery views.",
+        "Production layouts match the reviewed CI artifact; controls remain readable and contained without new horizontal overflow or overlap with transport controls.",
+        "At 360x640, the partial Duplicate crop is the expected scroll position after bringing Delete into view."
+      ]
+    }
+  ],
+  "preMergeMainSha": "a4dfb8b7c7f344221570976f9054fdaa7da1d4f0",
+  "mergeIntegration": {
+    "runtimeTreeSha": "462342d420509042fad1ef2fc7282e3492719866",
+    "kineticAppMatchesFinalPrHead": true,
+    "subsequentMainChangesPreserved": "Paint cache/progress updates and W08 release documentation landed while the PR was merging. The complete apps/games tree matches the tested final PR head."
+  },
+  "compatibility": {
+    "newDependencies": false,
+    "protocolVersion": 1,
+    "protocolMigration": false,
+    "roomMigration": false,
+    "blueprintMigration": false,
+    "indexedDbMigration": false,
+    "historySchemaMigration": false,
+    "physicsReplayVersionChange": false,
+    "optionalCapability": "group-actions",
+    "operations": ["duplicate-parts", "delete-parts"],
+    "oldOperationFingerprintsUnchanged": true,
+    "ordinaryMessageCharacterCap": 4096,
+    "validatedBulkMessageCharacterCap": 131072,
+    "partLimit": 240
+  },
+  "review": {
+    "sharedAndWorker": true,
+    "onlineClient": true,
+    "localRecovery": true,
+    "browserSource": true,
+    "audioIntegration": true,
+    "blockingFindingsResolved": [
+      "History admission applied new-connection heuristics to valid stored constraints.",
+      "Duplicate/Delete inherited a roughly 36px target instead of 44px.",
+      "The local reload browser assertion waited for a saved output inside the closed mobile Inspector.",
+      "W08 integration required typed sound effects in the local group test fixture and retention of both architecture helper families."
+    ]
+  },
+  "precedingFeatureRuns": [
+    {
+      "headSha": "4f959787bfce64594b3b17ef20ad8b946059da77",
+      "gamesRun": 47336263856,
+      "pagesRun": 47336263670,
+      "browserRun": 47336263859,
+      "result": "browser failure",
+      "reason": "Compact group buttons did not meet the required 44px target; fixed with scoped minimum inline/block sizes."
+    },
+    {
+      "headSha": "eb5c27248e5ef6c09caa5ac0312c379aaebaae24",
+      "gamesRun": 47337412838,
+      "pagesRun": 47337412829,
+      "browserRun": 47337412849,
+      "result": "browser fixture failure",
+      "reason": "All room/responsive/recovery checks passed. Local reload had already saved, but its status output was hidden in the closed mobile Inspector. The scenario now opens that panel before the unchanged visibility assertion."
+    }
+  ],
+  "remainingW07": [
+    "Clipboard, alignment/distribution and remaining rotation/endpoint tools.",
+    "Remaining library discovery and large-library performance acceptance.",
+    "Server-defined step/speed, full trace and bounded replay tools.",
+    "Complete 30-part keyboard/touch construction and 100-part project/save/export/restore/group-copy/history scenarios.",
+    "Independent physical-device, manual assistive-technology, actual browser zoom/reflow and real input/GPU acceptance."
+  ],
+  "limitations": [
+    "Automated Chromium touch and viewport checks do not establish physical-device or manual assistive-technology acceptance.",
+    "Focused group browser fixtures do not establish the complete 30-part construction or 100-part project workflow.",
+    "Local Node planning and bundle measurements do not establish physical-device input latency.",
+    "Shared-room author Undo/Redo and local saved-revision recovery remain distinct workflows."
+  ],
+  "release": {
+    "sourceSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+    "origin": "https://games.workbench-soft.com/games/kinetic/",
+    "status": "verified",
+    "workerVersion": "e4ce8b8a-71b6-4099-8a5a-28a5010a8128"
+  },
+  "regressions": [
+    {
+      "name": "Kinetic Generator V2 corpus",
+      "runId": 47340149315,
+      "result": "success"
+    },
+    {
+      "name": "Kinetic campaign production smoke",
+      "runId": 47340149396,
+      "result": "success"
+    },
+    {
+      "name": "Kinetic W04 production acceptance",
+      "runId": 47340149330,
+      "result": "success"
+    },
+    {
+      "name": "Kinetic Generator V2 production smoke",
+      "runId": 47340149610,
+      "result": "success"
+    },
+    {
+      "name": "Kinetic W03 mechanical production smoke",
+      "runId": 47340149192,
+      "result": "success"
+    }
+  ],
+  "verifiedAtUtc": "2026-12-04T13:08:32Z",
+  "verifiedOnSydney": "2026-12-05"
+}

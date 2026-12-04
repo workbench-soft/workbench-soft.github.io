@@ -3,6 +3,7 @@ import type { Page } from 'playwright';
 import type { HistoryWatch } from './kinetic-history-observer.ts';
 import { accessibleTarget, nativeTabTo } from './kinetic-a11y-focus.ts';
 import { accessibilityObservations, accessibilityShot } from './kinetic-a11y-evidence.ts';
+import { nativeWindowKeys } from './kinetic-a11y-window.ts';
 
 export async function nativeReflowTools(page: Page, watch: HistoryWatch) {
   const count = watch.commands.length;
@@ -24,9 +25,8 @@ export async function nativeReflowTools(page: Page, watch: HistoryWatch) {
   ]);
   await page.keyboard.press('p');
   await page.waitForFunction(() => document.getElementById('pan')?.getAttribute('aria-pressed') === 'true');
-  // Home performs Fit selection and clears the native select's incremental typeahead buffer.
-  await page.keyboard.press('Home');
-  await page.keyboard.press('s');
+  // Navigate the real popup from its final option; no incremental typeahead timer is involved.
+  nativeWindowKeys(['alt+Down', 'End', ...Array<string>(6).fill('Up'), 'Return']);
   await page.waitForFunction(() => document.getElementById('select')?.getAttribute('aria-pressed') === 'true');
   await page.keyboard.press('End');
   assert.equal(watch.commands.length, count, 'Compact native view choices never change the blueprint');

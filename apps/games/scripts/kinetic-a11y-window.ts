@@ -5,14 +5,14 @@ import type { Page, Worker } from 'playwright';
 import { nativeBrowserState } from './kinetic-a11y-native.ts';
 import { accessibilityDirectory, saveAccessibilityEvidence, viewportEvidence } from './kinetic-a11y-evidence.ts';
 
-export function nativeFullscreenKey() {
+export function nativeWindowKeys(keys: string[]) {
   const window = execFileSync('xdotool', ['getactivewindow'], { encoding: 'utf8' }).trim();
   assert.match(window, /^\d+$/);
   const chrome = execFileSync('xdotool', ['search', '--onlyvisible', '--class', 'chromium'], { encoding: 'utf8' });
   assert.ok(chrome.trim().split('\n').includes(window), 'Native input targets the isolated Chromium window');
   execFileSync('xdotool', ['windowactivate', '--sync', window]);
   execFileSync('xdotool', ['windowfocus', '--sync', window]);
-  execFileSync('xdotool', ['key', '--clearmodifiers', 'F11']);
+  execFileSync('xdotool', ['key', '--clearmodifiers', ...keys]);
 }
 
 export async function nativeWindowEvidence(page: Page, worker: Worker, name: string) {
