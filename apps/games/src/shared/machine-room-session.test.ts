@@ -68,8 +68,9 @@ describe('Kinetic durable room commits', () => {
     await session.load();
     const before = session.record;
     const live = session.sim.live;
+    let resetCalled = false;
     const reset = async () => {
-      throw Error('Unexpected room reset');
+      resetCalled = true;
     };
     const result = await transportRoom(
       session,
@@ -80,6 +81,7 @@ describe('Kinetic durable room commits', () => {
       async () => 'Unverified seed',
     );
     expect(result).toBe(true);
+    expect(resetCalled).toBe(false);
     expect(session.record).toBe(before);
     expect(session.sim.live).toBe(live);
     const restored = new MachineRoomSession(storage);
