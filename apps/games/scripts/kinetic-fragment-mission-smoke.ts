@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { authoredId } from '../src/shared/machine-authored-public.ts';
+import { getLevel } from '../src/shared/machine-levels.ts';
 import { selectGroup } from './kinetic-group-support.ts';
 import { selectPart, paint } from './kinetic-panel-smoke-support.ts';
 import { until } from './kinetic-smoke-helpers.ts';
@@ -14,6 +16,9 @@ export async function fragmentMissionSmoke(a: Page, b: Page, watches: HistoryWat
     'Fragments guards: changing missions cancels delayed Paste; locked fixtures and inventory stay protected',
   );
   const source = historyState(watches[0]).design;
+  const mission = authoredId(0);
+  assert.equal(getLevel(mission)?.budget, 1, 'The guard fixture has one editable part');
+  assert.deepEqual(getLevel(mission)?.inventory, { hamster: 1 });
   await a.bringToFront();
   await a.evaluate((text) => navigator.clipboard.writeText(text), fragmentText(source));
   await selectGroup(
@@ -24,9 +29,9 @@ export async function fragmentMissionSmoke(a: Page, b: Page, watches: HistoryWat
   await a.locator('#paste-selection').click();
   await clipboardHeld(a);
   b.once('dialog', (dialog) => void dialog.accept());
-  await b.locator('#level').selectOption('0');
+  await b.locator('#level').selectOption(String(mission));
   await until(
-    () => watches.every((watch) => historyState(watch).level === 0),
+    () => watches.every((watch) => historyState(watch).level === mission),
     'The new mission replaces both room views',
   );
   const before = historyState(watches[0]),
