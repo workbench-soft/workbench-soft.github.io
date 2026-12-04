@@ -1,7 +1,9 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
+import { activePeer, revokePeer, removeInactiveMembers, allowPeerFrame, type Peer } from './machine-peer-access.ts';
+
+import { acknowledgeFrame } from './machine-frame-window.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -10,11 +12,12 @@ export class MachinePeers {
     return this.ctx.getWebSockets().filter(activePeer);
   }
 
-  accept(server: WebSocket, member?: Participant) {
+  accept(server: WebSocket, member?: Participant, frameAck = false) {
     this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
-    server.serializeAttachment({ id, last: 0, cursor: 0, member } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id, member }));
+    const frameWindow = frameAck ? { sent: 0, acknowledged: 0 } : undefined;
+    server.serializeAttachment({ id, last: 0, cursor: 0, member, frameWindow } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck }));
   }
 
   actorId(ws: WebSocket): string | undefined {
@@ -40,6 +43,11 @@ export class MachinePeers {
     }
     if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
     const peer = ws.deserializeAttachment() as Peer;
+    if (msg.t === 'frame-ack') {
+      if (peer.frameWindow && acknowledgeFrame(peer.frameWindow, 'count' in msg ? msg.count : undefined))
+        ws.serializeAttachment(peer);
+      return;
+    }
     const now = Date.now();
     if (msg.t === 'cursor') {
       if (
@@ -86,10 +94,11 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
+    const frame = !!value && typeof value === 'object' && 't' in value && value.t === 'frame';
     for (const ws of this.sockets()) {
       if (ws !== except) {
         try {
-          ws.send(text);
+          if (!frame || allowPeerFrame(ws)) ws.send(text);
         } catch {
           ws.close(1011, 'Socket unavailable');
         }
