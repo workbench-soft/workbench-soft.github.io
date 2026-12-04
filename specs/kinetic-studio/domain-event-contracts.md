@@ -34,8 +34,9 @@ matching is symmetric. This is a loaded constraint observation, not proof
 of directional power transfer. Removed or disengaged constraints do not
 produce new observations.
 
-The trace is bounded to 4096 events. When truncated, it is incomplete and
-cannot establish a goal evidence condition. It is not serialized into each
+The legacy trace is bounded to 4096 episodes. The separate low-input
+stream has the same limit. V3 combines up to 8192 episodes. A truncated
+stream cannot establish a goal condition requiring that stream. It is not serialized into each
 network frame.
 
 ## Goal evidence v1
@@ -64,8 +65,8 @@ motion, speed and legacy kind-based `via` checks.
 - Accumulated goals are invalidated if forbidden evidence appears later.
 
 Only the solver-owned trace is used by runtime evaluation. This contract does
-not trust claimed client events. Existing published missions do not opt in;
-their semantics, level IDs and checkpoint compatibility are unchanged.
+not trust claimed client events. Previously published missions retain their original rules and IDs;
+new append-only training missions opt in to exact evidence and roles.
 When a published mission adopts evidence, authoring must use stable IDs
 for required objects and version the mission/solver as appropriate.
 Exact evidence endpoints must be locked `challenge-*` parts or declared
@@ -76,12 +77,26 @@ inventory exactly one. Each role resolves to the sole editable instance
 of its kind in the authoritative run. Missing or ambiguous bindings fail
 closed, including forbidden rules; the authored reference must also
 contain exactly one instance. Role definitions enter the mission revision.
-The trace retains actual part IDs. No changes to published missions or
-saved blueprint formats are required. The same role selectors are accepted in ordered `viaIds` routes, including
-powered and contact routes. Undeclared roles fail closed. Multiple
+The trace retains actual part IDs. Existing blueprint formats are unchanged.
+The same role selectors are accepted in ordered `viaIds` routes, including
+powered and contact routes. Exact mechanical routes follow the installed
+transmission path, including intermediate rotors and excluding unrelated
+branches. Connectivity is not measured directional power. Undeclared roles fail closed. Multiple
 same-kind editable roles remain outside this contract.
 
-Remaining C04: directional power evidence, authoring validation,
-versioned published missions, reference-solution corpus and performance
-measurements. Do not interpret a recorded contact as proof of torque or
-electrical causation.
+## Verified coverage and remaining boundaries
+
+All 109 registered kinds now appear in authored reference missions (#706).
+The full authored corpus passes authoritative solution verification and
+empty-scene rejection; connected examples also reject removed wires.
+The 240-part/120-wire CI benchmark (#684) measured p95 0.137 ms for the
+physics step, 0.010 ms for high-only evidence and 0.028 ms for combined
+evidence (240 measured ticks, 1200 episodes). These are runner results,
+not real-device performance guarantees.
+
+Remaining C04: measured directional power evidence, multiple same-kind
+editable roles, historical solver/progress integration, exact identities
+for legacy goals without changing published behavior, and publication
+validation for every served generated/custom mission. Bounded alternative
+search remains W06/W12 integration. Do not interpret a recorded contact
+as proof of torque or electrical causation.
