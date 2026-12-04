@@ -27,6 +27,7 @@ import { encodeProject } from './modules/project-format.js';
 import { copyRasterSurface } from './modules/raster-surface.js';
 import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './modules/document-model.js';
 import { createHistory } from './modules/history.js';
+import { createOpacityTransaction } from './modules/opacity-transaction.js';
 import { trimHistory } from './modules/history-budget.js';
 import { pickMoveLayer, transformText } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
@@ -232,8 +233,8 @@ const maxLayers = 32;
 let layers = [],
   activeId = 0,
   ctx;
-let opacityEdit = null,
-  loadingProject = false;
+let loadingProject = false;
+const opacityTransaction = createOpacityTransaction(documentState);
 const documentRevisions = createDocumentRevisions();
 const layerFactory = createLayerFactory(makeCanvas);
 const makeProjectId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random();
@@ -251,15 +252,12 @@ function newLayer(name, w = image.width, h = image.height) {
 }
 const unsavedProject = createUnsavedProjectGuard({
   getRevision: () => documentRevisions.revision,
-  isOpacityDirty: () => {
-    const previous = opacityEdit?.layers.find((item) => item.id === activeId);
-    return !!(previous && previous.opacity !== activeLayer().opacity);
-  },
+  isOpacityDirty: () => opacityTransaction.isDirty(activeLayer()),
   hasOriginal: () => !!originalState,
   isRecoveryReady: () => recoveryReady,
   isRecoveryCurrent: () => recoveryIsCurrent(),
   isRecoveryEnabled: () => recoveryView.getSnapshot().enabled,
-  hasPendingOpacity: () => !!opacityEdit,
+  hasPendingOpacity: () => !!opacityTransaction.pending,
   settleOpacity,
   flushRecovery: () => flushRecovery(true),
   confirm: (message) => confirm(message),
@@ -321,11 +319,9 @@ function layerRoom() {
   return true;
 }
 function settleOpacity() {
-  if (!opacityEdit) return;
-  const before = opacityEdit;
-  opacityEdit = null;
-  const previous = before.layers.find((item) => item.id === activeId);
-  if (previous && previous.opacity !== activeLayer().opacity) remember(before);
+  const result = opacityTransaction.settle(activeLayer());
+  if (!result) return;
+  if (result.changed) remember(result.before);
   else refreshDirtyState();
 }
 function changeLayers(action) {
@@ -479,7 +475,7 @@ function setLayerBlend(blend) {
 }
 function setLayerOpacity(percent) {
   if (gesture || loadingProject || !Number.isFinite(percent)) return;
-  opacityEdit ||= documentState();
+  opacityTransaction.begin();
   replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
   refreshLayerControls();
   renderDocument();
@@ -556,7 +552,7 @@ const autosave = createAutosaveController({
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
-    opacityEdit,
+    opacityEdit: opacityTransaction.pending,
   }),
   snapshot: documentState,
   encode: createProjectEncoder(resizeHistory, rasterTransforms),
@@ -571,7 +567,7 @@ const autosave = createAutosaveController({
     }
   },
   onCommit: () => {
-    if (autosave.current() && !opacityEdit) window.removeEventListener('beforeunload', warnBeforeUnload);
+    if (autosave.current() && !opacityTransaction.pending) window.removeEventListener('beforeunload', warnBeforeUnload);
   },
 });
 const recoveryIsCurrent = autosave.current;
@@ -727,7 +723,7 @@ function resetCanvas(w, h) {
     c.width = w;
     c.height = h;
   }
-  opacityEdit = null;
+  opacityTransaction.reset();
   layers = [newLayer('Background')];
   activeId = layers[0].id;
   bindActive();
