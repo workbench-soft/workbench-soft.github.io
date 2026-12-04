@@ -6,7 +6,8 @@ export type PhysicsEvent = EventIdentity &
     | { readonly type: 'contact' | 'field' }
     | (SignalPorts & { readonly type: 'signal-high' })
     | (SignalPorts & { readonly type: 'signal-low' })
-    | { readonly type: 'transmission-load' | 'transmission-power'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
+    | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
+    | { readonly type: 'transmission-power'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }
   );
 
 export type Trace = {
