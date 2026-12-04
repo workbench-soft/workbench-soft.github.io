@@ -10,6 +10,7 @@ export type Incoming =
       recoveryNotice?: string;
       roomCompleted?: number;
       editProtocol?: number;
+      editCapabilities?: readonly string[];
       design: Blueprint;
       live: Body[];
       running: boolean;

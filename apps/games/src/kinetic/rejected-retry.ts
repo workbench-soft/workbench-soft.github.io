@@ -8,6 +8,8 @@ export type RetryPreview = { edit: Command; label: string } | { reason: string }
 export function previewRetry(draft: RejectedEdit, design: Blueprint, level: number): RetryPreview {
   const { edit } = draft.entry.command;
   if (draft.receipt.reason !== 'conflict') return { reason: 'Only revision conflicts can be retried here.' };
+  if (edit.t === 'translate-parts')
+    return { reason: 'The group move was retained. Review the current parts, then select and move the group again.' };
   if (edit.t !== 'put' && edit.t !== 'edit') return { reason: 'Recreate this connection or deletion manually.' };
   if (!edit.part) return { reason: 'Original part data is unavailable.' };
   const current = design.parts.find((part) => part.id === edit.part?.id);

@@ -21,12 +21,17 @@ import { updateRoomAccess } from './private-room-ui.ts';
 import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
+import { selectOnly } from './selection-state.ts';
 
 export function inspector(s: EditorState) {
-  updateSelection(s, (id) => {
-    s.selected = id;
-    inspector(s);
-  });
+  updateSelection(
+    s,
+    (id) => {
+      selectOnly(s, id);
+      inspector(s);
+    },
+    () => inspector(s),
+  );
   updatePartActions(s);
   updateConnectionControls(s);
   updatePreciseEdit(s);
@@ -52,6 +57,7 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   s.tool = next;
   s.placement = kind;
   s.firstLink = '';
+  if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
   updateFeedback(
     'notice',
@@ -60,8 +66,10 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
       : next === 'link'
         ? 'Select two parts to connect.'
         : next === 'pan'
-          ? 'Drag to pan.'
-          : 'Drag parts to move them. Run to see what happens.',
+          ? s.orbit
+            ? 'Drag to orbit. Middle-drag to pan.'
+            : 'Drag to pan.'
+          : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.',
   );
   inspector(s);
 }

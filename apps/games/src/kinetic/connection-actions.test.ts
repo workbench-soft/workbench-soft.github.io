@@ -11,6 +11,7 @@ function connection(sent: boolean) {
     connected: true,
     running: false,
     level: -1,
+    selectedIds: new Set<string>(),
     firstLink: 'driver',
     design: {
       parts: [
@@ -29,6 +30,15 @@ function connection(sent: boolean) {
 
 afterEach(() => vi.clearAllMocks());
 describe('connection submission feedback', () => {
+  it('does not submit a stale connection action after multiple parts are selected', () => {
+    const s = connection(true);
+    s.selected = 'driver';
+    s.selectedIds.add('driver');
+    s.selectedIds.add('gear');
+    connectPart(s, 'gear');
+    expect(s.send).not.toHaveBeenCalled();
+    expect(s.firstLink).toBe('driver');
+  });
   it('retains the first endpoint and the actual error when enqueue refuses a link', () => {
     const s = connection(false);
     connectPart(s, 'gear');

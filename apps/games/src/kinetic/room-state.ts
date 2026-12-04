@@ -9,6 +9,9 @@ import { samePose } from '../shared/machine-edit-base.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
+import { reconcileSelection, selectOnly } from './selection-state.ts';
+import { restoreGroupDrag } from './group-drag.ts';
+import { finishMarquee } from './selection-marquee.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
@@ -21,11 +24,14 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.running = msg.running;
   s.runControl = readRunControl(msg);
   s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
-  if (s.level !== msg.level) {
+  const replaced = s.level !== msg.level;
+  if (replaced) {
     s.firstLink = '';
     s.selectedLink = '';
     s.placement = null;
+    selectOnly(s, '');
   }
+  if (replaced || s.phase !== 'edit') finishMarquee(s, false);
   s.level = msg.level;
   s.won = msg.won;
   s.signals = new Set(msg.signals ?? []);
@@ -41,10 +47,21 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
     s.current.set(b.id, { ...b });
     s.targets.set(b.id, { ...b });
   }
-  if (!s.design.parts.some((p) => p.id === s.selected)) s.selected = '';
-  if (s.drag && oldDrag && previousPart && !s.running && s.design.parts.some((p) => samePose(p, previousPart))) {
+  reconcileSelection(
+    s,
+    s.design.parts.map((part) => part.id),
+  );
+  const group = restoreGroupDrag(s, replaced);
+  if (
+    !group &&
+    s.drag &&
+    oldDrag &&
+    previousPart &&
+    !s.running &&
+    s.design.parts.some((p) => samePose(p, previousPart))
+  ) {
     s.current.set(oldDrag.id, oldDrag);
-  } else if (s.drag) {
+  } else if (!group && s.drag) {
     s.drag = null;
     updateFeedback('notice', 'Move cancelled because the shared part or simulation changed.');
   }

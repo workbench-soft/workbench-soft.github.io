@@ -2,13 +2,13 @@ import type { EditorState } from './state.ts';
 import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
-import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
+import { parseEditResult, supportsGroupEdits, supportsVersionedEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
-const edits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
+const edits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link', 'translate-parts']);
 const notice = (message: string) => updateFeedback('notice', message);
 
 export async function prepareOutbox(s: EditorState) {
@@ -54,7 +54,12 @@ export function receiveEditResult(s: EditorState, value: unknown) {
 
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
 export function sendDurable(s: EditorState, value: object): boolean | undefined {
-  if (!s.member || !('t' in value) || value.t === 'cursor') return;
+  if (!('t' in value) || value.t === 'cursor') return;
+  if (value.t === 'translate-parts' && (!s.member || !supportsGroupEdits(s.revision))) {
+    notice('Group movement is unavailable in this room. Reconnect before trying again.');
+    return false;
+  }
+  if (!s.member) return;
   if (!supportsVersionedEdits(s.revision)) {
     notice('Room edit protocol is unavailable. Reconnect before editing.');
     return false;

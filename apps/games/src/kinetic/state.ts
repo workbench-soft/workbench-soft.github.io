@@ -37,6 +37,7 @@ export class EditorState {
   turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
+  readonly selectedIds = new Set<string>();
   selectedLink = '';
   placement: Kind | null = null;
   gridStep: GridStep = 0;

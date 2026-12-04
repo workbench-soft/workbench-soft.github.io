@@ -5,9 +5,12 @@ import { readShortcuts, saveShortcuts } from './shortcut-preferences.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { nudge, rotate, remove } from './actions.ts';
-import { setTool } from './inspector.ts';
+import { inspector, setTool } from './inspector.ts';
 import { simulationAction } from './transport-ui.ts';
 import { performPartAction } from './part-actions-ui.ts';
+import { cancelPointers } from './pointer-edit.ts';
+import { replaceSelection } from './selection-state.ts';
+import { locked } from '../shared/machine-levels.ts';
 
 export function bindShortcuts(s: EditorState) {
   const mount = el('shortcut-settings');
@@ -26,6 +29,24 @@ export function bindShortcuts(s: EditorState) {
     );
   update();
   s.board.addEventListener('keydown', (e) => {
+    if (
+      enabled &&
+      !e.defaultPrevented &&
+      !e.isComposing &&
+      (e.metaKey || e.ctrlKey) &&
+      !e.altKey &&
+      e.key.toLowerCase() === 'a'
+    ) {
+      e.preventDefault();
+      cancelPointers(s);
+      s.firstLink = '';
+      replaceSelection(
+        s,
+        s.design.parts.filter((part) => !locked(part.id)).map((part) => part.id),
+      );
+      inspector(s);
+      return;
+    }
     if (!enabled || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key.startsWith('Arrow')) {
       e.preventDefault();

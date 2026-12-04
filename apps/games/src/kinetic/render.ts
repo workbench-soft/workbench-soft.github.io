@@ -5,6 +5,7 @@ import { paintBackground } from './background.ts';
 import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
+import { paintMarquee } from './selection-marquee.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -72,5 +73,6 @@ export function draw(s: EditorState, now: number) {
 
   paintParts(s, accelerated);
   s.g.restore();
+  paintMarquee(s);
   if (s.running || coasting) s.requestFrame?.();
 }

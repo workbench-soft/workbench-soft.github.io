@@ -40,4 +40,10 @@ describe('Live manual switch controls', () => {
     s.phase = 'edit';
     expect(liveSwitchSetting(s, 'switch')).toBeUndefined();
   });
+
+  it('keeps primary switch state readable but rejects live control for a group', () => {
+    const s = { ...state(), selectedIds: new Set(['switch', 'other']) };
+    expect(liveSwitchSetting(s, 'switch')).toEqual({ on: false, control, enabled: false });
+    expect(runSwitchCommand(s, 'switch', control, 1)).toBeUndefined();
+  });
 });

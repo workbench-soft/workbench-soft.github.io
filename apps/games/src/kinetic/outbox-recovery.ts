@@ -7,8 +7,14 @@ export function pendingEdit(room: string, participantId: string, command: EditEn
 
 export type Recovery = 'retry-original' | 'hold' | 'unsupported';
 
-export function recoveryAction(entry: PendingEdit, serverRev: number, protocol: number): Recovery {
+export function recoveryAction(
+  entry: PendingEdit,
+  serverRev: number,
+  protocol: number,
+  capabilities?: readonly string[],
+): Recovery {
   if (protocol !== EDIT_PROTOCOL) return 'unsupported';
+  if (entry.command.edit.t === 'translate-parts' && !capabilities?.includes('translate-parts')) return 'unsupported';
   if (!Number.isSafeInteger(serverRev) || serverRev < entry.command.expectedRev) return 'hold';
   // Even if the server advanced, retry exactly the original envelope to recover a lost receipt.
   // The server either returns the existing receipt or rejects the stale revision.
