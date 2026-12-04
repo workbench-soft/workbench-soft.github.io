@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { createDocumentRevisions, createLayerFactory, hasLayerRoom } from './engine/document-model';
+import { createDocumentRevisions, createLayerFactory, hasLayerRoom, countRetainedLayerPixels } from './engine/document-model';
 
 describe('Paint document model', () => {
   it('advances revisions without changing project generation', () => {
@@ -63,6 +63,19 @@ describe('Paint document model', () => {
     expect(source).toMatchObject({ locked: true, objectSourceKey: 'source' });
     expect(factory.nextName).toBe('Layer 3');
     expect(factory.create('Other', 5, 5).id).toBe(3);
+  });
+
+  it('counts shared layer canvases and retained originals once by identity', () => {
+    const shared = { width: 10, height: 20 };
+    const transformed = { width: 10, height: 20 };
+    const original = { width: 30, height: 40 };
+    const layers = [{ canvas: shared }, { canvas: shared }, { canvas: transformed }];
+    expect(
+      countRetainedLayerPixels(layers, (canvas) => (canvas === transformed ? original : shared)),
+    ).toBe(1600);
+    expect(countRetainedLayerPixels([{ canvas: original }, ...layers], () => original)).toBe(1600);
+    expect(countRetainedLayerPixels([], () => undefined)).toBe(0);
+    expect(countRetainedLayerPixels(layers, () => undefined)).toBe(400);
   });
 
   it('enforces both layer count and aggregate pixel budget', () => {
