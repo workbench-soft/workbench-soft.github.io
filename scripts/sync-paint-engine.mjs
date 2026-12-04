@@ -10,6 +10,7 @@ for (const module of [
   'gesture-queue',
   'layer-stack',
   'layer-transform',
+  'text-bounds',
   'transform-geometry',
   'document-model',
   'project-layer-decoder',
