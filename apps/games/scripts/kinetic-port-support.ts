@@ -12,8 +12,9 @@ export async function portFocus(page: Page, selector: string) {
     .locator(selector)
     .evaluate(
       (node) =>
-        !!document.activeElement &&
-        !!(document.activeElement.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING),
+        document.activeElement === document.body ||
+        (!!document.activeElement &&
+          !!(document.activeElement.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING)),
     );
   await fragmentTab(page, selector, backwards);
   await accessibleTarget(page, selector, 44);

@@ -27,6 +27,11 @@ export async function portNetworkSmoke(source: Page, peers: HistoryWatch[], ids:
     await selectPart(page, ids.third);
     await page.locator('#connection-reason').filter({ hasText: 'protocol is unavailable' }).waitFor();
     assert.equal(await page.locator('#connect-selected').isDisabled(), true);
+    assert.equal(
+      await page.locator('#connect-selected').getAttribute('disabled'),
+      null,
+      'Guarded action stays focusable',
+    );
     await portActivate(page, '#connect-selected');
     await paint(page);
     assert.equal(watch.commands.length, 0);
