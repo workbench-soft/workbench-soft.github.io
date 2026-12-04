@@ -5,6 +5,7 @@ import type { EditorState } from './state.ts';
 import { selectionIds, type SelectionState } from './selection-state.ts';
 import { supportsGroupEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { canEditScene } from './scene-edit-guard.ts';
 
 type GroupState = SelectionState &
   Pick<EditorState, 'design' | 'connected' | 'running' | 'member'> &
@@ -18,10 +19,8 @@ export function selectedBases(s: GroupState): Part[] {
 
 export function groupMoveAvailable(s: GroupState): boolean {
   return (
-    s.connected &&
-    !s.running &&
+    canEditScene(s) &&
     s.phase === 'edit' &&
-    s.member?.role !== 'viewer' &&
     (!!s.localSend || (!!s.member && supportsGroupEdits(s.revision))) &&
     selectedBases(s).length > 0
   );

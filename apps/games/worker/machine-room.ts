@@ -7,7 +7,7 @@ import { activePeer, finishPeerClose } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
-import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import { roomCommand } from './machine-room-command.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -38,26 +38,7 @@ export class MachineRoom extends DurableObject<Env> {
     await this.queue.run(async () => {
       if (!activePeer(ws)) return;
       try {
-        if (msg.t === EDIT_COMMAND) {
-          const envelope = parseEditEnvelope(msg);
-          if (!envelope) {
-            this.peers.send({ t: 'notice', message: 'Invalid versioned edit command.' }, ws);
-            return;
-          }
-          const before = this.session.record.rev;
-          const result = await this.session.versionedEdit(envelope, this.peers.actorId(ws));
-          this.peers.send(result, ws);
-          this.sendState(this.session.record.rev === before ? ws : undefined);
-          return;
-        }
-        const actor = this.peers.actorId(ws);
-        if ((await this.session.transport(msg, this.hooks(), actor)) || (await this.session.edit(msg))) {
-          this.sendState();
-          return;
-        }
-        const message = 'Edit rejected: another player changed the part, or a limit was reached.';
-        this.peers.send({ t: 'notice', message }, ws);
-        this.sendState(ws);
+        await roomCommand(this.session, this.peers, ws, msg, this.hooks(), (target) => this.sendState(target));
       } catch {
         this.saveFailed();
       }

@@ -7,6 +7,7 @@ import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
@@ -34,6 +35,7 @@ try {
   await historySmoke(a);
   await fragmentSmoke(a);
   await libraryDiscoverySmoke(a);
+  await runControlSmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(

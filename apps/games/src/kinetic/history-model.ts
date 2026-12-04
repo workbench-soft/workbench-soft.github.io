@@ -2,11 +2,13 @@ import type { HistoryHead, HistoryView } from '../shared/machine-history-command
 import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
 import { supportsHistoryEdits } from './revision-sync.ts';
+import { runBlocked } from './run-control-state.ts';
 
 export type HistoryAction = 'undo' | 'redo';
 type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
 
 function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryView) {
+  if (runBlocked(s)) return 'Wait for the saved simulation action before using edit history.';
   if (s.localSend) return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
   if (!s.connected) return 'Reconnect to use your saved edit history.';
   if (!s.member) return 'Room membership is required to use edit history.';

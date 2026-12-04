@@ -3,10 +3,11 @@ import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
-import { capabilityNotice, editCapability, isDurableEdit } from './edit-capability.ts';
+import { isDurableEdit } from './edit-capability.ts';
 import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
+import { admitDurableEdit } from './outbox-edit-guard.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
 
@@ -67,14 +68,7 @@ export function receiveEditResult(s: EditorState, value: unknown) {
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
 export function sendDurable(s: EditorState, value: object): boolean | undefined {
   if (!('t' in value) || value.t === 'cursor') return;
-  const capability = editCapability(value);
-  if (
-    capability &&
-    (!s.member || !supportsVersionedEdits(s.revision) || !s.revision?.editCapabilities?.includes(capability))
-  ) {
-    notice(capabilityNotice(capability));
-    return false;
-  }
+  if (!admitDurableEdit(s, value)) return false;
   if (!s.member) return;
   if (!supportsVersionedEdits(s.revision)) {
     notice('Room edit protocol is unavailable. Reconnect before editing.');

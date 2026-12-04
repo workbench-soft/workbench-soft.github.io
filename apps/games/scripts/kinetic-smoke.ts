@@ -27,6 +27,7 @@ import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
@@ -70,6 +71,7 @@ try {
   await historySmoke(a);
   await fragmentSmoke(a);
   await libraryDiscoverySmoke(a);
+  await runControlSmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
