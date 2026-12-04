@@ -1,5 +1,33 @@
 # Architecture
 
+## Kinetic friction coupling
+
+The shared friction catalogue defines passive belt rotors with per-shaft
+torque limits. Instance descriptors validate the optional `clutchTorque`
+setting and append it to saved signatures without changing older slots.
+
+`machine-friction-physics.ts` installs a torque-limited angular constraint
+inside Planck's velocity solver. The accumulated impulse accounts for both
+shaft inertias and the signed pulley ratio. Warm starting lets loaded
+chains settle alongside native motors. The constraint has no position
+correction, so slipping shafts do not snap to previous angles. LOW or a
+missing signal removes the joint and its active transmission path.
+Legacy binary clutches continue to use native gear joints.
+
+Planck's native friction joint only synchronizes equal angular speeds.
+Adding a geared auxiliary shaft would add inertia even while released.
+The isolated custom Joint supports unequal diameters without extra native
+bodies. Each engaged belt uses one counted joint. A guarded typed adapter
+accesses the solver velocity buffer in pinned Planck 1.5.1; focused tests
+cover that boundary. Existing resource reservations cover every joint.
+
+Each live joint owns its accumulated friction impulse. The load
+and power readers use the completed step's reaction impulse and shaft
+velocities. Opposite signed power establishes the direction of transfer;
+a connected graph alone does not generate evidence.
+Reset releases the old world and joints. Replay identity v33 includes the
+new physics and preserves saved blueprints when old checkpoints restart.
+
 ## Shape
 
 Each app in `apps/` builds and deploys alone, so the apps share no runtime code. The games Worker owns `games.workbench-soft.com`, and its root leads to `/games/`. The studio site stays on GitHub Pages at the apex.

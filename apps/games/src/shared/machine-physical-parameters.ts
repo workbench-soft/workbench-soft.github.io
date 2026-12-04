@@ -1,5 +1,6 @@
 import type { PartSpec } from './machine-materials.ts';
 import { fluidSpecError } from './machine-fluid-parameters.ts';
+import { clutchSpecError, CLUTCH_TORQUE_RANGE } from './machine-friction-settings.ts';
 
 export const PHYSICAL_PARAMETER_VERSION = 1;
 export const MATERIAL_DEFAULTS = { density: 1, friction: 0.45, restitution: 0.18 } as const;
@@ -15,6 +16,7 @@ export const PHYSICAL_PARAMETERS = {
   motor: { unit: 'rad/s', min: -30, max: 30 },
   drive: { unit: 'rad/s', min: -30, max: 30 },
   driveTorque: { unit: 'N m', min: 0.1, max: 1000 },
+  clutchTorque: { unit: 'N m', ...CLUTCH_TORQUE_RANGE },
   belt: { unit: 'm/s', min: -30, max: 30 },
   pivotLimit: { unit: 'rad', min: 0.01, max: Math.PI },
   slideTravel: { unit: 'px', min: 1, max: 8192 },
@@ -42,8 +44,8 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange(name, spec[name])) return name;
   }
   if (spec.round && spec.w !== spec.h) return 'round dimensions';
-  if (spec.clutch && (spec.transmission !== 'belt' || spec.signal !== 'actuator' || spec.drive !== undefined))
-    return 'clutch configuration';
+  const clutchIssue = clutchSpecError(spec);
+  if (clutchIssue) return clutchIssue;
   if (spec.driveTorque !== undefined) {
     if (!inRange('driveTorque', spec.driveTorque)) return 'driveTorque';
     if (!spec.transmission || spec.drive === undefined) return 'driveTorque motor';
