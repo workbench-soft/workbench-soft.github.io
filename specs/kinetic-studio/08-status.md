@@ -319,9 +319,13 @@ Further verified W02 merges (Games / browser PR run IDs):
   109/109 registered kinds, 928/928 tests in 183 files.
 
 Confirmed cumulative main Games / Pages:
-#672 47228843600 / 47228843485; #679 47229945571 / 47229945450;
-#699 47232206704 / 47232206701; #704 47232756243 / 47232756201.
-#706 Pages 47233135506 passed; Games 47233135523 pending at audit.
+
+- #672: 47228843600 / 47228843485.
+- #679: 47229945571 / 47229945450.
+- #699: 47232206704 / 47232206701.
+- #704: 47232756243 / 47232756201.
+- #706: 47233135523 / 47233135506.
+
 Stacked merges preserved append-only authored IDs. Earlier cancelled or
 pending dependency checks are not reported as individually successful.
 
