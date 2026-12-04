@@ -23,6 +23,8 @@ const specificFiles = [
   'scripts/kinetic-v2-smoke.ts',
   'scripts/kinetic-v2-place-smoke.ts',
   'scripts/kinetic-v2-reference-smoke.ts',
+  'scripts/kinetic-production-v2-smoke.ts',
+  'scripts/kinetic-production-release.ts',
 ];
 
 function sources() {

@@ -110,7 +110,8 @@ KINETIC_V2_CORPUS=1000 node scripts/kinetic-generator-audit.ts
 ```
 
 The ordinary test suite includes 100 stratified seeds. The nightly/manual
-**Kinetic Generator V2 corpus** workflow verifies 1,000 seeds and uploads
+**Kinetic Generator V2 corpus** workflow also runs after successful Games
+push checks on `main`, verifies 1,000 seeds and uploads
 `kinetic-v2-audit.json`, including coverage, duration and failure recipes.
 The extended corpus intentionally exercises repeated topology at different
 seeds and geometry; its distinct fingerprint count is reported separately.
@@ -121,3 +122,61 @@ then checks arbitrary seed entry and invalid bounds. Mobile emulation does
 not establish real-device performance or manual accessibility acceptance.
 Deployment and final package acceptance are recorded in
 [`08-status.md`](../../../specs/kinetic-studio/08-status.md).
+
+## Production verification
+
+The **Kinetic Generator V2 production smoke** workflow runs after a successful
+Games push on `main`. It confirms that the deployment job succeeded and checks
+out that run's exact commit. Its fresh desktop and mobile browser contexts
+exercise V2 placement, wiring, shared victory, credit, reload, reset and seed
+bounds against the production Worker, then check page and console errors,
+same-origin HTTP and request failures, overflow and axe.
+The build emits an uncached release marker, and the smoke requires its commit
+to match the checked-out source both before and after the browser flow. A
+newer deployment cannot silently be attributed to the older tested commit.
+The source commit is recorded in the log and the browser image is retained as
+an artifact. Runs where Games skips deployment also skip the smoke. Manual
+workflow runs require the successful Games deployment run ID.
+
+With dependencies and Playwright Chromium installed, check out the deployed
+commit and run from `apps/games`:
+
+```bash
+mise x -- node scripts/kinetic-production-v2-smoke.ts
+```
+
+This command creates a new isolated room. It does not use an existing room or
+browser profile and does not run the separate multiplayer load suite.
+
+## Measured implementation cost
+
+The pre-V2 baseline is commit `b98069f507802896934c1cdbec575c84b1120a78`.
+Both builds used the same lockfiles and installed dependencies. Summing the
+five initial JavaScript assets gives the following sizes; gzip measurements
+compress each emitted file separately.
+
+| Initial JavaScript | Baseline | V2      | Increase |
+| ------------------ | -------- | ------- | -------- |
+| Minified bytes     | 197,812  | 218,291 | 20,479   |
+| Gzip bytes         | 65,079   | 71,888  | 6,809    |
+
+V2 adds about 20.0 KiB minified / 6.65 KiB gzip to the initial load. The
+552,783-byte lazy scene remains separate; the initial asset count stays five.
+
+A warm Node 24.22.3 process on Linux x64 measured the 100-seed stratified
+corpus after 20 reference warmups. The following times exclude module import,
+network, production Worker overhead and device rendering.
+
+| Operation                            | Measurements | Median    | p95       |
+| ------------------------------------ | ------------ | --------- | --------- |
+| Generate V2                          | 1,000        | 0.0366 ms | 0.1302 ms |
+| Authoritative reference verification | 300          | 1.038 ms  | 3.626 ms  |
+| Admission with an empty result cache | 300          | 0.849 ms  | 2.256 ms  |
+| Admission cache hit                  | 300          | <0.001 ms | <0.001 ms |
+
+An empty result cache is a fresh admission instance in the warm process,
+not a Worker cold start. Verification and admission were separate batches;
+their small timing difference does not imply less work in admission.
+All measured references passed, taking at most 181 simulation ticks. The
+offline recommendation sampler scanned 256 candidates for 100 suggestions
+(13.34 ms median across ten runs); the browser loads the pinned result.
