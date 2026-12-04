@@ -1,8 +1,9 @@
 import type { Page } from 'playwright';
-import type { HistoryWatch } from './kinetic-history-observer.ts';
+import { historyView, type HistoryWatch } from './kinetic-history-observer.ts';
 import { fragmentReady } from './kinetic-fragment-support.ts';
 import { emptyFragmentWorkshop, fragmentLink, fragmentPlace } from './kinetic-fragment-fixture-support.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { accessibilityObservations } from './kinetic-a11y-evidence.ts';
 
 export async function accessibilityFixture(page: Page, watch: HistoryWatch, origin: string) {
   await page.goto(origin + '/games/kinetic/?new=1');
@@ -19,5 +20,12 @@ export async function accessibilityFixture(page: Page, watch: HistoryWatch, orig
     if ((await page.locator('#toggle-' + name).getAttribute('aria-expanded')) === 'true')
       await page.locator('#close-' + name).click();
   }
-  return { source, latch, ball };
+  const ids = { source, latch, ball };
+  accessibilityObservations.push({
+    check: 'native-editor-fixture',
+    url: page.url(),
+    actorId: historyView(watch).actorId,
+    ids,
+  });
+  return ids;
 }
