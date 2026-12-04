@@ -10,6 +10,8 @@ for (const module of [
   'transform-geometry',
   'document-model',
   'raster-surface',
+  'recovery-encoder',
+  'recovery-pixel-budget',
   'raster-transform-source',
   'raster-transform',
   'inpaint-mask',
