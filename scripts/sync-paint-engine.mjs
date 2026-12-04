@@ -50,6 +50,7 @@ for (const module of [
   'drawing-gesture',
   'drawing-start',
   'drawing-movement',
+  'pointer-movement',
   'gesture-finalization',
   'gesture-preview',
   'transform-lifecycle',

@@ -43,14 +43,15 @@ import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentat
 import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
-import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
+import { pressureSegments } from './modules/stroke-pressure.js';
 import { beginDrawingGesture } from './modules/drawing-start.js';
 import { drawingSamples, gestureCommitRegion } from './modules/drawing-gesture.js';
 import { finishDrawingGesture, changedSelectionBounds } from './modules/gesture-finalization.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
 import { createTouchTracker, shouldDeferPointerAction } from './modules/pointer-input.js';
 import { createTouchNavigation } from './modules/touch-navigation.js';
-import { projectHoverPoint, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
+import { projectHoverPoint, hasPointerOffset } from './modules/axis-hover.js';
+import { routePointerMovement } from './modules/pointer-movement.js';
 import {
   directionalPoint as projectDirection,
   incrementalDrag,
@@ -1977,82 +1978,35 @@ function initializeDragModifiers(e) {
   initializeGestureModifiers(gesture, e, point, refreshCloneIndicators);
 }
 function move(e, deferPreview = false) {
-  const g = gesture;
-  if (!g) return;
-  if (g.pointerId !== e.pointerId) return;
-  const previousEvent = g.lastEvent;
-  const pressure = strokePressure(g.kind, e, g.pressure);
-  g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
-  const wasConstrained = g.constrained;
-  g.constrained = e.shiftKey;
-  if (g.kind === 'pan') {
-    const raw = { x: e.clientX, y: e.clientY };
-    if (wasConstrained && !e.shiftKey && previousEvent) {
-      g.x = previousEvent.clientX;
-      g.y = previousEvent.clientY;
-    }
-    const p = directionalPoint(g, raw, e.shiftKey, g.last);
-    viewportMotion.drag(p.x - g.x, p.y - g.y);
-    g.x = p.x;
-    g.y = p.y;
-    g.last = p;
-    return;
-  }
-  let p = offsetPoint(point(e), g.pointerOffset);
-  if (g.kind === 'inpaintBrush') {
-    strokeMask(g, layer, directionalPoint(g, p, e.shiftKey, g.last));
-    if (!deferPreview) paintGesture(g);
-    return;
-  }
-  if (g.kind === 'inpaintMaskTransform') {
-    previewMaskTransform(g, mask, p, resizeGeometry, e);
-    renderOverlay();
-    return;
-  }
-  if (g.kind === 'transform') {
-    if (g.handle < 0 && !g.rotate) p = directionalPoint(g, p, e.shiftKey, g.start);
-    moveTransform(g, p, e.shiftKey, e.altKey);
-    if (g.handle >= 0 && e.shiftKey) {
-      const b = g.original;
-      const next = g.bounds;
-      p = {
-        x: g.start.x + next.x - b.x + (g.handle % 2 ? next.w - b.w : 0),
-        y: g.start.y + next.y - b.y + (g.handle >= 2 ? next.h - b.h : 0),
-      };
-    }
-    g.last = p;
-    refreshCloneIndicators();
-    return;
-  }
-  if (g.kind === 'resize') {
-    previewResize(g, p, e);
-    if (e.shiftKey) {
-      const b = g.bounds;
-      const next = g.target;
-      p = {
-        x: g.start.x + next.x - b.x + (g.corner.endsWith('e') ? next.w - b.w : 0),
-        y: g.start.y + next.y - b.y + (g.corner.startsWith('s') ? next.h - b.h : 0),
-      };
-    }
-    g.last = p;
-    refreshCloneIndicators();
-    return;
-  }
-  moveDrawingGesture(g, p, e, previousEvent, pressure, deferPreview, {
-    width: image.width,
-    height: image.height,
-    isShape: (kind) => shapes.has(kind),
-    isSelection: (kind) => selections.has(kind),
-    direction: (point, held, origin) => directionalPoint(g, point, held, origin),
-    geometry: dragGeometry,
-    drawShape(gesture, point) {
-      clearLayer();
-      shape(lc, gesture.kind, gesture.from ?? gesture.start, point, gesture, layer.width, layer.height, shapePoints);
-    },
-    cloneLine,
-    freehandStroke,
+  routePointerMovement(gesture, e, deferPreview, {
+    point,
+    direction: directionalPoint,
+    pan: (dx, dy) => viewportMotion.drag(dx, dy),
+    maskStroke: (gesture, point) => strokeMask(gesture, layer, point),
+    maskTransform: (gesture, point, event) => previewMaskTransform(gesture, mask, point, resizeGeometry, event),
+    overlay: renderOverlay,
+    transform: moveTransform,
+    resize: previewResize,
     paint: paintGesture,
     refreshIndicators: refreshCloneIndicators,
+    draw(g, p, e, previousEvent, pressure, deferPreview) {
+      moveDrawingGesture(g, p, e, previousEvent, pressure, deferPreview, {
+        width: image.width,
+        height: image.height,
+        isShape: (kind) => shapes.has(kind),
+        isSelection: (kind) => selections.has(kind),
+        direction: (point, held, origin) => directionalPoint(g, point, held, origin),
+        geometry: dragGeometry,
+        drawShape(gesture, point) {
+          clearLayer();
+          shape(lc, gesture.kind, gesture.from ?? gesture.start, point, gesture, layer.width, layer.height, shapePoints);
+        },
+        cloneLine,
+        freehandStroke,
+        paint: paintGesture,
+        refreshIndicators: refreshCloneIndicators,
+      });
+    },
   });
 }
 function paintGesture(g) {
