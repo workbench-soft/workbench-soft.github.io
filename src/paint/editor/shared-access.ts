@@ -11,7 +11,7 @@ import { refreshHistory } from './project-open.js';
 import { renderLayers } from './layer-presentation.js';
 import { settleOpacity } from './document-raster.js';
 import { activeLayer } from './document-state.js';
-import { syncTemporaryTool } from './temporary-tools.js';
+import { reconcileSharedTool } from './shared-tool-recovery.js';
 import { createSharedDocumentEdits } from '../engine/shared-document-edits.js';
 
 export function allowSharedTool(kind: string, announce = true) {
@@ -55,7 +55,7 @@ export function initializeSharedAccess() {
           : 'The shared result could not be saved. Export a project copy to keep it.',
       ),
     changed: () => {
-      syncTemporaryTool(false);
+      reconcileSharedTool();
       refreshHistory();
       renderLayers();
       shared.sharedEditor?.flush();

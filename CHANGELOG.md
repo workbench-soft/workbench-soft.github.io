@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Paint project loading** checks embedded PNG sizes and headers before image
+  decoding, including retained original images and recovered projects. Rejected
+  files leave the current artwork and Undo/Redo history intact.
+
 - **Kinetic guided practice** teaches eleven editor actions in a separate
   private workshop, with English and Russian instructions, keyboard guidance,
   explicit skipping and resumable progress. Help remains available in the
