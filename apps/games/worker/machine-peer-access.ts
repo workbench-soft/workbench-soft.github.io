@@ -1,5 +1,5 @@
 import type { Participant } from './machine-member-capability.ts';
-
+import type { Command } from '../src/shared/machine-commands.ts';
 import { reserveFrame, type FrameWindow } from './machine-frame-window.ts';
 
 export type Peer = {
@@ -52,9 +52,26 @@ export function allowPeerFrame(ws: WebSocket): boolean {
     peer.revoked = true;
     ws.serializeAttachment(peer);
     console.warn('KINETIC_FRAME_BACKPRESSURE', { pendingFrames: peer.frameWindow.sent - peer.frameWindow.acknowledged });
-    ws.close(1013, 'Frame acknowledgement stalled');
+    try {
+      ws.close(1013, 'Frame acknowledgement stalled');
+    } catch {
+      // Revoked sockets are excluded from subsequent broadcasts.
+    }
     return false;
   }
   ws.serializeAttachment(peer);
+  return true;
+}
+
+export function acceptCursor(peer: Peer, msg: Command, now: number): boolean {
+  if (
+    now - peer.cursor < 80 ||
+    !Number.isFinite(msg.x) ||
+    !Number.isFinite(msg.y) ||
+    Math.abs(msg.x ?? 0) > 16384 ||
+    Math.abs(msg.y ?? 0) > 16384
+  )
+    return false;
+  peer.cursor = now;
   return true;
 }
