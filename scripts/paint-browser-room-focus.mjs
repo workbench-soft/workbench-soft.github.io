@@ -31,21 +31,50 @@ export async function roomKeyboardTraversal(page, dialog) {
   for (const key of ['Tab', 'Shift+Tab']) {
     for (let index = 0; index <= controls; index++) {
       await page.keyboard.press(key);
-      const focused = await dialog.evaluate((element) => {
-        const active = document.activeElement;
-        const bounds = active?.getBoundingClientRect();
-        if (!active || !bounds || !element.contains(active)) return false;
-        const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
-        return (
-          bounds.left >= 0 &&
-          bounds.right <= innerWidth &&
-          bounds.top >= 0 &&
-          bounds.bottom <= innerHeight &&
-          active.contains(hit) &&
-          parseFloat(getComputedStyle(active).outlineWidth) >= 2
-        );
-      });
-      assert.ok(focused, `${key} keeps a visibly focused, unobscured control inside the dialog`);
+      await expectVisibleRoomFocus(page, dialog, key);
     }
+  }
+}
+
+function visibleRoomFocus(element) {
+  const active = document.activeElement;
+  const bounds = active?.getBoundingClientRect();
+  if (!active || !bounds || !element.contains(active)) return false;
+  const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  return (
+    bounds.left >= 0 &&
+    bounds.right <= innerWidth &&
+    bounds.top >= 0 &&
+    bounds.bottom <= innerHeight &&
+    active.contains(hit) &&
+    parseFloat(getComputedStyle(active).outlineWidth) >= 2
+  );
+}
+
+async function expectVisibleRoomFocus(page, dialog, key) {
+  try {
+    const result = await page.waitForFunction(visibleRoomFocus, await dialog.elementHandle(), {
+      polling: 'raf',
+      timeout: 2000,
+    });
+    await result.dispose();
+  } catch {
+    const diagnostic = await dialog.evaluate((element) => {
+      const identify = (node) => (node ? { tag: node.tagName, id: node.id, type: node.getAttribute('type') } : null);
+      const active = document.activeElement;
+      const bounds = active?.getBoundingClientRect();
+      const hit = bounds ? document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2) : null;
+      return {
+        active: identify(active),
+        bounds: bounds?.toJSON(),
+        dialogBounds: element.getBoundingClientRect().toJSON(),
+        outline: active ? getComputedStyle(active).outlineWidth : null,
+        hit: identify(hit),
+        dialogContainsActive: !!active && element.contains(active),
+        activeContainsHit: !!active && active.contains(hit),
+        viewport: { width: innerWidth, height: innerHeight },
+      };
+    });
+    assert.fail(`${key} keeps a visibly focused, unobscured control inside the dialog: ${JSON.stringify(diagnostic)}`);
   }
 }
