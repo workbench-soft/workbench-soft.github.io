@@ -34,6 +34,7 @@ import { verifyShapePixels } from './paint-browser-shapes.mjs';
 import { verifyRasterCommits } from './paint-browser-raster-commits.mjs';
 import { verifyCollaboration } from './paint-browser-collaboration.mjs';
 import { verifyRoomControls } from './paint-browser-room-controls.mjs';
+import { verifyGenerationControls } from './paint-browser-generations.mjs';
 import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
@@ -186,6 +187,7 @@ try {
   await verifyRasterCommits(browser, url);
   await verifyCollaboration(browser, url);
   await verifyRoomControls(browser);
+  await verifyGenerationControls(browser);
   await verifyPenAndTouch(browser, url);
   const stage = page.locator('#stage');
   await stage.focus();

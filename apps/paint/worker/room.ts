@@ -12,6 +12,7 @@ import { requestOrigin } from './origin';
 import { maintain, scheduleMaintenance } from './maintenance';
 import { publicMember, type MemberRecord, type RoomRecord } from './record';
 import { validateDocument } from './schema';
+import { validateV2 } from './schema-v2';
 import type { State } from '../src/protocol';
 
 export class PaintRoom extends DurableObject<Env> {
@@ -33,7 +34,10 @@ export class PaintRoom extends DurableObject<Env> {
   async reload() {
     try {
       const next = await this.store.load();
-      if (next.record?.initialized && !next.record.deleted) validateDocument(next.doc, next.record.assets);
+      if (next.record?.initialized && !next.record.deleted) {
+        if (next.record.documentVersion === 2) validateV2(next.doc, next.record.assets, next.record.epoch!);
+        else validateDocument(next.doc, next.record.assets);
+      }
       this.doc.destroy();
       this.doc = next.doc;
       this.record = next.record;
@@ -68,7 +72,8 @@ export class PaintRoom extends DurableObject<Env> {
         member: publicMember(member),
         initialized: record.initialized,
         revision: record.revision,
-        documentVersion: 1,
+        documentVersion: record.documentVersion ?? 1,
+        ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
       },
       { status },
     );
@@ -82,7 +87,8 @@ export class PaintRoom extends DurableObject<Env> {
       name: record.name,
       member: publicMember(member),
       revision: record.revision,
-      documentVersion: 1,
+      documentVersion: record.documentVersion ?? 1,
+      ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
       update: base64(Y.encodeStateAsUpdate(this.doc)),
       durable: true,
       participants: this.peers.roster(),

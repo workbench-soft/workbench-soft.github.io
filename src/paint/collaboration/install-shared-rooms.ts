@@ -51,6 +51,7 @@ export function installSharedRooms(
     if (disposed) throw new SharedRoomFailure('operation');
     const { port } = await load();
     const action = port[name] as (...values: unknown[]) => Promise<never>;
+    if (typeof action !== 'function') throw new SharedRoomFailure('operation');
     return action(...args);
   };
   const port: SharedRoomControlsPort = {
@@ -70,6 +71,15 @@ export function installSharedRooms(
     resume: (id) => invoke('resume', id),
     recover: (id) => invoke('recover', id),
     forget: (id) => invoke('forget', id),
+    openCurrent: (id) => invoke('openCurrent', id),
+    retryGeneration: (id) => invoke('retryGeneration', id),
+    recoverGenerationDraft: (id) => invoke('recoverGenerationDraft', id),
+    discardGenerationDraft: (id) => invoke('discardGenerationDraft', id),
+    checkpoint: () => invoke('checkpoint'),
+    generations: () => invoke('generations'),
+    recoverGeneration: (epoch) => invoke('recoverGeneration', epoch),
+    restoreGeneration: (epoch) => invoke('restoreGeneration', epoch),
+    retireGeneration: (epoch) => invoke('retireGeneration', epoch),
   };
   const unregister = registerSharedRoomControls(target, port);
   const installation: Installation = {

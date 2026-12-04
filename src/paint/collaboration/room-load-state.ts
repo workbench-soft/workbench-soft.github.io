@@ -1,30 +1,26 @@
 import { limits, type RoomInfo, type State } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import { decodeRoomBytes } from './room-bytes';
-import { roomKeys, roomObject, serverMember, serverName } from './room-load-values';
+import { roomKeys, roomObject, serverMember } from './room-load-values';
+import { roomStateIdentity } from './room-load-identity';
 import { validatePaintPresence } from './presence-validation';
 import type { PresenceSize } from './presence-types';
 import type { StoredRoom } from './room-storage-types';
 
-function identity(value: Record<string, unknown>, record: StoredRoom) {
-  const member = serverMember(value.member);
-  if (
-    value.v !== 1 ||
-    value.documentVersion !== 1 ||
-    value.room !== record.room ||
-    (record.member && member.id !== record.member.id)
-  )
-    throw new SharedRoomFailure('access');
-  if (!Number.isSafeInteger(value.revision) || (value.revision as number) < record.revision)
-    throw new SharedRoomFailure('operation');
-  return { room: record.room, name: serverName(value.name), member, revision: value.revision as number };
-}
-
 export function serverInfo(value: unknown, record: StoredRoom): RoomInfo {
   const input = roomObject(value);
-  roomKeys(input, ['v', 'room', 'name', 'member', 'initialized', 'revision', 'documentVersion']);
+  roomKeys(input, [
+    'v',
+    'room',
+    'name',
+    'member',
+    'initialized',
+    'revision',
+    'documentVersion',
+    ...(input.documentVersion === 2 ? ['epoch'] : []),
+  ]);
   if (typeof input.initialized !== 'boolean') throw new SharedRoomFailure('operation');
-  return { v: 1, ...identity(input, record), initialized: input.initialized, documentVersion: 1 };
+  return { v: 1, ...roomStateIdentity(input, record), initialized: input.initialized };
 }
 
 export function serverState(value: unknown, record: StoredRoom, size?: PresenceSize): State {
@@ -40,10 +36,13 @@ export function serverState(value: unknown, record: StoredRoom, size?: PresenceS
     'update',
     'durable',
     'participants',
+    ...(input.documentVersion === 2 ? ['epoch'] : []),
   ]);
   if (
     input.type !== 'state' ||
     input.durable !== true ||
+    !Number.isSafeInteger(input.revision) ||
+    (input.revision as number) < 1 ||
     !Array.isArray(input.participants) ||
     input.participants.length > limits.peers
   )
@@ -66,8 +65,7 @@ export function serverState(value: unknown, record: StoredRoom, size?: PresenceS
   return {
     v: 1,
     type: 'state',
-    ...identity(input, record),
-    documentVersion: 1,
+    ...roomStateIdentity(input, record),
     update: input.update as string,
     durable: true,
     participants,

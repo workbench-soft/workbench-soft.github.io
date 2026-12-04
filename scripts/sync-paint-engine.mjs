@@ -3,6 +3,11 @@ import ts from 'typescript';
 
 for (const module of [
   'share-source',
+  'shared-source-capture',
+  'shared-document-diff',
+  'shared-document-edits',
+  'shared-masked-result',
+  'shared-object-surface',
   'shared-editor-binding',
   'shared-editor-surface',
   'shared-presence-input',

@@ -8,8 +8,8 @@ import { commandRole } from './editor-command-role';
 const properties = new Set(['name', 'visible', 'locked', 'opacity', 'blend']);
 
 export function createSharedLayerCommands(ports: {
-  metadata: ReturnType<typeof createSharedMetadata>;
-  history: SharedHistory;
+  metadata: Pick<ReturnType<typeof createSharedMetadata>, 'update' | 'move'>;
+  history: Pick<SharedHistory, 'transact'>;
   role: () => SharedRole;
   blocked: () => boolean;
   busy: () => boolean;

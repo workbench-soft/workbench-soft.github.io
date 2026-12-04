@@ -22,6 +22,18 @@ export function SharedUploadPreview({ preview, loading = false }: { preview: Sha
           <dt>Artwork size</dt>
           <dd>{sharedBytes(preview.bytes)}</dd>
         </div>
+        {Boolean(preview.originals) && (
+          <div>
+            <dt>Retained original images</dt>
+            <dd>{preview.originals}, including off-canvas source pixels</dd>
+          </div>
+        )}
+        {Boolean(preview.textLayers) && (
+          <div>
+            <dt>Editable text layers</dt>
+            <dd>{preview.textLayers}</dd>
+          </div>
+        )}
       </dl>
       {preview.reason && <p role="alert">{sharePreviewReasons[preview.reason]}</p>}
     </section>

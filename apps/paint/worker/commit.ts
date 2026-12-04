@@ -8,6 +8,7 @@ import type { PaintRoom } from './room';
 import { validateDocument, validateTransition } from './schema';
 import { limitCommit } from './rate';
 import { assetKey, assetMatches } from './assets';
+import { commitV2 } from './commit-v2';
 
 export async function commit(
   room: PaintRoom,
@@ -15,6 +16,7 @@ export async function commit(
   input: unknown,
   kind: 'initialize' | 'commit' | 'checkpoint',
 ): Promise<Ack> {
+  if (room.required().documentVersion === 2) return commitV2(room, member, input, kind);
   requireWriter(member);
   if (kind !== 'commit') requireOwner(member);
   const body = object(input);

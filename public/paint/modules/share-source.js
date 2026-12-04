@@ -2,6 +2,8 @@
 export function createShareSource(ports) {
   let preview = null;
   return {
+    ...(ports.hold ? { hold: ports.hold } : {}),
+    ...(ports.captureCurrent ? { captureCurrent: ports.captureCurrent } : {}),
     preview() {
       preview = null;
       if (!ports.busy() && ports.local()) ports.settle();

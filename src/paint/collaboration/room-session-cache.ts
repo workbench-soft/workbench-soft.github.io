@@ -3,6 +3,8 @@ import { limits, type State } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import type { RoomStorage, StoredRoom } from './room-storage-types';
 import { roomUpdateId, type RoomPauseReason } from './room-session-types';
+import type { DocumentV2Conditions } from './document-v2-context';
+import { validateRoomPending } from './room-load-pending';
 
 export function createRoomSessionCache(options: {
   doc: Y.Doc;
@@ -71,7 +73,7 @@ export function createRoomSessionCache(options: {
       options.changed();
     },
     persisted: (id: string) => persisted.has(id),
-    append(update: Uint8Array) {
+    append(update: Uint8Array, conditions?: DocumentV2Conditions) {
       document();
       const id = options.uuid();
       if (!roomUpdateId.test(id) || record.pending.some((entry) => entry.id === id))
@@ -79,7 +81,9 @@ export function createRoomSessionCache(options: {
       const bytes = record.pending.reduce((total, entry) => total + entry.update.length, update.length);
       if (!update.length || bytes > limits.documentBytes || record.pending.length >= limits.operations)
         throw new SharedRoomFailure('limit');
-      record.pending.push({ id, update: new Uint8Array(update) });
+      const entry = { id, update: new Uint8Array(update), ...(conditions ? structuredClone(conditions) : {}) };
+      validateRoomPending({ ...record, pending: [...record.pending, entry] });
+      record.pending.push(entry);
       if (update.length > limits.updateBytes) record.rejected = 'commit';
       return checkpoint();
     },
@@ -88,13 +92,23 @@ export function createRoomSessionCache(options: {
       record.name = state.name;
       record.revision = Math.max(record.revision, state.revision);
       record.initialized = true;
-      record.confirmed = { revision: state.revision, document: new Uint8Array(confirmed) };
+      record.documentVersion = state.documentVersion;
+      if (state.documentVersion === 2) record.epoch = state.epoch;
+      record.confirmed = {
+        revision: state.revision,
+        document: new Uint8Array(confirmed),
+        ...(state.documentVersion === 2 ? { epoch: state.epoch } : {}),
+      };
       document();
       return checkpoint();
     },
     remote(revision: number, confirmed: Uint8Array) {
       record.revision = Math.max(record.revision, revision);
-      record.confirmed = { revision, document: new Uint8Array(confirmed) };
+      record.confirmed = {
+        revision,
+        document: new Uint8Array(confirmed),
+        ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
+      };
       document();
       return checkpoint();
     },
@@ -106,6 +120,16 @@ export function createRoomSessionCache(options: {
     },
     reject(reason: RoomPauseReason) {
       record.rejected ??= reason;
+      return checkpoint();
+    },
+    preserve(document: Uint8Array, update: Uint8Array, conditions: DocumentV2Conditions) {
+      if (!document.length || document.length > limits.documentBytes) throw new SharedRoomFailure('limit');
+      const id = options.uuid();
+      const pending = [...record.pending, { id, update: new Uint8Array(update), ...structuredClone(conditions) }];
+      validateRoomPending({ ...record, pending });
+      record.document = new Uint8Array(document);
+      record.pending = pending;
+      record.rejected ??= 'commit';
       return checkpoint();
     },
     async flush() {

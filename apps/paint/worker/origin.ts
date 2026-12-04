@@ -34,8 +34,11 @@ export function cors(response: Response, origin: string) {
   const headers = new Headers(response.headers);
   headers.set('Access-Control-Allow-Origin', origin);
   headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Paint-Width, X-Paint-Height');
-  headers.set('Access-Control-Expose-Headers', 'X-Paint-Width, X-Paint-Height, ETag');
+  headers.set(
+    'Access-Control-Allow-Headers',
+    'Authorization, Content-Type, X-Paint-Width, X-Paint-Height, X-Paint-Content-SHA256',
+  );
+  headers.set('Access-Control-Expose-Headers', 'X-Paint-Width, X-Paint-Height, X-Paint-Content-SHA256, ETag');
   headers.set('Vary', 'Origin');
   headers.set('Cache-Control', 'no-store');
   headers.set('X-Content-Type-Options', 'nosniff');

@@ -14,6 +14,11 @@ const id = (value: unknown) => {
   if (typeof value !== 'string' || !roomUpdateId.test(value)) throw new TypeError('Invalid room operation ID.');
   return value;
 };
+const epoch = (value: unknown) => {
+  if (value === undefined) return {};
+  if (!Number.isSafeInteger(value) || (value as number) < 1) throw new TypeError('Invalid room epoch.');
+  return { epoch: value as number };
+};
 function member(value: unknown): Member {
   const raw = object(value);
   if (!['owner', 'editor', 'viewer'].includes(String(raw.role)) || !Number.isSafeInteger(raw.expiresAt))
@@ -28,7 +33,13 @@ export function readRoomMessage(raw: unknown): ServerMessage {
   if (value.type === 'state') return value as ServerMessage;
   if (value.type === 'update' || value.type === 'ack') {
     if (value.durable !== true) throw new TypeError('Room commit is not durably acknowledged.');
-    const base = { v: 1 as const, id: id(value.id), revision: revision(value.revision), durable: true as const };
+    const base = {
+      v: 1 as const,
+      id: id(value.id),
+      revision: revision(value.revision),
+      durable: true as const,
+      ...epoch(value.epoch),
+    };
     if (value.type === 'ack') return { ...base, type: 'ack' };
     if (typeof value.update !== 'string' || value.update.length > Math.ceil(limits.updateBytes / 3) * 4)
       throw new RangeError('Room update exceeds its limit.');
@@ -42,6 +53,27 @@ export function readRoomMessage(raw: unknown): ServerMessage {
       id: value.id === '' ? '' : id(value.id),
       reason: value.reason,
       revision: revision(value.revision),
+      ...epoch(value.epoch),
+    };
+  }
+  if (value.type === 'generation') {
+    const next = epoch(value.epoch);
+    if (
+      !next.epoch ||
+      value.documentVersion !== 2 ||
+      value.durable !== true ||
+      !['resize', 'checkpoint', 'restore'].includes(String(value.reason))
+    )
+      throw new TypeError('Invalid generation event.');
+    return {
+      v: 1,
+      type: 'generation',
+      id: id(value.id),
+      epoch: next.epoch,
+      revision: revision(value.revision),
+      documentVersion: 2,
+      reason: value.reason as 'resize' | 'checkpoint' | 'restore',
+      durable: true,
     };
   }
   if (value.type === 'presence') {

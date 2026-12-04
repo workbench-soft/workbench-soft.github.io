@@ -65,6 +65,8 @@ describe('Paint selection interaction', () => {
     const context = {
       gesture: null,
       loadingProject: false,
+      sharedHold: false,
+      sharedDocumentEdits: { pending: false },
       layers: [{ id: 1 }, { id: 2 }],
       activeId: 1,
       selected: false,

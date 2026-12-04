@@ -44,6 +44,28 @@ describe('engine presence sampling and overlay', () => {
     expect(input.getLocal().stroke?.id).not.toBe(first);
   });
 
+  it('publishes committed selections without pointer samples and clears them immediately without changing strokes', () => {
+    const input = createPresenceInput(() => size);
+    input.setSelection({ x: 10, y: 20, w: 30, h: 40 });
+    expect(input.getLocal().selection).toBeNull();
+    const receive = vi.fn();
+    input.subscribe(receive);
+    input.sample({ x: 10, y: 20 }, { tool: 'brush', drawing: true });
+    const { cursor, stroke } = input.getLocal();
+    input.setSelection({ x: -10, y: 20, w: 40, h: 30 });
+    expect(input.getLocal()).toEqual({ tool: 'brush', cursor, stroke, selection: { x: 0, y: 20, w: 30, h: 30 } });
+    expect(receive.mock.lastCall?.[1]).toBe(false);
+    receive.mockClear();
+    input.setSelection({ x: 0, y: 20, w: 30, h: 30 });
+    expect(receive).not.toHaveBeenCalled();
+    input.setSelection(null);
+    expect(receive.mock.lastCall).toEqual([{ tool: 'brush', cursor, stroke, selection: null }, true]);
+    input.setSelection({ x: 0, y: 0, w: 960, h: 600 });
+    input.end();
+    expect(input.getLocal().selection).toEqual({ x: 0, y: 0, w: 960, h: 600 });
+    expect(input.getLocal().stroke).toBeNull();
+  });
+
   it('projects remote cursor and selection coordinates through pan/zoom without touching artwork', () => {
     const methods = [
       'clearRect',

@@ -22,8 +22,17 @@ export function SharedRecoveryPanel({
   useEffect(() => {
     void refresh();
   }, [refresh]);
-  async function open(id: string, cached: boolean) {
-    const operation = cached ? port.recover : port.resume;
+  async function open(id: string, cached: boolean | 'current' | 'candidate' | 'retry') {
+    const operation =
+      cached === 'current'
+        ? port.openCurrent
+        : cached === 'candidate'
+          ? port.recoverGenerationDraft
+          : cached === 'retry'
+            ? port.retryGeneration
+            : cached
+              ? port.recover
+              : port.resume;
     if (!operation) return;
     const result = await action.run(() => operation(id));
     if (result) close();
@@ -32,6 +41,11 @@ export function SharedRecoveryPanel({
     if (!port.forget) return;
     const result = await action.run(() => port.forget!(id));
     if (result) setItems((previous) => previous?.filter((item) => item.id !== id) ?? null);
+  }
+  async function discard(id: string) {
+    if (!port.discardGenerationDraft) return;
+    const result = await action.run(() => port.discardGenerationDraft!(id));
+    if (result) await refresh();
   }
   const pending = busy || action.busy;
   return (
@@ -45,7 +59,9 @@ export function SharedRecoveryPanel({
       </button>
       {!items && !action.error && <p role="status">Loading saved shared projects…</p>}
       {items?.length === 0 && <p>No shared projects are saved on this device.</p>}
-      {items && <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} />}
+      {items && (
+        <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} discard={discard} />
+      )}
       {action.error && (
         <p role="alert" className="paint-form-error">
           {action.error}

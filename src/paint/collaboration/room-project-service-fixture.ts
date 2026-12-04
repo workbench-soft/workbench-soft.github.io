@@ -1,15 +1,18 @@
 import * as Y from 'yjs';
 import type { Member, State } from '../../../apps/paint/src/protocol';
 import { createRoomApi } from './room-api';
-import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
+import { decodeRoomBytes, encodeRoomBytes, sha256 } from './room-bytes';
 import { roomMemoryFixture } from './room-project-memory-fixture';
 import type { ShareSource } from './share-source-types';
 
-export function roomProjectFixture() {
+export function roomProjectFixture(documentVersion: 1 | 2 = 1) {
   const memory = roomMemoryFixture();
   const doc = new Y.Doc();
   const members = new Map<string, Member>();
-  const assets = new Map<string, { bytes: Uint8Array; width: number; height: number }>();
+  const assets = new Map<
+    string,
+    { bytes: Uint8Array; width: number; height: number; kind?: 'rgba' | 'mask'; contentHash?: string }
+  >();
   const requests: { path: string; method: string; body: any; authorization: string | null; saved: boolean }[] = [];
   const invite = 'b'.repeat(64);
   let room = '',
@@ -25,7 +28,8 @@ export function roomProjectFixture() {
     corruptAsset: false,
   };
   let changeState: (state: State) => unknown = (state) => state;
-  const info = (member: Member) => ({ v: 1, room, name, initialized, revision, documentVersion: 1, member });
+  const version = { documentVersion, ...(documentVersion === 2 ? { epoch: 1 } : {}) };
+  const info = (member: Member) => ({ v: 1, room, name, initialized, revision, ...version, member });
   const request: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
     const path = url.pathname;
@@ -37,6 +41,7 @@ export function roomProjectFixture() {
     const saved = [...memory.records.values()].some((record) => record.token === (body?.token ?? token));
     requests.push({ path, method, body, authorization, saved });
     if (path === '/v1/rooms') {
+      if ((body.documentVersion ?? 1) !== documentVersion) return new Response(null, { status: 409 });
       room = body.room;
       name = body.name;
       if (!members.has(body.token))
@@ -65,6 +70,8 @@ export function roomProjectFixture() {
           bytes: new Uint8Array(body),
           width: Number(headers.get('X-Paint-Width')),
           height: Number(headers.get('X-Paint-Height')),
+          kind: headers.get('Content-Type') === 'application/vnd.paint.mask8' ? 'mask' : 'rgba',
+          contentHash: headers.get('X-Paint-Content-SHA256') ?? undefined,
         });
         return new Response(null, { status: 204 });
       }
@@ -74,9 +81,12 @@ export function roomProjectFixture() {
       if (flags.corruptAsset) bytes[0] ^= 255;
       return new Response(bytes, {
         headers: {
-          'Content-Type': 'application/vnd.paint.rgba',
+          'Content-Type': asset.kind === 'mask' ? 'application/vnd.paint.mask8' : 'application/vnd.paint.rgba',
           'X-Paint-Width': String(asset.width),
           'X-Paint-Height': String(asset.height),
+          ...(documentVersion === 2
+            ? { 'X-Paint-Content-SHA256': asset.contentHash ?? (await sha256(asset.bytes)) }
+            : {}),
         },
       });
     }
@@ -88,7 +98,14 @@ export function roomProjectFixture() {
       Y.applyUpdate(doc, decodeRoomBytes(body.update, 8_388_608));
       initialized = true;
       revision = Math.max(1, revision);
-      return Response.json({ v: 1, type: 'ack', id: body.id, revision, durable: true });
+      return Response.json({
+        v: 1,
+        type: 'ack',
+        id: body.id,
+        revision,
+        durable: true,
+        ...(documentVersion === 2 ? { epoch: 1 } : {}),
+      });
     }
     if (path.endsWith('/session')) return Response.json(info(member));
     if (path.endsWith('/state')) {
@@ -104,7 +121,7 @@ export function roomProjectFixture() {
           name,
           member,
           revision,
-          documentVersion: 1,
+          ...version,
           update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
           durable: true,
           participants: [],
