@@ -3,6 +3,7 @@ import { partSignature } from './machine-part-settings.ts';
 import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
 import { isTranslateParts, translatePartsSignature, TRANSLATE_PARTS } from './machine-translate.ts';
+import { isHistoryEdit } from './machine-history-command.ts';
 
 export const EDIT_PROTOCOL = 1;
 export const EDIT_COMMAND = 'edit-command';
@@ -32,6 +33,9 @@ export const isCommandId = (value: unknown): value is string => typeof value ===
 function validEdit(value: unknown): value is Command {
   if (!object(value)) return false;
   switch (value.t) {
+    case 'history-undo':
+    case 'history-redo':
+      return isHistoryEdit(value);
     case TRANSLATE_PARTS:
       return isTranslateParts(value);
     case 'put':

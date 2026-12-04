@@ -25,6 +25,7 @@ import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
+import { historySmoke } from './kinetic-history-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
@@ -63,6 +64,7 @@ try {
   await mechanicalSnapSmoke(a, b);
   await panelSmoke(a, b);
   await groupSmoke(a, b);
+  await historySmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);

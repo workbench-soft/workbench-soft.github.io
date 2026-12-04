@@ -7,6 +7,8 @@ export type RetryPreview = { edit: Command; label: string } | { reason: string }
 
 export function previewRetry(draft: RejectedEdit, design: Blueprint, level: number): RetryPreview {
   const { edit } = draft.entry.command;
+  if (edit.t === 'history-undo' || edit.t === 'history-redo')
+    return { reason: 'Your undo or redo was retained. Review your current history, then choose Undo or Redo again.' };
   if (draft.receipt.reason !== 'conflict') return { reason: 'Only revision conflicts can be retried here.' };
   if (edit.t === 'translate-parts')
     return { reason: 'The group move was retained. Review the current parts, then select and move the group again.' };

@@ -8,6 +8,7 @@ export class Inspector extends Component {
   render() {
     return (
       <div class="panel-body">
+        <div id="history-panel"></div>
         <div id="selection-panel"></div>
         <div id="place-panel"></div>
         <div id="connect-action"></div>
@@ -49,6 +50,10 @@ export class Inspector extends Component {
           <kbd>R</kbd> Rotate <kbd>Del</kbd> Delete
           <br />
           <kbd>Space</kbd> Run / pause
+          <br />
+          <kbd>Ctrl/Cmd+Z</kbd> Undo <kbd>Ctrl/Cmd+Shift+Z</kbd> Redo
+          <br />
+          <kbd>Ctrl+Y</kbd> Redo
           <br />
           <kbd>Enter</kbd> Place at centre
           <br />

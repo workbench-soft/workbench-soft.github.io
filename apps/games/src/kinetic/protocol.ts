@@ -2,6 +2,7 @@ import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
+import type { HistoryView } from '../shared/machine-history-command.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -11,6 +12,7 @@ export type Incoming =
       roomCompleted?: number;
       editProtocol?: number;
       editCapabilities?: readonly string[];
+      history?: HistoryView;
       design: Blueprint;
       live: Body[];
       running: boolean;
