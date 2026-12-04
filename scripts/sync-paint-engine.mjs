@@ -35,6 +35,7 @@ for (const module of [
   'viewport-geometry',
   'viewport-motion',
   'brush-feather',
+  'stroke-pressure',
   'pointer-input',
   'project-validation',
   'recovery-transaction',
