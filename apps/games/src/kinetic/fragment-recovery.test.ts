@@ -13,7 +13,7 @@ const room = 'a'.repeat(24),
   actor = 'bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb';
 const commandId = 'cccccccc-cccc-4ccc-cccc-cccccccccccc';
 const part = { id: 'dddddddd-dddd-4ddd-dddd-dddddddddddd', kind: 'ball', x: 200, y: 200, a: 0 };
-const revision = { rev: 12, editProtocol: 1, editCapabilities: ['edit-fragments'] };
+const revision = { rev: 12, editProtocol: 1, editCapabilities: ['edit-fragments', 'group-actions'] };
 const commands = [
   { t: 'insert-fragment', fragment: { parts: [part], links: [] } },
   { t: 'delete-parts', bases: [part] },
@@ -69,7 +69,11 @@ describe.each(commands)('Durable $t transport', (edit) => {
       const draft = rejectedEdit(pending, { t: 'edit-reject', commandId, rev: 15, reason });
       const result = previewRetry(draft, { parts: [], links: [] }, -1);
       expect(result).not.toHaveProperty('edit');
-      expect(result).toMatchObject({ reason: expect.stringContaining('choose the action again') });
+      expect(result).toMatchObject({
+        reason: expect.stringContaining(
+          edit.t === 'delete-parts' ? 'select the group and try again' : 'choose the action again',
+        ),
+      });
       expect(draft.entry.command).toEqual(pending.command);
     }
   });

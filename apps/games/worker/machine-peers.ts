@@ -1,7 +1,7 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
-import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, TRANSLATION_MESSAGE_LIMIT } from './machine-peer-message.ts';
+import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
 import { consumePeerEdit } from './machine-peer-quota.ts';
 
 export class MachinePeers {
@@ -31,7 +31,7 @@ export class MachinePeers {
   }
 
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
-    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > TRANSLATION_MESSAGE_LIMIT) return;
+    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
     const large = raw.length > ORDINARY_MESSAGE_LIMIT;

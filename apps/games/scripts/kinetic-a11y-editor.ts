@@ -46,7 +46,7 @@ export async function accessibleEditor(
   targets.ball = await accessibleTarget(page, '[data-kind="ball"]', 44);
   const library = await page.locator('#library-panel').ariaSnapshot();
   assert.match(library, /searchbox "Find parts"/);
-  assert.match(library, /button "Ball/);
+  assert.match(library, /button "Brass ball,/);
   await saveAccessibilityEvidence(label + '-library-tree', { tree: library });
   await auditAccessibility(page, label + '-library');
   await accessibilityShot(page, label + '-library');

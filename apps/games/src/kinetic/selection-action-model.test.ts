@@ -47,10 +47,12 @@ describe('Selection command availability', () => {
     expect(selectionActionModel(s, 'saved').copy).toBe(false);
     expect(selectionActionModel(selectionActionState(), 'saved', true).paste).toBe(false);
   });
-  it('refuses the entire duplicate at a world edge or when the whole group exceeds capacity', () => {
+  it('keeps bounded group duplication available and refuses an over-capacity whole group', () => {
     const s = selectionActionState();
+    s.design.parts[0].x = WORLD - 66;
     s.design.parts[1].x = WORLD - 10;
-    expect(selectionActionModel(s, 'saved').duplicateReason).toContain('whole selection');
+    expect(selectionActionModel(s, 'saved').duplicate).toBe(true);
+    s.design.parts[0].x = 100;
     s.design.parts[1].x = 156;
     for (let i = s.design.parts.length; i < LIMIT - 1; i++)
       s.design.parts.push({ id: `extra-${i}`, kind: 'ball', x: 0, y: 0, a: 0 });

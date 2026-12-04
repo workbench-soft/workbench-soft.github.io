@@ -19,7 +19,7 @@ export async function settlementHarness(listener = vi.fn<EditSettlement>()) {
   const db = await openOutbox(new IDBFactory());
   const link = { send: vi.fn<(command: EditEnvelope) => void>(), reconnect: vi.fn<() => void>() };
   const notice = vi.fn<(message: string) => void>();
-  const controller = new DurableEditController(new EditFlight(room, actor), db, notice, undefined, listener);
+  const controller = new DurableEditController(new EditFlight(room, actor), db, notice, undefined, undefined, listener);
   await controller.load();
   controller.snapshot(revision, link);
   return {

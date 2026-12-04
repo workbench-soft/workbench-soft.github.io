@@ -1,6 +1,14 @@
 import type { ToolbarModel, ViewAction } from '../../kinetic/toolbar-model.ts';
 
 type Props = { model: ToolbarModel; onAction: (action: ViewAction) => void };
+const menuActions: [ViewAction, string][] = [
+  ['select', 'Select and move'],
+  ['pan', 'Pan canvas'],
+  ['orbit', 'Toggle 3D orbit view'],
+  ['zoom-out', 'Zoom out'],
+  ['zoom-reset', 'Fit view'],
+  ['zoom-in', 'Zoom in'],
+];
 
 export function WorkbenchTools({ model, onAction }: Props) {
   return (
@@ -44,12 +52,20 @@ export function WorkbenchTools({ model, onAction }: Props) {
         onChange={(event) => {
           const action = event.currentTarget.value;
           event.currentTarget.value = '';
-          if (action === 'fit-selection' || action === 'reset-view') onAction(action);
+          if (menuActions.some(([value]) => value === action) || action === 'fit-selection' || action === 'reset-view')
+            onAction(action as ViewAction);
         }}
       >
         <option value="" disabled>
           ⋯
         </option>
+        <optgroup label="View and editing">
+          {menuActions.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </optgroup>
         <option value="fit-selection" disabled={!model.canFitSelection}>
           Fit selection
         </option>

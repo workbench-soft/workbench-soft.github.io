@@ -47,7 +47,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           aria-label={model.count ? `Delete ${partCount(model.count)}` : 'Delete selected parts'}
           class="danger"
           disabled={!model.delete}
-          aria-describedby="selection-edit-note"
+          aria-describedby="group-delete-note"
           onClick={() => onAction('delete')}
         >
           Delete
@@ -58,7 +58,14 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
         {model.editReason ||
           'Paste adds the copied selection at the visible scene centre. Delete removes selected parts and their connections.'}
       </p>
-      <p id="selection-duplicate-note">{model.duplicateReason || 'Duplicate adds a copy 24 px right and down.'}</p>
+      <p id="selection-duplicate-note">
+        <span id="group-duplicate-note">
+          {model.duplicateReason || 'Duplicate adds a copy up to 24 px right and down.'}
+        </span>
+      </p>
+      <p id="group-delete-note">
+        {model.deleteReason || 'Delete removes the selected parts and all their connections.'}
+      </p>
       <output id="clipboard-status" aria-live="polite" aria-atomic="true">
         {clipboard.message}
       </output>

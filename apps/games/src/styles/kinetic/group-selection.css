@@ -14,6 +14,11 @@
 #group-selection summary {
   min-height: 44px;
 }
+#duplicate,
+#delete {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
 #group-selection summary {
   display: list-item;
   padding: 14px 0;

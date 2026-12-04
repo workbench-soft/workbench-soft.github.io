@@ -102,6 +102,59 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03 — atomic group duplication and deletion (implementation, 2026-12-04 AEDT)
+
+This slice starts from `098c0fd8faaf65048d3afc9edd68e5846723e018`, after the
+verified translation (#793) and author-history (#798/#803) releases. W05 software
+is complete with C02 human playtests outstanding; W06 is verified. Code inspection
+identified the next W07 gap: group Duplicate/Delete buttons and handlers were
+explicitly disabled. The separate local-project work in PR #800 merged as
+`3a8d5411033aba93b54709d9944c3a6a35e7297e` during implementation. This slice reuses
+its saved-revision adapter for local group actions and preserves its recovery
+boundaries instead of creating another local storage system.
+
+The final integration includes current main through `b28426d`, including W08
+simulation audio from #805. The combined architecture gate retains both the audio
+and local-group browser helpers; local group saves retain the audio lifecycle.
+
+The additive `group-actions` capability provides two authoritative commands:
+`duplicate-parts` preserves relative poses, instance settings and internal link
+records under new IDs; `delete-parts` removes the selected parts and every incident
+link. Both validate the complete selection. In shared rooms, design, revision,
+receipt and one author-history entry commit together; local projects save one
+project revision through their existing recovery system. Existing
+edit/storage/blueprint/replay versions remain unchanged. Native Inspector buttons
+and canvas deletion shortcuts share guards. In shared rooms, copy selection waits
+for durable acknowledgement plus authoritative state; in local projects it waits
+for a successful save and completed design application. Neither completion
+overrides a newer intentional selection.
+
+Focused coverage includes complete limits and invalid-payload rejection, exact
+link restoration, server restart and failed writes, author conflicts, capability
+loss, lost copy acknowledgement, keyboard/touch controls and responsive layouts.
+Local integrated verification passes **383 files / 2,294 tests**, client and
+Worker TypeScript checks, strict lint, repository formatting, architecture gates
+and the production build. The local-project path has explicit post-save selection
+and saved-revision recovery coverage. Browser acceptance is included in both the
+full CI suite and the existing W07/W10 production runners; local browser execution
+is unavailable because the pinned Chromium download is blocked in this workspace.
+
+Compared with Kinetic source at `b28426d`, the entry script grows from 529,323 to
+539,850 bytes (+10,527; 1.99%); gzip grows from 141,068 to 143,876 bytes (+2,808;
+1.99%), measured with Python gzip level 9 and `mtime=0` for both builds.
+No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
+sample of 120 selected parts with 60 internal wires, copied to the 240-part limit,
+measures median 1.14 ms and p95 1.65 ms across 100 samples after 20 warm-up calls.
+These are local build/domain measurements, not physical-device latency results.
+
+Required CI, merge and exact deployed-source evidence are pending. This is not a
+verified release yet. User behavior and recovery are described in
+[group action controls](../../apps/games/docs/kinetic-editor-group-actions.md).
+
+W07 remains **PARTIAL** for clipboard, endpoint/rotation/alignment tools, remaining
+library discovery, simulation step/speed/trace/replay, full project scenarios,
+physical devices, manual accessibility and actual browser zoom acceptance.
+
 ### W07 / U03 — persisted author-specific Undo/Redo (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #798](https://github.com/workbench-soft/workbench-soft.github.io/pull/798) merged after all checks passed
@@ -1225,7 +1278,7 @@ superseded by #800.
 | W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
 | W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
 | W07   | PARTIAL  | Group copy/delete, endpoint/rotation, step/replay, project/device gates                  |
-| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                               |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
 | W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
 | W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
 | W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                     |
@@ -1294,7 +1347,38 @@ PRs, branches and local file claims were checked before the first spec commit.
   Real local-run tests cover power, signals, collisions, pause/reset and recovered
   victories. Desktop/mobile offline-reload audio checks join the browser suite.
 
-**Status:** unit, type and build checks pass; combined W10/W08 browser regression,
-final-head hosted gates, merge and matching-source production acceptance are pending. Full W08 remains PARTIAL.
-V01/V02 art and LOD, reference-device listening and native interruption
-acceptance remain open. See the [audio guide](../../apps/games/docs/kinetic-audio.md).
+### W08 release evidence — 2026-12-04 AEDT
+
+PR #805 merged as `025d8fadffd9c278db7c082235d3c6a129f22487` with the same
+verified tree `272e0319139de48f7d86fedefb97959c9314d784` as its final head
+`d645b02a955b9516cd73849b97469a0563bfbd82`.
+
+| Gate                         | Successful evidence                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games checks        | [47336706344](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706344): 361 test files / 2,198 tests, lint, app/worker types, build and retained-heap gates           |
+| Final PR Pages checks        | [47336706332](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706332)                                                                                                |
+| Full browser regression      | [47336705956](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336705956): collaboration/history, W10 offline recovery and W08 room/local audio at desktop/mobile widths |
+| Production deployment        | [47337447946 / deploy 145057370015](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47337447946/job/145057370015), including the actual **Deploy the games** step         |
+| Exact-source live acceptance | [Recorded report](evidence/w08-audio-025d8fad.json): exit 0; source marker verified before and after both viewport flows                                                                          |
+| Browser screenshots          | [W08 artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336705956/artifacts/15842002933), retained through 2026-12-18                                            |
+
+Cloudflare Worker version `0d7e2a0a-aa2f-434f-b497-bb0af7a5d6b7` serves the
+merged source above. Independent live marker reads also matched before and
+after production acceptance. The checked-in report records gate links,
+source identity, bounds, bundle comparison, native Web Audio resource results
+and the production log/screenshot hashes.
+
+The production script exercised real shared rooms and copied local projects,
+separate saved channels, gesture gating, pause/reset, mute, disconnect/reconnect,
+visibility transitions, offline checkpoint reload/resume and final page teardown.
+It observed one context per document, at most four active fixture voices and
+zero active/connected oscillators after reset; navigation then closed the context.
+All four production screenshots were reviewed. The temporary runner used the
+workspace proxy and its known CA key; product code and assertions were unchanged.
+
+**Status:** VERIFIED for the automated V03 mixer, simulation-audio and lifecycle
+slice. Full W08 remains PARTIAL. V01/V02 art/models/LOD, physical speaker/headphone
+listening, Safari/iOS and native interruption handling, and manual assistive-device
+acceptance remain open. Chromium touch emulation and the explicit visibility
+fixture do not satisfy those physical-device gates.
+See the [audio guide](../../apps/games/docs/kinetic-audio.md).

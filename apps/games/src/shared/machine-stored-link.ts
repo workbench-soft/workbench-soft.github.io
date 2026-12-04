@@ -1,7 +1,5 @@
 import type { Link, Part } from './machine.ts';
-import { makeConnection } from './machine-wires.ts';
-import { isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
-import { ropeBudget } from './machine-inventory.ts';
+import { restoreHistoryLink } from './machine-history-link.ts';
 
 // Validate the saved role and direction while retaining its original rest length.
 export function validStoredConnection(
@@ -13,9 +11,7 @@ export function validStoredConnection(
   parts: readonly Part[],
 ): boolean {
   if (!a || !b) return false;
-  const admitted = isHoistType(link.type)
-    ? makeHoistLink(a, b, links, ropeBudget(level), link.id, link.type)
-    : makeConnection(a, b, links, level, link.id, parts, link.targetPort);
+  const admitted = restoreHistoryLink(link, a, b, links, level, parts);
   return (
     !!admitted &&
     admitted.type === link.type &&

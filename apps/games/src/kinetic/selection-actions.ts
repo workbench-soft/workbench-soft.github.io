@@ -10,12 +10,14 @@ import { insertSelection } from './fragment-placement.ts';
 import { rememberSelectionAction } from './selection-action-confirmation.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
 import { setTool } from './inspector.ts';
+import { performGroupAction } from './group-actions.ts';
 import type { EditorState } from './state.ts';
 
 export async function performSelectionAction(s: EditorState, action: SelectionAction, expected?: string) {
   if (action === 'copy') return copySelection(s, expected);
   if (action === 'paste') return pasteSelection(s, expected);
   if (!allowSelectionAction(s, action, expected)) return false;
+  if (action === 'duplicate' && selectionIds(s).length > 1) return performGroupAction(s, action);
   if (action === 'duplicate') {
     const source = extractFragment(s.design, selectionIds(s));
     if (source) return insertSelection(s, source.fragment, 24, 24, 'duplicate', source.externalLinks);

@@ -10,7 +10,7 @@ export async function fragmentBasicSmoke(page: Page, watches: HistoryWatch[], id
   const original = historyState(watches[0]).design;
   const source = selectedFragment(original, ids);
   await selectGroup(page, ids);
-  const copy = await fragmentInsert(page, watches, source, () => page.locator('#duplicate').click());
+  const copy = await fragmentInsert(page, watches, source, () => page.locator('#duplicate').click(), 'duplicate-parts');
   assert.equal(copy.dx, 24);
   assert.equal(copy.dy, 24);
   await fragmentShot(page, 'mixed-duplicate');
@@ -24,7 +24,13 @@ export async function fragmentBasicSmoke(page: Page, watches: HistoryWatch[], id
   await historyReverse(page, watches, 'redo', deleted.after.design);
   await historyReverse(page, watches, 'undo', original);
   await selectGroup(page, ids);
-  const keyboard = await fragmentInsert(page, watches, source, () => page.locator('#board').press('ControlOrMeta+d'));
+  const keyboard = await fragmentInsert(
+    page,
+    watches,
+    source,
+    () => page.locator('#board').press('ControlOrMeta+d'),
+    'duplicate-parts',
+  );
   assert.equal(keyboard.dx, 24);
   assert.equal(keyboard.dy, 24);
   await fragmentDelete(

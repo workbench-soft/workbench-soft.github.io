@@ -6,6 +6,7 @@ import { nativeBrowserState } from './kinetic-a11y-native.ts';
 import { nativeZoom } from './kinetic-a11y-zoom.ts';
 import { accessibleEditor } from './kinetic-a11y-editor.ts';
 import { viewportEvidence, accessibilityObservations } from './kinetic-a11y-evidence.ts';
+import { nativeReflowTools } from './kinetic-a11y-tools.ts';
 
 export const ordinaryMedia = {
   colorScheme: 'dark',
@@ -40,6 +41,7 @@ export async function accessibilityCase(
   assert.equal(viewport.forcedColors, media.forcedColors === 'active');
   assert.equal(viewport.moreContrast, media.contrast === 'more');
   assert.equal(viewport.reducedMotion, media.reducedMotion === 'reduce');
+  if (entry.zoom === 4) await nativeReflowTools(page, watch);
   await accessibleEditor(page, watch, ids, entry.name);
   if (media.reducedMotion === 'reduce') {
     const styles = await page.locator('.editor-panel, #duplicate, [data-kind="ball"]').evaluateAll((nodes) =>

@@ -19,6 +19,7 @@ export const historyLabels = {
   'translate-parts': 'Move selection',
   'delete-parts': 'Delete selection',
   'insert-fragment': 'Insert selection',
+  'duplicate-parts': 'Duplicate selection',
 } as const;
 export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {

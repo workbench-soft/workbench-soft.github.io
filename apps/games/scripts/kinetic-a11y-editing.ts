@@ -20,7 +20,13 @@ export async function nativeAccessibleEditing(page: Page, watch: HistoryWatch, b
   assert.equal(await page.locator('#inspector-history-undo').evaluate((node) => node === document.activeElement), true);
   const source = historyState(watch).design.parts.find((part) => part.id === ball)!;
   await nativeTabTo(page, '#duplicate');
-  const copy = await fragmentInsert(page, [watch], { parts: [source], links: [] }, () => page.keyboard.press('Enter'));
+  const copy = await fragmentInsert(
+    page,
+    [watch],
+    { parts: [source], links: [] },
+    () => page.keyboard.press('Enter'),
+    'duplicate-parts',
+  );
   await nativeTabTo(page, '#inspector-history-undo');
   await historyReverse(page, [watch], 'undo', copy.before.design, () => page.keyboard.press('Enter'));
 }

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Kinetic group actions** duplicate or delete an entire selection in one
+  saved operation in shared rooms and local projects. Copies keep relative
+  positions, settings and internal connections. Shared-room Undo and Redo
+  restore the complete group; local projects use saved revision recovery.
+  Keyboard and touch controls explain inventory, connection, permission and
+  recovery limits.
+
 - **Kinetic W04 troubleshooting** adds a guide to signal diagnostics,
   shared live-control limits, pneumatic stalls, fields and mission
   requirements. Mechanism instructions clarify piston target speeds

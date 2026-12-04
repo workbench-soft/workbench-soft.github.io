@@ -6,6 +6,10 @@ preferences. It adds no product feature and does not change room permissions.
 The first hosted run found that temporarily disabling a focused Undo button lost
 keyboard focus. History controls now expose pending unavailability through
 `aria-disabled`, retain their focus, and keep the existing action guard.
+Native 400% acceptance also exposed clipped Inspector fields and overlapping view
+tools. Very short compact layouts now keep 44 px controls, a scrollable notice and
+all view actions in the existing More view controls menu. The reduced-motion
+panel selector has the specificity needed to override its compact transition.
 
 ## Status and evidence
 
@@ -57,8 +61,12 @@ accessibility-tree reads provide geometry and semantic evidence. Axe and
 Playwright accessibility reads are test instrumentation, not application state
 setters. Fullscreen entry/exit uses `xdotool` native F11 input in its own Xvfb
 display; it does not call a fabricated Kinetic fullscreen action.
-The harness disables Playwright's synthetic focus emulation because it suppresses
-native fullscreen transitions. The single foreground browser window owns focus.
+The harness starts a disposable native Chromium process and attaches with
+Playwright's documented `noDefaults` option. This avoids creating the synthetic
+focus-capture state that suppresses native fullscreen; a second CDP session cannot
+release the first session's capture. The sole foreground browser window owns focus.
+All axe rules run inside that same tab so its media preferences remain in effect;
+the audit does not open an unconfigured result-processing tab.
 Screenshots capture the complete visible compositor surface without a CSS-pixel
 clip, which would crop native-zoom screenshots. Recorded PNG dimensions are checked
 against the measured viewport and device pixel ratio.
@@ -108,4 +116,5 @@ is accepted by the entrypoint.
 - [Playwright: contrast, forced-colours and reduced-motion media](https://playwright.dev/docs/api/class-page#page-emulate-media)
 - [Playwright: accessibility snapshots](https://playwright.dev/docs/aria-snapshots)
 - [Playwright: focus emulation and native fullscreen](https://github.com/microsoft/playwright/issues/34687)
+- [Playwright: CDP connection without default overrides](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp)
 - [Chrome DevTools: visible screenshot capture](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot)
