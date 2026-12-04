@@ -64,7 +64,16 @@ describe('Paint editable text lifecycle', () => {
     const canvas = { width: 0, height: 0, getContext: () => context } as unknown as HTMLCanvasElement;
     const remember = vi.fn();
     const text: TextMetadata = { ...metadata, value: 'First\nSecond', matrix: [1, 0, 0, 1] };
-    expect(renderTextSurface(text, 100, 80, () => canvas, () => '12px serif', remember)).toBe(canvas);
+    expect(
+      renderTextSurface(
+        text,
+        100,
+        80,
+        () => canvas,
+        () => '12px serif',
+        remember,
+      ),
+    ).toBe(canvas);
     expect(context.translate).toHaveBeenCalledWith(5, 7);
     expect(context.transform).toHaveBeenCalledWith(1, 0, 0, 1, 0, 0);
     expect(context.scale).not.toHaveBeenCalled();
