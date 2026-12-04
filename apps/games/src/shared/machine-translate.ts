@@ -3,9 +3,14 @@ import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
 import { copyPart, hasMechanicalSettings, partSignature } from './machine-part-settings.ts';
 import { HISTORY_CAPABILITY } from './machine-history-command.ts';
+import { GROUP_ACTIONS_CAPABILITY } from './machine-group-command.ts';
 
 export const TRANSLATE_PARTS = 'translate-parts';
-export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([TRANSLATE_PARTS, HISTORY_CAPABILITY]);
+export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
+  TRANSLATE_PARTS,
+  HISTORY_CAPABILITY,
+  GROUP_ACTIONS_CAPABILITY,
+]);
 export type TranslateParts = { t: typeof TRANSLATE_PARTS; bases: Part[]; dx: number; dy: number };
 
 export function isTranslateParts(value: unknown): value is TranslateParts {

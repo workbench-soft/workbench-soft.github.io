@@ -102,6 +102,59 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03 — atomic group duplication and deletion (implementation, 2026-12-04 AEDT)
+
+This slice starts from `098c0fd8faaf65048d3afc9edd68e5846723e018`, after the
+verified translation (#793) and author-history (#798/#803) releases. W05 software
+is complete with C02 human playtests outstanding; W06 is verified. Code inspection
+identified the next W07 gap: group Duplicate/Delete buttons and handlers were
+explicitly disabled. The separate local-project work in PR #800 merged as
+`3a8d5411033aba93b54709d9944c3a6a35e7297e` during implementation. This slice reuses
+its saved-revision adapter for local group actions and preserves its recovery
+boundaries instead of creating another local storage system.
+
+The final integration includes current main through `b28426d`, including W08
+simulation audio from #805. The combined architecture gate retains both the audio
+and local-group browser helpers; local group saves retain the audio lifecycle.
+
+The additive `group-actions` capability provides two authoritative commands:
+`duplicate-parts` preserves relative poses, instance settings and internal link
+records under new IDs; `delete-parts` removes the selected parts and every incident
+link. Both validate the complete selection. In shared rooms, design, revision,
+receipt and one author-history entry commit together; local projects save one
+project revision through their existing recovery system. Existing
+edit/storage/blueprint/replay versions remain unchanged. Native Inspector buttons
+and canvas deletion shortcuts share guards. In shared rooms, copy selection waits
+for durable acknowledgement plus authoritative state; in local projects it waits
+for a successful save and completed design application. Neither completion
+overrides a newer intentional selection.
+
+Focused coverage includes complete limits and invalid-payload rejection, exact
+link restoration, server restart and failed writes, author conflicts, capability
+loss, lost copy acknowledgement, keyboard/touch controls and responsive layouts.
+Local integrated verification passes **383 files / 2,294 tests**, client and
+Worker TypeScript checks, strict lint, repository formatting, architecture gates
+and the production build. The local-project path has explicit post-save selection
+and saved-revision recovery coverage. Browser acceptance is included in both the
+full CI suite and the existing W07/W10 production runners; local browser execution
+is unavailable because the pinned Chromium download is blocked in this workspace.
+
+Compared with Kinetic source at `b28426d`, the entry script grows from 529,323 to
+539,850 bytes (+10,527; 1.99%); gzip grows from 141,068 to 143,876 bytes (+2,808;
+1.99%), measured with Python gzip level 9 and `mtime=0` for both builds.
+No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
+sample of 120 selected parts with 60 internal wires, copied to the 240-part limit,
+measures median 1.14 ms and p95 1.65 ms across 100 samples after 20 warm-up calls.
+These are local build/domain measurements, not physical-device latency results.
+
+Required CI, merge and exact deployed-source evidence are pending. This is not a
+verified release yet. User behavior and recovery are described in
+[group action controls](../../apps/games/docs/kinetic-editor-group-actions.md).
+
+W07 remains **PARTIAL** for clipboard, endpoint/rotation/alignment tools, remaining
+library discovery, simulation step/speed/trace/replay, full project scenarios,
+physical devices, manual accessibility and actual browser zoom acceptance.
+
 ### W07 / U03 — persisted author-specific Undo/Redo (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #798](https://github.com/workbench-soft/workbench-soft.github.io/pull/798) merged after all checks passed

@@ -36,6 +36,7 @@ try {
         origin,
         passed: [
           'named projects and revision recovery',
+          'atomic local group copy/delete, exact settings and links, saved revision restoration and reload',
           'quota and stale edits',
           'private copy publication',
           'progress preview, merge and export',
