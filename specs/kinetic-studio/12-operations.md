@@ -6,21 +6,21 @@ runbook and evidence register, not a production SLO claim.
 
 ## Verified slices
 
-| PR   | Evidence                                  | PR Games / browser        |
-| ---- | ----------------------------------------- | ------------------------- |
-| #510 | Bounded fixed-step catch-up               | 47111922683 / 47111922671 |
-| #513 | Reproducible physics and reset benchmark  | 47114106055 / 47114106012 |
-| #532 | Frame bandwidth baseline                  | 47206842040 / 47206842037 |
-| #574 | Delta poses and periodic keyframes         | 47207142857 / 47207142644 |
-| #524 | Spatial field candidates                  | 47210500456 / 47210500348 |
-| #587 | Adaptive frame pacing                     | 47210282791 / 47210282907 |
-| #603 | Aggregated run telemetry                  | 47211413854 / 47211413919 |
-| #606 | Post-GC retained heap regression          | 47211666715 / 47211666708 |
-| #594 | 12 sockets, reconnect and reset           | 47212417975 / 47212418066 |
+| PR   | Evidence                                 | PR Games / browser        |
+| ---- | ---------------------------------------- | ------------------------- |
+| #510 | Bounded fixed-step catch-up              | 47111922683 / 47111922671 |
+| #513 | Reproducible physics and reset benchmark | 47114106055 / 47114106012 |
+| #532 | Frame bandwidth baseline                 | 47206842040 / 47206842037 |
+| #574 | Delta poses and periodic keyframes       | 47207142857 / 47207142644 |
+| #524 | Spatial field candidates                 | 47210500456 / 47210500348 |
+| #587 | Adaptive frame pacing                    | 47210282791 / 47210282907 |
+| #603 | Aggregated run telemetry                 | 47211413854 / 47211413919 |
+| #606 | Post-GC retained heap regression         | 47211666715 / 47211666708 |
+| #594 | 12 sockets, reconnect and reset          | 47212417975 / 47212418066 |
 
 All listed PRs merged. Games deployment job in run 47212353720
 succeeded for #606 and its ancestors, including #603, #524 and #587.
-#594 merged at `421ac40fcceed3d9e423f6f49e1d4345aeab1510`;
+PR #594 merged at `421ac40fcceed3d9e423f6f49e1d4345aeab1510`;
 its cumulative deployment is not verified at this cut.
 
 ## Baselines and limits of evidence
