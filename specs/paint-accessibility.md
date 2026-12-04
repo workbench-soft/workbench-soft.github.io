@@ -140,6 +140,13 @@ settled. The program now uses the existing bounded focus helper to require that
 same managing control to become active. A failure saves a screenshot before
 closing the owned page, preserving the assertion if evidence capture also fails.
 
+Run 47445993146 reaches the subsequent cached-project recovery scenario. Its
+same immediate post-close assertion also ran before the queued focus callback;
+the retained screenshot already shows focus on the intended artwork control.
+Recovery, join and create checks now consistently wait for their exact intended
+focus targets through that bounded helper. This does not accept another target
+or remove the focus assertion. Service run 47445993139 passes again.
+
 Complete source discovery still fails: official 0.1.7 reaches its 180-second
 bound. The independently reviewed performance candidate completes all 365 files
 in 68 seconds and retains 163 explicit source reviews; it is not released.
