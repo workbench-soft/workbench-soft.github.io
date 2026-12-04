@@ -42,8 +42,8 @@ describe('W02 bounded generated reference audit', () => {
           failures: failures.map(({ seed, status }) => ({ seed, status })),
         }),
       );
-      expect(audit.verified + failures.length).toBe(count);
-      expect(audit.verified).toBeGreaterThan(0);
+      expect(failures).toEqual([]);
+      expect(audit.verified).toBe(count);
     }, 30000);
   }
 });
