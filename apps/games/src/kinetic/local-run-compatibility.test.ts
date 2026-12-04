@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { localRunCompatibility } from './local-run-compatibility.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { decodeBackup } from '../shared/machine-blueprint-backup.ts';
-import { levelBlueprint } from '../shared/machine-levels.ts';
+import { getLevel, levelBlueprint, locked } from '../shared/machine-levels.ts';
 
 const project = () =>
   decodeBackup({
@@ -30,5 +30,18 @@ describe('stored project mission compatibility', () => {
     const original = structuredClone(backup);
     expect(await localRunCompatibility(backup)).toMatch(/different mission or physics version/);
     expect(backup).toEqual(original);
+  });
+  it('blocks a structurally valid imported mission with moved fixed parts', async () => {
+    const backup = project();
+    backup.design.parts.find((part) => locked(part.id))!.x += 10;
+    expect(decodeBackup(backup)).toEqual(backup);
+    expect(await localRunCompatibility(backup)).toMatch(/fixed parts, inventory or connection rules/);
+  });
+  it('blocks a structurally valid imported mission that exceeds its inventory', async () => {
+    const backup = project();
+    const count = (getLevel(backup.level)!.inventory.beam ?? 0) + 1;
+    for (let i = 0; i < count; i++) backup.design.parts.push({ id: 'extra-' + i, kind: 'beam', x: 100, y: 100, a: 0 });
+    expect(decodeBackup(backup)).toEqual(backup);
+    expect(await localRunCompatibility(backup)).toMatch(/fixed parts, inventory or connection rules/);
   });
 });

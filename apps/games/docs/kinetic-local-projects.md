@@ -82,6 +82,8 @@ A project with a recorded incompatible mission or physics version remains
 available for editing, history recovery and export. Simulation and checkpoint
 restoration stay blocked until an explicit mission change selects current rules.
 Legacy projects with no recorded mission version keep their unknown provenance.
+Every mission run also checks the same fixed parts, inventory and connection
+rules as online publication before restoring a checkpoint or awarding progress.
 
 If the device cannot keep up, the local run pauses and reports the problem.
 Resume continues from the retained tick. If a checkpoint cannot be saved, the
