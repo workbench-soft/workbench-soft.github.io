@@ -27,6 +27,7 @@ for (const module of [
   'transform-region',
   'selection-resize',
   'keyboard-transform',
+  'smart-worker-dispatch',
   'clone-stamp',
   'drawing-paths',
   'layer-compositor',
