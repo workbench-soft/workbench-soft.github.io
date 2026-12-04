@@ -19,7 +19,23 @@ export async function accessibilityShot(page: Page, name: string) {
   await mkdir(accessibilityDirectory, { recursive: true });
   await paint(page);
   await page.waitForTimeout(350);
-  await page.screenshot({ path: join(accessibilityDirectory, name + '.png') });
+  const session = await page.context().newCDPSession(page);
+  try {
+    // No CSS-pixel clip: native tab zoom must capture the entire visible compositor surface.
+    const result = await session.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    const png = Buffer.from(result.data, 'base64');
+    await writeFile(join(accessibilityDirectory, name + '.png'), png);
+    const viewport = await viewportEvidence(page);
+    const width = png.readUInt32BE(16),
+      height = png.readUInt32BE(20);
+    accessibilityObservations.push({ check: 'visible-screenshot', name, width, height, viewport });
+    assert.ok(
+      Math.abs(width - viewport.innerWidth * viewport.devicePixelRatio) <= 4,
+      'The screenshot is not cropped at native zoom',
+    );
+  } finally {
+    await session.detach();
+  }
 }
 
 export async function viewportEvidence(page: Page) {

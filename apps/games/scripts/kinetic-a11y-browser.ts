@@ -38,6 +38,9 @@ export async function launchAccessibilityBrowser() {
     context.setDefaultTimeout(10_000);
     const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
     const page = context.pages()[0] ?? (await context.newPage());
+    const nativeFocus = await context.newCDPSession(page);
+    // Playwright's focus emulation suppresses actual browser fullscreen; use this sole native window's focus.
+    await nativeFocus.send('Emulation.setFocusEmulationEnabled', { enabled: false });
     await page.bringToFront();
     await nativeBrowserState(worker, { zoom: 1, normalWindow: true });
     return {

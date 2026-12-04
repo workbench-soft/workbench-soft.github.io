@@ -3,6 +3,9 @@
 This focused U01/A01 harness checks the existing editor with actual Chromium
 browser zoom, native keyboard input, computed accessibility trees and contrast
 preferences. It adds no product feature and does not change room permissions.
+The first hosted run found that temporarily disabling a focused Undo button lost
+keyboard focus. History controls now expose pending unavailability through
+`aria-disabled`, retain their focus, and keep the existing action guard.
 
 ## Status and evidence
 
@@ -54,6 +57,11 @@ accessibility-tree reads provide geometry and semantic evidence. Axe and
 Playwright accessibility reads are test instrumentation, not application state
 setters. Fullscreen entry/exit uses `xdotool` native F11 input in its own Xvfb
 display; it does not call a fabricated Kinetic fullscreen action.
+The harness disables Playwright's synthetic focus emulation because it suppresses
+native fullscreen transitions. The single foreground browser window owns focus.
+Screenshots capture the complete visible compositor surface without a CSS-pixel
+clip, which would crop native-zoom screenshots. Recorded PNG dimensions are checked
+against the measured viewport and device pixel ratio.
 
 ## Running the harness
 
@@ -99,3 +107,5 @@ is accepted by the entrypoint.
 - [Chrome: browser window state APIs](https://developer.chrome.com/docs/extensions/reference/api/windows)
 - [Playwright: contrast, forced-colours and reduced-motion media](https://playwright.dev/docs/api/class-page#page-emulate-media)
 - [Playwright: accessibility snapshots](https://playwright.dev/docs/aria-snapshots)
+- [Playwright: focus emulation and native fullscreen](https://github.com/microsoft/playwright/issues/34687)
+- [Chrome DevTools: visible screenshot capture](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot)

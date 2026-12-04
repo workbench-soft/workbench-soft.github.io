@@ -25,7 +25,7 @@ export async function nativeZoom(page: Page, worker: Worker, watch: HistoryWatch
   const viewport = await viewportEvidence(page);
   accessibilityObservations.push({ check: 'native-browser-zoom', label, factor, before, native, baseline, viewport });
   await accessibilityShot(page, label + '-native-zoom');
-  assert.equal(native.zoom, factor, 'Chrome confirms the actual tab zoom');
+  assert.ok(Math.abs(native.zoom - factor) < 0.000001, 'Chrome confirms the actual tab zoom');
   assert.deepEqual(
     [native.window.width, native.window.height, native.window.left, native.window.top],
     [before.window.width, before.window.height, before.window.left, before.window.top],
