@@ -3,6 +3,7 @@ import { membershipOrigin, memberCookieHeader } from './machine-member-cookie.ts
 import { privateRoomRoute } from './machine-private-path.ts';
 import { readForkBody } from './machine-fork-body.ts';
 import { roomWrites } from './machine-room-storage.ts';
+import { generatedAdmissionIssue } from './machine-generated-admission.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 
@@ -24,6 +25,8 @@ export async function bootstrapFork(request: Request, members: RoomMembers, sess
     return new Response('Invalid blueprint', { status: 400, headers });
   }
   if (!record) return new Response('Blueprint violates current mission rules', { status: 400, headers });
+  const issue = await generatedAdmissionIssue(record.level);
+  if (issue) return new Response(issue, { status: 422, headers });
   const issued = await members.issue('owner', roomWrites(record));
   await session.load();
   return Response.json(
