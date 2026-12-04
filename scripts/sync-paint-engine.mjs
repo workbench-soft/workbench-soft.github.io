@@ -47,6 +47,19 @@ for (const module of [
   'repair-worker',
   'project-validation',
   'recovery-transaction',
+  'drawing-gesture',
+  'gesture-finalization',
+  'transform-lifecycle',
+  'transform-frame',
+  'document-lifecycle',
+  'project-history-loader',
+  'selection-lifecycle',
+  'selection-extraction',
+  'keyboard-commands',
+  'history-shortcut',
+  'image-import',
+  'view-scheduler',
+  'touch-navigation',
 ]) {
   const path = `src/paint/engine/${module}.ts`;
   const source = new URL('../' + path, import.meta.url);

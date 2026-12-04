@@ -3,6 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 import { moveLayerBounds, pickMoveLayer } from '../../public/paint/modules/layer-transform.js';
 import { transformGeometry } from '../../public/paint/modules/transform-geometry.js';
+import { shouldStartTransform } from '../paint/engine/transform-lifecycle';
 import { translationRegion } from '../../public/paint/modules/transform-region.js';
 import { drawRasterTransform } from '../../public/paint/modules/raster-transform.js';
 import { composeAffine, createRasterTransformCache } from '../../public/paint/modules/raster-transform-source.js';
@@ -62,6 +63,7 @@ describe('Move tool drag regression', () => {
       image: { width: 100, height: 100 },
       zoom: 1,
       transformGeometry,
+      shouldStartTransform,
       translationRegion,
       drawRasterTransform,
       composeAffine,
