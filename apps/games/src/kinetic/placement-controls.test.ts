@@ -30,6 +30,7 @@ describe('Native placement controls and error descriptions', () => {
     expect(tree.find((node) => node.props.id === 'place-center')?.props).toMatchObject({
       type: 'button',
       disabled: true,
+      'aria-describedby': 'placement-description placement-status',
     });
     expect(tree.find((node) => node.props.id === 'placement-cancel')?.type).toBe('button');
     (input.props.onInput as (event: object) => void)({ currentTarget: { value: '12,5' } });

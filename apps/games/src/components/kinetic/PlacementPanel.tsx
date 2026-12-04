@@ -53,7 +53,13 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
       <output id="placement-status" aria-live="polite">
         {model.status}
       </output>
-      <button id="place-center" type="button" disabled={!model.canPlace} onClick={onPlace}>
+      <button
+        id="place-center"
+        type="button"
+        aria-describedby={(model.name ? 'placement-description ' : '') + 'placement-status'}
+        disabled={!model.canPlace}
+        onClick={onPlace}
+      >
         Place selected type at centre
       </button>
       {model.name && (

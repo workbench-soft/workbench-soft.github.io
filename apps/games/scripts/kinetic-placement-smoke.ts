@@ -18,6 +18,7 @@ export async function initialPlacementSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="hamster"]').waitFor({ state: 'visible' });
   await openPanel(b, 'library');
   assert.equal(await b.locator('[data-kind="ball"]').isVisible(), false);
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const partId = await a.locator('#part-picker').inputValue();
   assert.ok(partId, 'Keyboard placement selects the new object');
   const x = Number(await a.locator('#pos-x').textContent());

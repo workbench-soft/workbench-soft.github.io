@@ -11,6 +11,7 @@ async function placeAtBoardCentre(a: Page, b: Page, x: number, y: number) {
   await a.mouse.click(centre.x, centre.y);
   await partCount(a, 3);
   await partCount(b, 3);
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const id = await a.locator('#part-picker').inputValue();
   assert.ok(id);
   await expectPose(a, id, x, y);
