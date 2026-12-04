@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { AxeBuilder } from '@axe-core/playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
 import { generatedCampaignSmoke } from './kinetic-campaign-generated-smoke.ts';
 import { campaignFailureEvidence, campaignFilterLabels, campaignScreenshot } from './kinetic-campaign-smoke-support.ts';
@@ -64,11 +64,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
       await open(a);
       await page.getByRole('tab', { name: 'Curated', exact: true }).click();
     }
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(
-      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-      [],
-    );
+    await accessibilitySmoke([page]);
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Campaign fits the viewport',

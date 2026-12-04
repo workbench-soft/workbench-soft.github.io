@@ -12,6 +12,8 @@ on:
       - 'apps/games/worker/**'
       - 'apps/games/package.json'
       - 'apps/games/pnpm-lock.yaml'
+      - 'apps/games/a11y/**'
+      - 'apps/games/vendor/**'
       - '.github/workflows/kinetic-browser.yml'
   workflow_dispatch:
 permissions: { contents: read }
@@ -46,6 +48,14 @@ jobs:
         with:
           name: kinetic-campaign-screenshots
           path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-campaign-*.png
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve shared accessibility scans
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-shared-accessibility
+          path: apps/games/artifacts/accessibility
           if-no-files-found: ignore
           retention-days: 14
       - name: Preserve Generator V2 browser view

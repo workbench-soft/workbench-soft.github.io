@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from 'playwright';
+import { gameMatchers } from '../a11y/scanner.ts';
 import { audioFocus } from './kinetic-audio-accessibility-focus.ts';
 import { captureAudioKeyboardFailure } from './kinetic-audio-accessibility-diagnostics.ts';
 export { audioFocus };
@@ -35,15 +35,8 @@ export async function audioAxe(page: Page) {
   // The sound panel has no frames. Direct axe.run keeps all rules in this page
   // without an aggregation tab changing visibility while native audio is active.
   assert.equal(await page.locator('#sound-panel iframe').count(), 0);
-  const result = await new AxeBuilder({ page })
-    .include('#sound-panel')
-    .setLegacyMode()
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  assert.deepEqual(
-    result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-    [],
-  );
+  const result = await gameMatchers(true).toBeAccessible(page);
+  assert.equal(result.pass, true, result.message());
 }
 
 export async function audioEvidence(page: Page, name: string) {

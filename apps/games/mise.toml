@@ -8,7 +8,11 @@ run = "pnpm dev"
 
 [tasks.check]
 description = "Lint, typecheck and test"
-run = "pnpm lint && pnpm typecheck && pnpm test"
+run = "pnpm lint && pnpm typecheck && pnpm test && pnpm test:coverage && pnpm test:a11y:coverage"
+
+[tasks.accessibility]
+description = "Build and audit the actual Games pages and local Worker"
+run = "pnpm build && pnpm test:a11y:coverage && pnpm test:a11y"
 
 [tasks.build]
 description = "Build the static site into dist/"

@@ -1,6 +1,14 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src", "astro.config.mjs", "vitest.config.ts", "scripts"],
+  "include": [
+    ".astro/types.d.ts",
+    "src",
+    "astro.config.mjs",
+    "vitest.config.ts",
+    "vitest.a11y.config.ts",
+    "scripts",
+    "a11y"
+  ],
   "exclude": ["dist", "worker", "android", "ios"],
   "compilerOptions": {
     "jsx": "react-jsx",
