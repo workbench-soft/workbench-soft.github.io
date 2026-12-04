@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
-import { nativeTabTo, nativeOpenPanel, accessibleTarget } from './kinetic-a11y-focus.ts';
+import { nativeTabTo, nativeOpenPanel, nativeClosePanel, accessibleTarget } from './kinetic-a11y-focus.ts';
 import { accessibilityShot, accessibilityObservations } from './kinetic-a11y-evidence.ts';
 import { auditAccessibility } from './kinetic-a11y-axe.ts';
 
@@ -9,6 +9,7 @@ export async function nativePlacementPreview(page: Page, watch: HistoryWatch, la
   const before = historyState(watch),
     commandCount = watch.commands.length;
   const targets: Record<string, unknown> = {};
+  await nativeClosePanel(page, 'inspector');
   await nativeOpenPanel(page, 'library');
   await nativeTabTo(page, '#parts-search');
   await page.keyboard.press('ControlOrMeta+a');
