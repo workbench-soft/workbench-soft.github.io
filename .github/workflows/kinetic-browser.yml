@@ -34,6 +34,7 @@ jobs:
       - run: mise run build
       - name: Run browser checks against the local Worker
         env:
+          KINETIC_V2_SCREENSHOT: /tmp/kinetic-v2.png
           KINETIC_SCREENSHOT_DIR: /tmp/kinetic-w04-screenshots
         run: |
           mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-worker.log 2>&1 &
@@ -41,6 +42,14 @@ jobs:
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
           mise x -- pnpm test:kinetic-browser
+      - name: Preserve Generator V2 browser view
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: kinetic-v2-browser
+          path: /tmp/kinetic-v2.png
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Preserve W04 visual acceptance evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

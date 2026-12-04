@@ -2,11 +2,20 @@
 import { cpSync, writeFileSync } from 'node:fs';
 import { BASE, DEFAULT_SITE } from '../src/shared/paths.ts';
 
+// The production smoke compares the live static build with the deployed Games commit.
+// Local builds have no release identity; do not invent one from a possibly dirty checkout.
+const releaseCommit = process.env.GITHUB_SHA ?? null;
+if (releaseCommit !== null && !/^[a-f0-9]{40}$/.test(releaseCommit)) throw Error('Invalid release commit');
+writeFileSync('dist/games/kinetic/release.json', JSON.stringify({ schemaVersion: 1, commit: releaseCommit }) + '\n');
+
 // Cache rules for the Worker's static files. Built assets carry a hash in the name, so they never go stale.
 writeFileSync(
   'dist/_headers',
   `/games/_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/games/kinetic/release.json
+  Cache-Control: no-store
 
 /*
   X-Content-Type-Options: nosniff

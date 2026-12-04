@@ -13,6 +13,9 @@
   reels in on high input, with bounded force and a native maximum cable
   length. Its two-stage teaching mission requires lowering and retrieving
   the load. Existing winches retain their behavior.
+- **Kinetic Generator V2** adds a separate seeded workshop with connected logic,
+  timing, transmission and physical delivery challenges, 100 distinct recommended
+  designs, bounded reference verification and preserved legacy progress.
 
 - **Install Lumiere across devices** the Archon page lists the shared Windows launcher in all 9 languages.
 

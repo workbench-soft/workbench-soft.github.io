@@ -4,6 +4,8 @@ import { POWER_START, POWER_COUNT } from '../shared/machine-power-remix.ts';
 import { REMIX_START, REMIX_COUNT } from '../shared/machine-remix.ts';
 import { CAMPAIGN_COUNT } from '../shared/machine-campaign.ts';
 import { campaignAddress } from './campaign-navigation.ts';
+import { v2LevelId } from '../shared/machine-v2-id.ts';
+import { V2_RECOMMENDED_SEEDS } from '../shared/machine-v2-recommendations.ts';
 
 type Option = { id: number; label: string };
 type Group = { label: string; options: Option[] };
@@ -15,6 +17,10 @@ export const missionGroups: Group[] = [
   {
     label: 'Inventor stories · authored',
     options: AUTHORED.map(({ level }, i) => ({ id: authoredId(i), label: level.title })),
+  },
+  {
+    label: 'Generator V2',
+    options: V2_RECOMMENDED_SEEDS.map((seed) => ({ id: v2LevelId(seed), label: 'Generator V2 · seed ' + seed })),
   },
   { label: 'Power lab · endless', options: series(POWER_COUNT, POWER_START, 'Power lab ', -1) },
   { label: 'Invention remix · endless', options: series(REMIX_COUNT, REMIX_START, 'Remix ') },
@@ -28,6 +34,8 @@ export function currentMissionOption(level: number): Option | undefined {
   if (known.has(level)) return undefined;
   const address = campaignAddress(level);
   if (!address) return undefined;
-  const label = { power: 'Power lab ', remix: 'Remix ', training: 'Mission ' }[address.kind];
+  const label = { power: 'Power lab ', remix: 'Remix ', training: 'Mission ', v2: 'Generator V2 · seed ' }[
+    address.kind
+  ];
   return { id: level, label: label + address.number };
 }
