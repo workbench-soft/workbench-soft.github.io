@@ -1,36 +1,49 @@
-import { PARTS, type Kind, type Part } from './machine.ts';
+import { PARTS, WORLD, type Kind, type Part } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
 import { isGoalEvidence, type EventPattern, type GoalEvidence } from './machine-goal-evidence.ts';
 import { validRouteIds } from './machine-route-identity.ts';
 
-export type EvidenceRole = Readonly<{ id: string; kind: Kind }>;
+import { inRoleZone, rolePlacements, validRoleZone, zonesOverlap, type RoleZone } from './machine-role-placement.ts';
+
+export type EvidenceRole = Readonly<{ id: string; kind: Kind; zone?: RoleZone }>;
 export const EVIDENCE_ROLE_LIMIT = 16;
 const roleId = (id: unknown): id is string => typeof id === 'string' && /^role-[a-zA-Z0-9-]{1,43}$/.test(id);
 
-// V1 roles select exactly one editable instance of a kind with inventory 1.
-// No arbitrary search, client-assigned aliases or reference UUIDs.
+// Unzoned roles retain the original unique-kind contract; zones bind by initial placement.
 export function validEvidenceRoles(level: Level): boolean {
   const roles = level.evidenceRoles;
   if (roles === undefined) return true;
   if (!Array.isArray(roles) || !roles.length || roles.length > EVIDENCE_ROLE_LIMIT) return false;
   const ids = new Set<string>();
-  const kinds = new Set<Kind>();
+  const groups = new Map<Kind, EvidenceRole[]>();
   for (const role of roles as readonly EvidenceRole[]) {
     if (!role || !roleId(role.id) || ids.has(role.id) || typeof role.kind !== 'string') return false;
-    if (!Object.hasOwn(PARTS, role.kind) || kinds.has(role.kind) || level.inventory?.[role.kind] !== 1) return false;
+    if (!Object.hasOwn(PARTS, role.kind)) return false;
+    if (role.zone !== undefined && !validRoleZone(role.zone, WORLD)) return false;
+    const group = groups.get(role.kind) ?? [];
+    if (group.some((other) => !other.zone || !role.zone || zonesOverlap(other.zone, role.zone))) return false;
+    group.push(role);
+    groups.set(role.kind, group);
     ids.add(role.id);
-    kinds.add(role.kind);
   }
-  return true;
+  return [...groups].every(([kind, group]) => level.inventory?.[kind] === group.length);
 }
 
 export function resolveEvidenceRoles(level: Level, parts: readonly Part[]): Map<string, string> | undefined {
   if (!validEvidenceRoles(level)) return;
   const resolved = new Map<string, string>();
+  const placed = level.evidenceRoles?.some((role) => role.zone) ? rolePlacements(parts) : parts;
+  if (!placed) return;
+  const assigned = new Set<string>();
   for (const role of level.evidenceRoles ?? []) {
-    const matches = parts.filter((part) => part.kind === role.kind && !part.id.startsWith('challenge-'));
+    const matches = placed.filter(
+      (part) => part.kind === role.kind && !part.id.startsWith('challenge-') && (!role.zone || inRoleZone(part, role.zone)),
+    );
     if (matches.length !== 1 || parts.filter((part) => part.id === matches[0].id).length !== 1) return;
-    resolved.set(role.id, matches[0].id);
+    const id = matches[0].id;
+    if (assigned.has(id) || !parts.some((part) => part.id === id && part.kind === role.kind)) return;
+    assigned.add(id);
+    resolved.set(role.id, id);
   }
   return resolved;
 }
