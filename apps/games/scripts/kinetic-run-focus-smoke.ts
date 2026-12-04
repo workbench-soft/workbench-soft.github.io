@@ -16,7 +16,7 @@ export async function runSpeedFocusSmoke(page: Page, watch: RunWatch, faults: Ru
     await until(() => !!faults.held, 'A native speed key stages one held command');
     assert.deepEqual(faults.held!.command.op, { t: 'speed', speed: 0.25 });
     await page.waitForFunction(() => document.getElementById('run-speed')?.getAttribute('aria-disabled') === 'true');
-    assert.equal(await speed.isDisabled(), false, 'Pending speed retains native keyboard focus');
+    assert.equal(await speed.evaluate((node) => (node as HTMLSelectElement).disabled), false);
     assert.equal(await speed.evaluate((node) => node === document.activeElement), true);
     await speed.press('End');
     assert.equal(await speed.inputValue(), String(before.speed), 'A blocked key restores the committed value');
