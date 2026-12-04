@@ -2,15 +2,16 @@ import * as Y from 'yjs';
 import { limits } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import { encodeRoomBytes } from './room-bytes';
-import { loadRoomAssets } from './room-assets';
+import { prepareRoomAssets } from './room-load-assets';
+import { readRoomDocument } from './room-load-version';
 import { applyRoomPending } from './room-load-merge';
 import { preparedRoom } from './room-load-prepare';
 import { serverState } from './room-load-state';
 import { savePreparedRecord } from './room-project-record';
-import type { RoomPreparation } from './room-project-types';
+import type { RoomPreparation, PreparedRoomAssets } from './room-project-types';
 
 export async function prepareOfflineRoom(context: RoomPreparation) {
-  const { record, storage } = context;
+  const { record } = context;
   const confirmed = record.confirmed;
   if (
     !record.initialized ||
@@ -18,7 +19,8 @@ export async function prepareOfflineRoom(context: RoomPreparation) {
     !record.member ||
     record.member.expiresAt <= Date.now() ||
     !confirmed ||
-    confirmed.revision !== record.revision
+    confirmed.revision !== record.revision ||
+    confirmed.epoch !== record.epoch
   )
     return null;
   if (
@@ -30,10 +32,12 @@ export async function prepareOfflineRoom(context: RoomPreparation) {
   )
     throw new SharedRoomFailure('operation');
   const doc = new Y.Doc();
+  let assets: PreparedRoomAssets | undefined;
   try {
     Y.applyUpdate(doc, confirmed.document, 'cached-confirmed');
-    const document = applyRoomPending(doc, record.pending, record.member.role);
-    const assets = await loadRoomAssets({ storage, record, document });
+    const baseline = readRoomDocument(doc, record);
+    const document = applyRoomPending(doc, record.pending, record.member.role, record);
+    assets = await prepareRoomAssets(context, document, baseline, { cacheOnly: true });
     // This is the historical authorized baseline, never a new acknowledgement or a claim of current connectivity.
     const state = serverState(
       {
@@ -43,7 +47,8 @@ export async function prepareOfflineRoom(context: RoomPreparation) {
         name: record.name,
         member: record.member,
         revision: confirmed.revision,
-        documentVersion: 1,
+        documentVersion: record.documentVersion ?? 1,
+        ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
         update: encodeRoomBytes(confirmed.document),
         durable: true,
         participants: [],
@@ -52,8 +57,9 @@ export async function prepareOfflineRoom(context: RoomPreparation) {
       document.header,
     );
     await savePreparedRecord(context, { ...record, document: Y.encodeStateAsUpdate(doc), updatedAt: Date.now() });
-    return { ...preparedRoom(context.record, doc, state, document, assets), offline: true as const };
+    return { ...preparedRoom(context.record, doc, state, assets), offline: true as const };
   } catch (error) {
+    assets?.dispose();
     doc.destroy();
     throw error;
   }

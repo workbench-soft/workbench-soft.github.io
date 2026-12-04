@@ -5,10 +5,12 @@ import { createSharedMetadata } from '../src/paint/collaboration/shared-metadata
 import { getEditorStatus } from '../src/paint/collaboration/editor-status.ts';
 import { awaitPaintPort } from '../public/paint/modules/paint-port-registry.js';
 import { createBrowserPresence } from './paint-browser-collaboration-presence-fixture.mjs';
+import { createPresenceDocument } from './paint-browser-collaboration-presence-document.mjs';
 
 const layerId = 'a'.repeat(32);
 let doc;
 let connection;
+let documentV2;
 let role = 'editor';
 const errors = [];
 const presence = createBrowserPresence(document);
@@ -18,6 +20,7 @@ function attach() {
     target: document,
     doc,
     role: () => role,
+    documentV2,
     readBase: (id, region) => new Uint8ClampedArray(region.w * region.h * 4).fill(id === layerId ? 255 : 0),
     onError: (error) => errors.push(String(error?.message ?? error)),
     status: { projectName: 'Browser integration room' },
@@ -28,6 +31,7 @@ function attach() {
 window.paintCollaboration = {
   async initialize(encoded, initialRole = 'editor', layerCount = 1) {
     doc = new Y.Doc();
+    documentV2 = undefined;
     role = initialRole;
     if (encoded) Y.applyUpdate(doc, new Uint8Array(encoded), 'test-authority');
     else {
@@ -48,6 +52,11 @@ window.paintCollaboration = {
     }
     return attach();
   },
+  initializePresence(encoded) {
+    ({ doc, documentV2 } = createPresenceDocument(encoded));
+    role = 'editor';
+    return attach();
+  },
   attach,
   exportEncoded: () => Array.from(Y.encodeStateAsUpdate(doc)),
   applyEncoded: (bytes) => Y.applyUpdate(doc, new Uint8Array(bytes), 'test-authority'),
@@ -62,7 +71,7 @@ window.paintCollaboration = {
   status: () => getEditorStatus(document).getSnapshot(),
   detach: () => {
     presence.dispose();
-    connection.dispose();
+    return connection.dispose();
   },
   presence,
   errors: () => [...errors],

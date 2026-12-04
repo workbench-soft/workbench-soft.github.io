@@ -1,11 +1,12 @@
 type Point = { x: number; y: number };
-type PressureEvent = { pointerType: string; pressure: number; type?: string };
+type PressureEvent = { pointerType?: string; pressure?: number; type?: string };
 
 // Pressure changes the footprint, not the gesture opacity. Mouse and touch keep their existing width.
 export function strokePressure(kind: string, event: PressureEvent, previous = 1) {
   if (!['brush', 'pencil', 'eraser'].includes(kind)) return 1;
   if (event.pointerType !== 'pen') return previous;
-  if (!Number.isFinite(event.pressure) || event.type === 'pointerup') return previous;
+  if (typeof event.pressure !== 'number' || !Number.isFinite(event.pressure) || event.type === 'pointerup')
+    return previous;
   return Math.max(0.1, Math.min(1, event.pressure));
 }
 

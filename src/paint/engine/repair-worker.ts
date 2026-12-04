@@ -10,8 +10,8 @@ type Reply = { result: Uint8ClampedArray<ArrayBuffer>; error?: string };
 type RepairWorker = {
   terminate(): void;
   onmessage: ((event: MessageEvent<Reply>) => void) | null;
-  onerror: (() => void) | null;
-  onmessageerror: (() => void) | null;
+  onerror: ((event: ErrorEvent) => void) | null;
+  onmessageerror: ((event: MessageEvent<unknown>) => void) | null;
   postMessage(request: Request, transfer: Transferable[]): void;
 };
 

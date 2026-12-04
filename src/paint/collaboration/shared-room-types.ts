@@ -1,10 +1,13 @@
 import type { PresenceIdentity } from './presence-types';
+import type { SharedGenerations } from './shared-generation-types';
 
 export type SharedRoomRole = 'owner' | 'editor' | 'viewer';
 export type SharedInviteRole = Exclude<SharedRoomRole, 'owner'>;
 export type SharedRoomError =
   | 'preview'
   | 'changed'
+  | 'conflict'
+  | 'generation'
   | 'invitation'
   | 'access'
   | 'network'
@@ -19,6 +22,11 @@ export type SharedRoomState = Readonly<{
   projectName?: string;
   error?: SharedRoomError | null;
   canReconnect?: boolean;
+  documentVersion?: 1 | 2;
+  epoch?: number;
+  canCheckpoint?: boolean;
+  canReplaceGeneration?: boolean;
+  canReadGenerations?: boolean;
 }>;
 export type SharePreview = Readonly<{
   id: string;
@@ -27,6 +35,8 @@ export type SharePreview = Readonly<{
   height: number;
   layers: number;
   bytes: number;
+  originals?: number;
+  textLayers?: number;
   reason?: 'busy' | 'unsupported' | 'limit';
 }>;
 export type SharedRoomMember = Readonly<{ id: string; role: SharedRoomRole; expiresAt: number }>;
@@ -36,7 +46,10 @@ export type SharedRecovery = Readonly<{
   id: string;
   projectName: string;
   pendingOperations: number;
-  reason?: 'access' | 'network' | 'storage' | 'commit';
+  reason?: 'access' | 'network' | 'storage' | 'commit' | 'generation';
+  epoch?: number;
+  latestEpoch?: number;
+  generationDraft?: Readonly<{ reason: 'resize' | 'checkpoint' | 'restore'; retryable: boolean }>;
 }>;
 export type ShareCreationInput = Readonly<{
   previewId: string;
@@ -64,4 +77,13 @@ export type SharedRoomControlsPort = {
   resume?: (id: string) => Promise<void>;
   recover?: (id: string) => Promise<void>;
   forget?: (id: string) => Promise<void>;
+  openCurrent?: (id: string) => Promise<void>;
+  retryGeneration?: (id: string) => Promise<void>;
+  recoverGenerationDraft?: (id: string) => Promise<void>;
+  discardGenerationDraft?: (id: string) => Promise<void>;
+  checkpoint?: () => Promise<void>;
+  generations?: () => Promise<SharedGenerations>;
+  recoverGeneration?: (epoch: number) => Promise<void>;
+  restoreGeneration?: (epoch: number) => Promise<void>;
+  retireGeneration?: (epoch: number) => Promise<void>;
 };

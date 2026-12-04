@@ -3,10 +3,10 @@ export function beginPointerSession(event, ports) {
   const { loading, gesture } = ports.state();
   if (loading || (event.pointerType !== 'touch' && ports.touches.size)) return;
   if (event.pointerType === 'touch') {
-    if (gesture && !ports.touches.has(gesture.pointerId)) return;
+    if (gesture && (gesture.pointerId === undefined || !ports.touches.has(gesture.pointerId))) return;
     const action = ports.beginNavigation(event, () => {
       const current = ports.state().gesture;
-      if (current) ports.cancelGesture(current.pointerId);
+      if (current?.pointerId !== undefined) ports.cancelGesture(current.pointerId);
     });
     if (action !== 'draw') {
       if (action === 'navigate') ports.clearPointer();
@@ -39,7 +39,7 @@ export function cancelPointerSession(ports) {
   ports.stopMotion();
   const captured = new Set(ports.touches.keys());
   const gesture = ports.state().gesture;
-  if (gesture) {
+  if (gesture?.pointerId !== undefined) {
     captured.add(gesture.pointerId);
     ports.cancelGesture(gesture.pointerId);
   }

@@ -29,9 +29,9 @@ export function createRoomDocumentProjection(doc: Y.Doc, origin: symbol) {
       candidate.destroy();
     }
   };
-  return {
+  const projection = {
     size: () => ({ width: initial.header.width, height: initial.header.height }),
-    state(state: State, pending: readonly PendingRoomUpdate[]) {
+    initialize(state: State, pending: readonly PendingRoomUpdate[]) {
       const candidate = new Y.Doc();
       try {
         Y.applyUpdate(candidate, decodeRoomBytes(state.update, limits.documentBytes));
@@ -92,5 +92,9 @@ export function createRoomDocumentProjection(doc: Y.Doc, origin: symbol) {
       return { revision: Math.max(revision, confirmed.revision), document };
     },
     validate: () => validate(doc),
+  };
+  return {
+    ...projection,
+    state: (state: State, pending: () => readonly PendingRoomUpdate[]) => projection.initialize(state, pending()),
   };
 }

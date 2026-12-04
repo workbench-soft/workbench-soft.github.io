@@ -1,35 +1,26 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type { RefObject } from 'react';
-import type { SharedRoomControlsPort } from '../collaboration/shared-room-types';
-import { JoinProjectForm } from './JoinProjectForm';
-import { ShareProjectForm } from './ShareProjectForm';
-import { SharedInviteManager } from './SharedInviteManager';
-import { SharedMemberManager } from './SharedMemberManager';
-import { SharedRecoveryPanel } from './SharedRecoveryPanel';
-
-export type SharedRoomDialogKind = 'share' | 'join' | 'manage' | 'recovery';
-const titles = {
-  share: 'Share this project',
-  join: 'Join a shared project',
-  manage: 'Manage sharing',
-  recovery: 'Saved shared projects',
-};
-const descriptions = {
-  share: 'Review the artwork before allowing its upload.',
-  join: 'Use a private invitation from the project owner.',
-  manage: 'Create invitations and manage access to this project.',
-  recovery: 'Reconnect to a saved project or open a cached copy for export.',
-};
+import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/shared-room-types';
+import {
+  sharedRoomDialogTitles as titles,
+  sharedRoomDialogDescriptions as descriptions,
+  type SharedRoomDialogKind,
+} from './shared-room-dialog-labels';
+import { SharedRoomDialogBody } from './SharedRoomDialogBody';
+import { SharedRoomFeedback } from './SharedRoomFeedback';
+import { revealSharedDialogFocus } from './shared-dialog-focus';
+export type { SharedRoomDialogKind } from './shared-room-dialog-labels';
 type Props = {
   kind: SharedRoomDialogKind | null;
   port: SharedRoomControlsPort;
+  state: SharedRoomState;
   busy: boolean;
   close: () => void;
   trigger: RefObject<HTMLElement | null>;
   toolbar: RefObject<HTMLDivElement | null>;
 };
 
-export function SharedRoomDialog({ kind, port, busy, close, trigger, toolbar }: Props) {
+export function SharedRoomDialog({ kind, port, state, busy, close, trigger, toolbar }: Props) {
   return (
     <Dialog.Root
       open={kind !== null}
@@ -45,6 +36,7 @@ export function SharedRoomDialog({ kind, port, busy, close, trigger, toolbar }: 
               className="paint-modal-content shared-room-dialog"
               data-paint-modal=""
               aria-busy={busy}
+              onFocusCapture={revealSharedDialogFocus}
               onEscapeKeyDown={(event) => {
                 if (busy) event.preventDefault();
               }}
@@ -63,20 +55,9 @@ export function SharedRoomDialog({ kind, port, busy, close, trigger, toolbar }: 
             >
               <Dialog.Title>{titles[kind]}</Dialog.Title>
               <Dialog.Description className="guide">{descriptions[kind]}</Dialog.Description>
-              {kind === 'share' && <ShareProjectForm port={port} busy={busy} close={close} />}
-              {kind === 'join' && <JoinProjectForm port={port} busy={busy} close={close} />}
-              {kind === 'recovery' && <SharedRecoveryPanel port={port} busy={busy} close={close} />}
-              {kind === 'manage' && (
-                <>
-                  <SharedInviteManager port={port} busy={busy} />
-                  <SharedMemberManager port={port} busy={busy} />
-                  <div className="dialog-actions">
-                    <button type="button" disabled={busy} onClick={close}>
-                      Close
-                    </button>
-                  </div>
-                </>
-              )}
+              <SharedRoomFeedback error={state.error}>
+                <SharedRoomDialogBody kind={kind} port={port} state={state} busy={busy} close={close} />
+              </SharedRoomFeedback>
             </Dialog.Content>
           </>
         )}

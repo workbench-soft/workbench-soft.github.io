@@ -8,6 +8,8 @@ export class SoundVoice {
   private gain?: GainNode;
   private timer?: ReturnType<typeof setTimeout>;
   private disposed = false;
+  private frequency = 0;
+  private level = 0;
 
   constructor(
     private readonly context: AudioContext,
@@ -18,14 +20,17 @@ export class SoundVoice {
     try {
       const oscillator = (this.oscillator = context.createOscillator());
       const gain = (this.gain = context.createGain());
+      gain.gain.value = 0;
       const start = context.currentTime + clamp(tone.delay ?? 0, 0, 0.4);
       const duration = tone.duration === undefined ? undefined : clamp(tone.duration, 0.02, 2);
       oscillator.type = tone.type;
-      oscillator.frequency.setValueAtTime(clamp(tone.frequency, 20, 8000), start);
+      this.frequency = clamp(tone.frequency, 20, 8000);
+      this.level = clamp(tone.gain, 0, 0.22);
+      oscillator.frequency.setValueAtTime(this.frequency, start);
       if (tone.endFrequency !== undefined && duration)
         oscillator.frequency.exponentialRampToValueAtTime(clamp(tone.endFrequency, 20, 8000), start + duration);
       gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(clamp(tone.gain, 0, 0.22), start + 0.008);
+      gain.gain.linearRampToValueAtTime(this.level, start + 0.008);
       if (duration) gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
       oscillator.connect(gain);
       gain.connect(output);
@@ -40,15 +45,21 @@ export class SoundVoice {
 
   tune(tone: SoundTone) {
     if (this.disposed || !this.oscillator || !this.gain) return;
-    this.oscillator.frequency.setTargetAtTime(clamp(tone.frequency, 20, 8000), this.context.currentTime, 0.025);
-    this.gain.gain.setTargetAtTime(clamp(tone.gain, 0, 0.22), this.context.currentTime, 0.025);
+    const frequency = clamp(tone.frequency, 20, 8000),
+      level = clamp(tone.gain, 0, 0.22);
+    if (frequency !== this.frequency)
+      this.oscillator.frequency.setTargetAtTime(frequency, this.context.currentTime, 0.025);
+    if (level !== this.level) this.gain.gain.setTargetAtTime(level, this.context.currentTime, 0.025);
+    this.frequency = frequency;
+    this.level = level;
   }
 
   stop() {
     if (this.disposed || this.timer || !this.oscillator || !this.gain) return;
     const now = this.context.currentTime;
+    const current = Math.max(0, this.gain.gain.value);
     this.gain.gain.cancelScheduledValues(now);
-    this.gain.gain.setValueAtTime(Math.max(0, this.gain.gain.value), now);
+    this.gain.gain.setValueAtTime(current, now);
     this.gain.gain.linearRampToValueAtTime(0, now + SOUND_FADE);
     try {
       this.oscillator.stop(now + SOUND_FADE);

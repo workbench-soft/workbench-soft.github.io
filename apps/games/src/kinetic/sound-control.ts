@@ -6,25 +6,28 @@ import { bindSoundLifecycle } from './sound-lifecycle.ts';
 
 export function bindSound(s: EditorState) {
   const mount = el('sound-panel');
-  const available = 'AudioContext' in window;
-  const update = () =>
+  const update = () => {
+    const retryFocused = document.activeElement?.id === 'sound-retry';
     render(
       h(SoundSettings, {
         enabled: s.sound.enabled,
-        available,
+        available: s.sound.available,
+        status: s.sound.status,
+        saved: s.sound.saved,
         levels: s.sound.preferences,
-        onToggle: () => {
-          s.sound.toggle();
-          s.sound.effect('click');
-          update();
-        },
-        onLevel: (channel, volume) => {
-          s.sound.setLevel(channel, volume);
-          update();
-        },
+        onToggle: () => s.sound.toggle(),
+        onLevel: (channel, volume) => s.sound.setLevel(channel, volume),
+        onRetry: () => s.sound.retry(),
+        onPreview: () => s.sound.preview(),
       }),
       mount,
     );
-  bindSoundLifecycle(s.sound, () => render(null, mount));
+    if (retryFocused && !document.getElementById('sound-retry')) el('sound').focus();
+  };
+  const unsubscribe = s.sound.subscribe(update);
+  bindSoundLifecycle(s.sound, () => {
+    unsubscribe();
+    render(null, mount);
+  });
   update();
 }

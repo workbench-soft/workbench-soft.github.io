@@ -60,6 +60,8 @@ export class SoundScore {
   dispose() {
     this.active = false;
     clearTimeout(this.timer);
+    this.timer = undefined;
+    this.note = 0;
     for (const voice of this.voices) voice.dispose();
   }
 }

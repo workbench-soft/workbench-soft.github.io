@@ -11,7 +11,7 @@ export async function audioSmoke(browser: Browser, origin: string) {
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
   const mobile = await browser.newContext({
     viewport: { width: 390, height: 844 },
-    isMobile: true,
+    isMobile: browser.browserType().name() !== 'firefox',
     hasTouch: true,
     colorScheme: 'dark',
   });
@@ -39,18 +39,18 @@ export async function audioSmoke(browser: Browser, origin: string) {
     await audioTeardown(a, origin);
     await audioTeardown(b, origin);
     assert.deepEqual(errors, []);
-    console.log(
-      JSON.stringify({
-        check: 'kinetic-audio',
-        origin,
-        passed: true,
-        resources,
-        localResources,
-        viewports: ['1280x800 desktop', '390x844 touch emulation'],
-        lifecycle: ['pause', 'reset', 'mute', 'disconnect/reconnect', 'visibility fixture', 'page navigation'],
-        limits: 'Headless WebAudio verifies scheduling and resources; physical listening remains manual.',
-      }),
-    );
+    const report = {
+      check: 'kinetic-audio',
+      origin,
+      passed: true,
+      resources,
+      localResources,
+      viewports: ['1280x800 desktop', '390x844 touch viewport'],
+      lifecycle: ['pause', 'reset', 'mute', 'disconnect/reconnect', 'visibility fixture', 'page navigation'],
+      limits: 'Headless WebAudio verifies scheduling and resources; physical listening remains manual.',
+    };
+    console.log(JSON.stringify(report));
+    return report;
   } finally {
     await desktop.close();
     await mobile.close();

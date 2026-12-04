@@ -34,7 +34,7 @@ function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
           if (port.reconnect) void action.run(port.reconnect);
         }}
       />
-      {(state.error || action.error) && (
+      {!current && (state.error || action.error) && (
         <p role="alert" className="shared-room-error">
           {action.error || sharedRoomErrorMessage(state.error)}
         </p>
@@ -42,6 +42,7 @@ function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
       <SharedRoomDialog
         kind={current}
         port={port}
+        state={state}
         busy={busy}
         close={() => setDialog(null)}
         trigger={trigger}

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { verifyRoomConsent } from './paint-browser-room-consent.mjs';
 import { verifyRoomManagement } from './paint-browser-room-management.mjs';
 import { verifyRoomRecovery } from './paint-browser-room-recovery.mjs';
+import { verifyRoomStatus } from './paint-browser-room-status.mjs';
 
 export async function verifyRoomControls(browser) {
   const require = createRequire(import.meta.url);
@@ -40,6 +41,7 @@ export async function verifyRoomControls(browser) {
     await verifyRoomConsent(page);
     await verifyRoomManagement(page);
     await verifyRoomRecovery(page);
+    await verifyRoomStatus(page);
     await page.evaluate(() => window.paintRoomControls.withdraw());
     assert.equal(await page.getByRole('button', { name: 'Share', exact: true }).count(), 0);
     assert.equal(await page.getByRole('dialog').count(), 0);

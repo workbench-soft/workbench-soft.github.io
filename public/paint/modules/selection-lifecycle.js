@@ -8,7 +8,6 @@ export function eraseSelectedPixels(context, mask) {
     context.restore();
   }
 }
-
 export function invertSelectionPixels(context, width, height) {
   context.save();
   try {

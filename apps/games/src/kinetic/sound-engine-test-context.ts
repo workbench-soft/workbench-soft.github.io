@@ -2,7 +2,8 @@ import { TestAudioNode, TestGain, TestOscillator } from './sound-engine-test-nod
 
 export class TestAudioContext {
   currentTime = 0;
-  state: AudioContextState = 'running';
+  state: AudioContextState | 'interrupted' = 'running';
+  readonly listeners = new Set<() => void>();
   readonly destination = new TestAudioNode();
   readonly gains: TestGain[] = [];
   readonly oscillators: TestOscillator[] = [];
@@ -12,6 +13,16 @@ export class TestAudioContext {
   failGain = false;
   resumeAction?: () => Promise<void>;
   suspendAction?: () => Promise<void>;
+  addEventListener(name: string, listener: () => void) {
+    if (name === 'statechange') this.listeners.add(listener);
+  }
+  removeEventListener(name: string, listener: () => void) {
+    if (name === 'statechange') this.listeners.delete(listener);
+  }
+  setState(state: typeof this.state) {
+    this.state = state;
+    for (const listener of this.listeners) listener();
+  }
   createGain() {
     if (this.failGain) throw new Error('No audio resources');
     const gain = new TestGain();
@@ -26,18 +37,18 @@ export class TestAudioContext {
   resume() {
     this.resumes++;
     if (this.resumeAction) return this.resumeAction();
-    this.state = 'running';
+    this.setState('running');
     return Promise.resolve();
   }
   suspend() {
     this.suspends++;
     if (this.suspendAction) return this.suspendAction();
-    this.state = 'suspended';
+    this.setState('suspended');
     return Promise.resolve();
   }
   close() {
     this.closes++;
-    this.state = 'closed';
+    this.setState('closed');
     return Promise.resolve();
   }
   advance(seconds: number) {

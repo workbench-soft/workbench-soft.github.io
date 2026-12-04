@@ -5,7 +5,10 @@
 - **Behavior:** local master/effects/music levels control material impacts,
   powered-device loops, brief edit/signal feedback and optional original music.
 - **Where:** Sound in the Kinetic inspector, with keyboard and touch sliders,
-  in shared rooms and local/offline projects.
+  a quiet preview and explicit Retry, in shared rooms and local/offline projects.
+- **Feedback:** playback and saved-settings messages are separate. Unavailable,
+  starting, interrupted and failed audio have clear states; denied storage
+  keeps the current settings usable for the session.
 - **Limits:** sound starts muted and waits for a gesture after reload. Pause,
   reset, disconnect and background transitions release active sounds. Audio
   remains supplementary; other players retain their own levels.

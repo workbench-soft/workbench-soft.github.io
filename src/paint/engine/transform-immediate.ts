@@ -1,14 +1,14 @@
 import type { TransformGesture, TransformPoint } from './transform-command-types.js';
 
-type Ports = {
-  set(gesture: TransformGesture | null): void;
-  move(gesture: TransformGesture, point: TransformPoint, preserve: boolean, bypass: boolean): void;
-  finish(gesture: TransformGesture, cancelled: boolean): void;
+type Ports<G extends TransformGesture> = {
+  set(gesture: G | null): void;
+  move(gesture: G, point: TransformPoint, preserve: boolean, bypass: boolean): void;
+  finish(gesture: G, cancelled: boolean): void;
   syncTool(): void;
   say(message: string): void;
 };
 
-export function runImmediateTransform(gesture: TransformGesture, end: TransformPoint, ports: Ports) {
+export function runImmediateTransform<G extends TransformGesture>(gesture: G, end: TransformPoint, ports: Ports<G>) {
   ports.set(gesture);
   let cancelled = false;
   try {
