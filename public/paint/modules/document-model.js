@@ -69,3 +69,13 @@ export function createLayerFactory(makeCanvas) {
 export function hasLayerRoom(count, width, height, maxLayers, maxPixels) {
   return count < maxLayers && (count + 1) * width * height <= maxPixels;
 }
+
+export function countRetainedLayerPixels(layers, retained) {
+  const surfaces = new Set();
+  for (const layer of layers) {
+    surfaces.add(layer.canvas);
+    const source = retained(layer.canvas);
+    if (source) surfaces.add(source);
+  }
+  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
+}
