@@ -32,9 +32,11 @@ import { verifyCollaboration } from './paint-browser-collaboration.mjs';
 import { verifyRoomControls } from './paint-browser-room-controls.mjs';
 import { verifyGenerationControls } from './paint-browser-generations.mjs';
 import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
+import { verifyTemporaryTools } from './paint-browser-temporary-tools.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 export async function verifyPaintFunctionalChecks({ browser, url, page, axe, audit }) {
+  await verifyTemporaryTools(browser, url);
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await verifyReactTools(browser, url);
     await verifyAdvancedSettings(browser, url);

@@ -16,12 +16,14 @@ import {
 export function cancelNavigation() {
   cancelPointerSession(drawing.pointerSessionPorts);
   shared.sharedPresence?.clear();
+  syncTemporaryTool();
   shared.sharedEditor?.flush();
 }
 
 export function endPointer(e: PointerEvent, cancel = false) {
   endPointerSession(e, cancel, drawing.pointerSessionPorts);
   shared.sharedPresence?.end();
+  syncTemporaryTool();
   shared.sharedEditor?.flush();
 }
 
@@ -37,14 +39,8 @@ export function initializePointerEvents() {
     input.hoverLock.axis = null;
     if (!view.viewScheduler.pending()) refreshCloneIndicators();
   });
-  surfaces.viewport.addEventListener('pointerup', (e) => {
-    endPointer(e);
-    syncTemporaryTool();
-  });
-  surfaces.viewport.addEventListener('pointercancel', (e) => {
-    endPointer(e, true);
-    syncTemporaryTool();
-  });
+  surfaces.viewport.addEventListener('pointerup', (e) => endPointer(e));
+  surfaces.viewport.addEventListener('pointercancel', (e) => endPointer(e, true));
   surfaces.viewport.addEventListener('lostpointercapture', (e) => {
     if (surfaces.stage.hasPointerCapture(e.pointerId) || surfaces.viewport.hasPointerCapture(e.pointerId)) return;
     endPointer(e, true);

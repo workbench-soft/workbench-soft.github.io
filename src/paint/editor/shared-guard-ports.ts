@@ -7,7 +7,7 @@ import { activeLayer } from './document-state.js';
 import { discardSharedOpacity } from './shared-layer-actions.js';
 import { cancelNavigation } from './pointer-events.js';
 import { say } from './tool-settings.js';
-import { setAltHeld } from './temporary-tools.js';
+import { setAltHeld, syncTemporaryTool } from './temporary-tools.js';
 import { choose, updateGuide } from './tool-palette.js';
 import { refreshHistory } from './project-open.js';
 import { renderLayers } from './layer-presentation.js';
@@ -48,6 +48,7 @@ export function createSharedGuardPorts(): Pick<EditorSharedPorts, 'cancelRestric
           choose('hand');
         }
       }
+      syncTemporaryTool(false);
       refreshHistory();
       renderLayers();
       updateGuide();
