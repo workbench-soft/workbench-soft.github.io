@@ -25,7 +25,7 @@ describe('Kinetic blueprint backups', () => {
       { schemaVersion: 2 },
       { catalogVersion: 2 },
       { name: '' },
-      { level: -100 },
+      { level: Number.MIN_SAFE_INTEGER },
       { design: { parts: [], links: [{ id: 'x', from: 'a', to: 'b', length: 1 }] } },
     ]) {
       expect(() => decodeBackup({ ...backup, ...invalid })).toThrow('Invalid blueprint backup');
