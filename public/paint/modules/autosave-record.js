@@ -1,4 +1,4 @@
-// A checkpoint is immutable while asynchronous PNG compression is running.
+// Generated from src/paint/engine/autosave-record.ts. Do not edit directly.
 export async function encodeAutosaveRecord(context, state, past, next, encode) {
   const pixels = new Map();
   const project = await encode(state, pixels);

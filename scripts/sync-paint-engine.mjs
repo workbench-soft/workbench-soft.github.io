@@ -3,6 +3,9 @@ import ts from 'typescript';
 
 for (const module of [
   'unsaved-project-guard',
+  'autosave-checkpoint',
+  'autosave-record',
+  'autosave-controller',
   'history',
   'gesture-queue',
   'layer-stack',
