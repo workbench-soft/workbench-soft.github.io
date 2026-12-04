@@ -10,8 +10,8 @@
   },
   "baselineSha": "d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0",
   "release": {
-    "sourceSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd",
-    "workerVersion": "b92584d0-e125-4fb1-9583-a31108e7fd38",
+    "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+    "workerVersion": "fedf2e3a-818a-4d10-b744-323c6634ef58",
     "origin": "https://games.workbench-soft.com/games/kinetic/"
   },
   "pullRequests": [
@@ -52,48 +52,48 @@
       "result": "passed"
     },
     "finalDeploy": {
-      "runId": 47306129823,
-      "jobId": 144950162589,
+      "runId": 47306932107,
+      "jobId": 144952995749,
       "result": "passed",
       "deployStep": "Deploy the games",
       "deployStepResult": "success"
     },
     "w07Production": {
-      "runId": 47306432729,
-      "jobId": 144950607274,
+      "runId": 47307262168,
+      "jobId": 144953386723,
       "result": "passed",
-      "sourceSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd",
-      "deploymentValidationJobId": 144950518089,
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+      "deploymentValidationJobId": 144953326236,
       "liveIdentityBefore": true,
       "liveIdentityAfter": true,
       "uncachedUniqueProbe": true
     },
     "v2Production": {
-      "runId": 47306432421,
-      "jobId": 144950561670,
+      "runId": 47307262129,
+      "jobId": 144953391309,
       "result": "passed",
-      "sourceSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
       "liveIdentityBefore": true,
       "liveIdentityAfter": true
     },
     "campaignProduction": {
-      "runId": 47306432419,
-      "jobId": 144950516698,
+      "runId": 47307262117,
+      "jobId": 144953325715,
       "result": "passed",
-      "sourceSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
       "liveIdentityBefore": true,
       "liveIdentityAfter": true
     },
     "w04Production": {
-      "runId": 47306432452,
-      "jobId": 144950516354,
+      "runId": 47307261993,
+      "jobId": 144953325006,
       "result": "passed",
-      "sourceSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
       "liveIdentityBeforeAfterChecked": false
     },
     "v2Corpus": {
-      "runId": 47306432409,
-      "jobId": 144950515767,
+      "runId": 47307262361,
+      "jobId": 144953326674,
       "result": "passed",
       "seeds": 1000
     }
@@ -106,13 +106,13 @@
       "retentionDays": 14
     },
     {
-      "runId": 47306432729,
-      "artifactId": 15826572212,
+      "runId": 47307262168,
+      "artifactId": 15826659843,
       "reviewed": true,
       "retentionDays": 14,
       "files": 18,
-      "bytes": 3821080,
-      "sha256": "7f636ff2c96132d89055211ce4208e0c589ce9063e28d15d29fa66d5629d28e1"
+      "bytes": 3821186,
+      "sha256": "65b58902cc89a951cbc1977c3f1ef048253e758adb766d4cf1626b1d673b416d"
     }
   ],
   "validation": {
@@ -174,5 +174,6 @@
     "simulation step/speed/trace/replay",
     "30-part keyboard/touch construction and 100-part project/history scenarios"
   ],
-  "verifiedAtUtc": "2026-12-04T09:30:26Z"
+  "verifiedAtUtc": "2026-12-04T09:34:44Z",
+  "featureMergeSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd"
 }

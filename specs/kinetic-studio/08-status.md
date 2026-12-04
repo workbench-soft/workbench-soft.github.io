@@ -109,9 +109,12 @@ introduced the panel slice; [PR #791](https://github.com/workbench-soft/workbenc
 made the V2 browser fixture reproduce a fresh mobile layout. Their final PR heads
 were `7ec25a7518bc060fe6eb8caa2905442e53a0db8e` and
 `f0d45e4f459f02fd666680fffedbe2c68f38d05a`, with all required checks green.
-The final deployed source is `d075843916e11d7a6d057d3b1f2846e8e585cafd`;
-Cloudflare Worker version `b92584d0-e125-4fb1-9583-a31108e7fd38`.
+The final deployed source is `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`;
+Cloudflare Worker version `fedf2e3a-818a-4d10-b744-323c6634ef58`.
 The Games deployment job and its **Deploy the games** step both succeeded.
+The independent private-catalog merge (#789) triggered this latest deployment;
+Kinetic application files match the panel/follow-up source `d075843916e11d7a6d057d3b1f2846e8e585cafd`.
+All production gates below were repeated successfully against the published source.
 All listed release gates passed. This verifies the responsive-panel slice;
 [W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) remains PARTIAL.
 
@@ -123,12 +126,12 @@ All listed release gates passed. This verifies the responsive-panel slice;
 | Inspected feature PR screenshots                                | [Artifact 15826680185](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261775/artifacts/15826680185)                 |
 | Follow-up Games checks/build                                    | [47305584418 / check 144947622457](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584418/job/144947622457)          |
 | Follow-up full browser suite, including closed-panel V2 startup | [47305584541 / browser 144947621436](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584541/job/144947621436)        |
-| Actual final-source Games deployment                            | [47306129823 / deploy 144950162589](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306129823/job/144950162589)         |
-| Live W07 panels, camera and precision — passed                  | [47306432729 / production-w07 144950607274](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432729/job/144950607274) |
-| Live V2 production regression — passed                          | [47306432421 / production-v2 144950561670](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432421/job/144950561670)  |
-| Live campaign production regression — passed                    | [47306432419 / campaign 144950516698](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432419/job/144950516698)       |
-| Existing W04 production regression — passed                     | [47306432452 / production 144950516354](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432452/job/144950516354)     |
-| 1,000-seed V2 corpus regression — passed                        | [47306432409 / corpus 144950515767](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432409/job/144950515767)         |
+| Actual final-source Games deployment                            | [47306932107 / deploy 144952995749](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306932107/job/144952995749)         |
+| Live W07 panels, camera and precision — passed                  | [47307262168 / production-w07 144953386723](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262168/job/144953386723) |
+| Live V2 production regression — passed                          | [47307262129 / production-v2 144953391309](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262129/job/144953391309)  |
+| Live campaign production regression — passed                    | [47307262117 / campaign 144953325715](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262117/job/144953325715)       |
+| Existing W04 production regression — passed                     | [47307261993 / production 144953325006](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307261993/job/144953325006)     |
+| 1,000-seed V2 corpus regression — passed                        | [47307262361 / corpus 144953326674](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262361/job/144953326674)         |
 
 The earlier V2 run at the initial feature source stopped in `v2Saved`, waiting
 for a visible save indicator inside the closed mobile Inspector. PR #791 opens
@@ -141,10 +144,10 @@ The W07 production job validated the actual successful Games deployment,
 checked out its exact source, and required the uncached live release marker to
 match before and after camera, mechanical and panel acceptance. V2 and campaign
 also verified that same marker before and after their flows. The final-source
-[production screenshots](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432729/artifacts/15826572212)
+[production screenshots](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262168/artifacts/15826659843)
 were inspected: focused fields, notices, Close and Run remain clear in short
 portrait, ordinary portrait and landscape. The artifact has 14-day retention.
-Machine-readable details: [release evidence](evidence/w07-panels-d0758439.json).
+Machine-readable details: [release evidence](evidence/w07-panels-1d28507c.json).
 
 Scope: independently collapsible and resizable desktop Parts/Inspector panels,
 locally saved widths/collapse preferences, and one-at-a-time transient compact
