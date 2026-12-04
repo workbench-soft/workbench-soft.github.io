@@ -4,9 +4,10 @@ import type { SaveStatus } from './save-status.ts';
 import { supportsHistoryEdits } from './revision-sync.ts';
 
 export type HistoryAction = 'undo' | 'redo';
-type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision'>;
+type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
 
 function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryView) {
+  if (s.localSend) return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
   if (!s.connected) return 'Reconnect to use your saved edit history.';
   if (!s.member) return 'Room membership is required to use edit history.';
   if (s.member.role === 'viewer') return 'View-only members cannot undo or redo edits.';

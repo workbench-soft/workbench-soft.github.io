@@ -1,34 +1,7 @@
-import { createHash, webcrypto } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
+import { model, payload, weightCacheFixture } from './model-weight-cache-fixture';
 
-import { createModelStore } from '../../public/paint/modules/model-store.js';
-
-const payload = new Uint8Array([5, 9, 20, 1]);
-const model = { repo: 'test-model', hash: createHash('sha256').update(payload).digest('hex') };
-
-function setup(hostname = 'workbench-soft.com') {
-  const store = new Map<string, Response>();
-  const cache = {
-    match: async (key: string) => store.get(key)?.clone(),
-    put: async (key: string, response: Response) => {
-      store.set(key, response.clone());
-    },
-    delete: async (key: string) => store.delete(key),
-  };
-  const fetch = vi.fn(
-    async (_url: string, _init?: RequestInit) =>
-      new Response(payload, {
-        headers: { 'Content-Length': String(payload.length) },
-      }),
-  );
-  const api = createModelStore({
-    caches: { open: async () => cache },
-    crypto: webcrypto,
-    location: { hostname, origin: 'https://' + hostname },
-    fetch,
-  });
-  return { api, store, fetch, cache };
-}
+const setup = (hostname = 'workbench-soft.com') => weightCacheFixture(hostname);
 
 describe('Persistent AI model storage', () => {
   it('downloads anonymously, saves verified bytes and reuses them offline', async () => {

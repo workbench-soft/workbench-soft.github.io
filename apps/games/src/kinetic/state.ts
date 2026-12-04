@@ -15,6 +15,7 @@ export type Cursor = { x: number; y: number; at: number };
 
 export class EditorState {
   connected = false;
+  localSend?: (value: object) => boolean;
   revision?: SnapshotRevision;
   activePointer: number | null = null;
   readonly touch = new TouchGesture();
@@ -77,13 +78,12 @@ export class EditorState {
     readonly g: CanvasRenderingContext2D,
     readonly room: string,
   ) {}
-
   invalidate = () => {
     this.dirty = true;
     this.requestFrame?.();
   };
-
   send(value: object) {
+    if (this.localSend) return this.localSend(value);
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
       updateFeedback('notice', 'Connecting to the room. Please try again when connected.');
       return false;

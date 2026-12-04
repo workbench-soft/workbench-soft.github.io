@@ -1,6 +1,7 @@
 import { readModelResponse } from './model-response.js';
+/** @import { ModelCache, ModelIntegrity, ModelIO } from '../../../src/paint/engine/model-cache-types.js' */
 
-/** @param {{ hash: string, bytes?: number }} integrity */
+/** @param {Response} response @param {ModelIntegrity} integrity @param {ModelIO} io @param {AbortSignal} [signal] */
 export async function readVerifiedModel(response, integrity, io, signal) {
   let bytes;
   try {
@@ -16,6 +17,13 @@ export async function readVerifiedModel(response, integrity, io, signal) {
   return verified ? bytes : null;
 }
 
+/**
+ * @param {ModelCache | null} cache
+ * @param {string} key
+ * @param {ModelIntegrity} integrity
+ * @param {ModelIO} io
+ * @param {AbortSignal} [signal]
+ */
 export async function readCachedModel(cache, key, integrity, io, signal) {
   signal?.throwIfAborted();
   const stored = await cache?.match(key);
@@ -26,7 +34,7 @@ export async function readCachedModel(cache, key, integrity, io, signal) {
   const bytes = await readVerifiedModel(stored, integrity, io, signal);
   signal?.throwIfAborted();
   if (!bytes) {
-    await cache.delete(key);
+    await cache?.delete(key);
     signal?.throwIfAborted();
   }
   return bytes;

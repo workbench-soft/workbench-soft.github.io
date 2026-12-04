@@ -46,18 +46,36 @@ Do not replace the manifest with a checksum computed from an unverified download
   checks never persist the downloaded replacement. Retry reuses verified siblings.
 - Quota failures give a storage-specific error and preserve unrelated cached data.
   Browser-only model preparation fails before downloading if CacheStorage is
-  unavailable. The existing verified, in-memory runtime fallback is retained.
+  unavailable. Explicit model downloads also require runtime persistence, so they
+  cannot announce a saved runtime when storage is unavailable. Inference retains
+  the existing verified, in-memory runtime fallback.
+- Valid local disk hits avoid opening browser storage. Disk discovery validates
+  versioned metadata and finite nonnegative sizes before using the local endpoint.
 - Browser-to-disk migration removes the browser copy only after the disk write
   succeeds. A failed or cancelled disk write retains the browser copy; cancellation
   after that write may leave only the durable disk copy if cache deletion has begun.
 
 ## Acceptance evidence and limits
 
+The cache modules share explicit TypeScript contracts and pass a dedicated
+`strict`/`checkJs` check as part of `pnpm check`. New source, test, fixture and
+benchmark files stay within 100 lines, with tests divided by responsibility.
+See [measured performance and source cost](paint-model-cache-performance.md) for
+the reproducible real-artifact benchmark and its limits.
+
 Local validation on the implementation branch: Node 24.22.3, pinned pnpm 12.16.1
-with a frozen lockfile, 1,964 tests across 237 files (57 model-cache/transport
+with a frozen lockfile, 2,029 tests across 248 files (81 model-cache/transport
 tests), lint and formatting, and Astro diagnostics with zero errors, warnings
 or hints. Full-site and Paint-only production builds passed. Browser CI and
 release evidence are recorded separately in the implementing PR.
+
+A real browser run of the compiled Paint build downloaded the General v3 model
+and all runtime assets, showed saved/ready state after reload, and cancelled a
+second model download while preserving the first model and runtime. Cached assets
+then completed a 32 × 32 to 128 × 128 neural upscale. Keyboard checks verified
+dialog focus wrapping, visible focus and Escape returning focus to the launcher;
+the dialog, progress bars and status updates expose accessible names/live regions.
+This is a small inference smoke check, not image-quality or device acceptance.
 
 Direct behavioral tests cover real Web Crypto hashing, hostile self-checksummed
 cache entries, missing legacy headers, offline reopen, interruption and quota

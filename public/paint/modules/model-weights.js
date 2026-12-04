@@ -1,32 +1,13 @@
 import { modelHeaders } from './model-config.js';
 import { readCachedModel, readVerifiedModel } from './model-cache-entry.js';
+import { createDiskStore } from './model-disk.js';
+/** @import { GetModelBytes, ModelIO, ModelPlatform } from '../../../src/paint/engine/model-cache-types.js' */
 
+/** @param {ModelPlatform} platform @param {ModelIO} io */
 export function createWeightStore(platform, io) {
   const { modelKey, modelUrl, openModelCache, verifyModel, downloadBytes } = io;
-  async function detectModelStorage(signal) {
-    signal?.throwIfAborted();
-    if (platform.location.hostname !== '127.0.0.1') return null;
-    try {
-      const response = await platform.fetch('/paint/models/status', {
-        headers: modelHeaders,
-        cache: 'no-store',
-        signal,
-      });
-      if (signal?.aborted || !response.ok) void response.body?.cancel().catch(() => {});
-      signal?.throwIfAborted();
-      if (!response.ok) return null;
-      const status = await response.json();
-      signal?.throwIfAborted();
-      return status.version === 1 && status.sizes ? status : null;
-    } catch (error) {
-      if (signal?.aborted) throw error;
-      return null;
-    }
-  }
-  /** @returns {Promise<ArrayBuffer>} */
-  async function getModelBytes(id, model, disk, signal, progress = () => {}) {
-    signal?.throwIfAborted();
-    const cache = await openModelCache();
+  /** @type {GetModelBytes} */
+  const getModelBytes = async (id, model, disk, signal, progress = () => {}) => {
     signal?.throwIfAborted();
     const key = modelKey(model);
     const diskUrl = '/paint/models/' + id;
@@ -43,6 +24,8 @@ export function createWeightStore(platform, io) {
       }
     }
     // Migrate an already downloaded browser model to the shared cache on demand.
+    const cache = await openModelCache();
+    signal?.throwIfAborted();
     let bytes = await readCachedModel(cache, key, model, io, signal);
     signal?.throwIfAborted();
     if (bytes && !disk) return bytes;
@@ -66,7 +49,7 @@ export function createWeightStore(platform, io) {
       signal?.throwIfAborted();
       if (!response.ok) throw new Error('Could not save model to the shared disk cache.');
       await cache?.delete(key);
-    } else {
+    } else if (cache) {
       try {
         await cache.put(
           key,
@@ -81,6 +64,6 @@ export function createWeightStore(platform, io) {
     }
     signal?.throwIfAborted();
     return bytes;
-  }
-  return { detectModelStorage, getModelBytes };
+  };
+  return { ...createDiskStore(platform), getModelBytes };
 }

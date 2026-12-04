@@ -27,7 +27,7 @@ export async function readModelResponse(response, signal, progress = () => {}, m
   const reader = response.body.getReader();
   const chunks = [];
   let size = 0;
-  const cancel = () => void reader.cancel(signal.reason).catch(() => {});
+  const cancel = () => void reader.cancel(signal?.reason).catch(() => {});
   signal?.addEventListener('abort', cancel, { once: true });
   try {
     for (;;) {
