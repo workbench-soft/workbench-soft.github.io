@@ -3,6 +3,8 @@ import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { runRepairWorker } from './engine/repair-worker';
 
+type RepairReply = { result: Uint8ClampedArray<ArrayBuffer>; error?: string };
+
 function fixture() {
   const request = {
     w: 1,
@@ -15,7 +17,7 @@ function fixture() {
   const worker = {
     terminate: vi.fn(),
     postMessage: vi.fn(),
-    onmessage: null as ((event: MessageEvent<{ result: Uint8ClampedArray<ArrayBuffer>; error?: string }>) => void) | null,
+    onmessage: null as ((event: MessageEvent<RepairReply>) => void) | null,
     onerror: null as (() => void) | null,
     onmessageerror: null as (() => void) | null,
   };

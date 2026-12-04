@@ -49,7 +49,8 @@ import {
   initializeDragModifiers as initializeGestureModifiers,
   refreshDragModifiers as refreshGestureModifiers,
 } from './modules/gesture-modifiers.js';
-import { aiSelectionBounds, samePixels, blendMaskedPixel } from './modules/pixel-blending.js';
+import { aiSelectionBounds, samePixels } from './modules/pixel-blending.js';
+import { planInpaintCrop, applyInpaintPatch } from './modules/inpaint-crop.js';
 import { compositeSelection, selectionFeatherRadius as normalizeSelectionFeather } from './modules/selection-mask.js';
 import {
   beginMaskGesture,
@@ -2688,17 +2689,11 @@ async function generateInpaint() {
         ? featherMask(mask, value('inpaintFeather')).getContext('2d').getImageData(0, 0, w, h).data
         : selection.data;
     const texture = form.mode === 'texture';
-    const pad = Math.max(32, Math.ceil(Math.max(bounds.width, bounds.height) * (texture ? 1.5 : 0.2)));
-    const side = Math.max(bounds.width, bounds.height) + pad * 2;
-    const x = gemini ? Math.floor(bounds.left + bounds.width / 2 - side / 2) : Math.max(0, bounds.left - pad);
-    const y = gemini ? Math.floor(bounds.top + bounds.height / 2 - side / 2) : Math.max(0, bounds.top - pad);
-    const cropWidth = gemini ? side : Math.min(w, bounds.left + bounds.width + pad) - x;
-    const cropHeight = gemini ? side : Math.min(h, bounds.top + bounds.height + pad) - y;
-    const scale = Math.min(1, 1024 / Math.max(cropWidth, cropHeight));
+    const { x, y, cropWidth, cropHeight, width, height } = planInpaintCrop(bounds, w, h, texture, gemini);
     const crop = makeCanvas(),
       cropMask = makeCanvas();
-    crop.width = cropMask.width = Math.max(1, Math.round(cropWidth * scale));
-    crop.height = cropMask.height = Math.max(1, Math.round(cropHeight * scale));
+    crop.width = cropMask.width = width;
+    crop.height = cropMask.height = height;
     const cropContext = crop.getContext('2d'),
       maskContext = cropMask.getContext('2d');
     const sx = crop.width / cropWidth,
@@ -2782,12 +2777,7 @@ async function generateInpaint() {
     patchContext.drawImage(generated, x - bounds.left, y - bounds.top, cropWidth, cropHeight);
     const resultPixels = patchContext.getImageData(0, 0, patch.width, patch.height),
       original = ctx.getImageData(bounds.left, bounds.top, patch.width, patch.height);
-    for (let row = 0; row < patch.height; row++)
-      for (let col = 0; col < patch.width; col++) {
-        const i = (row * patch.width + col) * 4,
-          maskIndex = ((row + bounds.top) * w + col + bounds.left) * 4;
-        blendMaskedPixel(original.data, i, resultPixels.data, i, coverage[maskIndex + 3] / 255);
-      }
+    applyInpaintPatch(original.data, resultPixels.data, coverage, bounds, w);
     prepareEdit();
     replaceActive({ text: null });
     ctx.putImageData(original, bounds.left, bounds.top);

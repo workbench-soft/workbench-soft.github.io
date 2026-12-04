@@ -21,6 +21,7 @@ for (const module of [
   'raster-transform-source',
   'raster-transform',
   'inpaint-mask',
+  'inpaint-crop',
   'dirty-region',
   'pixel-blending',
   'selection-mask',
