@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/inpaint-mask.ts. Do not edit directly.
 import { paintFeatheredSegment } from './brush-feather.js';
 import { strokeRegion, unionRegion } from './dirty-region.js';
 
@@ -62,7 +63,6 @@ export function restoreMask(g, mask) {
   c.drawImage(g.original, 0, 0);
 }
 
-// Blur coverage inward only: the original mask is still the hard boundary.
 export function featherMask(mask, radius) {
   if (radius <= 0) return mask;
   const result = document.createElement('canvas');
