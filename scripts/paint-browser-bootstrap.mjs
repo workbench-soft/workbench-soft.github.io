@@ -1,5 +1,6 @@
 export async function bootstrapPaintPage(browser, url) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
   const errors = [];
   const networkErrors = [];
   page.on('pageerror', (error) => errors.push(error.message));

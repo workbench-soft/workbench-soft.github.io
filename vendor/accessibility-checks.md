@@ -1,14 +1,14 @@
 # Accessibility checks source proof
 
-The development dependency is the official `accessibility-checks-v0.1.6` release
-from [Workspace](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.1.6).
+The development dependency is the official `accessibility-checks-v0.1.7` release
+from [Workspace](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.1.7).
 The adjacent archive, SHA-256 file and manifest are the unchanged release assets.
 
-- Source commit: `4997aafd44c41e5bc80b8bb9ab97cfa11e5433e8`.
-- Archive: `workbench-soft-accessibility-checks-0.1.6.tgz`.
-- Size: 347,262 bytes.
-- SHA-256: `a0f8c4d82ec37bc96be985d9ddddf2b2a0a116f377359c100440ad6a5e4b458d`.
-- All 61 packed paths, file modes and source Git blob identities were verified
+- Source commit: `4cb5edded0abf6bf27371e1eaf199620112083ae`.
+- Archive: `workbench-soft-accessibility-checks-0.1.7.tgz`.
+- Size: 348,174 bytes.
+- SHA-256: `028fe8a4c56cbd88bd185d1aadf3b68df3afec5792693a455a10bd50afc731fc`.
+- All 65 packed paths, file modes and source Git blob identities were verified
   against the immutable release. The only package metadata normalization is
   pnpm's documented removal of `packageManager`.
 

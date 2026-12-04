@@ -109,3 +109,17 @@ package; the consumer does not suppress them or narrow its discovery roots.
 Hosted browser validation, any findings it reveals, review, merge and deployment
 remain pending. Local Chromium installation was denied by the environment's
 download policy, so no local browser result is claimed.
+
+## Hosted findings and release 0.1.7
+
+Pages run 47436459552 on `8e75c1f` passed all four dedicated Paint browser
+audits, including both color schemes and both widths. The subsequent historical
+behavior runner failed because its convenience `browser.newPage()` context
+prevented axe from creating its analysis page. The bootstrap now owns an explicit
+browser context, closed by the runner's existing `finally` cleanup.
+
+The consumer now installs verified official 0.1.7; `vendor/accessibility-checks.md`
+records its immutable release proof. All 365 normal files and 2,445 tests pass.
+Complete discovery and the remaining standalone/published/local React behavior
+runs still require a green final-head result. Process termination now receives an
+explicit diagnostic instead of looking like a completed review result.
