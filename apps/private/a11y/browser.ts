@@ -67,9 +67,9 @@ export function createCatalogFixture() {
       }
       await route.continue();
     });
-    await context.routeWebSocket('**/*', (socket) => {
+    await context.routeWebSocket('**/*', async (socket) => {
       errors.push(`Unexpected WebSocket request: ${socket.url()}`);
-      socket.close();
+      await socket.close();
     });
     try {
       await page.goto(`${origin}/private/?lang=${lang}`);
