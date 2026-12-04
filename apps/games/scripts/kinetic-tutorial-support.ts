@@ -66,5 +66,9 @@ export async function startTutorial(page: Page, watch: GroupWatch) {
 export async function tutorialShot(page: Page, name: string) {
   const directory = process.env.KINETIC_SCREENSHOT_DIR ?? tmpdir();
   await mkdir(directory, { recursive: true });
-  await page.screenshot({ path: join(directory, 'w11-tutorial-' + name + '.png'), timeout: 5000 });
+  await page.screenshot({
+    path: join(directory, 'w11-tutorial-' + name + '.png'),
+    mask: [page.getByLabel('Invitation link', { exact: true })],
+    timeout: 5000,
+  });
 }

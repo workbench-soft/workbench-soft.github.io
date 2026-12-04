@@ -78,9 +78,13 @@ browser walkthrough of eleven real actions, compact-layout and Axe checks,
 storage-failure and cancellation checks, and a reproducible observer benchmark
 (`node scripts/kinetic-tutorial-profile.ts`). The tutorial walkthrough runs
 first in the existing browser-quality workflow and preserves screenshots.
-Hosted browser verification is pending; local unit tests, client/Worker types,
-strict lint, formatting and the production build pass. A local HTTPS/WebSocket
-probe also passed real saved-edit, physics, reset, signal and invitation flows.
+Local unit tests, client/Worker types, strict lint, formatting and the production
+build pass. The [local evidence](evidence/kinetic-tutorial-local.json) records
+source identity, bundle measurements and a real HTTPS/WebSocket probe.
+[PR #831](https://github.com/workbench-soft/workbench-soft.github.io/pull/831)
+records hosted browser, native zoom and accessibility acceptance for each source
+revision. After a successful Games deployment, the W11 production workflow
+repeats the tutorial suite and verifies the exact deployed SHA before and after.
 
 P01 also specifies first-mission completion within two minutes and at least
 eight of ten unfamiliar participants finishing the tutorial without researcher
