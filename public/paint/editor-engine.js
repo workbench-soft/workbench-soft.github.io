@@ -63,6 +63,7 @@ import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
 import { upscalePlan } from './modules/upscale-plan.js';
+import { startNeuralUpscaleWorker } from './modules/neural-upscale-worker.js';
 import { extendTransparentRgb } from './modules/upscale-alpha.js';
 import { historyShortcut } from './modules/history-shortcut.js';
 import { bindFileCommands, updateHistoryButtons } from './modules/file-commands.js';
@@ -3271,45 +3272,39 @@ async function startUpscale() {
     upscaleSettings.update({ busy: true, running: true });
     upscaleFeedback.update({ running: true, progress: null });
     upscaleFeedback.update({ status: 'Starting local neural upscaler…' });
-    worker.onmessage = ({ data }) => {
-      if (upscaleJob !== job) return;
-      if (data.error) {
-        stopUpscale();
-        discardUpscaleResult();
-        upscaleFeedback.update({ status: data.error });
-      } else if (data.result) {
-        try {
-          const { width, height, pixels } = data.result;
-          const canvas = makeCanvas();
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-          stopUpscale();
-          upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
-          upscaleBefore = null;
-          upscaleFeedback.update({
-            status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
-          });
-        } catch (error) {
+    startNeuralUpscaleWorker(
+      worker,
+      { model, bytes, runtime, pixels, w: image.width, h: image.height, scale },
+      {
+        current: () => upscaleJob === job,
+        error(message) {
           stopUpscale();
           discardUpscaleResult();
-          upscaleFeedback.update({ status: error.message });
-        }
-      } else {
-        upscaleFeedback.update({ status: data.message, progress: data.value });
-      }
-    };
-    worker.onerror = worker.onmessageerror = () => {
-      if (upscaleJob !== job) return;
-      stopUpscale();
-      discardUpscaleResult();
-      upscaleFeedback.update({ status: 'The neural runtime could not start. Try another browser or smaller image.' });
-    };
-    worker.postMessage({ model, bytes, runtime, pixels, w: image.width, h: image.height, scale }, [
-      pixels.buffer,
-      bytes,
-      ...Object.values(runtime),
-    ]);
+          upscaleFeedback.update({ status: message });
+        },
+        result({ width, height, pixels }) {
+          try {
+            const canvas = makeCanvas();
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+            stopUpscale();
+            upscaleResultView.complete(canvas, upscaleBefore, maxPixels);
+            upscaleBefore = null;
+            upscaleFeedback.update({
+              status: 'Ready: ' + width + ' × ' + height + ' px. Original layers are unchanged.',
+            });
+          } catch (error) {
+            stopUpscale();
+            discardUpscaleResult();
+            upscaleFeedback.update({ status: error.message });
+          }
+        },
+        progress(message, value) {
+          upscaleFeedback.update({ status: message, progress: value });
+        },
+      },
+    );
   } catch (error) {
     if (upscaleJob !== job) return;
     if (worker && !job.worker) worker.terminate();
