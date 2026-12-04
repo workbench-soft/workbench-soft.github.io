@@ -12,6 +12,7 @@ import { type Incoming } from './protocol.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
 import { restoreGroupDrag } from './group-drag.ts';
 import { finishMarquee } from './selection-marquee.ts';
+import { applyHistoryView } from './history-state.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
@@ -24,6 +25,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.running = msg.running;
   s.runControl = readRunControl(msg);
   s.phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
+  applyHistoryView(s, msg.history);
   const replaced = s.level !== msg.level;
   if (replaced) {
     s.firstLink = '';

@@ -1,0 +1,53 @@
+.history-rail {
+  flex: none;
+}
+.history-buttons {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.panel-controls .history-buttons button {
+  flex: none;
+  width: 52px;
+  min-width: 44px;
+  padding: 6px 3px;
+}
+.history-details {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #354353;
+}
+.history-details h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.history-details .history-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+}
+.history-details button {
+  min-height: 44px;
+}
+#history-status,
+.history-reasons {
+  display: block;
+  margin: 8px 0 0;
+  color: #b8c9d9;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.history-reasons > span {
+  display: block;
+}
+@container studio (max-width: 380px) {
+  .panel-controls {
+    gap: 4px;
+  }
+  .panel-controls > button {
+    padding-inline: 6px;
+  }
+}

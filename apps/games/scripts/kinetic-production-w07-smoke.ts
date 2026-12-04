@@ -5,6 +5,7 @@ import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 import { panelSmoke } from './kinetic-panel-smoke.ts';
 import { groupSmoke } from './kinetic-group-smoke.ts';
+import { historySmoke } from './kinetic-history-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 
@@ -28,6 +29,7 @@ try {
   await mechanicalSnapSmoke(a, b);
   await panelSmoke(a, b);
   await groupSmoke(a, b);
+  await historySmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
@@ -46,6 +48,9 @@ try {
           'native multi-selection, atomic group translation and peer cancellation',
           'group fit, 3D selection, touch, locked fixtures and paused guards',
           'lost group acknowledgement, reload and exact durable replay without a second revision',
+          'author-safe Undo/Redo, atomic linked restoration, unrelated peers and ABA conflict protection',
+          'persistent history, lost Undo ACK and capability return, explicit revision-conflict review',
+          'native history keyboard/touch controls, text isolation, phase guards and responsive accessibility',
           'live build identity before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],

@@ -1,4 +1,5 @@
 import { EDIT_PROTOCOL, isCommandId, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
+import { HISTORY_CAPABILITY } from '../shared/machine-history-command.ts';
 
 export type SnapshotRevision = { rev: number; editProtocol: number; editCapabilities?: readonly string[] };
 type SnapshotMetadata = { rev?: unknown; editProtocol?: unknown; editCapabilities?: unknown };
@@ -33,6 +34,10 @@ export function supportsVersionedEdits(revision?: SnapshotRevision): boolean {
 
 export function supportsGroupEdits(revision?: SnapshotRevision): boolean {
   return supportsVersionedEdits(revision) && !!revision?.editCapabilities?.includes('translate-parts');
+}
+
+export function supportsHistoryEdits(revision?: SnapshotRevision): boolean {
+  return supportsVersionedEdits(revision) && !!revision?.editCapabilities?.includes(HISTORY_CAPABILITY);
 }
 
 export function parseEditResult(value: unknown): EditAck | EditReject | undefined {

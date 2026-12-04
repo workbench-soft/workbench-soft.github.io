@@ -22,8 +22,10 @@ import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
+import { updateHistory } from './history-ui.ts';
 
 export function inspector(s: EditorState) {
+  updateHistory(s);
   updateSelection(
     s,
     (id) => {

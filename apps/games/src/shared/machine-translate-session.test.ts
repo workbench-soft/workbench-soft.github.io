@@ -24,7 +24,7 @@ describe('Authoritative translation commits', () => {
     ]);
     expect(roomState(session.record, session.sim, 1)).toMatchObject({
       editProtocol: 1,
-      editCapabilities: ['translate-parts'],
+      editCapabilities: ['translate-parts', 'undo-redo'],
     });
   });
 

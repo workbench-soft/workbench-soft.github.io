@@ -53,13 +53,10 @@ const specificFiles = [
   'scripts/kinetic-group-remote-smoke.ts',
   'scripts/kinetic-group-replay-smoke.ts',
   'scripts/kinetic-group-notice-smoke.ts',
-  'scripts/kinetic-friction-clutch-observer.ts',
-  'scripts/kinetic-friction-clutch-setup.ts',
-  'scripts/kinetic-friction-clutch-screenshots.ts',
-  'scripts/kinetic-friction-clutch-smoke.ts',
-  'scripts/kinetic-friction-clutch-mission.ts',
   'scripts/kinetic-production-friction-clutch-smoke.ts',
-  'scripts/kinetic-friction-memory-profile.ts',
+  ...readdirSync(new URL('scripts/', root))
+    .filter((name) => /^kinetic-(?:history|friction)-.*\.ts$/.test(name))
+    .map((name) => 'scripts/' + name),
 ];
 
 function sources() {
