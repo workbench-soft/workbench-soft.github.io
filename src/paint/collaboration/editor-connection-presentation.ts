@@ -10,34 +10,63 @@ export function createSharedEditorPresentation(
   let status: ReturnType<typeof publishEditorStatus> | undefined;
   let pendingOperations = options.status?.pendingOperations ?? 0;
   let blocked = false;
+  let stopStatus = () => {};
   const role = () => {
     const value = options.role();
     if (!['owner', 'editor', 'viewer'].includes(value))
       throw new Error('Shared project access is no longer available.');
     return value;
   };
+  const current = () => ({ ...options.statusSource?.getSnapshot(), role: role() });
+  const refresh = () => {
+    const next = current();
+    status?.update(blocked ? { ...next, error: next.error ?? 'conflict', durable: false } : next);
+  };
   return {
     role,
     publish() {
       status = publishEditorStatus(
         options.target,
-        { ...options.status, role: role() },
+        { ...options.status, ...current() },
         {
           leave,
           exportProject: () => port.exportProject(),
         },
       );
-      if (blocked) status.update({ error: 'conflict', durable: false });
+      try {
+        if (options.statusSource)
+          stopStatus = options.statusSource.subscribe(() => {
+            try {
+              refresh();
+            } catch {
+              status?.update({ error: options.statusSource?.getSnapshot().error ?? 'access', durable: false });
+            }
+          });
+        refresh();
+      } catch (error) {
+        try {
+          stopStatus();
+        } finally {
+          status.dispose();
+        }
+        throw error;
+      }
     },
-    refresh() {
-      const currentRole = role();
-      status?.update({ role: currentRole });
+    refresh,
+    changed() {
+      if (options.statusSource) status?.update({ ...current(), durable: false });
+      else status?.update({ pendingOperations: ++pendingOperations, durable: false });
     },
-    changed: () => status?.update({ pendingOperations: ++pendingOperations, durable: false }),
     block() {
       blocked = true;
-      status?.update({ error: 'conflict', durable: false });
+      status?.update({ error: options.statusSource?.getSnapshot().error ?? 'conflict', durable: false });
     },
-    dispose: () => status?.dispose(),
+    dispose() {
+      try {
+        stopStatus();
+      } finally {
+        status?.dispose();
+      }
+    },
   };
 }

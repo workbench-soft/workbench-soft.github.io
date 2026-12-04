@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -16,13 +17,13 @@ export async function weldSmoke(a: Page, b: Page) {
   await a.locator('#precise-y').fill('340');
   await a.locator('#precise-angle').fill('0');
   await a.locator('#apply-pose').click();
-  await b.locator('#part-picker').selectOption(bracket);
+  await selectPart(b, bracket);
   await b.waitForFunction(() => (document.getElementById('precise-x') as HTMLInputElement).value === '430');
   await a.locator('#connect-selected').press('Enter');
-  await a.locator('#part-picker').selectOption('challenge-crate');
+  await selectPart(a, 'challenge-crate');
   await a.locator('#connect-selected').press('Enter');
   await b.waitForFunction(() => document.getElementById('weld-count')?.textContent === '1 / 1');
-  await a.locator('#part-picker').selectOption(bracket);
+  await selectPart(a, bracket);
   await a.locator('#precise-x').fill('700');
   await a.locator('#apply-pose').click();
   await b.locator('#mechanical-run-warning').waitFor({ state: 'visible' });
@@ -43,7 +44,7 @@ export async function weldSmoke(a: Page, b: Page) {
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await a.locator('#orbit').click();
   await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
-  await b.locator('#part-picker').selectOption(bracket);
+  await selectPart(b, bracket);
   const joint = await b.locator('#connection-picker option').filter({ hasText: 'Rigid joint' }).getAttribute('value');
   assert.ok(joint);
   await b.locator('#connection-picker').selectOption(joint);

@@ -1,6 +1,7 @@
 // Astro writes the pages to dist/games/. This adds the files that sit above them in dist/.
 import { cpSync, writeFileSync } from 'node:fs';
 import { BASE, DEFAULT_SITE } from '../src/shared/paths.ts';
+import { writeOfflineWorker } from './kinetic-offline-assets.ts';
 
 // The production smoke compares the live static build with the deployed Games commit.
 // Local builds have no release identity; do not invent one from a possibly dirty checkout.
@@ -16,6 +17,9 @@ writeFileSync(
 
 /games/kinetic/release.json
   Cache-Control: no-store
+
+/games/kinetic/offline-worker.js
+  Cache-Control: no-cache
 
 /*
   X-Content-Type-Options: nosniff
@@ -43,3 +47,4 @@ writeFileSync(
 
 // Android App Links: the file proves the app may open /games/r/ links. It holds the Play app signing certificates.
 cpSync('well-known', 'dist/.well-known', { recursive: true });
+writeOfflineWorker();

@@ -1,0 +1,130 @@
+name: Paint service
+
+on:
+  pull_request:
+    paths:
+      - 'apps/paint/**'
+      - 'src/paint/**'
+      - 'src/pages/paint/**'
+      - 'public/paint/**'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
+      - 'astro*.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'mise.toml'
+      - 'tsconfig.json'
+      - 'vendor/workbench-soft-drawing-core-*.tgz'
+      - '.github/workflows/paint-service.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/paint/**'
+      - 'src/paint/**'
+      - 'src/pages/paint/**'
+      - 'public/paint/**'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
+      - 'astro*.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'mise.toml'
+      - 'tsconfig.json'
+      - 'vendor/workbench-soft-drawing-core-*.tgz'
+      - '.github/workflows/paint-service.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/paint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          working_directory: apps/paint
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise run check
+      - run: mise x -- pnpm build
+      - name: Validate deployment bundle
+        run: mise x -- pnpm exec wrangler deploy --dry-run --outdir dist/deploy
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - name: Install pinned client and service dependencies
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm --dir apps/paint install --frozen-lockfile
+      - name: Check Paint contracts and module boundaries
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec vitest run src/paint/module-boundaries.test.ts
+      - name: Install pinned browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Build the published editor
+        run: mise x -- pnpm build
+      - name: Test authenticated rooms through independent browsers
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist
+        run: node scripts/paint-browser-authenticated.mjs
+
+  deploy:
+    needs: [check, browser]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: paint-service-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: apps/paint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          working_directory: apps/paint
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Confirm checked service inputs still match main
+        id: current
+        run: mise x -- node scripts/check-current-release.mjs
+      # Only provisioning/deployment receive the Cloudflare credential; dependency scripts never do.
+      - name: Provision private assets and deploy authenticated rooms
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          mise x -- node scripts/provision.mjs
+          mise x -- pnpm exec wrangler deploy --var "PAINT_RELEASE:$GITHUB_SHA"
+      - name: Verify the exact published service release
+        if: steps.current.outputs.deploy == 'true'
+        env:
+          PAINT_EXPECTED_RELEASE: ${{ github.sha }}
+        run: mise x -- node scripts/verify-deployment.mjs

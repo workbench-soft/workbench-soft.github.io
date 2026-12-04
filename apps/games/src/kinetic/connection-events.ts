@@ -3,15 +3,19 @@ import type { Incoming } from './protocol.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
+import { readSoundFrame } from './sound-frame.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (msg.t === 'frame') {
-    s.sound.impact(msg.impact ?? 0);
     updateGoalProgress(s, msg.progress);
     const signals = msg.signals ?? [];
-    if (signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id))) {
+    const changed = signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id));
+    s.sound.frame(readSoundFrame(msg.audio), msg.impact, changed);
+    if (changed) {
       s.signals = new Set(signals);
       updateSignalStatus(s);
+      updateTutorial(s);
     }
     for (const [id, x, y, a] of msg.live) {
       const p = s.targets.get(id);

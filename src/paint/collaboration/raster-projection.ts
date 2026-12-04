@@ -59,6 +59,7 @@ export function createRasterProjection(
     invalidate,
     flush,
     dispose() {
+      if (disposed) return;
       disposed = true;
       stop();
       pending.clear();

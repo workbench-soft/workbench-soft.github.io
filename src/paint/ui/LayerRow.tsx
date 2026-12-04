@@ -16,7 +16,7 @@ export const LayerRow = memo(function LayerRow({ row, actions, drag }: Props) {
       role="listitem"
       data-layer-id={id}
       data-active={String(active)}
-      draggable
+      draggable={row.editable !== false}
       onDragStart={(event) => drag.start(id, event)}
       onDragOver={(event) => drag.over(id, event)}
       onDragLeave={drag.leave}
@@ -28,6 +28,7 @@ export const LayerRow = memo(function LayerRow({ row, actions, drag }: Props) {
         aria-label={'Visibility of ' + name}
         title={'Visibility of ' + name}
         aria-pressed={visible}
+        disabled={row.editable === false}
         onClick={() => actions.toggle(id, 'visible')}
       >
         <Visibility aria-hidden="true" />
@@ -49,6 +50,7 @@ export const LayerRow = memo(function LayerRow({ row, actions, drag }: Props) {
         aria-label={'Lock ' + name}
         title={'Lock ' + name}
         aria-pressed={locked}
+        disabled={row.editable === false}
         onClick={() => actions.toggle(id, 'locked')}
       >
         <LockIcon aria-hidden="true" />

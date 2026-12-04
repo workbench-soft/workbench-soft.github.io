@@ -1,5 +1,8 @@
 import type { MissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { completed, result } from './outbox-idb.ts';
+import { clearNotebook, mergeNotebook } from './campaign-notebook-transfer.ts';
+import { recordNotebookRun } from './campaign-notebook-run.ts';
+import type { CampaignRunMetrics } from './campaign-notebook-result.ts';
 import {
   decodeCampaignRecord,
   newCampaignRecord,
@@ -29,42 +32,46 @@ export class CampaignNotebook {
     return (await result(this.db.transaction(RECORDS).objectStore(RECORDS).getAll())).map(decodeCampaignRecord);
   }
 
+  merge(entries: CampaignRecord[]) {
+    return mergeNotebook(this.db, entries);
+  }
+
+  clear() {
+    return clearNotebook(this.db);
+  }
+
   async hint(identity: MissionProgressIdentity, stage: number) {
     if (!Number.isInteger(stage) || stage < 1 || stage > 3) throw Error('Invalid hint stage');
     const tx = this.db.transaction(RECORDS, 'readwrite');
     const done = completed(tx);
     const store = tx.objectStore(RECORDS);
     const request = store.get(notebookKey(identity));
+    let failure: unknown;
     request.addEventListener('success', () => {
-      const entry = request.result ? decodeCampaignRecord(request.result) : newCampaignRecord(identity);
-      store.put({ ...entry, hintsUsed: Math.max(entry.hintsUsed, stage) });
+      try {
+        const entry = request.result ? decodeCampaignRecord(request.result) : newCampaignRecord(identity);
+        store.put({ ...entry, hintsUsed: Math.max(entry.hintsUsed, stage) });
+      } catch (error) {
+        failure = error;
+        tx.abort();
+      }
     });
-    await done;
+    try {
+      await done;
+    } catch (error) {
+      throw failure ?? error;
+    }
   }
 
-  async run(identity: MissionProgressIdentity, room: string, runId: string, won: boolean, parts: number) {
-    if (!room || !runId || !Number.isSafeInteger(parts) || parts < 0) throw Error('Invalid observed run');
-    const key = notebookKey(identity);
-    const receipt = JSON.stringify([key, room, runId]);
-    const tx = this.db.transaction([RECORDS, RECEIPTS], 'readwrite');
-    const done = completed(tx);
-    const store = tx.objectStore(RECORDS);
-    const runs = tx.objectStore(RECEIPTS);
-    const existing = runs.get(receipt);
-    existing.addEventListener('success', () => {
-      const request = store.get(key);
-      request.addEventListener('success', () => {
-        const entry = request.result ? decodeCampaignRecord(request.result) : newCampaignRecord(identity);
-        store.put({
-          ...entry,
-          attempts: entry.attempts + (existing.result === undefined ? 1 : 0),
-          completed: entry.completed || won,
-          ...(won ? { bestParts: Math.min(entry.bestParts ?? Infinity, parts) } : {}),
-        });
-        runs.put(true, receipt);
-      });
-    });
-    await done;
+  run(
+    identity: MissionProgressIdentity,
+    room: string,
+    runId: string,
+    won: boolean,
+    parts: number,
+    metrics?: CampaignRunMetrics,
+  ) {
+    return recordNotebookRun(this.db, identity, room, runId, won, parts, metrics);
   }
 
   close() {

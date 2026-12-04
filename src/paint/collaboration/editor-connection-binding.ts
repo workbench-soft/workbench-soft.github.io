@@ -1,14 +1,15 @@
+import { createBindingLayerCommands, createBindingLayerProjection } from './editor-connection-layers';
+import { createSharedEditorBindingLifecycle } from './editor-connection-lifecycle';
 import { createCanvasRasterAdapter } from './canvas-raster-adapter';
 import { createSharedEditorCommands } from './editor-connection-actions';
-import { disposeEditorResources } from './editor-connection-cleanup';
 import { connectSharedEditorCommits } from './editor-connection-commits';
-import { createSharedEditorPresentation } from './editor-connection-presentation';
 import { captureSharedEditorDocument } from './editor-connection-snapshot';
 import type { SharedEditorConnectionOptions } from './editor-connection-types';
 import { watchSharedEditor } from './editor-connection-watch';
-import type { SharedEditorLease, SharedEditorPort } from './editor-port';
+import type { SharedEditorPort } from './editor-port';
 import { createRasterProjection } from './raster-projection';
 import { createSharedRasterDocument } from './shared-raster';
+import { createSharedHistory } from './shared-history';
 
 export function bindSharedEditor(
   options: SharedEditorConnectionOptions,
@@ -16,79 +17,60 @@ export function bindSharedEditor(
   onBlocked: (error: unknown) => void,
   leave: () => void,
 ) {
-  const raster = createSharedRasterDocument(options.doc);
-  let lease: SharedEditorLease | undefined;
-  let projection: ReturnType<typeof createRasterProjection> | undefined;
-  const presentation = createSharedEditorPresentation(options, port, leave);
-  let blocked = false;
-  let setupChanged = false;
-  let stopWatch = () => {};
-  const stops: (() => void)[] = [() => raster.destroy()];
-  const block = (error: unknown) => {
-    if (blocked) return;
-    blocked = true;
-    presentation.block();
-    lease?.refresh();
-    onBlocked(error);
-  };
-  const freeze = (error: unknown) => {
-    projection?.dispose();
-    block(error);
-  };
-  const dispose = () => {
-    const observers = stopWatch;
-    stopWatch = () => {};
-    disposeEditorResources([observers, ...stops.splice(0).reverse()]);
-  };
+  const history = createSharedHistory(options.doc, port.layerMetadata === true);
+  const raster = createSharedRasterDocument(options.doc, history);
+  const lifecycle = createSharedEditorBindingLifecycle(options, port, onBlocked, leave, [
+    () => history.destroy(),
+    () => raster.destroy(),
+  ]);
+  const { state, presentation, block, freeze, dispose, refresh, flush } = lifecycle;
   try {
     presentation.role();
-    const initial = captureSharedEditorDocument(options.doc, raster, options.readBase);
+    const initial = captureSharedEditorDocument(options.doc, raster, options.readBase, history.origin);
     const { width, height, layers } = initial.document;
     const invalidate = () => {
-      for (const layer of layers) projection?.invalidate(layer.id, { x: 0, y: 0, w: width, h: height });
-      projection?.flush();
+      for (const layer of layers) state.projection?.invalidate(layer.id, { x: 0, y: 0, w: width, h: height });
+      flush();
     };
-    const refresh = () => {
-      setupChanged ||= !projection;
-      try {
-        presentation.refresh();
-      } catch (error) {
-        freeze(error);
-        return;
-      }
-      lease?.refresh();
-    };
-    stopWatch = watchSharedEditor(options.doc, initial, freeze, refresh);
+    if (port.layerMetadata) state.layerProjection = createBindingLayerProjection(port, lifecycle);
+    state.stopWatch = watchSharedEditor(options.doc, initial, freeze, refresh, state.layerProjection?.queue);
     const commands = createSharedEditorCommands({
       raster,
       role: options.role,
-      blocked: () => blocked,
+      blocked: () => state.blocked,
       busy: port.busy,
-      flush: () => projection?.flush(),
+      flush,
+      refresh,
       changed: presentation.changed,
       failed: freeze,
     });
-    lease = port.attach(initial.document, commands);
-    stops.push(() => lease!.detach());
+    if (port.layerMetadata) commands.layers = createBindingLayerCommands(options, port, initial, history, lifecycle);
+    state.lease = port.attach(initial.document, commands);
+    state.stops.push(() => state.lease!.detach());
+    if (
+      port.layerMetadata &&
+      (typeof state.lease.updateLayers !== 'function' || typeof state.lease.cancelRestrictedGesture !== 'function')
+    )
+      throw new Error('The editor does not support safe shared layer projection.');
     presentation.publish();
-    stops.push(presentation.dispose);
-    if (blocked) return { dispose, refresh };
-    projection = createRasterProjection(
+    state.stops.push(presentation.dispose);
+    if (state.blocked) return { dispose, refresh };
+    state.projection = createRasterProjection(
       raster,
       width,
       height,
       initial.readBase,
-      (updates) => lease!.apply(updates),
+      (updates) => state.lease!.apply(updates),
       port.busy,
       freeze,
     );
-    stops.push(() => projection!.dispose());
+    state.stops.push(() => state.projection!.dispose());
     const adapter = createCanvasRasterAdapter(initial.metadata, raster, options.role);
-    stops.push(
+    state.stops.push(
       connectSharedEditorCommits(
         options.target,
         adapter,
-        () => blocked,
+        () => state.blocked,
         presentation.changed,
         (error) => {
           block(error);
@@ -96,7 +78,7 @@ export function bindSharedEditor(
         },
       ),
     );
-    if (setupChanged) invalidate();
+    if (state.setupChanged) invalidate();
     return { dispose, refresh };
   } catch (error) {
     try {

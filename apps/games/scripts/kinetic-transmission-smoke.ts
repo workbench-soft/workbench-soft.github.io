@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -15,10 +16,10 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   const driver = await a.locator('#part-picker').inputValue();
   await a.locator('#connect-selected').click();
-  await a.locator('#part-picker').selectOption('challenge-receiver');
+  await selectPart(a, 'challenge-receiver');
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('transmission-count')?.textContent === '1 / 1');
-  await b.locator('#part-picker').selectOption(driver);
+  await selectPart(b, driver);
   await b.locator('#move-left').click();
   await a.locator('#transmission-warning').waitFor({ state: 'visible' });
   await b.locator('#move-right').click();

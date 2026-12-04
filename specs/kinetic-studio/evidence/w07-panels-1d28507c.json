@@ -1,0 +1,179 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U01 responsive panels",
+    "status": "verified"
+  },
+  "baselineSha": "d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0",
+  "release": {
+    "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+    "workerVersion": "fedf2e3a-818a-4d10-b744-323c6634ef58",
+    "origin": "https://games.workbench-soft.com/games/kinetic/"
+  },
+  "pullRequests": [
+    {
+      "number": 790,
+      "headSha": "7ec25a7518bc060fe6eb8caa2905442e53a0db8e",
+      "mergeSha": "c1fa09aab39725adf837022a21544bb53ba73c3c"
+    },
+    {
+      "number": 791,
+      "headSha": "f0d45e4f459f02fd666680fffedbe2c68f38d05a",
+      "mergeSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd"
+    }
+  ],
+  "checks": {
+    "featureGames": {
+      "runId": 47304261664,
+      "jobId": 144943154223,
+      "result": "passed"
+    },
+    "featurePages": {
+      "runId": 47304261687,
+      "result": "passed"
+    },
+    "featureBrowser": {
+      "runId": 47304261775,
+      "jobId": 144943153635,
+      "result": "passed"
+    },
+    "followupGames": {
+      "runId": 47305584418,
+      "jobId": 144947622457,
+      "result": "passed"
+    },
+    "followupBrowser": {
+      "runId": 47305584541,
+      "jobId": 144947621436,
+      "result": "passed"
+    },
+    "finalDeploy": {
+      "runId": 47306932107,
+      "jobId": 144952995749,
+      "result": "passed",
+      "deployStep": "Deploy the games",
+      "deployStepResult": "success"
+    },
+    "w07Production": {
+      "runId": 47307262168,
+      "jobId": 144953386723,
+      "result": "passed",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+      "deploymentValidationJobId": 144953326236,
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "uncachedUniqueProbe": true
+    },
+    "v2Production": {
+      "runId": 47307262129,
+      "jobId": 144953391309,
+      "result": "passed",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true
+    },
+    "campaignProduction": {
+      "runId": 47307262117,
+      "jobId": 144953325715,
+      "result": "passed",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true
+    },
+    "w04Production": {
+      "runId": 47307261993,
+      "jobId": 144953325006,
+      "result": "passed",
+      "sourceSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+      "liveIdentityBeforeAfterChecked": false
+    },
+    "v2Corpus": {
+      "runId": 47307262361,
+      "jobId": 144953326674,
+      "result": "passed",
+      "seeds": 1000
+    }
+  },
+  "screenshots": [
+    {
+      "runId": 47304261775,
+      "artifactId": 15826680185,
+      "reviewed": true,
+      "retentionDays": 14
+    },
+    {
+      "runId": 47307262168,
+      "artifactId": 15826659843,
+      "reviewed": true,
+      "retentionDays": 14,
+      "files": 18,
+      "bytes": 3821186,
+      "sha256": "65b58902cc89a951cbc1977c3f1ef048253e758adb766d4cf1626b1d673b416d"
+    }
+  ],
+  "validation": {
+    "testFiles": 262,
+    "tests": 1841,
+    "newFocusedTests": 20,
+    "viewports": [
+      [360, 640],
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [1280, 800],
+      [1920, 1080]
+    ],
+    "additionalViewports": [
+      [320, 640],
+      [390, 360]
+    ],
+    "panelOperationsEmittedNoSharedEdits": true,
+    "stableNodesDraftsSelectionSearchDetailsScrollFocus": true,
+    "nativePointerAndEmulatedTouch": true,
+    "visibleSavedStateGatePreserved": true,
+    "noticeAndSheetRectanglesDoNotOverlap": true
+  },
+  "localEntryBundle": {
+    "beforeBytes": 430685,
+    "afterBytes": 443015,
+    "deltaBytes": 12330,
+    "beforeGzipBytes": 110650,
+    "afterGzipBytes": 114800,
+    "gzipDeltaBytes": 4150,
+    "gzipDeltaPercent": 3.75
+  },
+  "featurePrNodeMeasurements": {
+    "parts": 240,
+    "links": 96,
+    "mixedFixtureP95Ms": 4.273,
+    "heapCycles": 100,
+    "retainedBytes": 100824,
+    "retainedBudgetBytes": 16777216,
+    "realDeviceLatencyClaim": false
+  },
+  "compatibility": {
+    "newDependencies": false,
+    "protocolMigration": false,
+    "blueprintMigration": false,
+    "desktopPreferences": "browser-local",
+    "compactOpenPanel": "transient"
+  },
+  "limitations": [
+    "Chromium emulation does not establish physical-device touch or on-screen keyboard behavior.",
+    "320 px viewport equivalence does not establish actual 200% browser zoom or 400% browser reflow.",
+    "Manual screen-reader, complete keyboard/touch construction, project/history and real-GPU/input-latency acceptance remain open."
+  ],
+  "remainingW07": [
+    "atomic multi-selection/group/history",
+    "copy/paste and alignment",
+    "remaining endpoint/rotation tools",
+    "simulation step/speed/trace/replay",
+    "30-part keyboard/touch construction and 100-part project/history scenarios"
+  ],
+  "verifiedAtUtc": "2026-12-04T09:34:44Z",
+  "featureMergeSha": "d075843916e11d7a6d057d3b1f2846e8e585cafd"
+}

@@ -1,0 +1,81 @@
+import { input } from './state-input.js';
+import { model } from './state-model.js';
+import { shared } from './state-shared.js';
+import { surfaces } from './state-surfaces.js';
+import { finishSmart } from './smart-selection.js';
+import { bindActive, documentState, refreshDirtyState } from './document-capture.js';
+import { makeCanvas } from './surfaces.js';
+import { activeLayer } from './document-state.js';
+import { say } from './tool-settings.js';
+import { changeSharedLayer } from './shared-layer-actions.js';
+import { renderLayers } from './layer-presentation.js';
+import { remember } from './document-reset.js';
+import { renderLayersToCanvas } from '../engine/layer-compositor.js';
+import { patchLayer } from '../engine/layer-stack.js';
+import { copyRasterSurface } from '../engine/raster-surface.js';
+import { hasLayerRoom, countRetainedLayerPixels } from '../engine/document-model.js';
+import type { Bounds, Layer } from './types.js';
+
+export function renderDocument(region: Bounds | null = null) {
+  input.smartImageVersion++;
+  if (input.smartPending) finishSmart('Image changed. Select an object again.');
+  renderLayersToCanvas(surfaces.displayCtx, surfaces.image, model.layers, region);
+}
+
+export function replaceActive(patch: Partial<Layer>) {
+  model.layers = patchLayer(model.layers, model.activeId, patch);
+  bindActive();
+}
+
+// Copy on write: undo snapshots share unchanged layer canvases.
+export function prepareEdit() {
+  const before = documentState();
+  const { canvas } = copyRasterSurface(
+    makeCanvas,
+    activeLayer().canvas,
+    surfaces.image.width,
+    surfaces.image.height,
+    true,
+  );
+  replaceActive({ canvas });
+  return before;
+}
+
+export function layerRoom() {
+  if (
+    !hasLayerRoom(
+      model.layers.length,
+      surfaces.image.width,
+      surfaces.image.height,
+      model.maxLayers,
+      model.maxLayerPixels,
+    ) ||
+    countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained) +
+      surfaces.image.width * surfaces.image.height >
+      model.maxLayerPixels
+  ) {
+    say('Layer limit reached for this canvas size.');
+    return false;
+  }
+  return true;
+}
+
+export function settleOpacity() {
+  const result = model.opacityTransaction.settle(activeLayer());
+  if (!result) return;
+  if (shared.sharedEditor?.active) {
+    const item = activeLayer();
+    const opacity = item.opacity;
+    const previous = result.before.layers.find((layer) => layer.id === item.id);
+    if (previous) replaceActive({ opacity: previous.opacity });
+    shared.sharedEditor.flush();
+    if (result.changed) changeSharedLayer((commands) => commands.update(item.layerKey, { opacity }));
+    renderDocument();
+    renderLayers();
+    refreshDirtyState();
+    shared.sharedEditor.flush();
+    return;
+  }
+  if (result.changed) remember(result.before);
+  else refreshDirtyState();
+}

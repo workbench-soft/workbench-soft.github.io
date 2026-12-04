@@ -2,6 +2,22 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic local projects and progress backups
+
+Kinetic's inspector includes Local projects and Progress backups.
+Players can name, reopen, rename, duplicate and export local projects.
+Confirmed deletion removes the project and its local run together.
+Revision history restores an earlier design as a new saved revision.
+
+Offline preparation caches the application files for the displayed build.
+Local play uses the shared physics engine and restores compatible saved runs paused.
+Progress files preserve mission versions and merge personal results after a preview.
+Imported results remain unverified; room credentials and permissions stay out of exports.
+Browser storage removal can erase local data, so the interface offers export.
+
+Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
+Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
+
 ## Hero
 
 - **What it does** names the studio and what it builds, with a button that starts an email and counts of projects, features, lines of code and platforms.

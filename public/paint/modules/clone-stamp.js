@@ -1,8 +1,5 @@
 // Generated from src/paint/engine/clone-stamp.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
-
-// Sample the immutable source at a fixed offset and accumulate maximum coverage.
-// Repeated overlapping samples must not build up opacity or resample the artwork.
 export function createCloneStamp(dab, snapshot, lc) {
   function cloneSegment(a, b, g) {
     const { x, y, w, h } = strokeRegion(a, b, g.width, lc.canvas.width, lc.canvas.height);
@@ -14,8 +11,6 @@ export function createCloneStamp(dab, snapshot, lc) {
     const dc = dab.getContext('2d', { willReadFrequently: true });
     if (!dc) throw new Error('Canvas 2D context is unavailable.');
     dc.clearRect(0, 0, w, h);
-    // Crop the source before drawing so a small brush does not submit the entire document.
-    // drawImage clips out-of-range source coordinates proportionally, preserving transparent edges.
     dc.drawImage(snapshot, x + g.offset.x, y + g.offset.y, w, h, 0, 0, w, h);
     const source = dc.getImageData(0, 0, w, h).data;
     const patch = lc.getImageData(x, y, w, h);
@@ -23,11 +18,9 @@ export function createCloneStamp(dab, snapshot, lc) {
       lc.putImageData(patch, x, y);
     }
   }
-
   function cloneDab(p, g) {
     cloneSegment(p, p, g);
   }
-
   function cloneLine(a, b, g) {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     const steps = Math.max(1, Math.ceil(distance / Math.max(32, g.width)));
@@ -40,7 +33,6 @@ export function createCloneStamp(dab, snapshot, lc) {
   }
   return { cloneDab, cloneLine };
 }
-
 export function applyCloneCoverage(target, source, region, a, b, width, feather) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;

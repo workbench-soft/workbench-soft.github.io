@@ -2,6 +2,7 @@ import type { Blueprint, Body } from './machine.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 export { advanceRun } from './machine-run-lifecycle.ts';
 import { drainImpact } from './machine-impacts.ts';
+import { drainSoundImpacts } from './machine-sound-impacts.ts';
 import { applySwitchEvent, decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-events.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 
@@ -26,8 +27,12 @@ export function replayRun(
     if (advanceRun(live, design, level)) throw new Error('Replay encountered an earlier victory');
     applyAt(i);
     // Impact events are transient audio effects; do not replay historical audio.
-    if (i % 4 === 0) drainImpact(live);
+    if (i % 4 === 0) {
+      drainImpact(live);
+      drainSoundImpacts(live);
+    }
   }
   drainImpact(live);
+  drainSoundImpacts(live);
   return live;
 }

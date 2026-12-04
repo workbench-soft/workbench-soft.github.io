@@ -48,12 +48,6 @@
   width: 100%;
   margin: 4px 0;
 }
-@media (max-width: 850px) {
-  #room-access-panel {
-    max-width: 280px;
-  }
-}
-
 #save-status {
   display: block;
   color: #dce7f1;

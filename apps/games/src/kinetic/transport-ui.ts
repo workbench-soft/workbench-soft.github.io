@@ -4,7 +4,7 @@ import { SimulationTransport } from '../components/kinetic/SimulationTransport.t
 import { transportModel, type TransportAction } from './transport-model.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
-import { finish } from './pointer-input.ts';
+import { cancelPointers } from './pointer-edit.ts';
 import { setTool } from './inspector.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -17,7 +17,7 @@ function modelFor(s: EditorState) {
 export function simulationAction(s: EditorState, action: TransportAction) {
   if (!modelFor(s)[action]) return;
   if (action === 'play') {
-    finish(s, false);
+    cancelPointers(s, 'Move cancelled before changing simulation mode.');
     setTool(s, 'select');
   }
   s.send({ t: action });

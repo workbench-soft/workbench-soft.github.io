@@ -1,0 +1,67 @@
+import { MAX_VIEW_SCALE, MIN_VIEW_SCALE } from './viewport-fit.ts';
+
+export type SavedView = {
+  schemaVersion: 1;
+  x: number;
+  y: number;
+  scale: number;
+  yaw: number;
+  pitch: number;
+  orbit: boolean;
+};
+export const VIEW_KEY = 'kinetic-view-v1';
+type View = {
+  width: number;
+  height: number;
+  ox: number;
+  oy: number;
+  scale: number;
+  yaw: number;
+  pitch: number;
+  orbit: boolean;
+};
+
+export function decodeView(raw: string | null): SavedView | undefined {
+  try {
+    const value = JSON.parse(raw ?? 'null') as SavedView;
+    if (
+      !value ||
+      value.schemaVersion !== 1 ||
+      typeof value.orbit !== 'boolean' ||
+      ![value.x, value.y, value.scale, value.yaw, value.pitch].every(Number.isFinite) ||
+      Math.abs(value.x) > 100000 ||
+      Math.abs(value.y) > 100000 ||
+      value.scale < MIN_VIEW_SCALE ||
+      value.scale > MAX_VIEW_SCALE ||
+      Math.abs(value.yaw) > Math.PI * 2 ||
+      Math.abs(value.pitch) > Math.PI / 2
+    )
+      return;
+    return value;
+  } catch {
+    return;
+  }
+}
+
+export function captureView(view: View): SavedView {
+  return {
+    schemaVersion: 1,
+    x: (view.width / 2 - view.ox) / view.scale,
+    y: (view.height / 2 - view.oy) / view.scale,
+    scale: view.scale,
+    yaw: view.yaw % (Math.PI * 2),
+    pitch: view.pitch,
+    orbit: view.orbit,
+  };
+}
+
+export function applyView(view: View, saved: SavedView) {
+  Object.assign(view, {
+    ox: view.width / 2 - saved.x * saved.scale,
+    oy: view.height / 2 - saved.y * saved.scale,
+    scale: saved.scale,
+    yaw: saved.yaw,
+    pitch: saved.pitch,
+    orbit: saved.orbit,
+  });
+}

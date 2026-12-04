@@ -1,3 +1,4 @@
+import type { TransformSnapshot } from './transform-update-types.js';
 import { keyboardTransform } from './keyboard-transform.js';
 import { createTransformGesture } from './transform-gesture.js';
 import type { TransformGesture, TransformPoint, TransformSources } from './transform-command-types.js';
@@ -12,9 +13,17 @@ type State = {
   recognizing: boolean;
   loading: boolean;
 };
-type Ports = { consume(): void; run(gesture: TransformGesture, end: TransformPoint): void };
+type Ports<S extends TransformSnapshot> = {
+  consume(): void;
+  run(gesture: TransformGesture<S>, end: TransformPoint): void;
+};
 
-export function transformKeyboardCommand(input: Input, state: State, sources: TransformSources, ports: Ports) {
+export function transformKeyboardCommand<S extends TransformSnapshot = TransformSnapshot>(
+  input: Input,
+  state: State,
+  sources: TransformSources,
+  ports: Ports<S>,
+) {
   if (
     state.tool !== 'transform' ||
     !state.canvasTarget ||
@@ -33,7 +42,7 @@ export function transformKeyboardCommand(input: Input, state: State, sources: Tr
   const bounds = selection.bounds || sources.frame() || sources.bounds(layer.canvas);
   if (!bounds) return true;
   const command = keyboardTransform(bounds, input.key, input.shiftKey, input.ctrlKey || input.metaKey);
-  const gesture = createTransformGesture(layer, bounds, {
+  const gesture = createTransformGesture<S>(layer, bounds, {
     start: command.start,
     handle: command.handle,
     rotate: command.rotate,

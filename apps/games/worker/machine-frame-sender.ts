@@ -1,8 +1,12 @@
 import type { Body } from '../src/shared/machine.ts';
 import { drainImpact } from '../src/shared/machine-impacts.ts';
+import { machineSoundFrame } from '../src/shared/machine-sound-frame.ts';
+import { fitSoundFrame } from '../src/shared/machine-sound-budget.ts';
 import { deltaFramePoses } from './machine-frame.ts';
 
 export const FRAME_PAYLOAD_BUDGET = 60 * 1024;
+// setInterval rounds the 15 Hz simulation interval down to whole milliseconds.
+const AUDIO_FRAME_LIMIT = Math.floor((FRAME_PAYLOAD_BUDGET * Math.floor(1000 / 15)) / 1000);
 type Outcome = { won: boolean; progress: number[]; signals: string[] };
 
 export class FrameSender {
@@ -21,10 +25,13 @@ export class FrameSender {
       impact: drainImpact(live),
       live: deltaFramePoses(live, this.frame),
     };
-    const bytes = this.encoder.encode(JSON.stringify(value)).byteLength;
+    const baseBytes = this.encoder.encode(JSON.stringify(value)).byteLength;
+    const audio = fitSoundFrame(machineSoundFrame(live), AUDIO_FRAME_LIMIT - baseBytes);
+    const payload = audio ? { ...value, audio } : value;
+    const bytes = audio ? this.encoder.encode(JSON.stringify(payload)).byteLength : baseBytes;
     this.lastPayloadBytes = bytes;
     this.next.set(live, now + (bytes * 1000) / FRAME_PAYLOAD_BUDGET);
-    broadcast(value);
+    broadcast(payload);
     return true;
   }
 }

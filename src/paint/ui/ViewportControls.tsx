@@ -41,7 +41,7 @@ export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), comma
         id="zoom"
         type="button"
         data-paint-react={reactOwner}
-        aria-label="Actual size"
+        aria-label={percent + '% zoom. Reset to actual size'}
         title="Actual size (100%)"
         onClick={commands?.actualSize}
       >

@@ -1,20 +1,41 @@
 import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
+import { selectionCount } from './selection-state.ts';
+import { groupMoveAvailable } from './group-translation.ts';
+import { groupActionModel } from './group-action-plan.ts';
+import type { SaveStatus } from './save-status.ts';
 
 type ActionState = Pick<
   EditorState,
   'design' | 'level' | 'selected' | 'placement' | 'connected' | 'running' | 'member'
->;
+> &
+  Partial<Pick<EditorState, 'phase' | 'revision' | 'selectedIds' | 'localSend'>>;
 
-export function partActionModel(s: ActionState) {
+export function partActionModel(s: ActionState, status?: SaveStatus) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const editable = s.connected && !s.running && s.member?.role !== 'viewer';
-  const canChange = editable && !!p && !locked(p.id);
+  const group = selectionCount(s) > 1;
+  const canChange = editable && !group && !!p && !locked(p.id);
+  const canMove = group ? groupMoveAvailable(s) : canChange;
+  const actions = group ? groupActionModel(s, status) : undefined;
   return {
     canPlace: editable && !!s.placement && canAddPart(s.design.parts, s.level, s.placement),
     canChange,
-    canDuplicate: canChange && !!p && canAddPart(s.design.parts, s.level, p.kind),
+    canMove,
+    moveNote:
+      !group || canMove
+        ? ''
+        : s.member?.role === 'viewer'
+          ? 'View-only selection.'
+          : s.connected && s.phase && s.phase !== 'edit'
+            ? 'Reset the simulation to move this group.'
+            : 'Reconnect to an editable room to move this group.',
+    group,
+    canDuplicate: actions ? actions.canDuplicate : canChange && !!p && canAddPart(s.design.parts, s.level, p.kind),
+    canDelete: actions ? actions.canDelete : canChange,
+    duplicateNote: actions?.duplicateReason ?? '',
+    deleteNote: actions?.deleteReason ?? '',
     x: p ? String(Math.round(p.x)) : '—',
     y: p ? String(Math.round(p.y)) : '—',
     angle: p ? Math.round((p.a * 180) / Math.PI) + '°' : '—',

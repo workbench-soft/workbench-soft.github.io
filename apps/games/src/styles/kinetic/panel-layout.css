@@ -1,0 +1,96 @@
+.studio-layout {
+  --library-track: var(--library-width, 220px);
+  --inspector-track: var(--inspector-width, 225px);
+  --library-divider: 8px;
+  --inspector-divider: 8px;
+  --panel-rail: calc(52px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: var(--library-track) var(--library-divider) minmax(0, 1fr) var(--inspector-divider) var(
+      --inspector-track
+    );
+  grid-template-rows: minmax(0, 1fr) var(--panel-rail);
+  overflow: hidden;
+  isolation: isolate;
+  container: studio / size;
+}
+.studio-layout[data-library-open='false'] {
+  --library-track: 0px;
+  --library-divider: 0px;
+}
+.studio-layout[data-inspector-open='false'] {
+  --inspector-track: 0px;
+  --inspector-divider: 0px;
+}
+.studio-layout > .library {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+#library-resizer {
+  grid-column: 2;
+}
+.studio-layout > .workbench {
+  grid-column: 3;
+  grid-row: 1;
+}
+#inspector-resizer {
+  grid-column: 4;
+}
+.studio-layout > .inspector {
+  grid-column: 5;
+  grid-row: 1 / -1;
+}
+.panel-resizer {
+  grid-row: 1 / -1;
+  width: 8px;
+  position: relative;
+  background: #111d28;
+  cursor: col-resize;
+  touch-action: none;
+}
+.panel-resizer::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  left: 3px;
+  top: calc(50% - 20px);
+  background: #71889b;
+  border-radius: 2px;
+}
+.panel-resizer:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+.panel-controls {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  min-width: 0;
+  background: #17232f;
+  border-top: 1px solid #354353;
+  z-index: 5;
+}
+.panel-controls button {
+  flex: 0 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+}
+.panel-controls button[aria-expanded='true'] {
+  border-color: #a9f3ba;
+  color: #c6fbd1;
+}
+.editor-panel[hidden],
+.panel-resizer[hidden] {
+  display: none !important;
+}

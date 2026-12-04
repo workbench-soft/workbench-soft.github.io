@@ -5,6 +5,7 @@ import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
 import { InitialLayerActions, LayerActionButtons } from './LayerActionButtons';
 import { LayerFields } from './LayerProperties';
 import type { LayerControlsPort, LayerControlsState } from './layer-controls-types';
+import { renderDocument } from '../accessibility-fixture';
 
 const state: LayerControlsState = {
   blend: 'source-over',
@@ -34,6 +35,29 @@ const commands: LayerControlsPort['commands'] = {
 const withoutOwner = (html: string) => html.replaceAll(' data-paint-react=""', '');
 
 describe('Paint initial layer controls', () => {
+  it('is accessible', async () => {
+    const initial = renderDocument(
+      renderToStaticMarkup(
+        <>
+          <InitialLayerActions />
+          <LayerFields />
+        </>,
+      ),
+    );
+    await expect(initial.body).toBeAccessible();
+    const store = createStore(() => state);
+    const port: LayerControlsPort = { commands, getState: store.getState, subscribe: store.subscribe };
+    const live = renderDocument(
+      renderToStaticMarkup(
+        <>
+          <LayerActionButtons port={port} store={store} />
+          <LayerFields commands={commands} />
+        </>,
+      ),
+    );
+    await expect(live.body).toBeAccessible();
+  });
+
   it('shares action labels, icons and initial availability with the live root', () => {
     const store = createStore(() => state);
     const port: LayerControlsPort = { commands, getState: store.getState, subscribe: store.subscribe };

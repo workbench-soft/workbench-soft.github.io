@@ -1,0 +1,41 @@
+import type { ServerMessage } from '../../../apps/paint/src/protocol';
+import type { RoomApi } from './room-api';
+import type { SharedRole } from './editor-port';
+import type { RoomSessionCache } from './room-session-cache';
+import type { RoomPauseReason, RoomScheduler, RoomSocket } from './room-session-types';
+import type { PendingRoomUpdate } from './room-storage-types';
+import type { RoomConnection } from './room-session-socket';
+
+export type RoomTransportOptions = {
+  api: RoomApi;
+  cache: RoomSessionCache;
+  scheduler: RoomScheduler;
+  now: () => number;
+  online: () => boolean;
+  create: (url: string, protocols: string[]) => RoomSocket;
+  events?: Pick<EventTarget, 'addEventListener' | 'removeEventListener'>;
+  disabled: () => boolean;
+  role: () => SharedRole;
+  pause: (reason: RoomPauseReason) => Promise<void>;
+  generation: (epoch: number) => Promise<void>;
+  prepare?: (entry: PendingRoomUpdate, signal: AbortSignal) => Promise<void>;
+  state: (value: unknown) => Promise<void>;
+  update: (value: Extract<ServerMessage, { type: 'update' }>) => Promise<void>;
+  acknowledge: (id: string, revision: number) => Promise<void>;
+  presence: (value: Extract<ServerMessage, { type: 'presence' | 'leave' }>) => void;
+  clearPresence: () => void;
+  republish: () => void;
+  changed: (connection: 'connecting' | 'connected' | 'offline', synced: boolean) => void;
+};
+export type RoomTransportState = {
+  socket?: RoomConnection;
+  connecting?: Promise<void>;
+  flight: { id: string; acknowledging: boolean; sent: boolean } | null;
+  preparation?: AbortController;
+  epoch: number;
+  stopped: boolean;
+  synced: boolean;
+  attempts: number;
+  retry: unknown;
+  pressure: unknown;
+};

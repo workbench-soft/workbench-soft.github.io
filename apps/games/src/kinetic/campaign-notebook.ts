@@ -4,16 +4,19 @@ import { locked } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { openCampaignNotebook } from './campaign-notebook-storage.ts';
 import { notebookKey } from './campaign-notebook-record.ts';
+import type { CampaignRunMetrics } from './campaign-notebook-result.ts';
 export type { CampaignRecord } from './campaign-notebook-record.ts';
 
 type Observation = { level: number; runId?: string; key?: string; queue: Promise<void> };
 const observations = new WeakMap<EditorState, Observation>();
 const changed = () => window.dispatchEvent(new Event('kinetic-campaign-updated'));
 
-export async function loadCampaignRecords() {
+export async function loadCampaignRecords(level?: number) {
   const db = await openCampaignNotebook();
   try {
-    const records = await db.list();
+    const records = (await db.list()).filter((record) =>
+      level === undefined ? !!curatedMission(record.level) : record.level === level,
+    );
     const current = await Promise.all(
       records.map(async (record) => {
         const identity = await currentMissionProgressIdentity(record.level);
@@ -40,8 +43,8 @@ export async function recordCampaignHint(level: number, stage: number) {
 
 // Attempts and best part counts describe runs observed on this device. They
 // never issue personal credit or replace the server's completion ledger.
-export function observeCampaign(s: EditorState) {
-  if (!s.connected || s.member?.role === 'viewer' || !curatedMission(s.level)) return;
+export function observeCampaign(s: EditorState, metrics?: CampaignRunMetrics) {
+  if (!s.connected || s.member?.role === 'viewer' || (!metrics && !curatedMission(s.level))) return;
   let state = observations.get(s);
   if (!state) {
     state = { level: s.level, queue: Promise.resolve() };
@@ -71,7 +74,7 @@ export function observeCampaign(s: EditorState) {
       if (!identity) return;
       const db = await openCampaignNotebook();
       try {
-        await db.run(identity, room, runId, won, parts);
+        await db.run(identity, room, runId, won, parts, metrics);
       } finally {
         db.close();
       }

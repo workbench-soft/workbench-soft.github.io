@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import {
@@ -40,7 +41,7 @@ export async function pneumaticSmoke(a: Page, b: Page) {
     await a.getByLabel('Invitation link').waitFor();
     await b.goto(await a.getByLabel('Invitation link').inputValue());
     await connected(b);
-    await b.locator('#part-picker').selectOption(source);
+    await selectPart(b, source);
     for (const id of ['part-setting', 'play', 'pause', 'reset', 'connect-selected', 'delete'])
       assert.equal(await b.locator('#' + id).isDisabled(), true, 'Viewer cannot use ' + id);
     for (const page of [a, b]) {
@@ -49,8 +50,8 @@ export async function pneumaticSmoke(a: Page, b: Page) {
       await page.locator('#orbit').click();
       assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'false');
     }
-    await a.locator('#part-picker').selectOption(source);
-    await b.locator('#part-picker').selectOption(piston);
+    await selectPart(a, source);
+    await selectPart(b, piston);
     await a.locator('#play').click();
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await pressure(b, 0);
@@ -63,12 +64,12 @@ export async function pneumaticSmoke(a: Page, b: Page) {
     positions.clear();
     await b.reload();
     await connected(b);
-    await b.locator('#part-picker').selectOption(piston);
+    await selectPart(b, piston);
     await pressure(b, 120);
     await until(() => (positions.get(piston) ?? 0) > 585, 'Fresh viewer state restores the extended piston');
     await a.reload();
     await connected(a);
-    await a.locator('#part-picker').selectOption(source);
+    await selectPart(a, source);
     assert.equal(await a.locator('#part-setting').inputValue(), '1');
     assert.match((await a.locator('#hose-count').textContent()) ?? '', /^2 \/ /);
     await a.locator('#play').click();

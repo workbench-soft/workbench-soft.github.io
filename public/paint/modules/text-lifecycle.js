@@ -1,6 +1,8 @@
 // Generated from src/paint/engine/text-lifecycle.ts. Do not edit directly.
 import { createRasterSurface } from './raster-surface.js';
-
+export function clearEditableText(layer, replace) {
+  if (layer.text) replace({ text: null });
+}
 export function renderTextSurface(metadata, width, height, makeCanvas, font, rememberBounds) {
   const { canvas, context } = createRasterSurface(makeCanvas, width, height);
   context.translate(metadata.x, metadata.y);
@@ -13,7 +15,6 @@ export function renderTextSurface(metadata, width, height, makeCanvas, font, rem
   rememberBounds(canvas, metadata);
   return canvas;
 }
-
 export async function editTextLayer(create, ports) {
   if (ports.busy() || (!create && (!ports.canEdit() || !ports.currentText()))) return;
   if (create && !ports.layerRoom()) return;

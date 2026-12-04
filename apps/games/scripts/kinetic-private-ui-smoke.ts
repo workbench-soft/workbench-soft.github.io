@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -27,13 +28,16 @@ export async function privateUiSmoke(page: Page) {
     await connected(guest);
     assert.equal(new URL(guest.url()).hash, '');
     assert.equal(await guest.getByRole('button', { name: 'Manage invitations' }).isDisabled(), true);
-    await guest.locator('#part-picker').selectOption(part);
+    await selectPart(guest, part);
     for (const id of ['place-center', 'move-right', 'rotate-left', 'duplicate', 'delete', 'link', 'connect-selected']) {
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     }
     for (const id of ['play', 'pause', 'reset', 'level', 'apply-pose']) {
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     }
+    for (const id of ['history-undo', 'history-redo', 'inspector-history-undo', 'inspector-history-redo'])
+      assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
+    assert.equal(await guest.locator('#paste-selection').isDisabled(), true, 'Viewer cannot paste a fragment');
     assert.equal(await guest.locator('#mode').textContent(), 'EDIT');
     await page.locator('#play').click();
     await guest.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');

@@ -8,16 +8,17 @@ import { hoseBudget, ropeBudget, wireBudget, transmissionBudget, weldBudget } fr
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
 import { cachedOverlaps } from './overlap-overlay.ts';
 import type { EditorState } from './state.ts';
+import { selectionCount } from './selection-state.ts';
 
 type ConnectionState = Pick<
   EditorState,
   'design' | 'selected' | 'firstLink' | 'connected' | 'running' | 'level' | 'member'
->;
+> & { selectedIds?: Set<string> };
 
 export function connectionModel(s: ConnectionState) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const first = s.design.parts.find((part) => part.id === s.firstLink);
-  const enabled = s.connected && !s.running && s.member?.role !== 'viewer';
+  const enabled = s.connected && !s.running && s.member?.role !== 'viewer' && selectionCount(s) <= 1;
   const available = canConnect(s.design.links, s.level);
   const compatible =
     !!p &&

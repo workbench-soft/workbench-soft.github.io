@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
 import { digest, exportEncoded } from './paint-browser-collaboration-utils.mjs';
 
-async function attemptCommands(page) {
-  await page.evaluate(async () => {
+async function attemptCommands(page, viewer = false) {
+  await page.evaluate(async (viewer) => {
     const invoke = window.paintCollaboration.invoke;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 12;
@@ -16,15 +16,17 @@ async function attemptCommands(page) {
     await invoke('layer-controls', 'commands.openLayerFile', [file]);
     await invoke('layer-controls', 'commands.actions.layerAdd');
     await invoke('layer-controls', 'commands.actions.layerDuplicate');
-    await invoke('layer-controls', 'commands.setOpacity', [20]);
-    await invoke('layer-controls', 'commands.setBlend', ['multiply']);
-    await invoke('layer-controls', 'commands.commitOpacity');
+    if (viewer) {
+      await invoke('layer-controls', 'commands.setOpacity', [20]);
+      await invoke('layer-controls', 'commands.setBlend', ['multiply']);
+      await invoke('layer-controls', 'commands.commitOpacity');
+    }
     await invoke('file-port', 'commands.newImage');
     await invoke('tool-palette', 'commands.activate', ['text', false]);
     await invoke('tool-palette', 'commands.upscale');
     await invoke('property-actions', 'commands.inpaintOpen');
     await invoke('property-actions', 'commands.clear');
-  });
+  }, viewer);
 }
 
 export async function verifySharedAccess(page) {
@@ -50,7 +52,7 @@ export async function verifySharedAccess(page) {
     await window.paintCollaboration.invoke('file-port', 'commands.undo');
     await window.paintCollaboration.invoke('file-port', 'commands.redo');
   });
-  await attemptCommands(page);
+  await attemptCommands(page, true);
   assert.equal(await digest(page), before, 'Viewer mouse, keyboard and direct command paths preserve pixels');
   assert.deepEqual(await exportEncoded(page), updates, 'Viewer actions create no shared history');
   assert.equal(await page.locator('#undo').isDisabled(), true);

@@ -1,3 +1,4 @@
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
 
@@ -19,7 +20,7 @@ export async function clearWorkshop(page: Page) {
     .locator('#part-picker option')
     .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter(Boolean));
   for (const id of ids) {
-    await page.locator('#part-picker').selectOption(id);
+    await selectPart(page, id);
     await page.locator('#delete').click();
     await page.waitForFunction(
       (deleted) =>
@@ -31,13 +32,15 @@ export async function clearWorkshop(page: Page) {
   }
 }
 export async function place(page: Page, kind: string, name: string, x: number, y: number) {
+  await openPanel(page, 'library');
   await page.locator('[data-kind="' + kind + '"]').click();
+  await openPanel(page, 'inspector');
   await page.locator('#place-center').click();
   const option = page.locator('#part-picker option').filter({ hasText: name });
   await option.waitFor({ state: 'attached' });
   const id = await option.getAttribute('value');
   assert.ok(id);
-  await page.locator('#part-picker').selectOption(id);
+  await selectPart(page, id);
   const precise = page.locator('#precise-panel details');
   if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
   await page.locator('#precise-x').fill(String(x));
@@ -56,9 +59,9 @@ export async function link(page: Page, from: string, to: string) {
     (sum, text) => sum + Number.parseInt(text),
     0,
   );
-  await page.locator('#part-picker').selectOption(from);
+  await selectPart(page, from);
   await page.locator('#connect-selected').click();
-  await page.locator('#part-picker').selectOption(to);
+  await selectPart(page, to);
   await page.locator('#connect-selected').click();
   await page.locator('#connection-status').waitFor({ state: 'hidden' });
   await page.waitForFunction(
@@ -71,6 +74,7 @@ export async function link(page: Page, from: string, to: string) {
   );
 }
 export async function switchTo(page: Page, on: boolean) {
+  await openPanel(page, 'inspector');
   await page.getByLabel('Live switch state', { exact: true }).selectOption(on ? '1' : '0');
   await page.getByRole('button', { name: 'Set switch', exact: true }).click();
 }

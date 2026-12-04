@@ -1,9 +1,12 @@
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
 import { MAX_SWITCH_EVENTS } from '../shared/machine-run-switch-events.ts';
 import type { EditorState } from './state.ts';
+import { selectionCount } from './selection-state.ts';
 
 type Control = NonNullable<EditorState['runControl']>;
-type SwitchState = Pick<EditorState, 'runControl' | 'phase' | 'current' | 'connected' | 'member' | 'selected'>;
+type SwitchState = Pick<EditorState, 'runControl' | 'phase' | 'current' | 'connected' | 'member' | 'selected'> & {
+  selectedIds?: Set<string>;
+};
 type ButtonState = SwitchState & Pick<EditorState, 'signals'>;
 
 export function readRunControl(value: { runId?: unknown; switchRevision?: unknown }): Control | undefined {
@@ -23,7 +26,8 @@ export function liveSwitchSetting(s: SwitchState, id: string) {
   const control = s.runControl;
   const part = s.current.get(id);
   if (!control || !part || part.kind !== 'manualSwitch' || (s.phase !== 'running' && s.phase !== 'paused')) return;
-  const enabled = s.connected && s.member?.role !== 'viewer' && control.switchRevision < MAX_SWITCH_EVENTS;
+  const enabled =
+    s.connected && s.member?.role !== 'viewer' && selectionCount(s) <= 1 && control.switchRevision < MAX_SWITCH_EVENTS;
   return { on: part.switchOn ?? false, control, enabled };
 }
 
@@ -44,7 +48,8 @@ export function runSwitchCommand(s: SwitchState, id: string, base: Control, valu
 export function liveButtonSetting(s: ButtonState, id: string) {
   const control = s.runControl;
   if (!control || s.current.get(id)?.kind !== 'manualButton' || (s.phase !== 'running' && s.phase !== 'paused')) return;
-  const enabled = s.connected && s.member?.role !== 'viewer' && control.switchRevision < MAX_SWITCH_EVENTS;
+  const enabled =
+    s.connected && s.member?.role !== 'viewer' && selectionCount(s) <= 1 && control.switchRevision < MAX_SWITCH_EVENTS;
   return { active: s.signals.has(id), control, enabled };
 }
 

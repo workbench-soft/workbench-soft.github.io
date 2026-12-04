@@ -1,21 +1,23 @@
 import type { EditorState } from './state.ts';
-import { coast, projection } from './camera.ts';
+import { projection } from './camera.ts';
+import { advanceCamera } from './camera-motion.ts';
 import { paintBackground } from './background.ts';
 import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
+import { paintMarquee } from './selection-marquee.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
   const dt = Math.min(40, Math.max(0, now - s.previousFrame));
   s.previousFrame = now;
-  if (s.orbit && !s.turning && Math.hypot(s.velocity.x, s.velocity.y) > 0.02) {
-    const glide = coast(s.velocity, dt);
-    s.yaw = Math.max(-1.15, Math.min(1.15, s.yaw + glide.dx * 0.006));
-    s.pitch = Math.max(-1.05, Math.min(1.05, s.pitch + glide.dy * 0.006));
-    s.velocity = glide.speed;
-    s.dirty = true;
-  }
+  const wasMoving = Math.hypot(s.velocity.x, s.velocity.y) > 0.02;
+  const coasting =
+    !s.pan &&
+    !s.turning &&
+    !s.touch.points.size &&
+    advanceCamera(s, dt, matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (wasMoving) s.dirty = true;
   for (const [id, cursor] of s.cursors) {
     if (now - cursor.at > 3000) {
       s.cursors.delete(id);
@@ -71,5 +73,6 @@ export function draw(s: EditorState, now: number) {
 
   paintParts(s, accelerated);
   s.g.restore();
-  if (s.running || (s.orbit && Math.hypot(s.velocity.x, s.velocity.y) > 0.02)) s.requestFrame?.();
+  paintMarquee(s);
+  if (s.running || coasting) s.requestFrame?.();
 }

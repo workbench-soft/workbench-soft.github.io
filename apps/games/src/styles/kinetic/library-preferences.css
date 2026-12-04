@@ -18,18 +18,3 @@
 .part-favorite[aria-pressed='true'] {
   color: #f6d78b;
 }
-@media (max-width: 560px) {
-  .part-tile {
-    flex-direction: row;
-    flex: none;
-    align-items: stretch;
-  }
-  .part-favorite {
-    min-width: 44px;
-    padding: 4px;
-  }
-  .library-filter {
-    width: 340px;
-    grid-template-columns: 1fr 1fr auto;
-  }
-}

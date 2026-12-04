@@ -74,7 +74,28 @@ acceptance requirement.
 
 ## Progress
 
-The current main source is copied and verified against its Git blobs. Frozen
-dependency installation and the existing 205 test files / 1,789 tests pass. The
-six rendered suites and existing browser programs are inventoried. Implementation,
-remaining setup classification, final browser matrices and delivery are pending.
+The continuation integrates main `4058a301fe09b5cc9b7330ae268b96acf26caeda`
+without removing its editor, collaboration or Games changes. Ten current rendered
+SSR suites now have independent owned-document audits; all original assertions
+remain. The first run found the zoom button's visible percentage missing from
+its accessible name. Both React and standalone presentations now include it and
+update the name when zoom changes.
+
+The complete unit run passes 351 files / 2,342 tests, including all ten new
+accessibility tests. Strict types, lint, formatting, workflow validation and the
+949-page production build pass locally. The browser fixture runs real editor
+tools, layers, export validation, recent projects and model controls in both
+color preferences, with narrow-screen cases. It owns every context and rejects
+unexpected network operations, resource failures and browser errors.
+
+Pages calls the existing browser workflow as a required deployment dependency.
+That workflow retains the original behavior programs and runs dedicated audits
+for standalone, published React and compiled local React presentations.
+
+Complete directory discovery remains a failing acceptance item: official 0.1.6
+reports unresolved processing fixtures and spends excessive time resolving an
+SSR fixture's imports. These findings are being investigated in the shared
+package; the consumer does not suppress them or narrow its discovery roots.
+Hosted browser validation, any findings it reveals, review, merge and deployment
+remain pending. Local Chromium installation was denied by the environment's
+download policy, so no local browser result is claimed.

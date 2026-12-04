@@ -5,12 +5,15 @@ Choose Free workshop to experiment without mission-specific inventory
 restrictions, or try Set your delay, Remember the trigger and Manual
 permission.
 
+If a machine stalls or its signal is unclear, follow the
+[W04 troubleshooting guide](kinetic-w04-troubleshooting.md).
+
 ## Build a circuit
 
 1. Place a Manual switch, a Relay or Adjustable timer, and a Switched
    motor wheel from the Power category.
 2. Select the switch, choose Connect selected part, select the relay
-   and connect. Repeat from the relay to the wheel.
+   or timer you placed and connect. Repeat from that part to the wheel.
 3. Select the switch, set its initial state to ON and apply. Select the
    adjustable timer to set a delay from 1 to 600 ticks (60 ticks per
    second).
@@ -44,16 +47,18 @@ SET stores high, RESET clears it, and RESET wins if both are high.
 
 One electrical output can drive at most 16 wires. Input capacities and
 mission wire budgets also apply. Use a relay to distribute larger
-circuits. A run accepts up to 256 live switch changes; Reset starts a
-fresh run. Viewers cannot change live settings. The server checks
-commands against the current run and saves accepted switch changes
-before confirming them.
+circuits. A run accepts up to 256 manual-switch changes and pulse-button
+presses in total. All controls and editors share that allowance. Reset
+starts a fresh run and restores the blueprint's initial switch states.
+Viewers cannot change live settings. The server checks commands against
+the current run and saves accepted inputs before confirming them.
 
 ## Magnetic fields, airflow and hamster motors
 
 Steel and iron magnets attract their respective payload materials.
 Narrow and wide blowers produce directional cones; rotate the blower
-to aim it. The inspector shows range, maximum force and supported
+to aim it. A nearby payload outside the cone receives no airflow.
+The inspector shows range, maximum force and supported
 materials or cone angle. Force falls off with distance and angle,
 opposing airflow combines, and payload mass affects acceleration.
 These are bounded game-physics models, not a fluid simulation.

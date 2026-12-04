@@ -1,9 +1,11 @@
 import { EDIT_PROTOCOL, parseEditEnvelope, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
 import { pendingEdit, matchesResult, recoveryAction } from './outbox-recovery.ts';
 import type { PendingEdit } from './outbox-record.ts';
+import type { SnapshotRevision } from './revision-sync.ts';
+import { editCapability } from './edit-capability.ts';
 
 export type Receipt = EditAck | EditReject;
-export type Revision = { rev: number; editProtocol: number };
+export type Revision = SnapshotRevision;
 export type FlightStatus = 'idle' | 'pending' | 'hold' | 'conflict' | 'rejected' | 'saved';
 
 export class EditFlight {
@@ -26,6 +28,8 @@ export class EditFlight {
 
   create(edit: object, commandId: string): PendingEdit | undefined {
     if (this.pending || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
+    const capability = editCapability(edit);
+    if (capability && !this.revision.editCapabilities?.includes(capability)) return;
     const command = parseEditEnvelope({
       t: 'edit-command',
       v: EDIT_PROTOCOL,
@@ -45,8 +49,9 @@ export class EditFlight {
 
   get replay() {
     if (!this.pending || this.receipt || !this.revision) return;
-    const { rev, editProtocol } = this.revision;
-    if (recoveryAction(this.pending, rev, editProtocol) === 'retry-original') return this.pending.command;
+    const { rev, editProtocol, editCapabilities } = this.revision;
+    if (recoveryAction(this.pending, rev, editProtocol, editCapabilities) === 'retry-original')
+      return this.pending.command;
   }
 
   get canSettle() {

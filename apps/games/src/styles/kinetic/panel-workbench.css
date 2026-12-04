@@ -1,0 +1,75 @@
+.workbench-overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  container: workbench / size;
+}
+.workbench-overlays .transport,
+.workbench-overlays .victory {
+  pointer-events: auto;
+}
+.transport button {
+  min-width: 44px;
+}
+#notice {
+  overflow-wrap: anywhere;
+  max-height: max(44px, calc(100% - 152px));
+  overflow: auto;
+  pointer-events: auto;
+}
+#notice:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+@container workbench (max-width: 500px) {
+  .chip {
+    display: none;
+  }
+  .canvas-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    justify-content: flex-end;
+  }
+  .tools {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .tools button {
+    padding-inline: 7px;
+  }
+  .objective {
+    --objective-top: 74px;
+    top: var(--objective-top);
+  }
+  .transport {
+    max-width: calc(100% - 16px);
+    padding: 4px;
+    gap: 4px;
+  }
+  .transport button {
+    padding-inline: 8px;
+  }
+}
+@container workbench (max-width: 351px) {
+  .objective {
+    --objective-top: 122px;
+    top: var(--objective-top);
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+}
+@container workbench (max-height: 400px) {
+  .objective,
+  .objective:has(details[open]) {
+    max-height: max(0px, calc(100% - var(--objective-top, 74px) - 80px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    padding: 6px 8px;
+  }
+  .objective strong {
+    font-size: 13px;
+  }
+}
