@@ -329,6 +329,28 @@ Confirmed cumulative main Games / Pages:
 Stacked merges preserved append-only authored IDs. Earlier cancelled or
 pending dependency checks are not reported as individually successful.
 
+Further W02 verified merges (Games / browser PR runs):
+
+- #707: undeclared evidence roles fail closed; 47233106811 / 47233106863;
+  merge `733dea9c5a10b1965078d542208820078cd0e252`.
+- #711: strict 300-seed generated reference regression;
+  47234781012 / 47234780987; merge
+  `43868fe60563c1fda9dcdc472674bc1d51610276`.
+- #715: bounded generated admission for room level changes and private
+  forks; 47235005023 / 47235005056; merge
+  `8c1dcb9b0c1a80d6a9d7ac527ee5c09f21f5f21f`.
+- #720: signed rotational power reader; 47235264311 / 47235264123;
+  merge `50cbbcdc48c2b67b905fb87aca64cb8f888d34af`.
+- #723: directed power goal events, separate capacity and V4 diagnostics;
+  47235882563 / 47235882482; merge
+  `91723fed7ef524c040538d8b2f44483b22dadb4d`.
+
+Cumulative main Games / Pages runs passed:
+
+- #707: 47233400634 / 47233400568.
+- #711: 47235027360 / 47235027336.
+- #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
+
 Acceptance and ownership boundaries:
 
 - M01: versioned catalog metadata, native collision geometry, typed ports,
@@ -345,18 +367,22 @@ Acceptance and ownership boundaries:
   Finite-state/force and collision-exemption regressions remain ongoing
   requirements as W03/W04 extend the catalogue.
 - C04: current authored corpus verified twice through the authoritative
-  solver; representative published seeds verified in each legacy
-  generated namespace. Stable seed ranges and authored IDs preserved.
+  solver; first 100 published seeds in each of the three legacy
+  generated namespaces verified with strict regression coverage. Stable seed ranges and authored IDs preserved.
   Versioned failure recipes include bounded episode traces. Exact
   ID/port evidence supports ordered routes, duration and forbidden
   events. Named SET/RESET recipes and single-instance editable roles
   now have authoritative acceptance tests using player UUIDs; roles
   also resolve in exact contact/powered routes. V3 low-input evidence
   and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles and measured directional torque are not implemented.
+  editable roles remain unsupported. Measured directed rotational power
+  is available for gear/belt axle evidence with isolated V4 diagnostics;
+  linear power measurement is not implemented.
   Legacy kind-based goals still exist. Their migration
   must preserve historical mission behavior and completion credit.
-  Every served generated seed is not yet publication-gated (W06).
+  Server generated level selection and private fork require reference
+  verification (#715). Remaining offline/publication paths and V2 generator
+  integration require W06/W12.
   Bounded alternative search and custom authoring validation remain
   dependent on W06/W12.
 - W09/W10: parameter signatures, edit envelopes, room/backup schemas

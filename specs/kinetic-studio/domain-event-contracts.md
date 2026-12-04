@@ -34,6 +34,19 @@ matching is symmetric. This is a loaded constraint observation, not proof
 of directional power transfer. Removed or disengaged constraints do not
 produce new observations.
 
+The additive `transmission-power` variant records directed rotational
+transfer across installed gear or belt constraints between stationary
+revolute anchors. Signed reaction torque and both angular velocities
+must imply opposite power signs with at least 0.01 W at both endpoints.
+The source loses mechanical power and the target receives it.
+Both ports are `axle`; reversing endpoint order does not match.
+This does not measure rack, rope, or linear actuator power.
+
+Power episodes have an independent 4096-episode budget. V4 diagnostics
+combine the legacy, low-input and directed-power streams (up to 12288
+episodes); V1–V3 snapshots retain their existing contents. A goal only
+includes the additional streams that its evidence patterns require.
+
 The legacy trace is bounded to 4096 episodes. The separate low-input
 stream has the same limit. V3 combines up to 8192 episodes. A truncated
 stream cannot establish a goal condition requiring that stream. It is not serialized into each
@@ -94,9 +107,15 @@ physics step, 0.010 ms for high-only evidence and 0.028 ms for combined
 evidence (240 measured ticks, 1200 episodes). These are runner results,
 not real-device performance guarantees.
 
-Remaining C04: measured directional power evidence, multiple same-kind
-editable roles, historical solver/progress integration, exact identities
-for legacy goals without changing published behavior, and publication
-validation for every served generated/custom mission. Bounded alternative
+The first 100 seeds in each legacy generator namespace are strictly
+regression-tested (#711). Server level transitions and private fork
+admission require a winning, non-truncated reference (#715); the
+isolate-local cache holds up to 128 results with at most four concurrent
+checks. Existing saved rooms are not rewritten. This is not a gate for
+all offline previews, restored projects or future published content.
+
+Remaining C04: multiple same-kind editable roles, historical solver/progress
+integration, exact identities for legacy goals without changing published
+behavior, and validation of remaining generated/custom publication paths. Bounded alternative
 search remains W06/W12 integration. Do not interpret a recorded contact
 as proof of torque or electrical causation.

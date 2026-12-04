@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/axis-hover.ts. Do not edit directly.
 /**
  * Project a hover point along the existing drawing axis, stopping at image edges.
  * The supplied projector is shared with active drawing gestures.
@@ -8,6 +9,7 @@ export function projectHoverPoint(lock, raw, width, height, project) {
     return null;
   }
   const projected = project(lock, raw, true, raw);
+  if (!lock.axis) return projected;
   const origin = lock.axis.origin;
   const dx = projected.x - origin.x;
   const dy = projected.y - origin.y;

@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/export-image.ts. Do not edit directly.
 const extensions = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 
 export function validExportSize(w, h, maxPixels) {
