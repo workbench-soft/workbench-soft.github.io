@@ -15,7 +15,13 @@ export async function campaignSmoke(a: Page, b: Page, hintRequests: string[]) {
   await open(a);
   const dialog = a.getByRole('dialog');
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
-  assert.equal(await dialog.locator('[data-campaign-card]').count(), 1);
+  await dialog.getByText('2 missions shown', { exact: true }).waitFor();
+  assert.deepEqual(
+    await dialog
+      .locator('[data-campaign-card]')
+      .evaluateAll((cards) => cards.map((card) => Number(card.getAttribute('data-campaign-card')))),
+    [-3, -32],
+  );
   const original = await a.locator('#level').inputValue();
   a.once('dialog', (prompt) => void prompt.dismiss());
   await dialog.locator('[data-campaign-mission="-3"]').click();
