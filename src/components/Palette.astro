@@ -5,16 +5,17 @@ import { ui } from "../i18n";
 const t = ui(langOf(Astro.currentLocale));
 ---
 
-<dialog id="palette" aria-label={t.nav.searchLabel} data-empty={t.palette.empty} data-project={t.palette.project} data-feature={t.palette.feature}>
+<dialog id="palette" aria-label={t.nav.searchLabel} data-project={t.palette.project} data-feature={t.palette.feature}>
   <div class="field">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
     <input id="pal-q" type="search" placeholder={t.nav.searchLabel} aria-label={t.nav.searchLabel} autocomplete="off" role="combobox" aria-controls="pal-list" aria-expanded="true" aria-autocomplete="list" />
-    <button class="close" type="button" aria-label={t.palette.close} title={t.palette.close}>
+    <button class="close" type="button" aria-label={`${t.palette.close} Esc`} title={t.palette.close}>
       <kbd>Esc</kbd>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
     </button>
   </div>
   <ul id="pal-list" role="listbox" aria-label={t.palette.results}></ul>
+  <p id="pal-empty" role="status" hidden>{t.palette.empty}</p>
 </dialog>
 
 <script>
@@ -29,6 +30,7 @@ const t = ui(langOf(Astro.currentLocale));
   const dlg = document.querySelector<HTMLDialogElement>("#palette")!;
   const q = document.querySelector<HTMLInputElement>("#pal-q")!;
   const list = document.querySelector<HTMLUListElement>("#pal-list")!;
+  const empty = document.querySelector<HTMLParagraphElement>("#pal-empty")!;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The index reads the rendered panels, so it lists what the page shows.
@@ -52,11 +54,9 @@ const t = ui(langOf(Astro.currentLocale));
     shown = items.filter((it) => terms.every((t) => it.hay.includes(t))).slice(0, 40);
     sel = 0;
     list.replaceChildren();
+    list.hidden = !shown.length;
+    empty.hidden = !!shown.length;
     if (!shown.length) {
-      const li = document.createElement("li");
-      li.className = "empty";
-      li.textContent = dlg.dataset.empty!;
-      list.append(li);
       q.removeAttribute("aria-activedescendant");
       return;
     }
@@ -145,7 +145,7 @@ const t = ui(langOf(Astro.currentLocale));
     padding: 0;
     border: 1px solid var(--line-2);
     border-radius: 16px;
-    background: rgb(var(--menu) / 0.96);
+    background: rgb(var(--menu));
     color: var(--text);
     box-shadow: 0 30px 120px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(92 242 255 / 0.1);
     margin-top: 12vh;
@@ -169,5 +169,5 @@ const t = ui(langOf(Astro.currentLocale));
   ul :global(li[aria-selected="true"]) { background: rgb(92 242 255 / 0.1); }
   ul :global(small) { font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); flex: 0 0 64px; }
   ul :global(em) { margin-left: auto; font: normal 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
-  ul :global(.empty) { color: var(--muted); font-size: 14px; cursor: default; }
+  #pal-empty { margin: 0; padding: 18px 20px; color: var(--muted); font-size: 14px; }
 </style>

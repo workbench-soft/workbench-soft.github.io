@@ -106,6 +106,18 @@ The public browser gate runs independently alongside Paint in Pages; deployment
 requires both gates, the normal checks and the build. Complete browser-directory
 discovery currently passes. The production build still creates 949 pages and
 strict types pass. The shared source classifier's unresolved Paint reviews and
-the first hosted public-site browser matrix remain required pending gates.
+the hosted public-site browser matrix remain required pending gates.
+
+The first hosted matrix found insufficient light-mode project-link contrast,
+visible search text missing from its accessible name, and unresolved text over
+gradients. The candidate darkens light-mode project accents and places hero,
+service, engineering and contact text on solid production backgrounds. The hero
+canvas remains outside the text panel. Contact inputs use each theme's background.
+Search and palette-close names include their visible shortcuts. Empty palette
+results appear as a status message outside the listbox, and screenshots retain
+the suite name so later-state failures remain distinguishable.
+
+These repairs still require the next hosted scan in every supported theme and
+width. The latest Paint fixes are integrated without removing its tests or gates.
 No public-site accessibility acceptance is claimed until those exact-revision
 checks and the merged-main deployment are verified.

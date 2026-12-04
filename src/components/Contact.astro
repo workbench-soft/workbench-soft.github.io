@@ -145,10 +145,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
     border: 1px solid var(--line-2);
     border-radius: 24px;
     overflow: hidden;
-    background:
-      radial-gradient(40rem 24rem at 100% 0, rgb(169 139 255 / 0.16), transparent 60%),
-      radial-gradient(40rem 24rem at 0 100%, rgb(92 242 255 / 0.12), transparent 60%),
-      var(--bg-2);
+    background: var(--bg-2);
   }
   .top { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--dim); }
   .top i { width: 11px; height: 11px; border-radius: 50%; }
@@ -162,7 +159,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
   .wide { grid-column: 1 / -1; }
   label { display: grid; gap: 6px; }
   label span { font: 500 12px var(--mono); letter-spacing: 0.04em; color: var(--soft); }
-  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: rgb(2 3 8 / 0.5); color: var(--text); font: 400 15px var(--sans); }
+  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg); color: var(--text); font: 400 15px var(--sans); }
   textarea { resize: vertical; min-height: 130px; }
   textarea::placeholder { color: var(--dim); }
   textarea:focus, input:focus { outline: 0; border-color: var(--cyan); box-shadow: 0 0 0 3px rgb(92 242 255 / 0.15); }
@@ -186,7 +183,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
     gap: 8px;
     padding: 12px 18px;
     border-radius: 999px;
-    background: linear-gradient(120deg, var(--cyan), var(--violet));
+    background: var(--cyan);
     color: var(--bg);
     font: 700 14px var(--sans);
     text-decoration: none;

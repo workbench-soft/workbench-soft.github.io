@@ -16,7 +16,7 @@ export function sitePage(colorScheme: 'light' | 'dark', width: number) {
   afterEach(async ({ task }) => {
     if (task.result?.state !== 'fail' || !page || page.isClosed()) return;
     await mkdir('artifacts/site-accessibility', { recursive: true });
-    const title = task.name.replace(/[^a-z0-9-]/gi, '-');
+    const title = `${task.suite?.name ?? 'site'}-${task.name}`.replace(/[^a-z0-9-]/gi, '-');
     await page.screenshot({ path: `artifacts/site-accessibility/${title}-${colorScheme}-${width}.png` });
   });
   afterAll(async () => {

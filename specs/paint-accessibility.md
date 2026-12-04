@@ -74,19 +74,29 @@ acceptance requirement.
 
 ## Progress
 
-The continuation integrates main `4058a301fe09b5cc9b7330ae268b96acf26caeda`
+The continuation integrates main `9a8b0da321aa4ea3da0e5bb44854d6018d501cfc`
 without removing its editor, collaboration or Games changes. Ten current rendered
 SSR suites now have independent owned-document audits; all original assertions
 remain. The first run found the zoom button's visible percentage missing from
 its accessible name. Both React and standalone presentations now include it and
 update the name when zoom changes.
 
-The complete unit run passes 351 files / 2,342 tests, including all ten new
+The complete unit run passes 365 files / 2,445 tests, including all ten new
 accessibility tests. Strict types, lint, formatting, workflow validation and the
 949-page production build pass locally. The browser fixture runs real editor
 tools, layers, export validation, recent projects and model controls in both
 color preferences, with narrow-screen cases. It owns every context and rejects
 unexpected network operations, resource failures and browser errors.
+
+Hosted standalone scans found visible tool names missing from accessible names
+and text symbols in layer controls with unresolved contrast. Names now include
+the visible shortcut and selection context. Layer visibility, locking and
+reordering use SVG icons in the production editor.
+
+The model fixture accepts only the declared local status GET requests with the
+model-cache header. It returns an empty disk inventory and unavailable SeedVR2,
+then scans the actual model controls after both responses render. Other service
+operations still fail. The next hosted run must verify these repairs.
 
 Pages calls the existing browser workflow as a required deployment dependency.
 That workflow retains the original behavior programs and runs dedicated audits
