@@ -25,6 +25,7 @@ export async function mechanicalSnapInput(owner: Page, peer: Page) {
   assert.ok(rect);
   const x = rect.x + rect.width / 2;
   const y = rect.y + rect.height / 2;
+  console.log('Mechanical snap: click placement overrides the grid');
   await owner.locator('#grid-snap').selectOption('48');
   await owner.locator('[data-kind="gearSmall"]').click();
   await owner.mouse.move(x + 59 * 3, y);
@@ -35,12 +36,14 @@ export async function mechanicalSnapInput(owner: Page, peer: Page) {
   await owner.mouse.click(x + 59 * 3, y);
   await peerSelection(owner, peer, 456, 300);
   assert.match((await peer.locator('#transmission-count').textContent()) ?? '', /^0 \//);
+  console.log('Mechanical snap: pointer drag preserves exact mesh spacing');
   await owner.locator('#select').click();
   await owner.mouse.move(x + 56 * 3, y);
   await owner.mouse.down();
   await owner.mouse.move(x - 59 * 3, y, { steps: 6 });
   await owner.mouse.up();
   await peerSelection(owner, peer, 344, 300);
+  console.log('Mechanical snap: disabled snapping preserves raw coordinates');
   await owner.locator('#mechanical-snap').uncheck();
   await owner.locator('#grid-snap').selectOption('0');
   await owner.mouse.move(x - 56 * 3, y);
@@ -48,12 +51,26 @@ export async function mechanicalSnapInput(owner: Page, peer: Page) {
   await owner.mouse.move(x - 59 * 3, y, { steps: 3 });
   await owner.mouse.up();
   await peerSelection(owner, peer, 341, 300);
+  console.log('Mechanical snap: native library drag/drop');
   await owner.locator('#mechanical-snap').check();
   await owner.locator('#grid-snap').selectOption('48');
   await owner.locator('[data-kind="gearLarge"]').dragTo(board, {
     targetPosition: { x: rect.width / 2, y: rect.height / 2 - 83 * 3 },
   });
-  await peerSelection(owner, peer, 400, 220);
+  const option = owner.locator('#part-picker option').filter({ hasText: 'Large gear' });
+  await option.waitFor({ state: 'attached', timeout: 10000 });
+  const dropped = await option.getAttribute('value');
+  assert.ok(dropped);
+  await owner.locator('#part-picker').selectOption(dropped);
+  const dropX = Number(await owner.locator('#precise-x').inputValue());
+  const dropY = Number(await owner.locator('#precise-y').inputValue());
+  console.log('Mechanical snap: dropped pose ' + JSON.stringify({ dropX, dropY, board: rect }));
+  // Native DragEvent coordinates may round a half-pixel canvas centre. Assert the
+  // exact mesh radius (within the three-decimal UI precision), not the pointer angle.
+  assert.ok(Math.abs(dropX - 400) < 1 && Math.abs(dropY - 220) < 1, 'Drop remains beside the intended motor');
+  assert.ok(Math.abs(Math.hypot(dropX - 400, dropY - 300) - 80) <= 0.002, 'Large gear meshes at an 80 px radius');
+  await peerSelection(owner, peer, dropX, dropY);
   assert.equal(await peer.locator('#mechanical-snap').isChecked(), false);
   assert.match((await peer.locator('#transmission-count').textContent()) ?? '', /^0 \//);
+  console.log('Mechanical snap: placement, drag/drop, disabled fallback and peer agreement passed');
 }
