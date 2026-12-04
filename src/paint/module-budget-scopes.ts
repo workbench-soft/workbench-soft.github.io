@@ -31,6 +31,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'model-disk',
       'model-runtime-',
       'temporary-',
+      'keyboard-temporary-',
     ],
   ],
   [
