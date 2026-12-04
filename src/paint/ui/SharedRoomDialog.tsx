@@ -8,6 +8,7 @@ import {
 } from './shared-room-dialog-labels';
 import { SharedRoomDialogBody } from './SharedRoomDialogBody';
 import { SharedRoomFeedback } from './SharedRoomFeedback';
+import { revealSharedDialogFocus } from './shared-dialog-focus';
 export type { SharedRoomDialogKind } from './shared-room-dialog-labels';
 type Props = {
   kind: SharedRoomDialogKind | null;
@@ -35,6 +36,7 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
               className="paint-modal-content shared-room-dialog"
               data-paint-modal=""
               aria-busy={busy}
+              onFocusCapture={revealSharedDialogFocus}
               onEscapeKeyDown={(event) => {
                 if (busy) event.preventDefault();
               }}

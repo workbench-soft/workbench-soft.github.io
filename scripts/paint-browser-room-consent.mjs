@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
 import { roomKeyboardTraversal } from './paint-browser-room-focus.mjs';
+import { verifyRoomFocusWrap } from './paint-browser-room-focus-wrap.mjs';
 import { roomDialogLayout, roomFieldContrast } from './paint-browser-room-layout.mjs';
 
 export async function verifyRoomConsent(page) {
@@ -37,6 +38,7 @@ export async function verifyRoomConsent(page) {
   );
   await roomDialogLayout(page, dialog);
   await roomKeyboardTraversal(page, dialog);
+  await verifyRoomFocusWrap(page, dialog);
   await roomFieldContrast(dialog);
   await roomDialogAccessibility(page);
   await page.evaluate(() => window.paintRoomControls.stale());
