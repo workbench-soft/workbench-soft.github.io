@@ -8,7 +8,7 @@ export type TraceFaults = {
 };
 export async function traceRoute(page: Page, watch: TraceWatch) {
   const faults: TraceFaults = { holdRequest: false, holdResponse: false };
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(/\/games\/ws\/machine(?:-private)?\/[^/?]+(?:\?.*)?$/, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       recordTrace(watch, 'sent', message);
