@@ -52,6 +52,7 @@ const specificFiles = [
   'scripts/kinetic-group-mobile-smoke.ts',
   'scripts/kinetic-group-remote-smoke.ts',
   'scripts/kinetic-group-replay-smoke.ts',
+  'scripts/kinetic-group-notice-smoke.ts',
 ];
 
 function sources() {

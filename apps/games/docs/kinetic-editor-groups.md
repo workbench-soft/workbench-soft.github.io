@@ -36,6 +36,10 @@ uses the existing Inspector scroll area, including compact bottom sheets. Select
 is local and transient; it does not change a blueprint, send a design edit, or
 change another player's selection.
 
+Long workbench notices remain visible in their reserved band. Tab can focus the
+notice, with an inset focus outline, and the native scrolling keys reveal any
+overflow without changing the selection or submitting an edit.
+
 ## Moving a group
 
 Drag any selected member to move the whole group. Arrow keys move the group by
@@ -143,8 +147,8 @@ translation rules remain reusable by local-workshop adapters.
 Baseline main is `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`. Local validation passes
 **287 files / 1,909 tests**, client and Worker type checks, strict lint, repository
 formatting, both architecture checks and the production build. The local Kinetic
-entry script grows from 443,015 to 451,668 bytes (+8,653, 1.95%); gzip grows from
-114,800 to 117,479 bytes (+2,679, 2.33%). No new dependency is introduced.
+entry script grows from 443,015 to 451,711 bytes (+8,696, 1.96%); gzip grows from
+114,800 to 117,513 bytes (+2,713, 2.36%). No new dependency is introduced.
 
 Focused automated checks cover canonical validation, maximum target/payload sizes,
 legacy fingerprints and caps, whole-group bounds, failed storage, actor receipts,

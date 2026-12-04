@@ -18,6 +18,10 @@
   overflow: auto;
   pointer-events: auto;
 }
+#notice:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
 @container workbench (max-width: 500px) {
   .chip {
     display: none;

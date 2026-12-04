@@ -11,6 +11,7 @@ import { groupCancelSmoke } from './kinetic-group-cancel-smoke.ts';
 import { groupMobileSmoke } from './kinetic-group-mobile-smoke.ts';
 import { groupRemoteSmoke } from './kinetic-group-remote-smoke.ts';
 import { groupReplaySmoke } from './kinetic-group-replay-smoke.ts';
+import { groupNoticeSmoke } from './kinetic-group-notice-smoke.ts';
 import { latest, watchGroup } from './kinetic-group-observer.ts';
 import { groupIds, groupShot, openGroup } from './kinetic-group-support.ts';
 
@@ -53,6 +54,7 @@ export async function groupSmoke(source: Page, peer: Page) {
     await groupMobileSmoke(b, [watches[1], watches[0]], ids);
     await groupRemoteSmoke(a, b, watches, ids);
     await groupReplaySmoke(a, watches, [ids[0], ids[2]]);
+    await groupNoticeSmoke(b, watches, [ids[0], ids[2]]);
     for (const page of [a, b]) await openGroup(page);
     await accessibilitySmoke([a, b]);
     assert.deepEqual(

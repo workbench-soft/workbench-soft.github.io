@@ -132,8 +132,8 @@ Baseline: main `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`, with Kinetic runtime
 matching published source `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`.
 Local validation passes **287 test files / 1,909 tests**, client/Worker types,
 strict lint, repository formatting, both architecture checks and the production
-build. The local entry script grows 443,015 → 451,668 bytes (+8,653, 1.95%);
-gzip grows 114,800 → 117,479 bytes (+2,679, 2.33%). No dependency is added.
+build. The local entry script grows 443,015 → 451,711 bytes (+8,696, 1.96%);
+gzip grows 114,800 → 117,513 bytes (+2,713, 2.36%). No dependency is added.
 
 The hosted browser/production runners now include native 2D/3D selection,
 all-old/all-new snapshots, one group revision, peer edit/deletion cancellation,
