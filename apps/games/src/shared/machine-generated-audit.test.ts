@@ -9,9 +9,8 @@ describe('W02 bounded generated reference audit', () => {
     await expect(auditGeneratedReferences([])).rejects.toThrow('size');
     await expect(auditGeneratedReferences([FIRST_CAMPAIGN, FIRST_CAMPAIGN])).rejects.toThrow('seeds');
     await expect(auditGeneratedReferences([-2])).rejects.toThrow('seeds');
-    await expect(
-      auditGeneratedReferences(Array.from({ length: GENERATED_AUDIT_LIMIT + 1 }, (_, i) => FIRST_CAMPAIGN + i)),
-    ).rejects.toThrow('size');
+    const oversized = Array.from({ length: GENERATED_AUDIT_LIMIT + 1 }, (_, i) => FIRST_CAMPAIGN + i);
+    await expect(auditGeneratedReferences(oversized)).rejects.toThrow('size');
     await expect(auditGeneratedReferences([FIRST_CAMPAIGN], 901)).rejects.toThrow('budget');
     const audit = await auditGeneratedReferences([FIRST_CAMPAIGN], 1);
     expect(audit.verified).toBe(0);
@@ -33,15 +32,8 @@ describe('W02 bounded generated reference audit', () => {
       const audit = await auditGeneratedReferences(seeds);
       expect(audit.results.map((row) => row.seed)).toEqual(seeds);
       const failures = audit.results.filter((row) => row.status !== 'verified');
-      console.info(
-        'KINETIC_GENERATED_AUDIT',
-        JSON.stringify({
-          namespace,
-          count,
-          verified: audit.verified,
-          failures: failures.map(({ seed, status }) => ({ seed, status })),
-        }),
-      );
+      const summary = { namespace, count, verified: audit.verified, failures };
+      console.info('KINETIC_GENERATED_AUDIT', JSON.stringify(summary));
       expect(failures).toEqual([]);
       expect(audit.verified).toBe(count);
     }, 30000);
