@@ -46,6 +46,8 @@ export async function groupMobileSmoke(page: Page, watches: GroupWatch[], ids: s
     await groupShot(page, `selection-${width}x${height}`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.studio-layout[data-layout="compact"]').waitFor();
+  await paint(page);
   await openGroup(page);
   await checkbox.focus();
   await page.setViewportSize({ width: 390, height: 360 });
