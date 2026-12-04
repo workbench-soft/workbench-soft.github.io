@@ -3,6 +3,7 @@ import { coast, projection } from './camera.ts';
 import { paintBackground } from './background.ts';
 import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
+import { paintRoleZones } from './role-zone-overlay.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -37,6 +38,7 @@ export function draw(s: EditorState, now: number) {
     s.g.translate(-480, -310);
   }
 
+  paintRoleZones(s);
   paintGoals(s);
   if (s.running) {
     const blend = 1 - Math.exp(-dt / 35);
