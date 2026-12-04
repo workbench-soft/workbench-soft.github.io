@@ -1,5 +1,8 @@
 import { openDB } from '../vendor/idb/index.js';
 import { readRecoveryDrafts } from './recovery-drafts.js';
+import { runRecoveryTransaction } from './recovery-transaction.js';
+
+export { runRecoveryTransaction } from './recovery-transaction.js';
 export { writeRecoveryProject, deleteRecoveryProject } from './recovery-drafts.js';
 
 const DATABASE = 'workbench-paint-recovery';
@@ -30,24 +33,6 @@ export function openRecoveryDatabase(onUnavailable = () => {}) {
       else resolve(db);
     }, reject);
   });
-}
-
-// A successful request alone is not a durable commit.
-export async function runRecoveryTransaction(db, mode, action) {
-  const tx = db.transaction(STORE, mode);
-  const done = tx.done;
-  try {
-    const [result] = await Promise.all([action(tx.store), done]);
-    return result;
-  } catch (error) {
-    try {
-      tx.abort();
-    } catch {
-      // The transaction may already be inactive.
-    }
-    await done.catch(() => {});
-    throw error;
-  }
 }
 
 export function listRecoveryDrafts(db, ownId) {
