@@ -58,6 +58,10 @@ import { centerTransformLayer } from './modules/transform-center-command.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
 import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
+import { registerPaintPort } from './modules/paint-port-registry.js';
+import { createSharedEditorBinding } from './modules/shared-editor-binding.js';
+import { prepareSharedSurface } from './modules/shared-editor-surface.js';
+import { projectRasterLayers } from './modules/raster-projection-surface.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { pressureSegments } from './modules/stroke-pressure.js';
 import { beginDrawingGesture } from './modules/drawing-start.js';
@@ -164,7 +168,7 @@ const editorStatus = createEditorStatus((id, message) => {
 const propertyPresentation = createPropertyPresentation((state, previous) =>
   renderNativePropertyPresentation(document, state, previous),
 );
-let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort;
+let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, sharedEditor;
 const propertyActionsPort = createPropertyActions(document);
 const advancedSettingsPort = bindAdvancedSettings(document, {
   rulersEnabled: changeRulers,
@@ -290,7 +294,17 @@ let recoveryDb,
 const recoveryView = createRecoveryView($('recoveryEnabled'), $('resetOriginal'), setRecoveryEnabled, resetOriginal);
 const blendModes = new Set(layerBlends.map((option) => option.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
-const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
+const canEdit = () => activeLayer()?.visible && !activeLayer().locked && sharedEditor?.access(tool).allowed !== false;
+function allowSharedTool(kind) {
+  const access = sharedEditor?.access(kind);
+  if (access?.allowed === false) say(access.reason || 'This action is unavailable in the shared project.');
+  return access?.allowed !== false;
+}
+function blockSharedChange() {
+  if (!sharedEditor?.active) return false;
+  say('This action is not connected to shared editing. Leave the shared project to use it locally.');
+  return true;
+}
 function newLayer(name, w = image.width, h = image.height) {
   return layerFactory.create(name, w, h);
 }
@@ -308,11 +322,17 @@ const unsavedProject = createUnsavedProjectGuard({
 });
 const { hasUnsavedChanges, confirmDiscard } = unsavedProject;
 function warnBeforeUnload(event) {
-  if (!unsavedProject.shouldWarnBeforeUnload()) return;
+  if (!sharedEditor?.active && !unsavedProject.shouldWarnBeforeUnload()) return;
   event.preventDefault();
   event.returnValue = '';
 }
 function refreshDirtyState() {
+  if (sharedEditor?.active) {
+    document.title = 'Shared project — Paint — Workbench Soft';
+    autosave.cancel();
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    return;
+  }
   const dirty = hasUnsavedChanges();
   document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
   setPropertyButton('projectSave', { title: dirty ? 'Save unsaved editable project' : 'Save editable project' });
@@ -321,6 +341,7 @@ function refreshDirtyState() {
   scheduleRecovery();
 }
 function markSaved() {
+  if (sharedEditor?.active) return;
   unsavedProject.markSaved();
   refreshDirtyState();
 }
@@ -363,6 +384,7 @@ function settleOpacity() {
   else refreshDirtyState();
 }
 function changeLayers(action) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   settleOpacity();
   const before = documentState();
@@ -402,6 +424,7 @@ function moveLayer(id, targetId) {
   });
 }
 function renameLayer() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   const layer = activeLayer();
   const generation = documentRevisions.generation;
@@ -512,6 +535,7 @@ function setLayerBlend(blend) {
   if (blendModes.has(blend)) changeLayers(() => replaceActive({ blend }));
 }
 function setLayerOpacity(percent) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject || !Number.isFinite(percent)) return;
   opacityTransaction.begin();
   replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
@@ -530,7 +554,7 @@ const layerControls = {
 };
 const releaseNativeLayerControls = bindNativeLayerControls($, layerControls);
 function saveProject() {
-  saveLayeredProject({
+  return saveLayeredProject({
     busy: () => Boolean(gesture || loadingProject),
     settleOpacity,
     encode: () => encodeProject(image.width, image.height, layers, activeId, rasterTransforms),
@@ -579,7 +603,7 @@ const autosave = createAutosaveController({
     activeId,
     past: history.past,
     next: history.next,
-    enabled: recoveryView.getSnapshot().enabled,
+    enabled: recoveryView.getSnapshot().enabled && !sharedEditor?.active,
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
@@ -631,7 +655,10 @@ async function initRecovery() {
     },
     refreshRecent: refreshRecoveryDrafts,
     previousId: () => sessionStorage.getItem('paint-recent-project'),
-    state: () => ({ hasOriginal: Boolean(originalState), busy: Boolean(gesture || loadingProject) }),
+    state: () => ({
+      hasOriginal: Boolean(originalState),
+      busy: Boolean(gesture || loadingProject || sharedEditor?.active),
+    }),
     hasRecent: recentPanel.has,
     openRecent: (id) => openProject(null, id),
     status: recoveryStatus,
@@ -640,6 +667,7 @@ async function initRecovery() {
   });
 }
 function setRecoveryEnabled(enabled) {
+  if (blockSharedChange()) return;
   changeRecoveryPreference(enabled, {
     update: (enabled) => recoveryView.update({ enabled }),
     persist: (value) => localStorage.setItem('paint-local-recovery', value),
@@ -651,6 +679,7 @@ function setRecoveryEnabled(enabled) {
   });
 }
 function resetOriginal() {
+  if (blockSharedChange()) return;
   revertToOriginal({
     original: () => originalState,
     busy: () => Boolean(gesture || loadingProject),
@@ -677,6 +706,7 @@ function decodeRecoveryState(project, draftId, pixels) {
   });
 }
 async function openProject(file, draftId = null) {
+  if (blockSharedChange()) return;
   return openLayeredProject(file, draftId, {
     busy: () => Boolean(gesture || loadingProject),
     setLoading(loading) {
@@ -712,7 +742,8 @@ async function openProject(file, draftId = null) {
   });
 }
 function refreshHistory() {
-  const { canUndo, canRedo } = history;
+  const canUndo = sharedEditor?.active ? sharedEditor.commands.canUndo() : history.canUndo;
+  const canRedo = sharedEditor?.active ? sharedEditor.commands.canRedo() : history.canRedo;
   fileCommandPort?.setHistory(canUndo, canRedo);
   if (!fileCommandPort?.isReactOwned()) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
 }
@@ -720,6 +751,10 @@ function capture() {
   return ctx.getImageData(0, 0, image.width, image.height);
 }
 function remember(before) {
+  if (sharedEditor?.active) {
+    documentRevisions.advance();
+    return;
+  }
   if (!originalState) {
     originalState = before;
     recoveryView.update({ canReset: true });
@@ -805,6 +840,7 @@ function restore(state) {
 }
 function undo() {
   if (gesture || loadingProject) return;
+  if (sharedEditor?.active) return sharedEditor.commands.undo();
   settleOpacity();
   const change = history.undo(documentState);
   if (!change) return;
@@ -814,6 +850,7 @@ function undo() {
 }
 function redo() {
   if (gesture || loadingProject) return;
+  if (sharedEditor?.active) return sharedEditor.commands.redo();
   settleOpacity();
   const change = history.redo(documentState);
   if (!change) return;
@@ -1092,6 +1129,7 @@ function updateGuide() {
 }
 function choose(t, temporary = false) {
   if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
+  if (!allowSharedTool(t)) return;
   if (!temporary) viewportMotion.stop();
   if (tool === 'inpaint' && t !== 'inpaint') {
     if (aiDialog.open && aiFloating) cancelAi();
@@ -1216,6 +1254,7 @@ function previewResize(g, p, e) {
   renderOverlay();
 }
 function placeText(p) {
+  if (blockSharedChange()) return;
   const message = advancedValue('textContent');
   if (!message.trim()) {
     $('textContent').focus();
@@ -1286,6 +1325,7 @@ function renderOverlay() {
   refreshSelectionActions();
 }
 function wand(p, mode) {
+  if (blockSharedChange()) return;
   const w = image.width,
     h = image.height;
   const bits = flood(
@@ -1388,6 +1428,7 @@ function selectExistingSmartObject(p) {
   });
 }
 function smartSelect(p, mode) {
+  if (blockSharedChange()) return;
   return selectSmartPoint(p, mode, {
     size: () => image,
     selectExisting: selectExistingSmartObject,
@@ -1438,6 +1479,7 @@ function extractSelection(cut) {
   );
 }
 function liftSelection(cut) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   let extracted;
   try {
@@ -1461,6 +1503,7 @@ function textCanvas(metadata) {
   return renderTextSurface(metadata, image.width, image.height, makeCanvas, textFont, textBounds.remember);
 }
 async function editText(create) {
+  if (blockSharedChange()) return;
   await editTextLayer(create, {
     busy: () => Boolean(gesture || loadingProject),
     canEdit,
@@ -1519,6 +1562,7 @@ const transformSources = {
   say,
 };
 function startTransform(e, p, target = e.target) {
+  if (blockSharedChange()) return;
   const corner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
   const next = beginPointerTransform(
     {
@@ -1583,6 +1627,7 @@ function moveTransform(g, p, preserve, bypass) {
   });
 }
 function moveKeyboard(e) {
+  if (sharedEditor?.active) return false;
   return transformKeyboardCommand(
     e,
     {
@@ -1610,6 +1655,7 @@ function runKeyboardTransform(g, end) {
   });
 }
 function centerMoveLayer() {
+  if (blockSharedChange()) return;
   centerTransformLayer(
     { tool, gesture: Boolean(gesture), loading: loadingProject, width: image.width, height: image.height },
     transformSources,
@@ -1654,6 +1700,7 @@ function freehandStroke(a, b, g, pressure = g.pressure) {
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function applyPointTool(p) {
+  if (!allowSharedTool(tool)) return;
   runPointTool(
     { tool, x: p.x, y: p.y, width: image.width, height: image.height },
     {
@@ -1696,8 +1743,10 @@ function applyPointTool(p) {
       },
     },
   );
+  sharedEditor?.flush();
 }
 function startDrawing(p, e, axis, mode) {
+  if (!allowSharedTool(tool)) return;
   beginDrawingGesture(
     tool,
     p,
@@ -1738,6 +1787,7 @@ function startDrawing(p, e, axis, mode) {
   );
 }
 function startMaskInput(e, p, corner) {
+  if (blockSharedChange()) return;
   beginMaskInput(e, p, corner, {
     editable: canEdit,
     generating: () => Boolean(aiRequest),
@@ -1758,6 +1808,7 @@ function startMaskInput(e, p, corner) {
   });
 }
 function start(e) {
+  if (!space && e.button !== 1 && stage.contains(e.target) && !allowSharedTool(tool)) return;
   beginEditorGesture(e, {
     read: () => ({
       busy: Boolean(gesture),
@@ -1890,6 +1941,7 @@ function queueGestureMove(e) {
 function finish(e, cancel = false) {
   finishGesture(e, cancel);
   syncTemporaryTool();
+  sharedEditor?.flush();
 }
 function finishGesture(e, cancel = false) {
   completeGesture(e, cancel, {
@@ -2054,9 +2106,11 @@ stage.addEventListener('pointerleave', () => {
 });
 function cancelNavigation() {
   cancelPointerSession(pointerSessionPorts);
+  sharedEditor?.flush();
 }
 function endPointer(e, cancel = false) {
   endPointerSession(e, cancel, pointerSessionPorts);
+  sharedEditor?.flush();
 }
 viewport.addEventListener('pointerup', (e) => {
   endPointer(e);
@@ -2072,6 +2126,7 @@ viewport.addEventListener('lostpointercapture', (e) => {
 });
 viewport.addEventListener('contextmenu', (e) => e.preventDefault());
 function deleteSelection() {
+  if (blockSharedChange()) return;
   if (tool === 'inpaint') {
     clearMask();
     return;
@@ -2093,6 +2148,7 @@ function deleteSelection() {
   renderLayers();
 }
 function selectAll() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   applySelection((c) => {
     c.fillStyle = '#fff';
@@ -2100,6 +2156,7 @@ function selectAll() {
   }, 'replace');
 }
 function invert() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   smartSelectionLayer = null;
   smartPickedLayer = null;
@@ -2114,6 +2171,7 @@ function invert() {
   renderOverlay();
 }
 function openFile(file, asLayer = false) {
+  if (blockSharedChange()) return;
   void importImageFile(file, asLayer, {
     busy: () => Boolean(gesture || loadingProject),
     generation: () => documentRevisions.generation,
@@ -2146,6 +2204,7 @@ function openFile(file, asLayer = false) {
   });
 }
 async function newImage() {
+  if (blockSharedChange()) return;
   return createBlankImage({
     busy: () => Boolean(gesture || loadingProject),
     generation: () => documentRevisions.generation,
@@ -2192,6 +2251,7 @@ async function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 
   return crop;
 }
 function openAi(floating = false) {
+  if (blockSharedChange()) return;
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
   if (!canEdit()) {
     say('Select a visible, unlocked layer to edit.');
@@ -2272,6 +2332,7 @@ nativeAiDialog?.addEventListener(
   { signal: nativeAiEvents.signal },
 );
 function generateInpaint() {
+  if (blockSharedChange()) return;
   const form = aiFormState.getSnapshot();
   return runInpaint(
     { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
@@ -2484,6 +2545,7 @@ function closeUpscale() {
   upscaleDialog.close();
 }
 function openUpscale() {
+  if (blockSharedChange()) return;
   if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
   settleOpacity();
   space = false;
@@ -2524,6 +2586,7 @@ function saveUpscale() {
   }, 'image/png');
 }
 function useUpscale() {
+  if (blockSharedChange()) return;
   const canvas = upscaleResultView.getSnapshot().result;
   if (!canvas || canvas.width * canvas.height > maxPixels) return;
   if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
@@ -2563,6 +2626,7 @@ async function upscaleWithSeedVR2() {
   );
 }
 async function startUpscale() {
+  if (blockSharedChange()) return;
   const settings = upscaleSettings.getSnapshot();
   if (upscaleJobs.busy() || modelDownload || settings.startDisabled) return;
   if (settings.model === 'seedvr2') {
@@ -2834,7 +2898,7 @@ ctx.fillRect(0, 0, image.width, image.height);
 renderDocument();
 renderLayers(true);
 choose('brush');
-initRecovery();
+const recoveryStartup = initRecovery();
 fileCommandPort = publishFileCommandPort(
   document,
   {
@@ -2917,3 +2981,99 @@ viewportCommandPort = publishViewportPort(
   wheelMode,
   releaseNativeViewport,
 );
+sharedEditor = createSharedEditorBinding({
+  busy: () =>
+    Boolean(gesture || touches.size || loadingProject || opacityTransaction.pending || smartPending || aiRequest),
+  canAttach: () =>
+    !aiDialog.open && !upscaleDialog.open && !exporter.isOpen() && (!hasUnsavedChanges() || recoveryIsCurrent()),
+  async prepareLocal() {
+    await recoveryStartup;
+    if (hasUnsavedChanges() && !recoveryIsCurrent()) {
+      await flushRecovery(true);
+      if (hasUnsavedChanges() && !recoveryIsCurrent())
+        throw new Error('Save your local project before joining. Its recovery checkpoint could not be saved.');
+    }
+  },
+  exportProject() {
+    if (!saveProject()) throw new Error('Could not export the shared project.');
+  },
+  prepare: (shared) => prepareSharedSurface(shared, newLayer, blendModes),
+  capture: () => ({
+    state: documentState(),
+    tool,
+    lastNonMoveTool,
+    zoom,
+    viewX,
+    viewY,
+    fitMode,
+    selected,
+    selectionBounds,
+    selection: selected ? mc.getImageData(0, 0, mask.width, mask.height) : null,
+    source,
+    sampling,
+    smartSelectionLayer,
+    smartPickedLayer,
+  }),
+  enter(state) {
+    autosave.cancel();
+    documentRevisions.reset();
+    clearMask();
+    resetCloneState();
+    setAltHeld(false);
+    altReturnTool = null;
+    restore(state);
+    choose(sharedEditor.access('brush').allowed ? 'brush' : 'hand');
+    recoveryStatus('Shared artwork is separate from local project recovery. Export a project copy to keep it.');
+  },
+  restore(local) {
+    documentRevisions.reset();
+    clearMask();
+    restore(local.state);
+    ({
+      zoom,
+      viewX,
+      viewY,
+      fitMode,
+      lastNonMoveTool,
+      selected,
+      selectionBounds,
+      source,
+      sampling,
+      smartSelectionLayer,
+      smartPickedLayer,
+    } = local);
+    if (local.selection) mc.putImageData(local.selection, 0, 0);
+    choose(local.tool);
+    sampling = local.sampling;
+    lastNonMoveTool = local.lastNonMoveTool;
+    refreshCloneIndicators();
+    scheduleView();
+    renderOverlay();
+    refreshDirtyState();
+    recoveryStatus('Local project restored with its edit history.');
+    stage.focus({ preventScroll: true });
+  },
+  apply(updates) {
+    const projected = projectRasterLayers(layers, updates, image.width, image.height, makeCanvas, retainedBounds);
+    if (!projected.dirty) return;
+    layers = projected.layers;
+    bindActive();
+    documentRevisions.advance();
+    renderDocument(projected.dirty);
+    renderLayers();
+    renderOverlay();
+  },
+  cancel: cancelNavigation,
+  refresh() {
+    if (sharedEditor.active && !sharedEditor.access(tool).allowed) {
+      cancelNavigation();
+      setAltHeld(false);
+      altReturnTool = null;
+      choose('hand');
+    }
+    refreshHistory();
+    renderLayers();
+    updateGuide();
+  },
+});
+registerPaintPort(document, 'collaboration-editor', sharedEditor.port);

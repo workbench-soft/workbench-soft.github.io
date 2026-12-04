@@ -52,13 +52,15 @@ type SavePorts = {
 };
 
 export function saveLayeredProject(ports: SavePorts) {
-  if (ports.busy()) return;
+  if (ports.busy()) return false;
   ports.settleOpacity();
   try {
     ports.download(JSON.stringify(ports.encode()));
     ports.markSaved();
     ports.say('Layered project saved.');
+    return true;
   } catch {
     ports.say('Could not save the layered project.');
+    return false;
   }
 }
