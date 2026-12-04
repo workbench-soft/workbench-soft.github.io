@@ -1,3 +1,4 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
@@ -84,7 +85,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);
   if (dragged) paintSnap(s, placementSnap(s, dragged));
-  if (s.ghost && s.placement && !s.running) {
+  if (s.ghost && s.placement && canEditScene(s)) {
     const preview = { id: '', kind: s.placement, ...s.ghost, a: defaultOrientation(s.placement) };
     const position = placementSnap(s, preview);
     shape(s, { ...preview, x: position.x, y: position.y }, 0.55);

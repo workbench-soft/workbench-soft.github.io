@@ -22,6 +22,7 @@ import { weldSmoke } from './kinetic-weld-smoke.ts';
 import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
 
@@ -44,6 +45,7 @@ try {
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
+  await runControlSmoke(a);
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
   const partId = await initialPlacementSmoke(a, b);
   await selectionSmoke(a, b, partId);

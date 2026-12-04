@@ -1,91 +1,20 @@
-import * as Y from 'yjs';
 import { vi, expect } from 'vitest';
 import type { State } from '../../../apps/paint/src/protocol';
 import { createRoomApi } from './room-api';
-import { encodeRoomBytes } from './room-bytes';
 import { createRoomSession } from './room-session';
 import type { RoomStorage, StoredRoom } from './room-storage-types';
-import type { RoomSessionOptions, RoomSocket } from './room-session-types';
+import type { RoomSocket } from './room-session-types';
 import { sharedFixtureDocument } from './editor-connection-fixture';
+import { roomSessionTestState, type RoomSessionFixtureOptions } from './room-session-state-fixture';
+import { TestRoomSocket } from './room-session-socket-fixture';
+export { memberId, peerId, unknownId } from './room-session-state-fixture';
+export { deferred, TestRoomSocket, ack } from './room-session-socket-fixture';
 
-export const memberId = '00000000-0000-4000-8000-000000000001';
-export const peerId = '00000000-0000-4000-8000-000000000002';
-export const unknownId = '00000000-0000-4000-8000-000000000099';
-export function deferred<T = void>() {
-  let resolve!: (value: T | PromiseLike<T>) => void, reject!: (error: unknown) => void;
-  const promise = new Promise<T>((yes, no) => {
-    resolve = yes;
-    reject = no;
-  });
-  return { promise, resolve, reject };
-}
-export class TestRoomSocket extends EventTarget {
-  readyState = 0;
-  bufferedAmount = 0;
-  protocol = 'paint.v1';
-  sent: Record<string, unknown>[] = [];
-  close = vi.fn(() => {
-    this.readyState = 3;
-  });
-  send(raw: string) {
-    if (this.readyState !== 1) throw new Error('Socket is closed');
-    this.sent.push(JSON.parse(raw));
-  }
-  open() {
-    this.readyState = 1;
-    this.dispatchEvent(new Event('open'));
-  }
-  receive(value: unknown) {
-    this.dispatchEvent(
-      new MessageEvent('message', { data: typeof value === 'string' ? value : JSON.stringify(value) }),
-    );
-  }
-  remoteClose(code = 1006) {
-    this.readyState = 3;
-    this.dispatchEvent(Object.assign(new Event('close'), { code }));
-  }
-  commits() {
-    return this.sent.filter((value) => value.type === 'commit');
-  }
-}
-export function roomSessionFixture(
-  settings: {
-    record?: Partial<StoredRoom>;
-    state?: Partial<State>;
-    options?: Partial<RoomSessionOptions>;
-    doc?: Y.Doc;
-  } = {},
-) {
+export function roomSessionFixture(settings: RoomSessionFixtureOptions = {}) {
   const doc = settings.doc ?? sharedFixtureDocument();
-  let state: State = {
-    v: 1,
-    type: 'state',
-    room: 'a'.repeat(32),
-    name: 'Private room',
-    member: { id: memberId, role: 'editor', expiresAt: Date.now() + 3_600_000 },
-    revision: 1,
-    documentVersion: 1,
-    update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
-    durable: true,
-    participants: [],
-    ...settings.state,
-  };
-  const record: StoredRoom = {
-    id: 'cached-room',
-    origin: 'http://127.0.0.1:8787',
-    room: state.room,
-    token: 'b'.repeat(64),
-    name: state.name,
-    identity: { name: 'Artist', color: '#123456' },
-    member: state.member,
-    initialized: true,
-    revision: state.revision,
-    document: Y.encodeStateAsUpdate(doc),
-    pending: [],
-    active: true,
-    updatedAt: Date.now(),
-    ...settings.record,
-  };
+  const seed = roomSessionTestState(doc, settings);
+  let state = seed.state;
+  const record = seed.record;
   const saves: StoredRoom[] = [];
   const storage = {
     save: vi.fn<RoomStorage['save']>(async (value) => {
@@ -157,4 +86,3 @@ export function roomSessionFixture(
     },
   };
 }
-export const ack = (id: string, revision: number) => ({ v: 1, type: 'ack', id, revision, durable: true });

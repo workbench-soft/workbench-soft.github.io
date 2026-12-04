@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { SharedRecovery, SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedRecoveryRows } from './SharedRecoveryRows';
 import { useSharedRoomAction } from './use-shared-room-action';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedRecoveryPanel({
   port,
@@ -22,8 +23,17 @@ export function SharedRecoveryPanel({
   useEffect(() => {
     void refresh();
   }, [refresh]);
-  async function open(id: string, cached: boolean) {
-    const operation = cached ? port.recover : port.resume;
+  async function open(id: string, cached: boolean | 'current' | 'candidate' | 'retry') {
+    const operation =
+      cached === 'current'
+        ? port.openCurrent
+        : cached === 'candidate'
+          ? port.recoverGenerationDraft
+          : cached === 'retry'
+            ? port.retryGeneration
+            : cached
+              ? port.recover
+              : port.resume;
     if (!operation) return;
     const result = await action.run(() => operation(id));
     if (result) close();
@@ -33,6 +43,11 @@ export function SharedRecoveryPanel({
     const result = await action.run(() => port.forget!(id));
     if (result) setItems((previous) => previous?.filter((item) => item.id !== id) ?? null);
   }
+  async function discard(id: string) {
+    if (!port.discardGenerationDraft) return;
+    const result = await action.run(() => port.discardGenerationDraft!(id));
+    if (result) await refresh();
+  }
   const pending = busy || action.busy;
   return (
     <section aria-label="Saved shared projects" aria-busy={pending}>
@@ -40,17 +55,15 @@ export function SharedRecoveryPanel({
         Opening a cached copy is read only and sends no artwork to the service. Reconnecting checks your access and can
         send pending changes.
       </p>
-      <button type="button" disabled={pending} onClick={() => void refresh()}>
+      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void refresh()}>
         Refresh saved projects
       </button>
       {!items && !action.error && <p role="status">Loading saved shared projects…</p>}
       {items?.length === 0 && <p>No shared projects are saved on this device.</p>}
-      {items && <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} />}
-      {action.error && (
-        <p role="alert" className="paint-form-error">
-          {action.error}
-        </p>
+      {items && (
+        <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} discard={discard} />
       )}
+      <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
         <button type="button" disabled={pending} onClick={close}>
           Close

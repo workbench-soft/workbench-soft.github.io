@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 
@@ -21,6 +22,7 @@ try {
   await connected(a);
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await connected(b);
+  await runControlSmoke(a);
   await editorSmoke(a, b);
   await verifyProductionRelease(sourceSha);
   console.log(
@@ -30,6 +32,7 @@ try {
         sourceSha,
         origin,
         passed: [
+          'atomic Run/Pause/Step/rate controls, pending guards and exact durable recovery',
           'camera and touch',
           'mechanical placement and drag',
           'peer coordinates',

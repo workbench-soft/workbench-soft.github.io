@@ -2,5 +2,5 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react" },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "memories-mobile", "apps"]
+  "exclude": ["dist", "dist-paint", "memories-mobile", "apps", "public/paint/editor-engine.js"]
 }

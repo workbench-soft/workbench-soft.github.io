@@ -3,6 +3,7 @@ import type { SaveStatus } from './save-status.ts';
 import { selectionCount } from './selection-state.ts';
 import type { PortContext } from './port-authoring-state.ts';
 import { supportsVersionedEdits } from './revision-sync.ts';
+import { canEditScene } from './scene-edit-guard.ts';
 
 export type ConnectionState = PortContext &
   Pick<EditorState, 'connected' | 'running' | 'member'> &
@@ -16,6 +17,7 @@ export function portUnavailable(s: ConnectionState, status?: SaveStatus) {
   if (!s.connected) return 'Reconnect before changing connections.';
   if (s.member?.role === 'viewer') return 'View-only participants can inspect ports but cannot change connections.';
   if (s.running || (s.phase && s.phase !== 'edit')) return 'Reset the simulation before changing connections.';
+  if (!canEditScene(s)) return 'Resolve the pending simulation control before changing connections.';
   if (s.localSend && status !== 'local-saved')
     return status === 'local-saving'
       ? 'Wait for the local project to finish saving.'

@@ -55,6 +55,7 @@
 .shared-room-dialog .shared-consent {
   flex-direction: row;
   align-items: flex-start;
+  justify-content: flex-start;
 }
 .shared-room-dialog .shared-consent input {
   width: auto;

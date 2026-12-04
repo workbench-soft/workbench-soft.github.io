@@ -6,6 +6,7 @@ import { rememberSaveStatus } from './save-status-state.ts';
 import { portPart, portState } from './port-authoring-test-support.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { beginPortConnection, choosePort } from './port-authoring-state.ts';
+import { runClient } from './run-control-state.ts';
 
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
@@ -48,12 +49,14 @@ describe('port action context and transport', () => {
   );
 
   it('rechecks pending, offline, role and group state at the command boundary', () => {
-    for (const mode of ['pending', 'offline', 'viewer', 'group']) {
+    for (const mode of ['pending', 'offline', 'viewer', 'group', 'run-pending', 'run-error']) {
       const s = state();
       if (mode === 'pending') rememberSaveStatus(s, 'waiting');
       if (mode === 'offline') s.connected = false;
       if (mode === 'viewer') s.member = { role: 'viewer' } as EditorState['member'];
       if (mode === 'group') Object.assign(s, { selectedIds: new Set(['input', 'output']) });
+      if (mode === 'run-pending') runClient(s).status = 'pending';
+      if (mode === 'run-error') runClient(s).status = 'error';
       connectPart(s, s.selected);
       expect(s.send).not.toHaveBeenCalled();
       expect(s.firstLink).toBe('input');

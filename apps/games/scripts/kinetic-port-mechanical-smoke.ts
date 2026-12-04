@@ -21,6 +21,8 @@ export async function portMechanicalSmoke(a: Page, b: Page, watches: HistoryWatc
   assert.equal(await a.locator('#snap-connection').evaluate((node) => node === document.activeElement), true);
   await historyReverse(a, watches, 'undo', before);
   await historyReverse(a, watches, 'redo', expected);
+  await portStart(a, ids.gear, 'axle');
+  await portDestination(a, ids.pinion, 'axle');
   await portShot(a, 'gear-snapped-preview');
   const gear = await portCommit(a, watches);
   assert.equal(gear.link.type, 'gear');

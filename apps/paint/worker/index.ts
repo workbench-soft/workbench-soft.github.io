@@ -43,15 +43,16 @@ export default {
         const action = url.pathname.slice(('/v1/rooms/' + room).length);
         const readsJson =
           (request.method === 'POST' &&
-            ['/join', '/initialize', '/commits', '/checkpoint', '/invites'].includes(action)) ||
+            ['/join', '/initialize', '/commits', '/checkpoint', '/invites', '/generations'].includes(action)) ||
           (request.method === 'PATCH' && action.startsWith('/members/')) ||
-          (request.method === 'DELETE' && !action);
+          (request.method === 'DELETE' && (!action || action.startsWith('/generations/')));
         if (readsJson) {
-          const maximum = url.pathname.endsWith('/initialize')
-            ? Math.ceil(limits.documentBytes / 3) * 4 + 1024
-            : url.pathname.endsWith('/commits')
-              ? Math.ceil(limits.updateBytes / 3) * 4 + 1024
-              : 4096;
+          const maximum =
+            url.pathname.endsWith('/initialize') || (action === '/generations' && request.method === 'POST')
+              ? Math.ceil(limits.documentBytes / 3) * 4 + 1024
+              : url.pathname.endsWith('/commits')
+                ? Math.ceil(limits.updateBytes / 3) * 4 + 1024
+                : 4096;
           const body = await jsonBody(request, maximum);
           const headers = new Headers(request.headers);
           headers.delete('Content-Length');

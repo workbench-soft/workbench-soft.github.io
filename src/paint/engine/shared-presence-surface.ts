@@ -52,6 +52,7 @@ export function createSharedPresenceSurface(options: Options) {
   return {
     port,
     sample: input.sample,
+    setSelection: input.setSelection,
     end: input.end,
     clear: input.clearLocal,
     refresh,

@@ -10,6 +10,7 @@ type Layer = {
   opacity: number;
   blend: string;
   sharedAsset?: string | null;
+  sharedOrder?: number;
 };
 
 // Metadata changes retain raster surfaces and local layer identities. Validate
@@ -42,16 +43,25 @@ export function projectSharedLayerMetadata<L extends Layer>(
     )
       throw new TypeError('Invalid shared layer metadata.');
     seen.add(value.id);
-    const { name, visible, locked, opacity, blend } = value;
+    const { name, visible, locked, opacity, blend, order } = value;
     if (
       layer.name === name &&
       layer.visible === visible &&
       layer.locked === locked &&
       layer.opacity === opacity &&
-      layer.blend === blend
+      layer.blend === blend &&
+      (layer.sharedOrder === undefined || layer.sharedOrder === order)
     )
       return layer;
-    return { ...layer, name, visible, locked, opacity, blend };
+    return {
+      ...layer,
+      name,
+      visible,
+      locked,
+      opacity,
+      blend,
+      ...(layer.sharedOrder === undefined ? {} : { sharedOrder: order }),
+    };
   });
   return next.every((layer, index) => layer === current[index]) ? current : next;
 }

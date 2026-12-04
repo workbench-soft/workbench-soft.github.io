@@ -3,6 +3,7 @@ import type { SharedRoomControlsPort } from '../collaboration/shared-room-types'
 import { SharedInviteLink } from './SharedInviteLink';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedInvites } from './use-shared-invites';
+import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedInviteManager({ port, busy }: { port: SharedRoomControlsPort; busy: boolean }) {
   const state = useSharedInvites(port);
@@ -35,7 +36,7 @@ export function SharedInviteManager({ port, busy }: { port: SharedRoomControlsPo
       </div>
       {state.created && <SharedInviteLink key={state.created.id} invite={state.created} />}
       <h3>Unused invitations</h3>
-      <button type="button" disabled={pending} onClick={() => void state.refresh()}>
+      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void state.refresh()}>
         Refresh invitations
       </button>
       {state.invites?.length === 0 && <p>No unused invitations.</p>}
@@ -57,11 +58,7 @@ export function SharedInviteManager({ port, busy }: { port: SharedRoomControlsPo
           </li>
         ))}
       </ul>
-      {state.error && (
-        <p role="alert" className="paint-form-error">
-          {state.error}
-        </p>
-      )}
+      <SharedRoomActionError error={state.error} />
     </section>
   );
 }

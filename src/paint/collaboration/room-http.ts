@@ -21,13 +21,16 @@ export function createRoomHttp(options: RoomHttpOptions = {}) {
     credential: RoomCredential | undefined,
     headers: Record<string, string>,
     accept: (response: Response) => Promise<T>,
+    requestSignal?: AbortSignal,
   ) {
     if (!/^\/rooms(?:\/[a-zA-Z0-9/-]+)?$/.test(route)) throw new SharedRoomFailure('operation');
     const abort = new AbortController();
     const cancel = () => abort.abort();
     const timer = setTimeout(cancel, 120_000);
     options.signal?.addEventListener('abort', cancel, { once: true });
+    requestSignal?.addEventListener('abort', cancel, { once: true });
     if (options.signal?.aborted) cancel();
+    if (requestSignal?.aborted) cancel();
     try {
       let response: Response;
       try {
@@ -42,6 +45,7 @@ export function createRoomHttp(options: RoomHttpOptions = {}) {
           headers: { ...headers, ...(credential ? { Authorization: 'Bearer ' + credential.token } : {}) },
         });
       } catch {
+        requestSignal?.throwIfAborted();
         throw new SharedRoomFailure('network');
       }
       if (!response.ok) {
@@ -59,6 +63,7 @@ export function createRoomHttp(options: RoomHttpOptions = {}) {
     } finally {
       clearTimeout(timer);
       options.signal?.removeEventListener('abort', cancel);
+      requestSignal?.removeEventListener('abort', cancel);
     }
   }
   async function read(response: Response, max: number) {

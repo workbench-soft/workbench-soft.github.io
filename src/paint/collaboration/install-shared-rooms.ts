@@ -3,7 +3,8 @@ import { captureRoomInvitation } from './room-invitation';
 import { createRoomControlsState } from './room-controls-state';
 import { sharedRoomErrorCode } from './shared-room-errors';
 import { SharedRoomFailure } from './room-api';
-import type { SharedRoomControlsPort } from './shared-room-types';
+import { forwardRoomControls } from './room-controls-forwarding';
+import type { RoomControlsInvocation } from './room-controls-forwarding';
 import type { SharedRoomCoordinator } from './room-coordinator';
 
 const key = Symbol.for('workbench-soft.paint.shared-room-installation.v1');
@@ -44,33 +45,14 @@ export function installSharedRooms(
         if (!disposed) state.update({ error: sharedRoomErrorCode(error) });
         throw error;
       }));
-  const invoke = async <K extends Exclude<keyof SharedRoomControlsPort, 'subscribe' | 'getSnapshot'>>(
-    name: K,
-    ...args: Parameters<NonNullable<SharedRoomControlsPort[K]>>
-  ): Promise<Awaited<ReturnType<NonNullable<SharedRoomControlsPort[K]>>>> => {
+  const invoke: RoomControlsInvocation = async (name, ...args) => {
     if (disposed) throw new SharedRoomFailure('operation');
     const { port } = await load();
     const action = port[name] as (...values: unknown[]) => Promise<never>;
+    if (typeof action !== 'function') throw new SharedRoomFailure('operation');
     return action(...args);
   };
-  const port: SharedRoomControlsPort = {
-    getSnapshot: () => (disposed ? null : state.getSnapshot()),
-    subscribe: state.subscribe,
-    preview: () => invoke('preview'),
-    create: (input) => invoke('create', input),
-    join: (invitation, identity) => invoke('join', invitation, identity),
-    members: () => invoke('members'),
-    invites: () => invoke('invites'),
-    invite: (role, expiry) => invoke('invite', role, expiry),
-    updateMember: (id, role) => invoke('updateMember', id, role),
-    revokeMember: (id) => invoke('revokeMember', id),
-    revokeInvite: (id) => invoke('revokeInvite', id),
-    reconnect: () => invoke('reconnect'),
-    recoveries: () => invoke('recoveries'),
-    resume: (id) => invoke('resume', id),
-    recover: (id) => invoke('recover', id),
-    forget: (id) => invoke('forget', id),
-  };
+  const port = forwardRoomControls(state, () => !disposed, invoke);
   const unregister = registerSharedRoomControls(target, port);
   const installation: Installation = {
     async dispose() {

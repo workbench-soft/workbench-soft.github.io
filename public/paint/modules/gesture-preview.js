@@ -6,6 +6,9 @@ export function renderGesturePreview(g, ports) {
     ports.renderOverlay();
     return;
   }
+  renderDrawingPreview(g, ports);
+}
+export function renderDrawingPreview(g, ports) {
   if (ports.isSelection(g.kind)) {
     ports.renderOverlay();
     const oc = ports.overlay;

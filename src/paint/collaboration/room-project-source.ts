@@ -7,12 +7,15 @@ import { sha256 } from './room-bytes';
 import { validateRoomDocument } from './room-load-document';
 import type { ShareSource } from './share-source-types';
 import type { StoredRoomAsset } from './room-storage-types';
+import { captureRoomSourceV2 } from './room-project-source-v2';
 
-export async function captureRoomSource(source: ShareSource, roomId: string) {
+export async function captureRoomSource(source: ShareSource, roomId: string, documentVersion: 1 | 2 = 1) {
+  if (documentVersion === 2) return captureRoomSourceV2(source, roomId);
   const header = validateHeader({ version: 1, width: source.width, height: source.height });
   if (!Array.isArray(source.layers) || !source.layers.length || source.layers.length > layerCapacity(header))
     throw new SharedRoomFailure('limit');
   const layers = source.layers.map((layer) => {
+    if (layer.object != null) throw new SharedRoomFailure('operation');
     const properties = validateProperties(layer);
     if (
       !(layer.pixels instanceof Uint8ClampedArray) ||

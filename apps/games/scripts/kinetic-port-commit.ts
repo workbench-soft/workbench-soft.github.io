@@ -7,6 +7,8 @@ import { portFocus, type PortInput } from './kinetic-port-support.ts';
 export const portTimings: { operation: string; milliseconds: number }[] = [];
 
 export async function portCommit(page: Page, watches: HistoryWatch[], input: PortInput = 'keyboard') {
+  assert.equal((await page.locator('#connect-selected').textContent())?.trim(), 'Connect to first part');
+  assert.equal(await page.locator('#connect-selected').isDisabled(), false, 'Both compatible endpoints are staged');
   let start = 0;
   const result = await historyCommit(
     page,

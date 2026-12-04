@@ -129,6 +129,11 @@ room to perform selection edits.
 
 ## Verification and measured cost
 
+PR #811 is merged and verified as release `881da56d3f39ead568f0b4f9a8b598a532807bc2`.
+The [release report](../../../specs/kinetic-studio/evidence/w07-fragments-881da56d.json)
+records final-head CI, the actual deployment, matching-source production checks,
+downloaded artifact hashes, reviewed screenshots and the parsed 100-part export.
+
 The automated checks cover canonical clipboard decoding, fresh identities,
 internal/external links, exact stored properties, aggregate admission, stale
 bases, phase/authentication, transactional failure, restart/receipt replay,
