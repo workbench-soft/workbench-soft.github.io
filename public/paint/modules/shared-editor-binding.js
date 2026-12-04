@@ -2,6 +2,7 @@
 export function createSharedEditorBinding(ports) {
   let binding = null;
   const port = {
+    ...(ports.updateLayers ? { layerMetadata: true } : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
@@ -27,6 +28,15 @@ export function createSharedEditorBinding(ports) {
           if (binding !== current) throw new Error('Shared editor attachment has ended.');
           if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared changes.');
           ports.apply(updates);
+        },
+        updateLayers(layers) {
+          if (binding !== current) throw new Error('Shared editor attachment has ended.');
+          if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared layers.');
+          if (!ports.updateLayers) throw new Error('Shared layer metadata is unavailable.');
+          ports.updateLayers(layers);
+        },
+        cancelRestrictedGesture(layers) {
+          if (binding === current) ports.cancelRestrictedGesture?.(layers);
         },
         refresh() {
           if (binding === current) ports.refresh();

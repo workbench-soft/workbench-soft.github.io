@@ -12,4 +12,8 @@ export type SharedEditorConnectionOptions = {
   readBase: (layerId: string, region: DirtyRegion) => Uint8ClampedArray;
   onError: (error: unknown) => void;
   status?: Partial<EditorStatusSnapshot>;
+  statusSource?: {
+    getSnapshot: () => Partial<EditorStatusSnapshot>;
+    subscribe: (listener: () => void) => () => void;
+  };
 };

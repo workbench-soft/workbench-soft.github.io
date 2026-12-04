@@ -1,8 +1,16 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { editorSaveMessage, editorStatusErrors, needsLeaveConfirmation } from '../collaboration/editor-status-model';
 import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/editor-status-types';
 
-export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
+export function SharedProjectPanel({
+  state,
+  port,
+  participants,
+}: {
+  state: EditorStatusSnapshot;
+  port: EditorStatusPort;
+  participants?: ReactNode;
+}) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -32,6 +40,7 @@ export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapsho
         {state.localReady ? 'Local shared-project storage is ready.' : 'Local shared-project storage is not confirmed.'}
       </p>
       {state.error && <p role="alert">{editorStatusErrors[state.error]}</p>}
+      {participants}
       {state.role === 'viewer' && <p>You can view and export this project. Drawing and changes are disabled.</p>}
       {state.role !== 'viewer' && (
         <p>Shared drawing supports brushes, pencil, eraser, shapes and fill. Other editing tools are unavailable.</p>

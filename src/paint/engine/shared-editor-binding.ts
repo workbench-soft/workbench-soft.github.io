@@ -4,6 +4,7 @@ import type {
   SharedEditorPort,
   SharedProjection,
 } from '../collaboration/editor-port';
+import type { SharedLayer } from '../collaboration/layer-metadata';
 
 type Ports<Local, Prepared> = {
   busy: () => boolean;
@@ -14,6 +15,8 @@ type Ports<Local, Prepared> = {
   enter: (document: Prepared) => void;
   restore: (local: Local) => void;
   apply: (updates: readonly SharedProjection[]) => void;
+  updateLayers?: (layers: readonly SharedLayer[]) => void;
+  cancelRestrictedGesture?: (layers: readonly SharedLayer[]) => void;
   cancel: () => void;
   refresh: () => void;
   exportProject: () => void;
@@ -24,6 +27,7 @@ type Ports<Local, Prepared> = {
 export function createSharedEditorBinding<Local, Prepared>(ports: Ports<Local, Prepared>) {
   let binding: { local: Local; commands: SharedEditorCommands } | null = null;
   const port: SharedEditorPort = {
+    ...(ports.updateLayers ? { layerMetadata: true as const } : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
@@ -49,6 +53,15 @@ export function createSharedEditorBinding<Local, Prepared>(ports: Ports<Local, P
           if (binding !== current) throw new Error('Shared editor attachment has ended.');
           if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared changes.');
           ports.apply(updates);
+        },
+        updateLayers(layers) {
+          if (binding !== current) throw new Error('Shared editor attachment has ended.');
+          if (ports.busy()) throw new Error('Wait for the current gesture before projecting shared layers.');
+          if (!ports.updateLayers) throw new Error('Shared layer metadata is unavailable.');
+          ports.updateLayers(layers);
+        },
+        cancelRestrictedGesture(layers) {
+          if (binding === current) ports.cancelRestrictedGesture?.(layers);
         },
         refresh() {
           if (binding === current) ports.refresh();

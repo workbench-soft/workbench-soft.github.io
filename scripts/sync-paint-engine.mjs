@@ -2,8 +2,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import ts from 'typescript';
 
 for (const module of [
+  'share-source',
   'shared-editor-binding',
   'shared-editor-surface',
+  'shared-presence-input',
+  'shared-presence-render',
+  'shared-presence-surface',
+  'shared-layer-projection',
   'unsaved-project-guard',
   'autosave-checkpoint',
   'autosave-record',

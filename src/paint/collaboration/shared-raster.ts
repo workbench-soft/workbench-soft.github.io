@@ -1,6 +1,7 @@
 import * as Y from 'yjs';
 import { unionRegion, type DirtyRegion } from '../engine/dirty-region';
 import { replayRasterPatches, validateRasterPatch } from '../../../public/paint/modules/collaboration-raster.js';
+import { createSharedHistory, type SharedHistory } from './shared-history';
 
 export type RasterPatch = { pixelCount: number; runs: { start: number; rgba: Uint8Array }[] };
 type Operation = { layerId: string; patch: RasterPatch };
@@ -23,15 +24,15 @@ function copyPatch(patch: RasterPatch): RasterPatch {
 }
 
 // Yjs owns ordering and convergence. The renderer owns pixels; the UI owns neither.
-export function createSharedRasterDocument(doc: Y.Doc) {
+export function createSharedRasterDocument(doc: Y.Doc, sharedHistory?: SharedHistory) {
+  if (sharedHistory && sharedHistory.doc !== doc) throw new Error('Shared history belongs to a different document.');
   const operations = doc.getArray<Operation>('paint:raster:v1');
-  const origin = Symbol('local-raster-edit');
-  const history = new Y.UndoManager(operations, { trackedOrigins: new Set([origin]), captureTimeout: 0 });
+  const history = sharedHistory ?? createSharedHistory(doc);
 
   function append(layerId: string, patch: RasterPatch) {
     validateOperation({ layerId, patch });
     if (!patch.runs.length) return;
-    doc.transact(() => operations.push([{ layerId, patch: copyPatch(patch) }]), origin);
+    history.transact(() => operations.push([{ layerId, patch: copyPatch(patch) }]));
   }
 
   function render(layerId: string, base: Uint8ClampedArray) {
@@ -157,6 +158,8 @@ export function createSharedRasterDocument(doc: Y.Doc) {
     redo: () => history.redo(),
     canUndo: () => history.canUndo(),
     canRedo: () => history.canRedo(),
-    destroy: () => history.destroy(),
+    destroy: () => {
+      if (!sharedHistory) history.destroy();
+    },
   };
 }

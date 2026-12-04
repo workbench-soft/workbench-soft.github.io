@@ -5,6 +5,7 @@ import { FileActionButton } from './FileActionButton';
 import { PaintHeaderContents } from './PaintHeader';
 import type { FileCommandPort, HistoryAvailability } from './file-toolbar-types';
 import { SharedProjectStatus } from './SharedProjectStatus';
+import { SharedRoomControls } from './SharedRoomControls';
 
 type Props = { port: FileCommandPort; store: StoreApi<HistoryAvailability>; target?: EventTarget };
 
@@ -25,7 +26,14 @@ export function FileToolbar({ port, store, target }: Props) {
       recentOpen={recentOpen}
       toggleRecent={commands.toggleRecent}
       openFile={commands.openFile}
-      sharedProject={target && <SharedProjectStatus target={target} />}
+      sharedProject={
+        target && (
+          <>
+            <SharedRoomControls target={target} />
+            <SharedProjectStatus target={target} />
+          </>
+        )
+      }
       renderAction={(id) => (
         <FileActionButton
           id={id}

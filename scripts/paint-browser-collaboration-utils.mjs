@@ -22,7 +22,11 @@ export async function collaborationPage(context, url, content, errors) {
   page.setDefaultTimeout(10000);
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url);
-  await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+  await page
+    .waitForFunction(() => document.querySelector('#layerList .layer-row'))
+    .catch((error) => {
+      throw new Error('Paint collaboration bootstrap failed: ' + errors.join('; '), { cause: error });
+    });
   await page.addScriptTag({ content });
   return page;
 }
