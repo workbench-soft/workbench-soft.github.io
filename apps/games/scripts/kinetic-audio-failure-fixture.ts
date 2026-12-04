@@ -29,6 +29,7 @@ export async function installAudioFailure(context: BrowserContext, failureMode: 
         write.call(this, key, value);
       };
       if (mode === 'unsupported') {
+        localStorage.setItem('kinetic-sound', 'on');
         Object.defineProperty(window, 'AudioContext', { configurable: true, value: undefined });
         return;
       }

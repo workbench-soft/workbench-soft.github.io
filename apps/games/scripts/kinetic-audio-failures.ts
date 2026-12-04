@@ -29,7 +29,7 @@ export async function audioFailures(browser: Browser, origin: string) {
     check: 'kinetic-audio-failures',
     passed: true,
     checks: [
-      'unsupported API',
+      'unsupported API with remembered sound and forced colors',
       'native constructor failure',
       'native resume rejection and retry',
       'pending resume completion after mute',

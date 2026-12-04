@@ -1,16 +1,16 @@
+import { panelFocusScroll } from './panel-focus-scroll.ts';
+
 function revealPanelFocus(target: HTMLElement) {
   const panel = target.closest<HTMLElement>('.panel-body');
   if (!panel || panel === target) return;
-  const box = target.getBoundingClientRect();
-  const viewport = panel.getBoundingClientRect();
-  const margin = 8;
-  let delta = 0;
-  if (box.top < viewport.top + margin) delta = box.top - viewport.top - margin;
-  else if (box.bottom > viewport.bottom - margin)
-    delta = Math.min(box.bottom - viewport.bottom + margin, box.top - viewport.top - margin);
-  if (delta === 0) return;
-  const maximum = Math.max(0, panel.scrollHeight - panel.clientHeight);
-  panel.scrollTop = Math.max(0, Math.min(maximum, panel.scrollTop + delta));
+  const current = panel.scrollTop;
+  const next = panelFocusScroll(
+    target.getBoundingClientRect(),
+    panel.getBoundingClientRect(),
+    current,
+    panel.scrollHeight - panel.clientHeight,
+  );
+  if (next !== current) panel.scrollTop = next;
 }
 
 export function bindPanelFocus(root: HTMLElement) {

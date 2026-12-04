@@ -5,6 +5,7 @@ import {
   audioEvidence,
   audioFocus,
   audioKeyboardEntry,
+  audioStatus,
   tabToAudio,
 } from './kinetic-audio-accessibility-support.ts';
 
@@ -57,6 +58,14 @@ export async function audioAdaptiveLayout(page: Page) {
   for (const id of ['sound', 'sound-volume', 'sound-effects-volume', 'sound-music-volume', 'sound-preview']) {
     await tabToAudio(page, id);
     await audioFocus(page, id);
+    if (id === 'sound') {
+      await page.keyboard.press('Enter');
+      await audioStatus(page, 'off');
+      await audioAxe(page);
+      await page.keyboard.press('Enter');
+      await audioStatus(page, 'ready');
+    }
+    await audioAxe(page);
   }
   assert.equal(await page.evaluate(() => matchMedia('(forced-colors: active)').matches), true);
   await audioAxe(page);

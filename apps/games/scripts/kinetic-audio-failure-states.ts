@@ -6,6 +6,7 @@ import { audioAxe, audioEvidence, audioFocus, audioStatus, tabToAudio } from './
 export async function audioFailureState(page: Page, mode: AudioFailureMode) {
   if (mode === 'unsupported') {
     await audioStatus(page, 'unavailable');
+    assert.equal(await page.locator('#sound').getAttribute('aria-pressed'), 'true');
     for (const id of ['sound', 'sound-volume', 'sound-effects-volume', 'sound-music-volume', 'sound-preview'])
       assert.equal(await page.locator('#' + id).isDisabled(), true);
     assert.match(await page.locator('#sound-status').innerText(), /workshop still works/);
@@ -18,6 +19,12 @@ export async function audioFailureState(page: Page, mode: AudioFailureMode) {
   await page.locator('#sound-status').scrollIntoViewIfNeeded();
   await audioAxe(page);
   await audioEvidence(page, 'kinetic-audio-state-' + mode);
+  if (mode === 'unsupported') {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.locator('#sound').scrollIntoViewIfNeeded();
+    await audioAxe(page);
+    await audioEvidence(page, 'kinetic-audio-unsupported-forced-colors');
+  }
   if (mode === 'pending') {
     const started = await page.evaluate(() => window.kineticAudioFailure.started);
     await page.locator('#sound').click();
