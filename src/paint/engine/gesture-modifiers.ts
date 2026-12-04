@@ -19,13 +19,7 @@ type Gesture = AxisLock & {
 type PointReader = (event: PointerPosition) => Point;
 type SnapDirection = (origin: Point, point: Point, angle?: number) => Point;
 
-export function directionalPoint(
-  g: AxisLock,
-  p: Point,
-  held: boolean,
-  origin: Point,
-  snapDirection: SnapDirection,
-) {
+export function directionalPoint(g: AxisLock, p: Point, held: boolean, origin: Point, snapDirection: SnapDirection) {
   if (!held) {
     g.axis = null;
     return p;
