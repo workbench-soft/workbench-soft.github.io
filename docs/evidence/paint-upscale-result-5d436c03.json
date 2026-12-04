@@ -12,7 +12,7 @@
     "declined apply preserves document",
     "duplicate save suppression",
     "closed/replaced export callback cancellation",
-    "independent applied layer",
+    "single-layer result application",
     "exact Undo/Redo dimensions, raster and layer metadata"
   ],
   "assetHashes": {
