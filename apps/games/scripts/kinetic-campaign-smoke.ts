@@ -1,19 +1,19 @@
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
+import { campaignFailureEvidence, campaignFilterLabels, campaignScreenshot } from './kinetic-campaign-smoke-support.ts';
 
 const open = async (page: Page) => {
   await page.locator('#campaign-open').click();
   await page.getByRole('dialog').waitFor();
 };
 
-export async function campaignSmoke(a: Page, b: Page, hintRequests: string[]) {
+async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   const title = 'Against gravity';
   await open(a);
   const dialog = a.getByRole('dialog');
+  await campaignFilterLabels(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
   await dialog.getByText('2 missions shown', { exact: true }).waitFor();
   assert.deepEqual(
@@ -42,10 +42,11 @@ export async function campaignSmoke(a: Page, b: Page, hintRequests: string[]) {
   await dialog.locator('[data-campaign-card="-3"]').waitFor();
   assert.match((await dialog.locator('[data-campaign-card="-3"]').textContent()) ?? '', /Best: 1 part/);
   await dialog.getByRole('tab', { name: 'Generated', exact: true }).click();
-  await dialog.getByLabel('Generated mission number').fill('999999999998');
+  await dialog.getByLabel('Generated series', { exact: true }).waitFor();
+  await dialog.getByLabel('Generated mission number', { exact: true }).fill('999999999998');
   assert.equal(
     await dialog
-      .getByLabel('Generated mission number')
+      .getByLabel('Generated mission number', { exact: true })
       .evaluate((input: HTMLInputElement) => input.validity.rangeOverflow),
     true,
   );
@@ -58,6 +59,7 @@ export async function campaignSmoke(a: Page, b: Page, hintRequests: string[]) {
     .waitFor();
   await open(b);
   const mobile = b.getByRole('dialog');
+  await campaignFilterLabels(mobile);
   await mobile.getByLabel('Chapter', { exact: true }).selectOption('2');
   assert.ok((await mobile.locator('[data-campaign-card]').count()) > 0);
   await mobile.getByRole('tab', { name: 'Curated', exact: true }).press('ArrowRight');
@@ -77,15 +79,13 @@ export async function campaignSmoke(a: Page, b: Page, hintRequests: string[]) {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Campaign fits the viewport',
     );
-    await page.screenshot({
-      path: join(
-        process.env.KINETIC_SCREENSHOT_DIR ?? tmpdir(),
-        'kinetic-campaign-' + (page === a ? 'desktop' : 'mobile') + '.png',
-      ),
-    });
+    await campaignScreenshot(page, page === a ? 'desktop' : 'mobile');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#campaign-open').evaluate((node) => node === document.activeElement), true);
   }
   await a.locator('#reset').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
 }
+
+export const campaignSmoke = (a: Page, b: Page, hintRequests: string[]) =>
+  campaignFailureEvidence(a, b, () => checkCampaign(a, b, hintRequests));

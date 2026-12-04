@@ -14,8 +14,12 @@ export function CampaignFilters({ value, onChange }: Props) {
         <input type="search" value={value.query} onInput={(e) => update('query', e.currentTarget.value)} />
       </label>
       <label>
-        Chapter
-        <select value={value.chapter} onChange={(e) => update('chapter', e.currentTarget.value)}>
+        <span id="campaign-chapter-filter-label">Chapter</span>
+        <select
+          aria-labelledby="campaign-chapter-filter-label"
+          value={value.chapter}
+          onChange={(e) => update('chapter', e.currentTarget.value)}
+        >
           <option value="">All chapters</option>
           {CAMPAIGN_CHAPTERS.map((chapter) => (
             <option key={chapter.id} value={String(chapter.id)}>
@@ -25,16 +29,24 @@ export function CampaignFilters({ value, onChange }: Props) {
         </select>
       </label>
       <label>
-        Completion
-        <select value={value.status} onChange={(e) => update('status', e.currentTarget.value)}>
+        <span id="campaign-completion-filter-label">Completion</span>
+        <select
+          aria-labelledby="campaign-completion-filter-label"
+          value={value.status}
+          onChange={(e) => update('status', e.currentTarget.value)}
+        >
           <option value="all">All missions</option>
           <option value="unsolved">Unsolved</option>
           <option value="solved">Solved</option>
         </select>
       </label>
       <label>
-        Difficulty
-        <select value={value.difficulty} onChange={(e) => update('difficulty', e.currentTarget.value)}>
+        <span id="campaign-difficulty-filter-label">Difficulty</span>
+        <select
+          aria-labelledby="campaign-difficulty-filter-label"
+          value={value.difficulty}
+          onChange={(e) => update('difficulty', e.currentTarget.value)}
+        >
           <option value="">Any difficulty</option>
           {difficulties.map((difficulty) => (
             <option key={difficulty}>{difficulty}</option>
@@ -42,8 +54,12 @@ export function CampaignFilters({ value, onChange }: Props) {
         </select>
       </label>
       <label>
-        Mechanism concept
-        <select value={value.concept} onChange={(e) => update('concept', e.currentTarget.value)}>
+        <span id="campaign-concept-filter-label">Mechanism concept</span>
+        <select
+          aria-labelledby="campaign-concept-filter-label"
+          value={value.concept}
+          onChange={(e) => update('concept', e.currentTarget.value)}
+        >
           <option value="">All concepts</option>
           {concepts.map((concept) => (
             <option key={concept}>{concept}</option>

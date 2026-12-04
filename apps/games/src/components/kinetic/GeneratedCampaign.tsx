@@ -19,8 +19,9 @@ export function GeneratedCampaign({ connected, onChoose }: Props) {
     >
       <p>Choose a repeatable mission seed. Each series preserves its original seed numbering.</p>
       <label>
-        Generated series
+        <span id="campaign-generated-series-label">Generated series</span>
         <select
+          aria-labelledby="campaign-generated-series-label"
           value={kind}
           onChange={(event) => {
             setKind(event.currentTarget.value as CampaignKind);
