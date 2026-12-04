@@ -5,6 +5,7 @@ import { RoomMembers } from '../../worker/machine-room-members.ts';
 import { MachineRoomSession } from '../../worker/machine-room-session.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
 import { levelBlueprint } from './machine-levels.ts';
+import { FIRST_CAMPAIGN } from './machine-campaign.ts';
 
 const origin = 'https://games.example.test';
 const path = privatePath('a'.repeat(24)) + '/bootstrap-fork';
@@ -43,6 +44,32 @@ describe('Kinetic private fork bootstrap', () => {
     expect(restored.record).toEqual(session.record);
     expect(await new RoomMembers(storage).roster()).toHaveLength(1);
     expect((await bootstrapFork(request(), members, session)).status).toBe(409);
+  });
+
+  it('admits a verified generated seed in a private fork and preserves its ID', async () => {
+    const { members, session } = await setup();
+    const level = FIRST_CAMPAIGN;
+    const body = { ...payload, level, design: levelBlueprint(level) };
+    const response = await bootstrapFork(request(body), members, session);
+    expect(response.status).toBe(201);
+    expect(session.record.level).toBe(level);
+    expect(session.record.won).toBe(false);
+  });
+
+  it('rejects an unverified generated fork before creating an owner or writing the room', async () => {
+    const { members, session, storage } = await setup();
+    const before = structuredClone(session.record);
+    const level = FIRST_CAMPAIGN;
+    const body = { ...payload, level, design: levelBlueprint(level) };
+    const response = await bootstrapFork(request(body), members, session, async () => 'Unverified seed');
+    expect(response.status).toBe(422);
+    expect(await response.text()).toBe('Unverified seed');
+    expect(response.headers.get('Set-Cookie')).toBeNull();
+    expect(await members.roster()).toEqual([]);
+    expect(session.record).toEqual(before);
+    const restored = new MachineRoomSession(storage);
+    await restored.load();
+    expect(restored.record).toEqual(before);
   });
 
   it('rejects invalid, cross-origin and oversized input without issuing ownership', async () => {
