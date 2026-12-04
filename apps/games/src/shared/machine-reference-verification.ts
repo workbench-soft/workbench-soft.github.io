@@ -45,9 +45,8 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
     won = advanceRun(live, design, id);
   }
   const power = puzzle.level.goals.some((goal) => requiresPowerEvidence(goal.evidence));
-  const trace = power || puzzle.level.goals.some((goal) => requiresLowSignalEvidence(goal.evidence))
-    ? physicsCombinedEpisodeTrace(live, power)
-    : physicsEpisodeTrace(live);
+  const combined = power || puzzle.level.goals.some((goal) => requiresLowSignalEvidence(goal.evidence));
+  const trace = combined ? physicsCombinedEpisodeTrace(live, power) : physicsEpisodeTrace(live);
   return {
     ...contract,
     tick,
