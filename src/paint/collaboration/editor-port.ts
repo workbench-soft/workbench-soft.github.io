@@ -1,0 +1,29 @@
+import type { SharedLayer } from './layer-metadata';
+import type { DirtyRegion } from '../engine/dirty-region';
+
+export type SharedRole = 'owner' | 'editor' | 'viewer';
+export type SharedCanvasDocument = {
+  width: number;
+  height: number;
+  layers: readonly (SharedLayer & { pixels: Uint8ClampedArray })[];
+};
+export type SharedProjection = { layerId: string; region: DirtyRegion; pixels: Uint8ClampedArray };
+export type SharedEditorCommands = {
+  access: (tool: string) => { allowed: boolean; reason: string | null };
+  canUndo: () => boolean;
+  canRedo: () => boolean;
+  undo: () => void;
+  redo: () => void;
+  flush: () => void;
+};
+export type SharedEditorLease = {
+  apply: (updates: readonly SharedProjection[]) => void;
+  refresh: () => void;
+  detach: () => void;
+};
+export type SharedEditorPort = {
+  busy: () => boolean;
+  prepare?: () => Promise<void>;
+  exportProject: () => void;
+  attach: (document: SharedCanvasDocument, commands: SharedEditorCommands) => SharedEditorLease;
+};

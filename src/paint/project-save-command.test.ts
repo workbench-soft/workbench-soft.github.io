@@ -20,7 +20,7 @@ describe('Paint layered project saving', () => {
     ports.settleOpacity.mockImplementationOnce(() => {
       payload.layers[0]!.opacity = 0.75;
     });
-    saveLayeredProject(ports);
+    expect(saveLayeredProject(ports)).toBe(true);
     expect(ports.download).toHaveBeenCalledWith(JSON.stringify(payload));
     expect(JSON.parse(ports.download.mock.calls[0]![0]).layers[0].opacity).toBe(0.75);
     expect(ports.markSaved).toHaveBeenCalledOnce();
@@ -33,7 +33,7 @@ describe('Paint layered project saving', () => {
       ports[method].mockImplementationOnce(() => {
         throw new Error('Failed');
       });
-      saveLayeredProject(ports);
+      expect(saveLayeredProject(ports)).toBe(false);
       expect(ports.markSaved).not.toHaveBeenCalled();
       expect(ports.say).toHaveBeenCalledWith('Could not save the layered project.');
     }
@@ -42,7 +42,7 @@ describe('Paint layered project saving', () => {
   it('does not serialize a document during a gesture or project load', () => {
     const { ports } = fixture();
     ports.busy.mockReturnValue(true);
-    saveLayeredProject(ports);
+    expect(saveLayeredProject(ports)).toBe(false);
     expect(ports.settleOpacity).not.toHaveBeenCalled();
     expect(ports.encode).not.toHaveBeenCalled();
     expect(ports.download).not.toHaveBeenCalled();
