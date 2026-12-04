@@ -45,8 +45,8 @@ A rejected file or recovery record never reaches document replacement. The
 current artwork and its Undo/Redo history remain available. Opening announces
 its loading state through the existing live status bar, repeated failures remain
 announceable, and declining discard confirmation reports cancellation. Keyboard
-focus stays on the initiating control. This boundary is
-separate from the project lifecycle work in #776 and does not change sharing,
+focus stays on the initiating control. This boundary is separate from the
+project lifecycle work in #776 and does not change sharing,
 model downloads, text placement, viewport behavior or accessibility ownership.
 
 ## Verification
@@ -57,7 +57,8 @@ canvas allocation, cached identities and native decoder cleanup. Browser
 regressions exercise actual project import, Recent recovery, retained-original
 roundtrips and preservation of artwork, layer identity and Undo/Redo.
 
-The first local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,262 tests in 337 files,
+Local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,312 tests in 348 files
+after integration with current main (`119e2d9`), alongside
 repository lint/format, Astro and strict TypeScript checks, the 100-line module
 gate, generated-runtime parity, and both production builds. The complete
 browser/axe suite passed on Chromium 134.0.6998.35 in standalone, published React
@@ -66,7 +67,11 @@ native image decoding, and exact pixels, persistent layer keys, active selection
 and both history directions survived each failure. PR checks and deployment are
 separate evidence; physical-device acceptance and the rest of P10 remain open.
 
-The subsequent performance and feedback changes add operation-cache ownership,
-cooperative-scheduling and real keyboard/loading/error/cancellation regressions.
+Operation-cache ownership, cooperative scheduling and real
+keyboard/loading/error/cancellation regressions also pass. The compiled
+keyboard test waits for React ownership and arms native file-chooser
+interception before activating the button; trusted Enter and focus assertions
+remain intact. The 375-pixel error layout was visually inspected and has no
+horizontal overflow. No additional motion is introduced.
 See [the reproducible performance measurements](paint-project-raster-performance.md)
 for the measured tradeoffs and final release evidence in the delivery register.

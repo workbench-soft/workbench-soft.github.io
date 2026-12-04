@@ -29,13 +29,28 @@ Use the repository-pinned Node/pnpm toolchain and Playwright 1.51.1 tools:
 PAINT_BROWSER_TOOLS=/path/to/paint-browser \
 node scripts/paint-project-raster-benchmark.mjs \
 4d14b7e3b2ffe35b7d723935c1f47510c90267f3 \
-docs/evidence/paint-project-raster-after.json
+docs/evidence/paint-project-raster-after.json \
+2d30db01ee7acd8f5bff06f54d49e7b82645ffeb
 ```
 
-A fourth argument selects an archived source commit without changing the
-checkout. The before report uses `d8e535257c99389f055499ade895d43f9a318a43`.
-The reports retain raw samples, source revision, engine/module hashes and
-environment details. PNG generation and server startup are excluded.
+The fourth argument selects an archived source commit without changing the
+checkout; omit it to measure the working tree. Reproduce the before report with
+`82a47af1ce800cb37be8ba094c4e651ebe754f3e`. The final after report measured local
+commit `62c48b28d3dbeb43a7356058d6d13d1de1b07d17`, with
+`usesWorkingTreeModules: false`. Its engine SHA-256 is
+`9ea45acc2116727a13e85558411fa221e8ca7699026c17c221a0a8f4f56f5c8e`.
+The reports retain raw samples, all relevant module hashes and environment
+details. PNG generation and server startup are excluded.
+
+Publishing assigns new commit metadata while preserving every file. The reports
+retain their measured local commit and record `publishedEquivalentCommit` and
+`sourceTree`. Git tree equality was verified for each published snapshot:
+
+| Snapshot                 | Measured local commit | Published equivalent                       |
+| ------------------------ | --------------------- | ------------------------------------------ |
+| Initial admission        | `d8e5352`             | `82a47af1ce800cb37be8ba094c4e651ebe754f3e` |
+| Optimized admission      | `62c48b2`             | `2d30db01ee7acd8f5bff06f54d49e7b82645ffeb` |
+| Current-main integration | `a0a5b00`             | `cfff290682e2cb146f6d497b67c3d02f7f9d809f` |
 
 ## Measurements
 
@@ -45,21 +60,24 @@ The recovery fixture restores 52 snapshots sharing two immutable PNGs.
 
 | Measure                                             | Initial admission | Cache and cooperative validation |
 | --------------------------------------------------- | ----------------: | -------------------------------: |
-| Valid large data URL, median                        |          325.7 ms |                         310.4 ms |
+| Valid large data URL, median                        |          325.7 ms |                         309.4 ms |
 | Largest animation-frame gap during valid admission  |          416.7 ms |                          16.8 ms |
 | Incorrect-dimension data URL, median rejection      |          365.2 ms |                           0.1 ms |
 | Header reads for 52-snapshot recovery               |               105 |                                2 |
-| Cached-surface replay, median                       |           47.8 ms |                           1.7 ms |
-| Complete recovery including native decoding, median |          392.2 ms |                         323.5 ms |
+| Cached-surface replay, median                       |           47.8 ms |                           1.4 ms |
+| Complete recovery including native decoding, median |          392.2 ms |                         380.5 ms |
 
-The approximately 28× replay improvement isolates already decoded surfaces;
-native decode and garbage collection make complete-load timings noisier. Keep
-the recorded distributions rather than treating one host as a device SLA.
+The approximately 34× replay improvement isolates already decoded surfaces.
+Native decoding and garbage collection make complete-load timings noisier:
+the final five complete restores span 133.7–534.4 ms. Keep the recorded
+distributions rather than treating one host as a device SLA.
 
-The engine grows from 240,271 bytes / 83,210 gzip before the feature to 243,368
-bytes / 84,357 gzip with the measured optimized feature: +1,147 gzip bytes.
+For the controlled `4d14b7e` to `62c48b2` comparison, the engine grows from
+240,271 bytes / 83,210 gzip to 243,368 bytes / 84,357 gzip: +1,147 gzip bytes.
 The same five startup resource requests remain. The runtime consistency and
 existing 90,000-byte gzip budget tests protect this boundary.
+Later main-branch integrations and the deployed release require a separate
+exact-source bundle comparison; these sizes describe the measured commit.
 
 An experiment with anchored positive-class scanners was slower than the current
 negative-character search on the same PNG: medians 383.1 and 348.5 ms versus
@@ -69,3 +87,15 @@ newline/non-ASCII rejection and are recorded separately.
 Evidence: [before](evidence/paint-project-raster-before.json),
 [after](evidence/paint-project-raster-after.json), and
 [scanner comparison](evidence/paint-project-raster-scanners.json).
+
+## Current-main integration
+
+After integrating the independent temporary-tool release at `119e2d9`, the
+editor bundle is 243,913 bytes / 84,538 gzip at `cfff290`, compared with
+240,816 bytes / 83,410 gzip on that main revision. This feature therefore adds
+3,097 raw bytes / 1,128 gzip bytes to the current editor and remains below the
+90,000-byte gzip budget. All seven measured admission/storage modules match
+the archived benchmark byte for byte. The timing measurements above retain
+their original source revision; the separate
+[integration evidence](evidence/paint-project-raster-integration.json) records
+the final bundle comparison and matching module hashes.

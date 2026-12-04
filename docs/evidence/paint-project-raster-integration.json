@@ -1,0 +1,33 @@
+{
+  "measuredAt": "2026-12-04T18:59:59.582Z",
+  "sourceCommit": "a0a5b001845c9b6ff3a58bda61e9ea0a8625c88c",
+  "baselineRef": "119e2d930a291264ae137f78a2e2171e798a573f",
+  "bundle": {
+    "before": {
+      "bytes": 240816,
+      "gzipBytes": 83410,
+      "sha256": "4b8277fd5c382339eac6dd0979a71be159b6671fc9aee38c8f154864389bc3b3"
+    },
+    "after": {
+      "bytes": 243913,
+      "gzipBytes": 84538,
+      "sha256": "c77094014db5ebbfd41db7ee2553d5772e0a1f31ae56f8fe29f5e1dd45da0cab"
+    }
+  },
+  "admissionBenchmarkSource": "62c48b28d3dbeb43a7356058d6d13d1de1b07d17",
+  "moduleSha256": {
+    "public/paint/modules/project-decode.js": "39ae7cc9590e205f5a933050104daa78324a05c202a09a0836ebf2a5e04eb2c6",
+    "public/paint/modules/project-history-loader.js": "e9ff48540eeee6ee95f33034aa28d5d5877c265b89d1c636d42bf11db5addeb5",
+    "public/paint/modules/project-layer-decoder.js": "a00b9d1651b4154682e995061bc9f961572b6fd3dad0a8cfd61c2954ac338e09",
+    "public/paint/modules/project-raster-admission.js": "6b8e62d5eb3a6fff47c68d77c1f51aae7911aea7eb8f48d673f2ac752493feb5",
+    "public/paint/modules/project-raster-cache.js": "69676774bd80a1e60ee83a18754d6ec6d6517a74927380a1f83c0abb926e0cc2",
+    "public/paint/modules/project-raster-envelope.js": "a8be12d28fc1bc6384c9ea043b876e34f87eed555cde6b3b247e958f614914e1",
+    "public/paint/modules/raster-transform-storage.js": "f653af18b7603bd93422951401301ad91c1defa350a37484eab2ad405b588020"
+  },
+  "admissionModulesUnchanged": true,
+  "limits": [
+    "Bundle comparison after merging the independent temporary-tool release. Admission timings remain pinned to the archived benchmark source, with all admission module hashes matching this integration."
+  ],
+  "publishedEquivalentCommit": "cfff290682e2cb146f6d497b67c3d02f7f9d809f",
+  "sourceTree": "bc62d447889706e2a128327b50b4e904e11c036e"
+}

@@ -270,5 +270,7 @@
     "Timing distributions describe this machine; no physical-device or whole-process peak-memory claim.",
     "The 52 snapshots intentionally share two immutable Blob objects and pixel IDs to expose redundant admission work.",
     "Frame gaps come from a continuous requestAnimationFrame heartbeat; cached-surface reuse isolates admission without native decoding."
-  ]
+  ],
+  "publishedEquivalentCommit": "82a47af1ce800cb37be8ba094c4e651ebe754f3e",
+  "sourceTree": "e79bf94f8673f2ea9defd38b609cc065d1a4181d"
 }
