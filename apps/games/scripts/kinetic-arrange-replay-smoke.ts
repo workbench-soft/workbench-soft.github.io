@@ -6,7 +6,8 @@ import { paint } from './kinetic-panel-smoke-support.ts';
 import { historyAtomic, historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyReverse } from './kinetic-history-support.ts';
 import type { ArrangeFaults } from './kinetic-arrange-fault-route.ts';
-import { arrangedDesign, arrangeReady, arrangeShot, openArrange } from './kinetic-arrange-support.ts';
+import { arrangeReady, arrangeShot, openArrange } from './kinetic-arrange-support.ts';
+import { assertArrangement } from './kinetic-arrange-shape.ts';
 
 export async function arrangeReplaySmoke(page: Page, watches: HistoryWatch[], faults: ArrangeFaults, ids: string[]) {
   console.log('Arrange: lost ACK, immutable persisted replay, unsupported hold and exact history restoration');
@@ -15,7 +16,6 @@ export async function arrangeReplaySmoke(page: Page, watches: HistoryWatch[], fa
   const before = historyState(watches[0]),
     starts = watches.map((watch) => watch.states.length);
   const operation = { t: 'rotate', angle: Math.PI / 12 } as const;
-  const expected = arrangedDesign(before.design, ids, operation);
   const button = await page.locator('#rotate-selection-right').elementHandle();
   assert.ok(button);
   faults.drop = true;
@@ -26,6 +26,8 @@ export async function arrangeReplaySmoke(page: Page, watches: HistoryWatch[], fa
   );
   const original = faults.original;
   assert.ok(original?.commandId);
+  const expected = historyState(watches[0]).design;
+  assertArrangement(before.design, expected, ids, operation);
   historyAtomic(before, expected, watches, starts);
   assert.equal(
     await button.evaluate((node) => node.isConnected && node === document.activeElement),

@@ -13,7 +13,7 @@ function edge(part: Part, axis: 'x' | 'y', side: -1 | 1) {
   return part[axis] + side * radius;
 }
 
-// Invariants are checked independently from the exact-plan helper used by the protocol observer.
+// Check geometry independently; the protocol observer compares authoritative snapshots exactly.
 export function assertArrangement(before: Blueprint, after: Blueprint, ids: string[], operation: ArrangeOperation) {
   assert.deepEqual(
     after.links,
@@ -33,8 +33,14 @@ export function assertArrangement(before: Blueprint, after: Blueprint, ids: stri
     before.parts.filter((part) => !ids.includes(part.id)),
   );
   if (operation.t === 'rotate') {
+    const cx = mean(old, 'x'),
+      cy = mean(old, 'y'),
+      c = Math.cos(operation.angle),
+      s = Math.sin(operation.angle);
     for (const axis of ['x', 'y'] as const) near(mean(next, axis), mean(old, axis));
     for (let i = 0; i < old.length; i++) {
+      near(next[i].x, cx + (old[i].x - cx) * c - (old[i].y - cy) * s);
+      near(next[i].y, cy + (old[i].x - cx) * s + (old[i].y - cy) * c);
       near(Math.sin(next[i].a - old[i].a), Math.sin(operation.angle));
       near(Math.cos(next[i].a - old[i].a), Math.cos(operation.angle));
       for (let j = i + 1; j < old.length; j++)

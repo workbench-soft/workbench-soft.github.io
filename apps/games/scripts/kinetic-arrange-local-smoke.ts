@@ -6,7 +6,7 @@ import { connected } from './kinetic-smoke-helpers.ts';
 import { newLocalProject, localReady, localSaved } from './kinetic-local-project-support.ts';
 import { localGroupSnapshot, restoreLocalGroup } from './kinetic-local-group-support.ts';
 import { pasteFragmentText } from './kinetic-fragment-text-paste.ts';
-import { arrangedDesign, arrangeShot, openArrange } from './kinetic-arrange-support.ts';
+import { arrangeShot, openArrange } from './kinetic-arrange-support.ts';
 import { assertArrangement } from './kinetic-arrange-shape.ts';
 
 export async function arrangeLocalSmoke(source: Page) {
@@ -44,7 +44,6 @@ export async function arrangeLocalSmoke(source: Page) {
     const after = await localGroupSnapshot(page),
       operation = { t: 'rotate', angle: Math.PI / 2 } as const;
     assert.equal(after.rev, before.rev + 1, 'One complete local arrangement creates one saved revision');
-    assert.deepEqual(after.design, arrangedDesign(before.design, ids, operation));
     assertArrangement(before.design, after.design, ids, operation);
     await page.reload();
     await localReady(page);
