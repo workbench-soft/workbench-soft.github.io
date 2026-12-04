@@ -7,7 +7,8 @@ import { paintFieldRange } from './field-range.ts';
 import { shape } from './shape.ts';
 import { paintOverlapWarnings } from './overlap-overlay.ts';
 import { defaultOrientation } from '../shared/machine-mechanism-actions.ts';
-import { snapPoint } from './grid-snap.ts';
+import { placementSnap } from './placement-snap.ts';
+import { paintSnap } from './snap-overlay.ts';
 
 export function paintGoals(s: EditorState) {
   const mission = getLevel(s.level);
@@ -78,9 +79,13 @@ export function paintParts(s: EditorState, accelerated: boolean) {
     } else shape(s, p);
   }
   paintOverlapWarnings(s);
+  const dragged = s.drag && s.current.get(s.drag.id);
+  if (dragged) paintSnap(s, placementSnap(s, dragged));
   if (s.ghost && s.placement && !s.running) {
-    const position = snapPoint(s.ghost, s.gridStep);
-    shape(s, { id: '', kind: s.placement, ...position, a: defaultOrientation(s.placement) }, 0.55);
+    const preview = { id: '', kind: s.placement, ...s.ghost, a: defaultOrientation(s.placement) };
+    const position = placementSnap(s, preview);
+    shape(s, { ...preview, x: position.x, y: position.y }, 0.55);
+    paintSnap(s, position);
   }
   for (const [id, p] of s.cursors) {
     s.g.fillStyle = 'hsl(' + (parseInt(id.slice(0, 4), 16) % 360) + ' 85% 70%)';

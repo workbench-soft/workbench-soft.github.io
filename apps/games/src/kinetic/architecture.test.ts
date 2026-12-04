@@ -25,6 +25,14 @@ const specificFiles = [
   'scripts/kinetic-v2-reference-smoke.ts',
   'scripts/kinetic-production-v2-smoke.ts',
   'scripts/kinetic-production-release.ts',
+  'scripts/kinetic-camera-smoke.ts',
+  'scripts/kinetic-camera-touch-smoke.ts',
+  'scripts/kinetic-camera-view-smoke.ts',
+  'scripts/kinetic-camera-layout-smoke.ts',
+  'scripts/kinetic-camera-support.ts',
+  'scripts/kinetic-mechanical-snap-smoke.ts',
+  'scripts/kinetic-mechanical-snap-input.ts',
+  'scripts/kinetic-production-w07-smoke.ts',
 ];
 
 function sources() {

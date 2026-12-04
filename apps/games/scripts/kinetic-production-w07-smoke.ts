@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { chromium } from 'playwright';
+import { cameraSmoke } from './kinetic-camera-smoke.ts';
+import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
+import { verifyProductionRelease } from './kinetic-production-release.ts';
+import { connected } from './kinetic-smoke-helpers.ts';
+
+// Only fresh browser contexts and disposable rooms, never a user's workshop.
+const origin = 'https://games.workbench-soft.com';
+const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+assert.match(sourceSha, /^[a-f0-9]{40}$/);
+if (process.env.KINETIC_RELEASE_SHA) assert.equal(sourceSha, process.env.KINETIC_RELEASE_SHA);
+await verifyProductionRelease(sourceSha);
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+try {
+  const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const a = await desktop.newPage();
+  const b = await mobile.newPage();
+  assert.equal((await a.goto(origin + '/games/kinetic/?new=1'))?.status(), 200);
+  await connected(a);
+  assert.equal((await b.goto(a.url()))?.status(), 200);
+  await connected(b);
+  await cameraSmoke(a, b);
+  await mechanicalSnapSmoke(a, b);
+  await verifyProductionRelease(sourceSha);
+  console.log(
+    JSON.stringify(
+      {
+        check: 'kinetic-w07-production',
+        sourceSha,
+        origin,
+        passed: [
+          'camera and touch',
+          'mechanical placement and drag',
+          'peer coordinates',
+          'local preferences',
+          'live build identity before and after',
+        ],
+        devices: ['desktop browser', 'mobile browser emulation'],
+      },
+      null,
+      2,
+    ),
+  );
+} finally {
+  await browser.close();
+}

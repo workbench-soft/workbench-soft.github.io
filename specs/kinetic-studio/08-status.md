@@ -102,6 +102,27 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U02–U03 — camera and precision editing (awaiting release verification)
+
+- Scope: scene/selection fit and reset, two-finger pan/zoom, bounded planar
+  inertia, reduced motion, explicit drag cancellation and refused-send restore;
+  opt-in gear/rack spacing with matching placement/drag/ghost calculations.
+- Baseline `59d5632697c4cb427a5e0554377c498547a6296f`: 250 files / 1,784 tests.
+  Hosted implementation checks: 258 files / 1,821 tests, lint, client/Worker types,
+  architecture and build passed. No dependencies, protocols or save migrations.
+- Initial Kinetic script gzip: 107,746 → 110,650 bytes (+2,904, 2.70%);
+  the mechanical snap model at 240 anchors measured 0.0323 ms median /
+  0.0598 ms p95 in Node 24.22.3. No real-device latency claim.
+- Browser and production acceptance remain pending until the scoped PR's
+  checks, merge and exact deployment are verified. New browser coverage uses
+  isolated rooms, native pointer/touch events, peer pose checks, six viewports,
+  keyboard camera controls and screenshots. Production checks the release SHA
+  before and after. Local Chromium/Worker execution is unavailable here.
+- Details and remaining scope: `apps/games/docs/kinetic-editor-camera.md`.
+  W07 stays PARTIAL: panels, atomic groups/history, additional editing tools,
+  step/speed/debug/replay and complete device acceptance are not closed here.
+  W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
+
 ### W01 / E04 — фиксированный шаг и компенсация задержек
 
 - #510 merged, PR Games 47111922683 and browser 47111922671 success;

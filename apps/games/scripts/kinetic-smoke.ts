@@ -20,6 +20,8 @@ import { winchSmoke } from './kinetic-winch-smoke.ts';
 import { weldSmoke } from './kinetic-weld-smoke.ts';
 import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
+import { cameraSmoke } from './kinetic-camera-smoke.ts';
+import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -74,6 +76,8 @@ try {
   await a.locator('#reset').click();
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await toolbarSmoke(a, b);
+  await cameraSmoke(a, b);
+  await mechanicalSnapSmoke(a, b);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);

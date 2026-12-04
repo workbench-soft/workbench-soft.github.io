@@ -46,6 +46,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
     s.current.set(oldDrag.id, oldDrag);
   } else if (s.drag) {
     s.drag = null;
+    updateFeedback('notice', 'Move cancelled because the shared part or simulation changed.');
   }
   updateFeedback('people', msg.count + ' online');
   inspector(s);
