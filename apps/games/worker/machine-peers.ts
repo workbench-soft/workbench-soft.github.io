@@ -1,8 +1,15 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
-import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
-import { allowPeerFrame, acceptCursor, acceptFrameAck } from './machine-peer-access.ts';
+import {
+  activePeer,
+  revokePeer,
+  removeInactiveMembers,
+  acceptCursor,
+  acceptFrameAck,
+  sendPeerBroadcast,
+  type Peer,
+} from './machine-peer-access.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -85,14 +92,6 @@ export class MachinePeers {
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
     const frame = !!value && typeof value === 'object' && 't' in value && value.t === 'frame';
-    for (const ws of this.sockets()) {
-      if (ws !== except) {
-        try {
-          if (!frame || allowPeerFrame(ws)) ws.send(text);
-        } catch {
-          ws.close(1011, 'Socket unavailable');
-        }
-      }
-    }
+    for (const ws of this.sockets()) if (ws !== except) sendPeerBroadcast(ws, text, frame);
   }
 }
