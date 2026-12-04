@@ -45,9 +45,11 @@ export async function portActivate(page: Page, selector: string, input: PortInpu
 }
 
 export async function portStart(page: Page, part: string, port: PortId | '', input: PortInput = 'keyboard') {
-  for (const panel of ['library', 'inspector'])
-    if ((await page.locator('#toggle-' + panel).getAttribute('aria-expanded')) === 'true')
-      await portActivate(page, '#close-' + panel, input);
+  for (const panel of ['library', 'inspector']) {
+    const toggle = page.locator('#toggle-' + panel);
+    if ((await toggle.getAttribute('aria-expanded')) === 'true')
+      await portActivate(page, (await toggle.isVisible()) ? '#toggle-' + panel : '#close-' + panel, input);
+  }
   await fragmentTab(page, '#board', true);
   await page.keyboard.press('Escape');
   await portActivate(page, '#toggle-inspector', input);
