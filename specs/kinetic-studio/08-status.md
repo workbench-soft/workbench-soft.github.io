@@ -288,7 +288,42 @@ Confirmed cumulative post-merge workflows (Games / Pages):
 - #668: 47227033808 / 47227033724.
 - #669: 47227514326 / 47227514439.
 - #670: Pages 47228652741 passed; Games 47228652668 cancelled.
-  #672 Pages 47228843485 passed; cumulative Games 47228843600 pending at audit.
+  #672 Pages 47228843485 and cumulative Games 47228843600 passed.
+
+Further verified W02 merges (Games / browser PR run IDs):
+
+- #674: exact installed mechanical paths; 47228776444 / 47228776258
+  (browser rerun passed); merge `b3ad342f834c3a15f6d2a90a495c1af10361daff`.
+- #679: independent observed low-signal episodes and V3 diagnostics;
+  47229669484 / 47229669643, Pages 47229669718; merge
+  `b7cd60090d01853fcda4b6f28daf4eb270e511e0`.
+- #682: authoritative low-state reference and replay acceptance;
+  47229835141 / 47229834834, Pages 47229834948; merge
+  `2fa7ad2e1705827e711e225e0343e7e1f5f906f1`.
+- #684: 240-part signal benchmark; 47230101189 / 47230101197;
+  merge `79037672f2d14f8a57031a2e59b9bab15c4d1cc2`.
+  Runner p95 physics 0.137 ms, high query 0.010 ms, combined 0.028 ms.
+- #687: five material examples; 47230469727 / 47230469854;
+  merge `a3ee0e77eed67ab578695ad29ac2a964015a7da8`.
+- #691/#693/#695/#698: logic, timing, support and transmission examples;
+  cumulative 47231662399 / 47231662217 passed, merge
+  `14bc1ccb76c5d6b2c90b2cb99b69e0c828539641`.
+- #699: pressure/contact/limit sensor examples; 47232000089 / 47232000216;
+  merge `58256bf74b328b143d87863589249afe92462955`.
+- #702/#704: passive, field, payload and reverse belt examples;
+  cumulative 47232461794 / 47232461730 passed, merge
+  `e309fe37d6be4363b72d2f82ef390b558bcd45df`.
+- #706: final motor/carriage examples and strict no-missing-kind CI gate;
+  47232902483 / 47232902506 passed; merge
+  `5c73c3f56806d0b47718b3d995522571435ddff0`.
+  109/109 registered kinds, 928/928 tests in 183 files.
+
+Confirmed cumulative main Games / Pages:
+#672 47228843600 / 47228843485; #679 47229945571 / 47229945450;
+#699 47232206704 / 47232206701; #704 47232756243 / 47232756201.
+#706 Pages 47233135506 passed; Games 47233135523 pending at audit.
+Stacked merges preserved append-only authored IDs. Earlier cancelled or
+pending dependency checks are not reported as individually successful.
 
 Acceptance and ownership boundaries:
 
@@ -297,7 +332,8 @@ Acceptance and ownership boundaries:
   Resource reservation counts auxiliary bodies and potential joints;
   actual world counts are measured. The 720/720 caps preserve the
   existing 240-part/240-link envelope, not a measured device benchmark.
-  Per-kind example index exists, but missing examples are not waived.
+  All 109 registered kinds have authored examples; strict CI coverage
+  gate #706 rejects missing kinds.
   Actual per-kind audio mapping and localized text need W08/W13 review.
 - M02: fixed-step solver, numerical material tests, CCD, 12-axle chain,
   loaded rope and 100 reset acceptance passed. Pre-run overlap warning
@@ -311,7 +347,8 @@ Acceptance and ownership boundaries:
   ID/port evidence supports ordered routes, duration and forbidden
   events. Named SET/RESET recipes and single-instance editable roles
   now have authoritative acceptance tests using player UUIDs; roles
-  also resolve in exact contact/powered routes. Multiple same-kind
+  also resolve in exact contact/powered routes. V3 low-input evidence
+  and installed intermediate rotor paths are verified. Multiple same-kind
   editable roles and measured directional torque are not implemented.
   Legacy kind-based goals still exist. Their migration
   must preserve historical mission behavior and completion credit.
@@ -323,7 +360,7 @@ Acceptance and ownership boundaries:
   Authored progress identity is not a persisted credit migration or
   historical solver implementation. Integrate with durable progress.
 - Production: the cumulative workflow runs above passed; manual
-  production/device acceptance and the latest cumulative Games deploy
+  production/device acceptance and final cumulative deployment
   remain unverified.
 
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
