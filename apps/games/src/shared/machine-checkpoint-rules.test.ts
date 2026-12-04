@@ -3,11 +3,12 @@ import { blueprintHash, decodeCheckpoint, matchesCheckpoint, REPLAY_ENGINE } fro
 import { getLevel, levelBlueprint } from './machine-levels.ts';
 import { serializeRun } from './machine-run-lifecycle.ts';
 import type { RoomRecord } from './machine-room-record.ts';
+import { V2_START } from './machine-v2-id.ts';
 
 describe('W02 mission-bound checkpoint identity', () => {
-  it('rejects a changed mission rule while retaining the same blueprint and revision', async () => {
-    const level = getLevel(-2)!;
-    const record: RoomRecord = { schemaVersion: 1, level: -2, design: levelBlueprint(-2), rev: 4, won: false };
+  it.each([-2, V2_START])('binds checkpoint %s to rules while preserving presentation changes', async (id) => {
+    const level = getLevel(id)!;
+    const record: RoomRecord = { schemaVersion: 1, level: id, design: levelBlueprint(id), rev: 4, won: false };
     const saved = (await serializeRun(record, {
       runId: 'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',
       tick: 12,

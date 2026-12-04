@@ -8,6 +8,7 @@ const specificFiles = [
   'src/pages/kinetic.astro',
   'src/styles/kinetic.css',
   'scripts/kinetic-smoke.ts',
+  'scripts/kinetic-generator-audit.ts',
   'scripts/kinetic-private-ui-smoke.ts',
   'scripts/kinetic-toolbar-smoke.ts',
   'scripts/kinetic-library-smoke.ts',
@@ -19,6 +20,9 @@ const specificFiles = [
   'scripts/kinetic-winch-smoke.ts',
   'scripts/kinetic-precision-smoke.ts',
   'scripts/kinetic-weld-smoke.ts',
+  'scripts/kinetic-v2-smoke.ts',
+  'scripts/kinetic-v2-place-smoke.ts',
+  'scripts/kinetic-v2-reference-smoke.ts',
 ];
 
 function sources() {
