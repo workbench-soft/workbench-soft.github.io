@@ -47,6 +47,7 @@ describe('W02 catalogue example coverage', () => {
         missing: coverage.missing,
       }),
     );
+    expect(coverage.missing).toEqual([]);
     expect(catalogExampleCoverage()).toEqual(coverage);
   });
 });
