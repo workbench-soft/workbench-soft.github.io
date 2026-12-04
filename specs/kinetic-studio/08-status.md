@@ -102,26 +102,74 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
-### W07 / U02–U03 — camera and precision editing (awaiting release verification)
+### W07 / U02–U03 — camera and precision editing (VERIFIED slice, 2026-12-04 AEDT)
 
-- Scope: scene/selection fit and reset, two-finger pan/zoom, bounded planar
-  inertia, reduced motion, explicit drag cancellation and refused-send restore;
-  opt-in gear/rack spacing with matching placement/drag/ghost calculations.
-- Baseline `59d5632697c4cb427a5e0554377c498547a6296f`: 250 files / 1,784 tests.
-  Hosted implementation checks: 258 files / 1,821 tests, lint, client/Worker types,
-  architecture and build passed. No dependencies, protocols or save migrations.
-- Initial Kinetic script gzip: 107,746 → 110,650 bytes (+2,904, 2.70%);
-  the mechanical snap model at 240 anchors measured 0.0323 ms median /
-  0.0598 ms p95 in Node 24.22.3. No real-device latency claim.
-- Browser and production acceptance remain pending until the scoped PR's
-  checks, merge and exact deployment are verified. New browser coverage uses
-  isolated rooms, native pointer/touch events, peer pose checks, six viewports,
-  keyboard camera controls and screenshots. Production checks the release SHA
-  before and after. Local Chromium/Worker execution is unavailable here.
-- Details and remaining scope: `apps/games/docs/kinetic-editor-camera.md`.
-  W07 stays PARTIAL: panels, atomic groups/history, additional editing tools,
-  step/speed/debug/replay and complete device acceptance are not closed here.
-  W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
+[PR #787](https://github.com/workbench-soft/workbench-soft.github.io/pull/787)
+merged after all required checks passed at final head
+`bbbb4f42bce2f069d1a4c9a86ad0de774c67372b`. The deployed merge/source is
+`2c936f004dc3986c20dbf05d742c9f2efb30de83`; Cloudflare Worker version
+`d4678335-5e3a-44ea-99ba-c8be2bfe239e`. The deployment job and its
+**Deploy the games** step both succeeded. This verifies the camera/precision
+slice; [W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains PARTIAL.
+
+| Gate                                                      | Successful evidence                                                                                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games, Edge, types, lint, architecture and build | [47296827144](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827144)                                                |
+| Final PR Pages checks/build and repository formatting     | [47296827299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827299)                                                |
+| Full desktop/mobile browser suite                         | [47296827161 / browser 144918320598](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827161/job/144918320598)        |
+| Production Games deployment                               | [47297316646 / deploy 144920595621](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297316646/job/144920595621)         |
+| Live W07 camera and precision acceptance                  | [47297604644 / production-w07 144920949211](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/job/144920949211) |
+| Live V2 production regression                             | [47297604722 / production-v2 144920949145](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604722/job/144920949145)  |
+| Live campaign production regression                       | [47297604763 / campaign 144920906743](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604763/job/144920906743)       |
+| Existing W04 production regression                        | [47297604800 / production 144920906917](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604800/job/144920906917)     |
+| 1,000-seed V2 corpus regression                           | [47297604637 / corpus 144920906070](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604637/job/144920906070)         |
+
+Scope: scene/selection fit and reset, two-finger pan/zoom, bounded planar
+inertia, reduced motion, drag cancellation and refused-send restoration;
+opt-in gear/rack spacing with shared placement/drag/ghost calculations.
+The header minimum-size fix removes tablet page overflow. Link enqueue refusal
+preserves the selected endpoint and its actual error. Snapping leaves link
+creation explicit and preserves numeric/nudge precision.
+
+The W07 production job selected the successful Games deployment above, checked
+out that source and verified the uncached live release marker before and after
+its flows. Fresh two-client rooms passed native browser touch, cancellation,
+peer safety, keyboard Fit selection/Reset view, inertia/reduced motion and
+idle settling. Placement, pointer drag, native library drop, disabled fallback,
+local preference reload/isolation and exact peer agreement passed. The native
+drop at (399.839, 220) satisfies the 80 px gear mesh radius; the inspector's
+three-decimal rounding is accounted for without relaxing the spacing rule.
+
+The six viewport sizes were 360×640, 390×844, 844×390, 768×1024, 1280×800
+and 1920×1080. View controls remained reachable without horizontal page
+overflow; axe and relevant asset/page/console checks passed. Desktop/mobile
+camera views and the snap guide were retained and inspected in the
+[PR artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827161/artifacts/15821434807)
+and [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/artifacts/15822848136)
+(14-day retention). V2 and campaign also verified the same live marker before
+and after their scenarios. W04 executed its browser flow from the same source;
+its runner does not independently check a release marker. The same-source V2
+corpus verified 1,000/1,000 seeds and 14,229 physics cases with no failures
+([audit artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604637/artifacts/15822998052)).
+
+Baseline `59d5632697c4cb427a5e0554377c498547a6296f`: 250 files / 1,784 tests.
+The final hosted Games suite passed **258 files / 1,821 tests**. Numeric 3D
+fitting checks actual renderer geometry for all 123 catalogue kinds. The local
+initial script grew from 422,174 to 430,685 bytes; gzip 107,746 → 110,650
+(+2,904, 2.70%). Three.js remains lazy. At 240 anchors, the snap model measured
+0.0323 ms median / 0.0598 ms p95 in Node 24.22.3; the final hosted 240-part,
+100-cycle heap check retained 106,064 bytes within its 16 MiB cap.
+No dependency, protocol or save migration is introduced.
+
+Details: [editor release notes](../../apps/games/docs/kinetic-editor-camera.md).
+Touch/mobile results are Chromium emulation; the new touch flow exercises 2D,
+with 3D geometry and orbit checked separately. Physical devices, screen readers,
+browser zoom/reflow and real-GPU/input-latency acceptance remain open. W07 still
+needs responsive/resizable panels, multi-selection and atomic group/history,
+remaining endpoint/rotation/alignment tools, step/speed/debug/replay and the
+complete 30-part keyboard/touch and 100-part project/history scenarios.
+W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
 
 ### W01 / E04 — фиксированный шаг и компенсация задержек
 
@@ -714,7 +762,7 @@ Playtest procedure and evidence format:
 | W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance |
 | W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial        |
 | W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                   |
-| W07   | PARTIAL  | Preact remaining panels, snap, multi-select, undo, step/replay       |
+| W07   | PARTIAL  | Responsive panels, endpoint tools, multi-select/history, step/replay |
 | W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
 | W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition   |
 | W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery         |
