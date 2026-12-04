@@ -4,6 +4,7 @@ import { localCheckpoint, localReady, locallySaved } from './kinetic-offline-pro
 import { closePanels } from './kinetic-panel-smoke-support.ts';
 import { audioShot, audioSnapshot, audioVisibility, audioVoices, soundLevel } from './kinetic-audio-support.ts';
 import { copyAudioProject, pauseAudioProject, runAudioProject } from './kinetic-audio-local-support.ts';
+import { audioOfflineProof } from './kinetic-audio-offline-proof.ts';
 
 export async function localAudioSmoke(page: Page) {
   const sockets: string[] = [];
@@ -33,6 +34,7 @@ export async function localAudioSmoke(page: Page) {
     const checkpoint = await localCheckpoint(page);
     const address = page.url();
     await page.context().setOffline(true);
+    const proveOffline = audioOfflineProof(page.context());
     await page.reload();
     await localReady(page);
     assert.equal(page.url(), address);
@@ -55,7 +57,7 @@ export async function localAudioSmoke(page: Page) {
     assert.ok(resources.peak <= 14);
     assert.deepEqual(sockets, [], 'Local audio and offline recovery open no room sockets');
     await audioShot(page, 'kinetic-audio-local-' + page.viewportSize()!.width);
-    return resources;
+    return { ...resources, offline: proveOffline() };
   } finally {
     await page.context().setOffline(false);
     page.off('websocket', observe);

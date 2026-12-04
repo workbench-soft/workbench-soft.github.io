@@ -102,6 +102,110 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03 — atomic group duplication and deletion (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #810](https://github.com/workbench-soft/workbench-soft.github.io/pull/810)
+merged as `07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e` after all required PR
+gates passed at final head `3b5f3cabd940df7b6bbf1c9c952540a5675c7518`.
+The Games deployment job and its **Deploy the games** step succeeded for that
+merge source; Cloudflare Worker version `e4ce8b8a-71b6-4099-8a5a-28a5010a8128`.
+Exact deployed-source W07 and W10 production acceptance and screenshot review
+passed. This verifies the group-action slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains **PARTIAL**.
+
+| Gate                              | Successful evidence                                                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Games checks                      | [47338838840](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838840) — passed                        |
+| Pages checks                      | [47338838704](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838704) — passed                        |
+| Browser acceptance                | [47338838801](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838801) — passed                        |
+| Games deployment                  | [47339787730 / 145065259531](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47339787730/job/145065259531) |
+| Main Pages checks                 | [47339787836](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47339787836)                                 |
+| Live W07 editor acceptance        | [47340149353 / 145065636622](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/job/145065636622) |
+| Live W10 local-project acceptance | [47340149382 / 145065641836](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149382/job/145065641836) |
+
+Deployment-validation jobs
+[145065586726](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/job/145065586726)
+and [145065586956](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149382/job/145065586956)
+selected the successful Games deployment above. Both production scripts verified
+the live release marker before and after acceptance against
+`07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e`.
+
+Regression runs also passed:
+[W04](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149330),
+[campaign](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149396),
+[W03](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149192),
+[V2 live](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149610)
+and [V2 corpus](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149315).
+
+The final-head browser archive
+[15843136722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838801/artifacts/15843136722)
+contains 56 PNGs. Ten group-action views were reviewed with no blocking visual
+issue found. The production archive
+[15842578020](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/artifacts/15842578020)
+contains 55 PNGs and its digest was verified. Nine group-action/recovery views
+were reviewed across desktop, mobile, tablet and short layouts with no blocking
+visual issue found. Screenshot review does not establish physical-device or
+manual accessibility acceptance.
+
+This slice starts from `098c0fd8faaf65048d3afc9edd68e5846723e018`, after the
+verified translation (#793) and author-history (#798/#803) releases. W05 software
+is complete with C02 human playtests outstanding; W06 is verified. Code inspection
+identified the next W07 gap: group Duplicate/Delete buttons and handlers were
+explicitly disabled. The separate local-project work in PR #800 merged as
+`3a8d5411033aba93b54709d9944c3a6a35e7297e` during implementation. This slice reuses
+its saved-revision adapter for local group actions and preserves its recovery
+boundaries instead of creating another local storage system.
+
+The final integration includes current main through `b28426d`, including W08
+simulation audio from #805. The combined architecture gate retains both the audio
+and local-group browser helpers; local group saves retain the audio lifecycle.
+The merge preserved later Paint updates and W08 release documentation through
+`a4dfb8b`; its complete `apps/games` tree matches the tested final PR head.
+
+The additive `group-actions` capability provides two authoritative commands:
+`duplicate-parts` preserves relative poses, instance settings and internal link
+records under new IDs; `delete-parts` removes the selected parts and every incident
+link. Both validate the complete selection. In shared rooms, design, revision,
+receipt and one author-history entry commit together; local projects save one
+project revision through their existing recovery system. Existing
+edit/storage/blueprint/replay versions remain unchanged. Native Inspector buttons
+and canvas deletion shortcuts share guards. In shared rooms, copy selection waits
+for durable acknowledgement plus authoritative state; in local projects it waits
+for a successful save and completed design application. Neither completion
+overrides a newer intentional selection.
+
+Focused coverage includes complete limits and invalid-payload rejection, exact
+link restoration, server restart and failed writes, author conflicts, capability
+loss, lost copy acknowledgement, keyboard/touch controls and responsive layouts.
+Final-head integrated verification passed **383 files / 2,294 tests**, client and
+Worker TypeScript checks, strict lint, repository formatting, architecture gates
+and the production build. The local-project path has explicit post-save selection
+and saved-revision recovery coverage. Browser acceptance passed in the full CI
+suite and is included in the existing W07/W10 production runners. Local browser
+execution was unavailable because the pinned Chromium download was blocked in
+this workspace.
+
+Compared with Kinetic source at `b28426d`, the entry script grows from 529,323 to
+539,850 bytes (+10,527; 1.99%); gzip grows from 141,068 to 143,876 bytes (+2,808;
+1.99%), measured with Python gzip level 9 and `mtime=0` for both builds.
+No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
+sample of 120 selected parts with 60 internal wires, copied to the 240-part limit,
+measures median 1.14 ms and p95 1.65 ms across 100 samples after 20 warm-up calls.
+These are local build/domain measurements, not physical-device latency results.
+
+Machine-readable details:
+[group-action release evidence](evidence/w07-group-actions-07bd79fd.json).
+User behavior and recovery are described in
+[group action controls](../../apps/games/docs/kinetic-editor-group-actions.md).
+
+W07 remains **PARTIAL** for clipboard, endpoint/rotation/alignment tools, remaining
+library discovery, simulation step/speed/trace/replay, full project scenarios,
+physical devices, manual accessibility and actual browser zoom acceptance.
+
+Earlier release entries below describe their historical scope. The newest W07
+entry and the current remaining-work table describe the current status.
+
 ### W07 / U03 — persisted author-specific Undo/Redo (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #798](https://github.com/workbench-soft/workbench-soft.github.io/pull/798) merged after all checks passed
@@ -1216,23 +1320,23 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                        |
-| ----- | -------- | ---------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
-| W07   | PARTIAL  | Group copy/delete, endpoint/rotation, step/replay, project/device gates                  |
-| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                     |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
+| Пакет | Статус   | Следующие обязательные результаты                                                                             |
+| ----- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                                           |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                                       |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                                      |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                                          |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                                 |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                                            |
+| W07   | PARTIAL  | Clipboard, endpoint/rotation/alignment, library discovery, step/speed/trace/replay, full project/device gates |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance                           |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                                            |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance                      |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                                                          |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                               |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                                         |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                             |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                                   |
 
 ## Текущий стек и границы
 

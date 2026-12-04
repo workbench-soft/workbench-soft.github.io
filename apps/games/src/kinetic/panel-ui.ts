@@ -6,6 +6,7 @@ import { beginPanelResize, beginPanelSwipe, resizePanelKey } from './panel-input
 import { browserStorage } from './library-preferences.ts';
 import type { PanelId } from './panel-model.ts';
 import { bindPanelViewport } from './panel-viewport.ts';
+import { bindPanelFocus } from './panel-focus.ts';
 
 let current: PanelController | undefined;
 let cancelGesture = () => {};
@@ -70,6 +71,7 @@ export function mountPanels() {
     },
   };
   bindPanelViewport(root, state, () => cancelGesture());
+  bindPanelFocus(root);
   state.update();
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented || !state.model.compact || !state.mobilePanel) return;

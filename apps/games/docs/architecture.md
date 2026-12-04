@@ -7,16 +7,25 @@ changing physics or goals. `machine-sound-loops.ts` reads actual motion and
 authoritative power for up to 4 device loops. `FrameSender` includes this
 optional `audio` data within the existing payload-rate budget.
 
-`SoundEffects` owns local mixer preferences and eligibility. Trusted page
-gestures create one Web Audio context. Room or local-run state controls eligibility;
-document/page lifecycle silences, suspends or closes that context.
+`SoundEffects` is the local mixer facade. Separate preference, eligibility,
+activation and playback modules keep persistence and lifecycle state explicit.
+Trusted page gestures synchronously create and resume one Web Audio context,
+then dynamically import its engine. Generation guards discard late loads;
+an eight-second deadline exposes a recoverable failure. Room or local-run state
+controls eligibility; page lifecycle silences, suspends or closes that context.
 `SoundEngine` bounds the transient, device and music pools separately and
 routes effects/music through the master gain. Source cleanup also runs if
 the context is suspended. An original optional score needs no audio asset.
+Equal levels, run state, loop observations and voice tuning return without
+rescheduling native automation. Interruption discards active and desired
+scene voices; a fresh frame is required before they resume. The facade
+publishes changed mixer snapshots rather than rendering on every frame.
 
 `sound-local.ts` observes the local simulation directly without opening a room
 connection. It shares material and powered-device selectors, drops reconstructed
 impacts, and only plays a victory when a running session reaches that result.
+Muted effects skip audio selectors while still draining old contacts. A
+music-only run supplies an empty fresh frame to the same engine lifecycle.
 
 No sound preference or synthesized audio enters room storage or the protocol.
 The additive observations leave old clients, saves and deterministic replay

@@ -1,21 +1,27 @@
 export class TestAudioParam {
   value = 1;
   readonly values: number[] = [];
+  readonly operations: string[] = [];
   setValueAtTime(value: number) {
-    this.values.push(value);
-    this.value = value;
-    return this;
+    return this.write('setValueAtTime', value);
   }
   linearRampToValueAtTime(value: number) {
-    return this.setValueAtTime(value);
+    return this.write('linearRampToValueAtTime', value);
   }
   exponentialRampToValueAtTime(value: number) {
-    return this.setValueAtTime(value);
+    return this.write('exponentialRampToValueAtTime', value);
   }
   setTargetAtTime(value: number) {
-    return this.setValueAtTime(value);
+    return this.write('setTargetAtTime', value);
   }
   cancelScheduledValues() {
+    this.operations.push('cancelScheduledValues');
+    return this;
+  }
+  private write(operation: string, value: number) {
+    this.operations.push(operation);
+    this.values.push(value);
+    this.value = value;
     return this;
   }
 }

@@ -10,6 +10,7 @@ export class Inspector extends Component {
       <div class="panel-body">
         <div id="history-panel"></div>
         <div id="selection-panel"></div>
+        <div id="selection-actions-panel"></div>
         <div id="place-panel"></div>
         <div id="connect-action"></div>
         <div id="connection-panel"></div>
@@ -54,6 +55,10 @@ export class Inspector extends Component {
           <kbd>Ctrl/Cmd+Z</kbd> Undo <kbd>Ctrl/Cmd+Shift+Z</kbd> Redo
           <br />
           <kbd>Ctrl+Y</kbd> Redo
+          <br />
+          <kbd>Ctrl/Cmd+C</kbd> Copy <kbd>Ctrl/Cmd+V</kbd> Paste
+          <br />
+          <kbd>Ctrl/Cmd+D</kbd> Duplicate selection
           <br />
           <kbd>Enter</kbd> Place at centre
           <br />

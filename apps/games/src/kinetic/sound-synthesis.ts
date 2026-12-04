@@ -1,5 +1,7 @@
 import type { MachineSoundImpact, MachineSoundLoop } from '../shared/machine-sound-types.ts';
 
+export type SoundCue = 'click' | 'signal' | 'victory' | 'preview';
+
 export type SoundTone = {
   frequency: number;
   endFrequency?: number;
@@ -26,7 +28,8 @@ export function impactTone(event: MachineSoundImpact): SoundTone | undefined {
   return { frequency, endFrequency, duration, type, gain: 0.22 * level };
 }
 
-export function effectTones(kind: 'click' | 'signal' | 'victory'): SoundTone[] {
+export function effectTones(kind: SoundCue): SoundTone[] {
+  if (kind === 'preview') return [{ frequency: 520, endFrequency: 780, duration: 0.18, gain: 0.1, type: 'sine' }];
   if (kind === 'victory')
     return [392, 494, 587, 784].map((frequency, i) => ({
       frequency,

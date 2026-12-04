@@ -1,6 +1,9 @@
 import { locked } from '../shared/machine-levels.ts';
 
 export type SelectionState = { selected: string; selectedIds?: Set<string> };
+const versions = new WeakMap<SelectionState, number>();
+export const selectionVersion = (s: SelectionState) => versions.get(s) ?? 0;
+export const selectionEpoch = selectionVersion;
 
 export function selectionIds(s: SelectionState): string[] {
   if (!s.selected) return [];
@@ -14,7 +17,11 @@ export const isSelected = (s: SelectionState, id: string) =>
 
 export function replaceSelection(s: SelectionState, ids: Iterable<string>, preferred = s.selected) {
   const next = new Set([...ids].filter(Boolean));
-  s.selected = next.has(preferred) ? preferred : (next.values().next().value ?? '');
+  const primary = next.has(preferred) ? preferred : (next.values().next().value ?? '');
+  const previous = selectionIds(s);
+  if (s.selected !== primary || previous.length !== next.size || previous.some((id) => !next.has(id)))
+    versions.set(s, selectionVersion(s) + 1);
+  s.selected = primary;
   s.selectedIds?.clear();
   for (const id of next) s.selectedIds?.add(id);
 }

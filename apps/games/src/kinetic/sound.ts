@@ -1,17 +1,15 @@
-import { browserStorage } from './library-preferences.ts';
-import { normalizeVolume } from './sound-preferences.ts';
-import { readSoundPreferences, saveSoundSetting, type SoundChannel } from './sound-settings.ts';
-import type { SoundEngine } from './sound-engine.ts';
-import { createSoundEngine } from './sound-factory.ts';
+import { SoundPreferenceStore } from './sound-preference-store.ts';
+import { SoundPlayback } from './sound-playback.ts';
+import { playSoundFrame } from './sound-playback-frame.ts';
+import type { SoundChannel } from './sound-settings.ts';
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 
 export class SoundEffects {
-  readonly preferences = readSoundPreferences(browserStorage());
-  private engine?: SoundEngine;
-  private connected = false;
-  private running = false;
-  private foreground = true;
-  private disposed = false;
+  private readonly settings = new SoundPreferenceStore();
+  readonly preferences = this.settings.values;
+  private readonly playback = new SoundPlayback(this.preferences, () => this.notify());
+  private readonly listeners = new Set<() => void>();
+  private snapshot = '';
 
   get enabled() {
     return this.preferences.enabled;
@@ -19,77 +17,73 @@ export class SoundEffects {
   get volume() {
     return this.preferences.master;
   }
-
-  toggle() {
-    this.preferences.enabled = !this.enabled;
-    saveSoundSetting(browserStorage(), 'enabled', this.enabled);
-    if (this.enabled) this.unlock();
-    else this.engine?.silence();
+  get saved() {
+    return this.settings.saved;
   }
-
+  get available() {
+    return this.playback.conditions.available;
+  }
+  get status() {
+    return this.playback.status;
+  }
+  get needsEffects() {
+    return this.playback.needsEffects;
+  }
+  subscribe(listener: () => void) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+  toggle() {
+    this.settings.set('enabled', !this.enabled);
+    this.playback.apply();
+    if (this.enabled) this.retry();
+  }
   setVolume(value: number) {
     this.setLevel('master', value);
   }
-
   setLevel(channel: SoundChannel, value: number) {
-    this.preferences[channel] = normalizeVolume(value);
-    saveSoundSetting(browserStorage(), channel, this.preferences[channel]);
-    this.engine?.setLevels(this.preferences);
+    if (this.settings.set(channel, value)) this.playback.apply();
   }
-
   unlock() {
-    if (!this.audible() || !('AudioContext' in window)) return;
-    this.engine ??= createSoundEngine();
-    this.resume();
+    this.playback.unlock();
   }
-
+  retry() {
+    this.playback.unlock(true);
+  }
+  preview() {
+    this.playback.preview();
+  }
   sync(connected: boolean, running: boolean) {
-    this.connected = connected;
-    this.running = connected && running;
-    if (this.audible()) this.resume();
-    else this.engine?.silence();
+    this.playback.sync(connected, running);
   }
-
   setForeground(visible: boolean) {
-    this.foreground = visible;
-    if (this.audible()) this.resume();
-    else this.engine?.silence();
+    this.playback.setForeground(visible);
   }
-
   frame(audio: MachineSoundFrame | undefined, impact = 0, signalChanged = false) {
-    if (!this.audible() || !this.running || !this.engine) return;
-    this.engine.setLoops(audio?.loops ?? []);
-    if (audio) for (const event of audio.impacts.slice(0, 3)) this.engine.impact(event);
-    else this.impact(impact);
-    if (signalChanged) this.effect('signal');
+    const engine = this.playback.engine;
+    if (!engine || !this.playback.needsFrame) return;
+    if (this.needsEffects) playSoundFrame(engine, audio, impact, signalChanged);
+    else engine.setLoops([]);
   }
-
   impact(level: number) {
-    if (this.audible() && this.running) this.engine?.impact({ id: 'legacy-impact', material: 'metal', level });
+    if (this.needsEffects) this.playback.engine?.impact({ id: 'legacy-impact', material: 'metal', level });
   }
-
   effect(kind: 'click' | 'signal' | 'victory') {
-    if (this.audible()) this.engine?.play(kind);
+    this.playback.effect(kind);
   }
-
   victory() {
     this.effect('victory');
   }
-
+  private notify() {
+    const value = `${this.status}:${this.saved}:${this.enabled}:${this.volume}:${this.preferences.effects}:${this.preferences.music}`;
+    if (value === this.snapshot) return;
+    this.snapshot = value;
+    for (const listener of this.listeners) listener();
+  }
   dispose() {
-    this.disposed = true;
-    this.engine?.dispose();
-    this.engine = undefined;
-  }
-
-  private audible() {
-    return !this.disposed && this.enabled && this.connected && this.foreground;
-  }
-
-  private resume() {
-    if (!this.engine) return;
-    this.engine.setLevels(this.preferences);
-    this.engine.setRunning(this.running);
-    this.engine.wake();
+    this.listeners.clear();
+    this.playback.dispose();
   }
 }

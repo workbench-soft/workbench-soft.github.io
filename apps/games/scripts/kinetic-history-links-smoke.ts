@@ -35,7 +35,7 @@ export async function historyLinksSmoke(a: Page, watches: HistoryWatch[], ids: s
     parts: restored.parts.filter((part) => part.id !== ids[0]),
     links: restored.links.filter((link) => link.from !== ids[0] && link.to !== ids[0]),
   };
-  await historyCommit(a, watches, () => a.locator('#delete').click(), deleted, 'delete');
+  await historyCommit(a, watches, () => a.locator('#delete').click(), deleted, 'delete-parts');
   await historyReverse(a, watches, 'undo', restored);
   await historyReverse(a, watches, 'redo', deleted);
   await historyReverse(a, watches, 'undo', restored);

@@ -1,0 +1,57 @@
+.selection-actions {
+  margin: 12px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #354353;
+  min-width: 0;
+}
+.selection-actions h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.selection-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.selection-actions button,
+#clipboard-fallback summary {
+  min-height: 44px;
+}
+.selection-actions p,
+#clipboard-status {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #bacbda;
+  overflow-wrap: anywhere;
+}
+.selection-actions p {
+  margin: 8px 0;
+}
+#clipboard-status:not(:empty) {
+  display: block;
+  margin: 10px 0;
+  color: #edf1f7;
+}
+#clipboard-fallback summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+#clipboard-text {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  margin: 6px 0 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  border: 1px solid #65788b;
+  border-radius: 6px;
+  background: #1c2936;
+  color: #edf1f7;
+  padding: 8px;
+  font: 12px/1.5 monospace;
+}
+#clipboard-fallback summary:focus-visible,
+#clipboard-text:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}

@@ -37,6 +37,7 @@ export async function privateUiSmoke(page: Page) {
     }
     for (const id of ['history-undo', 'history-redo', 'inspector-history-undo', 'inspector-history-redo'])
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
+    assert.equal(await guest.locator('#paste-selection').isDisabled(), true, 'Viewer cannot paste a fragment');
     assert.equal(await guest.locator('#mode').textContent(), 'EDIT');
     await page.locator('#play').click();
     await guest.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');

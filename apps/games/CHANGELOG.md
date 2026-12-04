@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Kinetic audio recovery:** adds a preview, explicit Retry and accessible
+  playback and storage feedback. Audio loads on the first eligible gesture;
+  unchanged frames no longer reschedule parameters or quiet-state timers.
+  Chromium, Firefox and WebKit acceptance checks cover native synthesis,
+  shared/local playback, recovery, keyboard controls and adaptive layouts.
 - **Kinetic sound:** adds a local master/effects/music mixer with mute and
   optional original music. Material impacts and powered-device loops follow
   shared and local/offline simulations. Pause, reset, disconnect and page
