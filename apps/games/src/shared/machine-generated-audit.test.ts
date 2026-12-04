@@ -27,7 +27,8 @@ describe('W02 bounded generated reference audit', () => {
     ['power', POWER_START, POWER_COUNT, -1],
   ] as const;
   for (const [namespace, start, count, direction] of windows) {
-    it('audits the first published ' + namespace + ' seed window', async () => {
+    const name = 'audits the first published ' + namespace + ' seed window';
+    async function auditWindow() {
       const seeds = Array.from({ length: count }, (_, i) => start + direction * i);
       const audit = await auditGeneratedReferences(seeds);
       expect(audit.results.map((row) => row.seed)).toEqual(seeds);
@@ -36,6 +37,7 @@ describe('W02 bounded generated reference audit', () => {
       console.info('KINETIC_GENERATED_AUDIT', JSON.stringify(summary));
       expect(failures).toEqual([]);
       expect(audit.verified).toBe(count);
-    }, 30000);
+    }
+    it(name, auditWindow, 30000);
   }
 });
