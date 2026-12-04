@@ -55,7 +55,7 @@ activation through the existing isolated collaboration fixture.
 The targeted shared fixture verifies editor input guards, not production service
 durability. Automated touch does not claim physical stylus/mobile acceptance.
 Final full-suite, build, browser, measured bundle and release evidence is recorded
-below when available. P04/P05 and the complete Paint specification remain partial.
+below. P04/P05 and the complete Paint specification remain partial.
 
 ### Validation record
 
@@ -69,7 +69,8 @@ below when available. P04/P05 and the complete Paint specification remain partia
 - Native browser preview verified keyboard Pencil selection, temporary Move
   while holding Alt, return on release, drawing and keyboard Undo. No
   application errors were observed; browser-extension metadata errors were
-  unrelated to the editor. Full browser CI remains required below.
+  unrelated to the editor. The complete browser matrix subsequently passed on
+  the PR and merged revision.
 - Engine: 240,816 raw / 83,410 gzip bytes, versus 240,271 / 83,210 on the
   audited main: +545 raw / +200 gzip. Existing single-request startup and the
   90,000-byte gzip regression budget remain intact.
@@ -77,4 +78,19 @@ below when available. P04/P05 and the complete Paint specification remain partia
   controller profile. [All samples](evidence/paint-temporary-tool-performance.json)
   retain the benchmark limits; 1,500,000 idle synchronizations made zero tool
   changes. These CPU-only measurements do not establish device input latency.
-- Hosted browser checks, merge and exact release verification are pending.
+- [PR #829](https://github.com/workbench-soft/workbench-soft.github.io/pull/829)
+  passed [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47399902014),
+  [three-build browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47399901828)
+  and [service/authenticated browser checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47399901771).
+- Released revision `c70a17f96b9b3489a2b39a77bd448d73cf5dadce` passed
+  [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47401011651),
+  including the actual [deploy-pages job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47401011651/job/145280150984),
+  [all three browser modes](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47401011644)
+  and [service checks/deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47401011662).
+- Production at [Paint](https://workbench-soft.com/paint/) served the exact
+  checked engine bytes. Native browser input verified Pencil, held Alt to Move,
+  release back to Pencil, unchanged Undo/Redo and no application errors.
+  [Release evidence](evidence/paint-temporary-tool-release-c70a17f9.json) retains
+  source/deployment identifiers, the public asset hash and verification limits.
+  This selected input lifecycle slice is verified; broader P04/P05 acceptance
+  and physical-device checks remain separate.
