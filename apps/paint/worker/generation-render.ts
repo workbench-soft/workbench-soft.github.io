@@ -56,14 +56,19 @@ export function generationRenderer(room: PaintRoom) {
       }
       const pixels = await bytes(op.asset),
         mask = op.mask ? await bytes(op.mask) : null;
-      for (let row = 0; row < op.rect.h; row++)
-        for (let x = 0; x < op.rect.w; x++) {
-          const source = row * op.rect.w + x;
-          if (!mask || mask[source] === 255) {
-            const target = ((op.rect.y + row) * width + op.rect.x + x) * 4;
-            output.set(pixels.subarray(source * 4, source * 4 + 4), target);
+      const { x, y, w, h } = op.rect;
+      // Each aligned word carries one RGBA pixel; both views use the same native byte order.
+      const source = new Uint32Array(pixels.buffer, pixels.byteOffset, pixels.byteLength / 4);
+      const target = new Uint32Array(output.buffer);
+      for (let row = 0; row < h; row++) {
+        const start = row * w;
+        const destination = (y + row) * width + x;
+        if (mask) {
+          for (let col = 0; col < w; col++) {
+            if (mask[start + col] === 255) target[destination + col] = source[start + col];
           }
-        }
+        } else target.set(source.subarray(start, start + w), destination);
+      }
     }
     return output;
   }

@@ -45,7 +45,7 @@ export async function maintain(room: PaintRoom) {
   await room.save(next);
   if (expiredEpoch !== undefined) await deletePrefix(room.ctx.storage, retainedPrefix(expiredEpoch));
   room.peers.prune();
-  for (const [digest] of abandoned) await room.env.PAINT_ASSETS.delete(assetKey(next.room, digest));
+  if (abandoned.length) await room.env.PAINT_ASSETS.delete(abandoned.map(([digest]) => assetKey(next.room, digest)));
   // Clean uploads whose R2 write succeeded but whose room-record write failed.
   let cursor: string | undefined;
   do {

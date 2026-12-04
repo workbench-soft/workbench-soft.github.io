@@ -1,6 +1,7 @@
 import * as Y from 'yjs';
 import { limits } from '../src/protocol';
 import { fail } from './errors';
+import { deltaKey, replayDeltas } from './store-deltas';
 import { roomKey, type RoomRecord, type Receipt } from './record';
 import { deleteValues, putValues } from './storage-batches';
 export const receiptKey = (member: string, id: string, epoch?: number) =>
@@ -8,7 +9,6 @@ export const receiptKey = (member: string, id: string, epoch?: number) =>
 
 const chunkBytes = 64 * 1024;
 const snapshotKey = (index: number) => 'snapshot:' + index;
-const deltaKey = (revision: number) => 'delta:' + revision;
 function chunkMap(prefix: (index: number) => string, bytes: Uint8Array) {
   const entries: Record<string, Uint8Array> = {};
   for (let i = 0; i < bytes.length; i += chunkBytes) entries[prefix(i / chunkBytes)] = bytes.slice(i, i + chunkBytes);
@@ -41,11 +41,7 @@ export class Store {
         }
         Y.applyUpdate(doc, bytes);
       }
-      for (let revision = record.checkpointRevision + 1; revision <= record.revision; revision++) {
-        const delta = await this.storage.get<Uint8Array>(deltaKey(revision));
-        if (!(delta instanceof Uint8Array) || delta.length > limits.updateBytes) fail(503, 'corrupt-room');
-        Y.applyUpdate(doc, delta);
-      }
+      await replayDeltas(this.storage, doc, record.checkpointRevision, record.revision);
       return { record, doc };
     } catch (error) {
       doc.destroy();
