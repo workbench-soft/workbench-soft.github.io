@@ -32,6 +32,10 @@ jobs:
         working-directory: .
         run: mise x -- pnpm install --frozen-lockfile
       - run: mise run check
+      - name: Install pinned browser
+        run: mise x -- pnpm exec playwright install chromium
+      - name: Audit the rendered catalog
+        run: mise x -- pnpm a11y:browser
 
   deploy:
     needs: check

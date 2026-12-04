@@ -4,17 +4,25 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --port 8789",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "lint": "oxlint --deny-warnings"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.a11y.json",
+    "test": "pnpm a11y:coverage && vitest run --dir src",
+    "lint": "oxlint --deny-warnings",
+    "a11y:coverage": "wbs-a11y check dom src/ui && wbs-a11y check browser a11y",
+    "a11y:browser": "vitest run --config vitest.a11y.config.ts"
   },
   "dependencies": {
     "jose": "^6.2.18"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@cloudflare/workers-types": "^5.20261114.1",
+    "@types/jsdom": "30.0.0",
     "@types/node": "^24.10.1",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.3.tgz",
+    "axe-core": "4.14.1",
+    "jsdom": "31.0.1",
     "oxlint": "^1.93.0",
+    "playwright": "1.65.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0",
     "wrangler": "^4.162.0"
