@@ -32,6 +32,7 @@ for (const module of [
   'stroke-compositor',
   'viewport-geometry',
   'viewport-motion',
+  'upscale-worker-binding',
   'brush-feather',
   'pointer-input',
 ]) {
