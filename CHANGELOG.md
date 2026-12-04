@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Paint project loading** checks embedded PNG sizes and headers before image
+  decoding, including retained original images and recovered projects. Rejected
+  files leave the current artwork and Undo/Redo history intact.
+
 - **Kinetic group actions** duplicate or delete an entire selection in one
   saved operation in shared rooms and local projects. Copies keep relative
   positions, settings and internal connections. Shared-room Undo and Redo
