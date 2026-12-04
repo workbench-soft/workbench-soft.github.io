@@ -24,6 +24,7 @@ describe('W05 public mission data', () => {
       expect(await missionRevision({ level, solution: [] })).toBe(await missionRevision(puzzle));
       expect(level).not.toHaveProperty('solution');
       expect(level).not.toHaveProperty('solutionWires');
+      expect(level).not.toHaveProperty('solutionEvents');
       expect(level.parts.every((part) => part.id.startsWith('challenge-'))).toBe(true);
     }
   });

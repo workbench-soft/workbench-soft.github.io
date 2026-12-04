@@ -12,8 +12,9 @@ export async function referenceMissionContract(id: number, puzzle: Authored) {
   // able to mix one mission revision with another recipe revision.
   const parts = puzzle.solution.map(partSignature);
   const links = (puzzle.solutionWires ?? []).map((wire) => [...wire]);
+  const events = puzzle.solutionEvents?.map(({ tick, partId, on }) => ({ tick, partId, on }));
   const revision = await missionRevision(puzzle);
-  const reference = await digest({ revision, parts, links });
+  const reference = await digest({ revision, parts, links, ...(events?.length ? { events } : {}) });
   return {
     schemaVersion: MISSION_CONTRACT_VERSION,
     missionId: id,

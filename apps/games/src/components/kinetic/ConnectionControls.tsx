@@ -47,6 +47,9 @@ export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
         Ropes <output id="rope-count">{model.ropes}</output>
       </div>
       <div class="field">
+        Air hoses <output id="hose-count">{model.hoses}</output>
+      </div>
+      <div class="field">
         Rigid joints <output id="weld-count">{model.welds}</output>
       </div>
       <output id="overlap-warning" hidden={!model.overlapCount}>

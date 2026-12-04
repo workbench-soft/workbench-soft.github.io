@@ -16,6 +16,10 @@
   #connection-panel > * {
     flex: none;
   }
+  #connection-metrics > output {
+    flex: 0 0 240px;
+    max-width: calc(100vw - 24px);
+  }
   .inspector > button,
   #place-panel > button,
   #edit-panel > button,

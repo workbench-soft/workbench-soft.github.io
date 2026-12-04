@@ -1,3 +1,4 @@
+import { validEvidencePorts } from './machine-evidence-ports.ts';
 import type { PhysicsEvent } from './machine-physics-events.ts';
 import { matchesDuration, matchesTimedSequence, validTiming } from './machine-evidence-timing.ts';
 
@@ -8,8 +9,8 @@ export type EventPattern = Readonly<{
   type: PhysicsEvent['type'];
   sourceId: string;
   targetId: string;
-  sourcePort?: 'signal-out' | 'axle';
-  targetPort?: 'signal-in' | 'set' | 'reset' | 'axle';
+  sourcePort?: 'signal-out' | 'axle' | 'air-out';
+  targetPort?: 'signal-in' | 'set' | 'reset' | 'axle' | 'air-in';
   minTick?: number;
   maxTick?: number;
   minDuration?: number;
@@ -34,17 +35,10 @@ function id(value: unknown): value is string {
   return typeof value === 'string' && /^[a-zA-Z0-9-]{1,48}$/.test(value);
 }
 
-function validPorts(type: unknown, source: unknown, target: unknown): boolean {
-  if (type === 'signal-high' || type === 'signal-low')
-    return source === 'signal-out' && (target === 'signal-in' || target === 'set' || target === 'reset');
-  if (type === 'transmission-load' || type === 'transmission-power') return source === 'axle' && target === 'axle';
-  return (type === 'contact' || type === 'field') && source === undefined && target === undefined;
-}
-
 function isPattern(value: unknown): value is EventPattern {
   if (!object(value)) return false;
   const { type, sourceId, targetId, sourcePort, targetPort } = value;
-  if (!validPorts(type, sourcePort, targetPort) || !validTiming(value)) return false;
+  if (!validEvidencePorts(type, sourcePort, targetPort) || !validTiming(value)) return false;
   return id(sourceId) && id(targetId) && sourceId !== targetId;
 }
 

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { AxeBuilder } from '@axe-core/playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
+import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
+import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
 import { precisionSmoke } from './kinetic-precision-smoke.ts';
@@ -77,20 +79,12 @@ try {
   await precisionSmoke(a, b);
   await weldSmoke(a, b);
   await manualSwitchSmoke(a, b);
+  await pneumaticSmoke(a, b);
+  await pulseButtonSmoke(a, b);
   await winchSmoke(a, b);
   await campaignSmoke(a, b, hintRequests);
   await idleFrameSmoke(a);
-  for (const page of [a, b]) {
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(
-      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-      [],
-    );
-    assert.ok(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      'No page-level horizontal overflow',
-    );
-  }
+  await accessibilitySmoke([a, b]);
   await loadSmoke(a);
   await resumeSmoke(a);
   assert.deepEqual(errors, []);

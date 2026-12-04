@@ -11,10 +11,17 @@ import { createProjectEncoder } from './modules/project-encoding.js';
 import { createAutosaveController } from './modules/autosave-controller.js';
 import { decodeProjectState } from './modules/project-decoding.js';
 import { loadProjectHistory } from './modules/project-history-loader.js';
+import { openLayeredProject } from './modules/project-opening.js';
+import { initializeRecovery } from './modules/recovery-startup.js';
+import { changeRecoveryPreference } from './modules/recovery-preference.js';
+import { startRecentProject, revertToOriginal, saveLayeredProject } from './modules/project-commands.js';
+import { createBlankImage } from './modules/new-image.js';
 import { createRecentPanel } from './modules/recent-panel.js';
 import { createRecoveryView } from './modules/recovery-view.js';
 import { flood } from './modules/flood-fill.js';
 import { fillPatch, sampledColor } from './modules/paint-fill.js';
+import { runPointTool } from './modules/point-tool.js';
+import { planWheelNavigation } from './modules/wheel-navigation.js';
 import { upscaleModels, runtimeFiles, modelHeaders, modelLabels } from './modules/model-config.js';
 import { createModelStore } from './modules/model-store.js';
 import { pixelBounds, createLayerBoundsCache } from './modules/pixel-bounds.js';
@@ -39,22 +46,37 @@ import { resizeDocumentSurfaces, restoreDocument, resetDocument } from './module
 import { createHistory } from './modules/history.js';
 import { createOpacityTransaction } from './modules/opacity-transaction.js';
 import { trimHistory } from './modules/history-budget.js';
-import { pickMoveLayer } from './modules/layer-transform.js';
 import { objectAtPoint, sourceForObject } from './modules/smart-object-layers.js';
 import { updateLayerTransform } from './modules/transform-update.js';
 import { transformFramePresentation } from './modules/transform-frame.js';
 import { finishLayerTransform } from './modules/transform-lifecycle.js';
 import { createRasterTransformCache } from './modules/raster-transform-source.js';
-import { keyboardTransform } from './modules/keyboard-transform.js';
+import { beginPointerTransform } from './modules/transform-pointer-start.js';
+import { transformKeyboardCommand } from './modules/transform-keyboard-command.js';
+import { runImmediateTransform } from './modules/transform-immediate.js';
+import { centerTransformLayer } from './modules/transform-center-command.js';
 import { toolShortcuts, toolStatus, canvasLabel } from './modules/tool-presentation.js';
 import { moveDrawingGesture } from './modules/drawing-movement.js';
 import { publishRasterCommits } from './modules/raster-commit-port.js';
+import { registerPaintPort } from './modules/paint-port-registry.js';
+import { createSharedEditorBinding } from './modules/shared-editor-binding.js';
+import { prepareSharedSurface } from './modules/shared-editor-surface.js';
+import { projectRasterLayers } from './modules/raster-projection-surface.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { pressureSegments } from './modules/stroke-pressure.js';
 import { beginDrawingGesture } from './modules/drawing-start.js';
-import { gestureStartRoute, canStartMaskGesture, shouldStartPan } from './modules/gesture-start-routing.js';
+import { beginEditorGesture } from './modules/gesture-input-start.js';
+import { beginMaskInput } from './modules/mask-input-start.js';
 import { drawingSamples, gestureCommitRegion } from './modules/drawing-gesture.js';
-import { finishDrawingGesture, changedSelectionBounds } from './modules/gesture-finalization.js';
+import { finishDrawingGesture } from './modules/gesture-finalization.js';
+import { completeGesture } from './modules/gesture-completion.js';
+import { completeInpaintMask, completeSelectionResize } from './modules/selection-gesture-completion.js';
+import {
+  beginPointerSession,
+  movePointerSession,
+  endPointerSession,
+  cancelPointerSession,
+} from './modules/pointer-session.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
 import { createTouchTracker, shouldDeferPointerAction } from './modules/pointer-input.js';
 import { createTouchNavigation } from './modules/touch-navigation.js';
@@ -80,7 +102,13 @@ import { createInpaintDialogPort } from './modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from './modules/inpaint-form-state.js';
 import { seamRadius, matchInpaintSeam } from './modules/inpaint-seam.js';
 import { runRepairWorker } from './modules/repair-worker.js';
-import { upscalePlan } from './modules/upscale-plan.js';
+import { upscaleOptionsState } from './modules/upscale-options.js';
+import { createSeedAvailability } from './modules/seedvr2-availability.js';
+import { createModelInventory } from './modules/model-inventory-controller.js';
+import { createModelOperations } from './modules/model-operation.js';
+import { downloadModels } from './modules/model-download.js';
+import { removeModel, removeRuntime } from './modules/model-removal.js';
+import { persistModels } from './modules/model-persistence.js';
 import { createUpscaleJobs } from './modules/upscale-job.js';
 import { runSeedVR2Upscale } from './modules/seedvr2-upscale.js';
 import { runNeuralUpscale } from './modules/neural-upscale.js';
@@ -103,7 +131,11 @@ import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-op
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSelectionLayer } from './modules/selection-extraction.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
-import { smartPromptGeometry, dispatchSmartReply } from './modules/smart-worker-dispatch.js';
+import { createSmartSelectionSession } from './modules/smart-selection-session.js';
+import { selectSmartPoint } from './modules/smart-selection.js';
+import { sampleSmartSource, smartMaskSurface } from './modules/smart-selection-raster.js';
+import { smartKeyboardTarget } from './modules/smart-keyboard.js';
+import { selectSmartObject, smartReturnSource } from './modules/smart-object-selection.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
@@ -136,7 +168,7 @@ const editorStatus = createEditorStatus((id, message) => {
 const propertyPresentation = createPropertyPresentation((state, previous) =>
   renderNativePropertyPresentation(document, state, previous),
 );
-let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort;
+let fileCommandPort, viewportCommandPort, layerControlsPort, toolPalettePort, sharedEditor;
 const propertyActionsPort = createPropertyActions(document);
 const advancedSettingsPort = bindAdvancedSettings(document, {
   rulersEnabled: changeRulers,
@@ -180,11 +212,8 @@ const layer = makeCanvas(),
   snapshot = makeCanvas(),
   sc = snapshot.getContext('2d'),
   dab = makeCanvas();
-let smartWorker = null;
 let smartRequest = 0;
 let smartImageVersion = 0;
-let smartTimeout = 0;
-let smartSentKey = null;
 let smartPending = false;
 let smartKeyboardPoint = null;
 let tool = 'brush',
@@ -265,7 +294,17 @@ let recoveryDb,
 const recoveryView = createRecoveryView($('recoveryEnabled'), $('resetOriginal'), setRecoveryEnabled, resetOriginal);
 const blendModes = new Set(layerBlends.map((option) => option.value));
 const activeLayer = () => layers.find((item) => item.id === activeId);
-const canEdit = () => activeLayer()?.visible && !activeLayer().locked;
+const canEdit = () => activeLayer()?.visible && !activeLayer().locked && sharedEditor?.access(tool).allowed !== false;
+function allowSharedTool(kind) {
+  const access = sharedEditor?.access(kind);
+  if (access?.allowed === false) say(access.reason || 'This action is unavailable in the shared project.');
+  return access?.allowed !== false;
+}
+function blockSharedChange() {
+  if (!sharedEditor?.active) return false;
+  say('This action is not connected to shared editing. Leave the shared project to use it locally.');
+  return true;
+}
 function newLayer(name, w = image.width, h = image.height) {
   return layerFactory.create(name, w, h);
 }
@@ -283,11 +322,17 @@ const unsavedProject = createUnsavedProjectGuard({
 });
 const { hasUnsavedChanges, confirmDiscard } = unsavedProject;
 function warnBeforeUnload(event) {
-  if (!unsavedProject.shouldWarnBeforeUnload()) return;
+  if (!sharedEditor?.active && !unsavedProject.shouldWarnBeforeUnload()) return;
   event.preventDefault();
   event.returnValue = '';
 }
 function refreshDirtyState() {
+  if (sharedEditor?.active) {
+    document.title = 'Shared project — Paint — Workbench Soft';
+    autosave.cancel();
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    return;
+  }
   const dirty = hasUnsavedChanges();
   document.title = (dirty ? '* ' : '') + 'Paint — Workbench Soft';
   setPropertyButton('projectSave', { title: dirty ? 'Save unsaved editable project' : 'Save editable project' });
@@ -296,6 +341,7 @@ function refreshDirtyState() {
   scheduleRecovery();
 }
 function markSaved() {
+  if (sharedEditor?.active) return;
   unsavedProject.markSaved();
   refreshDirtyState();
 }
@@ -338,6 +384,7 @@ function settleOpacity() {
   else refreshDirtyState();
 }
 function changeLayers(action) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   settleOpacity();
   const before = documentState();
@@ -377,6 +424,7 @@ function moveLayer(id, targetId) {
   });
 }
 function renameLayer() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   const layer = activeLayer();
   const generation = documentRevisions.generation;
@@ -487,6 +535,7 @@ function setLayerBlend(blend) {
   if (blendModes.has(blend)) changeLayers(() => replaceActive({ blend }));
 }
 function setLayerOpacity(percent) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject || !Number.isFinite(percent)) return;
   opacityTransaction.begin();
   replaceActive({ opacity: Math.max(0, Math.min(100, percent)) / 100 });
@@ -505,21 +554,14 @@ const layerControls = {
 };
 const releaseNativeLayerControls = bindNativeLayerControls($, layerControls);
 function saveProject() {
-  if (gesture || loadingProject) return;
-  settleOpacity();
-  try {
-    const payload = encodeProject(image.width, image.height, layers, activeId, rasterTransforms);
-    const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'artwork.paint.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    markSaved();
-    say('Layered project saved.');
-  } catch {
-    say('Could not save the layered project.');
-  }
+  return saveLayeredProject({
+    busy: () => Boolean(gesture || loadingProject),
+    settleOpacity,
+    encode: () => encodeProject(image.width, image.height, layers, activeId, rasterTransforms),
+    download: (contents) => downloadBlob(new Blob([contents], { type: 'application/json' }), 'artwork.paint.json'),
+    markSaved,
+    say,
+  });
 }
 // Local projects keep their original, current state and bounded undo/redo history.
 function recoveryRequest(mode, action) {
@@ -561,7 +603,7 @@ const autosave = createAutosaveController({
     activeId,
     past: history.past,
     next: history.next,
-    enabled: recoveryView.getSnapshot().enabled,
+    enabled: recoveryView.getSnapshot().enabled && !sharedEditor?.active,
     ready: recoveryReady,
     gesture,
     loading: loadingProject,
@@ -587,67 +629,70 @@ const recoveryIsCurrent = autosave.current;
 const scheduleRecovery = autosave.schedule;
 const flushRecovery = autosave.flush;
 function startRecent(name) {
-  projectName = name || 'Untitled';
-  originalState = documentState();
-  autosave.reset();
-  recoveryView.update({ canReset: true });
-  refreshDirtyState();
+  startRecentProject(name, {
+    setName(name) {
+      projectName = name;
+    },
+    snapshot: documentState,
+    setOriginal(state) {
+      originalState = state;
+    },
+    resetAutosave: autosave.reset,
+    enableReset: () => recoveryView.update({ canReset: true }),
+    refreshDirtyState,
+  });
 }
 async function initRecovery() {
-  try {
-    recoveryView.update({ enabled: localStorage.getItem('paint-local-recovery') !== 'off' });
-  } catch {
-    // Browser preferences may be blocked while IndexedDB is available.
-  }
-  try {
-    recoveryDb = await openRecoveryDatabase(() => {
-      recoveryReady = false;
-      recoveryError();
-    });
-    recoveryReady = true;
-    const count = await refreshRecoveryDrafts();
-    let previousId;
-    try {
-      previousId = sessionStorage.getItem('paint-recent-project');
-    } catch {
-      // Session restoration is optional.
-    }
-    if (previousId && !originalState && !gesture && !loadingProject && recentPanel.has(previousId)) {
-      await openProject(null, previousId);
-    }
-    if (!originalState)
-      recoveryStatus(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
-    scheduleRecovery();
-  } catch {
-    recoveryError();
-  }
+  return initializeRecovery({
+    preference: () => localStorage.getItem('paint-local-recovery'),
+    setEnabled: (enabled) => recoveryView.update({ enabled }),
+    openDatabase: openRecoveryDatabase,
+    setDatabase(database) {
+      recoveryDb = database;
+    },
+    setReady(ready) {
+      recoveryReady = ready;
+    },
+    refreshRecent: refreshRecoveryDrafts,
+    previousId: () => sessionStorage.getItem('paint-recent-project'),
+    state: () => ({
+      hasOriginal: Boolean(originalState),
+      busy: Boolean(gesture || loadingProject || sharedEditor?.active),
+    }),
+    hasRecent: recentPanel.has,
+    openRecent: (id) => openProject(null, id),
+    status: recoveryStatus,
+    schedule: scheduleRecovery,
+    error: recoveryError,
+  });
 }
 function setRecoveryEnabled(enabled) {
-  recoveryView.update({ enabled });
-  try {
-    localStorage.setItem('paint-local-recovery', enabled ? 'on' : 'off');
-  } catch {
-    // The setting still applies for this tab.
-  }
-  if (enabled) {
-    if (recoveryIsCurrent()) recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
-    else scheduleRecovery();
-  } else {
-    autosave.cancel();
-    recoveryStatus('Autosave paused. Existing recent projects are retained.');
-  }
+  if (blockSharedChange()) return;
+  changeRecoveryPreference(enabled, {
+    update: (enabled) => recoveryView.update({ enabled }),
+    persist: (value) => localStorage.setItem('paint-local-recovery', value),
+    current: recoveryIsCurrent,
+    projectName: () => projectName,
+    status: recoveryStatus,
+    schedule: scheduleRecovery,
+    cancel: autosave.cancel,
+  });
 }
 function resetOriginal() {
-  if (!originalState || gesture || loadingProject) return;
-  settleOpacity();
-  if (!confirm('Revert to the original? You can undo this action.')) return;
-  const before = documentState();
-  restore(originalState);
-  clearMask();
-  remember(before);
-  recentPanel.dismiss();
-  say('Reverted to original. Undo restores your edits.');
-  void flushRecovery();
+  if (blockSharedChange()) return;
+  revertToOriginal({
+    original: () => originalState,
+    busy: () => Boolean(gesture || loadingProject),
+    settleOpacity,
+    confirm: (message) => confirm(message),
+    snapshot: documentState,
+    restore,
+    clearMask,
+    remember,
+    dismissRecent: recentPanel.dismiss,
+    say,
+    flushRecovery,
+  });
 }
 function decodeRecoveryState(project, draftId, pixels) {
   return decodeProjectState(project, draftId, pixels, {
@@ -661,48 +706,44 @@ function decodeRecoveryState(project, draftId, pixels) {
   });
 }
 async function openProject(file, draftId = null) {
-  if (gesture || loadingProject) return;
-  loadingProject = true;
-  try {
-    const { record, current, baseline, past, next } = await loadProjectHistory(file, draftId, {
-      readDraft: (id) => recoveryRequest('readonly', (store) => store.get(id)),
-      decode: decodeRecoveryState,
-    });
-    if (!(await confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
-    resetCanvas(current.width, current.height);
-    restore(current);
-    originalState = baseline;
-    history.replace(past, next);
-    projectName = record?.name || file?.name || 'Recovered artwork';
-    if (draftId) {
-      recoveryId = draftId;
-      if (record.baseline) {
-        autosave.mark(current, past, next);
-        recoveryStatus('Saved locally: ' + projectName + '. Original and undo/redo retained.');
-      }
-    }
-    recoveryView.update({ canReset: true });
-    markSaved();
-    refreshHistory();
-    await refreshRecoveryDrafts();
-    say(
-      draftId
-        ? record.baseline
-          ? 'Recent project opened with its edit history.'
-          : 'Legacy draft opened. Its recovered state is the new original.'
-        : 'Layered project opened.',
-    );
-    return true;
-  } catch (err) {
-    say(err.message || 'Could not open project.');
-    if (draftId && recentPanel.isOpen()) throw err;
-  } finally {
-    loadingProject = false;
-    scheduleRecovery();
-  }
+  if (blockSharedChange()) return;
+  return openLayeredProject(file, draftId, {
+    busy: () => Boolean(gesture || loadingProject),
+    setLoading(loading) {
+      loadingProject = loading;
+    },
+    load: (file, id) =>
+      loadProjectHistory(file, id, {
+        readDraft: (id) => recoveryRequest('readonly', (store) => store.get(id)),
+        decode: decodeRecoveryState,
+      }),
+    confirmDiscard,
+    reset: resetCanvas,
+    restore,
+    setBaseline(state) {
+      originalState = state;
+    },
+    replaceHistory: history.replace,
+    setName(name) {
+      projectName = name;
+    },
+    setDraftId(id) {
+      recoveryId = id;
+    },
+    checkpoint: autosave.mark,
+    status: recoveryStatus,
+    enableReset: () => recoveryView.update({ canReset: true }),
+    markSaved,
+    refreshHistory,
+    refreshRecent: refreshRecoveryDrafts,
+    recentOpen: recentPanel.isOpen,
+    say,
+    scheduleRecovery,
+  });
 }
 function refreshHistory() {
-  const { canUndo, canRedo } = history;
+  const canUndo = sharedEditor?.active ? sharedEditor.commands.canUndo() : history.canUndo;
+  const canRedo = sharedEditor?.active ? sharedEditor.commands.canRedo() : history.canRedo;
   fileCommandPort?.setHistory(canUndo, canRedo);
   if (!fileCommandPort?.isReactOwned()) updateHistoryButtons($('undo'), $('redo'), canUndo, canRedo);
 }
@@ -710,6 +751,10 @@ function capture() {
   return ctx.getImageData(0, 0, image.width, image.height);
 }
 function remember(before) {
+  if (sharedEditor?.active) {
+    documentRevisions.advance();
+    return;
+  }
   if (!originalState) {
     originalState = before;
     recoveryView.update({ canReset: true });
@@ -795,6 +840,7 @@ function restore(state) {
 }
 function undo() {
   if (gesture || loadingProject) return;
+  if (sharedEditor?.active) return sharedEditor.commands.undo();
   settleOpacity();
   const change = history.undo(documentState);
   if (!change) return;
@@ -804,6 +850,7 @@ function undo() {
 }
 function redo() {
   if (gesture || loadingProject) return;
+  if (sharedEditor?.active) return sharedEditor.commands.redo();
   settleOpacity();
   const change = history.redo(documentState);
   if (!change) return;
@@ -904,19 +951,16 @@ function wheelNavigation(e, now) {
   if (gesture || touches.size) return;
   clonePointer = { clientX: e.clientX, clientY: e.clientY };
   hoverLock.axis = null;
-  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewportHeight : 1;
-  const dx = e.deltaX * unit,
-    dy = e.deltaY * unit;
-  const modified = e.ctrlKey || e.metaKey;
-  if (now - lastWheelAt > 180) wheelAxis = Math.abs(dx) > Math.abs(dy) ? 'pan' : 'zoom';
-  lastWheelAt = now;
-  if (!modified && (wheelMode === 'pan' || e.shiftKey || wheelAxis === 'pan')) {
-    viewportMotion.scroll(-(e.shiftKey ? dx || dy : dx), -(e.shiftKey ? 0 : dy));
-  } else {
-    const delta = Math.max(-240, Math.min(240, dy));
-    const sensitivity = modified ? 0.004 : 0.002;
-    setZoom(zoom * Math.exp(-delta * sensitivity), localPoint(e));
-  }
+  const { state, action } = planWheelNavigation(
+    e,
+    now,
+    { lastAt: lastWheelAt, axis: wheelAxis },
+    { viewportHeight, mode: wheelMode, zoom },
+  );
+  lastWheelAt = state.lastAt;
+  wheelAxis = state.axis;
+  if (action.kind === 'pan') viewportMotion.scroll(action.x, action.y);
+  else setZoom(action.zoom, localPoint(e));
 }
 function fit() {
   viewportMotion.stop();
@@ -1085,6 +1129,7 @@ function updateGuide() {
 }
 function choose(t, temporary = false) {
   if (gesture || touches.size || (!temporary && altReturnTool !== null)) return;
+  if (!allowSharedTool(t)) return;
   if (!temporary) viewportMotion.stop();
   if (tool === 'inpaint' && t !== 'inpaint') {
     if (aiDialog.open && aiFloating) cancelAi();
@@ -1209,6 +1254,7 @@ function previewResize(g, p, e) {
   renderOverlay();
 }
 function placeText(p) {
+  if (blockSharedChange()) return;
   const message = advancedValue('textContent');
   if (!message.trim()) {
     $('textContent').focus();
@@ -1279,6 +1325,7 @@ function renderOverlay() {
   refreshSelectionActions();
 }
 function wand(p, mode) {
+  if (blockSharedChange()) return;
   const w = image.width,
     h = image.height;
   const bits = flood(
@@ -1308,182 +1355,98 @@ function refreshSmartCursor() {
   cursor.style.left = smartKeyboardPoint.x * zoom + 'px';
   cursor.style.top = smartKeyboardPoint.y * zoom + 'px';
 }
-function smartKeyboard(e) {
-  if (tool !== 'smart' || e.target !== stage || e.ctrlKey || e.metaKey || space || gesture || touches.size) {
-    return false;
-  }
-  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(e.key)) return false;
-  e.preventDefault();
-  const p = smartKeyboardPoint || { x: Math.floor(image.width / 2), y: Math.floor(image.height / 2) };
-  const step = e.shiftKey ? 1 : Math.max(1, Math.round(12 / zoom));
-  const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
-  const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
-  p.x = Math.max(0, Math.min(image.width - 1, p.x + dx));
-  p.y = Math.max(0, Math.min(image.height - 1, p.y + dy));
-  smartKeyboardPoint = p;
-  setAdvancedField('smartX', { value: String(p.x) });
-  setAdvancedField('smartY', { value: String(p.y) });
+function setSmartTarget(point) {
+  smartKeyboardPoint = point;
+  setAdvancedField('smartX', { value: String(point.x) });
+  setAdvancedField('smartY', { value: String(point.y) });
   refreshSmartCursor();
-  if (e.key === 'Enter') {
-    if (!e.repeat) smartSelect(p, maskMode(e));
-  } else {
-    say('Target: ' + p.x + ', ' + p.y + ' pixels. Enter selects.');
-    const sx = viewX + p.x * zoom,
-      sy = viewY + p.y * zoom;
-    if (sx < 16 || sx > viewportWidth - 16 || sy < 16 || sy > viewportHeight - 16) {
-      panTo(viewportWidth / 2 - p.x * zoom, viewportHeight / 2 - p.y * zoom);
-    }
-  }
+}
+function smartKeyboard(e) {
+  const target = smartKeyboardTarget(e, {
+    tool,
+    canvas: e.target === stage,
+    busy: Boolean(space || gesture || touches.size),
+    point: smartKeyboardPoint,
+    width: image.width,
+    height: image.height,
+    zoom,
+    view: { x: viewX, y: viewY },
+    viewport: { width: viewportWidth, height: viewportHeight },
+  });
+  if (!target) return false;
+  e.preventDefault();
+  setSmartTarget(target.point);
+  if (target.select) smartSelect(target.point, maskMode(e));
+  if (target.announce) say('Target: ' + target.point.x + ', ' + target.point.y + ' pixels. Enter selects.');
+  if (target.pan) panTo(target.pan.x, target.pan.y);
   return true;
 }
+const smartRecognition = createSmartSelectionSession({
+  read: () => ({
+    request: smartRequest,
+    version: smartImageVersion,
+    layerId: activeId,
+    tool,
+    gesture: Boolean(gesture),
+  }),
+  nextRequest: () => ++smartRequest,
+  worker: () => new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' }),
+  pixels: (width, height) => sampleSmartSource(activeLayer().canvas, width, height, makeCanvas),
+  schedule: (callback, delay) => setTimeout(callback, delay),
+  clearTimer: (timer) => clearTimeout(timer),
+  pending(value) {
+    smartPending = value;
+    if (value) setPropertyButton('smartCancel', { disabled: false });
+  },
+  finish(message) {
+    if (document.activeElement === $('smartCancel')) (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
+    setPropertyButton('smartCancel', { disabled: true });
+    propertyPresentation.setSmartProgress(message);
+  },
+  progress: (message) => propertyPresentation.setSmartProgress(message),
+  say,
+});
 function finishSmart(message) {
-  clearTimeout(smartTimeout);
-  smartPending = false;
-  if (document.activeElement === $('smartCancel')) {
-    (tool === 'smart' ? $('smartSelectPoint') : stage).focus();
-  }
-  setPropertyButton('smartCancel', { disabled: true });
-  propertyPresentation.setSmartProgress(message);
+  smartRecognition.finish(message);
 }
 function cancelSmart() {
-  smartRequest++;
-  smartWorker?.terminate();
-  smartWorker = null;
-  smartSentKey = null;
-  finishSmart('Recognition cancelled.');
-  say('Recognition cancelled. Previous selection preserved.');
+  smartRecognition.cancel();
 }
 function selectExistingSmartObject(p) {
-  const hit = objectAtPoint(layers, p.x, p.y, (canvas) => layerBounds.get(canvas));
-  if (hit) {
-    clearMask();
-    selectLayer(hit.id);
-    smartPickedLayer = hit.id;
-    smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
-    setAdvancedField('smartX', { value: String(smartKeyboardPoint.x) });
-    setAdvancedField('smartY', { value: String(smartKeyboardPoint.y) });
-    refreshSmartCursor();
-    refreshTransformFrame();
-    const message = hit.locked
-      ? 'Object layer selected. Unlock it to move.'
-      : 'Existing object selected. Press V or hold Alt and drag.';
-    propertyPresentation.setSmartProgress(message);
-    say(message);
-    return true;
-  }
-  const base = sourceForObject(layers, activeLayer());
-  if (base) selectLayer(base.id);
-  return false;
+  return selectSmartObject(p, {
+    hit: (point) => objectAtPoint(layers, point.x, point.y, (canvas) => layerBounds.get(canvas)),
+    source: () => sourceForObject(layers, activeLayer()),
+    clearMask,
+    select: selectLayer,
+    picked: (id) => {
+      smartPickedLayer = id;
+    },
+    target: setSmartTarget,
+    refreshFrame: refreshTransformFrame,
+    progress: (message) => propertyPresentation.setSmartProgress(message),
+    say,
+  });
 }
 function smartSelect(p, mode) {
-  const w = image.width,
-    h = image.height;
-  if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < 0 || p.y < 0 || p.x >= w || p.y >= h) {
-    say('Choose coordinates inside the image.');
-    return;
-  }
-  if (mode === 'replace' && selectExistingSmartObject(p)) return;
-  if (!canEdit()) {
-    say('Select a visible, unlocked layer first.');
-    return;
-  }
-  setAdvancedField('smartX', { value: String(Math.floor(p.x)) });
-  setAdvancedField('smartY', { value: String(Math.floor(p.y)) });
-  smartKeyboardPoint = { x: Math.floor(p.x), y: Math.floor(p.y) };
-  refreshSmartCursor();
-  const radius = selectionFeatherRadius();
-  const id = ++smartRequest;
-  const version = smartImageVersion;
-  const layerId = activeId;
-  const key = version + ':' + layerId;
-  const valid = () =>
-    id === smartRequest &&
-    version === smartImageVersion &&
-    layerId === activeId &&
-    ['smart', 'transform'].includes(tool) &&
-    !gesture;
-  const { pw, ph, x, y } = smartPromptGeometry(p, w, h);
-  function failed(message) {
-    smartWorker?.terminate();
-    smartWorker = null;
-    smartSentKey = null;
-    if (valid()) {
-      finishSmart('Recognition failed. Retry or use Magic Wand.');
-      say('Smart selection unavailable: ' + message + ' You can retry or use Magic Wand.');
-    }
-  }
-  try {
-    if (!smartWorker) {
-      smartWorker = new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' });
-    }
-    smartWorker.onerror = (event) => {
-      event.preventDefault();
-      failed(event.message || 'Could not load the local AI model.');
-    };
-    smartWorker.onmessage = ({ data }) => {
-      dispatchSmartReply(data, id, valid(), pw, ph, {
-        progress(message) {
-          propertyPresentation.setSmartProgress(message);
-          say(message);
-        },
-        error(message) {
-          smartSentKey = null;
-          finishSmart('Recognition failed. Try again.');
-          say('Smart selection: ' + message + ' Try again or use Magic Wand.');
-        },
-        invalidMask() {
-          failed('Unexpected mask size.');
-        },
-        result(coverage, fallback) {
-          const preview = makeCanvas();
-          preview.width = pw;
-          preview.height = ph;
-          const pc = preview.getContext('2d');
-          const pixels = pc.createImageData(pw, ph);
-          for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
-          pc.putImageData(pixels, 0, 0);
-          finishSmart('Object selected.');
-          applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
-          // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-          smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
-          say(
-            selected
-              ? fallback
-                ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-                : 'Object selected. Press V or hold Alt and drag it.'
-              : 'No pixels selected.',
-          );
-        },
-      });
-    };
-    const method = advancedValue('smartMethod');
-    clearTimeout(smartTimeout);
-    smartTimeout = setTimeout(
-      () => {
-        if (valid()) failed('Recognition timed out.');
-      },
-      method === 'ai' ? 180000 : 15000,
-    );
-    smartPending = true;
-    setPropertyButton('smartCancel', { disabled: false });
-    propertyPresentation.setSmartProgress('Identifying object…');
-    say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
-    const prompt = { id, key, w: pw, h: ph, x, y, method };
-    if (smartSentKey === key) {
-      smartWorker.postMessage(prompt);
-    } else {
-      const preview = makeCanvas();
-      preview.width = pw;
-      preview.height = ph;
-      const pc = preview.getContext('2d', { willReadFrequently: true });
-      pc.drawImage(activeLayer().canvas, 0, 0, pw, ph);
-      const rgba = pc.getImageData(0, 0, pw, ph).data;
-      smartWorker.postMessage({ ...prompt, rgba }, [rgba.buffer]);
-      smartSentKey = key;
-    }
-  } catch (error) {
-    failed(error.message || 'Could not start object recognition.');
-  }
+  if (blockSharedChange()) return;
+  return selectSmartPoint(p, mode, {
+    size: () => image,
+    selectExisting: selectExistingSmartObject,
+    editable: canEdit,
+    target: setSmartTarget,
+    feather: selectionFeatherRadius,
+    method: () => advancedValue('smartMethod'),
+    recognize: smartRecognition.start,
+    apply(coverage, pw, ph, w, h, mode, radius) {
+      const preview = smartMaskSurface(coverage, pw, ph, makeCanvas);
+      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
+    },
+    selected: () => selected,
+    refinable: (allowed) => {
+      smartSelectionLayer = allowed ? activeId : null;
+    },
+    say,
+  });
 }
 function extractSelection(cut) {
   if (!selected || !selectionBounds || !canEdit() || !layerRoom()) return null;
@@ -1516,6 +1479,7 @@ function extractSelection(cut) {
   );
 }
 function liftSelection(cut) {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   let extracted;
   try {
@@ -1539,6 +1503,7 @@ function textCanvas(metadata) {
   return renderTextSurface(metadata, image.width, image.height, makeCanvas, textFont, textBounds.remember);
 }
 async function editText(create) {
+  if (blockSharedChange()) return;
   await editTextLayer(create, {
     busy: () => Boolean(gesture || loadingProject),
     canEdit,
@@ -1573,57 +1538,45 @@ async function editText(create) {
   });
 }
 function smartMoveSource() {
-  if (selected && smartSelectionLayer === activeId) return activeId;
-  if (smartPickedLayer === activeId || altReturnTool === 'smart' || lastNonMoveTool === 'smart') {
-    return sourceForObject(layers, activeLayer())?.id ?? null;
-  }
-  return null;
+  return smartReturnSource(
+    {
+      selected,
+      selectionLayer: smartSelectionLayer,
+      activeId,
+      pickedLayer: smartPickedLayer,
+      returnTool: altReturnTool,
+      previousTool: lastNonMoveTool,
+    },
+    () => sourceForObject(layers, activeLayer())?.id ?? null,
+  );
 }
+const transformSources = {
+  active: activeLayer,
+  layers: () => layers,
+  editable: canEdit,
+  selection: () => ({ selected, bounds: selectionBounds }),
+  frame: () => transformBounds,
+  bounds: (canvas) => layerBounds.get(canvas),
+  returnSource: smartMoveSource,
+  select: selectLayer,
+  say,
+};
 function startTransform(e, p, target = e.target) {
-  const explicitCorner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
-  const rotate = Boolean(target.closest('[data-transform-rotate]'));
-  if (smartPending) {
-    say('Wait for object recognition to finish, then drag.');
-    return;
-  }
-  const pendingSelection = Boolean(selected && selectionBounds && canEdit());
-  if (pendingSelection && explicitCorner === undefined && !rotate) {
-    const { x, y, w, h } = selectionBounds;
-    if (p.x < x || p.x >= x + w || p.y < y || p.y >= y + h) {
-      say('Drag inside the selected object or deselect it first.');
-      return;
-    }
-  }
-  if (explicitCorner === undefined && !rotate && !pendingSelection) {
-    const hit = pickMoveLayer(layers, activeId, transformBounds, p.x, p.y, advancedValue('moveAutoSelect'));
-    if (!hit) {
-      say('Click a visible layer to select it.');
-      return;
-    }
-    selectLayer(hit.id);
-  }
-  if (!canEdit()) {
-    say('Layer selected. Unlock it to transform.');
-    return;
-  }
-  const b = pendingSelection ? selectionBounds : transformBounds || layerBounds.get(activeLayer().canvas);
-  if (!b) return;
+  if (blockSharedChange()) return;
+  const corner = target.closest('[data-transform-corner]')?.dataset.transformCorner;
+  const next = beginPointerTransform(
+    {
+      point: p,
+      pointerId: e.pointerId,
+      corner: corner === undefined ? undefined : Number(corner),
+      rotate: Boolean(target.closest('[data-transform-rotate]')),
+    },
+    { recognizing: smartPending, autoSelect: advancedValue('moveAutoSelect'), loading: loadingProject },
+    transformSources,
+  );
+  if (!next) return;
   e.preventDefault();
-  gesture = {
-    kind: 'transform',
-    pointerId: e.pointerId,
-    pendingSelection,
-    returnSourceId: smartMoveSource(),
-    layerId: activeId,
-    start: p,
-    original: b,
-    bounds: b,
-    handle: explicitCorner === undefined ? -1 : Number(explicitCorner),
-    rotate,
-    angle: 0,
-    changed: false,
-    sourceCanvas: activeLayer().canvas,
-  };
+  gesture = next;
   stage.setPointerCapture(e.pointerId);
 }
 function getSnapTargets() {
@@ -1674,66 +1627,40 @@ function moveTransform(g, p, preserve, bypass) {
   });
 }
 function moveKeyboard(e) {
-  if (tool !== 'transform' || e.target !== stage || gesture || touches.size || space || smartPending) return false;
-  const key = e.key;
-  const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
-  const rotate = key === '[' || key === ']';
-  if (!arrow && !rotate) return false;
-  e.preventDefault();
-  if (!canEdit() || loadingProject) return true;
-  const b = selectionBounds || transformBounds || layerBounds.get(activeLayer().canvas);
-  if (!b) return true;
-  const { start, end, handle, rotate: rotating } = keyboardTransform(b, key, e.shiftKey, e.ctrlKey || e.metaKey);
-  const g = {
-    kind: 'transform',
-    keyboard: true,
-    pendingSelection: Boolean(selected && selectionBounds),
-    returnSourceId: smartMoveSource(),
-    layerId: activeId,
-    original: b,
-    bounds: b,
-    start,
-    handle,
-    rotate: rotating,
-    sourceCanvas: activeLayer().canvas,
-  };
-  runKeyboardTransform(g, end);
-  return true;
+  if (sharedEditor?.active) return false;
+  return transformKeyboardCommand(
+    e,
+    {
+      tool,
+      canvasTarget: e.target === stage,
+      gesture: Boolean(gesture),
+      touching: touches.size > 0,
+      space,
+      recognizing: smartPending,
+      loading: loadingProject,
+    },
+    transformSources,
+    { consume: () => e.preventDefault(), run: runKeyboardTransform },
+  );
 }
 function runKeyboardTransform(g, end) {
-  gesture = g;
-  let cancelled = false;
-  try {
-    moveTransform(g, end, false, true);
-  } catch (error) {
-    cancelled = true;
-    say('Could not transform layer: ' + error.message);
-  } finally {
-    gesture = null;
-    finishTransform(g, cancelled);
-    syncTemporaryTool();
-  }
+  runImmediateTransform(g, end, {
+    set: (next) => {
+      gesture = next;
+    },
+    move: moveTransform,
+    finish: finishTransform,
+    syncTool: syncTemporaryTool,
+    say,
+  });
 }
 function centerMoveLayer() {
-  if (tool !== 'transform' || gesture || loadingProject || selected || !canEdit()) return;
-  const b = layerBounds.get(activeLayer().canvas);
-  if (!b) return;
-  const start = { x: b.x, y: b.y };
-  runKeyboardTransform(
-    {
-      kind: 'transform',
-      keyboard: true,
-      layerId: activeId,
-      original: b,
-      bounds: b,
-      start,
-      handle: -1,
-      rotate: false,
-      sourceCanvas: activeLayer().canvas,
-    },
-    { x: (image.width - b.w) / 2, y: (image.height - b.h) / 2 },
+  if (blockSharedChange()) return;
+  centerTransformLayer(
+    { tool, gesture: Boolean(gesture), loading: loadingProject, width: image.width, height: image.height },
+    transformSources,
+    { run: runKeyboardTransform, focus: () => stage.focus({ preventScroll: true }) },
   );
-  stage.focus({ preventScroll: true });
 }
 function finishTransform(g, cancel) {
   finishLayerTransform(g, cancel, {
@@ -1773,165 +1700,59 @@ function freehandStroke(a, b, g, pressure = g.pressure) {
 }
 const { cloneDab, cloneLine } = createCloneStamp(dab, snapshot, lc);
 function applyPointTool(p) {
-  const x = Math.floor(p.x);
-  const y = Math.floor(p.y);
-  const w = image.width;
-  const h = image.height;
-  if (x < 0 || y < 0 || x >= w || y >= h) return;
-  if (tool === 'eyedropper') {
-    const color = sampledColor(displayCtx.getImageData(x, y, 1, 1).data);
-    if (color) {
-      toolSettingsPort.apply('color', color);
-      say('Sampled color ' + color + '.');
-    } else say('Transparent pixel. Choose a visible color.');
-    return;
-  }
-  if (!canEdit()) {
-    say('Select a visible, unlocked layer to edit.');
-    return;
-  }
-  const patch = fillPatch(
-    capture().data,
-    w,
-    h,
-    x,
-    y,
-    value('tolerance'),
-    toolSettingsPort.getValue('contiguous'),
-    toolValue('color'),
-    selected ? selectionBounds : null,
-    selected && selectionBounds
-      ? mc.getImageData(selectionBounds.x, selectionBounds.y, selectionBounds.w, selectionBounds.h).data
-      : null,
+  if (!allowSharedTool(tool)) return;
+  runPointTool(
+    { tool, x: p.x, y: p.y, width: image.width, height: image.height },
+    {
+      sample: (x, y) => displayCtx.getImageData(x, y, 1, 1).data,
+      sampledColor,
+      setColor: (color) => toolSettingsPort.apply('color', color),
+      say,
+      canEdit,
+      pixels: () => capture().data,
+      settings: () => ({
+        tolerance: value('tolerance'),
+        contiguous: toolSettingsPort.getValue('contiguous'),
+        color: toolValue('color'),
+        opacity: value('opacity') / 100,
+        selection: selected ? selectionBounds : null,
+      }),
+      selection: (b) => mc.getImageData(b.x, b.y, b.w, b.h).data,
+      fill: fillPatch,
+      activeLayer,
+      prepare: prepareEdit,
+      clearText: () => replaceActive({ text: null }),
+      clearStroke: clearLayer,
+      draw({ bounds, pixels }) {
+        lc.putImageData(new ImageData(pixels, bounds.w, bounds.h), bounds.x, bounds.y);
+      },
+      composite: (original, opacity, bounds) => composite(original.canvas, false, opacity, bounds),
+      originalPixels: (original, b) => original.canvas.getContext('2d').getImageData(b.x, b.y, b.w, b.h).data,
+      currentPixels: (b) => ctx.getImageData(b.x, b.y, b.w, b.h).data,
+      restoreLayer: replaceActive,
+      renderDocument,
+      remember,
+      renderLayers,
+      publish(before, bounds) {
+        publishRasterCommit(
+          'fill',
+          before.layers.find((item) => item.id === activeId),
+          activeLayer(),
+          bounds,
+        );
+      },
+    },
   );
-  if (!patch) return;
-  const opacity = value('opacity') / 100;
-  if (!opacity) return;
-  const { bounds, pixels } = patch;
-  const original = activeLayer();
-  const before = prepareEdit();
-  replaceActive({ text: null });
-  clearLayer();
-  lc.putImageData(new ImageData(pixels, bounds.w, bounds.h), bounds.x, bounds.y);
-  composite(original.canvas, false, opacity, bounds);
-  clearLayer();
-  const previous = original.canvas.getContext('2d').getImageData(bounds.x, bounds.y, bounds.w, bounds.h).data;
-  const current = ctx.getImageData(bounds.x, bounds.y, bounds.w, bounds.h).data;
-  if (current.every((byte, index) => byte === previous[index])) {
-    replaceActive(original);
-    renderDocument(bounds);
-    say('Fill did not change any pixels.');
-    return;
-  }
-  remember(before);
-  renderLayers();
-  say('Area filled.');
-  publishRasterCommit(
-    'fill',
-    before.layers.find((item) => item.id === activeId),
-    activeLayer(),
-    bounds,
-  );
+  sharedEditor?.flush();
 }
-function start(e) {
-  if (gesture || loadingProject || (e.button !== 0 && e.button !== 1)) return;
-  settleOpacity();
-  flushView();
-  trackClonePointer(e);
-  stage.focus({ preventScroll: true });
-  const raw = point(e);
-  if (shouldStartPan(tool, space, e.button, stage.contains(e.target))) {
-    e.preventDefault();
-    viewportMotion.begin();
-    gesture = { kind: 'pan', x: e.clientX, y: e.clientY, pointerId: e.pointerId };
-    refreshCloneIndicators();
-    viewport.setPointerCapture(e.pointerId);
-    return;
-  }
-  const hover = hoverPoint();
-  const p = hover ?? raw;
-  const target = hover
-    ? (document.elementFromPoint(e.clientX + (p.x - raw.x) * zoom, e.clientY + (p.y - raw.y) * zoom) ?? stage)
-    : e.target;
-  if (hover && !stage.contains(target)) return;
-  const handle = target.closest('[data-corner]');
-  const route = gestureStartRoute({
-    tool,
-    button: e.button,
-    handle: Boolean(handle),
-    sampling,
-    hasSource: Boolean(source),
-    isSelection: selections.has(tool),
-    canEdit,
-  });
-  if (route === 'inpaint') {
-    if (!canEdit() || aiRequest) {
-      say(aiRequest ? 'Cancel or finish generation before editing the mask.' : 'Select a visible, unlocked layer.');
-      return;
-    }
-    const mode = advancedValue('inpaintMaskMode');
-    const corner = handle?.dataset.corner;
-    const b = selectionBounds;
-    if (!canStartMaskGesture(mode, corner, b, p)) return;
-    gesture = beginMaskGesture(mask, layer, b, p, mode, corner, value('size'));
-    gesture.pointerId = e.pointerId;
-    stage.setPointerCapture(e.pointerId);
-    if (gesture.kind === 'inpaintBrush') {
-      selected = true;
-      strokeMask(gesture, layer, p);
-      paintGesture(gesture);
-    }
-    return;
-  }
-  if (route === 'resize') {
-    smartRequest++;
-    if (smartPending) finishSmart('Recognition cancelled.');
-    startResize(e, p, handle.dataset.corner);
-    return;
-  }
-  if (route === 'point') {
-    applyPointTool(p);
-    return;
-  }
-  if (route === 'text') {
-    placeText(p);
-    return;
-  }
-  if (route === 'sample') {
-    source = p;
-    sampling = false;
-    updateGuide();
-    say('Clone source set. Drag to copy from the sampled area.');
-    renderOverlay();
-    return;
-  }
-  if (route === 'transform') {
-    startTransform(e, p, target);
-    if (gesture && gesture.handle < 0 && hover) gesture.axis = hoverLock.axis;
-    return;
-  }
-  if (route === 'smart') {
-    smartSelect(p, maskMode(e));
-    return;
-  }
-  if (route === 'wand') {
-    wand(p, maskMode(e));
-    return;
-  }
-  if (route === 'missing-source') {
-    say('Press Set source and click the image first.');
-    return;
-  }
-  if (route === 'locked') {
-    say('Select a visible, unlocked layer to edit.');
-    return;
-  }
+function startDrawing(p, e, axis, mode) {
+  if (!allowSharedTool(tool)) return;
   beginDrawingGesture(
     tool,
     p,
     e,
-    hover ? hoverLock.axis : null,
-    maskMode(e),
+    axis,
+    mode,
     {
       size: value('size'),
       color: toolValue('color'),
@@ -1964,6 +1785,84 @@ function start(e) {
       composite,
     },
   );
+}
+function startMaskInput(e, p, corner) {
+  if (blockSharedChange()) return;
+  beginMaskInput(e, p, corner, {
+    editable: canEdit,
+    generating: () => Boolean(aiRequest),
+    mode: () => advancedValue('inpaintMaskMode'),
+    bounds: () => selectionBounds,
+    width: () => value('size'),
+    create: (bounds, point, mode, handle, size) => beginMaskGesture(mask, layer, bounds, point, mode, handle, size),
+    set(next) {
+      gesture = next;
+    },
+    capture: (id) => stage.setPointerCapture(id),
+    selected() {
+      selected = true;
+    },
+    stroke: (gesture, point) => strokeMask(gesture, layer, point),
+    paint: paintGesture,
+    say,
+  });
+}
+function start(e) {
+  if (!space && e.button !== 1 && stage.contains(e.target) && !allowSharedTool(tool)) return;
+  beginEditorGesture(e, {
+    read: () => ({
+      busy: Boolean(gesture),
+      loading: loadingProject,
+      tool,
+      space,
+      sampling,
+      hasSource: Boolean(source),
+      isSelection: selections.has(tool),
+    }),
+    settle: settleOpacity,
+    flushView,
+    track: trackClonePointer,
+    focus: () => stage.focus({ preventScroll: true }),
+    point,
+    target: (event) => event.target,
+    inside: (target) => stage.contains(target),
+    hover: hoverPoint,
+    hitTarget: (event, point, raw) =>
+      document.elementFromPoint(event.clientX + (point.x - raw.x) * zoom, event.clientY + (point.y - raw.y) * zoom),
+    stage: () => stage,
+    corner(target) {
+      const handle = target.closest('[data-corner]');
+      return { handle: Boolean(handle), corner: handle?.dataset.corner };
+    },
+    canEdit,
+    beginPan: () => viewportMotion.begin(),
+    setPan(next) {
+      gesture = next;
+    },
+    refreshPointer: refreshCloneIndicators,
+    captureViewport: (id) => viewport.setPointerCapture(id),
+    mask: startMaskInput,
+    invalidateSmart: () => ++smartRequest,
+    smartPending: () => smartPending,
+    finishSmart,
+    resize: startResize,
+    pointTool: applyPointTool,
+    text: placeText,
+    sample(point) {
+      source = point;
+      sampling = false;
+    },
+    guide: updateGuide,
+    overlay: renderOverlay,
+    transform: startTransform,
+    currentTransform: () => gesture,
+    axis: () => hoverLock.axis,
+    smart: smartSelect,
+    wand,
+    maskMode,
+    drawing: startDrawing,
+    say,
+  });
 }
 const directionalPoint = (g, p, held, origin) => projectDirection(g, p, held, origin, snapDirection);
 function initializeDragModifiers(e) {
@@ -2042,94 +1941,91 @@ function queueGestureMove(e) {
 function finish(e, cancel = false) {
   finishGesture(e, cancel);
   syncTemporaryTool();
+  sharedEditor?.flush();
 }
 function finishGesture(e, cancel = false) {
-  const g = gesture;
-  if (!g || g.pointerId !== e.pointerId) return;
-  if (cancel) gestureQueue.discard();
-  else {
-    gestureQueue.flush();
-    move(e);
-  }
-  gesture = null;
-  alignment.guides(null, zoom);
-  if (g.kind === 'inpaintBrush' || g.kind === 'inpaintMaskTransform') {
-    if (cancel) restoreMask(g, mask);
-    clearLayer();
-    selected = true;
-    updateSelectionBounds();
-    renderOverlay();
-    refreshCloneIndicators();
-    resizeViewport();
-    if (!cancel && selected) openAi(true);
-    return;
-  }
-  if (cancel || e.pointerType === 'touch') {
-    clonePointer = null;
-    hoverLock.axis = null;
-  } else if (g.kind !== 'pan') {
-    clonePointer = { clientX: e.clientX, clientY: e.clientY };
-    hoverLock.axis = e.shiftKey ? (g.axis ?? null) : null;
-  }
-  if (g.kind === 'pan') {
-    hoverLock.axis = null;
-    if (cancel) clonePointer = null;
-    else if (e.pointerType !== 'touch') clonePointer = { clientX: e.clientX, clientY: e.clientY };
-    flushView();
-    resizeViewport();
-    if (cancel) viewportMotion.stop();
-    else viewportMotion.release();
-    return;
-  }
-  refreshCloneIndicators();
-  if (g.kind === 'resize') {
-    const changed = changedSelectionBounds(g.bounds, g.target);
-    if (cancel || !changed) {
-      restore(g.documentBefore);
-      mc.clearRect(0, 0, mask.width, mask.height);
-      mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
-    } else {
-      resizeHistory.add(g.documentBefore);
-      remember(g.documentBefore);
-      renderLayers();
-    }
-    updateSelectionBounds();
-    renderDocument();
-    renderOverlay();
-    resizeViewport();
-    return;
-  }
-  if (g.kind === 'transform') {
-    finishTransform(g, cancel);
-    return;
-  }
-  finishDrawingGesture(g, cancel, selections.has(g.kind), {
-    applySelection(g) {
-      applySelection(
-        (c) => {
-          selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
-          c.fillStyle = '#fff';
-          c.fill();
+  completeGesture(e, cancel, {
+    current: () => gesture,
+    discard: () => gestureQueue.discard(),
+    flush: () => gestureQueue.flush(),
+    move,
+    clearGesture() {
+      gesture = null;
+    },
+    clearGuides: () => alignment.guides(null, zoom),
+    pointer(next) {
+      clonePointer = next;
+    },
+    axis(next) {
+      hoverLock.axis = next;
+    },
+    flushView,
+    resize: resizeViewport,
+    stopPan: () => viewportMotion.stop(),
+    releasePan: () => viewportMotion.release(),
+    refreshPointer: refreshCloneIndicators,
+    mask(g, cancel) {
+      completeInpaintMask(g, cancel, {
+        restore: (g) => restoreMask(g, mask),
+        clearStroke: clearLayer,
+        select() {
+          selected = true;
         },
-        g.mode,
-        selectionFeatherRadius(),
-      );
+        updateBounds: updateSelectionBounds,
+        overlay: renderOverlay,
+        pointer: refreshCloneIndicators,
+        resize: resizeViewport,
+        selected: () => selected,
+        open: () => openAi(true),
+      });
     },
-    restore,
-    remember,
-    renderLayers,
-    publish(g) {
-      const region = gestureCommitRegion(g, shapes.has(g.kind), image.width, image.height);
-      publishRasterCommit(
-        g.kind,
-        g.documentBefore.layers.find((item) => item.id === activeId),
-        activeLayer(),
-        region,
-      );
+    selectionResize(g, cancel) {
+      completeSelectionResize(g, cancel, {
+        restore,
+        restoreMask(g) {
+          mc.clearRect(0, 0, mask.width, mask.height);
+          mc.drawImage(g.stencil, g.bounds.x, g.bounds.y);
+        },
+        markResize: (state) => resizeHistory.add(state),
+        remember,
+        layers: renderLayers,
+        updateBounds: updateSelectionBounds,
+        render: renderDocument,
+        overlay: renderOverlay,
+        resize: resizeViewport,
+      });
     },
-    clearLayer,
-    renderOverlay,
-    resizeViewport,
+    transform: finishTransform,
+    drawing(g, cancel) {
+      finishDrawingGesture(g, cancel, selections.has(g.kind), {
+        applySelection(g) {
+          applySelection(
+            (c) => {
+              selectionPath(c, g.kind, g.from ?? g.start, g.last, g.points);
+              c.fillStyle = '#fff';
+              c.fill();
+            },
+            g.mode,
+            selectionFeatherRadius(),
+          );
+        },
+        restore,
+        remember,
+        renderLayers,
+        publish(g) {
+          const region = gestureCommitRegion(g, shapes.has(g.kind), image.width, image.height);
+          publishRasterCommit(
+            g.kind,
+            g.documentBefore.layers.find((item) => item.id === activeId),
+            activeLayer(),
+            region,
+          );
+        },
+        clearLayer,
+        renderOverlay,
+        resizeViewport,
+      });
+    },
   });
 }
 function shouldDeferTouch(e) {
@@ -2141,88 +2037,23 @@ function shouldDeferTouch(e) {
     sampling,
   );
 }
-viewport.addEventListener('pointerdown', (e) => {
-  if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
-  if (e.pointerType === 'touch') {
-    if (gesture && !touches.has(gesture.pointerId)) return;
-    const action = navigation.begin(
-      e,
-      localPoint(e),
-      () => shouldDeferTouch(e),
-      () => {
-        if (gesture) finish({ pointerId: gesture.pointerId }, true);
-      },
-    );
-    if (action !== 'draw') {
-      if (action === 'navigate') clonePointer = null;
-      viewport.setPointerCapture(e.pointerId);
-      if (action === 'navigate') {
+const pointerSessionPorts = {
+  state: () => ({ loading: Boolean(loadingProject), gesture }),
+  touches,
+  beginNavigation: (e, cancel) => navigation.begin(e, localPoint(e), () => shouldDeferTouch(e), cancel),
+  moveNavigation: (e) =>
+    navigation.move(e, localPoint(e), {
+      localPoint,
+      beginPan(dx, dy) {
+        clonePointer = null;
+        viewportMotion.begin();
+        panTo(viewX + dx, viewY + dy);
         refreshCloneIndicators();
-        refreshSelectionHandles();
-        refreshTransformFrame();
-      }
-      return;
-    }
-  }
-  start(e);
-  initializeDragModifiers(e);
-});
-stage.addEventListener('pointerenter', trackClonePointer);
-stage.addEventListener('focus', refreshSmartCursor);
-stage.addEventListener('blur', refreshSmartCursor);
-viewport.addEventListener('pointermove', (e) => {
-  if (touches.has(e.pointerId)) {
-    if (
-      navigation.move(e, localPoint(e), {
-        localPoint,
-        beginPan(dx, dy) {
-          clonePointer = null;
-          viewportMotion.begin();
-          panTo(viewX + dx, viewY + dy);
-          refreshCloneIndicators();
-        },
-        zoom: (ratio, from, to) => setZoom(zoom * ratio, from, to),
-        drag: viewportMotion.drag,
-      })
-    )
-      return;
-  } else if (touches.size || (e.pointerType === 'touch' && !gesture)) return;
-  if (gesture && gesture.pointerId !== e.pointerId) return;
-  if (gesture?.kind === 'pan') {
-    syncModifiers(e);
-    move(e);
-    return;
-  }
-  trackClonePointer(e);
-  queueGestureMove(e);
-});
-stage.addEventListener('pointerleave', () => {
-  clonePointer = null;
-  hoverLock.axis = null;
-  if (!viewScheduler.pending()) refreshCloneIndicators();
-});
-function cancelNavigation() {
-  viewportMotion.stop();
-  const captured = new Set(touches.keys());
-  if (gesture) {
-    captured.add(gesture.pointerId);
-    finish({ pointerId: gesture.pointerId }, true);
-  }
-  touches.clear();
-  for (const id of captured) {
-    if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
-    if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
-  }
-  navigation.reset();
-  clonePointer = null;
-  hoverLock.axis = null;
-  refreshCloneIndicators();
-  refreshSelectionHandles();
-  refreshTransformFrame();
-  resizeViewport();
-}
-function endPointer(e, cancel = false) {
-  if (
+      },
+      zoom: (ratio, from, to) => setZoom(zoom * ratio, from, to),
+      drag: viewportMotion.drag,
+    }),
+  endNavigation: (e, cancel) =>
     navigation.end(e, cancel, {
       begin: viewportMotion.begin,
       finishPan(cancel) {
@@ -2234,10 +2065,52 @@ function endPointer(e, cancel = false) {
       },
       start,
       resize: resizeViewport,
-    })
-  )
-    return;
-  finish(e, cancel);
+    }),
+  resetNavigation: () => navigation.reset(),
+  cancelGesture: (pointerId) => finish({ pointerId }, true),
+  capture: (pointerId) => viewport.setPointerCapture(pointerId),
+  releaseCapture(id) {
+    if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+    if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+  },
+  clearPointer() {
+    clonePointer = null;
+  },
+  clearHover() {
+    hoverLock.axis = null;
+  },
+  refreshNavigation() {
+    refreshCloneIndicators();
+    refreshSelectionHandles();
+    refreshTransformFrame();
+  },
+  resize: resizeViewport,
+  start,
+  modifiers: initializeDragModifiers,
+  syncModifiers,
+  move,
+  track: trackClonePointer,
+  queue: queueGestureMove,
+  finish,
+  stopMotion: () => viewportMotion.stop(),
+};
+viewport.addEventListener('pointerdown', (e) => beginPointerSession(e, pointerSessionPorts));
+stage.addEventListener('pointerenter', trackClonePointer);
+stage.addEventListener('focus', refreshSmartCursor);
+stage.addEventListener('blur', refreshSmartCursor);
+viewport.addEventListener('pointermove', (e) => movePointerSession(e, pointerSessionPorts));
+stage.addEventListener('pointerleave', () => {
+  clonePointer = null;
+  hoverLock.axis = null;
+  if (!viewScheduler.pending()) refreshCloneIndicators();
+});
+function cancelNavigation() {
+  cancelPointerSession(pointerSessionPorts);
+  sharedEditor?.flush();
+}
+function endPointer(e, cancel = false) {
+  endPointerSession(e, cancel, pointerSessionPorts);
+  sharedEditor?.flush();
 }
 viewport.addEventListener('pointerup', (e) => {
   endPointer(e);
@@ -2253,6 +2126,7 @@ viewport.addEventListener('lostpointercapture', (e) => {
 });
 viewport.addEventListener('contextmenu', (e) => e.preventDefault());
 function deleteSelection() {
+  if (blockSharedChange()) return;
   if (tool === 'inpaint') {
     clearMask();
     return;
@@ -2274,6 +2148,7 @@ function deleteSelection() {
   renderLayers();
 }
 function selectAll() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   applySelection((c) => {
     c.fillStyle = '#fff';
@@ -2281,6 +2156,7 @@ function selectAll() {
   }, 'replace');
 }
 function invert() {
+  if (blockSharedChange()) return;
   if (gesture || loadingProject) return;
   smartSelectionLayer = null;
   smartPickedLayer = null;
@@ -2295,6 +2171,7 @@ function invert() {
   renderOverlay();
 }
 function openFile(file, asLayer = false) {
+  if (blockSharedChange()) return;
   void importImageFile(file, asLayer, {
     busy: () => Boolean(gesture || loadingProject),
     generation: () => documentRevisions.generation,
@@ -2327,25 +2204,25 @@ function openFile(file, asLayer = false) {
   });
 }
 async function newImage() {
-  if (gesture || loadingProject) return;
-  const generation = documentRevisions.generation;
-  const fields = await requestEditorForm(document, canvasForm(maxPixels));
-  if (!fields || generation !== documentRevisions.generation || gesture || loadingProject) return;
-  const w = Number(fields.width),
-    h = Number(fields.height);
-  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > maxPixels || w > 8192 || h > 8192) {
-    say('Enter a valid size, up to 8 megapixels.');
-    return;
-  }
-  if (!(await confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
-  if (generation !== documentRevisions.generation || gesture || loadingProject) return;
-  resetCanvas(w, h);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, w, h);
-  renderDocument();
-  renderLayers(true);
-  startRecent('Untitled ' + w + ' × ' + h);
-  void refreshRecoveryDrafts().catch(recoveryError);
+  if (blockSharedChange()) return;
+  return createBlankImage({
+    busy: () => Boolean(gesture || loadingProject),
+    generation: () => documentRevisions.generation,
+    request: () => requestEditorForm(document, canvasForm(maxPixels)),
+    maxPixels,
+    confirmDiscard,
+    create(w, h, name) {
+      resetCanvas(w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      renderDocument();
+      renderLayers(true);
+      startRecent(name);
+    },
+    refreshRecent: refreshRecoveryDrafts,
+    recoveryError,
+    say,
+  });
 }
 let nativeAiDialog = $('aiDialog');
 const nativeAiEvents = new AbortController();
@@ -2374,6 +2251,7 @@ async function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 
   return crop;
 }
 function openAi(floating = false) {
+  if (blockSharedChange()) return;
   if (gesture || touches.size || loadingProject || aiDialog.open) return;
   if (!canEdit()) {
     say('Select a visible, unlocked layer to edit.');
@@ -2454,6 +2332,7 @@ nativeAiDialog?.addEventListener(
   { signal: nativeAiEvents.signal },
 );
 function generateInpaint() {
+  if (blockSharedChange()) return;
   const form = aiFormState.getSnapshot();
   return runInpaint(
     { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
@@ -2556,26 +2435,21 @@ let localModelStorage = null;
 const upscaleSettings = createUpscaleSettings((state) => {
   if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleSettings($, state);
 });
-let seedStatusRevision = 0;
-async function refreshSeedVR2() {
-  if (location.hostname !== '127.0.0.1') return;
-  const revision = ++seedStatusRevision;
-  let available = false;
-  let reason = 'Start ComfyUI with SeedVR2 installed, then reopen AI upscale.';
-  try {
-    const response = await fetch('/paint/seedvr2/status', { headers: modelHeaders, cache: 'no-store' });
-    const status = response.ok ? await response.json() : {};
-    available = status.available === true;
-    if (typeof status.reason === 'string') reason = status.reason;
-  } catch {
-    available = false;
-  }
-  if (revision !== seedStatusRevision || !upscaleDialog.open) return;
-  upscaleSettings.update({ seedVisible: true, seedAvailable: available, seedReason: available ? '' : reason });
-  if (!available && upscaleSettings.getSnapshot().model === 'seedvr2' && !upscaleJobs.busy() && !modelDownload) {
+const seedAvailability = createSeedAvailability({
+  hostname: location.hostname,
+  fetch: (url, init) => fetch(url, init),
+  headers: modelHeaders,
+  open: () => upscaleDialog.open,
+  busy: () => Boolean(upscaleJobs.busy() || modelDownload),
+  model: () => upscaleSettings.getSnapshot().model,
+  update: (patch) => upscaleSettings.update(patch),
+  fallback() {
     upscaleSettings.update({ model: 'photo' });
     upscaleOptions();
-  }
+  },
+});
+function refreshSeedVR2() {
+  return seedAvailability.refresh();
 }
 let modelDownload = null;
 const modelView = createUpscaleModelView((state, previous) => {
@@ -2585,129 +2459,57 @@ function modelAction(row) {
   if (modelDownload || upscaleJobs.busy()) return;
   return row.downloaded ? removeCachedModel(row.id) : prepareModels([row.id]);
 }
-let modelRefreshRevision = 0;
-function formatModelSize(bytes) {
-  return (bytes / 1000000).toFixed(1) + ' MB';
+const modelCatalogue = {
+  models: upscaleModels,
+  labels: modelLabels,
+  runtimeFiles,
+  modelKey,
+  runtimeKey: (file) => location.origin + '/paint/runtime-cache/1.22.0/' + file,
+};
+const modelInventory = createModelInventory(modelCatalogue, {
+  detect: detectModelStorage,
+  cache: openModelCache,
+  persisted: () => navigator.storage?.persisted?.() ?? Promise.resolve(false),
+  busy: () => Boolean(modelDownload || upscaleJobs.busy()),
+  canPersist: () => Boolean(navigator.storage?.persist),
+  storage: (value) => {
+    localModelStorage = value;
+  },
+  update: (patch) => modelView.update(patch),
+});
+const modelOperations = createModelOperations({
+  current: () => modelDownload,
+  set: (controller) => {
+    modelDownload = controller;
+  },
+  upscaling: () => upscaleJobs.busy(),
+  busy: (busy) => upscaleSettings.update({ busy }),
+  update: (patch) => modelView.update(patch),
+  options: upscaleOptions,
+  refresh: refreshModelManager,
+});
+const modelStoragePorts = {
+  refresh: refreshModelManager,
+  storage: () => localModelStorage,
+  cache: openModelCache,
+  model: getModelBytes,
+  runtime: getRuntimeFiles,
+  persist: navigator.storage?.persist ? () => navigator.storage.persist() : undefined,
+  feedback: modelDownloadFeedback,
+  fetch: (url, init) => fetch(url, init),
+  headers: modelHeaders,
+};
+function refreshModelManager() {
+  return modelInventory.refresh();
 }
-async function refreshModelManager() {
-  const revision = ++modelRefreshRevision;
-  try {
-    const disk = await detectModelStorage();
-    localModelStorage = disk;
-    const cache = await openModelCache();
-    const persisted = await navigator.storage?.persisted?.().catch(() => false);
-    const rows = [];
-    let total = 0;
-    for (const [id, model] of Object.entries(upscaleModels)) {
-      const stored = await cache?.match(modelKey(model));
-      const size = Number(disk?.sizes[id] || stored?.headers.get('content-length') || 0);
-      total += size;
-      rows.push({
-        id,
-        label: modelLabels[id] + ' · ' + (size ? formatModelSize(size) + ' saved' : model.size + ' not downloaded'),
-        downloaded: Boolean(size),
-      });
-    }
-    let runtimeSize = 0;
-    let runtimeCount = 0;
-    for (const file of runtimeFiles) {
-      const stored = await cache?.match(location.origin + '/paint/runtime-cache/1.22.0/' + file);
-      if (stored) {
-        runtimeCount++;
-        runtimeSize += Number(stored.headers.get('content-length') || 0);
-      }
-    }
-    if (revision !== modelRefreshRevision) return;
-    const info =
-      (disk
-        ? 'Shared disk: ' + disk.directory
-        : persisted
-          ? 'Persistent browser storage'
-          : 'Browser storage (may be cleared by the browser)') +
-      ' · models ' +
-      formatModelSize(total) +
-      ' · runtime ' +
-      formatModelSize(runtimeSize) +
-      (runtimeCount === runtimeFiles.length ? ' ready' : ' not fully downloaded');
-    const busy = Boolean(modelDownload || upscaleJobs.busy());
-    modelView.update({
-      rows,
-      info,
-      busy,
-      persistDisabled: Boolean(persisted || busy || !navigator.storage?.persist),
-      runtimeDisabled: Boolean(busy || !runtimeCount),
-    });
-  } catch (error) {
-    if (revision === modelRefreshRevision)
-      modelView.update({ info: error.message || 'Could not inspect model storage.' });
-  }
+function requestModelPersistence() {
+  return persistModels(modelOperations, modelStoragePorts.persist);
 }
-async function requestModelPersistence() {
-  try {
-    const saved = await navigator.storage?.persist?.();
-    modelView.update({
-      downloadStatus: saved
-        ? 'Browser granted persistent storage.'
-        : 'Browser did not grant persistence. Downloads still use the device cache.',
-    });
-  } catch {
-    modelView.update({ downloadStatus: 'Persistent storage is unavailable in this browser.' });
-  }
-  await refreshModelManager();
+function prepareModels(ids) {
+  return downloadModels(ids, modelCatalogue, modelOperations, modelStoragePorts);
 }
-async function prepareModels(ids) {
-  if (modelDownload || upscaleJobs.busy()) return;
-  const controller = new AbortController();
-  modelDownload = controller;
-  modelView.update({ downloading: true, downloadProgress: null, busy: true });
-  const report = (label, bytes, total) => {
-    if (modelDownload === controller && !controller.signal.aborted)
-      modelView.update(modelDownloadFeedback(label, bytes, total));
-  };
-  upscaleSettings.update({ busy: true });
-  // Request durable browser storage directly from the user's download action.
-  void navigator.storage?.persist?.().catch(() => false);
-  try {
-    await refreshModelManager();
-    for (const id of ids) {
-      modelView.update({ downloadStatus: 'Preparing ' + modelLabels[id] + '…', downloadProgress: null });
-      await getModelBytes(id, upscaleModels[id], localModelStorage, controller.signal, (bytes, total) =>
-        report(modelLabels[id], bytes, total),
-      );
-    }
-    modelView.update({ downloadStatus: 'Preparing shared neural runtime…', downloadProgress: null });
-    await getRuntimeFiles(controller.signal, (bytes, total) => report('Neural runtime', bytes, total));
-    modelView.update({ downloadStatus: 'Selected models and runtime are saved on this device.' });
-  } catch (error) {
-    modelView.update({ downloadStatus: controller.signal.aborted ? 'Download cancelled.' : error.message });
-  } finally {
-    if (modelDownload === controller) modelDownload = null;
-    modelView.update({ downloading: false, downloadProgress: null });
-    upscaleOptions();
-    await refreshModelManager();
-  }
-}
-async function removeCachedModel(id) {
-  if (modelDownload || upscaleJobs.busy()) return;
-  const controller = new AbortController();
-  modelDownload = controller;
-  upscaleSettings.update({ busy: true });
-  try {
-    await refreshModelManager();
-    if (localModelStorage) {
-      const response = await fetch('/paint/models/' + id, { method: 'DELETE', headers: modelHeaders });
-      if (!response.ok) throw new Error('Could not delete the shared model.');
-    }
-    const cache = await openModelCache();
-    await cache?.delete(modelKey(upscaleModels[id]));
-    modelView.update({ downloadStatus: modelLabels[id] + ' removed from this device.' });
-  } catch (error) {
-    modelView.update({ downloadStatus: error.message });
-  } finally {
-    modelDownload = null;
-    upscaleOptions();
-    await refreshModelManager();
-  }
+function removeCachedModel(id) {
+  return removeModel(id, modelCatalogue, modelOperations, modelStoragePorts);
 }
 const upscaleResultView = createUpscaleResultView((state) => {
   if (nativeUpscaleDialog && !upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
@@ -2728,47 +2530,22 @@ function discardUpscaleResult() {
 function upscaleOptions() {
   if (upscaleJobs.busy() || modelDownload) return;
   discardUpscaleResult();
-  const settings = upscaleSettings.getSnapshot();
-  if (settings.model === 'seedvr2') {
-    const short = Number(settings.resolution);
-    const max = Number(settings.maximum);
-    const valid = Number.isInteger(short) && Number.isInteger(max) && short >= 16 && max >= short && max <= 4096;
-    upscaleSettings.update({ valid, busy: false });
-    upscaleFeedback.update({
-      dimensions: valid
-        ? 'Target short edge ' + short + ' px · long edge up to ' + max + ' px'
-        : 'Choose valid edges from 16 to 4096 px.',
-      status: 'Private SeedVR2 · installed ComfyUI models are reused.',
-    });
-    return;
-  }
-  upscaleFeedback.update({
-    status: 'Models and runtime are downloaded once and saved on this device. Large images may take time.',
-  });
-  try {
-    const plan = upscalePlan(image.width, image.height, Number(settings.factor));
-    const model = upscaleModels[settings.model];
-    upscaleFeedback.update({
-      dimensions:
-        image.width + ' × ' + image.height + ' → ' + plan.width + ' × ' + plan.height + ' px · model ' + model.size,
-    });
-    upscaleSettings.update({ valid: true, busy: false });
-  } catch (error) {
-    upscaleFeedback.update({ dimensions: error.message });
-    upscaleSettings.update({ valid: false, busy: false });
-  }
+  const state = upscaleOptionsState(image.width, image.height, upscaleSettings.getSnapshot(), upscaleModels);
+  upscaleSettings.update({ valid: state.valid, busy: false });
+  upscaleFeedback.update(state.feedback);
 }
 function stopUpscale() {
   upscaleJobs.stop();
 }
 function closeUpscale() {
-  seedStatusRevision++;
+  seedAvailability.cancel();
   stopUpscale();
   modelDownload?.abort();
   discardUpscaleResult();
   upscaleDialog.close();
 }
 function openUpscale() {
+  if (blockSharedChange()) return;
   if (gesture || touches.size || loadingProject || exporter.isBusy() || aiDialog.open || upscaleDialog.open) return;
   settleOpacity();
   space = false;
@@ -2778,22 +2555,8 @@ function openUpscale() {
   void refreshModelManager();
   void refreshSeedVR2();
 }
-async function deleteUpscaleRuntime() {
-  if (modelDownload || upscaleJobs.busy()) return;
-  modelDownload = new AbortController();
-  upscaleSettings.update({ busy: true });
-  try {
-    await refreshModelManager();
-    const cache = await openModelCache();
-    for (const file of runtimeFiles) await cache?.delete(location.origin + '/paint/runtime-cache/1.22.0/' + file);
-    modelView.update({ downloadStatus: 'Neural runtime removed. Models are retained.' });
-  } catch (error) {
-    modelView.update({ downloadStatus: error.message });
-  } finally {
-    modelDownload = null;
-    upscaleOptions();
-    await refreshModelManager();
-  }
+function deleteUpscaleRuntime() {
+  return removeRuntime(modelCatalogue, modelOperations, modelStoragePorts);
 }
 nativeUpscaleDialog?.addEventListener(
   'cancel',
@@ -2823,6 +2586,7 @@ function saveUpscale() {
   }, 'image/png');
 }
 function useUpscale() {
+  if (blockSharedChange()) return;
   const canvas = upscaleResultView.getSnapshot().result;
   if (!canvas || canvas.width * canvas.height > maxPixels) return;
   if (!confirm('Replace layers with the upscaled image? You can undo this action.')) return;
@@ -2862,6 +2626,7 @@ async function upscaleWithSeedVR2() {
   );
 }
 async function startUpscale() {
+  if (blockSharedChange()) return;
   const settings = upscaleSettings.getSnapshot();
   if (upscaleJobs.busy() || modelDownload || settings.startDisabled) return;
   if (settings.model === 'seedvr2') {
@@ -3006,11 +2771,7 @@ function toggleCloneSampling() {
 }
 function changeSmartMethod(method) {
   if (smartPending) cancelSmart();
-  else {
-    smartWorker?.terminate();
-    smartWorker = null;
-    smartSentKey = null;
-  }
+  else smartRecognition.reset();
   say(method === 'ai' ? 'AI mode: click a complex object.' : 'Fast mode: click text, a logo or an illustration.');
 }
 function selectSmartCoordinates() {
@@ -3137,7 +2898,7 @@ ctx.fillRect(0, 0, image.width, image.height);
 renderDocument();
 renderLayers(true);
 choose('brush');
-initRecovery();
+const recoveryStartup = initRecovery();
 fileCommandPort = publishFileCommandPort(
   document,
   {
@@ -3220,3 +2981,99 @@ viewportCommandPort = publishViewportPort(
   wheelMode,
   releaseNativeViewport,
 );
+sharedEditor = createSharedEditorBinding({
+  busy: () =>
+    Boolean(gesture || touches.size || loadingProject || opacityTransaction.pending || smartPending || aiRequest),
+  canAttach: () =>
+    !aiDialog.open && !upscaleDialog.open && !exporter.isOpen() && (!hasUnsavedChanges() || recoveryIsCurrent()),
+  async prepareLocal() {
+    await recoveryStartup;
+    if (hasUnsavedChanges() && !recoveryIsCurrent()) {
+      await flushRecovery(true);
+      if (hasUnsavedChanges() && !recoveryIsCurrent())
+        throw new Error('Save your local project before joining. Its recovery checkpoint could not be saved.');
+    }
+  },
+  exportProject() {
+    if (!saveProject()) throw new Error('Could not export the shared project.');
+  },
+  prepare: (shared) => prepareSharedSurface(shared, newLayer, blendModes),
+  capture: () => ({
+    state: documentState(),
+    tool,
+    lastNonMoveTool,
+    zoom,
+    viewX,
+    viewY,
+    fitMode,
+    selected,
+    selectionBounds,
+    selection: selected ? mc.getImageData(0, 0, mask.width, mask.height) : null,
+    source,
+    sampling,
+    smartSelectionLayer,
+    smartPickedLayer,
+  }),
+  enter(state) {
+    autosave.cancel();
+    documentRevisions.reset();
+    clearMask();
+    resetCloneState();
+    setAltHeld(false);
+    altReturnTool = null;
+    restore(state);
+    choose(sharedEditor.access('brush').allowed ? 'brush' : 'hand');
+    recoveryStatus('Shared artwork is separate from local project recovery. Export a project copy to keep it.');
+  },
+  restore(local) {
+    documentRevisions.reset();
+    clearMask();
+    restore(local.state);
+    ({
+      zoom,
+      viewX,
+      viewY,
+      fitMode,
+      lastNonMoveTool,
+      selected,
+      selectionBounds,
+      source,
+      sampling,
+      smartSelectionLayer,
+      smartPickedLayer,
+    } = local);
+    if (local.selection) mc.putImageData(local.selection, 0, 0);
+    choose(local.tool);
+    sampling = local.sampling;
+    lastNonMoveTool = local.lastNonMoveTool;
+    refreshCloneIndicators();
+    scheduleView();
+    renderOverlay();
+    refreshDirtyState();
+    recoveryStatus('Local project restored with its edit history.');
+    stage.focus({ preventScroll: true });
+  },
+  apply(updates) {
+    const projected = projectRasterLayers(layers, updates, image.width, image.height, makeCanvas, retainedBounds);
+    if (!projected.dirty) return;
+    layers = projected.layers;
+    bindActive();
+    documentRevisions.advance();
+    renderDocument(projected.dirty);
+    renderLayers();
+    renderOverlay();
+  },
+  cancel: cancelNavigation,
+  refresh() {
+    if (sharedEditor.active && !sharedEditor.access(tool).allowed) {
+      cancelNavigation();
+      setAltHeld(false);
+      altReturnTool = null;
+      choose('hand');
+    }
+    refreshHistory();
+    renderLayers();
+    updateGuide();
+  },
+});
+registerPaintPort(document, 'collaboration-editor', sharedEditor.port);

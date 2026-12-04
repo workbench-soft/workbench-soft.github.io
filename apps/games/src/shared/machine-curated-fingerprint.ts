@@ -31,7 +31,7 @@ export async function conceptFingerprint(level: Level): Promise<string> {
   return digest({
     parts: sorted(level.parts.map(settings)),
     inventory: level.inventory,
-    budgets: [level.budget, level.wires, level.transmissions, level.ropes, level.springs, level.welds],
+    budgets: [level.budget, level.wires, level.transmissions, level.ropes, level.springs, level.welds, level.hoses],
     completion: level.completion,
     goals: sorted(
       level.goals.map(({ x: _x, y: _y, id, viaIds, evidence, ...goal }) => ({

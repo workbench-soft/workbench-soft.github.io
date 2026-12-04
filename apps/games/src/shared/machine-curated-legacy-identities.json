@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "32a270691e13004755a03b6b8844fd9676c3addc",
+  "sourceCommit": "8b9132bb0254ac8d5046da3353085ee759f761f2",
   "missions": [
     {
       "id": -2,
@@ -269,22 +269,22 @@
     {
       "id": -55,
       "title": "Exactly one",
-      "revision": "2c3d0defa604eb241c18d5e9af049099b4f4fa2a7813c6cc42caf2d70eb14109"
+      "revision": "96ec81c0df465cfba2deeda2a1060c439c1efaf3a147c6bd7ddbd98fd77a8f3e"
     },
     {
       "id": -56,
       "title": "Not both",
-      "revision": "0f9a472844153de6d5257a4f258212dc9eed16a953c4181ad8752d96f266e15a"
+      "revision": "b233ed7c3e5b926ad3fc932f0aed7c0b26cce4e944c8ec9b90d096a1cd2b4777"
     },
     {
       "id": -57,
       "title": "Both quiet",
-      "revision": "d0baa6c244a9c9fa82f2eab09b90b81619f91c633d6ed1d3860602f8a968d073"
+      "revision": "64c227ac00528d6559f81369a8bd66c14ef621f0851ffc9940e279b58c411f78"
     },
     {
       "id": -58,
       "title": "Set without reset",
-      "revision": "96e2dd27662e21ba10ef392c4c2d3bedaa76a0a3f9dc77a598bb9becaf6d51e0"
+      "revision": "9b091a17eae4913773128201d1450184792504181dfae7501446f1e837c9fbcb"
     },
     {
       "id": -59,
@@ -615,6 +615,56 @@
       "id": -124,
       "title": "Lower, then retrieve",
       "revision": "d9fab3c9fd9b2d7b8685454f32b76b6098200b6955f1cab5f4908a779c8fd980"
+    },
+    {
+      "id": -125,
+      "title": "Steel repulsion",
+      "revision": "beff27db194510bbe9850e72eb02ecdf41222cda469d1ef12c8ea12a0d4eb114"
+    },
+    {
+      "id": -126,
+      "title": "Iron repulsion",
+      "revision": "1025e5338b1f2637b726bd03a61e5237299ddab366df3d0dd15d7a7a11a0fb13"
+    },
+    {
+      "id": -127,
+      "title": "Steel repulsion on cue",
+      "revision": "52159c3ecb026729a12cb145376703ba08eee07c55a320643ce1e57c787e783f"
+    },
+    {
+      "id": -128,
+      "title": "Iron repulsion on cue",
+      "revision": "526176197658d2ae2a3e2189821a1022a7cfd40c3e39ac821aff5dc0ff079806"
+    },
+    {
+      "id": -129,
+      "title": "Lighter than air",
+      "revision": "2ea4e85fb948e06e529220e916746047281531ccbe88fbf05bfa9f51260b3bd8"
+    },
+    {
+      "id": -130,
+      "title": "Airborne permission",
+      "revision": "06fff83e8c999f867db1d0be1c60e4ffa7f3c1c42bb2b1d506b15a5f9ce19fab"
+    },
+    {
+      "id": -131,
+      "title": "Air-powered delivery",
+      "revision": "b171ecc475abb029dc74e7c4b7391d6846ff07302d1a7c0961e6b3ed1adcf216"
+    },
+    {
+      "id": -132,
+      "title": "Valve-controlled lift",
+      "revision": "274d95272f5132930bdb6337374c5cd278876f00e612bdcac90007432e21abbc"
+    },
+    {
+      "id": -133,
+      "title": "Press and release",
+      "revision": "051dc60978f885a1fdb68a503d141853bd65d671825346c21c6a86b7aa7959f2"
+    },
+    {
+      "id": -134,
+      "title": "Remember a press",
+      "revision": "a405382285bff85cbc44fae70ff626f4ac1fa7074efc6b6720f1d0cb83b7b1ac"
     }
   ]
 }

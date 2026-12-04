@@ -53,10 +53,10 @@ blueprint for everyone.
 
 ## Content and compatibility contract
 
-The authored registry contains 183 entries. The curated selection excludes
+The authored registry contains 193 entries. The curated selection excludes
 duplicate exact-route copies, repeated catalogue demonstrations and several
 old puzzles with a narrower tested placement window. Excluded entries remain
-playable under their existing IDs. The first 123 IDs, titles and mission rule
+playable under their existing IDs. The first 133 IDs, titles and mission rule
 hashes are pinned to the pre-W05 baseline. The new missions are appended.
 
 Public level data contains starting parts, objectives, inventories and limits.

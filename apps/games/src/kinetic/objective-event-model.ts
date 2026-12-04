@@ -17,14 +17,22 @@ const names = {
   'signal-low': 'LOW signal',
   contact: 'Physical contact',
   field: 'Field influence',
+  'pneumatic-pressure': 'Air pressure',
   'transmission-load': 'Transmitted load',
   'transmission-power': 'Transmitted power',
 } as const;
-const ports = { 'signal-in': 'signal input', set: 'SET input', reset: 'RESET input', axle: 'axle' } as const;
+const ports = {
+  'signal-in': 'signal input',
+  set: 'SET input',
+  reset: 'RESET input',
+  axle: 'axle',
+  'air-in': 'AIR IN port',
+} as const;
 
 export function objectiveEvent(level: Level, event: EventPattern): string {
   const target = objectivePartName(level, event.targetId) + (event.targetPort ? ' ' + ports[event.targetPort] : '');
-  const details = [names[event.type] + ' from ' + objectivePartName(level, event.sourceId) + ' to ' + target];
+  const source = objectivePartName(level, event.sourceId) + (event.sourcePort === 'air-out' ? ' AIR OUT port' : '');
+  const details = [names[event.type] + ' from ' + source + ' to ' + target];
   if (event.minTick !== undefined || event.maxTick !== undefined)
     details.push('start ' + interval(event.minTick, event.maxTick) + ' after the run begins');
   if (event.minDelay !== undefined || event.maxDelay !== undefined)

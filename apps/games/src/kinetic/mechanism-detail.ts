@@ -2,7 +2,10 @@ import { PARTS, type Part } from '../shared/machine.ts';
 import { circuitLabel } from '../shared/machine-circuit-label.ts';
 import { paintHamster } from './hamster-detail.ts';
 import { paintFieldRange } from './field-range.ts';
+import { paintMagnet } from './magnetic-detail.ts';
 import { paintRotor } from './transmission-detail.ts';
+import { paintBalloon } from './balloon-detail.ts';
+import { paintPneumatic } from './pneumatic-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
@@ -15,7 +18,11 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
   const label = circuitLabel(d.signal);
-  if (label) {
+  if (d.pneumatic) {
+    paintPneumatic(g, d.pneumatic);
+  } else if (d.buoyancy) {
+    paintBalloon(g, d.w / 2);
+  } else if (label) {
     g.font = 'bold 13px system-ui';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -74,13 +81,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.arc(d.pivotOffset ?? 0, 0, 7, 0, Math.PI * 2);
     g.fill();
   } else if (d.field === 'magnet') {
-    g.lineWidth = 8;
-    g.beginPath();
-    g.moveTo(-13, -15);
-    g.lineTo(-13, 13);
-    g.lineTo(13, 13);
-    g.lineTo(13, -15);
-    g.stroke();
+    paintMagnet(g, p.kind);
   } else if (d.field === 'fan') {
     g.beginPath();
     g.arc(0, 0, 18, 0, Math.PI * 2);

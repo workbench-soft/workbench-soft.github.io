@@ -1941,6 +1941,22 @@
               "targetPort": "signal-in",
               "minDuration": 12
             }
+          ],
+          "forbidden": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-a",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-b",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
           ]
         }
       }
@@ -2002,6 +2018,22 @@
               "sourcePort": "signal-out",
               "targetPort": "signal-in",
               "minDuration": 12
+            }
+          ],
+          "forbidden": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-a",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-b",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
             }
           ]
         }
@@ -2065,6 +2097,22 @@
               "targetPort": "signal-in",
               "minDuration": 12
             }
+          ],
+          "forbidden": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-a",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-b",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
           ]
         }
       }
@@ -2126,6 +2174,22 @@
               "sourcePort": "signal-out",
               "targetPort": "reset",
               "minDuration": 12
+            }
+          ],
+          "forbidden": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-a",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-b",
+              "targetId": "challenge-motor",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
             }
           ]
         }
@@ -5004,6 +5068,547 @@
         "kind": "reversibleWinch"
       }
     ]
+  },
+  {
+    "title": "Steel repulsion",
+    "description": "Push the metal payload away with a selective repelling field. The magnetic force points outward.",
+    "hint": "Place the repeller at (320, 150), to the left of the payload. The arrows point away from it.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 420,
+        "y": 150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 460,
+        "y": 215,
+        "tolerance": {
+          "x": 20,
+          "y": 25
+        },
+        "viaIds": ["role-field"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "steelRepeller": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "steelRepeller"
+      }
+    ]
+  },
+  {
+    "title": "Iron repulsion",
+    "description": "Push the metal payload away with a selective repelling field. The magnetic force points outward.",
+    "hint": "Place the repeller at (320, 150), to the left of the payload. The arrows point away from it.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "weight",
+        "x": 420,
+        "y": 150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 460,
+        "y": 215,
+        "tolerance": {
+          "x": 20,
+          "y": 25
+        },
+        "viaIds": ["role-field"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "ironRepeller": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "ironRepeller"
+      }
+    ]
+  },
+  {
+    "title": "Steel repulsion on cue",
+    "description": "Let the falling trigger start a short delay, then repel the metal payload into its receiver.",
+    "hint": "Place the repeller at (320, 170), add a 0.1 s timer, and wire sensor → timer → repeller.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 420,
+        "y": 150,
+        "a": 0
+      },
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 450,
+        "y": 245,
+        "tolerance": {
+          "x": 20,
+          "y": 25
+        },
+        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-sensor",
+              "targetId": "role-timer",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball",
+              "minDelay": 6
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "switchedSteelRepeller": 1,
+      "timerFast": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "switchedSteelRepeller"
+      },
+      {
+        "id": "role-timer",
+        "kind": "timerFast"
+      }
+    ],
+    "wires": 2
+  },
+  {
+    "title": "Iron repulsion on cue",
+    "description": "Let the falling trigger start a short delay, then repel the metal payload into its receiver.",
+    "hint": "Place the repeller at (320, 170), add a 0.1 s timer, and wire sensor → timer → repeller.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "weight",
+        "x": 420,
+        "y": 150,
+        "a": 0
+      },
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 450,
+        "y": 245,
+        "tolerance": {
+          "x": 20,
+          "y": 25
+        },
+        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-sensor",
+              "targetId": "role-timer",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball",
+              "minDelay": 6
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "switchedIronRepeller": 1,
+      "timerFast": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "switchedIronRepeller"
+      },
+      {
+        "id": "role-timer",
+        "kind": "timerFast"
+      }
+    ],
+    "wires": 2
+  },
+  {
+    "title": "Lighter than air",
+    "description": "Use a balloon to lift the cork ball into the upper receiver. Lift has a fixed force, so payload mass matters.",
+    "hint": "Place the balloon at (480, 230), then connect it to the cork ball with a spring.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "cork",
+        "x": 480,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 160,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "balloon": 1
+    },
+    "budget": 1,
+    "springs": 1
+  },
+  {
+    "title": "Airborne permission",
+    "description": "Use the falling trigger to start an air stream and steer the rising balloon into the side receiver.",
+    "hint": "Place a switched narrow blower at (300, 280), pointing right. Connect the optical sensor to it.",
+    "parts": [
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "balloon",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 520,
+        "y": 265,
+        "via": ["sensor", "switchedNarrowFan"],
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "switchedNarrowFan": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Air-powered delivery",
+    "description": "Connect a compressor to a piston and push the ball along the track. A hose supplies pressure; it is not an electrical wire.",
+    "hint": "Place the pneumatic piston at (300, 300), facing right, then connect the compressor to it.",
+    "parts": [
+      {
+        "id": "challenge-compressor",
+        "kind": "airCompressor",
+        "x": 160,
+        "y": 170,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 350,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 333,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 445,
+        "y": 300,
+        "kind": "deliver",
+        "via": "pneumaticPiston",
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "pneumatic-pressure",
+              "sourceId": "challenge-compressor",
+              "targetId": "role-cylinder",
+              "sourcePort": "air-out",
+              "targetPort": "air-in",
+              "minDuration": 3
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-cylinder",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "pneumaticPiston": 1
+    },
+    "budget": 1,
+    "hoses": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cylinder",
+        "kind": "pneumaticPiston"
+      }
+    ]
+  },
+  {
+    "title": "Valve-controlled lift",
+    "description": "Use an electrical switch to open a pneumatic valve, then lift the ball with air pressure. Bypassing the valve does not count.",
+    "hint": "Place the valve at (280, 160) and wide piston at (480, 300), pointing up. Connect compressor → valve → piston with hoses and switch → valve with a wire.",
+    "parts": [
+      {
+        "id": "challenge-compressor",
+        "kind": "strongCompressor",
+        "x": 140,
+        "y": 170,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 160,
+        "y": 70,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 160,
+        "kind": "deliver",
+        "via": "pneumaticLift",
+        "motion": "up",
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "pneumatic-pressure",
+              "sourceId": "role-valve",
+              "targetId": "role-cylinder",
+              "sourcePort": "air-out",
+              "targetPort": "air-in",
+              "minDuration": 3
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-cylinder",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "airValve": 1,
+      "pneumaticLift": 1
+    },
+    "budget": 2,
+    "hoses": 2,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-valve",
+        "kind": "airValve"
+      },
+      {
+        "id": "role-cylinder",
+        "kind": "pneumaticLift"
+      }
+    ]
+  },
+  {
+    "title": "Press and release",
+    "description": "Run the wheel briefly with a pulse button. It must turn off automatically after six ticks.",
+    "hint": "Place a Pulse button, connect it to the wheel, then Run and press it in the inspector.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "switchedWheel",
+        "x": 500,
+        "y": 150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-wheel",
+        "kind": "stop",
+        "x": 500,
+        "y": 150,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-button",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in",
+              "minDuration": 6,
+              "maxDuration": 6
+            },
+            {
+              "type": "signal-low",
+              "sourceId": "role-button",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in",
+              "minDelay": 6,
+              "maxDelay": 6
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "manualButton": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-button",
+        "kind": "manualButton"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Remember a press",
+    "description": "Use a short button press to latch the hamster wheel on and deliver the falling ball.",
+    "hint": "Connect Pulse button → Toggle latch → Triggered hamster wheel at (480, 300). Run, then press the button.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 574,
+        "y": 344,
+        "via": ["manualButton", "toggleLatch", "switchedHamster"]
+      }
+    ],
+    "inventory": {
+      "manualButton": 1,
+      "toggleLatch": 1,
+      "switchedHamster": 1
+    },
+    "budget": 3,
+    "wires": 2
   },
   {
     "title": "Clockwork pause",

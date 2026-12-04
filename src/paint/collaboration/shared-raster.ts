@@ -96,6 +96,7 @@ export function createSharedRasterDocument(doc: Y.Doc) {
     width: number,
     height: number,
     listener: (regions: ReadonlyMap<string, DirtyRegion>) => void,
+    onError?: (error: unknown) => void,
   ) {
     if (![width, height].every(Number.isSafeInteger) || width < 1 || height < 1 || width * height > maxPixels)
       throw new RangeError('Invalid shared raster dimensions.');
@@ -129,8 +130,16 @@ export function createSharedRasterDocument(doc: Y.Doc) {
       }
       if (regions.size) listener(regions);
     };
-    operations.observe(observe);
-    return () => operations.unobserve(observe);
+    const notify = (event: Y.YArrayEvent<Operation>) => {
+      try {
+        observe(event);
+      } catch (error) {
+        if (!onError) throw error;
+        onError(error);
+      }
+    };
+    operations.observe(notify);
+    return () => operations.unobserve(notify);
   }
 
   function subscribe(listener: () => void) {

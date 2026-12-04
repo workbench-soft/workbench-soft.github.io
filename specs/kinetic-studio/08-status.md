@@ -139,13 +139,79 @@ Games deployment success confirmed for #561 (47205788944), #579
 Total across these merged slices: 22 new part kinds and 14 authored
 missions. Published mission IDs preserved; replay v15 for #580.
 
-Manual production/device smoke remains unverified. W03 stays PARTIAL:
-fixed and rack joints, adjustable per-instance spring/torque parameters,
-payout/reversing winches, friction-slip clutch, multi-sheave/slack pulley
-systems, remaining M03 catalogue families, full per-variant rendering,
-inspector/mission evidence and acceptance. The hoist uses a taut cable,
-rope sag is illustrative rather than collision-enabled, and the clutch
-is a binary coupling that can impart an engagement impulse.
+Further confirmed W03 work (2026-12-04 AEDT):
+
+- [#600](https://github.com/workbench-soft/workbench-soft.github.io/pull/600):
+  native gear-rack conversion is already merged. `rackRail` couples its
+  prismatic joint to the pinion through a Planck `GearJoint`; it is not an
+  outstanding implementation item.
+- W02 #602/#624/#629/#633 already supplied validated per-instance spring,
+  drive speed/torque, slide and winch settings with compatible persistence;
+  #654 verifies parameter contracts. These controls are editable in Free
+  workshop; authored missions retain their specified settings.
+- [#755](https://github.com/workbench-soft/workbench-soft.github.io/pull/755):
+  merged native fixed joints, `rigidMount` and `rigidLift`, separate weld
+  budgets and typed ports, saved-room/checkpoint identity, 2D/3D display,
+  inspector controls and two appended authored lessons. Numeric tests cover
+  relative pose, loaded motion, replay, invalid endpoints and mission bypasses.
+  Browser CI covers two peers, keyboard/touch controls, invalid spacing,
+  reconnect, reset and deleting one connection. Replay engine is v30-w03-weld.
+  Merge: `693743b233ae615415396c42acfc6949e8b60412`.
+  [Games/Edge/Lint/build run 47277016999](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277016999)
+  and [browser run 47277017013](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277017013)
+  passed. [Production deployment 47277254765 / job 144854361086](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277254765/job/144854361086)
+  succeeded for that merged source.
+- [#774](https://github.com/workbench-soft/workbench-soft.github.io/pull/774)
+  merged as `32a270691e13004755a03b6b8844fd9676c3addc`. It adds `reversibleWinch`:
+  connected high reels in, connected low pays out, disconnected holds the
+  spool target, with motor pulling force capped by `winchForce`. The native
+  `RopeJoint` enforces the hard maximum independently; its reaction force is
+  not capped by that motor setting. The slice includes a low-to-high teaching mission,
+  parameter/backup/replay contracts, 2D/3D detail, inspector range and browser
+  acceptance. Replay engine is v31-w03-reversible-winch.
+  [Games run 47278154529](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154529),
+  [browser run 47278154594 / job 144856863907](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154594/job/144856863907)
+  and [Pages run 47278154483](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154483)
+  passed. Main [Games run 47278454412 / deployment job 144858362887](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278454412/job/144858362887)
+  built and deployed that merged source successfully. Cloudflare published
+  `workbench-games` version `a7f62559-facf-4e44-8c4c-c625410915f8` to
+  `games.workbench-soft.com`. Main [Pages run 47278454361](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278454361)
+  completed affected detection successfully; its checks/build/deploy were skipped.
+
+Live [production](https://games.workbench-soft.com/games/kinetic/) cloud-browser
+smoke after #755 passed in a new isolated workshop: selected **Rigid cargo lift**,
+connected the supplied bracket to its ball (1/1 weld), and ran to **VICTORY**
+with 1/1 objective. Reset returned to EDIT with 0/1 objective and retained the
+1/1 weld. The 3D toggle was acknowledged, and reload/reconnect retained the
+joint. This is cloud-browser functional evidence; the graphics limits below
+apply, and real-device acceptance and performance remain unverified.
+
+Live winch smoke after #774 placed `reversibleWinch` at (480, 100), connected
+the cable and two signal wires, and confirmed the inspector's 70–340 px range.
+Run reached **VICTORY** with 2/2 objectives and **Winch: reeling in**. After a
+tab recovery/reconnect, victory and all three links were retained. A subsequent
+Reset returned to EDIT with 0/2 objectives, 2/2 wires and 1/1 rope.
+
+Bounded live-browser limitation: WebGL was disabled in the cloud browser.
+Activating 3D displayed **3D acceleration unavailable. Using compatible orbit
+view.** The console contained expected THREE WebGL-context errors. During an
+initial reset attempt the tab later crashed; it recovered automatically with
+the saved room intact, and reset then succeeded. This was not an error-free
+manual smoke or accelerated live-3D verification. Accelerated 3D passed remote
+CI; real-device acceptance and performance remain unverified.
+
+The [catalogue source audit](catalogue-audit.md) assigns the 112 merged kinds
+once across the normative M03 rows. The
+raw gap is 88 to the 200-kind minimum and 100 to the 212-variant matrix;
+there is no verified behavior-family registry/count yet. Neither the kind
+total nor authored-example coverage proves the required 60 behavior families.
+
+W03 and #381 remain PARTIAL. Required work still includes the missing M03
+families/variants, friction-slip clutch, multi-sheave/slack pulley systems,
+lever/counterweight assemblies, complete per-variant rendering, inspector,
+learning/combined-mission evidence and final acceptance. The existing hoist
+uses a taut 1:1 cable, rope sag is illustrative rather than collision-enabled,
+and the clutch is a binary coupling that can impart an engagement impulse.
 
 ### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
 
@@ -195,6 +261,32 @@ live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
 магнитное отталкивание и воздушный шар из scope W04/M03.
 Они требуют физических взаимодействий, миссий, визуализации и тестов.
 W04 остаётся PARTIAL до реализации этих семейств и финальной приёмки.
+
+### W04 continuation — pressure, repulsion, buoyancy and button
+
+The implementation now adds four material-selective repellers, regulated
+120/240 kPa compressors, a venting valve, two force-limited pneumatic
+pistons with typed air hoses, a buoyant balloon and a six-tick pulse
+button. Ten appended missions cover these additions; published IDs are
+preserved. XOR/NAND/NOR/SET-RESET reference missions now reject direct
+source-to-motor bypasses. Explicit reference input recipes exercise the
+button without scripting runtime play.
+
+Local cumulative validation: 1,121 tests across 208 files passed;
+client/worker typechecks and lint passed. The existing 240-part memory
+profile completed 100 reset cycles with 270,536 bytes retained against
+the 16 MiB gate. Hosted browser CI, runtime merge/deployment and the
+new post-deployment W04 smoke remain pending for this continuation.
+Replay engine is `kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`;
+old incompatible running checkpoints reset without discarding designs.
+
+User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),
+[repulsion](../../apps/games/docs/kinetic-repulsion.md),
+[balloon](../../apps/games/docs/kinetic-balloon.md),
+[pulse button](../../apps/games/docs/kinetic-pulse-button.md).
+The [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
+remains unverified; W04 stays PARTIAL until the release and manual gates
+are supported by actual evidence.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
@@ -420,8 +512,10 @@ and relevant integration/production acceptance are verified.
 ## W05 — Curated campaign implementation, acceptance pending
 
 The W05 implementation selects 115 missions in ten chapters, including 60
-new physical, electrical, hybrid and master challenges. All 123 previously
-published authored IDs and mission-rule hashes are preserved. Repeated
+new physical, electrical, hybrid and master challenges. All 133 previously
+published authored IDs and mission-rule hashes are preserved from the
+integrated main baseline, including W04's strengthened logic bypass rules.
+Repeated
 catalogue examples and exact-route copies remain accessible under their old
 IDs but are not used to inflate the curated count.
 
@@ -457,23 +551,23 @@ Playtest procedure and evidence format:
 
 ## Что остаётся
 
-| Пакет | Статус  | Следующие обязательные результаты                                    |
-| ----- | ------- | -------------------------------------------------------------------- |
-| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening  |
-| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation              |
-| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты             |
-| W04   | PARTIAL | Pneumatics, repulsion, balloon; manual/device acceptance             |
-| W05   | PARTIAL | 115 curated missions: CI/deploy evidence и независимые playtests C02 |
-| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus      |
-| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay       |
-| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
-| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition   |
-| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery         |
-| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                 |
-| W12   | OPEN    | Authoring, validation, publish/fork, moderation                      |
-| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity                |
-| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                    |
-| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke          |
+| Пакет | Статус  | Следующие обязательные результаты                                   |
+| ----- | ------- | ------------------------------------------------------------------- |
+| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
+| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
+| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
+| W04   | PARTIAL | New runtime CI/deploy/smoke; manual/device acceptance               |
+| W05   | PARTIAL | 115 curated: CI/deploy и независимые playtests C02                  |
+| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
+| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
+| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle          |
+| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition  |
+| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery        |
+| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                |
+| W12   | OPEN    | Authoring, validation, publish/fork, moderation                     |
+| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity               |
+| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                   |
+| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke         |
 
 ## Текущий стек и границы
 

@@ -3,6 +3,7 @@ import { winchMovement } from './winch-inspector.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldProfile } from '../shared/machine-field-force.ts';
 import { locked } from '../shared/machine-levels.ts';
+import { pneumaticDescription } from './pneumatic-inspector.ts';
 
 export type SelectionOption = { id: string; label: string };
 export type SelectionDetails = {
@@ -24,15 +25,21 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 function movement(part: Part, links: readonly Link[]): string {
   const { kind } = part;
   const p = PARTS[kind];
+  const pneumatic = pneumaticDescription(part);
+  if (pneumatic) return pneumatic;
   const field = fieldProfile(kind);
   if (field) {
     const range = field.range * 40 + ' px range';
     const strength = field.strength + (field.legacy ? ' m/s² max acceleration' : ' N max force');
     const mode =
       field.kind === 'magnet'
-        ? 'Magnet · ' + field.materials?.map((material) => PARTS[material].name).join(', ')
+        ? (field.polarity === 'repel' ? 'Repelling magnet · ' : 'Magnet · ') +
+          field.materials?.map((material) => PARTS[material].name).join(', ')
         : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
     return [mode, range, strength].join(' · ');
+  }
+  if (p.buoyancy) {
+    return `Buoyant · ${p.buoyancy.lift} N lift · ${p.buoyancy.drag} N/(m/s) drag · ${p.buoyancy.maxForce} N force limit`;
   }
   if (p.spring) {
     const frequency = part.springFrequency ?? p.spring.frequency;
@@ -59,6 +66,7 @@ function movement(part: Part, links: readonly Link[]): string {
   if (p.transmission || p.pivot) return 'Pivoting';
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
+  if (p.signal === 'button') return 'Pulse button · 6 ticks (0.1 s) · automatic release';
   return p.fixed ? 'Fixed' : 'Dynamic';
 }
 

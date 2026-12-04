@@ -3,6 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { constrainViewport, fitViewportGeometry, imagePoint, zoomViewport } from './engine/viewport-geometry';
 import { createViewportMotion } from './engine/viewport-motion';
 import { createViewChanges, createViewScheduler } from './engine/view-scheduler';
+import { planWheelNavigation } from './engine/wheel-navigation';
 
 export const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
 const viewportCode = engine.slice(engine.indexOf('function localPoint(e)'), engine.indexOf('const altKey'));
@@ -53,6 +54,7 @@ export function setup(reducedMotion = true) {
       createViewportMotion,
       createViewChanges,
       createViewScheduler,
+      planWheelNavigation,
       constrainViewport,
       fitViewportGeometry,
       imagePoint,

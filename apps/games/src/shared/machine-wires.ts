@@ -7,7 +7,15 @@ import { isHoist, isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
 import { makeWeldLink } from './machine-weld-rules.ts';
 import { makeSpringLink } from './machine-spring-rules.ts';
-import { ropeBudget, springBudget, wireBudget, transmissionBudget, weldBudget } from './machine-inventory.ts';
+import {
+  hoseBudget,
+  ropeBudget,
+  springBudget,
+  wireBudget,
+  transmissionBudget,
+  weldBudget,
+} from './machine-inventory.ts';
+import { makeHose } from './machine-pneumatic-rules.ts';
 
 export function wireDirection(a: Part, b: Part): [Part, Part] | undefined {
   if (hasSignalOutput(a.kind) && signalInputCapacity(b.kind)) return [a, b];
@@ -19,6 +27,7 @@ export function canConnect(links: Link[], level: number) {
   return (
     links.length < LIMIT &&
     (links.filter((l) => l.type === 'wire').length < wireBudget(level) ||
+      links.filter((l) => l.type === 'hose').length < hoseBudget(level) ||
       links.filter((l) => !l.type).length < springBudget(level) ||
       links.filter((l) => l.type === 'weld').length < weldBudget(level) ||
       links.filter(isTransmission).length < transmissionBudget(level) ||
@@ -46,6 +55,7 @@ export function makeConnection(
   )
     return undefined;
   if (targetPort !== undefined && b.kind !== 'setResetLatch' && a.kind !== 'setResetLatch') return undefined;
+  if (PARTS[a.kind].pneumatic && PARTS[b.kind].pneumatic) return makeHose(a, b, links, hoseBudget(level), id);
   if (PARTS[a.kind].weldMount || PARTS[b.kind].weldMount)
     return targetPort === undefined ? makeWeldLink(a, b, links, weldBudget(level), id) : undefined;
   const direction = wireDirection(a, b);

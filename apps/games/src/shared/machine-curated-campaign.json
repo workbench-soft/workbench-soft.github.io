@@ -15,10 +15,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -155,
+    "id": -165,
     "version": 1,
     "title": "Continuous downhill handoff",
-    "fingerprint": "b8436d93fb7b694e5814fad7de0627adf2c857545dbc5237d5a6bda876d802e3"
+    "fingerprint": "56fd003681cc0c101ecd569c3fb04be778ceaa83bdbd6486d4833cd6421756fd"
   },
   {
     "chapter": 1,
@@ -36,10 +36,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -156,
+    "id": -166,
     "version": 1,
     "title": "Roll then rest",
-    "fingerprint": "710e0ac3194b4278cb0f4e9b653ead5d68ab85d3d5cd77ff5c0383dff6dab862"
+    "fingerprint": "2dc958a232d6bf5e83fa4f97a01482cd6208c1f57cb906ae8906453a8b08749c"
   },
   {
     "chapter": 1,
@@ -57,10 +57,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -157,
+    "id": -167,
     "version": 1,
     "title": "Three domino relay",
-    "fingerprint": "c628f5f1df379a8318319c64aaaf2ceb42fe4f6eaa7aceac188ee0076d08f7da"
+    "fingerprint": "87f5ab88b72642fec80ad023ef1a50a655512a7dc6e020c429e214c2460fa593"
   },
   {
     "chapter": 2,
@@ -81,7 +81,7 @@
     "id": -3,
     "version": 1,
     "title": "Against gravity",
-    "fingerprint": "f560bdba791f7f43cefa10958618368ffc7340791db8f35934ba03f13f641d5b"
+    "fingerprint": "3c85cbcec4b61dccb6738255b11f2d69ce7e5dce016956f2c5cac4ac7ccfe3b8"
   },
   {
     "chapter": 2,
@@ -102,7 +102,7 @@
     "id": -6,
     "version": 1,
     "title": "Feather landing",
-    "fingerprint": "99c36c6761affa2e125315e02c66eb527f96557d4a850cc577e693a552dfe1ba"
+    "fingerprint": "a9a5bda4c38cac16c917e614aa08045476222a7d4d26143a15d3ebd4a30cdde1"
   },
   {
     "chapter": 2,
@@ -120,7 +120,7 @@
     "id": -4,
     "version": 1,
     "title": "Bank shot",
-    "fingerprint": "c1e8a93b4b6eec7864bade884f8370337ec39fe94be215fd4f6294690e986d09"
+    "fingerprint": "5183cda20c3386b6929ec7337e0e7403897081079d47f6e1dc7d27e7ef4e3708"
   },
   {
     "chapter": 2,
@@ -138,7 +138,7 @@
     "id": -5,
     "version": 1,
     "title": "The twins",
-    "fingerprint": "055ad9c872c75512e21bb0c1d4d68e8328cf74a61e3d5934d6cfa3df207683e9"
+    "fingerprint": "f270ce61d3a0432736128c85ebd6a3a72ea5233262da96b0accd65456979655e"
   },
   {
     "chapter": 2,
@@ -156,10 +156,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -159,
+    "id": -169,
     "version": 1,
     "title": "One bounce two checkpoints",
-    "fingerprint": "da80d446289684ff04429d2f86d784a31e4fcda1a1e7710ba1aab7fff31363cb"
+    "fingerprint": "64dafce15e12cc7daf3c0b0b8cf99c40917ffb1650e2313ca60ca1cc666fc2f9"
   },
   {
     "chapter": 2,
@@ -177,10 +177,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -160,
+    "id": -170,
     "version": 1,
     "title": "Staggered shared trampoline",
-    "fingerprint": "c1feb1d6a6f0896dfc8af22643c232facbfc926b10758940c9a95db1ff4c372f"
+    "fingerprint": "61163aeffb43317d6302873125244e800d4a679cd59d64ea2c35a27a2f9e1f68"
   },
   {
     "chapter": 2,
@@ -198,10 +198,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -161,
+    "id": -171,
     "version": 1,
     "title": "Airborne shelf landing",
-    "fingerprint": "213ca3e2a66972cb0d315bbc07f07db58b2f00b30f57224632483cfaec9e1304"
+    "fingerprint": "1dfe64ed9a8feca82bbaf73fcabb702a84a48943e48b991920258d2ac85893c1"
   },
   {
     "chapter": 2,
@@ -222,7 +222,7 @@
     "id": -9,
     "version": 1,
     "title": "Opposite intentions",
-    "fingerprint": "4a77f1365aff376fcc691bed4470f07000e8cc68b88d9965688e7e879aa60551"
+    "fingerprint": "f1980284e8ecbf80e1398298b3c4d3bb7c1dd67868bf4a9a938a66b7402d8c32"
   },
   {
     "chapter": 2,
@@ -240,10 +240,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -158,
+    "id": -168,
     "version": 1,
     "title": "Rebound and brake",
-    "fingerprint": "da058667feabf2bf3354467b533df5e46220896bfc632d5d17fb9a03f7379f0a"
+    "fingerprint": "213be4a9a2bf59fcf25b24efe165f51059041dd76b162bb68dfdb9f21251232a"
   },
   {
     "chapter": 3,
@@ -261,7 +261,7 @@
     "id": -28,
     "version": 1,
     "title": "Catch at the hinge",
-    "fingerprint": "d501a4cd0c566c6873fbad9f7948e76a28c8856f31eb32c76c92240cbb01b459"
+    "fingerprint": "f38f42bb932e1c5636896a54b202d3036f2611431e23bdf7c0fcda09f0bd2e79"
   },
   {
     "chapter": 3,
@@ -282,7 +282,7 @@
     "id": -8,
     "version": 1,
     "title": "The last domino",
-    "fingerprint": "61a46be211775b17535a3b79f86a063ecdcd901bbcdb6853b1a0f1ff3f529c61"
+    "fingerprint": "f0b783b99108a4626b57f451be441087f09ba860b03e7aba1ed9b83fae0d6c7b"
   },
   {
     "chapter": 3,
@@ -300,7 +300,7 @@
     "id": -32,
     "version": 1,
     "title": "Lift against gravity",
-    "fingerprint": "5baf32bc91f89390aa444b34f4f57dda7a40c7064ee76bf7791da4384b8c36f8"
+    "fingerprint": "b2be4a16b4ac074e8c35f1a1df5a7147b1b61b7ee43e1e7eabeb3f3fd0b32bfb"
   },
   {
     "chapter": 3,
@@ -321,7 +321,7 @@
     "id": -38,
     "version": 1,
     "title": "Settle the suspension",
-    "fingerprint": "77d7676275d7a31167af25111115a8d89dfc9fbbb7fc3cd6ed2d9323e3ddeaa7"
+    "fingerprint": "476fec4caeab536fc00cdb711d6fec78582caf0a680677d3bfe3c15ec46e2d67"
   },
   {
     "chapter": 3,
@@ -339,10 +339,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -165,
+    "id": -175,
     "version": 1,
     "title": "Rising load above the axle",
-    "fingerprint": "bfc6f476aad4fba46e8a57ca6367e97a0383112d33c8def4eb9ac19a2aa5943e"
+    "fingerprint": "ef10572e0aeb59a0270edf8bc632392aeb9437963e7a40080986a465bcb07a21"
   },
   {
     "chapter": 3,
@@ -360,10 +360,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -164,
+    "id": -174,
     "version": 1,
     "title": "Pusher with brake",
-    "fingerprint": "1f6f07a84b7d361e09ca1d3e39dfa61a5b4bbe7e15f8e76d260804f8933561b5"
+    "fingerprint": "6d900dacceb4a7895c1ba8cb975c4cdfe6aaaba16440268c65365257f667db4d"
   },
   {
     "chapter": 3,
@@ -381,10 +381,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -166,
+    "id": -176,
     "version": 1,
     "title": "Pendulum domino strike",
-    "fingerprint": "231c8ac152c7e08888fb6b11c49f3ae5769a2af9a6f93bc5ccdc4cecc68d03c1"
+    "fingerprint": "681e2b89873594815966fc7988bf1a6e727cc59ce24929106012846ecdd92d4b"
   },
   {
     "chapter": 3,
@@ -402,10 +402,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -162,
+    "id": -172,
     "version": 1,
     "title": "Lever to cushion",
-    "fingerprint": "bd46bb5dd371194ad4d7ac11d0bb3a9d710377c19377aa4ea2bb6118a0fb6dbb"
+    "fingerprint": "9bed9e816c98dcb662a91dc7a65f2c6597e0ab888fe5ca4216575a33a61c2b97"
   },
   {
     "chapter": 3,
@@ -423,10 +423,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -163,
+    "id": -173,
     "version": 1,
     "title": "Counterweight catapult",
-    "fingerprint": "a8311f65f1885c1149f1c15eb45cd73a2cfd9683d966edf4bea7f836e72db29c"
+    "fingerprint": "97cd3d87f1658d4e8305d13f520deeadf90bfcfdcb61fb9db7ed0577888ecd73"
   },
   {
     "chapter": 3,
@@ -447,7 +447,7 @@
     "id": -29,
     "version": 1,
     "title": "Opposite hinges",
-    "fingerprint": "8dcc517e45a71b313e37d5e2c0cb1f552f8f79c393ec7fd9752fbb996c6663dc"
+    "fingerprint": "8f1eef8179d492b127fa586625b5bc59700b8ae24dcb01d4a9afe11f3a69c8c3"
   },
   {
     "chapter": 4,
@@ -465,7 +465,7 @@
     "id": -2,
     "version": 1,
     "title": "Hamster express",
-    "fingerprint": "75dd71453755e9afdc5c246f665599cad440f14ad3f370d565ee114a1c7bb242"
+    "fingerprint": "febeaed2f1040803f8085838222172a8ebf0fe91f281e8ff4518f1245ced7654"
   },
   {
     "chapter": 4,
@@ -486,7 +486,7 @@
     "id": -36,
     "version": 1,
     "title": "Wake the hamster",
-    "fingerprint": "627808b0bfaed5f8d176af06842c4521fef315843b0925d8380668d91f621b11"
+    "fingerprint": "05015189eef537b3d97f52d8db0f7c681bda4c3faf5c9a2d1904225974b261ad"
   },
   {
     "chapter": 4,
@@ -504,7 +504,7 @@
     "id": -49,
     "version": 1,
     "title": "Manual permission",
-    "fingerprint": "e27afedfae31c82255e9f74cc197dc4c3c8d4bbf8bd9e9a438d29d0f2ad3a88a"
+    "fingerprint": "f4b9b03c276441dee8866946d272780c803c39af9a2a0562877e906e0212761a"
   },
   {
     "chapter": 4,
@@ -522,10 +522,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -168,
+    "id": -178,
     "version": 1,
     "title": "Hamster domino courier",
-    "fingerprint": "6ec1958edaa0c1ea1b9a421308499c77c193f1e7c7c46848378a4291b3d8261f"
+    "fingerprint": "579701aa547800a6dc3931606794a5e0b88514273959b3f5a3832476a5218940"
   },
   {
     "chapter": 4,
@@ -543,10 +543,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -167,
+    "id": -177,
     "version": 1,
     "title": "Hamster soft return",
-    "fingerprint": "72aa3a582eee551a4be7dec7f9fbf9481d9520e597488181ab577978641be079"
+    "fingerprint": "e64ccf1dcbfe2e734adde952f3ccb623656f8ffb789a26ff45304d5e48ef84c1"
   },
   {
     "chapter": 4,
@@ -564,10 +564,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -171,
+    "id": -181,
     "version": 1,
     "title": "Twin wheel arrivals",
-    "fingerprint": "fb3d552f0bb1ef24225b860229887e1bbbf6631c459fac858f48e6d5b70b90fd"
+    "fingerprint": "86861ed87a072c876624ee2741edc6d2a5dfea2b88e7621fed1af856517e22bf"
   },
   {
     "chapter": 4,
@@ -588,7 +588,7 @@
     "id": -7,
     "version": 1,
     "title": "The relay",
-    "fingerprint": "6d906c4c157cc0b2c1bcc897f35752be7cdbeb8ba9c392c0231154de4671a84f"
+    "fingerprint": "584c94befe03be05117ae2a6f8754470a3eeafad98e7d7246088c3e75427d1b8"
   },
   {
     "chapter": 4,
@@ -609,7 +609,7 @@
     "id": -37,
     "version": 1,
     "title": "Hamster on schedule",
-    "fingerprint": "472396e78ef51babbe0f973c0e2ffb55eaece5d8c429373f94d990b5d233ae33"
+    "fingerprint": "946270702993d92a4e54efd81677f4e3178c2f8de1e3070a34c176f3fd574344"
   },
   {
     "chapter": 4,
@@ -627,10 +627,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -169,
+    "id": -179,
     "version": 1,
     "title": "Hamster under the bridge",
-    "fingerprint": "54fcd0604971ef0bf2c15d9445093f4215be31f881ed964f91749fcce88a7513"
+    "fingerprint": "23c8bc21114ed7ab5123c4dc73faac9e8c16da789b6168b45ec09c5b2c92eb22"
   },
   {
     "chapter": 4,
@@ -648,10 +648,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -170,
+    "id": -180,
     "version": 1,
     "title": "Hamster and gravity relay",
-    "fingerprint": "e82bcf8827260874184b3c03cc22f585480f3ef9a394b2df61ec88036975a6dc"
+    "fingerprint": "eccdb15017ced7e0c127b965af2d6f206e7cfd613d4ad6364fdcb25099bc0822"
   },
   {
     "chapter": 5,
@@ -672,7 +672,7 @@
     "id": -10,
     "version": 1,
     "title": "Factory shift",
-    "fingerprint": "f451f23fd60d55c85a826617d8943c4bde48ee2d24d384cb30e69038b9177cfe"
+    "fingerprint": "d97095435f590b30761442e9549a07b25f77444c4c1f366587b3037e1a14be6c"
   },
   {
     "chapter": 5,
@@ -693,7 +693,7 @@
     "id": -11,
     "version": 1,
     "title": "Magnetic rescue",
-    "fingerprint": "4b2fa6134a61a1de05a8733734f8d4c4719df6b5f7c62f203dd343ec847fe909"
+    "fingerprint": "798ca0e460f60cd44ef061adb7b99ef4d8a629b74c42e946d35d4a536a09823a"
   },
   {
     "chapter": 5,
@@ -711,7 +711,7 @@
     "id": -12,
     "version": 1,
     "title": "A breath of air",
-    "fingerprint": "4fa784bde27a1b6a2e07f96d39a580deee9136d610f9eba6c3ab4031189975ec"
+    "fingerprint": "df872f35efc462c04315f84bdc24454b68ed6479438fd02654e3e0e0331f94f2"
   },
   {
     "chapter": 5,
@@ -732,7 +732,7 @@
     "id": -42,
     "version": 1,
     "title": "Selective attraction",
-    "fingerprint": "6b71bd53bbc3828fe8df6af2dfed7a73ca8e40beff68b5830620e18b700a6133"
+    "fingerprint": "e0b5988c5fc24c959282d2da0bcd52810946ef9b07e4ac1721c73bf67853f8fe"
   },
   {
     "chapter": 5,
@@ -753,7 +753,7 @@
     "id": -43,
     "version": 1,
     "title": "Focused airflow",
-    "fingerprint": "88446a28ae2417dc5b736a12132ad4753a567b43f6e26bc420f8fa9fc9120c1f"
+    "fingerprint": "51abb87eb2b6324579d3c85849b23325e5d71349586ecd17a5d56deb50c51f84"
   },
   {
     "chapter": 5,
@@ -771,10 +771,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -172,
+    "id": -182,
     "version": 1,
     "title": "Conveyor climbs the slope",
-    "fingerprint": "3e4611b41fbaa7e039ff31621e19f698a82167073a45c7ecd439818276faddcc"
+    "fingerprint": "52f942ba9fff0e768b810a1f5df5fe4fa1177bfad716da84c84014ebc158fc32"
   },
   {
     "chapter": 5,
@@ -792,10 +792,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -173,
+    "id": -183,
     "version": 1,
     "title": "Conveyor to soft dock",
-    "fingerprint": "f8852470a5dbe63023dfc83617c0ee6f278c5f18c366f45d2e1f5b75e8a4cb17"
+    "fingerprint": "b8af3fe395d1cf832efd81db0afc52dbd7589e769e03aa0458dfe4a21246b6b7"
   },
   {
     "chapter": 5,
@@ -813,10 +813,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -174,
+    "id": -184,
     "version": 1,
     "title": "Belt transfer with descending stage",
-    "fingerprint": "4267e9c65f52134cc25f3cfeabfbf0fc2187e835c4a3792bdb9d61f3abb8a4a0"
+    "fingerprint": "b211bd40a2c4d5790da7b076801ac7b2caa4df189ff245297c94a2e2f72f94d5"
   },
   {
     "chapter": 5,
@@ -834,10 +834,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -176,
+    "id": -186,
     "version": 1,
     "title": "Air assisted landing",
-    "fingerprint": "09b71eddab1bdf0f7b4ed8b31f67433b0c05f189f764a5647cd85455930c1173"
+    "fingerprint": "2c28b0bab59549810d07ab39492f58449ce16a865772c0e9bd6c6bb6b7108ba6"
   },
   {
     "chapter": 5,
@@ -855,10 +855,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -177,
+    "id": -187,
     "version": 1,
     "title": "Selective sorting station",
-    "fingerprint": "90f0b8d32e13235861d376098d011ab75118db31ad0f0a5b8757bdbcdd3a07f0"
+    "fingerprint": "1000dfa729ee54e5cd7cbb9199384fa6f98de7c02a116e8922220e5a9cc85450"
   },
   {
     "chapter": 5,
@@ -876,10 +876,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -175,
+    "id": -185,
     "version": 1,
     "title": "Magnetic catch and release",
-    "fingerprint": "50077fae604fe47a3b664aedd0ffc6bea587056b00fc6ced32cb882a6a81eb82"
+    "fingerprint": "5fb77e802da54c2564eec6d6663da4e9a7f30be07aa86be0265ce859f6f9bae6"
   },
   {
     "chapter": 6,
@@ -900,7 +900,7 @@
     "id": -19,
     "version": 1,
     "title": "Reverse the rotation",
-    "fingerprint": "bb27e765734f9986d74fea2bf6e1d95a7934ab42abd6147dc5ffb595f0e38814"
+    "fingerprint": "f0e2722ced4da7667d8c16ab6a724b7d968d249b254e6e0c3562312b79a47f3d"
   },
   {
     "chapter": 6,
@@ -921,7 +921,7 @@
     "id": -20,
     "version": 1,
     "title": "Across the gap",
-    "fingerprint": "af752406120c2c28e1f8b06beacca1455b03f095b0680de1a7afab3932058efe"
+    "fingerprint": "5ed3ba57f4e4c5eff360b5e5bade82c2e86a3e8536b8775aaba4295ebe0a643b"
   },
   {
     "chapter": 6,
@@ -942,7 +942,7 @@
     "id": -30,
     "version": 1,
     "title": "Swing on a rope",
-    "fingerprint": "9640a8cdcd0e1d55adeff05bf6e48cef765ba371e3f2b976071cca2264f97a21"
+    "fingerprint": "1abc95884870d485c550b08b41003774784bc552570aa05f3a3120f945bf1f48"
   },
   {
     "chapter": 6,
@@ -963,7 +963,7 @@
     "id": -34,
     "version": 1,
     "title": "Cable retrieval",
-    "fingerprint": "a368da1e8102503f358a68938fb6251fe0e503b51aa0c7f78cc27ff3dba5b465"
+    "fingerprint": "bfefa069d7ae4bffd2b6c4d18f818b2f21b0b1a366e267d292b4783710efe82f"
   },
   {
     "chapter": 6,
@@ -981,10 +981,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -180,
+    "id": -190,
     "version": 1,
     "title": "Parallel opposite gear outputs",
-    "fingerprint": "1a8231d1a3688773456d4b762f51b39500ae2585396646f58549a7cad62f7cfd"
+    "fingerprint": "d2df4687b97f1462ab53e9a5fb87a06420760be1214b10154282bb34ba639f2d"
   },
   {
     "chapter": 6,
@@ -1002,10 +1002,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -182,
+    "id": -192,
     "version": 1,
     "title": "Belt branching speed pair",
-    "fingerprint": "08640a210dd0128acec4151441884c2dbfc3f9c0b5c6df4e550271ed85175ce1"
+    "fingerprint": "4f061a379a92eab33db62cf6d7396bef8c9461f21c0d75850678a4ff30ed409d"
   },
   {
     "chapter": 6,
@@ -1023,10 +1023,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -179,
+    "id": -189,
     "version": 1,
     "title": "Swing into the padded dock",
-    "fingerprint": "09a84ad8657cbf7e25ef14dd7deadbe433253b769cab106b87bda0a5a5fb94ca"
+    "fingerprint": "12472718ce428353d1a218fede23ae2fcfd052cc67921d1b81b16ae67f744371"
   },
   {
     "chapter": 6,
@@ -1044,10 +1044,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -181,
+    "id": -191,
     "version": 1,
     "title": "Gear direction bridge",
-    "fingerprint": "b98036fe11c33af562a72c622e8c141df34c98fe0f49cf26a10e0ddcdd4e3eb1"
+    "fingerprint": "74449edc9905c80dd4515bcc6daab8a05e482ac143911fcf9a3781a0d314e1dd"
   },
   {
     "chapter": 6,
@@ -1065,10 +1065,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -183,
+    "id": -193,
     "version": 1,
     "title": "Two stage belt delivery",
-    "fingerprint": "5d852b034f9c601a7505dfbb20fee47bd50d78498ead817953cc56b66d5dec2a"
+    "fingerprint": "e9b596e537eaf5b0939de20498b69ea2c1c2ba4a78684ecf6aea6b196fffccea"
   },
   {
     "chapter": 6,
@@ -1086,10 +1086,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -184,
+    "id": -194,
     "version": 1,
     "title": "Winch around the overhang",
-    "fingerprint": "91bafc324efe9d0e39cc68b9a238e90278abdf529c831aa1deb865c1d6c8af85"
+    "fingerprint": "2a84442d6497a091fefd210e791aa848e3fa4772f7f5cd00e15af9a3ddd682b7"
   },
   {
     "chapter": 6,
@@ -1107,7 +1107,7 @@
     "id": -21,
     "version": 1,
     "title": "Three in a row",
-    "fingerprint": "d9b11a874e508740ba723f56f48d7a61eedfc15b9e71a49ea76038b0cd32be51"
+    "fingerprint": "ccd24aee388ea50bc4cab4f4efd11a0838558c690bd38773b65646f74a5bb3c1"
   },
   {
     "chapter": 6,
@@ -1128,7 +1128,7 @@
     "id": -39,
     "version": 1,
     "title": "Overcome a competing gear motor",
-    "fingerprint": "efc947b2298a0f570f6e6bdf9a5ae7b6ae70b55e0854e662f02e8f181b3a5cb7"
+    "fingerprint": "c779921bcc9f2e5ddfb4c49ebb8dbbc61e5b224f84eeeb1a7e594d8a6f817814"
   },
   {
     "chapter": 6,
@@ -1146,7 +1146,7 @@
     "id": -40,
     "version": 1,
     "title": "Overcome a competing belt motor",
-    "fingerprint": "5547b76eaca08b7049380aeb4192291df33ef0a38928386a8c7c1b476c6aa760"
+    "fingerprint": "a09177edc9897c45a4e7a4553cc1ee5061cfdf5f8a51c7dddfe3f60d049ed9ab"
   },
   {
     "chapter": 6,
@@ -1164,7 +1164,7 @@
     "id": -33,
     "version": 1,
     "title": "Counterweight lift",
-    "fingerprint": "a6f9b824543313f415a15ba0719c86a2caf82a2b8af2cf94aeb1e801f5e3cbc0"
+    "fingerprint": "a40cfeed70fafd4bce3311567d80e166b2e57ed4d6dac3c689a1f724da075f28"
   },
   {
     "chapter": 6,
@@ -1182,7 +1182,7 @@
     "id": -35,
     "version": 1,
     "title": "Lift the iron weight",
-    "fingerprint": "b519ab3c807ac56af5439c5fbea65a808f6c770bdb60f83c2141d312de37c57c"
+    "fingerprint": "f469c625d84d850d1ef6a5807f92cdf24d028103682392241e3fc7ac4b1ce457"
   },
   {
     "chapter": 6,
@@ -1200,10 +1200,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -178,
+    "id": -188,
     "version": 1,
     "title": "Hoist counterweight brake",
-    "fingerprint": "51a25e5c6b3c4030eddf7457e4a75be9bf4e88e407670728bfac2df6ba06b504"
+    "fingerprint": "67ee1e8108d679199a9c4615c6ce295549cc35696eeca37fc04559e06c1b823d"
   },
   {
     "chapter": 7,
@@ -1221,7 +1221,7 @@
     "id": -60,
     "version": 1,
     "title": "Immediate relay",
-    "fingerprint": "cf607afdbc4a98d3c40ec47145ce5f9a6671d16fd5a8fc3273ef773d21dcd1c3"
+    "fingerprint": "59a347e74ae1c1e439e0d195f25de19afaa120b1895d2257c4d447a998bcd397"
   },
   {
     "chapter": 7,
@@ -1241,10 +1241,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -125,
+    "id": -135,
     "version": 1,
     "title": "Clockwork pause",
-    "fingerprint": "c1e895eb7b55ceb5b5e06088ef09ccd261c6e84c90e72df1ec667245631359c0"
+    "fingerprint": "6651c069bd6456da2b61787cdda4cf751848fced768c93b9ce2f0bf7ded9cd93"
   },
   {
     "chapter": 7,
@@ -1265,7 +1265,7 @@
     "id": -61,
     "version": 1,
     "title": "One second delay",
-    "fingerprint": "dad1e32f339d19896f63f21298db66bd84411218e35d5e31e9ebc76c4a4e953d"
+    "fingerprint": "1a82bed34bd904f7bdd371993cfecc51e7c5d2db7325190f069a0a808245ab14"
   },
   {
     "chapter": 7,
@@ -1283,7 +1283,7 @@
     "id": -78,
     "version": 1,
     "title": "Weight permission",
-    "fingerprint": "b956e1674b89ce6c8a07c5e71ac2cece7b364282888588dd1093c31ba46e1428"
+    "fingerprint": "6ae3bcbba0a0bcdbe25ab43fdcf97ffda360b4492c573a0e5aaeb84e107db0ae"
   },
   {
     "chapter": 7,
@@ -1301,7 +1301,7 @@
     "id": -79,
     "version": 1,
     "title": "Physical permission",
-    "fingerprint": "076c7ba74df7b6e9b9df4a3510b0e5cade1592c302d5ff7971a7fed426b1ec13"
+    "fingerprint": "ddbeaebd50e45a4569bf88ac9bbcc14637e8f2f29f18adb96ad2c187a46f1b7b"
   },
   {
     "chapter": 7,
@@ -1322,7 +1322,7 @@
     "id": -80,
     "version": 1,
     "title": "Passing contact",
-    "fingerprint": "d5413d973849ef66e2f00977edae2d64c67d7927a0be2e3c10577f44753466c9"
+    "fingerprint": "ead8a6e93bf298c60f7018525b603e6bed252ac2cbf9351636cc9aef46f68005"
   },
   {
     "chapter": 7,
@@ -1343,7 +1343,7 @@
     "id": -59,
     "version": 1,
     "title": "One tick later",
-    "fingerprint": "792d352f1492f1d5739afeb6166fd1fd8fc3478d1e82b90d4f189711ac1984d2"
+    "fingerprint": "7fee82d96e0e33e8290e8e613ce545b9f12026deca1261174715f867d6f24ba2"
   },
   {
     "chapter": 7,
@@ -1363,10 +1363,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -126,
+    "id": -136,
     "version": 1,
     "title": "Remember a passing visitor",
-    "fingerprint": "ada47c8547a064d5c668697f8c5a4a61240cb38b7c96991796d8dcba16846e8d"
+    "fingerprint": "6b7e539d970720f0672e1a48cb19a651b7b5a84bc7fce6a0855507fbb28162c7"
   },
   {
     "chapter": 7,
@@ -1386,10 +1386,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -127,
+    "id": -137,
     "version": 1,
     "title": "Three beats, then settle",
-    "fingerprint": "4626f60357ad824a09f1c3188bb8f06d75244c7f310fbc1976419267486e9aef"
+    "fingerprint": "932d8852046714436b70e5e55683cd3f9b64522dd95822e63f5fe7a898b6526d"
   },
   {
     "chapter": 7,
@@ -1409,10 +1409,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -128,
+    "id": -138,
     "version": 1,
     "title": "A calm shutdown",
-    "fingerprint": "fe2843fe60765763617d57131d2a4e78c86b8e28685225f9a23b21ca26a4dc3a"
+    "fingerprint": "9a39a5eebb3ccce0607ad842cc0a53ffc089f3070a8994b200a8f490e4e9fd95"
   },
   {
     "chapter": 7,
@@ -1432,10 +1432,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -130,
+    "id": -140,
     "version": 1,
     "title": "One short appointment",
-    "fingerprint": "d351dda9935510f1a573619d03a38aba8a49a67acef3d1b0b43666725b287264"
+    "fingerprint": "830ad7934f799e7bedcb81e1cd088df66b59229dc4d3bf6d0b6a9a09a7258b3c"
   },
   {
     "chapter": 7,
@@ -1455,10 +1455,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -131,
+    "id": -141,
     "version": 1,
     "title": "Stable before ready",
-    "fingerprint": "28b47acda551db9a19ed3fb1db17a3b688845ce3f8431fd02176f74a0bbd9600"
+    "fingerprint": "5ee1045ae2cf3570591af4b400c2e764f5be54236db5ebf007d05da115904ffe"
   },
   {
     "chapter": 7,
@@ -1479,7 +1479,7 @@
     "id": -15,
     "version": 1,
     "title": "Factory automation",
-    "fingerprint": "1f12d2f4e256606b7ed8747f7d38c39f31d98f9d6d07f940efdda2182851f4fa"
+    "fingerprint": "0d273ffddc708d457e01e2343fbcfcdffc509f4414929a0ea294486391d56e7d"
   },
   {
     "chapter": 7,
@@ -1500,7 +1500,7 @@
     "id": -16,
     "version": 1,
     "title": "Delayed attraction",
-    "fingerprint": "c2da0bc4e9e43fec5001691e68bdef7812a776195376f3d4af95afbf4d0345f4"
+    "fingerprint": "da7d0cb292bf10f46ff653da2a6230d0b9553225004ac8824a4171b0912d4ecb"
   },
   {
     "chapter": 7,
@@ -1521,7 +1521,7 @@
     "id": -47,
     "version": 1,
     "title": "Set your delay",
-    "fingerprint": "6e637a47b8b312dc0689d159f0567147c26a93a3ddc3a1c8182a07343a39f8dd"
+    "fingerprint": "b0c77a673ad4e4f455baaa175794c46199f691361a799574281bc2a3c7036e23"
   },
   {
     "chapter": 7,
@@ -1539,7 +1539,7 @@
     "id": -48,
     "version": 1,
     "title": "Remember the trigger",
-    "fingerprint": "8b37c8d8724919fcdb33a119fae9857e34084427c380d6f8022b64729fe47bd0"
+    "fingerprint": "edb2dd3eb0677e22b6adfbeb0fd0d05039de770bd915467ef65eafef2de18a4c"
   },
   {
     "chapter": 7,
@@ -1560,7 +1560,7 @@
     "id": -63,
     "version": 1,
     "title": "Catch the edge",
-    "fingerprint": "b10d7eafaa61919c1a685955bd5760e38e35f0107048c419d1737d7f3b94e7d1"
+    "fingerprint": "e6b7c558459607cbb18f2645c4a6f7516a433689c35d42ac7f837d6e725af5c7"
   },
   {
     "chapter": 7,
@@ -1578,7 +1578,7 @@
     "id": -64,
     "version": 1,
     "title": "Six tick pulse",
-    "fingerprint": "2c7aba751ec5fbadf3c9042255d96fe56cdfd069804a4d2d036b5d83f36e21cd"
+    "fingerprint": "93f2f193fb2a139bcc1e10f9593ee2e9cd5b8f83ef3683628f2a0ba1459c8d05"
   },
   {
     "chapter": 7,
@@ -1599,7 +1599,7 @@
     "id": -65,
     "version": 1,
     "title": "Third pulse",
-    "fingerprint": "6e533468844e3ed77379929a5ff6896d8b1d93ec51f68e07f89565d15b80f91b"
+    "fingerprint": "d2f7c18d9b988d4a3da9c4b57a73f19be52cd320720715eb59fed2165f865067"
   },
   {
     "chapter": 7,
@@ -1617,7 +1617,7 @@
     "id": -66,
     "version": 1,
     "title": "Stable input",
-    "fingerprint": "3fbfa8a3b29c6a6f2592f0a21f68cbb780cb1a171c02af2ae107896c9de4769c"
+    "fingerprint": "775e7256dd173402ee25998ef798261117441635638ef97cef0ef0129cb5d07f"
   },
   {
     "chapter": 7,
@@ -1637,10 +1637,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -129,
+    "id": -139,
     "version": 1,
     "title": "Every other beat",
-    "fingerprint": "55a2b39aeba3cb03844b394f8472902e16d2d2041e8344ec839c10dc3fa3520b"
+    "fingerprint": "4c41f6fdf615e1767bf7cc9ec7003f7418e2e2165f21a2aca8d1225ec3b55969"
   },
   {
     "chapter": 7,
@@ -1660,10 +1660,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -132,
+    "id": -142,
     "version": 1,
     "title": "Store yesterday’s edge",
-    "fingerprint": "545b5c1528d8a2b93cf576a1ebd860d4d3b952f126596d428e92107def18974e"
+    "fingerprint": "c03c84d1c195902b20b27d113432cf6f4ba7583ae105524301bebb4a313a2e56"
   },
   {
     "chapter": 8,
@@ -1683,10 +1683,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -135,
+    "id": -145,
     "version": 1,
     "title": "Both rooms quiet",
-    "fingerprint": "a4bedacc3aa49d0f2f422c30c3ba24ff026cc51fecf5793479dbf882c7a2446a"
+    "fingerprint": "d37d41768ec93f7e1c97c5d441d5c656c9ce33c5c8ff38be85c6a90d6b2de174"
   },
   {
     "chapter": 8,
@@ -1706,10 +1706,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -133,
+    "id": -143,
     "version": 1,
     "title": "Wait for the next train",
-    "fingerprint": "94476f56a434990b0c0ea840ea9afbe2172e52334aacd835592e9f3564fe7993"
+    "fingerprint": "cfdf9bb388c387e36557be65a77f802f83b3b553406c01e220b41955be3e79b2"
   },
   {
     "chapter": 8,
@@ -1729,10 +1729,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -134,
+    "id": -144,
     "version": 1,
     "title": "Close when the second key arrives",
-    "fingerprint": "ed4aa4e4a40d026ce95cfa848e9c946dc1ddcc7de358905550141c16c65f430d"
+    "fingerprint": "74ca25f57d4f00258e44a578d4c15e32c4cf863ab274e56b00ad9d32a78f9244"
   },
   {
     "chapter": 8,
@@ -1752,10 +1752,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -136,
+    "id": -146,
     "version": 1,
     "title": "A supply with no gaps",
-    "fingerprint": "5d46f4f9e65a8981af720262383d699e9fd384b0a8941447b14a43d220d89ef3"
+    "fingerprint": "4453cee28e859ece07ee8b9937349255d387356f378d20ad76e6bf1a7446ac1c"
   },
   {
     "chapter": 8,
@@ -1775,10 +1775,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -137,
+    "id": -147,
     "version": 1,
     "title": "Wait for both shutdown keys",
-    "fingerprint": "7979be57e8d35b48e534aa1b35deba2dc2ee3b5b6a33ad72767db6c5b9901d27"
+    "fingerprint": "9944a0d4b0e3ba9f243f61d59599899389fc2277b92e94aeef14f616fc9fb245"
   },
   {
     "chapter": 8,
@@ -1798,10 +1798,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -138,
+    "id": -148,
     "version": 1,
     "title": "Reset wins the argument",
-    "fingerprint": "18c9bba015d062714a045d8527f22a83864c7be22114b5680bf53d6b9f532634"
+    "fingerprint": "666e3c71a19997913ab6d08bc2535f5827c0ee0cc4f72489a09f765f0392238f"
   },
   {
     "chapter": 8,
@@ -1821,10 +1821,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -139,
+    "id": -149,
     "version": 1,
     "title": "Release before restart",
-    "fingerprint": "052f31085761cf6cd1a2fec4a2a21eac64182a324babc73c50f7b05eae3a0c11"
+    "fingerprint": "b7b1f39fd36ebfbee842dafc414457a1fc0e12fa4b6a10c307de093845af6e5e"
   },
   {
     "chapter": 8,
@@ -1842,7 +1842,7 @@
     "id": -17,
     "version": 1,
     "title": "Double permission",
-    "fingerprint": "8d9a4c2211f15c317884a5e611c4ba2ee49133e1660be0aa88e9fd03ed4a325e"
+    "fingerprint": "b87e67e466fab0f576eb1e17672632a6048a6df1c943ca609b1363d88d9b4efd"
   },
   {
     "chapter": 8,
@@ -1863,7 +1863,7 @@
     "id": -22,
     "version": 1,
     "title": "Emergency stop",
-    "fingerprint": "02876d3df09167c3f7c8acf0ada231c7e3fd31d2bb13c891b3c7d5931188c2ea"
+    "fingerprint": "754d463875235897ceceac88552e0cd0f692d83ae5b97e7e0dbe7c24d99d9fbd"
   },
   {
     "chapter": 8,
@@ -1884,7 +1884,7 @@
     "id": -55,
     "version": 1,
     "title": "Exactly one",
-    "fingerprint": "248203e297ab47fd7baf0cf13ba00f795a0897f521a7b041fbda42b439dcab34"
+    "fingerprint": "c2744581d8db378c5a6e81a2ad58230c399c7963b551df386d5dd21ff4337e45"
   },
   {
     "chapter": 8,
@@ -1902,7 +1902,7 @@
     "id": -56,
     "version": 1,
     "title": "Not both",
-    "fingerprint": "c68265411cdf9bbff47cd5aa4cd38299f1e097bfc870d472242c6f18bbb1d91c"
+    "fingerprint": "dfa4e7747494dbaca78a2598c029dee74cff25af5c8cc6ad105ea6c5eecc2177"
   },
   {
     "chapter": 8,
@@ -1923,7 +1923,7 @@
     "id": -57,
     "version": 1,
     "title": "Both quiet",
-    "fingerprint": "9a77a15288959a3caf1c59199c9f1cc8bc3fb24036f509c1f4bf1804c5cf4be0"
+    "fingerprint": "3beddd1e0d26d1bebfe3d0af876daa4c34e2aba3b2b3deca7fd5a2dd3512000a"
   },
   {
     "chapter": 8,
@@ -1941,7 +1941,7 @@
     "id": -58,
     "version": 1,
     "title": "Set without reset",
-    "fingerprint": "e8b30d7d17f945bfbc2c2979b3b87a93197e96b46bfc9aa9ef1e9e4551d6ddc9"
+    "fingerprint": "2552d45d4184276d093ce85a560fca48871f71deba69e4711cc2f7f51ad64e54"
   },
   {
     "chapter": 8,
@@ -1961,10 +1961,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -140,
+    "id": -150,
     "version": 1,
     "title": "Notice either kind of change",
-    "fingerprint": "70ec82e0215e20499ee42c2c63aed70b8ab5a2915b651a4f8502804a72e9806d"
+    "fingerprint": "4db8982c3b73c3420650e91337a115070acbdb906dc6bf9f3ed5dc8e2c2c3cb1"
   },
   {
     "chapter": 9,
@@ -1984,10 +1984,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -141,
+    "id": -151,
     "version": 1,
     "title": "Warm up before transmission",
-    "fingerprint": "c61118ce79ece241f2eafa467a5b115dd199cad5b1dd0b9e4f4d36e3aa0c0810"
+    "fingerprint": "6949c8237e47a8ca16bc1ff93443c49588d72e1dae164396d1dc0409a50acc75"
   },
   {
     "chapter": 9,
@@ -2008,7 +2008,7 @@
     "id": -44,
     "version": 1,
     "title": "Magnetic permission",
-    "fingerprint": "a2a685d3c0d11011445bea16548e407c45b530d891765db569474923bcf334a9"
+    "fingerprint": "324526400d36e6d9fe525d4fe74040ab779d5c7261adf2ec02f1aa94f5d99b08"
   },
   {
     "chapter": 9,
@@ -2029,7 +2029,7 @@
     "id": -45,
     "version": 1,
     "title": "Air on demand",
-    "fingerprint": "83f8c1ae8cd837fb869ffa1836abd575655ac9b5246d20be63fbe36e9bfcc7ea"
+    "fingerprint": "99bb84c8a02c3f4375a8935e9800d41274e47f55fd1c5fefac5efc1a3c9f2f65"
   },
   {
     "chapter": 9,
@@ -2050,7 +2050,7 @@
     "id": -23,
     "version": 1,
     "title": "Signal to steel",
-    "fingerprint": "f6491f1286c725e9f6465ba5992ac1dd9b5ccb9059185d1c41e9ccbf693fa303"
+    "fingerprint": "e7cf3e7d7d13cd597245e91e28fdd75440f773a90d63547eef5d70bf45fa93fd"
   },
   {
     "chapter": 9,
@@ -2070,10 +2070,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -142,
+    "id": -152,
     "version": 1,
     "title": "Permission after three beats",
-    "fingerprint": "0c3113c30310990ac8a1f31da357207891cd2d1670575c91e8a425ad43922bf4"
+    "fingerprint": "ae084a5304159453180db97ef8c6c1642f3b9c4e03fa347a3643fb8ae2c2e358"
   },
   {
     "chapter": 9,
@@ -2093,10 +2093,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -143,
+    "id": -153,
     "version": 1,
     "title": "Night-shift countershaft",
-    "fingerprint": "72632001f9541acdf60539fd38b4aa204179984e17f8a9781d0df5766a4c312b"
+    "fingerprint": "2571628af809cbc850d4757fb8c4f550f7c3cf1b28ae701c5503e9fbf8157613"
   },
   {
     "chapter": 9,
@@ -2116,10 +2116,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -144,
+    "id": -154,
     "version": 1,
     "title": "A six-tick driving lesson",
-    "fingerprint": "5dace1ebf2697be147c7d06fa8b9daeef12ed8a4ee85d42f652a2622e0ef7e74"
+    "fingerprint": "4bdc80a657a8064efc23c7c9fae75128850c3e57574d7cf84a9044bcf815b56f"
   },
   {
     "chapter": 9,
@@ -2139,10 +2139,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -145,
+    "id": -155,
     "version": 1,
     "title": "A steady hand on the clutch",
-    "fingerprint": "cb681c7591b2ff34bad05e3d3e53ae5156361829042d60415420a22f2133f473"
+    "fingerprint": "7e116b3dd577484f366d016f71a6b37ed9c5f95578cd195162aa3d919b25b4ab"
   },
   {
     "chapter": 9,
@@ -2162,10 +2162,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -146,
+    "id": -156,
     "version": 1,
     "title": "A remembered message for the hamster",
-    "fingerprint": "1b158c11d49208cd7131b133ba251238432e731b9c459fd6333b828a9a80d0ba"
+    "fingerprint": "4514fbb79aad447013ffa16888e6bd7ee40692c711223541be6f2f3e87e66ba2"
   },
   {
     "chapter": 9,
@@ -2185,10 +2185,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -147,
+    "id": -157,
     "version": 1,
     "title": "Remember a verified dispatch",
-    "fingerprint": "8c33816041a1e6765219da96bb6bb9e4d261daa5cfe01b1cfa5a14dd9c3dd1ab"
+    "fingerprint": "4e74203c411940a6e5e9085ecb99796126a993ddaba2670f897d763421028282"
   },
   {
     "chapter": 9,
@@ -2208,10 +2208,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -148,
+    "id": -158,
     "version": 1,
     "title": "Magnetic safety procedure",
-    "fingerprint": "8abfc471ef28dea5b25477b13f546a07bed2a118077b4e5a498f87ac92791d50"
+    "fingerprint": "f0677abd78ebbb22245b889c6edb2481ccf97145d1d5981485ffb2c9262d9e99"
   },
   {
     "chapter": 9,
@@ -2232,7 +2232,7 @@
     "id": -24,
     "version": 1,
     "title": "Two keys, one engine",
-    "fingerprint": "90c4f17d56feeb5ab48c2fe214d1b52af8f91c17b95b60039b023611257e7e74"
+    "fingerprint": "116c9204c96ce20e8643c74547f5f95b14318f8e5e4f485a78246b215f59ae5b"
   },
   {
     "chapter": 9,
@@ -2253,7 +2253,7 @@
     "id": -25,
     "version": 1,
     "title": "Slow start",
-    "fingerprint": "dff6424b279408d582d16c6e6cfa3ad90653801eb684e86385e953e6bacf9fef"
+    "fingerprint": "6b71eee6f8e5509ae14d62252d6b0c59ecfee49dd4d596ff67a031a1a52f9e1e"
   },
   {
     "chapter": 9,
@@ -2274,7 +2274,7 @@
     "id": -41,
     "version": 1,
     "title": "Engage the clutch",
-    "fingerprint": "040cdc0d8292295b63e1533614524b34e8266c49e4dd786ec6aea02f76b915ad"
+    "fingerprint": "d8e9e12bd9276ec7a85bc7db7d6fb316eb99cf3553e4a3f4bb9ee1272f989d4a"
   },
   {
     "chapter": 10,
@@ -2294,10 +2294,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -149,
+    "id": -159,
     "version": 1,
     "title": "Three qualified beats",
-    "fingerprint": "607ec796322034c435583391be8c57d46e859c0fd68489d4580a015daf8cb3b9"
+    "fingerprint": "00073652746511bfd78cc7bbf2c5f8115a50a5bab9225c80e28d1a2cc1afe491"
   },
   {
     "chapter": 10,
@@ -2317,10 +2317,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -150,
+    "id": -160,
     "version": 1,
     "title": "An appointment that outlives its message",
-    "fingerprint": "2283e76d9a7d5e7dd1dae8449041dba9c5a8ab5f6546b3225e77ada20c3cc05b"
+    "fingerprint": "3dfc03f2a55a64f805553c8fc2904367177df5f02433375db4188344e4ae2994"
   },
   {
     "chapter": 10,
@@ -2340,10 +2340,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -151,
+    "id": -161,
     "version": 1,
     "title": "A qualified inspection window",
-    "fingerprint": "9caed6ff7ae5d1e79d426271e1a398dec4b19f273a4465b27bfe4d4be06ee7af"
+    "fingerprint": "9a817b186516da22f6816f7cedb17669dae493647f933110ac7598004b4b918f"
   },
   {
     "chapter": 10,
@@ -2363,10 +2363,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -152,
+    "id": -162,
     "version": 1,
     "title": "Hand over the workshop",
-    "fingerprint": "68819f3e5832d730db6e0a50039dc27eeb75656063f39dfde5763e9f6636e1a8"
+    "fingerprint": "84c78fa811564a35c3b036580de6c5ca84008062c8936781481f07fcf437ec77"
   },
   {
     "chapter": 10,
@@ -2386,10 +2386,10 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -153,
+    "id": -163,
     "version": 1,
     "title": "A dispatch with a safety memory",
-    "fingerprint": "6f46fc46e475df81e82d788ef4bc1b5b229e4336d9d9274523a039395d419483"
+    "fingerprint": "cf22ef30818f4fc774ba80f05934ce6419e62aec71d0fdbded30f8112987ca36"
   },
   {
     "chapter": 10,
@@ -2409,9 +2409,9 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -154,
+    "id": -164,
     "version": 1,
     "title": "The fifth-beat engine",
-    "fingerprint": "54c5dbc877eee62fed6dacf544d54a20b4901b2df2af26ae8ab881bdcab297f2"
+    "fingerprint": "0a2e191c614c07471be379e9b0817fe6f0304437c7fb2c772dda71d3e23763d3"
   }
 ]

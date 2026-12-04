@@ -34,8 +34,9 @@ jobs:
       - run: mise run build
       - name: Run browser checks against the local Worker
         env:
-          KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}
+          KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-browser-screenshots
         run: |
+          mkdir -p "$KINETIC_SCREENSHOT_DIR"
           mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-worker.log 2>&1 &
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
@@ -46,6 +47,14 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kinetic-campaign-screenshots
-          path: ${{ runner.temp }}/kinetic-campaign-*.png
+          path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-campaign-*.png
           if-no-files-found: ignore
           retention-days: 14
+      - name: Preserve W04 visual acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kinetic-w04-browser
+          path: ${{ runner.temp }}/kinetic-browser-screenshots/w04-*.png
+          if-no-files-found: ignore
+          retention-days: 7
