@@ -82,6 +82,7 @@ import { patchLayer, toggleLayer, moveLayer as reorderLayer, insertLayer, delete
 import { canMergeDown, mergeDown, fillSelectionPixels } from './modules/layer-operations.js';
 import { extractManualObject } from './modules/selection-move.js';
 import { extractSmartObject } from './modules/smart-object-extraction.js';
+import { smartPromptGeometry, dispatchSmartReply } from './modules/smart-worker-dispatch.js';
 import { createLayerList } from './modules/layer-list.js';
 import { renderLayersToCanvas } from './modules/layer-compositor.js';
 import { createStrokeCompositor } from './modules/stroke-compositor.js';
@@ -1399,11 +1400,7 @@ function smartSelect(p, mode) {
     layerId === activeId &&
     ['smart', 'transform'].includes(tool) &&
     !gesture;
-  const scale = Math.min(1, 1024 / Math.max(w, h));
-  const pw = Math.max(1, Math.round(w * scale));
-  const ph = Math.max(1, Math.round(h * scale));
-  const x = Math.min(pw - 1, Math.floor((p.x * pw) / w));
-  const y = Math.min(ph - 1, Math.floor((p.y * ph) / h));
+  const { pw, ph, x, y } = smartPromptGeometry(p, w, h);
   function failed(message) {
     smartWorker?.terminate();
     smartWorker = null;
@@ -1422,48 +1419,40 @@ function smartSelect(p, mode) {
       failed(event.message || 'Could not load the local AI model.');
     };
     smartWorker.onmessage = ({ data }) => {
-      if (data.id !== id || !valid()) return;
-      if (data.phase) {
-        const phases = {
-          loading: 'Loading local AI model…',
-          encoding: 'Analyzing image…',
-          decoding: 'Finding object outline…',
-        };
-        const message = phases[data.phase];
-        if (message) {
+      dispatchSmartReply(data, id, valid(), pw, ph, {
+        progress(message) {
           propertyPresentation.setSmartProgress(message);
           say(message);
-        }
-        return;
-      }
-      if (data.error) {
-        smartSentKey = null;
-        finishSmart('Recognition failed. Try again.');
-        say('Smart selection: ' + data.error + ' Try again or use Magic Wand.');
-        return;
-      }
-      if (data.w !== pw || data.h !== ph || data.mask?.length !== pw * ph) {
-        failed('Unexpected mask size.');
-        return;
-      }
-      const preview = makeCanvas();
-      preview.width = pw;
-      preview.height = ph;
-      const pc = preview.getContext('2d');
-      const pixels = pc.createImageData(pw, ph);
-      for (let i = 0; i < data.mask.length; i++) pixels.data[i * 4 + 3] = data.mask[i];
-      pc.putImageData(pixels, 0, 0);
-      finishSmart('Object selected.');
-      applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
-      // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
-      smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
-      say(
-        selected
-          ? data.fallback
-            ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-            : 'Object selected. Press V or hold Alt and drag it.'
-          : 'No pixels selected.',
-      );
+        },
+        error(message) {
+          smartSentKey = null;
+          finishSmart('Recognition failed. Try again.');
+          say('Smart selection: ' + message + ' Try again or use Magic Wand.');
+        },
+        invalidMask() {
+          failed('Unexpected mask size.');
+        },
+        result(coverage, fallback) {
+          const preview = makeCanvas();
+          preview.width = pw;
+          preview.height = ph;
+          const pc = preview.getContext('2d');
+          const pixels = pc.createImageData(pw, ph);
+          for (let i = 0; i < coverage.length; i++) pixels.data[i * 4 + 3] = coverage[i];
+          pc.putImageData(pixels, 0, 0);
+          finishSmart('Object selected.');
+          applySelection((c) => c.drawImage(preview, 0, 0, w, h), mode, radius);
+          // Edge refinement may expand a recognition mask. Never expand a user-combined mask.
+          smartSelectionLayer = selected && mode === 'replace' && radius === 0 ? activeId : null;
+          say(
+            selected
+              ? fallback
+                ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
+                : 'Object selected. Press V or hold Alt and drag it.'
+              : 'No pixels selected.',
+          );
+        },
+      });
     };
     const method = advancedValue('smartMethod');
     clearTimeout(smartTimeout);
