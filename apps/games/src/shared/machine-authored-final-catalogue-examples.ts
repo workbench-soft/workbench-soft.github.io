@@ -10,7 +10,16 @@ function intercept(kind: Kind): Authored {
     'Intercept the falling ball with the rotating mechanism and reach the marked receiver after contact.',
     'Place the rotating mechanism at (480, 300), below the falling ball.',
     [source(480, target - 50)],
-    [{ id: 'challenge-ball', kind: 'deliver', x: 480, y: target, viaIds: ['role-rotor'] }],
+    [
+      {
+        id: 'challenge-ball',
+        kind: 'deliver',
+        x: 480,
+        y: kind === 'spinner' ? 240 : target,
+        ...(kind === 'spinner' ? { tolerance: { x: 65, y: 35 } } : {}),
+        viaIds: ['role-rotor'],
+      },
+    ],
     { [kind]: 1 },
     [part('solution-rotor', kind, 480, 300)],
   );
