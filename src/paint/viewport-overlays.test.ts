@@ -1,6 +1,7 @@
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { engine } from './viewport-fixture';
+import { shouldDeferPointerAction } from './engine/pointer-input';
 
 describe('Paint viewport overlays and touch routing', () => {
   it('positions transform controls in screen coordinates without repainting a canvas', () => {
@@ -54,7 +55,7 @@ describe('Paint viewport overlays and touch routing', () => {
       ${code}
       ({ shouldDeferTouch, setTool: (value) => { tool = value; }, setSpace: (value) => { space = value; }, setSampling: (value) => { sampling = value; } });
       `,
-      { stage: { contains: () => true } },
+      { stage: { contains: () => true }, shouldDeferPointerAction },
     );
     const tap = { target: { closest: () => null } };
     const corner = { target: { closest: () => ({}) } };

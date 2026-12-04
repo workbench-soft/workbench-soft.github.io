@@ -41,6 +41,7 @@ import { publishRasterCommits } from './modules/raster-commit-port.js';
 import { paintFeatheredSegment } from './modules/brush-feather.js';
 import { strokePressure, pressureSegments } from './modules/stroke-pressure.js';
 import { createGestureQueue } from './modules/gesture-queue.js';
+import { createTouchTracker, shouldDeferPointerAction, exceedsTouchSlop } from './modules/pointer-input.js';
 import { projectHoverPoint, offsetPoint, hasPointerOffset } from './modules/axis-hover.js';
 import {
   directionalPoint as projectDirection,
@@ -88,13 +89,7 @@ import { createCloneStamp } from './modules/clone-stamp.js';
 import { createPropertyPresentation } from './modules/property-presentation.js';
 import { renderNativePropertyPresentation } from './modules/native-property-presentation.js';
 import { createViewportMotion } from './modules/viewport-motion.js';
-import {
-  constrainViewport,
-  zoomViewport,
-  fitViewportGeometry,
-  imagePoint,
-  measurePinch,
-} from './modules/viewport-geometry.js';
+import { constrainViewport, zoomViewport, fitViewportGeometry, imagePoint } from './modules/viewport-geometry.js';
 import { createExportController } from './modules/export-controller.js';
 import { createUpscaleDialogPort } from './modules/upscale-dialog-port.js';
 import { createUpscaleFeedback, renderNativeUpscaleFeedback } from './modules/upscale-feedback.js';
@@ -201,7 +196,7 @@ let altReturnTool = null;
 let smartSelectionLayer = null;
 let smartPickedLayer = null;
 const hoverLock = { axis: null };
-const touches = new Map();
+const touches = createTouchTracker();
 const history = createHistory();
 const resizeHistory = history.resized;
 let pinch = null;
@@ -2308,16 +2303,16 @@ function finishGesture(e, cancel = false) {
   resizeViewport();
 }
 function shouldDeferTouch(e) {
-  return (
-    stage.contains(e.target) &&
-    !e.target.closest('[data-corner], [data-transform-corner], [data-transform-rotate]') &&
-    !space &&
-    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (tool === 'clone' && sampling))
+  return shouldDeferPointerAction(
+    stage.contains(e.target),
+    Boolean(e.target.closest('[data-corner], [data-transform-corner], [data-transform-rotate]')),
+    space,
+    tool,
+    sampling,
   );
 }
 function pinchMetrics() {
-  const [a, b] = [...touches.values()];
-  return measurePinch(a, b);
+  return touches.metrics();
 }
 viewport.addEventListener('pointerdown', (e) => {
   if (loadingProject || (e.pointerType !== 'touch' && touches.size)) return;
@@ -2352,12 +2347,11 @@ stage.addEventListener('focus', refreshSmartCursor);
 stage.addEventListener('blur', refreshSmartCursor);
 viewport.addEventListener('pointermove', (e) => {
   if (touches.has(e.pointerId)) {
-    const previous = touches.get(e.pointerId);
     const current = localPoint(e);
-    touches.set(e.pointerId, current);
+    const previous = touches.update(e.pointerId, current);
     if (pendingTouch?.pointerId === e.pointerId) {
       const origin = localPoint(pendingTouch);
-      if (Math.hypot(current.x - origin.x, current.y - origin.y) > 8) {
+      if (exceedsTouchSlop(origin, current)) {
         pendingTouch = null;
         touchNavigation = true;
         clonePointer = null;
