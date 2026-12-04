@@ -68,15 +68,17 @@ and private-invitation actions reveal the inspector before focusing their conten
 The starting source is `d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0`.
 Local validation passes **262 test files / 1,841 tests**, type checks, lint and
 the production build, plus formatting and both architecture checks.
-**Hosted browser and production acceptance are pending.** The current local
-Kinetic entry script grows from 430,685 to 443,015 bytes (+12,330 bytes); gzip
+Hosted browser runs, inspected screenshots and exact-source production
+acceptance are recorded in the [status ledger](../../../specs/kinetic-studio/08-status.md).
+The local Kinetic entry script grows from 430,685 to 443,015 bytes (+12,330 bytes); gzip
 grows from 110,650 to 114,800 bytes (+4,150 bytes, 3.75%).
 
 Focused unit coverage checks bounded layouts, preferences, keyboard and swipe
-rules, pointer identity, cancellation and cleanup. Browser scenarios are prepared
+rules, pointer identity, cancellation and cleanup. Browser scenarios cover
 for persistence, peer isolation, stable nodes/drafts, native pointer/touch input,
 focus/reveal behavior, six desktop/mobile viewports, 320 px reflow and short views.
-These scenarios are not yet accepted evidence for this slice.
+These scenarios run in the full browser suite and the W07 production workflow;
+the ledger distinguishes pending checks from accepted release evidence.
 
 The application accommodates visual viewport height and offset changes, including
 space that may be reduced by an on-screen keyboard. Short-viewport emulation does

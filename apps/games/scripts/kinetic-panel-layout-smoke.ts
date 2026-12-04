@@ -3,7 +3,14 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Page } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
-import { closePanels, openPanel, paint, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
+import {
+  assertNoticeClear,
+  closePanels,
+  openPanel,
+  paint,
+  panelExpanded,
+  visibleControl,
+} from './kinetic-panel-smoke-support.ts';
 
 export async function panelLayoutSmoke(page: Page) {
   console.log('Panels: six viewport sizes and 320 px reflow-equivalent viewport');
@@ -36,6 +43,7 @@ export async function panelLayoutSmoke(page: Page) {
       if (width <= 850) {
         await panelExpanded(page, name === 'library' ? 'inspector' : 'library', false);
         await visibleControl(page, page.locator('#close-' + name));
+        await assertNoticeClear(page, name);
       }
       await visibleControl(page, page.locator('#play'));
       await page.locator('#toggle-' + name).focus();
@@ -55,6 +63,7 @@ export async function panelLayoutSmoke(page: Page) {
     ['library', '#parts-search'],
     ['inspector', '#precise-x'],
   ] as const) {
+    console.log('Panels: short-height ' + name);
     await page.setViewportSize({ width: 390, height: 844 });
     await openPanel(page, name);
     await page.locator(field).focus();
@@ -65,6 +74,7 @@ export async function panelLayoutSmoke(page: Page) {
     await page.locator(field).scrollIntoViewIfNeeded();
     assert.equal(await page.locator(field).evaluate((node) => node === document.activeElement), true);
     for (const selector of [field, '#play', '#close-' + name]) await visibleControl(page, page.locator(selector));
+    await assertNoticeClear(page, name);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (directory) await page.screenshot({ path: join(directory, `w07-panels-390x360-${name}.png`) });
     await page.locator('#close-' + name).click();
