@@ -102,25 +102,94 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
-### W07 / U01 — responsive editor panels (IN PROGRESS, 2026-12-04 AEDT)
+### W07 / U01 — responsive editor panels (VERIFIED slice, 2026-12-04 AEDT)
 
-This slice adds independently collapsible and resizable desktop Parts/Inspector
-panels, locally saved widths/collapse preferences, and one-at-a-time compact
-sheets with Close, Escape and grip swipe dismissal. Short landscape uses a
-side drawer; short portrait keeps the focused field, Close and Run reachable.
-The canvas and existing Preact island roots stay mounted across layout changes.
-Private invitations and saved-blueprint actions reveal their target panel.
+[PR #790](https://github.com/workbench-soft/workbench-soft.github.io/pull/790)
+introduced the panel slice; [PR #791](https://github.com/workbench-soft/workbench-soft.github.io/pull/791)
+made the V2 browser fixture reproduce a fresh mobile layout. Their final PR heads
+were `7ec25a7518bc060fe6eb8caa2905442e53a0db8e` and
+`f0d45e4f459f02fd666680fffedbe2c68f38d05a`, with all required checks green.
+The final deployed source is `d075843916e11d7a6d057d3b1f2846e8e585cafd`;
+Cloudflare Worker version `b92584d0-e125-4fb1-9583-a31108e7fd38`.
+The Games deployment job and its **Deploy the games** step both succeeded.
+All listed release gates passed. This verifies the responsive-panel slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) remains PARTIAL.
+
+| Gate                                                            | Evidence                                                                                                                                          |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feature PR Games checks, types, lint, architecture and build    | [47304261664 / check 144943154223](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261664/job/144943154223)          |
+| Feature PR Pages checks/build and repository formatting         | [47304261687](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261687)                                                |
+| Feature PR full desktop/mobile browser suite                    | [47304261775 / browser 144943153635](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261775/job/144943153635)        |
+| Inspected feature PR screenshots                                | [Artifact 15826680185](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261775/artifacts/15826680185)                 |
+| Follow-up Games checks/build                                    | [47305584418 / check 144947622457](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584418/job/144947622457)          |
+| Follow-up full browser suite, including closed-panel V2 startup | [47305584541 / browser 144947621436](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584541/job/144947621436)        |
+| Actual final-source Games deployment                            | [47306129823 / deploy 144950162589](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306129823/job/144950162589)         |
+| Live W07 panels, camera and precision — passed                  | [47306432729 / production-w07 144950607274](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432729/job/144950607274) |
+| Live V2 production regression — passed                          | [47306432421 / production-v2 144950561670](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432421/job/144950561670)  |
+| Live campaign production regression — passed                    | [47306432419 / campaign 144950516698](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432419/job/144950516698)       |
+| Existing W04 production regression — passed                     | [47306432452 / production 144950516354](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432452/job/144950516354)     |
+| 1,000-seed V2 corpus regression — passed                        | [47306432409 / corpus 144950515767](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432409/job/144950515767)         |
+
+The earlier V2 run at the initial feature source stopped in `v2Saved`, waiting
+for a visible save indicator inside the closed mobile Inspector. PR #791 opens
+Inspector through its public toggle before the unchanged visible saved-state
+gate, and starts the full browser fixture with compact panels closed. The fresh
+production V2 rerun above passed on the final deployed source. No assertion was
+removed or weakened, and no runtime change was needed for this harness correction.
+
+The W07 production job validated the actual successful Games deployment,
+checked out its exact source, and required the uncached live release marker to
+match before and after camera, mechanical and panel acceptance. V2 and campaign
+also verified that same marker before and after their flows. The final-source
+[production screenshots](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306432729/artifacts/15826572212)
+were inspected: focused fields, notices, Close and Run remain clear in short
+portrait, ordinary portrait and landscape. The artifact has 14-day retention.
+Machine-readable details: [release evidence](evidence/w07-panels-d0758439.json).
+
+Scope: independently collapsible and resizable desktop Parts/Inspector panels,
+locally saved widths/collapse preferences, and one-at-a-time transient compact
+sheets with Close, Escape and grip swipe dismissal. Separators support 10 px
+arrow steps, Shift 40 px steps, Home/End and Enter to collapse. Escape, pointer
+cancellation, lost capture, blur and viewport changes restore a cancelled drag
+without saving its intermediate widths. Short landscape uses a side drawer;
+short portrait keeps the focused field, Close and Run reachable. Denied or
+malformed preference storage leaves the current-session controls usable.
+
+The final PR browser suite observed no shared edit messages from panel
+interactions and preserved the peer part pose. It checked local preference
+reload/isolation, native pointer/touch input, stable canvas/island/form nodes,
+selection, search, details, scroll and unapplied precise drafts. Focus survives
+visible layout transitions, returns to a toggle when its panel or separator is
+hidden, and moves into revealed saved-blueprint/private-invitation content.
+Tile selection arms placement, closes the compact library and focuses the canvas;
+native library dragstart keeps its source mounted and the panel open.
+
+The six viewport sizes were 360×640, 390×844, 844×390, 768×1024, 1280×800
+and 1920×1080, plus 320×640 reflow-equivalent and 390×360 short-view checks.
+The suite checked reachable controls, unique mounted IDs, no horizontal page
+overflow, axe and page/console errors. A notice/sheet overlap found during
+screenshot review was fixed; a rectangle-based regression checks that notices
+remain clear of each open compact panel, including the short-height layouts.
+Final PR screenshots were inspected in the artifact above (14-day retention).
 
 Baseline: published source `d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0`.
-Local Games checks pass: 262 test files / 1,841 tests, client/Worker types,
-lint, architecture and build. Browser coverage is integrated into the full
-suite and exact-source W07 production runner; hosted browser, screenshots,
-merge, actual deployment and live acceptance are pending. This section does
-not establish a verified release. W07 / #385 remains PARTIAL.
+Local Games validation passed **262 test files / 1,841 tests**, client/Worker
+types, lint, formatting, both architecture checks and the production build.
+The local entry script grows 430,685 → 443,015 bytes (+12,330); gzip grows
+110,650 → 114,800 bytes (+4,150, 3.75%). The feature PR Node mixed 240-part
+benchmark reported 4.273 ms p95; the 100-cycle heap check retained 100,824 bytes
+within its 16 MiB cap. These are Node measurements, not real-device latency.
+No dependency, blueprint, room protocol or save migration is introduced.
 
 Details and compatibility: [panel release notes](../../apps/games/docs/kinetic-editor-panels.md).
-Physical devices, assistive technology and actual 200%/400% browser zoom
-acceptance remain separate from automated Chromium viewport emulation.
+Visual viewport height/offset accommodation and short-view emulation do not
+establish physical-device on-screen keyboard behavior. Actual 200% browser zoom,
+400% browser reflow, physical touch devices, manual assistive-technology checks
+and real-GPU/input latency remain open for W13/W15 acceptance.
+W07 remains PARTIAL: atomic multi-selection/group/history, copy/paste and
+alignment, remaining endpoint/rotation tools, step/speed/trace/replay, and the
+30-part keyboard/touch and 100-part save/export/restore/group/undo scenarios.
+W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
 
 ### W07 / U02–U03 — camera and precision editing (VERIFIED slice, 2026-12-04 AEDT)
 
@@ -774,23 +843,23 @@ Playtest procedure and evidence format:
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                    |
-| ----- | -------- | -------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening  |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation              |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты             |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial        |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                   |
-| W07   | PARTIAL  | Responsive panels, endpoint tools, multi-select/history, step/replay |
-| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle           |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition   |
-| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery         |
-| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                 |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                      |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                    |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke          |
+| Пакет | Статус   | Следующие обязательные результаты                                         |
+| ----- | -------- | ------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening       |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                   |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                  |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance      |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial             |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                        |
+| W07   | PARTIAL  | Endpoint tools, atomic group/history, step/replay, device/zoom acceptance |
+| W08   | PARTIAL  | 3D models/LOD, visual polish, sound mixer, audio lifecycle                |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition        |
+| W10   | PARTIAL  | Versioned local projects, IndexedDB, import/export, recovery              |
+| W11   | PARTIAL  | Landing, tutorial, map, progression, platform parity                      |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                           |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                     |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                         |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke               |
 
 ## Текущий стек и границы
 
