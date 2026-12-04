@@ -351,6 +351,18 @@ Cumulative main Games / Pages runs passed:
 - #711: 47235027360 / 47235027336.
 - #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
 
+Further confirmed main merges and deployments:
+
+- #731: initial-placement role zones and two-role reference;
+  merge `7d4bdfb5bd18cd5a395cd1ac507974bb67680437`.
+  PR Games / browser: 47242651664 / 47242651528.
+  Main Games / Pages: 47244056713 / 47244056611.
+- #749: smoke architecture regression fixed; main Games / Pages
+  47243148322 / 47243148375.
+- #757: gameplay-rule-bound checkpoints and replay engine v29;
+  merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
+  Main Games / Pages: 47244435285 / 47244435057.
+
 Acceptance and ownership boundaries:
 
 - M01: versioned catalog metadata, native collision geometry, typed ports,
@@ -375,7 +387,7 @@ Acceptance and ownership boundaries:
   now have authoritative acceptance tests using player UUIDs; roles
   also resolve in exact contact/powered routes. V3 low-input evidence
   and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles remain unsupported. Measured directed rotational power
+  editable roles bind to distinct initial placement zones (#731). Measured directed rotational power
   is available for gear/belt axle evidence with isolated V4 diagnostics;
   linear power measurement is not implemented.
   Legacy kind-based goals still exist. Their migration
@@ -387,8 +399,9 @@ Acceptance and ownership boundaries:
   dependent on W06/W12.
 - W09/W10: parameter signatures, edit envelopes, room/backup schemas
   and checkpoint compatibility share validation and tested roundtrips.
-  Authored progress identity is not a persisted credit migration or
-  historical solver implementation. Integrate with durable progress.
+  Checkpoints bind gameplay rules and engine version (#757); incompatible
+  paused runs restart with the saved blueprint retained. Historical solver
+  execution is not implemented. Durable progress integration remains open.
 - Production: the cumulative workflow runs above passed; manual
   production/device acceptance and final cumulative deployment
   remain unverified.
