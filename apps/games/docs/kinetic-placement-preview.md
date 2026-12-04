@@ -26,13 +26,16 @@ last valid pose while showing an invalid outline, so typing does not make a
 shape jump. Changing kind starts that kind's default draft and reports any
 discarded unfinished angle. Reselecting or dragging the same kind retains
 the chosen angle. Escape on the canvas or Cancel placement disarms the draft.
+Starting the simulation also cancels placement; choose a part again after Reset.
 
 ## Position, geometry and availability
 
 The outlined ghost uses the actual catalogue dimensions and the draft angle
 in 2D and 3D. A word/symbol label distinguishes Ready from Cannot place, so
 color alone does not communicate availability. Its 12px caption is drawn in
-CSS pixels and stays readable at minimum zoom. Pending touch gestures,
+CSS pixels and stays readable at minimum zoom. The caption stays within the
+clear scene region; when it cannot fit, the Inspector retains the status.
+Pending touch gestures,
 panning, orbiting and running simulation do not draw a competing ghost.
 
 The native button and canvas Enter place at the centre of the largest clear

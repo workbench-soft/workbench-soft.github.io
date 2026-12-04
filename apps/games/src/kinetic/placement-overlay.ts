@@ -3,13 +3,14 @@ import { PARTS } from '../shared/machine.ts';
 import { shape } from './shape.ts';
 import { paintSnap } from './snap-overlay.ts';
 import { placementDescription, placementPreview } from './placement-preview.ts';
-import { visibleSceneCentre } from './visible-scene-centre.ts';
+import { visibleSceneCentre, visibleSceneRegion } from './visible-scene-centre.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { sceneBounds } from './viewport-fit.ts';
 
 export function paintPlacementPreview(s: EditorState) {
   if (!s.placement || s.running || s.pan || s.turning || s.touch.consumed) return;
-  const preview = placementPreview(s, s.ghost ?? visibleSceneCentre(s), readSaveStatus(s));
+  const area = visibleSceneRegion(s);
+  const preview = placementPreview(s, s.ghost ?? visibleSceneCentre(s, area), readSaveStatus(s));
   if (!preview.part || !preview.finite) return;
   const { part, valid } = preview;
   const definition = PARTS[part.kind];
@@ -38,12 +39,15 @@ export function paintPlacementPreview(s: EditorState) {
     s.g.textBaseline = 'top';
     const lines = [valid ? '✓ Ready' : '× Cannot place', `${description.size} · ${description.angle}`];
     const width = Math.max(...lines.map((line) => s.g.measureText(line).width)) + 10;
-    const left = Math.max(4, Math.min(s.width - width - 4, (screen.left + screen.right - width) / 2));
-    const top = Math.max(4, Math.min(s.height - 44, screen.top >= 48 ? screen.top - 44 : screen.bottom + 8));
-    s.g.fillStyle = '#111e2c';
-    s.g.fillRect(left, top, width, 38);
-    s.g.fillStyle = color;
-    lines.forEach((line, index) => s.g.fillText(line, left + 5, top + 4 + 16 * index));
+    if (area.right - area.left >= width + 8 && area.bottom - area.top >= 46) {
+      const left = Math.max(area.left + 4, Math.min(area.right - width - 4, (screen.left + screen.right - width) / 2));
+      const preferred = screen.top - 44 >= area.top + 4 ? screen.top - 44 : screen.bottom + 8;
+      const top = Math.max(area.top + 4, Math.min(area.bottom - 42, preferred));
+      s.g.fillStyle = '#111e2c';
+      s.g.fillRect(left, top, width, 38);
+      s.g.fillStyle = color;
+      lines.forEach((line, index) => s.g.fillText(line, left + 5, top + 4 + 16 * index));
+    }
     s.g.restore();
   }
   if (valid && preview.snap) paintSnap(s, preview.snap);

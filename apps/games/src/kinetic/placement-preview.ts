@@ -9,10 +9,11 @@ import { placementSnap } from './placement-snap.ts';
 export type PlacementPoint = { x: number; y: number };
 
 export function placementBaseReason(s: EditorState, status?: SaveStatus) {
+  const readiness = placementEditReason(s, status);
+  if (readiness) return readiness;
   if (!s.placement) return 'Choose a part from the library to preview placement.';
   const draft = placementDraft(s);
   return (
-    placementEditReason(s, status) ||
     draft.error ||
     (!canAddPart(s.design.parts, s.level, s.placement) ? 'No stock or scene capacity remains for this part.' : '')
   );

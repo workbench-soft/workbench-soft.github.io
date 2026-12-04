@@ -27,7 +27,7 @@ export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[
   );
 }
 
-export function visibleSceneCentre(s: EditorState) {
+export function visibleSceneRegion(s: EditorState): Rectangle {
   const board = s.board.getBoundingClientRect();
   const blockers = [...document.querySelectorAll('.editor-panel, .canvas-top, .transport, .objective')]
     .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden')
@@ -39,8 +39,17 @@ export function visibleSceneCentre(s: EditorState) {
         : rect;
     });
   const area = clearSceneRegion(board, blockers);
-  const x = ((area.left + area.right) / 2 - board.left - s.ox) / s.scale - 480;
-  const y = ((area.top + area.bottom) / 2 - board.top - s.oy) / s.scale - 310;
+  return {
+    left: area.left - board.left,
+    right: area.right - board.left,
+    top: area.top - board.top,
+    bottom: area.bottom - board.top,
+  };
+}
+
+export function visibleSceneCentre(s: EditorState, area = visibleSceneRegion(s)) {
+  const x = ((area.left + area.right) / 2 - s.ox) / s.scale - 480;
+  const y = ((area.top + area.bottom) / 2 - s.oy) / s.scale - 310;
   const point = s.orbit ? unproject(x, y, s.yaw, s.pitch) : { x, y };
   return { x: point.x + 480, y: point.y + 310 };
 }

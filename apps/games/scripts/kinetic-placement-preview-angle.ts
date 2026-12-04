@@ -25,6 +25,7 @@ export async function placementAngleSmoke(page: Page, watch: HistoryWatch) {
     'Angle typing retains its node',
   );
   assert.equal(await angle.evaluate((current) => current === document.activeElement), true);
+  await page.locator('#placement-angle-error').scrollIntoViewIfNeeded();
   await placementShot(page, 'invalid-angle');
   await accessibilitySmoke([page]);
   await angle.fill('17,5');

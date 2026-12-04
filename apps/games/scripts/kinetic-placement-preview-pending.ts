@@ -59,9 +59,11 @@ export async function placementPhaseSmoke(page: Page, watch: HistoryWatch) {
     await paint(page);
     assert.equal(watch.commands.length, count, 'Run and Pause never enqueue a placement');
   }
-  await page.locator('#placement-angle').scrollIntoViewIfNeeded();
+  await page.locator('#placement-status').scrollIntoViewIfNeeded();
   await placementShot(page, 'paused');
   await page.locator('#reset').click();
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  assert.equal(await page.locator('#place-center').isDisabled(), true, 'Run cancels the previous placement draft');
+  await previewKind(page, 'ramp', '45');
   await page.locator('#place-center:enabled').waitFor({ state: 'attached' });
 }

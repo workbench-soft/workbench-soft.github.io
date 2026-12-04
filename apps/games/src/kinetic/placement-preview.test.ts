@@ -1,10 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
-import { placementPreview, placementDescription } from './placement-preview.ts';
+import { placementPreview, placementDescription, placementBaseReason } from './placement-preview.ts';
 import { armPlacement } from './placement-draft.ts';
 import { WORLD } from '../shared/machine.ts';
 
 describe('Shared placement preview pose', () => {
+  it('explains phase and connection restrictions after transport disarms placement', () => {
+    const s = placementState();
+    armPlacement(s, null);
+    for (const phase of ['running', 'paused'] as const) {
+      s.phase = phase;
+      expect(placementBaseReason(s, 'saved')).toContain('Reset the simulation');
+    }
+    s.connected = false;
+    expect(placementBaseReason(s, 'offline')).toContain('Reconnect');
+    s.connected = true;
+    s.phase = 'edit';
+    expect(placementBaseReason(s, 'saved')).toContain('Choose a part');
+  });
   it('uses the draft angle, catalogue dimensions and one grid calculation', () => {
     const s = placementState();
     s.gridStep = 12;

@@ -2,13 +2,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { paintPlacementPreview } from './placement-overlay.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { shape } from './shape.ts';
+import { visibleSceneRegion } from './visible-scene-centre.ts';
 
 vi.mock('./shape.ts', () => ({ shape: vi.fn<typeof shape>() }));
 vi.mock('./snap-overlay.ts', () => ({ paintSnap: vi.fn<() => void>() }));
-vi.mock('./visible-scene-centre.ts', () => ({ visibleSceneCentre: () => ({ x: 480, y: 220 }) }));
+vi.mock('./visible-scene-centre.ts', () => ({
+  visibleSceneCentre: () => ({ x: 480, y: 220 }),
+  visibleSceneRegion: vi.fn<typeof visibleSceneRegion>(),
+}));
 beforeEach(() => vi.clearAllMocks());
 function fixture() {
   const s = placementState();
+  vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 0, right: 960, bottom: 620 });
   const drawing = {
     save: vi.fn<() => void>(),
     restore: vi.fn<() => void>(),
@@ -27,6 +32,20 @@ function fixture() {
 }
 
 describe('Readable placement ghost', () => {
+  it('keeps the complete caption between a mobile toolbar and sheet, hiding it if no readable space remains', () => {
+    const { s, drawing } = fixture();
+    vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 64, right: 390, bottom: 154 });
+    paintPlacementPreview(s);
+    const [left, top, width, height] = drawing.fillRect.mock.calls[0];
+    expect(left).toBeGreaterThanOrEqual(4);
+    expect(left + width).toBeLessThanOrEqual(386);
+    expect(top).toBeGreaterThanOrEqual(68);
+    expect(top + height).toBeLessThanOrEqual(150);
+    vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 64, right: 390, bottom: 100 });
+    paintPlacementPreview(s);
+    expect(drawing.fillRect).toHaveBeenCalledTimes(1);
+    expect(shape).toHaveBeenCalledTimes(2);
+  });
   it('draws the chosen orientation and labelled dimensions at a constant CSS text size in 3D', () => {
     const { s, drawing } = fixture();
     setPlacementAngle(s, '90');
