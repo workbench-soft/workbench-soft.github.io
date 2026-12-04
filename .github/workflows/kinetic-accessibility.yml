@@ -1,0 +1,64 @@
+name: Kinetic editor accessibility
+on:
+  pull_request:
+    paths:
+      - 'apps/games/scripts/kinetic-a11y-*'
+      - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/src/kinetic/panel-*.ts'
+      - 'apps/games/src/kinetic/selection-*.ts'
+      - '.github/workflows/kinetic-accessibility.yml'
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: 'Exact deployed Games SHA for production; leave empty for the local Worker'
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  accessibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.release_sha || github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Install isolated native browser input tools
+        run: sudo apt-get update && sudo apt-get install -y xvfb openbox xdotool
+      - if: inputs.release_sha == ''
+        run: mise run build
+      - name: Check native browser zoom, focus, contrast and fullscreen exit
+        env:
+          KINETIC_A11Y_DIR: ${{ runner.temp }}/kinetic-accessibility
+          KINETIC_RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          mkdir -p "$KINETIC_A11Y_DIR"
+          if [ -n "$KINETIC_RELEASE_SHA" ]; then
+            [[ "$KINETIC_RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+            export KINETIC_TEST_ORIGIN=https://games.workbench-soft.com
+          else
+            mise x -- pnpm exec wrangler dev --local --port 8787 > "$KINETIC_A11Y_DIR/worker.log" 2>&1 &
+            kinetic_worker=$!
+            trap 'kill "$kinetic_worker" 2>/dev/null || true' EXIT
+            curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          fi
+          mise x -- xvfb-run -a --server-args='-screen 0 1920x1200x24' sh scripts/kinetic-a11y-x11.sh
+      - name: Preserve native accessibility evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-editor-accessibility
+          path: ${{ runner.temp }}/kinetic-accessibility
+          if-no-files-found: ignore
+          retention-days: 14

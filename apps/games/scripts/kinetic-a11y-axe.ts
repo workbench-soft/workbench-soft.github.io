@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { AxeBuilder } from '@axe-core/playwright';
+import type { Page } from 'playwright';
+import { ACCESSIBILITY_TAGS } from './kinetic-smoke-accessibility.ts';
+import { accessibilityObservations, saveAccessibilityEvidence } from './kinetic-a11y-evidence.ts';
+
+const require = createRequire(import.meta.url);
+const axe = createRequire(require.resolve('@axe-core/playwright'))('axe-core') as {
+  version: string;
+  getRules: () => { ruleId: string; tags: string[] }[];
+};
+export const axeInventory = {
+  version: axe.version,
+  tags: ACCESSIBILITY_TAGS,
+  wcag22aa: axe
+    .getRules()
+    .filter((rule) => rule.tags.includes('wcag22aa'))
+    .map((rule) => rule.ruleId),
+};
+assert.ok(axeInventory.wcag22aa.includes('target-size'), 'Installed axe includes WCAG 2.2 target size');
+
+export async function auditAccessibility(page: Page, label: string) {
+  const result = await new AxeBuilder({ page }).withTags(ACCESSIBILITY_TAGS).analyze();
+  const evidence = {
+    label,
+    engine: result.testEngine,
+    tags: ACCESSIBILITY_TAGS,
+    violations: result.violations.map(({ id, impact, nodes }) => ({
+      id,
+      impact,
+      targets: nodes.map((node) => node.target),
+    })),
+    passedRules: result.passes.map((rule) => rule.id),
+    inapplicableRules: result.inapplicable.map((rule) => rule.id),
+    manualReviewRules: result.incomplete.map((rule) => rule.id),
+  };
+  accessibilityObservations.push({ check: 'axe', ...evidence });
+  await saveAccessibilityEvidence(label + '-axe', evidence);
+  assert.deepEqual(evidence.violations, []);
+  assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    'No horizontal page overflow',
+  );
+}
