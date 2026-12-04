@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { verifyRoomConsent } from './paint-browser-room-consent.mjs';
 import { verifyRoomManagement } from './paint-browser-room-management.mjs';
@@ -51,6 +51,14 @@ export async function verifyRoomControls(browser) {
     console.log(
       'Shared-room UI: consent, stale preview, owner permissions, revocation, cached recovery, focus and accessibility passed (injected test capability; no service claim)',
     );
+  } catch (error) {
+    try {
+      await mkdir('artifacts/paint-accessibility', { recursive: true });
+      await page.screenshot({ path: 'artifacts/paint-accessibility/room-controls-failure.png' });
+    } catch (captureError) {
+      throw new AggregateError([error, captureError], 'Room controls failed and evidence could not be saved');
+    }
+    throw error;
   } finally {
     await page.close();
   }

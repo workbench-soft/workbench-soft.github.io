@@ -78,5 +78,5 @@ export async function verifyRoomManagement(page) {
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
-  assert.equal(await manage.evaluate((element) => document.activeElement === element), true);
+  await expectRoomFocus(page, manage);
 }

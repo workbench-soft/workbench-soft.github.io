@@ -133,7 +133,15 @@ and verifies that HTTP and socket edits share the same real quota. All 44 Worker
 tests pass locally, including the complete oversized-upload response. Owned
 browser contexts block service workers so all fixture traffic stays observable.
 
+Run 47444046981 passes all Worker checks. Browser run 47444046846 again passes
+the four dedicated audits and reaches room management in the original behavior
+program. Its immediate post-Escape focus assertion ran before focus restoration
+settled. The program now uses the existing bounded focus helper to require that
+same managing control to become active. A failure saves a screenshot before
+closing the owned page, preserving the assertion if evidence capture also fails.
+
 Complete source discovery still fails: official 0.1.7 reaches its 180-second
-bound, and the unreleased candidate was terminated by signal 9. These are
-incomplete checks, not successful classification results. Full browser programs,
-discovery, main checks and deployment remain pending.
+bound. The independently reviewed performance candidate completes all 365 files
+in 68 seconds and retains 163 explicit source reviews; it is not released.
+Neither result accepts the source gate. Full browser programs, discovery, main
+checks and deployment remain pending.
