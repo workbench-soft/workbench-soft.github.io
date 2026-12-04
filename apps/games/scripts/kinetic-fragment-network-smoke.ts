@@ -24,9 +24,10 @@ export async function fragmentNetworkSmoke(source: Page, peers: HistoryWatch[], 
     await historyReady(page, watch);
     await selectGroup(page, ids);
     const original = historyState(watch).design;
-    for (const id of ['duplicate', 'delete', 'paste-selection'])
-      assert.equal(await page.locator('#' + id).isDisabled(), true);
-    await page.locator('#board').press('ControlOrMeta+d');
+    assert.equal(await page.locator('#paste-selection').isDisabled(), true);
+    for (const id of ['duplicate', 'delete'])
+      assert.equal(await page.locator('#' + id).isDisabled(), false, 'Deployed group actions retain their capability');
+    await page.locator('#board').press('ControlOrMeta+v');
     await paint(page);
     assert.equal(watch.commands.length, 0);
     faults.unsupported = false;
