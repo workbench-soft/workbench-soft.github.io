@@ -7,6 +7,9 @@
 export async function readModelResponse(response, signal, progress = () => {}, maxBytes = 80 * 1024 * 1024) {
   const length = Number(response.headers.get('content-length'));
   const total = Number.isFinite(length) && length > 0 ? length : 0;
+  const encoding = response.headers.get('content-encoding')?.trim().toLowerCase();
+  // Fetch decodes the body, while Content-Length may describe compressed transfer bytes.
+  const progressTotal = encoding && encoding !== 'identity' ? 0 : total;
   try {
     signal?.throwIfAborted();
     if (!response.ok) throw new Error('Download failed (HTTP ' + response.status + ').');
@@ -15,7 +18,7 @@ export async function readModelResponse(response, signal, progress = () => {}, m
       const bytes = await response.arrayBuffer();
       signal?.throwIfAborted();
       if (bytes.byteLength > maxBytes) throw new Error('Download exceeds the size limit.');
-      progress(bytes.byteLength, total);
+      progress(bytes.byteLength, bytes.byteLength > progressTotal ? 0 : progressTotal);
       signal?.throwIfAborted();
       return bytes;
     }
@@ -38,7 +41,7 @@ export async function readModelResponse(response, signal, progress = () => {}, m
       size += value.byteLength;
       if (size > maxBytes) throw new Error('Download exceeds the size limit.');
       chunks.push(value);
-      progress(size, total);
+      progress(size, size > progressTotal ? 0 : progressTotal);
     }
   } catch (error) {
     void reader.cancel().catch(() => {});

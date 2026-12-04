@@ -1,7 +1,7 @@
 # Kinetic W07: atomic selection actions
 
-This U03/P03 slice adds Delete, Duplicate, Copy and Paste for one or many
-editable parts. A group action changes the design once, with a single room
+This U03/P03 slice adds Copy and Paste and integrates them with the deployed
+atomic group Delete and Duplicate actions. A group action changes the design once, with a single room
 revision and a single author-history entry. Local projects use the same domain
 rules and commit the entire action in one IndexedDB transaction.
 
@@ -10,19 +10,22 @@ rules and commit the entire action in one IndexedDB transaction.
 | Action    | Result                                                                                        |
 | --------- | --------------------------------------------------------------------------------------------- |
 | Copy      | Copies the selected parts in their saved design positions and all internal connections.       |
-| Duplicate | Inserts fresh identities, with the entire selection moved 24 px right and down.               |
+| Duplicate | Inserts fresh identities, moving the group up to 24 px right and down within world bounds.    |
 | Paste     | Inserts fresh identities with the selection's visual bounds centred in the visible workbench. |
 | Delete    | Removes the selected parts and every connection incident to them.                             |
 
 Copy never includes connections to unselected parts. The selection summary and
 copy/duplicate feedback report those omissions. Internal connection order,
 direction, named ports, mechanical settings and stored rest lengths survive.
-Each part and connection receives a fresh UUID exactly once before submission;
-durable retries reuse those exact identities and the original room revision.
+Paste allocates each new part and connection UUID once before submission.
+Group Duplicate retains the deployed `duplicate-parts` contract: the client
+allocates part identities and the authoritative commit allocates internal-link
+identities. Receipt replay preserves the original committed copies in both paths.
 
 Duplicate and Paste preserve relative positions. If the whole selection does
 not fit inside the world or the remaining part/connection inventory, the whole
-action is refused. Members are never clamped individually, and no partial
+action is refused. Group Duplicate bounds its common translation at a world
+edge. Members are never clamped individually, and no partial
 fragment is inserted. The placement origin accounts for the open compact
 panel and transport so a pasted selection starts in the visible workbench.
 
@@ -76,19 +79,24 @@ rejected. Unknown physical data is never silently discarded. Clipboard decode
 does not grant permission to insert: the domain checks the current mission and
 remaining inventory again at action time and at the authoritative commit.
 
-The version-1 edit envelope adds the advertised `edit-fragments` capability:
+The version-1 edit envelope preserves `group-actions` and adds the advertised
+`edit-fragments` capability. Deployed group commands and their receipt
+fingerprints remain compatible:
 
-| Edit              | Payload                                                   | Author-history label |
-| ----------------- | --------------------------------------------------------- | -------------------- |
-| `delete-parts`    | Complete canonical `bases` for every selected part        | Delete selection     |
-| `insert-fragment` | A canonical `fragment` with fresh globally distinct UUIDs | Insert selection     |
+| Edit              | Capability       | Payload                                                   | Author-history label |
+| ----------------- | ---------------- | --------------------------------------------------------- | -------------------- |
+| `delete-parts`    | `group-actions`  | Complete canonical `bases` for every selected part        | Delete selection     |
+| `duplicate-parts` | `group-actions`  | Exact bases, fresh part IDs and one common translation    | Duplicate selection  |
+| `insert-fragment` | `edit-fragments` | A canonical `fragment` with fresh globally distinct UUIDs | Insert selection     |
 
 Deletion compares every original part with the current design before changing
 anything. Insertion validates every part and link, cumulative budgets, ports,
 direction and mechanical connection rules before committing either array.
 Existing unfinished drafts remain editable; a fragment need not make the whole
 workshop immediately runnable. A stored hoist side is validated explicitly, so
-copying one internal hoist connection cannot switch it to the other side.
+copying one internal hoist connection cannot switch it to the other side. The
+same stored-link admission helper preserves reversed ropes and welds in both
+clipboard insertion and author-history restoration.
 
 Ordinary command size limits are unchanged. Only valid, explicitly recognized
 bulk envelopes can use the existing larger message allowance. Authentication,

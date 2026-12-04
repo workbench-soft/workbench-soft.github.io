@@ -1,9 +1,8 @@
 import { EditFlight, type Receipt, type Revision } from './outbox-flight.ts';
-import { stagePending, settlePending, type Storage } from './outbox-operations.ts';
+import { stagePending, settlePending, type Storage, type SettledEdit } from './outbox-operations.ts';
 import { saveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
 import { sendWithTimeout, type Link } from './outbox-link.ts';
-import { rejectStage, reportSettlement, type EditSettlement } from './outbox-settlement.ts';
-
+import { rejectStage, reportEditSettlement, settlementOutcome, type EditSettlement } from './outbox-settlement.ts';
 export class DurableEditController {
   private readonly flags: SaveFlags = { ready: false, busy: false, failed: false };
   private link?: Link;
@@ -13,6 +12,7 @@ export class DurableEditController {
     private readonly storage: Storage,
     private readonly notice: (message: string) => void,
     private readonly onStatus?: (status: SaveStatus) => void,
+    private readonly onCommitted?: SettledEdit,
     private readonly onSettled?: EditSettlement,
   ) {}
   get blocked() {
@@ -79,12 +79,12 @@ export class DurableEditController {
   }
   private async settle() {
     const pending = this.flight.pending!;
-    const status = this.flight.status;
+    const receipt = this.flight.receipt!;
     try {
-      this.flight.restore(await settlePending(this.storage, pending, this.flight.receipt!));
-      this.flags.outcome = status === 'conflict' || status === 'rejected' ? status : undefined;
-      if (status !== 'saved') this.notice('Edit rejected. Your original change was retained locally.');
-      reportSettlement(this.onSettled, pending.command.edit, status === 'saved');
+      this.flight.restore(await settlePending(this.storage, pending, receipt));
+      this.flags.outcome = settlementOutcome(receipt);
+      if (this.flags.outcome) this.notice('Edit rejected. Your original change was retained locally.');
+      reportEditSettlement(this.onCommitted, this.onSettled, pending, receipt);
     } catch {
       this.fail();
     } finally {

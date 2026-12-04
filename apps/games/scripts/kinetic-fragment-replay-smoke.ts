@@ -7,7 +7,8 @@ import { paint } from './kinetic-panel-smoke-support.ts';
 import { historyAtomic, historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyReverse } from './kinetic-history-support.ts';
 import type { FragmentFaults } from './kinetic-fragment-fault-route.ts';
-import { fragmentReady, fragmentShot } from './kinetic-fragment-support.ts';
+import { fragmentReady, fragmentShot, selectedFragment } from './kinetic-fragment-support.ts';
+import { pasteFragmentText } from './kinetic-fragment-text-paste.ts';
 
 export async function fragmentReplaySmoke(page: Page, watches: HistoryWatch[], faults: FragmentFaults, ids: string[]) {
   console.log('Fragments replay: commit once, lose ACK, reload while unsupported, then replay exact generated IDs');
@@ -16,7 +17,7 @@ export async function fragmentReplaySmoke(page: Page, watches: HistoryWatch[], f
   const before = historyState(watch);
   const starts = watches.map((item) => item.states.length);
   faults.dropInsert = true;
-  await page.locator('#duplicate').click();
+  await pasteFragmentText(page, selectedFragment(before.design, ids));
   await until(
     () => faults.dropped && watches.every((item) => historyState(item).rev === before.rev + 1),
     'One insertion committed with its ACK withheld',

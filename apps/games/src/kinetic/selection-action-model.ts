@@ -5,6 +5,7 @@ import { supportsFragmentEdits } from './revision-sync.ts';
 import { selectionIds } from './selection-state.ts';
 import type { SaveStatus } from './save-status.ts';
 import type { EditorState } from './state.ts';
+import { groupActionModel } from './group-action-plan.ts';
 
 export type SelectionAction = 'copy' | 'paste' | 'duplicate' | 'delete';
 export const partCount = (count: number) => `${count} ${count === 1 ? 'part' : 'parts'}`;
@@ -58,7 +59,13 @@ export function selectionActionModel(s: EditorState, status?: SaveStatus, busy =
   const external = s.design.links.filter((link) => ids.has(link.from) !== ids.has(link.to)).length;
   const selectionReason = parts.length ? '' : 'Select one or more editable parts to copy, duplicate or delete.';
   const editReason = selectionEditReason(s, status);
-  const duplicateReason = editReason || selectionReason || duplicateLimit(s, parts, internal);
+  const group = parts.length > 1 ? groupActionModel(s, status) : undefined;
+  const duplicateReason = group
+    ? group.canDuplicate
+      ? ''
+      : group.duplicateReason
+    : editReason || selectionReason || duplicateLimit(s, parts, internal);
+  const deleteReason = group ? (group.canDelete ? '' : group.deleteReason) : editReason || selectionReason;
   const copyNote = parts.length
     ? `${partCount(parts.length)} · ${connectionCount(internal)} inside the selection. ` +
       (external
@@ -70,10 +77,11 @@ export function selectionActionModel(s: EditorState, status?: SaveStatus, busy =
     copyNote,
     editReason,
     duplicateReason,
+    deleteReason,
     copy: !busy && !!parts.length,
     paste: !busy && !editReason,
     duplicate: !busy && !duplicateReason,
-    delete: !busy && !editReason && !!parts.length,
+    delete: !busy && !deleteReason,
   };
 }
 

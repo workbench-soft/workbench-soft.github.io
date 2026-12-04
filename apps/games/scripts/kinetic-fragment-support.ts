@@ -62,10 +62,17 @@ export async function fragmentInsert(
   watches: HistoryWatch[],
   source: Blueprint,
   action: () => Promise<unknown>,
+  operation = 'insert-fragment',
 ) {
   const start = performance.now();
-  const result = await historyCommit(page, watches, action, undefined, 'insert-fragment');
-  const fragment = (result.command.edit as { fragment?: Blueprint }).fragment;
+  const result = await historyCommit(page, watches, action, undefined, operation);
+  const fragment =
+    operation === 'duplicate-parts'
+      ? {
+          parts: result.after.design.parts.filter((p) => !result.before.design.parts.some((old) => old.id === p.id)),
+          links: result.after.design.links.filter((p) => !result.before.design.links.some((old) => old.id === p.id)),
+        }
+      : (result.command.edit as { fragment?: Blueprint }).fragment;
   assert.ok(fragment);
   const { dx, dy } = assertFragmentClone(source, fragment, result.before.design);
   assert.deepEqual(result.after.design, {

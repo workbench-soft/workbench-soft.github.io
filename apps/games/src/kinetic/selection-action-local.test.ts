@@ -10,6 +10,8 @@ import { setLocalController } from './local-edit-session.ts';
 import { applyInsertFragment } from '../shared/machine-fragment-apply.ts';
 import type { InsertFragment } from '../shared/machine-fragment-command.ts';
 import type { LocalDraftController } from './local-editor-controller.ts';
+import { insertSelection } from './fragment-placement.ts';
+import { extractFragment } from '../shared/machine-fragment.ts';
 
 vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>(), setTool: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
@@ -27,7 +29,7 @@ function local() {
 describe('Local selection edit integration', () => {
   it('uses the same atomic payload and adopts IDs only on the local saved outcome', async () => {
     const s = local();
-    expect(await performSelectionAction(s, 'duplicate')).toBe(true);
+    expect(insertSelection(s, extractFragment(s.design, ['a', 'b'])!.fragment, 24, 24, 'paste', 0)).toBe(true);
     const edit = vi.mocked(s.send).mock.calls[0][0] as InsertFragment;
     expect(selectionIds(s)).toEqual(['a', 'b']);
     applyInsertFragment(s.design, s.level, edit);
@@ -38,7 +40,7 @@ describe('Local selection edit integration', () => {
   it('scopes asynchronous work and selection confirmation to the local project ID', async () => {
     const s = local();
     const context = selectionActionContext(s);
-    await performSelectionAction(s, 'duplicate');
+    insertSelection(s, extractFragment(s.design, ['a', 'b'])!.fragment, 24, 24, 'paste', 0);
     const edit = vi.mocked(s.send).mock.calls[0][0] as InsertFragment;
     applyInsertFragment(s.design, s.level, edit);
     setLocalController(s, controller('project-two'));

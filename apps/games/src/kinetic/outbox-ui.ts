@@ -7,6 +7,8 @@ import { capabilityNotice, editCapability, isDurableEdit } from './edit-capabili
 import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
+import { settleGroupCopies } from './group-action-result.ts';
+import { inspector } from './inspector.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -23,6 +25,9 @@ export async function prepareOutbox(s: EditorState) {
       storage,
       notice,
       (status) => showSaveStatus(s, status),
+      (entry, receipt) => {
+        if (settleGroupCopies(s, entry, receipt)) inspector(s);
+      },
       (edit, accepted) => emitEditSettlement(s, edit, accepted),
     );
     controllers.set(s, controller);

@@ -54,6 +54,7 @@ try {
           'persistent history, lost Undo ACK and capability return, explicit revision-conflict review',
           'native history keyboard/touch controls, text isolation, phase guards and responsive accessibility',
           'atomic Delete/Duplicate/Copy/Paste with exact internal links/settings and author-safe history',
+          'deployed group copy/delete recovery, keyboard/touch and responsive viewports',
           'native clipboard/fallback, async-context guards, lost insertion ACK and exact replay',
           '30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence',
           'live build identity before and after',

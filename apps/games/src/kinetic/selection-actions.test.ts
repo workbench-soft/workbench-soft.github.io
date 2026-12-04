@@ -5,7 +5,7 @@ import { selectionIds, replaceSelection } from './selection-state.ts';
 import { selectionActionContext } from './selection-action-context.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import { setTool } from './inspector.ts';
-import type { InsertFragment } from '../shared/machine-fragment-command.ts';
+import { planGroupAction, type DuplicateParts } from '../shared/machine-group-actions.ts';
 
 vi.mock('./inspector.ts', () => ({ setTool: vi.fn<typeof setTool>(), inspector: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
@@ -18,16 +18,17 @@ describe('Atomic selection dispatch', () => {
     const before = structuredClone(s.design);
     expect(await performSelectionAction(s, 'duplicate')).toBe(true);
     expect(s.send).toHaveBeenCalledOnce();
-    const edit = vi.mocked(s.send).mock.calls[0][0] as InsertFragment;
-    expect(edit.t).toBe('insert-fragment');
-    expect(edit.fragment.parts.map((part) => [part.kind, part.x, part.y, part.a, part.driveSpeed])).toEqual([
+    const edit = vi.mocked(s.send).mock.calls[0][0] as DuplicateParts;
+    expect(edit.t).toBe('duplicate-parts');
+    const planned = planGroupAction(before, s.level, edit).design!;
+    const parts = planned.parts.slice(before.parts.length),
+      links = planned.links.slice(before.links.length);
+    expect(parts.map((part) => [part.kind, part.x, part.y, part.a, part.driveSpeed])).toEqual([
       ['gearDrive', 124, 124, 0.25, 3],
       ['gearSmall', 180, 124, -0.25, undefined],
     ]);
-    expect(new Set([...edit.fragment.parts, ...edit.fragment.links].map((item) => item.id)).size).toBe(3);
-    expect(edit.fragment.links).toEqual([
-      { ...before.links[0], id: expect.any(String), from: edit.fragment.parts[0].id, to: edit.fragment.parts[1].id },
-    ]);
+    expect(new Set([...parts, ...links].map((item) => item.id)).size).toBe(3);
+    expect(links).toEqual([{ ...before.links[0], id: expect.any(String), from: parts[0].id, to: parts[1].id }]);
     expect(s.design).toEqual(before);
     expect(selectionIds(s)).toEqual(['a', 'b']);
     expect(setTool).toHaveBeenCalledWith(s, 'select');

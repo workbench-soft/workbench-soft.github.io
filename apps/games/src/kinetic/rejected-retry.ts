@@ -3,6 +3,7 @@ import type { Blueprint } from '../shared/machine.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
 import type { RejectedEdit } from './rejected-edit.ts';
 import { isFragmentType } from '../shared/machine-fragment-command.ts';
+import { isGroupActionType } from '../shared/machine-group-actions.ts';
 
 export type RetryPreview = { edit: Command; label: string } | { reason: string };
 
@@ -10,6 +11,8 @@ export function previewRetry(draft: RejectedEdit, design: Blueprint, level: numb
   const { edit } = draft.entry.command;
   if (edit.t === 'history-undo' || edit.t === 'history-redo')
     return { reason: 'Your undo or redo was retained. Review your current history, then choose Undo or Redo again.' };
+  if (isGroupActionType(edit.t))
+    return { reason: 'The group action was retained. Review the current parts, then select the group and try again.' };
   if (isFragmentType(edit.t))
     return {
       reason: 'Your group edit was retained. Review the current parts, then select and choose the action again.',

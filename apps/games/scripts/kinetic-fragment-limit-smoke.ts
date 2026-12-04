@@ -12,7 +12,13 @@ export async function fragmentLimitSmoke(page: Page, watch: HistoryWatch, chain:
     page,
     chain.parts.map((part) => part.id),
   );
-  const doubled = await fragmentInsert(page, [watch], chain, () => page.locator('#duplicate').click());
+  const doubled = await fragmentInsert(
+    page,
+    [watch],
+    chain,
+    () => page.locator('#duplicate').click(),
+    'duplicate-parts',
+  );
   assert.equal(doubled.after.design.parts.length, 200);
   assert.equal(doubled.after.design.links.length, 198);
   assert.equal(await page.locator('#duplicate').isDisabled(), true, 'The complete next 100-part copy cannot fit');

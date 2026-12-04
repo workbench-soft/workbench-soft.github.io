@@ -20,7 +20,12 @@ export function createRuntimeStore(platform, io, manifest = runtimeIntegrity) {
       let bytes = await readCachedModel(cache, key, integrity, io, signal);
       signal?.throwIfAborted();
       if (!bytes) {
-        bytes = await downloadBytes(runtimeBase + file, signal, progress, integrity.bytes);
+        bytes = await downloadBytes(
+          runtimeBase + file,
+          signal,
+          (received) => progress(received, integrity.bytes),
+          integrity.bytes,
+        );
         signal?.throwIfAborted();
         const verified = bytes.byteLength === integrity.bytes && (await verifyModel(bytes, integrity.hash));
         signal?.throwIfAborted();

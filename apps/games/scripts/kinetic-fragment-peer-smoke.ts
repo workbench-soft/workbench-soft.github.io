@@ -13,7 +13,7 @@ export async function fragmentPeerSmoke(a: Page, b: Page, watches: HistoryWatch[
   const [wa, wb] = watches;
   const source = selectedFragment(historyState(wa).design, ids.slice(0, 8));
   await selectGroup(a, ids.slice(0, 8));
-  const inserted = await fragmentInsert(a, watches, source, () => a.locator('#duplicate').click());
+  const inserted = await fragmentInsert(a, watches, source, () => a.locator('#duplicate').click(), 'duplicate-parts');
   await historyNudge(b, [wb, wa], ids[9], 'down');
   await historyReverse(a, watches, 'undo', movedDesign(inserted.before.design, [ids[9]], 0, 10));
   await historyReverse(a, watches, 'redo', movedDesign(inserted.after.design, [ids[9]], 0, 10));
