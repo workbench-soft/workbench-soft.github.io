@@ -23,7 +23,7 @@ describe('Paint layer panel', () => {
         for (const node of nodes) this.insertBefore(node, null);
       }
       replaceChildren(...nodes: ElementMock[]) {
-        for (const node of [...this.children]) node.remove();
+        while (this.firstChild) this.firstChild.remove();
         this.append(...nodes);
       }
       insertBefore(node: ElementMock, before: ElementMock | null) {
