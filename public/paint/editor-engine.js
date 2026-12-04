@@ -2567,7 +2567,7 @@ const aiFormState = createInpaintFormState((state) => {
 function aiStatus(message) {
   aiFormState.update({ status: message });
 }
-function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
+async function runLocalInpaint(crop, cropMask, signal, texture = false, blend = 'auto') {
   if (signal.aborted) throw new Error('Repair cancelled.');
   const w = crop.width,
     h = crop.height;
