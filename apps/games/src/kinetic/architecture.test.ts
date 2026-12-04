@@ -53,6 +53,9 @@ const specificFiles = [
   'scripts/kinetic-group-remote-smoke.ts',
   'scripts/kinetic-group-replay-smoke.ts',
   'scripts/kinetic-group-notice-smoke.ts',
+  ...readdirSync(new URL('scripts/', root))
+    .filter((name) => /^kinetic-history-.*\.ts$/.test(name))
+    .map((name) => 'scripts/' + name),
 ];
 
 function sources() {

@@ -11,6 +11,8 @@ import { performPartAction } from './part-actions-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { replaceSelection } from './selection-state.ts';
 import { locked } from '../shared/machine-levels.ts';
+import { historyShortcut } from './history-shortcuts.ts';
+import { performHistoryAction } from './history-ui.ts';
 
 export function bindShortcuts(s: EditorState) {
   const mount = el('shortcut-settings');
@@ -29,6 +31,12 @@ export function bindShortcuts(s: EditorState) {
     );
   update();
   s.board.addEventListener('keydown', (e) => {
+    const history = historyShortcut(e, enabled);
+    if (history) {
+      e.preventDefault();
+      if (!e.repeat) performHistoryAction(s, history);
+      return;
+    }
     if (
       enabled &&
       !e.defaultPrevented &&

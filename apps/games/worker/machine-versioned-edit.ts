@@ -1,0 +1,33 @@
+import * as protocol from '../src/shared/machine-edit-envelope.ts';
+import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
+import { isHistoryType } from '../src/shared/machine-history-command.ts';
+import { matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
+import type { MachineRoomSession } from './machine-room-session.ts';
+
+export async function versionedRoomEdit(
+  session: MachineRoomSession,
+  receipts: EditReceipt[],
+  envelope: protocol.EditEnvelope,
+  actorId?: string,
+): Promise<protocol.EditAck | protocol.EditReject> {
+  const { commandId, expectedRev } = envelope;
+  const reject = (reason: protocol.EditReject['reason']): protocol.EditReject => ({
+    t: 'edit-reject',
+    commandId,
+    rev: session.record.rev,
+    reason,
+  });
+  const authenticated = envelope.edit.t === TRANSLATE_PARTS || isHistoryType(envelope.edit.t);
+  if (authenticated && !protocol.isCommandId(actorId)) return reject('invalid');
+  const wasRunning = session.sim.running;
+  const fingerprint = await protocol.editFingerprint(envelope);
+  const previous = matchReceipt(receipts, envelope, fingerprint, actorId);
+  if (previous === 'id-reused') return reject('id-reused');
+  if (previous) return { t: 'edit-ack', commandId, rev: previous.rev };
+  if (session.history.has(actorId, commandId)) return reject('id-reused');
+  if (expectedRev !== session.record.rev) return reject('conflict');
+  if (wasRunning || session.sim.running) return reject('invalid');
+  const receipt = { commandId, fingerprint, rev: expectedRev + 1, ...(actorId ? { actorId } : {}) };
+  if (!(await session.edit(envelope.edit, receipt))) return reject('invalid');
+  return { t: 'edit-ack', commandId, rev: receipt.rev };
+}

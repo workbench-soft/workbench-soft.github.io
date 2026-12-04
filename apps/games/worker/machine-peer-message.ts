@@ -1,6 +1,7 @@
 import type { Command } from '../src/shared/machine-commands.ts';
 import { parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
+import { isHistoryType } from '../src/shared/machine-history-command.ts';
 
 export const ORDINARY_MESSAGE_LIMIT = 4096;
 export const TRANSLATION_MESSAGE_LIMIT = 128 * 1024;
@@ -15,7 +16,7 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | undefined
   }
   if (!msg || typeof msg !== 'object' || !('t' in msg) || typeof msg.t !== 'string') return;
   // Bulk movement is never a legacy, unreceipted operation.
-  if (msg.t === TRANSLATE_PARTS) return;
+  if (msg.t === TRANSLATE_PARTS || isHistoryType(msg.t)) return;
   if (raw.length > ORDINARY_MESSAGE_LIMIT) {
     const envelope = parseEditEnvelope(msg);
     return envelope?.edit.t === TRANSLATE_PARTS ? envelope : undefined;

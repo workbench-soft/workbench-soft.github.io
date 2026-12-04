@@ -6,7 +6,7 @@ import { RoomMembers } from './machine-room-members.ts';
 import { activePeer, finishPeerClose } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
-import { roomState } from './machine-room-state.ts';
+import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
 export class MachineRoom extends DurableObject<Env> {
@@ -93,7 +93,6 @@ export class MachineRoom extends DurableObject<Env> {
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
 
   private sendState(ws?: WebSocket) {
-    const { record, sim, campaign } = this.session;
-    this.peers.send(roomState(record, sim, this.peers.sockets().length, campaign.count), ws);
+    sendRoomSnapshot(this.session, this.peers, ws);
   }
 }

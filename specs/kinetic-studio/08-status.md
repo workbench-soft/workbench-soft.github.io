@@ -102,6 +102,72 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03 — persisted author-specific Undo/Redo (AWAITING RELEASE, 2026-12-04 AEDT)
+
+This slice adds Undo/Redo for authenticated design edits: placement, part edits,
+settings, deletion, link/unlink/disconnect and atomic group translation. The
+bottom editor bar and Inspector expose the same guarded controls, retained
+counts and unavailable reasons. Canvas-only Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and
+Ctrl+Y preserve native text undo and the existing shortcut opt-out. Buttons
+recheck the history target they rendered before submitting it.
+
+The existing v1 envelope gains `history-undo` / `history-redo`, targeting the
+original recorded command ID, behind the additive `undo-redo` capability. New
+reversals require the authenticated author's current head, exact room revision,
+Edit phase and all restoration rules. Design, journal, revision and receipt are
+written atomically before publication. Replayed receipts precede new-action
+phase/revision checks; capability loss retains the exact locally saved envelope
+without a legacy fallback or automatic rebase.
+
+The separately versioned `room-edit-history-v1` journal retains at most 32 steps
+per author, 128 per room and 512 KiB serialized. Snapshots expose only the
+recipient's heads/counts/labels. Unrelated peer edits survive a reversal;
+overlapping foreign or legacy edits permanently block affected entries, including
+move-away-and-back changes. Restored identities, settings, link ports/rest
+lengths and entity ordering are preserved or the entire operation refuses.
+Reset retains history; mission/design replacement clears it. Missing or invalid
+history starts empty while the saved blueprint remains intact.
+
+Local validation passed **303 files / 1,969 tests**, including **60 new tests in
+16 files**, client and Worker TypeScript, strict lint, repository formatting,
+both architecture checks and the production build. All source, test and
+registered browser modules remain within 100 lines. No new dependency or room,
+blueprint, IndexedDB or edit-protocol version migration is introduced; history
+uses its own new validated storage key. The independent local workshop in
+PR #550 retains its separate adapter/UI scope.
+
+Against main `791e0362bd02d8abd25c3f98384ab365413e132b`, whose runtime is
+`cf597e9745469c776cfe02fba45dd293e7b053e9`, the Kinetic entry grows
+451,711 → 457,087 bytes (+5,376, 1.19%); gzip 117,513 → 119,339 bytes
+(+1,826, 1.55%). A warm Node v24.22.3 profile, after 40 priming edits and
+40 warm-up reversals, measured 200 alternating Undo/Redo actions per fixture:
+
+| Fixture               | Retained entries / journal bytes | Median / p95 / max (ms) |
+| --------------------- | -------------------------------- | ----------------------- |
+| 100 parts / 50 links  | 25 / 520,601                     | 2.94 / 8.45 / 16.21     |
+| 240 parts / 120 links | 10 / 499,516                     | 3.98 / 5.90 / 28.40     |
+
+The profile includes inverse patch application, bounded journal preparation and
+hashing, one personalized summary and room/history JSON serialization. It
+excludes storage I/O, network, rendering and envelope fingerprinting, and does
+not establish physical-device latency. Byte compaction encodes retained entries
+once and accounts for exact serialized overhead while evicting oldest entries.
+
+The full and production W07 browser suites now include atomic restoration,
+author isolation, permanent ABA conflict, reload identity, phase/reset/mission
+boundaries, native keyboard/text/touch controls, seven viewports, pending/offline/
+capability guards, lost-ACK exact replay and explicit stale-revision review.
+Existing viewer and axe assertions remain intact. Browser execution, final-head
+CI, actual deployment, exact-source production acceptance and screenshot review
+are still pending; this slice is not yet verified.
+
+Details: [history contract and controls](../../apps/games/docs/kinetic-editor-history.md).
+W07 remains PARTIAL. Remaining work includes group duplicate/delete, clipboard,
+alignment/distribution, rotation/endpoint and library tools, simulation step/
+speed/trace/replay, full project workflows and physical-device/manual accessibility/
+zoom acceptance. Wider N02 activity history and named project snapshots retain
+W09/W10 ownership.
+
 ### W07 / U03 — multi-selection and atomic translation (VERIFIED slice, 2026-12-04 AEDT)
 
 [PR #793](https://github.com/workbench-soft/workbench-soft.github.io/pull/793)
