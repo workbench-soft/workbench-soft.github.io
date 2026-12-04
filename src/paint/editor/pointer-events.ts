@@ -3,7 +3,8 @@ import { input } from './state-input.js';
 import { shared } from './state-shared.js';
 import { surfaces } from './state-surfaces.js';
 import { view } from './state-view.js';
-import { syncTemporaryTool, trackClonePointer } from './temporary-tools.js';
+import { trackClonePointer } from './temporary-tools.js';
+import { reconcileSharedTool } from './shared-tool-recovery.js';
 import { refreshSmartCursor } from './smart-selection.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
 import {
@@ -16,14 +17,14 @@ import {
 export function cancelNavigation() {
   cancelPointerSession(drawing.pointerSessionPorts);
   shared.sharedPresence?.clear();
-  syncTemporaryTool();
+  reconcileSharedTool(true);
   shared.sharedEditor?.flush();
 }
 
 export function endPointer(e: PointerEvent, cancel = false) {
   endPointerSession(e, cancel, drawing.pointerSessionPorts);
   shared.sharedPresence?.end();
-  syncTemporaryTool();
+  reconcileSharedTool(true);
   shared.sharedEditor?.flush();
 }
 

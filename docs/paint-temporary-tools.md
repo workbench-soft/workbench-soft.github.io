@@ -41,7 +41,7 @@ permissions, gesture/shared reservations, focus, presentation and notifications.
 Retries follow existing completion notifications. There are no polling timers,
 animation loops, new dependencies, new network requests or pointer-rate React
 updates. The canonical helper is included in the existing single engine bundle.
-All files added for this slice have a permanent 100-physical-line guard.
+All new code files for this slice have a permanent 100-physical-line guard.
 
 ## Verification
 
@@ -57,7 +57,7 @@ durability. Automated touch does not claim physical stylus/mobile acceptance.
 Final full-suite, build, browser, measured bundle and release evidence is recorded
 below. P04/P05 and the complete Paint specification remain partial.
 
-### Validation record
+### Initial release validation
 
 - Node 24.22.3 and frozen-lockfile installation with pinned pnpm 12.16.1.
 - Full local suite: 339 files / 2,230 tests passed, including 36 new controller
@@ -94,3 +94,40 @@ below. P04/P05 and the complete Paint specification remain partial.
   source/deployment identifiers, the public asset hash and verification limits.
   This selected input lifecycle slice is verified; broader P04/P05 acceptance
   and physical-device checks remain separate.
+
+## Completion audit
+
+Two final ordering cases are now covered by the same lifecycle:
+
+- Keyboard Alt/Option starts from the canvas or tool palette, or during an
+  active gesture/touch session. Property buttons and text fields retain native
+  focus and behavior. Mixed Alt/Shift sequences cannot activate a previously
+  ignored temporary switch; releasing an accepted switch still works after
+  focus moves. Pointer-originated modifiers retain their existing behavior.
+- Permission loss during a shared commit or hold is reconciled when that
+  reservation ends. If the active tool is no longer permitted, Hand is selected
+  silently before temporary ownership is cleared. Busy touch navigation retains
+  ownership until pointer completion or cancellation can finish recovery.
+  Success/error feedback survives recovery, including a failed commit with no
+  projection callback. A synchronous subscriber cannot trigger duplicate recovery.
+
+The audit adds 20 direct regressions and a native browser focus scenario to the
+three-build matrix. It checks Clone's Set source and Move's Center layer controls,
+three modifier press/release sequences, palette transitions, canvas labels,
+visible keyboard focus, and exact artwork/history preservation.
+
+Local validation passed: 342 test files / 2,250 tests; strict editor/model checks,
+lint, formatting, generated engine parity and permanent module budgets; 949-page
+full-site and Paint-only builds. Astro reported no errors or warnings and the one
+existing legacy compatibility hint. Native compiled preview input retained the
+focused property controls and the same palette button through temporary switching,
+with a visible two-pixel focus outline and no application errors.
+
+The completed engine is 241,129 bytes / 83,543 gzip: +858 raw / +333 gzip from the
+original audited baseline, or +313 raw / +133 gzip after the initial release.
+There are still no new dependencies, startup requests, polling or pointer-rate
+React updates. [Completion performance samples](evidence/paint-temporary-tool-completion-performance.json)
+retain the pure-controller benchmark and its limits. The compiled engine hash is
+`4f38fe1773782c93d0b8255162d883da84c5509bfa769035def734a7928aa324`.
+Hosted acceptance and final production evidence are recorded on the completion
+pull request alongside this source revision.
