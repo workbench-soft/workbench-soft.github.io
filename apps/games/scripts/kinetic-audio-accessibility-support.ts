@@ -5,6 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from 'playwright';
 import { audioFocus } from './kinetic-audio-accessibility-focus.ts';
 import { captureAudioKeyboardFailure } from './kinetic-audio-accessibility-diagnostics.ts';
+import { paint } from './kinetic-panel-smoke-support.ts';
 export { audioFocus };
 
 export async function audioStatus(page: Page, status: string) {
@@ -55,22 +56,18 @@ export async function audioEvidence(page: Page, name: string) {
 }
 
 export async function audioKeyboardEntry(page: Page) {
+  await paint(page);
   if (await page.locator('#close-library').isVisible()) {
-    await tabToAudio(page, 'close-library');
+    await tabToAudio(page, 'close-library', true);
     await page.keyboard.press('Enter');
   }
-  const compact = (await page.locator('.studio-layout').getAttribute('data-layout')) === 'compact';
-  const expanded = (await page.locator('#toggle-inspector').getAttribute('aria-expanded')) === 'true';
-  if (compact && expanded && (await page.locator('#close-inspector').isVisible())) {
-    const insidePanel = await page.evaluate(() => !!document.activeElement?.closest('.editor-panel, #panel-controls'));
-    if (!insidePanel) await tabToAudio(page, 'close-inspector', true);
-    await page.keyboard.press('Escape');
+  if ((await page.locator('#toggle-inspector').getAttribute('aria-expanded')) === 'true') {
+    await tabToAudio(page, 'close-inspector', true);
+    await page.keyboard.press((await page.locator('#toggle-inspector').isVisible()) ? 'Enter' : 'Escape');
     assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'toggle-inspector');
   }
   await tabToAudio(page, 'toggle-inspector');
-  if ((await page.locator('#toggle-inspector').getAttribute('aria-expanded')) === 'true')
-    await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'true');
   await tabToAudio(page, 'sound');

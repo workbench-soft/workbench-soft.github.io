@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict';
+import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
-import { cameraSmoke } from './kinetic-camera-smoke.ts';
-import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
-import { panelSmoke } from './kinetic-panel-smoke.ts';
-import { groupSmoke } from './kinetic-group-smoke.ts';
-import { historySmoke } from './kinetic-history-smoke.ts';
-import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
+import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
+import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
+import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
-import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
 
 // Only fresh browser contexts and disposable rooms, never a user's workshop.
 const origin = 'https://games.workbench-soft.com';
@@ -27,13 +25,11 @@ try {
   await connected(a);
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await connected(b);
-  await cameraSmoke(a, b);
-  await mechanicalSnapSmoke(a, b);
-  await panelSmoke(a, b);
-  await groupSmoke(a, b);
-  await historySmoke(a);
-  await fragmentSmoke(a);
-  await libraryDiscoverySmoke(a);
+  await traceReplaySmoke(a);
+  await runControlSmoke(a);
+  await placementPreviewSmoke(a);
+  await editorSmoke(a, b);
+  await arrangeSmoke(a);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
@@ -42,6 +38,7 @@ try {
         sourceSha,
         origin,
         passed: [
+          'atomic Run/Pause/Step/rate controls, pending guards and exact durable recovery',
           'camera and touch',
           'mechanical placement and drag',
           'peer coordinates',
@@ -60,7 +57,14 @@ try {
           'native clipboard/fallback, async-context guards, lost insertion ACK and exact replay',
           '30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence',
           'catalogue material/purpose search, unavailable discovery, accessible details and measured DOM costs',
+          'angle and size preview, visible-centre placement, native drag/touch, durable confirmation and stale-intent guards',
+          'atomic alignment, evenly spaced centres and rigid rotation with exact internal/external links and history',
+          'native 2D/3D rotation handles, peer/phase/touch cancellation, locale numeric input and exact durable replay',
+          'arrangement responsive WCAG 2.2 AA automated checks and local saved revision recovery',
+          'private opt-in inspection, isolated replay capture/import/export/seek and bounded local library',
+          'read-only viewer and offline replay, cancellation/errors, keyboard/touch and measured canvas/readout costs',
           'live build identity before and after',
+          'typed port authoring, authoritative snap, named inputs, peer occupancy, durable replay and local persistence',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],
       },

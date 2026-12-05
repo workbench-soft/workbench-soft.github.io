@@ -3,11 +3,15 @@ import type { Incoming } from './protocol.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
+import { acceptRunFrame } from './run-control-state.ts';
+import { syncRunOutbox } from './run-outbox-ui.ts';
+import { updateRunClock } from './run-clock-ui.ts';
 import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (msg.t === 'frame') {
+    if (!acceptRunFrame(s, msg)) return;
     updateGoalProgress(s, msg.progress);
     const signals = msg.signals ?? [];
     const changed = signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id));
@@ -21,6 +25,8 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
       const p = s.targets.get(id);
       if (p) Object.assign(p, { x, y, a });
     }
+    syncRunOutbox(s);
+    updateRunClock(s);
   } else if (msg.t === 'cursor' && msg.id !== s.own) {
     s.cursors.set(msg.id, { x: msg.x, y: msg.y, at: performance.now() });
     clearTimeout(s.cursorExpiry);

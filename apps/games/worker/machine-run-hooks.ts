@@ -4,4 +4,6 @@ export type RunHooks = {
   changed: () => void;
   victory: () => void;
   checkpoint?: () => void;
+  observed?: (force?: boolean) => void;
+  frameBudget?: () => number;
 };

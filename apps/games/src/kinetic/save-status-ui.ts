@@ -9,6 +9,10 @@ import { updateSelectionActions } from './selection-actions-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { forgetGroupCopies } from './group-action-result.ts';
 import { forgetLocalGroupCopies } from './local-group-result.ts';
+import { updateTransport } from './transport-ui.ts';
+import { updateConnectionControls } from './connection-ui.ts';
+import { updateLinkPicker } from './link-picker.ts';
+import { updateArrangement } from './arrange-ui.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
@@ -20,5 +24,9 @@ export function showSaveStatus(s: EditorState, status: Status) {
   updateHistory(s);
   updateSelectionActions(s);
   updatePartActions(s);
+  updateArrangement(s);
+  updateConnectionControls(s);
+  updateLinkPicker(s);
+  updateTransport(s);
   updateTutorial(s);
 }

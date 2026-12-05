@@ -6,9 +6,13 @@ import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
 import { paintMarquee } from './selection-marquee.ts';
+import { paintRotationHandle } from './rotation-handle.ts';
+import { paintInspection } from './inspection-overlay.ts';
+import { replayIsOpen } from './replay-presence.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
+  if (replayIsOpen(s)) return;
   const dt = Math.min(40, Math.max(0, now - s.previousFrame));
   s.previousFrame = now;
   const wasMoving = Math.hypot(s.velocity.x, s.velocity.y) > 0.02;
@@ -72,7 +76,9 @@ export function draw(s: EditorState, now: number) {
   }
 
   paintParts(s, accelerated);
+  paintInspection(s);
   s.g.restore();
   paintMarquee(s);
+  paintRotationHandle(s);
   if (s.running || coasting) s.requestFrame?.();
 }

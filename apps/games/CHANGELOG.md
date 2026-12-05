@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Kinetic simulation:** adds one-tick Step and 0.25×/0.5×/1×/2× speed with
+  fixed physics timing, visible run time and durable recovery in rooms and local
+  projects. Paused blueprints require Reset before editing. Pending actions retain
+  keyboard focus, and failed saves restore the last committed run.
 - **Kinetic audio recovery:** adds a preview, explicit Retry and accessible
   playback and storage feedback. Audio loads on the first eligible gesture;
   unchanged frames no longer reschedule parameters or quiet-state timers.

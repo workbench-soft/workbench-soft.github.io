@@ -62,7 +62,9 @@ export class SoundPlayback {
     const allowed = this.conditions.allowed;
     const fresh = this.current !== engine;
     const wake = allowed && (fresh || !this.eligible) && (!fresh || this.activation.state === 'ready');
-    this.current = engine;
+    // A run or volume update can arrive before native resume completes.
+    // Keep that engine fresh until the ready transition can actually wake it.
+    if (wake || !engine) this.current = engine;
     this.eligible = allowed;
     if (!allowed || this.levels.master <= 0 || this.levels.effects <= 0) this.queuedPreview = false;
     if (!allowed && this.activation.state === 'loading') return this.activation.cancel();
