@@ -8,6 +8,14 @@ import { assertArrangement } from './kinetic-arrange-shape.ts';
 
 export async function openArrange(page: Page) {
   await openPanel(page, 'inspector');
+  const toggle = page.locator('#toggle-inspector');
+  const body = page.locator('#inspector-panel .panel-body');
+  if (!(await body.isVisible())) {
+    // A breakpoint can preserve the expanded attribute while the compact sheet is closed.
+    await toggle.click();
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+    await body.waitFor({ state: 'visible' });
+  }
   const panel = page.locator('#arrange-options');
   if ((await panel.getAttribute('open')) === null) await panel.locator('summary').click();
 }

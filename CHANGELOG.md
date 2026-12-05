@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Runner enrollment runtime** uses compatible, fail-closed GitHub redirects
+  and tests member sign-in and one-time token delivery in the actual Worker runtime.
+
 - **Runner enrollment recovery** owner setup now checks readiness, saved credential
   names, existing App installation and active deployment runs before taking action.
   Interrupted setup resumes the existing App; creation requires explicit opt-in.
