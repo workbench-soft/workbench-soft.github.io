@@ -8,20 +8,32 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 
 export function activeSetup(runs) {
   if (!Array.isArray(runs)) throw new Error('Could not verify existing deployment runs.');
-  return runs.find((run) =>
-    typeof run.displayTitle === 'string' &&
-    run.displayTitle.startsWith(titlePrefix) &&
-    uuid.test(run.displayTitle.slice(titlePrefix.length)) &&
-    typeof run.status === 'string' &&
-    run.status !== 'completed',
+  return runs.find(
+    (run) =>
+      typeof run.displayTitle === 'string' &&
+      run.displayTitle.startsWith(titlePrefix) &&
+      uuid.test(run.displayTitle.slice(titlePrefix.length)) &&
+      typeof run.status === 'string' &&
+      run.status !== 'completed',
   );
 }
 
 function listRuns() {
   return ghJson([
-    'run', 'list', '--repo', repository, '--workflow', 'runner-enrollment.yml',
-    '--branch', 'main', '--event', 'workflow_dispatch', '--limit', '100',
-    '--json', 'databaseId,displayTitle,status,conclusion',
+    'run',
+    'list',
+    '--repo',
+    repository,
+    '--workflow',
+    'runner-enrollment.yml',
+    '--branch',
+    'main',
+    '--event',
+    'workflow_dispatch',
+    '--limit',
+    '100',
+    '--json',
+    'databaseId,displayTitle,status,conclusion',
   ]);
 }
 
@@ -34,7 +46,9 @@ async function waitForReady() {
     }
     await pause(5000);
   }
-  throw new Error(`Deployment passed but enrollment is not ready. Check the existing App at ${appSettings} and the private-only Default runner group.`);
+  throw new Error(
+    `Deployment passed but enrollment is not ready. Check the existing App at ${appSettings} and the private-only Default runner group.`,
+  );
 }
 
 export async function deploy() {
@@ -47,7 +61,15 @@ export async function deploy() {
   if (existing) console.log(`Resuming deployment run ${existing.databaseId}.`);
   else {
     await execute('gh', [
-      'workflow', 'run', 'runner-enrollment.yml', '--repo', repository, '--ref', 'main', '-f', `setup_id=${setupId}`,
+      'workflow',
+      'run',
+      'runner-enrollment.yml',
+      '--repo',
+      repository,
+      '--ref',
+      'main',
+      '-f',
+      `setup_id=${setupId}`,
     ]);
     console.log('Deployment started. Waiting for its checks and production publication.');
   }
@@ -62,7 +84,9 @@ export async function deploy() {
     }
     if (run?.status === 'completed') {
       if (run.conclusion !== 'success')
-        throw new Error(`Deployment checks did not pass. Review https://github.com/${repository}/actions/runs/${run.databaseId} and the existing App at ${appSettings}.`);
+        throw new Error(
+          `Deployment checks did not pass. Review https://github.com/${repository}/actions/runs/${run.databaseId} and the existing App at ${appSettings}.`,
+        );
       await waitForReady();
       return;
     }
