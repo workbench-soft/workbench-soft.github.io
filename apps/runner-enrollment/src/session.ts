@@ -4,6 +4,7 @@ import { complete } from './complete.ts';
 import { fail, failure, Failure, json } from './http.ts';
 import { escape, page } from './page.ts';
 import { poll } from './poll.ts';
+import { promote } from './promote.ts';
 import { pendingPoll } from './pending-poll.ts';
 import type { Env, Session, Storage } from './types.ts';
 export class EnrollmentSession {
@@ -48,6 +49,9 @@ export class EnrollmentSession {
       await this.storage.setAlarm(session.expiresAt);
       return json({ created: true }, 201);
     }
+    if (path.endsWith('/promote') && request.method === 'POST') {
+      return promote(request, this.env, this.storage);
+    }
     const session = await this.storage.get<Session>('session');
     if (!session) fail(404, 'Enrollment not found. Run the installer again.');
     if (session.expiresAt <= Date.now()) {
@@ -71,6 +75,7 @@ export class EnrollmentSession {
     const next = this.tail.then(async () => {
       const session = await this.storage.get<Session>('session');
       if (session && session.expiresAt > Date.now()) await this.storage.setAlarm(session.expiresAt);
+      else if (await this.storage.get('promotion')) await this.storage.delete('session');
       else await this.storage.deleteAll();
     });
     this.tail = next.catch(() => undefined);

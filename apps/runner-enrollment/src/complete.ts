@@ -40,5 +40,11 @@ export async function complete(request: Request, env: Env, session: Session, sto
   session.stage = 'online';
   session.runnerId = runner.id;
   await storage.put('session', session);
+  if (session.tier === 'lite') {
+    await storage.put('promotion', {
+      clientSecretHash: session.clientSecretHash, runnerId: runner.id, runnerName: runner.name,
+      login: session.login!, platform: session.platform, stage: 'lite',
+    });
+  }
   return json({ status: 'online' });
 }
