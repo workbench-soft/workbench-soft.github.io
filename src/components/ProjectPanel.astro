@@ -73,6 +73,7 @@ let n = 0;
   </div>
   <div>
     <p class="lede">{p.lede}</p>
+    {p.id === "local-ci" && <p lang="en"><a class="runner-setup-link" href="/runners/">Set up a CI runner with one command <span aria-hidden="true">↗</span></a></p>}
     {
       shots.length + videos.length > 0 && (
         <ul class="shots">
@@ -151,6 +152,8 @@ let n = 0;
 </script>
 
 <style>
+  .runner-setup-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--acc); font-weight: 600; text-underline-offset: 4px; }
+  .runner-setup-link:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
   .proj {
     --acc: oklch(var(--acc-l) 0.14 var(--hue));
     --acc-a: oklch(var(--acc-l) 0.14 var(--hue) / 0.14);
