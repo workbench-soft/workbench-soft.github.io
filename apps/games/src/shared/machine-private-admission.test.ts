@@ -5,6 +5,7 @@ import { PrivateInvites, INVITES_KEY } from '../../worker/machine-private-invite
 import { privatePath, privateRoomName, privateRoomRoute } from '../../worker/machine-private-path.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
+import { MachinePeers } from '../../worker/machine-peers.ts';
 
 const origin = 'https://games.example.test';
 const room = 'a'.repeat(24);
@@ -29,7 +30,8 @@ function setup() {
   };
   const members = new RoomMembers(storage);
   const invites = new PrivateInvites(storage, members);
-  return { storage, members, invites, values, failWrites: (value: boolean) => (fail = value) };
+  const peers = new MachinePeers({ getWebSockets: () => [] } as unknown as DurableObjectState);
+  return { storage, members, invites, peers, values, failWrites: (value: boolean) => (fail = value) };
 }
 
 describe('Kinetic private room admission', () => {
@@ -41,19 +43,19 @@ describe('Kinetic private room admission', () => {
   });
 
   it('creates one owner and refuses anonymous access and a second bootstrap', async () => {
-    const { members, invites } = setup();
+    const { members, invites, peers } = setup();
     const response = await bootstrapPrivateRoom(request('/bootstrap'), members);
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({ room, member: { role: 'owner' } });
     expect(response.headers.get('Set-Cookie')).toContain('Path=' + path + ';');
     expect((await bootstrapPrivateRoom(request('/bootstrap'), members)).status).toBe(409);
-    expect((await joinPrivateRoom(request('/membership'), members, invites)).status).toBe(403);
-    const resumed = await privateMembershipResponse(request('/membership', {}, cookieFrom(response)), members);
+    expect((await joinPrivateRoom(request('/membership'), members, invites, peers)).status).toBe(403);
+    const resumed = await privateMembershipResponse(request('/membership', {}, cookieFrom(response)), members, peers);
     expect(resumed.status).toBe(200);
   });
 
   it('allows only the owner to issue single-use scoped viewer invitations', async () => {
-    const { members, invites, values } = setup();
+    const { members, invites, peers, values } = setup();
     const owner = await bootstrapPrivateRoom(request('/bootstrap'), members);
     const ownerCookie = cookieFrom(owner);
     expect((await inviteResponse(request('/invite', { role: 'viewer' }), members, invites)).status).toBe(403);
@@ -63,7 +65,7 @@ describe('Kinetic private room admission', () => {
     const invitation = (await issued.json()) as { token: string };
     expect(JSON.stringify(values.get(INVITES_KEY))).not.toContain(invitation.token);
     const payload = { invite: invitation.token };
-    const joined = await joinPrivateRoom(request('/membership', payload), members, invites);
+    const joined = await joinPrivateRoom(request('/membership', payload), members, invites, peers);
     expect(joined.status).toBe(201);
     expect(await joined.json()).toMatchObject({ role: 'viewer' });
     expect((await joinPrivateRoom(request('/membership', payload), members, invites)).status).toBe(403);

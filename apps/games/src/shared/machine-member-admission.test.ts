@@ -3,12 +3,15 @@ import { memberCookie, memberCookieHeader, membershipOrigin } from '../../worker
 import { membershipResponse } from '../../worker/machine-member-admission.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
+import { MachinePeers } from '../../worker/machine-peers.ts';
 
 const origin = 'https://games.example.test';
 const path = '/games/ws/machine/' + 'a'.repeat(24);
 const token = 'b'.repeat(64);
 const request = (headers: HeadersInit = { Origin: origin }, method = 'POST') =>
   new Request(origin + path + '/membership', { method, headers });
+
+const emptyPeers = () => new MachinePeers({ getWebSockets: () => [] } as unknown as DurableObjectState);
 
 function registry() {
   const values = new Map<string, unknown>();
@@ -42,14 +45,14 @@ describe('Kinetic membership cookies', () => {
 
   it('enrolls only editors and returns stable public identity without secrets', async () => {
     const members = registry();
-    const response = await membershipResponse(request(), members);
+    const response = await membershipResponse(request(), members, emptyPeers());
     expect(response.status).toBe(201);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     const member = await response.json();
     expect(member).toMatchObject({ role: 'editor' });
     expect(Object.keys(member as object).toSorted()).toEqual(['participantId', 'role']);
     const cookie = response.headers.get('Set-Cookie')!.split(';')[0];
-    const resumed = await membershipResponse(request({ Origin: origin, Cookie: cookie }), members);
+    const resumed = await membershipResponse(request({ Origin: origin, Cookie: cookie }), members, emptyPeers());
     expect(resumed.status).toBe(200);
     expect(await resumed.json()).toEqual(member);
     expect(resumed.headers.has('Set-Cookie')).toBe(false);
@@ -63,7 +66,7 @@ describe('Kinetic membership cookies', () => {
       request({ Origin: 'https://other.example.test' }),
       request({}, 'GET'),
     ];
-    for (const req of bad) expect((await membershipResponse(req, members)).status).toBe(403);
+    for (const req of bad) expect((await membershipResponse(req, members, emptyPeers())).status).toBe(403);
     expect(await members.roster()).toEqual([]);
   });
 });

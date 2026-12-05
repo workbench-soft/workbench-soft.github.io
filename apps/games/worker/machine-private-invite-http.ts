@@ -3,6 +3,8 @@ import { inviteRole, type PrivateInvites } from './machine-private-invites.ts';
 import { privateMember, privateMembershipResponse } from './machine-private-admission.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import { readPrivateBody } from './machine-private-body.ts';
+import type { MachinePeers } from './machine-peers.ts';
+import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 const noStore = { 'Cache-Control': 'no-store' };
@@ -17,9 +19,11 @@ export async function inviteResponse(request: Request, members: RoomMembers, inv
     : new Response('Invitation limit reached', { status: 429 });
 }
 
-export async function joinPrivateRoom(request: Request, members: RoomMembers, invites: PrivateInvites) {
+export async function joinPrivateRoom(request: Request, members: RoomMembers, invites: PrivateInvites, peers: MachinePeers) {
   if (request.method !== 'POST' || !membershipOrigin(request)) return denied();
-  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members);
+  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members, peers);
+  const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
+  if (full) return full;
   const { invite } = await readPrivateBody(request);
   const issued = await invites.redeem(invite);
   if (!issued) return denied();
