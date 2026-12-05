@@ -54,7 +54,9 @@ describe('Kinetic membership quota preflight', () => {
     const cookie = 'kinetic_member_v1=' + issued.token;
     const response = await membershipResponse(request(cookie), members, peers);
     expect(response.status).toBe(429);
-    expect(await response.text()).toBe('This participant already has two active room connections.');
+    expect(await response.text()).toBe(
+      'This participant already has two active room connections.',
+    );
     expect(await members.roster()).toHaveLength(1);
   });
 });

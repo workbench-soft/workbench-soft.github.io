@@ -12,7 +12,13 @@ export async function bootstrapPrivateRoom(
 ): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/bootstrap$/, '');
   const route = privateRoomRoute(path);
-  if (!route || route.action || request.method !== 'POST' || !membershipOrigin(request)) return denied();
+  if (
+    !route ||
+    route.action ||
+    request.method !== 'POST' ||
+    !membershipOrigin(request)
+  )
+    return denied();
   if ((await members.roster()).length) return new Response('Room already exists', { status: 409 });
   const issued = await members.issue('owner');
   const headers = new Headers({

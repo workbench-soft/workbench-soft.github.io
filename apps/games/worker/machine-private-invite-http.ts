@@ -34,7 +34,9 @@ export async function joinPrivateRoom(
   peers: AdmissionPeers,
 ) {
   if (request.method !== 'POST' || !membershipOrigin(request)) return denied();
-  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members, peers);
+  if (memberCookie(request) !== undefined) {
+    return privateMembershipResponse(request, members, peers);
+  }
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
   if (full) return full;
   const { invite } = await readPrivateBody(request);
