@@ -75,11 +75,15 @@ export async function recoverSecrets(missing, app, actions = { execute, openBrow
   for (const name of remaining) console.log(`  ${name}`);
   console.log(`https://github.com/${repository}/settings/secrets/actions`);
   await actions.openBrowser(url).catch(() => undefined);
-  throw new Error('Complete the missing credentials, then run the same setup command. Existing secrets were preserved.');
+  throw new Error(
+    'Complete the missing credentials, then run the same setup command. Existing secrets were preserved.',
+  );
 }
 
 export async function inspectApps(open = openBrowser) {
   console.log(`Check ${appSettings} for Workbench Soft Runner Enrollment.`);
   await open(appSettings).catch(() => undefined);
-  throw new Error('If the App exists, rerun with --resume to recover credentials. Only if no App exists, use --create.');
+  throw new Error(
+    'If the App exists, rerun with --resume to recover credentials. Only if no App exists, use --create.',
+  );
 }
