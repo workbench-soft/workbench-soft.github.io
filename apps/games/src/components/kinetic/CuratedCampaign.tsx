@@ -2,11 +2,7 @@ import { useState } from 'preact/hooks';
 import { CampaignFilters } from './CampaignFilters.tsx';
 import { CampaignCards } from './CampaignCards.tsx';
 import { CampaignMap } from './CampaignMap.tsx';
-import {
-  filteredCampaign,
-  initialCampaignFilters,
-  recommendedMission,
-} from '../../kinetic/campaign-browser-model.ts';
+import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
 type Props = {
@@ -22,18 +18,11 @@ export function CuratedCampaign(props: Props) {
   const recommendation = recommendedMission(props.completed);
   return (
     <>
-      <p>
-        Build from gravity experiments to complete causal machines. Difficulty
-        and time are author estimates.
-      </p>
+      <p>Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.</p>
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
           Recommended: <strong>{recommendation.title}</strong>{' '}
-          <button
-            type="button"
-            disabled={!props.connected}
-            onClick={() => props.onChoose(recommendation.id)}
-          >
+          <button type="button" disabled={!props.connected} onClick={() => props.onChoose(recommendation.id)}>
             Start recommended mission
           </button>
         </p>
