@@ -1,5 +1,6 @@
 import type { Participant } from '../src/shared/machine-participant.ts';
-export { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
+import { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
+export { PARTICIPANT_LIMIT };
 
 export type AdmissionSocket = {
   readyState: number;
