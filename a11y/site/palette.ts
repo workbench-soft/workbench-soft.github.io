@@ -23,13 +23,13 @@ export async function* paletteStates(page: Page) {
   expect(await input.getAttribute('aria-activedescendant')).toBeNull();
   yield page;
   await input.press('Escape');
-  expect(await dialog.getAttribute('open')).toBeNull();
-  expect(await trigger.evaluate((node) => node === document.activeElement)).toBe(true);
+  await expect.poll(() => dialog.getAttribute('open')).toBeNull();
+  await expect.poll(() => trigger.evaluate((node) => node === document.activeElement)).toBe(true);
   yield page;
   await page.keyboard.press('Control+k');
   await input.fill('paint');
   await input.press('Enter');
-  expect(await dialog.getAttribute('open')).toBeNull();
-  expect(await page.evaluate(() => document.activeElement?.matches('.proj, .feat'))).toBe(true);
+  await expect.poll(() => dialog.getAttribute('open')).toBeNull();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.matches('.proj, .feat'))).toBe(true);
   yield page;
 }

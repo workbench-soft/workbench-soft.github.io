@@ -152,3 +152,20 @@ bound. The independently reviewed performance candidate completes all 365 files
 in 68 seconds and retains 163 explicit source reviews; it is not released.
 Neither result accepts the source gate. Full browser programs, discovery, main
 checks and deployment remain pending.
+
+Public-site integration run 47447868793 passes the complete shared-room program
+with these fixes, then reaches the equivalent generation-dialog focus assertion.
+That check and the React layer-rename dialog now wait for their exact restoration
+targets. Both use Radix focus-scope cleanup, which queues its close autofocus.
+Generation failures also preserve a screenshot before cleanup. Other focus
+assertions were checked against their production handlers; synchronous focus
+paths retain their existing checks. No focus is assigned by these waits.
+
+Run 47449320088 at head 3fb1592 passes all twelve dedicated accessibility cases
+across the development, published React and offline builds. The published
+behavioral program also passes. The offline behavioral program then reaches an
+upscale cancellation check before the queued close autofocus settles. That check
+now waits for the same exact upscale control; it never assigns focus. Failure
+evidence is saved before teardown, and fixture release and context closure both
+run while preserving the original failure. The complete source gate and overall
+rendered program remain unaccepted pending their next successful runs.

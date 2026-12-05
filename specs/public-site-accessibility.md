@@ -147,3 +147,11 @@ decorative element, with the same position, paint and stacking order. The actual
 canvas, opaque text panel, controls and production style tokens remain in place.
 The run's JSON and screenshots were inspected; all 20 cases remain unaccepted
 until the revised production rendering and later interaction states pass CI.
+
+The rerun of 47447868793 at head 3fa9e5b passes eighteen of twenty-two
+rendered cases. All four failures occur in the palette immediately after Escape,
+before the test observes the dialog's closed state. Closure and the exact
+restored focus target now use bounded polling of the real DOM. Selecting a
+result similarly waits for actual closure and focus on the selected card. No
+keypress, focus assignment, audit retry or scanner exception is added. These
+four cases and the overall program remain unaccepted until a successful run.
