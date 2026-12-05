@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Agent instructions across clients** Agent Skills, Archon and private skills now describe scoped context discovery and local setup in all nine project catalogs and matching architecture cards. Cloud sessions still need their own account setup and repository access.
+
 - **Paint project loading** checks embedded PNG sizes and headers before image
   decoding, including retained original images and recovered projects. Rejected
   files leave the current artwork and Undo/Redo history intact.
