@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { expectTemporaryArtwork, expectTemporaryTool, temporaryPoint } from './paint-browser-temporary-tools-fixture.mjs';
+import {
+  expectTemporaryArtwork,
+  expectTemporaryTool,
+  temporaryPoint,
+} from './paint-browser-temporary-tools-fixture.mjs';
 
 export async function verifyCloneAnchor(page, original) {
   const clone = page.locator('[data-tool="clone"]');
