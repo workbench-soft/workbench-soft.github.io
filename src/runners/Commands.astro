@@ -1,18 +1,33 @@
 ---
 import { runnerCommands } from './commands';
+import { runnerLocales } from './i18n';
+import type { Lang } from '../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = runnerLocales[lang];
 ---
 
 <div class="runner-commands">
-  {runnerCommands.map((item) => (
+  {runnerCommands.map((item, index) => (
     <section class="runner-command" aria-labelledby={`${item.id}-title`}>
       <div class="runner-command-heading">
-        <div><p class="runner-eyebrow">{item.terminal}</p><h2 id={`${item.id}-title`}>{item.title}</h2></div>
-        <button type="button" data-runner-copy={item.id} aria-label={`Copy ${item.title} runner setup command`}>Copy command</button>
+        <div><p class="runner-eyebrow">{t.terminal[index]}</p><h2 id={`${item.id}-title`}>{item.title}</h2></div>
+        <button
+          type="button"
+          data-runner-copy={item.id}
+          data-copy={t.copy[0]}
+          data-copying={t.copy[1]}
+          data-copied={t.copy[2]}
+          data-success={t.copy[3]}
+          data-fallback={t.copy[4]}
+          aria-label={`${t.copy[0]}: ${item.title}`}
+        >{t.copy[0]}</button>
       </div>
-      <p class="runner-detail">{item.detail}</p>
-      <pre tabindex="0" aria-label={`${item.title} setup command`}><code id={`${item.id}-command`}>{item.command}</code></pre>
+      <p class="runner-detail">{t.hardware[index]}</p>
+      <pre tabindex="0" aria-label={`${item.title}: ${t.copy[0]}`}><code id={`${item.id}-command`}>{item.command}</code></pre>
       <p class="runner-copy-status" id={`${item.id}-status`} role="status" aria-live="polite"></p>
-      <a class="runner-source" href={`${'https://github.com/workbench-soft/local-ci/blob/main'}/setup-runner.${item.id === 'mac' ? 'sh' : 'ps1'}`}>Read the installer source <span aria-hidden="true">↗</span></a>
+      <a class="runner-source" href={`https://github.com/workbench-soft/local-ci/blob/main/setup-runner.${item.id === 'mac' ? 'sh' : 'ps1'}`}>{t.source}<span aria-hidden="true">↗</span></a>
     </section>
   ))}
 </div>
