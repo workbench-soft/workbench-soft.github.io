@@ -1,5 +1,7 @@
 import type { Page, Request, Response, WebSocket } from 'playwright';
 
+const membership = (request: Request) => new URL(request.url()).pathname.endsWith('/membership');
+
 // Observe the real isolated room without retaining URLs, cookies, bodies or frames.
 export async function openConnected(page: Page, url: string) {
   const events: string[] = [];
@@ -7,7 +9,6 @@ export async function openConnected(page: Page, url: string) {
     if (events.length === 40) events.shift();
     events.push(event);
   };
-  const membership = (request: Request) => new URL(request.url()).pathname.endsWith('/membership');
   const response = (reply: Response) => {
     if (membership(reply.request())) record('membership HTTP ' + reply.status());
     else if (reply.status() >= 400) record(reply.request().resourceType() + ' HTTP ' + reply.status());
@@ -25,8 +26,8 @@ export async function openConnected(page: Page, url: string) {
   page.on('pageerror', error);
   page.on('websocket', socket);
   try {
-    const document = await page.goto(url);
-    record('document HTTP ' + (document?.status() ?? 'unknown'));
+    const navigation = await page.goto(url);
+    record('document HTTP ' + (navigation?.status() ?? 'unknown'));
     await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   } catch (cause) {
     const status = await page
