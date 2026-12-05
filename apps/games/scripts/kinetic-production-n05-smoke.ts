@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 
