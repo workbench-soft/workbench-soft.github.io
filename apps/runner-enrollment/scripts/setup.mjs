@@ -2,7 +2,14 @@ import { execute, ghJson, repository } from './process.mjs';
 import { registerApp } from './setup-browser.mjs';
 import { installApp, resumeInstallation } from './setup-install.mjs';
 import { deploy } from './setup-deploy.mjs';
-import { enrollmentReady, existingApp, inspectApps, missingSecrets, nextStage, recoverSecrets } from './setup-state.mjs';
+import {
+  enrollmentReady,
+  existingApp,
+  inspectApps,
+  missingSecrets,
+  nextStage,
+  recoverSecrets,
+} from './setup-state.mjs';
 
 async function setup() {
   if (Number(process.versions.node.split('.')[0]) < 24)
@@ -50,7 +57,9 @@ async function setup() {
   if (stage === 'inspect') return inspectApps();
   if (stage === 'recover') await recoverSecrets(missing, app);
   if (stage === 'create') {
-    console.log('Creating the organization App after owner confirmation. GitHub may ask for login, 2FA, and confirmation.');
+    console.log(
+      'Creating the organization App after owner confirmation. GitHub may ask for login, 2FA, and confirmation.',
+    );
     const created = await registerApp();
     const values = {
       GITHUB_APP_ID: String(created.id),
