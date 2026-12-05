@@ -41,6 +41,7 @@ export interface Promotion {
   runnerName: string;
   login: string;
   platform: 'osx' | 'win';
+  arch: 'x64' | 'arm64';
   stage: 'lite' | 'upgrading' | 'full';
 }
 export type Storage = Pick<DurableObjectStorage, 'get' | 'put' | 'delete' | 'deleteAll' | 'setAlarm'>;

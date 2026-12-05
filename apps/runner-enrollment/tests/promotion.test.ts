@@ -53,7 +53,7 @@ test('a verified Lite runner upgrades in place after its installer changes toolc
   const store = setup.stores.get(created.id)!;
   await store.delete('session');
   assert.equal((await setup.send(path, request('complete'))).status, 200);
-  assert.deepEqual(labels, ['local', 'android']);
+  assert.deepEqual(labels, ['self-hosted', 'macOS', 'ARM64', 'local', 'android']);
   assert.equal((await setup.send(path, request('complete'))).status, 200);
   assert.equal((await store.get<Promotion>('promotion'))?.stage, 'full');
 });

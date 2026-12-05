@@ -35,7 +35,14 @@ export async function promote(request: Request, env: Env, storage: Storage) {
   )
     fail(403, 'Runner registration changed.');
   const names = (runner.labels ?? []).map((label) => label.name);
-  const full = record.platform === 'win' ? ['local', 'android', 'heavy'] : ['local', 'android'];
+  const full = [
+    'self-hosted',
+    record.platform === 'win' ? 'Windows' : 'macOS',
+    record.arch === 'arm64' ? 'ARM64' : 'X64',
+    'local',
+    'android',
+    ...(record.platform === 'win' ? ['heavy'] : []),
+  ];
   if (record.stage === 'full') return json({ status: 'full' });
   if (body.phase === 'prepare') {
     if (record.stage === 'lite') {
@@ -48,6 +55,7 @@ export async function promote(request: Request, env: Env, storage: Storage) {
       }
       record.stage = 'upgrading';
       await storage.put('promotion', record);
+      return json({ status: 'busy' }, 202);
     }
     return json(
       { status: runner.busy || runner.status !== 'online' ? 'busy' : 'ready' },
