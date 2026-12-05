@@ -51,7 +51,10 @@ try {
   state.redirectOAuth = false;
   assert.equal((await (await authorize()).callback()).status, 503);
   assert.equal(state.requests.filter((url) => url.endsWith('/registration-token')).length, 1);
-  assert.equal(state.requests.some((url) => url.includes('invalid.example')), false);
+  assert.equal(
+    state.requests.some((url) => url.includes('invalid.example')),
+    false,
+  );
   console.log('Credentialed Worker runtime passed: readiness, OAuth, one-time tokens, blocked redirects.');
 } finally {
   await worker.dispose();
