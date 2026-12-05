@@ -18,7 +18,8 @@ const candidate = process.env.PAINT_BROWSER_DIST === '1' ? await startPaintServe
 const url = candidate?.url || 'https://workbench-soft.com/paint/';
 const release = process.env.PAINT_EXPECTED_RELEASE;
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const expected = release || candidate ? hash(await readFile(new URL('../public/paint/editor-engine.js', import.meta.url))) : null;
+const expected =
+  release || candidate ? hash(await readFile(new URL('../public/paint/editor-engine.js', import.meta.url))) : null;
 const browser = await engines[engine].launch({ headless: true });
 const errors = [];
 const observedBrowser = {

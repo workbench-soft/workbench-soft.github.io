@@ -12,6 +12,7 @@ export async function verifyRecoveryIdentity(browser, url) {
       async ({ baseKey, copyKey }) => {
         const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
           await import('/paint/modules/recovery-store.js');
+        const { createRecoveryWriter } = await import('/paint/modules/recovery-raster-storage.js');
         const canvas = document.createElement('canvas');
         canvas.width = 32;
         canvas.height = 24;

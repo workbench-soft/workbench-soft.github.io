@@ -17,3 +17,9 @@ a global data migration. Review physical Safari and offline restart before final
 
 A passing candidate matrix is not proof of deployment or real-device Safari. Separate published
 smoke, physical-device evidence and independent review remain required.
+
+WebKit also failed the selection feather edge test because Canvas 2D blur did not produce partial
+coverage. The new pixel probe checks actual rendered blur, retaining the native fast path when
+supported. Otherwise three separable box passes approximate Gaussian coverage with two byte
+buffers and linear work. The mask still has its original hard boundary and partial coverage cannot
+increase. The fallback's exact blur profile may vary slightly from native Gaussian rendering.

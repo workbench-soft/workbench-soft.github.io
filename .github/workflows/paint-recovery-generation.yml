@@ -39,4 +39,4 @@ jobs:
           }
           NODE
       - run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
-      - run: mise x -- pnpm exec vitest run src/paint/recovery-buffer-storage.test.ts
+      - run: mise x -- pnpm exec vitest run src/paint/recovery-buffer-storage.test.ts src/paint/mask-feather.test.ts
