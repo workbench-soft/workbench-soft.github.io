@@ -3,14 +3,22 @@ import { inviteRole, type PrivateInvites } from './machine-private-invites.ts';
 import { privateMember, privateMembershipResponse } from './machine-private-admission.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import { readPrivateBody } from './machine-private-body.ts';
-import type { MachinePeers } from './machine-peers.ts';
+import type { AdmissionPeers } from './machine-peer-admission.ts';
 import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 const noStore = { 'Cache-Control': 'no-store' };
 
-export async function inviteResponse(request: Request, members: RoomMembers, invites: PrivateInvites) {
-  if (request.method !== 'POST' || (await privateMember(request, members))?.role !== 'owner') return denied();
+export async function inviteResponse(
+  request: Request,
+  members: RoomMembers,
+  invites: PrivateInvites,
+) {
+  if (
+    request.method !== 'POST' ||
+    (await privateMember(request, members))?.role !== 'owner'
+  )
+    return denied();
   const { role } = await readPrivateBody(request);
   if (!inviteRole(role)) return new Response('Invalid invitation role', { status: 400 });
   const invite = await invites.create(role);
@@ -19,7 +27,12 @@ export async function inviteResponse(request: Request, members: RoomMembers, inv
     : new Response('Invitation limit reached', { status: 429 });
 }
 
-export async function joinPrivateRoom(request: Request, members: RoomMembers, invites: PrivateInvites, peers: MachinePeers) {
+export async function joinPrivateRoom(
+  request: Request,
+  members: RoomMembers,
+  invites: PrivateInvites,
+  peers: AdmissionPeers,
+) {
   if (request.method !== 'POST' || !membershipOrigin(request)) return denied();
   if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members, peers);
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));

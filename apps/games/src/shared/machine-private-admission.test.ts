@@ -5,7 +5,6 @@ import { PrivateInvites, INVITES_KEY } from '../../worker/machine-private-invite
 import { privatePath, privateRoomName, privateRoomRoute } from '../../worker/machine-private-path.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
-import { MachinePeers } from '../../worker/machine-peers.ts';
 
 const origin = 'https://games.example.test';
 const room = 'a'.repeat(24);
@@ -30,7 +29,7 @@ function setup() {
   };
   const members = new RoomMembers(storage);
   const invites = new PrivateInvites(storage, members);
-  const peers = new MachinePeers({ getWebSockets: () => [] } as unknown as DurableObjectState);
+  const peers = { sockets: () => [] };
   return { storage, members, invites, peers, values, failWrites: (value: boolean) => (fail = value) };
 }
 
@@ -68,7 +67,7 @@ describe('Kinetic private room admission', () => {
     const joined = await joinPrivateRoom(request('/membership', payload), members, invites, peers);
     expect(joined.status).toBe(201);
     expect(await joined.json()).toMatchObject({ role: 'viewer' });
-    expect((await joinPrivateRoom(request('/membership', payload), members, invites)).status).toBe(403);
+    expect((await joinPrivateRoom(request('/membership', payload), members, invites, peers)).status).toBe(403);
     const viewerRequest = request('/invite', { role: 'editor' }, cookieFrom(joined));
     expect((await inviteResponse(viewerRequest, members, invites)).status).toBe(403);
   });

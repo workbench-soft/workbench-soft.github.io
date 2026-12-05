@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { peerAdmission } from '../../worker/machine-peer-admission.ts';
-import type { Participant } from '../../worker/machine-member-capability.ts';
-import type { Peer } from '../../worker/machine-peer-access.ts';
+import { peerAdmission, type AdmissionSocket } from '../../worker/machine-peer-admission.ts';
+import type { Participant } from './machine-participant.ts';
 
 const member = (n: number): Participant => ({
   participantId: '00000000-0000-4000-8000-' + String(n).padStart(12, '0'),
   role: 'editor',
 });
-const socket = (person?: Participant, readyState = 1) =>
-  ({ readyState, deserializeAttachment: () => ({ id: 'socket', last: 0, cursor: 0, member: person } satisfies Peer) }) as unknown as WebSocket;
+const socket = (person?: Participant, readyState = 1): AdmissionSocket => ({
+  readyState,
+  deserializeAttachment: () => ({ member: person }),
+});
 
 describe('Kinetic participant and socket admission', () => {
   it('admits twelve distinct participants and rejects the thirteenth', () => {
@@ -24,7 +25,10 @@ describe('Kinetic participant and socket admission', () => {
   });
 
   it('keeps the room socket ceiling separate from participant count', () => {
-    const active = Array.from({ length: 6 }, (_, i) => [socket(member(i + 1)), socket(member(i + 1))]).flat();
+    const active = Array.from({ length: 6 }, (_, i) => [
+      socket(member(i + 1)),
+      socket(member(i + 1)),
+    ]).flat();
     expect(peerAdmission(active, member(7))).toBe('socket-limit');
   });
 

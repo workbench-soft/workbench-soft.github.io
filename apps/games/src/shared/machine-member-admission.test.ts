@@ -3,7 +3,6 @@ import { memberCookie, memberCookieHeader, membershipOrigin } from '../../worker
 import { membershipResponse } from '../../worker/machine-member-admission.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
-import { MachinePeers } from '../../worker/machine-peers.ts';
 
 const origin = 'https://games.example.test';
 const path = '/games/ws/machine/' + 'a'.repeat(24);
@@ -11,7 +10,7 @@ const token = 'b'.repeat(64);
 const request = (headers: HeadersInit = { Origin: origin }, method = 'POST') =>
   new Request(origin + path + '/membership', { method, headers });
 
-const emptyPeers = () => new MachinePeers({ getWebSockets: () => [] } as unknown as DurableObjectState);
+const emptyPeers = { sockets: () => [] };
 
 function registry() {
   const values = new Map<string, unknown>();

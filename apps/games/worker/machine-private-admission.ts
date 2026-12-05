@@ -1,12 +1,15 @@
 import { memberCookie, memberCookieHeader, membershipOrigin } from './machine-member-cookie.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
-import type { MachinePeers } from './machine-peers.ts';
+import type { AdmissionPeers } from './machine-peer-admission.ts';
 import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 
-export async function bootstrapPrivateRoom(request: Request, members: RoomMembers): Promise<Response> {
+export async function bootstrapPrivateRoom(
+  request: Request,
+  members: RoomMembers,
+): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/bootstrap$/, '');
   const route = privateRoomRoute(path);
   if (!route || route.action || request.method !== 'POST' || !membershipOrigin(request)) return denied();
@@ -24,10 +27,16 @@ export async function privateMember(request: Request, members: RoomMembers) {
   return members.authenticate(memberCookie(request));
 }
 
-export async function privateMembershipResponse(request: Request, members: RoomMembers, peers: MachinePeers): Promise<Response> {
+export async function privateMembershipResponse(
+  request: Request,
+  members: RoomMembers,
+  peers: AdmissionPeers,
+): Promise<Response> {
   if (request.method !== 'POST') return denied();
   const member = await privateMember(request, members);
   if (!member) return denied();
-  return peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
-    Response.json(member, { headers: { 'Cache-Control': 'no-store' } });
+  return (
+    peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
+    Response.json(member, { headers: { 'Cache-Control': 'no-store' } })
+  );
 }
