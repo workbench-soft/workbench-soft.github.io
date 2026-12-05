@@ -58,8 +58,8 @@ test('preflight distinguishes absent installation and approved permissions', asy
     throw new GitHubFailure(404);
   };
   await assert.rejects(preflight(env, deps), /organization installation and permissions \(HTTP 404\)/);
-  deps.github = async (path) =>
-    path === '/app' ? app : { ...installation, permissions: { members: 'read', organization_self_hosted_runners: 'read' } };
+  const limited = { ...installation, permissions: { members: 'read', organization_self_hosted_runners: 'read' } };
+  deps.github = async (path) => (path === '/app' ? app : limited);
   await assert.rejects(preflight(env, deps), /organization installation and permissions/);
 });
 
