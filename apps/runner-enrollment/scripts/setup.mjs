@@ -8,13 +8,23 @@ async function setup() {
   if (Number(process.versions.node.split('.')[0]) < 24)
     throw new Error('Owner setup requires Node.js 24 or newer and GitHub CLI.');
   const flags = process.argv.slice(2);
-  if (flags.some((flag) => !['--create', '--resume'].includes(flag)) || (flags.includes('--create') && flags.includes('--resume')))
+  if (
+    flags.some((flag) => !['--create', '--resume'].includes(flag)) ||
+    (flags.includes('--create') && flags.includes('--resume'))
+  )
     throw new Error('Usage: node setup.mjs [--create | --resume]');
   try {
     await ghJson(['api', 'user']);
   } catch {
     await execute('gh', [
-      'auth', 'login', '--hostname', 'github.com', '--git-protocol', 'https', '--web', '--clipboard',
+      'auth',
+      'login',
+      '--hostname',
+      'github.com',
+      '--git-protocol',
+      'https',
+      '--web',
+      '--clipboard',
     ]);
   }
   const membership = await ghJson(['api', 'user/memberships/orgs/workbench-soft']);
@@ -30,7 +40,13 @@ async function setup() {
   }
   const missing = await missingSecrets();
   const app = await existingApp();
-  const stage = nextStage({ ready: false, missing, app, create: flags.includes('--create'), resume: flags.includes('--resume') });
+  const stage = nextStage({
+    ready: false,
+    missing,
+    app,
+    create: flags.includes('--create'),
+    resume: flags.includes('--resume'),
+  });
   if (stage === 'inspect') return inspectApps();
   if (stage === 'recover') await recoverSecrets(missing, app);
   if (stage === 'create') {
@@ -57,6 +73,6 @@ async function setup() {
 }
 setup().catch((error) => {
   console.error(error instanceof Error ? error.message : 'Owner setup failed.');
-  console.error('Run the same setup command again to resume. Do not create or delete another App.');
+  console.error('After correcting the issue, rerun setup without --create to resume safely.');
   process.exitCode = 1;
 });
