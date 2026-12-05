@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { membershipResponse } from '../../worker/machine-member-admission.ts';
+import { privateMembershipResponse } from '../../worker/machine-private-admission.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
 import type { AdmissionSocket } from '../../worker/machine-peer-admission.ts';
@@ -43,6 +44,20 @@ describe('Kinetic membership quota preflight', () => {
     expect(response.status).toBe(429);
     expect(await response.text()).toBe('Room participant limit reached.');
     expect(await members.roster()).toEqual([]);
+  });
+
+  it('applies the same per-member socket limit to private rooms', async () => {
+    const members = setup();
+    const owner = await members.issue('owner');
+    const peers = { sockets: () => [socket(owner.member), socket(owner.member)] };
+    const url = origin + '/games/ws/machine-private/' + 'c'.repeat(24) + '/membership';
+    const request = new Request(url, {
+      method: 'POST',
+      headers: { Origin: origin, Cookie: 'kinetic_member_v1=' + owner.token },
+    });
+    const response = await privateMembershipResponse(request, members, peers);
+    expect(response.status).toBe(429);
+    expect(await response.text()).toBe('This participant already has two active room connections.');
   });
 
   it('rejects a third tab before opening another WebSocket for the same participant', async () => {
