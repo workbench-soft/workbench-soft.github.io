@@ -32,6 +32,6 @@ export async function privateMembershipResponse(
   if (request.method !== 'POST') return denied();
   const member = await privateMember(request, members);
   if (!member) return denied();
-  return peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
-    Response.json(member, { headers: { 'Cache-Control': 'no-store' } });
+  const full = peerAdmissionResponse(peerAdmission(peers.sockets(), member));
+  return full ?? Response.json(member, { headers: { 'Cache-Control': 'no-store' } });
 }
