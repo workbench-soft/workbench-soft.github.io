@@ -2,8 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { initialPropertyButtons } from '../../../public/paint/modules/property-button-schema.js';
 import { PaintProperties } from './PaintProperties';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('Paint property button schema', () => {
+  it('is accessible', async () => {
+    const document = renderDocument(renderToStaticMarkup(<PaintProperties />));
+    await expect(document.body).toBeAccessible();
+  });
+
   it('renders every command exactly once in the initial React shell', () => {
     const html = renderToStaticMarkup(<PaintProperties />);
     const buttons = initialPropertyButtons();

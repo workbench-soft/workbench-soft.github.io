@@ -4,8 +4,19 @@ import { SharedProjectPanel } from '../ui/SharedProjectPanel';
 import { SharedProjectStatus } from '../ui/SharedProjectStatus';
 import { getEditorStatus } from './editor-status';
 import { normalizeEditorStatus } from './editor-status-model';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('shared project presentation', () => {
+  it('is accessible', async () => {
+    const state = normalizeEditorStatus({ projectName: 'Artwork', role: 'viewer', connection: 'connected' });
+    const port = { ...getEditorStatus(new EventTarget()), leave: vi.fn(), exportProject: vi.fn() };
+    const document = renderDocument(renderToStaticMarkup(<SharedProjectPanel state={state} port={port} />));
+    await expect(document.body).toBeAccessible();
+    const error = normalizeEditorStatus({ role: 'editor', error: 'access', pendingOperations: 1 });
+    const blocked = renderDocument(renderToStaticMarkup(<SharedProjectPanel state={error} port={port} />));
+    await expect(blocked.body).toBeAccessible();
+  });
+
   it('leaves the local header unchanged without a shared attachment', () => {
     expect(renderToStaticMarkup(<SharedProjectStatus target={new EventTarget()} />)).toBe('');
   });

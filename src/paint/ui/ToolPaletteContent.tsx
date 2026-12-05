@@ -12,6 +12,10 @@ type ButtonProps = {
 export function ToolPaletteButton({ item, active, sampling = false, run }: ButtonProps) {
   const shortcut = toolShortcut(item.id);
   const upscale = item.id === 'upscale';
+  const label =
+    item.label +
+    (shortcut && item.id !== 'inpaint' ? ' ' + shortcut : '') +
+    (item.id.endsWith('Select') ? ' selection' : '');
   return (
     <button
       type="button"
@@ -20,14 +24,19 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
       data-paint-react={run ? '' : undefined}
       data-sampling={item.id === 'clone' ? String(sampling) : undefined}
       aria-pressed={upscale ? undefined : active}
-      aria-label={item.title}
+      aria-label={label}
       aria-keyshortcuts={shortcut}
       title={item.title}
       onClick={run ? (event) => run(event.detail > 0) : undefined}
     >
       <item.icon aria-hidden="true" strokeWidth={1.6} />
       <span>{item.label}</span>
-      {shortcut && item.id !== 'inpaint' && <kbd>{shortcut}</kbd>}
+      {shortcut && item.id !== 'inpaint' && (
+        <>
+          {' '}
+          <kbd>{shortcut}</kbd>
+        </>
+      )}
     </button>
   );
 }

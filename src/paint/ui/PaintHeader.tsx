@@ -21,7 +21,7 @@ export function PaintHeaderContents({
 }: Props) {
   return (
     <>
-      <a className="brand" href="/" aria-label="Workbench Soft home">
+      <a className="brand" href="/" title="Workbench Soft home">
         <img src="/paint/icon.svg" alt="" width={34} height={34} />
         <span>
           <small>WORKBENCH SOFT</small>

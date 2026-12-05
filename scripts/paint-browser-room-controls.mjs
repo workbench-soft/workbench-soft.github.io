@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { verifyRoomConsent } from './paint-browser-room-consent.mjs';
 import { verifyRoomManagement } from './paint-browser-room-management.mjs';
@@ -34,7 +34,9 @@ export async function verifyRoomControls(browser) {
     });
     await page.addScriptTag({ content: result.outputFiles[0].text });
     await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
-    await page.getByRole('link', { name: 'Workbench Soft home' }).waitFor();
+    const home = page.getByRole('link', { name: /^WORKBENCH SOFT\s+Paint\s*\/\s*Studio$/i });
+    await home.waitFor();
+    assert.equal(await home.getAttribute('href'), '/');
     assert.equal(await page.getByRole('button', { name: 'Share', exact: true }).count(), 0);
     await page.evaluate(() => window.paintRoomControls.attach());
     await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
@@ -49,6 +51,14 @@ export async function verifyRoomControls(browser) {
     console.log(
       'Shared-room UI: consent, stale preview, owner permissions, revocation, cached recovery, focus and accessibility passed (injected test capability; no service claim)',
     );
+  } catch (error) {
+    try {
+      await mkdir('artifacts/paint-accessibility', { recursive: true });
+      await page.screenshot({ path: 'artifacts/paint-accessibility/room-controls-failure.png' });
+    } catch (captureError) {
+      throw new AggregateError([error, captureError], 'Room controls failed and evidence could not be saved');
+    }
+    throw error;
   } finally {
     await page.close();
   }

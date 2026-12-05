@@ -8,8 +8,15 @@ import { SharedUploadPreview } from '../ui/SharedUploadPreview';
 import { SharedRecoveryRows } from '../ui/SharedRecoveryRows';
 import { SharedInviteLink } from '../ui/SharedInviteLink';
 import { roomPreview, sharedRoomFixture } from './shared-room-fixture';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('shared-room accessible presentation', () => {
+  it('is accessible', async () => {
+    const document = renderDocument(
+      renderToStaticMarkup(<ShareProjectForm port={sharedRoomFixture()} busy={false} close={vi.fn()} />),
+    );
+    await expect(document.body).toBeAccessible();
+  });
   it('keeps ordinary local markup unchanged and only gives owners management controls', () => {
     expect(renderToStaticMarkup(<SharedRoomControls target={new EventTarget()} />)).toBe('');
     const props = { port: sharedRoomFixture(), busy: false, dialog: null, open: vi.fn(), reconnect: vi.fn() };

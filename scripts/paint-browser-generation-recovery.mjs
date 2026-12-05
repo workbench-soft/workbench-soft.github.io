@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
-import { roomConfirmationKeyboard } from './paint-browser-room-focus.mjs';
+import { expectRoomFocus, roomConfirmationKeyboard } from './paint-browser-room-focus.mjs';
 
 export async function verifyGenerationRecovery(page) {
   await page.getByRole('button', { name: 'Saved shared projects' }).click();
@@ -36,6 +36,6 @@ export async function verifyGenerationRecovery(page) {
   assert.ok(await current.evaluate((element) => element.getBoundingClientRect().width <= innerWidth));
   await page.keyboard.press('Escape');
   await current.waitFor({ state: 'hidden' });
-  assert.equal(await versions.evaluate((element) => document.activeElement === element), true);
+  await expectRoomFocus(page, versions);
   await page.setViewportSize({ width: 1280, height: 900 });
 }

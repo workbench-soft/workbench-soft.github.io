@@ -4,8 +4,37 @@ import { SharedGenerationRows } from '../ui/SharedGenerationRows';
 import { SharedGenerationPanel } from '../ui/SharedGenerationPanel';
 import { SharedRoomButtons } from '../ui/SharedRoomButtons';
 import { retained, generationRenderPort as port } from './shared-generation-render-fixture';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('shared generation permission controls', () => {
+  it('is accessible', async () => {
+    const state = {
+      mode: 'shared' as const,
+      busy: false,
+      role: 'owner' as const,
+      documentVersion: 2 as const,
+      epoch: 2,
+    };
+    const document = renderDocument(
+      renderToStaticMarkup(<SharedGenerationPanel port={port()} state={state} busy={false} close={vi.fn()} />),
+    );
+    await expect(document.body).toBeAccessible();
+    for (const role of ['owner', 'editor', 'viewer'] as const) {
+      const rows = renderDocument(
+        renderToStaticMarkup(
+          <SharedGenerationRows
+            items={[retained]}
+            port={port()}
+            state={{ ...state, role, canReplaceGeneration: true }}
+            busy={false}
+            act={vi.fn()}
+          />,
+        ),
+      );
+      await expect(rows.body).toBeAccessible();
+    }
+  });
+
   it('limits replacement and retirement controls to authorized roles', () => {
     const capability = port();
     const render = (role: 'owner' | 'editor' | 'viewer') =>

@@ -2,8 +2,33 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { SharedRecoveryRows } from '../ui/SharedRecoveryRows';
 import { generationRenderPort as port } from './shared-generation-render-fixture';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('explicit generation recovery choices', () => {
+  it('is accessible', async () => {
+    const document = renderDocument(
+      renderToStaticMarkup(
+        <SharedRecoveryRows
+          port={port()}
+          busy={false}
+          open={vi.fn()}
+          forget={vi.fn()}
+          items={[
+            {
+              id: 'saved',
+              projectName: 'Drawing',
+              pendingOperations: 2,
+              reason: 'generation',
+              epoch: 1,
+              latestEpoch: 2,
+            },
+          ]}
+        />,
+      ),
+    );
+    await expect(document.body).toBeAccessible();
+  });
+
   it('keeps original and replacement exports separate and suppresses ordinary resume while a replacement exists', () => {
     const capability = {
       ...port(),

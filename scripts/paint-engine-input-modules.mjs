@@ -1,4 +1,5 @@
 export const inputModules = [
+  'layer-icon',
   'smart-request-queue',
   'gesture-queue',
   'axis-hover',

@@ -48,6 +48,7 @@ export async function resourceCancelRestart(page, fixture, before, audit, worker
   await page.keyboard.press('Enter');
   await waitResourceCondition(() => closed, 'Cancelling inference terminates its worker.');
   await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement?.id === 'upscale');
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'upscale');
   assert.deepEqual(await resourceArtwork(page), before, 'Cancellation preserves artwork and history.');
   fixture.configure('success', true);
