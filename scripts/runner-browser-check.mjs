@@ -73,7 +73,10 @@ try {
         const cost = await page.evaluate(() => ({
           dcl: Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? 0),
           requests: performance.getEntriesByType('resource').length,
-          scriptBytes: performance.getEntriesByType('resource').filter((entry) => entry.name.endsWith('.js')).reduce((sum, entry) => sum + entry.transferSize, 0),
+          scriptBytes: performance
+            .getEntriesByType('resource')
+            .filter((entry) => entry.name.endsWith('.js'))
+            .reduce((sum, entry) => sum + entry.transferSize, 0),
         }));
         console.log(`${lang} runner page: DCL ${cost.dcl}ms, ${cost.requests} resources, ${cost.scriptBytes} JS bytes`);
         const violations = await page.evaluate(async () =>
