@@ -53,8 +53,10 @@ must be tested and refined with real reference photographs before claiming P25.4
 Permanent 100-physical-line feature guards cover all new engine and test modules.
 Four independent Vitest suites cover parameter admission, exact neutral pixels,
 alpha/mask/reused buffers, offline Auto confidence and repeatability, and visible
-signed changes. Local TypeScript compilation and deterministic smoke passed.
-Hosted full checks, build and release evidence belong to the feature PR.
+signed changes. Repository CI runs the full formatter, strict type checks, Vitest suites and
+browser/build workflows; passing evidence must come from the feature PR, not an
+unverified local smoke claim. Hosted full checks, release evidence and deployment
+remain required.
 
 Next: a real React panel with manual sliders, preview/cancel/apply and changed
 values; non-destructive layer and portable/recovery persistence; shared-room
