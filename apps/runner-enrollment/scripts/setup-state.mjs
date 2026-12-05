@@ -44,7 +44,8 @@ export async function existingApp(query = ghJson) {
     !Number.isSafeInteger(app.id) ||
     app.id <= 0 ||
     !/^[A-Za-z0-9_.-]+$/.test(app.client_id ?? '')
-  ) throw new Error('Unexpected App identity. Check organization App settings; nothing was changed.');
+  )
+    throw new Error('Unexpected App identity. Check organization App settings; nothing was changed.');
   return app;
 }
 
@@ -80,5 +81,5 @@ export async function recoverSecrets(missing, app, actions = { execute, openBrow
 export async function inspectApps(open = openBrowser) {
   console.log(`Check ${appSettings} for Workbench Soft Runner Enrollment.`);
   await open(appSettings).catch(() => undefined);
-  throw new Error('If the App exists, recover its credentials. Only if no App exists, rerun with --create.');
+  throw new Error('If the App exists, rerun with --resume to recover credentials. Only if no App exists, use --create.');
 }
