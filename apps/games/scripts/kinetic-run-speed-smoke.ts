@@ -13,14 +13,14 @@ export async function measuredRunRate(watch: RunWatch, speed: RunSpeed) {
   await until(() => watch.frames.slice(start).some((frame) => frame.controlRev === epoch), 'A running frame arrives');
   const first = watch.frames.slice(start).find((frame) => frame.controlRev === epoch)!;
   await until(
-    () => watch.frames.at(-1)!.elapsedMs - first.elapsedMs >= 900,
+    () => watch.frames.at(-1)!.elapsedMs - first.elapsedMs >= 1800,
     'A bounded interval measures the selected rate',
   );
   const last = watch.frames.at(-1)!;
   const elapsedMs = last.elapsedMs - first.elapsedMs,
     ticks = last.tick - first.tick;
   assert.equal(last.controlRev, epoch);
-  assert.ok(Math.abs(ticks - (elapsedMs * 60 * speed) / 1000) <= 2, JSON.stringify({ speed, elapsedMs, ticks }));
+  assert.ok(Math.abs(ticks - (elapsedMs * 60 * speed) / 1000) <= 3, JSON.stringify({ speed, elapsedMs, ticks }));
   return { speed, elapsedMs, ticks };
 }
 export async function runSpeedSmoke(a: Page, b: Page, watches: RunWatch[]) {
