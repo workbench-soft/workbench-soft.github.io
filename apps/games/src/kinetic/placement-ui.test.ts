@@ -8,6 +8,7 @@ import { observeEditSettlement } from './edit-settlement.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
+import { closeCompactPanels } from './panel-ui.ts';
 
 vi.mock('preact', async (original) => ({
   ...(await original<typeof import('preact')>()),
@@ -15,6 +16,7 @@ vi.mock('preact', async (original) => ({
 }));
 vi.mock('./dom.ts', () => ({ el: () => ({}) }));
 vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>(), setTool: vi.fn<() => void>() }));
+vi.mock('./panel-ui.ts', () => ({ closeCompactPanels: vi.fn<(focusCanvas?: boolean) => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./edit-settlement.ts', () => ({ observeEditSettlement: vi.fn<() => () => void>(() => () => {}) }));
 vi.mock('./visible-scene-centre.ts', () => ({ visibleSceneCentre: () => ({ x: 480, y: 220 }) }));
@@ -76,9 +78,11 @@ describe('Placement Preact island', () => {
     updatePlacement(s);
     stale.onCancel();
     expect(setTool).not.toHaveBeenCalled();
+    expect(closeCompactPanels).not.toHaveBeenCalled();
     expect(s.board.focus).not.toHaveBeenCalled();
     props().onCancel();
     expect(setTool).toHaveBeenCalledWith(s, 'select');
+    expect(closeCompactPanels).toHaveBeenCalledExactlyOnceWith(true);
     expect(s.board.focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
   });
 });
