@@ -39,10 +39,10 @@ export function ReplayControls({
         <button type="button" onClick={() => player?.seek(0)}>
           Start
         </button>
-        <button type="button" aria-label="Previous preview sample" onClick={() => player?.seek(tick - 4)}>
+        <button type="button" aria-label="−4 ticks, previous preview sample" onClick={() => player?.seek(tick - 4)}>
           −4 ticks
         </button>
-        <button type="button" aria-label="Next preview sample" onClick={() => player?.seek(tick + 4)}>
+        <button type="button" aria-label="+4 ticks, next preview sample" onClick={() => player?.seek(tick + 4)}>
           +4 ticks
         </button>
         <label>
