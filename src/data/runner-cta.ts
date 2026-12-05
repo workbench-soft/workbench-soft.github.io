@@ -47,13 +47,15 @@ export const runnerText: Record<Lang, RunnerText> = {
   ja: {
     title: '新しいパソコンに CI ランナーを追加',
     detail: 'Windows または Mac をコマンド1つと GitHub ログインで設定できます。',
-    restriction: 'ランナーを登録できるのは Workbench Soft 組織の有効なメンバーだけです。事前にオーナーが登録を有効にする必要があります。',
+    restriction:
+      'ランナーを登録できるのは Workbench Soft 組織の有効なメンバーだけです。事前にオーナーが登録を有効にする必要があります。',
     link: '設定ガイドを見る',
   },
   ko: {
     title: '새 컴퓨터에 CI 러너 추가',
     detail: '명령어 하나와 GitHub 로그인으로 Windows 또는 Mac을 설정하세요.',
-    restriction: 'Workbench Soft 조직의 활성 멤버만 러너를 등록할 수 있습니다. 먼저 조직 소유자가 등록을 활성화해야 합니다.',
+    restriction:
+      'Workbench Soft 조직의 활성 멤버만 러너를 등록할 수 있습니다. 먼저 조직 소유자가 등록을 활성화해야 합니다.',
     link: '설정 안내 보기',
   },
   nb: {
