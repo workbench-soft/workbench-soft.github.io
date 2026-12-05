@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import type { Page, Request, Response, WebSocket } from 'playwright';
 
 const membership = (request: Request) => new URL(request.url()).pathname.endsWith('/membership');
@@ -51,11 +52,15 @@ export async function openConnected(page: Page, url: string) {
       .evaluate(() => document.getElementById('status')?.textContent ?? 'missing')
       .catch(() => 'unavailable');
     const marker = await page.request
-      .get(new URL('/games/kinetic/release.json', url).href, { timeout: 3000, headers: { 'Cache-Control': 'no-cache' } })
+      .get(new URL('/games/kinetic/release.json', url).href, {
+        timeout: 3000,
+        headers: { 'Cache-Control': 'no-cache' },
+      })
       .then(async (reply) => (reply.ok() ? ((await reply.json()) as { commit?: unknown }).commit : null))
       .catch(() => null);
     const release = typeof marker === 'string' && /^[a-f0-9]{40}$/.test(marker) ? marker : null;
-    console.error(JSON.stringify({ check: 'kinetic-connection', release, status, events, failure: await firstFailure }));
+    const failure = await Promise.race([firstFailure, delay(2000, null, { ref: false })]);
+    console.error(JSON.stringify({ check: 'kinetic-connection', release, status, events, failure }));
     throw cause;
   } finally {
     page.off('response', response);
