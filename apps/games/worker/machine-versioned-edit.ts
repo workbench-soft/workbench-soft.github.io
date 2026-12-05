@@ -3,6 +3,7 @@ import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
+import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
 import { matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 
@@ -20,6 +21,7 @@ export async function versionedRoomEdit(
     reason,
   });
   const authenticated =
+    envelope.edit.t === ARRANGE_PARTS ||
     envelope.edit.t === TRANSLATE_PARTS ||
     isHistoryType(envelope.edit.t) ||
     isFragmentType(envelope.edit.t) ||

@@ -109,6 +109,8 @@ const arch: Arch = {
       'Et PowerShell-skript kjører fra en midlertidig kopi og flytter mappen. Så retter det hvert sted som nevner den gamle stien, fra worktree-lenker til planlagte oppgaver.',
     'Sync the repos':
       'Et Node-skript kloner hvert repo fra JSON-listen som mappen mangler. Resten henter det med git, 8 om gangen.',
+    'Agent context':
+      'Oppgaven sjekker konteksten i valgte repoer. Den melder om manglende regler og ferdigheter uten å endre innstillinger.',
   },
 };
 

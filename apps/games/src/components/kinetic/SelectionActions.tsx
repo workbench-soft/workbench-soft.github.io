@@ -55,8 +55,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
       </div>
       <p id="selection-copy-note">{model.copyNote}</p>
       <p id="selection-edit-note">
-        {model.editReason ||
-          'Paste adds the copied selection at the visible scene centre. Delete removes selected parts and their connections.'}
+        {model.editReason || 'Paste adds the copied selection at the visible scene centre.'}
       </p>
       <p id="selection-duplicate-note">
         <span id="group-duplicate-note">

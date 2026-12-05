@@ -1,0 +1,85 @@
+#replay-dialog {
+  color: #edf1f7;
+  background: #192430;
+  border: 1px solid #70859a;
+  border-radius: 18px;
+  width: min(960px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px #0008;
+}
+#replay-dialog::backdrop {
+  background: #081019dd;
+}
+.replay-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.replay-heading h2 {
+  margin: 4px 0 12px;
+  font-size: clamp(20px, 3vw, 30px);
+  letter-spacing: -0.03em;
+}
+.replay-heading .eyebrow {
+  color: #a9f3ba;
+  margin: 0;
+  font-size: 11px;
+}
+#replay-dialog p {
+  color: #b9c9d8;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#replay-dialog button,
+#replay-dialog summary,
+#replay-dialog select,
+#replay-dialog input {
+  min-height: 44px;
+}
+#replay-dialog button {
+  white-space: normal;
+}
+#replay-close {
+  flex: 0 0 auto;
+}
+.replay-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+#replay-dialog label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#replay-dialog input,
+#replay-dialog select {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #7d92a6;
+  border-radius: 8px;
+  background: #233343;
+  color: #edf1f7;
+  padding: 10px;
+  font: inherit;
+}
+.replay-import {
+  flex: 1 1 220px;
+}
+.replay-import input {
+  width: 100%;
+  font-size: 12px !important;
+}
+#replay-dialog :focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 3px;
+}
+#replay-dialog [role='alert'] {
+  color: #ffd0c8;
+}

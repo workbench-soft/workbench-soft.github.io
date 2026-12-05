@@ -7,7 +7,9 @@ moving selected parts together. It covers Shift selection, box selection,
 keyboard and touch alternatives, drag cancellation, shared-room conflicts and
 durable recovery. [Group duplication and deletion](kinetic-editor-group-actions.md)
 and [author-specific Undo/Redo](kinetic-editor-history.md) build on this selection.
-W07 remains partial for clipboard, alignment and the remaining simulation tools.
+[Atomic arrangement and rigid rotation](kinetic-editor-arrange.md) extend these
+controls. W07 remains partial for remaining endpoint and simulation tools and
+the complete project/device acceptance gates.
 
 ## Selecting parts
 
@@ -61,8 +63,10 @@ simulation before moving a group. Read-only selection remains available through
 the Inspector. Disabled movement controls explain the applicable restriction.
 
 Properties, signals and pose outputs describe the primary part. Precise numeric
-editing, rotation, settings and connection mutations require a single selected
-part. Duplicate and Delete now operate on the entire group through the
+editing, settings and connection mutations require a single selected part.
+The Arrange selection panel provides atomic alignment, distribution and rigid
+group rotation; R and Shift+R rotate a group together. Duplicate and Delete
+operate on the entire group through the
 [group-action controls](kinetic-editor-group-actions.md). Handlers recheck current selection,
 so keyboard shortcuts or stale callbacks cannot silently mutate only the primary
 member of a group. Choosing the Link tool returns to the primary part; the

@@ -10,6 +10,7 @@ import { setResetEvaluator } from './machine-set-reset.ts';
 import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 import { samplePulseButton } from './machine-button-pulse.ts';
+import { registerSignalInspection } from './machine-signal-inspection.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
 export function isPowered(items: Body[], model: Body) {
@@ -26,6 +27,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   const pending = new Map<string, number>();
   const evaluateStateful = statefulEvaluator();
   let tick = 0;
+  registerSignalInspection(items, () => ({ tick, pending }));
   trackSignalSensors(world, entries, active, history);
   return () => {
     tick++;
