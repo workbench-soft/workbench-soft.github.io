@@ -11,6 +11,7 @@ import { observeEditSettlement } from './edit-settlement.ts';
 import { settlePlacement } from './placement-confirmation.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
+import { closeCompactPanels } from './panel-ui.ts';
 import { visibleSceneCentre } from './visible-scene-centre.ts';
 
 const bound = new WeakSet<EditorState>();
@@ -70,6 +71,7 @@ export function updatePlacement(s: EditorState) {
       onCancel: () => {
         if (!current()) return;
         setTool(s, 'select');
+        closeCompactPanels(true);
         s.board.focus({ preventScroll: true });
       },
     }),
