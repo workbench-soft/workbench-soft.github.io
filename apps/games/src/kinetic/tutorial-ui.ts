@@ -12,6 +12,7 @@ export function mountTutorial(s: EditorState, learn: boolean) {
   const root = document.getElementById('tutorial-root');
   if (!root) throw new Error('Tutorial surface unavailable.');
   let request = 0;
+  let revision = 0;
   let ready = false;
   let suspended = false;
   let camera: ReturnType<typeof bindTutorialCamera> | undefined;
@@ -19,7 +20,8 @@ export function mountTutorial(s: EditorState, learn: boolean) {
     if (!ready || suspended) return;
     updateTutorialLibrary(session.record, s.room);
     camera?.update();
-    render(h(TutorialApp, { session, request }), root);
+    // Session fields mutate in place; Signals must see a changed prop for each notified view.
+    render(h(TutorialApp, { session, request, revision: ++revision }), root);
   };
   let session = new TutorialSession(s, learn, show);
   ready = true;

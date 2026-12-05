@@ -9,7 +9,9 @@ import { tutorialRecovery } from '../../kinetic/tutorial-guidance.ts';
 import { tutorialGuidanceCopy } from '../../kinetic/tutorial-guidance-copy.ts';
 import { useTutorialFocus } from '../../kinetic/tutorial-focus.ts';
 
-export function TutorialApp({ session, request }: { session: TutorialSession; request: number }) {
+type Props = { session: TutorialSession; request: number; revision: number };
+
+export function TutorialApp({ session, request }: Props) {
   const copy = tutorialCopy(session.language);
   const record = session.record;
   const guidance = tutorialGuidanceCopy(session.language);
