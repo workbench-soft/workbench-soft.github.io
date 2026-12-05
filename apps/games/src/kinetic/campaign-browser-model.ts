@@ -1,4 +1,4 @@
-import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
+import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
 import type { CampaignMission } from '../shared/machine-curated-types.ts';
 
 export type CampaignFilters = {
@@ -30,3 +30,15 @@ export function filteredCampaign(filters: CampaignFilters, completed: ReadonlySe
 
 export const recommendedMission = (completed: ReadonlySet<number>) =>
   CURATED_CAMPAIGN.find((mission) => !completed.has(mission.id));
+
+export function campaignChapterProgress(completed: ReadonlySet<number>) {
+  return CAMPAIGN_CHAPTERS.map((chapter) => {
+    const missions = CURATED_CAMPAIGN.filter((mission) => mission.chapter === chapter.id);
+    return {
+      id: chapter.id,
+      title: chapter.title,
+      total: missions.length,
+      done: missions.filter((mission) => completed.has(mission.id)).length,
+    };
+  });
+}
