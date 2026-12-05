@@ -8,7 +8,9 @@ these permissions and never run the owner wizard.
 
 Use Node.js 24 or newer and GitHub CLI. The wizard opens GitHub login when needed.
 Run `node apps/runner-enrollment/scripts/setup.mjs` from a current website checkout.
-In the browser, create the proposed organization App and install it in
+Setup first checks production readiness and saved credentials. For the first
+installation only, check the organization App settings and rerun with `--create`
+if no enrollment App exists. Approve the proposed App and installation in
 `workbench-soft`. Its permissions are `Members: read` and `Self-hosted runners: write`.
 No repository content permission is requested. The callback URL is fixed to
 `https://runners.workbench-soft.com/oauth/callback`; webhooks are disabled.
@@ -39,22 +41,43 @@ GitHub's standard RSA PKCS1 and PKCS8 private-key formats are both supported.
 
 ## If the wizard is interrupted
 
-After the terminal confirms that credentials were saved, finish installing the
-App from [organization App settings](https://github.com/organizations/workbench-soft/settings/apps).
-Then retry deployment without creating another App:
+Run the same command again, without deleting or recreating the App:
 
 ```sh
-node apps/runner-enrollment/scripts/setup.mjs --resume
+node apps/runner-enrollment/scripts/setup.mjs
 ```
 
-This reruns verified deployment and checks the matching workflow run and readiness.
-If interruption occurred before all four secrets were saved, finish configuring
-the same App manually from organization App settings: use its App ID and client
-ID, generate a new client secret and private key, and replace all four Actions
-secrets. Revoke unused keys and delete an abandoned App only after confirming
-that no installation depends on it. Never paste key material into issues or logs.
+The wizard skips ready production, discovers existing secret names, reuses an
+installed App and attaches to an active owner deployment. When all four secrets
+are present it resumes without creating an App. `--resume` is still supported.
+
+GitHub cannot return an existing private key or client secret through the API.
+If setup stopped before all four secrets were saved, the wizard reports the
+missing names and opens [organization App settings](https://github.com/organizations/workbench-soft/settings/apps).
+Use the **existing** Workbench Soft Runner Enrollment App; save missing
+credentials in [repository Actions secrets](https://github.com/workbench-soft/workbench-soft.github.io/settings/secrets/actions).
+If the App is visible through the API, missing App and client IDs are filled in.
+Generate missing private credentials in GitHub only if needed. Do not revoke
+working keys or overwrite saved secrets just to retry. If the App is private and
+not visible to the API, use `--resume` to enter recovery without creating an App.
+
+GitHub Actions secrets are write-only. If all four names exist but credentials
+are stale or refer to different Apps, check the deployment logs and repair
+the values for the same App explicitly. Never paste keys into issues or logs.
+
+A missing local setup file usually means the checkout predates this feature.
+Use a fresh checkout of website `main` (a sparse checkout of
+`apps/runner-enrollment` also works). No package installation is needed for the
+owner wizard; it needs Node.js 24 or newer and GitHub CLI.
 
 ## When readiness stays false
+
+The deployment first checks the actual credentials, signed App identity,
+organization installation and permissions, installation token, and private-only
+Default runner group. Read the failed preflight step in the Actions log: it
+identifies the specific setting to repair, without printing credentials or API
+response bodies. A preflight failure does not redeploy the Worker or replace
+its secrets. Rerun the same setup command after repairing the existing App.
 
 Check that the App is installed in `workbench-soft` with both requested permissions,
 the four credentials refer to that same App, and the Default runner group has
