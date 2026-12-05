@@ -1,10 +1,8 @@
 // Generated from src/paint/engine/recovery-raster-storage.ts. Do not edit directly.
 const maxBytes = 64 * 1024 * 1024;
-
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
-
 async function mapRasters(project, transform) {
   if (!isRecord(project) || !Array.isArray(project.layers)) return project;
   const layers = [];
@@ -20,7 +18,6 @@ async function mapRasters(project, transform) {
   }
   return { ...project, layers };
 }
-
 async function bufferRecord(record) {
   const buffers = new WeakMap();
   const convert = async (png) => {
@@ -41,7 +38,6 @@ async function bufferRecord(record) {
   for (const entry of record.redo) redo.push(await mapRasters(entry, convert));
   return { ...record, project, baseline, undo, redo };
 }
-
 function blobStorageFailure(error) {
   return (
     (error instanceof Error || error instanceof DOMException) &&
@@ -49,7 +45,6 @@ function blobStorageFailure(error) {
     error.message.includes('Error preparing Blob/File data to be stored in object store')
   );
 }
-
 export function createRecoveryWriter(write) {
   let useBuffers = false;
   return async (record) => {
@@ -65,9 +60,7 @@ export function createRecoveryWriter(write) {
     return result;
   };
 }
-
 const restored = new WeakMap();
-
 export function restoreRecoveryRasters(project, operation) {
   let blobs = restored.get(operation);
   if (!blobs) {

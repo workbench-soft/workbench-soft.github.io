@@ -16,7 +16,6 @@ function boxPass(input, output, width, height, radius, vertical) {
     }
   }
 }
-
 export function featherCoverage(data, width, height, radius) {
   if (radius <= 0 || !width || !height) return;
   radius = Math.min(64, Math.max(1, Math.round(radius)));
@@ -30,7 +29,6 @@ export function featherCoverage(data, width, height, radius) {
   }
   for (let i = 0; i < count; i++) data[i * 4 + 3] = Math.round((data[i * 4 + 3] * a[i]) / 255);
 }
-
 let nativeBlur;
 function hasNativeBlur() {
   if (nativeBlur !== undefined) return nativeBlur;
@@ -47,7 +45,6 @@ function hasNativeBlur() {
   nativeBlur = center > 0 && center < 255 && neighbour > 0;
   return nativeBlur;
 }
-
 export function featherMask(mask, radius) {
   if (radius <= 0) return mask;
   const result = document.createElement('canvas');
