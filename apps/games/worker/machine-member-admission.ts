@@ -1,5 +1,5 @@
 import { memberCookie, memberCookieHeader, membershipOrigin } from './machine-member-cookie.ts';
-import { MEMBER_LIMIT } from './machine-member-capability.ts';
+import { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { AdmissionPeers } from './machine-peer-admission.ts';
 import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
@@ -22,12 +22,12 @@ export async function membershipResponse(
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
   if (full) return full;
   // Public legacy rooms have no established owner. Joining never grants ownership.
-  if ((await members.roster()).length >= MEMBER_LIMIT) {
+  if ((await members.roster()).length >= PARTICIPANT_LIMIT) {
     return new Response('Room membership limit reached', { status: 429, headers });
   }
   let issued: Awaited<ReturnType<RoomMembers['issue']>>;
   try {
-    issued = await members.issue('editor');
+    issued = await members.issue('editor', undefined, PARTICIPANT_LIMIT);
   } catch (error) {
     if (error instanceof Error && error.message === 'Kinetic room membership limit reached')
       return new Response('Room membership limit reached', { status: 429, headers });

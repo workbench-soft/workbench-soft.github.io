@@ -1,4 +1,5 @@
 import type { Participant } from '../src/shared/machine-participant.ts';
+export { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
 
 export type AdmissionSocket = {
   readyState: number;
@@ -7,7 +8,6 @@ export type AdmissionSocket = {
 export type AdmissionPeers = { sockets(): readonly AdmissionSocket[] };
 type Attachment = { member?: Participant; revoked?: boolean };
 
-export const PARTICIPANT_LIMIT = 12;
 export const ROOM_SOCKET_LIMIT = 12;
 export const MEMBER_SOCKET_LIMIT = 2;
 export type AdmissionLimit = 'participant-limit' | 'socket-limit' | 'member-socket-limit';

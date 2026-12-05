@@ -58,6 +58,7 @@ describe('Kinetic membership quota preflight', () => {
     expect(rejected[0].headers.get('Cache-Control')).toBe('no-store');
     expect(await rejected[0].text()).toBe('Room membership limit reached');
     expect(await members.roster()).toHaveLength(12);
+    expect(responses.every((response) => response.headers.get('Cache-Control') === 'no-store')).toBe(true);
   });
 
   it('applies the same per-member socket limit to private rooms', async () => {

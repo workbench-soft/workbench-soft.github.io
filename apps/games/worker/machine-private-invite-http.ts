@@ -30,7 +30,14 @@ export async function joinPrivateRoom(
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
   if (full) return full;
   const { invite } = await readPrivateBody(request);
-  const issued = await invites.redeem(invite);
+  let issued;
+  try {
+    issued = await invites.redeem(invite);
+  } catch (error) {
+    if (error instanceof Error && error.message === 'Kinetic room membership limit reached')
+      return new Response('Room participant limit reached.', { status: 429, headers: noStore });
+    throw error;
+  }
   if (!issued) return denied();
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
   const headers = new Headers(noStore);
