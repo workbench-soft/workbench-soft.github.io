@@ -7,6 +7,7 @@ import { acceptRunFrame } from './run-control-state.ts';
 import { syncRunOutbox } from './run-outbox-ui.ts';
 import { updateRunClock } from './run-clock-ui.ts';
 import { readSoundFrame } from './sound-frame.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (msg.t === 'frame') {
@@ -18,6 +19,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
     if (changed) {
       s.signals = new Set(signals);
       updateSignalStatus(s);
+      updateTutorial(s);
     }
     for (const [id, x, y, a] of msg.live) {
       const p = s.targets.get(id);

@@ -1,9 +1,7 @@
 import { locales, names, tags, type Lang } from '../../../src/i18n/locales.ts';
 import { apps } from './apps.ts';
 import { catalogs } from './i18n/index.ts';
-
-const escape = (value: string) =>
-  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+import { escape } from './html.ts';
 
 const STYLE = `
 body{font:16px/1.5 system-ui,'Segoe UI',sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f;background:#fafafa}
@@ -25,7 +23,7 @@ export function page(lang: Lang, email: string): string {
       (app) => `<article>
 <h2>${escape(app.name)}</h2>
 <p>${escape(app.about[lang])}</p>
-<p><a class="download" href="download/${app.id}?lang=${lang}" download>${escape(t.download)}</a></p>
+<p><a class="download" href="download/${app.id}?lang=${lang}">${escape(t.download)} ${escape(app.name)}</a></p>
 <h3>${escape(t.install)}</h3>
 <ol>${app.steps[lang].map((s) => `<li>${escape(s)}</li>`).join('')}</ol>
 </article>`,
