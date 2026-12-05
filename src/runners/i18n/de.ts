@@ -35,8 +35,8 @@ export default {
   ],
   notesTitle: 'Vor dem Start',
   notes: [
-    'Verwende einen vertrauenswürdigen Computer mit 20 GiB freiem Platz auf dem Mac oder 35 GiB unter Windows. Der erste Download umfasst mehrere Gigabyte. Administratorrechte können nötig sein.',
-    'Das Setup installiert Git, GitHub CLI, mise, Node.js, Python, Rust, Java, Build-Werkzeuge und Android SDK. Jeder Runner verarbeitet einen Job gleichzeitig.',
+    'Lite benötigt 8 GiB freien Speicherplatz auf Windows oder Mac, ohne Android und schwere Build-Tools. Ab 20 GiB auf Mac oder 35 GiB auf Windows installiert derselbe Befehl Full.',
+    'Lite-Runner erhalten eigene Job-Labels. Nach dem Freigeben von Speicherplatz denselben Befehl erneut ausführen: Die Tools werden ergänzt und derselbe Runner ohne erneute Anmeldung auf Full umgestellt.',
   ],
   faq: [
     [
