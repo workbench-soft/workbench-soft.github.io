@@ -39,11 +39,15 @@ export async function nativePlacementPreview(page: Page, watch: HistoryWatch, la
   await auditAccessibility(page, label + '-placement');
   await nativeTabTo(page, '#placement-cancel');
   targets.cancel = await accessibleTarget(page, '#placement-cancel', 44);
+  const compact = (await page.locator('.studio-layout').getAttribute('data-layout')) === 'compact';
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#placement-angle').count(), 0);
+  assert.equal(await page.locator('#inspector-panel').isVisible(), !compact);
+  assert.equal(await page.locator('#board').isVisible(), true);
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   assert.equal(watch.commands.length, commandCount, 'Preview controls and cancellation send no scene edit');
   assert.equal(historyState(watch).rev, before.rev);
   assert.deepEqual(historyState(watch).design, before.design);
   accessibilityObservations.push({ check: 'native-placement-angle-and-cancellation', label, targets });
+  if (compact) await nativeOpenPanel(page, 'inspector');
 }
