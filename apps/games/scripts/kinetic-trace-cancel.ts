@@ -9,6 +9,10 @@ import { closeTrace, openTrace, traceCapture, traceShot } from './kinetic-trace-
 
 export async function traceCancel(host: Page, viewer: Page, watches: TraceWatch[], faults: TraceFaults) {
   const original = traceStamp(watches);
+  // The Worker admits one replay capture per peer every two seconds, including cancelled captures.
+  // Wait after the preceding server response before exercising the next distinct transport fault.
+  const waitForCaptureQuota = () => viewer.waitForTimeout(2100);
+  await waitForCaptureQuota();
   faults.holdResponse = true;
   await viewer.locator('#replay-capture-current').click();
   await until(() => !!faults.held, 'The real capture response is held at the transport boundary');
@@ -17,6 +21,7 @@ export async function traceCancel(host: Page, viewer: Page, watches: TraceWatch[
   releaseTrace(faults);
   await viewer.waitForTimeout(350);
   assert.equal(await viewer.locator('#replay-play').count(), 0, 'Late captured data cannot revive a cancelled session');
+  await waitForCaptureQuota();
   faults.holdResponse = true;
   await viewer.locator('#replay-capture-current').click();
   await until(() => !!faults.held, 'Another real capture response is pending');
@@ -27,6 +32,7 @@ export async function traceCancel(host: Page, viewer: Page, watches: TraceWatch[
   await openTrace(viewer);
   assert.equal(await viewer.locator('#replay-play').count(), 0);
   traceUnchanged(watches, original);
+  await waitForCaptureQuota();
   faults.holdRequest = true;
   await viewer.locator('#replay-capture-current').click();
   await until(() => !!faults.held, 'The exact public capture request is held before server admission');
@@ -40,6 +46,7 @@ export async function traceCancel(host: Page, viewer: Page, watches: TraceWatch[
   );
   await traceShot(viewer, 'capture-conflict');
   assert.equal(await viewer.locator('#replay-play').count(), 0);
+  await waitForCaptureQuota();
   await traceCapture(viewer);
   traceUnchanged(watches, stepped);
 }
