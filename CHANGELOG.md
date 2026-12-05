@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Runner enrollment recovery** owner setup now checks readiness, saved credential
+  names, existing App installation and active deployment runs before taking action.
+  Interrupted setup resumes the existing App; creation requires explicit opt-in.
+
 - **Agent instructions across clients** Agent Skills, Archon and private skills now describe scoped context discovery and local setup in all nine project catalogs and matching architecture cards. Cloud sessions still need their own account setup and repository access.
 
 - **App discovery and recovery** adds the Apps link to the studio navigation,
