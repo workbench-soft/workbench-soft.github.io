@@ -4,6 +4,9 @@ import { ArrangePanel } from '../components/kinetic/ArrangePanel.tsx';
 import { arrangeState } from './arrange-test-support.ts';
 import { runClient } from './run-control-state.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
+import { updateLinkPicker } from './link-picker.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
 import { rotationHandle } from './rotation-handle.ts';
 import { beginRotationDrag, moveRotationDrag } from './rotation-drag.ts';
 import { rotationDrags } from './rotation-state.ts';
@@ -22,6 +25,9 @@ vi.mock('./history-ui.ts', () => ({ updateHistory: vi.fn<() => void>() }));
 vi.mock('./precise-edit.ts', () => ({ updatePreciseEdit: vi.fn<() => void>() }));
 vi.mock('./part-settings-ui.ts', () => ({ updatePartSettings: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
+vi.mock('./link-picker.ts', () => ({ updateLinkPicker: vi.fn<() => void>() }));
+vi.mock('./inspection-ui.ts', () => ({ updateInspection: vi.fn<() => void>() }));
+vi.mock('./replay-ui.ts', () => ({ updateReplayControls: vi.fn<() => void>() }));
 const props = () => (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof ArrangePanel>>).props;
 
 describe('Arrangement simulation availability', () => {
@@ -31,6 +37,9 @@ describe('Arrangement simulation availability', () => {
       handle = rotationHandle(s)!;
     runClient(s).status = 'idle';
     updateRunAvailability(s);
+    expect(updateLinkPicker).toHaveBeenCalledWith(s);
+    expect(updateInspection).toHaveBeenCalledWith(s);
+    expect(updateReplayControls).toHaveBeenCalledWith(s);
     const retained = props();
     beginRotationDrag(s, { clientX: handle.x, clientY: handle.y } as PointerEvent);
     moveRotationDrag(s, { x: handle.centre.x + handle.radius, y: handle.centre.y });

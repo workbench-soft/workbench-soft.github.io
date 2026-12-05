@@ -4,6 +4,9 @@ import type { ConnectionPicker } from '../components/kinetic/ConnectionPicker.ts
 import type { EditorState } from './state.ts';
 import { runClient } from './run-control-state.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
+import { updateArrangement } from './arrange-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 
 vi.mock('preact', async (original) => ({
@@ -18,6 +21,9 @@ vi.mock('./history-ui.ts', () => ({ updateHistory: vi.fn<() => void>() }));
 vi.mock('./precise-edit.ts', () => ({ updatePreciseEdit: vi.fn<() => void>() }));
 vi.mock('./part-settings-ui.ts', () => ({ updatePartSettings: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
+vi.mock('./arrange-ui.ts', () => ({ updateArrangement: vi.fn<() => void>() }));
+vi.mock('./inspection-ui.ts', () => ({ updateInspection: vi.fn<() => void>() }));
+vi.mock('./replay-ui.ts', () => ({ updateReplayControls: vi.fn<() => void>() }));
 
 const picker = () => (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof ConnectionPicker>>).props;
 
@@ -38,6 +44,9 @@ it('refreshes the selected connection and its reason when a simulation receipt b
   } as unknown as EditorState;
   runClient(s).status = 'idle';
   updateRunAvailability(s);
+  expect(updateArrangement).toHaveBeenCalledWith(s);
+  expect(updateInspection).toHaveBeenCalledWith(s);
+  expect(updateReplayControls).toHaveBeenCalledWith(s);
   const available = picker();
   expect(available).toMatchObject({ enabled: true, selected: 'link', reason: '' });
   for (const status of ['saving', 'pending', 'error'] as const) {
