@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
-import { campaignChapterProgress, filteredCampaign, initialCampaignFilters, recommendedMission } from './campaign-browser-model.ts';
+import {
+  campaignChapterProgress,
+  filteredCampaign,
+  initialCampaignFilters,
+  recommendedMission,
+} from './campaign-browser-model.ts';
 
 describe('W05 curated campaign discovery', () => {
   it('combines title search with chapter, difficulty, concept and completion filters', () => {
@@ -30,7 +35,8 @@ describe('W05 curated campaign discovery', () => {
 
 describe('W11 campaign map', () => {
   it('shows stable chapter progress without counting generated or imported missions', () => {
-    const chapters = campaignChapterProgress(new Set(CURATED_CAMPAIGN.slice(0, 3).map((mission) => mission.id)));
+    const completed = new Set(CURATED_CAMPAIGN.slice(0, 3).map((mission) => mission.id));
+    const chapters = campaignChapterProgress(completed);
     expect(chapters).toHaveLength(10);
     expect(chapters.reduce((sum, chapter) => sum + chapter.total, 0)).toBe(CURATED_CAMPAIGN.length);
     expect(chapters.reduce((sum, chapter) => sum + chapter.done, 0)).toBe(3);

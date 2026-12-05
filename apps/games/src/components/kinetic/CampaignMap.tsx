@@ -26,7 +26,9 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
             type="button"
             key={chapter.id}
             aria-pressed={selected === String(chapter.id)}
-            aria-label={chapter.title + ': ' + chapter.done + ' of ' + chapter.total + ' completed'}
+            aria-label={
+              chapter.title + ': ' + chapter.done + ' of ' + chapter.total + ' completed'
+            }
             onClick={() => onSelect(String(chapter.id))}
           >
             <span class="campaign-map-number">{String(chapter.id).padStart(2, '0')}</span>

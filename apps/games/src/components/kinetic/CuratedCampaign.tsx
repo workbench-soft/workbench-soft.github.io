@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { CampaignFilters } from './CampaignFilters.tsx';
-import { CampaignMap } from './CampaignMap.tsx';
 import { CampaignCards } from './CampaignCards.tsx';
+import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
@@ -18,7 +18,9 @@ export function CuratedCampaign(props: Props) {
   const recommendation = recommendedMission(props.completed);
   return (
     <>
-      <p>Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.</p>
+      <p>
+        Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.
+      </p>
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
           Recommended: <strong>{recommendation.title}</strong>{' '}
@@ -27,7 +29,11 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
-      <CampaignMap selected={filters.chapter} completed={props.completed} onSelect={(chapter) => setFilters({ ...filters, chapter })} />
+      <CampaignMap
+        selected={filters.chapter}
+        completed={props.completed}
+        onSelect={(chapter) => setFilters({ ...filters, chapter })}
+      />
       <CampaignFilters value={filters} onChange={setFilters} />
       <output aria-live="polite">{missions.length} missions shown</output>
       {!missions.length && (
