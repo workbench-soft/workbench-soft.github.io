@@ -6,19 +6,10 @@ import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.t
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 
-export async function bootstrapPrivateRoom(
-  request: Request,
-  members: RoomMembers,
-): Promise<Response> {
+export async function bootstrapPrivateRoom(request: Request, members: RoomMembers): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/bootstrap$/, '');
   const route = privateRoomRoute(path);
-  if (
-    !route ||
-    route.action ||
-    request.method !== 'POST' ||
-    !membershipOrigin(request)
-  )
-    return denied();
+  if (!route || route.action || request.method !== 'POST' || !membershipOrigin(request)) return denied();
   if ((await members.roster()).length) return new Response('Room already exists', { status: 409 });
   const issued = await members.issue('owner');
   const headers = new Headers({
@@ -41,8 +32,6 @@ export async function privateMembershipResponse(
   if (request.method !== 'POST') return denied();
   const member = await privateMember(request, members);
   if (!member) return denied();
-  return (
-    peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
-    Response.json(member, { headers: { 'Cache-Control': 'no-store' } })
-  );
+  return peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
+    Response.json(member, { headers: { 'Cache-Control': 'no-store' } });
 }

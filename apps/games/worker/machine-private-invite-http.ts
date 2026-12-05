@@ -9,16 +9,8 @@ import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.t
 const denied = () => new Response('Private room access denied', { status: 403 });
 const noStore = { 'Cache-Control': 'no-store' };
 
-export async function inviteResponse(
-  request: Request,
-  members: RoomMembers,
-  invites: PrivateInvites,
-) {
-  if (
-    request.method !== 'POST' ||
-    (await privateMember(request, members))?.role !== 'owner'
-  )
-    return denied();
+export async function inviteResponse(request: Request, members: RoomMembers, invites: PrivateInvites) {
+  if (request.method !== 'POST' || (await privateMember(request, members))?.role !== 'owner') return denied();
   const { role } = await readPrivateBody(request);
   if (!inviteRole(role)) return new Response('Invalid invitation role', { status: 400 });
   const invite = await invites.create(role);
@@ -34,9 +26,7 @@ export async function joinPrivateRoom(
   peers: AdmissionPeers,
 ) {
   if (request.method !== 'POST' || !membershipOrigin(request)) return denied();
-  if (memberCookie(request) !== undefined) {
-    return privateMembershipResponse(request, members, peers);
-  }
+  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members, peers);
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
   if (full) return full;
   const { invite } = await readPrivateBody(request);

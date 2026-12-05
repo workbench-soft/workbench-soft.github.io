@@ -12,10 +12,7 @@ export const ROOM_SOCKET_LIMIT = 12;
 export const MEMBER_SOCKET_LIMIT = 2;
 export type AdmissionLimit = 'participant-limit' | 'socket-limit' | 'member-socket-limit';
 
-export function peerAdmission(
-  sockets: readonly AdmissionSocket[],
-  member?: Participant,
-): AdmissionLimit | undefined {
+export function peerAdmission(sockets: readonly AdmissionSocket[], member?: Participant): AdmissionLimit | undefined {
   const participants = new Set<string>();
   let anonymous = 0;
   let active = 0;

@@ -17,10 +17,7 @@ export async function membershipResponse(
   if (token !== undefined) {
     const member = await members.authenticate(token);
     if (!member) return denied();
-    return (
-      peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ??
-      Response.json(member, { headers })
-    );
+    return peerAdmissionResponse(peerAdmission(peers.sockets(), member)) ?? Response.json(member, { headers });
   }
   const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
   if (full) return full;

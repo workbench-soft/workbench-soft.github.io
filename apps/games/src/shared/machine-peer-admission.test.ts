@@ -25,10 +25,7 @@ describe('Kinetic participant and socket admission', () => {
   });
 
   it('keeps the room socket ceiling separate from participant count', () => {
-    const active = Array.from(
-      { length: 6 },
-      (_, i) => [socket(member(i + 1)), socket(member(i + 1))],
-    ).flat();
+    const active = Array.from({ length: 6 }, (_, i) => [socket(member(i + 1)), socket(member(i + 1))]).flat();
     expect(peerAdmission(active, member(7))).toBe('socket-limit');
   });
 

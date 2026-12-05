@@ -19,8 +19,7 @@ const socket = (person: Participant): AdmissionSocket => ({
 function setup() {
   const values = new Map<string, unknown>();
   const storage: RoomStorage = {
-    get: async (keys) =>
-      new Map(keys.filter((key) => values.has(key)).map((key) => [key, values.get(key)])),
+    get: async (keys) => new Map(keys.filter((key) => values.has(key)).map((key) => [key, values.get(key)])),
     put: async (entries) => {
       for (const [key, value] of Object.entries(entries)) values.set(key, value);
     },
@@ -54,9 +53,7 @@ describe('Kinetic membership quota preflight', () => {
     const cookie = 'kinetic_member_v1=' + issued.token;
     const response = await membershipResponse(request(cookie), members, peers);
     expect(response.status).toBe(429);
-    expect(await response.text()).toBe(
-      'This participant already has two active room connections.',
-    );
+    expect(await response.text()).toBe('This participant already has two active room connections.');
     expect(await members.roster()).toHaveLength(1);
   });
 });

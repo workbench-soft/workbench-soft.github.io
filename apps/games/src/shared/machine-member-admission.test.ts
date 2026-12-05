@@ -51,11 +51,7 @@ describe('Kinetic membership cookies', () => {
     expect(member).toMatchObject({ role: 'editor' });
     expect(Object.keys(member as object).toSorted()).toEqual(['participantId', 'role']);
     const cookie = response.headers.get('Set-Cookie')!.split(';')[0];
-    const resumed = await membershipResponse(
-      request({ Origin: origin, Cookie: cookie }),
-      members,
-      emptyPeers(),
-    );
+    const resumed = await membershipResponse(request({ Origin: origin, Cookie: cookie }), members, emptyPeers());
     expect(resumed.status).toBe(200);
     expect(await resumed.json()).toEqual(member);
     expect(resumed.headers.has('Set-Cookie')).toBe(false);
@@ -69,9 +65,7 @@ describe('Kinetic membership cookies', () => {
       request({ Origin: 'https://other.example.test' }),
       request({}, 'GET'),
     ];
-    for (const req of bad) {
-      expect((await membershipResponse(req, members, emptyPeers())).status).toBe(403);
-    }
+    for (const req of bad) expect((await membershipResponse(req, members, emptyPeers())).status).toBe(403);
     expect(await members.roster()).toEqual([]);
   });
 });
