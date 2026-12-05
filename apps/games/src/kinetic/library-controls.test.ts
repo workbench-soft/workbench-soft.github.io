@@ -57,8 +57,8 @@ describe('Part library accessible native controls', () => {
     const button = libraryElements(node).find((item) => item.type === 'button')!;
     expect(button.props).toMatchObject({
       'aria-pressed': true,
-      'aria-label': 'Brass ball, Payload',
-      'aria-describedby': 'part-size-ball part-purpose-ball part-material-ball',
+      'aria-label': 'Brass ball, Payload, 44 × 44 px',
+      'aria-describedby': 'part-purpose-ball part-material-ball',
       disabled: false,
     });
     expect(libraryElements(node).find((item) => item.props.id === 'part-size-ball')?.props.children).toBe('44 × 44 px');
