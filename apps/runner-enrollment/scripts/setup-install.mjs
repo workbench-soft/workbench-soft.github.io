@@ -47,9 +47,9 @@ export async function installedApp(app, query = ghJson) {
     return undefined;
   }
   if (!Array.isArray(pages) || pages.some((page) => !Array.isArray(page?.installations))) return undefined;
-  const found = pages.flatMap((page) => page.installations).find((item) =>
-    app ? item.app_id === app.id : item.app_slug === appSlug,
-  );
+  const found = pages
+    .flatMap((page) => page.installations)
+    .find((item) => (app ? item.app_id === app.id : item.app_slug === appSlug));
   if (!found) return false;
   if (found.suspended_at) throw new Error(`The existing App installation is suspended. Review ${appSettings}.`);
   return true;
