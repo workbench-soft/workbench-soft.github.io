@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OVERLOAD_CALLBACKS, OVERLOAD_PENDING_TICKS } from './machine-run-timebase.ts';
-import { RunClock, MAX_STEPS_PER_FRAME } from '../../worker/machine-run-clock.ts';
-import { RUN_ACTOR, restartRun, runDesign } from '../../worker/machine-run-control-fixture.ts';
-import { publicationRoom } from '../../worker/machine-run-publication-fixture.ts';
+import { OVERLOAD_CALLBACKS, OVERLOAD_PENDING_TICKS } from '../src/shared/machine-run-timebase.ts';
+import { RunClock, MAX_STEPS_PER_FRAME } from './machine-run-clock.ts';
+import { RUN_ACTOR, restartRun, runDesign } from './machine-run-control-fixture.ts';
+import { publicationRoom } from './machine-run-publication-fixture.ts';
 
 describe('Kinetic sustained overload policy', () => {
   beforeEach(() => {
