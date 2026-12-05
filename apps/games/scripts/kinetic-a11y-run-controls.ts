@@ -12,7 +12,10 @@ export async function nativeRunControls(page: Page, label: string) {
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await readablePhaseLabel(page, label + '-paused');
   await nativeTabTo(page, '#run-options > summary');
-  assert.equal(await page.locator('#run-options > summary').getAttribute('aria-label'), '1×, simulation speed and timing');
+  assert.equal(
+    await page.locator('#run-options > summary').getAttribute('aria-label'),
+    '1×, simulation speed and timing',
+  );
   await accessibleTarget(page, '#run-options > summary', 44);
   await page.keyboard.press('Enter');
   await nativeTabTo(page, '#run-speed');
