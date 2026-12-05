@@ -12,7 +12,7 @@ export async function nativeRunControls(page: Page, label: string) {
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   await readablePhaseLabel(page, label + '-paused');
   await nativeTabTo(page, '#run-options > summary');
-  assert.match(await page.locator('#run-options > summary').ariaSnapshot(), /1×, simulation speed and timing/);
+  assert.equal(await page.locator('#run-options > summary').getAttribute('aria-label'), '1×, simulation speed and timing');
   await accessibleTarget(page, '#run-options > summary', 44);
   await page.keyboard.press('Enter');
   await nativeTabTo(page, '#run-speed');
@@ -23,7 +23,10 @@ export async function nativeRunControls(page: Page, label: string) {
     return speed?.value === '0.25' && speed.getAttribute('aria-disabled') !== 'true';
   });
   assert.equal(await page.locator('#run-speed').evaluate((node) => node === document.activeElement), true);
-  assert.match(await page.locator('#run-options > summary').ariaSnapshot(), /0\.25×, simulation speed and timing/);
+  assert.equal(
+    await page.locator('#run-options > summary').getAttribute('aria-label'),
+    '0.25×, simulation speed and timing',
+  );
   await page.locator('#run-clock span').waitFor();
   assert.match(await page.locator('#run-clock').innerText(), /Tick 1\b/);
   await accessibilityShot(page, label + '-run-speed-menu');
