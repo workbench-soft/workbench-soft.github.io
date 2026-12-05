@@ -11,7 +11,8 @@ It opens the real published React editor in isolated Chromium, Firefox and WebKi
 raster/history, complex selection alpha, fill/eyedropper, project roundtrip and reload recovery.
 It uses disposable synthetic projects, not private images, sharing or AI requests.
 
-- A PR or manual run checks whichever revision is actually live; the log records the engine hash.
+- A PR checks the locally built candidate in the same three engines. A manual run checks the live release;
+  the log records the engine hash. Only the Pages-triggered run establishes deployed revision evidence.
 - A Pages-triggered run requires an actual successful deploy step, checks out its source SHA and
   compares the loaded engine bytes with the corresponding checked-in generated engine.
 - A missing deployment is a skip, not a pass. A changed or mismatched live engine fails the run.

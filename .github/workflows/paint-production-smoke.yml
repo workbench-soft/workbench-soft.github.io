@@ -7,6 +7,10 @@ on:
   pull_request:
     paths:
       - '.github/workflows/paint-production-smoke.yml'
+      - 'src/paint/**'
+      - 'public/paint/**'
+      - 'scripts/paint-engine-*.mjs'
+      - 'scripts/build-paint-engine.mjs'
       - 'scripts/paint-browser-production.mjs'
       - 'scripts/paint-browser-combined-history.mjs'
       - 'scripts/paint-browser-combined-project.mjs'
@@ -60,15 +64,21 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - if: github.event_name == 'pull_request'
+        run: mise x -- pnpm install --frozen-lockfile
+      - if: github.event_name == 'pull_request'
+        run: mise x -- pnpm paint:build
       - name: Install pinned browser
         env:
           ENGINE: ${{ matrix.engine }}
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps "$ENGINE"
-      - name: Verify published editor
+      - name: Verify candidate or actual published editor
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+          PAINT_BROWSER_ROOT: dist-paint
           PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
           PAINT_EXPECTED_RELEASE: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
         run: node scripts/paint-browser-production.mjs

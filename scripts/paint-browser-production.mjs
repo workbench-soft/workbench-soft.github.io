@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
@@ -13,10 +14,11 @@ const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.jso
 const engines = require('playwright');
 const engine = process.env.PAINT_BROWSER_ENGINE || 'chromium';
 assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'supported browser engine');
-const url = 'https://workbench-soft.com/paint/';
+const candidate = process.env.PAINT_BROWSER_DIST === '1' ? await startPaintServer() : null;
+const url = candidate?.url || 'https://workbench-soft.com/paint/';
 const release = process.env.PAINT_EXPECTED_RELEASE;
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const expected = release ? hash(await readFile(new URL('../public/paint/editor-engine.js', import.meta.url))) : null;
+const expected = release || candidate ? hash(await readFile(new URL('../public/paint/editor-engine.js', import.meta.url))) : null;
 const browser = await engines[engine].launch({ headless: true });
 const errors = [];
 const observedBrowser = {
@@ -72,4 +74,5 @@ try {
   console.log('Production React, raster/history, masks, fill, project roundtrip and reload recovery passed');
 } finally {
   await browser.close();
+  candidate?.server.close();
 }
