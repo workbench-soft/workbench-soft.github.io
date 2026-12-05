@@ -16,8 +16,7 @@ const socket = (member?: Participant): WebSocket =>
 function members() {
   const values = new Map<string, unknown>();
   const storage: RoomStorage = {
-    get: async (keys) =>
-      new Map(keys.filter((key) => values.has(key)).map((key) => [key, values.get(key)])),
+    get: async (keys) => new Map(keys.filter((key) => values.has(key)).map((key) => [key, values.get(key)])),
     put: async (entries) => {
       for (const [key, value] of Object.entries(entries)) values.set(key, value);
     },
