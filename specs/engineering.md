@@ -82,3 +82,10 @@ comments and strings for code.
   build now skips the count until the secret exists.
 - **Docs** `README.md`, `docs/features.md`, `docs/architecture.md`,
   `CHANGELOG.md`, and the workspace `docs/accounts.md` for the token.
+
+### 2026-12-06 CI runner setup link in Engineering
+
+- **Why** visitors could not find the existing new-computer runner setup guide from the home page.
+- **Changes** Engineering shows a localized callout that links to `/runners/`, where Windows and macOS setup commands and enrollment status live.
+- **Access** the callout says registration is only for active Workbench Soft organization members. The organization owner must enable enrollment first.
+- **Docs** `docs/features.md` describes the link and access restriction.
