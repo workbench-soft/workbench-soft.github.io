@@ -45,7 +45,9 @@ describe('W05 public mission data', () => {
     }
     const unchanged = entries.filter(
       ([, { level }]) =>
-        !level.title.endsWith(' — exact route') && !concepts.has(level) && !finalHints.some((hint) => level.hint?.includes(hint)),
+        !level.title.endsWith(' — exact route') &&
+        !concepts.has(level) &&
+        !finalHints.some((hint) => level.hint?.includes(hint)),
     );
     for (const [index, { level }] of unchanged) expect(AUTHORED_LEVELS[index].hint).toBe(level.hint);
     const published = JSON.stringify([AUTHORED_LEVELS, CURATED_CAMPAIGN]);
