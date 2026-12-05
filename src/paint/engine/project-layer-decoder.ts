@@ -7,6 +7,7 @@ type Ports<M extends SerializedLayer, L extends Layer, H extends object> = {
   validateProject: (project: Project<M>) => void;
   validateLayer: (layer: M) => void;
   validateSource: (source: unknown, width: number, height: number) => void;
+  validateImages: (layer: M, width: number, height: number) => Promise<void>;
   reserve: (pixels: Pixels, width: number, height: number) => void;
   newLayer: (name: string, width: number, height: number) => L;
   decodeRaster: (png: string | Blob, canvas: HTMLCanvasElement, width: number, height: number) => Promise<void>;
@@ -25,6 +26,7 @@ export async function decodeProjectLayers<M extends SerializedLayer, L extends L
     ports.validateLayer(m);
     ports.validateSource(m.originalRaster, width, height);
   }
+  for (const m of p.layers) await ports.validateImages(m, width, height);
   const layers = [];
   for (const m of p.layers) {
     const key = ports.recovery && Number.isInteger(m.pixelId) ? m.pixelId! : null;

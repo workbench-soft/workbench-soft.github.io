@@ -44,16 +44,22 @@ export function createRasterProjection(
     }
   }
 
-  const stop = raster.subscribeRegions(width, height, (regions) => {
-    for (const [layerId, region] of regions) invalidate(layerId, region);
-    flush();
-  });
+  const stop = raster.subscribeRegions(
+    width,
+    height,
+    (regions) => {
+      for (const [layerId, region] of regions) invalidate(layerId, region);
+      flush();
+    },
+    onError,
+  );
 
   return {
     // Call for newly loaded base layers, and flush again after a local gesture.
     invalidate,
     flush,
     dispose() {
+      if (disposed) return;
       disposed = true;
       stop();
       pending.clear();

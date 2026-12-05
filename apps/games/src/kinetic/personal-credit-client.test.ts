@@ -8,7 +8,7 @@ const credits = { schemaVersion: 1, catalogVersion: 1, participantId: actor, com
 
 describe('Kinetic personal credit import', () => {
   it('rejects another actor, incompatible catalog, invalid mission or duplicate credits', () => {
-    expect(decodePersonalCredit(credits, actor)).toEqual([-19, 3]);
+    expect(decodePersonalCredit(credits, actor)).toEqual({ schemaVersion: 1, catalogVersion: 1, completed: [-19, 3] });
     for (const change of [
       { participantId: 'other' },
       { catalogVersion: 2 },

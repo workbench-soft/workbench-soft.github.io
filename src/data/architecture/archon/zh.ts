@@ -92,6 +92,7 @@ const arch: Arch = {
     'Move the workspace':
       'PowerShell 脚本从临时副本运行并移动文件夹。然后它修正每个写着旧路径的地方，从 worktree 链接到计划任务。',
     'Sync the repos': 'Node 脚本克隆 JSON 列表里文件夹中缺少的仓库。其余仓库用 git 拉取，每次 8 个。',
+    'Agent context': '任务检查所选仓库的上下文，并报告缺失的规则和技能，不修改设置。',
   },
 };
 

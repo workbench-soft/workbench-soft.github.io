@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createUpscaleResultView, drawUpscalePreview } from '../../../public/paint/modules/upscale-result-view.js';
+import { createUpscaleResultView } from '../engine/upscale-result-state';
+import { drawUpscalePreview } from '../../../public/paint/modules/upscale-result-view.js';
 
 describe('Upscale result view', () => {
   it('retains original and enhanced references, limits opening, and releases both on clear', () => {
     const native = vi.fn();
-    const view = createUpscaleResultView(native);
+    const view = createUpscaleResultView<{ width: number; height: number }>(native);
     const initial = view.getSnapshot();
     view.clear();
     view.compare();
@@ -28,6 +29,23 @@ describe('Upscale result view', () => {
     view.complete(original, original, 4_000_000);
     expect(view.getSnapshot().canUse).toBe(true);
     expect(native).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [4000, 2000, true],
+    [4000, 2001, false],
+    [8192, 1, true],
+    [8193, 1, false],
+    [0, 10, false],
+    [1.5, 10, false],
+  ])('shares the apply command size limit for %s × %s', (width, height, canUse) => {
+    const view = createUpscaleResultView<{ width: number; height: number }>(vi.fn());
+    const result = { width, height };
+    const original = { width: 100, height: 100 };
+    view.complete(result, original, 8_000_000);
+    expect(view.getSnapshot()).toMatchObject({ result, original, canUse });
+    view.compare();
+    expect(view.getSnapshot()).toMatchObject({ result, original, canUse, showingOriginal: true });
   });
 
   it('draws a bounded preview and clears the pixel buffer without replacing the canvas', () => {

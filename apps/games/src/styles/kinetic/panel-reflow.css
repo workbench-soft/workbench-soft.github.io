@@ -1,0 +1,35 @@
+@container studio (max-height: 220px) and (width < 600px) {
+  .studio-layout[data-layout='compact'] .tools > button {
+    display: none;
+  }
+  .studio-layout[data-layout='compact'] > .editor-panel {
+    bottom: 84px;
+  }
+  .studio-layout[data-layout='compact'] .panel-header {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .studio-layout[data-layout='compact'] .panel-grip {
+    display: none;
+  }
+  .studio-layout[data-layout='compact'] .panel-body {
+    padding: 4px 10px;
+  }
+  .studio-layout[data-layout='compact'] #notice {
+    max-height: 24px;
+    max-width: calc(100% - 80px);
+    padding: 2px 6px;
+    left: 8px;
+    transform: none;
+    width: max-content;
+  }
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) #notice {
+    bottom: 60px;
+    left: 50%;
+    max-width: calc(100% - 16px);
+    transform: translateX(-50%);
+  }
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport {
+    bottom: 4px;
+  }
+}

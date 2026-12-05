@@ -1,3 +1,4 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -13,12 +14,33 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="gearDrive"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const driver = await a.locator('#part-picker').inputValue();
+  assert.ok(driver);
+  if (!(await a.locator('.precise-panel').evaluate((node) => (node as HTMLDetailsElement).open)))
+    await a.locator('.precise-panel summary').click();
+  // This mission needs an exact 80px gear separation, independent of the visible insertion centre.
+  await a.locator('#precise-x').fill('480');
+  await a.locator('#precise-y').fill('300');
+  await a.locator('#apply-pose').click();
+  await a.waitForFunction(
+    () =>
+      document.getElementById('pos-x')?.textContent === '480' &&
+      document.getElementById('pos-y')?.textContent === '300',
+  );
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+  await a.locator('.precise-panel summary').click();
+  await selectPart(b, driver);
+  await b.waitForFunction(
+    () =>
+      (document.getElementById('precise-x') as HTMLInputElement).value === '480' &&
+      (document.getElementById('precise-y') as HTMLInputElement).value === '300',
+  );
   await a.locator('#connect-selected').click();
-  await a.locator('#part-picker').selectOption('challenge-receiver');
+  await selectPart(a, 'challenge-receiver');
   await a.locator('#connect-selected').click();
   await b.waitForFunction(() => document.getElementById('transmission-count')?.textContent === '1 / 1');
-  await b.locator('#part-picker').selectOption(driver);
+  await selectPart(b, driver);
   await b.locator('#move-left').click();
   await a.locator('#transmission-warning').waitFor({ state: 'visible' });
   await b.locator('#move-right').click();

@@ -11,6 +11,7 @@ const state = {
   member: undefined,
   design: { parts: [], links: [] },
   level: -1,
+  selected: '',
 } satisfies Parameters<typeof toolbarModel>[0];
 
 describe('Workbench toolbar model', () => {
@@ -28,5 +29,15 @@ describe('Workbench toolbar model', () => {
     expect(toolbarModel({ ...state, level: -2 }).canLink).toBe(false);
     const viewer = { role: 'viewer' } as EditorState['member'];
     expect(toolbarModel({ ...state, member: viewer }).canLink).toBe(false);
+  });
+
+  it('offers selection fitting for existing locked parts and viewers without edit permission', () => {
+    const design = { parts: [{ id: 'challenge-ball', kind: 'ball' as const, x: 20, y: 30, a: 0 }], links: [] };
+    const member = { role: 'viewer' } as EditorState['member'];
+    expect(
+      toolbarModel({ ...state, design, selected: 'challenge-ball', connected: false, member }).canFitSelection,
+    ).toBe(true);
+    expect(toolbarModel({ ...state, design, selected: 'removed' }).canFitSelection).toBe(false);
+    expect(toolbarModel(state).canFitSelection).toBe(false);
   });
 });

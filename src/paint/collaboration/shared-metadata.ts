@@ -11,7 +11,7 @@ import {
   type LayerProperties,
 } from './layer-metadata';
 
-export function createSharedMetadata(doc: Y.Doc) {
+export function createSharedMetadata(doc: Y.Doc, origin?: unknown) {
   const metadata = doc.getMap<SharedHeader>('paint:metadata:v1');
   const layers = doc.getMap<Y.Map<unknown>>('paint:layers:v1');
 
@@ -59,17 +59,20 @@ export function createSharedMetadata(doc: Y.Doc) {
     const current = read(id);
     const next = validateProperties({ ...current, ...changes });
     const entry = layers.get(id)!;
+    const fields = (Object.keys(next) as (keyof LayerProperties)[]).filter((key) => next[key] !== current[key]);
+    if (!fields.length) return false;
     doc.transact(() => {
-      for (const key of Object.keys(next) as (keyof LayerProperties)[]) {
-        if (next[key] !== current[key]) entry.set(key, next[key]);
-      }
-    });
+      for (const key of fields) entry.set(key, next[key]);
+    }, origin);
+    return true;
   }
 
   function move(id: string, order: number) {
     const current = read(id);
     const next = validateLayer({ ...current, order });
-    if (current.order !== next.order) layers.get(id)!.set('order', next.order);
+    if (current.order === next.order) return false;
+    doc.transact(() => layers.get(id)!.set('order', next.order), origin);
+    return true;
   }
 
   function remove(id: string) {

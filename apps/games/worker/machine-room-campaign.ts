@@ -1,5 +1,6 @@
 import { completeMission, decodeCampaign, emptyCampaign } from '../src/shared/machine-campaign-ledger.ts';
 import type { CampaignLedger } from '../src/shared/machine-campaign-ledger.ts';
+import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
@@ -21,8 +22,9 @@ export class RoomCampaign {
     this.ledger = next;
   }
 
-  next(level: number): CampaignLedger {
-    return completeMission(this.ledger, level);
+  async next(level: number): Promise<CampaignLedger> {
+    if (this.ledger.completed.includes(level)) return this.ledger;
+    return completeMission(this.ledger, level, await currentMissionProgressIdentity(level));
   }
 
   accept(ledger: CampaignLedger) {

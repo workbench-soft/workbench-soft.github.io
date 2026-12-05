@@ -85,17 +85,21 @@ for required objects and version the mission/solver as appropriate.
 Exact evidence endpoints must be locked `challenge-*` parts or declared
 `role-*` evidence roles. Reference-only `solution-*` IDs are not player
 identities: the editor assigns fresh UUIDs. A level may declare up to 16
-`evidenceRoles` with distinct role IDs and distinct part kinds, each with
-inventory exactly one. Each role resolves to the sole editable instance
-of its kind in the authoritative run. Missing or ambiguous bindings fail
-closed, including forbidden rules; the authored reference must also
-contain exactly one instance. Role definitions enter the mission revision.
+`evidenceRoles` with distinct role IDs. For each kind, inventory must equal
+the number of declared roles. A single unzoned role resolves to the sole
+editable instance of its kind. Multiple roles of one kind require
+non-overlapping circular placement zones (touching boundaries are rejected),
+with finite centers and positive radii inside the world bounds. Zones bind
+to initial blueprint placements rather than moving bodies. Each zone must
+contain exactly one matching editable instance; no instance can bind twice.
+Missing or ambiguous bindings fail closed, including forbidden rules.
+Role definitions enter the mission revision.
 The trace retains actual part IDs. Existing blueprint formats are unchanged.
 The same role selectors are accepted in ordered `viaIds` routes, including
 powered and contact routes. Exact mechanical routes follow the installed
 transmission path, including intermediate rotors and excluding unrelated
-branches. Connectivity is not measured directional power. Undeclared roles fail closed. Multiple
-same-kind editable roles remain outside this contract.
+branches. Connectivity is not measured directional power. Undeclared roles fail closed.
+The two-role authored example and initial-placement overlays landed in #731.
 
 ## Verified coverage and remaining boundaries
 
@@ -114,8 +118,14 @@ isolate-local cache holds up to 128 results with at most four concurrent
 checks. Existing saved rooms are not rewritten. This is not a gate for
 all offline previews, restored projects or future published content.
 
-Remaining C04: multiple same-kind editable roles, historical solver/progress
-integration, exact identities for legacy goals without changing published
+Run checkpoints now bind the ordered blueprint and level ID to the canonical
+gameplay-rule digest (#757). Presentation-only changes do not alter the digest.
+Replay engine v29 rejects incompatible earlier checkpoints; the saved blueprint
+and earned completion credit are retained, but the paused run must restart.
+This is not execution of a historical solver.
+
+Remaining C04: historical solver/progress integration, exact identities for
+legacy goals without changing published
 behavior, and validation of remaining generated/custom publication paths. Bounded alternative
 search remains W06/W12 integration. Do not interpret a recorded contact
 as proof of torque or electrical causation.

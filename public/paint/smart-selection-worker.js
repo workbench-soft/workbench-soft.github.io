@@ -1,13 +1,12 @@
 // Point-prompted object segmentation. Images never leave this worker.
 import { bestObjectMask } from './smart-selection-mask.js';
 import { fastObjectMask } from './modules/smart-fast-selection.js';
+import { createSmartRequestQueue } from './modules/smart-request-queue.js';
 
 const modelId = 'Xenova/slimsam-77-uniform';
 let runtime;
 let cached;
-let queue = Promise.resolve();
 let latestRequest = 0;
-let latestFrame;
 
 function report(phase) {
   self.postMessage({ id: latestRequest, phase });
@@ -81,27 +80,17 @@ async function segment({ id, key, rgba, w, h, x, y, method }) {
   }
 }
 
+const requests = createSmartRequestQueue(segment, ({ id, w, h, x, y, method, rgba }, error) => {
+  if (method === 'ai' && rgba) {
+    const mask = fastObjectMask(rgba, w, h, x, y);
+    if (mask) {
+      self.postMessage({ id, w, h, mask, fallback: true }, [mask.buffer]);
+      return;
+    }
+  }
+  self.postMessage({ id, error: String(error?.message || error) });
+});
 self.onmessage = ({ data }) => {
   latestRequest = data.id;
-  if (data.rgba) latestFrame = { key: data.key, rgba: data.rgba };
-  const prompt = { id: data.id, key: data.key, w: data.w, h: data.h, x: data.x, y: data.y, method: data.method };
-  queue = queue
-    .then(() => {
-      if (prompt.id === latestRequest) {
-        return segment({ ...prompt, rgba: latestFrame?.key === prompt.key ? latestFrame?.rgba : undefined });
-      }
-    })
-    .catch((error) => {
-      if (prompt.id !== latestRequest) return;
-      const rgba = latestFrame?.key === prompt.key ? latestFrame.rgba : undefined;
-      if (prompt.method === 'ai' && rgba) {
-        const { id, w, h, x, y } = prompt;
-        const mask = fastObjectMask(rgba, w, h, x, y);
-        if (mask) {
-          self.postMessage({ id, w, h, mask, fallback: true }, [mask.buffer]);
-          return;
-        }
-      }
-      self.postMessage({ id: prompt.id, error: String(error?.message || error) });
-    });
+  requests.push(data);
 };

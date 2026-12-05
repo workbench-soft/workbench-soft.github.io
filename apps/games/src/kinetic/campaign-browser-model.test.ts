@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
+import { filteredCampaign, initialCampaignFilters, recommendedMission } from './campaign-browser-model.ts';
+
+describe('W05 curated campaign discovery', () => {
+  it('combines title search with chapter, difficulty, concept and completion filters', () => {
+    const mission = CURATED_CAMPAIGN.find((item) => item.id === -3)!;
+    const completed = new Set([mission.id]);
+    const filters = {
+      ...initialCampaignFilters(),
+      query: '  ' + mission.title.toUpperCase() + '  ',
+      chapter: String(mission.chapter),
+      difficulty: mission.difficulty,
+      concept: mission.concepts[0],
+      status: 'solved' as const,
+    };
+    expect(filteredCampaign(filters, completed).map((item) => item.id)).toEqual([mission.id]);
+    expect(filteredCampaign({ ...filters, status: 'unsolved' }, completed)).toEqual([]);
+    expect(filteredCampaign({ ...filters, concept: 'missing-concept' }, completed)).toEqual([]);
+    expect(filteredCampaign(initialCampaignFilters(), completed)).toEqual(CURATED_CAMPAIGN);
+  });
+
+  it('recommends the first unfinished curated mission and stops after all are complete', () => {
+    const completed = new Set(CURATED_CAMPAIGN.slice(0, 3).map((mission) => mission.id));
+    expect(recommendedMission(completed)?.id).toBe(CURATED_CAMPAIGN[3].id);
+    expect(recommendedMission(new Set(CURATED_CAMPAIGN.map((mission) => mission.id)))).toBeUndefined();
+    expect(recommendedMission(new Set([3, 1000000000000]))?.id).toBe(CURATED_CAMPAIGN[0].id);
+  });
+});

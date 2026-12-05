@@ -1,0 +1,77 @@
+import { input } from './state-input.js';
+import { model } from './state-model.js';
+import { recovery } from './state-recovery.js';
+import { shared } from './state-shared.js';
+import { surfaces } from './state-surfaces.js';
+import { blockSharedChange } from './shared-access.js';
+import { makeCanvas } from './surfaces.js';
+import { addLayer } from './layer-commands.js';
+import { resetCanvas } from './document-reset.js';
+import { renderDocument } from './document-raster.js';
+import { renderLayers } from './layer-presentation.js';
+import { startRecent } from './recovery-lifecycle.js';
+import { recoveryError } from './project-save.js';
+import { say } from './tool-settings.js';
+import { importImageFile } from '../engine/image-import.js';
+import { countRetainedLayerPixels } from '../engine/document-model.js';
+import { pixelBounds } from '../engine/pixel-bounds.js';
+import { createBlankImage } from '../engine/new-image.js';
+import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
+
+export function openFile(file: File | undefined, asLayer = false) {
+  if (shared.sharedEditor?.active && !asLayer) return blockSharedChange();
+  if (shared.sharedHold || shared.sharedDocumentEdits.pending || !shared.sharedDocumentEdits.access('add').allowed)
+    return;
+  void importImageFile(file, asLayer, {
+    busy: () => Boolean(input.gesture || model.loadingProject),
+    generation: () => model.documentRevisions.generation,
+    createUrl: (file) => URL.createObjectURL(file),
+    revokeUrl: (url) => URL.revokeObjectURL(url),
+    load: (url) =>
+      new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      }),
+    maxPixels: model.maxPixels,
+    maxLayerPixels: model.maxLayerPixels,
+    documentSize: () => ({ width: surfaces.image.width, height: surfaces.image.height }),
+    makeCanvas,
+    currentLayerPixels: () => countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained),
+    pixelBounds,
+    addLayer,
+    confirmDiscard: recovery.confirmDiscard,
+    replaceDocument(img, w, h, name) {
+      resetCanvas(w, h);
+      model.ctx.drawImage(img, 0, 0);
+      renderDocument();
+      renderLayers(true);
+      startRecent(name);
+      void recovery.refreshRecoveryDrafts().catch(recoveryError);
+    },
+    say,
+  });
+}
+
+export async function newImage() {
+  if (blockSharedChange()) return;
+  return createBlankImage({
+    busy: () => Boolean(input.gesture || model.loadingProject),
+    generation: () => model.documentRevisions.generation,
+    request: () => requestEditorForm(document, canvasForm(model.maxPixels)),
+    maxPixels: model.maxPixels,
+    confirmDiscard: recovery.confirmDiscard,
+    create(w, h, name) {
+      resetCanvas(w, h);
+      model.ctx.fillStyle = '#fff';
+      model.ctx.fillRect(0, 0, w, h);
+      renderDocument();
+      renderLayers(true);
+      startRecent(name);
+    },
+    refreshRecent: recovery.refreshRecoveryDrafts,
+    recoveryError,
+    say,
+  });
+}

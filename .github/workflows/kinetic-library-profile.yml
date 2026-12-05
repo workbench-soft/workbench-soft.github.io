@@ -1,0 +1,55 @@
+name: Kinetic library profile
+on:
+  pull_request:
+    paths:
+      - 'apps/games/src/kinetic/library*'
+      - 'apps/games/src/components/kinetic/Part*'
+      - 'apps/games/src/components/kinetic/Library*'
+      - 'apps/games/src/styles/kinetic/library*'
+      - 'apps/games/scripts/kinetic-library-*.ts'
+      - '.github/workflows/kinetic-library-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/games
+    env:
+      KINETIC_LIBRARY_REPORT_DIR: /tmp/kinetic-library-profile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Measure the actual deployed baseline
+        env:
+          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+        run: |
+          mkdir -p "$KINETIC_LIBRARY_REPORT_DIR"
+          mise x -- node scripts/kinetic-library-profile-runner.ts > "$KINETIC_LIBRARY_REPORT_DIR/baseline.json"
+      - run: mise run build
+      - name: Measure the candidate on the same browser and runner
+        run: |
+          mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-library-worker.log 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-library-worker.log' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-library-profile-runner.ts > "$KINETIC_LIBRARY_REPORT_DIR/candidate.json"
+      - name: Compare actual catalogue and labelled synthetic results
+        run: |
+          mise x -- node scripts/kinetic-library-profile-compare.ts "$KINETIC_LIBRARY_REPORT_DIR/baseline.json" "$KINETIC_LIBRARY_REPORT_DIR/candidate.json" > "$KINETIC_LIBRARY_REPORT_DIR/comparison.md"
+          cat "$KINETIC_LIBRARY_REPORT_DIR/comparison.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve both measurements and comparison
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-library-profile
+          path: /tmp/kinetic-library-profile
+          if-no-files-found: error
+          retention-days: 14

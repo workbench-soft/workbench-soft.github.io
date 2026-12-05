@@ -1,0 +1,116 @@
+# Kinetic campaign
+
+Open **Campaign** beside the mission selector. The curated campaign has
+115 selected missions in ten chapters. Search by title, choose a chapter,
+difficulty or concept, and filter completed or unfinished missions. The original
+mission selector remains available for every published authored mission,
+including catalogue examples and earlier mission versions.
+
+## Chapters
+
+| Chapter           | Missions | Main idea                                                           |
+| ----------------- | -------: | ------------------------------------------------------------------- |
+| Gravity School    |        3 | Tracks, runout and ordered domino contacts                          |
+| Bounce Lab        |        9 | Upward delivery, rebound routes and controlled landing              |
+| Balance & Motion  |       10 | Pivots, counterweights, guided movement and damping                 |
+| Animal Workshop   |       10 | Wheel deflection, activation, routing and ordered arrivals          |
+| Power & Transport |       11 | Belts, fields, material selection and capture                       |
+| Ropes & Gears     |       16 | Ratios, opposing torque, hoists, winches and sustained transmission |
+| Sensors & Timing  |       22 | Contact, delay, registers, counters and pulse shaping               |
+| Logic Factory     |       14 | AND/OR/NOT/XOR, connected low signals and memory                    |
+| Hybrid Machines   |       14 | Signal paths controlling mechanical delivery and rotation           |
+| Master Inventor   |        6 | Multi-stage causal chains, timing, memory and power distribution    |
+
+Difficulty and expected time are author estimates. Independent human playtest
+acceptance remains open; automated physics verification does not establish
+that a puzzle is easy, enjoyable or well explained.
+
+## Hints, progress and replay
+
+Hints reveal one step at a time: the concept, a direction or placement strategy,
+then a concrete sequence. Opening the first hint does not reveal the later
+steps. Mission switching resets the visible hint ladder. The final step is fetched for that mission only after another explicit action.
+Final solution hints are not included in the initial browser bundle.
+
+The browser shows saved completion history and a recommended next mission.
+Existing completion history is retained. Attempts count distinct server runs
+observed on this device, so pause/resume, reconnect and another tab do not
+double-count the same run. The best result is the fewest player-added parts in
+an observed winning design. These device observations do not issue server
+credit or replace the server's personal completion ledger.
+
+Notebook entries include the mission rule revision and solver version. A
+changed rule or solver starts a separate notebook record; historical records
+remain stored. Hint usage is also saved. A winning blueprint can be replayed,
+and a checkpoint uses the existing durable blueprint backup system. Reset
+keeps the blueprint for another attempt.
+
+The Generated tab includes Generator V2, with seeds 1 to 1,000,000,000 in its
+own versioned range. The published Gravity training, Remix and Power Lab series
+retain their original seed numbers, ranges and mappings. The custom tab opens
+saved workshops and existing checkpoint tools;
+publishing custom mission definitions remains the separate W12 authoring flow.
+Changing a shared room's mission continues to warn that it replaces the
+blueprint for everyone.
+
+## Content and compatibility contract
+
+The authored registry contains 193 entries. The curated selection excludes
+duplicate exact-route copies, repeated catalogue demonstrations and several
+old puzzles with a narrower tested placement window. Excluded entries remain
+playable under their existing IDs. The first 133 IDs, titles and mission rule
+hashes are pinned to the pre-W05 baseline. The new missions are appended.
+
+Public level data contains starting parts, objectives, inventories and limits.
+Reference parts and connections remain in authoring and validation modules.
+Builds reject stale public data and scan emitted JavaScript for reference IDs;
+an import-graph test also prevents reference modules from entering browser
+entry points. Legacy generated seeds use the same level builders without
+bringing private authored recipes into the browser.
+
+Every selected mission has a chapter, version, concepts, an explicit twist,
+estimate, hint ladder, alternatives and forbidden shortcuts. The concept hash
+uses actual mechanisms, settings, resources and objective/evidence rules.
+Renaming, translation, mirroring and hint text cannot create a new fingerprint.
+A distinct fingerprint is an audit aid; human interest still requires review.
+
+All selected references are checked through the authoritative editor, run
+validation and fixed-step solver. Each user part is moved independently by
+±4 pixels on each axis and rotated by ±0.03 radians. Player-generated part IDs
+must also work. Empty designs and missing required links are checked across
+the complete authored corpus; the new missions additionally check omitted
+parts and targeted causal shortcuts.
+
+## Authoring and verification
+
+Keep `machine-authored.ts` append-only. Add separate content modules and curated
+metadata, then run from `apps/games`:
+
+```sh
+pnpm generate:kinetic-missions
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm test:kinetic-browser
+```
+
+Commit both generated JSON manifests with their source changes. The build
+checks them before packaging. Do not hand-edit generated mission data or
+renumber missions to change the chapter order.
+
+The [playtest protocol](kinetic-campaign-playtest.md) describes the remaining
+independent human acceptance and its machine-readable evidence report.
+
+## Release notes — W05
+
+- Added 60 authored physical, electrical, hybrid and master puzzles.
+- Introduced a 115-mission curated selection and searchable chapter browser.
+- Added progressive hints, recommendations, durable observed attempts, best
+  part counts, replay and checkpoint shortcuts.
+- Removed reference recipe dependencies from public runtime code and added
+  production-build privacy and data-freshness gates.
+- Preserved the previously published mission rules, IDs and procedural seed
+  mappings, with regression tests for the compatibility boundary.
+- Added explicit incomplete human-playtest reporting; no playtest results or
+  confirmed difficulty claims are supplied by automated tests.

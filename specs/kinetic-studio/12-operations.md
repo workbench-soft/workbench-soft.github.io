@@ -1,6 +1,6 @@
 # 12 — W01 operations, capacity and acceptance
 
-Status: PARTIAL, 2026-12-04 AEDT. Parent [#379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379).
+Status: PARTIAL, evidence updated 2026-12-06 AEDT. Parent [#379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379).
 Normative budgets remain in [06-engineering](06-engineering.md). This is a
 runbook and evidence register, not a production SLO claim.
 
@@ -20,8 +20,11 @@ runbook and evidence register, not a production SLO claim.
 
 All listed PRs merged. Games deployment job in run 47212353720
 succeeded for #606 and its ancestors, including #603, #524 and #587.
-PR #594 merged at `421ac40fcceed3d9e423f6f49e1d4345aeab1510`;
-its cumulative deployment is not verified at this cut.
+PR #594 merged at `421ac40fcceed3d9e423f6f49e1d4345aeab1510`.
+Its original Games run 47239490577 failed; Pages 47239490625 was
+cancelled. The descendant `7d4bdfb5bd18cd5a395cd1ac507974bb67680437`
+contains that merge and passed Games 47244056713 / Pages 47244056611.
+This confirms cumulative deployment, not a current production health check.
 
 ## Baselines and limits of evidence
 
@@ -35,8 +38,12 @@ its cumulative deployment is not verified at this cut.
   after forced GC, provisional ceiling 16 MiB. Not client or isolate heap.
 - #594: 12 live WebSockets against a local Worker, not 12 separate
   accounts under WAN or sustained heavy production load.
-- Open #610 overload pause, #739 frame ACK window and #742 heavy socket
-  soak are not verified or merged at this cut.
+- Current main implements sustained-overload pausing in RunTimebase and
+  stopFinishedRun. #610 still needs its integration evidence reconciled.
+  #739 frame ACK window and #742 heavy socket soak remain open.
+- Current production smoke on #853 (47577557460) and the deployed
+  library profile (47577557507) record HTTP 500 membership responses.
+  Treat live acceptance as blocked; the underlying cause is not verified.
 
 ## Capacity model (not a measured capacity)
 
@@ -76,8 +83,9 @@ measuring runtime CPU and eviction/recovery.
 1. Identify deployed Worker version and main commit from the Games
    deployment run; record UTC time, browser/device and public fixture seed.
 2. In Workers observability, filter the workbench-games Worker for
-   `KINETIC_RUN_METRICS`, catch-up warnings and save errors. Proposed
-   overload/backpressure warnings are only available after their PRs ship.
+   `KINETIC_RUN_METRICS`, catch-up warnings and save errors. Record
+   membership HTTP status and correlation ID for isolated-room failures.
+   Verify the deployed revision before assuming any proposed metric exists.
 3. Inspect ticks per elapsed window, pending maximum, payload rate,
    frame skips and platform CPU/error/duration metrics. Runtime clock
    resolution can conceal synchronous CPU cost; use platform CPU data.

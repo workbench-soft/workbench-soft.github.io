@@ -1,0 +1,29 @@
+{
+  "release": "5d436c03e9e7e88442ca694affe8020af7bb6b5c",
+  "sourcePullRequest": 804,
+  "url": "https://workbench-soft.com/paint/",
+  "browser": "Chromium 134.0.6998.35",
+  "fixture": "scripts/paint-browser-upscale-results.mjs",
+  "fixtureInput": "Synthetic transparent 6x4 result, 3x2 two-layer source; no neural inference",
+  "checks": [
+    "original/enhanced comparison and stable preview node",
+    "real PNG download and decoded RGBA dimensions/pixels",
+    "PNG save preserves artwork and unsaved state",
+    "declined apply preserves document",
+    "duplicate save suppression",
+    "closed/replaced export callback cancellation",
+    "single-layer result application",
+    "exact Undo/Redo dimensions, raster and layer metadata"
+  ],
+  "assetHashes": {
+    "/paint/editor-engine.js": "68a8c0ed946458fdc57322cbc5438daa386b2f52e4d6f076100ab49e09fd49fe",
+    "/paint/modules/upscale-result-view.js": "aba0ba1e15e4cd3372c2963ab1c715123fa94517cf86680cb9eba6e4213baf40",
+    "/paint/modules/upscale-result-apply.js": "e49149b5721f3566f9d020a7d7bd7e2472105f237e41494558bc9f503ae53f66",
+    "/paint/modules/upscale-result-export.js": "877bea49da039262c7bb6c929e3bd362a391fd48506cbb6d213918a415de3276",
+    "/paint/modules/upscale-result-state.js": "7ec3ee86d1ba0c4968dc59913fbe464684ba92e093c5291c75b3abe427cf7d99"
+  },
+  "pageErrors": [],
+  "failedRequests": [],
+  "transport": "Configured outbound proxy; browser certificate exception pinned only to the environment trusted CA public key; 60s navigation/interaction timeout",
+  "result": "passed"
+}

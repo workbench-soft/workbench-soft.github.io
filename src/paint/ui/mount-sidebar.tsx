@@ -33,6 +33,7 @@ function mount(ports: Ports) {
   flushSync(() =>
     root.render(
       <>
+        <PropertyPanel ports={ports} stores={stores} />
         <SidebarLayers
           list={ports.list}
           controls={ports.controls}
@@ -42,7 +43,6 @@ function mount(ports: Ports) {
           buttons={stores.actions}
           status={ports.status}
         />
-        <PropertyPanel ports={ports} stores={stores} />
       </>,
     ),
   );

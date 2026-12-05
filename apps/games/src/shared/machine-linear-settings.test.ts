@@ -39,17 +39,22 @@ describe('W02 linear actuator settings', () => {
     expect(mechanicalRunIssue(design, -1)).toBeUndefined();
   });
 
-  it('applies native joint settings and limits travel in a deterministic run', () => {
-    const world = new World();
-    const design = { parts: [pusher], links: [] };
-    const entries = createEntries(world, bodies(design));
-    const joint = slideJoint(entries[0].body)!;
-    expect(joint.getUpperLimit()).toBeCloseTo(80 / PPM);
-    expect(joint.getMotorSpeed()).toBeCloseTo(40 / PPM);
-    expect(joint.getMaxMotorForce()).toBe(60);
-    const live = bodies(design);
-    for (let tick = 0; tick < 240; tick++) step(live, []);
-    expect(live[0].x).toBeCloseTo(380, 0);
-    expect(replayRun(design, -1, 240)).toEqual(live);
-  });
+  it.each(['linearPusher', 'rigidLift'] as const)(
+    'applies %s settings to its native joint with bounded travel',
+    (kind) => {
+      const configured = { ...pusher, kind };
+      expect(isPart(configured)).toBe(true);
+      const world = new World();
+      const design = { parts: [configured], links: [] };
+      const entries = createEntries(world, bodies(design));
+      const joint = slideJoint(entries[0].body)!;
+      expect(joint.getUpperLimit()).toBeCloseTo(80 / PPM);
+      expect(joint.getMotorSpeed()).toBeCloseTo(40 / PPM);
+      expect(joint.getMaxMotorForce()).toBe(60);
+      const live = bodies(design);
+      for (let tick = 0; tick < 240; tick++) step(live, []);
+      expect(live[0].x).toBeCloseTo(380, 0);
+      expect(replayRun(design, -1, 240)).toEqual(live);
+    },
+  );
 });

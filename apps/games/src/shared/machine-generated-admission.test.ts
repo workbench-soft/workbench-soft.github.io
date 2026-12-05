@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_CAMPAIGN } from './machine-campaign.ts';
 import { POWER_START } from './machine-power-remix.ts';
+import { V2_START } from './machine-v2-id.ts';
 import { createGeneratedAdmission, GENERATED_PENDING_LIMIT } from '../../worker/machine-generated-admission.ts';
 
 describe('W02 generated level admission', () => {
@@ -18,7 +19,10 @@ describe('W02 generated level admission', () => {
     expect(await check(FIRST_CAMPAIGN)).toBeUndefined();
     expect(await check(POWER_START)).toContain('no verified');
     expect(await check(POWER_START)).toContain('no verified');
-    expect(verify).toHaveBeenCalledTimes(2);
+    expect(await check(V2_START)).toContain('no verified');
+    expect(await check(V2_START)).toContain('no verified');
+    expect(verify).toHaveBeenCalledWith(V2_START);
+    expect(verify).toHaveBeenCalledTimes(3);
   });
 
   it('deduplicates pending checks, caps concurrent work and rejects a truncated trace', async () => {

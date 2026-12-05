@@ -43,4 +43,13 @@ describe('Connection controls', () => {
     expect(connectionModel({ ...state, running: true }).canConnect).toBe(false);
     expect(connectionModel({ ...state, selected: '' }).canConnect).toBe(false);
   });
+
+  it('disables connect and disconnect while inspecting a group', () => {
+    const design = { ...state.design, links: [{ id: 'link', from: 'a', to: 'b', length: 50 }] };
+    expect(connectionModel({ ...state, design, selectedIds: new Set(['a', 'b']) })).toMatchObject({
+      canConnect: false,
+      canDisconnect: false,
+      namedPorts: [],
+    });
+  });
 });
