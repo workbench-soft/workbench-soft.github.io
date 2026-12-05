@@ -18,6 +18,8 @@ export async function copyAudioProject(page: Page) {
 }
 
 export async function runAudioProject(page: Page) {
+  await page.bringToFront();
+  assert.equal(await page.evaluate(() => document.visibilityState), 'visible', 'Local Run starts in a foreground page');
   await closePanels(page);
   await page.locator('#play').click();
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');

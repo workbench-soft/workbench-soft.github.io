@@ -39,7 +39,9 @@ describe('Group precise and connection handler guards', () => {
     const original = props<ComponentProps<typeof PrecisePanel>>();
     expect(original.enabled).toBe(true);
     s.selectedIds.add('b');
-    expect(original.onApply(original.pose.key, ['120', '100', '0'])).toBe('Position cannot be edited right now.');
+    expect(original.onApply(original.pose.key, ['120', '100', '0'], [true, false, false])).toBe(
+      'Position cannot be edited right now.',
+    );
     expect(s.send).not.toHaveBeenCalled();
     updatePreciseEdit(s);
     expect(props<ComponentProps<typeof PrecisePanel>>().enabled).toBe(false);

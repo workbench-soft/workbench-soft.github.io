@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyPaintSidebar } from './paint-browser-sidebar.mjs';
 
 export async function verifyPaintShell(page) {
   if (process.env.PAINT_BROWSER_DIST === '1') {
@@ -62,4 +63,5 @@ export async function verifyPaintShell(page) {
   assert.equal(layout.bodyDisplay, 'flex', 'Paint stylesheet must be applied: ' + JSON.stringify(layout));
   assert.equal(layout.viewportPosition, 'relative', 'Canvas viewport must be positioned');
   assert.ok(layout.height <= layout.innerHeight + 1, 'Paint must fit the viewport');
+  await verifyPaintSidebar(page);
 }

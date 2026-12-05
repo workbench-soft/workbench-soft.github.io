@@ -1,3 +1,4 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { SIGNAL_FAN_OUT, hasSignalOutput } from '../shared/machine-ports.ts';
 import { PARTS } from '../shared/machine.ts';
@@ -13,12 +14,13 @@ import { selectionCount } from './selection-state.ts';
 type ConnectionState = Pick<
   EditorState,
   'design' | 'selected' | 'firstLink' | 'connected' | 'running' | 'level' | 'member'
-> & { selectedIds?: Set<string> };
+> &
+  Partial<Pick<EditorState, 'phase'>> & { selectedIds?: Set<string> };
 
 export function connectionModel(s: ConnectionState) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const first = s.design.parts.find((part) => part.id === s.firstLink);
-  const enabled = s.connected && !s.running && s.member?.role !== 'viewer' && selectionCount(s) <= 1;
+  const enabled = canEditScene(s) && selectionCount(s) <= 1;
   const available = canConnect(s.design.links, s.level);
   const compatible =
     !!p &&

@@ -38,11 +38,12 @@ export async function transportRoom(
     if (record.won) await reset({ ...record, rev: record.rev + 1, won: false });
     if (!hooks.hasPeers() || sim.running || sim.won || sim.clock.expired) return true;
     const initial = !sim.clock.runId;
+    const timing = sim.clock.timing();
     sim.clock.prepare();
     try {
-      await session.checkpoint(actor);
+      await session.transition(actor);
     } catch (error) {
-      if (initial) sim.clock.reset();
+      if (initial) sim.clock.restore(undefined, 0, 0, timing);
       throw error;
     }
     if (hooks.hasPeers()) sim.play(session.record.design, session.record.level, hooks);

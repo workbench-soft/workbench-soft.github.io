@@ -1,3 +1,4 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { droppedKind, isPartDrag } from './library-drop.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
@@ -17,9 +18,7 @@ export function bindLibraryDrop(s: EditorState) {
     active &&
     active.level === s.level &&
     active.kind === s.placement &&
-    s.connected &&
-    s.member?.role !== 'viewer' &&
-    !s.running &&
+    canEditScene(s) &&
     canAddPart(s.design.parts, s.level, active.kind);
 
   el('parts-library').addEventListener('dragstart', (event) => {

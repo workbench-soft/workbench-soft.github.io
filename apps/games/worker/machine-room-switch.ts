@@ -6,6 +6,7 @@ import { restoreSwitchEvents, runSwitchEvents } from './machine-switch-journal.t
 import type { RoomStorage } from './machine-room-storage.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import type { RunSwitchEvent } from '../src/shared/machine-run-switch-events.ts';
 
 // Called within the room command queue. Freeze physics while committing the
 // event and checkpoint together; an unsuccessful write never changes live state.
@@ -15,6 +16,7 @@ export async function commitRunSwitch(
   sim: MachineSimulation,
   msg: Command,
   hooks: RunHooks,
+  commit?: (events: readonly RunSwitchEvent[]) => Promise<void>,
 ): Promise<boolean> {
   const journal = runSwitchEvents(sim.live);
   if (
@@ -38,7 +40,8 @@ export async function commitRunSwitch(
   if (sim.clock.expired) return false;
   const event = { tick: sim.clock.tick, partId: part.id, on: msg.on };
   const events = [...journal, event];
-  if (!(await saveCheckpoint(storage, record, sim, {}, events))) throw Error('Switch checkpoint not saved');
+  if (commit) await commit(events);
+  else if (!(await saveCheckpoint(storage, record, sim, {}, events))) throw Error('Switch checkpoint not saved');
   applySwitchEvent(sim.live, event);
   restoreSwitchEvents(sim.live, events);
   if (resume && hooks.hasPeers()) sim.play(record.design, record.level, hooks);

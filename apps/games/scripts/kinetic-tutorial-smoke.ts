@@ -9,6 +9,7 @@ import { tutorialProgression } from './kinetic-tutorial-progression.ts';
 import { tutorialAccessibility } from './kinetic-tutorial-accessibility.ts';
 import { tutorialRecoverySmoke } from './kinetic-tutorial-recovery-smoke.ts';
 import { tutorialStorageSmoke } from './kinetic-tutorial-storage-smoke.ts';
+import { tutorialLibrarySmoke } from './kinetic-tutorial-library.ts';
 
 export async function tutorialSmoke(browser: Browser, origin: string) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -24,10 +25,12 @@ export async function tutorialSmoke(browser: Browser, origin: string) {
     await tutorialStartupCancellation(page, watch);
     const { original, before } = await startTutorial(page, watch);
     await tutorialPauseResume(page, watch, original);
+    await tutorialLibrarySmoke(page);
     await tutorialProgression(page, watch);
     await page.locator('#tutorial-return').click();
     await page.waitForURL(original);
     await connected(page);
+    assert.equal(await page.getByLabel('Part collection', { exact: true }).inputValue(), 'all');
     await until(() => JSON.stringify(latest(watch).design) === JSON.stringify(before), 'Original project restored');
     assert.deepEqual(latest(watch).design, before, 'All learning occurs in a separate workshop');
     assert.deepEqual(errors, []);

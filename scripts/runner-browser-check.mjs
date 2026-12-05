@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { startRunnerSite } from './runner-browser-server.mjs';
+import { checkClipboardFailures } from './runner-browser-clipboard.mjs';
 
 const require = createRequire(resolve(process.env.RUNNER_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -58,18 +59,13 @@ try {
       assert.deepEqual(violations, [], `${colorScheme} ${width}px accessibility`);
       await page.screenshot({ path: `${output}/runners-${colorScheme}-${width}.png`, fullPage: true });
     }
-    await page.evaluate(() => {
-      navigator.clipboard.writeText = async () => {
-        throw new Error('denied');
-      };
-    });
-    await page.locator('[data-runner-copy="mac"]').click();
-    await page.locator('#mac-status').filter({ hasText: 'Clipboard unavailable' }).waitFor();
-    assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('#mac-command').innerText());
+    await checkClipboardFailures(page);
     assert.deepEqual(errors, [], 'No uncaught browser errors');
     await context.close();
   }
-  console.log('Runner page: keyboard, clipboard, fail-closed status, mobile layout and WCAG 2.2 AA checks passed.');
+  console.log(
+    'Runner page: keyboard, clipboard recovery, fail-closed status, mobile layout and WCAG 2.2 AA checks passed.',
+  );
 } finally {
   await browser.close();
   await new Promise((done) => server.close(done));

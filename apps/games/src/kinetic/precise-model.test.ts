@@ -19,4 +19,12 @@ describe('Precise pose model', () => {
     expect(parsePose(part, ['9000', '2', '90'])).toBeUndefined();
     expect(parsePose(part, ['1', '2', 'NaN'])).toBeUndefined();
   });
+  it('preserves untouched subpixel coordinates and radians despite rounded display values', () => {
+    const exact = { ...part, x: 1.0000001, y: 2.0000002, a: 0.3 };
+    const values = poseSnapshot(exact).values;
+    expect(parsePose(exact, ['220', '220', values[2]], [true, true, false])).toEqual({ ...exact, x: 220, y: 220 });
+    expect(parsePose(exact, [values[0], values[1], '90'], [false, false, true])).toEqual({ ...exact, a: Math.PI / 2 });
+    expect(parsePose(exact, values, [false, false, false])).toEqual(exact);
+    expect(parsePose(exact, values, [false, false, true])?.a).not.toBe(exact.a);
+  });
 });

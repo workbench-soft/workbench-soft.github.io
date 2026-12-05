@@ -3,14 +3,24 @@ export {};
 const buttons = document.querySelectorAll<HTMLButtonElement>('[data-runner-copy]');
 for (const button of buttons) {
   button.addEventListener('click', async () => {
+    if (button.disabled) return;
     const id = button.dataset.runnerCopy;
     const code = document.getElementById(`${id}-command`);
     const status = document.getElementById(`${id}-status`);
     if (!code || !status) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.textContent = 'Copying…';
+    status.textContent = 'Copying command…';
+    let timeout: number | undefined;
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(code.textContent ?? '');
+      const deadline = new Promise<never>((_, reject) => {
+        timeout = window.setTimeout(() => reject(new Error('Clipboard timed out')), 1800);
+      });
+      await Promise.race([navigator.clipboard.writeText(code.textContent ?? ''), deadline]);
+      copied = true;
       status.textContent = 'Copied. Paste into your terminal and press Enter.';
-      button.textContent = 'Copied';
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
@@ -19,6 +29,11 @@ for (const button of buttons) {
       selection?.addRange(range);
       code.parentElement?.focus();
       status.textContent = 'Clipboard unavailable. The command is selected; copy it with your keyboard.';
+    } finally {
+      window.clearTimeout(timeout);
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.textContent = copied ? 'Copied' : 'Copy command';
     }
   });
 }

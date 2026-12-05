@@ -1,4 +1,5 @@
 import type { Command } from '../src/shared/machine-commands.ts';
+import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
 import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
@@ -30,7 +31,7 @@ export class MachinePeers {
     for (const ws of this.sockets()) if (this.actorId(ws) === participantId) revokePeer(ws);
   }
 
-  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
+  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | RunCommand | undefined {
     if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
