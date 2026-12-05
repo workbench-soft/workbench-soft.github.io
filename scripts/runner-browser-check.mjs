@@ -70,6 +70,12 @@ try {
         assert.equal(await page.locator('[data-runner-copy]').count(), 2);
         await page.setViewportSize({ width: 360, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        const cost = await page.evaluate(() => ({
+          dcl: Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? 0),
+          requests: performance.getEntriesByType('resource').length,
+          scriptBytes: performance.getEntriesByType('resource').filter((entry) => entry.name.endsWith('.js')).reduce((sum, entry) => sum + entry.transferSize, 0),
+        }));
+        console.log(`${lang} runner page: DCL ${cost.dcl}ms, ${cost.requests} resources, ${cost.scriptBytes} JS bytes`);
         const violations = await page.evaluate(async () =>
           (
             await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag22aa'] } })
