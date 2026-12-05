@@ -31,8 +31,7 @@ async function authorize() {
   });
   assert.equal(consent.status, 303);
   const oauthState = new URL(consent.headers.get('Location')).searchParams.get('state');
-  const callback = () =>
-    send(`/oauth/callback?state=${oauthState}&code=runtime-code`, { headers: { Cookie: cookie } });
+  const callback = () => send(`/oauth/callback?state=${oauthState}&code=runtime-code`, { headers: { Cookie: cookie } });
   return { id, secret, callback };
 }
 
