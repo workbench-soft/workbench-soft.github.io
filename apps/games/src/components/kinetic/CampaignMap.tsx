@@ -9,13 +9,22 @@ type Props = {
 export function CampaignMap({ selected, completed, onSelect }: Props) {
   const chapters = campaignChapterProgress(completed);
   const done = chapters.reduce((sum, chapter) => sum + chapter.done, 0);
-  const total = chapters.reduce((sum, chapter) => sum + chapter.total, 0);
+  const total = chapters.reduce(
+    (sum, chapter) => sum + chapter.total,
+    0,
+  );
   return (
     <nav class="campaign-map" aria-label="Campaign map">
       <div class="campaign-map-progress">
         <span>Campaign progress</span>
-        <strong>{done} / {total}</strong>
-        <progress aria-label="Campaign completion" max={total} value={done} />
+        <strong>
+          {done} / {total}
+        </strong>
+        <progress
+          aria-label="Campaign completion"
+          max={total}
+          value={done}
+        />
       </div>
       <div class="campaign-map-nodes">
         <button type="button" aria-pressed={!selected} onClick={() => onSelect('')}>
@@ -26,9 +35,7 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
             type="button"
             key={chapter.id}
             aria-pressed={selected === String(chapter.id)}
-            aria-label={
-              chapter.title + ': ' + chapter.done + ' of ' + chapter.total + ' completed'
-            }
+            aria-label={`${chapter.title}: ${chapter.done} of ${chapter.total} completed`}
             onClick={() => onSelect(String(chapter.id))}
           >
             <span class="campaign-map-number">{String(chapter.id).padStart(2, '0')}</span>
