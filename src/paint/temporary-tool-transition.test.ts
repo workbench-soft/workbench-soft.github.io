@@ -29,6 +29,15 @@ describe('Paint temporary tool transitions', () => {
     expect(f.state).toMatchObject({ tool: 'transform', returnTool: null, lastNonMoveTool: 'pencil' });
   });
 
+  it('leaves Clone Stamp active so Alt can set its anchor', () => {
+    const f = temporaryToolFixture({ tool: 'clone', altHeld: true });
+    expect(syncTemporaryToolTransition(f.ports)).toBe(false);
+    expect(f.state).toMatchObject({ tool: 'clone', returnTool: null });
+    expect(f.events).toEqual([]);
+    f.state.altHeld = false;
+    expect(syncTemporaryToolTransition(f.ports)).toBe(false);
+  });
+
   it('leaves Inpaint and repeated idle or held synchronization untouched', () => {
     for (const state of [
       {},

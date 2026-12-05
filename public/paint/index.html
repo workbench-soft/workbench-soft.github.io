@@ -468,6 +468,7 @@
             Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
             Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
           </p>
+          <p class="guide">Clone stamp: <kbd>C</kbd> selects the tool; <kbd>Alt/Option</kbd> + click sets the anchor.</p>
         </details>
         <div id="cloneState" hidden role="status"></div>
         <div class="eyebrow section-label">Properties</div>
@@ -565,7 +566,7 @@
         </div>
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
-        <button id="sample" hidden>Set clone source</button>
+        <button id="sample" type="button" hidden>Set anchor</button>
         <div class="eyebrow section-label">Alignment</div>
         <label>Smart snapping <input id="snapEnabled" type="checkbox" checked /></label>
         <label>Rulers <input id="rulersEnabled" type="checkbox" checked /></label>
