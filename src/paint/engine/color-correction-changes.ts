@@ -5,7 +5,8 @@ export function colorCorrectionChanges(previous: CorrectionSettings, next: Corre
   const before = validateCorrection(previous);
   const after = validateCorrection(next);
   return correctionKeys.flatMap((key) => {
-    const from = before.values[key], to = after.values[key];
+    const from = before.values[key],
+      to = after.values[key];
     return from === to ? [] : [{ key, from, to, delta: to - from }];
   });
 }

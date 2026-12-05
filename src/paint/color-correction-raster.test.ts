@@ -3,8 +3,7 @@ import { defaultCorrection } from './engine/color-correction-schema';
 import { renderColorCorrection } from './engine/color-correction-raster';
 
 const source = Uint8ClampedArray.from([
-  0, 0, 0, 255, 255, 255, 255, 255, 12, 40, 225, 127,
-  89, 38, 211, 0, 126, 126, 126, 255,
+  0, 0, 0, 255, 255, 255, 255, 255, 12, 40, 225, 127, 89, 38, 211, 0, 126, 126, 126, 255,
 ]);
 
 describe('Paint P25 deterministic linear-light rendering', () => {

@@ -4,7 +4,8 @@ import { colorCorrectionChanges, correctionValueLabel } from './engine/color-cor
 
 describe('Paint P25 accessible automatic-control deltas', () => {
   it('returns exact signed differences and leaves unchanged controls out of the changed view', () => {
-    const before = defaultCorrection(), after = defaultCorrection();
+    const before = defaultCorrection(),
+      after = defaultCorrection();
     before.values.shadows = 5;
     after.values.shadows = 18;
     after.values.exposure = 0.7;

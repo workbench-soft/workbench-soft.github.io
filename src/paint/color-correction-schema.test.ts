@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { correctionKeys, correctionRange, defaultCorrection, validateCorrection } from './engine/color-correction-schema';
+import {
+  correctionKeys,
+  correctionRange,
+  defaultCorrection,
+  validateCorrection,
+} from './engine/color-correction-schema';
 
 describe('Paint P25 versioned correction parameters', () => {
   it('has independent, identity-default settings for every manual basic control', () => {
-    const one = defaultCorrection(), two = defaultCorrection();
+    const one = defaultCorrection(),
+      two = defaultCorrection();
     expect(one).toEqual({
-      version: 1, strength: 100, values: Object.fromEntries(correctionKeys.map((key) => [key, 0])),
+      version: 1,
+      strength: 100,
+      values: Object.fromEntries(correctionKeys.map((key) => [key, 0])),
     });
     one.values.exposure = 1;
     expect(two.values.exposure).toBe(0);

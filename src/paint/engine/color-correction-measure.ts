@@ -23,7 +23,10 @@ function percentile(histogram: Float64Array, total: number, fraction: number) {
   return 1;
 }
 
-export function measureColorCorrection(source: Uint8ClampedArray, mask?: Uint8Array | Uint8ClampedArray): CorrectionMetrics {
+export function measureColorCorrection(
+  source: Uint8ClampedArray,
+  mask?: Uint8Array | Uint8ClampedArray,
+): CorrectionMetrics {
   if (source.length % 4 || source.length / 4 > 8_000_000) throw new RangeError('Invalid image dimensions.');
   if (mask && mask.length !== source.length / 4) throw new RangeError('Invalid analysis mask.');
   const histogram = new Float64Array(256);
@@ -39,7 +42,9 @@ export function measureColorCorrection(source: Uint8ClampedArray, mask?: Uint8Ar
     const i = pixel * 4;
     const weight = (source[i + 3] / 255) * (mask ? mask[pixel] / 255 : 1);
     if (weight < 0.01) continue;
-    const red = srgbToLinear[source[i]], green = srgbToLinear[source[i + 1]], blue = srgbToLinear[source[i + 2]];
+    const red = srgbToLinear[source[i]],
+      green = srgbToLinear[source[i + 1]],
+      blue = srgbToLinear[source[i + 2]];
     const luma = luminance(red, green, blue);
     histogram[Math.max(0, Math.min(255, Math.round(luma * 255)))] += weight;
     count += weight;
@@ -54,9 +59,15 @@ export function measureColorCorrection(source: Uint8ClampedArray, mask?: Uint8Ar
   }
   const divisor = neutralCount || 1;
   return {
-    count, low: percentile(histogram, count, 0.1), median: percentile(histogram, count, 0.5),
-    high: percentile(histogram, count, 0.9), nearWhite: percentile(histogram, count, 0.99),
-    neutralCount, neutralRed: neutralRed / divisor, neutralGreen: neutralGreen / divisor,
-    neutralBlue: neutralBlue / divisor, meanChroma: chroma / (count || 1),
+    count,
+    low: percentile(histogram, count, 0.1),
+    median: percentile(histogram, count, 0.5),
+    high: percentile(histogram, count, 0.9),
+    nearWhite: percentile(histogram, count, 0.99),
+    neutralCount,
+    neutralRed: neutralRed / divisor,
+    neutralGreen: neutralGreen / divisor,
+    neutralBlue: neutralBlue / divisor,
+    meanChroma: chroma / (count || 1),
   };
 }

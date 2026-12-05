@@ -46,7 +46,8 @@ export function proposeAutoCorrection(
       const tint = metrics.neutralGreen - (metrics.neutralRed + metrics.neutralBlue) / 2;
       proposed.values.temperature = Math.round(clamp(-difference * 130, -14, 14));
       proposed.values.tint = Math.round(clamp(-tint * 110, -12, 12));
-      if (Math.abs(proposed.values.temperature) >= 2 || Math.abs(proposed.values.tint) >= 2) reasons.push('white-balance');
+      if (Math.abs(proposed.values.temperature) >= 2 || Math.abs(proposed.values.tint) >= 2)
+        reasons.push('white-balance');
       else proposed.values.temperature = proposed.values.tint = 0;
     }
     if (metrics.meanChroma > 0.025 && metrics.meanChroma < 0.13 && metrics.high - metrics.low > 0.15) {

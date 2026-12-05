@@ -44,7 +44,8 @@ describe('Paint P25 offline content-aware Auto proposals', () => {
   it('calculates image-specific neutral white balance instead of applying a fixed preset', () => {
     const warm = gradient(60, 185, 8, -8);
     const cool = gradient(60, 185, -8, 8);
-    const one = proposeAutoCorrection(warm), two = proposeAutoCorrection(cool);
+    const one = proposeAutoCorrection(warm),
+      two = proposeAutoCorrection(cool);
     expect(one.proposed.values.temperature).toBeLessThanOrEqual(0);
     expect(two.proposed.values.temperature).toBeGreaterThanOrEqual(0);
     expect(one.proposed.values.temperature).not.toBe(two.proposed.values.temperature);
