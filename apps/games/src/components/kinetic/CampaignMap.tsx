@@ -14,7 +14,9 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
     <nav class="campaign-map" aria-label="Campaign map">
       <div class="campaign-map-progress">
         <span>Campaign progress</span>
-        <strong>{done} / {total}</strong>
+        <strong>
+          {done} / {total}
+        </strong>
         <progress aria-label="Campaign completion" max={total} value={done} />
       </div>
       <div class="campaign-map-nodes">
@@ -31,7 +33,9 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
           >
             <span class="campaign-map-number">{String(chapter.id).padStart(2, '0')}</span>
             <span>{chapter.title}</span>
-            <small>{chapter.done}/{chapter.total}</small>
+            <small>
+              {chapter.done}/{chapter.total}
+            </small>
           </button>
         ))}
       </div>
