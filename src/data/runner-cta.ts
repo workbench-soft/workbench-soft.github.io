@@ -6,31 +6,36 @@ export const runnerText: Record<Lang, RunnerText> = {
   en: {
     title: 'Add a build runner on a new computer',
     detail: 'Set up a Windows or Mac computer with one command and GitHub sign-in.',
-    restriction: 'Only active Workbench Soft organization members can register a runner. The owner must enable enrollment first.',
+    restriction:
+      'Only active Workbench Soft organization members can register a runner. The owner must enable enrollment first.',
     link: 'Runner setup guide',
   },
   ru: {
     title: 'Подключите новый компьютер как CI-раннер',
     detail: 'Настройте Windows или Mac одной командой и войдите через GitHub.',
-    restriction: 'Зарегистрировать раннер могут только действующие участники организации Workbench Soft. Сначала владелец должен включить регистрацию.',
+    restriction:
+      'Зарегистрировать раннер могут только действующие участники организации Workbench Soft. Сначала владелец должен включить регистрацию.',
     link: 'Инструкция по подключению',
   },
   de: {
     title: 'Build-Runner auf einem neuen Computer einrichten',
     detail: 'Windows oder Mac mit einem Befehl und GitHub-Anmeldung einrichten.',
-    restriction: 'Nur aktive Mitglieder der Organisation Workbench Soft können Runner registrieren. Zuerst muss der Inhaber die Registrierung aktivieren.',
+    restriction:
+      'Nur aktive Mitglieder der Organisation Workbench Soft können Runner registrieren. Zuerst muss der Inhaber die Registrierung aktivieren.',
     link: 'Anleitung zur Einrichtung',
   },
   fr: {
     title: 'Installer un runner CI sur un nouvel ordinateur',
     detail: 'Configurez Windows ou Mac avec une commande et une connexion GitHub.',
-    restriction: 'Seuls les membres actifs de l’organisation Workbench Soft peuvent enregistrer un runner. Le propriétaire doit d’abord activer l’inscription.',
+    restriction:
+      'Seuls les membres actifs de l’organisation Workbench Soft peuvent enregistrer un runner. Le propriétaire doit d’abord activer l’inscription.',
     link: 'Guide d’installation',
   },
   es: {
     title: 'Configura un runner de CI en otro ordenador',
     detail: 'Prepara Windows o Mac con un comando e inicia sesión en GitHub.',
-    restriction: 'Solo los miembros activos de la organización Workbench Soft pueden registrar runners. El propietario debe habilitar antes el registro.',
+    restriction:
+      'Solo los miembros activos de la organización Workbench Soft pueden registrar runners. El propietario debe habilitar antes el registro.',
     link: 'Guía de instalación',
   },
   zh: {
@@ -54,7 +59,8 @@ export const runnerText: Record<Lang, RunnerText> = {
   nb: {
     title: 'Sett opp en CI-runner på en ny datamaskin',
     detail: 'Konfigurer Windows eller Mac med én kommando og GitHub-pålogging.',
-    restriction: 'Bare aktive medlemmer av Workbench Soft-organisasjonen kan registrere en runner. Eieren må først aktivere registrering.',
+    restriction:
+      'Bare aktive medlemmer av Workbench Soft-organisasjonen kan registrere en runner. Eieren må først aktivere registrering.',
     link: 'Veiledning for oppsett',
   },
 };
