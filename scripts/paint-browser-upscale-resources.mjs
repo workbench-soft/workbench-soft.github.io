@@ -38,7 +38,7 @@ export async function verifyUpscaleResources(browser, url) {
       'Upscale resources: actual worker failure/retry, tensor/session cleanup, cancellation and reply limits passed.',
     );
   } catch (error) {
-    failure = error;
+    failure = { error };
   }
   await finishUpscaleResources(page, context, fixture, errors, failure);
 }
