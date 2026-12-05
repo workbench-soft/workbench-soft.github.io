@@ -9,19 +9,19 @@ export function EditPart({ model, onAction }: Props) {
       <div class="two">
         <button
           id="rotate-left"
-          aria-label="Rotate left"
+          aria-label="Rotate left 15°"
           disabled={!model.canChange}
           onClick={() => onAction('rotate-left')}
         >
-          ↶ 15°
+          <span aria-hidden="true">↶</span> 15°
         </button>
         <button
           id="rotate-right"
-          aria-label="Rotate right"
+          aria-label="Rotate right 15°"
           disabled={!model.canChange}
           onClick={() => onAction('rotate-right')}
         >
-          ↷ 15°
+          <span aria-hidden="true">↷</span> 15°
         </button>
       </div>
     </>
