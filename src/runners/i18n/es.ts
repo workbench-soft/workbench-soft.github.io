@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: 'Antes de empezar',
   notes: [
-    'Usa un ordenador de confianza con 20 GiB libres en Mac o 35 GiB en Windows. La primera instalación descarga varios gigabytes. Puede requerir permiso de administrador.',
-    'Se instalan Git, GitHub CLI, mise, Node.js, Python, Rust, Java, herramientas de compilación y Android SDK. Cada runner ejecuta una tarea a la vez.',
+    'Lite necesita 8 GiB libres en Windows o Mac, sin Android ni herramientas de compilación pesadas. Con 20 GiB en Mac o 35 GiB en Windows, el mismo comando instala Full automáticamente.',
+    'Los runners Lite usan etiquetas de trabajo separadas. Tras liberar espacio, ejecuta el mismo comando: completará las herramientas y actualizará el mismo runner a Full sin volver a iniciar sesión.',
   ],
   faq: [
     [

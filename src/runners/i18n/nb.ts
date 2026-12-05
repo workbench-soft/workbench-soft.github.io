@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: 'Før du begynner',
   notes: [
-    'Bruk en pålitelig datamaskin med minst 20 GiB ledig på Mac eller 35 GiB på Windows. Første oppsett laster ned flere gigabyte. Du kan bli bedt om administratorgodkjenning.',
-    'Installasjonen setter opp Git, GitHub CLI, mise, Node.js, Python, Rust, Java, byggverktøy og Android SDK. Hver runner behandler én jobb om gangen.',
+    'Lite trenger 8 GiB ledig på Windows eller Mac og installerer ikke Android eller tunge byggverktøy. Med 20 GiB ledig på Mac eller 35 GiB på Windows installerer samme kommando Full automatisk.',
+    'Lite-runnere får egne jobbetiketter. Kjør den samme kommandoen på nytt etter å ha frigjort plass: Verktøyene fullføres og den samme runneren oppgraderes til Full uten ny GitHub-innlogging.',
   ],
   faq: [
     [

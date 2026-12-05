@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: 'Before you start',
   notes: [
-    'Use a trusted computer with 20 GiB free on Mac or 35 GiB on Windows. The first setup downloads several gigabytes. Administrator approval may be required.',
-    'Setup installs Git, GitHub CLI, mise, Node.js, Python, Rust, Java, native build tools and Android SDK. Each runner handles one job at a time.',
+    'Lite starts with 8 GiB free on Windows or Mac, without Android or heavy build tools. At 20 GiB free on Mac or 35 GiB on Windows, the same command installs Full automatically.',
+    'Lite runners use isolated job labels. Rerun the identical setup command after freeing disk space: it safely finishes full tools and upgrades the same runner without another GitHub sign-in.',
   ],
   faq: [
     [

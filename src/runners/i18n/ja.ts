@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: '開始する前に',
   notes: [
-    '信頼できる PC を使い、Mac は 20 GiB、Windows は 35 GiB 以上の空き容量を用意してください。初回は数 GB をダウンロードします。管理者の承認が必要な場合があります。',
-    'Git、GitHub CLI、mise、Node.js、Python、Rust、Java、ビルドツール、Android SDK をインストールします。ランナーは同時に1ジョブを実行します。',
+    'Lite は Windows と Mac の空き容量が 8 GiB 以上なら使えます。Android や重いビルドツールは不要です。Mac で 20 GiB、Windows で 35 GiB 以上なら同じコマンドで Full を導入します。',
+    'Lite ランナーには専用のジョブラベルが付きます。空き容量を増やした後で同じコマンドを再実行すると、登録済みランナーを維持して Full へ更新できます。GitHub への再ログインは不要です。',
   ],
   faq: [
     [
