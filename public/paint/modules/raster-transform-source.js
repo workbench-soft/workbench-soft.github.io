@@ -1,12 +1,10 @@
 // Generated from src/paint/engine/raster-transform-source.ts. Do not edit directly.
 const identity = [1, 0, 0, 1, 0, 0];
-
 export function composeAffine(next, previous) {
   const [a, b, c, d, e, f] = next;
   const [g, h, i, j, k, l] = previous;
   return [a * g + c * h, b * g + d * h, a * i + c * j, b * i + d * j, a * k + c * l + e, b * k + d * l + f];
 }
-
 export function transformedBounds(bounds, matrix) {
   const [a, b, c, d, e, f] = matrix;
   const corners = [
@@ -21,7 +19,6 @@ export function transformedBounds(bounds, matrix) {
   const y = Math.min(...ys);
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
 }
-
 export function createRasterTransformCache() {
   const sources = new WeakMap();
   return {

@@ -1,4 +1,5 @@
-import type { Body } from './machine.ts';
+import type { Body, Part } from './machine.ts';
+import { pressPulseButton } from './machine-button-pulse.ts';
 
 export const MAX_SWITCH_EVENTS = 256;
 
@@ -29,10 +30,16 @@ export function decodeSwitchEvents(value: unknown, completedTick: number): RunSw
   return events;
 }
 
+export function validSwitchTarget(part: Part | undefined, on: boolean): boolean {
+  return part?.kind === 'manualSwitch' || (part?.kind === 'manualButton' && on);
+}
+
 // Set rather than toggle. Only the live simulation changes, not its initial blueprint.
+// A pulse button accepts press events only; it releases itself in simulation ticks.
 export function applySwitchEvent(live: Body[], event: RunSwitchEvent): boolean {
   const part = live.find((p) => p.id === event.partId);
-  if (!part || part.kind !== 'manualSwitch') return false;
-  part.switchOn = event.on;
+  if (!part || !validSwitchTarget(part, event.on)) return false;
+  if (part.kind === 'manualButton') pressPulseButton(live, part.id);
+  else part.switchOn = event.on;
   return true;
 }

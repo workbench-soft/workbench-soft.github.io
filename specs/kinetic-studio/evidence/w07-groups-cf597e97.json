@@ -1,0 +1,335 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U03 multi-selection and atomic translation",
+    "status": "verified"
+  },
+  "baselineSha": "0b48a64b4da342b5b444d6eb57a8d7a318ae3382",
+  "baselineRuntimeSha": "1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24",
+  "release": {
+    "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+    "origin": "https://games.workbench-soft.com/games/kinetic/",
+    "workerVersion": "6b652aab-b079-473a-8b80-168162074d81"
+  },
+  "pullRequests": [
+    {
+      "number": 793,
+      "headSha": "dd201a26d3ce6a416702c00c4a55cbfdd6e23eb9",
+      "mergeSha": "cf597e9745469c776cfe02fba45dd293e7b053e9"
+    }
+  ],
+  "checks": {
+    "featureGames": {
+      "runId": 47313872169,
+      "jobId": 144975805381,
+      "edgeJobId": 144975805480,
+      "siteLintJobId": 144975804928,
+      "result": "passed"
+    },
+    "featurePages": {
+      "runId": 47313872406,
+      "checksJobId": 144975805027,
+      "buildJobId": 144975805431,
+      "result": "passed"
+    },
+    "featureBrowser": {
+      "runId": 47313872299,
+      "jobId": 144975805058,
+      "result": "passed"
+    },
+    "finalDeploy": {
+      "runId": 47314750699,
+      "jobId": 144979689875,
+      "result": "success",
+      "deployStep": "Deploy the games",
+      "deployStepResult": "success"
+    },
+    "mainPages": {
+      "runId": 47314750661,
+      "result": "success",
+      "publicationJobs": "skipped"
+    },
+    "w07Production": {
+      "runId": 47315105490,
+      "jobId": 144980071399,
+      "deploymentValidationJobId": 144980007469,
+      "result": "passed",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "uncachedUniqueProbe": true
+    },
+    "v2Production": {
+      "runId": 47315105537,
+      "jobId": 144980054309,
+      "deploymentValidationJobId": 144980007573,
+      "result": "passed",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true
+    },
+    "campaignProduction": {
+      "runId": 47315105614,
+      "jobId": 144980008148,
+      "result": "passed",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "deploymentRunId": 47314750699,
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "curatedMissions": 115,
+      "authoredMissions": 193
+    },
+    "w04Production": {
+      "runId": 47315105711,
+      "jobId": 144980008558,
+      "result": "passed",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "liveIdentityBeforeAfterChecked": false
+    },
+    "v2Corpus": {
+      "runId": 47315105428,
+      "jobId": 144980007567,
+      "result": "passed",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "seeds": 1000,
+      "uniqueSeeds": 1000,
+      "verifiedSeeds": 1000,
+      "cases": 14229,
+      "failures": [],
+      "patterns": 12,
+      "fragments": 34,
+      "familyCombinations": 36,
+      "semanticFingerprints": 308,
+      "fallbacks": 128,
+      "durationMs": 78857,
+      "artifactId": 15831102237,
+      "generatedAtUtc": "2026-12-04T10:22:48.994Z"
+    }
+  },
+  "screenshots": [
+    {
+      "runId": 47313872299,
+      "artifactId": 15831040596,
+      "name": "kinetic-w07-browser",
+      "sourceSha": "dd201a26d3ce6a416702c00c4a55cbfdd6e23eb9",
+      "reviewed": true,
+      "files": 30,
+      "bytes": 6903988,
+      "sha256": "2651df7d54bad1d0fd9dc89637f6d86a1df744161796a87f3dbfc1289d465c4a",
+      "createdAtUtc": "2026-12-04T10:16:02Z",
+      "expiresAtUtc": "2026-12-18T10:16:01Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewedFiles": [
+        "w07-group-notice-keyboard-scroll.png",
+        "w07-group-selection-390x360.png",
+        "w07-group-selection-390x844.png",
+        "w07-group-selection-844x390.png",
+        "w07-group-fit-selection.png",
+        "w07-group-projected-selection.png",
+        "w07-group-atomic-translation.png",
+        "w07-group-lost-ack-reload.png"
+      ]
+    },
+    {
+      "runId": 47315105490,
+      "artifactId": 15830242328,
+      "name": "kinetic-w07-production",
+      "sourceSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+      "reviewed": true,
+      "files": 30,
+      "bytes": 6904171,
+      "sha256": "278a9855c97013657016301665753a149da7d59aa3c635d081a0b5bd4f01754b",
+      "createdAtUtc": "2026-12-04T10:22:55Z",
+      "expiresAtUtc": "2026-12-18T10:22:54Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewedFiles": [
+        "w07-group-notice-keyboard-scroll.png",
+        "w07-group-selection-390x360.png",
+        "w07-group-selection-390x844.png",
+        "w07-group-selection-844x390.png",
+        "w07-group-fit-selection.png",
+        "w07-group-projected-selection.png",
+        "w07-group-atomic-translation.png",
+        "w07-group-lost-ack-reload.png"
+      ]
+    }
+  ],
+  "validation": {
+    "testFiles": 287,
+    "tests": 1909,
+    "newTestFiles": 25,
+    "newTests": 68,
+    "clientAndWorkerTypes": true,
+    "strictLint": true,
+    "repositoryFormatting": true,
+    "architecture": true,
+    "productionBuild": true,
+    "viewports": [
+      [360, 640],
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [1280, 800],
+      [1920, 1080]
+    ],
+    "additionalViewports": [[390, 360]],
+    "browserFixture": {
+      "parts": 3,
+      "mainPeers": 2,
+      "routedRecoveryGuest": 1
+    },
+    "browserAcceptance": [
+      "Native Shift add/remove, replacing and additive projected box selection",
+      "Locked fixture exclusion and single inspection; canvas-only select-all",
+      "Keyed checkbox focus across peer snapshots; text field select-all preserved",
+      "Whole-group Fit and projected 3D selection; camera orbit preserved",
+      "One original-base envelope and one committed revision per group move",
+      "Every observed authoritative snapshot all-old or all-new",
+      "Common displacement; angles, settings, links and unselected parts unchanged",
+      "Drag, keyboard and Inspector nudges; native touch movement and cancellation",
+      "Escape, pointer cancellation and view changes restore previews",
+      "Peer edit/deletion cancels whole preview without resurrection",
+      "Running and paused groups refuse new movement; subsequent edit movement works",
+      "Lost acknowledgement plus reload replays the exact original envelope without a second revision",
+      "Native Tab reaches overflowing notice and End scrolls it without selection or editor mutations",
+      "Notice, Inspector and Run remain separate; axe, viewport, page and console checks pass"
+    ],
+    "unitAndWorkerAcceptance": [
+      "Dense distinct canonical bases, 1–240 targets, locked/missing/stale/member settings",
+      "Finite bounded delta and whole-group world limits; no-op rejection",
+      "Whole-operation failed storage, competing peers and one revision",
+      "Actor-scoped receipt, restart replay and receipts recovered after phase changes",
+      "Capability loss holds exact pending envelope; ACK plus covering state settlement",
+      "Legacy fingerprints and ordinary payload cap preserved; large validated group quota charged before parse"
+    ]
+  },
+  "localEntryBundle": {
+    "beforeBytes": 443015,
+    "afterBytes": 451711,
+    "deltaBytes": 8696,
+    "deltaPercent": 1.96,
+    "beforeGzipBytes": 114800,
+    "afterGzipBytes": 117513,
+    "gzipDeltaBytes": 2713,
+    "gzipDeltaPercent": 2.36
+  },
+  "featurePrNodeMeasurements": {
+    "sourceHead": "dd201a26d3ce6a416702c00c4a55cbfdd6e23eb9",
+    "checkoutMergeSha": "89b3e71cb854764d5aa9485847886a785e4d4e0e",
+    "nodeMajor": 24,
+    "parts": 240,
+    "links": 96,
+    "mixedFixtureP50Ms": 1.623,
+    "mixedFixtureP95Ms": 4.97,
+    "mixedFixtureMaxMs": 16.242,
+    "heapCycles": 100,
+    "retainedBytes": 104304,
+    "retainedBudgetBytes": 16777216,
+    "mixedFrameP95Bytes": 3864,
+    "mixedFrameBytesPerSecond": 41404,
+    "estimatedTwelvePeerBytesPerSecond": 496848,
+    "realDeviceLatencyClaim": false
+  },
+  "localTranslationBenchmark": {
+    "node": "v24.22.3",
+    "measurement": "warm clone + validate + atomic translation; excludes hashing, storage, network and rendering",
+    "reports": [
+      {
+        "parts": 100,
+        "samples": 1000,
+        "medianMs": 0.1681120000000078,
+        "p95Ms": 0.24806999999998425,
+        "maxMs": 0.4228819999999587,
+        "editCharacters": 5684
+      },
+      {
+        "parts": 240,
+        "samples": 1000,
+        "medianMs": 0.41327799999999115,
+        "p95Ms": 0.5548489999999902,
+        "maxMs": 2.440018000000009,
+        "editCharacters": 13869
+      }
+    ]
+  },
+  "compatibility": {
+    "newDependencies": false,
+    "protocolVersion": 1,
+    "protocolMigration": false,
+    "roomMigration": false,
+    "blueprintMigration": false,
+    "indexedDbMigration": false,
+    "operation": "translate-parts",
+    "optionalCapability": "translate-parts",
+    "selection": "local and transient",
+    "ordinaryMessageCharacterCap": 4096,
+    "validatedGroupEnvelopeCharacterCap": 131072,
+    "oldOperationFingerprintsUnchanged": true
+  },
+  "review": {
+    "client": true,
+    "server": true,
+    "inspectorControls": true,
+    "noticeKeyboardAndState": true,
+    "blockingFindingsResolved": [
+      "deleted-ID additive marquee restoration",
+      "ACK watchdog ended before covering state",
+      "group commits in paused phases",
+      "native single-picker two-endpoint connection flow",
+      "overflowing notice not keyboard focusable"
+    ]
+  },
+  "precedingBrowserRuns": [
+    {
+      "headSha": "f9681f1363ed974c2e372e0265900ec45b9f8ac9",
+      "gamesRun": 47311734405,
+      "pagesRun": 47311734050,
+      "browserRun": 47311734315,
+      "browserConclusion": "failure",
+      "reason": "Fixture tried Select all while its only editable part was already selected; public Clear now establishes empty preconditions and disabled-after-select-all is asserted.",
+      "artifactId": 15829726639
+    },
+    {
+      "headSha": "5b27642916f7bb101c3e343ae2843c75290dd447",
+      "gamesRun": 47312302234,
+      "pagesRun": 47312302245,
+      "browserRun": 47312302228,
+      "browserConclusion": "failure",
+      "reason": "Mobile harness opened Inspector before desktop-to-compact resize settled; now waits for public compact-layout attribute and paint, preserving assertions.",
+      "artifactId": 15827834940
+    },
+    {
+      "headSha": "5062601082045a6e748ecd0b565333c1cdf4e2e4",
+      "gamesRun": 47312819608,
+      "pagesRun": 47312819641,
+      "browserRun": 47312819600,
+      "browserConclusion": "failure",
+      "reason": "All group behavior including exact lost-ACK replay passed; final axe found actual scrollable-region-focusable defect on mobile #notice. Native output made keyboard focusable with visible inset focus and new Tab/End scroll/no-mutation regression. Axe unchanged.",
+      "artifactId": 15829506817
+    }
+  ],
+  "limitations": [
+    "Chromium mobile/touch and short-viewport emulation do not establish physical devices or real virtual keyboards.",
+    "Manual screen readers, high contrast, actual 200% browser zoom/400% reflow and real GPU/input latency remain open.",
+    "The browser group fixture has three parts; maximum 240-target unit checks do not establish the full 100-part project/history workflow.",
+    "W04 is deployment-linked live browser evidence without independent before/after release-marker probes; the corpus is Node validation, not a live browser probe.",
+    "Durable receipts recover an original command; they are not author/revision-safe undo history."
+  ],
+  "remainingW07": [
+    "Author/revision-safe undo/redo and bounded mutation history",
+    "Group duplicate/delete, clipboard and alignment/distribution",
+    "Rotation handle, placement-rotation preview and full endpoint/port workflow",
+    "Server-defined step/speed, full object/contact/timer trace, optional debugging and bounded replay",
+    "Remaining library synonym/material discovery, mission-unavailable reveal and 200+ item cost acceptance",
+    "30-part keyboard/touch construction and 100-part save/export/restore/group-copy/history scenarios",
+    "Physical devices, manual assistive technology, actual browser zoom/reflow and real GPU/input latency"
+  ],
+  "verifiedAtUtc": "2026-12-04T10:25:13Z",
+  "featureMergeSha": "cf597e9745469c776cfe02fba45dd293e7b053e9"
+}

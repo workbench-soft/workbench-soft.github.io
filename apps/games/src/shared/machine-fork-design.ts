@@ -26,7 +26,7 @@ export function forkRecord(value: unknown): RoomRecord | undefined {
   for (const link of design.links) {
     const a = design.parts.find((p) => p.id === link.from)!;
     const b = design.parts.find((p) => p.id === link.to)!;
-    const valid = makeConnection(a, b, links, level, link.id);
+    const valid = makeConnection(a, b, links, level, link.id, design.parts, link.targetPort);
     if (!valid || valid.type !== link.type || valid.from !== link.from || valid.to !== link.to) return;
     if (link.type === 'wire' ? link.length !== 0 : link.length < 12) return;
     links.push(link);

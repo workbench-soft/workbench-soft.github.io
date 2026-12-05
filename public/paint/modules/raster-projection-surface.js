@@ -3,6 +3,7 @@ import { unionRegion } from './dirty-region.js';
 
 // Prepare all replacement canvases before publishing any changes. Old canvases
 // remain immutable for history and recovery; remote updates must not call remember().
+/** @param {(canvas: HTMLCanvasElement) => boolean} [hasRetained] */
 export function projectRasterLayers(layers, updates, width, height, makeCanvas, hasRetained = () => false) {
   const replacements = new Map();
   let dirty = null;

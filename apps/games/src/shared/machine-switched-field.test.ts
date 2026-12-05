@@ -11,6 +11,8 @@ import type { GoalEvidence } from './machine-goal-evidence.ts';
 const variants = [
   ['switchedSteelMagnet', 'steel', 400],
   ['switchedNarrowFan', 'ball', 200],
+  ['switchedSteelRepeller', 'steel', 200],
+  ['switchedIronRepeller', 'weight', 200],
 ] as const;
 
 describe('Switched field causal evidence', () => {

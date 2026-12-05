@@ -25,8 +25,16 @@ export function springBudget(level: number): number {
   return getLevel(level)?.springs ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }
 
+export function weldBudget(level: number): number {
+  return getLevel(level)?.welds ?? (getLevel(level)?.inventory ? 0 : LIMIT);
+}
+
 export function wireBudget(level: number): number {
   return getLevel(level)?.wires ?? (getLevel(level)?.inventory ? 0 : LIMIT);
+}
+
+export function hoseBudget(level: number): number {
+  return getLevel(level)?.hoses ?? (getLevel(level)?.inventory ? 0 : LIMIT);
 }
 
 export function ropeBudget(level: number): number {

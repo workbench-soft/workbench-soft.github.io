@@ -1,0 +1,44 @@
+name: Kinetic W04 production acceptance
+on:
+  workflow_run:
+    workflows: ['Games']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Verify W04 on the deployed Games Worker
+        env:
+          KINETIC_SCREENSHOT_DIR: /tmp/kinetic-w04-screenshots
+        run: mise x -- node scripts/kinetic-production-w04-smoke.ts
+      - name: Preserve visual acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kinetic-w04-production
+          path: /tmp/kinetic-w04-screenshots
+          if-no-files-found: ignore
+          retention-days: 7

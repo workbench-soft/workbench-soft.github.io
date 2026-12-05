@@ -1,16 +1,15 @@
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
-import { finish } from './pointer-input.ts';
+import { cancelPointers } from './pointer-edit.ts';
 import { type Incoming } from './protocol.ts';
-import { applyRoomEvent } from './connection-events.ts';
-import { applyState } from './room-state.ts';
-import { rememberRoom } from './room-resume.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
 import { reconnect, denyMembership } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
-import { acceptRoomSnapshot } from './room-revision-ui.ts';
-import { prepareOutbox, syncOutbox, disconnectOutbox, receiveEditResult } from './outbox-ui.ts';
+import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
+import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
+import { receiveRoomMessage } from './connection-message.ts';
+import { disconnectReplay } from './replay-capture.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -24,7 +23,7 @@ export async function connect(s: EditorState) {
     s.member = member;
     const url = new URL(location.href);
     if (member && inviteFrom(url, s.room)) history.replaceState(null, '', roomLink(url, s.room));
-    await prepareOutbox(s);
+    await Promise.all([prepareOutbox(s), prepareRunOutbox(s)]);
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
@@ -45,14 +44,16 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('close', () => {
     if (s.socket !== socket) return;
+    disconnectReplay(s);
     disconnectOutbox(s);
+    disconnectRunOutbox(s);
     s.socket = undefined;
     s.connected = false;
+    s.sound.sync(false, false);
     s.running = false;
     s.signals.clear();
     s.firstLink = '';
-    s.activePointer = null;
-    finish(s, false);
+    cancelPointers(s, 'Move cancelled after losing the connection. Reconnect before editing.');
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
@@ -79,15 +80,6 @@ function openSocket(s: EditorState) {
       welcomed = true;
     }
     if (!welcomed) return;
-    if (msg.t === 'state') {
-      if (!acceptRoomSnapshot(s, msg)) return;
-      if (s.connected && !s.won && msg.won) s.sound.victory();
-      s.retry = 0;
-      if (!s.connected) rememberRoom(s.room);
-      applyState(s, msg);
-      syncOutbox(s, socket);
-    } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);
-    else applyRoomEvent(s, msg);
-    s.invalidate();
+    receiveRoomMessage(s, msg, socket);
   });
 }

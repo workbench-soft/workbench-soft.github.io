@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OVERLOAD_CALLBACKS, RunClock } from '../../worker/machine-run-clock.ts';
-import { MachineSimulation } from '../../worker/machine-simulation.ts';
-import type { RunHooks } from '../../worker/machine-run-hooks.ts';
+import { OVERLOAD_CALLBACKS, OVERLOAD_PENDING_TICKS } from './machine-run-timebase.ts';
+import { RunClock, MAX_STEPS_PER_FRAME } from '../../worker/machine-run-clock.ts';
+import { RUN_ACTOR, restartRun, runDesign } from '../../worker/machine-run-control-fixture.ts';
+import { publicationRoom } from '../../worker/machine-run-publication-fixture.ts';
 
 describe('Kinetic sustained overload policy', () => {
   beforeEach(() => {
@@ -17,38 +18,48 @@ describe('Kinetic sustained overload policy', () => {
     const clock = new RunClock();
     clock.start();
     vi.setSystemTime(1000);
-    for (let i = 0; i < OVERLOAD_CALLBACKS - 1; i++) expect(clock.overloaded()).toBe(false);
+    for (let i = 0; i < OVERLOAD_CALLBACKS - 1; i++) expect(clock.isOverloaded()).toBe(false);
     clock.tick = 60;
-    expect(clock.overloaded()).toBe(false);
+    expect(clock.isOverloaded()).toBe(false);
     vi.setSystemTime(2000);
-    for (let i = 0; i < OVERLOAD_CALLBACKS - 1; i++) expect(clock.overloaded()).toBe(false);
-    expect(clock.overloaded()).toBe(true);
+    for (let i = 0; i < OVERLOAD_CALLBACKS - 1; i++) expect(clock.isOverloaded()).toBe(false);
+    expect(clock.isOverloaded()).toBe(true);
     clock.stop();
     clock.start();
-    expect(clock.overloaded()).toBe(false);
+    expect(clock.isOverloaded()).toBe(false);
     expect(clock.tick).toBe(60);
   });
 
-  it('pauses and requests durable checkpoint without discarding unprocessed ticks', () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const sim = new MachineSimulation();
-    const design = { parts: [], links: [] };
-    const changed = vi.fn<RunHooks['changed']>();
-    const broadcast = vi.fn<RunHooks['broadcast']>();
-    const hooks: RunHooks = { hasPeers: () => true, changed, broadcast, victory: vi.fn<RunHooks['victory']>() };
-    sim.reset(design);
-    sim.play(design, -1, hooks);
-    vi.setSystemTime(10000);
-    // Drive individual delayed callbacks with a fake clock; physics is still bounded.
+  it('pauses, publishes and restores the exact committed tick and outstanding physics debt', async () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { session, storage, queue, hooks, sent, failures } = await publicationRoom(runDesign, -1);
+    const sim = session.sim;
+    await session.transport({ t: 'play' }, hooks, RUN_ACTOR);
+    expect(sim.running).toBe(true);
+    vi.setSystemTime(10_000);
     for (let i = 0; i < OVERLOAD_CALLBACKS; i++) vi.advanceTimersByTime(67);
+    await queue.run(() => undefined);
     expect(sim.phase).toBe('paused');
-    expect(sim.clock.tick).toBe(8 * (OVERLOAD_CALLBACKS - 1));
-    expect(sim.clock.pendingSteps).toBeGreaterThan(60);
-    expect(changed).toHaveBeenCalledTimes(1);
-    expect(broadcast).toHaveBeenCalledWith(
-      expect.objectContaining({ t: 'notice', message: expect.stringContaining('server overload') }),
+    expect(sim.clock.tick).toBe(MAX_STEPS_PER_FRAME * (OVERLOAD_CALLBACKS - 1));
+    expect(sim.clock.pendingSteps).toBeGreaterThan(OVERLOAD_PENDING_TICKS);
+    expect(failures).toEqual([]);
+    expect(warning.mock.calls.filter(([message]) => message === 'KINETIC_RUN_OVERLOAD')).toHaveLength(1);
+    expect(sent.map(({ message }) => message)).toContainEqual(
+      expect.objectContaining({ t: 'notice', message: expect.stringContaining('fell behind') }),
     );
+    expect(sent.map(({ message }) => message)).toContainEqual(
+      expect.objectContaining({
+        t: 'state',
+        runControl: expect.objectContaining({ phase: 'paused', tick: sim.clock.tick }),
+      }),
+    );
+    const restored = await restartRun(storage);
+    expect(restored.sim.phase).toBe('paused');
+    expect(restored.sim.clock.runId).toBe(sim.clock.runId);
+    expect(restored.sim.clock.tick).toBe(sim.clock.tick);
+    expect(restored.sim.clock.timing()).toEqual(sim.clock.timing());
+    expect(restored.sim.clock.pendingSteps).toBe(sim.clock.pendingSteps);
     vi.advanceTimersByTime(1000);
-    expect(sim.clock.tick).toBe(8 * (OVERLOAD_CALLBACKS - 1));
+    expect(sim.clock.tick).toBe(MAX_STEPS_PER_FRAME * (OVERLOAD_CALLBACKS - 1));
   });
 });

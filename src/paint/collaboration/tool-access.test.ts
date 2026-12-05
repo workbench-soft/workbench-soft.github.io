@@ -17,5 +17,20 @@ describe('Shared Paint tool access', () => {
 
   it('denies unknown tools instead of allowing unsupported mutations', () => {
     expect(sharedToolAccess('new-tool', 'editor').allowed).toBe(false);
+    expect(sharedToolAccess('new-tool', 'editor', true).allowed).toBe(false);
+  });
+
+  it('enables only connected raster operations for editors and owners', () => {
+    const supported = ['brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill'];
+    for (const role of ['owner', 'editor'] as const) {
+      for (const tool of supported) expect(sharedToolAccess(tool, role, true).allowed).toBe(true);
+      for (const tool of ['clone', 'text', 'transform', 'inpaint', 'upscale', 'smart', 'rectSelect'])
+        expect(sharedToolAccess(tool, role, true).allowed).toBe(false);
+    }
+    for (const tool of supported)
+      expect(sharedToolAccess(tool, 'viewer', true)).toEqual({
+        allowed: false,
+        reason: 'View-only shared project.',
+      });
   });
 });

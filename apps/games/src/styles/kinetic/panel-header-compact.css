@@ -1,0 +1,42 @@
+@media (max-height: 400px) {
+  body {
+    grid-template-rows: 48px minmax(0, 1fr);
+  }
+  body > footer {
+    display: none;
+  }
+  body > header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 40px;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  body > header > .mission {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  body > header > .session {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  #mission-selector {
+    flex: 1;
+    min-width: 0;
+  }
+  #mission-selector select {
+    max-width: 100%;
+  }
+}
+@media (max-height: 400px) and (max-width: 560px) {
+  .brand > span {
+    display: none;
+  }
+  body > header {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  #campaign-open {
+    padding-inline: 4px;
+  }
+}

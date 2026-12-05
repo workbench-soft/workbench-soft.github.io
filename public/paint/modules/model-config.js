@@ -22,11 +22,22 @@ export const upscaleModels = {
   },
 };
 export const modelCacheName = 'workbench-paint-models-v1';
-export const runtimeFiles = [
-  'ort.webgpu.min.mjs',
-  'ort-wasm-simd-threaded.jsep.mjs',
-  'ort-wasm-simd-threaded.jsep.wasm',
-];
+// SHA-256 and byte lengths match the integrity-verified onnxruntime-web@1.22.0 npm package.
+export const runtimeIntegrity = {
+  'ort.webgpu.min.mjs': {
+    hash: 'e131e81c9324807e1e6f9103e8f8e936112827dcc9993cde9407a333b1f07ae0',
+    bytes: 357582,
+  },
+  'ort-wasm-simd-threaded.jsep.mjs': {
+    hash: '1cbcba8f2c769c1eecbab66a1b1e55ef11704515bf4306373e3db3c37cf6dcd8',
+    bytes: 44677,
+  },
+  'ort-wasm-simd-threaded.jsep.wasm': {
+    hash: 'b45970d0632383a057c27ca5b660b216f8e00c17cf8db9f6207b5e4abc839368',
+    bytes: 21872216,
+  },
+};
+export const runtimeFiles = Object.keys(runtimeIntegrity);
 export const runtimeBase = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
 export const modelHeaders = { 'X-Paint-Model-Cache': '1' };
 export const modelLabels = { photo: 'Photo (x4plus)', video: 'AnimeVideo v3', general: 'General v3' };

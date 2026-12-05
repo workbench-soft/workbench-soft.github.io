@@ -1,0 +1,76 @@
+.tutorial-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #70879c;
+  background: #1c2d35;
+  max-height: min(300px, 46dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+.tutorial-lesson {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.tutorial-step-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tutorial-count {
+  color: #b0f4bd;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.tutorial-step-heading h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.tutorial-achieved {
+  color: #b0f4bd;
+  font-size: 12px;
+}
+.tutorial-guide p {
+  margin: 4px 0;
+  color: #d7e1eb;
+}
+.tutorial-status {
+  display: block;
+  font-size: 11px;
+  color: #b4c6d5;
+  margin-top: 4px;
+}
+.tutorial-tip {
+  color: #d7e1eb;
+  font-size: 12px;
+}
+.tutorial-tip summary {
+  cursor: pointer;
+  width: fit-content;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.tutorial-tip summary::before {
+  content: '+ ';
+  margin-right: 5px;
+}
+.tutorial-tip[open] summary::before {
+  content: '− ';
+}
+.tutorial-guide-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 1 480px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.tutorial-guide-actions button {
+  flex: 1 1 auto;
+  white-space: normal;
+}

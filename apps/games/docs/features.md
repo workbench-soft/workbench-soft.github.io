@@ -1,5 +1,33 @@
 # Features
 
+## Kinetic sound mixer
+
+- **Behavior:** local master/effects/music levels control material impacts,
+  powered-device loops, brief edit/signal feedback and optional original music.
+- **Where:** Sound in the Kinetic inspector, with keyboard and touch sliders,
+  a quiet preview and explicit Retry, in shared rooms and local/offline projects.
+- **Feedback:** playback and saved-settings messages are separate. Unavailable,
+  starting, interrupted and failed audio have clear states; denied storage
+  keeps the current settings usable for the session.
+- **Limits:** sound starts muted and waits for a gesture after reload. Pause,
+  reset, disconnect and background transitions release active sounds. Audio
+  remains supplementary; other players retain their own levels.
+
+Guide: [sound](kinetic-audio.md).
+Spec: [Kinetic experience](../../../specs/kinetic-studio/04-experience.md).
+
+## Kinetic friction clutches
+
+- **Behavior:** light and heavy passive clutches limit torque on each belt.
+  Overload causes slip; releasing the signal lets the receiver coast.
+- **Where:** Power in the parts library, Free workshop torque controls,
+  and the Gentle clutch engagement and Clutch against resistance lessons.
+- **Limits:** 0.5–120 N m per belt at the clutch shaft. Authored missions
+  keep fixed settings. The simulation does not model temperature or wear.
+
+Guide: [friction clutches](kinetic-friction-clutches.md).
+Spec: [Kinetic mechanisms](../../../specs/kinetic-studio/02-mechanisms.md).
+
 ## Party look
 
 - **For the person** the site and the room glow like a party at night, or in candy pastels in light mode, with frosted cards, round Fredoka type and a colour per game: pink to orange, teal to blue, violet to red.

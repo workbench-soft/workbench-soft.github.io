@@ -1,40 +1,32 @@
-import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../src/shared/machine-checkpoint.ts';
+import { RunTimebase, MAX_STEPS_PER_FRAME, type RunTiming } from '../src/shared/machine-run-timebase.ts';
+export { MAX_STEPS_PER_FRAME } from '../src/shared/machine-run-timebase.ts';
 
-// Four ticks per nominal 15 Hz frame; allow one extra frame of catch-up.
-export const MAX_STEPS_PER_FRAME = 8;
-export const OVERLOAD_PENDING_TICKS = 60;
-export const OVERLOAD_CALLBACKS = 15;
-
-export class RunClock {
-  runId?: string;
-  tick = 0;
-  private elapsed = 0;
-  private started?: number;
+export class RunClock extends RunTimebase {
+  private last?: number;
   private lagReported = false;
-  private overloadedFrames = 0;
 
-  prepare() {
-    this.runId ??= crypto.randomUUID();
+  private sync() {
+    if (this.last === undefined) return;
+    const now = Math.max(this.last, Date.now());
+    super.accrue(now - this.last);
+    this.last = now;
   }
-
-  get elapsedMs() {
-    const active = this.started === undefined ? 0 : Math.max(0, Date.now() - this.started);
-    return Math.min(RUN_BUDGET_MS, Math.round(this.elapsed + active));
+  override get elapsedMs() {
+    this.sync();
+    return super.elapsedMs;
   }
-
-  get expired() {
-    return this.elapsedMs >= RUN_BUDGET_MS || this.tick >= MAX_RUN_TICKS;
+  override get expired() {
+    this.sync();
+    return super.expired;
   }
-
-  get pendingSteps() {
-    const target = Math.min(MAX_RUN_TICKS, Math.floor((this.elapsedMs * 60) / 1000));
-    return Math.max(0, target - this.tick);
+  override get pendingSteps() {
+    this.sync();
+    return super.pendingSteps;
   }
-
-  get availableSteps() {
-    return Math.min(MAX_STEPS_PER_FRAME, this.pendingSteps);
+  override timing() {
+    this.sync();
+    return super.timing();
   }
-
   stepsForFrame() {
     const pending = this.pendingSteps;
     if (pending > MAX_STEPS_PER_FRAME && !this.lagReported) {
@@ -43,39 +35,23 @@ export class RunClock {
     }
     return Math.min(MAX_STEPS_PER_FRAME, pending);
   }
-
-  // A sustained backlog is a diagnostic pause, never a skipped physics tick.
-  overloaded() {
-    this.overloadedFrames = this.pendingSteps >= OVERLOAD_PENDING_TICKS ? this.overloadedFrames + 1 : 0;
-    return this.overloadedFrames >= OVERLOAD_CALLBACKS;
-  }
-
   start() {
     this.prepare();
-    if (this.started === undefined) this.overloadedFrames = 0;
-    this.started ??= Date.now();
+    if (this.last === undefined) this.resumed();
+    this.last ??= Date.now();
   }
-
   stop() {
-    this.elapsed = this.elapsedMs;
-    this.started = undefined;
+    this.sync();
+    this.last = undefined;
   }
-
-  reset() {
-    this.started = undefined;
-    this.elapsed = 0;
-    this.tick = 0;
-    this.runId = undefined;
+  override reset() {
+    this.last = undefined;
     this.lagReported = false;
-    this.overloadedFrames = 0;
+    super.reset();
   }
-
-  restore(runId: string, tick: number, elapsedMs: number) {
-    this.started = undefined;
-    this.runId = runId;
-    this.tick = tick;
-    this.elapsed = elapsedMs;
-    this.overloadedFrames = 0;
+  override restore(runId: string | undefined, tick: number, elapsedMs: number, timing?: RunTiming) {
+    this.last = undefined;
     this.lagReported = false;
+    super.restore(runId, tick, elapsedMs, timing);
   }
 }

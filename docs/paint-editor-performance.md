@@ -1,0 +1,96 @@
+# Paint editor startup performance
+
+Measured on **2026-12-05, Australia/Sydney**, against local source revision `c50118619dac39f113695b596cf5b58f0aa49cf2`. This compares the saved pre-extraction editor adapter with the generated bundle, using the **same final static shell and runtime helpers**. It is a local browser measurement, not a PR, deployment or production-performance claim.
+
+Across 15 fresh browser contexts per variant, median editor readiness changed from **275.3 ms to 72.0 ms**. Startup JavaScript requests changed from **215 to 1**, and decoded JavaScript decreased by **48.0%**. All 30 samples initialized without errors and accepted a real brush stroke immediately after measurement.
+
+The [complete evidence JSON](evidence/paint-editor-startup-c501186.json) retains every sample, environment details, exact hashes, quantiles and one resource inventory per variant. Each inventory was verified identical across all 15 samples before deduplication. Ephemeral server URLs and snapshot paths are omitted.
+
+## Startup JavaScript and timing
+
+The byte totals cover the entire JavaScript graph loaded for this static editor startup. They exclude HTML, CSS, images, later worker/model requests and the React/site bundles.
+
+| Measurement                                     | Pre-extraction adapter | Generated bundle | Reduction |
+| ----------------------------------------------- | ---------------------: | ---------------: | --------: |
+| Startup JavaScript requests                     |                    215 |                1 |     99.5% |
+| HTTP response bytes, including response headers |                217,173 |           83,380 |     61.6% |
+| Gzip JavaScript body bytes                      |                166,199 |           83,141 |     50.0% |
+| Decoded JavaScript bytes                        |                462,442 |          240,271 |     48.0% |
+| Median editor readiness                         |               275.3 ms |          72.0 ms |     73.8% |
+| Median readiness after two animation frames     |               297.1 ms |          86.5 ms |     70.9% |
+
+Request counts and byte totals were identical in every sample of each variant. Transfer bytes come from CDP `Network.loadingFinished.encodedDataLength`; they include HTTP response headers, but exclude request headers, TCP/IP and TLS overhead. Resource Timing compressed and decoded body sizes were checked against the exact served buffers.
+
+The entry file grows because it now contains its dependencies. Comparing only `editor-engine.js` would miss the original adapter's imported modules:
+
+| Entry file only              | Raw bytes | Gzip bytes |
+| ---------------------------- | --------: | ---------: |
+| Original `editor-engine.js`  |   120,455 |     29,530 |
+| Generated `editor-engine.js` |   240,271 |     83,141 |
+
+No outliers were dropped. Every paired sample had lower readiness time with the generated bundle; the distributions still describe one shared host and browser configuration.
+
+| Timing distribution              |  Minimum |       p10 |   Median |       p90 |  Maximum |
+| -------------------------------- | -------: | --------: | -------: | --------: | -------: |
+| Original: editor ready           | 215.8 ms | 218.78 ms | 275.3 ms | 367.20 ms | 541.7 ms |
+| Bundle: editor ready             |  57.2 ms |  57.60 ms |  72.0 ms |  94.82 ms | 113.7 ms |
+| Original: two frames after ready | 226.7 ms | 246.66 ms | 297.1 ms | 394.62 ms | 563.7 ms |
+| Bundle: two frames after ready   |  67.3 ms |  72.60 ms |  86.5 ms | 122.38 ms | 135.1 ms |
+
+Quantiles use linear interpolation at `(sample count - 1) × percentile`. Percentage reductions compare the per-variant medians.
+
+## Method and environment
+
+The benchmark copies the static shell, styles and runtime helpers into a frozen temporary snapshot. It serves either engine from the same localhost HTTP/1.1 origin, with precomputed gzip level 9 and `Cache-Control: no-store`. Both variants use the final helpers; the original adapter also includes the conditional editable-text cleanup fix that preceded extraction.
+
+One headless Chromium process creates a new context and storage partition for every sample. CDP disables the HTTP cache, service workers are blocked, the viewport is 1280 × 900 at device scale 1, and reduced motion is enabled. Sample order alternates between original/bundle and bundle/original pairs. No project builds or tests ran concurrently during this measurement window; the underlying shared host was not isolated.
+
+Browser-side `performance.now()` measures from navigation start until the final sharing-source and collaboration-editor ports exist, the editor is not busy, the initial 960 × 600 canvas and layer row exist, and canvas layout and styles are ready. A second timestamp follows two `requestAnimationFrame` boundaries. That timestamp is not an operating-system display-present measurement. After recording both timestamps and resource counters, each sample performs a real mouse brush stroke and checks that canvas pixels changed.
+
+| Environment              | Observed value                                                      |
+| ------------------------ | ------------------------------------------------------------------- |
+| Chromium                 | 134.0.6998.35, headless                                             |
+| Playwright               | 1.51.1                                                              |
+| Node                     | 24.22.3                                                             |
+| Operating system         | Linux x64, kernel 6.18.64                                           |
+| Reported CPU             | Intel Xeon Platinum 8573C, 9 logical CPUs / available parallelism 9 |
+| OS-reported memory       | 10,451,398,656 bytes; this is not measured feature allocation       |
+| Network / CPU throttling | None                                                                |
+| Samples                  | 15 per variant; all 30 retained                                     |
+
+This is cold **browser-context** startup, not cold operating-system or browser-process startup. Local HTTP/1.1 response overhead is not representative of HTTP/2 or HTTP/3 CDN delivery. Production compression, network latency, mobile hardware, React hydration, neural inference, long-session editing and memory pressure remain outside this measurement.
+
+## Reproduce
+
+Use the pinned Playwright 1.51.1 / Chromium installation from the browser workflow. Run `pnpm paint:engine` for the source revision being measured, then run the benchmark from the repository root during a quiet local window:
+
+```sh
+PAINT_BROWSER_TOOLS=/absolute/path/to/pinned-browser-tools \
+PAINT_STARTUP_BASELINE=/absolute/path/to/pre-extraction-editor.js \
+PAINT_STARTUP_SAMPLES=15 \
+PAINT_STARTUP_OUTPUT=/absolute/path/to/startup-report.json \
+node scripts/paint-browser-startup.mjs
+```
+
+The baseline file's SHA-256 must be `0601caf6d9e64eb682d3573555aca43c3f8353ff9ef5a3d70dccb162a89211b5`. It can be reconstructed from public ancestor `80b550ee92fd9fda8d584c6548024a4b257d1e0f`, applying the five conditional text-cleanup call-site replacements used before extraction. Fetch that commit first if it is absent from a shallow clone, then supply an output path to this command:
+
+```sh
+python3 - /absolute/path/to/pre-extraction-editor.js <<'PY'
+import hashlib, subprocess, sys
+from pathlib import Path
+source = subprocess.check_output([
+    'git', 'show',
+    '80b550ee92fd9fda8d584c6548024a4b257d1e0f:public/paint/editor-engine.js',
+], text=True)
+source = source.replace(
+    'import { renderTextSurface, editTextLayer }',
+    'import { renderTextSurface, editTextLayer, clearEditableText }',
+).replace('replaceActive({ text: null })', 'clearEditableText(activeLayer(), replaceActive)')
+assert hashlib.sha256(source.encode()).hexdigest() == (
+    '0601caf6d9e64eb682d3573555aca43c3f8353ff9ef5a3d70dccb162a89211b5'
+)
+Path(sys.argv[1]).write_text(source)
+PY
+```
+
+The measured generated engine's SHA-256 is `8ae9fd2cb071b0d48ba1efaae1f146106c0f6067182b44fa28de4b5749fa6dd9`. The JSON also records every loaded JavaScript file's path and SHA-256. `PAINT_STARTUP_SNAPSHOT` can rerun an existing frozen snapshot; omit it when measuring a new build. The raw runner output includes all per-sample resource records, while the checked-in evidence removes only duplicate inventories and ephemeral paths/URLs.

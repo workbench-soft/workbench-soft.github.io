@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/transform-region.ts. Do not edit directly.
 import { unionRegion } from './dirty-region.js';
-
+import { composeAffine } from './raster-transform-source.js';
 export function translationRegion(source, previous, next, width, height) {
   if (!source || !isTranslation(next) || (previous && !isTranslation(previous))) return null;
   const position = (matrix) => {
@@ -18,7 +18,16 @@ export function translationRegion(source, previous, next, width, height) {
   if (w <= 0 || h <= 0 || w * h >= width * height) return null;
   return { x, y, w, h };
 }
-
 function isTranslation(matrix) {
   return matrix[0] === 1 && matrix[1] === 0 && matrix[2] === 0 && matrix[3] === 1;
+}
+export function planRasterTransform(source, previous, next, width, height) {
+  const prior = source.matrix;
+  const footprint = {
+    ...source.bounds,
+    x: source.bounds.x + prior[4],
+    y: source.bounds.y + prior[5],
+  };
+  const region = isTranslation(prior) ? translationRegion(footprint, previous, next, width, height) : null;
+  return { region, matrix: composeAffine(next, prior) };
 }

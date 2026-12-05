@@ -1,0 +1,2260 @@
+{
+  "schema": 1,
+  "measuredDate": "2026-12-05",
+  "timezone": "Australia/Sydney",
+  "measuredSourceRevision": "c50118619dac39f113695b596cf5b58f0aa49cf2",
+  "baselineSourceRevision": "80b550ee92fd9fda8d584c6548024a4b257d1e0f",
+  "baselinePreparation": "Pre-extraction adapter with conditional clearEditableText cleanup; final shared runtime helpers used for both variants.",
+  "scope": "Static editor cold browser-context startup over localhost HTTP/1.1; not published React/CDN, OS process startup, neural inference or physical-device acceptance.",
+  "environment": {
+    "browser": "134.0.6998.35",
+    "playwright": "1.51.1",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpusReported": 9,
+    "availableParallelism": 9,
+    "reportedMemoryBytes": 10451398656,
+    "reportedFreeMemoryBytes": 8069816320,
+    "cgroupCpuMax": null,
+    "cgroupMemoryMax": null,
+    "profile": "Shared Linux container; headless Chromium; no network or CPU throttling; localhost HTTP/1.1.",
+    "cache": "Fresh context and storage per sample; CDP HTTP cache disabled; server no-store; service workers blocked.",
+    "compression": "Precomputed gzip level 9, identical shell and dependency files, same server and origin.",
+    "timing": "Navigation start to installed final editor ports, visible layer state and idle editor; two RAFs also recorded."
+  },
+  "method": {
+    "samplesPerVariant": 15,
+    "order": "Alternating pairs: baseline/current, current/baseline; every sample retained.",
+    "browserProcesses": 1,
+    "freshContextPerSample": true,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce",
+    "gzipLevel": 9,
+    "concurrentProjectChecks": false,
+    "sharedHostIsolated": false,
+    "readyMs": "performance.now() from navigation start when final sharing-source and collaboration-editor ports exist, editor is not busy, initial 960x600 canvas and layer row exist, and canvas layout/styles are ready.",
+    "frameReadyMs": "Two requestAnimationFrame boundaries after the ready condition; not an operating-system display-present timestamp.",
+    "verification": "All 30 samples performed a real mouse brush stroke immediately after timing and asserted changed canvas pixels with no startup/interaction errors.",
+    "resourceBoundary": "Same-origin /paint/*.js resources with completed response by frameReadyMs; HTML, CSS, images, later workers, model assets and React/site bundles excluded.",
+    "transferredBytes": "CDP Network.loadingFinished.encodedDataLength: actual HTTP response bytes including response headers; excludes request headers, TCP/IP and TLS overhead.",
+    "encodedBodyBytes": "Resource Timing encodedBodySize, asserted equal to each deterministic gzip response body.",
+    "decodedBodyBytes": "Resource Timing decodedBodySize, asserted equal to each served JavaScript buffer length.",
+    "resourceTransferBytes": "Resource Timing transferSize retained for completeness; aggregate transfer results use the CDP transferredBytes value instead.",
+    "quantiles": "Linear interpolation at (sampleCount - 1) * percentile; reductions compare per-variant medians.",
+    "inventoryDeduplication": "Each sorted path/size/hash inventory was byte-for-byte equal across all 15 samples of its variant before keeping one copy."
+  },
+  "shell": {
+    "sha256": "661e9ffa8028e1604a7004eac19206ff1e928a2142372010c60477d69265a6d5",
+    "rawBytes": 35072,
+    "gzipBytes": 7488
+  },
+  "engines": {
+    "baseline": {
+      "sha256": "0601caf6d9e64eb682d3573555aca43c3f8353ff9ef5a3d70dccb162a89211b5",
+      "rawBytes": 120455,
+      "gzipBytes": 29530
+    },
+    "current": {
+      "sha256": "8ae9fd2cb071b0d48ba1efaae1f146106c0f6067182b44fa28de4b5749fa6dd9",
+      "rawBytes": 240271,
+      "gzipBytes": 83141
+    }
+  },
+  "summary": {
+    "baseline": {
+      "count": 15,
+      "readyMs": {
+        "min": 215.79999999981374,
+        "median": 275.29999999981374,
+        "p10": 218.78000000026077,
+        "p90": 367.2000000003725,
+        "max": 541.6999999992549
+      },
+      "frameReadyMs": {
+        "min": 226.70000000018626,
+        "median": 297.09999999962747,
+        "p10": 246.6599999997765,
+        "p90": 394.6200000001117,
+        "max": 563.6999999992549
+      },
+      "requests": {
+        "min": 215,
+        "median": 215,
+        "p10": 215,
+        "p90": 215,
+        "max": 215
+      },
+      "transferredBytes": {
+        "min": 217173,
+        "median": 217173,
+        "p10": 217173,
+        "p90": 217173,
+        "max": 217173
+      },
+      "encodedBodyBytes": {
+        "min": 166199,
+        "median": 166199,
+        "p10": 166199,
+        "p90": 166199,
+        "max": 166199
+      },
+      "decodedBodyBytes": {
+        "min": 462442,
+        "median": 462442,
+        "p10": 462442,
+        "p90": 462442,
+        "max": 462442
+      }
+    },
+    "current": {
+      "count": 15,
+      "readyMs": {
+        "min": 57.200000000186265,
+        "median": 72,
+        "p10": 57.60000000055879,
+        "p90": 94.81999999973922,
+        "max": 113.70000000018626
+      },
+      "frameReadyMs": {
+        "min": 67.29999999981374,
+        "median": 86.5,
+        "p10": 72.60000000018627,
+        "p90": 122.3800000000745,
+        "max": 135.1000000005588
+      },
+      "requests": {
+        "min": 1,
+        "median": 1,
+        "p10": 1,
+        "p90": 1,
+        "max": 1
+      },
+      "transferredBytes": {
+        "min": 83380,
+        "median": 83380,
+        "p10": 83380,
+        "p90": 83380,
+        "max": 83380
+      },
+      "encodedBodyBytes": {
+        "min": 83141,
+        "median": 83141,
+        "p10": 83141,
+        "p90": 83141,
+        "max": 83141
+      },
+      "decodedBodyBytes": {
+        "min": 240271,
+        "median": 240271,
+        "p10": 240271,
+        "p90": 240271,
+        "max": 240271
+      }
+    }
+  },
+  "reductions": {
+    "readyMs": {
+      "baselineMedian": 275.29999999981374,
+      "currentMedian": 72,
+      "reductionPercent": 73.84671267706186
+    },
+    "frameReadyMs": {
+      "baselineMedian": 297.09999999962747,
+      "currentMedian": 86.5,
+      "reductionPercent": 70.88522383032364
+    },
+    "requests": {
+      "baselineMedian": 215,
+      "currentMedian": 1,
+      "reductionPercent": 99.53488372093024
+    },
+    "transferredBytes": {
+      "baselineMedian": 217173,
+      "currentMedian": 83380,
+      "reductionPercent": 61.60664539330396
+    },
+    "encodedBodyBytes": {
+      "baselineMedian": 166199,
+      "currentMedian": 83141,
+      "reductionPercent": 49.97502993399479
+    },
+    "decodedBodyBytes": {
+      "baselineMedian": 462442,
+      "currentMedian": 240271,
+      "reductionPercent": 48.04299782459206
+    }
+  },
+  "samples": [
+    {
+      "order": 0,
+      "index": 0,
+      "variant": "baseline",
+      "readyMs": 417.40000000037253,
+      "frameReadyMs": 452.70000000018626,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 1,
+      "index": 0,
+      "variant": "current",
+      "readyMs": 72,
+      "frameReadyMs": 88.19999999925494,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 2,
+      "index": 1,
+      "variant": "current",
+      "readyMs": 80.59999999962747,
+      "frameReadyMs": 88,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 3,
+      "index": 1,
+      "variant": "baseline",
+      "readyMs": 262.29999999981374,
+      "frameReadyMs": 292,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 4,
+      "index": 2,
+      "variant": "baseline",
+      "readyMs": 255.5,
+      "frameReadyMs": 280.69999999925494,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 5,
+      "index": 2,
+      "variant": "current",
+      "readyMs": 83,
+      "frameReadyMs": 106.40000000037253,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 6,
+      "index": 3,
+      "variant": "current",
+      "readyMs": 97.8999999994412,
+      "frameReadyMs": 132.09999999962747,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 7,
+      "index": 3,
+      "variant": "baseline",
+      "readyMs": 270.29999999981374,
+      "frameReadyMs": 307.5,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 8,
+      "index": 4,
+      "variant": "baseline",
+      "readyMs": 283.3999999994412,
+      "frameReadyMs": 297.09999999962747,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 9,
+      "index": 4,
+      "variant": "current",
+      "readyMs": 90.20000000018626,
+      "frameReadyMs": 107.80000000074506,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 10,
+      "index": 5,
+      "variant": "current",
+      "readyMs": 59.200000000186265,
+      "frameReadyMs": 67.29999999981374,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 11,
+      "index": 5,
+      "variant": "baseline",
+      "readyMs": 282,
+      "frameReadyMs": 302.40000000037253,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 12,
+      "index": 6,
+      "variant": "baseline",
+      "readyMs": 275.29999999981374,
+      "frameReadyMs": 303.69999999925494,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 13,
+      "index": 6,
+      "variant": "current",
+      "readyMs": 68.69999999925494,
+      "frameReadyMs": 84.79999999981374,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 14,
+      "index": 7,
+      "variant": "current",
+      "readyMs": 66.20000000018626,
+      "frameReadyMs": 85,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 15,
+      "index": 7,
+      "variant": "baseline",
+      "readyMs": 221.29999999981374,
+      "frameReadyMs": 270,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 16,
+      "index": 8,
+      "variant": "baseline",
+      "readyMs": 291.90000000037253,
+      "frameReadyMs": 303.20000000018626,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 17,
+      "index": 8,
+      "variant": "current",
+      "readyMs": 57.60000000055879,
+      "frameReadyMs": 71.20000000018626,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 18,
+      "index": 9,
+      "variant": "current",
+      "readyMs": 57.60000000055879,
+      "frameReadyMs": 74.70000000018626,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 19,
+      "index": 9,
+      "variant": "baseline",
+      "readyMs": 280.40000000037253,
+      "frameReadyMs": 302.5,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 20,
+      "index": 10,
+      "variant": "baseline",
+      "readyMs": 264.1000000005588,
+      "frameReadyMs": 286.79999999981374,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 21,
+      "index": 10,
+      "variant": "current",
+      "readyMs": 113.70000000018626,
+      "frameReadyMs": 135.1000000005588,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 22,
+      "index": 11,
+      "variant": "current",
+      "readyMs": 86.3999999994412,
+      "frameReadyMs": 96,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 23,
+      "index": 11,
+      "variant": "baseline",
+      "readyMs": 282.29999999981374,
+      "frameReadyMs": 293.20000000018626,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 24,
+      "index": 12,
+      "variant": "baseline",
+      "readyMs": 541.6999999992549,
+      "frameReadyMs": 563.6999999992549,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 25,
+      "index": 12,
+      "variant": "current",
+      "readyMs": 77,
+      "frameReadyMs": 86.5,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 26,
+      "index": 13,
+      "variant": "current",
+      "readyMs": 57.200000000186265,
+      "frameReadyMs": 75.40000000037253,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    },
+    {
+      "order": 27,
+      "index": 13,
+      "variant": "baseline",
+      "readyMs": 215.79999999981374,
+      "frameReadyMs": 231.09999999962747,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 28,
+      "index": 14,
+      "variant": "baseline",
+      "readyMs": 217.1000000005588,
+      "frameReadyMs": 226.70000000018626,
+      "requests": 215,
+      "transferredBytes": 217173,
+      "encodedBodyBytes": 166199,
+      "decodedBodyBytes": 462442
+    },
+    {
+      "order": 29,
+      "index": 14,
+      "variant": "current",
+      "readyMs": 67.3999999994412,
+      "frameReadyMs": 75.8999999994412,
+      "requests": 1,
+      "transferredBytes": 83380,
+      "encodedBodyBytes": 83141,
+      "decodedBodyBytes": 240271
+    }
+  ],
+  "resourceInventories": {
+    "baseline": [
+      {
+        "path": "/paint/drawing-core.js",
+        "encodedBodyBytes": 1325,
+        "decodedBodyBytes": 3483,
+        "resourceTransferBytes": 1625,
+        "transferredBytes": 1563,
+        "sha256": "bc33b44a94889300e1a7796a64c6dade1913c9794ddadc74edc2f89842120741"
+      },
+      {
+        "path": "/paint/editor-engine.js",
+        "encodedBodyBytes": 29530,
+        "decodedBodyBytes": 120455,
+        "resourceTransferBytes": 29830,
+        "transferredBytes": 29769,
+        "sha256": "0601caf6d9e64eb682d3573555aca43c3f8353ff9ef5a3d70dccb162a89211b5"
+      },
+      {
+        "path": "/paint/modules/advanced-field-schema.js",
+        "encodedBodyBytes": 891,
+        "decodedBodyBytes": 2415,
+        "resourceTransferBytes": 1191,
+        "transferredBytes": 1128,
+        "sha256": "03b0ba0931bb4b0edd71fd74d36c1737b335b48d0da808e49ec29d6f18befc66"
+      },
+      {
+        "path": "/paint/modules/advanced-settings-port.js",
+        "encodedBodyBytes": 897,
+        "decodedBodyBytes": 2248,
+        "resourceTransferBytes": 1197,
+        "transferredBytes": 1134,
+        "sha256": "68b60d478cc5683c14676ddc1d8b56a0a93b45041849137ecd40394e6f686358"
+      },
+      {
+        "path": "/paint/modules/alignment-overlay.js",
+        "encodedBodyBytes": 1184,
+        "decodedBodyBytes": 2968,
+        "resourceTransferBytes": 1484,
+        "transferredBytes": 1422,
+        "sha256": "b5883178038ff4e3895441d2029d901876fd25e94b32d185642a92abdbbe6ab5"
+      },
+      {
+        "path": "/paint/modules/autosave-checkpoint.js",
+        "encodedBodyBytes": 384,
+        "decodedBodyBytes": 910,
+        "resourceTransferBytes": 684,
+        "transferredBytes": 621,
+        "sha256": "8d583a784f7d41099f38cfe5dc808ce3b7d34247460c2de6c7efa900f3a4abbd"
+      },
+      {
+        "path": "/paint/modules/autosave-controller.js",
+        "encodedBodyBytes": 944,
+        "decodedBodyBytes": 2831,
+        "resourceTransferBytes": 1244,
+        "transferredBytes": 1181,
+        "sha256": "825c7bff00734632d1769c014f44f1640d8411c71d0e1a2225ec687556e500a0"
+      },
+      {
+        "path": "/paint/modules/autosave-record.js",
+        "encodedBodyBytes": 295,
+        "decodedBodyBytes": 569,
+        "resourceTransferBytes": 595,
+        "transferredBytes": 532,
+        "sha256": "ff05dcc4fe870e33df9f9d74e3924b5febcda864da0cd55f8984afaf722789a8"
+      },
+      {
+        "path": "/paint/modules/axis-hover.js",
+        "encodedBodyBytes": 491,
+        "decodedBodyBytes": 1102,
+        "resourceTransferBytes": 791,
+        "transferredBytes": 728,
+        "sha256": "a64ec931b1fdc59bdfb9f5da4207e3039589beca2f31d7bc5fe282f5bd60a973"
+      },
+      {
+        "path": "/paint/modules/brush-feather.js",
+        "encodedBodyBytes": 860,
+        "decodedBodyBytes": 2067,
+        "resourceTransferBytes": 1160,
+        "transferredBytes": 1097,
+        "sha256": "a77b05d0c2af2fc14c5d6011fcca41ab67246893a129d650001c0e8b646087ae"
+      },
+      {
+        "path": "/paint/modules/clone-stamp.js",
+        "encodedBodyBytes": 1036,
+        "decodedBodyBytes": 2685,
+        "resourceTransferBytes": 1336,
+        "transferredBytes": 1274,
+        "sha256": "8665e6566ea5eb8b6d8f8f969bed485dc7be9ee32f09927697434426b21061cb"
+      },
+      {
+        "path": "/paint/modules/collaboration-raster.js",
+        "encodedBodyBytes": 937,
+        "decodedBodyBytes": 2453,
+        "resourceTransferBytes": 1237,
+        "transferredBytes": 1174,
+        "sha256": "984cebc961cd31b486222dac263b5861c417063f2e453cbc7e347891b552c533"
+      },
+      {
+        "path": "/paint/modules/collaboration-region.js",
+        "encodedBodyBytes": 572,
+        "decodedBodyBytes": 1237,
+        "resourceTransferBytes": 872,
+        "transferredBytes": 809,
+        "sha256": "a0a55b36f261127624d443cd3f9e9f1a9444ecfbd136e784937509c5d72c5df4"
+      },
+      {
+        "path": "/paint/modules/dirty-region.js",
+        "encodedBodyBytes": 317,
+        "decodedBodyBytes": 744,
+        "resourceTransferBytes": 617,
+        "transferredBytes": 554,
+        "sha256": "475260fc9d32fdc38f0b496c93f4b3728d58e3cac51584dd98cc9078274bc03b"
+      },
+      {
+        "path": "/paint/modules/document-lifecycle.js",
+        "encodedBodyBytes": 503,
+        "decodedBodyBytes": 1370,
+        "resourceTransferBytes": 803,
+        "transferredBytes": 740,
+        "sha256": "b359a1c0f9c2477065bf1f6ea738423f570ed2c70e8c5e2e7eb8cc9ed415f4ae"
+      },
+      {
+        "path": "/paint/modules/document-model.js",
+        "encodedBodyBytes": 763,
+        "decodedBodyBytes": 1986,
+        "resourceTransferBytes": 1063,
+        "transferredBytes": 1000,
+        "sha256": "a7db05e62a5f4303d7f499147aa0bf55f8d388e2faa04e0c5afc02602aa0c8aa"
+      },
+      {
+        "path": "/paint/modules/download-blob.js",
+        "encodedBodyBytes": 194,
+        "decodedBodyBytes": 271,
+        "resourceTransferBytes": 494,
+        "transferredBytes": 431,
+        "sha256": "6bddb3fa9c96096f54ed31f53f32fd763e7c9aba9530cc88d006b635b162b797"
+      },
+      {
+        "path": "/paint/modules/drawing-gesture.js",
+        "encodedBodyBytes": 457,
+        "decodedBodyBytes": 1007,
+        "resourceTransferBytes": 757,
+        "transferredBytes": 694,
+        "sha256": "971d4c27d6b8e77af1ac6825f6fdac2ac72309cec49335ecab13c3393804e4cb"
+      },
+      {
+        "path": "/paint/modules/drawing-movement.js",
+        "encodedBodyBytes": 581,
+        "decodedBodyBytes": 1337,
+        "resourceTransferBytes": 881,
+        "transferredBytes": 818,
+        "sha256": "80ae89b890eadd93d49adbe931c2572aa9728d84d7125b6ff1b12fa2552d00c5"
+      },
+      {
+        "path": "/paint/modules/drawing-paths.js",
+        "encodedBodyBytes": 684,
+        "decodedBodyBytes": 1704,
+        "resourceTransferBytes": 984,
+        "transferredBytes": 921,
+        "sha256": "e112268fa37d04efbec63af6b5898ad790dcd58a14bfc0fee7fd032262b2253f"
+      },
+      {
+        "path": "/paint/modules/drawing-start.js",
+        "encodedBodyBytes": 578,
+        "decodedBodyBytes": 1274,
+        "resourceTransferBytes": 878,
+        "transferredBytes": 815,
+        "sha256": "90077665d9c0c58e189d85c974766f0418e32ef4070a556418c52b1f2fb23667"
+      },
+      {
+        "path": "/paint/modules/editor-forms.js",
+        "encodedBodyBytes": 864,
+        "decodedBodyBytes": 2244,
+        "resourceTransferBytes": 1164,
+        "transferredBytes": 1101,
+        "sha256": "8c52305f6a0669996d7e6028551b1cac9ab754363b34dc936deb2b16e8688bc9"
+      },
+      {
+        "path": "/paint/modules/editor-status.js",
+        "encodedBodyBytes": 540,
+        "decodedBodyBytes": 1106,
+        "resourceTransferBytes": 840,
+        "transferredBytes": 777,
+        "sha256": "b7be0b1547600fad7f88704313f63d7a87cbd6517233c60b8d46d94282c8e3eb"
+      },
+      {
+        "path": "/paint/modules/equal-gap.js",
+        "encodedBodyBytes": 424,
+        "decodedBodyBytes": 950,
+        "resourceTransferBytes": 724,
+        "transferredBytes": 661,
+        "sha256": "82f6d0fc3f297406891b10f96c33cdea8a5a7d84bea74e14fbf1c99237c64908"
+      },
+      {
+        "path": "/paint/modules/export-controller.js",
+        "encodedBodyBytes": 704,
+        "decodedBodyBytes": 1802,
+        "resourceTransferBytes": 1004,
+        "transferredBytes": 941,
+        "sha256": "9021049cb186a4ac8556eef4b224ac1a5f4d735f8a3c029e1eee7dc0ae621c8e"
+      },
+      {
+        "path": "/paint/modules/export-fields.js",
+        "encodedBodyBytes": 647,
+        "decodedBodyBytes": 2187,
+        "resourceTransferBytes": 947,
+        "transferredBytes": 884,
+        "sha256": "3d569eb4da2e8e1a79267564116ee36879eace905aff6acd20a575b1cd657759"
+      },
+      {
+        "path": "/paint/modules/export-image.js",
+        "encodedBodyBytes": 701,
+        "decodedBodyBytes": 1435,
+        "resourceTransferBytes": 1001,
+        "transferredBytes": 938,
+        "sha256": "d77fc63c6f4e85465737c41e0b3921679ac3dd5d5e2cf34e82a13b3d4ace7096"
+      },
+      {
+        "path": "/paint/modules/export-job.js",
+        "encodedBodyBytes": 537,
+        "decodedBodyBytes": 1244,
+        "resourceTransferBytes": 837,
+        "transferredBytes": 774,
+        "sha256": "11d11b42d4139824018cebbcefc70a5786c4f7099ffb5e294f459d59eac9482f"
+      },
+      {
+        "path": "/paint/modules/file-command-port.js",
+        "encodedBodyBytes": 646,
+        "decodedBodyBytes": 1526,
+        "resourceTransferBytes": 946,
+        "transferredBytes": 883,
+        "sha256": "29303adec586e9702d19a50c35af8dd93d5a86762badd6932d2b98b335d7a3fb"
+      },
+      {
+        "path": "/paint/modules/file-commands.js",
+        "encodedBodyBytes": 584,
+        "decodedBodyBytes": 1719,
+        "resourceTransferBytes": 884,
+        "transferredBytes": 821,
+        "sha256": "79f145c02195ce788d0ac39509088b5e58deadfd2fe5b099761d4634e0c8397c"
+      },
+      {
+        "path": "/paint/modules/flood-fill.js",
+        "encodedBodyBytes": 517,
+        "decodedBodyBytes": 1207,
+        "resourceTransferBytes": 817,
+        "transferredBytes": 754,
+        "sha256": "924adb89f7624241385177321a7cd6405b798dc9214da896f65bd15f4acc9b87"
+      },
+      {
+        "path": "/paint/modules/gesture-completion.js",
+        "encodedBodyBytes": 482,
+        "decodedBodyBytes": 1293,
+        "resourceTransferBytes": 782,
+        "transferredBytes": 719,
+        "sha256": "554eee6e9c27f590cfd6005122c355aa9d4645decf60a0e9fa071d82b0087f0d"
+      },
+      {
+        "path": "/paint/modules/gesture-finalization.js",
+        "encodedBodyBytes": 374,
+        "decodedBodyBytes": 880,
+        "resourceTransferBytes": 674,
+        "transferredBytes": 611,
+        "sha256": "a88193a403bc124a8504f3d7af7af8150968d307c94d56a00198e84133bab760"
+      },
+      {
+        "path": "/paint/modules/gesture-input-start.js",
+        "encodedBodyBytes": 931,
+        "decodedBodyBytes": 2495,
+        "resourceTransferBytes": 1231,
+        "transferredBytes": 1168,
+        "sha256": "e234328ba6e43970cb116ea25987a8036cb0dc3d8180db7be3a075b9b515293a"
+      },
+      {
+        "path": "/paint/modules/gesture-modifiers.js",
+        "encodedBodyBytes": 791,
+        "decodedBodyBytes": 1988,
+        "resourceTransferBytes": 1091,
+        "transferredBytes": 1028,
+        "sha256": "55fc7c79d4845add9680e2213d64067a58071d7bc2b1db59241a8ed9fd55c373"
+      },
+      {
+        "path": "/paint/modules/gesture-preview.js",
+        "encodedBodyBytes": 482,
+        "decodedBodyBytes": 1093,
+        "resourceTransferBytes": 782,
+        "transferredBytes": 719,
+        "sha256": "c0e340c653bbba0028a25abda91f2da50cbf4d28d492c8bf6cfb93931b083227"
+      },
+      {
+        "path": "/paint/modules/gesture-queue.js",
+        "encodedBodyBytes": 307,
+        "decodedBodyBytes": 654,
+        "resourceTransferBytes": 607,
+        "transferredBytes": 544,
+        "sha256": "69e0c91eea759dd83810ad71c31e58bec35cf6ed53667b557a5b619c3c5c5a5c"
+      },
+      {
+        "path": "/paint/modules/gesture-start-routing.js",
+        "encodedBodyBytes": 489,
+        "decodedBodyBytes": 1111,
+        "resourceTransferBytes": 789,
+        "transferredBytes": 726,
+        "sha256": "ea7c5bb6638de309ec463caabbb8ac156bb8a0d30bc10f61ec0b2b68b097500a"
+      },
+      {
+        "path": "/paint/modules/history-budget.js",
+        "encodedBodyBytes": 562,
+        "decodedBodyBytes": 1121,
+        "resourceTransferBytes": 862,
+        "transferredBytes": 799,
+        "sha256": "25d65157a6e824a9afdb0e2c52ffaf0685a434424f9cda4df454df7afd04b860"
+      },
+      {
+        "path": "/paint/modules/history-shortcut.js",
+        "encodedBodyBytes": 316,
+        "decodedBodyBytes": 557,
+        "resourceTransferBytes": 616,
+        "transferredBytes": 553,
+        "sha256": "4f6fd3fc8a4ddfed0f2f46b8f62ed75fb55c477ea1781788cb2672dcc4fb78c0"
+      },
+      {
+        "path": "/paint/modules/history.js",
+        "encodedBodyBytes": 448,
+        "decodedBodyBytes": 1037,
+        "resourceTransferBytes": 748,
+        "transferredBytes": 685,
+        "sha256": "3d846b351a75cb59b9c3eab5b8a137037bb26b9a8e1d5313efc9eaa4d7fd3384"
+      },
+      {
+        "path": "/paint/modules/image-import.js",
+        "encodedBodyBytes": 868,
+        "decodedBodyBytes": 2127,
+        "resourceTransferBytes": 1168,
+        "transferredBytes": 1105,
+        "sha256": "34dfd8360d36f0e730323544e823031168eb29d7c941f521a012612187f27e0f"
+      },
+      {
+        "path": "/paint/modules/import-geometry.js",
+        "encodedBodyBytes": 279,
+        "decodedBodyBytes": 556,
+        "resourceTransferBytes": 579,
+        "transferredBytes": 516,
+        "sha256": "9f2c98ca2241e988f9e12ecf1f704d80270940694ed93a890e7e2a39b851f0fc"
+      },
+      {
+        "path": "/paint/modules/inpaint-crop.js",
+        "encodedBodyBytes": 567,
+        "decodedBodyBytes": 1388,
+        "resourceTransferBytes": 867,
+        "transferredBytes": 804,
+        "sha256": "00410e814053eb36f0db010fb7ec9972d8bc229915ffa0dea6fc86e42a5367f3"
+      },
+      {
+        "path": "/paint/modules/inpaint-dialog-port.js",
+        "encodedBodyBytes": 599,
+        "decodedBodyBytes": 1524,
+        "resourceTransferBytes": 899,
+        "transferredBytes": 836,
+        "sha256": "d279b17e581ff5da087c1fbf255d9d10ca87b37b131ae1dda58431edbf3ab849"
+      },
+      {
+        "path": "/paint/modules/inpaint-donor-search.js",
+        "encodedBodyBytes": 655,
+        "decodedBodyBytes": 1516,
+        "resourceTransferBytes": 955,
+        "transferredBytes": 892,
+        "sha256": "acb022228632cb1ecd631cee49a985396ff005b6e25248e1f831a90cb38770dc"
+      },
+      {
+        "path": "/paint/modules/inpaint-donor.js",
+        "encodedBodyBytes": 1086,
+        "decodedBodyBytes": 2826,
+        "resourceTransferBytes": 1386,
+        "transferredBytes": 1324,
+        "sha256": "654f94a8f554a83bc1bb1c53b211eec327e3ed25ca906a560aaa94547cddbbab"
+      },
+      {
+        "path": "/paint/modules/inpaint-form-state.js",
+        "encodedBodyBytes": 960,
+        "decodedBodyBytes": 2542,
+        "resourceTransferBytes": 1260,
+        "transferredBytes": 1197,
+        "sha256": "205f9c2aa58d0d9a7e0e0aacd986f589728ed7342a0bb0f915ec17706cfe9a01"
+      },
+      {
+        "path": "/paint/modules/inpaint-generation.js",
+        "encodedBodyBytes": 784,
+        "decodedBodyBytes": 2096,
+        "resourceTransferBytes": 1084,
+        "transferredBytes": 1021,
+        "sha256": "446a289e416a3a56552acf4d89779d296ef4a487645bcccb329762eeb57c3633"
+      },
+      {
+        "path": "/paint/modules/inpaint-harmonic.js",
+        "encodedBodyBytes": 782,
+        "decodedBodyBytes": 2210,
+        "resourceTransferBytes": 1082,
+        "transferredBytes": 1019,
+        "sha256": "c3e901afd6cf4bf001161c1a77ae09988699721156d541f147db4dc859f910ea"
+      },
+      {
+        "path": "/paint/modules/inpaint-mask.js",
+        "encodedBodyBytes": 947,
+        "decodedBodyBytes": 2675,
+        "resourceTransferBytes": 1247,
+        "transferredBytes": 1184,
+        "sha256": "7d0ec0c8622fb092494334651c1fb272631af8d1d921eab40b8f5db779a69810"
+      },
+      {
+        "path": "/paint/modules/inpaint-popover.js",
+        "encodedBodyBytes": 606,
+        "decodedBodyBytes": 1790,
+        "resourceTransferBytes": 906,
+        "transferredBytes": 843,
+        "sha256": "b5f383188b927a3856fd1623dc7bd8d4e3db6f6bd5863bc44106334671b62450"
+      },
+      {
+        "path": "/paint/modules/inpaint-region.js",
+        "encodedBodyBytes": 633,
+        "decodedBodyBytes": 1708,
+        "resourceTransferBytes": 933,
+        "transferredBytes": 870,
+        "sha256": "bc1ef57a6c9a3a8d0321f52c4b3c11321e7607f0e3cfcf084ebc6e2c67750eb4"
+      },
+      {
+        "path": "/paint/modules/inpaint-seam.js",
+        "encodedBodyBytes": 1123,
+        "decodedBodyBytes": 3130,
+        "resourceTransferBytes": 1423,
+        "transferredBytes": 1361,
+        "sha256": "f09a4c636b018d284d64e3fcc802e91dcf7466c494ed4c7b51ab1915d6708302"
+      },
+      {
+        "path": "/paint/modules/inpaint-transaction.js",
+        "encodedBodyBytes": 499,
+        "decodedBodyBytes": 1143,
+        "resourceTransferBytes": 799,
+        "transferredBytes": 736,
+        "sha256": "13357068358006fda221456c4d55a3e542456d6c818aa377f5f75cbe084396ee"
+      },
+      {
+        "path": "/paint/modules/inpaint-transport.js",
+        "encodedBodyBytes": 547,
+        "decodedBodyBytes": 1092,
+        "resourceTransferBytes": 847,
+        "transferredBytes": 784,
+        "sha256": "b4b76f792818159f34a3d19bdb883178f6b1f95e95b34a68d05cbfa98c8d6400"
+      },
+      {
+        "path": "/paint/modules/inpaint-uniform.js",
+        "encodedBodyBytes": 366,
+        "decodedBodyBytes": 869,
+        "resourceTransferBytes": 666,
+        "transferredBytes": 603,
+        "sha256": "808a91d29e6788ae6c46eb9c35495be0ec43d003d5f7ccfb9abefbda0328a844"
+      },
+      {
+        "path": "/paint/modules/inpaint-workflow.js",
+        "encodedBodyBytes": 715,
+        "decodedBodyBytes": 1861,
+        "resourceTransferBytes": 1015,
+        "transferredBytes": 952,
+        "sha256": "ecd2e8a08e6ccb3a03ece368665ea9e1c4ae501822575a35b5e46fb495328efb"
+      },
+      {
+        "path": "/paint/modules/inpaint.js",
+        "encodedBodyBytes": 696,
+        "decodedBodyBytes": 1549,
+        "resourceTransferBytes": 996,
+        "transferredBytes": 933,
+        "sha256": "cb8fa656eb640e655781e9002b603b092a43c64b204aabdcd0d76760decb0885"
+      },
+      {
+        "path": "/paint/modules/keyboard-commands.js",
+        "encodedBodyBytes": 364,
+        "decodedBodyBytes": 725,
+        "resourceTransferBytes": 664,
+        "transferredBytes": 601,
+        "sha256": "2da4dad4c9ffd892edb34998e71ebe81f91acd6542b6fa84d5a576eb4855fa00"
+      },
+      {
+        "path": "/paint/modules/keyboard-navigation.js",
+        "encodedBodyBytes": 632,
+        "decodedBodyBytes": 1599,
+        "resourceTransferBytes": 932,
+        "transferredBytes": 869,
+        "sha256": "d719820d51f814b2d07b6a65940b4d6aa3b1677c29c4a24cc9733242671bf034"
+      },
+      {
+        "path": "/paint/modules/keyboard-routing.js",
+        "encodedBodyBytes": 638,
+        "decodedBodyBytes": 2009,
+        "resourceTransferBytes": 938,
+        "transferredBytes": 875,
+        "sha256": "123839ee96d7d49c75a7e97e33c79a86d87a26cf9cf7581231251a9d3ccdfe6d"
+      },
+      {
+        "path": "/paint/modules/keyboard-transform.js",
+        "encodedBodyBytes": 396,
+        "decodedBodyBytes": 802,
+        "resourceTransferBytes": 696,
+        "transferredBytes": 633,
+        "sha256": "a0c21d0a872f516bbc6fbef982012bbcf2b89b44886f386a1b391a5c748a87aa"
+      },
+      {
+        "path": "/paint/modules/layer-command-port.js",
+        "encodedBodyBytes": 916,
+        "decodedBodyBytes": 2559,
+        "resourceTransferBytes": 1216,
+        "transferredBytes": 1153,
+        "sha256": "e8576b60897967b5fe53463d59d2c431b7dae2ef62ce62e70e6960d76bbc4a70"
+      },
+      {
+        "path": "/paint/modules/layer-commands.js",
+        "encodedBodyBytes": 680,
+        "decodedBodyBytes": 1921,
+        "resourceTransferBytes": 980,
+        "transferredBytes": 917,
+        "sha256": "10bddc5fa5675e9af038410cb911d957559a20a1c28c135143a26aa79b6c630c"
+      },
+      {
+        "path": "/paint/modules/layer-compositor.js",
+        "encodedBodyBytes": 383,
+        "decodedBodyBytes": 859,
+        "resourceTransferBytes": 683,
+        "transferredBytes": 620,
+        "sha256": "3beeb386052177a7f5146f4c1d037c6e8d001a8540d7d7746bd12d8841cb14b6"
+      },
+      {
+        "path": "/paint/modules/layer-controls-port.js",
+        "encodedBodyBytes": 601,
+        "decodedBodyBytes": 1344,
+        "resourceTransferBytes": 901,
+        "transferredBytes": 838,
+        "sha256": "ec2c6caac47a13eb19a6f21681f64926db1c378104d34cf848f74b696dbe9971"
+      },
+      {
+        "path": "/paint/modules/layer-list.js",
+        "encodedBodyBytes": 1354,
+        "decodedBodyBytes": 3901,
+        "resourceTransferBytes": 1654,
+        "transferredBytes": 1592,
+        "sha256": "81b6eb3029a3adb569628ea3a071c5f39b9a53ed1aa006a84bf012479a3e9842"
+      },
+      {
+        "path": "/paint/modules/layer-operations.js",
+        "encodedBodyBytes": 292,
+        "decodedBodyBytes": 454,
+        "resourceTransferBytes": 592,
+        "transferredBytes": 529,
+        "sha256": "f2a3fc21ce69b0338a64f4382cb3989d0bcb2a1217a985e8eae10db4319fe4aa"
+      },
+      {
+        "path": "/paint/modules/layer-raster-operations.js",
+        "encodedBodyBytes": 829,
+        "decodedBodyBytes": 1939,
+        "resourceTransferBytes": 1129,
+        "transferredBytes": 1066,
+        "sha256": "f375b032b835f2c4e8772f98c80b173c62a9e80e88afe75fde352716fe9ba9bd"
+      },
+      {
+        "path": "/paint/modules/layer-rename.js",
+        "encodedBodyBytes": 300,
+        "decodedBodyBytes": 476,
+        "resourceTransferBytes": 600,
+        "transferredBytes": 537,
+        "sha256": "203b08213460dd1c7eb3a8ad78125b17d8882cd148b51b00c34d5e9a50f7bbb4"
+      },
+      {
+        "path": "/paint/modules/layer-stack.js",
+        "encodedBodyBytes": 442,
+        "decodedBodyBytes": 1214,
+        "resourceTransferBytes": 742,
+        "transferredBytes": 679,
+        "sha256": "b2ea10422835a742c040bf4b2d6418a2cc028fc0e8afa445083e05958eeaa747"
+      },
+      {
+        "path": "/paint/modules/layer-transform.js",
+        "encodedBodyBytes": 876,
+        "decodedBodyBytes": 2051,
+        "resourceTransferBytes": 1176,
+        "transferredBytes": 1113,
+        "sha256": "5240b85c195c09918150bb98a9ae07d73c7968a4be02e04b4e98ae655246183b"
+      },
+      {
+        "path": "/paint/modules/manual-guides.js",
+        "encodedBodyBytes": 994,
+        "decodedBodyBytes": 3007,
+        "resourceTransferBytes": 1294,
+        "transferredBytes": 1231,
+        "sha256": "c4dcfd831f19dc985c8a411d874b37a56dd82b63523aa0caca9a02b019f80490"
+      },
+      {
+        "path": "/paint/modules/mask-input-start.js",
+        "encodedBodyBytes": 428,
+        "decodedBodyBytes": 895,
+        "resourceTransferBytes": 728,
+        "transferredBytes": 665,
+        "sha256": "90c348ab1c54c753258a553778492ebaf8b0c97c19769505a12b2a07e214358b"
+      },
+      {
+        "path": "/paint/modules/model-cache-entry.js",
+        "encodedBodyBytes": 484,
+        "decodedBodyBytes": 1345,
+        "resourceTransferBytes": 784,
+        "transferredBytes": 721,
+        "sha256": "5f637868e47b34dc4e0b8d184ace9a47cefd4ba4eae788216988ca747f379e45"
+      },
+      {
+        "path": "/paint/modules/model-config.js",
+        "encodedBodyBytes": 757,
+        "decodedBodyBytes": 1470,
+        "resourceTransferBytes": 1057,
+        "transferredBytes": 994,
+        "sha256": "fb27f89e1187c96f98412a5b7595c37d68e9127f4e3afebce0c03c81cf18a15d"
+      },
+      {
+        "path": "/paint/modules/model-disk.js",
+        "encodedBodyBytes": 683,
+        "decodedBodyBytes": 1663,
+        "resourceTransferBytes": 983,
+        "transferredBytes": 920,
+        "sha256": "25e65cc752a1598c088f0a8d4655aff79c0240698c1013c5674f2f8f341b0e6f"
+      },
+      {
+        "path": "/paint/modules/model-download.js",
+        "encodedBodyBytes": 547,
+        "decodedBodyBytes": 1151,
+        "resourceTransferBytes": 847,
+        "transferredBytes": 784,
+        "sha256": "4060018fa515297921e08a7ef3c7d63636260143e4530ce6e30c8ebadef7f457"
+      },
+      {
+        "path": "/paint/modules/model-inventory-controller.js",
+        "encodedBodyBytes": 517,
+        "decodedBodyBytes": 1156,
+        "resourceTransferBytes": 817,
+        "transferredBytes": 754,
+        "sha256": "34f370690360f2b91c84603dbd775e2792a586e07e0da37bf059bfb428b5bde3"
+      },
+      {
+        "path": "/paint/modules/model-inventory.js",
+        "encodedBodyBytes": 713,
+        "decodedBodyBytes": 1693,
+        "resourceTransferBytes": 1013,
+        "transferredBytes": 950,
+        "sha256": "5fdfa1b51cfcd71c0bcbd55e43d512461c1b15bae2e3217f1307716cbac9af16"
+      },
+      {
+        "path": "/paint/modules/model-io.js",
+        "encodedBodyBytes": 771,
+        "decodedBodyBytes": 1798,
+        "resourceTransferBytes": 1071,
+        "transferredBytes": 1008,
+        "sha256": "7eb8fe2a4719587e7507a2418b42065cc7a406ef0c8fa9bc1c8bb31345b0215e"
+      },
+      {
+        "path": "/paint/modules/model-operation.js",
+        "encodedBodyBytes": 558,
+        "decodedBodyBytes": 1423,
+        "resourceTransferBytes": 858,
+        "transferredBytes": 795,
+        "sha256": "74acfa912ddb358db8d1a8cf75ffb338cdd75ab179bb4a962473c74d31fd3524"
+      },
+      {
+        "path": "/paint/modules/model-persistence.js",
+        "encodedBodyBytes": 341,
+        "decodedBodyBytes": 620,
+        "resourceTransferBytes": 641,
+        "transferredBytes": 578,
+        "sha256": "48714d49f0a31301c715e573a0b8c00971c3ecf30a8ea99b064dfe4aa7c4000c"
+      },
+      {
+        "path": "/paint/modules/model-removal.js",
+        "encodedBodyBytes": 546,
+        "decodedBodyBytes": 1406,
+        "resourceTransferBytes": 846,
+        "transferredBytes": 783,
+        "sha256": "75419bd2c6b08629a71a9aa750103e03e4fdeeae4018bb8bf2d5a9eb65d80a2c"
+      },
+      {
+        "path": "/paint/modules/model-response.js",
+        "encodedBodyBytes": 885,
+        "decodedBodyBytes": 2324,
+        "resourceTransferBytes": 1185,
+        "transferredBytes": 1122,
+        "sha256": "242a283add7e4b15d196bfce6261272a8be4d5cb2152b827a17c972b5ed8b514"
+      },
+      {
+        "path": "/paint/modules/model-runtime.js",
+        "encodedBodyBytes": 910,
+        "decodedBodyBytes": 2339,
+        "resourceTransferBytes": 1210,
+        "transferredBytes": 1147,
+        "sha256": "26dcdafa2cc7066b6bd0f95b7e507fd3db5b80b2b3c4a8944cab8a554003dc0d"
+      },
+      {
+        "path": "/paint/modules/model-store.js",
+        "encodedBodyBytes": 259,
+        "decodedBodyBytes": 496,
+        "resourceTransferBytes": 559,
+        "transferredBytes": 496,
+        "sha256": "c40c2823fbb4e00fba9002fab4ae29989a46854a7f1c9def238800b35e702d49"
+      },
+      {
+        "path": "/paint/modules/model-weights.js",
+        "encodedBodyBytes": 990,
+        "decodedBodyBytes": 2882,
+        "resourceTransferBytes": 1290,
+        "transferredBytes": 1227,
+        "sha256": "814700d925c22104a8316f09f9067c45389238afe678c4e2c8f375628a3b284f"
+      },
+      {
+        "path": "/paint/modules/modifier-hints.js",
+        "encodedBodyBytes": 475,
+        "decodedBodyBytes": 1316,
+        "resourceTransferBytes": 775,
+        "transferredBytes": 712,
+        "sha256": "848ebceb7e230f70061c0bec264acb770c4a1ae2ec249ab1a250e833e56b7278"
+      },
+      {
+        "path": "/paint/modules/native-export-view.js",
+        "encodedBodyBytes": 739,
+        "decodedBodyBytes": 1934,
+        "resourceTransferBytes": 1039,
+        "transferredBytes": 976,
+        "sha256": "cd9b63b174bfffe806bc1bcb65fe3008aae461da7232d6c9cd5f97238bf63faf"
+      },
+      {
+        "path": "/paint/modules/native-property-presentation.js",
+        "encodedBodyBytes": 585,
+        "decodedBodyBytes": 1489,
+        "resourceTransferBytes": 885,
+        "transferredBytes": 822,
+        "sha256": "d0c1bf12877f698455849c6a3d2d3a5f9719295187a7df6bb96b82759d6a0cf6"
+      },
+      {
+        "path": "/paint/modules/native-recent-panel.js",
+        "encodedBodyBytes": 447,
+        "decodedBodyBytes": 910,
+        "resourceTransferBytes": 747,
+        "transferredBytes": 684,
+        "sha256": "10d0a993aa2c7b37c114745a17770eb719859ac6bd5194c220f403d006014a81"
+      },
+      {
+        "path": "/paint/modules/native-recent-rows.js",
+        "encodedBodyBytes": 630,
+        "decodedBodyBytes": 1419,
+        "resourceTransferBytes": 930,
+        "transferredBytes": 867,
+        "sha256": "2013634a5591e8b23ecc1523315d6ecf9a981ae396cf992d8b68947baa00d48f"
+      },
+      {
+        "path": "/paint/modules/neural-upscale-worker.js",
+        "encodedBodyBytes": 350,
+        "decodedBodyBytes": 674,
+        "resourceTransferBytes": 650,
+        "transferredBytes": 587,
+        "sha256": "a40ed6b68a6516094360f9103a58d87706dad804ab53579fa155ace151b819d6"
+      },
+      {
+        "path": "/paint/modules/neural-upscale.js",
+        "encodedBodyBytes": 816,
+        "decodedBodyBytes": 2291,
+        "resourceTransferBytes": 1116,
+        "transferredBytes": 1053,
+        "sha256": "2e63cd8322d3e6ffc02f18eb2717b8a9a755c5839290b821fb843909c6cda9c7"
+      },
+      {
+        "path": "/paint/modules/new-image.js",
+        "encodedBodyBytes": 469,
+        "decodedBodyBytes": 935,
+        "resourceTransferBytes": 769,
+        "transferredBytes": 706,
+        "sha256": "91f17470f39ba1e10b59129d3f53041920ed0306d0ec873d67a6501cd0f8ee23"
+      },
+      {
+        "path": "/paint/modules/opacity-transaction.js",
+        "encodedBodyBytes": 336,
+        "decodedBodyBytes": 673,
+        "resourceTransferBytes": 636,
+        "transferredBytes": 573,
+        "sha256": "78268919bb37a61f04723d91f65fb0686cf75a760ef8c089e674e071f7ab39da"
+      },
+      {
+        "path": "/paint/modules/paint-fill.js",
+        "encodedBodyBytes": 844,
+        "decodedBodyBytes": 1965,
+        "resourceTransferBytes": 1144,
+        "transferredBytes": 1081,
+        "sha256": "6a53d01cdd7ff7adaa855578f6d850b0683ddc99bf3cc4b3b7f06fbade37a67d"
+      },
+      {
+        "path": "/paint/modules/paint-port-registry.js",
+        "encodedBodyBytes": 751,
+        "decodedBodyBytes": 2031,
+        "resourceTransferBytes": 1051,
+        "transferredBytes": 988,
+        "sha256": "5ec7b0c0c0bf1f63effd478bc87703590e0a61cf8a18a30ed0314ab432257658"
+      },
+      {
+        "path": "/paint/modules/pixel-blending.js",
+        "encodedBodyBytes": 520,
+        "decodedBodyBytes": 1105,
+        "resourceTransferBytes": 820,
+        "transferredBytes": 757,
+        "sha256": "4c9b75b3d61179362fd59030e30060579db5e42b773f835bf2e3f22baf7431a0"
+      },
+      {
+        "path": "/paint/modules/pixel-bounds.js",
+        "encodedBodyBytes": 514,
+        "decodedBodyBytes": 1026,
+        "resourceTransferBytes": 814,
+        "transferredBytes": 751,
+        "sha256": "7cf9f2efc8cca7e3272282c0e1f8b0e0500721eb5de12eab53b05b3b5a769ec3"
+      },
+      {
+        "path": "/paint/modules/point-tool.js",
+        "encodedBodyBytes": 710,
+        "decodedBodyBytes": 1742,
+        "resourceTransferBytes": 1010,
+        "transferredBytes": 947,
+        "sha256": "ac973fb0e513d37a5bb2c67d4884292dad570ecfb1a29ecd6b3a4d197c092d6f"
+      },
+      {
+        "path": "/paint/modules/pointer-input.js",
+        "encodedBodyBytes": 526,
+        "decodedBodyBytes": 1069,
+        "resourceTransferBytes": 826,
+        "transferredBytes": 763,
+        "sha256": "2a179c00086a68981b33cdfae7473ac2ee5dfb54997808df6305ee7789304c17"
+      },
+      {
+        "path": "/paint/modules/pointer-movement.js",
+        "encodedBodyBytes": 817,
+        "decodedBodyBytes": 2317,
+        "resourceTransferBytes": 1117,
+        "transferredBytes": 1054,
+        "sha256": "b93615b94c505321c27c370a329923916fbbbd48127544abbc75297a6c1bfd0d"
+      },
+      {
+        "path": "/paint/modules/pointer-session.js",
+        "encodedBodyBytes": 627,
+        "decodedBodyBytes": 1963,
+        "resourceTransferBytes": 927,
+        "transferredBytes": 864,
+        "sha256": "000d8ab63212bf4c5ad5892d4580978e454890da8f18d7ef064505f16c1ea061"
+      },
+      {
+        "path": "/paint/modules/project-commands.js",
+        "encodedBodyBytes": 485,
+        "decodedBodyBytes": 1054,
+        "resourceTransferBytes": 785,
+        "transferredBytes": 722,
+        "sha256": "879943972ca3c8ccb2e5a9491259e70cd24cb3a59b4679635ff25c405f1e7406"
+      },
+      {
+        "path": "/paint/modules/project-decode.js",
+        "encodedBodyBytes": 585,
+        "decodedBodyBytes": 1433,
+        "resourceTransferBytes": 885,
+        "transferredBytes": 822,
+        "sha256": "a31b1b383a5d12853f7c9205531f44774dd22cd07e13f2e1f32d87973d00879d"
+      },
+      {
+        "path": "/paint/modules/project-decoding.js",
+        "encodedBodyBytes": 304,
+        "decodedBodyBytes": 578,
+        "resourceTransferBytes": 604,
+        "transferredBytes": 541,
+        "sha256": "1fdb4be08747f0fddefa86d1f78e11b0b39f88ee4eeeaa069d59602eab738667"
+      },
+      {
+        "path": "/paint/modules/project-encoding.js",
+        "encodedBodyBytes": 337,
+        "decodedBodyBytes": 761,
+        "resourceTransferBytes": 637,
+        "transferredBytes": 574,
+        "sha256": "db5f06890009de0b10dd300e5b45757b9a40d5b819984f10e9dfcf0c58d5a502"
+      },
+      {
+        "path": "/paint/modules/project-format.js",
+        "encodedBodyBytes": 444,
+        "decodedBodyBytes": 1045,
+        "resourceTransferBytes": 744,
+        "transferredBytes": 681,
+        "sha256": "516b38ce96dee42c018dc7ea5db6d059c3245cd3f92189348f1ffd25e5ca3663"
+      },
+      {
+        "path": "/paint/modules/project-history-loader.js",
+        "encodedBodyBytes": 412,
+        "decodedBodyBytes": 881,
+        "resourceTransferBytes": 712,
+        "transferredBytes": 649,
+        "sha256": "e9ff48540eeee6ee95f33034aa28d5d5877c265b89d1c636d42bf11db5addeb5"
+      },
+      {
+        "path": "/paint/modules/project-layer-decoder.js",
+        "encodedBodyBytes": 562,
+        "decodedBodyBytes": 1240,
+        "resourceTransferBytes": 862,
+        "transferredBytes": 799,
+        "sha256": "c2a7057265483df3cb46aa52584e06b22c393eb060704e74822db703fc25d18a"
+      },
+      {
+        "path": "/paint/modules/project-opening.js",
+        "encodedBodyBytes": 702,
+        "decodedBodyBytes": 1554,
+        "resourceTransferBytes": 1002,
+        "transferredBytes": 939,
+        "sha256": "8b0eea1718c72e2b1838aa93da5db26abc7b0a1de4af26bf183ee03bb22fd2c1"
+      },
+      {
+        "path": "/paint/modules/project-snapshot.js",
+        "encodedBodyBytes": 351,
+        "decodedBodyBytes": 669,
+        "resourceTransferBytes": 651,
+        "transferredBytes": 588,
+        "sha256": "ac6850cf8cdd53220a91f1a73cd4b5e7ff9389439156ec7d0531151360dff09d"
+      },
+      {
+        "path": "/paint/modules/project-validation.js",
+        "encodedBodyBytes": 764,
+        "decodedBodyBytes": 1743,
+        "resourceTransferBytes": 1064,
+        "transferredBytes": 1001,
+        "sha256": "bfc1afaa5f643d9e97f3a29ea8582293b4bbc66b01e1ed5ebf111e7724c1a93a"
+      },
+      {
+        "path": "/paint/modules/property-actions-port.js",
+        "encodedBodyBytes": 728,
+        "decodedBodyBytes": 1923,
+        "resourceTransferBytes": 1028,
+        "transferredBytes": 965,
+        "sha256": "a14682e9649f5153bc09786b5e97a1886957489b5242bf56d4367a3cb2f2e2c1"
+      },
+      {
+        "path": "/paint/modules/property-button-schema.js",
+        "encodedBodyBytes": 489,
+        "decodedBodyBytes": 1216,
+        "resourceTransferBytes": 789,
+        "transferredBytes": 726,
+        "sha256": "18576191373742cf43d726e06d877bfccdbdd364030c5cd9825e469cc71bc45c"
+      },
+      {
+        "path": "/paint/modules/property-presentation.js",
+        "encodedBodyBytes": 1078,
+        "decodedBodyBytes": 3045,
+        "resourceTransferBytes": 1378,
+        "transferredBytes": 1316,
+        "sha256": "4bb4bf4162b3535b97de59fcebe6bf23261b39f2f8e9db84a9360dba0d931329"
+      },
+      {
+        "path": "/paint/modules/raster-commit-port.js",
+        "encodedBodyBytes": 604,
+        "decodedBodyBytes": 1426,
+        "resourceTransferBytes": 904,
+        "transferredBytes": 841,
+        "sha256": "131e2bfaeee4c9061bc70f926b9d7c026cd5089c2e5a80cdbb1f98c7bfad4ab1"
+      },
+      {
+        "path": "/paint/modules/raster-projection-surface.js",
+        "encodedBodyBytes": 755,
+        "decodedBodyBytes": 1575,
+        "resourceTransferBytes": 1055,
+        "transferredBytes": 992,
+        "sha256": "5901e2a5ed57e02650f59120fa57c10f68429e1e73a57453ba76da0d50bde480"
+      },
+      {
+        "path": "/paint/modules/raster-surface.js",
+        "encodedBodyBytes": 327,
+        "decodedBodyBytes": 704,
+        "resourceTransferBytes": 627,
+        "transferredBytes": 564,
+        "sha256": "43e4918952f96a36fb107ad462249b83e5e9c29c071f590cf60450221fcb92c1"
+      },
+      {
+        "path": "/paint/modules/raster-transform-source.js",
+        "encodedBodyBytes": 593,
+        "decodedBodyBytes": 1619,
+        "resourceTransferBytes": 893,
+        "transferredBytes": 830,
+        "sha256": "4e8d6269247eefdab9f7d4ccb3328726574dd2a6d747cda8603f4b79775ce355"
+      },
+      {
+        "path": "/paint/modules/raster-transform-storage.js",
+        "encodedBodyBytes": 1134,
+        "decodedBodyBytes": 3157,
+        "resourceTransferBytes": 1434,
+        "transferredBytes": 1372,
+        "sha256": "2cf0d92e0e3c039acaaba2ad6df1d55fa55e034f6bab91c8200ba089d59af055"
+      },
+      {
+        "path": "/paint/modules/raster-transform.js",
+        "encodedBodyBytes": 480,
+        "decodedBodyBytes": 1069,
+        "resourceTransferBytes": 780,
+        "transferredBytes": 717,
+        "sha256": "d2a5a48102aa3944d8611311a2a5dfc7a890cfa5ff5d1169284e38377c9170a7"
+      },
+      {
+        "path": "/paint/modules/recent-dialog-position.js",
+        "encodedBodyBytes": 225,
+        "decodedBodyBytes": 403,
+        "resourceTransferBytes": 525,
+        "transferredBytes": 462,
+        "sha256": "fa6c906edf3346055270d6829421bbf596b217a45fbc6935df5d05104b0fbf01"
+      },
+      {
+        "path": "/paint/modules/recent-dialog.js",
+        "encodedBodyBytes": 1126,
+        "decodedBodyBytes": 3230,
+        "resourceTransferBytes": 1426,
+        "transferredBytes": 1364,
+        "sha256": "cba2bf08b0a8b3d0c10f5d93bc0ec49486fd3078de6a7bfe897e6eef29a390de"
+      },
+      {
+        "path": "/paint/modules/recent-list.js",
+        "encodedBodyBytes": 862,
+        "decodedBodyBytes": 2202,
+        "resourceTransferBytes": 1162,
+        "transferredBytes": 1099,
+        "sha256": "7a12f0e6a3d2cb98f9aea285996e41115f015af251f5b6e840245c9111cd94f4"
+      },
+      {
+        "path": "/paint/modules/recent-panel.js",
+        "encodedBodyBytes": 1065,
+        "decodedBodyBytes": 2873,
+        "resourceTransferBytes": 1365,
+        "transferredBytes": 1303,
+        "sha256": "b1e20be14906f8768fb0ce4fc878378b3b8c645d16f3eb80fe7311d878b949bb"
+      },
+      {
+        "path": "/paint/modules/recent-rows-port.js",
+        "encodedBodyBytes": 470,
+        "decodedBodyBytes": 1129,
+        "resourceTransferBytes": 770,
+        "transferredBytes": 707,
+        "sha256": "f6231ff6e0f2a0ff54461aa066ddf5002021836ab143f7d9f1e40df0ab5cd36a"
+      },
+      {
+        "path": "/paint/modules/recovery-drafts.js",
+        "encodedBodyBytes": 433,
+        "decodedBodyBytes": 928,
+        "resourceTransferBytes": 733,
+        "transferredBytes": 670,
+        "sha256": "06429fb523c5d6c09fcdff391c31f97400110ad41a5a3d6ac5137058385bd365"
+      },
+      {
+        "path": "/paint/modules/recovery-encoder.js",
+        "encodedBodyBytes": 370,
+        "decodedBodyBytes": 674,
+        "resourceTransferBytes": 670,
+        "transferredBytes": 607,
+        "sha256": "666d3db7c80fe24cb5bb401865e86e0fc69cd0fa8c4768e90a0c2feb4a430ed4"
+      },
+      {
+        "path": "/paint/modules/recovery-pixel-budget.js",
+        "encodedBodyBytes": 284,
+        "decodedBodyBytes": 407,
+        "resourceTransferBytes": 584,
+        "transferredBytes": 521,
+        "sha256": "291d2f0b56f62aee6ed11786b90ca83851fef42ac60b3b274d5d9a3c37d6a8ca"
+      },
+      {
+        "path": "/paint/modules/recovery-preference.js",
+        "encodedBodyBytes": 307,
+        "decodedBodyBytes": 506,
+        "resourceTransferBytes": 607,
+        "transferredBytes": 544,
+        "sha256": "bd0773e35c6aa807138db7c36e332582d39ebab76e3f16ccb586e718b2efcc8e"
+      },
+      {
+        "path": "/paint/modules/recovery-startup.js",
+        "encodedBodyBytes": 420,
+        "decodedBodyBytes": 882,
+        "resourceTransferBytes": 720,
+        "transferredBytes": 657,
+        "sha256": "4e8b583c11b34993dbe1dfe6616dbb680120d9b3654035e212c2d20162629054"
+      },
+      {
+        "path": "/paint/modules/recovery-store.js",
+        "encodedBodyBytes": 551,
+        "decodedBodyBytes": 1271,
+        "resourceTransferBytes": 851,
+        "transferredBytes": 788,
+        "sha256": "91e55dcbc5a166e8991bbd32f24c5f0718eb0233a247f00ae7612970ecd0377b"
+      },
+      {
+        "path": "/paint/modules/recovery-transaction.js",
+        "encodedBodyBytes": 268,
+        "decodedBodyBytes": 427,
+        "resourceTransferBytes": 568,
+        "transferredBytes": 505,
+        "sha256": "703b3f5451b5b9eb11105eb531abc1c2cb7734cf423329dd37d765573a4b51d2"
+      },
+      {
+        "path": "/paint/modules/recovery-view.js",
+        "encodedBodyBytes": 546,
+        "decodedBodyBytes": 1307,
+        "resourceTransferBytes": 846,
+        "transferredBytes": 783,
+        "sha256": "15ee387968c01bf5834809981ae808ba1fbbcb75aa87b5b42d5377f47a1d4dac"
+      },
+      {
+        "path": "/paint/modules/repair-worker.js",
+        "encodedBodyBytes": 443,
+        "decodedBodyBytes": 1066,
+        "resourceTransferBytes": 743,
+        "transferredBytes": 680,
+        "sha256": "d8a0ba7b2c0089804efec54f5fc195763a4da1064b1d9dc48db60e37ceaa3a99"
+      },
+      {
+        "path": "/paint/modules/seedvr2-availability.js",
+        "encodedBodyBytes": 609,
+        "decodedBodyBytes": 1322,
+        "resourceTransferBytes": 909,
+        "transferredBytes": 846,
+        "sha256": "65d095c67411040b6f2ff852e7f0437f0662d70b8c6c0fd1d1eacc880b9f0a1e"
+      },
+      {
+        "path": "/paint/modules/seedvr2-upscale.js",
+        "encodedBodyBytes": 839,
+        "decodedBodyBytes": 1835,
+        "resourceTransferBytes": 1139,
+        "transferredBytes": 1076,
+        "sha256": "e7ce374fed1644dad1a476cfd9b8ced00788c3361cb5954b8a3688c1902d57be"
+      },
+      {
+        "path": "/paint/modules/selection-extraction.js",
+        "encodedBodyBytes": 548,
+        "decodedBodyBytes": 1199,
+        "resourceTransferBytes": 848,
+        "transferredBytes": 785,
+        "sha256": "ee098d826ee44557ba8fb0a8b3e83ad532be77ea24673f96dc9521161db35430"
+      },
+      {
+        "path": "/paint/modules/selection-gesture-completion.js",
+        "encodedBodyBytes": 347,
+        "decodedBodyBytes": 852,
+        "resourceTransferBytes": 647,
+        "transferredBytes": 584,
+        "sha256": "fc8957e1eff4b875635ce703f4b3bd224c993bd509c1f4f037e50f147f132c0a"
+      },
+      {
+        "path": "/paint/modules/selection-lifecycle.js",
+        "encodedBodyBytes": 269,
+        "decodedBodyBytes": 550,
+        "resourceTransferBytes": 569,
+        "transferredBytes": 506,
+        "sha256": "d83e8d183913e995e00e851f610df8df4d13311fbfe0b13dad923325e3431882"
+      },
+      {
+        "path": "/paint/modules/selection-mask.js",
+        "encodedBodyBytes": 406,
+        "decodedBodyBytes": 733,
+        "resourceTransferBytes": 706,
+        "transferredBytes": 643,
+        "sha256": "66f20f5b727040a788acd2ce84d3d683292322fb752667854535a818cf71e68a"
+      },
+      {
+        "path": "/paint/modules/selection-move.js",
+        "encodedBodyBytes": 1157,
+        "decodedBodyBytes": 3356,
+        "resourceTransferBytes": 1457,
+        "transferredBytes": 1395,
+        "sha256": "b1ed7faa5a805a7eda2f8f332067154172f749289adbba1ee00650539103fde8"
+      },
+      {
+        "path": "/paint/modules/selection-resize.js",
+        "encodedBodyBytes": 755,
+        "decodedBodyBytes": 2202,
+        "resourceTransferBytes": 1055,
+        "transferredBytes": 992,
+        "sha256": "bdf01145134ba34d404fa8c2f9aa86bb5af226242cb7257a2587f88920b9d09c"
+      },
+      {
+        "path": "/paint/modules/share-source.js",
+        "encodedBodyBytes": 486,
+        "decodedBodyBytes": 1241,
+        "resourceTransferBytes": 786,
+        "transferredBytes": 723,
+        "sha256": "f1cbf596f8a1696973795d10c871533b4a117d034e7eaacc8e2fb05bba657734"
+      },
+      {
+        "path": "/paint/modules/shared-document-diff.js",
+        "encodedBodyBytes": 957,
+        "decodedBodyBytes": 2431,
+        "resourceTransferBytes": 1257,
+        "transferredBytes": 1194,
+        "sha256": "b4667760d1dce145313eaf56553c7a47f3969c20452fb6f6f39be47ad84f89b8"
+      },
+      {
+        "path": "/paint/modules/shared-document-edits.js",
+        "encodedBodyBytes": 738,
+        "decodedBodyBytes": 2243,
+        "resourceTransferBytes": 1038,
+        "transferredBytes": 975,
+        "sha256": "415ba05b63b31f8c7e01992cbaa80de5c73735b10f99c289bd29c753feaf1fc4"
+      },
+      {
+        "path": "/paint/modules/shared-document-rollback.js",
+        "encodedBodyBytes": 326,
+        "decodedBodyBytes": 542,
+        "resourceTransferBytes": 626,
+        "transferredBytes": 563,
+        "sha256": "a9b5a6a7a7781f6fb61d3b616eee3c60d466bc7c2bb698cf6f07161fdddc7d21"
+      },
+      {
+        "path": "/paint/modules/shared-editor-attachment.js",
+        "encodedBodyBytes": 618,
+        "decodedBodyBytes": 1977,
+        "resourceTransferBytes": 918,
+        "transferredBytes": 855,
+        "sha256": "0addf237a7da40b12e70b7fc00fc21faf7f11e74d84483f657e84b19d8711e9b"
+      },
+      {
+        "path": "/paint/modules/shared-editor-binding.js",
+        "encodedBodyBytes": 489,
+        "decodedBodyBytes": 1174,
+        "resourceTransferBytes": 789,
+        "transferredBytes": 726,
+        "sha256": "137d2abe1dd1c577f853c0b51c78880fbff1dcf9073192eeddd089c945dea5af"
+      },
+      {
+        "path": "/paint/modules/shared-editor-surface.js",
+        "encodedBodyBytes": 885,
+        "decodedBodyBytes": 2166,
+        "resourceTransferBytes": 1185,
+        "transferredBytes": 1122,
+        "sha256": "5aee52e6890c694e252e4aa1d44d8dfbd3ed9e0c28f655ced98f68d72a2308b6"
+      },
+      {
+        "path": "/paint/modules/shared-layer-projection.js",
+        "encodedBodyBytes": 721,
+        "decodedBodyBytes": 1751,
+        "resourceTransferBytes": 1021,
+        "transferredBytes": 958,
+        "sha256": "34fc6d0939c20b6ea0112ae35029c3d1f197ca4155bd74d3e290827cb959c8ad"
+      },
+      {
+        "path": "/paint/modules/shared-masked-result.js",
+        "encodedBodyBytes": 521,
+        "decodedBodyBytes": 1016,
+        "resourceTransferBytes": 821,
+        "transferredBytes": 758,
+        "sha256": "712d29a288bc6076e89980af919044bf222f50f8255051c00d3ad6d97844b00b"
+      },
+      {
+        "path": "/paint/modules/shared-object-surface.js",
+        "encodedBodyBytes": 578,
+        "decodedBodyBytes": 1392,
+        "resourceTransferBytes": 878,
+        "transferredBytes": 815,
+        "sha256": "2c352270896d110879eafc65fd8a6abfe1101893c4a63ac8862d47833e6637df"
+      },
+      {
+        "path": "/paint/modules/shared-presence-input.js",
+        "encodedBodyBytes": 986,
+        "decodedBodyBytes": 2767,
+        "resourceTransferBytes": 1286,
+        "transferredBytes": 1223,
+        "sha256": "f7b84311d532fa61fd7704d1d39d2b424cab2198507ee55823a3a52316ba302e"
+      },
+      {
+        "path": "/paint/modules/shared-presence-render.js",
+        "encodedBodyBytes": 1014,
+        "decodedBodyBytes": 3012,
+        "resourceTransferBytes": 1314,
+        "transferredBytes": 1252,
+        "sha256": "f12d3753463085a61c6c12257da07c13fbd8901d2987b26834f2be5742f9df03"
+      },
+      {
+        "path": "/paint/modules/shared-presence-surface.js",
+        "encodedBodyBytes": 742,
+        "decodedBodyBytes": 1952,
+        "resourceTransferBytes": 1042,
+        "transferredBytes": 979,
+        "sha256": "41bbc579de5b6375e6be0c57e5c9cbb5b451177fc56f2001a1a161098c5cbfc4"
+      },
+      {
+        "path": "/paint/modules/shared-source-capture.js",
+        "encodedBodyBytes": 849,
+        "decodedBodyBytes": 2165,
+        "resourceTransferBytes": 1149,
+        "transferredBytes": 1086,
+        "sha256": "8fd7cf75ec9fe94fda85b04074184e7a9d7f3b1dfac236ac4877cb68288285bf"
+      },
+      {
+        "path": "/paint/modules/smart-edge-matte.js",
+        "encodedBodyBytes": 1162,
+        "decodedBodyBytes": 3390,
+        "resourceTransferBytes": 1462,
+        "transferredBytes": 1400,
+        "sha256": "65bbdb8151b3021be9371b3ffcb013f00955ed7cca42e58d1b3697e2087ea6e5"
+      },
+      {
+        "path": "/paint/modules/smart-edge-support.js",
+        "encodedBodyBytes": 943,
+        "decodedBodyBytes": 2746,
+        "resourceTransferBytes": 1243,
+        "transferredBytes": 1180,
+        "sha256": "57a5d3baa16e2411531024da0150e4509d2ddc1d8c412fae705fb4f034ec21f6"
+      },
+      {
+        "path": "/paint/modules/smart-keyboard.js",
+        "encodedBodyBytes": 560,
+        "decodedBodyBytes": 1327,
+        "resourceTransferBytes": 860,
+        "transferredBytes": 797,
+        "sha256": "018e6b4105a0700ea806760781319b0c30484da72cfb4e64ede2f066fcd7af42"
+      },
+      {
+        "path": "/paint/modules/smart-object-extraction.js",
+        "encodedBodyBytes": 515,
+        "decodedBodyBytes": 1210,
+        "resourceTransferBytes": 815,
+        "transferredBytes": 752,
+        "sha256": "00b752117b9bb9b4174717e814baf089baec02f11d0f4254d76d53e783321d24"
+      },
+      {
+        "path": "/paint/modules/smart-object-layers.js",
+        "encodedBodyBytes": 1187,
+        "decodedBodyBytes": 3043,
+        "resourceTransferBytes": 1487,
+        "transferredBytes": 1425,
+        "sha256": "d0088153733006c0a7c75f1f30c46615587c285e70e45f2544093aab8caade3e"
+      },
+      {
+        "path": "/paint/modules/smart-object-selection.js",
+        "encodedBodyBytes": 450,
+        "decodedBodyBytes": 934,
+        "resourceTransferBytes": 750,
+        "transferredBytes": 687,
+        "sha256": "fe92161175e1583134bec06ff783df37efadb68ddb5fdfbdf402a92d69a27b36"
+      },
+      {
+        "path": "/paint/modules/smart-selection-raster.js",
+        "encodedBodyBytes": 345,
+        "decodedBodyBytes": 769,
+        "resourceTransferBytes": 645,
+        "transferredBytes": 582,
+        "sha256": "3df08518e5b5824ddea2f0b2fb36db04930fd5ec1fa572bf0fabebfbbdba13b0"
+      },
+      {
+        "path": "/paint/modules/smart-selection-session.js",
+        "encodedBodyBytes": 1171,
+        "decodedBodyBytes": 3285,
+        "resourceTransferBytes": 1471,
+        "transferredBytes": 1409,
+        "sha256": "a4fbfaa47136e16b244a58df08e64085a3d01fae7adad0f731eabf6dff7edbed"
+      },
+      {
+        "path": "/paint/modules/smart-selection.js",
+        "encodedBodyBytes": 555,
+        "decodedBodyBytes": 1202,
+        "resourceTransferBytes": 855,
+        "transferredBytes": 792,
+        "sha256": "260510ccb719a360464561883c7717c22498bfe6a2c02276b09ed5cb5d807c7a"
+      },
+      {
+        "path": "/paint/modules/smart-snap.js",
+        "encodedBodyBytes": 925,
+        "decodedBodyBytes": 2439,
+        "resourceTransferBytes": 1225,
+        "transferredBytes": 1162,
+        "sha256": "7ca8c8cbb51e6eb1cbba567ea390d5c530da861cc130e36a31a38c0bb880607f"
+      },
+      {
+        "path": "/paint/modules/smart-worker-dispatch.js",
+        "encodedBodyBytes": 500,
+        "decodedBodyBytes": 1027,
+        "resourceTransferBytes": 800,
+        "transferredBytes": 737,
+        "sha256": "7fb87b6e0891fc0a34613dad61de6a45e0f6081b31b5a7d624d1791db5e13e8f"
+      },
+      {
+        "path": "/paint/modules/smart-worker-session.js",
+        "encodedBodyBytes": 370,
+        "decodedBodyBytes": 814,
+        "resourceTransferBytes": 670,
+        "transferredBytes": 607,
+        "sha256": "368d8843a2cb0b81dba760de8916608c0288686165e72e6596a41139359063b7"
+      },
+      {
+        "path": "/paint/modules/stroke-compositor.js",
+        "encodedBodyBytes": 588,
+        "decodedBodyBytes": 1468,
+        "resourceTransferBytes": 888,
+        "transferredBytes": 825,
+        "sha256": "7438c91bf47668446321e66ed6167691d4d0dec8ae247d38844356e29d961458"
+      },
+      {
+        "path": "/paint/modules/stroke-pressure.js",
+        "encodedBodyBytes": 487,
+        "decodedBodyBytes": 988,
+        "resourceTransferBytes": 787,
+        "transferredBytes": 724,
+        "sha256": "ac048277226a467a7a41eeb4e7ccaf40436ef0331885df83130a37b4e02bec73"
+      },
+      {
+        "path": "/paint/modules/text-bounds.js",
+        "encodedBodyBytes": 694,
+        "decodedBodyBytes": 1631,
+        "resourceTransferBytes": 994,
+        "transferredBytes": 931,
+        "sha256": "9c4b6d5e17b90bd684571f8bb21ac6bda4f9d70d8b804d2560c58c4d8c47633e"
+      },
+      {
+        "path": "/paint/modules/text-lifecycle.js",
+        "encodedBodyBytes": 778,
+        "decodedBodyBytes": 1856,
+        "resourceTransferBytes": 1078,
+        "transferredBytes": 1015,
+        "sha256": "b72bb644b287f9225b188a27af63d8723efca502425f42b0d68499ac5b0313c5"
+      },
+      {
+        "path": "/paint/modules/text-metadata.js",
+        "encodedBodyBytes": 280,
+        "decodedBodyBytes": 523,
+        "resourceTransferBytes": 580,
+        "transferredBytes": 517,
+        "sha256": "945aa7185fe4227ca91088b01c7d50a66a8df1ed0630140c339bc9085c38817a"
+      },
+      {
+        "path": "/paint/modules/tool-palette-port.js",
+        "encodedBodyBytes": 493,
+        "decodedBodyBytes": 1128,
+        "resourceTransferBytes": 793,
+        "transferredBytes": 730,
+        "sha256": "7712fb1aea6629405c02063440fa780146eda80a901509e815d0017235e9b47f"
+      },
+      {
+        "path": "/paint/modules/tool-presentation.js",
+        "encodedBodyBytes": 1368,
+        "decodedBodyBytes": 3637,
+        "resourceTransferBytes": 1668,
+        "transferredBytes": 1606,
+        "sha256": "63431d74fa2b4bf3a2d28943246ac47ba57edf348b1457cc948d646bed305b61"
+      },
+      {
+        "path": "/paint/modules/tool-settings-port.js",
+        "encodedBodyBytes": 979,
+        "decodedBodyBytes": 2717,
+        "resourceTransferBytes": 1279,
+        "transferredBytes": 1216,
+        "sha256": "cf59e2a0eb283d35e56075a24be13d63e285b27a717e072c2073572921115f31"
+      },
+      {
+        "path": "/paint/modules/tool-settings.js",
+        "encodedBodyBytes": 529,
+        "decodedBodyBytes": 1303,
+        "resourceTransferBytes": 829,
+        "transferredBytes": 766,
+        "sha256": "e90f19cce203f270f041af02b97d198e3307dd72a7a447a3aab057c84acc8830"
+      },
+      {
+        "path": "/paint/modules/touch-navigation.js",
+        "encodedBodyBytes": 696,
+        "decodedBodyBytes": 2297,
+        "resourceTransferBytes": 996,
+        "transferredBytes": 933,
+        "sha256": "5ab379c3775ca3657f7c5a2779491d021eda6b29c8121cc8ff29d632639cb7f7"
+      },
+      {
+        "path": "/paint/modules/transform-center-command.js",
+        "encodedBodyBytes": 396,
+        "decodedBodyBytes": 775,
+        "resourceTransferBytes": 696,
+        "transferredBytes": 633,
+        "sha256": "402406d79e0076726a6fd9498b069e75f009d2a7189c37912073307786a0ac5f"
+      },
+      {
+        "path": "/paint/modules/transform-frame.js",
+        "encodedBodyBytes": 375,
+        "decodedBodyBytes": 732,
+        "resourceTransferBytes": 675,
+        "transferredBytes": 612,
+        "sha256": "f17e55510319ea2b48407214e8bf37dc232e48315e0252cfff0fdb8a8f8389c0"
+      },
+      {
+        "path": "/paint/modules/transform-geometry.js",
+        "encodedBodyBytes": 808,
+        "decodedBodyBytes": 2074,
+        "resourceTransferBytes": 1108,
+        "transferredBytes": 1045,
+        "sha256": "f5186d96473c5307ea962a9c189b469fefa523ec892ef8c2e95e4d889f525bd1"
+      },
+      {
+        "path": "/paint/modules/transform-gesture.js",
+        "encodedBodyBytes": 216,
+        "decodedBodyBytes": 320,
+        "resourceTransferBytes": 516,
+        "transferredBytes": 453,
+        "sha256": "6a2035f7f71f89d1b37c2673e7e5ff0e02b7ed1816a3b7686be2c172428aa693"
+      },
+      {
+        "path": "/paint/modules/transform-immediate.js",
+        "encodedBodyBytes": 289,
+        "decodedBodyBytes": 524,
+        "resourceTransferBytes": 589,
+        "transferredBytes": 526,
+        "sha256": "e4883c3c03b0f73669406483eadf408cd4a4b4372e5cf96289f59dc714e037ce"
+      },
+      {
+        "path": "/paint/modules/transform-keyboard-command.js",
+        "encodedBodyBytes": 568,
+        "decodedBodyBytes": 1322,
+        "resourceTransferBytes": 868,
+        "transferredBytes": 805,
+        "sha256": "9a14245ac44e8d7c4d2f47462143b0a2ea4c1ab4d72f586ed98a09007a671047"
+      },
+      {
+        "path": "/paint/modules/transform-lifecycle.js",
+        "encodedBodyBytes": 491,
+        "decodedBodyBytes": 1030,
+        "resourceTransferBytes": 791,
+        "transferredBytes": 728,
+        "sha256": "cb19a490a94f2c52a02ea317828c44f5c320edda0b63f0c939d640aca8b5cc4d"
+      },
+      {
+        "path": "/paint/modules/transform-pointer-start.js",
+        "encodedBodyBytes": 692,
+        "decodedBodyBytes": 1767,
+        "resourceTransferBytes": 992,
+        "transferredBytes": 929,
+        "sha256": "f258e51f24a903ec4f74c82c994e793dcce120cc66b8732e77af0bd61b26c745"
+      },
+      {
+        "path": "/paint/modules/transform-region.js",
+        "encodedBodyBytes": 596,
+        "decodedBodyBytes": 1475,
+        "resourceTransferBytes": 896,
+        "transferredBytes": 833,
+        "sha256": "17d554e1f198dc69fe3e39187a328e516c3ea884655b3cba03a74ac1649e357c"
+      },
+      {
+        "path": "/paint/modules/transform-snap.js",
+        "encodedBodyBytes": 354,
+        "decodedBodyBytes": 724,
+        "resourceTransferBytes": 654,
+        "transferredBytes": 591,
+        "sha256": "84f6154426dc278446acf5983a49691dfb29b0f54d2fde3bb69586d824dd176d"
+      },
+      {
+        "path": "/paint/modules/transform-update.js",
+        "encodedBodyBytes": 888,
+        "decodedBodyBytes": 2387,
+        "resourceTransferBytes": 1188,
+        "transferredBytes": 1125,
+        "sha256": "10d56564f0a55514994f61346317b85b246d806134ed07bae0d0a1407543945a"
+      },
+      {
+        "path": "/paint/modules/unsaved-project-guard.js",
+        "encodedBodyBytes": 454,
+        "decodedBodyBytes": 1179,
+        "resourceTransferBytes": 754,
+        "transferredBytes": 691,
+        "sha256": "6b7d1b8f97997556059e16cec689c07f08fda48d68d5236c95428a8b95b97328"
+      },
+      {
+        "path": "/paint/modules/upscale-actions.js",
+        "encodedBodyBytes": 706,
+        "decodedBodyBytes": 1600,
+        "resourceTransferBytes": 1006,
+        "transferredBytes": 943,
+        "sha256": "d1c0e3d7054f7af13b7a1b889ea5f9861d827b1a547da4a1c343c547017cfd72"
+      },
+      {
+        "path": "/paint/modules/upscale-alpha.js",
+        "encodedBodyBytes": 643,
+        "decodedBodyBytes": 1494,
+        "resourceTransferBytes": 943,
+        "transferredBytes": 880,
+        "sha256": "de40c28aedc4a07f50dfd579fd4d5ab7b648d26608f9235bb8a6a90f46f1385c"
+      },
+      {
+        "path": "/paint/modules/upscale-dialog-port.js",
+        "encodedBodyBytes": 466,
+        "decodedBodyBytes": 1095,
+        "resourceTransferBytes": 766,
+        "transferredBytes": 703,
+        "sha256": "b48771fd1a9d127df7bc8dbaa36e2b3251587d41cfc723d1e96d2941ce1651f7"
+      },
+      {
+        "path": "/paint/modules/upscale-feedback.js",
+        "encodedBodyBytes": 510,
+        "decodedBodyBytes": 1142,
+        "resourceTransferBytes": 810,
+        "transferredBytes": 747,
+        "sha256": "14c479061bcbc82aa6615d532e30fb2f962d1b3da9cd38657b54ad2453a7f3cf"
+      },
+      {
+        "path": "/paint/modules/upscale-job.js",
+        "encodedBodyBytes": 583,
+        "decodedBodyBytes": 1588,
+        "resourceTransferBytes": 883,
+        "transferredBytes": 820,
+        "sha256": "6a32791c3151c20a093a7dd8fba3b1fbbc84afad2589672f76bdc866039515a7"
+      },
+      {
+        "path": "/paint/modules/upscale-model-view.js",
+        "encodedBodyBytes": 983,
+        "decodedBodyBytes": 2552,
+        "resourceTransferBytes": 1283,
+        "transferredBytes": 1220,
+        "sha256": "dbcc6cd68e6e1014c908e768ffe7ed9a2262564c7dd499d33b5c95c37de02031"
+      },
+      {
+        "path": "/paint/modules/upscale-options.js",
+        "encodedBodyBytes": 637,
+        "decodedBodyBytes": 1417,
+        "resourceTransferBytes": 937,
+        "transferredBytes": 874,
+        "sha256": "40453c6741f3d30a55aab1937b7d346c1e44e33d257fdf878aafd40f54c9fad8"
+      },
+      {
+        "path": "/paint/modules/upscale-plan.js",
+        "encodedBodyBytes": 333,
+        "decodedBodyBytes": 529,
+        "resourceTransferBytes": 633,
+        "transferredBytes": 570,
+        "sha256": "9b2d3ecaf941fcc7e4ad7c02c89fb12a44340d00c1ca7b47d0b7d9fe2f178189"
+      },
+      {
+        "path": "/paint/modules/upscale-raster.js",
+        "encodedBodyBytes": 529,
+        "decodedBodyBytes": 1341,
+        "resourceTransferBytes": 829,
+        "transferredBytes": 766,
+        "sha256": "334dc77aa0278db7bf9b8d74adfe3cf8b2cb99af0c95faf9d5dfe58994eadf1d"
+      },
+      {
+        "path": "/paint/modules/upscale-result-apply.js",
+        "encodedBodyBytes": 570,
+        "decodedBodyBytes": 1163,
+        "resourceTransferBytes": 870,
+        "transferredBytes": 807,
+        "sha256": "e49149b5721f3566f9d020a7d7bd7e2472105f237e41494558bc9f503ae53f66"
+      },
+      {
+        "path": "/paint/modules/upscale-result-export.js",
+        "encodedBodyBytes": 452,
+        "decodedBodyBytes": 938,
+        "resourceTransferBytes": 752,
+        "transferredBytes": 689,
+        "sha256": "877bea49da039262c7bb6c929e3bd362a391fd48506cbb6d213918a415de3276"
+      },
+      {
+        "path": "/paint/modules/upscale-result-state.js",
+        "encodedBodyBytes": 513,
+        "decodedBodyBytes": 1263,
+        "resourceTransferBytes": 813,
+        "transferredBytes": 750,
+        "sha256": "7ec3ee86d1ba0c4968dc59913fbe464684ba92e093c5291c75b3abe427cf7d99"
+      },
+      {
+        "path": "/paint/modules/upscale-result-view.js",
+        "encodedBodyBytes": 455,
+        "decodedBodyBytes": 1178,
+        "resourceTransferBytes": 755,
+        "transferredBytes": 692,
+        "sha256": "aba0ba1e15e4cd3372c2963ab1c715123fa94517cf86680cb9eba6e4213baf40"
+      },
+      {
+        "path": "/paint/modules/upscale-settings.js",
+        "encodedBodyBytes": 884,
+        "decodedBodyBytes": 2556,
+        "resourceTransferBytes": 1184,
+        "transferredBytes": 1121,
+        "sha256": "abc73504ccc5ee392d9f345762e7b794a0e99315000b9e9ca64a43897896a897"
+      },
+      {
+        "path": "/paint/modules/view-scheduler.js",
+        "encodedBodyBytes": 364,
+        "decodedBodyBytes": 834,
+        "resourceTransferBytes": 664,
+        "transferredBytes": 601,
+        "sha256": "0add748fa5da61186e50c9cbe9ac6579f29a017a4e644640a79c01af2030480c"
+      },
+      {
+        "path": "/paint/modules/viewport-command-port.js",
+        "encodedBodyBytes": 565,
+        "decodedBodyBytes": 1269,
+        "resourceTransferBytes": 865,
+        "transferredBytes": 802,
+        "sha256": "65f2ab0f706b846ea479bfcfb01c7da0ccab7085baacf6f1ec3961a683267f60"
+      },
+      {
+        "path": "/paint/modules/viewport-geometry.js",
+        "encodedBodyBytes": 538,
+        "decodedBodyBytes": 1493,
+        "resourceTransferBytes": 838,
+        "transferredBytes": 775,
+        "sha256": "4fc47092bb9a652965642fe24458185c9a99863bbd330040a869a33ede1ac81f"
+      },
+      {
+        "path": "/paint/modules/viewport-motion.js",
+        "encodedBodyBytes": 888,
+        "decodedBodyBytes": 2801,
+        "resourceTransferBytes": 1188,
+        "transferredBytes": 1125,
+        "sha256": "04e609c6c5b32b6f3b1ed20f0ca1c1f4f5c80d1caf86a22a6dc1e69b6ddab43e"
+      },
+      {
+        "path": "/paint/modules/wheel-navigation.js",
+        "encodedBodyBytes": 480,
+        "decodedBodyBytes": 943,
+        "resourceTransferBytes": 780,
+        "transferredBytes": 717,
+        "sha256": "cd3ac919bb0e3022ea14d9824c9c619febe5d864b1d76537e30524f49fbddc62"
+      },
+      {
+        "path": "/paint/vendor/idb/index.js",
+        "encodedBodyBytes": 3331,
+        "decodedBodyBytes": 11581,
+        "resourceTransferBytes": 3631,
+        "transferredBytes": 3569,
+        "sha256": "e01b45d2e088a7197e8b41ba9b51a0876969da67cc08e6efbc3d5d7ab6ac836c"
+      }
+    ],
+    "current": [
+      {
+        "path": "/paint/editor-engine.js",
+        "encodedBodyBytes": 83141,
+        "decodedBodyBytes": 240271,
+        "resourceTransferBytes": 83441,
+        "transferredBytes": 83380,
+        "sha256": "8ae9fd2cb071b0d48ba1efaae1f146106c0f6067182b44fa28de4b5749fa6dd9"
+      }
+    ]
+  }
+}

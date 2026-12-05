@@ -53,15 +53,6 @@
   font-size: 12px;
   margin: 8px 0;
 }
-@media (max-width: 850px) {
-  #connect-action > button,
-  #disconnect-action > button {
-    flex: none;
-    width: auto;
-    margin: 0;
-  }
-}
-
 #part-budget-panel {
   display: contents;
 }

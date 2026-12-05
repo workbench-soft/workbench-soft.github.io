@@ -2,6 +2,7 @@ import type { Kind, Part } from './machine.ts';
 import { winchParameters } from './machine-winch-settings.ts';
 import { linearParameters } from './machine-linear-settings.ts';
 import { mechanicalParameters } from './machine-mechanical-settings.ts';
+import { frictionParameters } from './machine-friction-settings.ts';
 
 export const INSTANCE_PARAMETER_VERSION = 1;
 export const MAX_DELAY_TICKS = 600;
@@ -29,7 +30,8 @@ export type InstanceParameter =
         | 'slideTravel'
         | 'winchSpeed'
         | 'winchForce'
-        | 'winchMinimum';
+        | 'winchMinimum'
+        | 'clutchTorque';
       kind: 'number';
       label: string;
       unit: 'rad/s' | 'N m' | 'Hz' | 'ratio' | 'px/s' | 'N' | 'px';
@@ -61,7 +63,14 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 
 export function instanceParameters(kind: Kind): readonly InstanceParameter[] {
-  return registry[kind] ?? mechanicalParameters(kind) ?? linearParameters(kind) ?? winchParameters(kind) ?? empty;
+  return (
+    registry[kind] ??
+    mechanicalParameters(kind) ??
+    linearParameters(kind) ??
+    winchParameters(kind) ??
+    frictionParameters(kind) ??
+    empty
+  );
 }
 
 export function validInstanceParameter(parameter: InstanceParameter, value: unknown): boolean {

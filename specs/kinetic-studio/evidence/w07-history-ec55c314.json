@@ -1,0 +1,452 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U03 persisted author-specific Undo/Redo",
+    "status": "verified"
+  },
+  "baselineSha": "791e0362bd02d8abd25c3f98384ab365413e132b",
+  "baselineRuntimeSha": "cf597e9745469c776cfe02fba45dd293e7b053e9",
+  "pullRequests": [
+    {
+      "number": 798,
+      "headSha": "860a496c252cb1a2534da329ce0bbd8639879339",
+      "mergeSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0"
+    }
+  ],
+  "validation": {
+    "testFiles": 314,
+    "tests": 2027,
+    "newTestFiles": 17,
+    "newTests": 63,
+    "clientAndWorkerTypes": true,
+    "strictLint": true,
+    "repositoryFormatting": true,
+    "architecture": true,
+    "productionBuild": true,
+    "viewports": [
+      [360, 640],
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [1280, 800],
+      [1920, 1080]
+    ],
+    "additionalViewports": [[390, 360]],
+    "browserFixture": {
+      "baseParts": 3,
+      "temporaryPlacementParts": 1,
+      "mainPeers": 2,
+      "routedGuests": "Separate recovery and revision-conflict guests; sequential, at most three live peers"
+    },
+    "browserAcceptance": [
+      "Native placement, settings, link/unlink/disconnect, linked deletion and group translation reversal",
+      "One v1 envelope and revision per reversal; every authoritative snapshot complete old or complete new",
+      "Exact identities, settings, ports, rest lengths and array ordering restored",
+      "Independent author stacks; unrelated peer changes preserved; overlapping ABA history permanently blocked",
+      "Same participant history survives browser reload; no peer history target leakage",
+      "Run/Pause refuse new reversals; Reset retains history; mission replacement clears both authors' history",
+      "Canvas Undo/Redo, native text undo, shortcut preference, Tab/Space and touch controls",
+      "44 CSS pixel targets, six standard viewports and 390x360 short sheet with focus retained",
+      "Offline/capability/pending guards prevent new history commands and legacy fallback",
+      "Lost Undo ACK plus reload replays exact command ID, target ID and expected revision without a second mutation",
+      "Stale revision retains rejected command for review; only an explicit fresh Undo uses the current revision",
+      "Existing viewer-disabled and axe assertions preserved; page/console/HTTP checks pass"
+    ],
+    "unitAndWorkerAcceptance": [
+      "Authenticated author/current-head/phase/revision and raw-message guards",
+      "Atomic design/history/receipt storage failure, Worker reconstruction and exact receipt recovery",
+      "Foreign/legacy overlaps including link endpoints, permanent ABA and author-specific redo branching",
+      "Restoration inventory, connection budgets, endpoint roles, nonlocal cycles, ordering and full blueprints",
+      "32 per-author, 128 per-room and 512 KiB bounds, exact byte accounting and oldest-first eviction",
+      "Malformed/stale/hash-mismatched journals fail closed; impossible per-author stack order rejected",
+      "Retained command ID reuse rejected after receipt eviction",
+      "Personalized heads only; a broken socket cannot prevent other peer snapshots",
+      "Friction torque settings and torque-only ABA conflicts survive Worker reconstruction",
+      "Persist-before-send, capability-loss exact replay, ACK plus covering state and stale rendered callback protection"
+    ]
+  },
+  "localEntryBundle": {
+    "baselineSha": "1a5dcc85d7fa24a1184083e9df8c4947559d63da",
+    "beforeBytes": 455584,
+    "afterBytes": 460960,
+    "deltaBytes": 5376,
+    "deltaPercent": 1.18,
+    "beforeGzipBytes": 118334,
+    "afterGzipBytes": 120180,
+    "gzipDeltaBytes": 1846,
+    "gzipDeltaPercent": 1.56
+  },
+  "localHistoryBenchmark": {
+    "node": "v24.22.3",
+    "integrationBaseSha": "1a5dcc85d7fa24a1184083e9df8c4947559d63da",
+    "measurement": "warm inverse patch application + bounded journal preparation and hash + one personalized summary + room/history JSON serialization; excludes storage I/O, network, rendering and envelope fingerprinting",
+    "reports": [
+      {
+        "parts": 100,
+        "links": 50,
+        "primingEdits": 40,
+        "retainedEntries": 25,
+        "journalBytes": 520601,
+        "serializedRoomAndHistoryBytes": 534844,
+        "warmupActions": 40,
+        "samples": 200,
+        "medianMs": 2.8986900000001015,
+        "p95Ms": 6.059427999999912,
+        "maxMs": 11.02369699999997
+      },
+      {
+        "parts": 240,
+        "links": 120,
+        "primingEdits": 40,
+        "retainedEntries": 10,
+        "journalBytes": 499516,
+        "serializedRoomAndHistoryBytes": 533589,
+        "warmupActions": 40,
+        "samples": 200,
+        "medianMs": 3.846418999999969,
+        "p95Ms": 5.556268999999929,
+        "maxMs": 7.8866760000000795
+      }
+    ],
+    "sourceHead": "860a496c252cb1a2534da329ce0bbd8639879339"
+  },
+  "compatibility": {
+    "newDependencies": false,
+    "protocolVersion": 1,
+    "protocolMigration": false,
+    "roomMigration": false,
+    "blueprintMigration": false,
+    "indexedDbMigration": false,
+    "journalKey": "room-edit-history-v1",
+    "journalSchemaVersion": 1,
+    "optionalCapability": "undo-redo",
+    "operations": ["history-undo", "history-redo"],
+    "target": "original recorded command UUID",
+    "oldOperationFingerprintsUnchanged": true,
+    "ordinaryMessageCharacterCap": 4096
+  },
+  "retention": {
+    "perAuthor": 32,
+    "perRoom": 128,
+    "maxSerializedBytes": 524288,
+    "eviction": "oldest entries first"
+  },
+  "review": {
+    "sharedAndWorker": true,
+    "clientTransport": true,
+    "uiDispatch": true,
+    "blockingFindingsResolved": [
+      "stale rendered callback could target a different head",
+      "impossible per-author persisted stack ordering",
+      "repeated journal serialization during byte-bound compaction",
+      "personalized broadcast socket fault isolation"
+    ]
+  },
+  "remainingW07": [
+    "Group duplicate/delete, clipboard and alignment/distribution",
+    "Rotation handle, placement-rotation preview and full endpoint/port workflow",
+    "Server-defined step/speed, full object/contact/timer trace, optional debugging and bounded replay",
+    "Remaining library synonym/material discovery, mission-unavailable reveal and 200+ item cost acceptance",
+    "30-part keyboard/touch construction and 100-part save/export/restore/group-copy/history scenarios",
+    "Physical devices, manual assistive technology, actual browser zoom/reflow and real GPU/input latency"
+  ],
+  "limitations": [
+    "Chromium mobile/touch and short-viewport emulation do not establish physical devices or real virtual keyboards.",
+    "Manual screen readers, high contrast, actual 200% browser zoom/400% reflow and real GPU/input latency remain open.",
+    "The browser history fixture uses three linked/editable parts plus temporary placement and two main peers, with separate routed recovery/conflict guests; maximum-size unit/Node checks do not establish the full 100-part project workflow.",
+    "Browser reload and Worker reconstruction establish different guarantees; actual reconstruction/storage failure is covered in Worker unit tests.",
+    "Wider activity history, named snapshots and project recovery remain W09/W10 work.",
+    "W04 is deployment-linked live browser evidence without independent before/after release-marker probes; the corpus is Node validation, not live-browser evidence."
+  ],
+  "integrationBaseSha": "1a5dcc85d7fa24a1184083e9df8c4947559d63da",
+  "precedingFeatureRuns": [
+    {
+      "headSha": "caf4d149590cb9c14c6bc181a9e727530c0f3ee8",
+      "baseSha": "791e0362bd02d8abd25c3f98384ab365413e132b",
+      "gamesRun": 47329347819,
+      "pagesRun": 47329347906,
+      "browserRun": 47329347817,
+      "result": "success",
+      "reason": "Main advanced with W03 friction clutches; merge both sources, preserve both suites and add three focused canonical-setting/history restart/ABA regressions before final-head CI.",
+      "screenshot": {
+        "runId": 47329347817,
+        "artifactId": 15839096865,
+        "name": "kinetic-w07-browser",
+        "sourceSha": "caf4d149590cb9c14c6bc181a9e727530c0f3ee8",
+        "files": 46,
+        "bytes": 12192371,
+        "sha256": "0a2d85d4238dd4d3f01ed2cd8faa0ccbd7f4434d6ff95d594f0d85664308cae0",
+        "createdAtUtc": "2026-12-04T11:57:09Z",
+        "expiresAtUtc": "2026-12-18T11:57:07Z",
+        "retentionDays": 14,
+        "downloadVerified": true,
+        "reviewed": true,
+        "reviewedFiles": [
+          "w07-history-controls-1280x800.png",
+          "w07-history-group-redo.png",
+          "w07-history-linked-part-restored.png",
+          "w07-history-lost-ack-reload.png",
+          "w07-history-controls-360x640.png",
+          "w07-history-controls-390x844.png",
+          "w07-history-controls-844x390.png",
+          "w07-history-controls-390x360.png",
+          "w07-history-controls-768x1024.png",
+          "w07-history-peer-conflict.png",
+          "w07-history-revision-conflict-reviewed.png"
+        ],
+        "observations": [
+          "No blocking history visual defect found.",
+          "Short-screen Redo has a likely transient native tap highlight; subsequent capture now waits 350ms while preserving focus."
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "featureGames": {
+      "runId": 47330554841,
+      "jobId": 145032795360,
+      "edgeJobId": 145032795000,
+      "siteLintJobId": 145032795274,
+      "result": "passed"
+    },
+    "featurePages": {
+      "runId": 47330554912,
+      "checksJobId": 145032794336,
+      "buildJobId": 145032794958,
+      "result": "passed"
+    },
+    "featureBrowser": {
+      "runId": 47330554840,
+      "jobId": 145032795091,
+      "result": "passed"
+    },
+    "mainPages": {
+      "runId": 47331369442,
+      "result": "success",
+      "publicationJobs": "skipped"
+    },
+    "finalDeploy": {
+      "runId": 47331369373,
+      "jobId": 145036209266,
+      "result": "success",
+      "deployStep": "Deploy the games",
+      "deployStepResult": "success"
+    },
+    "w07Production": {
+      "runId": 47331655966,
+      "jobId": 145036631002,
+      "deploymentValidationJobId": 145036546534,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "uncachedUniqueProbe": true
+    },
+    "v2Production": {
+      "runId": 47331656055,
+      "jobId": 145036599259,
+      "deploymentValidationJobId": 145036548397,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true
+    },
+    "campaignProduction": {
+      "runId": 47331655970,
+      "jobId": 145036547281,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "deploymentRunId": 47331369373,
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true,
+      "curatedMissions": 115,
+      "authoredMissions": 195
+    },
+    "w04Production": {
+      "runId": 47331656018,
+      "jobId": 145036546394,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "liveIdentityBeforeAfterChecked": false
+    },
+    "w03Production": {
+      "runId": 47331656087,
+      "jobId": 145036618797,
+      "deploymentValidationJobId": 145036548082,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "liveIdentityBefore": true,
+      "liveIdentityAfter": true
+    },
+    "v2Corpus": {
+      "runId": 47331655974,
+      "jobId": 145036547179,
+      "result": "passed",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "seeds": 1000,
+      "uniqueSeeds": 1000,
+      "verifiedSeeds": 1000,
+      "cases": 14229,
+      "failures": [],
+      "patterns": 12,
+      "fragments": 34,
+      "familyCombinations": 36,
+      "semanticFingerprints": 308,
+      "fallbacks": 128,
+      "durationMs": 77637,
+      "artifactId": 15838438961,
+      "artifactSha256": "43c8d3aad2e63fdb2a89416d071e6ea5e5e69004a9f24ae27e782f4688ac5c01",
+      "downloadVerified": true,
+      "generatedAtUtc": "2026-12-04T12:11:13.034Z"
+    }
+  },
+  "featurePrNodeMeasurements": {
+    "sourceHead": "860a496c252cb1a2534da329ce0bbd8639879339",
+    "nodeMajor": 24,
+    "mixed": {
+      "fixture": "mixed-v1",
+      "parts": 240,
+      "links": 96,
+      "samples": 240,
+      "warmup": 60,
+      "coldMs": 11.693,
+      "p50Ms": 1.621,
+      "p95Ms": 5.575,
+      "maxMs": 10.83
+    },
+    "heap": {
+      "parts": 240,
+      "cycles": 100,
+      "ticksPerCycle": 30,
+      "baseline": 13648528,
+      "samples": [13648528, 16169696, 13693264, 13687760, 13700904, 13736976],
+      "retainedBytes": 88448,
+      "maxRetainedBytes": 16777216
+    },
+    "frictionHeap": {
+      "parts": 240,
+      "couplings": 120,
+      "cycles": 100,
+      "ticksPerCycle": 90,
+      "samples": [12670056, 12563568, 12647400, 12691568, 7935984, 7960488],
+      "retainedBytes": 0,
+      "maxRetainedBytes": 16777216,
+      "collectedRuns": 120
+    },
+    "frames": [
+      {
+        "fixture": "mixed-v1",
+        "parts": 240,
+        "frames": 60,
+        "p95FrameBytes": 3864,
+        "bytesPerSecond": 41404,
+        "estimatedFanout": [
+          {
+            "peers": 1,
+            "bytesPerSecond": 41404
+          },
+          {
+            "peers": 4,
+            "bytesPerSecond": 165616
+          },
+          {
+            "peers": 12,
+            "bytesPerSecond": 496848
+          }
+        ]
+      },
+      {
+        "fixture": "dynamic-long-ids-v1",
+        "parts": 240,
+        "frames": 15,
+        "p95FrameBytes": 16019,
+        "bytesPerSecond": 59419,
+        "estimatedFanout": [
+          {
+            "peers": 1,
+            "bytesPerSecond": 59419
+          },
+          {
+            "peers": 4,
+            "bytesPerSecond": 237676
+          },
+          {
+            "peers": 12,
+            "bytesPerSecond": 713028
+          }
+        ]
+      }
+    ],
+    "realDeviceLatencyClaim": false
+  },
+  "preMergeMainSha": "a72c8189242862e616a0e12d103688c2dfec6eac",
+  "release": {
+    "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+    "origin": "https://games.workbench-soft.com/games/kinetic/",
+    "workerVersion": "a6cd2b4f-e8c1-42ee-8f2c-ec3d20116cba"
+  },
+  "screenshots": [
+    {
+      "runId": 47330554840,
+      "artifactId": 15839842602,
+      "name": "kinetic-w07-browser",
+      "sourceSha": "860a496c252cb1a2534da329ce0bbd8639879339",
+      "reviewed": true,
+      "files": 46,
+      "bytes": 12193125,
+      "sha256": "a0a4baab969ec9820529e647a50327232fa86efd6f361bf6f856abe2f973b702",
+      "createdAtUtc": "2026-12-04T12:05:57Z",
+      "expiresAtUtc": "2026-12-18T12:05:55Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewedFiles": [
+        "w07-history-controls-390x360.png",
+        "w07-history-controls-1280x800.png",
+        "w07-history-linked-part-restored.png",
+        "w07-history-lost-ack-reload.png",
+        "w07-history-controls-360x640.png",
+        "w07-history-controls-390x844.png",
+        "w07-history-controls-844x390.png",
+        "w07-history-controls-768x1024.png",
+        "w07-history-peer-conflict.png",
+        "w07-history-revision-conflict-reviewed.png"
+      ],
+      "transientTouchHighlightResolved": true
+    },
+    {
+      "runId": 47331655966,
+      "artifactId": 15839019192,
+      "name": "kinetic-w07-production",
+      "sourceSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+      "reviewed": true,
+      "files": 46,
+      "bytes": 12193335,
+      "sha256": "198c164643b44bafb416bc51a9024a81793fd12931ec569d185463dcaec99f05",
+      "createdAtUtc": "2026-12-04T12:11:53Z",
+      "expiresAtUtc": "2026-12-18T12:11:52Z",
+      "retentionDays": 14,
+      "downloadVerified": true,
+      "reviewedFiles": [
+        "w07-history-controls-1280x800.png",
+        "w07-history-group-redo.png",
+        "w07-history-linked-part-restored.png",
+        "w07-history-lost-ack-reload.png",
+        "w07-history-author-isolation.png",
+        "w07-history-controls-360x640.png",
+        "w07-history-controls-390x844.png",
+        "w07-history-controls-844x390.png",
+        "w07-history-controls-390x360.png",
+        "w07-history-controls-768x1024.png",
+        "w07-history-peer-conflict.png",
+        "w07-history-revision-conflict-reviewed.png"
+      ],
+      "transientTouchHighlightResolved": true
+    }
+  ],
+  "featureMergeSha": "ec55c3145593f72750a21630b29f1e9d0d63c3e0",
+  "verifiedAtUtc": "2026-12-04T12:14:06Z"
+}

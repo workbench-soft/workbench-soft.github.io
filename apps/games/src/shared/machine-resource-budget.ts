@@ -17,7 +17,7 @@ export function auxiliaryBodyCount(spec: PartSpec): number {
 export function reservePhysicsResources(design: Blueprint) {
   let auxiliary = 0;
   for (const part of design.parts) auxiliary += auxiliaryBodyCount(PARTS[part.kind]);
-  const connections = design.links.filter((link) => link.type !== 'wire').length;
+  const connections = design.links.filter((link) => link.type !== 'wire' && link.type !== 'hose').length;
   return {
     schemaVersion: RESOURCE_BUDGET_VERSION,
     parts: design.parts.length,

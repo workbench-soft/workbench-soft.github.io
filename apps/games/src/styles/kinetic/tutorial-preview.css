@@ -1,0 +1,49 @@
+.tutorial-preview {
+  margin-block: 20px;
+  border: 1px solid #405365;
+  border-radius: 12px;
+  padding: 10px;
+}
+.tutorial-preview svg {
+  display: block;
+  width: 100%;
+  max-height: 140px;
+}
+.tutorial-preview button {
+  width: 100%;
+}
+.tutorial-preview-wheel {
+  transform-origin: 310px 72px;
+}
+.tutorial-preview[data-playing='true'] .tutorial-preview-ball {
+  animation: tutorial-roll 2.6s ease-in-out infinite;
+}
+.tutorial-preview[data-playing='true'] .tutorial-preview-wheel {
+  animation: tutorial-turn 2.6s linear infinite;
+}
+@keyframes tutorial-roll {
+  0%,
+  10% {
+    transform: translate(0, 0);
+  }
+  60%,
+  80% {
+    transform: translate(180px, 43px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes tutorial-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-preview * {
+    animation: none !important;
+  }
+  .tutorial-preview[data-playing='true'] .tutorial-preview-ball {
+    transform: translate(180px, 43px);
+  }
+}

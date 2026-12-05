@@ -6,12 +6,14 @@ export type LayerRowState = {
   canvas: HTMLCanvasElement;
   active: boolean;
   version: number;
+  editable?: boolean;
 };
 
 export type LayerListState = { rows: LayerRowState[]; activeId: number | null };
 
 export type LayerActions = {
   busy: () => boolean;
+  editable?: () => boolean;
   select: (id: number) => void;
   rename: (id: number) => void;
   toggle: (id: number, property: 'visible' | 'locked') => void;

@@ -1,3 +1,4 @@
+import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
 import { describe, expect, it } from 'vitest';
 import { campaignLevelId, campaignMax } from './campaign-navigation.ts';
 import { victoryModel } from './victory-model.ts';
@@ -8,7 +9,12 @@ const state = { level: -2, won: true, connected: true, member: undefined };
 describe('Mission victory model', () => {
   it('requires authoritative victory and displays the next stable mission ID', () => {
     expect(victoryModel({ ...state, won: false })).toBeNull();
-    expect(victoryModel(state)).toMatchObject({ title: 'Hamster express', next: -3, canAdvance: true });
+    const index = CURATED_CAMPAIGN.findIndex((mission) => mission.id === -2);
+    expect(victoryModel(state)).toMatchObject({
+      title: 'Hamster express',
+      next: CURATED_CAMPAIGN[index + 1].id,
+      canAdvance: true,
+    });
   });
 
   it('prevents advancement when disconnected or view-only', () => {

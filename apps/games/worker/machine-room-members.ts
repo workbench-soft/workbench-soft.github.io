@@ -33,11 +33,17 @@ export class RoomMembers {
     this.records = records;
   }
 
-  issue(role: RoomRole, extra?: Record<string, unknown>): Promise<{ member: Participant; token: string }> {
+  issue(
+    role: RoomRole,
+    extra?: Record<string, unknown>,
+    limit = MEMBER_LIMIT,
+  ): Promise<{ member: Participant; token: string }> {
     return this.queue.run(async () => {
       if (!validRole(role)) throw new Error('Invalid Kinetic room role');
       const records = await this.load();
-      if (records.length >= MEMBER_LIMIT) throw new Error('Kinetic room membership limit reached');
+      if (!Number.isSafeInteger(limit) || limit < 1 || limit > MEMBER_LIMIT)
+        throw new Error('Invalid Kinetic room membership limit');
+      if (records.length >= limit) throw new Error('Kinetic room membership limit reached');
       if (role === 'owner' && records.some((entry) => entry.role === 'owner'))
         throw new Error('Kinetic room already has an owner');
       const token = newMemberToken();

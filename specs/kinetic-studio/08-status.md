@@ -102,6 +102,557 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U02 — library discovery (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #817](https://github.com/workbench-soft/workbench-soft.github.io/pull/817)
+merged and deployed as `3ee6b27918284da9428d9bfef990a594327ee162`.
+The [release evidence](evidence/w07-library-discovery-3ee6b279.json) records final
+head CI, the actual Games deploy job, exact-source production W07 and associated
+regressions, artifact digest, all 14 reviewed library screenshots and the real
+100-part / 99-link exported file.
+
+All 125 catalogue kinds have curated material/purpose/synonym discovery, native
+About controls, visible dimensions and mission availability reasons. Keyed
+controls retain focus, scroll and favorites/recent state. The same-runner search
+p95 changed from 23.3 to 22.3 ms; the live production query p95 was 31.4 ms.
+A synthetic 256-row DOM mount took 41.9 ms in production acceptance. That fixture
+clones DOM, not catalogue functionality or Preact commits. Native nonvirtualized
+controls remain appropriate at the measured catalogue size.
+
+This evidence applies to the released library slice. The subsequent accessibility
+change exposed an unreadable selected-card backplate in forced-colors screenshots;
+its correction remains under final visual acceptance. Placement, endpoints,
+arrange tools, simulation/trace/replay integration and physical-device/manual
+accessibility gates remain separate unfinished W07 work.
+
+### W07 / U03–P03 — clipboard and complete project workflows (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #811](https://github.com/workbench-soft/workbench-soft.github.io/pull/811)
+merged as `881da56d3f39ead568f0b4f9a8b598a532807bc2`. Its final head `d557823`
+passed 411 files / 2,385 tests, app/Worker types, lint, formatting, architecture,
+build and the complete hosted browser suite. The actual Games deployment and
+exact-source production W07, W10, W03, W04, campaign, V2 and corpus checks passed.
+The [release report](evidence/w07-fragments-881da56d.json) records each run,
+artifact digest, measured costs, exact source and acceptance boundary.
+
+Native clipboard/fallback, async cancellation, lost acknowledgements with
+capability loss, author-isolated history and local persistence were exercised.
+The browser constructed equivalent connected 30-part machines with keyboard and
+touch controls, then saved/exported/imported/restored/reloaded a 100-part scene
+and copied/undid its group. The actual downloaded export contains 100 parts and
+99 links. Production screenshots of native paste, landscape controls and the
+restored 100-part scene were visually reviewed after ZIP digest verification.
+
+The entry script grew by 5,371 gzip bytes (3.733%) over the group-action release,
+with no dependency added. Local 100-part admission p95 was 0.442 ms; production
+browser insertion p95 was 193 ms and the full save/export/import/restore/reload
+flow took 1,763 ms. These measure different scopes; neither establishes physical
+device input latency. W07 remains **PARTIAL** for the remaining library/placement,
+endpoint/rotation/alignment, Step/speed/trace/replay and manual device gates.
+
+### W07 / U03 — atomic group duplication and deletion (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #810](https://github.com/workbench-soft/workbench-soft.github.io/pull/810)
+merged as `07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e` after all required PR
+gates passed at final head `3b5f3cabd940df7b6bbf1c9c952540a5675c7518`.
+The Games deployment job and its **Deploy the games** step succeeded for that
+merge source; Cloudflare Worker version `e4ce8b8a-71b6-4099-8a5a-28a5010a8128`.
+Exact deployed-source W07 and W10 production acceptance and screenshot review
+passed. This verifies the group-action slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains **PARTIAL**.
+
+| Gate                              | Successful evidence                                                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Games checks                      | [47338838840](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838840) — passed                        |
+| Pages checks                      | [47338838704](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838704) — passed                        |
+| Browser acceptance                | [47338838801](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838801) — passed                        |
+| Games deployment                  | [47339787730 / 145065259531](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47339787730/job/145065259531) |
+| Main Pages checks                 | [47339787836](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47339787836)                                 |
+| Live W07 editor acceptance        | [47340149353 / 145065636622](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/job/145065636622) |
+| Live W10 local-project acceptance | [47340149382 / 145065641836](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149382/job/145065641836) |
+
+Deployment-validation jobs
+[145065586726](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/job/145065586726)
+and [145065586956](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149382/job/145065586956)
+selected the successful Games deployment above. Both production scripts verified
+the live release marker before and after acceptance against
+`07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e`.
+
+Regression runs also passed:
+[W04](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149330),
+[campaign](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149396),
+[W03](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149192),
+[V2 live](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149610)
+and [V2 corpus](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149315).
+
+The final-head browser archive
+[15843136722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47338838801/artifacts/15843136722)
+contains 56 PNGs. Ten group-action views were reviewed with no blocking visual
+issue found. The production archive
+[15842578020](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47340149353/artifacts/15842578020)
+contains 55 PNGs and its digest was verified. Nine group-action/recovery views
+were reviewed across desktop, mobile, tablet and short layouts with no blocking
+visual issue found. Screenshot review does not establish physical-device or
+manual accessibility acceptance.
+
+This slice starts from `098c0fd8faaf65048d3afc9edd68e5846723e018`, after the
+verified translation (#793) and author-history (#798/#803) releases. W05 software
+is complete with C02 human playtests outstanding; W06 is verified. Code inspection
+identified the next W07 gap: group Duplicate/Delete buttons and handlers were
+explicitly disabled. The separate local-project work in PR #800 merged as
+`3a8d5411033aba93b54709d9944c3a6a35e7297e` during implementation. This slice reuses
+its saved-revision adapter for local group actions and preserves its recovery
+boundaries instead of creating another local storage system.
+
+The final integration includes current main through `b28426d`, including W08
+simulation audio from #805. The combined architecture gate retains both the audio
+and local-group browser helpers; local group saves retain the audio lifecycle.
+The merge preserved later Paint updates and W08 release documentation through
+`a4dfb8b`; its complete `apps/games` tree matches the tested final PR head.
+
+The additive `group-actions` capability provides two authoritative commands:
+`duplicate-parts` preserves relative poses, instance settings and internal link
+records under new IDs; `delete-parts` removes the selected parts and every incident
+link. Both validate the complete selection. In shared rooms, design, revision,
+receipt and one author-history entry commit together; local projects save one
+project revision through their existing recovery system. Existing
+edit/storage/blueprint/replay versions remain unchanged. Native Inspector buttons
+and canvas deletion shortcuts share guards. In shared rooms, copy selection waits
+for durable acknowledgement plus authoritative state; in local projects it waits
+for a successful save and completed design application. Neither completion
+overrides a newer intentional selection.
+
+Focused coverage includes complete limits and invalid-payload rejection, exact
+link restoration, server restart and failed writes, author conflicts, capability
+loss, lost copy acknowledgement, keyboard/touch controls and responsive layouts.
+Final-head integrated verification passed **383 files / 2,294 tests**, client and
+Worker TypeScript checks, strict lint, repository formatting, architecture gates
+and the production build. The local-project path has explicit post-save selection
+and saved-revision recovery coverage. Browser acceptance passed in the full CI
+suite and is included in the existing W07/W10 production runners. Local browser
+execution was unavailable because the pinned Chromium download was blocked in
+this workspace.
+
+Compared with Kinetic source at `b28426d`, the entry script grows from 529,323 to
+539,850 bytes (+10,527; 1.99%); gzip grows from 141,068 to 143,876 bytes (+2,808;
+1.99%), measured with Python gzip level 9 and `mtime=0` for both builds.
+No dependency or lockfile changes are introduced. A Node 24.22.3 preflight
+sample of 120 selected parts with 60 internal wires, copied to the 240-part limit,
+measures median 1.14 ms and p95 1.65 ms across 100 samples after 20 warm-up calls.
+These are local build/domain measurements, not physical-device latency results.
+
+Machine-readable details:
+[group-action release evidence](evidence/w07-group-actions-07bd79fd.json).
+User behavior and recovery are described in
+[group action controls](../../apps/games/docs/kinetic-editor-group-actions.md).
+
+W07 remains **PARTIAL** for clipboard, endpoint/rotation/alignment tools, remaining
+library discovery, simulation step/speed/trace/replay, full project scenarios,
+physical devices, manual accessibility and actual browser zoom acceptance.
+
+Earlier release entries below describe their historical scope. The newest W07
+entry and the current remaining-work table describe the current status.
+
+### W07 / U03 — persisted author-specific Undo/Redo (VERIFIED slice, 2026-12-04 AEDT)
+
+[PR #798](https://github.com/workbench-soft/workbench-soft.github.io/pull/798) merged after all checks passed
+at final head `860a496c252cb1a2534da329ce0bbd8639879339`. The merged and deployed source
+is `ec55c3145593f72750a21630b29f1e9d0d63c3e0`; Cloudflare Worker version
+`a6cd2b4f-e8c1-42ee-8f2c-ec3d20116cba`. The Games deployment job and its
+**Deploy the games** step both succeeded. Final-source production checks and
+screenshot review passed. This verifies the author-history slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) remains **PARTIAL**.
+
+| Gate                                                      | Successful evidence                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games types, tests, lint, architecture and build | [47330554841 / 145032795360](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795360)                                                                                              |
+| Final PR Edge and repository formatting                   | [Edge](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795000), [site-lint](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554841/job/145032795274) |
+| Final PR Pages checks and build                           | [checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554912/job/145032794336), [build](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554912/job/145032794958)   |
+| Full desktop/mobile browser suite                         | [47330554840 / 145032795091](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554840/job/145032795091)                                                                                              |
+| Actual Games deployment                                   | [47331369373 / 145036209266](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331369373/job/145036209266)                                                                                              |
+| Main Pages workflow — publication jobs skipped            | [47331369442](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331369442)                                                                                                                              |
+| Live W07 editor acceptance                                | [47331655966 / 145036631002](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655966/job/145036631002)                                                                                              |
+| Live V2 regression                                        | [47331656055 / 145036599259](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656055/job/145036599259)                                                                                              |
+| Live campaign regression                                  | [47331655970 / 145036547281](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655970/job/145036547281)                                                                                              |
+| Live W04 regression                                       | [47331656018 / 145036546394](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656018/job/145036546394)                                                                                              |
+| Live W03 friction-clutch regression                       | [47331656087 / 145036618797](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331656087/job/145036618797)                                                                                              |
+| 1,000-seed V2 corpus                                      | [47331655974 / 145036547179](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655974/job/145036547179)                                                                                              |
+
+W07 deployment-validation job `145036546534`
+selected Games deployment `47331369373`. Its production job checked
+out the exact deployed source and verified the live release marker before and
+after all editor flows using unique, uncached probes. V2 and W03 selected the
+same deployment and passed before/after identity checks. Campaign independently
+confirmed the checkout, deployment run and both live probes, with 115 curated
+and 195 authored missions. W04 ran from the same source without independent
+marker probes. The Node corpus verified **1,000 distinct seeds / 14,229 cases**
+with no failures; it is not a live-browser probe.
+
+Scope: Undo/Redo for authenticated placement, part position/rotation/settings,
+deletion, link/unlink/disconnect and atomic group translation. The bottom editor
+bar and Inspector expose guarded controls, retained counts and unavailable
+reasons. Canvas-only Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and Ctrl+Y preserve native text
+undo and the existing shortcut preference. Buttons recheck their rendered
+target before sending; a stale callback cannot silently target another step.
+
+The additive `undo-redo` capability uses `history-undo` / `history-redo` inside
+the existing v1 envelope. Each action targets the original recorded command ID
+at the authenticated author's current head and exact room revision. New
+reversals require Edit phase. Design, revision, history transition and receipt
+are written atomically before publication. Replayed receipts precede new-action
+phase/revision checks. Capability loss retains the exact locally saved command
+without raw legacy fallback; rejected history requires explicit review and a
+fresh user choice rather than automatic rebasing.
+
+The separately versioned `room-edit-history-v1` journal retains at most
+**32 steps per author**, **128 per room** and **512 KiB serialized**. Oldest
+entries are compacted first. Personalized snapshots contain only the recipient's
+heads, labels, counts and availability. Unrelated peer edits survive reversal;
+overlapping foreign or legacy edits permanently block affected entries, including
+move-away-and-back changes and changed-link endpoints. Restored parts and links
+retain identity, settings, ports, rest lengths and ordering, subject to current
+inventory and connection rules. Reset retains history; mission/design replacement
+clears it. Missing, stale or invalid history starts empty without changing the
+saved design.
+
+The browser suite observed one envelope and revision per reversal, exact
+blueprint/peer agreement and all-old/all-new snapshots. Placement/settings,
+connected-part restoration, separate authors, permanent ABA conflicts, reload,
+Run/Pause/Reset/mission boundaries, native keyboard/text/touch controls, six
+standard viewports and 390×360 focused short-sheet acceptance all passed.
+Lost Undo acknowledgement plus reload recovered the exact original command
+without a second mutation; capability loss held it pending. A stale-revision
+rejection retained the action for review and required an explicitly chosen
+fresh Undo. Existing viewer and axe assertions remain intact.
+
+Worker tests separately cover reconstruction, failed atomic storage, retained-ID
+reuse after receipt eviction, restoration limits and connection roles/cycles,
+journal corruption/ordering and byte bounds, and broken-peer snapshot isolation.
+Browser reload is not presented as a Worker restart test. Maximum 240-part
+checks do not establish the wider 100-part project workflow.
+
+Initial head `caf4d149590cb9c14c6bc181a9e727530c0f3ee8` passed CI/browser
+checks and screenshot review. Concurrent W03 source
+`1a5dcc85d7fa24a1184083e9df8c4947559d63da` was then integrated, preserving
+both browser suites and architecture registrations. Three added regressions
+verify friction torque settings through Undo/Redo and Worker reconstruction,
+plus torque-only peer ABA conflicts. The final combined head passed all gates.
+The subsequent pre-merge main change `a72c8189242862e616a0e12d103688c2dfec6eac`
+only updated release notes.
+
+The final PR artifact [15839842602](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47330554840/artifacts/15839842602) and production artifact
+[15839019192](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47331655966/artifacts/15839019192) were downloaded and SHA-256 verified. Ten final PR
+history views and twelve production history views were inspected, covering
+desktop, portrait, landscape, tablet, short height, linked restoration,
+separate authors, peer conflicts and lost-ACK recovery. Native tap highlighting
+fades before screenshots while keyboard focus is retained. The production
+archive contains **46 PNGs / 12,193,335 bytes**, SHA-256
+`198c164643b44bafb416bc51a9024a81793fd12931ec569d185463dcaec99f05`, retained for 14 days until
+`2026-12-18T12:11:52Z`.
+Machine-readable details: [release evidence](evidence/w07-history-ec55c314.json).
+
+Validation passed **314 files / 2,027 tests**, including **63 new tests across
+17 files**, client/Worker TypeScript, strict lint, repository formatting, both
+architecture checks and the production build. All source/test/registered
+browser modules remain within 100 lines. No dependency or room, blueprint,
+IndexedDB or edit-protocol version migration is introduced; the journal has its
+own new key/version and validation. Existing operation fingerprints and the
+ordinary 4096-character message cap remain unchanged.
+
+The initial baseline was main `791e0362bd02d8abd25c3f98384ab365413e132b`
+(runtime `cf597e9745469c776cfe02fba45dd293e7b053e9`). Against the integrated
+W03 main above, the entry grows 455,584 → 460,960 bytes (+5,376, 1.18%);
+gzip 118,334 → 120,180 (+1,846, 1.56%). The final PR mixed 240-part/96-link
+Node benchmark measured **5.575 ms p95**; its 100-cycle heap check retained
+**88,448 bytes** within the 16 MiB budget. The separate 240-part friction
+heap check reported zero positive retained growth after 100 cycles.
+
+A warm Node v24.22.3 history profile measured 200 alternating reversals after
+40 priming edits and 40 warm-ups:
+
+| Fixture               | Retained entries / journal bytes | Median / p95 / max (ms) |
+| --------------------- | -------------------------------- | ----------------------- |
+| 100 parts / 50 links  | 25 / 520,601                     | 2.90 / 6.06 / 11.02     |
+| 240 parts / 120 links | 10 / 499,516                     | 3.85 / 5.56 / 7.89      |
+
+This includes inverse application, bounded journal preparation/hash, one
+personalized summary and room/history JSON serialization. It excludes storage
+I/O, network, rendering and envelope fingerprinting. Neither Node measurement
+establishes physical-device input/GPU latency.
+
+Details: [history contract and controls](../../apps/games/docs/kinetic-editor-history.md).
+W07 remains PARTIAL for group duplicate/delete, clipboard, alignment/distribution,
+rotation/endpoint and library tools, simulation step/speed/trace/replay, complete
+project workflows and the 30-part keyboard/touch and 100-part project scenarios.
+Physical devices, real virtual keyboards, manual assistive technology/high
+contrast, actual 200% zoom/400% reflow and real GPU/input latency remain open.
+Wider N02 activity history, named snapshots and project recovery retain W09/W10
+ownership. PR #550's independent local workshop remains separate.
+
+### W07 / U03 — multi-selection and atomic translation (VERIFIED slice, 2026-12-04 AEDT)
+
+[PR #793](https://github.com/workbench-soft/workbench-soft.github.io/pull/793)
+merged after all required checks passed at final head
+`dd201a26d3ce6a416702c00c4a55cbfdd6e23eb9`. The merged and deployed source is
+`cf597e9745469c776cfe02fba45dd293e7b053e9`; Cloudflare Worker version
+`6b652aab-b079-473a-8b80-168162074d81`. The Games deploy job and its
+**Deploy the games** step both succeeded. Final-source production checks and
+screenshot review passed. This verifies the selection/translation slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains **PARTIAL**.
+
+| Gate                                                      | Successful evidence                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games types, tests, lint, architecture and build | [47313872169 / games 144975805381](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975805381)                                                                                                                              |
+| Final PR Edge and repository formatting                   | [edge 144975805480](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975805480), [site-lint 144975804928](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872169/job/144975804928)             |
+| Final PR Pages checks/build                               | [47313872406 / checks 144975805027](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872406/job/144975805027), [build 144975805431](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872406/job/144975805431) |
+| Full desktop/mobile browser suite                         | [47313872299 / browser 144975805058](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872299/job/144975805058)                                                                                                                            |
+| Actual Games deployment                                   | [47314750699 / deploy 144979689875](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47314750699/job/144979689875)                                                                                                                             |
+| Main Pages workflow — publication jobs skipped            | [47314750661](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47314750661)                                                                                                                                                                    |
+| Live W07 editor acceptance                                | [47315105490 / production-w07 144980071399](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105490/job/144980071399)                                                                                                                     |
+| Live V2 regression                                        | [47315105537 / production-v2 144980054309](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105537/job/144980054309)                                                                                                                      |
+| Live campaign regression                                  | [47315105614 / campaign 144980008148](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105614/job/144980008148)                                                                                                                           |
+| Live W04 regression                                       | [47315105711 / production 144980008558](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105711/job/144980008558)                                                                                                                         |
+| 1,000-seed V2 corpus                                      | [47315105428 / corpus 144980007567](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105428/job/144980007567)                                                                                                                             |
+
+W07 deployment-validation job `144980007469` selected the successful Games
+deployment above; the production job checked out that exact source and verified
+the uncached live release marker before and after all editor flows. V2 validation
+job `144980007573` selected the same deployment; V2 and campaign also passed
+before/after identity checks. W04 ran from the same source without independent
+marker probes. The Node corpus verified **1,000/1,000 seeds and 14,229 cases**
+with no failures; it is not a live-browser probe.
+
+Scope: Shift add/remove, replacing/additive projected box selection, select-all
+editable, native Inspector checkboxes, whole-selection Fit and atomic drag/nudge.
+Locked fixtures remain inspectable alone. One common snap/bounds displacement
+preserves angles, settings, relative positions, links and unselected parts.
+Single-part mutations are disabled and handler-guarded for groups. Peer changes
+cancel the whole affected preview; late release or additive boxes cannot restore
+deleted members. Pan and right-drag preserve the separate 3D orbit gesture.
+
+The additive `translate-parts` command validates 1–240 full original bases inside
+the existing authenticated v1 envelope, then commits one design, revision and
+participant receipt before publication. New group commits require Edit phase;
+earlier receipts remain recoverable in later phases. Optional capabilities gate
+submission and replay; capability loss holds the pending original envelope.
+Ordinary 4096-character limits and old fingerprints remain intact. Only valid
+group envelopes receive the 131072-character ceiling, charged to the existing
+quota before parsing. No dependency or room, blueprint, IndexedDB or protocol-
+version migration is introduced. Shared pure rules preserve the local adapter
+boundary of the independently open PR #550.
+
+The browser suite observed every authoritative snapshot as all-old or all-new,
+one envelope/revision per move and exact peer agreement. Native keyboard/touch,
+cancellation, paused guards, six target viewport sizes and 390×360 focused-input
+acceptance passed. Deliberately losing a group ACK then reloading replayed the
+exact original command without a second move or revision; the outbox settled
+only after its receipt and covering state. These receipts provide recovery,
+not author-safe undo history. The browser fixture has three parts and two main
+peers plus a routed recovery guest; maximum-size validation is covered by unit
+and Worker tests.
+
+Acceptance exposed a scrollable mobile notice without keyboard focus. The
+native output now has a keyboard stop, accessible name and visible inset focus;
+Tab reaches it and End scrolls its content without changing selection or the
+shared design. Notice, Inspector and Run remain separate. Earlier harness
+corrections established empty selection before Select all and waited for the
+rendered compact layout before opening its sheet. Behavioral and axe assertions
+were preserved; the final full browser suite and live W07 suite passed.
+
+The [final PR artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47313872299/artifacts/15831040596)
+and [production artifact 15830242328](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47315105490/artifacts/15830242328)
+were inspected. Eight live group views were reviewed: Fit selection, projected
+selection, atomic translation, lost-ACK reload, ordinary portrait (390×844),
+landscape (844×390), short portrait (390×360), and the keyboard-scrolled notice.
+The production archive contains **30 PNGs / 6,904,171 bytes**, SHA-256
+`278a9855c97013657016301665753a149da7d59aa3c635d081a0b5bd4f01754b`, retained
+for 14 days until `2026-12-18T10:22:54Z`.
+Machine-readable details: [release evidence](evidence/w07-groups-cf597e97.json).
+
+Baseline main is `0b48a64b4da342b5b444d6eb57a8d7a318ae3382`, whose Kinetic
+runtime matched published source `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`.
+Validation passed **287 files / 1,909 tests**, including **68 new tests across
+25 files**, client/Worker types, strict lint, formatting, both architecture
+checks and production build. Entry size grows 443,015 → 451,711 bytes
+(+8,696, 1.96%); gzip 114,800 → 117,513 (+2,713, 2.36%). The final PR Node
+mixed 240-part/96-link benchmark measured **4.97 ms p95**; the 100-cycle heap
+check retained **104,304 bytes** within its 16 MiB cap. These measurements do
+not establish real-device input/GPU latency.
+
+Details: [group release notes](../../apps/games/docs/kinetic-editor-groups.md).
+W07 remains PARTIAL for group duplicate/delete, clipboard, alignment/distribution,
+author/revision-safe history, rotation/placement preview and full endpoint tools;
+U02 synonym/material discovery, unavailable-mission-part reveal and 200+ item
+cost acceptance; server-defined step/speed, full trace/debugging and bounded
+replay. The 30-part keyboard/touch construction and 100-part save/export/restore/
+group-copy/history scenarios remain open, alongside physical devices, real
+virtual keyboards, manual assistive technology/high contrast, actual 200% zoom/
+400% reflow and real GPU/input latency. W02/W09/PRG-S02 and W10/PRG-S08 retain
+their wider scope.
+
+### W07 / U01 — responsive editor panels (VERIFIED slice, 2026-12-04 AEDT)
+
+[PR #790](https://github.com/workbench-soft/workbench-soft.github.io/pull/790)
+introduced the panel slice; [PR #791](https://github.com/workbench-soft/workbench-soft.github.io/pull/791)
+made the V2 browser fixture reproduce a fresh mobile layout. Their final PR heads
+were `7ec25a7518bc060fe6eb8caa2905442e53a0db8e` and
+`f0d45e4f459f02fd666680fffedbe2c68f38d05a`, with all required checks green.
+The final deployed source is `1d28507c94eb0a3d6bde42a518d0d5b0e9d27c24`;
+Cloudflare Worker version `fedf2e3a-818a-4d10-b744-323c6634ef58`.
+The Games deployment job and its **Deploy the games** step both succeeded.
+The independent private-catalog merge (#789) triggered this latest deployment;
+Kinetic application files match the panel/follow-up source `d075843916e11d7a6d057d3b1f2846e8e585cafd`.
+All production gates below were repeated successfully against the published source.
+All listed release gates passed. This verifies the responsive-panel slice;
+[W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385) remains PARTIAL.
+
+| Gate                                                            | Evidence                                                                                                                                          |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feature PR Games checks, types, lint, architecture and build    | [47304261664 / check 144943154223](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261664/job/144943154223)          |
+| Feature PR Pages checks/build and repository formatting         | [47304261687](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261687)                                                |
+| Feature PR full desktop/mobile browser suite                    | [47304261775 / browser 144943153635](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261775/job/144943153635)        |
+| Inspected feature PR screenshots                                | [Artifact 15826680185](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47304261775/artifacts/15826680185)                 |
+| Follow-up Games checks/build                                    | [47305584418 / check 144947622457](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584418/job/144947622457)          |
+| Follow-up full browser suite, including closed-panel V2 startup | [47305584541 / browser 144947621436](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47305584541/job/144947621436)        |
+| Actual final-source Games deployment                            | [47306932107 / deploy 144952995749](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47306932107/job/144952995749)         |
+| Live W07 panels, camera and precision — passed                  | [47307262168 / production-w07 144953386723](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262168/job/144953386723) |
+| Live V2 production regression — passed                          | [47307262129 / production-v2 144953391309](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262129/job/144953391309)  |
+| Live campaign production regression — passed                    | [47307262117 / campaign 144953325715](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262117/job/144953325715)       |
+| Existing W04 production regression — passed                     | [47307261993 / production 144953325006](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307261993/job/144953325006)     |
+| 1,000-seed V2 corpus regression — passed                        | [47307262361 / corpus 144953326674](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262361/job/144953326674)         |
+
+The earlier V2 run at the initial feature source stopped in `v2Saved`, waiting
+for a visible save indicator inside the closed mobile Inspector. PR #791 opens
+Inspector through its public toggle before the unchanged visible saved-state
+gate, and starts the full browser fixture with compact panels closed. The fresh
+production V2 rerun above passed on the final deployed source. No assertion was
+removed or weakened, and no runtime change was needed for this harness correction.
+
+The W07 production job validated the actual successful Games deployment,
+checked out its exact source, and required the uncached live release marker to
+match before and after camera, mechanical and panel acceptance. V2 and campaign
+also verified that same marker before and after their flows. The final-source
+[production screenshots](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47307262168/artifacts/15826659843)
+were inspected: focused fields, notices, Close and Run remain clear in short
+portrait, ordinary portrait and landscape. The artifact has 14-day retention.
+Machine-readable details: [release evidence](evidence/w07-panels-1d28507c.json).
+
+Scope: independently collapsible and resizable desktop Parts/Inspector panels,
+locally saved widths/collapse preferences, and one-at-a-time transient compact
+sheets with Close, Escape and grip swipe dismissal. Separators support 10 px
+arrow steps, Shift 40 px steps, Home/End and Enter to collapse. Escape, pointer
+cancellation, lost capture, blur and viewport changes restore a cancelled drag
+without saving its intermediate widths. Short landscape uses a side drawer;
+short portrait keeps the focused field, Close and Run reachable. Denied or
+malformed preference storage leaves the current-session controls usable.
+
+The final PR browser suite observed no shared edit messages from panel
+interactions and preserved the peer part pose. It checked local preference
+reload/isolation, native pointer/touch input, stable canvas/island/form nodes,
+selection, search, details, scroll and unapplied precise drafts. Focus survives
+visible layout transitions, returns to a toggle when its panel or separator is
+hidden, and moves into revealed saved-blueprint/private-invitation content.
+Tile selection arms placement, closes the compact library and focuses the canvas;
+native library dragstart keeps its source mounted and the panel open.
+
+The six viewport sizes were 360×640, 390×844, 844×390, 768×1024, 1280×800
+and 1920×1080, plus 320×640 reflow-equivalent and 390×360 short-view checks.
+The suite checked reachable controls, unique mounted IDs, no horizontal page
+overflow, axe and page/console errors. A notice/sheet overlap found during
+screenshot review was fixed; a rectangle-based regression checks that notices
+remain clear of each open compact panel, including the short-height layouts.
+Final PR screenshots were inspected in the artifact above (14-day retention).
+
+Baseline: published source `d8b3ee2263f3da23e262ecc6d09611f9d78eb0e0`.
+Local Games validation passed **262 test files / 1,841 tests**, client/Worker
+types, lint, formatting, both architecture checks and the production build.
+The local entry script grows 430,685 → 443,015 bytes (+12,330); gzip grows
+110,650 → 114,800 bytes (+4,150, 3.75%). The feature PR Node mixed 240-part
+benchmark reported 4.273 ms p95; the 100-cycle heap check retained 100,824 bytes
+within its 16 MiB cap. These are Node measurements, not real-device latency.
+No dependency, blueprint, room protocol or save migration is introduced.
+
+Details and compatibility: [panel release notes](../../apps/games/docs/kinetic-editor-panels.md).
+Visual viewport height/offset accommodation and short-view emulation do not
+establish physical-device on-screen keyboard behavior. Actual 200% browser zoom,
+400% browser reflow, physical touch devices, manual assistive-technology checks
+and real-GPU/input latency remain open for W13/W15 acceptance.
+W07 remains PARTIAL: atomic multi-selection/group/history, copy/paste and
+alignment, remaining endpoint/rotation tools, step/speed/trace/replay, and the
+30-part keyboard/touch and 100-part save/export/restore/group/undo scenarios.
+W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
+
+### W07 / U02–U03 — camera and precision editing (VERIFIED slice, 2026-12-04 AEDT)
+
+[PR #787](https://github.com/workbench-soft/workbench-soft.github.io/pull/787)
+merged after all required checks passed at final head
+`bbbb4f42bce2f069d1a4c9a86ad0de774c67372b`. The deployed merge/source is
+`2c936f004dc3986c20dbf05d742c9f2efb30de83`; Cloudflare Worker version
+`d4678335-5e3a-44ea-99ba-c8be2bfe239e`. The deployment job and its
+**Deploy the games** step both succeeded. This verifies the camera/precision
+slice; [W07 / #385](https://github.com/workbench-soft/workbench-soft.github.io/issues/385)
+remains PARTIAL.
+
+| Gate                                                      | Successful evidence                                                                                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games, Edge, types, lint, architecture and build | [47296827144](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827144)                                                |
+| Final PR Pages checks/build and repository formatting     | [47296827299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827299)                                                |
+| Full desktop/mobile browser suite                         | [47296827161 / browser 144918320598](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827161/job/144918320598)        |
+| Production Games deployment                               | [47297316646 / deploy 144920595621](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297316646/job/144920595621)         |
+| Live W07 camera and precision acceptance                  | [47297604644 / production-w07 144920949211](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/job/144920949211) |
+| Live V2 production regression                             | [47297604722 / production-v2 144920949145](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604722/job/144920949145)  |
+| Live campaign production regression                       | [47297604763 / campaign 144920906743](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604763/job/144920906743)       |
+| Existing W04 production regression                        | [47297604800 / production 144920906917](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604800/job/144920906917)     |
+| 1,000-seed V2 corpus regression                           | [47297604637 / corpus 144920906070](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604637/job/144920906070)         |
+
+Scope: scene/selection fit and reset, two-finger pan/zoom, bounded planar
+inertia, reduced motion, drag cancellation and refused-send restoration;
+opt-in gear/rack spacing with shared placement/drag/ghost calculations.
+The header minimum-size fix removes tablet page overflow. Link enqueue refusal
+preserves the selected endpoint and its actual error. Snapping leaves link
+creation explicit and preserves numeric/nudge precision.
+
+The W07 production job selected the successful Games deployment above, checked
+out that source and verified the uncached live release marker before and after
+its flows. Fresh two-client rooms passed native browser touch, cancellation,
+peer safety, keyboard Fit selection/Reset view, inertia/reduced motion and
+idle settling. Placement, pointer drag, native library drop, disabled fallback,
+local preference reload/isolation and exact peer agreement passed. The native
+drop at (399.839, 220) satisfies the 80 px gear mesh radius; the inspector's
+three-decimal rounding is accounted for without relaxing the spacing rule.
+
+The six viewport sizes were 360×640, 390×844, 844×390, 768×1024, 1280×800
+and 1920×1080. View controls remained reachable without horizontal page
+overflow; axe and relevant asset/page/console checks passed. Desktop/mobile
+camera views and the snap guide were retained and inspected in the
+[PR artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47296827161/artifacts/15821434807)
+and [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604644/artifacts/15822848136)
+(14-day retention). V2 and campaign also verified the same live marker before
+and after their scenarios. W04 executed its browser flow from the same source;
+its runner does not independently check a release marker. The same-source V2
+corpus verified 1,000/1,000 seeds and 14,229 physics cases with no failures
+([audit artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47297604637/artifacts/15822998052)).
+
+Baseline `59d5632697c4cb427a5e0554377c498547a6296f`: 250 files / 1,784 tests.
+The final hosted Games suite passed **258 files / 1,821 tests**. Numeric 3D
+fitting checks actual renderer geometry for all 123 catalogue kinds. The local
+initial script grew from 422,174 to 430,685 bytes; gzip 107,746 → 110,650
+(+2,904, 2.70%). Three.js remains lazy. At 240 anchors, the snap model measured
+0.0323 ms median / 0.0598 ms p95 in Node 24.22.3; the final hosted 240-part,
+100-cycle heap check retained 106,064 bytes within its 16 MiB cap.
+No dependency, protocol or save migration is introduced.
+
+Details: [editor release notes](../../apps/games/docs/kinetic-editor-camera.md).
+Touch/mobile results are Chromium emulation; the new touch flow exercises 2D,
+with 3D geometry and orbit checked separately. Physical devices, screen readers,
+browser zoom/reflow and real-GPU/input-latency acceptance remain open. W07 still
+needs responsive/resizable panels, multi-selection and atomic group/history,
+remaining endpoint/rotation/alignment tools, step/speed/debug/replay and the
+complete 30-part keyboard/touch and 100-part project/history scenarios.
+W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
+
 ### W01 / E04 — фиксированный шаг и компенсация задержек
 
 - #510 merged, PR Games 47111922683 and browser 47111922671 success;
@@ -139,13 +690,131 @@ Games deployment success confirmed for #561 (47205788944), #579
 Total across these merged slices: 22 new part kinds and 14 authored
 missions. Published mission IDs preserved; replay v15 for #580.
 
-Manual production/device smoke remains unverified. W03 stays PARTIAL:
-fixed and rack joints, adjustable per-instance spring/torque parameters,
-payout/reversing winches, friction-slip clutch, multi-sheave/slack pulley
-systems, remaining M03 catalogue families, full per-variant rendering,
-inspector/mission evidence and acceptance. The hoist uses a taut cable,
-rope sag is illustrative rather than collision-enabled, and the clutch
-is a binary coupling that can impart an engagement impulse.
+Further confirmed W03 work (2026-12-04 AEDT):
+
+- [#600](https://github.com/workbench-soft/workbench-soft.github.io/pull/600):
+  native gear-rack conversion is already merged. `rackRail` couples its
+  prismatic joint to the pinion through a Planck `GearJoint`; it is not an
+  outstanding implementation item.
+- W02 #602/#624/#629/#633 already supplied validated per-instance spring,
+  drive speed/torque, slide and winch settings with compatible persistence;
+  #654 verifies parameter contracts. These controls are editable in Free
+  workshop; authored missions retain their specified settings.
+- [#755](https://github.com/workbench-soft/workbench-soft.github.io/pull/755):
+  merged native fixed joints, `rigidMount` and `rigidLift`, separate weld
+  budgets and typed ports, saved-room/checkpoint identity, 2D/3D display,
+  inspector controls and two appended authored lessons. Numeric tests cover
+  relative pose, loaded motion, replay, invalid endpoints and mission bypasses.
+  Browser CI covers two peers, keyboard/touch controls, invalid spacing,
+  reconnect, reset and deleting one connection. Replay engine is v30-w03-weld.
+  Merge: `693743b233ae615415396c42acfc6949e8b60412`.
+  [Games/Edge/Lint/build run 47277016999](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277016999)
+  and [browser run 47277017013](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277017013)
+  passed. [Production deployment 47277254765 / job 144854361086](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47277254765/job/144854361086)
+  succeeded for that merged source.
+- [#774](https://github.com/workbench-soft/workbench-soft.github.io/pull/774)
+  merged as `32a270691e13004755a03b6b8844fd9676c3addc`. It adds `reversibleWinch`:
+  connected high reels in, connected low pays out, disconnected holds the
+  spool target, with motor pulling force capped by `winchForce`. The native
+  `RopeJoint` enforces the hard maximum independently; its reaction force is
+  not capped by that motor setting. The slice includes a low-to-high teaching mission,
+  parameter/backup/replay contracts, 2D/3D detail, inspector range and browser
+  acceptance. Replay engine is v31-w03-reversible-winch.
+  [Games run 47278154529](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154529),
+  [browser run 47278154594 / job 144856863907](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154594/job/144856863907)
+  and [Pages run 47278154483](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278154483)
+  passed. Main [Games run 47278454412 / deployment job 144858362887](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278454412/job/144858362887)
+  built and deployed that merged source successfully. Cloudflare published
+  `workbench-games` version `a7f62559-facf-4e44-8c4c-c625410915f8` to
+  `games.workbench-soft.com`. Main [Pages run 47278454361](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47278454361)
+  completed affected detection successfully; its checks/build/deploy were skipped.
+
+Live [production](https://games.workbench-soft.com/games/kinetic/) cloud-browser
+smoke after #755 passed in a new isolated workshop: selected **Rigid cargo lift**,
+connected the supplied bracket to its ball (1/1 weld), and ran to **VICTORY**
+with 1/1 objective. Reset returned to EDIT with 0/1 objective and retained the
+1/1 weld. The 3D toggle was acknowledged, and reload/reconnect retained the
+joint. This is cloud-browser functional evidence; the graphics limits below
+apply, and real-device acceptance and performance remain unverified.
+
+Live winch smoke after #774 placed `reversibleWinch` at (480, 100), connected
+the cable and two signal wires, and confirmed the inspector's 70–340 px range.
+Run reached **VICTORY** with 2/2 objectives and **Winch: reeling in**. After a
+tab recovery/reconnect, victory and all three links were retained. A subsequent
+Reset returned to EDIT with 0/2 objectives, 2/2 wires and 1/1 rope.
+
+Bounded live-browser limitation: WebGL was disabled in the cloud browser.
+Activating 3D displayed **3D acceleration unavailable. Using compatible orbit
+view.** The console contained expected THREE WebGL-context errors. During an
+initial reset attempt the tab later crashed; it recovered automatically with
+the saved room intact, and reset then succeeded. This was not an error-free
+manual smoke or accelerated live-3D verification. Accelerated 3D passed remote
+CI; real-device acceptance and performance remain unverified.
+
+The [catalogue source audit](catalogue-audit.md) assigns the 112 kinds in its
+PR #774 snapshot once across the normative M03 rows. Later W04 work added 11
+kinds; the friction-clutch slice adds 2 more for 125 in the current source.
+The raw gap is 75 to the 200-kind minimum and 87 to the 212-variant matrix.
+There is no verified behavior-family registry/count yet. Neither the kind
+total nor authored-example coverage proves the required 60 behavior families.
+
+#### Friction clutches (2026-12-04 AEDT)
+
+[#797](https://github.com/workbench-soft/workbench-soft.github.io/pull/797)
+merged as `1a5dcc85d7fa24a1184083e9df8c4947559d63da` after all final-head
+checks passed at `a8305410833ebb82337182d30cddcabe87567a78`.
+The slice adds light/heavy friction clutches with 4/24 N m defaults and
+validated 0.5–120 N m per-belt shaft controls. A torque-limited
+constraint runs inside Planck's velocity solver; LOW/disconnected removes
+the joint. It adds no auxiliary body. Existing binary-clutch behavior
+and published mission IDs are retained. Teaching and combined missions
+require actual power through the specified clutch, with a timed reversal
+against an opposing motor in the combined lesson. Replay identity is v33.
+
+[Games/Edge/lint/build run 47329099065](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099065),
+[browser run 47329099062](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099062)
+and [Pages checks/build 47329099058](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329099058)
+passed. Hosted Games ran 1,964 tests across 297 files. The 240-part friction
+profile exercised 120 couplings over 100 measured resets after 20 warmups;
+retained heap stayed within 16 MiB and all 120 discarded run arrays were
+collected. Numerical coverage includes under-limit chains, torque caps,
+pulley ratios, bounded passive-network energy and decay, actual power,
+resource accounting, mission shortcuts and fresh Worker recovery.
+
+The final PR browser job passed desktop and mobile-touch engagement,
+overload slip, LOW coasting, renewed HIGH acceleration, peer settings,
+pause/reload/reset, both lesson victories and persistent WebGL2 rendering.
+Its `kinetic-w03-browser` screenshot artifact is retained for 14 days.
+
+Main [Games deployment 47329574239 / job 145030215482](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329574239/job/145030215482)
+succeeded for the merged source. Cloudflare published `workbench-games`
+version `233c4093-a2de-45ce-ac28-ece4db44d273` to
+`games.workbench-soft.com`. Main [Pages run 47329574203](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329574203)
+completed affected detection successfully; checks/build/deploy were skipped.
+
+[Production W03 run 47329877482 / job 145030553220](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47329877482/job/145030553220)
+passed against `https://games.workbench-soft.com`, verifying the exact
+merged release SHA before and after the browser checks. Fresh desktop and
+mobile contexts verified torque controls and peer synchronization,
+engagement/slip, release/coasting, renewed acceleration, paused reconnect,
+Reset, 2D and persistent accelerated WebGL2, and both authored victories.
+The `kinetic-w03-production` screenshot artifact (15839761074) is retained
+until 2026-12-18. This is automated Chromium and mobile-touch emulation;
+physical-device acceptance is separate.
+
+The solver adapter is guarded and pinned to Planck 1.5.1. Its internal
+velocity-buffer contract must be checked when that dependency is upgraded.
+Finite solver iterations permit small local energy residuals; the tests
+establish bounded passive-network energy and decay, not exact per-step
+energy monotonicity for arbitrary networks.
+
+W03 and #381 remain PARTIAL. Required work still includes the missing M03
+families/variants, multi-sheave/slack pulley systems,
+lever/counterweight assemblies, complete per-variant rendering, inspector,
+learning/combined-mission evidence and final acceptance. The existing hoist
+uses a taut 1:1 cable, rope sag is illustrative rather than collision-enabled,
+and the legacy clutch remains a binary coupling. Physical Android/iOS device
+acceptance and measured real-device performance remain unverified.
 
 ### W04 / M05–M06 — электричество и поля (2026-12-04 AEDT)
 
@@ -184,9 +853,77 @@ reset priority SET/RESET, поля с фиксированными профил�
 Games 144645408862, Edge 144645407911, Site Lint 144645409205 — success.
 Merge SHA `8775523669ee016f2c9095b45b70e7ad0bd310cc`.
 [Deployment job 144647286452](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216326491/job/144647286452) — success.
-Проверка live production на реальном устройстве
-не выполнена. W04 остаётся PARTIAL до финальной приёмки и deployment
-последних runtime изменений.
+PR #628 merged (`c8d8e2e47530954b70015c5909d3f7e7a52f8650`):
+[production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47216846078/job/144648495753)
+успешно проверил реальный Games Worker после deployment #622: новая
+изолированная комната, два браузерных клиента, питание двигателя,
+live switch, reconnect и Reset. CI browser/build/Games/Edge/Lint green.
+Физические мобильные устройства и независимая ручная приёмка остаются
+непроверенными; эмуляция мобильного браузера их не заменяет.
+Повторная сверка перед PR #773 выявила незавершённые pneumatic
+source/valve/cylinder, магнитное отталкивание и воздушный шар из scope
+W04/M03. Реализация и доказательства их выпуска приведены ниже.
+Физические устройства и независимая ручная приёмка остаются отдельным
+неподтверждённым gate; прежний production smoke их не заменяет.
+
+### W04 continuation — pressure, repulsion, buoyancy and button
+
+[PR #773](https://github.com/workbench-soft/workbench-soft.github.io/pull/773)
+merged as `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`; final PR head `3430672dc4a763e685ab07589752879bcb1ff7c5`.
+The release adds four material-selective repellers, regulated 120/240 kPa
+compressors, a venting valve, two force-limited pneumatic pistons with
+typed air hoses, a buoyant balloon and a six-tick pulse button. Ten
+appended missions cover these additions. Integration preserves the
+published W03/W04 mission IDs, including the earlier weld missions.
+XOR/NAND/NOR/SET-RESET reference missions reject direct source-to-motor
+bypasses. Explicit reference input recipes exercise the button without
+scripting runtime play.
+
+Integrated local validation at `2cdb224ebb2d637d24a4ca1c1ead6c13c46af3ca`:
+**1,170 tests across 217 files passed**. Client/worker typechecks, lint,
+format and architecture checks passed. Final-head hosted checks:
+[Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896973), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896822), and
+[Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47279896820) — success. Browser evidence covers
+private owner/viewer permissions, pressure-driven extension and spring
+return, switching, fresh reconnect poses, reset, 2D/3D and screenshots.
+Pulse coverage includes keyboard and touch presses, automatic release,
+paused recovery, authoritative receipts and fresh viewer enrollment.
+The exact production release `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b` was confirmed by
+[Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280166453) and
+[production browser smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280388509) — success.
+The production smoke ran from `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`;
+record its deployed runtime SHA separately rather than assuming they
+are the same commit.
+
+A separate mixed W04 memory check used 240 parts and 132 links, with
+264 native bodies and 48 constraints: compressor/valve/piston networks,
+button/latch controls, balloon/cork suspensions, blowers and all four
+repellers. At the same local integration SHA, after 20 warm-up resets,
+100 resets of 30 ticks retained **86,632 bytes** against the **16 MiB**
+limit. All **120/120** abandoned run arrays were collected. Each run
+included 72 button presses to open, vent and reopen the networks.
+Measured simulation time was 1,886 ms, or 1,956 ms including GC sampling,
+in this hosted Node process. These are local runtime observations, not
+physical-device frame-rate or latency evidence.
+
+Replay engine is `kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`;
+old incompatible running checkpoints reset without discarding designs.
+Pneumatics use ideal regulated pressure without stored gas volume,
+pressure loss or hose collision. Force, travel, speed, return spring,
+connection capacity and event history remain bounded.
+
+User guides: [pneumatics](../../apps/games/docs/kinetic-pneumatics.md),
+[repulsion](../../apps/games/docs/kinetic-repulsion.md),
+[balloon](../../apps/games/docs/kinetic-balloon.md),
+[pulse button](../../apps/games/docs/kinetic-pulse-button.md).
+The [W04 troubleshooting guide](../../apps/games/docs/kinetic-w04-troubleshooting.md)
+explains inspector states, shared live-input limits, pressure/load
+diagnostics and required mission routes.
+Software implementation, automated acceptance and production release
+for this continuation are verified by the evidence above. The
+[physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
+remains **unverified**. W04 and issue #382 stay PARTIAL/open until actual
+manual/device results are recorded; no manual pass is inferred from CI.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
@@ -351,6 +1088,18 @@ Cumulative main Games / Pages runs passed:
 - #711: 47235027360 / 47235027336.
 - #720: 47235448735 / 47235448845 (includes #715; its own push cancelled).
 
+Further confirmed main merges and deployments:
+
+- #731: initial-placement role zones and two-role reference;
+  merge `7d4bdfb5bd18cd5a395cd1ac507974bb67680437`.
+  PR Games / browser: 47242651664 / 47242651528.
+  Main Games / Pages: 47244056713 / 47244056611.
+- #749: smoke architecture regression fixed; main Games / Pages
+  47243148322 / 47243148375.
+- #757: gameplay-rule-bound checkpoints and replay engine v29;
+  merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
+  Main Games / Pages: 47244435285 / 47244435057.
+
 Acceptance and ownership boundaries:
 
 - M01: versioned catalog metadata, native collision geometry, typed ports,
@@ -375,7 +1124,7 @@ Acceptance and ownership boundaries:
   now have authoritative acceptance tests using player UUIDs; roles
   also resolve in exact contact/powered routes. V3 low-input evidence
   and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles remain unsupported. Measured directed rotational power
+  editable roles bind to distinct initial placement zones (#731). Measured directed rotational power
   is available for gear/belt axle evidence with isolated V4 diagnostics;
   linear power measurement is not implemented.
   Legacy kind-based goals still exist. Their migration
@@ -387,8 +1136,9 @@ Acceptance and ownership boundaries:
   dependent on W06/W12.
 - W09/W10: parameter signatures, edit envelopes, room/backup schemas
   and checkpoint compatibility share validation and tested roundtrips.
-  Authored progress identity is not a persisted credit migration or
-  historical solver implementation. Integrate with durable progress.
+  Checkpoints bind gameplay rules and engine version (#757); incompatible
+  paused runs restart with the saved blueprint retained. Historical solver
+  execution is not implemented. Durable progress integration remains open.
 - Production: the cumulative workflow runs above passed; manual
   production/device acceptance and final cumulative deployment
   remain unverified.
@@ -396,25 +1146,245 @@ Acceptance and ownership boundaries:
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
+### W06 / C03–C04 — Generator V2 VERIFIED (2026-12-04 AEDT)
+
+[PR #778](https://github.com/workbench-soft/workbench-soft.github.io/pull/778)
+merged after all required checks passed on final head
+`31833297593be8e3e9da3ed5ccbe0c36b81596de`. The deployed merge commit is
+`2f7fca3420d7eb1333e37e087b5df7125510e674`. W06-assigned C03–C04 criteria and
+the applicable integration, compatibility, documentation and production gates are verified.
+This completes [W06 / #384](https://github.com/workbench-soft/workbench-soft.github.io/issues/384).
+
+| Gate                                     | Successful evidence                                                                                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Final PR Games, Edge and repository lint | [47281787440](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787440)                                               |
+| Final PR Pages checks/build              | [47281787148](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787148)                                               |
+| Combined desktop/mobile browser suite    | [47281787214](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47281787214)                                               |
+| Production Games deployment              | [47282140868 / deploy 144870543910](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282140868/job/144870543910)        |
+| Hosted 1,000-seed V2 corpus              | [47282365864 / corpus 144870792705](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365864/job/144870792705)        |
+| Live V2 browser acceptance               | [47282365854 / production-v2 144870841429](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365854/job/144870841429) |
+| Existing W04 production regression       | [47282365899](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365899)                                               |
+
+The hosted corpus report names the deployed commit above and solver
+`kinetic-planck-1.5.1-replay-v32-w04-pneumatics-fields`. It verified
+**1,000/1,000 seeds and 14,229 cases with no failures**: 34 causal fragments,
+12 objective patterns, 36 mechanism-family combinations and 308 exact
+semantic fingerprints. The longest winning reference took 181 ticks within
+the 900-tick cap. There were 128 explicitly flagged deterministic fallback
+selections. Hosted duration was 80.353 seconds; the equivalent local run
+took 49.736 seconds. [Audit artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365864/artifacts/15814789885).
+
+The separate `v2` namespace supports seeds 1–1,000,000,000 while preserving
+Gravity/Remix/Power mappings, authored IDs and completion credit. The 100
+pinned recommendations exclude timing/switch-only near duplicates. The
+address space is not a claim of one billion distinct puzzle ideas.
+Generation considers at most four structural candidates and a same-graph
+fallback. Authoritative room changes and forks verify the exact reference;
+simulation failure cannot silently substitute another mission for a seed.
+
+The final local suite passed **227 test files / 1,203 tests**, app/Worker
+types, lint, formatting and production build. The 100-seed PR corpus and
+1,000-seed nightly/manual/post-Games runner share diversity gates. Cases
+cover legal references, empty/incomplete constructions, legal shortcuts,
+exact replay, arbitrary player UUIDs/creation order and bounded placement
+alternatives. Golden mission/reference hashes protect the V2 mapping.
+
+Live production checks used a fresh room with two browser clients and
+normal placement/wiring controls. Shared victory, completion credit,
+reload/reset, arbitrary seed entry and invalid bounds passed. Both page
+loads returned HTTP 200; same-origin request/HTTP failures, page/console
+errors, horizontal overflow and axe violations were absent. An uncached
+live build marker matched the deployed commit both before and after the
+flow. The [production screenshot](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47282365854/artifacts/15815124041)
+was retained and inspected. Mobile evidence is browser emulation.
+
+Compared with pre-V2 main `8b9132bb0254ac8d5046da3353085ee759f761f2`,
+initial JavaScript adds 21,132 minified bytes / 6,972 gzip bytes; its total
+is 236,048 / 76,955 bytes across five initial assets. In warm Node 24.22.3
+measurements, generation p95 was 0.1252 ms and empty-cache admission p95
+was 3.1547 ms. These measurements exclude network, Worker cold starts and
+physical-device rendering. Recommendation sampling remains offline.
+
+No W06-assigned C03–C04 requirement remains open. W05 playtesting, W13 manual/device
+accessibility and W15 global release acceptance remain with their owning
+workstreams. V2 difficulty is still labelled structural complexity; this
+entry does not claim player calibration, general custom-puzzle solving or
+historical solver execution.
+
+User guide and reproduction commands:
+[Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
+
+## W05 — Curated campaign runtime verified; C02 playtests pending
+
+[PR #779](https://github.com/workbench-soft/workbench-soft.github.io/pull/779)
+merged after all required checks passed on final PR head
+`e73b4807339bd1c5fe0eb360eb341f7976ccda1c`. The curated campaign runtime is
+shipped and verified on production at merged commit
+`ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4` (2026-12-04 AEDT).
+
+The W05 implementation selects 115 missions in ten chapters, including 60
+new physical, electrical, hybrid and master challenges. All 133 previously
+published authored IDs and mission-rule hashes are preserved from the
+integrated main baseline, including W04's strengthened logic bypass rules.
+Repeated catalogue examples and exact-route copies remain accessible under their old
+IDs but are not used to inflate the curated count.
+
+The selected content has versioned chapter metadata, concept fingerprints,
+author-estimated difficulty/time, staged hints, alternatives and bypass notes.
+Fingerprints ignore text, coordinates, mirroring, identity spelling and
+definition ordering; content review additionally removed two semantic
+duplicates that a structural fingerprint alone could not identify.
+Every selected user component has independent ±4 px / ±0.03 rad authoritative
+perturbation checks. New regression cases reject direct belt backdrive,
+early signal shortcuts, wrong material and incorrectly ordered arrivals.
+
+C05 adds a searchable/filterable chapter browser, generated seed access,
+saved-workshop navigation, recommendations, progressive hints, server-run
+observation receipts, version-aware device attempts/best-part counts, replay
+and durable design checkpoints. These device observations do not grant
+personal server credit or replace W10/PRG profile integration. Final curated
+hint text is fetched only after explicit reveal. Public level data excludes
+reference recipes, with import-graph and emitted-asset build gates.
+
+### Verified W05 release evidence
+
+The combined application suite passed **249 test files / 1,779 tests**.
+Final PR checks, deployment and live acceptance succeeded:
+
+| Gate                               | Successful evidence                                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games checks              | [47283391120](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283391120)                                          |
+| Final PR Pages checks/build        | [47283391249](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283391249)                                          |
+| Combined desktop/mobile browser CI | [47283391218](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283391218)                                          |
+| Production Games deployment        | [47283767215 / deploy 144875839382](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283767215/job/144875839382)   |
+| Live campaign acceptance           | [47283987125 / campaign 144876104046](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/job/144876104046) |
+
+The successful Games deployment built the merged commit above and published
+Cloudflare `workbench-games` version `de28c288-47bb-4259-b827-e1262c84302a`.
+The [saved production report](evidence/w05-production-ca67b413.json) records
+that exact expected and checked-out SHA, and verifies the uncached live build
+marker both before and after the campaign flow. It confirms **193 authored
+missions and 115 curated missions**, including the 133 preserved published
+missions plus 60 new authored challenges. Exact final hints passed for
+**Remember a passing visitor** (`-136`), **Continuous downhill handoff**
+(`-165`) and **Two stage belt delivery** (`-193`).
+
+Fresh desktop and emulated mobile clients passed chapter discovery and
+navigation, filtering, progressive hints and failed-request retry, authoritative
+victory, replay, recorded attempts, saved checkpoints, accessibility and layout
+checks. The [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/artifacts/15817401280)
+retains the JSON report and desktop/mobile screenshots.
+
+W05 / #383 remains **PARTIAL only for independent C02 human playtesting**:
+at least five participants unfamiliar with implementation per chapter,
+with completion, attempts, hint usage and dropout evidence, and at least
+**80% unaided tutorial completion**. Runtime, CI, deployment and production
+smoke gates are complete. Automated clients do not satisfy this human gate;
+no independent participant results are claimed. The playtest report rejects
+absent, duplicate or mixed-release evidence and keeps incomplete acceptance
+explicit.
+
+User guide and release notes:
+[kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
+Playtest procedure and evidence format:
+[kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
+
+## W10 — Local projects and portable progress
+
+[PR #800](https://github.com/workbench-soft/workbench-soft.github.io/pull/800)
+implements the local project, offline practice and portable personal-progress
+slice of S01/P03/P05 and PRG01/03/04. Final reviewed head:
+`121336fa7545310e89853cfbd971e93234534b92`. Merged source:
+`3a8d5411033aba93b54709d9944c3a6a35e7297e`.
+
+Named IndexedDB projects support create/reopen, rename, duplicate, validated
+import preview, export, explicit deletion and publication as a separate private
+workshop. Edits commit before the editor adopts their new revision. Compare-and-
+swap protects concurrent tabs; conflicting edits become separate recovered
+projects when storage permits, with an exportable in-tab fallback on quota or
+capacity failure. Corrupt projects are isolated. The v1 upgrade preserves each
+original record independently of the rolling history. Retention is 64 projects
+and 10 prior revisions per project, with no silent project eviction.
+
+Local simulation uses the shared engine and a replay checkpoint tied to the
+saved project revision, run identity and solver version. Compatible interrupted
+runs reopen paused. Recovery validates the actual winning tick and the mission's
+fixed parts, inventory and connection rules before restoring a victory. Invalid
+or incompatible designs remain available for editing/export. The shared fork
+validator now preserves registered feedback and exact named latch ports. Saves
+compare checkpoint stamps; project deletion removes its run in the same
+transaction. Active runs request checkpoints every four seconds and on explicit
+transitions. Four seconds is a scheduling target, not a guarantee against browser
+termination or storage failure.
+
+A versioned service worker prepares the static editor for cold offline reopening.
+Readiness requires a complete cache matching the loaded page, with a 32 MB build
+budget. Preparation omits credentials and does not cache room/API state. Local
+projects run without opening a room socket. Camera/2D–3D view preferences stay
+local. Offline reopening requires a previously prepared, retained cache and a
+supported secure browser context.
+
+Personal progress preserves the mission identities returned by authenticated room
+credits. Guest exports offer validation, preview, confirmation, version-aware
+idempotent merging and an interrupted-import journal. Import/clear uses a browser
+Web Lock across the separate databases; destructive clearing is refused before
+writing if that coordination is unavailable. Imported results remain personal and
+unverified. Best practice results retain placed parts, elapsed time and inventory
+as one result for one mission/solver version. Legacy data does not receive invented
+revision metadata. Exports exclude room credentials, participant identities,
+command receipts and verification claims. Deleting a project leaves personal
+completion history intact.
+
+### W10 release evidence — 2026-12-04 AEDT
+
+| Gate                              | Evidence                                                                                                                                                                                                                                                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games checks             | [47333679628](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679628), successful; 2,142 tests across 345 files, app/worker types, lint, build and retained-heap gates                                                                                                        |
+| Final PR browser regression       | [47333679599](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679599), successful; collaboration/history plus local projects, progress transfer and desktop/mobile offline recovery                                                                                           |
+| Final PR Pages checks             | [47333679542](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47333679542), successful                                                                                                                                                                                             |
+| Games production deployment       | [47334354258](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334354258), successful [deploy job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334354258/job/145046592854); Cloudflare version `c66a8c82-ea68-451f-b3b9-ba8e4aab1ce9`               |
+| Exact-source W10 production smoke | [47334675928](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334675928), successful [production-w10 job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47334675928/job/145046959302); live release marker checked before and after the recovery flows |
+| Deployed source and live marker   | `3a8d5411033aba93b54709d9944c3a6a35e7297e`; independently read from the live `release.json` after deployment                                                                                                                                                                                               |
+
+Recovery coverage includes 20 real circuit/physical fixtures, protected migration
+copies, corrupt history fallback, aborted/quota writes, competing tabs,
+interrupted imports, paused physics continuation and rejection of forged wins.
+All 195 authored reference designs and the 20 legacy fixtures passed the shared
+mission validator during the final review. Browser checks cover offline cold
+reload, checkpoint continuity, resumed physics, earned mission victory and
+restored-victory progress backfill at 1280×800 and 390×844, without room sockets
+or page errors. These are desktop browser and mobile-emulation results.
+
+**Status:** VERIFIED for the delivered local-project, offline-recovery and portable-progress slice. W10 remains PARTIAL as a parent workstream.
+Account authentication, an authenticated cross-device profile service and profile
+outage/delivery acceptance are not implemented here. Physical-device reboot,
+real browser termination/eviction, native lifecycle/credential handling, manual
+accessibility and independent acceptance remain open. Cross-mode room recovery,
+roles/turns/timers/competition and 2/4/12-player fault/performance gates remain with
+W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
+[Local project documentation](../../apps/games/docs/kinetic-local-projects.md)
+records retention, file limits and recovery paths. Earlier PR #550 is closed as
+superseded by #800.
+
 ## Что остаётся
 
-| Пакет | Статус  | Следующие обязательные результаты                                   |
-| ----- | ------- | ------------------------------------------------------------------- |
-| W01   | PARTIAL | Timing drift, capacity, benchmark, observability, release hardening |
-| W02   | PARTIAL | Versioned domain/schema/protocol, migration, validation             |
-| W03   | PARTIAL | Механические семейства, joints, catalogue target и тесты            |
-| W04   | PARTIAL | #622 deployment, production smoke, финальная сверка M05–M06         |
-| W05   | PARTIAL | 100 authored missions с независимой проверкой решений               |
-| W06   | PARTIAL | Generator V2, meaningful diversity, bounded validation и corpus     |
-| W07   | PARTIAL | Preact remaining panels, snap, multi-select, undo, step/replay      |
-| W08   | PARTIAL | 3D models/LOD, visual polish, sound mixer, audio lifecycle          |
-| W09   | PARTIAL | N01–N08: protocol, permissions, history, roles, turns, competition  |
-| W10   | PARTIAL | Versioned local projects, IndexedDB, import/export, recovery        |
-| W11   | PARTIAL | Landing, tutorial, map, progression, platform parity                |
-| W12   | OPEN    | Authoring, validation, publish/fork, moderation                     |
-| W13   | PARTIAL | EN/RU, manual WCAG, screen reader, real-device parity               |
-| W14   | PARTIAL | Auth/capability, abuse, fuzz, security/operations                   |
-| W15   | OPEN    | Независимый полный acceptance, stress, rollback, live smoke         |
+| Пакет | Статус   | Следующие обязательные результаты                                                        |
+| ----- | -------- | ---------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
+| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates  |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
+| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity       |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
 
 ## Текущий стек и границы
 
@@ -443,3 +1413,283 @@ state допускается, не дублировать серверный blu
 N05 full cooperative UX, N06 roles, N07 turns, N08 independent
 competition; остальные workstreams идут параллельно при отсутствии
 конфликтов файлов. Не закрывать W09 после одного режима.
+
+## 2026-12-04 W08/V03: mixer and audio lifecycle implementation
+
+[PR #805](https://github.com/workbench-soft/workbench-soft.github.io/pull/805)
+claims the unoccupied W08 audio slice against main `098c0fd`. The issue, open
+PRs, branches and local file claims were checked before the first spec commit.
+
+- Local master/effects/music controls preserve existing preferences and remain
+  silent until a gesture. Sound preferences stay on each device.
+- Actual fresh contact impulses supply material timbres. Powered motion supplies
+  bounded device loops. Original optional music uses no external recording.
+- Pause/reset stop loops and music. Mute/disconnect/background suspend output;
+  teardown closes the context. Checkpoint reconstruction clears historic impacts.
+- At most 8 transient, 4 device and 2 music voices are active. The configured
+  full-volume peak sum is bounded by 0.352. Optional frame observations fit the
+  existing 60 KiB/s budget before sacrificing motion cadence.
+- Local verification after W10 integration: 361 files / 2,198 Games tests pass;
+  lint, both TypeScript projects and build pass. The original room-only
+  native-Web-Audio browser acceptance passes
+  at 1280×800 and 390×844, including separate peer settings, gestures, channel
+  muting, pause/reset/background/disconnect and page teardown. Both screenshots
+  were reviewed. The full Kinetic browser regression also passes, including
+  2/4/12-client load, physics, campaign, editor/history, accessibility and resume.
+  The visibility transition uses an explicit lifecycle fixture.
+- Existing bandwidth gates remain unchanged: mixed 240-part scene yields
+  60 frames / 4 s, 0 skips and 44,704 bytes/s; maximum-ID dynamic scene remains
+  at 59,419 bytes/s. Against W10 main `6c7750c`, the initial script changes
+  from 511,692 to 529,323 bytes (gzip 135,095 to 141,068) in local production
+  builds. This includes the local/offline integration.
+- W10 local projects now share the mixer, material/power observations and cleanup.
+  Real local-run tests cover power, signals, collisions, pause/reset and recovered
+  victories. Desktop/mobile offline-reload audio checks join the browser suite.
+
+### W08 release evidence — 2026-12-04 AEDT
+
+PR #805 merged as `025d8fadffd9c278db7c082235d3c6a129f22487` with the same
+verified tree `272e0319139de48f7d86fedefb97959c9314d784` as its final head
+`d645b02a955b9516cd73849b97469a0563bfbd82`.
+
+| Gate                         | Successful evidence                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final PR Games checks        | [47336706344](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706344): 361 test files / 2,198 tests, lint, app/worker types, build and retained-heap gates           |
+| Final PR Pages checks        | [47336706332](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336706332)                                                                                                |
+| Full browser regression      | [47336705956](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336705956): collaboration/history, W10 offline recovery and W08 room/local audio at desktop/mobile widths |
+| Production deployment        | [47337447946 / deploy 145057370015](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47337447946/job/145057370015), including the actual **Deploy the games** step         |
+| Exact-source live acceptance | [Recorded report](evidence/w08-audio-025d8fad.json): exit 0; source marker verified before and after both viewport flows                                                                          |
+| Browser screenshots          | [W08 artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47336705956/artifacts/15842002933), retained through 2026-12-18                                            |
+
+Cloudflare Worker version `0d7e2a0a-aa2f-434f-b497-bb0af7a5d6b7` serves the
+merged source above. Independent live marker reads also matched before and
+after production acceptance. The checked-in report records gate links,
+source identity, bounds, bundle comparison, native Web Audio resource results
+and the production log/screenshot hashes.
+
+The production script exercised real shared rooms and copied local projects,
+separate saved channels, gesture gating, pause/reset, mute, disconnect/reconnect,
+visibility transitions, offline checkpoint reload/resume and final page teardown.
+It observed one context per document, at most four active fixture voices and
+zero active/connected oscillators after reset; navigation then closed the context.
+All four production screenshots were reviewed. The temporary runner used the
+workspace proxy and its known CA key; product code and assertions were unchanged.
+
+**Status:** VERIFIED for the automated V03 mixer, simulation-audio and lifecycle
+slice. Full W08 remains PARTIAL. V01/V02 art/models/LOD, physical speaker/headphone
+listening, Safari/iOS and native interruption handling, and manual assistive-device
+acceptance remain open. Chromium touch emulation and the explicit visibility
+fixture do not satisfy those physical-device gates.
+See the [audio guide](../../apps/games/docs/kinetic-audio.md).
+
+## 2026-12-04 W08/V03: audio recovery, measured performance and acceptance
+
+[PR #815](https://github.com/workbench-soft/workbench-soft.github.io/pull/815)
+completes the software improvements to the V03 mixer and simulation audio.
+[PR #825](https://github.com/workbench-soft/workbench-soft.github.io/pull/825)
+strengthens the production acceptance runner after Chromium disproved its
+original assumption that an injected meta policy always blocks analytics first.
+The follow-up changes testing and documentation; the released application,
+worker, assets and dependency objects are identical to the feature release.
+[PR #827](https://github.com/workbench-soft/workbench-soft.github.io/pull/827)
+corrects a separate W07 acceptance-fixture sequencing error: the peer waits
+for completed durable-save status before sending its restoring keypress.
+Application behavior and every existing assertion remain unchanged.
+
+### Behavior and defaults
+
+- Sound starts off; Master and Effects start at 100%, Music at 0%. Settings
+  remain local to the device. Remembered preferences still require a gesture.
+- Context creation/resume occurs inside that gesture, then synthesis loads
+  lazily. Concurrent starts are deduplicated; stale starts are cancelled.
+- Starting, ready, interrupted, unavailable and failed playback have explicit
+  feedback. Retry recovers failed starts, and Preview sound works in an empty
+  workshop while editing or paused. A stalled start times out after eight seconds.
+- Failed preference writes retain working session values and show session-only
+  status until that same setting is successfully saved.
+- Pause, reset, disconnect, backgrounding, reconnect and offline checkpoint
+  recovery dispose stale voices and wait for fresh scene observations. Local
+  projects and shared rooms use the same bounded engine.
+- Native labelled sliders expose percentages and muted values. Controls have
+  visible focus, 44 px targets, polite status feedback and reduced-motion support.
+  Adaptive panel scrolling keeps focused controls visible in short layouts.
+
+### Verified source and release
+
+The feature's final head `9eebd5d3c363e078b7c8fc73c818ae2878990f73`
+passed its five required workflows on identical tree
+`ebd8bec1be2bdf47d3ee7b4a0aa45473b94d11e0` and merged as
+`f5c6784d656822d4a65fcb67da7c7df2ff97fcd2`.
+Its actual Games deployment succeeded. The first production matrix passed
+Firefox and WebKit; Chromium stopped at the safely intercepted analytics request
+before its audio suites. That incomplete matrix is retained as historical evidence.
+
+All three production audio engines subsequently passed on deployed source
+`e7450ddb7670be6a35b2db1d82e5388ae82d9c67`, including the original privacy path.
+The separate W07 fixture failure is retained in the evidence and corrected by
+PR #827. The final release-verification source is `6584a28107a3b006b73559042f975a1819c74829`.
+Its actual **Deploy the games** step passed, and Chromium, Firefox and WebKit
+each verified that exact live source before and after their complete audio runs.
+Source identities, workflow/jobs, reports, artifact links, bounds and measurement
+limits are recorded in the [completion evidence](evidence/w08-audio-completion-6584a281.json).
+
+| Gate                                             | Successful evidence                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Feature Games, Pages and full browser regression | [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009034), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009186), [browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354008985)                                                                                                                               |
+| Feature audio and native editor accessibility    | [Three audio engines](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009003), [eight native editor cases](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009069)                                                                                                                                                                                             |
+| Follow-up final-head CI                          | [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316112), [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316144), [Kinetic audio quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086), [Kinetic browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083) |
+| Actual final Games deployment                    | [Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47366627891/job/145159544313)                                                                                                                                                                                                                                                                                                 |
+| Exact-source three-browser production acceptance | [Three audio engines](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359)                                                                                                                                                                                                                                                                                                               |
+| Exact-source W07 group-restore acceptance        | [W07 production acceptance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150475)                                                                                                                                                                                                                                                                                                         |
+
+Feature Games checks passed 2,635 tests across 434 files; Pages passed 2,039
+tests across 250 files with zero Astro diagnostics. The follow-up Games checks
+passed 2,662 tests across 440 files, plus lint,
+application/worker types, build and memory gates. All 97 feature code/workflow
+files remain within 100 lines. PR #825 changes 19 code/workflow files, at most
+96 lines each; PR #827 changes one 87-line test file. No application package
+or recorded audio asset was added.
+
+### Measured performance and sound
+
+| Workload                                              |        Before | Completed implementation |
+| ----------------------------------------------------- | ------------: | -----------------------: |
+| Native parameter writes across 1,500 unchanged frames |        54,000 |                        0 |
+| Extra suspension timers across 150 quiet frames       |           150 |                        0 |
+| Initial entry, matched gzip builds                    | 153,293 bytes |            153,112 bytes |
+
+The deferred synthesis module is 10,874 bytes raw / 3,374 bytes gzip.
+The initial entry saves 181 gzip bytes; loading the complete feature adds
+3,193 gzip bytes relative to the matched baseline. Document import waits for a
+gesture; offline preparation intentionally caches the module. Scheduling p95
+batch means stay below the 1 ms gate. These measurements describe synchronous
+native-API scheduling, not speaker latency or physical-device rendering cost.
+
+Native rendered samples cover five materials, five devices and four cues,
+channel scaling/isolation, mute, voice limits and cleanup. Chromium and WebKit
+also pass timed fades and the full 14-voice mix, with maximum observed peak
+about 0.294515 below the configured 0.352 bound. Initial stop/mute renders are
+silent. The Firefox version tested lacks offline suspend/resume; its timed
+cases are explicitly unsupported, and its initial mix covers 13 voices.
+The runtime keeps the 8 effects + 4 devices + 2 music voice cap and the existing
+60 KiB/s sender budget, physics and save/protocol compatibility.
+
+### Accessibility and acceptance boundaries
+
+Automated browser checks cover keyboard operation and focus restoration,
+supported WCAG 2.2 AA Axe rules, 320 px reflow, enlarged text, short panels,
+forced colors and reduced motion. Native editor coverage is carried from
+PR #815 because all nine checked product objects remain identical; PR #825 and
+PR #827 do not claim a fresh native-editor run. That eight-case gate passes
+100%, 200% and 400% browser zoom, light/dark forced colors, increased contrast,
+reduced motion and native fullscreen exit. Native zoom is a completed automated
+gate, not an outstanding manual task. Six final WebKit screenshots covering
+desktop/mobile, startup/failure/storage feedback and forced colors were reviewed.
+
+The strengthened runner installs known-endpoint interception before navigation,
+keeps normal production TLS, verifies counted local parser/preload traffic and
+preserves Firefox's actual worker/cache offline recovery. Reports state the
+limits around redirected initial URLs and service-worker-controlled resources;
+the built Kinetic worker scope is separately checked for telemetry additions.
+
+**Status:** the software release and supported automated V03 acceptance are
+verified. Physical speaker/headphone listening and output latency, actual
+iOS/Android OS interruptions, and NVDA/VoiceOver/TalkBack sessions still require
+device acceptance. No full WCAG conformance or physical pass is inferred from
+automation. W08 remains PARTIAL for those checks and the separate V01/V02
+art/models/LOD work. See the [audio guide](../../apps/games/docs/kinetic-audio.md).
+
+## 2026-12-05 W11 / P01: guided-practice software release
+
+**Status: VERIFIED for the guided-practice software slice and its supported automated acceptance.**
+[W11 / #389](https://github.com/workbench-soft/workbench-soft.github.io/issues/389)
+remains OPEN/PARTIAL for the other parent requirements.
+
+[PR #831](https://github.com/workbench-soft/workbench-soft.github.io/pull/831)
+adds eleven real editor tasks in a separate private guest workshop: inventory,
+platform and ball placement, movement, rotation, Run/Pause/Reset, exact wiring,
+signal debugging and successful invitation creation. Optional first-visit welcome,
+persistent Help, English/Russian instructions, an illustrative preview and existing
+sound/view preferences support a learner without registration.
+
+Next is explicit after a successful action; Skip stays distinct from completion.
+Stop, Restart, same-room/cross-room Resume and saved progress support interruption.
+Committed edits, authoritative simulation state and successful invitation responses
+determine success. The original workshop or local project remains separate, with
+pending-save guards and a validated return destination. Storage failure, late
+startup responses and missing prerequisites have explicit recovery paths.
+The guide creates an invitation but does not send it or award campaign credit.
+
+The first deployment, `4f9de77b1489b203f469bb339127599a0cc10192`, passed the live
+W11 suite. Its W04 production check exposed a timing race in the shared test
+helper: the native dialog became hidden before its queued close event restored
+Help focus. [PR #834](https://github.com/workbench-soft/workbench-soft.github.io/pull/834)
+waits for that focus restoration and preserves the existing focus and unchanged-URL
+assertions. It adds no arbitrary delay and changes no application runtime code.
+The next W07 production run exposed a second fixture race: it awaited one
+peer entering Run, then asserted the other peer before that peer received the
+authoritative phase. [PR #835](https://github.com/workbench-soft/workbench-soft.github.io/pull/835)
+synchronizes both peers for Run, Pause and Reset while preserving the original
+control, command-count, design and history assertions. Both earlier failed runs
+remain in the evidence rather than being counted as passes.
+
+Final deployed source: `d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7`.
+Its complete tree matches the final verified correction head `3dbacab589b93e3b68e2cb93631bc4902ec0a2ac`.
+The exact diff from the first release contains the two acceptance helpers and
+a behavior-equivalent browser-workflow cleanup that keeps it within 100 lines.
+Application source, dependency manifests and build configuration are unchanged.
+
+| Gate                                       | Successful evidence                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original feature Games and Pages           | [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615701), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615603)                                                                                                                                                                                               |
+| Original full editor and audio regressions | [Browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615739), [Chromium/Firefox/WebKit audio](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615696)                                                                                                                                                                     |
+| Native editor accessibility                | [Eight cases](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615592); product source remains identical in the final release                                                                                                                                                                                                                                |
+| Correction checks                          | [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47410837953), [full browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47410838096), [three audio engines](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47410838298)                                                                            |
+| Final phase-fixture checks                 | [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47413769089), [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47413769144), [browser](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47413769097), [audio](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47413769302) |
+| Actual final Games deployment              | [Deploy the games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415193749/job/145330334324)                                                                                                                                                                                                                                                                 |
+| Exact-source live tutorial                 | [W11 production](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415696013); live source matched before and after acceptance                                                                                                                                                                                                                                   |
+| Corrected live editor/history check        | [W07 production](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415695921); both peers synchronized before phase assertions                                                                                                                                                                                                                                   |
+| Corrected live physics check               | [W04 production](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415696061); actual scenarios passed with the corrected helper                                                                                                                                                                                                                                 |
+
+Games checks passed **2,792 tests / 459 files**, including **130 tutorial tests /
+19 files**, plus client/Worker types, strict lint, formatting, module limits,
+retained-heap gates and the production build. All 89 added or modified code/workflow
+files remain within 100 lines, including blank lines; no dependency was added.
+The broader browser regression assertions were preserved.
+
+Native acceptance passed 100%, 200% and 400% zoom, light/dark forced colors,
+increased contrast, reduced motion and native fullscreen. Its report contains
+zero failures and zero browser errors. Reviewed 200%/400% screenshots belong to
+the earlier, identical product source and retain that attribution in the evidence.
+
+The final live tutorial covers all eleven tasks, project preservation, cancellation,
+startup/storage failures, reload, resume and skipped/deleted prerequisite recovery.
+Responsive header controls pass viewport, pointer-hit, clipping and 44 px checks
+at 320 × 640, 390 × 844 and 667 × 375. The production artifact includes the exact
+source report and 16 masked screenshots; its downloaded digest was verified and
+the live layouts were reviewed. Invitation fields remain masked. Tutorial checks
+use Chromium desktop and mobile browser emulation. The report does not emit a
+global browser-error count; the main walkthrough separately asserts no page errors.
+
+The initial six-module JavaScript graph measures **160,604 gzip bytes**, versus
+159,176 at baseline `4d14b7e3b2ffe35b7d723935c1f47510c90267f3`: **+1,428 bytes
+(+0.8971%)**. First-visit welcome, Help or active practice additionally loads the
+**10,031-byte gzip** tutorial module. Observation is change-driven, with no polling
+or per-frame rendering/storage writes. The local 240-part pure-observer benchmark
+measured median **0.00068 ms** and p95 **0.00284 ms**, excluding DOM, storage,
+network, GPU and physical devices. These are scoped measurements, not a claim
+about physical-device latency.
+
+Final Worker version: `9c262e8b-d99f-4f5b-b93e-656213014e33`. Main Pages passed its path evaluation;
+its build/deployment were skipped because the application change did not affect
+the separate Pages site. Final production regression outcomes and both earlier
+failed runs are preserved in the
+[release evidence](../../docs/evidence/kinetic-tutorial-release-d46168e9.json).
+
+**Parent acceptance remains open.** P01 still requires the independent novice
+study (at least eight of ten unfamiliar participants finish without researcher
+help), first-mission timing and full landing acceptance. Other W11 progression
+and platform work, physical-device and spoken-screen-reader acceptance remain
+open. Guide EN/RU copy and automated accessibility checks do not establish
+application-wide localization or full WCAG conformance. See the
+[tutorial guide](../../apps/games/docs/kinetic-tutorial.md).

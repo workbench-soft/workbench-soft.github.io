@@ -1,6 +1,14 @@
 import { structure, type PartSpec } from './machine-materials.ts';
 
 export const HOIST_PARTS = {
+  reversibleWinch: {
+    ...structure('Reversible cable winch', 56, 56, '#a3cbbd', 0.45, 0.18, true),
+    category: 'Power',
+    signal: 'actuator',
+    winch: { speed: 60, force: 160, minimum: 70, payout: 180 },
+    detail:
+      'Connect one signal: high reels in, low pays out; disconnected holds the spool. Up to 180 px extra cable, capped at 480 px.',
+  } as PartSpec,
   lightWinch: {
     ...structure('Fast cable winch', 48, 48, '#e4b67d', 0.45, 0.18, true),
     category: 'Power',
