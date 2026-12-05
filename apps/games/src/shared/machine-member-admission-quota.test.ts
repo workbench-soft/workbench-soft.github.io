@@ -46,6 +46,20 @@ describe('Kinetic membership quota preflight', () => {
     expect(await members.roster()).toEqual([]);
   });
 
+  it('returns a retry-safe capacity response when concurrent enrollments race for the final slot', async () => {
+    const members = setup();
+    const peers = { sockets: () => [] };
+    const responses = await Promise.all(
+      Array.from({ length: 13 }, () => membershipResponse(request(), members, peers)),
+    );
+    expect(responses.filter((response) => response.status === 201)).toHaveLength(12);
+    const rejected = responses.filter((response) => response.status === 429);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0].headers.get('Cache-Control')).toBe('no-store');
+    expect(await rejected[0].text()).toBe('Room membership limit reached');
+    expect(await members.roster()).toHaveLength(12);
+  });
+
   it('applies the same per-member socket limit to private rooms', async () => {
     const members = setup();
     const owner = await members.issue('owner');

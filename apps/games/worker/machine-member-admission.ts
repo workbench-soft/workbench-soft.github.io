@@ -25,7 +25,14 @@ export async function membershipResponse(
   if ((await members.roster()).length >= MEMBER_LIMIT) {
     return new Response('Room membership limit reached', { status: 429, headers });
   }
-  const issued = await members.issue('editor');
+  let issued: Awaited<ReturnType<RoomMembers['issue']>>;
+  try {
+    issued = await members.issue('editor');
+  } catch (error) {
+    if (error instanceof Error && error.message === 'Kinetic room membership limit reached')
+      return new Response('Room membership limit reached', { status: 429, headers });
+    throw error;
+  }
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
   headers.set('Set-Cookie', memberCookieHeader(path, issued.token));
   return Response.json(issued.member, { headers, status: 201 });
