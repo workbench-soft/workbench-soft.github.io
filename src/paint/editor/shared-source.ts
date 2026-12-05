@@ -6,6 +6,7 @@ import { settleOpacity } from './document-raster.js';
 import { documentState } from './document-capture.js';
 import { refreshHistory } from './project-open.js';
 import { renderLayers } from './layer-presentation.js';
+import { reconcileSharedTool } from './shared-tool-recovery.js';
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { createShareSource } from '../engine/share-source.js';
 import { sharedSourceSummary, captureSharedSource } from '../engine/shared-source-capture.js';
@@ -56,6 +57,7 @@ export function initializeSharedSource() {
           held = false;
           shared.sharedHold = false;
           model.loadingProject = false;
+          reconcileSharedTool();
           refreshHistory();
           renderLayers();
           shared.sharedEditor.flush();

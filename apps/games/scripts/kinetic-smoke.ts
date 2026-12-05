@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { chromium } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
@@ -13,6 +12,7 @@ import { initialPlacementSmoke } from './kinetic-placement-smoke.ts';
 import { selectionSmoke } from './kinetic-selection-smoke.ts';
 import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
 import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
+import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
 import { campaignSmoke } from './kinetic-campaign-smoke.ts';
@@ -23,12 +23,16 @@ import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { runControlSmoke } from './kinetic-run-smoke.ts';
+import { runSharedPhaseSmoke } from './kinetic-run-shared-phase-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
+import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();
@@ -41,6 +45,7 @@ try {
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
   await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
@@ -49,15 +54,7 @@ try {
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
   const partId = await initialPlacementSmoke(a, b);
   await selectionSmoke(a, b, partId);
-  await a.locator('#play').click();
-  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
-  await b.locator('#pause').click();
-  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
-  assert.match(await a.locator('#play').innerText(), /Resume/);
-  await a.locator('#board').press('Space');
-  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
-  await a.locator('#reset').click();
-  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await runSharedPhaseSmoke(a, b);
   await toolbarSmoke(a, b);
   await editorSmoke(a, b);
   await circuitSmoke(a, b);

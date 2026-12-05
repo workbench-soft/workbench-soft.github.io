@@ -36,6 +36,7 @@ export async function groupRemoteSmoke(a: Page, b: Page, watches: GroupWatch[], 
   };
   assert.deepEqual(latest(watches[0]).design, expected, 'Only the peer change survives');
   assert.equal(watches[0].edits.length, baseline, 'The cancelled group never submits stale bases');
+  await b.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   await b.keyboard.press('ArrowLeft');
   await until(() => latest(watches[0]).rev === original.rev + 2, 'Peer restores the linked gear spacing');
   await peersAgree(watches);

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-04T18:40:08.241Z",
+  "baselineRevision": "4d14b7e3b2ffe35b7d723935c1f47510c90267f3",
+  "candidateBaseRevision": "4d14b7e3b2ffe35b7d723935c1f47510c90267f3",
+  "candidateRuntimeHashes": {
+    "public/paint/modules/upscale-tiles.js": "57b1960340c40fa68360391982f87f597365ac81dd5befc91042801ea484cc2d",
+    "public/paint/modules/upscale-attempts.js": "77aa875f621d4928c093a37c979b19a0c4469b4de4e03c10bd5ca9c1298ba1f1",
+    "public/paint/modules/upscale-tile-plan.js": "b9d53254d4629f0d14c1068501cb769e2f9360302e79828a1a30853b0b2cfaea",
+    "public/paint/modules/upscale-tile-input.js": "840451bb40cb9b9dd178276e79ea7aaecda65597cd544b4dd679f492f37988ac",
+    "public/paint/modules/upscale-tile-output.js": "e6f7beec24ef8679349c9f75a184d70e9b114fabf917e345ad114f52c86583a2",
+    "public/paint/modules/upscale-plan.js": "9b2d3ecaf941fcc7e4ad7c02c89fb12a44340d00c1ca7b47d0b7d9fe2f178189",
+    "public/paint/modules/upscale-alpha.js": "de40c28aedc4a07f50dfd579fd4d5ab7b648d26608f9235bb8a6a90f46f1385c"
+  },
+  "command": "node --expose-gc scripts/paint-upscale-benchmark.mjs",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 9,
+    "explicitGcBetweenSamples": true
+  },
+  "methodology": "3 alternating baseline/candidate samples after two full-case warmups per variant. Timings include deterministic nearest4x Float32 inference and tile processing; exclude fixture generation, input cloning, GC, and hashing.",
+  "limits": "Deterministic raster/resource evidence only; no neural quality, inference latency, process RSS, backend allocation, GPU, or VRAM claims. The 32 MiB cap covers reusable RGB input and one native4x RGB output tensor, excluding model/runtime, source/alpha preparation and final RGBA raster.",
+  "samplesPerVariant": 3,
+  "tileWorkingSetLimitBytes": 33554432,
+  "cases": [
+    {
+      "name": "opaque-tiled",
+      "width": 768,
+      "height": 512,
+      "scale": 2,
+      "tile": 192,
+      "pad": 24,
+      "transparent": false,
+      "baseline": {
+        "medianMs": 188.598,
+        "samplesMs": [313.123, 188.598, 95.78],
+        "sha256": "e991dbf006ee8f514ab35c138b058fba4a1bc3f1a7b11fa27631395fda07cb6f",
+        "outputBytes": 6291456,
+        "tiles": 12,
+        "allocation": {
+          "count": 12,
+          "cumulativeBytes": 6653952,
+          "maxInputBytes": 691200,
+          "maxPredictionBytes": 11059200,
+          "maxWorkingSetBytes": 11750400
+        }
+      },
+      "candidate": {
+        "medianMs": 116.537,
+        "samplesMs": [118.245, 107.519, 116.537],
+        "sha256": "e991dbf006ee8f514ab35c138b058fba4a1bc3f1a7b11fa27631395fda07cb6f",
+        "outputBytes": 6291456,
+        "tiles": 12,
+        "allocation": {
+          "count": 1,
+          "cumulativeBytes": 691200,
+          "maxInputBytes": 691200,
+          "maxPredictionBytes": 11059200,
+          "maxWorkingSetBytes": 11750400
+        }
+      },
+      "pixelParity": true,
+      "medianChangePercent": -38.209,
+      "inputAllocationBytesReductionPercent": 89.612
+    },
+    {
+      "name": "transparent-odd-edges",
+      "width": 513,
+      "height": 385,
+      "scale": 4,
+      "tile": 192,
+      "pad": 24,
+      "transparent": true,
+      "baseline": {
+        "medianMs": 251.053,
+        "samplesMs": [265, 250.687, 251.053],
+        "sha256": "2acd8ce738e5ba869eedabda8d9ca4b82d72a2689cfcdfe72a332d41d40bb7f9",
+        "outputBytes": 12640320,
+        "tiles": 9,
+        "allocation": {
+          "count": 9,
+          "cumulativeBytes": 3347064,
+          "maxInputBytes": 624960,
+          "maxPredictionBytes": 9999360,
+          "maxWorkingSetBytes": 10624320
+        }
+      },
+      "candidate": {
+        "medianMs": 133.617,
+        "samplesMs": [134.537, 121.308, 133.617],
+        "sha256": "2acd8ce738e5ba869eedabda8d9ca4b82d72a2689cfcdfe72a332d41d40bb7f9",
+        "outputBytes": 12640320,
+        "tiles": 9,
+        "allocation": {
+          "count": 1,
+          "cumulativeBytes": 624960,
+          "maxInputBytes": 624960,
+          "maxPredictionBytes": 9999360,
+          "maxWorkingSetBytes": 10624320
+        }
+      },
+      "pixelParity": true,
+      "medianChangePercent": -46.777,
+      "inputAllocationBytesReductionPercent": 81.328
+    },
+    {
+      "name": "maximum-24mp-export",
+      "width": 1000,
+      "height": 1500,
+      "scale": 4,
+      "tile": 192,
+      "pad": 24,
+      "transparent": false,
+      "baseline": {
+        "medianMs": 817.347,
+        "samplesMs": [849.274, 800.17, 817.347],
+        "sha256": "12bb61f0dffdce0c31a7128b78d2d5548feff7779c7f116aa201b6c5cd55369c",
+        "outputBytes": 96000000,
+        "tiles": 48,
+        "allocation": {
+          "count": 48,
+          "cumulativeBytes": 27319680,
+          "maxInputBytes": 691200,
+          "maxPredictionBytes": 11059200,
+          "maxWorkingSetBytes": 11750400
+        }
+      },
+      "candidate": {
+        "medianMs": 659.231,
+        "samplesMs": [659.231, 679.393, 567.936],
+        "sha256": "12bb61f0dffdce0c31a7128b78d2d5548feff7779c7f116aa201b6c5cd55369c",
+        "outputBytes": 96000000,
+        "tiles": 48,
+        "allocation": {
+          "count": 1,
+          "cumulativeBytes": 691200,
+          "maxInputBytes": 691200,
+          "maxPredictionBytes": 11059200,
+          "maxWorkingSetBytes": 11750400
+        }
+      },
+      "pixelParity": true,
+      "medianChangePercent": -19.345,
+      "inputAllocationBytesReductionPercent": 97.47
+    }
+  ]
+}

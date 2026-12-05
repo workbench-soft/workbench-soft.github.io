@@ -1,0 +1,1578 @@
+{
+  "schemaVersion": 1,
+  "status": "VERIFIED: guided-practice software and supported automated acceptance",
+  "requirements": ["P01", "W11"],
+  "scope": "Resumable guided practice: eleven real editor tasks in a separate private sandbox; not full W11/P01 acceptance.",
+  "parentIssue": {
+    "url": "https://github.com/workbench-soft/workbench-soft.github.io/issues/389",
+    "status": "OPEN / PARTIAL"
+  },
+  "source": {
+    "releaseSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+    "releaseTree": "4f46794f9da371f0ba55d65a19975a845f784abf",
+    "verifiedPrHead": "3dbacab589b93e3b68e2cb93631bc4902ec0a2ac",
+    "testedSyntheticMerge": "a534cff7eb43184802596bfa33016fc6cd66663b",
+    "testedBase": "90a2021b223718465d940b0698ea7de0f36ef624",
+    "releaseTreeMatchesVerifiedHead": true,
+    "runtimeSourceTree": "94251e9bea2b3ddfbaf64b0352999871aedc59b4",
+    "runtimeSourceMatchesInitialFeatureRelease": true,
+    "changedPathsSinceInitialFeatureRelease": [
+      ".github/workflows/kinetic-browser.yml",
+      "apps/games/scripts/kinetic-history-phase-smoke.ts",
+      "apps/games/scripts/kinetic-tutorial-dismiss.ts"
+    ],
+    "browserWorkflowChange": "Parsed YAML remains identical after removing an exact smoke-script path already covered by kinetic-*.ts; two single-property mappings use flow form."
+  },
+  "implementation": {
+    "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/831",
+    "verifiedPrHead": "1eddf1cd56f85f78c777e1fe8e37473c227914c0",
+    "testedSyntheticMerge": "db0c4bfa7174c151d9f80c3629bf1165f7baba08",
+    "testedBase": "2d6bd8b06fc4c4cc7a5515dda215cba02702448b",
+    "checks": {
+      "games": {
+        "run": 47408615701,
+        "status": "success",
+        "gamesJob": 145305799383,
+        "edgeJob": 145305799288
+      },
+      "pages": {
+        "run": 47408615603,
+        "status": "success"
+      },
+      "audio": {
+        "run": 47408615696,
+        "status": "success",
+        "engines": ["chromium", "firefox", "webkit"]
+      },
+      "productionSwitchRegression": {
+        "run": 47408615699,
+        "status": "success",
+        "scope": "Existing switch smoke; not W11 deployment or tutorial production evidence."
+      },
+      "siteLint": {
+        "run": 47408615701,
+        "job": 145305798778,
+        "status": "success",
+        "checks": ["markdownlint", "actionlint", "shellcheck", "oxlint --deny-warnings", "oxfmt --check"]
+      },
+      "nativeAccessibility": {
+        "run": 47408615592,
+        "job": 145305797439,
+        "status": "success"
+      },
+      "browser": {
+        "run": 47408615739,
+        "status": "success",
+        "job": 145305798204
+      }
+    }
+  },
+  "deliveryCorrections": [
+    {
+      "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/834",
+      "head": "c566c5823971dd3ab558d6782a58ea65f8b05322",
+      "tree": "cc28c7f3027597e90a14a1b8075691d13e095a0c",
+      "base": "4f9de77b1489b203f469bb339127599a0cc10192",
+      "reason": "Initial W04 production acceptance sampled focus before the native dialog queued close event restored it.",
+      "failure": {
+        "run": 47410282171,
+        "job": 145311642060,
+        "path": "apps/games/scripts/kinetic-tutorial-dismiss.ts",
+        "line": 13,
+        "assertion": "Help is document.activeElement"
+      },
+      "change": "Await Help focus after welcome becomes hidden; retain existing URL and focus assertions, with no arbitrary sleep.",
+      "changedPaths": ["apps/games/scripts/kinetic-tutorial-dismiss.ts"],
+      "productSourceUnchanged": true,
+      "comparison": "git diff initial release..fix head contains only the shared browser acceptance helper; all runtime, build input and workflow paths are unchanged.",
+      "localChecks": ["focused strict lint", "focused formatting", "git diff --check"],
+      "status": "merged; final production acceptance passed",
+      "ci": {
+        "games": {
+          "run": 47410837953,
+          "status": "success",
+          "gamesJob": 145313590188,
+          "edgeJob": 145313590334,
+          "siteLintJob": 145313589870
+        },
+        "audio": {
+          "run": 47410838298,
+          "status": "success",
+          "engines": ["chromium", "firefox", "webkit"]
+        },
+        "browser": {
+          "run": 47410838096,
+          "status": "success",
+          "job": 145313588264,
+          "testedMerge": "2704dea5b6fcf2ee12c02c16cd7c29b813831542",
+          "tutorialPassedAt": "2026-12-04T19:42:09.6724683Z",
+          "fullSuitePassedAt": "2026-12-04T19:47:11.5505862Z"
+        }
+      },
+      "releaseSha": "90a2021b223718465d940b0698ea7de0f36ef624",
+      "releaseTree": "cc28c7f3027597e90a14a1b8075691d13e095a0c",
+      "releaseChangedPaths": ["apps/games/scripts/kinetic-tutorial-dismiss.ts"],
+      "runtimeSourceTree": "94251e9bea2b3ddfbaf64b0352999871aedc59b4",
+      "runtimeSourceTreeMatchesInitialRelease": true,
+      "productionVerification": {
+        "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+        "run": 47415696061,
+        "job": 145330691488,
+        "conclusion": "success"
+      }
+    },
+    {
+      "base": "90a2021b223718465d940b0698ea7de0f36ef624",
+      "reason": "History acceptance waits for client b to render RUNNING, then asserts client a disabled controls before a receives the same authoritative state.",
+      "failure": {
+        "run": 47412452494,
+        "job": 145319375961,
+        "path": "apps/games/scripts/kinetic-history-phase-smoke.ts",
+        "line": 27,
+        "assertion": "history-undo is disabled",
+        "clientAObservedPhase": "edit",
+        "clientBObservedPhase": "running",
+        "rejectedCommands": []
+      },
+      "change": "Synchronize both clients at Run, Pause and Reset before retaining original disabled-control, command-count, design and history assertions.",
+      "productSourceUnchanged": true,
+      "status": "merged; final production acceptance passed",
+      "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/835",
+      "head": "3dbacab589b93e3b68e2cb93631bc4902ec0a2ac",
+      "tree": "4f46794f9da371f0ba55d65a19975a845f784abf",
+      "changedPaths": [".github/workflows/kinetic-browser.yml", "apps/games/scripts/kinetic-history-phase-smoke.ts"],
+      "localChecks": ["focused strict lint", "focused formatting", "git diff --check"],
+      "fileLines": 74,
+      "workflowBudget": {
+        "path": ".github/workflows/kinetic-browser.yml",
+        "lines": 100,
+        "behavior": "parsed YAML identical after removing an exact smoke-script path already covered by kinetic-*.ts"
+      },
+      "ci": {
+        "games": {
+          "run": 47413769089,
+          "status": "success"
+        },
+        "pages": {
+          "run": 47413769144,
+          "status": "success"
+        },
+        "browser": {
+          "run": 47413769097,
+          "status": "success",
+          "job": 145323958856,
+          "testedMerge": "a534cff7eb43184802596bfa33016fc6cd66663b",
+          "historyPassedAt": "2026-12-04T20:01:11.3107506Z",
+          "fullSuitePassedAt": "2026-12-04T20:04:56.4587740Z"
+        },
+        "audio": {
+          "run": 47413769302,
+          "status": "success"
+        }
+      },
+      "releaseSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+      "releaseTree": "4f46794f9da371f0ba55d65a19975a845f784abf",
+      "runtimeSourceTree": "94251e9bea2b3ddfbaf64b0352999871aedc59b4",
+      "releaseChangedPathsFromInitial": [
+        ".github/workflows/kinetic-browser.yml",
+        "apps/games/scripts/kinetic-history-phase-smoke.ts",
+        "apps/games/scripts/kinetic-tutorial-dismiss.ts"
+      ],
+      "productionVerification": {
+        "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+        "run": 47415695921,
+        "job": 145330750952,
+        "conclusion": "success"
+      }
+    }
+  ],
+  "codeFileBudget": {
+    "check": "kinetic-w11-code-file-line-budget",
+    "checkedAt": "2026-12-04T19:59:19.238441+00:00",
+    "baseSha": "2d6bd8b06fc4c4cc7a5515dda215cba02702448b",
+    "sourceSha": "3dbacab589b93e3b68e2cb93631bc4902ec0a2ac",
+    "sourceTree": "4f46794f9da371f0ba55d65a19975a845f784abf",
+    "measurement": "Full physical line count, including blank lines; files read from workspace and byte-compared with source commit",
+    "workspaceMatchesSource": true,
+    "lineLimit": 100,
+    "changedPaths": 93,
+    "excludedDocumentationAndEvidence": [
+      "CHANGELOG.md",
+      "apps/games/docs/evidence/kinetic-tutorial-local.json",
+      "apps/games/docs/kinetic-tutorial.md",
+      "specs/kinetic-studio/11-task-register.md"
+    ],
+    "codeFiles": 89,
+    "addedFiles": 72,
+    "modifiedFiles": 17,
+    "maxLines": 100,
+    "maxAddedLines": 96,
+    "categories": {
+      "componentsAndPages": {
+        "files": 9,
+        "added": 5,
+        "modified": 4,
+        "maxLines": 99
+      },
+      "scripts": {
+        "files": 19,
+        "added": 13,
+        "modified": 6,
+        "maxLines": 100
+      },
+      "sourceModules": {
+        "files": 33,
+        "added": 29,
+        "modified": 4,
+        "maxLines": 96
+      },
+      "styles": {
+        "files": 6,
+        "added": 5,
+        "modified": 1,
+        "maxLines": 76
+      },
+      "tests": {
+        "files": 20,
+        "added": 19,
+        "modified": 1,
+        "maxLines": 98
+      },
+      "workflows": {
+        "files": 2,
+        "added": 1,
+        "modified": 1,
+        "maxLines": 100
+      }
+    },
+    "atLimit": [
+      {
+        "path": ".github/workflows/kinetic-browser.yml",
+        "lines": 100,
+        "baseLines": 95
+      },
+      {
+        "path": "apps/games/scripts/kinetic-smoke.ts",
+        "lines": 100,
+        "baseLines": 96
+      }
+    ],
+    "violations": [],
+    "preexistingOversizedModifiedFiles": [],
+    "checkedFilesManifestSha256": "dec82c9a76400216b388e21db9f6e476874a10fdec32b57ff391a440e94b3fbe",
+    "passed": true
+  },
+  "testsAndBuild": {
+    "testFiles": 459,
+    "tests": 2792,
+    "tutorialFiles": 19,
+    "tutorialTests": 130,
+    "passed": [
+      "client TypeScript",
+      "Worker TypeScript",
+      "strict lint",
+      "formatting",
+      "module architecture limits",
+      "production build",
+      "retained-heap gates"
+    ],
+    "scope": "Local and original-feature counts retain their source attribution. The final deployed-source hosted check independently confirms 2,792 tests across 459 files. Deployment is evidenced separately by the successful Deploy the games step.",
+    "localEvidenceBaseCommit": "2ea09adc4a32590459c320e83901e24cb69d7682",
+    "localEvidenceSourceState": "Uncommitted implementation; served built assets compared byte for byte with dist",
+    "localEvidenceProvenanceNote": "Local source identity is a base commit plus implementation state, not a claim of a clean build of that commit. Final-head hosted Games independently confirms the listed test counts.",
+    "originalFeatureHostedConfirmation": {
+      "run": 47408615701,
+      "job": 145305799383,
+      "tests": 2792,
+      "testFiles": 459,
+      "tutorialTests": 130,
+      "tutorialFiles": 19,
+      "sourceHead": "1eddf1cd56f85f78c777e1fe8e37473c227914c0",
+      "testedSyntheticMerge": "db0c4bfa7174c151d9f80c3629bf1165f7baba08"
+    },
+    "deployedSourceHostedConfirmation": {
+      "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+      "run": 47415193749,
+      "job": 145329159913,
+      "tests": 2792,
+      "testFiles": 459,
+      "conclusion": "success",
+      "logCompletedAt": "2026-12-04T20:08:39.7476555Z"
+    }
+  },
+  "nativeAccessibility": {
+    "sourceSha": "db0c4bfa7174c151d9f80c3629bf1165f7baba08",
+    "browser": "159.0.8154.6",
+    "passed": [
+      "native-100",
+      "native-200",
+      "native-400",
+      "forced-colors-light",
+      "forced-colors-dark",
+      "increased-contrast",
+      "reduced-motion",
+      "native-fullscreen"
+    ],
+    "failures": [],
+    "browserErrors": [],
+    "artifact": {
+      "id": 15880168246,
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47408615592/artifacts/15880168246",
+      "sha256": "aabaa0629fa8517413858b711e5d1dbeaf2cbe77ca63c8ee56e8ae7f27d8fdbc",
+      "downloadDigestVerified": true
+    },
+    "reviewedScreenshots": [],
+    "screenshotFinding": "Final native report and downloaded digest verified; reviewedNativeAccessibility records earlier screenshots of the identical product source.",
+    "targetSize": "All eight final native acceptance cases passed.",
+    "limits": [
+      "Automated native zoom and Axe do not establish physical-device or spoken-screen-reader acceptance.",
+      "Private Manage layout is validated separately by tutorial browser checks; this native fixture uses Share."
+    ]
+  },
+  "reviewedNativeAccessibility": {
+    "sourceSha": "f27c9ab2c0bfef90c48ddf45b088b974e80aea24",
+    "browser": "159.0.8154.6",
+    "passed": [
+      "native-100",
+      "native-200",
+      "native-400",
+      "forced-colors-light",
+      "forced-colors-dark",
+      "increased-contrast",
+      "reduced-motion",
+      "native-fullscreen"
+    ],
+    "failures": [],
+    "browserErrors": [],
+    "artifact": {
+      "id": 15880148001,
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47406260999/artifacts/15880148001",
+      "sha256": "1c7e84fe459670685c0448b1dec60f8682dad03f340f401637cb5528e5abe665",
+      "downloadDigestVerified": true
+    },
+    "reviewedScreenshots": ["native-200-inspector.png", "native-400-inspector.png"],
+    "screenshotFinding": "No Mission/Campaign/Help/Share overlap. At 200% the selected Free workshop value is fully visible; at 400% it is truncated in a usable dropdown. Native fixtures are public rooms.",
+    "targetSize": "Passed in native-200 inspector, native-400 inspector and native-400 library reports.",
+    "limits": [
+      "Automated native zoom and Axe do not establish physical-device or spoken-screen-reader acceptance.",
+      "Private Manage layout is validated separately by tutorial browser checks; this native fixture uses Share."
+    ]
+  },
+  "historicalFeatureObjectEquivalence": {
+    "commits": [
+      "a0b45ea513bdafdc0afcd73f47cbf5cab7b916a5",
+      "1eddf1cd56f85f78c777e1fe8e37473c227914c0",
+      "4f9de77b1489b203f469bb339127599a0cc10192"
+    ],
+    "appsGamesTree": "278414f6da929f6b063cf1b6d0f1ae25e0283210",
+    "kineticBrowserWorkflowBlob": "e458ba9639f92a48dd65c9660c96530f486d0794",
+    "kineticW11ProductionWorkflowBlob": "3f97cbbd2ff801c82fb303b316f3f1e443a56699",
+    "finalHeadAndMergeRootTree": "b84da7842a31511a2208625720beb5be4717f788",
+    "verifiedBy": "git rev-parse commit:path for each listed commit; git root tree comparison for final head and merge",
+    "scope": "Carries a0 source measurements and reviewed screenshots without implying later archives were visually reviewed."
+  },
+  "performance": {
+    "initialJavaScript": {
+      "source": "a0b45ea513bdafdc0afcd73f47cbf5cab7b916a5",
+      "baselineSource": "4d14b7e3b2ffe35b7d723935c1f47510c90267f3",
+      "moduleCount": 6,
+      "baselineRawBytes": 580081,
+      "baselineGzipBytes": 159176,
+      "rawBytes": 584112,
+      "gzipBytes": 160604,
+      "deltaRawBytes": 4031,
+      "deltaGzipBytes": 1428,
+      "deltaGzipPercent": 0.8971201688696788,
+      "lazyTutorial": [
+        {
+          "file": "_astro/tutorial-ui.B4zf0_z3.js",
+          "raw": 29327,
+          "gzip": 10031
+        }
+      ],
+      "scope": "Matched local build measurement of the initial six-module JavaScript graph; deferred tutorial measured separately. Not a physical-device latency measurement.",
+      "equivalentReleasedSource": "4f9de77b1489b203f469bb339127599a0cc10192",
+      "equivalenceEvidence": "historicalFeatureObjectEquivalence plus source.runtimeSourceMatchesInitialFeatureRelease and the exact changed path list"
+    },
+    "observerBenchmark": {
+      "runtime": "v24.22.3",
+      "platform": "linux",
+      "arch": "x64",
+      "parts": 240,
+      "samples": 80,
+      "batch": 1000,
+      "warmup": 10000,
+      "results": [
+        {
+          "state": "active unchanged debug task",
+          "medianMs": 0.0006756190000000117,
+          "p95Ms": 0.00283670699999999
+        },
+        {
+          "state": "closed",
+          "medianMs": 1.5512999999998555e-5,
+          "p95Ms": 1.7016000000012354e-5
+        }
+      ],
+      "scope": "Pure Node observer including identity assertion; excludes storage, DOM, network, GPU and physical devices.",
+      "attribution": "Local implementation-stage Node benchmark, not production or physical-device latency."
+    }
+  },
+  "defaults": {
+    "practice": "new private guest workshop, separate from the current project",
+    "language": "saved selection, otherwise Russian for a Russian browser language and English otherwise",
+    "soundAndView": "existing preferences retained",
+    "advancement": "explicit Next after a real successful action; Skip remains distinct",
+    "persistence": "local storage with session fallback and explicit storage failure feedback"
+  },
+  "previousReleases": [
+    {
+      "sourceSha": "4f9de77b1489b203f469bb339127599a0cc10192",
+      "deployment": {
+        "status": "success",
+        "run": 47409889337,
+        "job": 145311307428,
+        "actualDeployStepConclusion": "success",
+        "workerVersion": "9a15d728-4631-4a43-a322-221159ae8227",
+        "sourceSha": "4f9de77b1489b203f469bb339127599a0cc10192",
+        "buildGamesStepConclusion": "success",
+        "deployedAt": "2026-12-04T19:37:42Z",
+        "host": "games.workbench-soft.com",
+        "edgeSteps": "skipped"
+      },
+      "tutorial": {
+        "run": 47410282164,
+        "job": 145311700928,
+        "deploymentRun": 47409889337,
+        "deploymentValidationJob": 145311641890,
+        "conclusion": "success",
+        "report": {
+          "check": "kinetic-w11-production",
+          "sourceSha": "4f9de77b1489b203f469bb339127599a0cc10192",
+          "origin": "https://games.workbench-soft.com",
+          "checkedAt": "2026-12-04T19:38:59.142Z",
+          "durationMs": 27101,
+          "passed": [
+            "eleven tasks through real editor controls and authoritative state",
+            "isolated practice workshop and exact preservation of the original design",
+            "startup failure, cancellation and a single pending request",
+            "stopped tutorial resume within and across workshops",
+            "explicit skipping, progress reload and recovery from missing task prerequisites",
+            "local quota fallback and no navigation when both progress stores fail",
+            "keyboard focus, reduced motion, forced colours and responsive WCAG checks",
+            "exact deployed source identity before and after acceptance"
+          ],
+          "devices": ["Chromium desktop", "Chromium mobile browser emulation"]
+        },
+        "releaseIdentityAssertions": {
+          "before": true,
+          "after": true,
+          "method": "verifyProductionRelease asserts HTTP200 and exact JSON {schemaVersion:1,commit:sourceSha} using a fresh probe and cache:no-store; called before tutorial and after tutorial"
+        },
+        "reportSha256": "51412c92a300243882b8a603e901550820ffe706b66e8954dd2e7e6d1c25e73b",
+        "artifact": {
+          "id": 15881881553,
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47410282164/artifacts/15881881553",
+          "bytes": 2687487,
+          "digest": "sha256:542e8760397068189ed34893decd8c730586f047843591170f634899037c787f",
+          "downloadDigestVerified": true,
+          "expiresAt": "2026-12-18T19:38:59Z"
+        },
+        "screenshotCount": 16,
+        "reviewedScreenshots": [
+          "welcome-390x844",
+          "guide-320x640",
+          "guide-390x844",
+          "guide-667x375",
+          "invitation",
+          "completed",
+          "cross-workshop-resume",
+          "forced-colors-320",
+          "session-only-reload",
+          "skipped-prerequisite-recovery",
+          "startup-error",
+          "storage-refusal"
+        ],
+        "visualFinding": "Responsive headers and guide controls fit; invitation input fully masked in invitation/completion; recovery and error states render coherently. Smallest portrait guide is deliberately scrolled to action controls.",
+        "limits": [
+          "Chromium desktop and mobile browser emulation, not physical mobile-device coverage",
+          "The report emits no global failures/browserErrors arrays; the main walkthrough separately asserts no pageerror events."
+        ]
+      },
+      "regressions": [
+        {
+          "run": 47410282189,
+          "name": "Kinetic W03 mechanical production smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "deploymentValidationJob": 145311641830,
+          "acceptanceJob": 145311701762
+        },
+        {
+          "run": 47410282059,
+          "name": "Kinetic audio production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 47410282172,
+          "name": "Kinetic W07 editor production smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 47410282171,
+          "name": "Kinetic W04 production acceptance",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "run": 47410282137,
+          "name": "Kinetic Generator V2 corpus",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 47410282083,
+          "name": "Kinetic campaign production smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 47410282157,
+          "name": "Kinetic Generator V2 production smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "run": 47410282161,
+          "name": "Kinetic W10 storage production smoke",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "failure": {
+        "run": 47410282171,
+        "job": 145311642060,
+        "path": "apps/games/scripts/kinetic-tutorial-dismiss.ts",
+        "line": 13,
+        "assertion": "Help is document.activeElement"
+      },
+      "correctedByPullRequest": 834
+    },
+    {
+      "sourceSha": "90a2021b223718465d940b0698ea7de0f36ef624",
+      "deployment": {
+        "sourceSha": "90a2021b223718465d940b0698ea7de0f36ef624",
+        "tree": "cc28c7f3027597e90a14a1b8075691d13e095a0c",
+        "status": "success",
+        "run": 47412098513,
+        "job": 145318912644,
+        "buildGamesStepConclusion": "success",
+        "actualDeployStepConclusion": "success",
+        "deployedAt": "2026-12-04T19:50:23Z",
+        "host": "games.workbench-soft.com",
+        "workerVersion": "566b84aa-347d-450d-8ffe-62bd0a750202",
+        "upload": {
+          "newFiles": 1,
+          "alreadyUploadedFiles": 56
+        },
+        "checks": {
+          "job": 145318179279,
+          "testFiles": 459,
+          "tests": 2792,
+          "conclusion": "success"
+        },
+        "evidence": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47412098513/job/145318912644"
+      },
+      "tutorial": {
+        "run": 47412452617,
+        "job": 145319364734,
+        "deploymentRun": 47412098513,
+        "deploymentValidationJob": 145319296619,
+        "conclusion": "success",
+        "report": {
+          "check": "kinetic-w11-production",
+          "sourceSha": "90a2021b223718465d940b0698ea7de0f36ef624",
+          "origin": "https://games.workbench-soft.com",
+          "checkedAt": "2026-12-04T19:51:45.606Z",
+          "durationMs": 27597,
+          "passed": [
+            "eleven tasks through real editor controls and authoritative state",
+            "isolated practice workshop and exact preservation of the original design",
+            "startup failure, cancellation and a single pending request",
+            "stopped tutorial resume within and across workshops",
+            "explicit skipping, progress reload and recovery from missing task prerequisites",
+            "local quota fallback and no navigation when both progress stores fail",
+            "keyboard focus, reduced motion, forced colours and responsive WCAG checks",
+            "exact deployed source identity before and after acceptance"
+          ],
+          "devices": ["Chromium desktop", "Chromium mobile browser emulation"]
+        },
+        "releaseIdentityAssertions": {
+          "before": true,
+          "after": true,
+          "method": "verifyProductionRelease asserts HTTP200 and exact JSON {schemaVersion:1,commit:sourceSha} using a fresh probe and cache:no-store; called before tutorial and after tutorial"
+        },
+        "reportSha256": "f38298697675b465c05b9e367f1ba1b546cc46c9e4e3ac1b4ced30eef7da73aa",
+        "artifact": {
+          "id": 15880864262,
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47412452617/artifacts/15880864262",
+          "bytes": 2687313,
+          "digest": "sha256:d45d345d5387fa885ef277e5da808260ca377fb5f3398b7f931755efae27a24d",
+          "downloadDigestVerified": true,
+          "expiresAt": "2026-12-18T19:51:45Z"
+        },
+        "screenshotCount": 16,
+        "reviewedScreenshots": [
+          "welcome-390x844",
+          "guide-320x640",
+          "guide-390x844",
+          "guide-667x375",
+          "invitation",
+          "completed",
+          "cross-workshop-resume",
+          "forced-colors-320",
+          "session-only-reload",
+          "skipped-prerequisite-recovery",
+          "startup-error",
+          "storage-refusal"
+        ],
+        "visualFinding": "Responsive headers and guide controls fit; invitation input fully masked in invitation/completion; recovery and error states render coherently. Smallest portrait guide is deliberately scrolled to action controls.",
+        "limits": [
+          "Chromium desktop and mobile browser emulation, not physical mobile-device coverage",
+          "The report emits no global failures/browserErrors arrays; the main walkthrough separately asserts no pageerror events."
+        ]
+      },
+      "regressions": [
+        {
+          "run": 47412452494,
+          "name": "Kinetic W07 editor production smoke",
+          "status": "completed",
+          "conclusion": "failure",
+          "jobs": [
+            {
+              "id": 145319295528,
+              "name": "deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify successful deployment and select its exact source",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319375961,
+              "name": "production-w07",
+              "status": "completed",
+              "conclusion": "failure",
+              "steps": [
+                {
+                  "name": "Verify W07 editing and camera on the exact deployed release",
+                  "conclusion": "failure",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve W07 browser evidence",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452436,
+          "name": "Kinetic W04 production acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319294695,
+              "name": "production",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify W04 on the deployed Games Worker",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve visual acceptance evidence",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452453,
+          "name": "Kinetic W03 mechanical production smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319294812,
+              "name": "deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify successful deployment and select its exact source",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319360902,
+              "name": "production-w03",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify friction clutches on the exact deployed release",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve W03 browser evidence",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452374,
+          "name": "Kinetic W10 storage production smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319295087,
+              "name": "deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Select the successfully deployed Games source",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319357570,
+              "name": "production-w10",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify local projects and recovery on the deployed release",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452641,
+          "name": "Kinetic Generator V2 production smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319297642,
+              "name": "deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify successful deployment and select its exact source",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319386947,
+              "name": "production-v2",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify a fresh production V2 room with two browser clients",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve production V2 browser view",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452515,
+          "name": "Kinetic campaign production smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319295177,
+              "name": "campaign",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Record exact release commit",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Verify the deployed campaign in a disposable workshop",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Upload production screenshots and release evidence",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452652,
+          "name": "Kinetic Generator V2 corpus",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319296122,
+              "name": "corpus",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify 1000 stratified seeds with authoritative physics",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve seed and replay diagnostics",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run": 47412452681,
+          "name": "Kinetic audio production",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 145319296285,
+              "name": "deployment",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Verify the exact Games deployment and successful deploy step",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319375449,
+              "name": "audio (webkit)",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Prepare and verify silent native audio output",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Verify the deployed release in the selected browser",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve production audio measurements and screenshots",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319375518,
+              "name": "audio (chromium)",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Prepare and verify silent native audio output",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Verify the deployed release in the selected browser",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve production audio measurements and screenshots",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": 145319375525,
+              "name": "audio (firefox)",
+              "status": "completed",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Prepare and verify silent native audio output",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Verify the deployed release in the selected browser",
+                  "conclusion": "success",
+                  "status": "completed"
+                },
+                {
+                  "name": "Preserve production audio measurements and screenshots",
+                  "conclusion": "success",
+                  "status": "completed"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "w04": {
+        "run": 47412452436,
+        "job": 145319294695,
+        "checkoutSource": "90a2021b223718465d940b0698ea7de0f36ef624",
+        "status": "success",
+        "acceptanceStep": {
+          "name": "Verify W04 on the deployed Games Worker",
+          "conclusion": "success"
+        },
+        "logEvidence": [
+          "2026-12-04T19:50:36.9587174Z HEAD is now at 90a2021 test(kinetic): await Help focus after tutorial dismissal (#834)",
+          "2026-12-04T19:51:21.4747139Z W04 production acceptance passed: live switches, pneumatic force, vent/return, permissions, reconnect, reset and pulse button."
+        ],
+        "artifact": {
+          "id": 15882911529,
+          "name": "kinetic-w04-production",
+          "size_in_bytes": 632323,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15882911529",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15882911529/zip",
+          "expired": false,
+          "created_at": "2026-12-04T19:51:22Z",
+          "expires_at": "2026-12-11T19:51:21Z",
+          "updated_at": "2026-12-04T19:51:22Z",
+          "digest": "sha256:9bfd72a584d2e74a1fcdb273feaa58e17404a1b88fc9af75604aca158c8bfe1e",
+          "workflow_run": {
+            "id": 47412452436,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "90a2021b223718465d940b0698ea7de0f36ef624"
+          },
+          "downloadDigestVerified": false
+        },
+        "scope": "The corrected checkout actually executed the welcome-dismiss helper and full W04 scenarios; this runner does not assert a before/after live release marker. Exact live-source identity is verified separately by W11 and the other source-guarded production suites."
+      },
+      "failure": {
+        "run": 47412452494,
+        "job": 145319375961,
+        "path": "apps/games/scripts/kinetic-history-phase-smoke.ts",
+        "line": 27,
+        "assertion": "history-undo is disabled",
+        "clientAObservedPhase": "edit",
+        "clientBObservedPhase": "running",
+        "rejectedCommands": []
+      },
+      "correctedByPullRequest": 835
+    }
+  ],
+  "finalRelease": {
+    "status": "verified",
+    "deployment": {
+      "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+      "tree": "4f46794f9da371f0ba55d65a19975a845f784abf",
+      "status": "success",
+      "run": 47415193749,
+      "job": 145330334324,
+      "buildGamesStepConclusion": "success",
+      "actualDeployStepConclusion": "success",
+      "deployedAt": "2026-12-04T20:09:24Z",
+      "host": "games.workbench-soft.com",
+      "workerVersion": "9c262e8b-d99f-4f5b-b93e-656213014e33",
+      "upload": {
+        "newFiles": 1,
+        "alreadyUploadedFiles": 56
+      },
+      "checks": {
+        "job": 145329159913,
+        "testFiles": 459,
+        "tests": 2792,
+        "conclusion": "success"
+      },
+      "evidence": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415193749/job/145330334324"
+    },
+    "tutorial": {
+      "run": 47415696013,
+      "job": 145330764355,
+      "deploymentRun": 47415193749,
+      "deploymentValidationJob": 145330691760,
+      "conclusion": "success",
+      "report": {
+        "check": "kinetic-w11-production",
+        "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+        "origin": "https://games.workbench-soft.com",
+        "checkedAt": "2026-12-04T20:10:49.725Z",
+        "durationMs": 28161,
+        "passed": [
+          "eleven tasks through real editor controls and authoritative state",
+          "isolated practice workshop and exact preservation of the original design",
+          "startup failure, cancellation and a single pending request",
+          "stopped tutorial resume within and across workshops",
+          "explicit skipping, progress reload and recovery from missing task prerequisites",
+          "local quota fallback and no navigation when both progress stores fail",
+          "keyboard focus, reduced motion, forced colours and responsive WCAG checks",
+          "exact deployed source identity before and after acceptance"
+        ],
+        "devices": ["Chromium desktop", "Chromium mobile browser emulation"]
+      },
+      "releaseIdentityAssertions": {
+        "before": true,
+        "after": true,
+        "method": "verifyProductionRelease asserts HTTP200 and exact JSON {schemaVersion:1,commit:sourceSha} using a fresh probe and cache:no-store; called before tutorial and after tutorial"
+      },
+      "reportSha256": "f057ce64b35d3ff9a9d12ae4b06a1f95f29eae89933664bb02e4c8b97bfb0c5d",
+      "artifact": {
+        "id": 15884740767,
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47415696013/artifacts/15884740767",
+        "bytes": 2687023,
+        "digest": "sha256:47283d9e58f419f68958dced265a94ca73caafa89ed5a89d700f707c46ae9aa5",
+        "downloadDigestVerified": true,
+        "expiresAt": "2026-12-18T20:10:49Z"
+      },
+      "screenshotCount": 16,
+      "reviewedScreenshots": [
+        "welcome-390x844",
+        "guide-320x640",
+        "guide-390x844",
+        "guide-667x375",
+        "invitation",
+        "completed",
+        "cross-workshop-resume",
+        "forced-colors-320",
+        "session-only-reload",
+        "skipped-prerequisite-recovery",
+        "startup-error",
+        "storage-refusal"
+      ],
+      "visualFinding": "Responsive headers and guide controls fit; invitation input fully masked in invitation/completion; recovery and error states render coherently. Smallest portrait guide is deliberately scrolled to action controls.",
+      "limits": [
+        "Chromium desktop and mobile browser emulation, not physical mobile-device coverage",
+        "The report emits no global failures/browserErrors arrays; the main walkthrough separately asserts no pageerror events."
+      ]
+    },
+    "regressions": [
+      {
+        "run": 47415696098,
+        "name": "Kinetic Generator V2 corpus",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691899,
+            "name": "corpus",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify 1000 stratified seeds with authoritative physics",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve seed and replay diagnostics",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415695853,
+        "name": "Kinetic audio production",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691860,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify the exact Games deployment and successful deploy step",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330748038,
+            "name": "audio (webkit)",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Prepare and verify silent native audio output",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify the deployed release in the selected browser",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve production audio measurements and screenshots",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330748144,
+            "name": "audio (firefox)",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Prepare and verify silent native audio output",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify the deployed release in the selected browser",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve production audio measurements and screenshots",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330748192,
+            "name": "audio (chromium)",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Prepare and verify silent native audio output",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify the deployed release in the selected browser",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve production audio measurements and screenshots",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415696061,
+        "name": "Kinetic W04 production acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691488,
+            "name": "production",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify W04 on the deployed Games Worker",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve visual acceptance evidence",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415695975,
+        "name": "Kinetic Generator V2 production smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691977,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330761043,
+            "name": "production-v2",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify a fresh production V2 room with two browser clients",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve production V2 browser view",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415696046,
+        "name": "Kinetic W10 storage production smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330692697,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Select the successfully deployed Games source",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330753302,
+            "name": "production-w10",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify local projects and recovery on the deployed release",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415696009,
+        "name": "Kinetic campaign production smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691381,
+            "name": "campaign",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Record exact release commit",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify the deployed campaign in a disposable workshop",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Upload production screenshots and release evidence",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415696045,
+        "name": "Kinetic W03 mechanical production smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330692557,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330749017,
+            "name": "production-w03",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify friction clutches on the exact deployed release",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve W03 browser evidence",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 47415695921,
+        "name": "Kinetic W07 editor production smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145330691544,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 145330750952,
+            "name": "production-w07",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Verify W07 editing and camera on the exact deployed release",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Preserve W07 browser evidence",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "mainPages": {
+      "run": 47415193683,
+      "status": "completed",
+      "conclusion": "success",
+      "actualPagesDeployment": false,
+      "execution": "Affected path evaluation passed; application checks/build/deploy and redeploy skipped.",
+      "jobs": [
+        {
+          "id": 145328914539,
+          "name": "affected",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145328917119,
+          "name": "redeploy",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 145329188018,
+          "name": "checks",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 145329188335,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 145329188497,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "w04": {
+      "run": 47415696061,
+      "job": 145330691488,
+      "status": "success",
+      "checkoutSource": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+      "actualAcceptanceExecuted": true,
+      "logEvidence": [
+        "2026-12-04T20:09:39.8209941Z HEAD is now at d46168e test(kinetic): await both peers before history phase assertions (#835)",
+        "2026-12-04T20:10:30.4984029Z W04 production acceptance passed: live switches, pneumatic force, vent/return, permissions, reconnect, reset and pulse button."
+      ],
+      "artifact": {
+        "id": 15883677101,
+        "name": "kinetic-w04-production",
+        "size_in_bytes": 632259,
+        "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15883677101",
+        "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15883677101/zip",
+        "expired": false,
+        "created_at": "2026-12-04T20:10:31Z",
+        "expires_at": "2026-12-11T20:10:30Z",
+        "updated_at": "2026-12-04T20:10:31Z",
+        "digest": "sha256:0c0c8c050e178fd03bb29919488db7eb696dad9fddc0f0a341746dc715d94888",
+        "workflow_run": {
+          "id": 47415696061,
+          "repository_id": 1436611195,
+          "head_repository_id": 1436611195,
+          "head_branch": "main",
+          "head_sha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7"
+        },
+        "downloadDigestVerified": false
+      },
+      "scope": "Corrected helper and full W04 scenarios actually executed. This runner does not independently assert a before/after live-source marker; exact release identity is covered by the separate source-guarded suites."
+    },
+    "w07": {
+      "run": 47415695921,
+      "deploymentValidationJob": 145330691544,
+      "acceptanceJob": 145330750952,
+      "status": "success",
+      "checkoutSource": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+      "actualAcceptanceExecuted": true,
+      "exactReleaseBeforeAfterAssertionsPassed": true,
+      "logEvidence": [
+        "2026-12-04T20:09:44.5330343Z HEAD is now at d46168e test(kinetic): await both peers before history phase assertions (#835)",
+        "2026-12-04T20:11:40.3592967Z History phases: Run and Pause refuse reversal; Reset retains reversible authored history",
+        "2026-12-04T20:11:54.5564914Z History missions: replacing a mission clears both authors undo and redo stacks",
+        "2026-12-04T20:11:57.4355045Z Kinetic history smoke passed: atomic Undo/Redo, author isolation, peer conflicts, recovery, keyboard and mobile.",
+        "2026-12-04T20:14:15.2357751Z   \"check\": \"kinetic-w07-production\",",
+        "2026-12-04T20:14:15.2358141Z   \"sourceSha\": \"d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7\",",
+        "2026-12-04T20:14:15.2368329Z     \"live build identity before and after\""
+      ],
+      "report": {
+        "check": "kinetic-w07-production",
+        "sourceSha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7",
+        "origin": "https://games.workbench-soft.com",
+        "passed": [
+          "camera and touch",
+          "mechanical placement and drag",
+          "peer coordinates",
+          "local preferences",
+          "desktop panel resize, collapse and persistence",
+          "mobile sheets, native touch cancellation and public reveals",
+          "mounted DOM, draft state, focus, six viewports and narrow reflow",
+          "native multi-selection, atomic group translation and peer cancellation",
+          "group fit, 3D selection, touch, locked fixtures and paused guards",
+          "lost group acknowledgement, reload and exact durable replay without a second revision",
+          "author-safe Undo/Redo, atomic linked restoration, unrelated peers and ABA conflict protection",
+          "persistent history, lost Undo ACK and capability return, explicit revision-conflict review",
+          "native history keyboard/touch controls, text isolation, phase guards and responsive accessibility",
+          "atomic Delete/Duplicate/Copy/Paste with exact internal links/settings and author-safe history",
+          "deployed group copy/delete recovery, keyboard/touch and responsive viewports",
+          "native clipboard/fallback, async-context guards, lost insertion ACK and exact replay",
+          "30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence",
+          "catalogue material/purpose search, unavailable discovery, accessible details and measured DOM costs",
+          "live build identity before and after"
+        ],
+        "devices": ["desktop browser", "mobile browser emulation"]
+      },
+      "artifact": {
+        "id": 15883418693,
+        "name": "kinetic-w07-production",
+        "size_in_bytes": 25358520,
+        "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15883418693",
+        "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15883418693/zip",
+        "expired": false,
+        "created_at": "2026-12-04T20:14:17Z",
+        "expires_at": "2026-12-18T20:14:15Z",
+        "updated_at": "2026-12-04T20:14:17Z",
+        "digest": "sha256:f7cf765ad7fb08a7cd4fdc6364228f974fb5164bc1b007f7b58401c855b4c0ee",
+        "workflow_run": {
+          "id": 47415695921,
+          "repository_id": 1436611195,
+          "head_repository_id": 1436611195,
+          "head_branch": "main",
+          "head_sha": "d46168e9770a57fa3f8cd86db9d8d4a5d5a15db7"
+        },
+        "downloadDigestVerified": false
+      }
+    }
+  },
+  "openAcceptance": [
+    "W11 parent #389 and requirements outside this guided-practice slice.",
+    "P01 independent novice study: at least eight of ten unfamiliar participants finish without researcher help.",
+    "P01 first-mission completion within two minutes and full landing acceptance.",
+    "Physical-device and spoken NVDA/VoiceOver/TalkBack acceptance.",
+    "Application-wide EN/RU localization and full WCAG conformance; guide translations alone do not establish either."
+  ],
+  "evidencePath": "docs/evidence/kinetic-tutorial-release-d46168e9.json",
+  "statusLedger": "specs/kinetic-studio/08-status.md",
+  "recordedAt": "2026-12-04T20:16:31.144222+00:00"
+}

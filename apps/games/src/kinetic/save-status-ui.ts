@@ -12,6 +12,7 @@ import { forgetLocalGroupCopies } from './local-group-result.ts';
 import { updateTransport } from './transport-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { updateLinkPicker } from './link-picker.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
   if (status === 'error') forgetGroupCopies(s);
@@ -25,4 +26,5 @@ export function showSaveStatus(s: EditorState, status: Status) {
   updateConnectionControls(s);
   updateLinkPicker(s);
   updateTransport(s);
+  updateTutorial(s);
 }

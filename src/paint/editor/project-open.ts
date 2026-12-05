@@ -22,6 +22,7 @@ export async function openProject(file: File | null, draftId: string | null = nu
     busy: () => Boolean(input.gesture || model.loadingProject),
     setLoading(loading) {
       model.loadingProject = loading;
+      if (loading) say('Opening project…');
     },
     load: async (file, id) => {
       const loaded = await loadProjectHistory(file, id, {
@@ -33,7 +34,11 @@ export async function openProject(file: File | null, draftId: string | null = nu
       });
       return { ...loaded, record: loaded.record ?? null };
     },
-    confirmDiscard: recovery.confirmDiscard,
+    confirmDiscard: async (message) => {
+      const confirmed = await recovery.confirmDiscard(message);
+      if (!confirmed) say('Project opening cancelled. Your artwork is unchanged.');
+      return confirmed;
+    },
     reset: resetCanvas,
     restore,
     setBaseline(state) {
