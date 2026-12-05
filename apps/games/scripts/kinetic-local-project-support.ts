@@ -23,4 +23,5 @@ export async function newLocalProject(page: Page, name: string) {
   await page.waitForURL((url) => url.searchParams.has('draft'));
   await localReady(page);
 }
-export const localSaved = (page: Page) => page.locator('#save-status[data-status="local-saved"]').waitFor();
+export const localSaved = (page: Page) =>
+  page.locator('#save-status[data-status="local-saved"]').waitFor({ state: 'attached' });

@@ -11,11 +11,14 @@ export class Inspector extends Component {
         <div id="history-panel"></div>
         <div id="selection-panel"></div>
         <div id="selection-actions-panel"></div>
+        <div id="arrange-panel"></div>
         <div id="place-panel"></div>
         <div id="connect-action"></div>
         <div id="connection-panel"></div>
         <div id="disconnect-action"></div>
         <div id="signal-panel"></div>
+        <div id="inspection-panel"></div>
+        <div id="replay-panel"></div>
         <div id="part-settings-panel"></div>
         <div id="connection-metrics"></div>
         <div id="move-panel"></div>
@@ -48,7 +51,7 @@ export class Inspector extends Component {
           <br />
           <kbd>V</kbd> Select <kbd>H</kbd> Pan
           <br />
-          <kbd>R</kbd> Rotate <kbd>Del</kbd> Delete
+          <kbd>R</kbd> Rotate preview or selection (Shift: reverse) <kbd>Del</kbd> Delete
           <br />
           <kbd>Space</kbd> Run / pause
           <br />
@@ -60,7 +63,7 @@ export class Inspector extends Component {
           <br />
           <kbd>Ctrl/Cmd+D</kbd> Duplicate selection
           <br />
-          <kbd>Enter</kbd> Place at centre
+          <kbd>Enter</kbd> Place at visible centre <kbd>Esc</kbd> Cancel placement
           <br />
           <kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> Move (Shift: 1 px)
         </p>

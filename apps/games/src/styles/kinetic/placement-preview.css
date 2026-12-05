@@ -1,0 +1,57 @@
+.placement-panel {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+  border-block: 1px solid #405064;
+}
+.placement-panel h3,
+.placement-panel p {
+  margin: 0;
+}
+.placement-panel label,
+#placement-status {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.placement-angle-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 4px;
+}
+.placement-angle-row button,
+#placement-angle,
+.placement-panel > button {
+  min-height: 44px;
+}
+#placement-angle {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  padding: 6px;
+  background: #253544;
+  color: #e7eef8;
+}
+#placement-angle:focus-visible,
+.placement-panel button:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+#placement-angle[aria-invalid='true'] {
+  border-color: #ffd39b;
+}
+#placement-status {
+  color: #d0dce7;
+}
+.placement-panel[data-preview-state='invalid'] #placement-status,
+#placement-angle-error {
+  color: #ffd39b;
+}
+@media (forced-colors: active) {
+  #placement-angle {
+    border-color: ButtonText;
+  }
+  #placement-angle[aria-invalid='true'] {
+    border-style: dashed;
+  }
+}

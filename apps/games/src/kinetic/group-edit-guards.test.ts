@@ -6,6 +6,8 @@ import type { PrecisePanel } from '../components/kinetic/PrecisePanel.tsx';
 import type { ConnectionPicker } from '../components/kinetic/ConnectionPicker.tsx';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import type { EditorState } from './state.ts';
+import { rememberSaveStatus } from './save-status-state.ts';
+import { runClient } from './run-control-state.ts';
 
 vi.mock('preact', async (original) => ({
   ...(await original<typeof import('preact')>()),
@@ -39,7 +41,9 @@ describe('Group precise and connection handler guards', () => {
     const original = props<ComponentProps<typeof PrecisePanel>>();
     expect(original.enabled).toBe(true);
     s.selectedIds.add('b');
-    expect(original.onApply(original.pose.key, ['120', '100', '0'])).toBe('Position cannot be edited right now.');
+    expect(original.onApply(original.pose.key, ['120', '100', '0'], [true, false, false])).toBe(
+      'Position cannot be edited right now.',
+    );
     expect(s.send).not.toHaveBeenCalled();
     updatePreciseEdit(s);
     expect(props<ComponentProps<typeof PrecisePanel>>().enabled).toBe(false);
@@ -59,4 +63,26 @@ describe('Group precise and connection handler guards', () => {
     original.onRemove();
     expect(s.send).toHaveBeenCalledExactlyOnceWith({ t: 'unlink', id: 'link' });
   });
+
+  it.each(['pending', 'paused', 'offline', 'viewer', 'run-pending', 'run-error'] as const)(
+    'rechecks %s before removing one connection',
+    (mode) => {
+      const s = state();
+      updateLinkPicker(s);
+      const original = props<ComponentProps<typeof ConnectionPicker>>();
+      if (mode === 'pending') rememberSaveStatus(s, 'waiting');
+      if (mode === 'paused') s.phase = 'paused';
+      if (mode === 'offline') s.connected = false;
+      if (mode === 'viewer') s.member = { role: 'viewer' } as EditorState['member'];
+      if (mode === 'run-pending') runClient(s).status = 'pending';
+      if (mode === 'run-error') runClient(s).status = 'error';
+      original.onRemove();
+      expect(s.send).not.toHaveBeenCalled();
+      updateLinkPicker(s);
+      expect(props<ComponentProps<typeof ConnectionPicker>>()).toMatchObject({
+        enabled: false,
+        reason: expect.any(String),
+      });
+    },
+  );
 });
