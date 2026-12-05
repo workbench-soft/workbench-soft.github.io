@@ -51,7 +51,7 @@ Wrangler bundles the production Worker separately. Secrets are absent from all c
 | `POST /v1/enrollments`              | Creates a 15-minute session and returns its browser URL and three-second poll interval         |
 | `GET /v1/enrollments/:id`           | Bearer client secret; pending `202`, denied `403`, one credential delivery `200`, replay `410` |
 | `POST /v1/enrollments/:id/complete` | Same bearer; verifies exact runner name/ID, private Default group, and online status           |
-| `POST /v1/enrollments/:id/promote` | Lite-only bearer proof; drains jobs before changing labels to full capability                 |
+| `POST /v1/enrollments/:id/promote`  | Lite-only bearer proof; drains jobs before changing labels to full capability                  |
 
 Creation accepts `{clientSecretHash,machineName,platform,arch}` or the same fields plus `tier:'lite'|'full'`. Generate 32 random
 bytes, encode as base64url, and hash the UTF-8 encoded string with SHA-256 to get
