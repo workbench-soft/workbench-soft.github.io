@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { preflight } from './preflight.mjs';
 const names = ['GITHUB_APP_ID', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET', 'GITHUB_APP_PRIVATE_KEY'];
 const secrets = Object.fromEntries(names.map((name) => [name, process.env[`RUNNER_${name}`] || '']));
 const present = Object.values(secrets).filter(Boolean).length;
@@ -12,6 +13,7 @@ function wrangler(args, input) {
     child.stdin.end(input);
   });
 }
+if (present) await preflight(secrets);
 await wrangler(['deploy']);
 if (present) await wrangler(['secret', 'bulk'], JSON.stringify(secrets));
 else console.log('Deployed with enrollment disabled until an owner runs scripts/setup.mjs.');
