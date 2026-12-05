@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifyGenerationRecovery } from './paint-browser-generation-recovery.mjs';
@@ -45,6 +45,14 @@ export async function verifyGenerationControls(browser) {
     console.log(
       'Generation UI passed: explicit fresh open, separate original/candidate exports, exact-retry and discard confirmations, no stale-queue retry, role gates, checkpoint/restore/delete confirmations, mobile layout, keyboard focus and accessibility (presentation fixture only).',
     );
+  } catch (error) {
+    try {
+      await mkdir('artifacts/paint-accessibility', { recursive: true });
+      await page.screenshot({ path: 'artifacts/paint-accessibility/generation-controls-failure.png' });
+    } catch (captureError) {
+      throw new AggregateError([error, captureError], 'Generation controls failed and evidence could not be saved');
+    }
+    throw error;
   } finally {
     await page.close();
   }

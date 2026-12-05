@@ -10,6 +10,7 @@ class ElementFixture {
   style: Record<string, string> = {};
   dataset: Record<string, string> = {};
   textContent = '';
+  ariaLabel: string | null = null;
   checked = false;
   disabled = false;
 }

@@ -1,15 +1,14 @@
 import assert from 'node:assert/strict';
+import { AxeBuilder } from '@axe-core/playwright';
+import { browserMatchers } from '@workbench-soft/accessibility-checks';
+import { axeSource } from '@workbench-soft/accessibility-checks/axe-source';
 
-export async function createPaintAudit(page, axe) {
-  await page.addScriptTag({ path: axe });
+const matcher = browserMatchers((page, options) => new AxeBuilder({ page, axeSource }).options(options).analyze());
+
+export async function createPaintAudit(page) {
   return async function audit(label) {
-    const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      });
-      return result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }));
-    });
-    console.log(label + ' accessibility:', JSON.stringify(violations));
-    assert.deepEqual(violations, [], label + ' accessibility violations');
+    const result = await matcher.toBeAccessible(page);
+    assert.equal(result.pass, true, label + ': ' + result.message());
+    console.log(label + ' accessibility passed, including complete contrast evaluation');
   };
 }

@@ -1,3 +1,5 @@
+import { setLayerIcon } from './layer-icon.js';
+
 function button(label, action) {
   return Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
@@ -73,8 +75,8 @@ export function createLayerList(list, actions) {
       row.dataset.active = String(active);
       row.draggable = actions.editable?.() !== false;
       visibility.disabled = lock.disabled = !row.draggable;
-      visibility.textContent = item.visible ? '◉' : '○';
-      lock.textContent = item.locked ? '🔒' : '🔓';
+      setLayerIcon(visibility, item.visible ? 'visible' : 'hidden');
+      setLayerIcon(lock, item.locked ? 'locked' : 'unlocked');
       describe(visibility, 'Visibility of ' + item.name, item.visible);
       describe(lock, 'Lock ' + item.name, item.locked);
       describe(name, 'Select ' + item.name, active);

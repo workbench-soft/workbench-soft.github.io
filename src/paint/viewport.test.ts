@@ -46,6 +46,7 @@ describe('Paint viewport', () => {
     expect(labels.rasterSurface.style).toMatchObject({ width: '960px', height: '600px', transform: 'scale(8)' });
     expect(labels.rasterSurface.dataset).toEqual({ pixels: 'true' });
     expect(labels.plus.disabled).toBe(true);
+    expect(labels.zoom.ariaLabel).toBe('800% zoom. Reset to actual size');
   });
 
   it('keeps a diagonal wheel gesture in the same mode until the next gesture', () => {

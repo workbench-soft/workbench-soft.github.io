@@ -6,6 +6,12 @@
         "src/**",
         "public/**",
         "scripts/**",
+        "a11y/**",
+        "vendor/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "vitest.*.config.ts",
         "langflip/**",
         "lumiere/**",
         "media-organizer/**",
@@ -19,7 +25,9 @@
         "robots.txt",
         "astro.config.mjs",
         "tsconfig.json",
-        ".github/workflows/pages.yml"
+        ".github/workflows/pages.yml",
+        ".github/workflows/paint-browser.yml",
+        ".github/workflows/site-browser.yml"
       ]
     },
     "games": { "paths": ["apps/**", "registry.json", ".github/workflows/games.yml"] },

@@ -26,7 +26,9 @@ export function paintView() {
       surfaces.stage.style.height = surfaces.image.height * view.zoom + 'px';
       ui.viewportCommandPort?.setView(view.zoom, view.wheelMode);
       if (!ui.viewportCommandPort?.isReactOwned()) {
-        requiredElement('zoom', HTMLButtonElement).textContent = Math.round(view.zoom * 100) + '%';
+        const zoom = requiredElement('zoom', HTMLButtonElement);
+        zoom.textContent = Math.round(view.zoom * 100) + '%';
+        zoom.ariaLabel = zoom.textContent + ' zoom. Reset to actual size';
         requiredElement('minus', HTMLButtonElement).disabled = view.zoom <= 0.01;
         requiredElement('plus', HTMLButtonElement).disabled = view.zoom >= 8;
       }

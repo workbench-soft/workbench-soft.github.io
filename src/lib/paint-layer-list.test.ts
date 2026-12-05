@@ -22,6 +22,10 @@ describe('Paint layer panel', () => {
       append(...nodes: ElementMock[]) {
         for (const node of nodes) this.insertBefore(node, null);
       }
+      replaceChildren(...nodes: ElementMock[]) {
+        while (this.firstChild) this.firstChild.remove();
+        this.append(...nodes);
+      }
       insertBefore(node: ElementMock, before: ElementMock | null) {
         node.remove();
         this.children.splice(before ? this.children.indexOf(before) : this.children.length, 0, node);
@@ -48,6 +52,7 @@ describe('Paint layer panel', () => {
     }
     vi.stubGlobal('document', {
       createElement: () => new ElementMock(),
+      createElementNS: () => new ElementMock(),
       get activeElement() {
         return focusState.current;
       },

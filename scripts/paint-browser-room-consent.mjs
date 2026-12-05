@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { roomDialogAccessibility } from './paint-browser-room-a11y.mjs';
-import { roomKeyboardTraversal } from './paint-browser-room-focus.mjs';
+import { expectRoomFocus, roomKeyboardTraversal } from './paint-browser-room-focus.mjs';
 import { verifyRoomFocusWrap } from './paint-browser-room-focus-wrap.mjs';
 import { roomDialogLayout, roomFieldContrast } from './paint-browser-room-layout.mjs';
 
@@ -53,7 +53,7 @@ export async function verifyRoomConsent(page) {
   await dialog.waitFor({ state: 'hidden' });
   const manage = page.getByRole('button', { name: 'Manage sharing' });
   await manage.waitFor();
-  assert.equal(await manage.evaluate((element) => document.activeElement === element), true);
+  await expectRoomFocus(page, manage);
   const created = await page.evaluate(
     () =>
       window.paintRoomControls

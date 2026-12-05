@@ -62,9 +62,9 @@ const links = [
         {clientSites.map((s) => <li><a href={s.href}>{s.name}</a></li>)}
       </ul>
     </details>
-    <button class="kbtn" type="button" data-palette aria-label={t.searchLabel}>
+    <button class="kbtn" type="button" data-palette aria-label={`${t.search} Ctrl K: ${t.searchLabel}`}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      <span class="label">{t.search}</span><kbd>Ctrl K</kbd>
+      <span class="label">{t.search}</span>{" "}<kbd>Ctrl K</kbd>
     </button>
     <details class="menu lang">
       <summary class="kbtn" aria-label={`${t.language}: ${lang.toUpperCase()}`} title={t.language}>
@@ -121,7 +121,7 @@ const links = [
     inset: 0 0 auto;
     z-index: 40;
     height: 64px;
-    background: rgb(var(--bg-rgb) / 0.6);
+    background: rgb(var(--bg-rgb));
     backdrop-filter: blur(14px) saturate(140%);
     border-bottom: 1px solid var(--line);
   }
@@ -133,7 +133,7 @@ const links = [
     border-radius: 8px;
     display: grid;
     place-items: center;
-    background: conic-gradient(from 210deg, var(--cyan), var(--violet), var(--lime), var(--cyan));
+    background: var(--cyan);
     color: var(--bg);
     font: 700 12px var(--mono);
     box-shadow: 0 0 24px rgb(92 242 255 / 0.35);
@@ -182,13 +182,15 @@ const links = [
   }
   @media (max-width: 640px) {
     .label, .kbtn[data-palette] kbd { display: none; }
+    .wrap { gap: 10px; }
+    .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .games, .lang { margin-left: 0; }
+    .brand, .sections, .lang { flex-shrink: 0; }
+    .games { min-width: 0; }
+    .games summary { white-space: normal; overflow-wrap: anywhere; hyphens: auto; line-height: 1.25; }
+    .games summary svg { flex: none; }
     /* A list hung from its button ran off the left edge, so on a phone it spans the screen under the header. */
     .games ul, .sections ul { position: fixed; top: 72px; left: var(--gutter); right: var(--gutter); min-width: 0; }
-  }
-  /* Phones from 320 px: the mark stands for the name, so the language button stays on screen. */
-  @media (max-width: 480px) {
-    .wrap { gap: 14px; }
-    .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 360px) {
     .wrap { padding-inline: 8px; }

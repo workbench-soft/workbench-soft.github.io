@@ -12,7 +12,10 @@
     "format:check": "oxfmt --check",
     "paint:build": "pnpm paint:engine && astro build --config astro.paint.config.mjs",
     "paint:css": "node scripts/sync-paint-css.mjs",
-    "test": "vitest run --dir src",
+    "test": "pnpm a11y:coverage && vitest run --dir src",
+    "a11y:coverage": "node scripts/paint-accessibility-coverage.mjs",
+    "a11y:paint": "vitest run --config vitest.paint-a11y.config.ts",
+    "a11y:site": "vitest run --config vitest.site-a11y.config.ts",
     "paint:engine": "node scripts/sync-paint-engine.mjs && node scripts/build-paint-engine.mjs && node scripts/sync-paint-css.mjs"
   },
   "dependencies": {
@@ -33,13 +36,20 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@emnapi/runtime": "1.11.3",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "24.10.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz",
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.5",
+    "jsdom": "31.0.1",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
+    "playwright": "1.65.1",
     "typescript": "^6.0.3",
     "vitest": "5.1.1"
   },

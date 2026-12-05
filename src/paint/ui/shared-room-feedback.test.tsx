@@ -2,8 +2,20 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { sharedRoomErrorMessage } from '../collaboration/shared-room-errors';
 import { SharedRoomActionError, SharedRoomFeedback } from './SharedRoomFeedback';
+import { renderDocument } from '../accessibility-fixture';
 
 describe('shared-room feedback', () => {
+  it('is accessible', async () => {
+    const document = renderDocument(
+      renderToStaticMarkup(
+        <SharedRoomFeedback error="network">
+          <SharedRoomActionError error="An invitation could not be copied." />
+        </SharedRoomFeedback>,
+      ),
+    );
+    await expect(document.body).toBeAccessible();
+  });
+
   it('announces the same coordinator and action error once', () => {
     const output = renderToStaticMarkup(
       <SharedRoomFeedback error="network">
