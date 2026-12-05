@@ -1,8 +1,8 @@
 import { mkdir } from 'node:fs/promises';
 
 export async function finishUpscaleResources(page, context, fixture, browserErrors, original) {
-  const failures = original === undefined ? [] : [original];
-  if (original !== undefined && page && !page.isClosed()) {
+  const failures = original ? [original.error] : [];
+  if (original && page && !page.isClosed()) {
     try {
       const status = await page.evaluate(() =>
         ['status', 'upscaleStatus'].map((id) => document.getElementById(id)?.textContent),
@@ -24,5 +24,5 @@ export async function finishUpscaleResources(page, context, fixture, browserErro
   if (browserErrors.length) failures.push(new Error('Upscale browser errors: ' + browserErrors.join('\n')));
   if (failures.length === 1) throw failures[0];
   if (failures.length)
-    throw new AggregateError(failures, 'Upscale resources, evidence or cleanup failed', { cause: original });
+    throw new AggregateError(failures, 'Upscale resources, evidence or cleanup failed', { cause: original?.error });
 }

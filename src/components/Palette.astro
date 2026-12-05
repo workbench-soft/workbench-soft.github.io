@@ -114,6 +114,11 @@ const t = ui(langOf(Astro.currentLocale));
 
   q.addEventListener("input", render);
   q.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      // A populated search field otherwise consumes Escape to clear its value.
+      e.preventDefault();
+      dlg.close();
+    }
     if (e.key === "ArrowDown") {
       e.preventDefault();
       select(sel + 1);

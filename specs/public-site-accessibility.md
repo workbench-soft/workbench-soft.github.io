@@ -155,3 +155,17 @@ restored focus target now use bounded polling of the real DOM. Selecting a
 result similarly waits for actual closure and focus on the selected card. No
 keypress, focus assignment, audit retry or scanner exception is added. These
 four cases and the overall program remain unaccepted until a successful run.
+
+Run 47454575711 at `c7ff81b` still fails all four palette cases: Escape
+leaves the dialog open after a nonempty search. Chromium's search-field default
+clears a nonempty value and consumes Escape before the dialog's close request.
+The production palette now handles Escape explicitly and prevents that default,
+using the same native `close()` operation as its close button. The browser
+journey retains the failing unmatched-query case and also verifies one-press
+dismissal from empty and matching queries, including actual restored focus and
+an accessibility audit before and after each dismissal. This change still
+requires the next actual hosted matrix; the test does not assign focus or
+repeat Escape to obtain a passing result.
+
+The browser behavior is documented in Chromium's
+[search input handler](https://chromium.googlesource.com/chromium/src/+/f50f372d7a7ba63d24b0b5aef7a4aec791e19c19/third_party/blink/renderer/core/html/forms/search_input_type.cc).

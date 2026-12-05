@@ -26,6 +26,16 @@ export async function* paletteStates(page: Page) {
   await expect.poll(() => dialog.getAttribute('open')).toBeNull();
   await expect.poll(() => trigger.evaluate((node) => node === document.activeElement)).toBe(true);
   yield page;
+  for (const query of ['', 'paint']) {
+    await trigger.click();
+    await input.fill(query);
+    await expect.poll(() => page.locator('#pal-list [role=option]').count()).toBeGreaterThan(0);
+    yield page;
+    await input.press('Escape');
+    await expect.poll(() => dialog.getAttribute('open')).toBeNull();
+    await expect.poll(() => trigger.evaluate((node) => node === document.activeElement)).toBe(true);
+    yield page;
+  }
   await page.keyboard.press('Control+k');
   await input.fill('paint');
   await input.press('Enter');
