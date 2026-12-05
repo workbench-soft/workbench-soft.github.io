@@ -31,7 +31,8 @@ async function authorize() {
   });
   assert.equal(consent.status, 303);
   const oauthState = new URL(consent.headers.get('Location')).searchParams.get('state');
-  const callback = () => send(`/oauth/callback?state=${oauthState}&code=runtime-code`, { headers: { Cookie: cookie } });
+  const callbackPath = `/oauth/callback?state=${oauthState}&code=runtime-code`;
+  const callback = () => send(callbackPath, { headers: { Cookie: cookie } });
   return { id, secret, callback };
 }
 
@@ -51,7 +52,7 @@ try {
   assert.equal((await (await authorize()).callback()).status, 503);
   assert.equal(state.requests.filter((url) => url.endsWith('/registration-token')).length, 1);
   assert.equal(state.requests.some((url) => url.includes('invalid.example')), false);
-  console.log('Credentialed Worker runtime passed: readiness, sign-in, one-time token and rejected upstream redirects.');
+  console.log('Credentialed Worker runtime passed: readiness, OAuth, one-time tokens, blocked redirects.');
 } finally {
   await worker.dispose();
 }
