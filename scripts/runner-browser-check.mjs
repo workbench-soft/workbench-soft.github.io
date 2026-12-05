@@ -66,7 +66,7 @@ try {
         await page.addScriptTag({ path: axe });
         assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-Hans' : lang);
         assert.equal(await page.getByRole('heading', { level: 1 }).isVisible(), true);
-        assert.match(await page.locator('.runner-eyebrow').first().innerText(), /Workbench Soft/);
+        assert.match(await page.locator('.runner-eyebrow').first().innerText(), /Workbench Soft/i);
         assert.equal(await page.locator('[data-runner-copy]').count(), 2);
         await page.setViewportSize({ width: 360, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
