@@ -5,20 +5,22 @@ import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { installUpscaleResourceFixture } from './paint-browser-upscale-resources-fixture.mjs';
 import { importUpscaleResourceProject, resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
 import { resourceCancelRestart, resourceFailureRetry } from './paint-browser-upscale-resources-scenarios.mjs';
+import { finishUpscaleResources } from './paint-browser-upscale-resources-evidence.mjs';
 
 // Actual UI, worker, transport, tiling and cleanup with deterministic inference assets.
 // This establishes resource/error semantics, not neural image quality or physical GPU memory use.
 export async function verifyUpscaleResources(browser, url) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const fixture = await installUpscaleResourceFixture(context, url);
-  const page = await context.newPage();
   const errors = [];
   const workers = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('worker', (worker) => {
-    if (worker.url().endsWith('/upscale-worker.js')) workers.push(worker);
-  });
+  let fixture, page, failure;
   try {
+    fixture = await installUpscaleResourceFixture(context, url);
+    page = await context.newPage();
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('worker', (worker) => {
+      if (worker.url().endsWith('/upscale-worker.js')) workers.push(worker);
+    });
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     await importUpscaleResourceProject(page);
@@ -36,15 +38,9 @@ export async function verifyUpscaleResources(browser, url) {
       'Upscale resources: actual worker failure/retry, tensor/session cleanup, cancellation and reply limits passed.',
     );
   } catch (error) {
-    const status = await page.evaluate(() =>
-      ['status', 'upscaleStatus'].map((id) => document.getElementById(id)?.textContent),
-    );
-    console.error('Upscale resource failure:', status, fixture.events.slice(-8), errors);
-    throw error;
-  } finally {
-    await fixture.release();
-    await context.close();
+    failure = error;
   }
+  await finishUpscaleResources(page, context, fixture, errors, failure);
 }
 
 async function verifyMalformedReply(context, page, url, before, audit) {

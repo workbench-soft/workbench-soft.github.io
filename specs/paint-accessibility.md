@@ -160,3 +160,12 @@ targets. Both use Radix focus-scope cleanup, which queues its close autofocus.
 Generation failures also preserve a screenshot before cleanup. Other focus
 assertions were checked against their production handlers; synchronous focus
 paths retain their existing checks. No focus is assigned by these waits.
+
+Run 47449320088 at head 3fb1592 passes all twelve dedicated accessibility cases
+across the development, published React and offline builds. The published
+behavioral program also passes. The offline behavioral program then reaches an
+upscale cancellation check before the queued close autofocus settles. That check
+now waits for the same exact upscale control; it never assigns focus. Failure
+evidence is saved before teardown, and fixture release and context closure both
+run while preserving the original failure. The complete source gate and overall
+rendered program remain unaccepted pending their next successful runs.
