@@ -39,7 +39,7 @@ const t = ui(lang);
       <span>© {new Date().getFullYear()} Workbench Soft. {t.footer.noAds}</span>
       <ul class="foot-links">
         <li><a href="https://github.com/workbench-soft/workbench-soft.github.io/releases">{t.footer.releases}</a></li>
-        <li><a href="/apps/">{t.projects.kinds.app}</a></li>
+        <li><a href={`${pathOf(lang)}apps/`}>{t.projects.kinds.app}</a></li>
         <li><a href={`${pathOf(lang)}tools/`}>{t.nav.tools}</a></li>
         <li><a href={`${pathOf(lang)}about/`}>{t.footer.about}</a></li>
         <li><a href={`${pathOf(lang)}privacy-policy/`}>{t.footer.privacy}</a></li>

@@ -6,6 +6,7 @@ import { bindTutorialObserver } from './tutorial-bridge.ts';
 import { clearTutorialTarget } from './tutorial-target.ts';
 import { bindTutorialCamera } from './tutorial-camera.ts';
 import { readTutorialProgress } from './tutorial-browser-storage.ts';
+import { updateTutorialLibrary } from './tutorial-library.ts';
 
 export function mountTutorial(s: EditorState, learn: boolean) {
   const root = document.getElementById('tutorial-root');
@@ -16,6 +17,7 @@ export function mountTutorial(s: EditorState, learn: boolean) {
   let camera: ReturnType<typeof bindTutorialCamera> | undefined;
   const show = () => {
     if (!ready || suspended) return;
+    updateTutorialLibrary(session.record, s.room);
     camera?.update();
     render(h(TutorialApp, { session, request }), root);
   };
