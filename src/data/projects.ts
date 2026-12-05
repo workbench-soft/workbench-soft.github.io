@@ -1766,7 +1766,10 @@ export const projects: Project[] = [
             name: 'Workflow and code rules',
             text: 'Every session plans, ships and reports the same way: a spec first, a PR merged at once, and one script for the steps left to a person.',
           },
-          { name: 'Context discovery', text: 'A source map and skill index help agents load only the rules for their repository. Cloud chats still need authorized access.' },
+          {
+            name: 'Context discovery',
+            text: 'A source map and skill index help agents load only the rules for their repository. Cloud chats still need authorized access.',
+          },
         ],
       },
     ],
@@ -2358,7 +2361,10 @@ export const projects: Project[] = [
           { name: 'Rules', text: 'The rules every agent reads, and the gaps each repo has.' },
           { name: 'Branches', text: 'Each branch and worktree, with keep, merge or delete.' },
           { name: 'Packages', text: 'Each package with its newest version, updated by an agent.' },
-          { name: 'Agent context', text: 'Checks the selected repository\'s rules and skill metadata without changing agent settings.' },
+          {
+            name: 'Agent context',
+            text: "Checks the selected repository's rules and skill metadata without changing agent settings.",
+          },
         ],
       },
       {
@@ -2416,7 +2422,10 @@ export const projects: Project[] = [
             text: 'Checks each repo for Checks and Release, and adds the missing ones. A release builds beside Checks and publishes once they pass.',
           },
           { name: 'Rotate secrets', text: 'Renews the CI secrets and keys, app by app.' },
-          { name: 'Workflow rules', text: 'The installer shares private rules and a skill index with local coding agents, including OpenCode.' },
+          {
+            name: 'Workflow rules',
+            text: 'The installer shares private rules and a skill index with local coding agents, including OpenCode.',
+          },
           {
             name: 'MCP gateway',
             text: 'One gateway server stands in for the Google Play, GitHub, AdMob, AdSense and Reddit servers, so a session lists 7 tools in place of 238.',

@@ -988,7 +988,10 @@ const nb: Catalog = {
               'Arbeids- og koderegler',
               'Hver økt planlegger, leverer og rapporterer likt: først en spesifikasjon, en PR som flettes med en gang og ett skript for stegene som blir igjen til en person.',
             ],
-            ['Finn riktig kontekst', 'Kildekartet og ferdighetskatalogen hjelper agenter å laste bare reglene for riktig repo. Skychatter trenger tilgang til kildene.'],
+            [
+              'Finn riktig kontekst',
+              'Kildekartet og ferdighetskatalogen hjelper agenter å laste bare reglene for riktig repo. Skychatter trenger tilgang til kildene.',
+            ],
           ],
         },
       ],
@@ -1350,7 +1353,10 @@ const nb: Catalog = {
               'Sjekker at hvert repo har Checks og Release, og legger til det som mangler. En release bygges ved siden av Checks og publiseres når de består.',
             ],
             ['Forny hemmeligheter', 'Fornyer CI-hemmeligheter og nøkler, app for app.'],
-            ['Arbeidsregler', 'Installatøren deler private regler og ferdighetskatalogen med lokale agenter, også OpenCode.'],
+            [
+              'Arbeidsregler',
+              'Installatøren deler private regler og ferdighetskatalogen med lokale agenter, også OpenCode.',
+            ],
             [
               'MCP-gateway',
               'Én gateway-server står for serverne til Google Play, GitHub, AdMob, AdSense og Reddit, så en økt viser 7 verktøy i stedet for 238.',
