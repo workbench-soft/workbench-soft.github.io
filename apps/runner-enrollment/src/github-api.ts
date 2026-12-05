@@ -17,7 +17,8 @@ export async function github<T>(path: string, token: string, method = 'GET', bod
     },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(8000),
-    redirect: 'error',
+    // Never follow redirects carrying GitHub credentials; reject non-2xx below.
+    redirect: 'manual',
   });
   if (!response.ok) throw new GitHubFailure(response.status);
   return response.json<T>();
