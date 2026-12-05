@@ -30,7 +30,8 @@ async function query<T>(text: string, variables: Record<string, unknown>): Promi
       throw new Error(`GitHub API ${res.status}: expected a JSON response`);
     }
     const body = (await res.json()) as { data?: T; errors?: unknown };
-    if (!res.ok || body.errors || !body.data) throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors)}`);
+    if (!res.ok || body.errors || !body.data)
+      throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors)}`);
     return body.data;
   }
 }
