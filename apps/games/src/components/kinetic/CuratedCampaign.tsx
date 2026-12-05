@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
-import { CampaignFilters } from './CampaignFilters.tsx';
 import { CampaignCards } from './CampaignCards.tsx';
+import { CampaignFilters } from './CampaignFilters.tsx';
 import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
