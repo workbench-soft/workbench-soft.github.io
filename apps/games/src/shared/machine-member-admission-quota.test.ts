@@ -51,11 +51,11 @@ describe('Kinetic membership quota preflight', () => {
     const owner = await members.issue('owner');
     const peers = { sockets: () => [socket(owner.member), socket(owner.member)] };
     const url = origin + '/games/ws/machine-private/' + 'c'.repeat(24) + '/membership';
-    const request = new Request(url, {
+    const privateRequest = new Request(url, {
       method: 'POST',
       headers: { Origin: origin, Cookie: 'kinetic_member_v1=' + owner.token },
     });
-    const response = await privateMembershipResponse(request, members, peers);
+    const response = await privateMembershipResponse(privateRequest, members, peers);
     expect(response.status).toBe(429);
     expect(await response.text()).toBe('This participant already has two active room connections.');
   });
