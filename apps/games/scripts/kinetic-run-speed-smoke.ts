@@ -21,7 +21,10 @@ export async function measuredRunRate(watch: RunWatch, speed: RunSpeed) {
     ticks = last.tick - first.tick;
   assert.equal(last.controlRev, epoch);
   const expectedTicks = (elapsedMs * 60 * speed) / 1000;
-  assert.ok(Math.abs(ticks - expectedTicks) <= Math.max(2, expectedTicks * 0.02), JSON.stringify({ speed, elapsedMs, ticks }));
+  assert.ok(
+    Math.abs(ticks - expectedTicks) <= Math.max(2, expectedTicks * 0.02),
+    JSON.stringify({ speed, elapsedMs, ticks }),
+  );
   return { speed, elapsedMs, ticks };
 }
 export async function runSpeedSmoke(a: Page, b: Page, watches: RunWatch[]) {
