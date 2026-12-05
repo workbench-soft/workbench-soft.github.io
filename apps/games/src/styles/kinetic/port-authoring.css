@@ -1,0 +1,43 @@
+.port-authoring {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.port-field {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.port-field select,
+#connection-picker {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: #263544;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  padding: 6px;
+}
+.port-authoring button,
+#unlink-selected {
+  min-height: 44px;
+}
+#connect-action button[aria-disabled='true'],
+#unlink-selected[aria-disabled='true'],
+#disconnect-action button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.port-authoring output {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #c0d0df;
+  overflow-wrap: anywhere;
+}
+.port-authoring :is(p, output) {
+  margin: 0;
+}
+#connection-reason {
+  color: #ffdc9b;
+}

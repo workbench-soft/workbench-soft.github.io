@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FIRST_CAMPAIGN } from './machine-campaign.ts';
 import { REMIX_START } from './machine-remix.ts';
 import { POWER_START } from './machine-power-remix.ts';
+import { V2_START } from './machine-v2-id.ts';
 import { authoredId } from './machine-authored.ts';
 import { authoredMissionContract } from './machine-mission-contract.ts';
 import {
@@ -11,7 +12,7 @@ import {
 } from './machine-mission-progress.ts';
 
 describe('W02 versioned campaign credit for every namespace', () => {
-  it.each([0, FIRST_CAMPAIGN, REMIX_START, POWER_START])('identifies published mission %s', async (id) => {
+  it.each([0, FIRST_CAMPAIGN, REMIX_START, POWER_START, V2_START])('identifies published mission %s', async (id) => {
     const identity = await currentMissionProgressIdentity(id);
     expect(identity?.missionId).toBe(id);
     expect(decodeMissionProgressIdentity(identity)).toEqual(identity);

@@ -1,8 +1,5 @@
 // Generated from src/paint/engine/brush-feather.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
-
-// Use maximum coverage within a gesture rather than stacking translucent dabs.
-// This keeps feather and opacity independent of pointer speed and sample density.
 export function paintFeatheredSegment(ctx, a, b, width, color, feather) {
   const distance = Math.hypot(b.x - a.x, b.y - a.y);
   const steps = Math.max(1, Math.ceil(distance / Math.max(32, width)));
@@ -14,7 +11,6 @@ export function paintFeatheredSegment(ctx, a, b, width, color, feather) {
     from = to;
   }
 }
-
 function paintCoverage(ctx, a, b, width, rgb, feather) {
   const { x, y, w, h } = strokeRegion(a, b, width, ctx.canvas.width, ctx.canvas.height);
   if (!w || !h) return;

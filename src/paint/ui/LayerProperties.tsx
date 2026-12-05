@@ -13,6 +13,7 @@ type Props = {
 export function LayerProperties({ port, store }: Props) {
   const blend = useStore(store, (state) => state.blend);
   const opacity = useStore(store, (state) => state.opacity);
+  const enabled = useStore(store, (state) => state.canEditProperties !== false);
   const slider = useRef<HTMLInputElement>(null);
   const { commands } = port;
   useEffect(() => {
@@ -22,17 +23,18 @@ export function LayerProperties({ port, store }: Props) {
     return () => input.removeEventListener('change', commands.commitOpacity);
   }, [commands]);
 
-  return <LayerFields blend={blend} opacity={opacity} commands={commands} slider={slider} />;
+  return <LayerFields blend={blend} opacity={opacity} enabled={enabled} commands={commands} slider={slider} />;
 }
 
 type FieldProps = {
   blend?: string;
   opacity?: number;
+  enabled?: boolean;
   commands?: LayerControlsPort['commands'];
   slider?: Ref<HTMLInputElement>;
 };
 
-export function LayerFields({ blend = 'source-over', opacity = 100, commands, slider }: FieldProps) {
+export function LayerFields({ blend = 'source-over', opacity = 100, enabled = true, commands, slider }: FieldProps) {
   const owner = commands ? '' : undefined;
   return (
     <>
@@ -40,6 +42,7 @@ export function LayerFields({ blend = 'source-over', opacity = 100, commands, sl
         Blend
         <select
           id="layerBlend"
+          disabled={!enabled}
           data-paint-react={owner}
           value={commands ? blend : undefined}
           defaultValue={commands ? undefined : blend}
@@ -57,6 +60,7 @@ export function LayerFields({ blend = 'source-over', opacity = 100, commands, sl
         <input
           ref={slider}
           id="layerOpacity"
+          disabled={!enabled}
           data-paint-react={owner}
           type="range"
           min={0}

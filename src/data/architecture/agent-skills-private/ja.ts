@@ -80,7 +80,7 @@ const arch: Arch = {
     'Rotate secrets':
       'PowerShell のスクリプトが各リポジトリのシークレットの一覧を読み、新しい値を gh で保存します。値は人がコピーするので、エージェントには見えません。',
     'Workflow rules':
-      'Markdown のルールのファイルが Claude Code、Codex、Kimi Code の毎ターン読み込まれます。各作業で読むスキルの名前もそこにあります。',
+      '非公開インストーラーが OpenCode を含むローカルエージェントに規則を追加します。目録から作業に合うスキルを選べます。',
     'MCP gateway':
       'mcpproxy が 5 つのサーバーを 1 つの stdio サーバーの後ろで動かし、セッションごとに専用のデータフォルダーを持たせます。エージェントはツールを検索してから呼びます。',
     Releases:

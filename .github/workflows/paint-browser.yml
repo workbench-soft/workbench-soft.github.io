@@ -5,11 +5,17 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-*.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
       - 'astro*.config.mjs'
+      - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/paint-browser.yml'
+      - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   push:
     branches: [main]
@@ -17,11 +23,17 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-*.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
       - 'astro*.config.mjs'
+      - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/paint-browser.yml'
+      - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   workflow_dispatch:
 permissions:
@@ -34,6 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
       - run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
       - name: Install pinned browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3

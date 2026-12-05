@@ -4,8 +4,8 @@ import { snapDirection } from '@workbench-soft/drawing-core';
 import { directionalPoint } from './engine/gesture-modifiers';
 import { describe, expect, it } from 'vitest';
 import { projectHoverPoint, pointerOffset, offsetPoint, hasPointerOffset } from './engine/axis-hover';
-
-const engine = readFileSync(new URL('../../public/paint/editor-engine.js', import.meta.url), 'utf8');
+import { beginEditorGesture } from './engine/gesture-input-start';
+import { gestureStartFixture } from './gesture-input-start-fixture';
 
 type Point = { x: number; y: number };
 type AxisLock = { axis: { origin: Point; angle: number | null } | null };
@@ -91,9 +91,18 @@ describe('Paint Shift hover cursor', () => {
   });
 
   it('passes the hover axis and projected start into the gesture', () => {
-    expect(engine).toContain('const p = hover ?? raw;');
-    expect(engine).toContain('axis: hover ? hoverLock.axis : null');
-    expect(engine).toContain('initializeGestureModifiers(gesture, e, point, refreshCloneIndicators)');
+    const api = setupHover();
+    api.setShift(true);
+    api.hoverPoint();
+    api.move(50, 32);
+    const projected = api.hoverPoint();
+    const f = gestureStartFixture();
+    f.ports.point.mockReturnValue({ x: 50, y: 32 });
+    f.ports.hover.mockReturnValue(projected);
+    f.ports.axis.mockReturnValue(api.hoverLock.axis!);
+    beginEditorGesture(f.event, f.ports);
+    expect(projected?.y).toBeCloseTo(30);
+    expect(f.ports.drawing).toHaveBeenCalledWith(projected, f.event, api.hoverLock.axis, 'subtract');
   });
 });
 

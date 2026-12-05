@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { createInvitation } from '../../kinetic/private-room-api.ts';
 import { roomLink } from '../../kinetic/room-address.ts';
 import { RoomRoster } from './RoomRoster.tsx';
+import { tutorialInvitationCreated } from '../../kinetic/tutorial-bridge.ts';
 
 export function RoomInvitations({ room }: { room: string }) {
   const [role, setRole] = useState<'editor' | 'viewer'>('editor');
@@ -17,6 +18,7 @@ export function RoomInvitations({ room }: { room: string }) {
       const token = await createInvitation(room, role);
       setLink(roomLink(new URL(location.href), room, token).href);
       setStatus('Single-use invitation ready. Expires in 24 hours.');
+      tutorialInvitationCreated(room);
     } catch {
       setStatus('Could not create an invitation. Please try again.');
     } finally {

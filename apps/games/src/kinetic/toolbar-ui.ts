@@ -7,15 +7,20 @@ import { el } from './dom.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { enableScene } from './scene-control.ts';
-import { fit, zoom } from './viewport.ts';
+import { fit, resetView, zoom } from './viewport.ts';
+import { cancelPointers } from './pointer-edit.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 function viewAction(s: EditorState, action: ViewAction) {
+  cancelPointers(s, 'Move cancelled before changing the view.');
   if (action === 'select' || action === 'pan') setTool(s, action);
   else if (action === 'zoom-in') zoom(s, 1.25);
   else if (action === 'zoom-out') zoom(s, 0.8);
-  else if (action === 'zoom-reset') fit(s);
+  else if (action === 'zoom-reset' || action === 'fit-selection') {
+    if (fit(s, action === 'fit-selection'))
+      updateFeedback('notice', 'Scene centered at minimum zoom. Pan to inspect distant parts.');
+  } else if (action === 'reset-view') resetView(s);
   else {
     s.orbit = !s.orbit;
     s.scene?.setVisible(s.orbit);

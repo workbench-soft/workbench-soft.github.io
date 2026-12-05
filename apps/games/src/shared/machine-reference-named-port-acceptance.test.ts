@@ -17,6 +17,18 @@ vi.mock('./machine-authored.ts', async (importOriginal) => {
   };
 });
 
+vi.mock('./machine-authored-public.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./machine-authored-public.ts')>();
+  return {
+    ...actual,
+    authoredLevelAt: (id: number) => {
+      if (id === fixtureId) return fixture.level;
+      if (id === roleFixtureId) return roleFixture.level;
+      return actual.authoredLevelAt(id);
+    },
+  };
+});
+
 describe('W02 authoritative named-port reference acceptance', () => {
   it('binds placed roles to real UUIDs and rejects missing or invalid reference roles', async () => {
     expect(authoredMissionIssue(roleFixture)).toBeUndefined();

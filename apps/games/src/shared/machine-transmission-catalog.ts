@@ -1,5 +1,6 @@
 import { structure, type PartSpec } from './machine-materials.ts';
 import { TORQUE_DRIVES } from './machine-torque-catalog.ts';
+import { FRICTION_CLUTCHES } from './machine-friction-catalog.ts';
 
 function rotor(name: string, diameter: number, color: string, transmission: 'gear' | 'belt', drive?: number): PartSpec {
   return {
@@ -16,6 +17,7 @@ function rotor(name: string, diameter: number, color: string, transmission: 'gea
 
 export const TRANSMISSIONS = {
   ...TORQUE_DRIVES,
+  ...FRICTION_CLUTCHES,
   beltClutch: {
     ...rotor('Signal-controlled belt clutch', 64, '#b7a4d9', 'belt'),
     signal: 'actuator',

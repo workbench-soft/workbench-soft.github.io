@@ -27,11 +27,11 @@ function show(progress: Progress) {
 }
 
 async function refresh(progress: Progress, level: number, won: boolean, room: string, actor?: string) {
-  let credits: number[] | undefined;
+  let credits: Awaited<ReturnType<typeof fetchPersonalCredit>> | undefined;
   if (actor) {
     try {
       credits = await fetchPersonalCredit(room, actor);
-      progress.verified = credits.length;
+      progress.verified = credits.completed.length;
     } catch {
       progress.verified = undefined;
       progress.last = undefined;
@@ -47,7 +47,7 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
       else if (!actor && won && isCampaignMission(level)) await db.record(level);
       progress.completed = await db.count();
       // Keep the old bounded mirror for rollback builds, not as the source of truth.
-      if (credits?.includes(level) || (!actor && won)) recordCompletion(legacy, level, true);
+      if (credits?.completed.includes(level) || (!actor && won)) recordCompletion(legacy, level, true);
     } finally {
       db.close();
     }
@@ -56,6 +56,7 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
     progress.last = undefined;
   }
   show(progress);
+  window.dispatchEvent(new Event('kinetic-campaign-updated'));
 }
 
 export function updateCampaign(s: EditorState, roomCompleted?: number, reconnected = false) {
@@ -74,4 +75,20 @@ export function updateCampaign(s: EditorState, roomCompleted?: number, reconnect
   progress.last = key;
   const target = progress;
   target.queue = target.queue.then(() => refresh(target, level, won, s.room, actor));
+}
+
+export async function refreshDeviceCampaign(s: EditorState) {
+  const progress = states.get(s);
+  if (!progress) return;
+  try {
+    const db = await openPersonalProgress();
+    try {
+      progress.completed = await db.count();
+    } finally {
+      db.close();
+    }
+  } catch {
+    progress.completed = null;
+  }
+  show(progress);
 }

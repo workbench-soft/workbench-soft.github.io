@@ -1,13 +1,19 @@
 import type { SelectionDetails, SelectionOption } from '../../kinetic/selection-model.ts';
+import type { GroupSelectionModel } from '../../kinetic/group-selection-model.ts';
+import { GroupSelection } from './GroupSelection.tsx';
 
 type Props = {
   options: SelectionOption[];
   selected: string;
   details: SelectionDetails | null;
   onSelect: (id: string) => void;
+  group: GroupSelectionModel;
+  onToggle: (id: string) => void;
+  onSelectAll: () => void;
+  onClear: () => void;
 };
 
-export function SelectionPanel({ options, selected, details, onSelect }: Props) {
+export function SelectionPanel({ options, selected, details, onSelect, group, ...actions }: Props) {
   return (
     <>
       <label class="picker-label" htmlFor="part-picker">
@@ -26,9 +32,8 @@ export function SelectionPanel({ options, selected, details, onSelect }: Props) 
           </option>
         ))}
       </select>
-      <p id="selection" aria-live="polite">
-        {details ? details.name + (details.locked ? ' (locked)' : '') : 'No part selected'}
-      </p>
+      <p id="selection">{details ? details.name + (details.locked ? ' (locked)' : '') : 'No part selected'}</p>
+      <GroupSelection model={group} {...actions} />
       {details && (
         <details id="part-properties" class="part-properties">
           <summary>Physical properties</summary>

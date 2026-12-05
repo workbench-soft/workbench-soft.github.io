@@ -1,4 +1,5 @@
-import type { EditorState } from './state.ts';
+import type { ConnectionRenderContext } from './render-context.ts';
+import { paintWeldConnection } from './weld-overlay.ts';
 import { paintRackConnection } from './rack-overlay.ts';
 import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
@@ -8,15 +9,28 @@ import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
 import { paintWireEndpoint, wireAppearance } from './wire-highlight.ts';
 import { PARTS } from '../shared/machine.ts';
+import { paintHose } from './hose-overlay.ts';
+import { pneumaticNetwork } from '../shared/machine-pneumatic-network.ts';
 
-export function paintConnections(s: EditorState) {
+export function paintConnections(s: ConnectionRenderContext) {
   const g = s.g;
   g.save();
   g.lineWidth = 1.7 / s.scale;
+  const pressures = s.design.links.some((link) => link.type === 'hose')
+    ? pneumaticNetwork(s.design.parts, s.design.links)(s.signals)
+    : new Map<string, number>();
   for (const l of s.design.links) {
     const a = s.current.get(l.from);
     const b = s.current.get(l.to);
     if (!a || !b) continue;
+    if (l.type === 'hose') {
+      paintHose(g, a, b, s.scale, pressures.get(a.id) ?? 0, s.selected === a.id || s.selected === b.id);
+      continue;
+    }
+    if (l.type === 'weld') {
+      paintWeldConnection(g, a, b, s.scale);
+      continue;
+    }
     if (l.type === 'rack') {
       paintRackConnection(g, a, b, s.design.parts, s.scale);
       continue;
@@ -31,7 +45,7 @@ export function paintConnections(s: EditorState) {
       continue;
     }
     if (l.type === 'rope') {
-      paintRope(g, a, b, l.length, s.scale);
+      paintRope(g, a, b, l.length, s.scale, s.phase);
       continue;
     }
     if (!l.type && (PARTS[a.kind].spring || PARTS[b.kind].spring)) {

@@ -1,0 +1,22 @@
+---
+import { runnerLocales } from './i18n';
+import type { Lang } from '../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = runnerLocales[lang];
+---
+<section class="runner-notes" aria-labelledby="before-start">
+  <h2 id="before-start">{t.notesTitle}</h2>
+  {t.notes.map((note) => <p>{note}</p>)}
+  {t.faq.map(([question, answer]) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+  <details id="owner-setup">
+    <summary>{t.owner[0]}</summary>
+    <p>{t.owner[1]} <a href="https://github.com/workbench-soft/workbench-soft.github.io/tree/main/apps/runner-enrollment#owner-setup">GitHub App</a></p>
+  </details>
+</section>

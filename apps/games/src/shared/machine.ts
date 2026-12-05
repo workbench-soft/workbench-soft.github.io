@@ -23,6 +23,7 @@ export type Part = {
   winchSpeed?: number;
   winchForce?: number;
   winchMinimum?: number;
+  clutchTorque?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
@@ -31,7 +32,7 @@ export type Link = {
   to: string;
   length: number;
   targetPort?: 'set' | 'reset';
-  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack';
+  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
 };
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;

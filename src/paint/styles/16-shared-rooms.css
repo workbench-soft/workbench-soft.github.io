@@ -1,0 +1,91 @@
+.shared-room-controls {
+  position: relative;
+  flex: none;
+}
+.shared-room-error {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 151;
+  width: min(340px, calc(100vw - 24px));
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: #ffb6a6;
+  font-size: 12px;
+}
+.shared-room-dialog {
+  width: min(560px, calc(100% - 24px));
+  overflow-wrap: anywhere;
+}
+.shared-room-dialog h3 {
+  margin: 16px 0 10px;
+  font-size: 15px;
+}
+.shared-room-dialog > section + section {
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+}
+.shared-room-dialog select {
+  width: 100%;
+  min-width: 0;
+}
+.shared-room-dialog .guide {
+  margin: 8px 0;
+}
+.shared-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  gap: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  margin: 0;
+  padding: 12px;
+}
+.shared-identity legend {
+  padding: 0 5px;
+}
+.shared-identity .guide {
+  grid-column: 1 / -1;
+}
+.shared-identity input[type='color'] {
+  min-height: 36px;
+}
+.shared-room-dialog .shared-consent {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.shared-room-dialog .shared-consent input {
+  width: auto;
+  flex: none;
+  margin-top: 3px;
+}
+.shared-upload-preview dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0;
+}
+.shared-upload-preview dd {
+  text-align: right;
+  margin: 0;
+}
+.shared-room-list {
+  list-style: none;
+  padding: 0;
+}
+.shared-room-list > li,
+.shared-invite-link {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.shared-revoke-confirm {
+  width: 100%;
+}
+@media (max-width: 850px) {
+  header:has(.shared-room-controls) {
+    flex-wrap: wrap;
+  }
+}

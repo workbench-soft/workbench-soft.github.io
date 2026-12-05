@@ -27,8 +27,12 @@ describe('browser membership', () => {
     const request = vi.fn<typeof fetch>();
     request.mockResolvedValueOnce(new Response(null, { status: 403 }));
     await expect(enrollMember(room, url, request)).rejects.toThrow('Room membership is not authorized.');
-    request.mockResolvedValueOnce(new Response(null, { status: 429 }));
-    await expect(enrollMember(room, url, request)).rejects.toThrow('Room membership limit reached.');
+    request.mockResolvedValueOnce(
+      new Response('This participant already has two active room connections.', { status: 429 }),
+    );
+    await expect(enrollMember(room, url, request)).rejects.toThrow(
+      'This participant already has two active room connections.',
+    );
     request.mockResolvedValueOnce(Response.json({ role: 'owner' }));
     await expect(enrollMember(room, url, request)).rejects.toThrow('Invalid room membership response.');
   });

@@ -1,0 +1,39 @@
+.campaign-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.campaign-filters label,
+.campaign-generated label {
+  display: grid;
+  gap: 6px;
+}
+.campaign-generated {
+  display: grid;
+  max-width: 560px;
+  gap: 14px;
+}
+.campaign-generated p {
+  margin: 0;
+}
+.campaign-generated button {
+  justify-self: start;
+}
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.campaign-workshops {
+  list-style: none;
+  padding: 0;
+}
+.campaign-workshops li {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #435c6d;
+}

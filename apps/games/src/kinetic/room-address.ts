@@ -12,6 +12,7 @@ export function roomLink(url: URL, room: string, invite?: string): URL {
   const next = new URL(url);
   next.searchParams.set('room', room);
   next.searchParams.delete('new');
+  next.searchParams.delete('draft');
   next.hash = invite ? new URLSearchParams({ invite }).toString() : '';
   return next;
 }

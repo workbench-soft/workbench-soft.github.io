@@ -50,7 +50,7 @@ export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
         visible: true,
         locked: false,
         opacity: 1,
-        blend: 'source-over',
+        blend: 'source-over' as const,
         canvas,
       };
     },
@@ -70,4 +70,17 @@ export function createLayerFactory<C extends CanvasSize>(makeCanvas: () => C) {
 
 export function hasLayerRoom(count: number, width: number, height: number, maxLayers: number, maxPixels: number) {
   return count < maxLayers && (count + 1) * width * height <= maxPixels;
+}
+
+export function countRetainedLayerPixels<C extends CanvasSize>(
+  layers: readonly { canvas: C }[],
+  retained: (canvas: C) => C | null | undefined,
+) {
+  const surfaces = new Set<C>();
+  for (const layer of layers) {
+    surfaces.add(layer.canvas);
+    const source = retained(layer.canvas);
+    if (source) surfaces.add(source);
+  }
+  return [...surfaces].reduce((sum, surface) => sum + surface.width * surface.height, 0);
 }

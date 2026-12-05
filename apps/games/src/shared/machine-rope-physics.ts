@@ -1,11 +1,14 @@
 import { RopeJoint, type World } from 'planck';
-import { PARTS, type Link } from './machine.ts';
-import { effectiveWinch } from './machine-winch-settings.ts';
+import { PARTS, type Body, type Link } from './machine.ts';
+import { effectiveWinch, winchMaximum } from './machine-winch-settings.ts';
 import { winchUpdater } from './machine-winch-physics.ts';
+import { reversibleWinchUpdater } from './machine-reversible-winch.ts';
+import { hasSignal } from './machine-signal-graph.ts';
+import { hasSignalOutput } from './machine-ports.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
 
-export function connectRopes(world: World, entries: Entry[], links: Link[]) {
+export function connectRopes(world: World, entries: Entry[], links: Link[], items: Body[]) {
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
   const used = new Set<string>();
   const update: (() => void)[] = [];
@@ -16,21 +19,31 @@ export function connectRopes(world: World, entries: Entry[], links: Link[]) {
     if (!a || !b || !validRopePose(a.model, b.model, link.length)) continue;
     const endpoints = ropeEndpoints(a.model, b.model)!;
     if (used.has(endpoints[0].id)) continue;
+    const spec = PARTS[endpoints[0].kind].winch;
     world.createJoint(
       new RopeJoint({
         bodyA: a.body,
         bodyB: b.body,
         localAnchorA: { x: 0, y: 0 },
         localAnchorB: { x: 0, y: 0 },
-        maxLength: link.length / PPM,
+        maxLength: (spec ? winchMaximum(link.length, spec) : link.length) / PPM,
         collideConnected: true,
       }),
     );
-    const spec = PARTS[endpoints[0].kind].winch;
     if (spec) {
       const anchor = byId.get(endpoints[0].id)!;
       const load = byId.get(endpoints[1].id)!;
-      update.push(winchUpdater(anchor.body, load.body, effectiveWinch(anchor.model, spec), link.length));
+      const settings = effectiveWinch(anchor.model, spec);
+      const connected = links.some((l) => {
+        const source = byId.get(l.from)?.model;
+        return l.type === 'wire' && l.to === anchor.model.id && !!source && hasSignalOutput(source.kind);
+      });
+      const direction = () => (!connected ? 0 : hasSignal(items, anchor.model.id) ? -1 : 1);
+      update.push(
+        spec.payout
+          ? reversibleWinchUpdater(anchor.body, load.body, settings, link.length, direction)
+          : winchUpdater(anchor.body, load.body, settings, link.length),
+      );
     }
     used.add(endpoints[0].id);
   }

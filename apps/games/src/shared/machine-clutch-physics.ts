@@ -4,7 +4,13 @@ import type { Entry } from './machine-physics-bodies.ts';
 import { hasSignal } from './machine-signal-graph.ts';
 import { registerTransmissionGraph } from './machine-transmission-evidence.ts';
 
-export function clutchLink(world: World, a: Entry, b: Entry, link: Link, ratio: number) {
+export type SwitchedTransmission = {
+  link: Link;
+  active: () => boolean;
+  update: (items: Body[]) => boolean;
+};
+
+export function clutchLink(world: World, a: Entry, b: Entry, link: Link, ratio: number): SwitchedTransmission {
   let joint: GearJoint | undefined;
   const controllers = [a, b].filter(({ model }) => PARTS[model.kind].clutch);
   return {
@@ -28,7 +34,7 @@ export function clutchLink(world: World, a: Entry, b: Entry, link: Link, ratio: 
   };
 }
 
-export function clutchUpdater(items: Body[], fixed: Link[], switched: ReturnType<typeof clutchLink>[]) {
+export function clutchUpdater(items: Body[], fixed: Link[], switched: SwitchedTransmission[]) {
   return () => {
     let changed = false;
     for (const edge of switched) if (edge.update(items)) changed = true;

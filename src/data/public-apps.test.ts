@@ -5,7 +5,7 @@ import { appPath, appSchema, publicApps } from './public-apps';
 
 it('publishes only public apps at unique crawlable paths in alphabetical order', () => {
   const apps = publicApps();
-  const paths = apps.map(appPath);
+  const paths = apps.map((app) => appPath(app));
   const names = apps.map((app) => app.name);
   expect(apps.length).toBeGreaterThan(0);
   expect(apps.every((app) => app.kind === 'app')).toBe(true);

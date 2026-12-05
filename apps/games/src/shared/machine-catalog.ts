@@ -1,4 +1,7 @@
 import { FIELD_PARTS } from './machine-field-catalog.ts';
+import { BALLOON_PARTS } from './machine-balloon-catalog.ts';
+import { PNEUMATIC_PARTS } from './machine-pneumatic-catalog.ts';
+import { BUTTON_PARTS } from './machine-button-catalog.ts';
 import { SPRING_PARTS } from './machine-spring-catalog.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
@@ -85,6 +88,9 @@ export const PARTS = {
     detail: 'A longer balanced lever with a central pivot.',
   } as PartSpec,
   ...FIELD_PARTS,
+  ...BALLOON_PARTS,
+  ...PNEUMATIC_PARTS,
+  ...BUTTON_PARTS,
   ...LEVERS,
   ...LINEAR_PARTS,
   ...HOIST_PARTS,

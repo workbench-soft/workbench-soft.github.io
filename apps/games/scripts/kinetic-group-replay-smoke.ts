@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { connected, until } from './kinetic-smoke-helpers.ts';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
+import { groupShot, selectGroup } from './kinetic-group-support.ts';
+import { assertGroupStates, latest, recordGroup, type GroupWatch } from './kinetic-group-observer.ts';
+
+export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: string[]) {
+  const context = await source
+    .context()
+    .browser()!
+    .newContext({ viewport: { width: 1280, height: 800 } });
+  const guest = await context.newPage();
+  const watch: GroupWatch = { states: [], edits: [], rejected: [], acknowledgements: [] };
+  const errors: string[] = [];
+  guest.on('pageerror', (error) => errors.push(error.message));
+  let commandId = '';
+  let dropped = false;
+  try {
+    console.log('Group recovery: forward authoritative states but withhold this group command acknowledgement');
+    await guest.routeWebSocket('**/games/ws/machine/*', (socket) => {
+      const server = socket.connectToServer();
+      socket.onMessage((message) => {
+        recordGroup(watch, 'sent', message);
+        const value = JSON.parse(String(message));
+        if (value.t === 'edit-command' && value.edit?.t === 'translate-parts') commandId ||= value.commandId;
+        server.send(message);
+      });
+      server.onMessage((message) => {
+        const value = JSON.parse(String(message));
+        if (value.t === 'edit-ack' && value.commandId === commandId && !dropped) {
+          dropped = true;
+          return;
+        }
+        recordGroup(watch, 'received', message);
+        socket.send(message);
+      });
+    });
+    assert.equal((await guest.goto(source.url()))?.status(), 200);
+    await connected(guest);
+    await selectGroup(guest, ids);
+    const before = latest(watch);
+    assert.ok(before.editCapabilities?.includes('translate-parts'));
+    const watches = [watch, ...peers];
+    const starts = watches.map((item) => item.states.length);
+    const peerEdits = peers.map((item) => item.edits.length);
+    await guest.locator('#move-up').click();
+    await until(
+      () => dropped && watches.every((item) => latest(item).rev === before.rev + 1),
+      'Group applies once while its receipt is lost',
+    );
+    await guest.locator('#save-status[data-status="saving"]').waitFor();
+    assert.equal(watch.edits.length, 1);
+    const original = watch.edits[0];
+    assert.equal(original.t, 'edit-command');
+    assert.equal(original.v, 1);
+    assert.equal(original.expectedRev, before.rev);
+    assert.equal(original.edit?.t, 'translate-parts');
+    assert.equal(original.edit?.dx, 0);
+    assert.equal(original.edit?.dy, -10);
+    assert.deepEqual(original.edit?.bases?.map((part) => part.id).toSorted(), ids.toSorted());
+    const expected = {
+      ...before.design,
+      parts: before.design.parts.map((part) => (ids.includes(part.id) ? { ...part, y: part.y - 10 } : part)),
+    };
+    assertGroupStates(before, expected, watches, starts);
+    console.log('Group recovery: reload replays the exact original envelope and receives its original revision');
+    await guest.reload();
+    await connected(guest);
+    await openPanel(guest, 'inspector');
+    await guest.locator('#save-status[data-status="saved"]').waitFor();
+    await until(
+      () => watch.edits.length >= 2 && watch.acknowledgements.includes(commandId),
+      'Exact durable replay is acknowledged',
+    );
+    for (const command of watch.edits)
+      assert.deepEqual(command, original, 'Replay retains command ID, revision, bases and delta');
+    assertGroupStates(before, expected, watches, starts);
+    assert.deepEqual(
+      peers.map((item) => item.edits.length),
+      peerEdits,
+      'Other peers never echo the recovered group',
+    );
+    assert.deepEqual(watch.rejected, []);
+    assert.deepEqual(errors, []);
+    await groupShot(guest, 'lost-ack-reload');
+    console.log(
+      'Group recovery: original command replayed; poses, links and revision remained unchanged after replay.',
+    );
+  } finally {
+    await context.close();
+  }
+}

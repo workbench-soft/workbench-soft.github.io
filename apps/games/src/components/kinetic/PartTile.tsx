@@ -2,6 +2,9 @@ import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
 import { beginPartDrag } from '../../kinetic/library-drop.ts';
+import { closeCompactPanels } from '../../kinetic/panel-ui.ts';
+import { libraryMetadata } from '../../kinetic/library-metadata.ts';
+import { PartLibraryInfo } from './PartLibraryInfo.tsx';
 
 type Props = {
   row: LibraryRow;
@@ -14,8 +17,9 @@ type Props = {
 };
 
 export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, onFavorite }: Props) {
-  const { kind, available, label } = row;
+  const { kind, available, allowed, label } = row;
   const name = PARTS[kind].name;
+  const { purpose, dimensions } = libraryMetadata(kind);
   return (
     <div class="part-tile" hidden={!visible}>
       <button
@@ -23,32 +27,32 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         data-kind={kind}
         aria-pressed={selected}
         aria-label={name + ', ' + label}
-        title={PARTS[kind].detail ?? name}
+        aria-describedby={'part-size-' + kind + ' part-purpose-' + kind + ' part-material-' + kind}
+        title={purpose}
         hidden={!visible}
-        disabled={!canEdit || available === 0}
-        draggable={canEdit && available > 0 && visible}
+        disabled={!canEdit || !allowed || available === 0}
+        draggable={canEdit && allowed && available > 0 && visible}
         onDragStart={(event) => {
-          if (!canEdit || !available || !visible || !beginPartDrag(event.dataTransfer, kind)) {
+          if (!canEdit || !allowed || !available || !visible || !beginPartDrag(event.dataTransfer, kind)) {
             event.preventDefault();
             return;
           }
           onSelect(kind);
         }}
-        onClick={() => onSelect(kind)}
+        onClick={() => {
+          if (!canEdit || !allowed || !available || !visible) return;
+          onSelect(kind);
+          closeCompactPanels(true);
+        }}
       >
         <PartIcon kind={kind} />
         <span>{name}</span>
         <small data-stock>{label}</small>
+        <small class="part-size" id={'part-size-' + kind}>
+          {dimensions}
+        </small>
       </button>
-      <button
-        class="part-favorite"
-        type="button"
-        aria-label={'Favorite ' + name}
-        aria-pressed={favorite}
-        onClick={() => onFavorite(kind)}
-      >
-        {favorite ? '★' : '☆'}
-      </button>
+      <PartLibraryInfo kind={kind} favorite={favorite} onFavorite={onFavorite} />
     </div>
   );
 }

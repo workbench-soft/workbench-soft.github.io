@@ -1,0 +1,33 @@
+import type { Kind } from './machine.ts';
+import type { Entry } from './machine-physics-bodies.ts';
+import type { MachineSoundImpact } from './machine-sound-types.ts';
+
+// This palette describes audible surfaces; it never changes fixture materials.
+const materials: Partial<Record<Kind, MachineSoundImpact['material']>> = {
+  crate: 'wood',
+  domino: 'wood',
+  dominoTall: 'wood',
+  timber: 'wood',
+  lever: 'wood',
+  rubber: 'rubber',
+  balloon: 'rubber',
+  post: 'rubber',
+  grip: 'rubber',
+  bumper: 'rubber',
+  trampoline: 'rubber',
+  marble: 'glass',
+  ice: 'glass',
+  block: 'soft',
+  cork: 'soft',
+  cushion: 'soft',
+};
+
+export function soundMaterial(kind: Kind): MachineSoundImpact['material'] {
+  return materials[kind] ?? 'metal';
+}
+
+export function impactSource(a: Entry, b: Entry) {
+  // Prefer the moving payload to its track; equal body types use a stable ID.
+  if (a.body.isDynamic() !== b.body.isDynamic()) return a.body.isDynamic() ? a.model : b.model;
+  return a.model.id < b.model.id ? a.model : b.model;
+}

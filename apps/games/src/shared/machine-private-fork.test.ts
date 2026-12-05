@@ -6,6 +6,7 @@ import { MachineRoomSession } from '../../worker/machine-room-session.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
 import { levelBlueprint } from './machine-levels.ts';
 import { FIRST_CAMPAIGN } from './machine-campaign.ts';
+import { V2_START } from './machine-v2-id.ts';
 
 const origin = 'https://games.example.test';
 const path = privatePath('a'.repeat(24)) + '/bootstrap-fork';
@@ -46,9 +47,8 @@ describe('Kinetic private fork bootstrap', () => {
     expect((await bootstrapFork(request(), members, session)).status).toBe(409);
   });
 
-  it('admits a verified generated seed in a private fork and preserves its ID', async () => {
+  it.each([FIRST_CAMPAIGN, V2_START])('admits verified seed %s in a private fork with its ID intact', async (level) => {
     const { members, session } = await setup();
-    const level = FIRST_CAMPAIGN;
     const body = { ...payload, level, design: levelBlueprint(level) };
     const response = await bootstrapFork(request(body), members, session);
     expect(response.status).toBe(201);
@@ -56,10 +56,9 @@ describe('Kinetic private fork bootstrap', () => {
     expect(session.record.won).toBe(false);
   });
 
-  it('rejects an unverified generated fork before creating an owner or writing the room', async () => {
+  it.each([FIRST_CAMPAIGN, V2_START])('rejects unverified fork seed %s before owner or room writes', async (level) => {
     const { members, session, storage } = await setup();
     const before = structuredClone(session.record);
-    const level = FIRST_CAMPAIGN;
     const body = { ...payload, level, design: levelBlueprint(level) };
     const response = await bootstrapFork(request(body), members, session, async () => 'Unverified seed');
     expect(response.status).toBe(422);

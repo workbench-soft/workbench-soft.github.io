@@ -25,4 +25,16 @@ describe('Field variant presentation', () => {
     expect(movement('narrowFan')).toContain('60° cone');
     expect(movement('wideFan')).toContain('120° cone');
   });
+
+  it('identifies repelling polarity and gives it a distinct 3D marker', () => {
+    expect(movement('steelRepeller')).toContain('Repelling magnet · Steel bearing');
+    expect(movement('ironRepeller')).toContain('Repelling magnet · Iron weight');
+    expect(movement('switchedSteelRepeller')).toEqual(movement('steelRepeller'));
+    expect(movement('switchedIronRepeller')).toEqual(movement('ironRepeller'));
+    const attraction = detailGeometry('steelMagnet')!;
+    const repulsion = detailGeometry('steelRepeller')!;
+    expect(repulsion.getAttribute('position').count).toBeGreaterThan(attraction.getAttribute('position').count);
+    attraction.dispose();
+    repulsion.dispose();
+  });
 });

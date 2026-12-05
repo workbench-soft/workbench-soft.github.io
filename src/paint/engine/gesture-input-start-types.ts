@@ -1,0 +1,55 @@
+import type { Point } from './axis-hover.js';
+
+export type GestureStartInput = {
+  button: number;
+  pointerId: number;
+  clientX: number;
+  clientY: number;
+  preventDefault(): void;
+};
+export type GestureStartState = {
+  busy: boolean;
+  loading: boolean;
+  tool: string;
+  space: boolean;
+  sampling: boolean;
+  hasSource: boolean;
+  isSelection: boolean;
+};
+export type GestureStartPorts<E extends GestureStartInput, Target, Axis> = {
+  read(): GestureStartState;
+  settle(): void;
+  flushView(): void;
+  track(event: E): void;
+  focus(): void;
+  point(event: E): Point;
+  target(event: E): Target;
+  inside(target: Target): boolean;
+  hover(): Point | null;
+  hitTarget(event: E, point: Point, raw: Point): Target | null;
+  stage(): Target;
+  corner(target: Target): { handle: boolean; corner: string | undefined };
+  canEdit(): boolean;
+  beginPan(): void;
+  setPan(gesture: { kind: 'pan'; x: number; y: number; pointerId: number }): void;
+  refreshPointer(): void;
+  captureViewport(id: number): void;
+  mask(event: E, point: Point, corner: string | undefined): void;
+  invalidateSmart(): void;
+  smartPending(): boolean;
+  finishSmart(message: string): void;
+  resize(event: E, point: Point, corner: string | undefined): void;
+  pointTool(point: Point): void;
+  text(point: Point): void;
+  sample(point: Point): void;
+  guide(): void;
+  overlay(): void;
+  transform(event: E, point: Point, target: Target): void;
+  currentTransform(): { handle?: number; axis?: Axis | null } | null;
+  axis(): Axis | null;
+  smart(point: Point, mode: string): void;
+  wand(point: Point, mode: string): void;
+  maskMode(event: E): string;
+  drawing(point: Point, event: E, axis: Axis | null, mode: string): void;
+  say(message: string): void;
+};

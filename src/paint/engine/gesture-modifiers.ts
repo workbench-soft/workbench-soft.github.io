@@ -7,8 +7,8 @@ type PointerInput = PointerPosition & Modifiers;
 type KeyInput = Modifiers & { key: string; repeat: boolean };
 type Gesture = AxisLock & {
   kind: string;
-  pointerId: number;
-  start: Point;
+  pointerId?: number;
+  start?: Point;
   last?: Point;
   lastEvent?: PointerPosition;
   constrained?: boolean;
@@ -45,8 +45,8 @@ export function initializeDragModifiers(
   g.lastEvent = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId };
   g.last ??= g.kind === 'pan' ? { x: e.clientX, y: e.clientY } : g.start;
   g.constrained = e.shiftKey;
-  if (e.shiftKey && incrementalDrag(g) && !g.axis) g.axis = { origin: g.last, angle: null };
-  if (g.kind !== 'pan') g.pointerOffset = pointerOffset(g.start, point(e));
+  if (e.shiftKey && incrementalDrag(g) && !g.axis) g.axis = { origin: g.last!, angle: null };
+  if (g.kind !== 'pan') g.pointerOffset = pointerOffset(g.start!, point(e));
   refreshCloneIndicators();
 }
 

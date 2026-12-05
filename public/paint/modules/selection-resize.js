@@ -1,7 +1,6 @@
 // Generated from src/paint/engine/selection-resize.ts. Do not edit directly.
 import { unionRegion } from './dirty-region.js';
 import { createRasterSurface } from './raster-surface.js';
-
 export function resizeDirtyRegion(original, previous, next, width, height) {
   const region = unionRegion(unionRegion(original, previous), next);
   const x = Math.max(0, Math.min(width, Math.floor(region.x) - 2));
@@ -10,7 +9,6 @@ export function resizeDirtyRegion(original, previous, next, width, height) {
   const bottom = Math.max(y, Math.min(height, Math.ceil(region.y + region.h) + 2));
   return { x, y, w: right - x, h: bottom - y };
 }
-
 export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   const { sourceCanvas, bounds, target, pixels, stencil } = gesture;
   const region = resizeDirtyRegion(bounds, target, next, sourceCanvas.width, sourceCanvas.height);
@@ -35,7 +33,6 @@ export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   maskCtx.drawImage(stencil, next.x, next.y, next.w, next.h);
   return region;
 }
-
 export function captureSelectionRaster(makeCanvas, source, mask, bounds) {
   const pixels = createRasterSurface(makeCanvas, bounds.w, bounds.h);
   const stencil = createRasterSurface(makeCanvas, bounds.w, bounds.h);

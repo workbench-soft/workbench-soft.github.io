@@ -19,7 +19,8 @@ export function checkpointHooks(
       try {
         if (session.sim.clock.runId !== runId || session.sim.won) return;
         if (periodic && !session.sim.running) return;
-        await session.checkpoint();
+        if (periodic) await session.checkpoint();
+        else await session.transition();
         if (!periodic) changed();
       } catch {
         session.sim.stop();
