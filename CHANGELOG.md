@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Agent instructions across clients** Agent Skills, Archon and private skills now describe scoped context discovery and local setup in all nine project catalogs and matching architecture cards. Cloud sessions still need their own account setup and repository access.
+
 - **App discovery and recovery** adds the Apps link to the studio navigation,
   keeps the app catalog and detail pages in all nine languages, and separates
   each platform's installation links from other official resources. A missing
