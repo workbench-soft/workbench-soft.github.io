@@ -44,7 +44,7 @@ export class RoomMembers {
       const records = await this.load();
       if (!Number.isSafeInteger(limit) || limit < 1 || limit > MEMBER_LIMIT)
         throw new Error('Invalid Kinetic room membership limit');
-      if (records.length >= Math.min(limit, PARTICIPANT_LIMIT))
+      if (records.length >= limit)
         throw new Error('Kinetic room membership limit reached');
       if (role === 'owner' && records.some((entry) => entry.role === 'owner'))
         throw new Error('Kinetic room already has an owner');
