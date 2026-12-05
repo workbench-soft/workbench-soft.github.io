@@ -1,0 +1,63 @@
+name: Paint accessibility discovery candidate
+on:
+  pull_request:
+    branches: [test/frontend-accessibility]
+    paths:
+      - '.github/workflows/paint-accessibility-discovery-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: dom
+            root: src
+          - mode: browser
+            root: a11y/paint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - name: Fetch immutable released accessibility checks
+        working-directory: vendor
+        run: |
+          archive=workbench-soft-accessibility-checks-0.1.10.tgz
+          release=https://github.com/workbench-soft/workspace/releases/download/accessibility-checks-v0.1.10
+          for asset in "$archive" "$archive.manifest.json" "$archive.sha256"; do
+            curl --fail --location --retry 2 --max-time 90 "$release/$asset" --output "$asset"
+          done
+          sha256sum -c <<'SHA'
+          25f2a1d584ee0f708a9d3c741d0a4decac206d8bf91d1b8cf0c0c46f6014557d  workbench-soft-accessibility-checks-0.1.10.tgz
+          2197506bd7bd4607886d3d8f4cf8bdcda73a29f0e6e5ac35eaff5af15954223d  workbench-soft-accessibility-checks-0.1.10.tgz.manifest.json
+          b0f43844e637ceb83671a0fdeaf7a236ca8ffbec6e1192a32165d1355c7fbcf3  workbench-soft-accessibility-checks-0.1.10.tgz.sha256
+          SHA
+      - name: Install candidate and verify its frozen dependency resolution
+        run: |
+          mise x -- pnpm add --save-dev --ignore-scripts ./vendor/workbench-soft-accessibility-checks-0.1.10.tgz
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- node -e 'const p = require("./node_modules/@workbench-soft/accessibility-checks/package.json"); if (p.version !== "0.1.10") throw Error(p.version); console.log(p.version)'
+      - name: Measure complete directory discovery without suppressions
+        env:
+          MODE: ${{ matrix.mode }}
+          ROOT: ${{ matrix.root }}
+        run: |
+          set -o pipefail
+          /usr/bin/time -v timeout --signal=TERM 180s mise x -- pnpm exec wbs-a11y check "$MODE" "$ROOT" 2>&1 | tee "$RUNNER_TEMP/discovery.log"
+      - name: Preserve dependency and discovery evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: accessibility-candidate-${{ matrix.mode }}
+          path: |
+            package.json
+            pnpm-lock.yaml
+            vendor/workbench-soft-accessibility-checks-0.1.10.tgz*
+            ${{ runner.temp }}/discovery.log
+          if-no-files-found: error
+          retention-days: 14
