@@ -48,6 +48,8 @@ jobs:
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
       - run: |
           mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm exec oxfmt apps/games/src/shared/machine-member-admission-quota.test.ts apps/games/src/shared/machine-member-admission.test.ts apps/games/src/shared/machine-peer-admission.test.ts apps/games/worker/machine-member-admission.ts apps/games/worker/machine-peer-admission.ts apps/games/worker/machine-private-admission.ts apps/games/worker/machine-private-invite-http.ts
+          git diff -- apps/games/src/shared/machine-member-admission-quota.test.ts apps/games/src/shared/machine-member-admission.test.ts apps/games/src/shared/machine-peer-admission.test.ts apps/games/worker/machine-member-admission.ts apps/games/worker/machine-peer-admission.ts apps/games/worker/machine-private-admission.ts apps/games/worker/machine-private-invite-http.ts
           mise run lint
 
   check:
