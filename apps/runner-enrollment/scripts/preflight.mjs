@@ -1,7 +1,6 @@
 import { appJwt, configured } from '../src/app-jwt.ts';
 import { github, GitHubFailure } from '../src/github-api.ts';
 import { privateDefaultGroup } from '../src/group.ts';
-import { Failure } from '../src/http.ts';
 import { installationToken } from '../src/installation.ts';
 
 const defaults = { appJwt, github, installationToken, privateDefaultGroup, log: console.log };
@@ -38,11 +37,9 @@ function matchingInstallation(installation) {
   )
     throw new Error('Installation unavailable');
   const permissions = installation.permissions;
-  if (
-    !['read', 'write'].includes(permissions?.members) ||
-    permissions?.organization_self_hosted_runners !== 'write'
-  )
-    throw new Error('Installation permissions missing');
+  const membersAllowed = ['read', 'write'].includes(permissions?.members);
+  const runnersAllowed = permissions?.organization_self_hosted_runners === 'write';
+  if (!membersAllowed || !runnersAllowed) throw new Error('Installation permissions missing');
 }
 
 export async function preflight(env, deps = defaults) {
@@ -75,14 +72,7 @@ export async function preflight(env, deps = defaults) {
   );
   await step(
     'private-only Default runner group',
-    async () => {
-      try {
-        await deps.privateDefaultGroup(token);
-      } catch (error) {
-        if (error instanceof Failure) throw new Error('Group policy rejected');
-        throw error;
-      }
-    },
+    () => deps.privateDefaultGroup(token),
     `Review the Default group at ${groupSettings}; public access must be disabled and the group must not be inherited.`,
     log,
   );
