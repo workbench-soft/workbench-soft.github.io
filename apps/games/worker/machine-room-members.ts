@@ -2,7 +2,6 @@ import {
   decodeMembers,
   hashMemberToken,
   MEMBER_LIMIT,
-  PARTICIPANT_LIMIT,
   newMemberToken,
   publicMember,
   validRole,
