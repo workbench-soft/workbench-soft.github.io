@@ -2,6 +2,20 @@ import type { Page, Request, Response, WebSocket } from 'playwright';
 
 const membership = (request: Request) => new URL(request.url()).pathname.endsWith('/membership');
 
+async function membershipFailure(reply: Response) {
+  const headers = reply.headers();
+  const correlation = headers['cf-ray'];
+  const length = Number(headers['content-length']);
+  const body = !Number.isFinite(length) || length <= 65_536 ? await reply.text().catch(() => '') : '';
+  // Never retain a response body: report only a recognised provider code and correlation ID.
+  const code = /\berror(?:\s+code)?\s*[:#]?\s*(10(?:15|19|27|33)|110[12])\b/i.exec(body.slice(0, 65_536))?.[1];
+  return {
+    status: reply.status(),
+    providerCode: code ?? null,
+    ray: correlation && /^[a-f0-9]{16,32}-[A-Z]{3}$/.test(correlation) ? correlation : null,
+  };
+}
+
 // Observe the real isolated room without retaining URLs, cookies, bodies or frames.
 export async function openConnected(page: Page, url: string) {
   const events: string[] = [];
@@ -9,9 +23,12 @@ export async function openConnected(page: Page, url: string) {
     if (events.length === 40) events.shift();
     events.push(event);
   };
+  let firstFailure: ReturnType<typeof membershipFailure> | undefined;
   const response = (reply: Response) => {
-    if (membership(reply.request())) record('membership HTTP ' + reply.status());
-    else if (reply.status() >= 400) record(reply.request().resourceType() + ' HTTP ' + reply.status());
+    if (membership(reply.request())) {
+      record('membership HTTP ' + reply.status());
+      if (reply.status() >= 500) firstFailure ??= membershipFailure(reply);
+    } else if (reply.status() >= 400) record(reply.request().resourceType() + ' HTTP ' + reply.status());
   };
   const failed = (request: Request) =>
     record((membership(request) ? 'membership' : request.resourceType()) + ' request failed');
@@ -33,7 +50,12 @@ export async function openConnected(page: Page, url: string) {
     const status = await page
       .evaluate(() => document.getElementById('status')?.textContent ?? 'missing')
       .catch(() => 'unavailable');
-    console.error(JSON.stringify({ check: 'kinetic-connection', status, events }));
+    const marker = await page.request
+      .get(new URL('/games/kinetic/release.json', url).href, { timeout: 3000, headers: { 'Cache-Control': 'no-cache' } })
+      .then(async (reply) => (reply.ok() ? ((await reply.json()) as { commit?: unknown }).commit : null))
+      .catch(() => null);
+    const release = typeof marker === 'string' && /^[a-f0-9]{40}$/.test(marker) ? marker : null;
+    console.error(JSON.stringify({ check: 'kinetic-connection', release, status, events, failure: await firstFailure }));
     throw cause;
   } finally {
     page.off('response', response);
