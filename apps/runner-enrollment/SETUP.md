@@ -72,6 +72,13 @@ owner wizard; it needs Node.js 24 or newer and GitHub CLI.
 
 ## When readiness stays false
 
+The deployment first checks the actual credentials, signed App identity,
+organization installation and permissions, installation token, and private-only
+Default runner group. Read the failed preflight step in the Actions log: it
+identifies the specific setting to repair, without printing credentials or API
+response bodies. A preflight failure does not redeploy the Worker or replace
+its secrets. Rerun the same setup command after repairing the existing App.
+
 Check that the App is installed in `workbench-soft` with both requested permissions,
 the four credentials refer to that same App, and the Default runner group has
 public repository access disabled. Do not change a group's existing access policy
