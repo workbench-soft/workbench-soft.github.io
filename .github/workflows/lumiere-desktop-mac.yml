@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: workbench-soft/lumiere-player
-          ref: 1d315000a44cf0ac10ba9662784ad8e7f2a38e3c # lumiere-player#427
+          ref: fe140580f2c58cea4ac2ac6cd62c4741e92bae1c # lumiere-player#427
           token: ${{ secrets.CODE_STATS_TOKEN }}
           path: .release-publisher
           sparse-checkout: desktop/scripts
