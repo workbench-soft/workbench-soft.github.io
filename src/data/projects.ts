@@ -2356,9 +2356,9 @@ export const projects: Project[] = [
           { name: 'Agents', text: 'Tick repos, pick a task such as an audit, and each gets a console.' },
           { name: 'Docs', text: 'The README, docs and specs of each repo, with the diagrams drawn.' },
           { name: 'Rules', text: 'The rules every agent reads, and the gaps each repo has.' },
-          { name: 'Agent context', text: 'Checks the selected repository\'s rules and skill metadata without changing agent settings.' },
           { name: 'Branches', text: 'Each branch and worktree, with keep, merge or delete.' },
           { name: 'Packages', text: 'Each package with its newest version, updated by an agent.' },
+          { name: 'Agent context', text: 'Checks the selected repository\'s rules and skill metadata without changing agent settings.' },
         ],
       },
       {
