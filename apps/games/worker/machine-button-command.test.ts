@@ -40,7 +40,7 @@ describe('Persisted button presses', () => {
     expect(await commitRunSwitch(storage, record, sim, command, hooks)).toBe(false);
     for (let tick = 0; tick < 3; tick++) {
       step(sim.live, []);
-      sim.clock.tick++;
+      expect(sim.clock.manualStep()).toBe(true);
     }
     expect(await commitRunSwitch(storage, record, sim, { ...command, switchRevision: 1 }, hooks)).toBe(true);
     expect(runSwitchEvents(sim.live)).toHaveLength(2);

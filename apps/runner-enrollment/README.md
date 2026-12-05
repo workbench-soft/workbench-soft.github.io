@@ -12,11 +12,13 @@ An organization owner runs this one-time setup from the website checkout with No
 node apps/runner-enrollment/scripts/setup.mjs
 ```
 
-The wizard verifies organization ownership and repository administration, opens
-GitHub App creation with the supplied manifest, guides organization installation,
-saves generated credentials directly into Actions secrets, deploys the Worker,
-and waits for its checks and public readiness result. GitHub handles login, 2FA,
-App creation, and installation confirmation. No key files or tokens are copied by hand.
+The wizard checks whether enrollment is already ready, lists saved Actions secret
+names, and checks the existing App and installation before changing anything.
+Rerun the same command after an interruption. It resumes deployment instead of
+creating another App, and identifies credentials that need owner recovery.
+On a genuinely new setup, check the organization App settings when prompted and
+rerun with `--create` only if no enrollment App exists. The initial creation saves
+generated credentials directly to Actions secrets. GitHub handles authorization.
 
 The existing `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable
 must allow Worker deployment, SQLite Durable Objects, and the custom domain.

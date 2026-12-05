@@ -21,12 +21,15 @@ purpose and honest material descriptions for touch and keyboard users;
 default dimensions remain visible on each tile. Existing click, keyboard,
 touch and drag-and-drop placement retain their server checks.
 
-This implements the discovery portion of U02/E01. Placement rotation and
-transformed placement ghosts remain separate work. The expanded browser
-acceptance covers discovery, unavailable inspection, keyed focus/selection,
+The library implements the discovery portion of U02/E01. The placement
+preview adds native angle controls, transformed ghosts and placement at the
+visible scene centre. The expanded browser acceptance covers discovery,
+unavailable inspection, keyed focus/selection,
 stock updates and responsive native controls. Actual-catalogue measurements
 and a clearly labelled synthetic DOM stress fixture inform whether future
 virtualization is needed; a local unit pass is not browser acceptance.
 
 See [W07 U02 library discovery](kinetic-library-discovery.md) for metadata
 provenance, defaults, performance methodology and acceptance requirements.
+See [placement preview](kinetic-placement-preview.md) for placement input,
+confirmation, cancellation and angle behavior.

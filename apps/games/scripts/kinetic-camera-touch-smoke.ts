@@ -40,6 +40,7 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     await partCount(a, 3);
     await partCount(b, 3);
     assert.deepEqual(edits.slice(baseline), ['put'], 'A fresh single tap places exactly once');
+    await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     const ball = await a.locator('#part-picker').inputValue();
     assert.ok(ball && ball !== driver && ball !== gear);
     await a.locator('#delete').click();

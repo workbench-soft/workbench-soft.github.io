@@ -1,6 +1,6 @@
 import { panelFocusScroll } from './panel-focus-scroll.ts';
 
-function revealPanelFocus(target: HTMLElement) {
+export function revealPanelFocus(target: HTMLElement) {
   const panel = target.closest<HTMLElement>('.panel-body');
   if (!panel || panel === target) return;
   const current = panel.scrollTop;

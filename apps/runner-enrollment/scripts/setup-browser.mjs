@@ -30,7 +30,7 @@ export async function registerApp(options = {}) {
     const url = new URL(request.url, origin);
     if (url.pathname === `/start/${entry}`) {
       response.end(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Workbench runner setup</title>
-<h1>Activate member runner enrollment</h1><p>Create the Workbench Soft organization GitHub App with Members: read and Self-hosted runners: write permissions.</p>
+<h1>Activate member runner enrollment</h1><p>Only create this App if Workbench Soft Runner Enrollment does not already exist in the organization. It needs Members: read and Self-hosted runners: write permissions.</p>
 <form method="post" action="https://github.com/organizations/workbench-soft/settings/apps/new?state=${state}">
 <input type="hidden" name="manifest" value="${html(JSON.stringify(manifest))}"><button>Create organization GitHub App</button></form>`);
       return;

@@ -31,8 +31,8 @@ export async function fetchMachineRoom(
     if (route.action === '/revoke') return revokeResponse(request, members, (id) => peers.revoke(id));
     const invites = new PrivateInvites(storage, members);
     if (route.action === '/invite') return inviteResponse(request, members, invites);
-    if (route.action === '/membership') return joinPrivateRoom(request, members, invites);
+    if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
-  if (path.endsWith('/membership')) return membershipResponse(request, members);
+  if (path.endsWith('/membership')) return membershipResponse(request, members, peers);
   return admitRoomSocket(request, members, peers, sendState);
 }

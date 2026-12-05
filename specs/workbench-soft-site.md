@@ -19,6 +19,16 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-05 Agent context in the existing studio projects
+
+- **Why** the shared instruction setup adds context discovery and an Archon task. The existing project descriptions need the same scope.
+- **Agent Skills** add Context discovery and describe the context-only installer. Local setup keeps account and project configuration separate.
+- **Archon** add Agent context for its read-only source check, context-only activation and New task option.
+- **Private skills** update the existing Workflow rules description with OpenCode and scoped skill metadata. Public text contains no private rule contents.
+- **Changes** update `src/data/projects.ts` and its 8 translated catalogs. Add the new feature keys to the Agent Skills and Archon architecture records in all 9 languages.
+- **Checks** run existing catalog and architecture parity tests, focused formatting and lint, and the relevant TypeScript checks. Compare the two new feature names with their source documentation.
+- **Scope** keep the current project IDs and kinds. The companion adds no app listing or application behavior. Claimed root docs and `CHANGELOG.md` stay with their current owners; this spec records the metadata change.
+
 ### 2026-11-24 SongCatcher: the ShazamKit path
 
 - **Why** `wake-share` PR 20 (`a824f01`) adds Apple's ShazamKit as the legal path for a paid Google Play release. The site still names only the private Shazam endpoint.

@@ -1,4 +1,4 @@
-import type { EditorState } from './state.ts';
+import type { ConnectionRenderContext } from './render-context.ts';
 import { paintWeldConnection } from './weld-overlay.ts';
 import { paintRackConnection } from './rack-overlay.ts';
 import { paintTransmission } from './transmission-overlay.ts';
@@ -12,7 +12,7 @@ import { PARTS } from '../shared/machine.ts';
 import { paintHose } from './hose-overlay.ts';
 import { pneumaticNetwork } from '../shared/machine-pneumatic-network.ts';
 
-export function paintConnections(s: EditorState) {
+export function paintConnections(s: ConnectionRenderContext) {
   const g = s.g;
   g.save();
   g.lineWidth = 1.7 / s.scale;
