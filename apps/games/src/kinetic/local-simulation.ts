@@ -9,6 +9,7 @@ import { localRunCompatibility } from './local-run-compatibility.ts';
 import { localRunStatus, type LocalSimulationContext } from './local-simulation-context.ts';
 import { advanceLocalSimulation } from './local-simulation-driver.ts';
 import { dispatchLocalSimulation } from './local-simulation-transaction.ts';
+import { registerLocalInspection, refreshLocalInspection } from './inspection-local.ts';
 
 export function createLocalSimulation(s: EditorState) {
   let disposed = false;
@@ -22,6 +23,7 @@ export function createLocalSimulation(s: EditorState) {
     persistence: new LocalRunPersistence(),
     show,
   };
+  const releaseInspection = registerLocalInspection(context);
   function show(committed = false) {
     if (disposed) return;
     if (context.run?.phase === 'running' && document.visibilityState === 'hidden') {
@@ -29,6 +31,7 @@ export function createLocalSimulation(s: EditorState) {
       return;
     }
     if (context.run) showLocalRun(s, context.run, committed);
+    refreshLocalInspection(s, committed);
     if (context.run?.phase === 'running') timer ??= setInterval(() => advanceLocalSimulation(context), 1000 / 15);
     else {
       clearInterval(timer);
@@ -72,6 +75,7 @@ export function createLocalSimulation(s: EditorState) {
     dispose() {
       pause();
       disposed = true;
+      releaseInspection();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', visibility);
     },

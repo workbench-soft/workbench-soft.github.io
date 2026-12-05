@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { render, type ComponentProps, type VNode } from 'preact';
-import type { ConnectionPicker } from '../components/kinetic/ConnectionPicker.tsx';
+import { ConnectionPicker } from '../components/kinetic/ConnectionPicker.tsx';
 import type { EditorState } from './state.ts';
 import { runClient } from './run-control-state.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
@@ -18,8 +18,14 @@ vi.mock('./history-ui.ts', () => ({ updateHistory: vi.fn<() => void>() }));
 vi.mock('./precise-edit.ts', () => ({ updatePreciseEdit: vi.fn<() => void>() }));
 vi.mock('./part-settings-ui.ts', () => ({ updatePartSettings: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
+vi.mock('./inspection-ui.ts', () => ({ updateInspection: vi.fn<() => void>() }));
+vi.mock('./replay-ui.ts', () => ({ updateReplayControls: vi.fn<() => void>() }));
 
-const picker = () => (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof ConnectionPicker>>).props;
+const picker = () =>
+  vi
+    .mocked(render)
+    .mock.calls.map(([node]) => node as VNode<ComponentProps<typeof ConnectionPicker>>)
+    .findLast((node) => node.type === ConnectionPicker)!.props;
 
 it('refreshes removal availability and rejects retained callbacks during runs or unresolved run commands', () => {
   const s = {

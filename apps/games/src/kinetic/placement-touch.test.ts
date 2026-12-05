@@ -1,0 +1,66 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beginTouch, deferTouchTap, endTouch } from './pointer-touch.ts';
+import { editAtPointer } from './pointer-edit.ts';
+import { placementState, setPlacementAngle } from './placement-test-support.ts';
+import { armPlacement } from './placement-draft.ts';
+import type { EditorState } from './state.ts';
+
+vi.mock('./pointer-edit.ts', () => ({ editAtPointer: vi.fn<() => void>(), finish: vi.fn<() => void>() }));
+vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
+const event = { pointerId: 7, pointerType: 'touch', clientX: 350, clientY: 220 } as PointerEvent;
+const begin = (s: EditorState) => {
+  beginTouch(s, event);
+  deferTouchTap(s, event);
+};
+beforeEach(() => vi.clearAllMocks());
+
+describe('Touch placement context', () => {
+  it('submits a stationary tap only on release and ignores a cancelled touch', () => {
+    const s = placementState();
+    begin(s);
+    expect(editAtPointer).not.toHaveBeenCalled();
+    endTouch(s, event, true);
+    expect(editAtPointer).toHaveBeenCalledExactlyOnceWith(s, event);
+    begin(s);
+    endTouch(s, event, false);
+    expect(editAtPointer).toHaveBeenCalledOnce();
+  });
+  it('cancels when the draft, actor, socket or revision changes while the finger is down', () => {
+    const changes = [
+      (s: EditorState) => {
+        setPlacementAngle(s, '90');
+      },
+      (s: EditorState) => {
+        armPlacement(s, null);
+        armPlacement(s, 'ramp');
+      },
+      (s: EditorState) => {
+        s.member!.participantId = 'another';
+      },
+      (s: EditorState) => {
+        s.socket = {} as WebSocket;
+      },
+      (s: EditorState) => {
+        s.revision = { ...s.revision!, rev: 6 };
+      },
+    ];
+    for (const change of changes) {
+      const s = placementState();
+      begin(s);
+      change(s);
+      endTouch(s, event, true);
+    }
+    expect(editAtPointer).not.toHaveBeenCalled();
+  });
+  it('does not place during a two-finger gesture or after a moved tap', () => {
+    const s = placementState();
+    begin(s);
+    beginTouch(s, { ...event, pointerId: 8, clientX: 400 } as PointerEvent);
+    endTouch(s, event, true);
+    expect(editAtPointer).not.toHaveBeenCalled();
+    const moved = placementState();
+    begin(moved);
+    endTouch(moved, { ...event, clientX: 390 } as PointerEvent, true);
+    expect(editAtPointer).not.toHaveBeenCalled();
+  });
+});

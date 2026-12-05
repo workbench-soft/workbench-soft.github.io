@@ -15,6 +15,8 @@ mise run dev
 
 Kinetic's [simulation controls guide](docs/kinetic-simulation-controls.md) explains
 Step, speed, timing limits and committed run recovery. The
+[inspection and replay guide](docs/kinetic-trace-replay.md) covers live motion,
+signals, contacts and a separate saved replay preview. The
 [selection guide](docs/kinetic-selection-fragments.md) covers clipboard editing,
 atomic group actions and the verified 100-part project workflow.
 

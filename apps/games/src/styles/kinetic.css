@@ -2,6 +2,7 @@
 @import './kinetic/controls.css';
 @import './kinetic/library.css';
 @import './kinetic/workbench.css';
+@import './kinetic/arrange.css';
 @import './kinetic/inspector.css';
 @import './kinetic/selection.css';
 @import './kinetic/group-selection.css';
@@ -32,9 +33,15 @@
 @import './kinetic/panel-header-compact.css';
 @import './kinetic/history.css';
 @import './kinetic/selection-actions.css';
+@import './kinetic/placement-preview.css';
 @import './kinetic/run-controls.css';
+@import './kinetic/inspection.css';
+@import './kinetic/replay-dialog.css';
+@import './kinetic/replay-library.css';
+@import './kinetic/replay-player.css';
 @import './kinetic/run-controls-short.css';
 @import './kinetic/sound.css';
+@import './kinetic/port-authoring.css';
 @import './kinetic/panel-reflow.css';
 @import './kinetic/forced-colors.css';
 @import './kinetic/tutorial.css';

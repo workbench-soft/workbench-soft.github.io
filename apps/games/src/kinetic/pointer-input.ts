@@ -4,6 +4,7 @@ import { bindPointerMove } from './pointer-move.ts';
 import { bindLibraryDrop } from './library-drop-input.ts';
 import { editAtPointer, finish, cancelPointers } from './pointer-edit.ts';
 import { beginTouch, deferTouchTap, endTouch } from './pointer-touch.ts';
+import { updatePlacement } from './placement-ui.ts';
 
 function endPointer(s: EditorState, e: PointerEvent, commit: boolean) {
   const consumed = endTouch(s, e, commit);
@@ -48,6 +49,7 @@ export function bindPointers(s: EditorState) {
   );
   s.board.addEventListener('pointerleave', () => {
     s.ghost = null;
+    if (s.placement) updatePlacement(s);
     s.invalidate();
   });
   bindPointerMove(s);

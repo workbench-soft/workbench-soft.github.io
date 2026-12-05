@@ -4,11 +4,14 @@ import { samePose } from '../shared/machine-edit-base.ts';
 import type { RejectedEdit } from './rejected-edit.ts';
 import { isFragmentType } from '../shared/machine-fragment-command.ts';
 import { isGroupActionType } from '../shared/machine-group-actions.ts';
+import { ARRANGE_PARTS } from '../shared/machine-arrange-command.ts';
 
 export type RetryPreview = { edit: Command; label: string } | { reason: string };
 
 export function previewRetry(draft: RejectedEdit, design: Blueprint, level: number): RetryPreview {
   const { edit } = draft.entry.command;
+  if (edit.t === ARRANGE_PARTS)
+    return { reason: 'Your arrangement was retained. Review the current selection, then choose the action again.' };
   if (edit.t === 'history-undo' || edit.t === 'history-redo')
     return { reason: 'Your undo or redo was retained. Review your current history, then choose Undo or Redo again.' };
   if (isGroupActionType(edit.t))
