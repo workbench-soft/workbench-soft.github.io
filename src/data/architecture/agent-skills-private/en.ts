@@ -77,7 +77,7 @@ const arch: Arch = {
     'Rotate secrets':
       'A PowerShell script reads the secret list in each repo and stores each new value with gh. The person copies the value, so the agent sees none.',
     'Workflow rules':
-      'A Markdown rules file loads on each turn of Claude Code, Codex and Kimi Code. It names the skill each job loads.',
+      'The private installer adds rules to local agents, including OpenCode. The catalog helps them choose skills for each task.',
     'MCP gateway':
       'mcpproxy runs the 5 servers behind one stdio server, and each session gets its own data folder. The agent searches for a tool, then calls it.',
     Releases:
