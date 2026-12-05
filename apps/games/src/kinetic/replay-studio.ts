@@ -3,6 +3,8 @@ import { ReplayStudio } from '../components/kinetic/ReplayStudio.tsx';
 import type { EditorState } from './state.ts';
 import { setReplayOpen } from './replay-presence.ts';
 import { inspectionState } from './inspection-state.ts';
+import { restoreReplayFocus } from './replay-return-focus.ts';
+import { closeCompactPanels } from './panel-ui.ts';
 
 const open = new WeakMap<EditorState, HTMLElement>();
 export function openReplayStudio(state: EditorState, capture = false) {
@@ -20,6 +22,7 @@ export function openReplayStudio(state: EditorState, capture = false) {
   quiet();
   document.addEventListener('visibilitychange', quiet);
   const close = () => {
+    root.querySelector('dialog')?.close();
     render(null, root);
     root.remove();
     open.delete(state);
@@ -28,8 +31,10 @@ export function openReplayStudio(state: EditorState, capture = false) {
     state.invalidate();
     document.removeEventListener('visibilitychange', quiet);
     state.sound.setForeground(document.visibilityState !== 'hidden');
-    if (previous?.isConnected) previous.focus();
-    else state.board.focus();
+    restoreReplayFocus(previous, () => {
+      closeCompactPanels(true);
+      state.board.focus({ preventScroll: true });
+    });
   };
   render(h(ReplayStudio, { state, capture, onClose: close }), root);
 }
