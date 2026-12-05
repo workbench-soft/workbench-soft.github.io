@@ -13,7 +13,9 @@ const socket = (person?: Participant, readyState = 1): AdmissionSocket => ({
 
 describe('Kinetic participant and socket admission', () => {
   it('admits twelve distinct participants and rejects the thirteenth', () => {
-    const active = Array.from({ length: 12 }, (_, i) => socket(member(i + 1)));
+    const firstEleven = Array.from({ length: 11 }, (_, i) => socket(member(i + 1)));
+    expect(peerAdmission(firstEleven, member(12))).toBeUndefined();
+    const active = [...firstEleven, socket(member(12))];
     expect(peerAdmission(active, member(12))).toBe('socket-limit');
     expect(peerAdmission(active, member(13))).toBe('participant-limit');
   });
