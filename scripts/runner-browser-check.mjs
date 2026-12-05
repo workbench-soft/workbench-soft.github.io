@@ -63,6 +63,7 @@ try {
     if (colorScheme === 'dark') {
       for (const lang of ['ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb']) {
         await page.goto(`${origin}/${lang}/runners/`);
+        await page.addScriptTag({ path: axe });
         assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-Hans' : lang);
         assert.equal(await page.getByRole('heading', { level: 1 }).isVisible(), true);
         assert.match(await page.locator('.runner-eyebrow').first().innerText(), /Workbench Soft/);
