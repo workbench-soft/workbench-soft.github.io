@@ -63,7 +63,7 @@ export function beginEditorGesture<E extends GestureStartInput, Target, Axis>(
   if (route === 'missing-source' || route === 'locked') {
     ports.say(
       route === 'missing-source'
-        ? 'Press Set source and click the image first.'
+        ? 'Alt/Option + click or use Set anchor to choose the clone source first.'
         : 'Select a visible, unlocked layer to edit.',
     );
     return;

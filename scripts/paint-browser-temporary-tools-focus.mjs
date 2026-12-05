@@ -69,7 +69,7 @@ export async function verifyTemporaryFocus(page, original) {
     await expectTemporaryArtwork(page, original, 'Property-button modifiers leave artwork and history unchanged');
   }
 
-  const palette = '[data-tool="clone"]';
+  const palette = '[data-tool="brush"]';
   await page.locator(palette).click();
   await focusByKeyboard(page, palette);
   const label = await page.locator('#stage').getAttribute('aria-label');
@@ -82,7 +82,7 @@ export async function verifyTemporaryFocus(page, original) {
   await expectTemporaryTool(page, 'transform');
   await expectKeyboardFocus(page, palette);
   await page.keyboard.up('Alt');
-  await expectTemporaryTool(page, 'clone');
+  await expectTemporaryTool(page, 'brush');
   await expectKeyboardFocus(page, palette);
   assert.equal(await page.locator('#stage').getAttribute('aria-label'), label);
   await page.locator('[data-tool="brush"]').click();
