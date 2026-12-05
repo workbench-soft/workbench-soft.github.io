@@ -36,20 +36,26 @@ export async function run(t, context) {
     );
     const peer = await socket(service, context.f, context.f.ownerToken);
     await peer.wait((message) => message.type === 'state');
-    const statuses = [];
-    for (let i = 0; i < 40; i++)
-      statuses.push(
-        (
-          await service.request(context.f.path + '/commits', {
-            method: 'POST',
-            token: context.f.ownerToken,
-            json: commitBody(b64(new Uint8Array([0, 0]))),
-          })
-        ).status,
-      );
-    assert.ok(statuses.includes(429));
-    // A handshake can legitimately refill this token bucket. Open first and send a
-    // bounded burst below the separate socket capacity to exercise the shared limit.
+    // A sequential loop can run below the eight-edits-per-second refill rate.
+    // Submit a bounded concurrent burst and distinguish the shared member limit
+    // from the independent ingress limit. Every response must be accounted for.
+    const responses = await Promise.all(
+      Array.from({ length: 80 }, async () => {
+        const response = await service.request(context.f.path + '/commits', {
+          method: 'POST',
+          token: context.f.ownerToken,
+          json: commitBody(b64(new Uint8Array([0, 0]))),
+        });
+        const body = await response.json();
+        if (response.status === 429) assert.equal(body.error, 'edit-rate-limit');
+        else assert.equal(response.status, 200, JSON.stringify(body));
+        return response.status;
+      }),
+    );
+    assert.ok(responses.includes(200));
+    assert.ok(responses.includes(429));
+    // The socket was opened before the HTTP burst. Its own 16-edit bucket is
+    // untouched, so this eight-edit burst must encounter the shared member limit.
     const burst = Array.from({ length: 8 }, () => commitBody(b64(new Uint8Array([0, 0]))));
     for (const body of burst) peer.send(body);
     const replies = await Promise.all(
