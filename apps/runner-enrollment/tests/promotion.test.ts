@@ -4,11 +4,18 @@ import { fixture, login, proof, start } from './fixture.ts';
 import type { Promotion } from '../src/types.ts';
 afterEach(() => mock.restoreAll());
 test('a verified Lite runner upgrades in place after its installer changes toolchains', async () => {
-  let name = '', busy = true, labels = ['lite'];
+  let name = '';
+  let busy = true;
+  let labels = ['lite'];
   const setup = fixture((url, init) => {
-    if (url.endsWith('/runners/123')) return Response.json({
-      id: 123, name, status: 'online', busy, labels: labels.map((label) => ({ name: label })),
-    });
+    if (url.endsWith('/runners/123'))
+      return Response.json({
+        id: 123,
+        name,
+        status: 'online',
+        busy,
+        labels: labels.map((label) => ({ name: label })),
+      });
     if (url.includes('/runner-groups/1/runners?')) return Response.json({ runners: [{ id: 123 }] });
     if (url.endsWith('/runners/123/labels') && init?.method === 'PUT') {
       labels = JSON.parse(String(init.body)).labels;
@@ -20,13 +27,20 @@ test('a verified Lite runner upgrades in place after its installer changes toolc
   await setup.send(`/oauth/callback?state=${auth.state}&code=code`, { headers: { Cookie: auth.cookie } });
   const poll = await setup.send(`/v1/enrollments/${created.id}`, { headers: proof(created.secret) });
   name = ((await poll.json()) as { runnerName: string }).runnerName;
-  assert.equal((await setup.send(`/v1/enrollments/${created.id}/complete`, {
-    method: 'POST', headers: { ...proof(created.secret), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ runnerId: 123, runnerName: name }),
-  })).status, 200);
+  assert.equal(
+    (
+      await setup.send(`/v1/enrollments/${created.id}/complete`, {
+        method: 'POST',
+        headers: { ...proof(created.secret), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ runnerId: 123, runnerName: name }),
+      })
+    ).status,
+    200,
+  );
   const path = `/v1/enrollments/${created.id}/promote`;
   const request = (phase: string, secret = created.secret, runnerId = 123) => ({
-    method: 'POST', headers: { ...proof(secret), 'Content-Type': 'application/json' },
+    method: 'POST',
+    headers: { ...proof(secret), 'Content-Type': 'application/json' },
     body: JSON.stringify({ phase, runnerId, runnerName: name }),
   });
   assert.equal((await setup.send(path, request('prepare', 'bad'))).status, 403);
@@ -46,8 +60,14 @@ test('a verified Lite runner upgrades in place after its installer changes toolc
 test('full registrations do not expose a label-changing capability', async () => {
   const setup = fixture();
   const created = await start(setup);
-  assert.equal((await setup.send(`/v1/enrollments/${created.id}/promote`, {
-    method: 'POST', headers: { ...proof(created.secret), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phase: 'prepare', runnerId: 1, runnerName: 'foreign' }),
-  })).status, 404);
+  assert.equal(
+    (
+      await setup.send(`/v1/enrollments/${created.id}/promote`, {
+        method: 'POST',
+        headers: { ...proof(created.secret), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phase: 'prepare', runnerId: 1, runnerName: 'foreign' }),
+      })
+    ).status,
+    404,
+  );
 });

@@ -52,7 +52,8 @@ export async function start(setup: ReturnType<typeof fixture>, tier: 'lite' | 'f
       machineName: 'Fresh Mac',
       platform: 'osx',
       arch: 'arm64',
-      clientSecretHash: await hash(secret), tier,
+      clientSecretHash: await hash(secret),
+      tier,
     }),
   });
   const enrollment = (await response.json()) as { id: string; authorizeUrl: string; expiresAt: string };
