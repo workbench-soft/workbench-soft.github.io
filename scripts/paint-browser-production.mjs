@@ -7,6 +7,7 @@ import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const engines = require('playwright');
@@ -48,10 +49,22 @@ async function verifyPublishedEngine() {
 
 try {
   const before = await verifyPublishedEngine();
-  await verifyCombinedHistory(observedBrowser, url);
-  await verifySelectionMask(observedBrowser, url);
-  await verifyFillAndEyedropper(observedBrowser, url);
-  await verifyMoveTool(observedBrowser, url);
+  const failures = [];
+  for (const check of [
+    verifyCombinedHistory,
+    verifySelectionMask,
+    verifyFillAndEyedropper,
+    verifyMoveTool,
+    verifyRecoveryIdentity,
+  ]) {
+    try {
+      await check(observedBrowser, url);
+    } catch (error) {
+      console.error(check.name, error);
+      failures.push(check.name + ': ' + error.message);
+    }
+  }
+  assert.deepEqual(failures, [], 'All independent production scenarios must pass');
   const after = await verifyPublishedEngine();
   assert.equal(after, before, 'published engine changed during the smoke run');
   assert.deepEqual(errors, [], 'no uncaught errors across any smoke context');

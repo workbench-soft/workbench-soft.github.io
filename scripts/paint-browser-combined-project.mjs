@@ -46,13 +46,10 @@ export async function openCombinedProject(page, buffer) {
     buffer,
   });
   try {
-    await page.waitForFunction(
-      (previous) => {
-        const status = document.getElementById('status').textContent;
-        return status !== previous && status !== 'Opening project…';
-      },
-      before,
-    );
+    await page.waitForFunction((previous) => {
+      const status = document.getElementById('status').textContent;
+      return status !== previous && status !== 'Opening project…';
+    }, before);
     assert.equal(await page.locator('#status').textContent(), 'Layered project opened.');
   } catch (error) {
     const diagnostics = await page.evaluate(() => ({
@@ -62,6 +59,7 @@ export async function openCombinedProject(page, buffer) {
       events: window.paintCombinedOpenEvents,
       layerCount: document.querySelectorAll('#layerList .layer-row').length,
       title: document.title,
+      storage: window.paintRecoveryObservations,
     }));
     throw new Error('Project open failed: ' + JSON.stringify(diagnostics), { cause: error });
   }

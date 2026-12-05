@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { observeProjectRecovery } from './paint-browser-recovery-observations.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
 import { combinedHistoryProject, openCombinedProject, saveCombinedProject } from './paint-browser-combined-project.mjs';
 
@@ -6,6 +7,7 @@ export async function verifyCombinedHistory(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await observeProjectRecovery(page);
   const tool = (name) => page.locator('[data-tool="' + name + '"]').click();
   const snapshot = () =>
     page.locator('#image').evaluate((c) => Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data));
