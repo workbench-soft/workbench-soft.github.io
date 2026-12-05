@@ -28,6 +28,7 @@ import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
 import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function inspector(s: EditorState) {
   updateHistory(s);
@@ -61,6 +62,7 @@ export function inspector(s: EditorState) {
   updateBlueprintBackups(s);
   updateLocalDrafts(s);
   updateProgressBackups(s);
+  updateTutorial(s);
   s.invalidate();
 }
 

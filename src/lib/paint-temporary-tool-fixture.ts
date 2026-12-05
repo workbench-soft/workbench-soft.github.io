@@ -15,6 +15,7 @@ vi.mock('../paint/editor/state-input.js', () => ({ input: state }));
 vi.mock('../paint/editor/tool-palette.js', () => ({
   choose: (tool: string) => {
     state.tool = tool;
+    return true;
   },
   sampleSharedPresence: () => {},
 }));

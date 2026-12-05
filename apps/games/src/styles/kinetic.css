@@ -41,3 +41,8 @@
 @import './kinetic/sound.css';
 @import './kinetic/panel-reflow.css';
 @import './kinetic/forced-colors.css';
+@import './kinetic/tutorial.css';
+@import './kinetic/tutorial-guide.css';
+@import './kinetic/tutorial-preview.css';
+@import './kinetic/tutorial-responsive.css';
+@import './kinetic/tutorial-header.css';

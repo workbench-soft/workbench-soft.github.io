@@ -1,23 +1,32 @@
 import { input } from './state-input.js';
+import { shared } from './state-shared.js';
 import { choose, sampleSharedPresence } from './tool-palette.js';
 import { refreshModifierHints, syncModifiers } from './pointer-modifiers.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
 import { point } from './viewport-navigation.js';
+import { syncTemporaryToolTransition } from '../engine/temporary-tool.js';
 
-export function syncTemporaryTool() {
-  if (input.gesture || input.touches.size || (input.tool === 'inpaint' && input.altReturnTool === null)) return;
-  if (input.altHeld && input.altReturnTool === null) {
-    input.altReturnTool = input.tool;
-    choose(input.tool === 'transform' ? input.lastNonMoveTool : 'transform', true);
-  } else if (!input.altHeld && input.altReturnTool !== null) {
-    const previous = input.altReturnTool;
-    input.altReturnTool = null;
-    choose(previous, true);
-  }
+export function syncTemporaryTool(announce = true) {
+  if (shared.sharedHold || shared.sharedDocumentEdits?.starting || shared.sharedDocumentEdits?.pending) return false;
+  return syncTemporaryToolTransition({
+    read: () => ({
+      tool: input.tool,
+      lastNonMoveTool: input.lastNonMoveTool,
+      returnTool: input.altReturnTool,
+      altHeld: input.altHeld,
+      gesture: Boolean(input.gesture),
+      touches: input.touches.size > 0,
+    }),
+    choose: (tool) => choose(tool, true, announce),
+    setReturnTool: (tool) => (input.altReturnTool = tool),
+  });
 }
 
 export function setAltHeld(held: boolean) {
-  if (input.altHeld === held) return;
+  if (input.altHeld === held) {
+    if (!held && input.altReturnTool !== null) syncTemporaryTool();
+    return;
+  }
   input.altHeld = held;
   syncTemporaryTool();
   refreshModifierHints();

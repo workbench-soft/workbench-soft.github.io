@@ -11,5 +11,5 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": []
   },
-  "include": ["src/paint/editor/**/*.ts"]
+  "include": ["src/paint/editor/**/*.ts", "src/paint/engine/upscale-*.ts", "src/paint/engine/neural-upscale*.ts"]
 }

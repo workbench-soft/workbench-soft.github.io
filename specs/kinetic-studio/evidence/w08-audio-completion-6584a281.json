@@ -1,0 +1,4116 @@
+{
+  "schemaVersion": 2,
+  "scope": "W08/V03 software and supported automated acceptance are verified on 6584a281. Physical listening, mobile OS interruptions and actual assistive-technology acceptance remain open; the separate V01/V02 art/models/LOD scope is unchanged.",
+  "finalReleaseVerified": true,
+  "followup": {
+    "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/825",
+    "status": "PR825 is deployed and passed all three exact-source audio engines; PR827 resolves its separately recorded W07 fixture sequencing failure.",
+    "finalHead": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+    "tree": "29f67f434925184c5030c6b0e2e8f25e38470a66",
+    "testedMerge": {
+      "sha": "ca3e09f6b99aba2fc8ee4467ddb60ca769ef7d00",
+      "tree": "29f67f434925184c5030c6b0e2e8f25e38470a66",
+      "parents": ["ec104fe8df61d7678d3fac41de4cca0768b4883b", "32e7582ba6cb95c6587564f948e697a4bd1d22b1"],
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/commit/ca3e09f6b99aba2fc8ee4467ddb60ca769ef7d00"
+    },
+    "verifiedJobCheckouts": {
+      "count": 9,
+      "allAtTestedMerge": true,
+      "jobIds": [
+        145142291996, 145142291392, 145142292511, 145142291889, 145142292554, 145142292610, 145142293091, 145142293281,
+        145142290945
+      ]
+    },
+    "actualMerge": {
+      "sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+      "tree": "29f67f434925184c5030c6b0e2e8f25e38470a66",
+      "parents": ["ec104fe8df61d7678d3fac41de4cca0768b4883b"],
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/commit/e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+      "treeMatchesTestedMergeAndFinalHead": true
+    },
+    "ci": {
+      "allFourPassed": true,
+      "runs": [
+        {
+          "id": 47362158929,
+          "name": "Kinetic audio quality",
+          "headSha": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+          "conclusion": "success",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158929"
+        },
+        {
+          "id": 47362158257,
+          "name": "Games",
+          "headSha": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+          "conclusion": "success",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158257"
+        },
+        {
+          "id": 47362158461,
+          "name": "Kinetic browser quality",
+          "headSha": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+          "conclusion": "success",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461"
+        },
+        {
+          "id": 47362158349,
+          "name": "Pages",
+          "headSha": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+          "conclusion": "success",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158349"
+        }
+      ],
+      "games": {
+        "tests": 2662,
+        "testFiles": 440,
+        "lint": true,
+        "appTypes": true,
+        "workerTypes": true,
+        "build": true
+      },
+      "pages": {
+        "tests": 2194,
+        "testFiles": 331,
+        "astroFiles": 1795,
+        "errors": 0,
+        "warnings": 0,
+        "build": true
+      },
+      "finalMainCheck": {
+        "sha": "ec104fe8df61d7678d3fac41de4cca0768b4883b",
+        "unchangedFromIntegratedMain": true,
+        "checkedAfterAllFourWorkflowsCompleted": true
+      }
+    },
+    "acceptance": {
+      "origin": "https://127.0.0.1:8787",
+      "scope": "CI fixture acceptance, not production acceptance.",
+      "audioChecks": ["loading", "smoke", "failures", "accessibility", "measurements"],
+      "engines": [
+        {
+          "browser": "chromium",
+          "privacyPassed": true,
+          "allFiveAudioChecksPassed": true,
+          "privacy": {
+            "reachedWithoutRoute": 6,
+            "guardedUpstreamDeliveries": 0,
+            "guard": {
+              "active": true,
+              "intercepted": 16,
+              "localResponses": 16,
+              "unguardedResponses": 0
+            }
+          },
+          "reports": {
+            "privacy": {
+              "capture": "audio-privacy-ci-32e7582b/audio-chromium-privacy-report.json",
+              "sha256": "7aa8514557ee663f91d2e7b20dc7fbcb97adac5ba2f909164a5dcf2216e88334"
+            },
+            "audio": {
+              "capture": "audio-privacy-ci-32e7582b/audio-chromium-report.json",
+              "sha256": "5f492678de4d494a41da54256f6d7b70fc64fd61c32dd5378403184a1a2f13cf"
+            }
+          }
+        },
+        {
+          "browser": "firefox",
+          "privacyPassed": true,
+          "allFiveAudioChecksPassed": true,
+          "privacy": {
+            "reachedWithoutRoute": 7,
+            "guardedUpstreamDeliveries": 0,
+            "guard": {
+              "active": true,
+              "intercepted": 18,
+              "localResponses": 18,
+              "unguardedResponses": 0
+            },
+            "offlineTransport": {
+              "activeSocketsBeforeAfter": [0, 0],
+              "pendingTunnelsBeforeAfter": [0, 0],
+              "openedTunnelsBeforeAfter": [3, 3],
+              "blockedConnectsBeforeAfter": [0, 10]
+            }
+          },
+          "reports": {
+            "privacy": {
+              "capture": "audio-privacy-ci-32e7582b/audio-firefox-privacy-report.json",
+              "sha256": "9bc8eb1d636af522938004b635e25c8c9709df074bf1f9bfbe02816653cdbc8d"
+            },
+            "audio": {
+              "capture": "audio-privacy-ci-32e7582b/audio-firefox-report.json",
+              "sha256": "d3c0a8fdb7b7cca8158b81f27b4df537fcb258c1069140a67a9aa4dd2c4a9ced"
+            }
+          }
+        },
+        {
+          "browser": "webkit",
+          "privacyPassed": true,
+          "allFiveAudioChecksPassed": true,
+          "privacy": {
+            "reachedWithoutRoute": 4,
+            "guardedUpstreamDeliveries": 0,
+            "guard": {
+              "active": true,
+              "intercepted": 9,
+              "localResponses": 15,
+              "unguardedResponses": 0
+            }
+          },
+          "reports": {
+            "privacy": {
+              "capture": "audio-privacy-ci-32e7582b/audio-webkit-privacy-report.json",
+              "sha256": "4b74b4fe7baf8395b2432f08fd49ee08b0dbb8326e64001d98c45d726110288e"
+            },
+            "audio": {
+              "capture": "audio-privacy-ci-32e7582b/audio-webkit-report.json",
+              "sha256": "3a5eeffc48fb18abaf1f17375cb5e6a82639ada67ce22cfbf84f0efa4e1b18c7"
+            }
+          }
+        }
+      ],
+      "privacyMethod": "Pre-navigation known-telemetry interception plus native CSP. A local HTTPS counted fixture exercises parser/header preloads, iframe/popup/new-context/reload; a CSP-only negative control proves the upstream counter is live. A separate analytics-free page exercises the generated Kinetic offline worker and cached recovery, with the actual built worker scope and allowed text assets checked independently.",
+      "privacyLimits": "WebKit can bypass routing for controlled-page subresources. The built worker scope is checked separately; arbitrary worker code and redirected URLs are not isolated.",
+      "controlledAssets": {
+        "htmlSHA256": "1314f0336142769123a8eb5c1167a1d73aba3aeab10cfa0ad1ab1803c80e5237",
+        "workerSHA256": "3ff8e2bb82777ec6aa840c7f0da2885b46090aa6aca1ea7a231cb875a6139d7e",
+        "manifestAssets": 30,
+        "scannedTextAssets": 26
+      },
+      "nativeMeasurementRecheck": {
+        "source": {
+          "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+          "candidate": "working-tree",
+          "checkout": "ca3e09f6b99aba2fc8ee4467ddb60ca769ef7d00",
+          "runtimeSHA256": {
+            "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+            "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+          }
+        },
+        "allThreeEngines": {
+          "paletteCases": 14,
+          "initialStopPeaks": [0, 0],
+          "unchangedFrames": 1500,
+          "parameterWrites": {
+            "baseline": 54000,
+            "candidate": 0
+          },
+          "quietFrames": 150,
+          "suspensionTimers": {
+            "baseline": 150,
+            "candidate": 0
+          }
+        },
+        "timedPeakByBrowser": {
+          "chromium": {
+            "peak": 0.29451486468315125,
+            "voices": 14
+          },
+          "firefox": null,
+          "webkit": {
+            "peak": 0.2945149838924408,
+            "voices": 14
+          }
+        },
+        "firefoxTimedRendering": {
+          "supported": false,
+          "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+          "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+          "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+        },
+        "loading": "All three engines: zero synthesis requests before activation; one after repeated gestures. Chunk bytes and hash match PR815.",
+        "limits": "Same synthetic PCM/scheduling and physical-device limits as nativeMeasurements; no new physical-listening claim."
+      }
+    },
+    "productEquivalence": {
+      "deployedFeature": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+      "followupHead": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+      "integratedMain": "ec104fe8df61d7678d3fac41de4cca0768b4883b",
+      "identicalObjectCount": 9,
+      "identicalGitObjects": {
+        "apps/games/src": "3a6e9de579f83289dd616622e7190ec5863e2b8f",
+        "apps/games/worker": "51585dde6340b90248f91adb75d0f2bef3a52948",
+        "apps/games/public": "a199218dd20d458862c2bd05c5216d4369dfe6eb",
+        "apps/games/package.json": "abdce108d0d31c048871607e7beed876a988f7b1",
+        "apps/games/pnpm-lock.yaml": "0fe83376ebebd8877188a9cfc3dc8c10288bde8e",
+        "apps/games/astro.config.mjs": "063633af14cd2f3eca0cb1ac20459dd841f36749",
+        "apps/games/wrangler.jsonc": "a72f5808970af686e23d7c0d5e6b2e965e28acb5",
+        "apps/games/scripts/finish-build.ts": "44f592bc5189a0ee637fdafcc4be0932461c3a0b",
+        "apps/games/scripts/kinetic-offline-worker.ts": "596086e4b9f37f8cae3ffe36e6e8cf4548ebb7a1"
+      },
+      "lineGate": {
+        "changedCodeFiles": 19,
+        "maximumLines": 96,
+        "overLimit": 0,
+        "scope": "PR825 changed code/workflow files relative to integrated main; separate from PR815 count."
+      },
+      "nativeEditorCoverage": {
+        "freshRun": false,
+        "reason": "No product source changed; nine product Git objects are identical to deployed PR815.",
+        "carriedRun": 47354009069,
+        "carriedJob": 145113586646,
+        "cases": [
+          "native-100",
+          "native-200",
+          "native-400",
+          "forced-colors-light",
+          "forced-colors-dark",
+          "increased-contrast",
+          "reduced-motion",
+          "native-fullscreen"
+        ]
+      }
+    },
+    "artifacts": [
+      {
+        "run": 47362158929,
+        "name": "kinetic-audio-quality-chromium",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158929/artifacts/15856110994",
+        "digest": "sha256:b704620f4fb3feb61d034a2ae3fc209a0f966da93a2136437c1e6db01f6afb33",
+        "expiresAt": "2026-12-18T15:13:37Z"
+      },
+      {
+        "run": 47362158929,
+        "name": "kinetic-audio-quality-firefox",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158929/artifacts/15855483903",
+        "digest": "sha256:622a71caf6ef3e5e3aab88cae18423bc7f7949461af3422607664570df677d8c",
+        "expiresAt": "2026-12-18T15:13:36Z"
+      },
+      {
+        "run": 47362158929,
+        "name": "kinetic-audio-quality-webkit",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158929/artifacts/15854951975",
+        "digest": "sha256:d7b507121d3f2ab70a05267039bb2f6101673eecf6c0c34f423981b4be96b761",
+        "expiresAt": "2026-12-18T15:14:14Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-w07-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15856650054",
+        "digest": "sha256:d33a88c18b1a8557d12aedb9ff0b6bf3bec87433f8eea530731e086d8231e293",
+        "expiresAt": "2026-12-18T15:18:03Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-w08-audio",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15856640016",
+        "digest": "sha256:493155e78d780a19aaa186990ae292a46754aa3595174314157f2322ad25dc6d",
+        "expiresAt": "2026-12-18T15:18:08Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-w04-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15856635046",
+        "digest": "sha256:82e0066a8a59ecf1050669f137e8c2af325c6b8ff167ef0e0bd2cbc21368506b",
+        "expiresAt": "2026-12-11T15:18:01Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-campaign-screenshots",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15856605173",
+        "digest": "sha256:43ac3728d2bee5d97964d98f92368e474253d10551ed4019da8326fb66e4c37c",
+        "expiresAt": "2026-12-18T15:17:58Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-w03-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15855202705",
+        "digest": "sha256:6db650232fbef6bd746083c285d67f7a3e7743b743a1cb9e1e41b486543d8c1c",
+        "expiresAt": "2026-12-18T15:18:06Z"
+      },
+      {
+        "run": 47362158461,
+        "name": "kinetic-v2-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47362158461/artifacts/15854887857",
+        "digest": "sha256:98d05ae4890359998461969c3430b36f5da0bce401235c3fc630f8f548e83b6f",
+        "expiresAt": "2026-12-18T15:18:00Z"
+      }
+    ],
+    "evidenceIntegrity": {
+      "manifestCapture": "audio-privacy-ci-32e7582b/evidence-manifest.json",
+      "manifestSHA256": "f73fe043dca7d6144992048d2d39795d9e67840b7d5c0a54f2ce59f6b76e8e3d",
+      "verifiedCaptureCount": 20,
+      "hashMismatches": 0
+    },
+    "deployment": {
+      "verified": true,
+      "run": 47363520356,
+      "job": 145148223841,
+      "step": "Deploy the games",
+      "stepNumber": 5,
+      "conclusion": "success",
+      "worker": "workbench-games",
+      "cloudflareVersion": "a617b219-cf15-414c-959f-ce3784a16748",
+      "sourceSha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+      "tree": "29f67f434925184c5030c6b0e2e8f25e38470a66",
+      "logEvidence": [
+        "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+        "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+        "\u2728 Success! Uploaded 1 file (55 already uploaded) (0.64 sec)",
+        "Uploaded workbench-games (5.13 sec)",
+        "Deployed workbench-games triggers (1.38 sec)",
+        "Current Version ID: a617b219-cf15-414c-959f-ce3784a16748"
+      ],
+      "runUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363520356",
+      "provenanceJob": 145148650588,
+      "productionRun": 47363971927
+    },
+    "production": {
+      "run": 47363971927,
+      "conclusion": "success",
+      "allEnginesPassed": true,
+      "allSourceMarkersExact": true,
+      "provenance": {
+        "job": 145148650588,
+        "conclusion": "success",
+        "selectedGamesRun": 47363520356,
+        "workflow": ".github/workflows/games.yml",
+        "requiredDeployStep": "Deploy the games",
+        "exactCheckoutConfirmedByAllReports": true
+      },
+      "results": [
+        {
+          "browser": "chromium",
+          "passed": true,
+          "source": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseBefore": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseAfter": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "checkout": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": true,
+              "reason": null,
+              "unsupportedChecks": [],
+              "reference": null
+            },
+            "maximumVoices": 14,
+            "maximumPeak": 0.29451486468315125,
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10047442466020584
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.05037965252995491
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13549120724201202
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.1,
+                "p95MsPerFrame": 0.2640000000002328,
+                "maxMsPerFrame": 0.27599999999976715
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.12199999999953434,
+                "p95MsPerFrame": 0.14,
+                "maxMsPerFrame": 0.14200000000011642
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.002000000000116415,
+                "maxMsPerFrame": 0.002000000000116415
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.0019999999995343387,
+                "p95MsPerFrame": 0.003999999999650754,
+                "maxMsPerFrame": 0.00400000000023283
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 1,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-chromium-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-e7450ddb/audio-chromium-report.json",
+            "sha256": "48c0ad4be5804e7a2ec7833b95cfd95eb5d9f1790c67ca4f10166fc3b3d075a8",
+            "bytes": 58643,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15856391033,
+            "name": "kinetic-audio-production-chromium-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "size_in_bytes": 2199517,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856391033",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856391033/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:23:19Z",
+            "expires_at": "2026-12-18T15:23:18Z",
+            "updated_at": "2026-12-04T15:23:19Z",
+            "digest": "sha256:7465ce9e118b17fc759b97b05d2c863bd3afb6e5ea5fc46eaaa765923420b32a",
+            "workflow_run": {
+              "id": 47363971927,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15856391033",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+          }
+        },
+        {
+          "browser": "firefox",
+          "passed": true,
+          "source": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseBefore": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseAfter": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "checkout": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": false,
+              "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+              "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+              "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+            },
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10143308341503143
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.05068309232592583
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13654837012290955
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.08,
+                "p95MsPerFrame": 0.16,
+                "maxMsPerFrame": 0.16
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.06,
+                "p95MsPerFrame": 0.08,
+                "maxMsPerFrame": 0.08
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 0,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native offline mode and a closed HTTPS transport, including service workers",
+                "before": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 4,
+                  "blockedConnects": 0
+                },
+                "after": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 4,
+                  "blockedConnects": 20
+                }
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native offline mode and a closed HTTPS transport, including service workers",
+                "before": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 3,
+                  "blockedConnects": 0
+                },
+                "after": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 3,
+                  "blockedConnects": 20
+                }
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-firefox-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-e7450ddb/audio-firefox-report.json",
+            "sha256": "8ea13f6fef807cd2aaeb0b6b10cdc36e6a36ef0e787f79d35ac3d35bf527b764",
+            "bytes": 53156,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15854284303,
+            "name": "kinetic-audio-production-firefox-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "size_in_bytes": 1694385,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854284303",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854284303/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:23:44Z",
+            "expires_at": "2026-12-18T15:23:43Z",
+            "updated_at": "2026-12-04T15:23:44Z",
+            "digest": "sha256:225496a387c734998be2dc402f29cb0e3e778cb9dbb2bf7fa66b5faadf51a277",
+            "workflow_run": {
+              "id": 47363971927,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15854284303",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+          }
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "source": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseBefore": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "releaseAfter": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "checkout": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": true,
+              "reason": null,
+              "unsupportedChecks": [],
+              "reference": null
+            },
+            "maximumVoices": 14,
+            "maximumPeak": 0.2945149838924408,
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10047442466020584
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.050379734486341476
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13549120724201202
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.08,
+                "p95MsPerFrame": 0.14,
+                "maxMsPerFrame": 0.18
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.06,
+                "p95MsPerFrame": 0.08,
+                "maxMsPerFrame": 0.14
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 0,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-webkit-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-e7450ddb/audio-webkit-report.json",
+            "sha256": "acec5575f6acb8429074dbc91d41b9fce11adb9ddae59759ff815fd6ed71c435",
+            "bytes": 58492,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15854694403,
+            "name": "kinetic-audio-production-webkit-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+            "size_in_bytes": 1501990,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854694403",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854694403/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:27:18Z",
+            "expires_at": "2026-12-18T15:27:18Z",
+            "updated_at": "2026-12-04T15:27:18Z",
+            "digest": "sha256:b32306efb49ba0392a8750d8060433a3c20dfebab6902ca63b1d04e9c3061aef",
+            "workflow_run": {
+              "id": 47363971927,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15854694403",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+          }
+        }
+      ]
+    },
+    "allThreeProductionEnginesPassed": true,
+    "otherAutomaticProduction": [
+      {
+        "id": 47363971933,
+        "name": "Kinetic campaign production smoke",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971933"
+      },
+      {
+        "id": 47363971888,
+        "name": "Kinetic W10 storage production smoke",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971888"
+      },
+      {
+        "id": 47363971793,
+        "name": "Kinetic W04 production acceptance",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971793"
+      },
+      {
+        "id": 47363971737,
+        "name": "Kinetic Generator V2 production smoke",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971737"
+      },
+      {
+        "id": 47363971866,
+        "name": "Kinetic W03 mechanical production smoke",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971866"
+      },
+      {
+        "id": 47363971925,
+        "name": "Kinetic W07 editor production smoke",
+        "conclusion": "failure",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971925"
+      },
+      {
+        "id": 47363971719,
+        "name": "Kinetic Generator V2 corpus",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971719"
+      }
+    ],
+    "productionGames": {
+      "testFiles": 440,
+      "tests": 2662,
+      "lint": true,
+      "typecheck": true,
+      "workerTypecheck": true,
+      "build": true,
+      "kineticRetainedBytes": 88920,
+      "frictionRetainedBytes": 0,
+      "retainedBudgetBytes": 16777216
+    },
+    "productionArtifacts": {
+      "artifacts": [
+        {
+          "id": 15856391033,
+          "name": "kinetic-audio-production-chromium-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "size_in_bytes": 2199517,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856391033",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856391033/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:23:19Z",
+          "expires_at": "2026-12-18T15:23:18Z",
+          "updated_at": "2026-12-04T15:23:19Z",
+          "digest": "sha256:7465ce9e118b17fc759b97b05d2c863bd3afb6e5ea5fc46eaaa765923420b32a",
+          "workflow_run": {
+            "id": 47363971927,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15856391033",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+        },
+        {
+          "id": 15854694403,
+          "name": "kinetic-audio-production-webkit-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "size_in_bytes": 1501990,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854694403",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854694403/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:27:18Z",
+          "expires_at": "2026-12-18T15:27:18Z",
+          "updated_at": "2026-12-04T15:27:18Z",
+          "digest": "sha256:b32306efb49ba0392a8750d8060433a3c20dfebab6902ca63b1d04e9c3061aef",
+          "workflow_run": {
+            "id": 47363971927,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15854694403",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+        },
+        {
+          "id": 15854284303,
+          "name": "kinetic-audio-production-firefox-e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+          "size_in_bytes": 1694385,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854284303",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15854284303/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:23:44Z",
+          "expires_at": "2026-12-18T15:23:43Z",
+          "updated_at": "2026-12-04T15:23:44Z",
+          "digest": "sha256:225496a387c734998be2dc402f29cb0e3e778cb9dbb2bf7fa66b5faadf51a277",
+          "workflow_run": {
+            "id": 47363971927,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47363971927/artifacts/15854284303",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash."
+        }
+      ]
+    }
+  },
+  "sources": {
+    "ci": "audio-ci-9eebd5d/ci-summary.json",
+    "acceptance": "audio-ci-9eebd5d/acceptance-summary.json",
+    "merge": "audio-ci-9eebd5d/merge-provenance.json",
+    "integration": "audio-premerge-integration.json",
+    "bundles": "audio-completion-final-bundles.json",
+    "production": "audio-production-f5c6784/production-summary.json",
+    "followup": {
+      "ci-summary.json": "audio-privacy-ci-32e7582b/ci-summary.json",
+      "acceptance-summary.json": "audio-privacy-ci-32e7582b/acceptance-summary.json",
+      "merge-provenance.json": "audio-privacy-ci-32e7582b/merge-provenance.json",
+      "workflow-artifacts.json": "audio-privacy-ci-32e7582b/workflow-artifacts.json",
+      "evidence-manifest.json": "audio-privacy-ci-32e7582b/evidence-manifest.json"
+    },
+    "keyboardRegression": "audio-keyboard-resize-regression.json"
+  },
+  "pr815": {
+    "url": "https://github.com/workbench-soft/workbench-soft.github.io/pull/815",
+    "planSha": "da0eea6599818bc2e5bd820eec7418c2de2a1e16",
+    "head": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+    "comparisonBase": "8699e6c964f412a307939a9050c98532d816b6d3",
+    "testedMerge": {
+      "sha": "df9cd8fb139d67bef2bd6a6f4461494a7757bcb2",
+      "parents": ["8699e6c964f412a307939a9050c98532d816b6d3", "9eebd5d3c363e078b7c8fc73c818ae2878990f73"],
+      "tree": "ebd8bec1be2bdf47d3ee7b4a0aa45473b94d11e0",
+      "expectedCandidateTree": "ebd8bec1be2bdf47d3ee7b4a0aa45473b94d11e0",
+      "treeMatches": true,
+      "commitUrl": "https://github.com/workbench-soft/workbench-soft.github.io/commit/df9cd8fb139d67bef2bd6a6f4461494a7757bcb2"
+    },
+    "allFiveCIRunsPassed": true,
+    "runs": [
+      {
+        "id": 47354009186,
+        "name": "Pages",
+        "head_sha": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009186"
+      },
+      {
+        "id": 47354008985,
+        "name": "Kinetic browser quality",
+        "head_sha": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354008985"
+      },
+      {
+        "id": 47354009034,
+        "name": "Games",
+        "head_sha": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009034"
+      },
+      {
+        "id": 47354009003,
+        "name": "Kinetic audio quality",
+        "head_sha": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009003"
+      },
+      {
+        "id": 47354009069,
+        "name": "Kinetic editor accessibility",
+        "head_sha": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47354009069"
+      }
+    ],
+    "games": {
+      "testFiles": 434,
+      "tests": 2635,
+      "lint": true,
+      "typecheck": true,
+      "workerTypecheck": true,
+      "build": true
+    },
+    "pages": {
+      "testFiles": 250,
+      "tests": 2039,
+      "astro": {
+        "errors": 0,
+        "warnings": 0,
+        "hints": 0
+      }
+    },
+    "editorAccessibility": {
+      "passedCases": [
+        "native-100",
+        "native-200",
+        "native-400",
+        "forced-colors-light",
+        "forced-colors-dark",
+        "increased-contrast",
+        "reduced-motion",
+        "native-fullscreen"
+      ],
+      "caseCount": 8,
+      "nativeZoomPercentages": [100, 200, 400],
+      "nativeZoomIsAutomatedRequiredGate": true,
+      "regressionsFixed": [
+        "Adaptive focus margin preserves full controls in short panels without repeated-scroll oscillation.",
+        "Forced-colors controls use matched system foreground/background colors, including disabled remembered-on controls."
+      ]
+    },
+    "audio": [
+      {
+        "browser": "chromium",
+        "passed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"]
+      },
+      {
+        "browser": "firefox",
+        "passed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"]
+      },
+      {
+        "browser": "webkit",
+        "passed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"]
+      }
+    ]
+  },
+  "mergeIntoMain": {
+    "candidate": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+    "currentMain": "c49db1a107146dc27be0fc127006cef1a5560810",
+    "prospectiveMergeTree": "ce4330cc4665c73668b84358fb57d363f0b2e0e4",
+    "unchangedRelevantObjects": {
+      "apps/games": true,
+      "apps/edge": true,
+      ".github/workflows/games.yml": true,
+      ".github/workflows/kinetic-audio-quality.yml": true,
+      ".github/workflows/kinetic-audio-production.yml": true
+    },
+    "note": "Intervening main change is disjoint Paint work; no changed-path overlap, no Games/Edge or Kinetic spec paths changed. Root build/TypeScript additions concern Paint and preserve existing formatter versions.",
+    "mergedCommit": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+    "mergedTree": "ce4330cc4665c73668b84358fb57d363f0b2e0e4",
+    "actualMergeTreeMatched": true
+  },
+  "initialDeployment": {
+    "source": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+    "tree": "ce4330cc4665c73668b84358fb57d363f0b2e0e4",
+    "verifiedActualDeployStep": true,
+    "run": 47355752673,
+    "runUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47355752673",
+    "job": 145120771496,
+    "jobUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47355752673/job/145120771496",
+    "step": "Deploy the games",
+    "stepNumber": 5,
+    "conclusion": "success",
+    "worker": "workbench-games",
+    "cloudflareVersion": "94554c20-9f69-413b-b2bb-fe15d2925ee4",
+    "gamesTests": {
+      "tests": 2635,
+      "testFiles": 434
+    },
+    "pagesPush": {
+      "run": 47355752909,
+      "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47355752909",
+      "conclusion": "success",
+      "scope": "Affected-path job succeeded; Pages checks/build/deploy were skipped. This is not evidence of a Pages redeployment."
+    }
+  },
+  "initialProductionAcceptance": {
+    "status": "Historical incomplete result; the privacy failure was corrected in PR825 and all three production audio engines passed on e7450ddb.",
+    "run": 47356164046,
+    "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47356164046",
+    "allThreeEnginesPassed": false,
+    "results": [
+      {
+        "browser": "chromium",
+        "passed": false,
+        "source": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "releaseBefore": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "completedChecks": ["releaseBefore"],
+        "releaseAfter": null,
+        "jobUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47356164046/job/145121196564",
+        "failure": "Original privacy proof expected zero fallback interceptions; one telemetry request was safely fulfilled locally with an empty 204 response before meta-CSP blocked it.",
+        "assertion": "CSP blocks telemetry before the fallback can receive a network request: 1 !== 0"
+      },
+      {
+        "browser": "firefox",
+        "passed": true,
+        "source": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "releaseBefore": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "completedChecks": [
+          "releaseBefore",
+          "loading",
+          "smoke",
+          "failures",
+          "accessibility",
+          "measurements",
+          "releaseAfter"
+        ],
+        "releaseAfter": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "jobUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47356164046/job/145121196237",
+        "runtimeSHA256": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+      },
+      {
+        "browser": "webkit",
+        "passed": true,
+        "source": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "releaseBefore": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "completedChecks": [
+          "releaseBefore",
+          "loading",
+          "smoke",
+          "failures",
+          "accessibility",
+          "measurements",
+          "releaseAfter"
+        ],
+        "releaseAfter": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+        "jobUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47356164046/job/145121196406",
+        "runtimeSHA256": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+      }
+    ],
+    "privacyEvidenceLimit": "The old claim that meta-CSP always blocks telemetry before routing was disproved by Chromium parser/preload timing. The observed request was fulfilled by the temporary fallback; this does not prove all production navigations were protected. Do not reuse the historical local privacy pass as a complete production privacy guarantee.",
+    "resolution": {
+      "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/825",
+      "head": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+      "allThreePrivacyFixturesPassed": true,
+      "allThreeCompleteAudioChecksPassed": true,
+      "productionConfirmationPending": true
+    }
+  },
+  "nativeMeasurements": {
+    "source": {
+      "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+      "candidate": "working-tree",
+      "checkout": "df9cd8fb139d67bef2bd6a6f4461494a7757bcb2",
+      "runtimeSHA256": {
+        "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+        "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+      }
+    },
+    "nativeGraph": "Actual production synthesis modules, native Web Audio nodes and native OfflineAudioContext PCM; lifecycle-only adapter, no substitute synthesis graph.",
+    "scheduling": {
+      "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+      "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue.",
+      "allThreeEngines": {
+        "unchangedFrames": 1500,
+        "parameterWrites": {
+          "baseline": 54000,
+          "candidate": 0
+        },
+        "additionalOscillatorAllocations": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "additionalGainAllocations": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "quietFrames": 150,
+        "suspensionTimers": {
+          "baseline": 150,
+          "candidate": 0
+        }
+      },
+      "p95MillisecondsPerOperation": [
+        {
+          "browser": "chromium",
+          "unchanged": {
+            "baseline": 0.142,
+            "candidate": 0.002
+          },
+          "changedLevel": {
+            "baseline": 0.066,
+            "candidate": 0.002
+          }
+        },
+        {
+          "browser": "firefox",
+          "unchanged": {
+            "baseline": 0.14,
+            "candidate": 0.02
+          },
+          "changedLevel": {
+            "baseline": 0.08,
+            "candidate": 0.02
+          }
+        },
+        {
+          "browser": "webkit",
+          "unchanged": {
+            "baseline": 0.12,
+            "candidate": 0
+          },
+          "changedLevel": {
+            "baseline": 0.06,
+            "candidate": 0.02
+          }
+        }
+      ]
+    },
+    "pcm": [
+      {
+        "browser": "chromium",
+        "paletteCases": 14,
+        "timedRendering": {
+          "supported": true,
+          "reason": null,
+          "unsupportedChecks": [],
+          "reference": null
+        },
+        "maximumVoices": 14,
+        "maximumPeak": 0.29451486468315125,
+        "initialVoiceCounts": [8, 4, 13],
+        "initialStopPeaks": [0, 0]
+      },
+      {
+        "browser": "firefox",
+        "paletteCases": 14,
+        "timedRendering": {
+          "supported": false,
+          "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+          "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+          "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+        },
+        "initialVoiceCounts": [8, 4, 13],
+        "initialStopPeaks": [0, 0]
+      },
+      {
+        "browser": "webkit",
+        "paletteCases": 14,
+        "timedRendering": {
+          "supported": true,
+          "reason": null,
+          "unsupportedChecks": [],
+          "reference": null
+        },
+        "maximumVoices": 14,
+        "maximumPeak": 0.2945149838924408,
+        "initialVoiceCounts": [8, 4, 13],
+        "initialStopPeaks": [0, 0]
+      }
+    ],
+    "loading": {
+      "allThreeEnginesPassed": true,
+      "engineRequestsBeforeGesture": 0,
+      "engineRequestsAfterRepeatedGestures": 1,
+      "rememberedOffInputs": ["held pointer", "held Space"],
+      "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+    },
+    "localCleanup": {
+      "engines": 3,
+      "viewportsPerEngine": 2,
+      "contextsPerCase": 1,
+      "activeSourcesAfterReset": 0,
+      "connectedSourcesAfterReset": 0,
+      "observedFixturePeakVoices": 4,
+      "offline": "Chromium/WebKit used native browser offline mode. Firefox additionally closed exact-origin HTTPS transport: zero live/pending tunnels or sockets and no new successful tunnels across the offline action."
+    },
+    "limits": [
+      "Synthetic PCM and a silent native output device establish finite, bounded output and browser scheduling behavior; they do not establish perceived sound quality or physical output latency.",
+      "Firefox lacks OfflineAudioContext.suspend/resume. Its timed PCM fades and second-score-note/14-voice overlap cases are explicitly unsupported, not passes; initial PCM, palette, initial-stop, scheduling and real-context lifecycle cases are exercised.",
+      "Browser clock resolution can round batch means to zero; the zero-work counters are the primary performance evidence."
+    ]
+  },
+  "bundles": {
+    "baseline": {
+      "commit": "8699e6c964f412a307939a9050c98532d816b6d3",
+      "assets": [
+        {
+          "file": "kinetic.astro_astro_type_script_index_0_lang.Dikoi0Qt.js",
+          "bytes": 564915,
+          "gzipBytes": 153293,
+          "sha256": "4d63f7ca9cfd2eb182bbeb97581e04451d6dac2981fc88e84c3f395dbb527a13"
+        }
+      ]
+    },
+    "candidate": {
+      "commit": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+      "builtCheckout": "fdfa19bd2c46f3f7583ab7c0fe95f556964acfde",
+      "identicalSourceTree": "ebd8bec1be2bdf47d3ee7b4a0aa45473b94d11e0",
+      "assets": [
+        {
+          "file": "kinetic.astro_astro_type_script_index_0_lang.CAgEfwOu.js",
+          "bytes": 564322,
+          "gzipBytes": 153112,
+          "sha256": "80c7bb922819b4aa3aba0eaf428422cb9f48902250b8fdfcdd1a112a622a1e14"
+        },
+        {
+          "file": "sound-engine.mrLb2ukF.js",
+          "bytes": 10874,
+          "gzipBytes": 3374,
+          "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8"
+        }
+      ]
+    },
+    "delta": {
+      "initialBytes": -593,
+      "initialGzipBytes": -181,
+      "loadedBytes": 10281,
+      "loadedGzipBytes": 3193
+    },
+    "method": "Matched clean production builds based on main8699e6c9; Node gzip default level6 for both, same local runtime/dependencies and environment, no added runtime dependencies. The published candidate and built local checkout have identical Git trees. Synthesis is deferred from document loading and included in offline preparation.",
+    "totalFeatureLoaded": {
+      "baselineBytes": 564915,
+      "candidateBytes": 575196,
+      "baselineGzipBytes": 153293,
+      "candidateGzipBytes": 156486
+    },
+    "tradeoff": "Initial entry shrinks by 593 raw / 181 gzip bytes; the 10,874 raw / 3,374 gzip-byte synthesis chunk is deferred until activation (and cached by offline preparation). Fully loading the feature costs 10,281 raw / 3,193 gzip bytes more than the matched baseline."
+  },
+  "preserved": {
+    "defaults": {
+      "enabled": false,
+      "master": 100,
+      "effects": 100,
+      "music": 0
+    },
+    "voiceCaps": {
+      "effects": 8,
+      "devices": 4,
+      "music": 2
+    },
+    "configuredPeakBound": 0.352,
+    "frameBudgetBytesPerSecond": 61440,
+    "compatibility": "Existing preference keys, protocol fields, physics, goals and saved-record formats remain unchanged.",
+    "newApplicationDependencies": 0,
+    "newAudioAssets": 0,
+    "lineGate": {
+      "scope": "PR815 only, comparisonBase to final head; follow-up harness files are outside this count.",
+      "comparisonBase": "8699e6c964f412a307939a9050c98532d816b6d3",
+      "head": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+      "changedCodeAndWorkflowFiles": 97,
+      "maximumLines": 100,
+      "filesOver100Lines": 0,
+      "extensions": [".astro", ".cjs", ".css", ".js", ".mjs", ".sh", ".ts", ".tsx", ".yaml", ".yml"],
+      "method": "Count lines in committed changed non-deleted files at PR815 final head."
+    },
+    "followupChanges": "PR825 changes acceptance scripts, diagnostics and workflow setup; all nine checked product objects match deployed f5. No new product behavior or application dependencies."
+  },
+  "humanOnlyRemaining": [
+    "Physical listening and real output-latency checks.",
+    "Real iOS/Android operating-system audio interruptions and recovery.",
+    "NVDA, VoiceOver and TalkBack sessions on their actual supported devices."
+  ],
+  "parentWorkstream": "W08 art/models/LOD (V01/V02) remain partial; this audio work does not complete them. Native zoom is already a passed automated gate, not a remaining human-only task.",
+  "screenshotReview": {
+    "reviewer": "Root agent visual review",
+    "browser": "webkit",
+    "files": [
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-desktop.png",
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-mobile.png",
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-unsupported-forced-colors.png",
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-state-pending.png",
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-state-constructor.png",
+      "audio-webkit-integrated-final-screenshots/kinetic-audio-session-only.png"
+    ],
+    "reviewedCount": 6,
+    "finding": "Reviewed layouts, readable status, focus, retry controls and the scrollable mixer appeared sound in these six final integrated screenshots.",
+    "limit": "Six specific screenshots reviewed; no claim that all fifteen screenshots received visual inspection, or that screenshots establish assistive-technology or physical audio acceptance.",
+    "captureCheckout": "46a4284c64bdd9564e85f85bc47b01a7897aa5c4",
+    "workingTree": true,
+    "eventualFeatureHead": "9eebd5d3c363e078b7c8fc73c818ae2878990f73",
+    "verifiedAudioRuntimeSHA256": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a",
+    "provenance": "Captured from the working tree at the stated checkout, including focus/system-color edits subsequently committed in the eventual feature head. Exact full-tree identity at capture is not asserted. Final UI behaviors also passed final-head CI.",
+    "report": "audio-webkit-integrated-final-report.json"
+  },
+  "capturePaths": {
+    "meaning": "Intermediate local evidence captures, not permanent repository URLs. GitHub run and artifact URLs are recorded separately; Actions artifacts remain subject to their stated retention dates."
+  },
+  "resolvedKeyboardRegression": {
+    "historicalHead": "914a2af69d8a4fdcb4b884299f754f129623ab2a",
+    "historicalRun": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47360473777",
+    "failure": "Keyboard could not reach toggle-inspector immediately after shrinking from 320x640 to 390x360.",
+    "resolvedByHead": "32e7582ba6cb95c6587564f948e697a4bd1d22b1",
+    "resolvedInAllThreeFinalCIAcceptanceRuns": true,
+    "capture": "audio-keyboard-resize-regression.json",
+    "sha256": "f79c18473950a6830e9e581ff7a8b0b0636c3bceef232ac3410fb9d111e679f2",
+    "method": "Controlled native viewport resize between the old visibility snapshot and Tab branch; actual keyboard actions, without programmatic focus or product changes.",
+    "oldPolicy": {
+      "failedAsExpected": true,
+      "staleVisibility": true,
+      "beforeViewport": [320, 640],
+      "afterViewport": [390, 360],
+      "studioHeightBeforeAfter": [544, 312],
+      "railVisibilityBeforeAfter": ["visible", "hidden"],
+      "inspectorStayedOpen": true
+    },
+    "newPolicy": {
+      "passed": true,
+      "nativeEscapeObserved": true,
+      "afterEscape": {
+        "active": "toggle-inspector",
+        "open": "none",
+        "railVisibility": "visible",
+        "expanded": "false"
+      },
+      "afterKeyboardReentry": {
+        "active": "sound",
+        "open": "inspector",
+        "expanded": "true"
+      },
+      "assertionsPreserved": "Keyboard-only traversal, Close behavior, aria-expanded, restored focus and full control/focus-ring visibility checks remain enabled."
+    },
+    "traceLimit": "The source capture contains full event traces; this draft intentionally retains only the decisive state transitions."
+  },
+  "releaseVerification": {
+    "pullRequest": "https://github.com/workbench-soft/workbench-soft.github.io/pull/827",
+    "status": "Merged, deployed and verified by all required exact-source production gates.",
+    "plan": "3046a32715c8d8c1cc4436abddf2ef464be2a8af",
+    "head": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+    "tree": "ca3a7af5ba96e6f48a1408d3d0ed755e3eff2433",
+    "productUnchanged": true,
+    "codeFiles": 1,
+    "maximumCodeLines": 87,
+    "implementation": "Wait for peer B save-status=saved (attached) before the restoring ArrowLeft. All original assertions, input actions and timeouts remain intact.",
+    "ci": {
+      "allFourPassed": true,
+      "firstAttempts": true,
+      "workflows": [
+        {
+          "id": 47365316112,
+          "name": "Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316112",
+          "attempt": 1
+        },
+        {
+          "id": 47365316144,
+          "name": "Games",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316144",
+          "attempt": 1
+        },
+        {
+          "id": 47365316086,
+          "name": "Kinetic audio quality",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086",
+          "attempt": 1
+        },
+        {
+          "id": 47365316083,
+          "name": "Kinetic browser quality",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+          "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083",
+          "attempt": 1
+        }
+      ],
+      "gates": {
+        "games": {
+          "testFiles": 440,
+          "tests": 2662,
+          "lint": true,
+          "appTypes": true,
+          "workerTypes": true,
+          "build": true,
+          "memory": {
+            "parts": 240,
+            "cycles": 100,
+            "ticksPerCycle": 30,
+            "baseline": 13746752,
+            "samples": [13746752, 16260912, 13789280, 13785088, 13801144, 13833744],
+            "retainedBytes": 86992,
+            "maxRetainedBytes": 16777216
+          },
+          "frictionMemory": {
+            "parts": 240,
+            "couplings": 120,
+            "cycles": 100,
+            "ticksPerCycle": 90,
+            "samples": [12758840, 12654480, 12727136, 12719272, 12789384, 8027168],
+            "retainedBytes": 0,
+            "maxRetainedBytes": 16777216,
+            "collectedRuns": 120
+          }
+        },
+        "pages": {
+          "testFiles": 331,
+          "tests": 2194,
+          "astroFiles": 1795,
+          "errors": 0,
+          "warnings": 0,
+          "build": true,
+          "hints": 1
+        },
+        "groupRemoteRegression": {
+          "passed": true,
+          "job": 145153420896,
+          "capture": "kinetic-browser.log",
+          "evidence": "Group remote peer-edit, simulation and deletion cancellation checks and complete Kinetic group smoke passed."
+        }
+      },
+      "testedMerge": {
+        "sha": "264f548e7bf653498b62caca6f42b0287898fed3",
+        "parents": ["e7450ddb7670be6a35b2db1d82e5388ae82d9c67", "5190a2f2c54b37652f065e62f9838f91cfcdc1d0"],
+        "tree": "ca3a7af5ba96e6f48a1408d3d0ed755e3eff2433",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/commit/264f548e7bf653498b62caca6f42b0287898fed3"
+      },
+      "verifiedJobCheckouts": [
+        {
+          "job": 145153422820,
+          "capture": "games-check.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153422869,
+          "capture": "games-edge.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153422588,
+          "capture": "games-site-lint.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153421245,
+          "capture": "pages-checks.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153421846,
+          "capture": "pages-build.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153421601,
+          "capture": "audio-chromium.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153421649,
+          "capture": "audio-firefox.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153421053,
+          "capture": "audio-webkit.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        },
+        {
+          "job": 145153420896,
+          "capture": "kinetic-browser.log",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3"
+        }
+      ],
+      "finalMainCheck": {
+        "checkedAt": "2026-12-04T15:35:16.800Z",
+        "head": "5190a2f2c54b37652f065e62f9838f91cfcdc1d0",
+        "testedMerge": "264f548e7bf653498b62caca6f42b0287898fed3",
+        "main": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+        "initialMain": "e7450ddb7670be6a35b2db1d82e5388ae82d9c67",
+        "unchangedMain": true,
+        "prState": "open",
+        "mergeable": true,
+        "checkedAfterAllFourGatesCompleted": true
+      }
+    },
+    "actualMerge": {
+      "sha": "6584a28107a3b006b73559042f975a1819c74829",
+      "tree": "ca3a7af5ba96e6f48a1408d3d0ed755e3eff2433",
+      "parents": ["e7450ddb7670be6a35b2db1d82e5388ae82d9c67"],
+      "matchesTestedTree": true
+    },
+    "deployment": {
+      "verified": true,
+      "run": 47366627891,
+      "job": 145159544313,
+      "step": "Deploy the games",
+      "stepNumber": 5,
+      "conclusion": "success",
+      "worker": "workbench-games",
+      "cloudflareVersion": "6c4e0fb1-da9f-4d4f-9655-62ae29c0a2be",
+      "sourceSha": "6584a28107a3b006b73559042f975a1819c74829",
+      "tree": "ca3a7af5ba96e6f48a1408d3d0ed755e3eff2433",
+      "logEvidence": [
+        "6584a28107a3b006b73559042f975a1819c74829",
+        "6584a28107a3b006b73559042f975a1819c74829",
+        "\u2728 Success! Uploaded 1 file (55 already uploaded) (0.58 sec)",
+        "Uploaded workbench-games (4.69 sec)",
+        "Deployed workbench-games triggers (1.63 sec)",
+        "Current Version ID: 6c4e0fb1-da9f-4d4f-9655-62ae29c0a2be"
+      ],
+      "runUrl": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47366627891",
+      "provenanceJob": 145159922513,
+      "productionRun": 47367150359
+    },
+    "production": {
+      "run": 47367150359,
+      "conclusion": "success",
+      "allEnginesPassed": true,
+      "allSourceMarkersExact": true,
+      "provenance": {
+        "job": 145159922513,
+        "conclusion": "success",
+        "selectedGamesRun": 47366627891,
+        "workflow": ".github/workflows/games.yml",
+        "requiredDeployStep": "Deploy the games",
+        "exactCheckoutConfirmedByAllReports": true
+      },
+      "results": [
+        {
+          "browser": "chromium",
+          "passed": true,
+          "source": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseBefore": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseAfter": "6584a28107a3b006b73559042f975a1819c74829",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "6584a28107a3b006b73559042f975a1819c74829",
+            "checkout": "6584a28107a3b006b73559042f975a1819c74829",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": true,
+              "reason": null,
+              "unsupportedChecks": [],
+              "reference": null
+            },
+            "maximumVoices": 14,
+            "maximumPeak": 0.29451486468315125,
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10047442466020584
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.05037965252995491
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13549120724201202
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.09599999999976717,
+                "p95MsPerFrame": 0.2619999999995343,
+                "maxMsPerFrame": 0.27800000000046565
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.12400000000023283,
+                "p95MsPerFrame": 0.14199999999953433,
+                "maxMsPerFrame": 0.14200000000069848
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.002000000000698492,
+                "maxMsPerFrame": 0.00400000000023283
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.00400000000023283,
+                "maxMsPerFrame": 0.00400000000023283
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 1,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-chromium-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-6584a281/audio-chromium-report.json",
+            "sha256": "ad6be342fd781b2082cce5aa6a10068c89759284989b0d9668c924c6e609ac16",
+            "bytes": 58653,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15857732486,
+            "name": "kinetic-audio-production-chromium-6584a28107a3b006b73559042f975a1819c74829",
+            "size_in_bytes": 2199265,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732486",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732486/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:40:46Z",
+            "expires_at": "2026-12-18T15:40:45Z",
+            "updated_at": "2026-12-04T15:40:46Z",
+            "digest": "sha256:c30cb22f54c17b2502ea321f95dd57683094309a8b0436864f036488c728767e",
+            "workflow_run": {
+              "id": 47367150359,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15857732486",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+            "uploadLogSHA256": "c30cb22f54c17b2502ea321f95dd57683094309a8b0436864f036488c728767e",
+            "digestMatchesUploadLog": true
+          }
+        },
+        {
+          "browser": "firefox",
+          "passed": true,
+          "source": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseBefore": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseAfter": "6584a28107a3b006b73559042f975a1819c74829",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "6584a28107a3b006b73559042f975a1819c74829",
+            "checkout": "6584a28107a3b006b73559042f975a1819c74829",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": false,
+              "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+              "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+              "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+            },
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10143308341503143
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.05068309232592583
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13654837012290955
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.06,
+                "p95MsPerFrame": 0.1,
+                "maxMsPerFrame": 0.1
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.04,
+                "p95MsPerFrame": 0.06,
+                "maxMsPerFrame": 0.06
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0,
+                "maxMsPerFrame": 0.02
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 0,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native offline mode and a closed HTTPS transport, including service workers",
+                "before": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 4,
+                  "blockedConnects": 0
+                },
+                "after": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 4,
+                  "blockedConnects": 20
+                }
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native offline mode and a closed HTTPS transport, including service workers",
+                "before": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 3,
+                  "blockedConnects": 0
+                },
+                "after": {
+                  "offline": true,
+                  "closed": false,
+                  "activeSockets": 0,
+                  "activeTunnels": 0,
+                  "pendingTunnels": 0,
+                  "openedTunnels": 3,
+                  "blockedConnects": 20
+                }
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-firefox-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-6584a281/audio-firefox-report.json",
+            "sha256": "0aae153c089fd6414c536961d0c680e978bd03c11cdaefe11f4d5113d203a909",
+            "bytes": 53151,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15858490489,
+            "name": "kinetic-audio-production-firefox-6584a28107a3b006b73559042f975a1819c74829",
+            "size_in_bytes": 1694362,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858490489",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858490489/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:41:04Z",
+            "expires_at": "2026-12-18T15:41:03Z",
+            "updated_at": "2026-12-04T15:41:04Z",
+            "digest": "sha256:c4f4bfc3a40996418887849924a4dde354ca48b26c782e13cd75451298df7d06",
+            "workflow_run": {
+              "id": 47367150359,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15858490489",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+            "uploadLogSHA256": "c4f4bfc3a40996418887849924a4dde354ca48b26c782e13cd75451298df7d06",
+            "digestMatchesUploadLog": true
+          }
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "source": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseBefore": "6584a28107a3b006b73559042f975a1819c74829",
+          "releaseAfter": "6584a28107a3b006b73559042f975a1819c74829",
+          "completedChecks": [
+            "releaseBefore",
+            "loading",
+            "smoke",
+            "failures",
+            "accessibility",
+            "measurements",
+            "releaseAfter"
+          ],
+          "error": "",
+          "measurementSource": {
+            "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+            "candidate": "6584a28107a3b006b73559042f975a1819c74829",
+            "checkout": "6584a28107a3b006b73559042f975a1819c74829",
+            "runtimeSHA256": {
+              "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+              "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+            }
+          },
+          "pcm": {
+            "paletteCases": 14,
+            "timedRendering": {
+              "supported": true,
+              "reason": null,
+              "unsupportedChecks": [],
+              "reference": null
+            },
+            "maximumVoices": 14,
+            "maximumPeak": 0.2945149838924408,
+            "initialMix": [
+              {
+                "name": "initial-effects-overload",
+                "peakVoices": 8,
+                "peak": 0.10047442466020584
+              },
+              {
+                "name": "initial-devices-overload",
+                "peakVoices": 4,
+                "peak": 0.050379734486341476
+              },
+              {
+                "name": "initial-mixed-overload",
+                "peakVoices": 13,
+                "peak": 0.13549120724201202
+              }
+            ],
+            "initialStopPeaks": [0, 0]
+          },
+          "scheduling": {
+            "baseline": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 54000,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0.1,
+                "p95MsPerFrame": 0.16,
+                "maxMsPerFrame": 0.18
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0.06,
+                "p95MsPerFrame": 0.06,
+                "maxMsPerFrame": 0.08
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 150
+              }
+            },
+            "candidate": {
+              "unchanged": {
+                "frames": 1500,
+                "parameterWrites": 0,
+                "oscillatorAllocations": 0,
+                "gainAllocations": 0,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0,
+                "maxMsPerFrame": 0.02
+              },
+              "changedLevel": {
+                "operations": 1500,
+                "batches": 30,
+                "p50MsPerFrame": 0,
+                "p95MsPerFrame": 0.02,
+                "maxMsPerFrame": 0.02
+              },
+              "muted": {
+                "frames": 150,
+                "suspensionTimers": 0
+              }
+            },
+            "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+            "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+          },
+          "loading": {
+            "passed": true,
+            "privacy": {
+              "passed": true,
+              "intercepted": 0,
+              "cspBlocks": 2,
+              "unguardedResponses": 0,
+              "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+            },
+            "rememberedOffInputs": ["held pointer", "held Space"],
+            "engineRequestsBeforeGesture": 0,
+            "engineRequestsAfterRepeatedGestures": 1,
+            "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+            "bytes": 10874,
+            "gzipBytes": 3374,
+            "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+            "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+          },
+          "localResources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 8,
+              "peak": 4,
+              "suspended": 0,
+              "closed": 0,
+              "offline": {
+                "method": "Native browser offline mode"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 3,
+              "closed": 0
+            },
+            {
+              "contexts": 1,
+              "states": ["running"],
+              "active": 0,
+              "connected": 0,
+              "started": 25,
+              "peak": 4,
+              "suspended": 4,
+              "closed": 0
+            }
+          ],
+          "accessibility": {
+            "check": "kinetic-audio-accessibility",
+            "passed": true,
+            "checks": [
+              "keyboard-only entry and traversal",
+              "focus continuity and visibility",
+              "native preview",
+              "WCAG 2.2 AA axe rules",
+              "320px reflow",
+              "200% mixer text and spacing fixture",
+              "short viewport",
+              "forced colors",
+              "reduced motion"
+            ],
+            "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+            "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+          },
+          "failures": {
+            "check": "kinetic-audio-failures",
+            "passed": true,
+            "checks": [
+              "unsupported API with remembered sound and forced colors",
+              "native constructor failure",
+              "native resume rejection and retry",
+              "pending resume completion after mute",
+              "denied preference writes and recovery"
+            ],
+            "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+          },
+          "normalizedReport": {
+            "file": "audio-webkit-report.json",
+            "path": "/workspace/scratch/6a69060a7a4e/audio-production-6584a281/audio-webkit-report.json",
+            "sha256": "e81255bf5b6a019403083d87e3edd7af6e92666f30bb016a617b3b833fadad31",
+            "bytes": 58488,
+            "hashBasis": "Normalized JSON extracted from completed job log, two-space indentation and final LF; distinct from uploaded artifact ZIP digest."
+          },
+          "artifact": {
+            "id": 15858176979,
+            "name": "kinetic-audio-production-webkit-6584a28107a3b006b73559042f975a1819c74829",
+            "size_in_bytes": 1502000,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858176979",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858176979/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:41:03Z",
+            "expires_at": "2026-12-18T15:41:01Z",
+            "updated_at": "2026-12-04T15:41:03Z",
+            "digest": "sha256:4dc4abc4cfd363e338dcbc07da9294eadb35c60f10bbc9dd8edcc523536a20c3",
+            "workflow_run": {
+              "id": 47367150359,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15858176979",
+            "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+            "uploadLogSHA256": "4dc4abc4cfd363e338dcbc07da9294eadb35c60f10bbc9dd8edcc523536a20c3",
+            "digestMatchesUploadLog": true
+          }
+        }
+      ]
+    },
+    "productEquivalence": {
+      "baseFeature": "f5c6784d656822d4a65fcb67da7c7df2ff97fcd2",
+      "finalRelease": "6584a28107a3b006b73559042f975a1819c74829",
+      "unchangedObjects": {
+        "apps/games/src": {
+          "feature": "3a6e9de579f83289dd616622e7190ec5863e2b8f",
+          "finalRelease": "3a6e9de579f83289dd616622e7190ec5863e2b8f"
+        },
+        "apps/games/worker": {
+          "feature": "51585dde6340b90248f91adb75d0f2bef3a52948",
+          "finalRelease": "51585dde6340b90248f91adb75d0f2bef3a52948"
+        },
+        "apps/games/public": {
+          "feature": "a199218dd20d458862c2bd05c5216d4369dfe6eb",
+          "finalRelease": "a199218dd20d458862c2bd05c5216d4369dfe6eb"
+        },
+        "apps/games/package.json": {
+          "feature": "abdce108d0d31c048871607e7beed876a988f7b1",
+          "finalRelease": "abdce108d0d31c048871607e7beed876a988f7b1"
+        },
+        "apps/games/pnpm-lock.yaml": {
+          "feature": "0fe83376ebebd8877188a9cfc3dc8c10288bde8e",
+          "finalRelease": "0fe83376ebebd8877188a9cfc3dc8c10288bde8e"
+        },
+        "apps/games/astro.config.mjs": {
+          "feature": "063633af14cd2f3eca0cb1ac20459dd841f36749",
+          "finalRelease": "063633af14cd2f3eca0cb1ac20459dd841f36749"
+        },
+        "apps/games/wrangler.jsonc": {
+          "feature": "a72f5808970af686e23d7c0d5e6b2e965e28acb5",
+          "finalRelease": "a72f5808970af686e23d7c0d5e6b2e965e28acb5"
+        },
+        "apps/games/scripts/finish-build.ts": {
+          "feature": "44f592bc5189a0ee637fdafcc4be0932461c3a0b",
+          "finalRelease": "44f592bc5189a0ee637fdafcc4be0932461c3a0b"
+        },
+        "apps/games/scripts/kinetic-offline-worker.ts": {
+          "feature": "596086e4b9f37f8cae3ffe36e6e8cf4548ebb7a1",
+          "finalRelease": "596086e4b9f37f8cae3ffe36e6e8cf4548ebb7a1"
+        }
+      },
+      "allIdentical": true
+    },
+    "acceptance": [
+      {
+        "browser": "chromium",
+        "allFiveAudioChecksPassed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"],
+        "privacyPassed": true,
+        "privacyUpstreamDeliveries": 0,
+        "privacyNegativeControlDeliveries": 6,
+        "source": {
+          "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+          "candidate": "working-tree",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3",
+          "runtimeSHA256": {
+            "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+            "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+          }
+        },
+        "pcm": {
+          "paletteCases": 14,
+          "timedRendering": {
+            "supported": true,
+            "reason": null,
+            "unsupportedChecks": [],
+            "reference": null
+          },
+          "initialVoiceBudget": [
+            {
+              "name": "initial-effects-overload",
+              "voices": 8,
+              "peak": 0.10047442466020584
+            },
+            {
+              "name": "initial-devices-overload",
+              "voices": 4,
+              "peak": 0.05037965252995491
+            },
+            {
+              "name": "initial-mixed-overload",
+              "voices": 13,
+              "peak": 0.13549120724201202
+            }
+          ],
+          "initialSilentChecks": [
+            {
+              "name": "initial-paused-loop",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "initial-effects-zero",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            }
+          ],
+          "timedFades": [
+            {
+              "name": "pause-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "mute-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "channel-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            }
+          ],
+          "maximum": {
+            "peak": 0.29451486468315125,
+            "voices": 14
+          },
+          "method": "Native 48 kHz mono OfflineAudioContext; actual production engine and synthesis modules",
+          "limits": "Hardware lifecycle is adapted. Supported timed cases follow native render quanta; initial-graph cases schedule no later actions. PCM is not a speaker, headphone, or perceptual listening test."
+        },
+        "scheduling": {
+          "baseline": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 54000,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0.11200000000011641,
+              "p95MsPerFrame": 0.3220000000001164,
+              "maxMsPerFrame": 0.34199999999953434
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0.14,
+              "p95MsPerFrame": 0.16399999999965076,
+              "maxMsPerFrame": 0.16600000000034926
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 150
+            }
+          },
+          "candidate": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 0,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0,
+              "p95MsPerFrame": 0.002000000000116415,
+              "maxMsPerFrame": 0.002000000000116415
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0.0019999999995343387,
+              "p95MsPerFrame": 0.00400000000023283,
+              "maxMsPerFrame": 0.006000000000349246
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 0
+            }
+          },
+          "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+          "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+        }
+      },
+      {
+        "browser": "firefox",
+        "allFiveAudioChecksPassed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"],
+        "privacyPassed": true,
+        "privacyUpstreamDeliveries": 0,
+        "privacyNegativeControlDeliveries": 7,
+        "source": {
+          "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+          "candidate": "working-tree",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3",
+          "runtimeSHA256": {
+            "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+            "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+          }
+        },
+        "pcm": {
+          "paletteCases": 14,
+          "timedRendering": {
+            "supported": false,
+            "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+            "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+            "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+          },
+          "initialVoiceBudget": [
+            {
+              "name": "initial-effects-overload",
+              "voices": 8,
+              "peak": 0.10143308341503143
+            },
+            {
+              "name": "initial-devices-overload",
+              "voices": 4,
+              "peak": 0.05068309232592583
+            },
+            {
+              "name": "initial-mixed-overload",
+              "voices": 13,
+              "peak": 0.13654837012290955
+            }
+          ],
+          "initialSilentChecks": [
+            {
+              "name": "initial-paused-loop",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "initial-effects-zero",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            }
+          ],
+          "timedFades": [],
+          "maximum": null,
+          "method": "Native 48 kHz mono OfflineAudioContext; actual production engine and synthesis modules",
+          "limits": "Hardware lifecycle is adapted. Supported timed cases follow native render quanta; initial-graph cases schedule no later actions. PCM is not a speaker, headphone, or perceptual listening test."
+        },
+        "scheduling": {
+          "baseline": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 54000,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0.08,
+              "p95MsPerFrame": 0.16,
+              "maxMsPerFrame": 0.16
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0.06,
+              "p95MsPerFrame": 0.08,
+              "maxMsPerFrame": 0.08
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 150
+            }
+          },
+          "candidate": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 0,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0,
+              "p95MsPerFrame": 0.02,
+              "maxMsPerFrame": 0.02
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0,
+              "p95MsPerFrame": 0.02,
+              "maxMsPerFrame": 0.02
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 0
+            }
+          },
+          "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+          "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+        }
+      },
+      {
+        "browser": "webkit",
+        "allFiveAudioChecksPassed": true,
+        "completedChecks": ["loading", "smoke", "failures", "accessibility", "measurements"],
+        "privacyPassed": true,
+        "privacyUpstreamDeliveries": 0,
+        "privacyNegativeControlDeliveries": 4,
+        "source": {
+          "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+          "candidate": "working-tree",
+          "checkout": "264f548e7bf653498b62caca6f42b0287898fed3",
+          "runtimeSHA256": {
+            "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+            "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+          }
+        },
+        "pcm": {
+          "paletteCases": 14,
+          "timedRendering": {
+            "supported": true,
+            "reason": null,
+            "unsupportedChecks": [],
+            "reference": null
+          },
+          "initialVoiceBudget": [
+            {
+              "name": "initial-effects-overload",
+              "voices": 8,
+              "peak": 0.10047442466020584
+            },
+            {
+              "name": "initial-devices-overload",
+              "voices": 4,
+              "peak": 0.050379734486341476
+            },
+            {
+              "name": "initial-mixed-overload",
+              "voices": 13,
+              "peak": 0.13549120724201202
+            }
+          ],
+          "initialSilentChecks": [
+            {
+              "name": "initial-paused-loop",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "initial-effects-zero",
+              "peak": 0,
+              "connectedAfterDispose": 0
+            }
+          ],
+          "timedFades": [
+            {
+              "name": "pause-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "mute-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            },
+            {
+              "name": "channel-fade",
+              "afterStopPeak": 0,
+              "connectedAfterDispose": 0
+            }
+          ],
+          "maximum": {
+            "peak": 0.2945149838924408,
+            "voices": 14
+          },
+          "method": "Native 48 kHz mono OfflineAudioContext; actual production engine and synthesis modules",
+          "limits": "Hardware lifecycle is adapted. Supported timed cases follow native render quanta; initial-graph cases schedule no later actions. PCM is not a speaker, headphone, or perceptual listening test."
+        },
+        "scheduling": {
+          "baseline": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 54000,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0.1,
+              "p95MsPerFrame": 0.18,
+              "maxMsPerFrame": 0.22
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0.06,
+              "p95MsPerFrame": 0.08,
+              "maxMsPerFrame": 0.1
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 150
+            }
+          },
+          "candidate": {
+            "unchanged": {
+              "frames": 1500,
+              "parameterWrites": 0,
+              "oscillatorAllocations": 0,
+              "gainAllocations": 0,
+              "batches": 30,
+              "p50MsPerFrame": 0,
+              "p95MsPerFrame": 0.02,
+              "maxMsPerFrame": 0.02
+            },
+            "changedLevel": {
+              "operations": 1500,
+              "batches": 30,
+              "p50MsPerFrame": 0,
+              "p95MsPerFrame": 0.02,
+              "maxMsPerFrame": 0.02
+            },
+            "muted": {
+              "frames": 150,
+              "suspensionTimers": 0
+            }
+          },
+          "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+          "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15856823118,
+        "run": 47365316086,
+        "name": "kinetic-audio-quality-firefox",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086/artifacts/15856823118",
+        "digest": "sha256:96b8b6408391972d2343c364a9d268376f03b56ed4563f191172e621dbffb4df",
+        "expiresAt": "2026-12-18T15:33:15Z",
+        "archiveDigestVerifiedLocally": true
+      },
+      {
+        "id": 15855888643,
+        "run": 47365316086,
+        "name": "kinetic-audio-quality-webkit",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086/artifacts/15855888643",
+        "digest": "sha256:9c40c0595b84869f2439480053ba9d2f01b35624d0e9cb0d52bf91b8bebe8555",
+        "expiresAt": "2026-12-18T15:31:12Z",
+        "archiveDigestVerifiedLocally": true
+      },
+      {
+        "id": 15854899412,
+        "run": 47365316086,
+        "name": "kinetic-audio-quality-chromium",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316086/artifacts/15854899412",
+        "digest": "sha256:5162dc943f3c02847547c39b8e1767a973d7ad7fd8d276be37828458f5316eb5",
+        "expiresAt": "2026-12-18T15:31:49Z",
+        "archiveDigestVerifiedLocally": true
+      },
+      {
+        "id": 15857495552,
+        "run": 47365316083,
+        "name": "kinetic-w04-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15857495552",
+        "digest": "sha256:749ccbde157770f0d47f95ce63d1cef58f8f2b7f374452b009a537728286d96b",
+        "expiresAt": "2026-12-11T15:34:35Z",
+        "archiveDigestVerifiedLocally": false
+      },
+      {
+        "id": 15857330679,
+        "run": 47365316083,
+        "name": "kinetic-w07-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15857330679",
+        "digest": "sha256:2456b0a91c8ea7bbdbfb1b25171d8758a19464d7591fc6db0c112eb47173f4c7",
+        "expiresAt": "2026-12-18T15:34:36Z",
+        "archiveDigestVerifiedLocally": false
+      },
+      {
+        "id": 15856863083,
+        "run": 47365316083,
+        "name": "kinetic-w03-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15856863083",
+        "digest": "sha256:84b06e04d5748cbb58246f495619fbdfdde75a4f1bb3e6b3771ffe2f4ef3ddd2",
+        "expiresAt": "2026-12-18T15:34:38Z",
+        "archiveDigestVerifiedLocally": false
+      },
+      {
+        "id": 15856729135,
+        "run": 47365316083,
+        "name": "kinetic-w08-audio",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15856729135",
+        "digest": "sha256:8abddcf97007eb1b7229ebace13f82526496a5a15fe4f1f69d4d188ebc1a6543",
+        "expiresAt": "2026-12-18T15:34:40Z",
+        "archiveDigestVerifiedLocally": false
+      },
+      {
+        "id": 15856724142,
+        "run": 47365316083,
+        "name": "kinetic-campaign-screenshots",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15856724142",
+        "digest": "sha256:1bfa7d55767eb058d3875ad9452f945947e33fbd00840a962fcb49e3ab01db03",
+        "expiresAt": "2026-12-18T15:34:33Z",
+        "archiveDigestVerifiedLocally": false
+      },
+      {
+        "id": 15855979707,
+        "run": 47365316083,
+        "name": "kinetic-v2-browser",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47365316083/artifacts/15855979707",
+        "digest": "sha256:6514638a6bce023229b05eb3b53316b834f7945e21eb426b6ce3f960d58ec900",
+        "expiresAt": "2026-12-18T15:34:34Z",
+        "archiveDigestVerifiedLocally": false
+      }
+    ],
+    "otherAutomaticProduction": [
+      {
+        "id": 47367150586,
+        "name": "Kinetic W04 production acceptance",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150586",
+        "jobs": [
+          {
+            "id": 145159922770,
+            "name": "production",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150586,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify W04 on the deployed Games Worker",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve visual acceptance evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15856839443,
+            "name": "kinetic-w04-production",
+            "size_in_bytes": 631515,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856839443",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856839443/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:39:57Z",
+            "expires_at": "2026-12-11T15:39:56Z",
+            "updated_at": "2026-12-04T15:39:57Z",
+            "digest": "sha256:23ee557763ab206da2083ff7820ed8ec8c5dfedfd5b26bffe89edb332a6d392f",
+            "workflow_run": {
+              "id": 47367150586,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150586/artifacts/15856839443"
+          }
+        ]
+      },
+      {
+        "id": 47367150474,
+        "name": "Kinetic campaign production smoke",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150474",
+        "jobs": [
+          {
+            "id": 145159922228,
+            "name": "campaign",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150474,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record exact release commit",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify the deployed campaign in a disposable workshop",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Upload production screenshots and release evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15857732298,
+            "name": "kinetic-campaign-production-6584a28107a3b006b73559042f975a1819c74829",
+            "size_in_bytes": 185355,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732298",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732298/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:39:56Z",
+            "expires_at": "2026-12-18T15:39:55Z",
+            "updated_at": "2026-12-04T15:39:56Z",
+            "digest": "sha256:4bfc8b73f8be0f5d4848495f5e3545ec15635f9c2988d3ae4c6cb3b441806219",
+            "workflow_run": {
+              "id": 47367150474,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150474/artifacts/15857732298"
+          }
+        ]
+      },
+      {
+        "id": 47367150432,
+        "name": "Kinetic Generator V2 production smoke",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150432",
+        "jobs": [
+          {
+            "id": 145159923521,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "id": 145159989487,
+            "name": "production-v2",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify a fresh production V2 room with two browser clients",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve production V2 browser view",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15858665151,
+            "name": "kinetic-v2-production",
+            "size_in_bytes": 380992,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858665151",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858665151/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:39:56Z",
+            "expires_at": "2026-12-18T15:39:55Z",
+            "updated_at": "2026-12-04T15:39:56Z",
+            "digest": "sha256:3dd0e14638458efab63db5cbd2c33b7d1fde131734f5f27d8e648103feb14ecf",
+            "workflow_run": {
+              "id": 47367150432,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150432/artifacts/15858665151"
+          }
+        ]
+      },
+      {
+        "id": 47367150386,
+        "name": "Kinetic Generator V2 corpus",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150386",
+        "jobs": [
+          {
+            "id": 145159922393,
+            "name": "corpus",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150386,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify 1000 stratified seeds with authoritative physics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Preserve seed and replay diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15859105370,
+            "name": "kinetic-v2-corpus",
+            "size_in_bytes": 6364,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15859105370",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15859105370/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:40:14Z",
+            "expires_at": "2026-12-18T15:40:13Z",
+            "updated_at": "2026-12-04T15:40:14Z",
+            "digest": "sha256:4b9c1b8076d66c2d86da1926f602059613820b1ed348bce333cb4cf4c3f3218e",
+            "workflow_run": {
+              "id": 47367150386,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150386/artifacts/15859105370"
+          }
+        ]
+      },
+      {
+        "id": 47367150470,
+        "name": "Kinetic W03 mechanical production smoke",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150470",
+        "jobs": [
+          {
+            "id": 145159927024,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150470,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "id": 145160004067,
+            "name": "production-w03",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150470,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify friction clutches on the exact deployed release",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve W03 browser evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15856578092,
+            "name": "kinetic-w03-production",
+            "size_in_bytes": 1708946,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856578092",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15856578092/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:40:12Z",
+            "expires_at": "2026-12-18T15:40:10Z",
+            "updated_at": "2026-12-04T15:40:12Z",
+            "digest": "sha256:fcbfdc0d5499a45ffb1586d7cfb6d6a23a8bd7236a0cf5c45b952e3c184ca905",
+            "workflow_run": {
+              "id": 47367150470,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150470/artifacts/15856578092"
+          }
+        ]
+      },
+      {
+        "id": 47367150338,
+        "name": "Kinetic W10 storage production smoke",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150338",
+        "jobs": [
+          {
+            "id": 145159923253,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150338,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Select the successfully deployed Games source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "id": 145159984716,
+            "name": "production-w10",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150338,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify local projects and recovery on the deployed release",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          }
+        ],
+        "artifacts": []
+      },
+      {
+        "id": 47367150475,
+        "name": "Kinetic W07 editor production smoke",
+        "head_sha": "6584a28107a3b006b73559042f975a1819c74829",
+        "event": "workflow_run",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150475",
+        "jobs": [
+          {
+            "id": 145159922670,
+            "name": "deployment",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150475,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Verify successful deployment and select its exact source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "id": 145159999583,
+            "name": "production-w07",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47367150475,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run mise x -- pnpm install --frozen-lockfile",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run mise x -- pnpm exec playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify W07 editing and camera on the exact deployed release",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve W07 browser evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15858341019,
+            "name": "kinetic-w07-production",
+            "size_in_bytes": 25395727,
+            "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858341019",
+            "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858341019/zip",
+            "expired": false,
+            "created_at": "2026-12-04T15:44:24Z",
+            "expires_at": "2026-12-18T15:44:23Z",
+            "updated_at": "2026-12-04T15:44:24Z",
+            "digest": "sha256:f86aa9815f60bc9240348f97b001a74fc8070860a66bf9dd4209dcb9f337866a",
+            "workflow_run": {
+              "id": 47367150475,
+              "repository_id": 1436611195,
+              "head_repository_id": 1436611195,
+              "head_branch": "main",
+              "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+            },
+            "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150475/artifacts/15858341019"
+          }
+        ],
+        "report": {
+          "check": "kinetic-w07-production",
+          "sourceSha": "6584a28107a3b006b73559042f975a1819c74829",
+          "origin": "https://games.workbench-soft.com",
+          "passed": [
+            "camera and touch",
+            "mechanical placement and drag",
+            "peer coordinates",
+            "local preferences",
+            "desktop panel resize, collapse and persistence",
+            "mobile sheets, native touch cancellation and public reveals",
+            "mounted DOM, draft state, focus, six viewports and narrow reflow",
+            "native multi-selection, atomic group translation and peer cancellation",
+            "group fit, 3D selection, touch, locked fixtures and paused guards",
+            "lost group acknowledgement, reload and exact durable replay without a second revision",
+            "author-safe Undo/Redo, atomic linked restoration, unrelated peers and ABA conflict protection",
+            "persistent history, lost Undo ACK and capability return, explicit revision-conflict review",
+            "native history keyboard/touch controls, text isolation, phase guards and responsive accessibility",
+            "atomic Delete/Duplicate/Copy/Paste with exact internal links/settings and author-safe history",
+            "deployed group copy/delete recovery, keyboard/touch and responsive viewports",
+            "native clipboard/fallback, async-context guards, lost insertion ACK and exact replay",
+            "30-part keyboard/touch construction, 100-part export/restore/copy/undo and local fragment persistence",
+            "catalogue material/purpose search, unavailable discovery, accessible details and measured DOM costs",
+            "live build identity before and after"
+          ],
+          "devices": ["desktop browser", "mobile browser emulation"]
+        }
+      }
+    ],
+    "allAutomaticProductionPassed": true,
+    "productionGames": {
+      "testFiles": 440,
+      "tests": 2662,
+      "lint": true,
+      "typecheck": true,
+      "workerTypecheck": true,
+      "build": true,
+      "kineticRetainedBytes": 106928,
+      "frictionRetainedBytes": 0,
+      "retainedBudgetBytes": 16777216
+    },
+    "productionArtifacts": {
+      "artifacts": [
+        {
+          "id": 15858490489,
+          "name": "kinetic-audio-production-firefox-6584a28107a3b006b73559042f975a1819c74829",
+          "size_in_bytes": 1694362,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858490489",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858490489/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:41:04Z",
+          "expires_at": "2026-12-18T15:41:03Z",
+          "updated_at": "2026-12-04T15:41:04Z",
+          "digest": "sha256:c4f4bfc3a40996418887849924a4dde354ca48b26c782e13cd75451298df7d06",
+          "workflow_run": {
+            "id": 47367150359,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15858490489",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+          "uploadLogSHA256": "c4f4bfc3a40996418887849924a4dde354ca48b26c782e13cd75451298df7d06",
+          "digestMatchesUploadLog": true
+        },
+        {
+          "id": 15858176979,
+          "name": "kinetic-audio-production-webkit-6584a28107a3b006b73559042f975a1819c74829",
+          "size_in_bytes": 1502000,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858176979",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15858176979/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:41:03Z",
+          "expires_at": "2026-12-18T15:41:01Z",
+          "updated_at": "2026-12-04T15:41:03Z",
+          "digest": "sha256:4dc4abc4cfd363e338dcbc07da9294eadb35c60f10bbc9dd8edcc523536a20c3",
+          "workflow_run": {
+            "id": 47367150359,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15858176979",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+          "uploadLogSHA256": "4dc4abc4cfd363e338dcbc07da9294eadb35c60f10bbc9dd8edcc523536a20c3",
+          "digestMatchesUploadLog": true
+        },
+        {
+          "id": 15857732486,
+          "name": "kinetic-audio-production-chromium-6584a28107a3b006b73559042f975a1819c74829",
+          "size_in_bytes": 2199265,
+          "url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732486",
+          "archive_download_url": "https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/artifacts/15857732486/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:40:46Z",
+          "expires_at": "2026-12-18T15:40:45Z",
+          "updated_at": "2026-12-04T15:40:46Z",
+          "digest": "sha256:c30cb22f54c17b2502ea321f95dd57683094309a8b0436864f036488c728767e",
+          "workflow_run": {
+            "id": 47367150359,
+            "repository_id": 1436611195,
+            "head_repository_id": 1436611195,
+            "head_branch": "main",
+            "head_sha": "6584a28107a3b006b73559042f975a1819c74829"
+          },
+          "html_url": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47367150359/artifacts/15857732486",
+          "digestBasis": "GitHub Actions uploaded ZIP archive; not the normalized report JSON hash.",
+          "uploadLogSHA256": "c30cb22f54c17b2502ea321f95dd57683094309a8b0436864f036488c728767e",
+          "digestMatchesUploadLog": true
+        }
+      ]
+    },
+    "committedReports": [
+      {
+        "browser": "chromium",
+        "file": "w08-audio-production-6584a281-chromium.json",
+        "capturedNormalizedSHA256": "ad6be342fd781b2082cce5aa6a10068c89759284989b0d9668c924c6e609ac16",
+        "committedSHA256": "8a019217038c9661d0ceaf7d66af67c3aabea2e8e55e3ce85bfa809c45d44b18"
+      },
+      {
+        "browser": "firefox",
+        "file": "w08-audio-production-6584a281-firefox.json",
+        "capturedNormalizedSHA256": "0aae153c089fd6414c536961d0c680e978bd03c11cdaefe11f4d5113d203a909",
+        "committedSHA256": "3deced20d158c64ae9393a9389c8ebdb8fa4e245b1a945965fa332c0779f5abf"
+      },
+      {
+        "browser": "webkit",
+        "file": "w08-audio-production-6584a281-webkit.json",
+        "capturedNormalizedSHA256": "e81255bf5b6a019403083d87e3edd7af6e92666f30bb016a617b3b833fadad31",
+        "committedSHA256": "3822da44738e5240bb347433dfd6d7ffe3febf04c34d47523d01e7e94413b718"
+      }
+    ],
+    "productionSummarySHA256": "7ac0a4ef2978a3f7cfcba43d38acd53aa10696afd6db23c8a5497ba4603b43e2"
+  },
+  "humanAcceptanceChecklist": [
+    {
+      "check": "Physical listening and output latency",
+      "platforms": ["Built-in speakers", "Headphones"],
+      "actions": "Enable Sound, use Preview, and run a machine with material collisions and powered devices. Exercise Master, Effects, Music, mute, pause and reset.",
+      "verify": "Comfortable balance, distinct cues, no audible clipping or lingering loops, and acceptable response between input/event and sound.",
+      "status": "Requires a person using physical audio hardware."
+    },
+    {
+      "check": "Native operating-system interruptions",
+      "platforms": ["iOS/iPadOS", "Android"],
+      "actions": "While sound is active, switch apps, lock/unlock the device and interrupt its audio route; return to the workshop and use Retry if offered.",
+      "verify": "Background silence, truthful interrupted/recovery feedback, successful recovery and no duplicated or stale sounds.",
+      "status": "Requires physical-device OS behavior."
+    },
+    {
+      "check": "Actual assistive technology",
+      "platforms": ["NVDA on Windows", "VoiceOver on macOS/iOS", "TalkBack on Android"],
+      "actions": "Navigate the Sound controls, change levels, use Preview and available Retry, read playback/save feedback, and enter/exit the compact inspector through keyboard or screen-reader navigation.",
+      "verify": "Clear control names, values and states; understandable status announcements; visible and correctly restored focus; all critical actions usable without sound.",
+      "status": "Requires actual screen-reader sessions."
+    }
+  ],
+  "fullPhysicalAndAssistiveAcceptanceComplete": false,
+  "finalSource": "6584a28107a3b006b73559042f975a1819c74829"
+}
