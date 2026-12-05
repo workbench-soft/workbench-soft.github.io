@@ -102,6 +102,31 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U03–P03 — clipboard and complete project workflows (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #811](https://github.com/workbench-soft/workbench-soft.github.io/pull/811)
+merged as `881da56d3f39ead568f0b4f9a8b598a532807bc2`. Its final head `d557823`
+passed 411 files / 2,385 tests, app/Worker types, lint, formatting, architecture,
+build and the complete hosted browser suite. The actual Games deployment and
+exact-source production W07, W10, W03, W04, campaign, V2 and corpus checks passed.
+The [release report](evidence/w07-fragments-881da56d.json) records each run,
+artifact digest, measured costs, exact source and acceptance boundary.
+
+Native clipboard/fallback, async cancellation, lost acknowledgements with
+capability loss, author-isolated history and local persistence were exercised.
+The browser constructed equivalent connected 30-part machines with keyboard and
+touch controls, then saved/exported/imported/restored/reloaded a 100-part scene
+and copied/undid its group. The actual downloaded export contains 100 parts and
+99 links. Production screenshots of native paste, landscape controls and the
+restored 100-part scene were visually reviewed after ZIP digest verification.
+
+The entry script grew by 5,371 gzip bytes (3.733%) over the group-action release,
+with no dependency added. Local 100-part admission p95 was 0.442 ms; production
+browser insertion p95 was 193 ms and the full save/export/import/restore/reload
+flow took 1,763 ms. These measure different scopes; neither establishes physical
+device input latency. W07 remains **PARTIAL** for the remaining library/placement,
+endpoint/rotation/alignment, Step/speed/trace/replay and manual device gates.
+
 ### W07 / U03 — atomic group duplication and deletion (VERIFIED slice, 2026-12-05 AEDT)
 
 [PR #810](https://github.com/workbench-soft/workbench-soft.github.io/pull/810)
@@ -1320,23 +1345,23 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                                             |
-| ----- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                                           |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                                       |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                                      |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                                          |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                                 |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                                            |
-| W07   | PARTIAL  | Clipboard, endpoint/rotation/alignment, library discovery, step/speed/trace/replay, full project/device gates |
-| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance                           |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                                            |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance                      |
-| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity                            |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                               |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                                         |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                             |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                                   |
+| Пакет | Статус   | Следующие обязательные результаты                                                               |
+| ----- | -------- | ----------------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                             |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                         |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                        |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                            |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                   |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                              |
+| W07   | PARTIAL  | Endpoint/rotation/alignment, library/placement, step/speed/trace/replay and manual device gates |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance             |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                              |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance        |
+| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity              |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                 |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                           |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                               |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                     |
 
 ## Текущий стек и границы
 
