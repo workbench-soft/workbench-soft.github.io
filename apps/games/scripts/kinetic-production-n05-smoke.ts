@@ -29,7 +29,9 @@ try {
   const first = await member(browser, origin + '/games/kinetic/?new=1', contexts);
   const roomUrl = first.page.url();
   for (let count = 1; count < 12; count++) await member(browser, roomUrl, contexts);
-  const full = await first.context.request.post(first.membership, { headers: { Origin: origin } });
+  const thirteenth = await browser.newContext();
+  contexts.push(thirteenth);
+  const full = await thirteenth.request.post(first.membership, { headers: { Origin: origin } });
   assert.equal(full.status(), 429, 'The thirteenth distinct participant is rejected');
   assert.equal(full.headers()['cache-control'], 'no-store');
   assert.equal(full.headers()['retry-after'], '5');
