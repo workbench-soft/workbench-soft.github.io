@@ -22,14 +22,14 @@ Resolve failures and repeat the affected checks rather than widening tolerances 
 
 ## Remaining release evidence
 
-| Scope | Required evidence before sign-off |
-| --- | --- |
-| P01/P02/P19 | Physical Windows online and disconnected cold restart; cache, recovery, tools, import/export, keyboard and model parity; then retire the standalone fallback. |
-| P08/P09 | Authorized Gemini/private Inpaint and real upscale models on a fixed synthetic/consented corpus; masks, artifacts, quality, cancellation, CPU/GPU limits and unchanged project on failure. |
-| P20 | 8M-pixel canvas and maximum export workloads; startup, pointer-to-composite timing, FPS, memory, history and resource lifetime across repeated edits and long sessions. Record hardware, repetitions, raw samples and limits. |
-| P21 | Actual desktop and mobile keyboard/touch/stylus, zoom/reflow, screen readers, focus, error/status announcements and WCAG 2.2 AA manual review in addition to automated scans. |
-| P22/P23 | Physical Windows, Android and iOS, supported Chrome/Edge/Firefox/Safari; two independently authenticated devices, offline editing/reconnect and production recovery. Record real device/browser versions and results. |
-| P24 | Independent review of every P01–P24 requirement against one integrated release; unresolved mandatory items block full acceptance. |
+| Scope       | Required evidence before sign-off                                                                                                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P01/P02/P19 | Physical Windows online and disconnected cold restart; cache, recovery, tools, import/export, keyboard and model parity; then retire the standalone fallback.                                                                 |
+| P08/P09     | Authorized Gemini/private Inpaint and real upscale models on a fixed synthetic/consented corpus; masks, artifacts, quality, cancellation, CPU/GPU limits and unchanged project on failure.                                    |
+| P20         | 8M-pixel canvas and maximum export workloads; startup, pointer-to-composite timing, FPS, memory, history and resource lifetime across repeated edits and long sessions. Record hardware, repetitions, raw samples and limits. |
+| P21         | Actual desktop and mobile keyboard/touch/stylus, zoom/reflow, screen readers, focus, error/status announcements and WCAG 2.2 AA manual review in addition to automated scans.                                                 |
+| P22/P23     | Physical Windows, Android and iOS, supported Chrome/Edge/Firefox/Safari; two independently authenticated devices, offline editing/reconnect and production recovery. Record real device/browser versions and results.         |
+| P24         | Independent review of every P01–P24 requirement against one integrated release; unresolved mandatory items block full acceptance.                                                                                             |
 
 See the [Windows cutover procedure](paint-react-cutover.md) and the
 [collaboration release evidence](paint-collaboration-release.md) for existing evidence and its limits.
