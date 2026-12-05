@@ -47,13 +47,24 @@ try {
   assert.equal(thirdTab.headers()['cache-control'], 'no-store');
   assert.equal(thirdTab.headers()['retry-after'], '5');
   await verifyProductionRelease(sourceSha);
-  console.log(JSON.stringify({
-    check: 'kinetic-n05-production',
-    sourceSha,
-    passed: ['12 distinct participants connected', '13th participant received bounded 429', 'two tabs for one member connected', 'third member socket received bounded 429'],
-    participants: 12,
-    memberSocketLimit: 2,
-  }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        check: 'kinetic-n05-production',
+        sourceSha,
+        passed: [
+          '12 distinct participants connected',
+          '13th participant received bounded 429',
+          'two tabs for one member connected',
+          'third member socket received bounded 429',
+        ],
+        participants: 12,
+        memberSocketLimit: 2,
+      },
+      null,
+      2,
+    ),
+  );
 } finally {
   await Promise.all(contexts.map((context) => context.close()));
   await browser.close();
