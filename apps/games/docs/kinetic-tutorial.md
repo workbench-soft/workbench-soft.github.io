@@ -22,6 +22,14 @@ progress is available only for the current session.
 
 ## Practice sequence
 
+The Parts collection defaults to **Lesson parts** during active practice in
+its own workshop. It starts with Platform and Brass ball, then includes Manual
+switch and Switched motor wheel for circuit tasks. **Show all parts** clears
+the lesson filter in one action; All parts, Favorites and Recent stay available.
+Stopping, finishing or leaving the practice room restores the regular catalog.
+Collection updates occur only when the relevant parts change, without reading
+browser storage or rebuilding the collection on every editor observation.
+
 | Task           | Action and keyboard route                                                                                                     |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | 1. Inventory   | Choose Platform in Parts; read its size, purpose and available stock. Tab and Enter activate its card.                        |

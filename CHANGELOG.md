@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **App discovery and recovery** adds the Apps link to the studio navigation,
+  keeps the app catalog and detail pages in all nine languages, and separates
+  each platform's installation links from other official resources. A missing
+  private installer now opens a localized retry page instead of serving source
+  code. Paint puts tool controls first in both editor shells. Kinetic guided
+  practice opens a small lesson collection with an explicit All parts escape.
+
 - **Paint project loading** checks embedded PNG sizes and headers before image
   decoding, including retained original images and recovered projects. Rejected
   files leave the current artwork and Undo/Redo history intact.
