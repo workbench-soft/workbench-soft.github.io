@@ -22,3 +22,7 @@ This evidence excludes real GPU/VRAM exhaustion, large-image stress, SeedVR2, Ge
 browser-wide network isolation and physical device acceptance. See the
 [resource lifecycle evidence](paint-upscale-resources.md) for deterministic cleanup/fallback tests
 and the [delivery register](paint-delivery-spec.md) for remaining mandatory requirements.
+
+## First executed results (2026-12-05)
+
+All six inference cases passed at revision `78e92e7` in [workflow 47496309320](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47496309320). The [recorded measurements](evidence/paint-upscale-real.json) preserve the actual job results. All three models fell back from GPU attempts to CPU on this runner; this is not physical GPU evidence. The synthetic image had higher PSNR with interpolation than any neural model. These checks prove execution and basic fidelity, not superiority or general professional quality. The PNG comparisons are available in the workflow artifacts for visual assessment. No P09 acceptance gate is waived.

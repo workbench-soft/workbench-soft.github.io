@@ -52,7 +52,10 @@ export async function measureRealUpscale(page, reference, scale) {
           const dy = sy - y0;
           const top = (1 - dx) * alpha(x0, y0) + dx * alpha(x1, y0);
           const bottom = (1 - dx) * alpha(x0, y1) + dx * alpha(x1, y1);
-          maxAlphaError = Math.max(maxAlphaError, Math.abs(actual[(y * w + x) * 4 + 3] - (top * (1 - dy) + bottom * dy)));
+          maxAlphaError = Math.max(
+            maxAlphaError,
+            Math.abs(actual[(y * w + x) * 4 + 3] - (top * (1 - dy) + bottom * dy)),
+          );
         }
       }
       const png = (canvas) => canvas.toDataURL('image/png');

@@ -20,7 +20,13 @@ let browser;
 const errors = [];
 const denied = [];
 const workers = [];
-const evidence = { model, photoSha256: createHash('sha256').update(photoBytes).digest('hex'), cases: [], denied, errors };
+const evidence = {
+  model,
+  photoSha256: createHash('sha256').update(photoBytes).digest('hex'),
+  cases: [],
+  denied,
+  errors,
+};
 try {
   browser = await chromium.launch({ headless: true });
   evidence.browser = browser.version();
