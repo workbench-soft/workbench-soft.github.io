@@ -26,8 +26,8 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         class="part"
         data-kind={kind}
         aria-pressed={selected}
-        aria-label={name + ', ' + label}
-        aria-describedby={'part-size-' + kind + ' part-purpose-' + kind + ' part-material-' + kind}
+        aria-label={name + ', ' + label + ', ' + dimensions}
+        aria-describedby={'part-purpose-' + kind + ' part-material-' + kind}
         title={purpose}
         hidden={!visible}
         disabled={!canEdit || !allowed || available === 0}
