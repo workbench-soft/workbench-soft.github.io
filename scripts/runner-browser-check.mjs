@@ -71,8 +71,9 @@ try {
         await page.setViewportSize({ width: 360, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         const violations = await page.evaluate(async () =>
-          (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag22aa'] } }))
-            .violations.map(({ id }) => id),
+          (
+            await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag22aa'] } })
+          ).violations.map(({ id }) => id),
         );
         assert.deepEqual(violations, [], `${lang} runner page accessibility`);
       }
