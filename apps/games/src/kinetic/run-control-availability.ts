@@ -6,6 +6,7 @@ import { updateHistory } from './history-ui.ts';
 import { updatePreciseEdit } from './precise-edit.ts';
 import { updatePartSettings } from './part-settings-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
+import { updateLinkPicker } from './link-picker.ts';
 import { updateArrangement } from './arrange-ui.ts';
 
 export function updateRunAvailability(s: EditorState) {
@@ -16,5 +17,6 @@ export function updateRunAvailability(s: EditorState) {
   updatePreciseEdit(s);
   updatePartSettings(s);
   updateConnectionControls(s);
+  updateLinkPicker(s);
   updateArrangement(s);
 }

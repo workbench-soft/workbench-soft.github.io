@@ -123,11 +123,33 @@ exact generated certificate; its public-key pin covers page and service-worker
 requests while context TLS verification stays enabled. A wrong pin fails the
 native browser check. Production rejects this fixture option and requires an
 exact source SHA with normal TLS verification.
-A test-only content security policy blocks third-party analytics;
-acceptance verifies that the real beacon is blocked before a network fallback.
+Every online test context installs a narrow analytics interceptor before any
+page is created. Requests beginning at known analytics endpoints receive an empty local response; actual
+application responses remain unchanged. A test-only content security policy
+also blocks external scripts and limits connections to the workshop paths and
+the real campaign-hint endpoint. Reports distinguish CSP blocks from safely
+intercepted parser or preload requests, since CSP installation can lose that race.
+
+The quality workflow first runs `scripts/kinetic-audio-privacy-browser.ts` with
+the generated `KINETIC_AUDIO_TLS_CERT` and `KINETIC_AUDIO_TLS_KEY`. Its counted
+local telemetry endpoint must receive requests in the CSP-only negative control
+and zero requests with the guard, including preload, parser, iframe,
+popup, reload and fresh-context cases. It also runs the actual generated Kinetic
+service worker and checks offline cached recovery. That worker fetches only its
+page and asset manifest; this check does not claim protection for arbitrary
+third-party worker code. Playwright routes only the initial URL of a redirect
+chain, so this guard also does not isolate arbitrary application redirects to
+telemetry. The current site beacon starts directly at its guarded endpoint.
+WebKit can also bypass routing for subresources of a controlled document. The
+fixture therefore checks the actual analytics-free worker page separately from
+the analytics page. It hashes the built Kinetic HTML and worker, inspects their
+asset allowlist, and fails if known telemetry or beacon calls enter that scope.
 
 Firefox offline acceptance also closes a dedicated HTTPS transport, including
-existing connections and service-worker requests. The proxy accepts only the
+existing connections and service-worker requests. Only after the transport is
+closed and native offline mode is set does Firefox remove its owned analytics
+route, because persistent routing bypasses its cache. Before reconnecting, the
+guard is restored; failed transitions keep the transport closed. The proxy accepts only the
 tested origin and forwards encrypted bytes without changing certificates or
 responses. Reports require no live/pending connections or newly opened upstream
 connections during recovery. This covers a

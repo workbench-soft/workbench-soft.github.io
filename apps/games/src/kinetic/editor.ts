@@ -12,14 +12,19 @@ import { draw } from './render.ts';
 import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
-import { draftId, resumeLocalRoute } from './local-route.ts';
+import { draftId, lastDraft, resumeLocalRoute } from './local-route.ts';
 import { startLocalEditor } from './local-editor.ts';
 import { setupOffline } from './offline-client.ts';
+import { bindTutorial } from './tutorial-bootstrap.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
   const context = board.getContext('2d');
   if (!context) return;
+  const firstVisit =
+    !['room', 'draft', 'new'].some((key) => new URL(location.href).searchParams.has(key)) &&
+    !readLastRoom() &&
+    !lastDraft();
   const url = resumeLocalRoute(new URL(location.href));
   const local = url.searchParams.has('draft');
   const id = draftId(url);
@@ -40,6 +45,7 @@ export function start() {
   bindSound(state);
   bindShortcuts(state);
   inspector(state);
+  bindTutorial(state, firstVisit);
   void setupOffline();
   if (local) void startLocalEditor(state, id);
   else {

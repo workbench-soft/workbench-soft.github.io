@@ -3,33 +3,34 @@ import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, libraryOrder, type LibraryRow } from '../../kinetic/library-model.ts';
 import { PartTile } from './PartTile.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
+import { LessonPartsNotice } from './LessonPartsNotice.tsx';
+import { useLessonLibrary } from '../../kinetic/use-lesson-library.ts';
 import {
   browserStorage,
   readPreferences,
   rememberPart,
   savePreferences,
   toggleFavorite,
-  type LibraryScope,
 } from '../../kinetic/library-preferences.ts';
 
 type Props = {
+  room: string;
   rows: LibraryRow[];
   selected: Kind | null;
   canEdit: boolean;
   onSelect: (kind: Kind) => void;
 };
 
-export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
-  const [filter, setFilter] = useState(defaultLibraryFilter);
+export function PartsGrid({ room, rows, selected, canEdit, onSelect }: Props) {
   const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
-  const [scope, setScope] = useState<LibraryScope>('all');
-  const allowedKinds = scope === 'all' ? null : new Set(preferences[scope]);
+  const { filter, setFilter, scope, setScope, guided } = useLessonLibrary(room);
+  const allowedKinds = scope === 'all' ? null : new Set(scope === 'lesson' ? guided?.kinds : preferences[scope]);
   const matches = libraryMatcher(filter);
   const visible = rows.filter((row) => matches(row) && (!allowedKinds || allowedKinds.has(row.kind)));
   const ordered = libraryOrder(rows, scope === 'recent' ? preferences.recent : []);
   const unavailable = rows.filter((row) => !row.allowed).length;
   const empty =
-    scope === 'all' || preferences[scope].length
+    scope === 'all' || scope === 'lesson' || preferences[scope].length
       ? 'No matching parts. Change the filters.'
       : scope === 'favorites'
         ? 'No favorites yet. Choose All parts and use a Favorite star.'
@@ -52,8 +53,17 @@ export function PartsGrid({ rows, selected, canEdit, onSelect }: Props) {
         filter={filter}
         scope={scope}
         hasUnavailable={unavailable > 0}
+        hasLesson={!!guided}
         onFilter={setFilter}
         onScope={setScope}
+      />
+      <LessonPartsNotice
+        active={scope === 'lesson'}
+        total={rows.length}
+        showAll={() => {
+          setScope('all');
+          setFilter(defaultLibraryFilter);
+        }}
       />
       <output id="library-results" class="library-results" aria-live="polite">
         {visible.length

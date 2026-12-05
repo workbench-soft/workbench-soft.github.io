@@ -50,6 +50,8 @@ The coordinator freezes engine commands, captures and stages the candidate, drai
 
 An unresolved replacement draft blocks ordinary session resume. Saved shared projects offer explicit retry when safe, read-only candidate export, opening the current server version under a new local record, or discarding the local candidate after confirmation. Opening current state preserves the old record and rejected queue. Old-epoch coordinates are never replayed into a resized canvas.
 
+If startup has already reopened a read-only recovery copy, open the **Shared** status control and export a project copy before choosing **Leave shared project** and confirming **Leave anyway**. In the local editor, open **Saved shared projects**, choose **Open current shared project** for the old version, and confirm **Open current version**. The original saved copy and its pending edits remain separate and exportable.
+
 Retained generations and pending replacement candidates remain private. Viewers can export an authorized retained copy; they cannot restore, resize, checkpoint, retire or modify artwork. A generation recovery attachment has no session, no write capability and no cache writes on leave.
 
 ## Interface and accessibility
@@ -64,7 +66,7 @@ The editor now starts from strictly checked TypeScript adapters under `src/paint
 
 `pnpm paint:engine` generates the standalone JavaScript bundle, synchronized worker helpers and minified stylesheet. The ordinary site and offline builds both run this command. A parity test compares the shipped engine with a fresh canonical build, rejects runtime imports and Yjs in the engine, and caps its gzip size. Strict editor and model-cache checks run through the normal CI task. The permanent physical-line gate covers every changed feature code file, including source, service, tests, browser fixtures and generated runtime; each is at most 100 lines.
 
-The [startup measurement](paint-editor-performance.md) records all 30 cold-browser samples. In the controlled static-shell comparison, the complete JavaScript import graph shrank from 215 requests to one, gzip bytes fell from 166,199 to 83,141, and median editor readiness fell from 275.3 to 72.0 milliseconds. Each sample also verified a real brush stroke. These measurements describe local HTTP/1.1 desktop Chromium startup, not production CDN, mobile, or model-inference latency.
+The [startup measurement](paint-editor-performance.md) records all 30 cold browser-context samples. In the controlled static-shell comparison, the complete JavaScript import graph shrank from 215 requests to one, gzip bytes fell from 166,199 to 83,141, and median editor readiness fell from 275.3 to 72.0 milliseconds. Each sample also verified a real brush stroke. These measurements describe local HTTP/1.1 desktop Chromium startup, not production CDN, mobile, or model-inference latency.
 
 ## Verification and release evidence
 
@@ -74,4 +76,4 @@ Client tests cover asset geometry/type identity, bounded verification, source me
 
 Local verification of the combined release passed with verified frozen dependencies: 2,194 client tests across 331 files, 44 actual-service tests, repository/service lint and types, formatting, zero-error/warning Astro diagnostics, both production builds and the Worker deployment dry-run. The retained legacy `beforeunload.returnValue` compatibility assignment produces one deprecation hint. The complete static, published and disconnected compiled browser suites passed, as did the combined authenticated durability and versioned editing browser journeys. Peer convergence assertions check the confirmed revision and generation as well as exact layers, editable metadata and pixel hashes. The delivery register records their scope and pinned versions.
 
-Release remains unverified until the versioned implementation's PR checks, main deployment and public smoke pass. Exact revision and run links belong in the delivery register. P19–P24 physical Windows/device, real inference, performance and final acceptance work remain separate requirements.
+Released in [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/812) and verified for delivery step 6. The [release evidence](paint-collaboration-release.md) records the exact PR/main checks, actual site/service deployments and complete shipped-client journey, including native recovery export/Leave, current-version reopening, retained restore, viewer restrictions and fresh-viewer restoration after all clients closed. P19–P24 physical Windows/device, comprehensive model/provider quality, long-session performance and final whole-application acceptance remain separate requirements.

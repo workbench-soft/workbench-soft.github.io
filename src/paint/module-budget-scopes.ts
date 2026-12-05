@@ -1,18 +1,10 @@
-// Permanent feature boundaries. Legacy Paint scenarios outside these families
-// are audited separately; every module added inside a family inherits the budget.
-export const budgetTrees = [
-  'src/paint/editor',
-  'src/paint/collaboration',
-  'src/paint/ui',
-  'src/paint/styles',
-  'apps/paint/src',
-  'apps/paint/worker',
-  'apps/paint/test',
-  'apps/paint/scripts',
-  'public/paint/modules',
-];
+// Permanent feature boundaries; every matching module inherits the physical-line budget.
+import { upscaleBudgetGroups } from './module-budget-upscale';
+
+export { budgetTrees } from './module-budget-trees';
 
 export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
+  ...upscaleBudgetGroups,
   [
     'src/paint',
     [
@@ -29,11 +21,10 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'model-download',
       'model-weight',
       'model-disk',
-      'model-runtime-cache',
-      'model-runtime-integrity',
-      'model-runtime-storage',
-      'model-runtime-cancellation',
-      'model-runtime-progress',
+      'model-runtime-',
+      'temporary-',
+      'project-raster-',
+      'keyboard-temporary-',
     ],
   ],
   [
@@ -49,10 +40,9 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'gesture-finalization',
       'gesture-modifiers',
       'gesture-preview',
-      'neural-upscale-worker',
       'pointer-movement',
       'pointer-session',
-      'project-history-loader',
+      'project-',
       'repair-worker',
       'smart-request-queue',
       'stroke-pressure',
@@ -66,6 +56,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'transform-update',
       'model-cache-types',
       'model-download',
+      'temporary-tool',
     ],
   ],
   ['src/lib', ['paint-layers.', 'paint-selection-', 'paint-temporary-tool-', 'paint-smart-request-']],
@@ -85,10 +76,14 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'paint-browser-quality-audit.',
       'paint-browser-shell.',
       'paint-browser-startup',
+      'paint-browser-temporary-tools',
       'paint-browser-wait.',
       'paint-browser-model-cache.',
       'paint-browser-storage.',
+      'paint-browser-project-admission',
+      'paint-project-raster-benchmark',
       'paint-model-cache-benchmark',
+      'paint-temporary-tools-benchmark',
       'paint-engine-',
       'sync-paint-',
       'build-paint-',

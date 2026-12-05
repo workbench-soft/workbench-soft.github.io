@@ -7,6 +7,7 @@ import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyUpscaleDialog } from './paint-browser-upscale-dialog.mjs';
 import { verifyUpscaleResults } from './paint-browser-upscale-results.mjs';
+import { verifyUpscaleResources } from './paint-browser-upscale-resources.mjs';
 import { verifyExportDialog } from './paint-browser-export.mjs';
 import { verifyEditorForms } from './paint-browser-editor-forms.mjs';
 import { verifyAdvancedSettings } from './paint-browser-advanced-settings.mjs';
@@ -22,6 +23,7 @@ import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyImportOriginal } from './paint-browser-import-original.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyProjectRasterAdmission } from './paint-browser-project-admission.mjs';
 import { verifyLargeHistory } from './paint-browser-large-history.mjs';
 import { verifyInputLatency } from './paint-browser-input-latency.mjs';
 import { verifyBrushFeather } from './paint-browser-brush.mjs';
@@ -32,9 +34,11 @@ import { verifyCollaboration } from './paint-browser-collaboration.mjs';
 import { verifyRoomControls } from './paint-browser-room-controls.mjs';
 import { verifyGenerationControls } from './paint-browser-generations.mjs';
 import { verifyPenAndTouch } from './paint-browser-pen-touch.mjs';
+import { verifyTemporaryTools } from './paint-browser-temporary-tools.mjs';
 import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
 
 export async function verifyPaintFunctionalChecks({ browser, url, page, axe, audit }) {
+  await verifyTemporaryTools(browser, url);
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await verifyReactTools(browser, url);
     await verifyAdvancedSettings(browser, url);
@@ -71,7 +75,9 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyImportOriginal(browser, url);
   await verifyCombinedHistory(browser, url);
   await verifyUpscaleResults(browser, url);
+  await verifyUpscaleResources(browser, url);
   await verifyRecoveryIdentity(browser, url);
+  await verifyProjectRasterAdmission(browser, url);
   await verifyBrushFeather(browser, url);
   await verifyInputLatency(browser, url);
   await verifyLargeHistory(browser, url);

@@ -1,0 +1,18 @@
+---
+import { runnerCommands } from './commands';
+---
+
+<div class="runner-commands">
+  {runnerCommands.map((item) => (
+    <section class="runner-command" aria-labelledby={`${item.id}-title`}>
+      <div class="runner-command-heading">
+        <div><p class="runner-eyebrow">{item.terminal}</p><h2 id={`${item.id}-title`}>{item.title}</h2></div>
+        <button type="button" data-runner-copy={item.id} aria-label={`Copy ${item.title} runner setup command`}>Copy command</button>
+      </div>
+      <p class="runner-detail">{item.detail}</p>
+      <pre tabindex="0" aria-label={`${item.title} setup command`}><code id={`${item.id}-command`}>{item.command}</code></pre>
+      <p class="runner-copy-status" id={`${item.id}-status`} role="status" aria-live="polite"></p>
+      <a class="runner-source" href={`${'https://github.com/workbench-soft/local-ci/blob/main'}/setup-runner.${item.id === 'mac' ? 'sh' : 'ps1'}`}>Read the installer source <span aria-hidden="true">↗</span></a>
+    </section>
+  ))}
+</div>

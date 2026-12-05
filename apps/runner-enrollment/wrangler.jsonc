@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "workbench-runner-enrollment",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-21",
+  "workers_dev": false,
+  "routes": [{ "pattern": "runners.workbench-soft.com", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "EnrollmentSession" },
+      { "name": "LIMITS", "class_name": "EnrollmentLimiter" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EnrollmentSession", "EnrollmentLimiter"] }],
+  // OAuth callback URLs and credentials must never appear in request logs.
+  "observability": { "enabled": false },
+}

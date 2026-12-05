@@ -56,9 +56,11 @@ export function updateGuide() {
   refreshSelectionHandles();
 }
 
-export function choose(t: string, temporary = false) {
-  if (input.gesture || input.touches.size || (!temporary && input.altReturnTool !== null)) return;
-  if (!allowSharedTool(t)) return;
+export function choose(t: string, temporary = false, announce = true): boolean {
+  if (input.gesture || input.touches.size || (!temporary && input.altHeld && input.altReturnTool !== null))
+    return false;
+  if (!allowSharedTool(t, announce)) return false;
+  if (!temporary) input.altReturnTool = null;
   if (!temporary) view.viewportMotion.stop();
   if (input.tool === 'inpaint' && t !== 'inpaint') {
     if (inpaint.aiDialog.open && inpaint.aiFloating) cancelAi();
@@ -85,8 +87,9 @@ export function choose(t: string, temporary = false) {
     for (const b of document.querySelectorAll<HTMLElement>('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
   setPropertyButton('sample', { hidden: t !== 'clone' });
-  say(toolStatus(t, input.selections.has(t), input.shapes.has(t)));
+  if (announce) say(toolStatus(t, input.selections.has(t), input.shapes.has(t)));
   updateGuide();
   renderOverlay();
   if (shared.sharedPresence) sampleSharedPresence(shared.sharedPresence.port.getLocal().cursor);
+  return true;
 }
