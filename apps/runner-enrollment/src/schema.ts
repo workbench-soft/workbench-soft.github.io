@@ -2,11 +2,10 @@ import { fail, objectBody } from './http.ts';
 import type { Machine } from './types.ts';
 export async function machine(request: Request): Promise<Machine> {
   const body = await objectBody(request);
+  const fields = Object.keys(body).sort().join(',');
   if (
-    ![
-      'arch,clientSecretHash,machineName,platform',
-      'arch,clientSecretHash,machineName,platform,tier',
-    ].includes(Object.keys(body).sort().join(','))
+    fields !== 'arch,clientSecretHash,machineName,platform' &&
+    fields !== 'arch,clientSecretHash,machineName,platform,tier'
   )
     fail(400, 'Invalid enrollment fields.');
   if (typeof body.clientSecretHash !== 'string' || !/^[a-fA-F0-9]{64}$/.test(body.clientSecretHash))
