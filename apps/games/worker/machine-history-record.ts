@@ -20,6 +20,7 @@ export const historyLabels = {
   'delete-parts': 'Delete selection',
   'insert-fragment': 'Insert selection',
   'duplicate-parts': 'Duplicate selection',
+  'arrange-parts': 'Arrange selection',
 } as const;
 export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {

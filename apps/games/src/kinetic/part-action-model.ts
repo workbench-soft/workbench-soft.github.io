@@ -5,6 +5,8 @@ import { selectionCount } from './selection-state.ts';
 import { groupMoveAvailable } from './group-translation.ts';
 import { groupActionModel } from './group-action-plan.ts';
 import type { SaveStatus } from './save-status.ts';
+import { placementEditReason } from './placement-readiness.ts';
+import { placementDraft } from './placement-draft.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 
 type ActionState = Pick<
@@ -21,7 +23,11 @@ export function partActionModel(s: ActionState, status?: SaveStatus) {
   const canMove = editable && (group ? groupMoveAvailable(s) : canChange);
   const actions = group ? groupActionModel(s, status) : undefined;
   return {
-    canPlace: editable && !!s.placement && canAddPart(s.design.parts, s.level, s.placement),
+    canPlace:
+      !placementEditReason(s, status) &&
+      !!s.placement &&
+      !placementDraft(s).error &&
+      canAddPart(s.design.parts, s.level, s.placement),
     canChange,
     canMove,
     moveNote:

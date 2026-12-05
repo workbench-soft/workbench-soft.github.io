@@ -2,12 +2,12 @@ import type { Body } from './machine.ts';
 import { matchesGoalEvidence } from './machine-goal-evidence.ts';
 import { combinedSignalTrace, recordLowSignal, requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
 import { combinedPowerTrace, recordDirectedPower, requiresPowerEvidence } from './machine-power-trace.ts';
-import type { PhysicsEvent, Trace } from './machine-physics-event-types.ts';
+import type { PhysicsEvent } from './machine-physics-event-types.ts';
+import { physicsTraces as traces } from './machine-physics-trace-state.ts';
 export type { PhysicsEvent } from './machine-physics-event-types.ts';
 
 export const PHYSICS_EVENT_VERSION = 1;
 export const EVENT_LIMIT = 4096;
-const traces = new WeakMap<Body[], Trace>();
 
 export function beginEventTick(items: Body[]) {
   let trace = traces.get(items);

@@ -48,7 +48,9 @@ export class MachineSimulation {
   }
 
   publish(hooks: RunHooks) {
-    this.frames.paused(this.live, this.outcome, runFrameIdentity(this.clock, this.controlRev), hooks.broadcast);
+    const identity = runFrameIdentity(this.clock, this.controlRev);
+    this.frames.paused(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
+    hooks.observed?.(true);
   }
 
   play(design: Blueprint, level: number, hooks: RunHooks) {
@@ -75,7 +77,9 @@ export class MachineSimulation {
       return;
     }
     if (this.clock.expired && stopFinishedRun(this, hooks)) return;
-    this.frames.send(this.live, this.outcome, runFrameIdentity(this.clock, this.controlRev), hooks.broadcast);
+    const identity = runFrameIdentity(this.clock, this.controlRev);
+    this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
+    hooks.observed?.();
     this.metrics.frame(pending, this.frames.lastPayloadBytes);
     if (Date.now() - this.lastCheckpoint >= 4000) {
       this.lastCheckpoint = Date.now();

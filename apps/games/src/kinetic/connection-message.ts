@@ -8,8 +8,15 @@ import { syncRunOutbox, receiveRunResult } from './run-outbox-ui.ts';
 import { applyRoomEvent } from './connection-events.ts';
 import { applyRunEvent } from './run-control-events.ts';
 import { runSnapshotFollows } from './run-control-state.ts';
+import { receiveInspection } from './inspection-events.ts';
+import { receiveReplay } from './replay-capture.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
+  if (receiveReplay(s, msg, socket)) return;
+  if (msg.t === 'inspection' || msg.t === 'inspection-error') {
+    receiveInspection(s, msg);
+    return;
+  }
   if (msg.t === 'state') {
     if (!runSnapshotFollows(s, msg)) return;
     if (!acceptRoomSnapshot(s, msg)) return;

@@ -20,6 +20,7 @@ export function runControlCapabilities(session: MachineRoomSession) {
     runProtocol: RUN_PROTOCOL,
     runCapabilities: session.controls.available ? RUN_CAPABILITIES : [],
     runControl: runControlView(session),
+    inspectionProtocol: session.controls.available ? 1 : undefined,
   };
 }
 export function runControlState(session: MachineRoomSession) {

@@ -3,23 +3,26 @@ import { isTranslateParts, translatePartsSignature } from './machine-translate.t
 import { isFragmentEdit, fragmentEditSignature } from './machine-fragment-command.ts';
 import { isDuplicateParts, groupActionSignature } from './machine-group-command.ts';
 import type { EditEnvelope } from './machine-edit-envelope.ts';
+import { isArrangeParts, arrangeSignature } from './machine-arrange-command.ts';
 
 export async function editFingerprint({ edit, expectedRev }: EditEnvelope): Promise<string> {
-  const payload = isDuplicateParts(edit)
-    ? groupActionSignature(edit)
-    : isFragmentEdit(edit)
-      ? fragmentEditSignature(edit)
-      : isTranslateParts(edit)
-        ? translatePartsSignature(edit)
-        : edit.t === 'put'
-          ? [pose(edit.part!)]
-          : edit.t === 'edit'
-            ? [pose(edit.part!), pose(edit.base!)]
-            : edit.t === 'link'
-              ? edit.targetPort === undefined
-                ? [edit.from, edit.to]
-                : [edit.from, edit.to, edit.targetPort]
-              : [edit.id];
+  const payload = isArrangeParts(edit)
+    ? arrangeSignature(edit)
+    : isDuplicateParts(edit)
+      ? groupActionSignature(edit)
+      : isFragmentEdit(edit)
+        ? fragmentEditSignature(edit)
+        : isTranslateParts(edit)
+          ? translatePartsSignature(edit)
+          : edit.t === 'put'
+            ? [pose(edit.part!)]
+            : edit.t === 'edit'
+              ? [pose(edit.part!), pose(edit.base!)]
+              : edit.t === 'link'
+                ? edit.targetPort === undefined
+                  ? [edit.from, edit.to]
+                  : [edit.from, edit.to, edit.targetPort]
+                : [edit.id];
   const bytes = new TextEncoder().encode(JSON.stringify([expectedRev, edit.t, payload]));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
