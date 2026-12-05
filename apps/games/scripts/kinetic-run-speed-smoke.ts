@@ -13,7 +13,7 @@ export async function measuredRunRate(watch: RunWatch, speed: RunSpeed) {
   await until(() => watch.frames.slice(start).some((frame) => frame.controlRev === epoch), 'A running frame arrives');
   const first = watch.frames.slice(start).find((frame) => frame.controlRev === epoch)!;
   await until(
-    () => watch.frames.at(-1)!.elapsedMs - first.elapsedMs >= 1800,
+    () => watch.frames.at(-1)!.elapsedMs - first.elapsedMs >= 5000,
     'A bounded interval measures the selected rate',
   );
   const last = watch.frames.at(-1)!;
