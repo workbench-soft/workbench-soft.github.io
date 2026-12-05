@@ -8,7 +8,6 @@ import { view } from './state-view.js';
 import { documentState, refreshDirtyState } from './document-capture.js';
 import { clearMask } from './selection-state.js';
 import { resetCloneState, restore } from './document-restore.js';
-import { setAltHeld } from './temporary-tools.js';
 import { choose } from './tool-palette.js';
 import { recoveryStatus } from './project-save.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
@@ -19,7 +18,7 @@ export function createSharedLocalPorts(): Pick<EditorSharedPorts, 'capture' | 'e
   return {
     capture: () => ({
       state: documentState(),
-      tool: input.tool,
+      tool: input.altReturnTool ?? input.tool,
       lastNonMoveTool: input.lastNonMoveTool,
       zoom: view.zoom,
       viewX: view.viewX,
@@ -34,17 +33,19 @@ export function createSharedLocalPorts(): Pick<EditorSharedPorts, 'capture' | 'e
       smartPickedLayer: input.smartPickedLayer,
     }),
     enter(state) {
+      input.altHeld = false;
+      input.altReturnTool = null;
       recovery.autosave.cancel();
       model.documentRevisions.reset();
       clearMask();
       resetCloneState();
-      setAltHeld(false);
-      input.altReturnTool = null;
       restore(state);
       choose(shared.sharedEditor.access('brush').allowed ? 'brush' : 'hand');
       recoveryStatus('Shared artwork is separate from local project recovery. Export a project copy to keep it.');
     },
     restore(local) {
+      input.altHeld = false;
+      input.altReturnTool = null;
       shared.sharedPresence?.clear();
       model.documentRevisions.reset();
       clearMask();

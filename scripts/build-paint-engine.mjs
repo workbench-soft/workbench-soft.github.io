@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { syncPaintUpscaleWorker } from './build-paint-upscale-worker.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const engineOutput = new URL('../public/paint/editor-engine.js', import.meta.url);
@@ -28,4 +29,5 @@ export async function buildPaintEngine({ plugins = [] } = {}) {
 if (import.meta.main) {
   const { code } = await buildPaintEngine();
   await writeFile(engineOutput, code);
+  await syncPaintUpscaleWorker();
 }

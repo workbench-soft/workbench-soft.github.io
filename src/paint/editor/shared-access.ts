@@ -11,16 +11,17 @@ import { refreshHistory } from './project-open.js';
 import { renderLayers } from './layer-presentation.js';
 import { settleOpacity } from './document-raster.js';
 import { activeLayer } from './document-state.js';
+import { reconcileSharedTool } from './shared-tool-recovery.js';
 import { createSharedDocumentEdits } from '../engine/shared-document-edits.js';
 
-export function allowSharedTool(kind: string) {
+export function allowSharedTool(kind: string, announce = true) {
   if (
     shared.sharedEditor?.active &&
     (shared.sharedHold || (shared.sharedDocumentEdits.committing && !['hand', 'eyedropper'].includes(kind)))
   )
     return false;
   const access = shared.sharedEditor?.access(kind);
-  if (access?.allowed === false) say(access.reason || 'This action is unavailable in the shared project.');
+  if (access?.allowed === false && announce) say(access.reason || 'This action is unavailable in the shared project.');
   return access?.allowed !== false;
 }
 
@@ -54,6 +55,7 @@ export function initializeSharedAccess() {
           : 'The shared result could not be saved. Export a project copy to keep it.',
       ),
     changed: () => {
+      reconcileSharedTool();
       refreshHistory();
       renderLayers();
       shared.sharedEditor?.flush();

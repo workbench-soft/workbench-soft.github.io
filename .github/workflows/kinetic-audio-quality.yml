@@ -68,6 +68,7 @@ jobs:
           KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/screenshots
           KINETIC_AUDIO_LOG: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/worker.log
           KINETIC_AUDIO_TLS_CERT: ${{ runner.temp }}/kinetic-audio-tls/cert.pem
+          KINETIC_AUDIO_TLS_KEY: ${{ runner.temp }}/kinetic-audio-tls/key.pem
         run: |
           set -euo pipefail
           umask 077
@@ -82,6 +83,7 @@ jobs:
           kinetic_worker_pid=$!
           trap 'kill "$kinetic_worker_pid" 2>/dev/null || true; cat "$KINETIC_AUDIO_LOG"' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 --max-time 5 --cacert "$kinetic_tls_dir/cert.pem" "$KINETIC_TEST_ORIGIN/games/kinetic/" > /dev/null
+          mise x -- node scripts/kinetic-audio-privacy-browser.ts
           mise x -- node scripts/kinetic-audio-acceptance.ts
           test -s "$KINETIC_AUDIO_REPORT"
       - name: Preserve audio measurements, screenshots and Worker log

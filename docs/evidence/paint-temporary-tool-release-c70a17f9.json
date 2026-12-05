@@ -1,0 +1,70 @@
+{
+  "requirements": ["P04.3", "P05.2"],
+  "verification_time_utc": "2026-12-04T18:50:11Z",
+  "pull_request": "https://github.com/workbench-soft/workbench-soft.github.io/pull/829",
+  "verified_pr_head": "609bffba984d3d2692abb71fc6f70ce9c61e6c33",
+  "verified_tree": "fcc769b75bec0c7c20d5de87700e713dd8e3f9f4",
+  "released_commit": "c70a17f96b9b3489a2b39a77bd448d73cf5dadce",
+  "pr_runs": {
+    "pages": 47399902014,
+    "paint_browser_quality": 47399901828,
+    "paint_service": 47399901771
+  },
+  "release_runs": {
+    "pages": 47401011651,
+    "paint_browser_quality": 47401011644,
+    "paint_service": 47401011662
+  },
+  "all_required_runs": "success",
+  "actual_pages_deploy_job": 145280150984,
+  "actual_service_deploy_job": 145279881831,
+  "public_engine": {
+    "url": "https://workbench-soft.com/paint/editor-engine.js",
+    "status": 200,
+    "bytes": 240816,
+    "sha256": "4b8277fd5c382339eac6dd0979a71be159b6671fc9aee38c8f154864389bc3b3",
+    "etag": "\"6b130ada-3acb0\"",
+    "last_modified": "Fri, 04 Dec 2026 18:47:54 GMT"
+  },
+  "native_production_smoke": {
+    "url": "https://workbench-soft.com/paint/",
+    "keyboard_selection": "Pencil",
+    "held_alt": "Move",
+    "released_alt": "Pencil",
+    "undo_enabled_after": false,
+    "redo_enabled_after": false,
+    "application_errors": []
+  },
+  "local_gates": {
+    "test_files": 339,
+    "tests": 2230,
+    "new_regressions": 36,
+    "lint": "passed",
+    "format": "passed",
+    "strict_editor_and_model_types": "passed",
+    "astro_errors": 0,
+    "astro_warnings": 0,
+    "existing_compatibility_hints": 1,
+    "full_build_pages": 949,
+    "paint_only_build": "passed"
+  },
+  "hosted_browser": {
+    "playwright": "1.51.1",
+    "chromium": "134.0.6998.35",
+    "modes": ["standalone", "published React", "compiled React with external networking denied"],
+    "temporary_tool_scenarios": [
+      "native mouse",
+      "native keyboard",
+      "CDP touch",
+      "trusted lostpointercapture",
+      "Escape and touch cancellation",
+      "exact pixels and history",
+      "refused shared activation"
+    ]
+  },
+  "limits": [
+    "Automated touch is not physical-device acceptance.",
+    "Live smoke verified local tool input; hosted service scenarios separately verify authenticated collaboration.",
+    "This completes the selected temporary-tool lifecycle slice, not all Paint requirements."
+  ]
+}

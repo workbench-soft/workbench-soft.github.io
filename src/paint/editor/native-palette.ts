@@ -13,7 +13,7 @@ import { bindToolSettings } from '../../../public/paint/modules/tool-settings-po
 import { bindFileCommands } from '../../../public/paint/modules/file-commands.js';
 
 export function activateTool(id: string, focusCanvas: boolean) {
-  choose(id);
+  if (!choose(id)) return;
   if (focusCanvas) surfaces.stage.focus({ preventScroll: true });
   if (id === 'inpaint' && input.selected) openAi(true);
 }

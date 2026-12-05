@@ -39,11 +39,14 @@ export async function run(t, context) {
       ).status,
       403,
     );
+    // Yjs map iteration can put a transparent layer first; target known edited pixels.
+    assert.ok(layers.find((item) => item.id === f.layerId)?.asset);
+    assert.ok((await renderV2(service, f, current.doc, f.layerId)).some((byte) => byte !== 0));
     const wrong = document(
       2,
       8,
       8,
-      layers.map((item, index) => (index ? item : { ...item, asset: null })),
+      layers.map((item) => (item.id === f.layerId ? { ...item, asset: null } : item)),
     );
     assert.equal(
       (

@@ -6,11 +6,12 @@ type Props = {
   filter: LibraryFilter;
   scope: LibraryScope;
   hasUnavailable: boolean;
+  hasLesson?: boolean;
   onFilter: (next: LibraryFilter) => void;
   onScope: (next: LibraryScope) => void;
 };
 
-export function LibraryFilters({ filter, scope, hasUnavailable, onFilter, onScope }: Props) {
+export function LibraryFilters({ filter, scope, hasUnavailable, hasLesson = false, onFilter, onScope }: Props) {
   return (
     <div class="library-filter">
       <label htmlFor="parts-search">Find parts</label>
@@ -38,6 +39,7 @@ export function LibraryFilters({ filter, scope, hasUnavailable, onFilter, onScop
         value={scope}
         onChange={(event) => onScope(event.currentTarget.value as LibraryScope)}
       >
+        {hasLesson && <option value="lesson">Lesson parts</option>}
         <option value="all">All parts</option>
         <option value="favorites">Favorites</option>
         <option value="recent">Recent</option>
