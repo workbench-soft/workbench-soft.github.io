@@ -58,10 +58,11 @@ export async function waitSoakPhase(page: Page, expectedPhase: string) {
   try {
     await page.waitForFunction(
       (phase) => {
-      const peers = (window as SoakWindow).kineticSoak ?? [];
-      return (
-        peers.some((p) => p.failure) || (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
-      );
+        const peers = (window as SoakWindow).kineticSoak ?? [];
+        return (
+          peers.some((p) => p.failure) ||
+          (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
+        );
       },
       expectedPhase,
       { timeout: 15000, polling: 50 },
