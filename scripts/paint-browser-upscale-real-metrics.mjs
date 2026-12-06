@@ -1,13 +1,17 @@
 // Compare RGB composited over white independently of alpha, including transparent regions.
-export async function measureRealUpscale(page, reference, scale) {
+export async function measureRealUpscale(page, reference, scale, exported) {
   return page.evaluate(
-    async ({ reference, scale }) => {
+    async ({ reference, scale, exported }) => {
       const source = document.getElementById('image');
-      const output = document.getElementById('upscalePreview');
+      const neural = new Image();
+      neural.src = exported;
+      await neural.decode();
       const w = source.width * scale;
       const h = source.height * scale;
-      if (output.width !== w || output.height !== h) throw Error('Unexpected neural dimensions');
+      if (neural.naturalWidth !== w || neural.naturalHeight !== h) throw Error('Unexpected exported neural dimensions');
       const create = () => Object.assign(document.createElement('canvas'), { width: w, height: h });
+      const output = create();
+      output.getContext('2d').drawImage(neural, 0, 0);
       const image = new Image();
       image.src = reference;
       await image.decode();
@@ -65,9 +69,9 @@ export async function measureRealUpscale(page, reference, scale) {
         maxAlphaError,
         neural: compare(actual),
         interpolation: compare(rgba(baseline)),
-        images: { source: png(source), reference: png(target), interpolation: png(baseline), neural: png(output) },
+        images: { source: png(source), reference: png(target), interpolation: png(baseline) },
       };
     },
-    { reference, scale },
+    { reference, scale, exported },
   );
 }
