@@ -77,14 +77,11 @@ describe('Inpaint result confirmation', () => {
     'inpaint-preview',
     'inpaint-preview-labels',
     'inpaint-solve',
-  ])(
-    'keeps %s standalone runtime synchronized',
-    (module) => {
-      const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');
-      const runtime = readFileSync(new URL(`../../public/paint/modules/${module}.js`, import.meta.url), 'utf8');
-      const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-      const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-      expect(compile(runtime)).toBe(compile(source));
-    },
-  );
+  ])('keeps %s standalone runtime synchronized', (module) => {
+    const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');
+    const runtime = readFileSync(new URL(`../../public/paint/modules/${module}.js`, import.meta.url), 'utf8');
+    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+    expect(compile(runtime)).toBe(compile(source));
+  });
 });
