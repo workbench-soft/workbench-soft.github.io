@@ -43,7 +43,7 @@ export function fixture(override: Override = () => undefined) {
   const send = (path: string, init?: RequestInit) => app.fetch(new Request(`${ORIGIN}${path}`, init), env);
   return { env, stores, requests, transport, send };
 }
-export async function start(setup: ReturnType<typeof fixture>) {
+export async function start(setup: ReturnType<typeof fixture>, tier: 'lite' | 'full' = 'full') {
   const secret = randomSecret();
   const response = await setup.send('/v1/enrollments', {
     method: 'POST',
@@ -53,6 +53,7 @@ export async function start(setup: ReturnType<typeof fixture>) {
       platform: 'osx',
       arch: 'arm64',
       clientSecretHash: await hash(secret),
+      tier,
     }),
   });
   const enrollment = (await response.json()) as { id: string; authorizeUrl: string; expiresAt: string };

@@ -10,6 +10,7 @@ import { renderNativeLayerControls } from './native-layer-controls.js';
 import { setPropertyButton } from './properties.js';
 import { refreshTransformFrame, renderOverlay } from './selection-preview.js';
 import { refreshSelectionActions } from './selection-state.js';
+import { canMergeCorrectedLayers } from '../engine/color-correction-layer.js';
 import { canMergeDown } from '../../../public/paint/modules/layer-operations.js';
 
 export function layerControlState() {
@@ -26,7 +27,10 @@ export function layerControlState() {
     canDuplicate: add,
     canRename: editable,
     canDelete: remove && model.layers.length > 1 && !item.locked,
-    canMerge: result && canMergeDown(model.layers, model.activeId, retainedBounds),
+    canMerge:
+      result &&
+      canMergeCorrectedLayers(model.layers, model.activeId) &&
+      canMergeDown(model.layers, model.activeId, retainedBounds),
     canMoveUp: editable && model.layers.at(-1)?.id !== model.activeId,
     canMoveDown: editable && model.layers[0].id !== model.activeId,
   };

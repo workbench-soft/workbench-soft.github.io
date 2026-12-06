@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import LangPicker from '../components/LangPicker.astro';
+import Commands from './Commands.astro';
+import RunnerNotes from './RunnerNotes.astro';
+import { runnerLocales } from './i18n';
+import { locales, pathOf, type Lang } from '../i18n/locales';
+import './page.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = runnerLocales[lang];
+const path = '/runners/';
+const href = (locale: Lang) => locale === 'en' ? path : `/${locale}${path}`;
+---
+
+<Base title={`${t.title} | Workbench Soft`} description={t.meta} path={path}>
+  <main class="wrap runner-page">
+    <nav class="runner-navigation" aria-label={t.language}>
+      <a href={pathOf(lang)}>{t.home}</a>
+      <LangPicker lang={lang} items={locales.map((l) => ({ lang: l, href: href(l) }))} label={t.language} />
+    </nav>
+    <header class="runner-hero">
+      <p class="runner-eyebrow">{t.member}</p>
+      <h1>{t.title}</h1>
+      <p class="runner-lead">{t.intro}</p>
+    </header>
+    <ol class="runner-steps" aria-label={t.title}>
+      {t.steps.map(([heading, detail]) => <li><strong>{heading}</strong><p>{detail}</p></li>)}
+    </ol>
+    <Commands lang={lang} />
+    <section
+      class="runner-status"
+      id="enrollment-panel"
+      aria-label={t.health[0]}
+      data-checking={t.health[2]}
+      data-ready={t.health[3]}
+      data-pending={t.health[4]}
+      data-unavailable={t.health[5]}
+    >
+      <div>
+        <strong>{t.health[0]}</strong>
+        <p id="enrollment-status" role="status" aria-live="polite">{t.health[2]}</p>
+      </div>
+      <button type="button" data-runner-check>{t.health[1]}</button>
+    </section>
+    <RunnerNotes lang={lang} />
+    <footer>
+      <a href="https://github.com/workbench-soft/local-ci">{t.footer[0]}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={pathOf(lang)}>{t.footer[1]}</a>
+    </footer>
+  </main>
+</Base>
+
+<script>import './client';</script>
+<style>
+  .runner-navigation { align-items: center; justify-content: space-between; min-height: 44px; }
+  .runner-navigation a { color: var(--text); }
+</style>

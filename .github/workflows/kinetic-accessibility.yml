@@ -1,8 +1,14 @@
 name: Kinetic editor accessibility
 on:
+  workflow_call:
+    inputs:
+      release_sha:
+        type: string
+        required: true
   pull_request:
     paths:
       - 'apps/games/scripts/kinetic-a11y-*'
+      - 'apps/games/scripts/kinetic-trace-*'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/src/components/kinetic/**'
       - 'apps/games/src/styles/kinetic/**'
@@ -11,6 +17,8 @@ on:
       - 'apps/games/src/kinetic/panel-*.ts'
       - 'apps/games/src/kinetic/selection-*.ts'
       - 'apps/games/src/kinetic/toolbar-*.ts'
+      - 'apps/games/src/kinetic/inspection-*.ts'
+      - 'apps/games/src/kinetic/replay-*.ts'
       - '.github/workflows/kinetic-accessibility.yml'
   workflow_dispatch:
     inputs:
@@ -20,8 +28,13 @@ on:
         required: false
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   accessibility:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:

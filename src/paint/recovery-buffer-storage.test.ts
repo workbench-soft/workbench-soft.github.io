@@ -3,7 +3,12 @@ import { createRecoveryWriter, restoreRecoveryRasters } from './engine/recovery-
 
 function fixture() {
   const png = new Blob(['pixels'], { type: 'image/png' });
-  const project = { layers: [{ name: 'Ink', png, pixelId: 3, originalRaster: { png, pixelId: 3 } }] };
+  const colorCorrection = { version: 1, exposure: 0.5 };
+  const project = {
+    format: 'workbench-paint',
+    version: 2,
+    layers: [{ name: 'Ink', png, pixelId: 3, originalRaster: { png, pixelId: 3 }, colorCorrection }],
+  };
   const record = { id: 'draft', name: 'Drawing', updated: 1, project, baseline: project, undo: [project], redo: [] };
   return { png, record };
 }
@@ -36,6 +41,9 @@ describe('Paint recovery Blob compatibility', () => {
     expect(current.layers[0].png).toBe(current.layers[0].originalRaster.png);
     expect(await current.layers[0].png.text()).toBe('pixels');
     expect(current.layers[0].pixelId).toBe(3);
+    expect(current.version).toBe(2);
+    expect(current.layers[0].colorCorrection).toEqual(record.project.layers[0].colorCorrection);
+    expect(baseline.layers[0].colorCorrection).toEqual(record.baseline.layers[0].colorCorrection);
     await save(record);
     expect(write).toHaveBeenCalledTimes(3);
   });

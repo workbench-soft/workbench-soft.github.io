@@ -29,6 +29,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audio:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:

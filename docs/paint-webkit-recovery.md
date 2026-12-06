@@ -23,3 +23,7 @@ coverage. The new pixel probe checks actual rendered blur, retaining the native 
 supported. Otherwise three separable box passes approximate Gaussian coverage with two byte
 buffers and linear work. The mask still has its original hard boundary and partial coverage cannot
 increase. The fallback's exact blur profile may vary slightly from native Gaussian rendering.
+
+The integrated writer retains version-two project and color-correction metadata; the added
+regression checks preservation across current and baseline snapshots. The fallback changes
+only stored raster bytes, not the correction parameters or project schema.

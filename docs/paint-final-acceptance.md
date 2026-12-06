@@ -1,6 +1,6 @@
 # Paint final acceptance gate
 
-This is a checklist for P19–P24 in the [normative delivery specification](paint-delivery-spec.md).
+This is a checklist for P19–P25 in the [normative delivery specification](paint-delivery-spec.md).
 It does not replace the requirement-level register or mark any pending item verified.
 A passing synthetic browser smoke is evidence only for the reported engine, version and cases.
 
@@ -30,12 +30,14 @@ Resolve failures and repeat the affected checks rather than widening tolerances 
 | P20         | 8M-pixel canvas and maximum export workloads; startup, pointer-to-composite timing, FPS, memory, history and resource lifetime across repeated edits and long sessions. Record hardware, repetitions, raw samples and limits. |
 | P21         | Actual desktop and mobile keyboard/touch/stylus, zoom/reflow, screen readers, focus, error/status announcements and WCAG 2.2 AA manual review in addition to automated scans.                                                 |
 | P22/P23     | Physical Windows, Android and iOS, supported Chrome/Edge/Firefox/Safari; two independently authenticated devices, offline editing/reconnect and production recovery. Record real device/browser versions and results.         |
-| P24         | Independent review of every P01–P24 requirement against one integrated release; unresolved mandatory items block full acceptance.                                                                                             |
+| P24         | Independent review of every P01–P25 requirement against one integrated release; unresolved mandatory items block full acceptance.                                                                                             |
 
 See the [Windows cutover procedure](paint-react-cutover.md) and the
 [collaboration release evidence](paint-collaboration-release.md) for existing evidence and its limits.
 Use the [upscale resource evidence](paint-upscale-resources.md) as a deterministic allocation baseline,
-not as neural quality or physical GPU evidence.
+not as neural quality or physical GPU evidence. The [real neural inference results](paint-upscale-real.md)
+cover six small CPU cases but not physical GPU or general quality. P25 also requires the integrated
+color correction workflow, real-image quality, accessibility, collaboration and recovery acceptance.
 
 ## Release, recovery and rollback
 

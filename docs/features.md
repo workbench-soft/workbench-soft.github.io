@@ -30,6 +30,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 - **What it does** shows how the studio builds software: live numbers about the code, a card per topic (code, tests, specs, docs, coding agents, tools) and the stack table.
 - **Where** the Engineering link in the header, section 04.
+- **Runner enrollment** a callout links to `/runners/` for Windows and macOS setup commands. Only active Workbench Soft organization members can register runners after the owner enables enrollment. The callout and the runner guide are translated into all 9 site languages. The guide preserves the same copyable commands, status feedback and membership warning in each locale.
 - **Numbers** lines of code, source files, functions, types, tests, modules, files under 100 lines, the median file, specs, doc pages, commits and merged PRs in 30 days, and lines per language.
 - **Limits** without the `CODE_STATS_TOKEN` secret the build skips the count and the numbers stay hidden, the hero lines of code too. A local build without `src/data/code-stats.json` hides the numbers.
 
@@ -54,6 +55,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 - **Screenshots** a strip under the text scrolls sideways. A click opens the full image.
 - **Features** one line each, the name then the text, in two columns. The first 6 show, and Show all opens the rest.
 - **Source** each project lists the headings of its repo's `docs/features.md`, as a feature or a group title.
+- **Agent context** the Agent Skills, Archon and private-skills panels explain the shared rule and skill catalogs. All nine languages include matching architecture details.
 - **How it works** a click on a feature opens one or two sentences on the modules and data behind it.
 - **How it is built** a folded block under the features gives the parts of the project and the job of each, the data flow step by step, and the projects and services it talks to. A project link scrolls to that panel. Below them, 8 short lists describe the system: scale and limits, data, interfaces, reliability, security and privacy, performance, build and release, and the trade-offs.
 - **Limits** links go to the public sites, the install pages and the releases page. The other code repos are private. A project with no icon shows its code on a tile, and one with no screenshots shows none.
@@ -69,6 +71,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md). How it is built: [
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Tools menu and Paint Studio
+
+Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md); the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with re-editable adjustments and local project/history persistence. Full P25 delivery and independent acceptance remain open.
 
 The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Public guide: <https://workbench-soft.com/docs/paint/>.
 

@@ -27,6 +27,7 @@ import { REVERSIBLE_WINCH_MISSION } from './machine-authored-reversible-winch.ts
 import { CURATED_CIRCUIT_MISSIONS } from './machine-curated-circuits.ts';
 import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { FRICTION_CLUTCH_MISSIONS } from './machine-authored-friction-clutch.ts';
+import { EXACT_MECHANICAL_EXAMPLES } from './machine-authored-exact-mechanical-examples.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
@@ -59,6 +60,7 @@ export const AUTHORED = [
   ...CURATED_CIRCUIT_MISSIONS,
   ...CURATED_PHYSICAL_MISSIONS,
   ...FRICTION_CLUTCH_MISSIONS,
+  ...EXACT_MECHANICAL_EXAMPLES,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;
