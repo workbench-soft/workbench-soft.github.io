@@ -1,3 +1,4 @@
+import { correctionFields } from './color-correction-schema.js';
 import type { CorrectionRecipe } from './color-correction-advanced-types.js';
 import { defaultAdvancedCorrection, upgradeCorrection, validateCorrectionRecipe } from './color-correction-recipe.js';
 
@@ -5,19 +6,12 @@ export type LayerColorCorrection = { version: 1; enabled: boolean; recipe: Corre
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
 
 export function validateLayerCorrection(value: unknown): LayerColorCorrection {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid layer correction.');
-  const prototype: unknown = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError('Invalid layer correction.');
-  const record = value as Record<string, unknown>;
   if (
-    Object.keys(record).length !== 3 ||
-    !Object.hasOwn(record, 'version') ||
-    !Object.hasOwn(record, 'enabled') ||
-    !Object.hasOwn(record, 'recipe') ||
-    record.version !== 1 ||
-    typeof record.enabled !== 'boolean'
-  )
-    throw new TypeError('Unsupported layer correction.');
+    !correctionFields(value, ['version', 'enabled', 'recipe']) ||
+    value.version !== 1 ||
+    typeof value.enabled !== 'boolean'
+  ) throw new TypeError('Unsupported layer correction.');
+  const record = value;
   return { version: 1, enabled: record.enabled, recipe: validateCorrectionRecipe(record.recipe) };
 }
 

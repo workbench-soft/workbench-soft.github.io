@@ -37,24 +37,28 @@ export function correctionRange(key: CorrectionKey): readonly [number, number] {
   return key === 'exposure' ? [-5, 5] : [-100, 100];
 }
 
-function plainObject(value: unknown): value is Record<string, unknown> {
+export function plainCorrectionObject(value: unknown): value is Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const prototype: unknown = Object.getPrototypeOf(value);
   return prototype === Object.prototype || prototype === null;
 }
 
+export function correctionFields(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
+  return plainCorrectionObject(value) && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+}
+
 export function validateCorrection(value: unknown): CorrectionSettings {
-  if (!plainObject(value) || value.version !== 1 || !plainObject(value.values)) {
+  if (!plainCorrectionObject(value) || value.version !== 1 || !plainCorrectionObject(value.values)) {
     throw new TypeError('Unsupported color correction version or parameter structure.');
   }
-  if (Object.keys(value).some((key) => !['version', 'strength', 'values'].includes(key))) {
+  if (!correctionFields(value, ['version', 'strength', 'values'])) {
     throw new TypeError('Unknown color correction property.');
   }
   const strength = value.strength;
   if (typeof strength !== 'number' || !Number.isFinite(strength) || strength < 0 || strength > 100) {
     throw new RangeError('Color correction strength must be between 0 and 100.');
   }
-  if (Object.keys(value.values).length !== correctionKeys.length) {
+  if (!correctionFields(value.values, correctionKeys)) {
     throw new TypeError('Color correction parameter list is incomplete or contains unknown keys.');
   }
   const values = {} as CorrectionValues;

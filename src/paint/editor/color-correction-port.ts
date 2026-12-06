@@ -24,7 +24,7 @@ const port: ColorCorrectionEditorPort = {
           enabled: target.layer.colorCorrection?.enabled ?? true,
           locale,
           async apply(settings, enabled) {
-            if (closed || applying) throw new Error('Correction session is unavailable.');
+            if (closed || applying) throw new Error('Correction session closed.');
             applying = true;
             try {
               await applyLayerColorCorrection({

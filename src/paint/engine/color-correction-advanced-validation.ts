@@ -1,14 +1,10 @@
+import { correctionFields } from './color-correction-schema.js';
 import { colorBands, curveChannels, gradeZones } from './color-correction-advanced-types.js';
 import type { AdvancedControls, CurvePoint, HslAdjustment, Levels } from './color-correction-advanced-types.js';
 
 function record(value: unknown, keys: readonly string[]): Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid correction object.');
-  const prototype: unknown = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError('Invalid correction object.');
-  const fields = value as Record<string, unknown>;
-  if (Object.keys(fields).length !== keys.length || keys.some((key) => !Object.hasOwn(fields, key)))
-    throw new TypeError('Invalid correction fields.');
-  return fields;
+  if (!correctionFields(value, keys)) throw new TypeError('Invalid correction fields.');
+  return value;
 }
 
 function number(value: unknown, low: number, high: number): number {

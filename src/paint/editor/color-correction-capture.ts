@@ -29,7 +29,7 @@ export function captureCorrectionTarget() {
       activeLayer().layerKey !== layer.layerKey ||
       activeLayer().canvas !== source
     )
-      throw new Error('Correction target changed. Reopen the panel.');
+      throw new Error('Correction target changed.');
   }
   return { layer, preview: { pixels, width: preview.width, height: preview.height }, assertCurrent };
 }

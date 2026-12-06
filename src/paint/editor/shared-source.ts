@@ -31,7 +31,7 @@ export function initializeSharedSource() {
         ...(hasLayerCorrection(model.layers) ? { reason: 'unsupported' as const } : {}),
       }),
       capture() {
-        if (hasLayerCorrection(model.layers)) throw new Error('Color correction is not supported in shared projects yet.');
+        if (hasLayerCorrection(model.layers)) throw new Error('Cannot share corrected layers.');
         return captureSharedSource(documentState(), surfaces.rasterTransforms);
       },
       captureCurrent() {
