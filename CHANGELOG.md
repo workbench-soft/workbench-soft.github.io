@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Kinetic first build** explains mission restrictions and temporary editing
+  blocks, exposes Free workshop in the parts library, and offers direct centre
+  placement from the panel rail without opening Inspector.
+
 - **Kinetic load verification** exercises a maximum-size dynamic sandbox with
   twelve real sockets across six authenticated participants, checking ordered
   delivery and frame bandwidth without relaxing admission limits.
