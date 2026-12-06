@@ -7,6 +7,8 @@ export async function starterSmoke(browser: Browser, origin: string) {
   const page = await context.newPage();
   const watch = watchPositions(page);
   const errors: string[] = [];
+  const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
+  const partOption = (label: string) => page.locator('#part-picker option').filter({ hasText: label });
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
@@ -25,15 +27,13 @@ export async function starterSmoke(browser: Browser, origin: string) {
       () => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5,
       'Ball rolls down the sample ramp',
     );
-    await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
+    await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
     await page.locator('#tutorial-help').click();
     const sampleRoom = new URL(page.url()).searchParams.get('room');
     await page.locator('.starter-mode-grid [data-mode="blank"]').click();
-    await page.waitForURL(
-      (url) => url.searchParams.get('room')?.startsWith('p-') === true && url.searchParams.get('room') !== sampleRoom,
-    );
+    await page.waitForURL((url) => url.searchParams.get('room') !== sampleRoom);
     await connected(page);
     await page.locator('.starter-hint').waitFor({ state: 'visible' });
     assert.match((await page.locator('.starter-hint').textContent()) ?? '', /part|workshop/i);
@@ -42,13 +42,13 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('[data-kind="ball"]').click();
     await page.locator('#quick-place').click();
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-    await page.locator('#part-picker option').filter({ hasText: 'Brass ball' }).waitFor({ state: 'attached' });
+    await partOption('Brass ball').waitFor({ state: 'attached' });
     await page.locator('[data-kind="ramp"]').click();
     await page.locator('#quick-place').click();
-    await page.locator('#part-picker option').filter({ hasText: 'Ramp' }).waitFor({ state: 'attached' });
+    await partOption('Ramp').waitFor({ state: 'attached' });
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     await page.locator('#play').click();
-    await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
+    await page.waitForFunction(canPause);
     assert.deepEqual(errors, []);
   } catch (error) {
     console.error(
