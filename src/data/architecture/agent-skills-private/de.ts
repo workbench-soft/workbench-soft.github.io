@@ -82,6 +82,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      'Jeder Bereich prüft berechtigte Repositories im Wechsel, gleicht seinen Branch vor dem Merge mit dem aktuellen main ab und prüft die Veröffentlichung vor der Abschlussmeldung. Zuerst kommen offene Pull Requests ohne aktive Bearbeitung, dann fehlende Spezifikationsanforderungen und schließlich Audits fertiger Funktionen.',
     'Move a repo':
       'Der Skill move-repo lässt den Agenten mit gh jeden Link auf die alte Adresse finden. Dann überträgt er das Repo, macht es privat und zieht die CI auf den eigenen Runner um.',
     'CI and releases for every repo':

@@ -70,6 +70,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      '각 분야는 승인된 저장소를 순환하며 병합 전에 최신 main과 브랜치를 동기화하고 완료를 보고하기 전에 릴리스를 검증합니다. 다른 작업자가 진행 중이지 않은 열린 풀 리퀘스트를 먼저 처리하고, 명세의 미구현 요구 사항을 해결한 뒤 완성된 기능을 검토합니다.',
     'Move a repo':
       'move-repo 스킬이 에이전트에게 옛 주소로 가는 링크를 gh로 하나하나 찾게 합니다. 그다음 저장소를 옮기고 비공개로 바꾼 뒤 CI를 자체 호스팅 러너로 옮깁니다.',
     'CI and releases for every repo':

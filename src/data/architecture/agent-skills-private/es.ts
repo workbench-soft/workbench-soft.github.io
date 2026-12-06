@@ -85,6 +85,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      'Cada área rota por los repositorios autorizados, sincroniza su rama con main antes de fusionar y verifica la publicación antes de declarar el trabajo terminado. Primero se atienden las solicitudes de fusión sin trabajo activo, después los requisitos pendientes de las especificaciones y por último las auditorías de funciones terminadas.',
     'Move a repo':
       'El skill move-repo hace que el agente encuentre con gh cada enlace a la dirección vieja. Luego transfiere el repo, lo hace privado y pasa la CI al runner propio.',
     'CI and releases for every repo':

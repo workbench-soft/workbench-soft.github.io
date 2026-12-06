@@ -2416,6 +2416,10 @@ export const projects: Project[] = [
     groups: [
       {
         features: [
+          {
+            name: 'Continuous improvement',
+            text: 'Eight scheduled audit areas cover design and usability, accessibility, performance, builds, architecture, reliability, security and quality.',
+          },
           { name: 'Move a repo', text: 'Moves a repo to the org and makes it private, with free CI kept.' },
           {
             name: 'CI and releases for every repo',

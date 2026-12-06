@@ -1436,6 +1436,10 @@ const es: Catalog = {
       groups: [
         {
           features: [
+            [
+              'Mejora continua',
+              'Ocho áreas de auditoría programada cubren diseño y usabilidad, accesibilidad, rendimiento, compilaciones, arquitectura, fiabilidad, seguridad y calidad.',
+            ],
             ['Mover un repo', 'Mueve un repo a la organización y lo hace privado, con la CI aún gratis.'],
             [
               'CI y releases para cada repo',
