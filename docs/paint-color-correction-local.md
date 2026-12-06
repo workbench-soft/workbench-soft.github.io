@@ -38,8 +38,15 @@ The engine now supports a validated stack of up to eight ordered correction reco
 per layer (correction metadata version 3). Legacy single-record versions 1 and 2
 remain intact, and project version 2 continues to carry metadata without raster
 conversion. Enabled records render in order over bounded tiles, with each
-record retaining its own feathered mask, source alpha and stable ID. Stack
-editing UI is pending; this does not yet complete the P25.6 user workflow.
+record retaining its own feathered mask, source alpha and stable ID. The React panel now allows selecting and editing each retained adjustment,
+adding or duplicating an adjustment, enabling/disabling it, moving it up/down
+and removing it. Every successful operation is a history transaction and the
+exact stack survives local project saving and recovery. The active record's
+before/after preview includes all earlier enabled adjustments without
+committing another raster; switching is blocked while an unsaved draft exists.
+Disabled records remain editable and do not load the full renderer at startup.
+The separate browser suite tests each operation, pixel output, undo/redo,
+reopen and accessibility. This is not yet independent device acceptance.
 
 This slice supports local active-layer correction.
 Shared rooms are explicitly unsupported until their contracts are integrated.

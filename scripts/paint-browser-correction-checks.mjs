@@ -4,6 +4,9 @@ import { verifyLazyCorrectionRenderer } from './paint-browser-correction-lazy.mj
 import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
 import { verifyCorrectionPreview } from './paint-browser-correction-preview.mjs';
 import { verifySelectionColorCorrection } from './paint-browser-correction-selection.mjs';
+import { verifyStackAppend } from './paint-browser-correction-stack-append.mjs';
+import { verifyStackReorder, verifyStackRemoval } from './paint-browser-correction-stack-move.mjs';
+import { verifyStackDuplicate, verifyStackUnsavedSwitch } from './paint-browser-correction-stack-duplicate.mjs';
 
 export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyLazyCorrectionRenderer(browser, url, axe);
@@ -13,4 +16,9 @@ export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyCorrectionPicker(browser, url, axe);
   await verifyCorrectionPreview(browser, url, axe);
   await verifySelectionColorCorrection(browser, url, axe);
+  await verifyStackAppend(browser, url, axe);
+  await verifyStackReorder(browser, url, axe);
+  await verifyStackRemoval(browser, url, axe);
+  await verifyStackDuplicate(browser, url, axe);
+  await verifyStackUnsavedSwitch(browser, url, axe);
 }
