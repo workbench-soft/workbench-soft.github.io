@@ -64,3 +64,10 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Changes** Use two equal action columns at phone widths up to 360 pixels and allow enough guide height for the heading while preserving the canvas below it.
 - **Accessibility** Keep every action visible, 44-pixel touch targets, existing focus order and reduced-motion behavior. No action moves to a hidden menu.
 - **Checks** Re-run the 320 by 640 browser and Axe acceptance and inspect the captured guide screenshot.
+
+### 2026-12-06 Return to editing after adding a part
+
+- **Why** Placement stays armed after a confirmed edit. A novice who tries to drag the newly added object can instead add another copy.
+- **Changes** In a newly chosen blank workshop, select the placed part and return to the move/select tool after its actual durable acknowledgement. A native Keep adding this part checkbox in the free-workshop library enables repeated placement. Existing project sessions and guided practice retain repeated placement by default. The preference is local to the current editor session, never a shared blueprint change.
+- **Safety** Preserve the exact placement, actor, room, mission, selection and generation checks. Failed edits or a changed selection/preview must not disarm a newer intent. Never send a new edit merely to change the placement mode.
+- **Checks** Test confirmed and rejected placements, newer placement intent, explicit repeat mode, keyboard and touch. In the blank starter browser scenario, add and move a real part without another put, then add another part and run the mechanism.
