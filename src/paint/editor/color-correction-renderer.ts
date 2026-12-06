@@ -1,6 +1,6 @@
 import { createCorrectionLoader } from '../engine/color-correction-loader.js';
 import { renderLayersToCanvas } from '../engine/layer-compositor.js';
-import { hasEnabledCorrection } from '../engine/color-correction-stack-ops.js';
+import { hasEnabledCorrection } from '../engine/color-correction-layer.js';
 
 type Renderer = typeof import('../engine/color-correction-layer-render.js');
 

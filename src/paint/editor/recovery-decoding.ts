@@ -5,7 +5,7 @@ import { newLayer } from './document-capture.js';
 import { prepareCorrectionProject, restoreCorrectionLayers } from '../engine/color-correction-project.js';
 import { decodeProjectState } from '../../../public/paint/modules/project-decoding.js';
 import { loadCorrectionRenderer } from './color-correction-renderer.js';
-import { hasEnabledCorrection } from '../engine/color-correction-stack-ops.js';
+import { hasEnabledCorrection } from '../engine/color-correction-layer.js';
 import type { DocumentSnapshot } from './types.js';
 
 export async function decodeRecoveryState(

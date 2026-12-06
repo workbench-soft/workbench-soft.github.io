@@ -86,3 +86,11 @@ runs in the existing same-origin optional color renderer, instead of loading
 base64 encoders on normal editor startup. A selection is revalidated after
 asynchronous module loading, and its exact antialias coverage is retained.
 This adds no network request to an ordinary uncorrected document.
+
+## Lazy correction record selection
+
+Opening an untouched layer remains immediate and does not fetch the optional
+renderer. Reopening a layer with existing corrections resolves its ordered
+records through that same lazy renderer, while the normal document compositor
+uses a small built-in enabled-state check. Document and layer revisions are
+validated after the asynchronous import, before any preview is shown.

@@ -15,7 +15,7 @@ type Layer = CorrectableLayer & {
 };
 type Size = { width: number; height: number };
 export const correctionTilePixels = 65_536;
-export { renderCorrectionRecordPreview };
+export { renderCorrectionRecordPreview, correctionRecords };
 export { correctionMaskPreview } from './color-correction-mask-preview.js';
 export { captureCorrectionSelectionAlpha } from './color-correction-selection-capture.js';
 export {
