@@ -46,7 +46,7 @@ export function validateCorrectionRecipe(value: unknown): CorrectionRecipe {
     return validateCorrection(value);
   if (!correctionFields(value, ['version', 'strength', 'values', 'advanced']))
     throw new TypeError('Invalid advanced correction recipe.');
-  const fields = value;
+  const fields = value as Record<string, unknown>;
   const basic = validateCorrection({ version: 1, strength: fields.strength, values: fields.values });
   return { ...basic, version: 2, advanced: validateAdvancedControls(fields.advanced) };
 }

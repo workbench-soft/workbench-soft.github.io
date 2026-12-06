@@ -12,7 +12,7 @@ export function validateLayerCorrection(value: unknown): LayerColorCorrection {
     typeof value.enabled !== 'boolean'
   )
     throw new TypeError('Unsupported layer correction.');
-  const record = value;
+  const record = value as Record<string, unknown> & { enabled: boolean };
   return { version: 1, enabled: record.enabled, recipe: upgradeCorrection(record.recipe) };
 }
 
