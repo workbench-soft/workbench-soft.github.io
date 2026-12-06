@@ -7,13 +7,19 @@ import { prepareEdit, renderDocument, replaceActive } from './document-raster.js
 import { activeLayer } from './document-state.js';
 import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
-import { seamRadius, matchInpaintSeam } from '../../../public/paint/modules/inpaint-seam.js';
 import { clearEditableText } from '../engine/text-lifecycle.js';
 import { sharedMaskedResult } from '../engine/shared-masked-result.js';
 
-export function createInpaintTargetPorts(): Pick<InpaintPorts, 'context' | 'generation' | 'commit'> {
+export function createInpaintTargetPorts(): Pick<InpaintPorts, 'context' | 'generate' | 'generation' | 'commit'> {
   return {
     context: () => model.ctx,
+    async generate(region, options, ports) {
+      const module: typeof import('../engine/inpaint-generation.js') = await import(
+        new URL('./modules/inpaint-generation.js', location.href).href
+      );
+      if (!ports.current() || options.signal.aborted) return null;
+      return module.generateInpaintRegion(region, options, ports);
+    },
     generation: {
       makeCanvas,
       fetch,
@@ -24,8 +30,12 @@ export function createInpaintTargetPorts(): Pick<InpaintPorts, 'context' | 'gene
         return image;
       },
       local: runLocalInpaint,
-      seamRadius,
-      matchSeam: matchInpaintSeam,
+      async loadSeam() {
+        const seam: typeof import('../../../public/paint/modules/inpaint-seam.js') = await import(
+          new URL('./modules/inpaint-seam.js', location.href).href
+        );
+        return { seamRadius: seam.seamRadius, matchSeam: seam.matchInpaintSeam };
+      },
       imageData: (pixels, width, height) => new ImageData(pixels, width, height),
     },
     commit(state, pixels, bounds) {
