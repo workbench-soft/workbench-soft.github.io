@@ -1,0 +1,57 @@
+import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
+import { createLayerCorrection, layerCorrectionChanged } from '../engine/color-correction-layer.js';
+import { correctionTilePixels, renderCorrectionLayers } from '../engine/color-correction-layer-render.js';
+import { model } from './state-model.js';
+import { surfaces } from './state-surfaces.js';
+import { context2D } from './dom.js';
+import { makeCanvas } from './surfaces.js';
+import { bindActive, documentState } from './document-capture.js';
+import { publishCorrectionDisplay, renderDocument } from './document-raster.js';
+import { remember } from './document-reset.js';
+import { renderLayers } from './layer-presentation.js';
+import type { captureCorrectionTarget } from './color-correction-capture.js';
+import type { Layer } from './types.js';
+
+async function prepareDisplay(layers: readonly Layer[], assertCurrent: () => void) {
+  const canvas = makeCanvas();
+  const { width, height } = surfaces.image;
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = context2D(canvas);
+  const rows = Math.max(1, Math.floor(correctionTilePixels / width));
+  for (let y = 0; y < height; y += rows) {
+    assertCurrent();
+    renderCorrectionLayers(ctx, canvas, layers, makeCanvas, { x: 0, y, w: width, h: Math.min(rows, height - y) });
+    if (y + rows < height) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
+  assertCurrent();
+  return canvas;
+}
+
+export async function applyLayerColorCorrection(
+  target: ReturnType<typeof captureCorrectionTarget>,
+  settings: AdvancedCorrectionSettings,
+  enabled: boolean,
+) {
+  target.assertCurrent();
+  const correction = createLayerCorrection(settings, enabled);
+  if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
+  const before = documentState();
+  const layers = model.layers.map((layer) =>
+    layer.id === target.layer.id ? { ...layer, colorCorrection: correction } : layer,
+  );
+  const prepared = await prepareDisplay(layers, target.assertCurrent);
+  target.assertCurrent();
+  model.layers = layers;
+  try {
+    bindActive();
+    publishCorrectionDisplay(prepared);
+  } catch (error) {
+    model.layers = before.layers;
+    bindActive();
+    renderDocument();
+    throw error;
+  }
+  remember(before);
+  renderLayers();
+}
