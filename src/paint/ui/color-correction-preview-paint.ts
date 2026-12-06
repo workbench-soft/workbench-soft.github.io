@@ -1,5 +1,12 @@
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 
+function imageData(pixels: Uint8ClampedArray, width: number, height: number) {
+  const view = pixels.buffer instanceof ArrayBuffer
+    ? new Uint8ClampedArray(pixels.buffer, pixels.byteOffset, pixels.length)
+    : new Uint8ClampedArray(pixels);
+  return new ImageData(view, width, height);
+}
+
 export function paintCorrectionPreview(
   canvas: HTMLCanvasElement,
   source: ColorScopeInput,
@@ -16,7 +23,7 @@ export function paintCorrectionPreview(
   if (!ctx) throw Error('Preview context unavailable.');
   const cut = Math.round((width * split) / 100);
   if (cut > 0)
-    ctx.putImageData(new ImageData(new Uint8ClampedArray(beforePixels), width, height), 0, 0, 0, 0, cut, height);
+    ctx.putImageData(imageData(beforePixels, width, height), 0, 0, 0, 0, cut, height);
   if (cut < width)
-    ctx.putImageData(new ImageData(new Uint8ClampedArray(corrected), width, height), 0, 0, cut, 0, width - cut, height);
+    ctx.putImageData(imageData(corrected, width, height), 0, 0, cut, 0, width - cut, height);
 }
