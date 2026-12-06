@@ -23,8 +23,8 @@ This slice supports a single non-destructive recipe per local active layer.
 Selections and shared rooms are explicitly unsupported until their contracts
 are integrated. Sharing or destructive layer merging with retained corrections
 is blocked rather than silently losing metadata. Composition adjustment,
-multiple ordered records, explicit baking, worker preview rendering, measured
-device performance, professional reference-photo review and collaboration
+multiple ordered records, explicit baking, measured device performance,
+professional reference-photo review and collaboration
 remain required before P25 acceptance. The local scope and eyedropper UI is
 described in [scope and white balance](paint-color-correction-scopes.md).
 
