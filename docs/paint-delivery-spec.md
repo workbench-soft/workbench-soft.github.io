@@ -317,6 +317,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+The [scope and white-balance foundation](paint-color-correction-scopes.md) supplies real pixel histograms, waveform, RGB parade, vectorscope, neutral sample proposals and complete parameter comparisons. P25.1–P25.10 remain unverified as a user workflow.
+
 The [advanced correction engine](paint-color-correction-advanced.md) extends the basic foundation with version-two curves, levels, eight-band HSL and tonal/global grading. Version-one rendering remains compatible; the advanced UI, scopes, persistent integration and quality gates are still required.
 
 The [basic correction engine foundation](paint-color-correction-foundation.md) supplies the versioned parameter, raster, offline Auto, change-summary and draft transaction contracts under P25.2/P25.4/P25.5/P25.7/P25.8. This is an implementation slice, not acceptance evidence. UI, advanced controls, project and shared persistence, measured real-image quality, accessibility and release verification remain open.

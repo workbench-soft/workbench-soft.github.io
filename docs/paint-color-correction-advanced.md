@@ -30,6 +30,9 @@ not a released editing panel or a claim of professional photographic acceptance.
   Version-two values remain editable after returning a non-destructive recipe.
 
 Current constraints: the engine is sRGB-only and synchronous; no claim of
-measured device latency, full managed-color support, advanced panel, scopes,
+measured device latency, full managed-color support, advanced panel, scope presentation,
 project/room storage or real photographic quality. Preview cancellation and
 worker integration are still mandatory. P25.3 and P25.7 remain partial.
+
+See [scopes and white balance](paint-color-correction-scopes.md) for the
+separate exact pixel-analysis and parameter-comparison engine.

@@ -5,6 +5,7 @@ import { basicCorrection, validateCorrectionRecipe } from './color-correction-re
 import { renderColorCorrection } from './color-correction-raster.js';
 import { proposeAutoCorrection } from './color-correction-auto.js';
 import { colorCorrectionChanges } from './color-correction-changes.js';
+import { detailedCorrectionChanges } from './color-correction-detailed-changes.js';
 
 // Captures the immutable source for a preview session. Applying returns a recipe,
 // not a baked raster; the document owner must persist it with a revision check.
@@ -38,6 +39,9 @@ export function createColorCorrectionDraft(
     changes() {
       return colorCorrectionChanges(basicCorrection(baseline), basicCorrection(draft));
     },
+    detailedChanges() {
+      return detailedCorrectionChanges(baseline, draft);
+    },
     edit(next: CorrectionRecipe, actualRevision: string) {
       assertCurrent(actualRevision);
       draft = validateCorrectionRecipe(next);
@@ -45,9 +49,15 @@ export function createColorCorrectionDraft(
     },
     auto(actualRevision: string, locked?: ReadonlySet<CorrectionKey>) {
       assertCurrent(actualRevision);
-      const result = proposeAutoCorrection(original, basicCorrection(draft), locked, coverage);
+      const before = draft;
+      const result = proposeAutoCorrection(original, basicCorrection(before), locked, coverage);
       draft = validateCorrectionRecipe(draft.version === 2 ? { ...draft, values: result.proposed.values } : result.proposed);
-      return { ...result, proposed: validateCorrectionRecipe(draft), changes: colorCorrectionChanges(basicCorrection(baseline), basicCorrection(draft)) };
+      return {
+        ...result,
+        proposed: validateCorrectionRecipe(draft),
+        changes: colorCorrectionChanges(basicCorrection(before), basicCorrection(draft)),
+        detailedChanges: detailedCorrectionChanges(before, draft),
+      };
     },
     preview(actualRevision: string, output?: Uint8ClampedArray) {
       assertCurrent(actualRevision);
