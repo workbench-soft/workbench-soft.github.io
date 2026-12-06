@@ -12,6 +12,10 @@ export type SingleLayerCorrection = BasicLayerCorrection | MaskedLayerCorrection
 export type LayerColorCorrection = SingleLayerCorrection | CorrectionStack;
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
 
+export function hasEnabledCorrection(source?: LayerColorCorrection) {
+  return !!source && (source.version === 3 ? source.records.some((record) => record.enabled) : source.enabled);
+}
+
 export function validateLayerCorrection(
   value: unknown,
   size?: { width: number; height: number },

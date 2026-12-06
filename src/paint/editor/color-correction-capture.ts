@@ -5,7 +5,6 @@ import { input } from './state-input.js';
 import { activeLayer } from './document-state.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { surfaces } from './state-surfaces.js';
-import { correctionRecords } from '../engine/color-correction-stack-ops.js';
 import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.js';
@@ -17,30 +16,7 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const rasterVersion = input.smartImageVersion;
   const selectionVersion = input.selectionVersion;
   const selected = input.selected;
-  const records = correctionRecords(layer.colorCorrection);
-  const mode = options.mode ?? 'edit';
-  const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
-  const originalIndex = options.index ?? records.length - 1;
-  if (
-    !Number.isSafeInteger(index) ||
-    index < 0 ||
-    index > records.length ||
-    (mode === 'edit' && index === records.length && records.length > 0) ||
-    (mode === 'duplicate' &&
-      (!Number.isSafeInteger(originalIndex) || originalIndex < 0 || originalIndex >= records.length))
-  )
-    throw new RangeError('Unknown correction record.');
-  const current = mode === 'duplicate' ? records[originalIndex] : records[index];
-  let mask = current?.mask;
   const source = layer.canvas;
-  const scale = Math.min(1, 512 / Math.max(source.width, source.height));
-  const preview = makeCanvas();
-  preview.width = Math.max(1, Math.round(source.width * scale));
-  preview.height = Math.max(1, Math.round(source.height * scale));
-  const ctx = context2D(preview, { willReadFrequently: true });
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(source, 0, 0, preview.width, preview.height);
-  let pixels = ctx.getImageData(0, 0, preview.width, preview.height).data;
   function assertCurrent() {
     if (
       correctionUnavailable() ||
@@ -55,6 +31,33 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
     )
       throw new Error('Correction target changed.');
   }
+  if (layer.colorCorrection) {
+    await loadCorrectionRenderer();
+    assertCurrent();
+  }
+  const records = layer.colorCorrection ? currentCorrectionRenderer().correctionRecords(layer.colorCorrection) : [];
+  const mode = options.mode ?? 'edit';
+  const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
+  const originalIndex = options.index ?? records.length - 1;
+  if (
+    !Number.isSafeInteger(index) ||
+    index < 0 ||
+    index > records.length ||
+    (mode === 'edit' && index === records.length && records.length > 0) ||
+    (mode === 'duplicate' &&
+      (!Number.isSafeInteger(originalIndex) || originalIndex < 0 || originalIndex >= records.length))
+  )
+    throw new RangeError('Unknown correction record.');
+  const current = mode === 'duplicate' ? records[originalIndex] : records[index];
+  let mask = current?.mask;
+  const scale = Math.min(1, 512 / Math.max(source.width, source.height));
+  const preview = makeCanvas();
+  preview.width = Math.max(1, Math.round(source.width * scale));
+  preview.height = Math.max(1, Math.round(source.height * scale));
+  const ctx = context2D(preview, { willReadFrequently: true });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(source, 0, 0, preview.width, preview.height);
+  let pixels = ctx.getImageData(0, 0, preview.width, preview.height).data;
   if (selected) {
     await loadCorrectionRenderer();
     assertCurrent();
