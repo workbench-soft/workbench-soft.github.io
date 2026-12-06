@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { colorBands, type AdvancedCorrectionSettings, type HslAdjustment } from '../engine/color-correction-advanced-types';
+import {
+  colorBands,
+  type AdvancedCorrectionSettings,
+  type HslAdjustment,
+} from '../engine/color-correction-advanced-types';
 import { defaultAdvancedControls } from '../engine/color-correction-recipe';
 import type { CorrectionCopy } from './color-correction-copy';
 import type { CorrectionEdit } from './color-correction-panel-types';
@@ -27,10 +31,20 @@ export function CorrectionColorMixer({
       <label>
         {copy.band}
         <select value={band} onChange={(event) => setBand(event.currentTarget.value as typeof band)}>
-          {colorBands.map((item) => <option key={item} value={item}>{copy[item]}</option>)}
+          {colorBands.map((item) => (
+            <option key={item} value={item}>
+              {copy[item]}
+            </option>
+          ))}
         </select>
       </label>
-      <CorrectionHslControls value={settings.advanced.mixer[band]} wheel={false} label={copy[band]} copy={copy} commit={commit} />
+      <CorrectionHslControls
+        value={settings.advanced.mixer[band]}
+        wheel={false}
+        label={copy[band]}
+        copy={copy}
+        commit={commit}
+      />
     </CorrectionGroup>
   );
 }

@@ -17,7 +17,9 @@ export function CorrectionCurvePoints({
         const edge = index === 0 || index === points.length - 1;
         return (
           <fieldset key={index} style={{ minWidth: 0 }}>
-            <legend>{copy.point} {index + 1}</legend>
+            <legend>
+              {copy.point} {index + 1}
+            </legend>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {(['x', 'y'] as const).map((key) => (
                 <label key={key} style={{ flex: 1, minWidth: '5rem' }}>

@@ -19,7 +19,9 @@ describe('P25 panel draft model', () => {
     const snapshot = snapshotCorrectionPreview(source);
     source.pixels.fill(0);
     expect(snapshot.pixels[0]).toBe(25);
-    expect(() => snapshotCorrectionPreview({ ...source, width: 513, height: 513, pixels: new Uint8ClampedArray(513 * 513 * 4) })).toThrow();
+    expect(() =>
+      snapshotCorrectionPreview({ ...source, width: 513, height: 513, pixels: new Uint8ClampedArray(513 * 513 * 4) }),
+    ).toThrow();
   });
 
   it('updates ordinary manual controls, reports immediately previous values and preserves locks', () => {
@@ -32,7 +34,13 @@ describe('P25 panel draft model', () => {
     expect(result.proposed.values.exposure).toBeGreaterThan(0);
     expect(result.proposed.values.shadows).toBe(10);
     expect(result.proposed.advanced).toEqual(initial.advanced);
-    expect(result.changes).toContainEqual({ kind: 'number', key: 'exposure', from: -0.5, to: result.proposed.values.exposure, delta: result.proposed.values.exposure + 0.5 });
+    expect(result.changes).toContainEqual({
+      kind: 'number',
+      key: 'exposure',
+      from: -0.5,
+      to: result.proposed.values.exposure,
+      delta: result.proposed.values.exposure + 0.5,
+    });
     expect(renderPanelPreview(source, result.proposed)).toEqual(renderColorCorrection(source.pixels, result.proposed));
     expect(initial.values.exposure).toBe(-0.5);
   });

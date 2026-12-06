@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { gradeZones, type AdvancedCorrectionSettings, type HslAdjustment } from '../engine/color-correction-advanced-types';
+import {
+  gradeZones,
+  type AdvancedCorrectionSettings,
+  type HslAdjustment,
+} from '../engine/color-correction-advanced-types';
 import { defaultAdvancedControls } from '../engine/color-correction-recipe';
 import type { CorrectionCopy } from './color-correction-copy';
 import type { CorrectionEdit } from './color-correction-panel-types';
@@ -29,7 +33,11 @@ export function CorrectionGrading({
       <label>
         {copy.zone}
         <select value={zone} onChange={(event) => setZone(event.currentTarget.value as typeof zone)}>
-          {gradeZones.map((item) => <option key={item} value={item}>{copy[item]}</option>)}
+          {gradeZones.map((item) => (
+            <option key={item} value={item}>
+              {copy[item]}
+            </option>
+          ))}
         </select>
       </label>
       <CorrectionHslControls value={advanced.grading[zone]} wheel label={copy[zone]} copy={copy} commit={commit} />

@@ -17,7 +17,11 @@ export function CorrectionPreview({
   const [split, setSplit] = useState(0);
   const [error, setError] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const cache = useRef<{ settings: AdvancedCorrectionSettings; source: ColorScopeInput; pixels: Uint8ClampedArray } | null>(null);
+  const cache = useRef<{
+    settings: AdvancedCorrectionSettings;
+    source: ColorScopeInput;
+    pixels: Uint8ClampedArray;
+  } | null>(null);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (!canvas.current) return;
@@ -43,12 +47,23 @@ export function CorrectionPreview({
         style={{ width: '100%', maxHeight: '40vh', objectFit: 'contain', background: '#202020', borderRadius: 8 }}
       />
       <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" aria-pressed={split === 100} onClick={() => setSplit(100)}>{copy.before}</button>
-        <button type="button" aria-pressed={split === 0} onClick={() => setSplit(0)}>{copy.after}</button>
+        <button type="button" aria-pressed={split === 100} onClick={() => setSplit(100)}>
+          {copy.before}
+        </button>
+        <button type="button" aria-pressed={split === 0} onClick={() => setSplit(0)}>
+          {copy.after}
+        </button>
       </div>
       <label>
         {copy.split}
-        <input type="range" min={0} max={100} value={split} onChange={(event) => setSplit(event.currentTarget.valueAsNumber)} style={{ width: '100%' }} />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={split}
+          onChange={(event) => setSplit(event.currentTarget.valueAsNumber)}
+          style={{ width: '100%' }}
+        />
       </label>
       {error && <p role="alert">{copy.previewError}</p>}
     </section>

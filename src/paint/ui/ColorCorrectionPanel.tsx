@@ -50,14 +50,24 @@ export function ColorCorrectionPanel({
             event.preventDefault();
             trigger.current?.focus({ preventScroll: true });
           }}
-          onEscapeKeyDown={(event) => { if (pending.current) event.preventDefault(); }}
+          onEscapeKeyDown={(event) => {
+            if (pending.current) event.preventDefault();
+          }}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
           <Dialog.Title>{copy.title}</Dialog.Title>
           <Dialog.Description className="guide">{copy.description}</Dialog.Description>
-          <p className="guide">{copy.target}: {session.target}</p>
+          <p className="guide">
+            {copy.target}: {session.target}
+          </p>
           <fieldset disabled={busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 16 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+                gap: 16,
+              }}
+            >
               <CorrectionPreview source={model.source} settings={model.settings} copy={copy} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
@@ -65,9 +75,15 @@ export function ColorCorrectionPanel({
           {error && <p role="alert">{copy.error}</p>}
           {busy && <p role="status">{copy.applying}</p>}
           <div className="dialog-actions">
-            <button type="button" disabled={busy} onClick={model.reset}>{copy.reset}</button>
-            <button type="button" disabled={busy} onClick={cancel}>{copy.cancel}</button>
-            <button type="button" disabled={busy || !model.changes.length} onClick={() => void apply()}>{copy.apply}</button>
+            <button type="button" disabled={busy} onClick={model.reset}>
+              {copy.reset}
+            </button>
+            <button type="button" disabled={busy} onClick={cancel}>
+              {copy.cancel}
+            </button>
+            <button type="button" disabled={busy || !model.changes.length} onClick={() => void apply()}>
+              {copy.apply}
+            </button>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

@@ -2,7 +2,10 @@ import type { DetailedCorrectionChange } from '../engine/color-correction-detail
 import type { CorrectionCopy, CorrectionLabel } from './color-correction-copy';
 
 function label(copy: CorrectionCopy, key: string) {
-  return key.split('.').map((part) => copy[part as CorrectionLabel] ?? part).join(' / ');
+  return key
+    .split('.')
+    .map((part) => copy[part as CorrectionLabel] ?? part)
+    .join(' / ');
 }
 
 function signed(value: number) {
@@ -20,7 +23,9 @@ export function CorrectionChanges({
 }) {
   return (
     <details>
-      <summary>{title} ({changes.length})</summary>
+      <summary>
+        {title} ({changes.length})
+      </summary>
       {!changes.length ? (
         <p className="guide">{copy.none}</p>
       ) : (
@@ -30,7 +35,9 @@ export function CorrectionChanges({
               <dt>{label(copy, change.key)}</dt>
               <dd style={{ marginInlineStart: 0, overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums' }}>
                 {change.kind === 'number' ? (
-                  <>{copy.before}: {change.from} · {copy.after}: {change.to} ({signed(change.delta)})</>
+                  <>
+                    {copy.before}: {change.from} · {copy.after}: {change.to} ({signed(change.delta)})
+                  </>
                 ) : (
                   <>
                     {copy.before}: {change.from.map((point) => '(' + point.x + ', ' + point.y + ')').join(' ')}
