@@ -6,6 +6,7 @@ import { el } from './dom.ts';
 import { readSaveStatus, rememberSaveStatus } from './save-status-state.ts';
 import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
+import { refreshInventory } from './inventory-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { forgetGroupCopies } from './group-action-result.ts';
 import { forgetLocalGroupCopies } from './local-group-result.ts';
@@ -24,6 +25,7 @@ export function showSaveStatus(s: EditorState, status: Status) {
   updateHistory(s);
   updateSelectionActions(s);
   updatePartActions(s);
+  refreshInventory(s);
   updateArrangement(s);
   updateConnectionControls(s);
   updateLinkPicker(s);
