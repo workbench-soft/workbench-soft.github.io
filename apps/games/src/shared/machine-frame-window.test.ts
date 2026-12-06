@@ -12,8 +12,8 @@ function socket(negotiated: boolean, viewer = false) {
     ...(viewer ? { member: { participantId: 'viewer', role: 'viewer' as const } } : {}),
     ...(negotiated ? { frameWindow: { sent: 0, acknowledged: 0 } } : {}),
   };
-  const send = vi.fn();
-  const close = vi.fn();
+  const send = vi.fn<(value: string) => void>();
+  const close = vi.fn<(code: number, reason: string) => void>();
   const ws = {
     readyState: 1,
     send,
@@ -46,12 +46,14 @@ describe('Kinetic per-connection frame credits', () => {
     const peers = new MachinePeers(ctx);
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
+      const ackResults: unknown[] = [];
       for (let count = 1; count <= 40; count++) {
         const room = count === 32 ? new MachinePeers(ctx) : peers;
         room.broadcast({ t: 'frame', live: [] });
         if (count % 4 === 0)
-          expect(room.parse(healthy.ws, JSON.stringify({ t: 'frame-ack', count }))).toBeUndefined();
+          ackResults.push(room.parse(healthy.ws, JSON.stringify({ t: 'frame-ack', count })));
       }
+      expect(ackResults).toEqual(Array.from({ length: 10 }, () => undefined));
       expect(stalled.send).toHaveBeenCalledTimes(30);
       expect(stalled.close).toHaveBeenCalledExactlyOnceWith(1013, 'Frame acknowledgement stalled');
       expect(stalled.state().revoked).toBe(true);
