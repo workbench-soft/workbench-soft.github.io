@@ -1,6 +1,6 @@
 import { createLayerCorrection } from './color-correction-layer.js';
 import type { LayerColorCorrection } from './color-correction-layer.js';
-import { createCorrectionRecord, legacyCorrectionId } from './color-correction-stack.js';
+import { createCorrectionRecord, legacyCorrectionId, maxCorrectionRecords } from './color-correction-stack.js';
 import type { CorrectionRecord } from './color-correction-stack.js';
 import type { AdvancedCorrectionSettings } from './color-correction-advanced-types.js';
 import type { CorrectionMask } from './color-correction-mask.js';
@@ -17,7 +17,7 @@ export function correctionRecords(source?: LayerColorCorrection): readonly Corre
 }
 
 export function hasEnabledCorrection(source?: LayerColorCorrection) {
-  return correctionRecords(source).some((record) => record.enabled);
+  return !!source && (source.version === 3 ? source.records.some((record) => record.enabled) : source.enabled);
 }
 
 export function upsertCorrectionRecord(
@@ -35,7 +35,7 @@ export function upsertCorrectionRecord(
     if (!before || !next || index < records.length) return next;
   }
   if (!next) return index === records.length ? before : removeCorrectionRecord(before, index);
-  if (index === records.length && records.length >= 8) throw new RangeError('Correction stack is full.');
+  if (index === records.length && records.length >= maxCorrectionRecords) throw new RangeError('Correction stack is full.');
   const record = createCorrectionRecord(next.recipe, enabled, next.version === 2 ? next.mask : undefined);
   const updated = records.slice();
   if (index < updated.length) updated[index] = { ...record, id: updated[index]!.id };
@@ -55,7 +55,7 @@ export function removeCorrectionRecord(source: LayerColorCorrection | undefined,
 export function reorderCorrectionRecord(source: LayerColorCorrection | undefined, index: number, direction: -1 | 1) {
   const records = correctionRecords(source);
   const target = index + direction;
-  if (source?.version !== 3 || target < 0 || target >= records.length)
+  if (source?.version !== 3 || !Number.isSafeInteger(index) || ![-1, 1].includes(direction) || target < 0 || target >= records.length)
     throw new RangeError('Correction record cannot be reordered.');
   const updated = records.slice();
   [updated[index]!, updated[target]!] = [updated[target]!, updated[index]!];

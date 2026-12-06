@@ -20,7 +20,7 @@ export function validateCorrectionRecord(
 ): CorrectionRecord {
   const plain = correctionFields(value, ['id', 'enabled', 'recipe']);
   const masked = correctionFields(value, ['id', 'enabled', 'recipe', 'mask']);
-  if ((!plain && !masked) || !/^[a-f0-9]{32}$/.test(String(value.id)) || typeof value.enabled !== 'boolean')
+  if ((!plain && !masked) || (typeof value.id !== 'string' || !/^[a-f0-9]{32}$/.test(value.id)) || typeof value.enabled !== 'boolean')
     throw new TypeError('Invalid color correction record.');
   const recipe = upgradeCorrection(value.recipe);
   return masked
