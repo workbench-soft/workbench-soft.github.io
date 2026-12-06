@@ -82,7 +82,9 @@ describe('Paint project load isolation', () => {
     expect(ports.setDraftId).toHaveBeenCalledWith('draft');
     expect(ports.checkpoint).toHaveBeenCalledWith(loaded.current, loaded.past, loaded.next);
     expect(ports.say).toHaveBeenCalledWith('Recent project opened with its edit history.');
-    expect(ports.status).toHaveBeenLastCalledWith('Project opened, but Recent could not refresh. Open Recent to retry.');
+    expect(ports.status).toHaveBeenLastCalledWith(
+      'Project opened, but Recent could not refresh. Open Recent to retry.',
+    );
     expect(calls.slice(-2)).toEqual(['loading:false', 'schedule']);
   });
 });
