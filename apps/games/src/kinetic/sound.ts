@@ -1,93 +1,89 @@
-import { browserStorage } from './library-preferences.ts';
-import { normalizeVolume, readVolume, saveVolume } from './sound-preferences.ts';
+import { SoundPreferenceStore } from './sound-preference-store.ts';
+import { SoundPlayback } from './sound-playback.ts';
+import { playSoundFrame } from './sound-playback-frame.ts';
+import type { SoundChannel } from './sound-settings.ts';
+import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 
 export class SoundEffects {
-  enabled = false;
-  volume = readVolume(browserStorage());
-  private context?: AudioContext;
-  private last = -1;
-  private output?: GainNode;
+  private readonly settings = new SoundPreferenceStore();
+  readonly preferences = this.settings.values;
+  private readonly playback = new SoundPlayback(this.preferences, () => this.notify());
+  private readonly listeners = new Set<() => void>();
+  private snapshot = '';
 
-  constructor() {
-    try {
-      this.enabled = localStorage.getItem('kinetic-sound') === 'on';
-    } catch {
-      /* Storage is optional. */
-    }
+  get enabled() {
+    return this.preferences.enabled;
   }
-
+  get volume() {
+    return this.preferences.master;
+  }
+  get saved() {
+    return this.settings.saved;
+  }
+  get available() {
+    return this.playback.conditions.available;
+  }
+  get status() {
+    return this.playback.status;
+  }
+  get needsEffects() {
+    return this.playback.needsEffects;
+  }
+  subscribe(listener: () => void) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
   toggle() {
-    this.enabled = !this.enabled;
-    try {
-      localStorage.setItem('kinetic-sound', this.enabled ? 'on' : 'off');
-    } catch {
-      /* Storage is optional. */
-    }
-    if (this.enabled) this.unlock();
-    else if (this.output && this.context) this.output.gain.setValueAtTime(0, this.context.currentTime);
+    this.settings.set('enabled', !this.enabled);
+    this.playback.apply();
+    if (this.enabled) this.retry();
   }
-
   setVolume(value: number) {
-    this.volume = normalizeVolume(value);
-    saveVolume(browserStorage(), this.volume);
-    if (this.enabled && this.output && this.context)
-      this.output.gain.setValueAtTime((0.16 * this.volume) / 100, this.context.currentTime);
+    this.setLevel('master', value);
   }
-
+  setLevel(channel: SoundChannel, value: number) {
+    if (this.settings.set(channel, value)) this.playback.apply();
+  }
   unlock() {
-    if (!this.enabled || !('AudioContext' in window)) return;
-    try {
-      if (!this.context) {
-        this.context = new AudioContext();
-        this.output = this.context.createGain();
-        this.output.connect(this.context.destination);
-      }
-      this.output?.gain.setValueAtTime((0.16 * this.volume) / 100, this.context.currentTime);
-      if (this.context.state === 'suspended') void this.context.resume().catch(() => {});
-    } catch {
-      /* Audio must never prevent editing. */
-    }
+    this.playback.unlock();
   }
-
+  retry() {
+    this.playback.unlock(true);
+  }
+  preview() {
+    this.playback.preview();
+  }
+  sync(connected: boolean, running: boolean) {
+    this.playback.sync(connected, running);
+  }
+  setForeground(visible: boolean) {
+    this.playback.setForeground(visible);
+  }
+  frame(audio: MachineSoundFrame | undefined, impact = 0, signalChanged = false) {
+    const engine = this.playback.engine;
+    if (!engine || !this.playback.needsFrame) return;
+    if (this.needsEffects) playSoundFrame(engine, audio, impact, signalChanged);
+    else engine.setLoops([]);
+  }
   impact(level: number) {
-    const ctx = this.context;
-    if (
-      !this.enabled ||
-      !ctx ||
-      ctx.state !== 'running' ||
-      !Number.isFinite(level) ||
-      level <= 0 ||
-      ctx.currentTime - this.last < 0.08
-    )
-      return;
-    this.last = ctx.currentTime;
-    const amount = Math.min(1, level);
-    this.tone(110 + amount * 130, 0.055 + amount * 0.08, amount * 0.7, 0, 'triangle');
+    if (this.needsEffects) this.playback.engine?.impact({ id: 'legacy-impact', material: 'metal', level });
   }
-
+  effect(kind: 'click' | 'signal' | 'victory') {
+    this.playback.effect(kind);
+  }
   victory() {
-    if (!this.enabled) return;
-    for (const [i, frequency] of [392, 494, 587, 784].entries()) this.tone(frequency, 0.24, 0.23, i * 0.09, 'sine');
+    this.effect('victory');
   }
-
-  private tone(frequency: number, duration: number, volume: number, delay: number, type: OscillatorType) {
-    const ctx = this.context;
-    if (!ctx || ctx.state !== 'running' || !this.output) return;
-    const start = ctx.currentTime + delay;
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-    oscillator.type = type;
-    oscillator.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.002, volume), start + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-    oscillator.connect(gain);
-    gain.connect(this.output);
-    oscillator.start(start);
-    oscillator.stop(start + duration);
-    oscillator.addEventListener('ended', () => {
-      oscillator.disconnect();
-      gain.disconnect();
-    });
+  private notify() {
+    const value = `${this.status}:${this.saved}:${this.enabled}:${this.volume}:${this.preferences.effects}:${this.preferences.music}`;
+    if (value === this.snapshot) return;
+    this.snapshot = value;
+    for (const listener of this.listeners) listener();
+  }
+  dispose() {
+    this.listeners.clear();
+    this.playback.dispose();
   }
 }

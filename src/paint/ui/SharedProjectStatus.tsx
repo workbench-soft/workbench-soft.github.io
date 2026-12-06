@@ -2,6 +2,7 @@ import { useRef, useSyncExternalStore } from 'react';
 import { getEditorStatus } from '../collaboration/editor-status';
 import { editorConnectionLabel } from '../collaboration/editor-status-model';
 import { SharedProjectPanel } from './SharedProjectPanel';
+import { SharedParticipants } from './SharedParticipants';
 
 export function SharedProjectStatus({ target }: { target: EventTarget }) {
   const port = getEditorStatus(target);
@@ -25,7 +26,7 @@ export function SharedProjectStatus({ target }: { target: EventTarget }) {
           Shared · {editorConnectionLabel(state)}
         </span>
       </summary>
-      <SharedProjectPanel state={state} port={port} />
+      <SharedProjectPanel state={state} port={port} participants={<SharedParticipants target={target} />} />
     </details>
   );
 }

@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/image-import.ts. Do not edit directly.
 import { fitImportedLayer, canRetainImportedSource } from './import-geometry.js';
-
 export async function importImageFile(file, asLayer, ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();

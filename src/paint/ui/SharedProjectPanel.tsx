@@ -1,9 +1,18 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { editorSaveMessage, editorStatusErrors, needsLeaveConfirmation } from '../collaboration/editor-status-model';
 import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/editor-status-types';
+import { useSharedConfirmation } from './use-shared-confirmation';
 
-export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
-  const [confirming, setConfirming] = useState(false);
+export function SharedProjectPanel({
+  state,
+  port,
+  participants,
+}: {
+  state: EditorStatusSnapshot;
+  port: EditorStatusPort;
+  participants?: ReactNode;
+}) {
+  const { confirming, trigger, cancel, change } = useSharedConfirmation();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   async function run(action: () => unknown) {
@@ -18,7 +27,7 @@ export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapsho
     }
   }
   function leave() {
-    if (needsLeaveConfirmation(state)) setConfirming(true);
+    if (needsLeaveConfirmation(state)) change(true);
     else void run(port.leave);
   }
   return (
@@ -32,9 +41,10 @@ export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapsho
         {state.localReady ? 'Local shared-project storage is ready.' : 'Local shared-project storage is not confirmed.'}
       </p>
       {state.error && <p role="alert">{editorStatusErrors[state.error]}</p>}
+      {participants}
       {state.role === 'viewer' && <p>You can view and export this project. Drawing and changes are disabled.</p>}
       {state.role !== 'viewer' && (
-        <p>Shared drawing supports brushes, pencil, eraser, shapes and fill. Other editing tools are unavailable.</p>
+        <p>Completed artwork changes are shared. If a tool is unavailable for this project, Paint explains why.</p>
       )}
       <p>Leaving returns to your previous local project. Export a copy to keep the shared artwork.</p>
       {failed && <p role="alert">The action could not finish. Complete the current edit and try again.</p>}
@@ -57,12 +67,12 @@ export function SharedProjectPanel({ state, port }: { state: EditorStatusSnapsho
             >
               Leave anyway
             </button>
-            <button type="button" disabled={busy} onClick={() => setConfirming(false)}>
+            <button type="button" ref={cancel} disabled={busy} onClick={() => change(false)}>
               Keep editing
             </button>
           </>
         ) : (
-          <button type="button" disabled={busy} onClick={leave}>
+          <button type="button" ref={trigger} disabled={busy} onClick={leave}>
             Leave shared project
           </button>
         )}

@@ -5,25 +5,24 @@ import type { EditorState } from './state.ts';
 import { selectionIds, type SelectionState } from './selection-state.ts';
 import { supportsGroupEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { canEditScene } from './scene-edit-guard.ts';
 
 type GroupState = SelectionState &
   Pick<EditorState, 'design' | 'connected' | 'running' | 'member'> &
-  Partial<Pick<EditorState, 'phase' | 'revision'>>;
+  Partial<Pick<EditorState, 'phase' | 'revision' | 'localSend'>>;
 
 export function selectedBases(s: GroupState): Part[] {
   const ids = selectionIds(s);
-  const parts = ids.map((id) => s.design.parts.find((part) => part.id === id));
+  const current = new Map(s.design.parts.map((part) => [part.id, part]));
+  const parts = ids.map((id) => current.get(id));
   return parts.every((part): part is Part => !!part && !locked(part.id)) ? parts.map((part) => ({ ...part })) : [];
 }
 
 export function groupMoveAvailable(s: GroupState): boolean {
   return (
-    s.connected &&
-    !s.running &&
+    canEditScene(s) &&
     s.phase === 'edit' &&
-    !!s.member &&
-    s.member.role !== 'viewer' &&
-    supportsGroupEdits(s.revision) &&
+    (!!s.localSend || (!!s.member && supportsGroupEdits(s.revision))) &&
     selectedBases(s).length > 0
   );
 }

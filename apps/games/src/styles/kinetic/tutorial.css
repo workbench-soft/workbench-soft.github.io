@@ -1,0 +1,67 @@
+#tutorial-root {
+  display: contents;
+}
+body:has(#tutorial-guide) {
+  grid-template-rows: 64px auto minmax(0, 1fr) 28px;
+}
+.tutorial-dialog {
+  width: min(600px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #71889b;
+  border-radius: 20px;
+  background: #17232f;
+  color: #edf1f7;
+  padding: clamp(16px, 4vw, 28px);
+  box-shadow: 0 24px 80px #0008;
+}
+.tutorial-dialog::backdrop {
+  background: #050d19bb;
+}
+.tutorial-dialog-head,
+.tutorial-preferences,
+.tutorial-welcome-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tutorial-dialog h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.1;
+  margin-top: 20px;
+}
+.tutorial-dialog p {
+  font-size: 14px;
+}
+.tutorial-dialog button,
+.tutorial-dialog select,
+.tutorial-guide button {
+  min-height: 44px;
+}
+.tutorial-dialog button {
+  white-space: normal;
+}
+.tutorial-preferences label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.tutorial-preferences select {
+  min-width: 130px;
+}
+.tutorial-welcome-actions {
+  justify-content: flex-start;
+}
+.tutorial-dialog .tutorial-control-note {
+  font-size: 12px;
+}
+.tutorial-highlight {
+  outline: 3px solid #f6b85b;
+  outline-offset: 3px;
+}
+.tutorial-highlight:focus-visible {
+  outline-color: #a9f3ba;
+}

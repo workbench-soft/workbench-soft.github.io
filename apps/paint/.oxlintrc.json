@@ -1,0 +1,6 @@
+{
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error" },
+  "env": { "worker": true, "node": true, "es2024": true },
+  "ignorePatterns": ["dist/**", "node_modules/**"]
+}

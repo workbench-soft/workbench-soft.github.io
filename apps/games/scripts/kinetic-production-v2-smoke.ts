@@ -5,6 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { v2FailureEvidence, v2Step } from './kinetic-v2-smoke-evidence.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 // Fixed production origin and fresh contexts: never consume an existing user room/profile.
 const origin = 'https://games.workbench-soft.com';
@@ -40,6 +41,7 @@ try {
   }
   assert.equal((await a.goto(origin + '/games/kinetic/'))?.status(), 200);
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
   assert.match(new URL(a.url()).searchParams.get('room') ?? '', /^[a-f0-9]{24}$/);
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');

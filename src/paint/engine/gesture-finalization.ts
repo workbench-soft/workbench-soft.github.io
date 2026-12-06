@@ -1,5 +1,5 @@
 type Bounds = { x: number; y: number; w: number; h: number };
-type Gesture<S> = { documentBefore: S };
+type Gesture<S> = { documentBefore?: S };
 type Ports<S, G extends Gesture<S>> = {
   applySelection(gesture: G): void;
   restore(state: S): void;
@@ -21,8 +21,10 @@ export function finishDrawingGesture<S, G extends Gesture<S>>(
     if (!cancel) ports.applySelection(gesture);
     else ports.renderOverlay();
   } else if (cancel) {
+    if (gesture.documentBefore === undefined) throw new Error('Drawing requires an original document.');
     ports.restore(gesture.documentBefore);
   } else {
+    if (gesture.documentBefore === undefined) throw new Error('Drawing requires an original document.');
     ports.remember(gesture.documentBefore);
     ports.renderLayers();
     ports.publish(gesture);

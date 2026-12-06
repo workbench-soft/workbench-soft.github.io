@@ -1,16 +1,27 @@
 import type * as Y from 'yjs';
 import type { captureSharedEditorDocument } from './editor-connection-snapshot';
+import type { SharedLayer } from './layer-metadata';
+import { compatibleSharedLayers } from './editor-layer-snapshot';
 
 export function watchSharedEditor(
   doc: Y.Doc,
   initial: ReturnType<typeof captureSharedEditorDocument>,
   freeze: (error: unknown) => void,
   refresh: () => void,
+  projectLayers?: (layers: readonly SharedLayer[]) => void,
 ) {
+  let signature = initial.signature;
   const stopMetadata = initial.metadata.subscribe(() => {
     try {
-      if (JSON.stringify(initial.metadata.snapshot()) !== initial.signature)
-        freeze(new Error('Shared document structure changed. Export your work or leave and rejoin.'));
+      const snapshot = initial.metadata.snapshot();
+      const next = JSON.stringify(snapshot);
+      if (next === signature) return;
+      if (!projectLayers) freeze(new Error('Shared document structure changed. Export your work or leave and rejoin.'));
+      else {
+        const layers = compatibleSharedLayers(initial.document, snapshot);
+        signature = next;
+        projectLayers(layers);
+      }
     } catch (error) {
       freeze(error);
     }

@@ -5,12 +5,19 @@ import { canAddPart } from './machine-inventory.ts';
 import { makeConnection } from './machine-wires.ts';
 import { matchesEditBase } from './machine-edit-base.ts';
 import { applyTranslateParts, TRANSLATE_PARTS } from './machine-translate.ts';
+import { applyInsertFragment } from './machine-fragment-apply.ts';
+import { INSERT_FRAGMENT } from './machine-fragment-command.ts';
+import { applyGroupAction, isGroupActionType } from './machine-group-actions.ts';
+import { ARRANGE_PARTS, type ArrangeOperation } from './machine-arrange-command.ts';
+import { applyArrangement } from './machine-arrange-apply.ts';
 
 export type Command = {
   t: string;
   part?: Part;
   base?: Part;
   bases?: Part[];
+  fragment?: Blueprint;
+  ids?: string[];
   dx?: number;
   dy?: number;
   id?: string;
@@ -23,6 +30,7 @@ export type Command = {
   runId?: string;
   switchRevision?: number;
   on?: boolean;
+  operation?: ArrangeOperation;
 };
 
 // Pure game rules apart from the supplied link-id factory; no Worker or WebSocket dependency.
@@ -32,7 +40,10 @@ export function applyEdit(
   msg: Command,
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
+  if (msg.t === ARRANGE_PARTS) return applyArrangement(design, level, msg);
+  if (isGroupActionType(msg.t)) return applyGroupAction(design, level, msg, makeId);
   if (msg.t === TRANSLATE_PARTS) return applyTranslateParts(design, level, msg);
+  if (msg.t === INSERT_FRAGMENT) return applyInsertFragment(design, level, msg);
   const parts = design.parts;
   const links = design.links;
   let changed = false;

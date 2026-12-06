@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import { campaignSmoke } from './kinetic-campaign-smoke.ts';
 import { productionCampaignCatalogue, productionCampaignHints } from './kinetic-production-campaign-checks.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 // Never accept an existing room URL, browser profile, or alternate production origin.
 const origin = 'https://games.workbench-soft.com';
@@ -50,6 +51,7 @@ try {
   }
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
   assert.ok(new URL(a.url()).searchParams.get('room'), 'A fresh isolated public workshop was created');
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');

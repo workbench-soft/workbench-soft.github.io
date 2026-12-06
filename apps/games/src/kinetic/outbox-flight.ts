@@ -1,7 +1,8 @@
 import { EDIT_PROTOCOL, parseEditEnvelope, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
 import { pendingEdit, matchesResult, recoveryAction } from './outbox-recovery.ts';
 import type { PendingEdit } from './outbox-record.ts';
-import { supportsGroupEdits, type SnapshotRevision } from './revision-sync.ts';
+import type { SnapshotRevision } from './revision-sync.ts';
+import { editCapability } from './edit-capability.ts';
 
 export type Receipt = EditAck | EditReject;
 export type Revision = SnapshotRevision;
@@ -27,7 +28,8 @@ export class EditFlight {
 
   create(edit: object, commandId: string): PendingEdit | undefined {
     if (this.pending || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
-    if ('t' in edit && edit.t === 'translate-parts' && !supportsGroupEdits(this.revision)) return;
+    const capability = editCapability(edit);
+    if (capability && !this.revision.editCapabilities?.includes(capability)) return;
     const command = parseEditEnvelope({
       t: 'edit-command',
       v: EDIT_PROTOCOL,

@@ -12,6 +12,6 @@ export function updateInventory(s: EditorState, onSelect: (kind: Kind) => void) 
   const canEdit = s.connected && !s.running && s.member?.role !== 'viewer';
   const key = JSON.stringify([rows, canEdit, s.placement]);
   if (rendered.get(s) === key) return;
-  render(h(PartsGrid, { rows, canEdit, selected: s.placement, onSelect }), el('parts-library'));
+  render(h(PartsGrid, { room: s.room, rows, canEdit, selected: s.placement, onSelect }), el('parts-library'));
   rendered.set(s, key);
 }

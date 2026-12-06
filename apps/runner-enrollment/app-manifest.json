@@ -1,0 +1,11 @@
+{
+  "name": "Workbench Soft Runner Enrollment",
+  "description": "Allows active Workbench Soft members to enroll trusted CI computers.",
+  "url": "https://workbench-soft.com/runners/",
+  "callback_urls": ["https://runners.workbench-soft.com/oauth/callback"],
+  "hook_attributes": { "url": "https://runners.workbench-soft.com/webhook", "active": false },
+  "public": false,
+  "default_permissions": { "members": "read", "organization_self_hosted_runners": "write" },
+  "default_events": [],
+  "request_oauth_on_install": false
+}

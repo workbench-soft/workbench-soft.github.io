@@ -2,7 +2,7 @@ import type { TextMetadata } from './text-lifecycle.js';
 
 type Point = { x: number; y: number };
 type Settings = {
-  message: string;
+  message(): string;
   font(): string;
   color(): string;
   size(): number;
@@ -15,14 +15,13 @@ type Ports = {
   focusText(): void;
   validText(metadata: TextMetadata): boolean;
   layerRoom(): boolean;
-  commit(metadata: TextMetadata, name: string, opacity: () => number): void;
-  clearMask(): void;
+  commit(metadata: TextMetadata, name: string, opacity: () => number): boolean;
   say(message: string): void;
 };
 
 export function placeEditableText(point: Point, settings: Settings, ports: Ports) {
   if (ports.blocked()) return;
-  const message = settings.message;
+  const message = settings.message();
   if (!message.trim()) {
     ports.focusText();
     ports.say('Type text in the properties panel first.');
@@ -40,8 +39,12 @@ export function placeEditableText(point: Point, settings: Settings, ports: Ports
     bold: settings.bold(),
     italic: settings.italic(),
   };
-  if (!ports.validText(metadata) || !ports.layerRoom()) return;
-  ports.commit(metadata, message.trim().slice(0, 40), settings.opacity);
-  ports.clearMask();
-  ports.say('Editable text layer created.');
+  if (!ports.validText(metadata)) {
+    ports.say('Invalid text or font size.');
+    return;
+  }
+  if (!ports.layerRoom()) return;
+  if (ports.commit(metadata, message.trim().slice(0, 40), settings.opacity)) {
+    ports.say('Editable text layer created.');
+  }
 }

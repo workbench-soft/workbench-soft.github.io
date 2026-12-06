@@ -2,6 +2,10 @@ import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
+import type { HistoryView } from '../shared/machine-history-command.ts';
+import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-control-command.ts';
+import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
+import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -11,6 +15,11 @@ export type Incoming =
       roomCompleted?: number;
       editProtocol?: number;
       editCapabilities?: readonly string[];
+      history?: HistoryView;
+      runProtocol?: number;
+      runCapabilities?: readonly string[];
+      runControl?: RunControlView;
+      inspectionProtocol?: number;
       design: Blueprint;
       live: Body[];
       running: boolean;
@@ -23,11 +32,40 @@ export type Incoming =
       progress?: number[];
       signals?: string[];
     }
-  | { t: 'frame'; live: Pose[]; progress?: number[]; signals?: string[]; impact?: number }
+  | {
+      t: 'frame';
+      live: Pose[];
+      progress?: number[];
+      signals?: string[];
+      impact?: number;
+      audio?: MachineSoundFrame;
+      runId?: string;
+      tick?: number;
+      controlRev?: number;
+      frame?: number;
+      elapsedMs?: number;
+    }
+  | {
+      t: 'run-state';
+      rev: number;
+      runControl: RunControlView;
+      runId?: string;
+      switchRevision: number;
+      running: boolean;
+      phase: MachinePhase;
+      won: boolean;
+      progress: number[];
+      signals: string[];
+    }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }
   | { t: 'leave'; id: string }
-  | { t: 'welcome'; id: string; member?: Participant }
+  | { t: 'welcome'; id: string; member?: Participant; frameAck?: boolean }
   | EditAck
-  | EditReject;
+  | EditReject
+  | RunAck
+  | RunReject
+  | InspectionFrame
+  | { t: 'inspection-error'; v: 1; requestId: string; message: string }
+  | { t: 'replay-result'; v: 1; requestId: string; document: unknown };

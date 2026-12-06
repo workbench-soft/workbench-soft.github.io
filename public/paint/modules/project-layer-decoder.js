@@ -6,6 +6,7 @@ export async function decodeProjectLayers(p, pixels, ports) {
     ports.validateLayer(m);
     ports.validateSource(m.originalRaster, width, height);
   }
+  for (const m of p.layers) await ports.validateImages(m, width, height);
   const layers = [];
   for (const m of p.layers) {
     const key = ports.recovery && Number.isInteger(m.pixelId) ? m.pixelId : null;

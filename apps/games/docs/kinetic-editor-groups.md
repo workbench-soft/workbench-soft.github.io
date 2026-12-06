@@ -5,9 +5,11 @@
 This U03 slice adds local multi-selection and one authoritative operation for
 moving selected parts together. It covers Shift selection, box selection,
 keyboard and touch alternatives, drag cancellation, shared-room conflicts and
-durable recovery. W07 remains partial; group duplication/deletion, clipboard,
-alignment, author-safe history and the remaining simulation tools are separate
-slices.
+durable recovery. [Group duplication and deletion](kinetic-editor-group-actions.md)
+and [author-specific Undo/Redo](kinetic-editor-history.md) build on this selection.
+[Atomic arrangement and rigid rotation](kinetic-editor-arrange.md) extend these
+controls. W07 remains partial for remaining endpoint and simulation tools and
+the complete project/device acceptance gates.
 
 ## Selecting parts
 
@@ -61,8 +63,11 @@ simulation before moving a group. Read-only selection remains available through
 the Inspector. Disabled movement controls explain the applicable restriction.
 
 Properties, signals and pose outputs describe the primary part. Precise numeric
-editing, rotation, duplicate, delete, settings and connection mutations require
-a single selected part in this slice. Their handlers recheck current selection,
+editing, settings and connection mutations require a single selected part.
+The Arrange selection panel provides atomic alignment, distribution and rigid
+group rotation; R and Shift+R rotate a group together. Duplicate and Delete
+operate on the entire group through the
+[group-action controls](kinetic-editor-group-actions.md). Handlers recheck current selection,
 so keyboard shortcuts or stale callbacks cannot silently mutate only the primary
 member of a group. Choosing the Link tool returns to the primary part; the
 existing single-picker workflow for choosing a second connection endpoint remains
@@ -130,7 +135,7 @@ payloads consume the existing edit quota before parsing; viewer and over-limit
 requests reject early, and valid large groups are charged once.
 
 Snapshots continue to advertise `editProtocol: 1` and add
-`editCapabilities: ["translate-parts"]`. New clients require that capability for
+`editCapabilities` containing `"translate-parts"`. New clients require that capability for
 group submission and replay. A pending group command remains saved while the
 capability is unavailable. Recovery resends the exact original envelope without
 rebasing it; a lost acknowledgement returns the original receipt without moving

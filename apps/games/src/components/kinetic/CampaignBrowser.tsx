@@ -34,13 +34,20 @@ export function CampaignBrowser(props: Props) {
         type="button"
         id="campaign-open"
         aria-haspopup="dialog"
+        aria-label="Campaign map"
+        title="Campaign map"
         onClick={() => {
           setOpened(true);
           props.onRefresh();
           dialog.current?.showModal();
         }}
       >
-        Campaign
+        <span class="expanded-header-label" aria-hidden="true">
+          Campaign
+        </span>
+        <span class="compact-header-label" aria-hidden="true">
+          Map
+        </span>
       </button>
       <dialog onClose={() => setOpened(false)} ref={dialog} class="campaign-dialog" aria-labelledby="campaign-title">
         <div class="campaign-dialog-head">

@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../../data/projects";
+import { shotsOf, videosOf } from "../../data/media";
+import type { Ui } from "../../i18n/types";
+
+interface Props {
+  project: Project;
+  t: Ui["projects"];
+}
+
+const { project: p, t } = Astro.props;
+const shots = shotsOf(p.id);
+const videos = videosOf(p.id);
+---
+
+{
+  shots.length + videos.length > 0 && (
+    <ul class="shots">
+      {shots.map((s, i) => (
+        <li>
+          <a href={s.src} target="_blank" rel="noopener">
+            <Image src={s} alt={t.shot.replace("{n}", String(i + 1)).replace("{name}", p.name)} height={300} densities={[1, 2]} loading="lazy" />
+          </a>
+        </li>
+      ))}
+      {videos.map((v) => (
+        <li>
+          <video src={v} controls muted playsinline preload="none" aria-label={p.name} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<script>
+  // The videos of a project wait until its screenshot row nears the screen, so the page load skips
+  // megabytes of video no one sees yet. The row is watched, as a video off to its side counts as hidden.
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        for (const v of e.target.querySelectorAll("video")) v.preload = "metadata";
+        near.unobserve(e.target);
+      }
+    },
+    { rootMargin: "600px 0px" },
+  );
+  // Avoid :has() so video-row observation also works in older browsers.
+  for (const row of document.querySelectorAll(".proj .shots")) if (row.querySelector("video")) near.observe(row);
+</script>
+
+<style>
+  .shots { list-style: none; margin: 0 0 24px; padding: 0 0 10px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .shots li { flex: none; scroll-snap-align: start; }
+  .shots img, .shots video { display: block; height: 300px; width: auto; border-radius: 12px; border: 1px solid var(--line); transition: border-color 0.2s; }
+  .shots video { background: #000; }
+  .shots a:hover img { border-color: var(--acc); }
+  @media (max-width: 640px) { .shots img, .shots video { height: 240px; } }
+</style>

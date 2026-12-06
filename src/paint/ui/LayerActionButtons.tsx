@@ -6,9 +6,9 @@ import type { LayerControlsPort, LayerControlsState } from './layer-controls-typ
 type Props = { port: LayerControlsPort; store: StoreApi<LayerControlsState> };
 
 const actions = [
-  { id: 'layerAdd', label: 'New', title: 'New transparent layer', icon: Plus },
-  { id: 'layerDuplicate', label: 'Duplicate', title: 'Duplicate', icon: Copy },
-  { id: 'layerRename', label: 'Rename', title: 'Rename', icon: Pencil },
+  { id: 'layerAdd', label: 'New', title: 'New transparent layer', icon: Plus, enabled: 'canAdd', initial: true },
+  { id: 'layerDuplicate', label: 'Duplicate', title: 'Duplicate', icon: Copy, enabled: 'canDuplicate', initial: true },
+  { id: 'layerRename', label: 'Rename', title: 'Rename', icon: Pencil, enabled: 'canRename', initial: true },
   { id: 'layerDelete', label: 'Delete', title: 'Delete', icon: Trash2, enabled: 'canDelete' },
   {
     id: 'layerMerge',
@@ -41,12 +41,14 @@ function LayerButton({ action, enabled, run }: { action: Action; enabled: boolea
 }
 
 function ActionButton({ action, port, store }: Props & { action: Action }) {
-  const enabled = useStore(store, (state) => !('enabled' in action) || state[action.enabled]);
+  const enabled = useStore(store, (state) => state[action.enabled] ?? ('initial' in action && action.initial));
   return <LayerButton action={action} enabled={enabled} run={port.commands.actions[action.id]} />;
 }
 
 export function InitialLayerActions() {
-  return actions.map((action) => <LayerButton key={action.id} action={action} enabled={!('enabled' in action)} />);
+  return actions.map((action) => (
+    <LayerButton key={action.id} action={action} enabled={'initial' in action && action.initial} />
+  ));
 }
 
 export function LayerActionButtons(props: Props) {

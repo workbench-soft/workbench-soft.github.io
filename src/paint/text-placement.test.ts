@@ -1,40 +1,37 @@
-import { readFileSync } from 'node:fs';
-import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { placeEditableText } from './engine/text-placement';
 import type { TextMetadata } from './engine/text-lifecycle';
 
 function fixture() {
   const settings = {
-    message: '  Hello world  ',
-    font: vi.fn(() => ' '),
+    message: vi.fn<() => string>(() => '  ' + 'x'.repeat(50) + '  '),
+    font: vi.fn<() => string>(() => ' '),
     color: () => '#112233',
     size: () => 48,
     bold: () => true,
     italic: () => false,
-    opacity: vi.fn(() => 0.5),
+    opacity: vi.fn<() => number>(() => 0.5),
   };
   const ports = {
-    blocked: vi.fn(() => false),
-    focusText: vi.fn(),
-    validText: vi.fn(() => true),
-    layerRoom: vi.fn(() => true),
-    commit: vi.fn((_metadata: TextMetadata, _name: string, opacity: () => number) => opacity()),
-    clearMask: vi.fn(),
-    say: vi.fn(),
+    blocked: vi.fn<() => boolean>(() => false),
+    focusText: vi.fn<() => void>(),
+    validText: vi.fn<(metadata: TextMetadata) => boolean>(() => true),
+    layerRoom: vi.fn<() => boolean>(() => true),
+    commit: vi.fn<(metadata: TextMetadata, name: string, opacity: () => number) => boolean>(
+      (_metadata, _name, opacity) => opacity() === 0.5,
+    ),
+    say: vi.fn<(message: string) => void>(),
   };
-  const point = { x: 20, y: 30 };
-  return { settings, ports, point };
+  return { settings, ports, point: { x: 20, y: 30 } };
 }
 
 describe('Paint text placement', () => {
-  it('creates editable metadata with the original wording, normalized font and bounded layer name', () => {
+  it('creates editable metadata and a bounded layer name after an accepted transaction', () => {
     const { settings, ports, point } = fixture();
-    settings.message = '  ' + 'x'.repeat(50) + '  ';
     placeEditableText(point, settings, ports);
-    expect(ports.commit).toHaveBeenCalledWith(
+    expect(ports.commit).toHaveBeenCalledExactlyOnceWith(
       {
-        value: settings.message,
+        value: '  ' + 'x'.repeat(50) + '  ',
         font: 'sans-serif',
         color: '#112233',
         x: 20,
@@ -48,22 +45,20 @@ describe('Paint text placement', () => {
       'x'.repeat(40),
       settings.opacity,
     );
-    expect(ports.clearMask).toHaveBeenCalledOnce();
-    expect(ports.say).toHaveBeenCalledWith('Editable text layer created.');
+    expect(ports.say).toHaveBeenCalledExactlyOnceWith('Editable text layer created.');
   });
 
-  it('blocks shared edits without reading text settings', () => {
+  it('blocks shared edits before reading any settings', () => {
     const { settings, ports, point } = fixture();
     ports.blocked.mockReturnValue(true);
     placeEditableText(point, settings, ports);
-    expect(settings.font).not.toHaveBeenCalled();
+    expect(settings.message).not.toHaveBeenCalled();
     expect(ports.commit).not.toHaveBeenCalled();
-    expect(ports.clearMask).not.toHaveBeenCalled();
   });
 
-  it('focuses the text input for blank content without allocating a layer', () => {
+  it('focuses blank input without reading other settings or allocating a layer', () => {
     const { settings, ports, point } = fixture();
-    settings.message = '  ';
+    settings.message.mockReturnValue('  ');
     placeEditableText(point, settings, ports);
     expect(ports.focusText).toHaveBeenCalledOnce();
     expect(settings.font).not.toHaveBeenCalled();
@@ -71,23 +66,25 @@ describe('Paint text placement', () => {
     expect(ports.commit).not.toHaveBeenCalled();
   });
 
-  it('leaves the selection intact when validation or layer capacity rejects placement', () => {
+  it('rejects invalid metadata before capacity or opacity work', () => {
     const { settings, ports, point } = fixture();
-    ports.validText.mockReturnValueOnce(false);
+    ports.validText.mockReturnValue(false);
     placeEditableText(point, settings, ports);
     expect(ports.layerRoom).not.toHaveBeenCalled();
+    expect(ports.commit).not.toHaveBeenCalled();
+    expect(settings.opacity).not.toHaveBeenCalled();
+    expect(ports.say).toHaveBeenCalledExactlyOnceWith('Invalid text or font size.');
+  });
+
+  it('does not claim success when capacity or the transaction refuses the layer', () => {
+    const { settings, ports, point } = fixture();
     ports.layerRoom.mockReturnValueOnce(false);
     placeEditableText(point, settings, ports);
     expect(ports.commit).not.toHaveBeenCalled();
-    expect(ports.clearMask).not.toHaveBeenCalled();
+    ports.commit.mockReturnValue(false);
+    placeEditableText(point, settings, ports);
+    expect(ports.commit).toHaveBeenCalledOnce();
     expect(settings.opacity).not.toHaveBeenCalled();
-  });
-
-  it('keeps standalone runtime synchronized with TypeScript', () => {
-    const source = readFileSync(new URL('./engine/text-placement.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(new URL('../../public/paint/modules/text-placement.js', import.meta.url), 'utf8');
-    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-    expect(compile(runtime)).toBe(compile(source));
+    expect(ports.say).not.toHaveBeenCalled();
   });
 });

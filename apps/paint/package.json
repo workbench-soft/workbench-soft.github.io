@@ -1,0 +1,27 @@
+{
+  "name": "@workbench-soft/paint-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8791",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "test": "node --test test/*.test.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "deploy": "node scripts/provision.mjs && wrangler deploy"
+  },
+  "dependencies": {
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261121.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261119.0-beta",
+    "oxlint": "1.94.0",
+    "typescript": "6.0.3",
+    "wrangler": "4.166.0",
+    "ws": "8.21.0"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

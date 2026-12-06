@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'preact';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
+import { HistoryMount } from './HistoryMount.tsx';
 
 export type PanelActions = {
   toggle: (id: PanelId) => void;
@@ -55,7 +56,8 @@ export function PanelSeparator({ id, model, actions }: Props) {
 
 export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
   return (
-    <nav id="panel-controls" class="panel-controls" aria-label="Workshop panels">
+    <nav id="panel-controls" class="panel-controls" aria-label="Workshop panels and edit history">
+      <HistoryMount />
       {(['library', 'inspector'] as const).map((id) => (
         <button
           key={id}

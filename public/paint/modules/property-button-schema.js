@@ -22,7 +22,7 @@ export function initialPropertyButtons() {
     centerMoveLayer: button('Center layer on canvas', { hidden: true }),
     smartCancel: button('Cancel recognition', { disabled: true }),
     smartSelectPoint: button('Select at coordinates'),
-    sample: button('Set clone source', { hidden: true }),
+    sample: button('Set anchor', { hidden: true, title: 'Choose a clone source on the image' }),
     layerImport: button('Import layer'),
     projectSave: button('Save project'),
     projectOpen: button('Open project'),

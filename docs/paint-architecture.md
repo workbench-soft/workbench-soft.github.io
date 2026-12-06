@@ -103,3 +103,5 @@ Use pinned `idb` 8.0.4 (ISC) for promise-based IndexedDB transactions and cursor
 - `layer-compositor` renders the visible layer stack and `stroke-compositor` handles full and dirty-region stroke blending using a reusable scratch mask.
 - `drawing-paths`, `clone-stamp` and `modifier-hints` isolate tool geometry and input presentation. `history-budget` counts unique copy-on-write canvases in one reverse traversal and retains the most recent undo state.
 - The keyed layer list owns row identity; retain it across selection and metadata changes rather than replacing the list DOM.
+
+Editable text placement now enters `src/paint/engine/text-placement.ts` through typed settings and effect ports. `src/paint/editor/text-place.ts` adapts the existing canvas and layer transaction; the command does not mutate the DOM or history directly.

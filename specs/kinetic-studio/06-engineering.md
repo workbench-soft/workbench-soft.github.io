@@ -183,3 +183,7 @@ no data loss in tested recovery scenarios. Нельзя объявлять SLA
 выполненным без наблюдений. Runbook: incident, reproduction seed,
 rollback, disable feature, status communication. Документировать
 известные ограничения и ownership.
+
+### W01/E04 — negotiated frame backpressure
+
+New clients request `frameAck=1` and use cumulative acknowledgements every four processed frame messages only after the server advertises support. The per-socket attachment persists sent and acknowledged counts across hibernation. Invalid, future and duplicate counts do not advance credit; viewer acknowledgements do not consume edit quota. No more than 30 unacknowledged frame messages may be sent to an opted-in peer; exhaustion closes only that socket with code 1013, and normal reconnect starts with a full snapshot. Legacy clients and non-frame traffic are unchanged and are not covered by this bound. The browser load smoke covers negotiated and legacy sockets, a stalled peer, continued healthy frames and reconnect. Actual slow-network overhead and production acceptance remain to be measured.

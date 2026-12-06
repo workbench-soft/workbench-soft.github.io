@@ -2,13 +2,17 @@ import type { EditorState } from './state.ts';
 import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
-import { parseEditResult, supportsGroupEdits, supportsVersionedEdits } from './revision-sync.ts';
+import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
+import { isDurableEdit } from './edit-capability.ts';
+import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
+import { admitDurableEdit } from './outbox-edit-guard.ts';
+import { settleGroupCopies } from './group-action-result.ts';
+import { inspector } from './inspector.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
-const edits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link', 'translate-parts']);
 const notice = (message: string) => updateFeedback('notice', message);
 
 export async function prepareOutbox(s: EditorState) {
@@ -17,7 +21,16 @@ export async function prepareOutbox(s: EditorState) {
   try {
     const storage = await openOutbox();
     const flight = new EditFlight(s.room, s.member.participantId);
-    const controller = new DurableEditController(flight, storage, notice, (status) => showSaveStatus(s, status));
+    const controller = new DurableEditController(
+      flight,
+      storage,
+      notice,
+      (status) => showSaveStatus(s, status),
+      (entry, receipt) => {
+        if (settleGroupCopies(s, entry, receipt)) inspector(s);
+      },
+      (edit, accepted) => emitEditSettlement(s, edit, accepted),
+    );
     controllers.set(s, controller);
     await controller.load();
   } catch {
@@ -55,10 +68,7 @@ export function receiveEditResult(s: EditorState, value: unknown) {
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
 export function sendDurable(s: EditorState, value: object): boolean | undefined {
   if (!('t' in value) || value.t === 'cursor') return;
-  if (value.t === 'translate-parts' && (!s.member || !supportsGroupEdits(s.revision))) {
-    notice('Group movement is unavailable in this room. Reconnect before trying again.');
-    return false;
-  }
+  if (!admitDurableEdit(s, value)) return false;
   if (!s.member) return;
   if (!supportsVersionedEdits(s.revision)) {
     notice('Room edit protocol is unavailable. Reconnect before editing.');
@@ -69,7 +79,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     notice('Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
-  if (typeof value.t !== 'string' || !edits.has(value.t)) return;
+  if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
     notice('Edit could not be queued. Review your change and try again.');
     return false;

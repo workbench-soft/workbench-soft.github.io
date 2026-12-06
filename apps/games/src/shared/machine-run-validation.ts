@@ -25,6 +25,8 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
     return 'Custom drive speeds are available only in the sandbox.';
   if (level !== -1 && design.parts.some((part) => part.driveTorque !== undefined))
     return 'Custom drive torque is available only in the sandbox.';
+  if (level !== -1 && design.parts.some((part) => part.clutchTorque !== undefined))
+    return 'Custom clutch torque is available only in the sandbox.';
   if (level !== -1 && design.parts.some((part) => part.springFrequency !== undefined))
     return 'Custom spring frequency is available only in the sandbox.';
   if (level !== -1 && design.parts.some((part) => part.springDamping !== undefined))

@@ -19,6 +19,30 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-06 Contextual continuation in the private tools catalog
+
+- **Why** Pinatel now continues the requested task with relevant quality criteria and supports marked recurring cycles. The private app description still describes literal Continue.
+- **Changes** update `apps/private/src/apps/chatgpt-auto-continue.ts` in all nine locales. Explain that scheduled cycles can resume in the same chat after verified new work, with existing stop and service limits intact. Do not publish private conversation identifiers.
+- **Checks** verify the translated catalog and site build; publish through the existing gated site process.
+
+### 2026-12-06 Continuous improvement in the studio catalog
+
+- **Why** describe the eight scheduled audit directions and the delivery priorities without publishing private findings or identifiers.
+- **Project** add Continuous improvement to the existing internal Agent Skills panel, with matching descriptions and architecture details in all nine site languages.
+- **Flow** finish unclaimed pull requests and missing specification requirements before auditing completed features. Refresh main, review the updated change and verify checks and release.
+- **Checks** run catalog and architecture parity tests, lint, build and live site verification. Keep the project ID and kind unchanged.
+- **Scope** existing shared changelog changes remain with their active owner; this spec and the feature documentation record the catalog change.
+
+### 2026-12-05 Agent context in the existing studio projects
+
+- **Why** the shared instruction setup adds context discovery and an Archon task. The existing project descriptions need the same scope.
+- **Agent Skills** add Context discovery and describe the context-only installer. Local setup keeps account and project configuration separate.
+- **Archon** add Agent context for its read-only source check, context-only activation and New task option.
+- **Private skills** update the existing Workflow rules description with OpenCode and scoped skill metadata. Public text contains no private rule contents.
+- **Changes** update `src/data/projects.ts` and its 8 translated catalogs. Add the new feature keys to the Agent Skills and Archon architecture records in all 9 languages.
+- **Checks** run existing catalog and architecture parity tests, focused formatting and lint, and the relevant TypeScript checks. Compare the two new feature names with their source documentation.
+- **Scope** keep the current project IDs and kinds. The companion adds no app listing or application behavior. Claimed root docs and `CHANGELOG.md` stay with their current owners; this spec records the metadata change.
+
 ### 2026-11-24 SongCatcher: the ShazamKit path
 
 - **Why** `wake-share` PR 20 (`a824f01`) adds Apple's ShazamKit as the legal path for a paid Google Play release. The site still names only the private Shazam endpoint.

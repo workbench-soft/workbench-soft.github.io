@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/shared-editor-surface.ts. Do not edit directly.
-export function prepareSharedSurface(document, newLayer, blends) {
+import { createSharedObjectSurface } from './shared-object-surface.js';
+export function prepareSharedSurface(document, newLayer, blends, objects) {
   const { width, height, layers } = document;
   if (
     ![width, height].every(Number.isSafeInteger) ||
@@ -13,6 +14,7 @@ export function prepareSharedSurface(document, newLayer, blends) {
   )
     throw new RangeError('Invalid shared canvas dimensions or layer capacity.');
   const ids = new Set();
+  const sources = createSharedObjectSurface(objects);
   const prepared = layers.map((layer) => {
     if (
       !/^[a-f0-9]{32}$/.test(layer.id) ||
@@ -38,12 +40,17 @@ export function prepareSharedSurface(document, newLayer, blends) {
     return {
       ...item,
       layerKey: layer.id,
+      sharedAsset: layer.asset,
+      sharedOrder: layer.order,
       name: layer.name,
       visible: layer.visible,
       locked: layer.locked,
       opacity: layer.opacity,
       blend: layer.blend,
+      ...sources.apply(layer, item.canvas),
     };
   });
+  if (layers.length * width * height + sources.pixels > 32_000_000)
+    throw new RangeError('Shared retained originals exceed the document pixel limit.');
   return { width, height, layers: prepared, activeId: prepared.at(-1).id, revision: Symbol() };
 }

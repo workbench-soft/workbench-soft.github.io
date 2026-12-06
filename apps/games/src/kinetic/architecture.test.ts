@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 const root = new URL('../../', import.meta.url);
 const sourceFolders = ['src/kinetic', 'src/components/kinetic', 'src/styles/kinetic'];
+const coreScripts = /^kinetic-(?:history|friction|fragment|audio|local-group|library|run|a11y)-.*\.ts$/;
+const featureScripts = /^kinetic-(?:tutorial|placement-preview|arrange|port|editor|trace|replay)-.*\.ts$/;
 const specificFiles = [
   'src/pages/kinetic.astro',
   'src/styles/kinetic.css',
@@ -53,6 +55,10 @@ const specificFiles = [
   'scripts/kinetic-group-remote-smoke.ts',
   'scripts/kinetic-group-replay-smoke.ts',
   'scripts/kinetic-group-notice-smoke.ts',
+  'scripts/kinetic-production-friction-clutch-smoke.ts',
+  ...readdirSync(new URL('scripts/', root))
+    .filter((name) => coreScripts.test(name) || featureScripts.test(name))
+    .map((name) => 'scripts/' + name),
 ];
 
 function sources() {

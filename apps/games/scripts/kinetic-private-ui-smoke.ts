@@ -13,6 +13,7 @@ export async function privateUiSmoke(page: Page) {
   await page.locator('[data-kind="hamster"]').click();
   await page.locator('#place-center').click();
   await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const part = await page.locator('#part-picker').inputValue();
   await page.getByRole('button', { name: 'Manage invitations' }).click();
   await page.getByLabel('Invitation permission').selectOption('viewer');
@@ -35,6 +36,9 @@ export async function privateUiSmoke(page: Page) {
     for (const id of ['play', 'pause', 'reset', 'level', 'apply-pose']) {
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     }
+    for (const id of ['history-undo', 'history-redo', 'inspector-history-undo', 'inspector-history-redo'])
+      assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
+    assert.equal(await guest.locator('#paste-selection').isDisabled(), true, 'Viewer cannot paste a fragment');
     assert.equal(await guest.locator('#mode').textContent(), 'EDIT');
     await page.locator('#play').click();
     await guest.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');

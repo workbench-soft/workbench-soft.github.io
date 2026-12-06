@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { openConnected } from './kinetic-connection-evidence.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 // Dedicated disposable room. Never accept a user room URL or existing browser profile.
 const origin = 'https://games.workbench-soft.com';
@@ -12,11 +14,10 @@ try {
   const b = await mobile.newPage();
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
-  await a.goto(origin + '/games/kinetic/');
-  await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await openConnected(a, origin + '/games/kinetic/?new=1');
+  await dismissFirstVisitTutorial(a);
   assert.ok(new URL(a.url()).searchParams.get('room'), 'New isolated workshop created');
-  await b.goto(a.url());
-  await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await openConnected(b, a.url());
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
   await manualSwitchSmoke(a, b);
   assert.deepEqual(errors, []);

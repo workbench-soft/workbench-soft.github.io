@@ -1,8 +1,12 @@
 import type { Command } from '../src/shared/machine-commands.ts';
+import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
 import type { Participant } from './machine-member-capability.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
-import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, TRANSLATION_MESSAGE_LIMIT } from './machine-peer-message.ts';
+import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
 import { consumePeerEdit } from './machine-peer-quota.ts';
+import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
+import { consumeInspection } from './machine-peer-inspection.ts';
+import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -11,11 +15,12 @@ export class MachinePeers {
     return this.ctx.getWebSockets().filter(activePeer);
   }
 
-  accept(server: WebSocket, member?: Participant) {
+  accept(server: WebSocket, member?: Participant, frameAck = false) {
     this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
-    server.serializeAttachment({ id, last: 0, cursor: 0, member } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id, member }));
+    const frameWindow = frameAck ? { sent: 0, acknowledged: 0 } : undefined;
+    server.serializeAttachment({ id, last: 0, cursor: 0, member, frameWindow } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck }));
   }
 
   actorId(ws: WebSocket): string | undefined {
@@ -30,8 +35,8 @@ export class MachinePeers {
     for (const ws of this.sockets()) if (this.actorId(ws) === participantId) revokePeer(ws);
   }
 
-  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
-    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > TRANSLATION_MESSAGE_LIMIT) return;
+  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | RunCommand | undefined {
+    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
     const large = raw.length > ORDINARY_MESSAGE_LIMIT;
@@ -39,6 +44,12 @@ export class MachinePeers {
     if (large && !consumePeerEdit(ws, peer, now)) return;
     const msg = parsePeerMessage(raw);
     if (!msg) return;
+    if (msg.t === 'frame-ack') {
+      if (!large) acceptFrameAck(ws, peer, msg);
+      return;
+    }
+    const inspection = parseInspectionCommand(msg);
+    if (inspection) return consumeInspection(ws, peer, inspection, now) ? inspection : undefined;
     if (msg.t === 'cursor') {
       if (
         now - peer.cursor < 80 ||
@@ -63,7 +74,7 @@ export class MachinePeers {
 
   send(value: unknown, ws?: WebSocket) {
     if (!ws) this.broadcast(value);
-    else if (activePeer(ws)) ws.send(JSON.stringify(value));
+    else if (activePeer(ws)) sendPeerMessage(ws, JSON.stringify(value), isFrame(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -76,14 +87,7 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    for (const ws of this.sockets()) {
-      if (ws !== except) {
-        try {
-          ws.send(text);
-        } catch {
-          ws.close(1011, 'Socket unavailable');
-        }
-      }
-    }
+    const frame = isFrame(value);
+    for (const ws of this.sockets()) if (ws !== except) sendPeerMessage(ws, text, frame);
   }
 }

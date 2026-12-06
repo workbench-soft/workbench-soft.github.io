@@ -1,7 +1,8 @@
 type Point = { x: number; y: number };
 type ShapeSettings = { color: string; width: number; filled: boolean };
 type ShapeOptions = { clamp: boolean; circleSteps: number; headShare: number; headMax: number };
-type ShapePoints = (kind: string, a: Point, b: Point, aspect: number, options: ShapeOptions) => Point[];
+type ShapeKind = 'line' | 'arrow' | 'rectangle' | 'circle';
+type ShapePoints = (kind: ShapeKind, a: Point, b: Point, aspect: number, options: ShapeOptions) => Point[];
 
 export function stroke(c: CanvasRenderingContext2D, a: Point, b: Point, width: number, color: string) {
   c.strokeStyle = color;
@@ -47,6 +48,7 @@ export function shape(
   c.lineCap = 'round';
   c.lineJoin = 'round';
   const kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
+  if (kind !== 'rectangle' && kind !== 'circle' && kind !== 'line' && kind !== 'arrow') return;
   const normalize = (p: Point) => ({ x: p.x / w, y: p.y / h });
   const points = shapePoints(kind, normalize(a), normalize(b), w / h, {
     clamp: false,
