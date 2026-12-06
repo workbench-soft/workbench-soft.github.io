@@ -1,0 +1,36 @@
+# Paint P25 correction panel
+
+This React panel implements the draft-side controls for P25.1–P25.5. Its editor
+session contract accepts a target name, a bounded original layer preview, a
+versioned initial recipe and apply/cancel callbacks. The editor must own full
+resolution rendering, authorization, revision checks and durable persistence
+before the panel is mounted in the editor. The [local integration](paint-color-correction-local.md)
+provides the editor port, lazy sidebar entry and project/history contract.
+
+The panel uses the same validated recipes and deterministic renderer as the
+engine. Manual numeric inputs, native keyboard-operable sliders, lock controls
+and resets cover light, color and strength. Curves expose numeric control points
+and a graph; levels, eight HSL bands and four grading zones expose numeric
+equivalents. Auto uses the actual captured original preview, changes ordinary
+settings, preserves locked basic values and advanced manual adjustments, and
+shows exact signed before/after differences independently of later manual
+changes. Auto analysis runs in a disposable worker, with explicit cancel and
+progress feedback; manual edits, locks, reset and close invalidate pending
+results. The same bounded CPU analysis runs only as a queued fallback when
+worker loading, execution or the five-second watchdog fails. The fallback
+samples approximately 16,384 pixels from the captured preview and cannot be
+interrupted once its synchronous calculation has begun. Split comparison uses the actual renderer, with a reusable output
+buffer, animation-frame coalescing and a 512 × 512 preview pixel budget.
+
+All panel labels and status messages have nine language variants. The modal
+uses the existing Radix dialog focus model. Apply accepts a validated recipe,
+is guarded against duplicate submission, and reports failure without replacing
+the underlying source in the panel. Cancel never invokes apply. Static markup
+and model tests cover labels, native controls, localization, input admission,
+lock preservation and pixel equivalence. Per-interaction real browser and
+accessibility checks remain required after the editor port is connected.
+
+The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
+and white-balance picking. Next: off-thread preview rendering, selection and
+composition targets, shared collaboration and measured reference-device and
+real-image quality acceptance.

@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { syncPaintCorrectionRenderer } from './build-paint-correction-renderer.mjs';
 import { syncPaintUpscaleWorker } from './build-paint-upscale-worker.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -30,4 +31,5 @@ if (import.meta.main) {
   const { code } = await buildPaintEngine();
   await writeFile(engineOutput, code);
   await syncPaintUpscaleWorker();
+  await syncPaintCorrectionRenderer();
 }
