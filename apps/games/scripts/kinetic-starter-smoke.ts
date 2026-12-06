@@ -4,11 +4,12 @@ import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
 import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
 import { starterSinglePlacement, starterRepeatPlacement } from './kinetic-starter-placement.ts';
+import { inspectorDefaults, starterInspectorSmoke } from './kinetic-starter-inspector.ts';
 
 const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
 
 export async function starterSmoke(browser: Browser, origin: string) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const page = await context.newPage();
   const watch = watchPositions(page);
   const history = watchHistory(page);
@@ -17,6 +18,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
     await connected(page);
+    await inspectorDefaults(page, false);
     await page.locator('#tutorial-help').click();
     await page.locator('.starter-example-grid button').first().click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
@@ -50,6 +52,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await starterInspectorSmoke(page, history);
     await starterRepeatPlacement(page, history);
     assert.deepEqual(errors, []);
   } catch (error) {
