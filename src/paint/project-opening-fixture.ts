@@ -7,6 +7,7 @@ export function projectOpeningFixture() {
       calls.push(name);
     });
   let loading = false;
+  const state = { generation: Symbol() };
   const current = { width: 24, height: 32, raster: {} };
   const loaded = {
     record: null as { name?: string; baseline?: unknown } | null,
@@ -17,6 +18,7 @@ export function projectOpeningFixture() {
   };
   const ports = {
     busy: vi.fn(() => loading),
+    generation: () => state.generation,
     setLoading: vi.fn((value: boolean) => {
       loading = value;
       calls.push('loading:' + value);
@@ -47,5 +49,5 @@ export function projectOpeningFixture() {
     say: effect('say'),
     scheduleRecovery: effect('schedule'),
   };
-  return { ports, loaded, calls };
+  return { ports, loaded, calls, state };
 }
