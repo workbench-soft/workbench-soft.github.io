@@ -1,5 +1,6 @@
 import { textureRepair } from './inpaint-donor.js';
 import { fillHarmonic } from './inpaint-harmonic.js';
+import { uniformRepair } from './inpaint-uniform.js';
 
 // Multiscale harmonic inpainting in premultiplied RGBA. Coarse levels carry
 // surrounding colors into large holes; fine levels relax the original boundaries.
@@ -15,6 +16,8 @@ export function localInpaint(w, h, rgba, coverage, texture = false, blend = 'aut
     coverage.length !== n * 4
   )
     throw new Error('Invalid repair region.');
+  const uniform = uniformRepair(rgba, coverage);
+  if (uniform) return uniform;
   const known = new Uint8Array(n);
   const values = new Float32Array(n * 4);
   let count = 0;

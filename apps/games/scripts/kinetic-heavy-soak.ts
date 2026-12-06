@@ -1,75 +1,64 @@
 import assert from 'node:assert/strict';
-import type { Page } from 'playwright';
+import { setTimeout as delay } from 'node:timers/promises';
+import type { BrowserContext, Page } from 'playwright';
+import { createSoakRoom, joinSoakMember, newSoakPage } from './kinetic-heavy-session.ts';
+import { commandSoak, openSoakSockets, soakEvidence, waitSoakPhase } from './kinetic-heavy-peer.ts';
 
-export async function heavySoak(page: Page) {
-  const report = await page.evaluate(async () => {
-    const durationMs = 20000;
-    const parts = Array.from({ length: 240 }, (_, i) => ({
-      id: ('bench-' + i).padEnd(48, 'x'),
-      kind: 'steel',
-      x: (i % 20) * 100,
-      y: Math.floor(i / 20) * 100,
-      a: 0,
+export async function heavySoak(source: Page) {
+  const origin = new URL(source.url());
+  assert.ok(origin.protocol === 'http:' && origin.hostname === '127.0.0.1', 'Heavy soak is local-only');
+  const browser = source.context().browser();
+  assert.ok(browser);
+  const contexts: BrowserContext[] = [];
+  const pages: Page[] = [];
+  const nextPage = async () => {
+    const context = await browser.newContext();
+    contexts.push(context);
+    const page = await newSoakPage(context, origin.origin);
+    pages.push(page);
+    return page;
+  };
+  try {
+    const owner = await nextPage();
+    const room = await createSoakRoom(owner);
+    const identities = new Set([room.owner]);
+    await openSoakSockets(owner, room.path, room.owner);
+    for (let i = 1; i < 6; i++) {
+      const guest = await nextPage();
+      const participant = await joinSoakMember(owner, guest, room.path);
+      assert.ok(!identities.has(participant), 'Independent authenticated participant');
+      identities.add(participant);
+      await openSoakSockets(guest, room.path, participant);
+    }
+    await commandSoak(owner, 'play');
+    await Promise.all(pages.map((page) => waitSoakPhase(page, 'running')));
+    await delay(20000);
+    await Promise.all(pages.map((page) => waitSoakPhase(page, 'running')));
+    await commandSoak(owner, 'pause');
+    await Promise.all(pages.map((page) => waitSoakPhase(page, 'paused')));
+    const evidence = (await Promise.all(pages.map(soakEvidence))).flat();
+    const first = evidence[0]!;
+    assert.equal(identities.size, 6);
+    assert.equal(evidence.length, 12);
+    assert.ok(first.runId, 'Run identity');
+    assert.ok(first.frames.length >= 40, 'Sustained frame delivery');
+    for (const peer of evidence) {
+      assert.equal(peer.failure, undefined);
+      assert.equal(peer.runId, first.runId);
+      assert.deepEqual(peer.frames, first.frames, 'Identical ordered frame sequence');
+      assert.ok(peer.started !== undefined && peer.finished !== undefined);
+      assert.ok(peer.finished - peer.started >= 19900, 'Twenty seconds of running simulation');
+    }
+    const elapsedMs = first.finished! - first.started!;
+    const bytes = first.frames.reduce((sum, frame) => sum + Buffer.byteLength(frame), 0);
+    const bytesPerSecond = Math.ceil((bytes * 1000) / elapsedMs);
+    assert.ok(bytesPerSecond <= 64 * 1024, 'Mean frame payload stays within 64 KiB/s');
+    console.info('KINETIC_HEAVY_SOCKET_SOAK', JSON.stringify({
+      parts: 240, participants: identities.size, sockets: evidence.length,
+      elapsedMs, frames: first.frames.length, bytesPerSecond, identical: true,
     }));
-    const response = await fetch('/games/ws/machine-private/fork', {
-      method: 'POST',
-      body: JSON.stringify({ schemaVersion: 1, catalogVersion: 1, level: -1, design: { parts, links: [] } }),
-    });
-    if (response.status !== 201) throw new Error('Heavy scene import failed: ' + response.status);
-    const { room } = await response.json();
-    const url = new URL('/games/ws/machine-private/' + room, location.href);
-    url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    type Peer = { socket: WebSocket; phase?: string; parts?: number; frames: string[] };
-    const peers: Peer[] = [];
-    const encoder = new TextEncoder();
-    async function until(predicate: () => boolean, label: string) {
-      const end = performance.now() + 15000;
-      while (!predicate()) {
-        if (performance.now() >= end) throw new Error('Heavy soak timed out: ' + label);
-        await new Promise((resolve) => setTimeout(resolve, 25));
-      }
-    }
-    try {
-      for (let i = 0; i < 12; i++) {
-        const socket = new WebSocket(url);
-        const peer: Peer = { socket, frames: [] };
-        peers.push(peer);
-        socket.addEventListener('message', (event) => {
-          const raw = String(event.data);
-          const message = JSON.parse(raw);
-          if (message.t === 'state') {
-            peer.phase = message.phase;
-            peer.parts = message.design.parts.length;
-          } else if (message.t === 'frame') peer.frames.push(raw);
-        });
-        await until(() => peer.phase === 'edit' && peer.parts === 240, 'initial scene');
-      }
-      const owner = peers[0]!;
-      owner.socket.send(JSON.stringify({ t: 'play' }));
-      await until(() => peers.every((p) => p.phase === 'running'), 'running');
-      const start = performance.now();
-      await new Promise((resolve) => setTimeout(resolve, durationMs));
-      owner.socket.send(JSON.stringify({ t: 'pause' }));
-      await until(() => peers.every((p) => p.phase === 'paused'), 'paused');
-      const elapsedMs = performance.now() - start;
-      const bytes = owner.frames.reduce((sum, raw) => sum + encoder.encode(raw).byteLength, 0);
-      return {
-        parts: 240,
-        peers: peers.length,
-        frames: owner.frames.length,
-        identical: peers.every(
-          (p) => p.frames.length === owner.frames.length && p.frames.every((raw, i) => raw === owner.frames[i]),
-        ),
-        bytesPerSecond: Math.ceil((bytes * 1000) / elapsedMs),
-        elapsedMs,
-      };
-    } finally {
-      for (const { socket } of peers) socket.close();
-    }
-  });
-  console.info('KINETIC_HEAVY_SOCKET_SOAK', JSON.stringify(report));
-  assert.equal(report.peers, 12);
-  assert.ok(report.frames >= 40, 'Sustained frame delivery');
-  assert.ok(report.identical, 'All peers receive identical frame sequences');
-  assert.ok(report.bytesPerSecond <= 64 * 1024, 'Mean frame payload stays within budget');
+  } finally {
+    // Closing all contexts closes every socket, even after failed invitation or assertion.
+    await Promise.all(contexts.map((context) => context.close()));
+  }
 }

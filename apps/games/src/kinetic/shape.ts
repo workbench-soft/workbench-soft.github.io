@@ -1,9 +1,10 @@
-import type { EditorState } from './state.ts';
+import type { PartRenderContext } from './render-context.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
 import { projection } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
+import { isSelected } from './selection-state.ts';
 
-export function shape(s: EditorState, p: Part, alpha = 1) {
+export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = PARTS[p.kind];
   s.g.save();
   s.g.translate(p.x, p.y);
@@ -79,7 +80,7 @@ export function shape(s: EditorState, p: Part, alpha = 1) {
     s.g.fillRect(8, -2, d.w * 0.26, 4);
   }
   mechanismDetail(s.g, p, p.id === s.selected);
-  if (p.id && (p.id === s.selected || p.id === s.firstLink)) {
+  if (p.id && (isSelected(s, p.id) || p.id === s.firstLink)) {
     s.g.strokeStyle = '#a9f3ba';
     s.g.lineWidth = 1.5 / s.scale;
     s.g.setLineDash([4 / s.scale, 4 / s.scale]);

@@ -17,6 +17,7 @@ function fixture() {
     validateProject: vi.fn(),
     validateLayer: vi.fn(),
     validateSource: vi.fn(),
+    validateImages: vi.fn(async () => {}),
     reserve: vi.fn(),
     newLayer: vi.fn((_name: string, width: number, height: number) => ({
       id: ++id,

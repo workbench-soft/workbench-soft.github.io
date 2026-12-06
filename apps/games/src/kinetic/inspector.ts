@@ -11,19 +11,39 @@ import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
 import { updateSelection } from './selection-ui.ts';
 import { updateTransport } from './transport-ui.ts';
+import { updateGoalProgress } from './goal-progress.ts';
+import { updateCampaignBrowser } from './campaign-browser-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
 import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
+import { updateLocalDrafts } from './local-drafts-ui.ts';
+import { updateProgressBackups } from './progress-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
+import { cancelPointers } from './pointer-edit.ts';
+import { selectOnly } from './selection-state.ts';
+import { updateHistory } from './history-ui.ts';
+import { updateSelectionActions } from './selection-actions-ui.ts';
+import { armPlacement } from './placement-draft.ts';
+import { updateArrangement } from './arrange-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function inspector(s: EditorState) {
-  updateSelection(s, (id) => {
-    s.selected = id;
-    inspector(s);
-  });
+  updateHistory(s);
+  updateSelection(
+    s,
+    (id) => {
+      selectOnly(s, id);
+      inspector(s);
+    },
+    () => inspector(s),
+  );
+  updateSelectionActions(s);
+  updateArrangement(s);
   updatePartActions(s);
   updateConnectionControls(s);
   updatePreciseEdit(s);
@@ -31,31 +51,43 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
+  updateInspection(s);
+  updateReplayControls(s);
   updatePartSettings(s);
   updatePartBudget(s);
   updateToolbar(s);
   updateTransport(s);
   updateCampaignJump(s);
+  updateCampaignBrowser(s);
+  updateGoalProgress(s, s.goalProgress);
   updateRoomAccess(s);
   updateRejectedEdits(s);
   updateBlueprintBackups(s);
+  updateLocalDrafts(s);
+  updateProgressBackups(s);
+  updateTutorial(s);
   s.invalidate();
 }
 
 export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
+  cancelPointers(s);
   s.tool = next;
-  s.placement = kind;
+  const discarded = armPlacement(s, kind);
   s.firstLink = '';
+  if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
   updateFeedback(
     'notice',
-    kind
-      ? 'Click the workbench to place a ' + kind + '.'
-      : next === 'link'
-        ? 'Select two parts to connect.'
-        : next === 'pan'
-          ? 'Drag to pan.'
-          : 'Drag parts to move them. Run to see what happens.',
+    (discarded ? 'Unfinished preview angle discarded. ' : '') +
+      (kind
+        ? 'Click the workbench to place a ' + kind + '.'
+        : next === 'link'
+          ? 'Select two parts to connect.'
+          : next === 'pan'
+            ? s.orbit
+              ? 'Drag to orbit. Middle-drag to pan.'
+              : 'Drag to pan.'
+            : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.'),
   );
   inspector(s);
 }

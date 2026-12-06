@@ -12,6 +12,7 @@ import { physicsCombinedEpisodeTrace, physicsEpisodeTrace } from './machine-phys
 import { requiresLowSignalEvidence } from './machine-low-signal-trace.ts';
 import { requiresPowerEvidence } from './machine-power-trace.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
+import { referenceInputPlayer } from './machine-reference-inputs.ts';
 
 export const REFERENCE_TICK_LIMIT = 900;
 
@@ -38,9 +39,11 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
   const issue = mechanicalRunIssue(design, id);
   if (issue) throw Error(issue);
   const live = createRun(design);
+  const inputs = referenceInputPlayer(puzzle.solutionEvents, design.parts);
   let tick = 0;
   let won = false;
   while (tick < maxTicks && !won) {
+    inputs(live, tick);
     tick++;
     won = advanceRun(live, design, id);
   }
@@ -56,7 +59,18 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
     traceTruncated: trace.truncated,
     recentEvents: trace.events.slice(-16),
     // Failed references carry a complete bounded replay recipe, not just poses.
-    ...(won ? {} : { counterexample: { blueprint: design, tick, trace } }),
+    ...(won
+      ? {}
+      : {
+          counterexample: {
+            blueprint: design,
+            tick,
+            trace,
+            ...(puzzle.solutionEvents?.length
+              ? { switchEvents: puzzle.solutionEvents.filter((event) => event.tick < tick) }
+              : {}),
+          },
+        }),
     finalPoses: live.map(({ id: partId, x, y, a, vx, vy, spin }) => ({ partId, x, y, a, vx, vy, spin })),
   };
 }

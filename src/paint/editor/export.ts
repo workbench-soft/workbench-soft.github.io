@@ -1,0 +1,30 @@
+import { input } from './state-input.js';
+import { model } from './state-model.js';
+import { surfaces } from './state-surfaces.js';
+import { ui } from './state-ui.js';
+import { $ } from './dom.js';
+import { makeCanvas } from './surfaces.js';
+import { setAltHeld } from './temporary-tools.js';
+import { refreshCloneIndicators } from './pointer-indicators.js';
+import { say } from './tool-settings.js';
+import { createExportController } from '../../../public/paint/modules/export-controller.js';
+import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
+
+export function initializeExport() {
+  ui.exporter = createExportController({
+    $,
+    eventTarget: document,
+    image: surfaces.image,
+    makeCanvas,
+    maxPixels: model.maxPixels,
+    busy: () => Boolean(input.gesture || model.loadingProject),
+    beforeOpen() {
+      input.clonePointer = null;
+      setAltHeld(false);
+      refreshCloneIndicators();
+    },
+    say,
+    saveBlob: downloadBlob,
+  });
+  ui.download = ui.exporter.open;
+}

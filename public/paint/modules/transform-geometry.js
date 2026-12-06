@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/transform-geometry.ts. Do not edit directly.
 import { moveLayerBounds, rotationDelta } from './layer-transform.js';
-
 export function transformGeometry(g, p, preserve, width, height, snap = (bounds) => bounds) {
   const b = g.original;
   const dx = p.x - g.start.x;
@@ -32,7 +31,6 @@ export function transformGeometry(g, p, preserve, width, height, snap = (bounds)
     : bounds.x !== b.x || bounds.y !== b.y || bounds.w !== b.w || bounds.h !== b.h;
   return { bounds, matrix, angle, changed };
 }
-
 function resizeBounds(b, handle, dx, dy, preserve, width, height) {
   const maxWidth = Math.max(width, b.w);
   const maxHeight = Math.max(height, b.h);

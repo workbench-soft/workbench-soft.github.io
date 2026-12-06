@@ -108,8 +108,12 @@ become explicit recoverable drafts, not silently replayed. Old socket messages
 cannot affect a reconnected session. Bound retries, queues, history, snapshots
 and payloads. Separate local previews from canonical state.
 If two tabs reconnect, use stable identity and per-tab connection identity;
-no duplicate membership or turn. Enforce twelve-player cap by participants
-and bound sockets separately. Document multi-tab edit conflicts.
+no duplicate membership or turn. Enforce twelve distinct active participants,
+at most two concurrent sockets per authenticated participant, and a conservative
+twelve-socket room ceiling until W01 capacity evidence supports expansion.
+Repeat the policy at membership preflight and WebSocket upgrade. Anonymous/native
+sockets count individually until secure platform identity exists. Document
+multi-tab edit conflicts.
 
 ## 4. PRG03 — Resume physics safely (P0)
 
@@ -214,3 +218,37 @@ Execution ownership and dependencies are maintained in [11-task-register](11-tas
 Use the merged schema and commit pipeline rather than duplicating them.
 Keep the remaining criteria, especially durable identity, receipts, checkpoints,
 personal/shared campaign ledger and all four modes, as mandatory release gates.
+
+## Changes
+
+### 2026-12-04 Local projects and portable personal progress (W10 / #388)
+
+Current main `791e036` contains atomic IndexedDB local draft storage but does
+not expose it in the editor. PR #550 has an earlier editor integration that
+predates the current selection and panel controls. Device progress also drops
+the versioned mission identity already supplied by room credits. A signed-in
+cross-device profile service is absent. These findings keep W10 open.
+
+1. Adopt the useful local editor work from #550 into the current editor.
+   Keep local routes independent of room creation and room credentials.
+   Preserve group editing, accessible save status and recoverable failed edits.
+2. Complete named local project operations with revision checks: rename,
+   duplicate, delete confirmation, validated import preview and export.
+   Retain prior committed revisions for crash recovery. Isolate corrupt records
+   so a broken project does not hide healthy projects. Test quota and tab races.
+3. Preserve mission versions in personal credit storage. Provide validated
+   guest progress export, preview and merging with campaign notebook results.
+   Imported progress remains personal and unverified. Keep the campaign's
+   current open mission selection policy and earned local progress.
+4. Support reopening local projects without a network connection after the
+   application has prepared its offline files. Keep cached assets tied to a
+   build. Local simulation and progress must use the real shared engine.
+   Cached pages must not contain private room credentials or API responses.
+5. Validate migrations and recovery with representative blueprints, browser
+   reloads, independent tabs and failed writes. Update feature, architecture,
+   user-flow and retention documentation. Ship a scoped PR after required CI,
+   then verify the deployment and record the exact source and evidence.
+
+The existing room commit, receipt and checkpoint adapters remain authoritative
+for rooms. Account profile authentication and credit delivery remain mandatory
+acceptance requirements; local exports do not claim account synchronization.

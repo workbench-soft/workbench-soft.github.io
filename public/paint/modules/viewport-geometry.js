@@ -6,7 +6,6 @@ export function constrainViewport(position, zoom, viewport, image) {
     y: Math.max(margin - image.height * zoom, Math.min(viewport.height - margin, position.y)),
   };
 }
-
 export function zoomViewport(position, zoom, requested, anchor, destination) {
   const next = Math.max(0.01, Math.min(8, requested));
   if (next === zoom && anchor.x === destination.x && anchor.y === destination.y) return null;
@@ -17,7 +16,6 @@ export function zoomViewport(position, zoom, requested, anchor, destination) {
     zoom: next,
   };
 }
-
 export function fitViewportGeometry(viewport, image, inset) {
   const zoom = Math.max(
     0.01,
@@ -29,11 +27,9 @@ export function fitViewportGeometry(viewport, image, inset) {
     zoom,
   };
 }
-
 export function imagePoint(point, position, zoom) {
   return { x: (point.x - position.x) / zoom, y: (point.y - position.y) / zoom };
 }
-
 export function measurePinch(a, b) {
   return {
     center: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },

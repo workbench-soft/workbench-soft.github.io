@@ -3,6 +3,7 @@ export type { Participant, RoomRole };
 export type MemberRecord = Participant & { tokenHash: string };
 
 export const MEMBER_LIMIT = 64;
+export const PARTICIPANT_LIMIT = 12;
 const tokenPattern = /^[a-f0-9]{64}$/;
 
 function hex(bytes: Uint8Array) {

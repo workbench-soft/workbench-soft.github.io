@@ -1,12 +1,18 @@
 import type { Participant } from './machine-member-capability.ts';
+import type { InspectionAttachment } from './machine-inspection-attachment.ts';
+import type { FrameWindow } from './machine-frame-window.ts';
 
 export type Peer = {
   id: string;
   last: number;
   cursor: number;
   tokens?: number;
+  read?: { last: number; tokens?: number };
+  replayAt?: number;
+  inspection?: InspectionAttachment;
   member?: Participant;
   revoked?: boolean;
+  frameWindow?: FrameWindow;
 };
 
 export function activePeer(ws: WebSocket): boolean {

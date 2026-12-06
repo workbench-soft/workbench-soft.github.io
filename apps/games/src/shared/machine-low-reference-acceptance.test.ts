@@ -26,6 +26,17 @@ fixture.level.goals[0].evidence = {
   ],
 };
 
+vi.mock('./machine-authored-public.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./machine-authored-public.ts')>();
+  return {
+    ...actual,
+    authoredLevelAt: (id: number) => {
+      if (id === fixtureId) return fixture.level;
+      return actual.authoredLevelAt(id);
+    },
+  };
+});
+
 describe('W02 low-signal reference acceptance', () => {
   it('requires the low observation for victory and reproduces a V3 counterexample', async () => {
     expect(authoredMissionIssue(fixture)).toBeUndefined();

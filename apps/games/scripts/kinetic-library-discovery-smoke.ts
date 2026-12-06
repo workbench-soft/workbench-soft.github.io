@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { connected } from './kinetic-smoke-helpers.ts';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
+import { libraryMissionSmoke, libraryUnavailableTouch } from './kinetic-library-mission-smoke.ts';
+import { libraryStateSmoke } from './kinetic-library-state-smoke.ts';
+import { libraryLayoutSmoke } from './kinetic-library-layout-smoke.ts';
+import { libraryProfile } from './kinetic-library-profile.ts';
+import { libraryInventoryProfile } from './kinetic-library-inventory-profile.ts';
+import { libraryDomStress } from './kinetic-library-dom-stress.ts';
+import { libraryShot } from './kinetic-library-browser-support.ts';
+
+export async function libraryDiscoverySmoke(source: Page) {
+  const browser = source.context().browser();
+  assert.ok(browser);
+  const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const a = await desktop.newPage();
+  const b = await mobile.newPage();
+  const errors: string[] = [];
+  for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await a.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+    await connected(a);
+    await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    await b.goto(a.url());
+    await connected(b);
+    await libraryMissionSmoke(a);
+    const inventory = await libraryInventoryProfile(a, 'hamster');
+    await b.waitForFunction(
+      () => document.querySelector('[data-kind="hamster"] [data-stock]')?.textContent === '0 left',
+    );
+    for (const page of [a, b]) {
+      await openPanel(page, 'library');
+      assert.equal(await page.locator('[data-kind="hamster"]').isDisabled(), true);
+      await page.getByRole('checkbox', { name: 'Available only', exact: true }).check();
+      await page.locator('[data-kind="hamster"]').waitFor({ state: 'hidden' });
+      await page.getByRole('checkbox', { name: 'Available only', exact: true }).uncheck();
+      await page.locator('[data-kind="hamster"]').waitFor({ state: 'visible' });
+    }
+    await libraryShot(a, 'mission-exhausted');
+    await libraryUnavailableTouch(b);
+    a.once('dialog', (dialog) => void dialog.accept());
+    await a.locator('#level').selectOption('-1');
+    await b.locator('#objective').waitFor({ state: 'detached' });
+    await a.locator('#objective').waitFor({ state: 'detached' });
+    await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    const actual = await libraryProfile(a);
+    const synthetic = await libraryDomStress(a);
+    console.log('Library profile: ' + JSON.stringify({ actual, inventory, synthetic }));
+    await libraryStateSmoke(a);
+    await libraryLayoutSmoke(b);
+    assert.deepEqual(errors, []);
+    console.log(
+      'Library discovery passed: material/purpose/synonyms, mission reveal, stock, native keyboard/touch, focus, persistence and layouts.',
+    );
+  } catch (error) {
+    await Promise.allSettled([libraryShot(a, 'failure-desktop'), libraryShot(b, 'failure-mobile')]);
+    throw error;
+  } finally {
+    await desktop.close();
+    await mobile.close();
+  }
+}

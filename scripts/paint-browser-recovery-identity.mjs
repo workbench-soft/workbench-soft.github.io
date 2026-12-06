@@ -12,6 +12,7 @@ export async function verifyRecoveryIdentity(browser, url) {
       async ({ baseKey, copyKey }) => {
         const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
           await import('/paint/modules/recovery-store.js');
+        const { createRecoveryWriter } = await import('/paint/modules/recovery-raster-storage.js');
         const canvas = document.createElement('canvas');
         canvas.width = 32;
         canvas.height = 24;
@@ -34,17 +35,18 @@ export async function verifyRecoveryIdentity(browser, url) {
         const project = { ...baseline, active: 1, layers: [base, copy] };
         const db = await openRecoveryDatabase();
         try {
-          await runRecoveryTransaction(db, 'readwrite', (store) =>
-            writeRecoveryProject(store, {
-              id: 'identity-history',
-              name: 'Identity history',
-              updated: Date.now(),
-              project,
-              baseline,
-              undo: [baseline],
-              redo: [],
-            }),
+          const save = createRecoveryWriter((record) =>
+            runRecoveryTransaction(db, 'readwrite', (store) => writeRecoveryProject(store, record)),
           );
+          await save({
+            id: 'identity-history',
+            name: 'Identity history',
+            updated: Date.now(),
+            project,
+            baseline,
+            undo: [baseline],
+            redo: [],
+          });
         } finally {
           db.close();
         }

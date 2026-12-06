@@ -152,6 +152,8 @@ const arch: Arch = {
       'Each session writes a claim file per repo with the files it edits. The skill reads the other claims before it picks main or a worktree.',
     'Workflow and code rules':
       'install.sh links the rules files into the home folder and each agent picks them up on every turn. Skills hold the rules of one job each.',
+    'Context discovery':
+      'A catalog lists skills and their jobs. Local agents receive rule pointers, while cloud sessions read authorized repository sources when needed.',
   },
 };
 

@@ -2,6 +2,27 @@
 
 The repo serves <https://workbench-soft.com> from GitHub Pages. The site has no server. The build downloads its 2 fonts from Google Fonts, and the site serves them itself.
 
+## Kinetic local persistence
+
+Kinetic is a separate application in `apps/games` with a Cloudflare room backend.
+An explicit local project route uses an IndexedDB command adapter instead of a room connection.
+The same validated edit rules and physics engine run in both paths.
+The browser imports the local physics module only when a local project opens.
+
+The project database atomically commits each design with bounded revision history.
+The same database owns replay checkpoints, so deleting a project removes its run in the same transaction.
+Checkpoint writes check the project revision and the previous checkpoint stamp.
+A stale tab cannot replace a newer saved design or run.
+Separate personal-progress and campaign-notebook stores retain their existing formats.
+A durable import journal and a cross-tab lock coordinate progress transfers and deletion.
+
+The build produces an offline worker and a matching page identifier.
+The worker caches only static application files with credentials omitted.
+Cache installation and repair reject pages from another build.
+API responses and private-room state remain outside the offline cache.
+
+See the [local persistence guide](../apps/games/docs/kinetic-local-projects.md) for limits and recovery behavior.
+
 ## Parts
 
 | Part            | Folder                      | Built by            |
@@ -34,6 +55,7 @@ flowchart LR
 
 - **Data** `src/data/projects.ts` holds each project with its features in groups. `src/data/studio.ts` holds the services, the process steps, the stack and the email. Both hold the English text.
 - **Architecture** `src/data/architecture/<id>/<lang>.ts` holds how each project is built, a file per language: the parts, the data flow, the links, the `design` lists (scale, data, interfaces, reliability, security, performance, operations, trade-offs) and a line per feature keyed by its English name. `index.ts` loads them with `import.meta.glob`, `Architecture.astro` draws the block, and `architecture.test.ts` checks each file against `projects.ts` and English.
+- **Agent context catalog** existing Agent Skills and Archon projects use the same static feature order in all nine languages. The private-skills panel describes local rules without publishing private files. Catalog and architecture tests enforce parity.
 - **Languages** Astro's i18n routing builds `src/pages/[...lang].astro` once per language: English at `/`, the others at `/<code>/`. Each component reads `Astro.currentLocale` and takes its text from `src/i18n/`.
   - **Catalogs** `en.ts` holds the English UI text. `ru.ts`, `de.ts` and the others hold the UI text plus the services, steps and projects, matched by project id and feature order.
   - **Helpers** `src/i18n/index.ts` merges a catalog into the data: `projectsIn`, `servicesIn`, `stepsIn` and `ui`.

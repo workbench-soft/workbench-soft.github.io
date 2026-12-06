@@ -1,0 +1,43 @@
+type Ports<D> = {
+  preference(): string | null;
+  setEnabled(enabled: boolean): void;
+  openDatabase(unavailable: () => void): Promise<D>;
+  setDatabase(database: D): void;
+  setReady(ready: boolean): void;
+  refreshRecent(): Promise<number>;
+  previousId(): string | null;
+  state(): { hasOriginal: boolean; busy: boolean };
+  hasRecent(id: string): boolean;
+  openRecent(id: string): Promise<unknown>;
+  status(message: string): void;
+  schedule(): void;
+  error(): void;
+};
+
+export async function initializeRecovery<D>(ports: Ports<D>) {
+  // A blocked preference store must not disable available project storage.
+  try {
+    ports.setEnabled(ports.preference() !== 'off');
+  } catch {}
+  try {
+    const database = await ports.openDatabase(() => {
+      ports.setReady(false);
+      ports.error();
+    });
+    ports.setDatabase(database);
+    ports.setReady(true);
+    const count = await ports.refreshRecent();
+    let previousId: string | null = null;
+    // Session restoration is optional.
+    try {
+      previousId = ports.previousId();
+    } catch {}
+    const { hasOriginal, busy } = ports.state();
+    if (previousId && !hasOriginal && !busy && ports.hasRecent(previousId)) await ports.openRecent(previousId);
+    if (!ports.state().hasOriginal)
+      ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
+    ports.schedule();
+  } catch {
+    ports.error();
+  }
+}
