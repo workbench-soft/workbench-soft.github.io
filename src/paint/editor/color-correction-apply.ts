@@ -66,7 +66,11 @@ export async function applyLayerColorCorrection(
   await loadCorrectionRenderer();
   target.assertCurrent();
   const next = currentCorrectionRenderer().upsertCorrectionRecord(
-    target.layer.colorCorrection, target.index, settings, enabled, target.mask,
+    target.layer.colorCorrection,
+    target.index,
+    settings,
+    enabled,
+    target.mask,
   );
   return commitCorrection(target, next);
 }
@@ -83,6 +87,10 @@ export async function reorderLayerColorCorrection(target: Target, direction: -1 
   target.assertCurrent();
   await loadCorrectionRenderer();
   target.assertCurrent();
-  const next = currentCorrectionRenderer().reorderCorrectionRecord(target.layer.colorCorrection, target.index, direction);
+  const next = currentCorrectionRenderer().reorderCorrectionRecord(
+    target.layer.colorCorrection,
+    target.index,
+    direction,
+  );
   return commitCorrection(target, next);
 }
