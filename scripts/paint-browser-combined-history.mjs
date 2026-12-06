@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { observeProjectRecovery } from './paint-browser-recovery-observations.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
+import { combinedHistoryProject, openCombinedProject, saveCombinedProject } from './paint-browser-combined-project.mjs';
 
 export async function verifyCombinedHistory(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await observeProjectRecovery(page);
   const tool = (name) => page.locator('[data-tool="' + name + '"]').click();
   const snapshot = () =>
     page.locator('#image').evaluate((c) => Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data));
@@ -17,35 +19,11 @@ export async function verifyCombinedHistory(browser, url) {
     const error = actual.reduce((max, value, i) => Math.max(max, Math.abs(value - expected[i])), 0);
     assert.ok(error <= 1, label + ': maximum channel difference ' + error);
   };
-  const open = async (buffer) => {
-    await page.locator('#projectFile').setInputFiles({
-      name: 'combined.paint.json',
-      mimeType: 'application/json',
-      buffer,
-    });
-    await page.waitForFunction(() => document.getElementById('status').textContent === 'Layered project opened.');
-  };
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    const project = await page.evaluate(() => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 100;
-      c.getContext('2d').fillStyle = '#fff';
-      c.getContext('2d').fillRect(0, 0, 100, 100);
-      const layer = { visible: true, locked: false, opacity: 1, blend: 'source-over' };
-      const base = { ...layer, name: 'Paper', png: c.toDataURL() };
-      c.getContext('2d').clearRect(0, 0, 100, 100);
-      return {
-        format: 'workbench-paint',
-        version: 1,
-        width: 100,
-        height: 100,
-        active: 1,
-        layers: [base, { ...layer, name: 'Ink', png: c.toDataURL() }],
-      };
-    });
-    await open(Buffer.from(JSON.stringify(project)));
+    const project = await combinedHistoryProject(page);
+    await openCombinedProject(page, Buffer.from(JSON.stringify(project)));
     await checkpoint();
     await tool('brush');
     await page.locator('#size').fill('12');
@@ -87,9 +65,7 @@ export async function verifyCombinedHistory(browser, url) {
       await matches(states[i], 'Redo ' + i);
     }
     assert.equal(await page.locator('#layerList .layer-row').count(), 3);
-    const downloading = page.waitForEvent('download');
-    await page.locator('#projectSave').click();
-    const saved = await readFile(await (await downloading).path());
+    const saved = await saveCombinedProject(page);
     const decoded = JSON.parse(saved.toString());
     assert.equal(decoded.layers[2].blend, 'multiply');
     assert.ok(decoded.layers[2].originalRaster);
@@ -99,11 +75,9 @@ export async function verifyCombinedHistory(browser, url) {
       'persistent layer keys',
     );
     assert.equal(new Set(keys).size, keys.length, 'duplicate layer gets a distinct key');
-    await open(saved);
+    await openCombinedProject(page, saved);
     await matches(states.at(-1), 'Saved project reopened');
-    const secondDownload = page.waitForEvent('download');
-    await page.locator('#projectSave').click();
-    const reopened = JSON.parse((await readFile(await (await secondDownload).path())).toString());
+    const reopened = JSON.parse((await saveCombinedProject(page)).toString());
     assert.deepEqual(
       reopened.layers.map((layer) => layer.layerKey),
       keys,

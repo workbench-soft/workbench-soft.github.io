@@ -1,6 +1,5 @@
 import { paintFeatheredSegment } from './brush-feather.js';
 import { strokeRegion, unionRegion, type DirtyRegion } from './dirty-region.js';
-
 type Point = { x: number; y: number };
 type Gesture = {
   kind: 'inpaintMaskTransform' | 'inpaintBrush';
@@ -97,18 +96,4 @@ export function restoreMask(g: Gesture, mask: HTMLCanvasElement) {
   c.clearRect(0, 0, mask.width, mask.height);
   c.drawImage(g.original, 0, 0);
 }
-
-// Blur coverage inward only: the original mask is still the hard boundary.
-export function featherMask(mask: HTMLCanvasElement, radius: number) {
-  if (radius <= 0) return mask;
-  const result = document.createElement('canvas');
-  result.width = mask.width;
-  result.height = mask.height;
-  const c = result.getContext('2d')!;
-  c.filter = `blur(${radius}px)`;
-  c.drawImage(mask, 0, 0);
-  c.filter = 'none';
-  c.globalCompositeOperation = 'destination-in';
-  c.drawImage(mask, 0, 0);
-  return result;
-}
+export { featherMask } from './mask-feather.js';

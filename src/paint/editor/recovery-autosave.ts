@@ -8,6 +8,7 @@ import { recoveryError, recoveryRequest, recoveryStatus } from './project-save.j
 import { createAutosaveController } from '../engine/autosave-controller.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
 import { createProjectEncoder } from '../../../public/paint/modules/project-encoding.js';
+import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
 import { writeRecoveryProject } from '../engine/recovery-drafts.js';
 import type { DocumentSnapshot } from './types.js';
 
@@ -31,7 +32,9 @@ export function initializeRecoveryAutosave() {
     }),
     snapshot: documentState,
     encode: async (state, pixels) => versionCorrectionProject(await encode(state, pixels), state.layers),
-    write: (record) => recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
+    write: createRecoveryWriter((record) =>
+      recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
+    ),
     onStatus: recoveryStatus,
     onError: recoveryError,
     onCheckpoint: () => {
