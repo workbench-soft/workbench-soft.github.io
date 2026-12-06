@@ -40,7 +40,7 @@ This confirms cumulative deployment, not a current production health check.
   accounts under WAN or sustained heavy production load.
 - Current main implements sustained-overload pausing in RunTimebase and
   stopFinishedRun. #610 still needs its integration evidence reconciled.
-  #739 frame ACK window is merged; #742 heavy socket soak remains open.
+  #739 frame ACK window is merged; #742 adds the local heavy socket soak (execution pending).
 - Current production smoke on #853 (47577557460) and the deployed
   library profile (47577557507) record HTTP 500 membership responses.
   Treat live acceptance as blocked; the underlying cause is not verified.
@@ -129,3 +129,15 @@ before and after the smoke. This isolates raw transport failures without claimin
 membership, full browser, private-room, WAN or production SLO acceptance. The
 existing production browser membership checks remain necessary; HTTP 500 evidence
 is unresolved until a real successful run.
+
+### W01/Q01 — maximum dynamic scene socket soak
+
+The local browser workflow forks a 240-steel-part sandbox with 48-character IDs.
+Six distinct authenticated browser contexts (one owner and five viewers) each
+open two sockets, respecting the per-member connection limit. All twelve negotiate
+frame ACKs. The owner runs for twenty seconds and pauses. The test requires
+identical ordered frames on all peers, at least 40 frames, and mean JSON frame
+payload no higher than 64 KiB/s per client. Every context is disposed on failure
+or success. No production heavy traffic, authentication bypass, or loosened
+admission limit is permitted. This is not a WAN, 12-account, 120-second or
+production-capacity benchmark; execution evidence is pending.

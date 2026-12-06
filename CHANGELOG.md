@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Kinetic load verification** exercises a maximum-size dynamic sandbox with
+  twelve real sockets across six authenticated participants, checking ordered
+  delivery and frame bandwidth without relaxing admission limits.
+
 - **Kinetic release verification** checks deployed build identity, compiled assets
   and disposable room transport after publishing, without relying on the browser
   for raw socket diagnostics.

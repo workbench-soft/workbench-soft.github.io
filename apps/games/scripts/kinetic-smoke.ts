@@ -15,6 +15,7 @@ import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
 import { editorSmoke } from './kinetic-editor-smoke.ts';
 import { resumeSmoke } from './kinetic-resume-smoke.ts';
 import { loadSmoke } from './kinetic-load-smoke.ts';
+import { heavySoak } from './kinetic-heavy-soak.ts';
 import { campaignSmoke } from './kinetic-campaign-smoke.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
 import { winchSmoke } from './kinetic-winch-smoke.ts';
@@ -78,6 +79,7 @@ try {
   await idleFrameSmoke(a);
   await accessibilitySmoke([a, b]);
   await loadSmoke(a);
+  await heavySoak(a);
   await resumeSmoke(a);
   await offlineProjectSmoke(a);
   await offlineProjectSmoke(b);
