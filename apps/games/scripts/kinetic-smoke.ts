@@ -52,6 +52,7 @@ try {
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(a);
+  await heavySoak(a);
   await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
@@ -81,7 +82,6 @@ try {
   await idleFrameSmoke(a);
   await accessibilitySmoke([a, b]);
   await loadSmoke(a);
-  await heavySoak(a);
   await resumeSmoke(a);
   await offlineProjectSmoke(a);
   await offlineProjectSmoke(b);

@@ -1,20 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
-type Capture = {
-  socket: WebSocket;
-  participant?: string;
-  negotiated: boolean;
-  phase?: string;
-  parts?: number;
-  runId?: string;
-  frames: string[];
-  count: number;
-  started?: number;
-  finished?: number;
-  failure?: string;
-};
-type SoakWindow = Window & { kineticSoak?: Capture[] };
+import type { Capture, SoakWindow } from './kinetic-heavy-types.ts';
 
 export async function openSoakSockets(page: Page, endpoint: string, participant: string) {
   await page.evaluate((path) => {
@@ -68,16 +55,30 @@ export async function openSoakSockets(page: Page, endpoint: string, participant:
 }
 
 export async function waitSoakPhase(page: Page, expectedPhase: string) {
-  await page.waitForFunction(
-    (phase) => {
-      const peers = (window as SoakWindow).kineticSoak ?? [];
-      return (
-        peers.some((p) => p.failure) || (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
-      );
-    },
-    expectedPhase,
-    { timeout: 15000, polling: 50 },
-  );
+  try {
+    await page.waitForFunction(
+      (phase) => {
+        const peers = (window as SoakWindow).kineticSoak ?? [];
+        return (
+          peers.some((p) => p.failure) ||
+          (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
+        );
+      },
+      expectedPhase,
+      { timeout: 15000, polling: 50 },
+    );
+  } catch (error) {
+    const peers = await page.evaluate(() =>
+      (window as SoakWindow).kineticSoak?.map(({ phase, parts, count, failure, runId }) => ({
+        phase,
+        parts,
+        count,
+        failure,
+        runId,
+      })),
+    );
+    throw new Error(`Expected ${expectedPhase} in both soak sockets: ${JSON.stringify(peers)}`, { cause: error });
+  }
   const result = await page.evaluate(() => (window as SoakWindow).kineticSoak!.map((p) => p.failure ?? null));
   assert.deepEqual(result, [null, null]);
 }
