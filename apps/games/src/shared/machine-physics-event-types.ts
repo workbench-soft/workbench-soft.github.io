@@ -4,6 +4,7 @@ type SignalPorts = Readonly<{ sourcePort: 'signal-out'; targetPort: 'signal-in' 
 export type PhysicsEvent = EventIdentity &
   (
     | { readonly type: 'contact' | 'field' }
+    | { readonly type: 'pneumatic-pressure'; readonly sourcePort: 'air-out'; readonly targetPort: 'air-in' }
     | (SignalPorts & { readonly type: 'signal-high' })
     | (SignalPorts & { readonly type: 'signal-low' })
     | { readonly type: 'transmission-load'; readonly sourcePort: 'axle'; readonly targetPort: 'axle' }

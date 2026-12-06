@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { libraryMatches, libraryRows, type LibraryFilter } from './library-model.ts';
+import { defaultLibraryFilter, libraryMatches, libraryRows, type LibraryFilter } from './library-model.ts';
 
-const defaults: LibraryFilter = { query: '', category: 'all', availableOnly: false };
+const defaults: LibraryFilter = defaultLibraryFilter;
 
 describe('Parts library filters', () => {
   it('matches normalized names, part identifiers and categories', () => {

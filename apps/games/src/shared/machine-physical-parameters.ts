@@ -1,4 +1,6 @@
 import type { PartSpec } from './machine-materials.ts';
+import { fluidSpecError } from './machine-fluid-parameters.ts';
+import { clutchSpecError, CLUTCH_TORQUE_RANGE } from './machine-friction-settings.ts';
 
 export const PHYSICAL_PARAMETER_VERSION = 1;
 export const MATERIAL_DEFAULTS = { density: 1, friction: 0.45, restitution: 0.18 } as const;
@@ -14,6 +16,7 @@ export const PHYSICAL_PARAMETERS = {
   motor: { unit: 'rad/s', min: -30, max: 30 },
   drive: { unit: 'rad/s', min: -30, max: 30 },
   driveTorque: { unit: 'N m', min: 0.1, max: 1000 },
+  clutchTorque: { unit: 'N m', ...CLUTCH_TORQUE_RANGE },
   belt: { unit: 'm/s', min: -30, max: 30 },
   pivotLimit: { unit: 'rad', min: 0.01, max: Math.PI },
   slideTravel: { unit: 'px', min: 1, max: 8192 },
@@ -22,6 +25,7 @@ export const PHYSICAL_PARAMETERS = {
   winchSpeed: { unit: 'px/s', min: 1, max: 500 },
   winchForce: { unit: 'N', min: 1, max: 1000 },
   winchMinimum: { unit: 'px', min: 40, max: 480 },
+  winchPayout: { unit: 'px', min: 1, max: 440 },
   springFrequency: { unit: 'Hz', min: 0.5, max: 12 },
   springDamping: { unit: 'ratio', min: 0, max: 1 },
 } as const;
@@ -34,12 +38,14 @@ function inRange(name: Parameter, value: unknown): boolean {
 }
 
 export function physicalSpecError(spec: PartSpec): string | undefined {
+  const fluidIssue = fluidSpecError(spec);
+  if (fluidIssue) return fluidIssue;
   for (const name of ['w', 'h'] as const) {
     if (!inRange(name, spec[name])) return name;
   }
   if (spec.round && spec.w !== spec.h) return 'round dimensions';
-  if (spec.clutch && (spec.transmission !== 'belt' || spec.signal !== 'actuator' || spec.drive !== undefined))
-    return 'clutch configuration';
+  const clutchIssue = clutchSpecError(spec);
+  if (clutchIssue) return clutchIssue;
   if (spec.driveTorque !== undefined) {
     if (!inRange('driveTorque', spec.driveTorque)) return 'driveTorque';
     if (!spec.transmission || spec.drive === undefined) return 'driveTorque motor';
@@ -68,6 +74,10 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!spec.winch || !inRange('winchSpeed', spec.winch.speed)) return 'winch.speed';
     if (!inRange('winchForce', spec.winch.force)) return 'winch.force';
     if (!inRange('winchMinimum', spec.winch.minimum)) return 'winch.minimum';
+    if (spec.winch.payout !== undefined) {
+      if (!inRange('winchPayout', spec.winch.payout)) return 'winch.payout';
+      if (spec.signal !== 'actuator') return 'winch direction input';
+    }
     if (!spec.fixed || spec.motor !== undefined || spec.transmission) return 'winch fixed anchor';
   }
   if (spec.spring !== undefined) {

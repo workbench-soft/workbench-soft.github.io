@@ -1,0 +1,1551 @@
+{
+  "check": "kinetic-audio-acceptance",
+  "started": "2026-12-04T15:40:01.025Z",
+  "origin": "https://games.workbench-soft.com",
+  "browser": "firefox",
+  "source": "6584a28107a3b006b73559042f975a1819c74829",
+  "passed": true,
+  "checks": {
+    "releaseBefore": "6584a28107a3b006b73559042f975a1819c74829",
+    "loading": {
+      "passed": true,
+      "privacy": {
+        "passed": true,
+        "intercepted": 0,
+        "cspBlocks": 2,
+        "unguardedResponses": 0,
+        "method": "Pre-navigation interception and native CSP; safe preload interceptions are reported"
+      },
+      "rememberedOffInputs": ["held pointer", "held Space"],
+      "engineRequestsBeforeGesture": 0,
+      "engineRequestsAfterRepeatedGestures": 1,
+      "chunk": "/games/_astro/sound-engine.mrLb2ukF.js",
+      "bytes": 10874,
+      "gzipBytes": 3374,
+      "sha256": "7aeedf610b159e8e66690eac5a208d199f22b567718e21c33a26af357a7b67e8",
+      "limits": "Document import measured with service workers blocked; offline preparation separately caches this chunk."
+    },
+    "smoke": {
+      "check": "kinetic-audio",
+      "origin": "https://games.workbench-soft.com",
+      "passed": true,
+      "resources": [
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 25,
+          "peak": 4,
+          "suspended": 3,
+          "closed": 0
+        },
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 25,
+          "peak": 4,
+          "suspended": 4,
+          "closed": 0
+        }
+      ],
+      "localResources": [
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 8,
+          "peak": 4,
+          "suspended": 0,
+          "closed": 0,
+          "offline": {
+            "method": "Native offline mode and a closed HTTPS transport, including service workers",
+            "before": {
+              "offline": true,
+              "closed": false,
+              "activeSockets": 0,
+              "activeTunnels": 0,
+              "pendingTunnels": 0,
+              "openedTunnels": 4,
+              "blockedConnects": 0
+            },
+            "after": {
+              "offline": true,
+              "closed": false,
+              "activeSockets": 0,
+              "activeTunnels": 0,
+              "pendingTunnels": 0,
+              "openedTunnels": 4,
+              "blockedConnects": 20
+            }
+          }
+        },
+        {
+          "contexts": 1,
+          "states": ["running"],
+          "active": 0,
+          "connected": 0,
+          "started": 8,
+          "peak": 4,
+          "suspended": 0,
+          "closed": 0,
+          "offline": {
+            "method": "Native offline mode and a closed HTTPS transport, including service workers",
+            "before": {
+              "offline": true,
+              "closed": false,
+              "activeSockets": 0,
+              "activeTunnels": 0,
+              "pendingTunnels": 0,
+              "openedTunnels": 3,
+              "blockedConnects": 0
+            },
+            "after": {
+              "offline": true,
+              "closed": false,
+              "activeSockets": 0,
+              "activeTunnels": 0,
+              "pendingTunnels": 0,
+              "openedTunnels": 3,
+              "blockedConnects": 20
+            }
+          }
+        }
+      ],
+      "viewports": ["1280x800 desktop", "390x844 touch viewport"],
+      "lifecycle": ["pause", "reset", "mute", "disconnect/reconnect", "visibility fixture", "page navigation"],
+      "limits": "Headless WebAudio verifies scheduling and resources; physical listening remains manual."
+    },
+    "failures": {
+      "check": "kinetic-audio-failures",
+      "passed": true,
+      "checks": [
+        "unsupported API with remembered sound and forced colors",
+        "native constructor failure",
+        "native resume rejection and retry",
+        "pending resume completion after mute",
+        "denied preference writes and recovery"
+      ],
+      "fixture": "Real native contexts with controlled constructor/resume failures; pending state is held by a fixture getter."
+    },
+    "accessibility": {
+      "check": "kinetic-audio-accessibility",
+      "passed": true,
+      "checks": [
+        "keyboard-only entry and traversal",
+        "focus continuity and visibility",
+        "native preview",
+        "WCAG 2.2 AA axe rules",
+        "320px reflow",
+        "200% mixer text and spacing fixture",
+        "short viewport",
+        "forced colors",
+        "reduced motion"
+      ],
+      "scan": "Direct axe.run in the frame-free sound panel; all configured WCAG rules remain enabled.",
+      "limits": "Accessibility tree and native keyboard checks do not replace physical screen-reader acceptance."
+    },
+    "measurements": {
+      "source": {
+        "baseline": "6e3cf7cd3f6e40ea9664c9fee1d0461bc22f081f",
+        "candidate": "6584a28107a3b006b73559042f975a1819c74829",
+        "checkout": "6584a28107a3b006b73559042f975a1819c74829",
+        "runtimeSHA256": {
+          "baseline": "51ec5717331b3e8931640f6a3518902ba397301099f93cd03e6d857019b8ec8d",
+          "current": "991b222d01c149b7c1ed27c0a62a7ea2159f0bab3b7a42cc21df48ea7ce57a7a"
+        }
+      },
+      "pcm": {
+        "palette": [
+          {
+            "name": "impact-wood",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.007077336311340332,
+              "rms": 0.0005553086387991356,
+              "zeroCrossings": 20,
+              "firstAudibleSeconds": 0.00025,
+              "lastAudibleSeconds": 0.07997916666666667
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "impact-metal",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.01267913542687893,
+              "rms": 0.0016776671208624497,
+              "zeroCrossings": 226,
+              "firstAudibleSeconds": 0.00016666666666666666,
+              "lastAudibleSeconds": 0.23997916666666666
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.0031920992769300938,
+              "rms": 0.0002738799531442515,
+              "zeroCrossings": 136,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.23997916666666666
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.00031367436167784035,
+              "rms": 0.0000998957841275508,
+              "zeroCrossings": 41,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "impact-rubber",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.008851950988173485,
+              "rms": 0.0011881932426587324,
+              "zeroCrossings": 25,
+              "firstAudibleSeconds": 0.00022916666666666666,
+              "lastAudibleSeconds": 0.13997916666666665
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.0005060361581854522,
+              "rms": 0.000042726823049616,
+              "zeroCrossings": 8,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.13997916666666665
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "impact-glass",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.013939709402620792,
+              "rms": 0.002270229548724468,
+              "zeroCrossings": 490,
+              "firstAudibleSeconds": 0.000125,
+              "lastAudibleSeconds": 0.26997916666666666
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.004202201496809721,
+              "rms": 0.0004607247097681734,
+              "zeroCrossings": 330,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.26997916666666666
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.000541177811101079,
+              "rms": 0.0002186757805691523,
+              "zeroCrossings": 86,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "impact-soft",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.00699367793276906,
+              "rms": 0.0005425010189920956,
+              "zeroCrossings": 8,
+              "firstAudibleSeconds": 0.00025,
+              "lastAudibleSeconds": 0.05997916666666667
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "device-motor",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 76800,
+              "peak": 0.012790014035999775,
+              "rms": 0.00734914553572626,
+              "zeroCrossings": 543,
+              "firstAudibleSeconds": 0.0003333333333333333,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "steady": {
+              "samples": 72960,
+              "peak": 0.012790014035999775,
+              "rms": 0.007412457425134198,
+              "zeroCrossings": 516,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.012789865955710411,
+              "rms": 0.007411241328330687,
+              "zeroCrossings": 17,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 61440,
+              "peak": 0.012790014035999775,
+              "rms": 0.007409825615312262,
+              "zeroCrossings": 435,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 6,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "device-fan",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 76800,
+              "peak": 0.01267135702073574,
+              "rms": 0.006232248412868561,
+              "zeroCrossings": 447,
+              "firstAudibleSeconds": 0.00047916666666666664,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "steady": {
+              "samples": 72960,
+              "peak": 0.01267135702073574,
+              "rms": 0.006287293588254464,
+              "zeroCrossings": 425,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.012670773081481457,
+              "rms": 0.006284807108461964,
+              "zeroCrossings": 13,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 61440,
+              "peak": 0.01267135702073574,
+              "rms": 0.006281872050436939,
+              "zeroCrossings": 358,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 6,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "device-hamster",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 76800,
+              "peak": 0.012794922105967999,
+              "rms": 0.007336863718767579,
+              "zeroCrossings": 278,
+              "firstAudibleSeconds": 0.0004166666666666667,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "steady": {
+              "samples": 72960,
+              "peak": 0.012794922105967999,
+              "rms": 0.007397807986062746,
+              "zeroCrossings": 265,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.01279460545629263,
+              "rms": 0.007512130707413905,
+              "zeroCrossings": 8,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 61440,
+              "peak": 0.012794922105967999,
+              "rms": 0.007395407438575665,
+              "zeroCrossings": 223,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 6,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "device-belt",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 76800,
+              "peak": 0.012795008718967438,
+              "rms": 0.007336413906755348,
+              "zeroCrossings": 275,
+              "firstAudibleSeconds": 0.0004375,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "steady": {
+              "samples": 72960,
+              "peak": 0.012795008718967438,
+              "rms": 0.007395812673421276,
+              "zeroCrossings": 262,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.012793788686394691,
+              "rms": 0.007264098953965514,
+              "zeroCrossings": 9,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 61440,
+              "peak": 0.012795008718967438,
+              "rms": 0.007398629228809189,
+              "zeroCrossings": 220,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 6,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "device-wheel",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 76800,
+              "peak": 0.012799999676644802,
+              "rms": 0.00897331360067204,
+              "zeroCrossings": 403,
+              "firstAudibleSeconds": 0.0003333333333333333,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "steady": {
+              "samples": 72960,
+              "peak": 0.012799999676644802,
+              "rms": 0.00905076238474403,
+              "zeroCrossings": 383,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.012799976393580437,
+              "rms": 0.00896147654280434,
+              "zeroCrossings": 13,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 61440,
+              "peak": 0.012799999676644802,
+              "rms": 0.009047162694918998,
+              "zeroCrossings": 323,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 1.5999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 6,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "cue-click",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.003569035092368722,
+              "rms": 0.00018484949525127074,
+              "zeroCrossings": 23,
+              "firstAudibleSeconds": 0.00020833333333333335,
+              "lastAudibleSeconds": 0.03997916666666667
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "cue-signal",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.003552441718056798,
+              "rms": 0.00035082145768757596,
+              "zeroCrossings": 152,
+              "firstAudibleSeconds": 0.0001875,
+              "lastAudibleSeconds": 0.09997916666666666
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.00006882371963001788,
+              "rms": 0.000003896489946525523,
+              "zeroCrossings": 27,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.09997916666666666
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "cue-victory",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.029210347682237625,
+              "rms": 0.005579433996284671,
+              "zeroCrossings": 640,
+              "firstAudibleSeconds": 0.0001875,
+              "lastAudibleSeconds": 0.5099791666666667
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.029210347682237625,
+              "rms": 0.00560723132871248,
+              "zeroCrossings": 578,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.5099791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.02840254083275795,
+              "rms": 0.009823827050316302,
+              "zeroCrossings": 52,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0.007776528596878052,
+              "rms": 0.0009453521930756306,
+              "zeroCrossings": 298,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 0.5099791666666667
+            },
+            "nodes": {
+              "oscillators": 4,
+              "gains": 7,
+              "parameterWrites": 19,
+              "peakVoices": 4,
+              "connectedAfterDispose": 0
+            }
+          },
+          {
+            "name": "cue-preview",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.00505115557461977,
+              "rms": 0.0007742737383544194,
+              "zeroCrossings": 230,
+              "firstAudibleSeconds": 0.0001875,
+              "lastAudibleSeconds": 0.17997916666666666
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.000878133112564683,
+              "rms": 0.00008291345907261537,
+              "zeroCrossings": 139,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.17997916666666666
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.000052056457207072526,
+              "rms": 0.000017945062158541472,
+              "zeroCrossings": 45,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.17997916666666666
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          }
+        ],
+        "channels": {
+          "effect": {
+            "name": "effects-reference",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.01267913542687893,
+              "rms": 0.0016776671208624497,
+              "zeroCrossings": 226,
+              "firstAudibleSeconds": 0.00016666666666666666,
+              "lastAudibleSeconds": 0.23997916666666666
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.0031920992769300938,
+              "rms": 0.0002738799531442515,
+              "zeroCrossings": 136,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.23997916666666666
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.00031367436167784035,
+              "rms": 0.0000998957841275508,
+              "zeroCrossings": 41,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0,
+              "rms": 0,
+              "zeroCrossings": 0,
+              "firstAudibleSeconds": null,
+              "lastAudibleSeconds": null
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 8,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          "music": {
+            "name": "music-reference",
+            "sampleRate": 48000,
+            "pcm": {
+              "samples": 38400,
+              "peak": 0.008372600190341473,
+              "rms": 0.0024303412801585243,
+              "zeroCrossings": 351,
+              "firstAudibleSeconds": 0.0011041666666666667,
+              "lastAudibleSeconds": 0.7999791666666667
+            },
+            "steady": {
+              "samples": 34560,
+              "peak": 0.007168238516896963,
+              "rms": 0.002112813118383444,
+              "zeroCrossings": 316,
+              "firstAudibleSeconds": 0.08,
+              "lastAudibleSeconds": 0.7999791666666667
+            },
+            "beforeStop": {
+              "samples": 2400,
+              "peak": 0.0054007843136787415,
+              "rms": 0.003481661079021483,
+              "zeroCrossings": 21,
+              "firstAudibleSeconds": 0.15,
+              "lastAudibleSeconds": 0.19997916666666668
+            },
+            "afterStop": {
+              "samples": 23040,
+              "peak": 0.0027228628750890493,
+              "rms": 0.0009747812859613133,
+              "zeroCrossings": 211,
+              "firstAudibleSeconds": 0.32,
+              "lastAudibleSeconds": 0.7999791666666667
+            },
+            "nodes": {
+              "oscillators": 1,
+              "gains": 4,
+              "parameterWrites": 13,
+              "peakVoices": 1,
+              "connectedAfterDispose": 0
+            }
+          },
+          "scales": [
+            {
+              "report": {
+                "name": "master-half",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.006339567713439465,
+                  "rms": 0.0008388335604312248,
+                  "zeroCrossings": 226,
+                  "firstAudibleSeconds": 0.00020833333333333335,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.0015960496384650469,
+                  "rms": 0.00013693997657212575,
+                  "zeroCrossings": 136,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.00015683718083892018,
+                  "rms": 0.0000499478920637754,
+                  "zeroCrossings": 41,
+                  "firstAudibleSeconds": 0.15,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0,
+                  "rms": 0,
+                  "zeroCrossings": 0,
+                  "firstAudibleSeconds": null,
+                  "lastAudibleSeconds": null
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 8,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 0.5
+            },
+            {
+              "report": {
+                "name": "effects-half",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.00882921926677227,
+                  "rms": 0.0010606973579036533,
+                  "zeroCrossings": 226,
+                  "firstAudibleSeconds": 0.00016666666666666666,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.0015960496384650469,
+                  "rms": 0.00013693997657212575,
+                  "zeroCrossings": 136,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.00015683718083892018,
+                  "rms": 0.0000499478920637754,
+                  "zeroCrossings": 41,
+                  "firstAudibleSeconds": 0.15,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0,
+                  "rms": 0,
+                  "zeroCrossings": 0,
+                  "firstAudibleSeconds": null,
+                  "lastAudibleSeconds": null
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 11,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 0.5
+            },
+            {
+              "report": {
+                "name": "combined-quarter",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.004414609633386135,
+                  "rms": 0.0005303486789518267,
+                  "zeroCrossings": 226,
+                  "firstAudibleSeconds": 0.00020833333333333335,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.0007980248192325234,
+                  "rms": 0.00006846998828606287,
+                  "zeroCrossings": 136,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.23997916666666666
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.00007841859041946009,
+                  "rms": 0.0000249739460318877,
+                  "zeroCrossings": 41,
+                  "firstAudibleSeconds": 0.15,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0,
+                  "rms": 0,
+                  "zeroCrossings": 0,
+                  "firstAudibleSeconds": null,
+                  "lastAudibleSeconds": null
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 11,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 0.25
+            },
+            {
+              "report": {
+                "name": "music-half",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.004186300095170736,
+                  "rms": 0.0012151706400792622,
+                  "zeroCrossings": 351,
+                  "firstAudibleSeconds": 0.0014375,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.0035841192584484816,
+                  "rms": 0.001056406559191722,
+                  "zeroCrossings": 316,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.0027003921568393707,
+                  "rms": 0.0017408305395107415,
+                  "zeroCrossings": 21,
+                  "firstAudibleSeconds": 0.15002083333333333,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0.0013614314375445247,
+                  "rms": 0.00048739064298065665,
+                  "zeroCrossings": 211,
+                  "firstAudibleSeconds": 0.32,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 13,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 0.5
+            },
+            {
+              "report": {
+                "name": "music-master-half",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.004186300095170736,
+                  "rms": 0.0012151706400792622,
+                  "zeroCrossings": 351,
+                  "firstAudibleSeconds": 0.0014375,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.0035841192584484816,
+                  "rms": 0.001056406559191722,
+                  "zeroCrossings": 316,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.0027003921568393707,
+                  "rms": 0.0017408305395107415,
+                  "zeroCrossings": 21,
+                  "firstAudibleSeconds": 0.15002083333333333,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0.0013614314375445247,
+                  "rms": 0.00048739064298065665,
+                  "zeroCrossings": 211,
+                  "firstAudibleSeconds": 0.32,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 13,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 0.5
+            },
+            {
+              "report": {
+                "name": "music-effects-isolation",
+                "sampleRate": 48000,
+                "pcm": {
+                  "samples": 38400,
+                  "peak": 0.008372600190341473,
+                  "rms": 0.0024303412801585243,
+                  "zeroCrossings": 351,
+                  "firstAudibleSeconds": 0.0011041666666666667,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "steady": {
+                  "samples": 34560,
+                  "peak": 0.007168238516896963,
+                  "rms": 0.002112813118383444,
+                  "zeroCrossings": 316,
+                  "firstAudibleSeconds": 0.08,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "beforeStop": {
+                  "samples": 2400,
+                  "peak": 0.0054007843136787415,
+                  "rms": 0.003481661079021483,
+                  "zeroCrossings": 21,
+                  "firstAudibleSeconds": 0.15,
+                  "lastAudibleSeconds": 0.19997916666666668
+                },
+                "afterStop": {
+                  "samples": 23040,
+                  "peak": 0.0027228628750890493,
+                  "rms": 0.0009747812859613133,
+                  "zeroCrossings": 211,
+                  "firstAudibleSeconds": 0.32,
+                  "lastAudibleSeconds": 0.7999791666666667
+                },
+                "nodes": {
+                  "oscillators": 1,
+                  "gains": 4,
+                  "parameterWrites": 13,
+                  "peakVoices": 1,
+                  "connectedAfterDispose": 0
+                }
+              },
+              "measuredRatio": 1
+            }
+          ],
+          "silent": [
+            {
+              "name": "effects-zero",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 0,
+                "gains": 3,
+                "parameterWrites": 6,
+                "peakVoices": 0,
+                "connectedAfterDispose": 0
+              }
+            },
+            {
+              "name": "master-zero",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 0,
+                "gains": 3,
+                "parameterWrites": 3,
+                "peakVoices": 0,
+                "connectedAfterDispose": 0
+              }
+            },
+            {
+              "name": "all-channels-zero",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 0,
+                "gains": 3,
+                "parameterWrites": 6,
+                "peakVoices": 0,
+                "connectedAfterDispose": 0
+              }
+            }
+          ]
+        },
+        "voiceBudget": {
+          "reports": [
+            {
+              "name": "initial-effects-overload",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0.10143308341503143,
+                "rms": 0.013421119103932632,
+                "zeroCrossings": 226,
+                "firstAudibleSeconds": 0.00008333333333333333,
+                "lastAudibleSeconds": 0.23997916666666666
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0.025528524070978165,
+                "rms": 0.0021909505067421323,
+                "zeroCrossings": 136,
+                "firstAudibleSeconds": 0.08,
+                "lastAudibleSeconds": 0.23997916666666666
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0.002509394893422723,
+                "rms": 0.0007991496422368299,
+                "zeroCrossings": 41,
+                "firstAudibleSeconds": 0.15,
+                "lastAudibleSeconds": 0.19997916666666668
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 8,
+                "gains": 11,
+                "parameterWrites": 43,
+                "peakVoices": 8,
+                "connectedAfterDispose": 0
+              }
+            },
+            {
+              "name": "initial-devices-overload",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0.05068309232592583,
+                "rms": 0.024716977798608222,
+                "zeroCrossings": 223,
+                "firstAudibleSeconds": 0.0003125,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0.05068309232592583,
+                "rms": 0.025160228488397326,
+                "zeroCrossings": 201,
+                "firstAudibleSeconds": 0.08,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0.05068309232592583,
+                "rms": 0.02513922792862347,
+                "zeroCrossings": 13,
+                "firstAudibleSeconds": 0.15,
+                "lastAudibleSeconds": 0.19997916666666668
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0.05067760869860649,
+                "rms": 0.025107920807305034,
+                "zeroCrossings": 134,
+                "firstAudibleSeconds": 0.32,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "nodes": {
+                "oscillators": 4,
+                "gains": 7,
+                "parameterWrites": 15,
+                "peakVoices": 4,
+                "connectedAfterDispose": 0
+              }
+            },
+            {
+              "name": "initial-mixed-overload",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0.13654837012290955,
+                "rms": 0.028082162318552487,
+                "zeroCrossings": 305,
+                "firstAudibleSeconds": 0.00008333333333333333,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0.07234753668308258,
+                "rms": 0.02533175440491421,
+                "zeroCrossings": 209,
+                "firstAudibleSeconds": 0.08,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0.05547727644443512,
+                "rms": 0.025409154488631333,
+                "zeroCrossings": 15,
+                "firstAudibleSeconds": 0.15,
+                "lastAudibleSeconds": 0.19997916666666668
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0.05247840657830238,
+                "rms": 0.025135391870670647,
+                "zeroCrossings": 134,
+                "firstAudibleSeconds": 0.32,
+                "lastAudibleSeconds": 0.7999791666666667
+              },
+              "nodes": {
+                "oscillators": 13,
+                "gains": 16,
+                "parameterWrites": 62,
+                "peakVoices": 13,
+                "connectedAfterDispose": 0
+              }
+            }
+          ],
+          "silent": [
+            {
+              "name": "initial-paused-loop",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 5,
+                "gains": 8,
+                "parameterWrites": 37,
+                "peakVoices": 5,
+                "connectedAfterDispose": 0
+              }
+            },
+            {
+              "name": "initial-effects-zero",
+              "sampleRate": 48000,
+              "pcm": {
+                "samples": 38400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "steady": {
+                "samples": 34560,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "beforeStop": {
+                "samples": 2400,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "afterStop": {
+                "samples": 23040,
+                "peak": 0,
+                "rms": 0,
+                "zeroCrossings": 0,
+                "firstAudibleSeconds": null,
+                "lastAudibleSeconds": null
+              },
+              "nodes": {
+                "oscillators": 13,
+                "gains": 16,
+                "parameterWrites": 107,
+                "peakVoices": 13,
+                "connectedAfterDispose": 0
+              }
+            }
+          ],
+          "method": "Initial graph overloads: 10 impacts, 6 devices, then both with the first production music note",
+          "limits": "The initial mixed graph overlaps 8 effects, 4 devices and 1 music note. The second music note needs timed rendering."
+        },
+        "fades": null,
+        "timedRendering": {
+          "supported": false,
+          "reason": "OfflineAudioContext.suspend/resume are unavailable; delayed fixture actions are rejected.",
+          "unsupportedChecks": ["timed PCM fades", "second-score-note overlap and 14-voice timed mix"],
+          "reference": "https://bugzilla.mozilla.org/show_bug.cgi?id=1265406"
+        },
+        "method": "Native 48 kHz mono OfflineAudioContext; actual production engine and synthesis modules",
+        "limits": "Hardware lifecycle is adapted. Supported timed cases follow native render quanta; initial-graph cases schedule no later actions. PCM is not a speaker, headphone, or perceptual listening test."
+      },
+      "scheduling": {
+        "baseline": {
+          "unchanged": {
+            "frames": 1500,
+            "parameterWrites": 54000,
+            "oscillatorAllocations": 0,
+            "gainAllocations": 0,
+            "batches": 30,
+            "p50MsPerFrame": 0.06,
+            "p95MsPerFrame": 0.1,
+            "maxMsPerFrame": 0.1
+          },
+          "changedLevel": {
+            "operations": 1500,
+            "batches": 30,
+            "p50MsPerFrame": 0.04,
+            "p95MsPerFrame": 0.06,
+            "maxMsPerFrame": 0.06
+          },
+          "muted": {
+            "frames": 150,
+            "suspensionTimers": 150
+          }
+        },
+        "candidate": {
+          "unchanged": {
+            "frames": 1500,
+            "parameterWrites": 0,
+            "oscillatorAllocations": 0,
+            "gainAllocations": 0,
+            "batches": 30,
+            "p50MsPerFrame": 0,
+            "p95MsPerFrame": 0,
+            "maxMsPerFrame": 0.02
+          },
+          "changedLevel": {
+            "operations": 1500,
+            "batches": 30,
+            "p50MsPerFrame": 0,
+            "p95MsPerFrame": 0.02,
+            "maxMsPerFrame": 0.02
+          },
+          "muted": {
+            "frames": 150,
+            "suspensionTimers": 0
+          }
+        },
+        "method": "Native audio-node scheduling without rendering (currentTime = 0): 150 warm-up operations, 30 batches of 50 frames or changed levels; fresh equal loop snapshots",
+        "limits": "Synchronous JavaScript scheduling only, not gesture-to-speaker latency. Batch means can round to zero at browser clock resolution. Suspended mute timer counts use a deterministic task queue."
+      }
+    },
+    "releaseAfter": "6584a28107a3b006b73559042f975a1819c74829"
+  },
+  "error": "",
+  "finished": "2026-12-04T15:41:03.388Z"
+}

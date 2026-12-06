@@ -1,0 +1,122 @@
+{
+  "check": "kinetic-replay-built-bundles",
+  "status": "local production builds; hosted and deployed acceptance pending",
+  "method": "Unique static ES import graph from emitted Kinetic entry; gzip level9 separately per asset. Dynamic imports excluded; offline background prefetch is separate. Lazy totals below describe individual entry assets, not their shared dependency graphs.",
+  "reports": [
+    {
+      "label": "simulation",
+      "source": "58b3f0aa908d91cd9e1ba1db8a9c5ab0640e6824",
+      "files": [
+        {
+          "file": "hooks.CanKG4-w.js",
+          "bytes": 2752,
+          "gzipBytes": 1217
+        },
+        {
+          "file": "jsxRuntime.BZ3oYkZO.js",
+          "bytes": 390,
+          "gzipBytes": 289
+        },
+        {
+          "file": "kinetic.astro_astro_type_script_index_0_lang.C3swOJY7.js",
+          "bytes": 578567,
+          "gzipBytes": 156437
+        },
+        {
+          "file": "paths.Fz4iKM0Q.js",
+          "bytes": 74,
+          "gzipBytes": 87
+        },
+        {
+          "file": "preact.Cqu7G1k0.js",
+          "bytes": 10776,
+          "gzipBytes": 4604
+        },
+        {
+          "file": "preload-helper.Bk1qGCTl.js",
+          "bytes": 1767,
+          "gzipBytes": 891
+        }
+      ],
+      "totalBytes": 594326,
+      "totalGzipBytes": 163525,
+      "lazy": [],
+      "inlineCss": {
+        "bytes": 34933,
+        "gzipBytes": 7621,
+        "boundary": "The generated page inlines CSS; this measures those style bytes separately, not the whole HTML response."
+      }
+    },
+    {
+      "label": "trace-replay",
+      "source": "7aa460f29be81492547b4cdc26d7234d3782ea9e",
+      "files": [
+        {
+          "file": "hooks.CanKG4-w.js",
+          "bytes": 2752,
+          "gzipBytes": 1217
+        },
+        {
+          "file": "jsxRuntime.BZ3oYkZO.js",
+          "bytes": 390,
+          "gzipBytes": 289
+        },
+        {
+          "file": "kinetic.astro_astro_type_script_index_0_lang.BjQAxfg4.js",
+          "bytes": 385477,
+          "gzipBytes": 116570
+        },
+        {
+          "file": "machine-blueprint-backup.InVJWpzw.js",
+          "bytes": 188250,
+          "gzipBytes": 38179
+        },
+        {
+          "file": "machine-stateful-kinds.BZoXEMHT.js",
+          "bytes": 21587,
+          "gzipBytes": 8040
+        },
+        {
+          "file": "paths.Fz4iKM0Q.js",
+          "bytes": 74,
+          "gzipBytes": 87
+        },
+        {
+          "file": "preact.Cqu7G1k0.js",
+          "bytes": 10776,
+          "gzipBytes": 4604
+        },
+        {
+          "file": "preload-helper.Bk1qGCTl.js",
+          "bytes": 1767,
+          "gzipBytes": 891
+        }
+      ],
+      "totalBytes": 611073,
+      "totalGzipBytes": 169877,
+      "lazy": [
+        {
+          "file": "replay-worker-D44neROj.js",
+          "bytes": 441924,
+          "gzipBytes": 99882
+        },
+        {
+          "file": "replay-studio.BPi7PpJY.js",
+          "bytes": 19339,
+          "gzipBytes": 6972
+        },
+        {
+          "file": "machine-replay-document.BEDsF65T.js",
+          "bytes": 1966,
+          "gzipBytes": 906
+        }
+      ],
+      "inlineCss": {
+        "bytes": 39449,
+        "gzipBytes": 8503,
+        "boundary": "The generated page inlines CSS; this measures those style bytes separately, not the whole HTML response."
+      }
+    }
+  ],
+  "deltaGzipBytes": 6352
+}

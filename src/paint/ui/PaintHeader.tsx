@@ -7,6 +7,7 @@ type Props = {
   recentOpen?: boolean;
   toggleRecent?: () => void;
   openFile?: (file: File) => unknown;
+  sharedProject?: ReactNode;
 };
 
 const initialAction = (id: FileActionId) => <FileActionButton id={id} disabled={id === 'undo' || id === 'redo'} />;
@@ -16,6 +17,7 @@ export function PaintHeaderContents({
   recentOpen = false,
   toggleRecent,
   openFile,
+  sharedProject,
 }: Props) {
   return (
     <>
@@ -65,6 +67,7 @@ export function PaintHeaderContents({
         {renderAction('redo')}
       </div>
       <div className="spacer" />
+      {sharedProject}
       {renderAction('save')}
     </>
   );

@@ -6,6 +6,7 @@ import { disconnectOutbox } from './outbox-ui.ts';
 export function denyMembership(s: EditorState, message: string) {
   s.membershipDenied = true;
   s.connected = false;
+  s.sound.sync(false, false);
   disconnectOutbox(s);
   updateFeedback('status', 'Membership unavailable');
   updateFeedback('notice', message);

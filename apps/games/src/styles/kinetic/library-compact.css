@@ -1,0 +1,37 @@
+@container studio (max-height: 480px) {
+  .studio-layout[data-layout='compact'] .parts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .studio-layout[data-layout='compact'] .part {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding: 6px;
+  }
+  .studio-layout[data-layout='compact'] .part svg {
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+  }
+}
+@container studio (max-height: 220px) and (width < 600px) {
+  .studio-layout[data-layout='compact'] .part {
+    display: flow-root;
+    padding: 2px 4px;
+  }
+  .studio-layout[data-layout='compact'] .part svg {
+    float: left;
+    margin-right: 8px;
+  }
+  .studio-layout[data-layout='compact'] .part > span {
+    display: block;
+  }
+  .studio-layout[data-layout='compact'] .part small {
+    display: inline;
+  }
+  .studio-layout[data-layout='compact'] .part-size::before {
+    content: ' · ';
+  }
+}

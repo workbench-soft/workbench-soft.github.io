@@ -2,11 +2,12 @@ import type { DirtyRegion } from './dirty-region';
 
 type RenderLayer = { visible: boolean; opacity: number; blend: GlobalCompositeOperation; canvas: CanvasImageSource };
 
-export function renderLayersToCanvas(
+export function renderLayersToCanvas<L extends RenderLayer>(
   displayCtx: CanvasRenderingContext2D,
   image: { width: number; height: number },
-  layers: readonly RenderLayer[],
+  layers: readonly L[],
   region: DirtyRegion | null = null,
+  draw?: (layer: L) => boolean,
 ) {
   displayCtx.save();
   try {
@@ -20,6 +21,7 @@ export function renderLayersToCanvas(
       if (!item.visible) continue;
       displayCtx.globalAlpha = item.opacity;
       displayCtx.globalCompositeOperation = item.blend;
+      if (draw?.(item)) continue;
       if (region) {
         const { x, y, w, h } = region;
         displayCtx.drawImage(item.canvas, x, y, w, h, x, y, w, h);

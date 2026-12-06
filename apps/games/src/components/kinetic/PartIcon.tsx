@@ -1,5 +1,8 @@
 import { circuitLabel } from '../../shared/machine-circuit-label.ts';
 import { PARTS, type Kind } from '../../shared/machine.ts';
+import { MagneticIcon } from './MagneticIcon.tsx';
+import { BalloonIcon } from './BalloonIcon.tsx';
+import { PneumaticIcon } from './PneumaticIcon.tsx';
 
 export function PartIcon({ kind }: { kind: Kind }) {
   const p = PARTS[kind];
@@ -8,7 +11,9 @@ export function PartIcon({ kind }: { kind: Kind }) {
   const height = Math.min(48, p.h / 2);
   return (
     <svg viewBox="0 0 100 64" aria-hidden="true">
-      {p.round ? (
+      {p.buoyancy ? (
+        <BalloonIcon color={p.color} />
+      ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
         <rect
@@ -31,11 +36,14 @@ export function PartIcon({ kind }: { kind: Kind }) {
       ) : null}
       {p.spring ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
       {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
+      {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
       {kind === 'liftingBlock' ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
+      {p.weldMount ? <rect x="43" y="27" width="14" height="10" fill="#182b40" /> : null}
       {p.rack ? <path d="M20 32l5-6 5 12 5-12 5 12 5-12 5 12 5-6h20" stroke="#182b40" fill="none" /> : null}
       {p.slide && !p.rack ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
       {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
-      {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
+      {p.field === 'magnet' ? <MagneticIcon kind={kind} /> : null}
+      {p.pneumatic ? <PneumaticIcon profile={p.pneumatic} /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
       {label ? (
         <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">

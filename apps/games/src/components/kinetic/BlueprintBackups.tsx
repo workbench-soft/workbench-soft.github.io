@@ -1,11 +1,14 @@
 import { useState } from 'preact/hooks';
 import type { SavedBackup } from '../../kinetic/blueprint-backup-storage.ts';
+import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
+import { BlueprintImport } from './BlueprintImport.tsx';
 type Props = {
   canSave: boolean;
   canFork: boolean;
   backups: SavedBackup[];
   onSave: (name: string) => Promise<void>;
-  onImport: (file: File) => Promise<void>;
+  onRead: (file: File) => Promise<BlueprintBackup>;
+  onImport: (backup: BlueprintBackup) => Promise<void>;
   onExport: (entry: SavedBackup) => void;
   onFork: (entry: SavedBackup) => Promise<void>;
   onRemove: (id: string) => Promise<void>;
@@ -43,20 +46,7 @@ export function BlueprintBackups(props: Props) {
       >
         Save blueprint
       </button>
-      <label>
-        Import blueprint
-        <input
-          type="file"
-          accept=".json,application/json"
-          disabled={busy}
-          onChange={(event) => {
-            const input = event.currentTarget;
-            const file = input.files?.[0];
-            input.value = '';
-            if (file) void act(() => onImport(file), 'Imported as a separate local backup.');
-          }}
-        />
-      </label>
+      <BlueprintImport disabled={busy} onRead={props.onRead} onImport={onImport} />
       <button type="button" disabled={busy} onClick={() => void act(onRefresh, 'Backups refreshed.')}>
         Refresh backups
       </button>

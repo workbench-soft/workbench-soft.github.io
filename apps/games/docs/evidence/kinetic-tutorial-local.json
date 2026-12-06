@@ -1,0 +1,129 @@
+{
+  "sourceCommit": "2ea09adc4a32590459c320e83901e24cb69d7682",
+  "baselineCommit": "4d14b7e3b2ffe35b7d723935c1f47510c90267f3",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "automatedChecks": {
+    "testFiles": 459,
+    "tests": 2792,
+    "tutorialFiles": 19,
+    "tutorialTests": 130,
+    "passed": [
+      "strict lint",
+      "formatting",
+      "client types",
+      "Worker types",
+      "module architecture limits",
+      "production build"
+    ]
+  },
+  "initialJavaScript": {
+    "baselineRawBytes": 580081,
+    "baselineGzipBytes": 159176,
+    "rawBytes": 583717,
+    "gzipBytes": 160535,
+    "deltaRawBytes": 3636,
+    "deltaGzipBytes": 1359,
+    "deltaGzipPercent": 0.8537719254158919,
+    "moduleCount": 6,
+    "lazyTutorial": [
+      {
+        "file": "_astro/tutorial-ui.NsNVJH2j.js",
+        "raw": 29327,
+        "gzip": 10033
+      }
+    ]
+  },
+  "observerBenchmark": {
+    "runtime": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "parts": 240,
+    "samples": 80,
+    "batch": 1000,
+    "warmup": 10000,
+    "results": [
+      {
+        "state": "active unchanged debug task",
+        "medianMs": 0.0006756190000000117,
+        "p95Ms": 0.00283670699999999
+      },
+      {
+        "state": "closed",
+        "medianMs": 1.5512999999998555e-5,
+        "p95Ms": 1.7016000000012354e-5
+      }
+    ],
+    "scope": "Pure Node observer including identity assertion; excludes storage, DOM, network, GPU and physical devices."
+  },
+  "localProtocolProbe": {
+    "sourceCommit": "2ea09adc4a32590459c320e83901e24cb69d7682",
+    "passed": true,
+    "checks": [
+      "Built tutorial page is served unchanged",
+      "Built page includes Help and tutorial surface",
+      "Local marker makes no production release claim",
+      "Served asset equals built file: kinetic.astro_astro_type_script_index_0_lang.B9QYCJuL.js",
+      "Served asset equals built file: paths.Fz4iKM0Q.js",
+      "Served asset equals built file: hooks.CanKG4-w.js",
+      "Served asset equals built file: preact.Cqu7G1k0.js",
+      "Served asset equals built file: jsxRuntime.BZ3oYkZO.js",
+      "Served asset equals built file: preload-helper.Bk1qGCTl.js",
+      "Tutorial is emitted as a lazy module",
+      "Lazy tutorial asset is delivered unchanged",
+      "Private tutorial starter is server authoritative",
+      "Tutorial starter is isolated from existing workshop",
+      "Platform placement, ball, move and rotation commit once each",
+      "Actual fixed-step simulation moves the placed ball",
+      "Pause and Reset preserve the complete blueprint",
+      "Exact replay of wiring does not add another revision or wire",
+      "A connected wire without an ON switch does not power the motor",
+      "Real authoritative debug signal reaches the switched motor",
+      "Owner creates a scoped viewer invitation",
+      "A second client redeems the invitation with viewer rights",
+      "Invited viewer receives the exact completed blueprint",
+      "Owner reconnect preserves saved design and paused run",
+      "Original workshop is unchanged after every practice action"
+    ],
+    "servedPageSha256": "8ab91827d8678a3a1006f5f4e5f70dbce800e1f89efacf7e3c7a5f4e074bf55e",
+    "servedAssets": {
+      "/games/_astro/kinetic.astro_astro_type_script_index_0_lang.B9QYCJuL.js": {
+        "bytes": 567958,
+        "sha256": "09d0d5ac9b33ab0e4885b908e677e42f5a72906ca629cd5d4066448230ff6bd5"
+      },
+      "/games/_astro/paths.Fz4iKM0Q.js": {
+        "bytes": 74,
+        "sha256": "a62753071f346c6e02cf06d900036516bafa4e57763a34894a723357700481a6"
+      },
+      "/games/_astro/hooks.CanKG4-w.js": {
+        "bytes": 2752,
+        "sha256": "7733f9a07b30fa3fd9ec790faef721b1153f93d09d2400ec0136512c704f26e6"
+      },
+      "/games/_astro/preact.Cqu7G1k0.js": {
+        "bytes": 10776,
+        "sha256": "31012642d7a31f709a86778b0bb308f806908cfa482c2f50ffc493ed89bcac1a"
+      },
+      "/games/_astro/jsxRuntime.BZ3oYkZO.js": {
+        "bytes": 390,
+        "sha256": "44ccd42038b2b6d723163f2fe374b799b86b4d5c5790b86914717b7fdfddf799"
+      },
+      "/games/_astro/preload-helper.Bk1qGCTl.js": {
+        "bytes": 1767,
+        "sha256": "8be76b962fb870c9a51c0a2711e690b122305a531aeab1971b85a0efc716dfb1"
+      },
+      "/games/_astro/tutorial-ui.NsNVJH2j.js": {
+        "bytes": 29327,
+        "sha256": "27a56f2e59ac71d144c079dc467d6fad5d3831c0be72735095709d154b82a517"
+      }
+    },
+    "boundaries": [
+      "Local workerd; not a production deployment",
+      "HTTPS/WSS protocol clients; browser UI and accessibility remain unverified",
+      "No restart, storage fault or physical-device claim"
+    ]
+  },
+  "scope": "Local acceptance of the tutorial source. Hosted browser, human/device and production acceptance are recorded separately."
+}

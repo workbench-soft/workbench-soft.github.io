@@ -7,6 +7,7 @@ import { installExportDialog } from './mount-export-dialog';
 import { installUpscaleDialog } from './mount-upscale-dialog';
 import { installRecentDialog } from './mount-recent-dialog';
 import { installInpaintDialog } from './mount-inpaint-dialog';
+import { installSharedRooms } from '../collaboration/install-shared-rooms';
 
 const installed = new WeakSet<Document>();
 
@@ -14,6 +15,7 @@ const installed = new WeakSet<Document>();
 export function installPaintEditor() {
   if (installed.has(document)) return;
   installed.add(document);
+  installSharedRooms(document);
   installInpaintDialog();
   installRecentDialog();
   installUpscaleDialog();

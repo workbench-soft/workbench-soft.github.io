@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/upscale-plan.ts. Do not edit directly.
 export function upscalePlan(w, h, scale) {
   if (![2, 4].includes(scale) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1)
     throw new Error('Invalid upscale dimensions.');

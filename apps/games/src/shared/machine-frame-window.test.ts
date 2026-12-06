@@ -1,31 +1,69 @@
-import { describe, expect, it } from 'vitest';
-import { acknowledgeFrame, MAX_UNACKED_FRAMES, reserveFrame } from '../../worker/machine-frame-window.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { MachinePeers } from '../../worker/machine-peers.ts';
+import type { Peer } from '../../worker/machine-peer-access.ts';
+import { MAX_UNACKED_FRAMES, acknowledgeFrame, reserveFrame } from '../../worker/machine-frame-window.ts';
+
+function socket(negotiated: boolean, viewer = false) {
+  let peer: Peer = {
+    id: 'test',
+    last: 0,
+    cursor: 0,
+    tokens: 8,
+    ...(viewer ? { member: { participantId: 'viewer', role: 'viewer' as const } } : {}),
+    ...(negotiated ? { frameWindow: { sent: 0, acknowledged: 0 } } : {}),
+  };
+  const send = vi.fn();
+  const close = vi.fn();
+  const ws = {
+    readyState: 1,
+    send,
+    close,
+    deserializeAttachment: () => structuredClone(peer),
+    serializeAttachment: (value: Peer) => {
+      peer = structuredClone(value);
+    },
+  } as unknown as WebSocket;
+  return { ws, send, close, state: () => peer };
+}
 
 describe('Kinetic per-connection frame credits', () => {
-  it('bounds stalled clients without affecting independent healthy clients', () => {
-    const stalled = { sent: 0, acknowledged: 0 };
-    const healthy = { sent: 0, acknowledged: 0 };
-    const accepted: boolean[] = [];
-    for (let i = 1; i <= MAX_UNACKED_FRAMES; i++) {
-      expect(reserveFrame(stalled)).toBe(true);
-      expect(reserveFrame(healthy)).toBe(true);
-      if (i % 4 === 0) accepted.push(acknowledgeFrame(healthy, i));
-    }
-    expect(accepted).toEqual(Array.from({ length: Math.floor(MAX_UNACKED_FRAMES / 4) }, () => true));
-    expect(reserveFrame(stalled)).toBe(false);
-    expect(reserveFrame(healthy)).toBe(true);
-    expect(stalled.sent).toBe(MAX_UNACKED_FRAMES);
-    expect(acknowledgeFrame(stalled, MAX_UNACKED_FRAMES)).toBe(true);
-    expect(reserveFrame(stalled)).toBe(true);
-  });
-
   it('rejects future, invalid and replayed acknowledgement counts', () => {
     const window = { sent: 8, acknowledged: 4 };
-    for (const count of [9, 4, 3, -1, 5.5, NaN, Infinity, '8', undefined]) {
+    for (const count of [9, 4, 3, -1, 5.5, NaN, Infinity, '8', undefined])
       expect(acknowledgeFrame(window, count)).toBe(false);
-    }
     expect(window.acknowledged).toBe(4);
     expect(acknowledgeFrame(window, 8)).toBe(true);
     expect(window.acknowledged).toBe(8);
+    const full = { sent: MAX_UNACKED_FRAMES, acknowledged: 0 };
+    expect(reserveFrame(full)).toBe(false);
+  });
+
+  it('disconnects only the stalled socket, retains legacy clients and permits viewer ACKs', () => {
+    const stalled = socket(true);
+    const healthy = socket(true, true);
+    const legacy = socket(false);
+    const ctx = { getWebSockets: () => [stalled.ws, healthy.ws, legacy.ws] } as unknown as DurableObjectState;
+    const peers = new MachinePeers(ctx);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      for (let count = 1; count <= 40; count++) {
+        const room = count === 32 ? new MachinePeers(ctx) : peers;
+        room.broadcast({ t: 'frame', live: [] });
+        if (count % 4 === 0)
+          expect(room.parse(healthy.ws, JSON.stringify({ t: 'frame-ack', count }))).toBeUndefined();
+      }
+      expect(stalled.send).toHaveBeenCalledTimes(30);
+      expect(stalled.close).toHaveBeenCalledExactlyOnceWith(1013, 'Frame acknowledgement stalled');
+      expect(stalled.state().revoked).toBe(true);
+      expect(healthy.send).toHaveBeenCalledTimes(40);
+      expect(healthy.close).not.toHaveBeenCalled();
+      expect(healthy.state().tokens).toBe(8);
+      expect(healthy.state().frameWindow).toEqual({ sent: 40, acknowledged: 40 });
+      expect(legacy.send).toHaveBeenCalledTimes(40);
+      expect(legacy.close).not.toHaveBeenCalled();
+      expect(peers.sockets()).toEqual([healthy.ws, legacy.ws]);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

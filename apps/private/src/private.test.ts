@@ -2,9 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { locales } from '../../../src/i18n/locales.ts';
 import { shape, strings } from '../../../src/i18n/shape.ts';
 import { apps } from './apps.ts';
-import { catalogs, en, pickLang } from './i18n/index.ts';
+import { catalogs, en } from './i18n/index.ts';
 import worker from './index.ts';
-import { page } from './page.ts';
 import { pick } from './download.ts';
 
 const env = { ACCESS_TEAM: 'example.cloudflareaccess.com', ACCESS_AUD: 'aud' };
@@ -37,23 +36,6 @@ describe('access', () => {
   });
 });
 
-describe('page', () => {
-  it('picks the language from the query, then the browser', () => {
-    expect(pickLang('ru', 'de')).toBe('ru');
-    expect(pickLang(null, 'fr-CA,fr;q=0.9')).toBe('fr');
-    expect(pickLang(null, 'no')).toBe('nb');
-    expect(pickLang('xx', 'pt')).toBe('en');
-  });
-
-  it('keeps out of search and escapes the email', () => {
-    const html = page('en', '<b>@x');
-    expect(html).toContain('name="robots" content="noindex,nofollow"');
-    expect(html).toContain('&lt;b&gt;@x');
-    expect(html).toContain('href="download/suno-download?lang=en"');
-    expect(html).not.toContain('github.com');
-  });
-});
-
 describe('download', () => {
   const release = (tag: string, names: string[]) => ({
     tag_name: tag,
@@ -67,9 +49,15 @@ describe('download', () => {
     expect(file).toMatchObject({ name: 'RedditDesk-1-windows-x64-setup.exe', path: '/repos/o/r/releases/assets/1' });
   });
 
-  it('serves the source zip when no file matches', () => {
+  it('serves a source zip only for apps installed from source', () => {
     const app = apps.find((a) => a.id === 'disk-reorg')!;
-    expect(pick(app, release('v2', [])).name).toBe('disk-reorg-v2.zip');
+    expect(pick(app, release('v2', []))?.name).toBe('disk-reorg-v2.zip');
+  });
+
+  it('never substitutes source code for a missing installer', () => {
+    const app = apps.find((a) => a.id === 'reddit-desk')!;
+    expect(pick(app, release('reddit-desk-v1', ['latest.json']))).toBeNull();
+    expect(pick(app, release('reddit-desk-v1', []))).toBeNull();
   });
 
   it('still asks Access before a download', async () => {

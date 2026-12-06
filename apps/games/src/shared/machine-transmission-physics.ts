@@ -3,7 +3,8 @@ import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { connectRack } from './machine-rack-physics.ts';
 import { rackOccupied } from './machine-rack-rules.ts';
-import { clutchLink, clutchUpdater } from './machine-clutch-physics.ts';
+import { clutchLink, clutchUpdater, type SwitchedTransmission } from './machine-clutch-physics.ts';
+import { frictionLink } from './machine-friction-physics.ts';
 import { registerTransmissionGraph } from './machine-transmission-evidence.ts';
 import {
   closesTransmissionCycle,
@@ -16,7 +17,7 @@ export function connectTransmissions(world: World, entries: Entry[], links: Link
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
   const connected: Link[] = [];
   const fixed: Link[] = [];
-  const switched: ReturnType<typeof clutchLink>[] = [];
+  const switched: SwitchedTransmission[] = [];
   for (const link of links) {
     if (!isTransmission(link)) continue;
     const a = byId.get(link.from);
@@ -32,7 +33,9 @@ export function connectTransmissions(world: World, entries: Entry[], links: Link
     }
     if (!a.axle || !b.axle) continue;
     const ratio = ((link.type === 'gear' ? 1 : -1) * PARTS[b.model.kind].w) / PARTS[a.model.kind].w;
-    if (PARTS[a.model.kind].clutch || PARTS[b.model.kind].clutch) {
+    if (PARTS[a.model.kind].clutchTorque !== undefined || PARTS[b.model.kind].clutchTorque !== undefined) {
+      switched.push(frictionLink(world, a, b, link, ratio));
+    } else if (PARTS[a.model.kind].clutch || PARTS[b.model.kind].clutch) {
       switched.push(clutchLink(world, a, b, link, ratio));
     } else {
       world.createJoint(new GearJoint({ collideConnected: false }, a.body, b.body, a.axle, b.axle, ratio));

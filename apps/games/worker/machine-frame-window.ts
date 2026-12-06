@@ -3,7 +3,8 @@ export const MAX_UNACKED_FRAMES = 30;
 export type FrameWindow = { sent: number; acknowledged: number };
 
 export function reserveFrame(window: FrameWindow): boolean {
-  if (window.sent - window.acknowledged >= MAX_UNACKED_FRAMES) return false;
+  if (window.sent - window.acknowledged >= MAX_UNACKED_FRAMES || window.sent >= Number.MAX_SAFE_INTEGER)
+    return false;
   window.sent++;
   return true;
 }

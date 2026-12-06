@@ -1,0 +1,93 @@
+# Kinetic W04: physical-device acceptance
+
+Feature release: `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`, including
+[PR #773](https://github.com/workbench-soft/workbench-soft.github.io/pull/773).
+[Deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280166453) and
+[production browser smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280388509) passed.
+Automated tests and browser emulation do not establish performance,
+accessibility or usability on physical devices. Manual results below
+remain unverified until a person performs and records the checks.
+
+## Devices and input methods
+
+- A normal desktop with keyboard and mouse. Cover Chromium and Firefox;
+  Safari/WebKit can be covered on the Apple device below.
+- A physical lower-powered Android phone with Chrome and TalkBack.
+- A physical mid-range Android phone for the mobile startup/network
+  performance check required by E03; record its exact model.
+- A physical iPhone or iPad with Safari and VoiceOver.
+- Check desktop screen-reader controls with NVDA on Windows or
+  VoiceOver on macOS, recording the platform used. The broader A01
+  platform matrix remains owned by W13/W15.
+
+These are the reference categories in
+[E03/Q01](../../../specs/kinetic-studio/06-engineering.md) and
+[A01](../../../specs/kinetic-studio/04-experience.md), applied to W04
+electrical and field controls, including the additions below. Browser-engine automation is separate evidence and
+must not be presented as a physical-device or screen-reader pass.
+
+## Checks on each applicable device
+
+1. Open [Kinetic Studio](https://games.workbench-soft.com/games/kinetic/).
+   Confirm the new parts appear in Free workshop and their inspector
+   values remain readable without horizontal page overflow. Check
+   keyboard-only operation, visible focus, 200% zoom, high contrast,
+   reduced motion and touch target usability where applicable.
+2. Complete the earlier W04 missions **Set your delay**, **Magnetic
+   permission**, and **Air on demand**. Configure the six-tick timer and
+   connect the optical sensor through it to the triggered hamster wheel.
+   Then check sensor-controlled steel attraction and a narrow air stream.
+   Verify readable settings and electrical states, clear wire endpoints
+   and field direction, actual payload movement and mission completion
+   in 2D/3D using the applicable keyboard or touch controls.
+3. Complete **Air-powered delivery** and **Valve-controlled lift**.
+   Confirm hoses are distinguishable from wires and pressure is stated
+   numerically. In the controlled mission, confirm extension under
+   pressure and spring return after switching OFF. Check 2D and 3D;
+   if WebGL is unavailable, confirm the usable 2D fallback.
+4. Complete **Steel repulsion**, **Iron repulsion**, and an **on cue**
+   mission. Verify outward force, material selection and clear arrows.
+   Check **Lighter than air** and **Airborne permission** for readable
+   balloon motion and collision behavior.
+5. Complete **Press and release** and **Remember a press**. Use keyboard
+   activation on desktop and taps on touch devices. Confirm automatic
+   release, Run/Pause behavior, and that Reset clears pending pulses.
+6. In a private workshop, join a second physical device as a viewer.
+   Confirm shared motion/pressure and disabled editing controls. Check
+   recovery after backgrounding, returning and reloading both devices:
+   the blueprint, connections and paused state survive, and the viewer
+   cannot press switches or pulse buttons.
+7. Check W04 controls with the applicable real screen reader:
+   names, state announcements, focus order and operation without a
+   pointer. Observe sustained motion in a representative busy W04 scene
+   and record frame-rate samples, visible stalls and console errors.
+   E03 targets at least 30 FPS on the reference lower-powered mobile
+   device and 60 FPS on the reference desktop. For the mid-range phone,
+   record startup to usable 2D under a stated 4G network profile against
+   the 2.5-second target. Record scene/part count, viewport and network
+   conditions; do not infer these measurements from emulation.
+
+## Reference placements for the earlier missions
+
+Use the precise position controls when reproducing these existing
+reference solutions. Six ticks is 0.1 seconds; observe the timer's
+behavior and readable settings, without relying on a human stopwatch.
+
+| Mission             | Placement and connections                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Set your delay      | Adjustable timer at (270, 90), set to six ticks; Triggered hamster wheel at (480, 300). Wire the existing Optical sensor → timer → wheel.     |
+| Magnetic permission | Switched steel magnet at (510, 170). Wire the existing Optical sensor → magnet; observe the bearing moving toward its receiver at (470, 195). |
+| Air on demand       | Switched narrow blower at (310, 130), facing right. Wire the existing Optical sensor → blower; observe delivery toward (500, 180).            |
+
+## Result record
+
+| Release                                  | Device / OS           | Browser / assistive technology | Checks     | Measurements / issues | Tester |
+| ---------------------------------------- | --------------------- | ------------------------------ | ---------- | --------------------- | ------ |
+| d9264afe154ac3ac30bfbb2c3c902b21105a8c7b | Pending actual device | —                              | Unverified | —                     | —      |
+
+Record the exact device model, OS, browser and assistive-technology
+versions. Include the tested release, scene or mission and expected
+versus observed behavior for each failure. Attach screenshots or a short
+recording where useful. An empty result is not a pass. Keep W04 open
+until these W04 checks have actual results; other workstreams retain
+their own broader release requirements.

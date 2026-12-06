@@ -1,15 +1,12 @@
 import type { Command } from '../src/shared/machine-commands.ts';
+import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
 import type { Participant } from './machine-member-capability.ts';
-import { consumeEdit } from './machine-rate-limit.ts';
-import {
-  activePeer,
-  revokePeer,
-  removeInactiveMembers,
-  acceptCursor,
-  acceptFrameAck,
-  sendPeerBroadcast,
-  type Peer,
-} from './machine-peer-access.ts';
+import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
+import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
+import { consumePeerEdit } from './machine-peer-quota.ts';
+import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
+import { consumeInspection } from './machine-peer-inspection.ts';
+import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -38,37 +35,36 @@ export class MachinePeers {
     for (const ws of this.sockets()) if (this.actorId(ws) === participantId) revokePeer(ws);
   }
 
-  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
-    if (!activePeer(ws)) return;
-    if (typeof raw !== 'string' || raw.length > 4096) return;
-    let msg: Command;
-    try {
-      msg = JSON.parse(raw);
-    } catch {
-      return;
-    }
-    if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
+  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | RunCommand | undefined {
+    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
+    const now = Date.now();
+    const large = raw.length > ORDINARY_MESSAGE_LIMIT;
+    // Charge enlarged parsing work even when the payload turns out to be invalid.
+    if (large && !consumePeerEdit(ws, peer, now)) return;
+    const msg = parsePeerMessage(raw);
+    if (!msg) return;
     if (msg.t === 'frame-ack') {
-      acceptFrameAck(ws, peer, msg);
+      if (!large) acceptFrameAck(ws, peer, msg);
       return;
     }
-    const now = Date.now();
+    const inspection = parseInspectionCommand(msg);
+    if (inspection) return consumeInspection(ws, peer, inspection, now) ? inspection : undefined;
     if (msg.t === 'cursor') {
-      if (!acceptCursor(peer, msg, now)) return;
+      if (
+        now - peer.cursor < 80 ||
+        !Number.isFinite(msg.x) ||
+        !Number.isFinite(msg.y) ||
+        Math.abs(msg.x ?? 0) > 16384 ||
+        Math.abs(msg.y ?? 0) > 16384
+      )
+        return;
+      peer.cursor = now;
       ws.serializeAttachment(peer);
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
-    if (peer.member?.role === 'viewer') {
-      this.send({ t: 'notice', message: 'View-only member cannot edit.' }, ws);
-      return;
-    }
-    if (!consumeEdit(peer, now)) {
-      ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
-      return;
-    }
-    ws.serializeAttachment(peer);
+    if (!large && !consumePeerEdit(ws, peer, now)) return;
     return msg;
   }
 
@@ -78,7 +74,7 @@ export class MachinePeers {
 
   send(value: unknown, ws?: WebSocket) {
     if (!ws) this.broadcast(value);
-    else if (activePeer(ws)) ws.send(JSON.stringify(value));
+    else if (activePeer(ws)) sendPeerMessage(ws, JSON.stringify(value), isFrame(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -91,7 +87,7 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    const frame = !!value && typeof value === 'object' && 't' in value && value.t === 'frame';
-    for (const ws of this.sockets()) if (ws !== except) sendPeerBroadcast(ws, text, frame);
+    const frame = isFrame(value);
+    for (const ws of this.sockets()) if (ws !== except) sendPeerMessage(ws, text, frame);
   }
 }

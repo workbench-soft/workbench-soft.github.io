@@ -1,14 +1,22 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
 export async function precisionSmoke(a: Page, b: Page) {
-  await a.locator('#part-picker').selectOption('challenge-receiver');
+  await selectPart(a, 'challenge-receiver');
   await a.locator('.precise-panel summary').click();
   assert.equal(await a.locator('#precise-x').isDisabled(), true);
   const inverter = await a.locator('#part-picker option').filter({ hasText: 'NOT gate' }).getAttribute('value');
   assert.ok(inverter);
-  await a.locator('#part-picker').selectOption(inverter);
-  await b.locator('#part-picker').selectOption(inverter);
+  await selectPart(a, inverter);
+  await selectPart(b, inverter);
+  for (const page of [a, b])
+    assert.equal(await page.locator('#precise-x').isDisabled(), true, 'Completed runs preserve their blueprint');
+  await a.locator('#reset').click();
+  for (const page of [a, b]) {
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await selectPart(page, inverter);
+  }
   await a.locator('#precise-x').fill('999');
   await b.locator('#move-right').click();
   await a.waitForFunction(() => document.getElementById('precise-status')?.textContent?.includes('Unsubmitted'));

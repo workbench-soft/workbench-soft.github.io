@@ -2,20 +2,24 @@ import { h, render } from 'preact';
 import { ConnectAction, DisconnectAction, ConnectionMetrics } from '../components/kinetic/ConnectionControls.tsx';
 import { connectionModel } from './connection-model.ts';
 import type { EditorState } from './state.ts';
-import { connectPart } from './actions.ts';
+import { connectPart } from './connection-actions.ts';
 import { el } from './dom.ts';
+import { readSaveStatus } from './save-status-state.ts';
+import { portHandlers } from './port-authoring-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateConnectionControls(s: EditorState) {
-  const model = connectionModel(s);
+  const model = connectionModel(s, readSaveStatus(s));
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;
   render(
     h(ConnectAction, {
       model,
+      ...portHandlers(s),
       onAction: (port) => {
-        if (connectionModel(s).canConnect) connectPart(s, s.selected, port);
+        const current = connectionModel(s, readSaveStatus(s));
+        if (port ? current.namedPorts.includes(port) : current.canConnect) connectPart(s, s.selected, port);
       },
     }),
     el('connect-action'),
@@ -24,7 +28,7 @@ export function updateConnectionControls(s: EditorState) {
     h(DisconnectAction, {
       model,
       onAction: () => {
-        if (connectionModel(s).canDisconnect) s.send({ t: 'disconnect', id: s.selected });
+        if (connectionModel(s, readSaveStatus(s)).canDisconnect) s.send({ t: 'disconnect', id: s.selected });
       },
     }),
     el('disconnect-action'),

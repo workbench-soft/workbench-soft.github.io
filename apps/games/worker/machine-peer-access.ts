@@ -1,12 +1,15 @@
 import type { Participant } from './machine-member-capability.ts';
-import type { Command } from '../src/shared/machine-commands.ts';
-import { acknowledgeFrame, reserveFrame, type FrameWindow } from './machine-frame-window.ts';
+import type { InspectionAttachment } from './machine-inspection-attachment.ts';
+import type { FrameWindow } from './machine-frame-window.ts';
 
 export type Peer = {
   id: string;
   last: number;
   cursor: number;
   tokens?: number;
+  read?: { last: number; tokens?: number };
+  replayAt?: number;
+  inspection?: InspectionAttachment;
   member?: Participant;
   revoked?: boolean;
   frameWindow?: FrameWindow;
@@ -42,54 +45,5 @@ export function finishPeerClose(ws: WebSocket) {
     ws.close();
   } catch {
     // Already closed or failed sockets still need room cleanup.
-  }
-}
-
-function allowPeerFrame(ws: WebSocket): boolean {
-  const peer = ws.deserializeAttachment() as Peer;
-  if (!peer.frameWindow) return true;
-  if (!reserveFrame(peer.frameWindow)) {
-    peer.revoked = true;
-    ws.serializeAttachment(peer);
-    console.warn('KINETIC_FRAME_BACKPRESSURE', { pendingFrames: peer.frameWindow.sent - peer.frameWindow.acknowledged });
-    try {
-      ws.close(1013, 'Frame acknowledgement stalled');
-    } catch {
-      // Revoked sockets are excluded from subsequent broadcasts.
-    }
-    return false;
-  }
-  ws.serializeAttachment(peer);
-  return true;
-}
-
-export function acceptCursor(peer: Peer, msg: Command, now: number): boolean {
-  if (
-    now - peer.cursor < 80 ||
-    !Number.isFinite(msg.x) ||
-    !Number.isFinite(msg.y) ||
-    Math.abs(msg.x ?? 0) > 16384 ||
-    Math.abs(msg.y ?? 0) > 16384
-  )
-    return false;
-  peer.cursor = now;
-  return true;
-}
-
-export function acceptFrameAck(ws: WebSocket, peer: Peer, msg: Command) {
-  if (peer.frameWindow && acknowledgeFrame(peer.frameWindow, 'count' in msg ? msg.count : undefined)) {
-    ws.serializeAttachment(peer);
-  }
-}
-
-export function sendPeerBroadcast(ws: WebSocket, text: string, frame: boolean) {
-  try {
-    if (!frame || allowPeerFrame(ws)) ws.send(text);
-  } catch {
-    try {
-      ws.close(1011, 'Socket unavailable');
-    } catch {
-      // Socket may already be closed.
-    }
   }
 }

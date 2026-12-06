@@ -1,0 +1,55 @@
+import { selectPart } from './kinetic-panel-smoke-support.ts';
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+
+export async function weldSmoke(a: Page, b: Page) {
+  a.once('dialog', (dialog) => void dialog.accept());
+  await a.locator('#level').selectOption({ label: 'Brace a landing platform' });
+  await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Brace a landing platform');
+  await a.locator('[data-kind="rigidMount"]').click();
+  await a.locator('#place-center').click();
+  await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+  const bracket = await a.locator('#part-picker').inputValue();
+  assert.ok(bracket);
+  if (!(await a.locator('.precise-panel').evaluate((node) => (node as HTMLDetailsElement).open)))
+    await a.locator('.precise-panel summary').click();
+  await a.locator('#precise-x').fill('430');
+  await a.locator('#precise-y').fill('340');
+  await a.locator('#precise-angle').fill('0');
+  await a.locator('#apply-pose').click();
+  await selectPart(b, bracket);
+  await b.waitForFunction(() => (document.getElementById('precise-x') as HTMLInputElement).value === '430');
+  await a.locator('#connect-selected').press('Enter');
+  await selectPart(a, 'challenge-crate');
+  await a.locator('#connect-selected').press('Enter');
+  await b.waitForFunction(() => document.getElementById('weld-count')?.textContent === '1 / 1');
+  await selectPart(a, bracket);
+  await a.locator('#precise-x').fill('700');
+  await a.locator('#apply-pose').click();
+  await b.locator('#mechanical-run-warning').waitFor({ state: 'visible' });
+  assert.match(await b.locator('#mechanical-run-warning').innerText(), /rigid joint spacing/);
+  assert.equal(await b.locator('#play').isDisabled(), true);
+  await a.locator('#precise-x').fill('430');
+  await a.locator('#apply-pose').click();
+  await b.locator('#mechanical-run-warning').waitFor({ state: 'hidden' });
+  await b.reload();
+  await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  assert.equal(await b.locator('#weld-count').textContent(), '1 / 1');
+  await a.locator('#orbit').click();
+  await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
+  if (process.env.KINETIC_WELD_SCREENSHOT) await a.screenshot({ path: process.env.KINETIC_WELD_SCREENSHOT });
+  await a.locator('#play').click();
+  await b.locator('#victory').waitFor({ state: 'visible' });
+  await a.locator('#reset').click();
+  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await a.locator('#orbit').click();
+  await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  await selectPart(b, bracket);
+  const joint = await b.locator('#connection-picker option').filter({ hasText: 'Rigid joint' }).getAttribute('value');
+  assert.ok(joint);
+  await b.locator('#connection-picker').selectOption(joint);
+  await b.locator('#unlink-selected').click();
+  await a.waitForFunction(() => document.getElementById('weld-count')?.textContent === '0 / 1');
+  assert.equal(await a.locator('#connection-picker option').count(), 1);
+}
