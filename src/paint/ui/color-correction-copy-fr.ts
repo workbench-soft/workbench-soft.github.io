@@ -30,6 +30,7 @@ export const fr = {
   applying: 'Application…',
   error: 'Impossible d’appliquer. L’original est intact. Rouvrez ou réessayez.',
   previewError: 'Aperçu indisponible. Rouvrez le panneau.',
+  previewWorking: 'Actualisation de l’aperçu…',
   preview: 'Aperçu du calque',
   target: 'Cible',
   addPoint: 'Ajouter un point',

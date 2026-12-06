@@ -30,6 +30,7 @@ export const es = {
   applying: 'Aplicando…',
   error: 'No se pudo aplicar. El original no ha cambiado. Vuelve a abrir o inténtalo de nuevo.',
   previewError: 'Vista previa no disponible. Vuelve a abrir.',
+  previewWorking: 'Actualizando vista previa…',
   preview: 'Vista previa de la capa',
   target: 'Destino',
   addPoint: 'Añadir punto',

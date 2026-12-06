@@ -28,6 +28,7 @@ export const en = {
   applying: 'Applying…',
   error: 'Could not apply. Your original is unchanged. Reopen or try again.',
   previewError: 'Preview unavailable. Try reopening.',
+  previewWorking: 'Updating preview…',
   preview: 'Layer preview',
   target: 'Target',
   addPoint: 'Add point',

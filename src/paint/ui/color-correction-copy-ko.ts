@@ -30,6 +30,7 @@ export const ko = {
   applying: '적용 중…',
   error: '적용하지 못했습니다. 원본은 그대로입니다. 다시 열거나 재시도하세요.',
   previewError: '미리보기를 사용할 수 없습니다. 다시 열어 주세요.',
+  previewWorking: '미리보기 업데이트 중…',
   preview: '레이어 미리보기',
   target: '대상',
   addPoint: '점 추가',

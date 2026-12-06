@@ -30,6 +30,7 @@ export const de = {
   applying: 'Wird angewendet…',
   error: 'Anwendung fehlgeschlagen. Das Original bleibt unverändert. Erneut öffnen oder versuchen.',
   previewError: 'Vorschau nicht verfügbar. Erneut öffnen.',
+  previewWorking: 'Vorschau wird aktualisiert…',
   preview: 'Ebenenvorschau',
   target: 'Ziel',
   addPoint: 'Punkt hinzufügen',
