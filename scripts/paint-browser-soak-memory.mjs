@@ -5,6 +5,10 @@ export async function sampleSoakMemory(pageSession, browserSession) {
   await pageSession.send('HeapProfiler.collectGarbage');
   const heap = await pageSession.send('Runtime.getHeapUsage');
   const dom = await pageSession.send('Memory.getDOMCounters');
+  return { heap, dom, ...(await sampleProcessMemory(browserSession)) };
+}
+
+export async function sampleProcessMemory(browserSession) {
   const { processInfo } = await browserSession.send('SystemInfo.getProcessInfo');
   const processes = [];
   for (const { id, type } of processInfo) {
@@ -21,5 +25,5 @@ export async function sampleSoakMemory(pageSession, browserSession) {
   const pssBytes = processes.every((entry) => entry.pssBytes !== null)
     ? processes.reduce((sum, entry) => sum + entry.pssBytes, 0)
     : null;
-  return { heap, dom, processes, pssBytes };
+  return { processes, pssBytes };
 }

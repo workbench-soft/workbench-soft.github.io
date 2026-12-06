@@ -30,3 +30,14 @@ All six inference cases passed at revision `78e92e7` in [workflow 47496309320](h
 The workflow also runs on matching pushes to `main`; optional pull request runs follow
 `CHECKS_ON_BRANCHES`. Manual dispatch remains available. Main results and publication
 are separate from the previously recorded six-case evidence.
+
+
+## Actual output review and larger cached inference gate
+
+Visual review of the PNG artifacts from workflow 47496309320 (General 15922183855, AnimeVideo 15922173975, Photo 15922373579), displayed at identical nearest-neighbor zoom against reference and interpolation:
+
+- Photo crop: General and Photo produce sharper building and clothing edges, but exaggerate contrast and invent or smooth small textures. AnimeVideo is softer and has the highest neural PSNR in this one crop (24.07 dB versus interpolation 23.75 dB); that is not a general model ranking.
+- Transparent illustration: all three neural outputs sharpen the thin white lines but introduce edge/color halos, especially at the overlapping rectangles. Interpolation preserves the reference more closely by PSNR (24.34 dB versus 23.07–23.59 dB). Alpha error remains within the existing one-unit gate.
+- This is a limited artifact review, not independent professional acceptance. Keep interpolation available and avoid claiming any model is universally superior.
+
+The additional General v3 case runs with cached assets and non-loopback requests denied: 320×240 input, 1280×960 output (1,228,800 pixels). It requires completion of more than one real inference tile, records provider/status, actual PNGs, fidelity, alpha and end-to-end time, and verifies unchanged source document/history. It samples Chromium process proportional set size at approximately 500 ms intervals without forcing GC during inference; baseline and final samples also record JS heap and DOM after GC. Report incomplete process samples explicitly. Sampled peak PSS is not an exact peak allocation or a GPU VRAM measurement. The 8M-pixel maximum, real GPU/OOM, cross-device and SeedVR2 requirements remain open. Record results from the exact main run; no success is implied by adding this case.

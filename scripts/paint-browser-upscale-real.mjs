@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { runRealUpscaleCase } from './paint-browser-upscale-real-case.mjs';
 import { verifyRealUpscaleCache } from './paint-browser-upscale-real-cache.mjs';
+import { measureRealUpscaleMemory } from './paint-browser-upscale-real-memory.mjs';
 
 const model = process.env.PAINT_UPSCALE_MODEL;
 assert.ok(['general', 'video', 'photo'].includes(model), 'Choose a real shipped model');
@@ -52,7 +53,15 @@ try {
   await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
   await page.waitForFunction(() => document.querySelector('#layerList').textContent.includes('photo-2x'));
   evidence.cases.push(await runRealUpscaleCase(page, { model, scale: 4, name: 'transparent-offline-4x', directory }));
-  assert.ok(workers.length >= 2, 'Both actual shipped workers started');
+  if (model === 'general') {
+    const name = 'photo-tiled-offline-4x';
+    evidence.cases.push(
+      await measureRealUpscaleMemory(browser, context, page, directory, name, () =>
+        runRealUpscaleCase(page, { model, scale: 4, photo, name, directory, width: 320, height: 240, tiled: true }),
+      ),
+    );
+  }
+  assert.ok(workers.length >= (model === 'general' ? 3 : 2), 'Every actual shipped worker started');
   assert.equal(
     denied.some((url) => /huggingface|cdn\.jsdelivr\.net.*onnxruntime/i.test(url)),
     false,

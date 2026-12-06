@@ -1,17 +1,18 @@
-export async function realUpscaleFixture(page, photo, name) {
+export async function realUpscaleFixture(page, photo, name, { width = 64, height = 48 } = {}) {
   const fixture = await page.evaluate(
-    async ({ photo, name }) => {
-      const reference = Object.assign(document.createElement('canvas'), { width: 256, height: 192 });
+    async ({ photo, name, width, height }) => {
+      const reference = Object.assign(document.createElement('canvas'), { width: width * 4, height: height * 4 });
       const ctx = reference.getContext('2d');
       if (photo) {
         const image = new Image();
         image.src = photo;
         await image.decode();
-        const scale = Math.max(256 / image.width, 192 / image.height);
+        const scale = Math.max(reference.width / image.width, reference.height / image.height);
         const w = image.width * scale;
         const h = image.height * scale;
-        ctx.drawImage(image, (256 - w) / 2, (192 - h) / 2, w, h);
+        ctx.drawImage(image, (reference.width - w) / 2, (reference.height - h) / 2, w, h);
       } else {
+        ctx.scale(width / 64, height / 48);
         ctx.fillStyle = '#254db5';
         ctx.fillRect(24, 20, 128, 128);
         ctx.fillStyle = '#ffb640';
@@ -27,7 +28,7 @@ export async function realUpscaleFixture(page, photo, name) {
           ctx.stroke();
         }
       }
-      const source = Object.assign(document.createElement('canvas'), { width: 64, height: 48 });
+      const source = Object.assign(document.createElement('canvas'), { width, height });
       const input = source.getContext('2d');
       input.imageSmoothingQuality = 'high';
       input.drawImage(reference, 0, 0, source.width, source.height);
@@ -43,7 +44,7 @@ export async function realUpscaleFixture(page, photo, name) {
         },
       };
     },
-    { photo, name },
+    { photo, name, width, height },
   );
   await page.locator('#projectFile').setInputFiles({
     name: name + '.paint.json',
