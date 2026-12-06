@@ -7,6 +7,13 @@ enable Available only to hide exhausted parts. Mission-restricted parts
 remain hidden until Show unavailable parts is enabled; revealing them does
 not permit placement or grant stock. Available kinds come first.
 
+To build without mission-specific stock limits, use Free workshop at the top of
+the restricted library. Switching still requires confirmation because it
+replaces the shared blueprint. Choose a part, then click/tap the scene or drag
+it there; the Place button in the panel rail also places it at the visible
+centre without opening Inspector. The library explains temporary edit
+restrictions and refreshes when the room or save state becomes ready.
+
 Filters are local to the current editor and do not change the shared
 blueprint, selected placement tool or the inventory. The server continues
 to validate all placement requests. The library keeps its keyed controls
