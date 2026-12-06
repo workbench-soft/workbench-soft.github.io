@@ -85,7 +85,9 @@ send a message to another person.
 ## Accessibility and performance
 
 The guide must support keyboard navigation, visible focus, explicit dismissal,
-focus return, small screens, zoom, forced colours and reduced motion. A target
+focus return, small screens, zoom, forced colours and reduced motion. On 320px
+phones, two-column actions keep the current task heading in view without hiding
+Skip, Stop, Return or their accessible touch targets. A target
 highlight supplements the written instruction and must not cover or intercept
 the editor control. Language selection changes guide copy; sound and 2D/3D
 choices retain the existing editor's activation and fallback behavior.
