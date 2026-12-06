@@ -17,11 +17,33 @@ on:
       - '.github/workflows/paint-upscale-real.yml'
       - 'package.json'
       - 'pnpm-lock.yaml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/paint/engine/upscale-*.ts'
+      - 'src/paint/engine/neural-upscale*.ts'
+      - 'src/paint/engine/model-*.ts'
+      - 'src/paint/editor/upscale-*.ts'
+      - 'src/paint/editor/model-manager.ts'
+      - 'src/paint/ui/Upscale*.tsx'
+      - 'public/paint/modules/model-*.js'
+      - 'public/paint/upscale-worker.js'
+      - 'scripts/build-paint-upscale-worker.mjs'
+      - 'scripts/paint-browser-upscale-real*.mjs'
+      - 'scripts/paint-browser-upscale-resources-support.mjs'
+      - 'scripts/paint-browser-server.mjs'
+      - '.github/workflows/paint-upscale-real.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   inference:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
