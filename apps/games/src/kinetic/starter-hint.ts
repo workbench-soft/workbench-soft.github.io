@@ -20,6 +20,7 @@ export function bindStarterHint(s: EditorState) {
   const guidance = starterHintCopy(language);
   const hint = document.createElement('section');
   hint.className = 'starter-hint';
+  hint.lang = language;
   hint.setAttribute('aria-label', example === 'blank' ? guidance.blankTitle : copy[example]);
   const heading = document.createElement('h2');
   heading.textContent = example === 'blank' ? guidance.blankTitle : copy[example];
@@ -30,7 +31,11 @@ export function bindStarterHint(s: EditorState) {
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.textContent = guidance.dismiss;
-  const close = () => { observer.disconnect(); hint.remove(); };
+  const close = () => {
+    observer.disconnect();
+    window.removeEventListener('pagehide', close);
+    hint.remove();
+  };
   dismiss.addEventListener('click', close);
   actions.append(dismiss);
   const run = document.createElement('button');
