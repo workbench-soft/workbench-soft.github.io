@@ -5,9 +5,13 @@ type Renderer = typeof import('../engine/color-correction-layer-render.js');
 
 // The generated editor and renderer are sibling, same-origin modules.
 // Do not request the renderer during ordinary editor startup.
-const renderer = createCorrectionLoader<Renderer>(() =>
-  import(new URL('./color-correction-renderer.js', import.meta.url).href),
-);
+let attempt = 0;
+const renderer = createCorrectionLoader<Renderer>(() => {
+  const url = new URL('./color-correction-renderer.js', import.meta.url);
+  // A failed browser module fetch may be cached by URL for the document lifetime.
+  if (attempt++) url.searchParams.set('retry', String(attempt));
+  return import(url.href);
+});
 
 export const loadCorrectionRenderer = renderer.load;
 export const currentCorrectionRenderer = renderer.current;
