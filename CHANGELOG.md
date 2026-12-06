@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Paint Auto correction** analyzes the captured original in a local worker,
+  with a cancel action, progress status and bounded CPU fallback. Manual edits
+  and locks invalidate pending proposals; repeated Auto preserves locked
+  controls and reuses the same transparent parameter model.
+
 - **Paint startup** loads the deterministic color correction raster renderer
   only on Apply or reopening a corrected project. Ordinary raster editing keeps
   the original synchronous rendering path; failed module loading cannot commit

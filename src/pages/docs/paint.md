@@ -27,7 +27,8 @@ Use the layer stack to select the active layer, change its order, hide or lock i
 Select a visible, unlocked layer in a local project and open Color correction
 in the sidebar. Use Professional auto color correction for an editable
 proposal or adjust exposure, light, color, curves, levels, HSL and grading
-manually. Review the changed values and compare Before and After. Apply saves
+manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
+manual edits also cancel pending automatic changes. Review the changed values and compare Before and After. Apply saves
 an editable recipe; Cancel leaves the layer unchanged. Save a layered project
 to retain the settings and original pixels.
 
