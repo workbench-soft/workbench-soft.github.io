@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Paint startup** loads the deterministic color correction raster renderer
+  only on Apply or reopening a corrected project. Ordinary raster editing keeps
+  the original synchronous rendering path; failed module loading cannot commit
+  or silently discard a correction.
+
 - **Paint browser compatibility** retains layered project recovery and Undo/Redo
   when WebKit cannot store PNG Blobs, and preserves selection feathering where
   native Canvas 2D blur is unavailable. Cross-browser smoke verifies the actual

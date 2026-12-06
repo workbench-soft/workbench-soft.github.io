@@ -1,0 +1,43 @@
+name: Paint P25 lazy renderer artifact generation
+on:
+  push:
+    branches: ['perf/paint-p25-lazy-renderer']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - name: Format and build exact generated artifacts
+        run: |
+          mise x -- pnpm exec oxfmt
+          mise x -- pnpm paint:engine
+      - name: Return generated and formatted files
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { gzipSync } from 'node:zlib';
+          const paths = execFileSync('git', ['ls-files', '-m', '-o', '--exclude-standard', '-z']).toString().split('\0').filter(Boolean);
+          for (const path of new Set(paths)) {
+            if (!/^(src\/paint\/|public\/paint\/|scripts\/(?:paint-|build-paint-)|docs\/paint-)/.test(path)) throw Error('Unexpected generated path: ' + path);
+            const bytes = readFileSync(path);
+            console.log('P25_FILE_BEGIN ' + path + ' ' + bytes.length + ' ' + createHash('sha256').update(bytes).digest('hex'));
+            const data = bytes.toString('base64');
+            for (let i = 0; i < data.length; i += 2048) console.log('P25_FILE_DATA ' + data.slice(i, i + 2048));
+            console.log('P25_FILE_END');
+          }
+          for (const file of ['editor-engine.js', 'color-correction-renderer.js'])
+            console.log('P25_GZIP_BYTES ' + file + ' ' + gzipSync(readFileSync('public/paint/' + file)).byteLength);
+          JS
+      - name: Verify exact generated artifacts and loader
+        run: |
+          mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts src/paint/color-correction-loader.test.ts src/paint/color-correction-renderer-bundle.test.ts
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
