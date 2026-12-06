@@ -27,12 +27,7 @@ export function paintHistogram(ctx: CanvasRenderingContext2D, data: Float64Array
 }
 
 // Waveform/parade store column-major signal bins, vectorscope stores row-major screen bins.
-export function paintDensity(
-  ctx: CanvasRenderingContext2D,
-  data: Float64Array,
-  color: ScopeColor,
-  vector: boolean,
-) {
+export function paintDensity(ctx: CanvasRenderingContext2D, data: Float64Array, color: ScopeColor, vector: boolean) {
   const { width, height } = ctx.canvas;
   const image = ctx.createImageData(width, height);
   const max = Math.log1p(peak(data));
@@ -41,8 +36,7 @@ export function paintDensity(
       const value = data[vector ? y * width + x : x * height + (height - 1 - y)];
       const intensity = value && max ? 0.18 + 0.82 * (Math.log1p(value) / max) : 0;
       const i = (y * width + x) * 4;
-      for (let channel = 0; channel < 3; channel++)
-        image.data[i + channel] = 23 + (color[channel] - 23) * intensity;
+      for (let channel = 0; channel < 3; channel++) image.data[i + channel] = 23 + (color[channel] - 23) * intensity;
       image.data[i + 3] = 255;
     }
   }

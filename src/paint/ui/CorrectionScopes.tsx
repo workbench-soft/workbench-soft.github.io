@@ -18,7 +18,10 @@ type Props = {
 function ScopeContent({ source, current, comparison, copy, labels, locale }: Props) {
   const [side, setSide] = useState<'before' | 'after'>('after');
   const selected = side === 'before' ? comparison : current;
-  const view = useMemo(() => ({ settings: selected.settings, enabled: selected.enabled }), [selected.settings, selected.enabled]);
+  const view = useMemo(
+    () => ({ settings: selected.settings, enabled: selected.enabled }),
+    [selected.settings, selected.enabled],
+  );
   const result = useCorrectionScopes(source, view);
   return (
     <div style={{ display: 'grid', gap: 8, paddingTop: 8 }}>
@@ -44,7 +47,10 @@ function ScopeContent({ source, current, comparison, copy, labels, locale }: Pro
 export function CorrectionScopes(props: Props) {
   const [open, setOpen] = useState(false);
   return (
-    <details onToggle={(event) => setOpen(event.currentTarget.open)} style={{ border: '1px solid var(--rule)', borderRadius: 8, padding: 10 }}>
+    <details
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      style={{ border: '1px solid var(--rule)', borderRadius: 8, padding: 10 }}
+    >
       <summary style={{ fontWeight: 600, cursor: 'pointer' }}>{props.labels.scopes}</summary>
       {open && <ScopeContent {...props} />}
     </details>

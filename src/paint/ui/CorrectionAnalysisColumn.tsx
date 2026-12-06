@@ -17,12 +17,31 @@ export function CorrectionAnalysisColumn({
   const labels = scopeCopy(locale);
   return (
     <div style={{ display: 'grid', gap: 10, minWidth: 0, alignContent: 'start' }}>
-      <CorrectionPreview source={model.source} settings={model.settings} enabled={model.enabled} comparison={model.comparison} copy={copy} />
-      <CorrectionWhiteBalance source={model.source} settings={model.settings} copy={copy} labels={labels} apply={(temperature, tint) => {
-        model.edit({ ...model.settings, values: { ...model.settings.values, temperature, tint } });
-        model.setEnabled(true);
-      }} />
-      <CorrectionScopes source={model.source} current={{ settings: model.settings, enabled: model.enabled }} comparison={model.comparison} copy={copy} labels={labels} locale={locale} />
+      <CorrectionPreview
+        source={model.source}
+        settings={model.settings}
+        enabled={model.enabled}
+        comparison={model.comparison}
+        copy={copy}
+      />
+      <CorrectionWhiteBalance
+        source={model.source}
+        settings={model.settings}
+        copy={copy}
+        labels={labels}
+        apply={(temperature, tint) => {
+          model.edit({ ...model.settings, values: { ...model.settings.values, temperature, tint } });
+          model.setEnabled(true);
+        }}
+      />
+      <CorrectionScopes
+        source={model.source}
+        current={{ settings: model.settings, enabled: model.enabled }}
+        comparison={model.comparison}
+        copy={copy}
+        labels={labels}
+        locale={locale}
+      />
     </div>
   );
 }

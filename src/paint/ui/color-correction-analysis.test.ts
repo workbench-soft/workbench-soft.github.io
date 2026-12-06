@@ -28,7 +28,10 @@ describe('P25 scope request coalescing', () => {
   it('drops superseded, duplicate and post-disposal replies', () => {
     const dispatched: ScopeWork[] = [];
     const delivered: ScopeView[] = [];
-    const queue = createLatestScopeQueue((work) => dispatched.push(work), (view) => delivered.push(view));
+    const queue = createLatestScopeQueue(
+      (work) => dispatched.push(work),
+      (view) => delivered.push(view),
+    );
     const settings = defaultAdvancedCorrection();
     const a = { settings, enabled: false };
     const b = { settings, enabled: true };

@@ -40,7 +40,14 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
         height: 60,
         active: 0,
         layers: [
-          { name: 'Neutral sample', visible: true, locked: false, opacity: 1, blend: 'source-over', png: canvas.toDataURL() },
+          {
+            name: 'Neutral sample',
+            visible: true,
+            locked: false,
+            opacity: 1,
+            blend: 'source-over',
+            png: canvas.toDataURL(),
+          },
         ],
       };
     });
@@ -54,13 +61,19 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();
     await page.addScriptTag({ path: axe });
-    return { page, dialog, audit: async (label) => {
-      const violations = await page.evaluate(async () => {
-        const result = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } });
-        return result.violations.map((item) => item.id);
-      });
-      assert.deepEqual(violations, [], label);
-    } };
+    return {
+      page,
+      dialog,
+      audit: async (label) => {
+        const violations = await page.evaluate(async () => {
+          const result = await window.axe.run(document, {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+          });
+          return result.violations.map((item) => item.id);
+        });
+        assert.deepEqual(violations, [], label);
+      },
+    };
   } catch (error) {
     await page.close();
     throw error;

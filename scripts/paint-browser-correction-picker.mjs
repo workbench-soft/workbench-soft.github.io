@@ -31,7 +31,9 @@ export async function verifyCorrectionPicker(browser, url, axe) {
       assert.deepEqual(await read(), proposal);
       await audit(message);
     }
-    const pickerImage = dialog.getByRole('button', { name: 'Sample neutral gray on preview', exact: true }).locator('canvas');
+    const pickerImage = dialog
+      .getByRole('button', { name: 'Sample neutral gray on preview', exact: true })
+      .locator('canvas');
     const box = await pickerImage.boundingBox();
     assert.ok(box);
     await pickerImage.click({ position: { x: box.width / 2, y: box.height / 2 } });
