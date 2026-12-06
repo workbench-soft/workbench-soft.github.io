@@ -22,8 +22,17 @@ type Props = {
 };
 
 export function PartsGrid(props: Props) {
-  const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect, reason = '', onFreeWorkshop } =
-    props;
+  const {
+    room,
+    sandbox = false,
+    preferBasics = false,
+    rows,
+    selected,
+    canEdit,
+    onSelect,
+    reason = '',
+    onFreeWorkshop,
+  } = props;
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);

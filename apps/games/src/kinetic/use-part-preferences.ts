@@ -1,6 +1,12 @@
 import { useState } from 'preact/hooks';
 import type { Kind } from '../shared/machine.ts';
-import { browserStorage, readPreferences, rememberPart, savePreferences, toggleFavorite } from './library-preferences.ts';
+import {
+  browserStorage,
+  readPreferences,
+  rememberPart,
+  savePreferences,
+  toggleFavorite,
+} from './library-preferences.ts';
 
 export function usePartPreferences(onSelect: (kind: Kind) => void) {
   const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
