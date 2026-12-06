@@ -26,8 +26,9 @@ export async function createSoakRoom(page: Page) {
   const parts = Array.from({ length: 240 }, (_, i) => ({
     id: ('bench-' + i).padEnd(48, 'x'),
     kind: 'steel',
-    x: (i % 20) * 100,
-    y: Math.floor(i / 20) * 100,
+    // Keep 240 dynamic bodies moving without creating overlapping piles.
+    x: -8000 + i * 66,
+    y: 100,
     a: 0,
   }));
   const result = await post(page, '/games/ws/machine-private/fork', {
