@@ -12,6 +12,15 @@ export async function verifyVersionedMaskedResult(owner, editor) {
   const dialog = owner.locator('#aiDialog');
   await dialog.waitFor();
   await dialog.locator('#aiMode').selectOption('local');
+  const operationCount = (await snapshot(owner)).operations.length;
+  const localBefore = await owner.locator('#image').evaluate((canvas) => canvas.toDataURL());
+  const peerBefore = await source(editor);
+  await dialog.locator('#aiGenerate').click();
+  await dialog.locator('#aiPreview').waitFor();
+  assert.equal(await owner.locator('#image').evaluate((canvas) => canvas.toDataURL()), localBefore);
+  assert.deepEqual(await source(editor), peerBefore, 'Preview does not change the peer source');
+  assert.equal((await snapshot(owner)).operations.length, operationCount, 'Preview publishes no operation');
+  assert.equal((await snapshot(editor, 'confirmed')).operations.length, operationCount);
   await dialog.locator('#aiGenerate').click();
   await dialog.waitFor({ state: 'hidden' });
   await settled(owner, editor);

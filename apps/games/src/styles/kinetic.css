@@ -17,6 +17,7 @@
 @import './kinetic/library-preferences.css';
 @import './kinetic/library-discovery.css';
 @import './kinetic/library-compact.css';
+@import './kinetic/library-entry.css';
 @import './kinetic/grid-snap.css';
 @import './kinetic/room-access.css';
 @import './kinetic/local-projects.css';
@@ -49,3 +50,5 @@
 @import './kinetic/tutorial-preview.css';
 @import './kinetic/tutorial-responsive.css';
 @import './kinetic/tutorial-header.css';
+@import './kinetic/starter-modes.css';
+@import './kinetic/starter-hint.css';

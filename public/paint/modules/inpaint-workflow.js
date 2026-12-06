@@ -2,7 +2,6 @@
 import { createInpaintRequest, assertInpaintTarget } from './inpaint-transaction.js';
 import { samePixels } from './pixel-blending.js';
 import { prepareInpaintRegion, renderInpaintPatch } from './inpaint-region.js';
-import { generateInpaintRegion } from './inpaint-generation.js';
 export async function runInpaint(options, ports) {
   if (ports.busy() || options.disabled) return;
   if (!ports.hasSelection()) {
@@ -27,7 +26,7 @@ export async function runInpaint(options, ports) {
       gemini,
       ports.generation.makeCanvas,
     );
-    const generated = await generateInpaintRegion(
+    const generated = await ports.generate(
       region,
       { gemini, texture, prompt, blend: options.blend, signal: request.signal },
       { ...ports.generation, current: request.current, status: ports.status },
@@ -39,6 +38,18 @@ export async function runInpaint(options, ports) {
       samePixels,
     );
     const patch = renderInpaintPatch(region, generated, before.coverage, ports.context(), ports.generation.makeCanvas);
+    const accepted = await ports.review({
+      original: before.pixels,
+      result: patch,
+      bounds: region.bounds,
+      signal: request.signal,
+    });
+    if (!accepted || !request.current()) return;
+    assertInpaintTarget(
+      { ...before.state, pixels: before.pixels.data, selection: before.selection.data },
+      ports.target(),
+      samePixels,
+    );
     ports.commit(before.state, patch, region.bounds);
     ports.complete(gemini);
   } catch (error) {

@@ -5,10 +5,13 @@ export async function generateInpaintRegion(region, options, ports) {
   const { crop, cropMask, bounds, sx, sy } = region;
   const { canvas, context } = crop;
   const { width, height } = canvas;
+  if (!ports.current() || options.signal.aborted) return null;
   if (!options.gemini) {
     ports.status('Repairing locally — nothing is uploaded…');
     return ports.local(canvas, cropMask.canvas, options.signal, options.texture, options.blend);
   }
+  const seam = await ports.loadSeam();
+  if (!ports.current() || options.signal.aborted) return null;
   const seamMask = cropMask.context.getImageData(0, 0, width, height);
   const original = context.getImageData(0, 0, width, height);
   context.globalCompositeOperation = 'destination-over';
@@ -35,8 +38,8 @@ export async function generateInpaintRegion(region, options, ports) {
   const aligned = createRasterSurface(ports.makeCanvas, width, height);
   aligned.context.drawImage(generated, 0, 0, width, height);
   const pixels = aligned.context.getImageData(0, 0, width, height);
-  const radius = ports.seamRadius(Math.min(bounds.width * sx, bounds.height * sy), options.blend);
-  const blended = ports.matchSeam(width, height, original.data, pixels.data, seamMask.data, radius, true);
+  const radius = seam.seamRadius(Math.min(bounds.width * sx, bounds.height * sy), options.blend);
+  const blended = seam.matchSeam(width, height, original.data, pixels.data, seamMask.data, radius, true);
   aligned.context.putImageData(ports.imageData(blended, width, height), 0, 0);
   return aligned.canvas;
 }

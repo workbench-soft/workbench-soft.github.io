@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Paint startup** keeps textured donor search in the repair worker; object lift uses the same smooth solver without bundling the donor or scanning uniform backgrounds twice.
+
+- **Paint startup** defers Inpaint generation and private seam matching until needed, and prevents cancelled module loads from starting repair or upload.
+
+- **Kinetic first build** explains mission restrictions and temporary editing
+  blocks, exposes Free workshop in the parts library, and offers direct centre
+  placement from the panel rail without opening Inspector.
+
+- **Paint Inpaint** previews the selected region before applying a repair; cancellation leaves the artwork untouched and stale results cannot overwrite newer edits.
+
 - **Kinetic load verification** exercises a maximum-size dynamic sandbox with
   twelve real sockets across six authenticated participants, checking ordered
   delivery and frame bandwidth without relaxing admission limits.

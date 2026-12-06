@@ -12,6 +12,7 @@ import { settlePlacement } from './placement-confirmation.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { closeCompactPanels } from './panel-ui.ts';
+import { updateQuickPlacement } from './quick-placement-ui.ts';
 import { visibleSceneCentre } from './visible-scene-centre.ts';
 
 const bound = new WeakSet<EditorState>();
@@ -47,6 +48,7 @@ export function updatePlacement(s: EditorState) {
   }
   const model = placementModel(s);
   const context = placementContext(s);
+  updateQuickPlacement(s, model, context);
   const generation = placementDraft(s).generation;
   const key = JSON.stringify([model, context]);
   if (rendered.get(s) === key) return;

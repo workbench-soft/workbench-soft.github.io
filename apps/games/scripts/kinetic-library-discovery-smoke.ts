@@ -40,8 +40,13 @@ export async function libraryDiscoverySmoke(source: Page) {
     }
     await libraryShot(a, 'mission-exhausted');
     await libraryUnavailableTouch(b);
+    const level = await a.locator('#level').inputValue();
+    await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    a.once('dialog', (dialog) => void dialog.dismiss());
+    await a.locator('#free-workshop').click();
+    assert.equal(await a.locator('#level').inputValue(), level);
     a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
+    await a.locator('#free-workshop').click();
     await b.locator('#objective').waitFor({ state: 'detached' });
     await a.locator('#objective').waitFor({ state: 'detached' });
     await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });

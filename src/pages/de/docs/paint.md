@@ -34,6 +34,8 @@ AI upscale wählen, passendes Real-ESRGAN-Modell für Fotos, Animation oder Vide
 
 Save project speichert die bearbeitbare aktuelle Revision. Bildexport speichert nicht das Projekt. Beim Öffnen, Ersetzen, Neuerstellen oder Verlassen können Warnungen vor ungespeicherten Änderungen erscheinen.
 
+Erstellen Sie zuerst eine Vorher-Nachher-Vorschau des ausgewählten Bereichs. Wenden Sie die Reparatur an oder brechen Sie mit Escape ab, um das Original und den Verlauf zu behalten.
+
 ## Privates Gemini (nur lokaler Start)
 
 Im lokalen Editor einen bearbeitbaren Bereich auswählen, in AI fill den Ersatz beschreiben und absenden. Der konfigurierte Dienst erhält Bildausschnitt und Maske. Das Ergebnis wird nur innerhalb der Auswahl eingefügt und ist als ein Schritt rückgängig zu machen. Abbrechen ist möglich; alte Anfragen überschreiben kein geändertes Dokument. Ein authentifizierter lokaler Runner mit Kontingent ist erforderlich, für öffentliche Besucher nicht zugänglich. Vertrauliche Bilder nicht ohne Erlaubnis senden.
