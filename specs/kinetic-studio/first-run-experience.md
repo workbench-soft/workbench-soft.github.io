@@ -51,3 +51,9 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Why** A new private room initializes controls for its default blueprint before a fork is imported. Retaining that hash makes the imported workshop unable to start.
 - **Changes** Commit matching initial run controls together with the new room and owner. Recover only an unused revision-zero legacy fork with the exact default hash and no checkpoint or receipts. Do not overwrite metadata for an existing run. Keep starter guidance until the authoritative running phase; the circuit example uses the canonical zero-length signal wire.
 - **Checks** Fork and start all examples and a blank room after a storage reload; test conservative legacy recovery and refusal to overwrite prior-run metadata. Verify that the sample ball actually moves down the ramp in the browser.
+
+### 2026-12-06 Basic parts for the first free build
+
+- **Why** A catalogue of hundreds of technical parts overwhelms first-time builders even when the inventory is unrestricted.
+- **Changes** Open a newly chosen blank workshop with a curated eight-part collection, starting with ball and ramp. Show a prominent switch to the entire catalogue, keep the same real inventory cards, and search the whole catalogue automatically when a beginner enters a query. Other saved projects retain their existing default; campaign restrictions and lesson-specific collections remain authoritative.
+- **Checks** Verify that the default collection includes familiar usable parts, switching collections retains focus and resets filters, search finds advanced parts without a hidden restriction, and keyboard/touch targets remain accessible. The starter browser scenario must still place real parts and run. Fix the port phase acceptance race by waiting for both clients to observe the same reset before requiring edit controls to be enabled.

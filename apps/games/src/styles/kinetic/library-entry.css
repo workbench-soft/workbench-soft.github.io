@@ -36,3 +36,25 @@
   padding: 4px 6px;
   overflow-wrap: anywhere;
 }
+
+.basic-parts-notice {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.basic-parts-notice button {
+  width: 100%;
+  min-height: 44px;
+  border-color: #a9f3ba;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.basic-parts-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.basic-parts-notice button:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}

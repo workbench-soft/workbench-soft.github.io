@@ -18,6 +18,7 @@ export async function portPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[], 
   await portActivate(a, '#connect-selected');
   await portActivate(a, '#pause');
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
+  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
   assert.equal(await a.locator('#connect-selected').isDisabled(), true);
   await portActivate(a, '#connect-selected');
   await paint(a);

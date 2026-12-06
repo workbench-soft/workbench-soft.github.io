@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: start a new blank workshop with eight familiar basic parts and
+  one-click access to the full catalogue; searches include advanced parts.
+
 - **Paint Inpaint** releases its own shared-edit reservation on Cancel even while loading the repair module; late cleanup cannot cancel a subsequent edit.
 
 - **Kinetic starter workshops** wait for actual simulation readiness before
