@@ -83,5 +83,7 @@ export async function loadSmoke(page: Page) {
   assert.equal(report.closeCode, 1013);
   assert.equal(report.stalledFrames, 30);
   assert.equal(report.legacyOpen, true);
-  console.log('Kinetic load smoke passed: 2/4/12 sockets, stalled-client isolation, legacy compatibility and reconnect.');
+  console.log(
+    'Kinetic load smoke passed: 2/4/12 sockets, stalled-client isolation, legacy compatibility and reconnect.',
+  );
 }

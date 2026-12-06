@@ -16,7 +16,7 @@ type Capture = {
 };
 type SoakWindow = Window & { kineticSoak?: Capture[] };
 
-export async function openSoakSockets(page: Page, path: string, participant: string) {
+export async function openSoakSockets(page: Page, endpoint: string, participant: string) {
   await page.evaluate((path) => {
     const url = new URL(path, location.href);
     url.protocol = 'ws:';
@@ -56,29 +56,44 @@ export async function openSoakSockets(page: Page, path: string, participant: str
         }
       });
     }
-  }, path);
+  }, endpoint);
   await waitSoakPhase(page, 'edit');
   const identities = await page.evaluate(() =>
     (window as SoakWindow).kineticSoak!.map((p) => ({ participant: p.participant, negotiated: p.negotiated })),
   );
-  assert.deepEqual(identities, Array.from({ length: 2 }, () => ({ participant, negotiated: true })));
+  assert.deepEqual(
+    identities,
+    Array.from({ length: 2 }, () => ({ participant, negotiated: true })),
+  );
 }
 
-export async function waitSoakPhase(page: Page, phase: string) {
-  await page.waitForFunction((phase) => {
-    const peers = (window as SoakWindow).kineticSoak ?? [];
-    return peers.some((p) => p.failure) || (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240));
-  }, phase, { timeout: 15000 });
+export async function waitSoakPhase(page: Page, expectedPhase: string) {
+  await page.waitForFunction(
+    (phase) => {
+      const peers = (window as SoakWindow).kineticSoak ?? [];
+      return (
+        peers.some((p) => p.failure) || (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
+      );
+    },
+    expectedPhase,
+    { timeout: 15000, polling: 50 },
+  );
   const result = await page.evaluate(() => (window as SoakWindow).kineticSoak!.map((p) => p.failure ?? null));
   assert.deepEqual(result, [null, null]);
 }
 
-export function commandSoak(page: Page, t: 'play' | 'pause') {
-  return page.evaluate((t) => (window as SoakWindow).kineticSoak![0].socket.send(JSON.stringify({ t })), t);
+export function commandSoak(page: Page, command: 'play' | 'pause') {
+  return page.evaluate((t) => (window as SoakWindow).kineticSoak![0].socket.send(JSON.stringify({ t })), command);
 }
 
 export function soakEvidence(page: Page) {
-  return page.evaluate(() => (window as SoakWindow).kineticSoak!.map(
-    ({ frames, started, finished, runId, failure }) => ({ frames, started, finished, runId, failure }),
-  ));
+  return page.evaluate(() =>
+    (window as SoakWindow).kineticSoak!.map(({ frames, started, finished, runId, failure }) => ({
+      frames,
+      started,
+      finished,
+      runId,
+      failure,
+    })),
+  );
 }
