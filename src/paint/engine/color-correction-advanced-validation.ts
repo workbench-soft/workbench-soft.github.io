@@ -20,9 +20,9 @@ function curve(value: unknown): CurvePoint[] {
     return { x: number(point.x, 0, 1), y: number(point.y, 0, 1) };
   });
   if (points[0].x !== 0 || points[points.length - 1].x !== 1)
-    throw new RangeError('Curve endpoints must span the unit interval.');
+    throw new RangeError('Invalid curve endpoints.');
   if (points.some((point, i) => i > 0 && point.x <= points[i - 1].x))
-    throw new RangeError('Curve inputs must increase strictly.');
+    throw new RangeError('Invalid curve order.');
   return points;
 }
 

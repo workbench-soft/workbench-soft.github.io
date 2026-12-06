@@ -1,8 +1,8 @@
 import { correctionFields } from './color-correction-schema.js';
-import type { CorrectionRecipe } from './color-correction-advanced-types.js';
-import { defaultAdvancedCorrection, upgradeCorrection, validateCorrectionRecipe } from './color-correction-recipe.js';
+import type { AdvancedCorrectionSettings, CorrectionRecipe } from './color-correction-advanced-types.js';
+import { defaultAdvancedCorrection, upgradeCorrection } from './color-correction-recipe.js';
 
-export type LayerColorCorrection = { version: 1; enabled: boolean; recipe: CorrectionRecipe };
+export type LayerColorCorrection = { version: 1; enabled: boolean; recipe: AdvancedCorrectionSettings };
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
 
 export function validateLayerCorrection(value: unknown): LayerColorCorrection {
@@ -12,18 +12,19 @@ export function validateLayerCorrection(value: unknown): LayerColorCorrection {
     typeof value.enabled !== 'boolean'
   ) throw new TypeError('Unsupported layer correction.');
   const record = value;
-  return { version: 1, enabled: record.enabled, recipe: validateCorrectionRecipe(record.recipe) };
+  return { version: 1, enabled: record.enabled, recipe: upgradeCorrection(record.recipe) };
 }
 
 // Validation normalizes the field and channel order; no UI delta construction is needed here.
-function sameRecipe(before: CorrectionRecipe, after: CorrectionRecipe) {
-  return JSON.stringify(upgradeCorrection(before)) === JSON.stringify(upgradeCorrection(after));
+function sameRecipe(before: AdvancedCorrectionSettings, after: AdvancedCorrectionSettings) {
+  return JSON.stringify(before) === JSON.stringify(after);
 }
 
 export function createLayerCorrection(recipe: CorrectionRecipe, enabled: boolean): LayerColorCorrection | undefined {
   const validated = upgradeCorrection(recipe);
   if (sameRecipe(defaultAdvancedCorrection(), validated)) return undefined;
-  return validateLayerCorrection({ version: 1, enabled, recipe: validated });
+  if (typeof enabled !== 'boolean') throw new TypeError('Unsupported layer correction.');
+  return { version: 1, enabled, recipe: validated };
 }
 
 export function layerCorrectionChanged(before: LayerColorCorrection | undefined, after: LayerColorCorrection | undefined) {

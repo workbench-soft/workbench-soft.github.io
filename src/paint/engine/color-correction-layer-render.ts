@@ -1,5 +1,6 @@
 import { renderLayersToCanvas } from './layer-compositor.js';
 import { renderColorCorrection } from './color-correction-raster.js';
+import type { CorrectionRecipe } from './color-correction-advanced-types.js';
 import type { CorrectableLayer } from './color-correction-layer.js';
 import type { DirtyRegion } from './dirty-region.js';
 
@@ -28,19 +29,18 @@ function drawCorrected(
   display: CanvasRenderingContext2D,
   layer: Layer,
   region: DirtyRegion,
+  recipe: CorrectionRecipe,
   makeCanvas: () => HTMLCanvasElement,
 ) {
-  const recipe = layer.colorCorrection?.recipe;
-  if (!recipe) throw new Error('Correction recipe is missing.');
   const source = layer.canvas.getContext('2d');
-  if (!source) throw new Error('Correction source is unavailable.');
+  if (!source) throw new Error('Correction canvas unavailable.');
   const { x, y, w, h } = region;
   const rows = Math.max(1, Math.min(h, Math.floor(correctionTilePixels / w)));
   const scratch = makeCanvas();
   scratch.width = w;
   scratch.height = rows;
   const ctx = scratch.getContext('2d');
-  if (!ctx) throw new Error('Correction preview is unavailable.');
+  if (!ctx) throw new Error('Correction canvas unavailable.');
   let output = new Uint8ClampedArray(w * rows * 4);
   for (let offset = 0; offset < h; offset += rows) {
     const count = Math.min(rows, h - offset);
@@ -66,7 +66,7 @@ export function renderCorrectionLayers(
   if (!region.w || !region.h) return;
   return renderLayersToCanvas(display, size, layers, region, (layer) => {
     if (!layer.colorCorrection?.enabled) return false;
-    drawCorrected(display, layer, region, makeCanvas);
+    drawCorrected(display, layer, region, layer.colorCorrection.recipe, makeCanvas);
     return true;
   });
 }

@@ -27,7 +27,7 @@ export function correctLinearRgb(rgb: Float64Array, values: CorrectionValues) {
   rgb[1] *= 1 + tint;
   rgb[2] *= 1 - temperature - tint * 0.3;
   const luma = luminance(rgb[0], rgb[1], rgb[2]);
-  const spread = Math.max(...rgb) - Math.min(...rgb);
+  const spread = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
   const factor = 1 + values.saturation * 0.008 + values.vibrance * 0.006 * (1 - Math.min(1, spread));
   for (let channel = 0; channel < 3; channel++) rgb[channel] = luma + factor * (rgb[channel] - luma);
 }
