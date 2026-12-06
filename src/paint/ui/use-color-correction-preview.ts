@@ -3,12 +3,20 @@ import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 import type { ScopeView } from './color-correction-scope-job';
 import { samePreviewView, type PreviewRequest } from './color-correction-preview-job';
 import { createPreviewRunner } from './color-correction-preview-runner';
-import { acceptPreviewFrames, planPreviewFrames, previewFrame, type FrameSlots } from './color-correction-preview-frames';
+import {
+  acceptPreviewFrames,
+  planPreviewFrames,
+  previewFrame,
+  type FrameSlots,
+} from './color-correction-preview-frames';
 
 type State = { source: ColorScopeInput; frames: FrameSlots; failed?: PreviewRequest };
 
 export function useCorrectionPreview(source: ColorScopeInput, before: ScopeView, current: ScopeView) {
-  const after = useMemo(() => ({ settings: current.settings, enabled: current.enabled }), [current.settings, current.enabled]);
+  const after = useMemo(
+    () => ({ settings: current.settings, enabled: current.enabled }),
+    [current.settings, current.enabled],
+  );
   const [state, setState] = useState<State>({ source, frames: {} });
   const cache = useRef(state);
   const wanted = useRef({ before, after });

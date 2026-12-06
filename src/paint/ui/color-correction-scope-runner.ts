@@ -6,7 +6,10 @@ export function createScopeRunner(
   source: ColorScopeInput,
   deliver: (view: ScopeView, result: ScopeResult | null) => void,
 ) {
-  return createColorWorkerRunner(source, calculateScopePreview, deliver, () =>
-    new Worker(new URL('./color-correction-scope.worker.ts', import.meta.url), { type: 'module' }),
+  return createColorWorkerRunner(
+    source,
+    calculateScopePreview,
+    deliver,
+    () => new Worker(new URL('./color-correction-scope.worker.ts', import.meta.url), { type: 'module' }),
   );
 }
