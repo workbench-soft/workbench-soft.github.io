@@ -191,6 +191,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P08 — AI Inpainting and Gemini (P1; partial, actual provider unverified)
 
+- P08.2/P20.2: keep provider generation and seam matching outside the startup editor bundle. Load generation only after capturing the selected crop, and Gemini seam matching before any private upload. Cancelled/superseded loads must never start a worker or provider request; preserve the strict 90,000-byte gzip gate and standalone/source parity.
+
 - P08.2 staged result: generation must leave artwork and history unchanged until the user explicitly applies a bounded before/after preview. Cancel or Escape must discard it; revalidate the active layer, mask, document and shared edit base before committing. Keep both standalone and React flows consistent. Preview memory must be bounded independently of the selected region; browser and real-provider acceptance remain required.
 
 - [Uniform-background repair](paint-inpaint-uniform.md) uses the exact constant-color fast path before allocating the iterative solver. Direct tests cover transparent/opaque backgrounds, maximum worker region and unchanged fallbacks. This is a P08/P20 optimization, not complete inference or user-workflow acceptance.
