@@ -1,38 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { drag, pixel } from './paint-browser-move.mjs';
+import { openSelectionCorrectionFixture } from './paint-browser-correction-selection-fixture.mjs';
 
 export async function verifySelectionColorCorrection(browser, url, axe) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    locale: 'en-US',
+  });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    const project = await page.evaluate(() => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 256;
-      canvas.height = 64;
-      const ctx = canvas.getContext('2d');
-      for (let x = 0; x < 256; x++) {
-        const value = Math.round(25 + (155 * x) / 255);
-        ctx.fillStyle = 'rgb(' + value + ',' + value + ',' + value + ')';
-        ctx.fillRect(x, 0, 1, 64);
-      }
-      return {
-        format: 'workbench-paint', version: 1, width: 256, height: 64, active: 0,
-        layers: [{ name: 'Gradient', visible: true, locked: false, opacity: 1,
-          blend: 'source-over', png: canvas.toDataURL('image/png') }],
-      };
-    });
-    const open = async (data) => {
-      await page.locator('#projectFile').setInputFiles({
-        name: 'selection.paint.json', mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(data)),
-      });
-      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
-    };
-    await open(project);
+    const { project, open } = await openSelectionCorrectionFixture(page);
     const outside = await pixel(page, 10, 30);
     const inside = await pixel(page, 100, 30);
     await page.locator('[data-tool="rectSelect"]').click();

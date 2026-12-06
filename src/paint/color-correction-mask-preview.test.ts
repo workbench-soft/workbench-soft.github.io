@@ -6,18 +6,12 @@ import { renderColorCorrection } from './engine/color-correction-raster';
 
 describe('P25 selected-region preview fidelity', () => {
   it('keeps full-resolution feathered coverage aligned with the original pixels', () => {
-    const mask = encodeCorrectionMask(
-      { x: 1, y: 1, width: 2, height: 2 },
-      Uint8Array.from([255, 128, 64, 0]),
-      { width: 4, height: 4 },
-    );
+    const mask = encodeCorrectionMask({ x: 1, y: 1, width: 2, height: 2 }, Uint8Array.from([255, 128, 64, 0]), {
+      width: 4,
+      height: 4,
+    });
     const coverage = correctionMaskPreview(mask, { width: 4, height: 4 }, { width: 4, height: 4 });
-    expect(coverage).toEqual(Uint8Array.from([
-      0, 0, 0, 0,
-      0, 255, 128, 0,
-      0, 64, 0, 0,
-      0, 0, 0, 0,
-    ]));
+    expect(coverage).toEqual(Uint8Array.from([0, 0, 0, 0, 0, 255, 128, 0, 0, 64, 0, 0, 0, 0, 0, 0]));
     const source = Uint8ClampedArray.from(Array(16).fill([100, 100, 100, 255]).flat());
     const recipe = defaultAdvancedCorrection();
     recipe.values.exposure = 1;
