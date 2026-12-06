@@ -34,7 +34,13 @@ export function CorrectionField({ label, value, min, max, step, copy, onChange, 
           onChange={(event) => update(event.currentTarget.valueAsNumber)}
           style={{ width: '100%', minWidth: 0 }}
         />
-        <CorrectionNumericInput label={label + ' — ' + copy.value} min={min} max={max} value={value} onChange={update} />
+        <CorrectionNumericInput
+          label={label + ' — ' + copy.value}
+          min={min}
+          max={max}
+          value={value}
+          onChange={update}
+        />
       </div>
       {(onLock || onReset) && (
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>

@@ -15,7 +15,8 @@ export function paintCorrectionPreview(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw Error('Preview context unavailable.');
   const cut = Math.round((width * split) / 100);
-  if (cut > 0) ctx.putImageData(new ImageData(new Uint8ClampedArray(beforePixels), width, height), 0, 0, 0, 0, cut, height);
+  if (cut > 0)
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(beforePixels), width, height), 0, 0, 0, 0, cut, height);
   if (cut < width)
     ctx.putImageData(new ImageData(new Uint8ClampedArray(corrected), width, height), 0, 0, cut, 0, width - cut, height);
 }

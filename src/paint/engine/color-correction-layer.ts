@@ -10,7 +10,8 @@ export function validateLayerCorrection(value: unknown): LayerColorCorrection {
     !correctionFields(value, ['version', 'enabled', 'recipe']) ||
     value.version !== 1 ||
     typeof value.enabled !== 'boolean'
-  ) throw new TypeError('Unsupported layer correction.');
+  )
+    throw new TypeError('Unsupported layer correction.');
   const record = value;
   return { version: 1, enabled: record.enabled, recipe: upgradeCorrection(record.recipe) };
 }
@@ -27,7 +28,10 @@ export function createLayerCorrection(recipe: CorrectionRecipe, enabled: boolean
   return { version: 1, enabled, recipe: validated };
 }
 
-export function layerCorrectionChanged(before: LayerColorCorrection | undefined, after: LayerColorCorrection | undefined) {
+export function layerCorrectionChanged(
+  before: LayerColorCorrection | undefined,
+  after: LayerColorCorrection | undefined,
+) {
   if (!before || !after) return before !== after;
   return before.enabled !== after.enabled || !sameRecipe(before.recipe, after.recipe);
 }

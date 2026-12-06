@@ -34,7 +34,11 @@ export function plainCorrectionObject(value: unknown): value is Record<string, u
 }
 
 export function correctionFields(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
-  return plainCorrectionObject(value) && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+  return (
+    plainCorrectionObject(value) &&
+    Object.keys(value).length === keys.length &&
+    keys.every((key) => Object.hasOwn(value, key))
+  );
 }
 
 export function validateCorrection(value: unknown): CorrectionSettings {

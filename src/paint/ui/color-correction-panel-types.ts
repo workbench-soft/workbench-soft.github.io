@@ -15,7 +15,14 @@ export type ColorCorrectionPanelSession = {
 
 export type CorrectionEdit = (settings: AdvancedCorrectionSettings) => void;
 
-export type CorrectionOpenReason = 'busy' | 'sharedUnsupported' | 'selectionUnsupported' | 'lockedHidden' | 'previewError';
+export type CorrectionOpenReason =
+  | 'busy'
+  | 'sharedUnsupported'
+  | 'selectionUnsupported'
+  | 'lockedHidden'
+  | 'previewError';
 export type ColorCorrectionEditorPort = {
-  open(locale: string): { ok: true; session: ColorCorrectionPanelSession } | { ok: false; reason: CorrectionOpenReason };
+  open(
+    locale: string,
+  ): { ok: true; session: ColorCorrectionPanelSession } | { ok: false; reason: CorrectionOpenReason };
 };

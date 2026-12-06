@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 export async function verifyColorCorrection(browser, url, axe) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' });
-  const pixel = () => page.locator('#image').evaluate((canvas) =>
-    Array.from(canvas.getContext('2d').getImageData(100, 20, 1, 1).data),
-  );
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    locale: 'en-US',
+  });
+  const pixel = () =>
+    page.locator('#image').evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(100, 20, 1, 1).data));
   const open = async (project) => {
     await page.locator('#projectFile').setInputFiles({
       name: 'correction.paint.json',
@@ -23,13 +26,20 @@ export async function verifyColorCorrection(browser, url, axe) {
       canvas.height = 64;
       const ctx = canvas.getContext('2d');
       for (let x = 0; x < 256; x++) {
-        const n = Math.round(25 + x * 155 / 255);
+        const n = Math.round(25 + (x * 155) / 255);
         ctx.fillStyle = 'rgb(' + n + ',' + n + ',' + n + ')';
         ctx.fillRect(x, 0, 1, 64);
       }
-      return { format: 'workbench-paint', version: 1, width: 256, height: 64, active: 0, layers: [
-        { name: 'Gradient', visible: true, locked: false, opacity: 1, blend: 'source-over', png: canvas.toDataURL() },
-      ] };
+      return {
+        format: 'workbench-paint',
+        version: 1,
+        width: 256,
+        height: 64,
+        active: 0,
+        layers: [
+          { name: 'Gradient', visible: true, locked: false, opacity: 1, blend: 'source-over', png: canvas.toDataURL() },
+        ],
+      };
     });
     await open(fixture);
     const original = await pixel();
@@ -39,7 +49,12 @@ export async function verifyColorCorrection(browser, url, axe) {
     await dialog.getByRole('button', { name: 'Professional auto color correction' }).click();
     assert.ok(Number(await exposure.inputValue()) > 0);
     await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).click();
-    assert.ok(await dialog.getByText(/Before: 0 · After:.*\(\+/).first().isVisible());
+    assert.ok(
+      await dialog
+        .getByText(/Before: 0 · After:.*\(\+/)
+        .first()
+        .isVisible(),
+    );
     await exposure.fill('0.5');
     await exposure.blur();
     assert.equal(await exposure.inputValue(), '0.5');
@@ -47,7 +62,9 @@ export async function verifyColorCorrection(browser, url, axe) {
     await dialog.getByRole('button', { name: 'After', exact: true }).click();
     await page.addScriptTag({ path: axe });
     const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } });
+      const result = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+      });
       return result.violations.map((item) => item.id);
     });
     assert.deepEqual(violations, []);

@@ -27,13 +27,17 @@ const port: ColorCorrectionEditorPort = {
             if (closed || applying) throw new Error('Correction session closed.');
             applying = true;
             try {
-              await applyLayerColorCorrection({
-                ...target,
-                assertCurrent() {
-                  if (closed) throw new Error('Correction session closed.');
-                  target.assertCurrent();
+              await applyLayerColorCorrection(
+                {
+                  ...target,
+                  assertCurrent() {
+                    if (closed) throw new Error('Correction session closed.');
+                    target.assertCurrent();
+                  },
                 },
-              }, settings, enabled);
+                settings,
+                enabled,
+              );
               closed = true;
             } finally {
               applying = false;

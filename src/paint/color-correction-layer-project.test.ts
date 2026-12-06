@@ -66,7 +66,10 @@ describe('P25 non-destructive layer recipes', () => {
 
   it('rounds and clips correction tiles to the dirty image region', () => {
     expect(correctionRegion({ width: 10, height: 10 }, { x: -1, y: 1.2, w: 5.1, h: 20 })).toEqual({
-      x: 0, y: 1, w: 5, h: 9,
+      x: 0,
+      y: 1,
+      w: 5,
+      h: 9,
     });
   });
 });

@@ -14,7 +14,11 @@ export function CorrectionPanelControls({
   return (
     <div style={{ display: 'grid', gap: 10, minWidth: 0, alignContent: 'start' }}>
       <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <input type="checkbox" checked={model.enabled} onChange={(event) => model.setEnabled(event.currentTarget.checked)} />
+        <input
+          type="checkbox"
+          checked={model.enabled}
+          onChange={(event) => model.setEnabled(event.currentTarget.checked)}
+        />
         {copy.enabled}
       </label>
       <button type="button" onClick={model.runAuto} style={{ fontWeight: 600, minHeight: 44 }}>
