@@ -55,8 +55,7 @@ export function updateStarterHint(s: EditorState, transport: ReturnType<typeof t
         if (!model.blank) {
           run();
           close();
-        }
-        else if (!editReason()) {
+        } else if (!editReason()) {
           close();
           revealPanel('library');
           el('library-title').focus({ preventScroll: true });
