@@ -206,6 +206,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P09 — AI Upscaling and model infrastructure (P1; partial, small CPU inference verified)
 
+- P09.3/P20.3: extend real shipped-model acceptance with cached 320×240 → 1280×960 General v3 inference, requiring actual multi-tile completion, source/history preservation, alpha/fidelity metrics, and observed browser-process memory before, during and after inference. This is an intermediate size gate, not acceptance of maximum-sized inference or physical GPU behavior.
+
 - P09.3 implementation slice ([#855](https://github.com/workbench-soft/workbench-soft.github.io/pull/855), merged as `c387d330`): [real neural inference evidence](paint-upscale-real.md) records six passing cases across the three shipped models, including a cached restart, alpha fidelity and CPU fallback. The small corpus and provisional quality bounds do not establish professional quality, large-image performance, physical GPU behavior or complete P09 acceptance.
 
 - P09.1: Evaluate quality and feasibility of available neural models, including SeedVR2 where appropriate; choose supported model/runtime based on quality, latency, memory, license and platform. Do not promise unsupported browser inference or mandate a model without evidence.
