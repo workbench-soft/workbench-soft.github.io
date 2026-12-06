@@ -80,8 +80,14 @@ export async function verifyInpaintBrush(browser, url) {
     if (process.env.PAINT_BROWSER_DIST === '1') {
       assert.equal(await page.locator('#aiDialog[data-paint-modal]').count(), 1);
     }
+    const undoDisabled = await page.locator('#undo').isDisabled();
+    await page.locator('#aiGenerate').click();
+    await page.locator('#aiPreview').waitFor();
+    assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'preview leaves artwork unchanged');
+    assert.equal(await page.locator('#undo').isDisabled(), undoDisabled, 'preview adds no history');
     await page.keyboard.press('Escape');
     await page.locator('#aiDialog').waitFor({ state: 'hidden' });
+    assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'Escape discards preview');
     assert.deepEqual(errors, [], 'no browser errors');
   } finally {
     await page.close();

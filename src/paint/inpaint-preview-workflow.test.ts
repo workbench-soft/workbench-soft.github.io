@@ -59,7 +59,17 @@ describe('Inpaint result confirmation', () => {
     expect(f.ports.complete).not.toHaveBeenCalled();
   });
 
-  it.each(['inpaint-region', 'inpaint-generation', 'inpaint-workflow'])(
+  it('reports generation failure and releases the request without creating history', async () => {
+    const f = fixture();
+    f.ports.generation.local.mockRejectedValueOnce(Error('worker failed'));
+    await runInpaint(options, f.ports);
+    expect(f.ports.request.error).toHaveBeenCalledWith('worker failed');
+    expect(f.ports.commit).not.toHaveBeenCalled();
+    expect(f.ports.request.current()).toBeNull();
+    expect(f.ports.request.busy).toHaveBeenLastCalledWith(false);
+  });
+
+  it.each(['inpaint-region', 'inpaint-generation', 'inpaint-workflow', 'inpaint-preview', 'inpaint-preview-labels'])(
     'keeps %s standalone runtime synchronized',
     (module) => {
       const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');

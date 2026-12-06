@@ -12,6 +12,11 @@ export async function verifyVersionedMaskedResult(owner, editor) {
   const dialog = owner.locator('#aiDialog');
   await dialog.waitFor();
   await dialog.locator('#aiMode').selectOption('local');
+  const operationCount = (await snapshot(owner)).operations.length;
+  await dialog.locator('#aiGenerate').click();
+  await dialog.locator('#aiPreview').waitFor();
+  assert.deepEqual(await source(owner), before, 'Preview does not change the shared source');
+  assert.equal((await snapshot(owner)).operations.length, operationCount, 'Preview publishes no operation');
   await dialog.locator('#aiGenerate').click();
   await dialog.waitFor({ state: 'hidden' });
   await settled(owner, editor);

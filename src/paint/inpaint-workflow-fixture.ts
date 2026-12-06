@@ -59,6 +59,7 @@ export function fixture() {
     commit: vi.fn(() => {
       events.push('commit');
     }),
+    review: vi.fn(async () => true),
     complete: vi.fn(() => {
       events.push('complete');
     }),

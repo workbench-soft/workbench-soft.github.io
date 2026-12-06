@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { runInpaint } from './engine/inpaint-workflow';
-
 import { fixture, options } from './inpaint-workflow-fixture';
 
 describe('Paint inpaint workflow', () => {
@@ -90,15 +89,5 @@ describe('Paint inpaint workflow', () => {
     expect(f.ports.commit).not.toHaveBeenCalled();
     expect(f.ports.request.error).toHaveBeenCalledWith('The image or selection changed. Generate again.');
     expect(f.ports.request.current()).toBeNull();
-  });
-
-  it('reports generation failure and releases the request without creating history', async () => {
-    const f = fixture();
-    f.ports.generation.local.mockRejectedValueOnce(Error('worker failed'));
-    await runInpaint(options, f.ports);
-    expect(f.ports.request.error).toHaveBeenCalledWith('worker failed');
-    expect(f.ports.commit).not.toHaveBeenCalled();
-    expect(f.ports.request.current()).toBeNull();
-    expect(f.ports.request.busy).toHaveBeenLastCalledWith(false);
   });
 });

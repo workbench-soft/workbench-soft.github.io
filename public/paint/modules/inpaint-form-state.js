@@ -69,27 +69,4 @@ export function renderNativeInpaintForm($, state) {
   $('aiGenerate').textContent = state.preview?.labels.apply ?? (state.mode === 'gemini' ? 'Generate' : 'Repair');
   $('aiGenerate').disabled = state.generateDisabled;
   $('aiStatus').textContent = state.status;
-  renderNativePreview($, state.preview);
-}
-
-function renderNativePreview($, preview) {
-  const panel = $('aiPreview');
-  const entering = panel.hidden && preview;
-  panel.hidden = !preview;
-  for (const side of ['before', 'after']) {
-    const key = side === 'before' ? 'Before' : 'After';
-    const image = $('aiPreview' + key);
-    const label = $('aiPreview' + key + 'Label');
-    if (preview) {
-      if (image.getAttribute('src') !== preview[side]) image.src = preview[side];
-      image.alt = preview.labels[side];
-      label.textContent = preview.labels[side];
-    } else {
-      image.removeAttribute('src');
-      image.alt = '';
-      label.textContent = '';
-    }
-  }
-  if (entering && (document.activeElement === document.body || $('aiForm').contains(document.activeElement)))
-    $('aiGenerate').focus({ preventScroll: true });
 }

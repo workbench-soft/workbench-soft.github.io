@@ -28,6 +28,31 @@ function encode(canvas, pixels, bounds) {
   return canvas.toDataURL();
 }
 
+function renderNativePreview(preview) {
+  const dialog = document.getElementById('aiDialog');
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  const panel = dialog.querySelector('#aiPreview');
+  if (!panel) throw new Error('The preview is unavailable. Reload Paint and try again.');
+  panel.hidden = !preview;
+  for (const side of ['before', 'after']) {
+    const key = side === 'before' ? 'Before' : 'After';
+    const image = panel.querySelector('#aiPreview' + key);
+    const label = panel.querySelector('#aiPreview' + key + 'Label');
+    if (!image || !label) throw new Error('The preview is unavailable. Reload Paint and try again.');
+    if (preview) {
+      image.src = preview[side];
+      image.alt = preview.labels[side];
+      label.textContent = preview.labels[side];
+    } else {
+      image.removeAttribute('src');
+      image.alt = '';
+      label.textContent = '';
+    }
+  }
+  if (preview && (document.activeElement === document.body || dialog.contains(document.activeElement)))
+    dialog.querySelector('#aiGenerate')?.focus({ preventScroll: true });
+}
+
 export function reviewInpaint(input, locale, update) {
   if (input.signal.aborted) return Promise.resolve(false);
   const canvas = document.createElement('canvas');
@@ -43,6 +68,7 @@ export function reviewInpaint(input, locale, update) {
       input.signal.removeEventListener('abort', cancel);
       try {
         update(null, '');
+        renderNativePreview(null);
         resolve(accepted && !input.signal.aborted);
       } catch (error) {
         reject(error);
@@ -53,10 +79,13 @@ export function reviewInpaint(input, locale, update) {
     }
     input.signal.addEventListener('abort', cancel, { once: true });
     try {
-      update({ before, after, labels, apply: () => finish(true) }, labels.review);
+      const preview = { before, after, labels, apply: () => finish(true) };
+      update(preview, labels.review);
+      renderNativePreview(preview);
     } catch (error) {
       settled = true;
       input.signal.removeEventListener('abort', cancel);
+      update(null, '');
       reject(error);
     }
   });

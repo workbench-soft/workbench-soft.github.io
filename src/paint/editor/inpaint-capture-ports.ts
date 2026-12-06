@@ -16,6 +16,7 @@ export function createInpaintCapturePorts(): Pick<
   InpaintPorts,
   'busy' | 'hasSelection' | 'request' | 'status' | 'settle' | 'snapshot' | 'target'
 > {
+  let feather = 0;
   return {
     busy: () => Boolean(inpaint.aiRequest || input.gesture),
     hasSelection: () => Boolean(input.selected && input.selectionBounds),
@@ -34,8 +35,9 @@ export function createInpaintCapturePorts(): Pick<
       const pixels = capture();
       const selection = surfaces.mc.getImageData(0, 0, pixels.width, pixels.height);
       let coverage = selection.data;
-      if (inpaint.aiFloating && value('inpaintFeather') > 0) {
-        const feathered = featherMask(surfaces.mask, value('inpaintFeather')).getContext('2d');
+      feather = inpaint.aiFloating ? value('inpaintFeather') : 0;
+      if (feather > 0) {
+        const feathered = featherMask(surfaces.mask, feather).getContext('2d');
         if (!feathered) throw new Error('The selection canvas is unavailable.');
         coverage = feathered.getImageData(0, 0, pixels.width, pixels.height).data;
       }
@@ -46,6 +48,7 @@ export function createInpaintCapturePorts(): Pick<
         !input.gesture &&
           !model.loadingProject &&
           !shared.sharedHold &&
+          (!inpaint.aiFloating || value('inpaintFeather') === feather) &&
           (shared.sharedDocumentEdits.pending || canEdit()),
       ),
       revision: model.documentRevisions.revision,

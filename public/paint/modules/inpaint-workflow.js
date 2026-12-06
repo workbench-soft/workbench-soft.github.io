@@ -39,20 +39,18 @@ export async function runInpaint(options, ports) {
       samePixels,
     );
     const patch = renderInpaintPatch(region, generated, before.coverage, ports.context(), ports.generation.makeCanvas);
-    if (ports.review) {
-      const accepted = await ports.review({
-        original: before.pixels,
-        result: patch,
-        bounds: region.bounds,
-        signal: request.signal,
-      });
-      if (!accepted || !request.current()) return;
-      assertInpaintTarget(
-        { ...before.state, pixels: before.pixels.data, selection: before.selection.data },
-        ports.target(),
-        samePixels,
-      );
-    }
+    const accepted = await ports.review({
+      original: before.pixels,
+      result: patch,
+      bounds: region.bounds,
+      signal: request.signal,
+    });
+    if (!accepted || !request.current()) return;
+    assertInpaintTarget(
+      { ...before.state, pixels: before.pixels.data, selection: before.selection.data },
+      ports.target(),
+      samePixels,
+    );
     ports.commit(before.state, patch, region.bounds);
     ports.complete(gemini);
   } catch (error) {
