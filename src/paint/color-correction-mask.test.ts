@@ -47,7 +47,7 @@ describe('P25 alpha-accurate non-destructive selection masks', () => {
       layers: [{ colorCorrection: corrected }],
     };
     const loaded = prepareCorrectionProject(JSON.parse(JSON.stringify(file)));
-    const layers = restoreCorrectionLayers([{ canvas: {} }], loaded.corrections);
+    const layers = restoreCorrectionLayers([{ canvas: {}, colorCorrection: undefined }], loaded.corrections);
     expect(layers[0].colorCorrection).toEqual(corrected);
     const alpha = correctionMaskTile(mask, { x: 1, y: 2, w: 3, h: 2 });
     const source = Uint8ClampedArray.from(Array(6).fill([90, 90, 90, 255]).flat());
