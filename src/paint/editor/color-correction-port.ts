@@ -20,7 +20,7 @@ const port: ColorCorrectionEditorPort = {
         if (closed) throw new Error('Correction session closed.');
         target.assertCurrent();
       };
-      async function commit(action: (target: typeof target) => Promise<void>) {
+      async function commit(action: (current: Awaited<ReturnType<typeof captureCorrectionTarget>>) => Promise<void>) {
         if (closed || applying) throw new Error('Correction session closed.');
         applying = true;
         try {

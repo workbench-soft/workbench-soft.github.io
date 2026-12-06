@@ -32,7 +32,7 @@ export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen,
         <button type="button" disabled={inactive || session.count >= 8}
           onClick={() => onOpen({ mode: 'append' })}>{copy.addAdjustment}</button>
         <button type="button" disabled={inactive || !session.count || session.count >= 8}
-          onClick={() => onOpen({ mode: 'duplicate' })}>{copy.duplicateAdjustment}</button>
+          onClick={() => onOpen({ mode: 'duplicate', index: existing ? session.index : session.count - 1 })}>{copy.duplicateAdjustment}</button>
         <button type="button" disabled={inactive || !existing || session.index === 0}
           onClick={() => onReorder(-1)}>{copy.moveUp}</button>
         <button type="button" disabled={inactive || !existing || session.index === session.count - 1}

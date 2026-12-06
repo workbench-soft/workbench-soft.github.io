@@ -20,11 +20,13 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const selected = input.selected;
   const records = correctionRecords(layer.colorCorrection);
   const mode = options.mode ?? 'edit';
-  const index = options.index ?? (mode === 'edit' ? Math.max(0, records.length - 1) : records.length);
+  const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
+  const originalIndex = options.index ?? records.length - 1;
   if (!Number.isSafeInteger(index) || index < 0 || index > records.length ||
       (mode === 'edit' && index === records.length && records.length > 0) ||
-      (mode === 'duplicate' && !records.length)) throw new RangeError('Unknown correction record.');
-  const current = mode === 'duplicate' ? records.at(-1) : records[index];
+      (mode === 'duplicate' && (!Number.isSafeInteger(originalIndex) || originalIndex < 0 ||
+        originalIndex >= records.length))) throw new RangeError('Unknown correction record.');
+  const current = mode === 'duplicate' ? records[originalIndex] : records[index];
   const mask = selected ? captureSelectionCorrectionMask() : current?.mask;
   const source = layer.canvas;
   const scale = Math.min(1, 512 / Math.max(source.width, source.height));
