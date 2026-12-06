@@ -10,7 +10,7 @@ import { say } from './tool-settings.js';
 import { changeSharedLayer } from './shared-layer-actions.js';
 import { renderLayers } from './layer-presentation.js';
 import { remember } from './document-reset.js';
-import { renderCorrectionLayers } from '../engine/color-correction-layer-render.js';
+import { renderEditorLayers } from './color-correction-renderer.js';
 import { patchLayer } from '../engine/layer-stack.js';
 import { copyRasterSurface } from '../engine/raster-surface.js';
 import { hasLayerRoom, countRetainedLayerPixels } from '../engine/document-model.js';
@@ -23,7 +23,7 @@ function invalidateRasterAnalysis() {
 
 export function renderDocument(region: Bounds | null = null) {
   invalidateRasterAnalysis();
-  renderCorrectionLayers(surfaces.displayCtx, surfaces.image, model.layers, makeCanvas, region);
+  renderEditorLayers(surfaces.displayCtx, surfaces.image, model.layers, makeCanvas, region);
 }
 
 export function publishCorrectionDisplay(canvas: HTMLCanvasElement) {
