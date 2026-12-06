@@ -4,8 +4,8 @@ import { projectRasterFixture } from './project-raster-decoding-fixture';
 
 afterEach(() => vi.restoreAllMocks());
 
-describe.each([false, true])('Project PNG preflight (recovery=%s)', (recovery) => {
-  it('rejects mismatched encoded dimensions before allocating any layer', async () => {
+describe('Project PNG preflight', () => {
+  it.each([false, true])('rejects mismatched encoded dimensions before allocating any layer (recovery=%s)', async (recovery) => {
     const { project, layer, options, newLayer } = projectRasterFixture(recovery);
     const createURL = vi.spyOn(URL, 'createObjectURL');
     project.width = 2;
@@ -15,7 +15,7 @@ describe.each([false, true])('Project PNG preflight (recovery=%s)', (recovery) =
     expect(createURL).not.toHaveBeenCalled();
   });
 
-  it('validates retained originals before allocating their visible layer', async () => {
+  it.each([false, true])('validates retained originals before allocating their visible layer (recovery=%s)', async (recovery) => {
     const { project, layer, options, newLayer } = projectRasterFixture(recovery);
     const createURL = vi.spyOn(URL, 'createObjectURL');
     const originalRaster = {
@@ -32,7 +32,7 @@ describe.each([false, true])('Project PNG preflight (recovery=%s)', (recovery) =
     expect(options.cache.restore).not.toHaveBeenCalled();
   });
 
-  it('does not skip validation of a corrupt image when its pixel ID is cached', async () => {
+  it.each([false, true])('does not skip validation of a corrupt image when its pixel ID is cached (recovery=%s)', async (recovery) => {
     const { project, layer, options, newLayer } = projectRasterFixture(recovery);
     const png = recovery ? new Blob(['corrupt'], { type: 'image/png' }) : 'data:image/png;base64,Y29ycnVwdA==';
     const candidate = { ...project, layers: [layer, { ...layer, pixelId: 7, png }] };

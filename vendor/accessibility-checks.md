@@ -16,3 +16,15 @@ No public workflow needs access to the private Workspace repo. The diagnostic
 runs the full original DOM and browser roots with the 180-second bound.
 Frozen install and complete discovery must pass before integrating the candidate.
 No package, rule, coverage root or timeout is suppressed.
+
+## First full candidate discovery
+
+[Run 47615331450](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47615331450)
+completed DOM discovery in 157.79 seconds (maximum RSS 2,754,136 KiB; exit 1),
+within the existing 180-second bound. Browser discovery passed in 0.40 seconds.
+The two reported errors concern parameterized suite structure in pure project
+PNG validation and architecture data tests. Move their parameterization to
+individual cases under unconditional suites, preserving every input, assertion,
+and mock restoration. Neither suite renders UI or performs user interactions;
+no accessibility assertion, rule or source root is removed. Re-run full discovery
+and the refactored cases before integrating the candidate into the parent PR.
