@@ -52,7 +52,10 @@ export async function verifyTextureRepair(browser, url, axe) {
     assert.equal(undone.layers, before.layers);
     await page.locator('#redo').click();
     assert.equal((await compareTexture(page, reference)).different, 0, 'Redo restores the repair');
-    assert.ok(workers.some((path) => path.endsWith('/inpaint-worker.js')), 'Actual local repair worker started');
+    assert.ok(
+      workers.some((path) => path.endsWith('/inpaint-worker.js')),
+      'Actual local repair worker started',
+    );
     assert.deepEqual(errors, [], 'No uncaught texture repair errors');
     console.log(JSON.stringify({ textureRepair: { durationMs, ...result, initial: initial.different } }));
   } finally {

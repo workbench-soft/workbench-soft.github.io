@@ -57,7 +57,12 @@ export function compareTexture(page, reference) {
     const rgba = actual.getContext('2d').getImageData(0, 0, actual.width, actual.height).data;
     let different = 0;
     for (let i = 0; i < rgba.length; i += 4)
-      if (rgba[i] !== expected[i] || rgba[i + 1] !== expected[i + 1] || rgba[i + 2] !== expected[i + 2] || rgba[i + 3] !== expected[i + 3])
+      if (
+        rgba[i] !== expected[i] ||
+        rgba[i + 1] !== expected[i + 1] ||
+        rgba[i + 2] !== expected[i + 2] ||
+        rgba[i + 3] !== expected[i + 3]
+      )
         different++;
     return { pixels: actual.width * actual.height, different };
   }, reference);
