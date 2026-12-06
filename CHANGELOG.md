@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: after adding a part in a new blank workshop, select it for moving;
+  enable repeat placement from the library when building multiple copies.
+
 - Kinetic: start a new blank workshop with eight familiar basic parts and
   one-click access to the full catalogue; searches include advanced parts.
 

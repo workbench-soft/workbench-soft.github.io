@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
 import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
+import { watchHistory } from './kinetic-history-observer.ts';
+import { starterSinglePlacement, starterRepeatPlacement } from './kinetic-starter-placement.ts';
 
 const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
 
@@ -9,8 +11,8 @@ export async function starterSmoke(browser: Browser, origin: string) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const watch = watchPositions(page);
+  const history = watchHistory(page);
   const errors: string[] = [];
-  const partOptions = page.locator('#part-picker option');
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
@@ -40,16 +42,14 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#starter-action').click();
     await page.locator('#starter-hint-title').waitFor({ state: 'detached' });
     await basicCollectionSmoke(page, true);
-    await page.locator('[data-kind="ball"]').click();
-    await page.locator('#quick-place').click();
-    await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-    await partOptions.filter({ hasText: 'Brass ball' }).waitFor({ state: 'attached' });
-    await page.locator('[data-kind="ramp"]').click();
-    await page.locator('#quick-place').click();
-    await partOptions.filter({ hasText: 'Ramp' }).waitFor({ state: 'attached' });
-    await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    const ball = await starterSinglePlacement(page, history);
     await page.locator('#play').click();
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+    await until(() => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5, 'Built ball rolls down the ramp');
     await page.waitForFunction(canPause);
+    await page.locator('#reset').click();
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await starterRepeatPlacement(page, history);
     assert.deepEqual(errors, []);
   } catch (error) {
     const state = await page.locator('#mode, #notice, #starter-hint-reason').allTextContents();
