@@ -12,9 +12,10 @@ export async function openStarterWorkshop(
   current: () => boolean,
 ) {
   if (!current() || !tutorialCanLeave(editor)) throw new Error('Workshop is still saving.');
-  const blueprint = example === 'blank'
-    ? { ...starterBlueprint('gravity'), name: 'Free workshop', design: { parts: [], links: [] } }
-    : starterBlueprint(example);
+  const blueprint =
+    example === 'blank'
+      ? { ...starterBlueprint('gravity'), name: 'Free workshop', design: { parts: [], links: [] } }
+      : starterBlueprint(example);
   const room = await forkPrivateRoom(blueprint);
   if (!current()) return;
   if (!tutorialCanLeave(editor)) throw new Error('Workshop changed while opening.');

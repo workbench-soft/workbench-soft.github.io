@@ -17,7 +17,11 @@ type Props = {
 };
 export function TutorialWelcome({ session, copy, request, onStart, onResume, onWorkshop }: Props) {
   const { dialog, close, closed, busy, opened, error, start, resume } = useTutorialDialog(
-    request, copy, session.language, onStart, onResume,
+    request,
+    copy,
+    session.language,
+    onStart,
+    onResume,
   );
   const guidance = tutorialGuidanceCopy(session.language);
   const campaign = () => {
@@ -25,16 +29,27 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
     document.getElementById('campaign-open')?.click();
   };
   return (
-    <dialog ref={dialog} class="tutorial-dialog" aria-labelledby="starter-heading"
-      lang={session.language === 'ru' ? 'ru' : navigator.language} onClose={closed}>
+    <dialog
+      ref={dialog}
+      class="tutorial-dialog"
+      aria-labelledby="starter-heading"
+      lang={session.language === 'ru' ? 'ru' : navigator.language}
+      onClose={closed}
+    >
       <div class="tutorial-dialog-head">
         <span class="eyebrow">KINETIC / START HERE</span>
-        <button type="button" disabled={busy} onClick={close}>{copy.close}</button>
+        <button type="button" disabled={busy} onClick={close}>
+          {copy.close}
+        </button>
       </div>
-      <StarterModes language={session.language === 'ru' ? 'ru' : navigator.language}
-        busy={busy || !session.canLeave} onLearn={() => void start()}
-        onCampaign={campaign} onBlank={() => void start((current) => onWorkshop('blank', current))}
-        onExample={(example) => void start((current) => onWorkshop(example, current))} />
+      <StarterModes
+        language={session.language === 'ru' ? 'ru' : navigator.language}
+        busy={busy || !session.canLeave}
+        onLearn={() => void start()}
+        onCampaign={campaign}
+        onBlank={() => void start((current) => onWorkshop('blank', current))}
+        onExample={(example) => void start((current) => onWorkshop(example, current))}
+      />
       <details class="starter-guide-options" lang={session.language}>
         <summary>{copy.headline}</summary>
         <p>{copy.intro}</p>
@@ -43,13 +58,25 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
         <TutorialPreferences session={session} copy={copy} busy={busy} />
         <p class="tutorial-control-note">{copy.controlsNote}</p>
         <div class="tutorial-welcome-actions">
-          <button id="tutorial-start" type="button" class="primary"
-            disabled={busy || !session.canLeave} onClick={() => void start()}>
+          <button
+            id="tutorial-start"
+            type="button"
+            class="primary"
+            disabled={busy || !session.canLeave}
+            onClick={() => void start()}
+          >
             {busy ? copy.starting : session.record ? copy.restart : copy.start}
           </button>
-          {session.record && <button id="tutorial-resume" type="button"
-            disabled={busy || (session.record.room !== session.editor.room && !session.canLeave)}
-            onClick={resume}>{copy.resume}</button>}
+          {session.record && (
+            <button
+              id="tutorial-resume"
+              type="button"
+              disabled={busy || (session.record.room !== session.editor.room && !session.canLeave)}
+              onClick={resume}
+            >
+              {copy.resume}
+            </button>
+          )}
         </div>
       </details>
       {!session.canLeave && <p>{session.editor.running ? guidance.pauseBeforeLeaving : copy.pending}</p>}

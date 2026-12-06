@@ -1,25 +1,45 @@
-type Key = 'heading' | 'question' | 'learn' | 'learnTip' | 'campaign' | 'campaignTip' | 'blank' | 'blankTip' | 'examples' | 'gravity' | 'gravityTip' | 'chain' | 'chainTip' | 'circuit' | 'circuitTip';
-const en: Record<Key, string> = {
-  heading: 'What would you like to make?', question: 'Build a machine from parts. Run it to see what happens. In Campaign, solve a goal.',
-  learn: 'Show me how', learnTip: 'Best first step. Place a ball, build a ramp and press Run.',
-  campaign: 'Play the campaign', campaignTip: 'Solve small challenges, then invent more complex machines.',
-  blank: 'Build freely', blankTip: 'Open an empty workshop. No score, no time limit.',
-  examples: 'Explore working machines', gravity: 'A rolling ball', gravityTip: 'Ball + ramp + landing cushion. Watch gravity.',
-  chain: 'Chain reaction', chainTip: 'Ramps + paddle + dominoes. Follow the motion.',
-  circuit: 'Switch and motor', circuitTip: 'Switch + wire + wheel. Learn how signals work.',
+import { europeanStarterCopy } from './starter-copy-europe.ts';
+import { asianStarterCopy } from './starter-copy-asia.ts';
+
+type Key =
+  | 'heading'
+  | 'question'
+  | 'learn'
+  | 'learnTip'
+  | 'campaign'
+  | 'campaignTip'
+  | 'blank'
+  | 'blankTip'
+  | 'examples'
+  | 'gravity'
+  | 'gravityTip'
+  | 'chain'
+  | 'chainTip'
+  | 'circuit'
+  | 'circuitTip';
+export type StarterCopy = Record<Key, string>;
+
+const en: StarterCopy = {
+  heading: 'What would you like to make?',
+  question: 'Build a machine from parts. Run it to see what happens. In Campaign, solve a goal.',
+  learn: 'Show me how',
+  learnTip: 'Best first step. Place a ball, build a ramp and press Run.',
+  campaign: 'Play the campaign',
+  campaignTip: 'Solve small challenges, then invent more complex machines.',
+  blank: 'Build freely',
+  blankTip: 'Open an empty workshop. No score, no time limit.',
+  examples: 'Explore working machines',
+  gravity: 'A rolling ball',
+  gravityTip: 'Ball + ramp + landing cushion. Watch gravity.',
+  chain: 'Chain reaction',
+  chainTip: 'Ramps + paddle + dominoes. Follow the motion.',
+  circuit: 'Switch and motor',
+  circuitTip: 'Switch + wire + wheel. Learn how signals work.',
 };
-const translations: Record<string, Record<Key, string>> = {
-  en,
-  ru: { heading: 'Что хотите создать?', question: 'Соберите механизм из деталей и запустите его. В кампании нужно достичь цели.', learn: 'Научите меня', learnTip: 'Лучший старт: поставьте шар, сделайте горку и нажмите запуск.', campaign: 'Пройти кампанию', campaignTip: 'Сначала простые задачи, затем сложные механизмы.', blank: 'Строить свободно', blankTip: 'Пустая мастерская без очков и ограничений по времени.', examples: 'Готовые механизмы', gravity: 'Катящийся шар', gravityTip: 'Шар + горка + подушка. Посмотрите на гравитацию.', chain: 'Цепная реакция', chainTip: 'Горки + рычаг + домино. Проследите движение.', circuit: 'Выключатель и мотор', circuitTip: 'Выключатель + провод + колесо. Освойте сигналы.' },
-  de: { heading: 'Was möchtest du bauen?', question: 'Baue eine Maschine aus Teilen und starte sie. In der Kampagne löst du Aufgaben.', learn: 'Zeig mir, wie', learnTip: 'Ideal zum Start: Kugel platzieren, Rampe bauen, starten.', campaign: 'Kampagne spielen', campaignTip: 'Von einfachen Aufgaben zu komplexen Maschinen.', blank: 'Frei bauen', blankTip: 'Leere Werkstatt ohne Punkte oder Zeitlimit.', examples: 'Fertige Maschinen erkunden', gravity: 'Rollende Kugel', gravityTip: 'Kugel + Rampe + Polster. Entdecke die Schwerkraft.', chain: 'Kettenreaktion', chainTip: 'Rampen + Hebel + Dominosteine. Verfolge die Bewegung.', circuit: 'Schalter und Motor', circuitTip: 'Schalter + Kabel + Rad. Entdecke Signale.' },
-  fr: { heading: 'Que veux-tu construire ?', question: 'Assemble une machine avec des pièces, puis lance-la. La campagne propose des objectifs.', learn: 'Montre-moi', learnTip: 'Pour commencer : place une bille, une rampe et lance.', campaign: 'Jouer la campagne', campaignTip: 'Des défis simples aux machines complexes.', blank: 'Construire librement', blankTip: 'Atelier vide, sans score ni limite de temps.', examples: 'Explorer des machines', gravity: 'Bille roulante', gravityTip: 'Bille + rampe + coussin. Observe la gravité.', chain: 'Réaction en chaîne', chainTip: 'Rampes + levier + dominos. Suis le mouvement.', circuit: 'Interrupteur et moteur', circuitTip: 'Interrupteur + fil + roue. Découvre les signaux.' },
-  es: { heading: '¿Qué quieres construir?', question: 'Monta una máquina con piezas y ponla en marcha. La campaña tiene objetivos.', learn: 'Enséñame', learnTip: 'Empieza colocando una bola, una rampa y pulsa Iniciar.', campaign: 'Jugar campaña', campaignTip: 'De retos sencillos a máquinas complejas.', blank: 'Construir libremente', blankTip: 'Taller vacío, sin puntos ni límite de tiempo.', examples: 'Explorar máquinas listas', gravity: 'Bola rodante', gravityTip: 'Bola + rampa + cojín. Observa la gravedad.', chain: 'Reacción en cadena', chainTip: 'Rampas + palanca + dominós. Sigue el movimiento.', circuit: 'Interruptor y motor', circuitTip: 'Interruptor + cable + rueda. Aprende las señales.' },
-  zh: { heading: '你想造什么？', question: '用零件组装机器，运行看看效果。战役模式有明确目标。', learn: '教我入门', learnTip: '从球、斜坡开始，再按运行。', campaign: '挑战战役', campaignTip: '从简单关卡逐步挑战复杂机器。', blank: '自由建造', blankTip: '空白工作台，没有分数和时间限制。', examples: '探索现成机器', gravity: '滚动的小球', gravityTip: '球 + 斜坡 + 缓冲垫，观察重力。', chain: '连锁反应', chainTip: '斜坡 + 杠杆 + 多米诺，观察传动。', circuit: '开关与电机', circuitTip: '开关 + 导线 + 轮子，认识信号。' },
-  ja: { heading: '何を作りたい？', question: '部品で機械を組み立てて動かそう。キャンペーンには目標があります。', learn: '作り方を教えて', learnTip: 'まず球と坂を置いて、実行してみよう。', campaign: 'キャンペーン', campaignTip: '簡単な課題から複雑な機械へ。', blank: '自由に作る', blankTip: '得点も時間制限もない空の工房。', examples: '完成した機械を見る', gravity: '転がる球', gravityTip: '球 + 坂 + クッション。重力を観察。', chain: '連鎖反応', chainTip: '坂 + レバー + ドミノ。動きを追おう。', circuit: 'スイッチとモーター', circuitTip: 'スイッチ + 線 + 車輪。信号を学ぼう。' },
-  ko: { heading: '무엇을 만들고 싶나요?', question: '부품으로 기계를 만들고 실행해 보세요. 캠페인에는 목표가 있어요.', learn: '만드는 법 배우기', learnTip: '공과 경사로를 놓고 실행해 보세요.', campaign: '캠페인 플레이', campaignTip: '쉬운 과제부터 복잡한 기계까지.', blank: '자유롭게 만들기', blankTip: '점수나 시간 제한이 없는 빈 작업실.', examples: '완성된 기계 살펴보기', gravity: '굴러가는 공', gravityTip: '공 + 경사로 + 쿠션. 중력을 관찰하세요.', chain: '연쇄 반응', chainTip: '경사로 + 레버 + 도미노. 움직임을 따라가세요.', circuit: '스위치와 모터', circuitTip: '스위치 + 전선 + 바퀴. 신호를 배우세요.' },
-  nb: { heading: 'Hva vil du bygge?', question: 'Sett sammen en maskin av deler og start den. Kampanjen har konkrete mål.', learn: 'Vis meg hvordan', learnTip: 'Start med en kule og en rampe, og trykk Kjør.', campaign: 'Spill kampanjen', campaignTip: 'Fra enkle oppgaver til avanserte maskiner.', blank: 'Bygg fritt', blankTip: 'Et tomt verksted uten poeng eller tidsfrist.', examples: 'Utforsk ferdige maskiner', gravity: 'Rullende kule', gravityTip: 'Kule + rampe + pute. Se tyngdekraften.', chain: 'Kjedereaksjon', chainTip: 'Ramper + spak + dominobrikker. Følg bevegelsen.', circuit: 'Bryter og motor', circuitTip: 'Bryter + ledning + hjul. Lær om signaler.' },
-};
-export function starterCopy(language: string): Record<Key, string> {
+const translations: Record<string, StarterCopy> = { en, ...europeanStarterCopy, ...asianStarterCopy };
+
+export function starterCopy(language: string): StarterCopy {
   const locale = language.toLowerCase().split('-')[0];
-  return translations[locale === 'no' ? 'nb' : locale] ?? en;
+  const key = locale === 'no' ? 'nb' : locale;
+  return Object.hasOwn(translations, key) ? (translations[key] ?? en) : en;
 }

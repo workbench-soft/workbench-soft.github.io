@@ -23,19 +23,26 @@ export function StarterModes({ language, busy, onLearn, onCampaign, onBlank, onE
       <div class="starter-mode-grid">
         {modes.map(({ id, title, tip, action }) => (
           <button class="starter-card" data-mode={id} type="button" disabled={busy} onClick={action} key={id}>
-            <strong>{title}</strong><span>{tip}</span>
+            <strong>{title}</strong>
+            <span>{tip}</span>
           </button>
         ))}
       </div>
       <h3>{t.examples}</h3>
       <div class="starter-example-grid">
         {starterExamples.map((id) => (
-          <button class="starter-card starter-example" type="button" disabled={busy} key={id}
-            onClick={() => onExample(id)}>
+          <button
+            class="starter-card starter-example"
+            type="button"
+            disabled={busy}
+            key={id}
+            onClick={() => onExample(id)}
+          >
             <span class={'starter-illustration starter-illustration-' + id} aria-hidden="true">
               {id === 'gravity' ? '●  ╱  ▰' : id === 'chain' ? '●  ╲  ▱  ▥' : '◉  ──  ⚙'}
             </span>
-            <strong>{t[id]}</strong><span>{t[(id + 'Tip') as 'gravityTip' | 'chainTip' | 'circuitTip']}</span>
+            <strong>{t[id]}</strong>
+            <span>{t[(id + 'Tip') as 'gravityTip' | 'chainTip' | 'circuitTip']}</span>
           </button>
         ))}
       </div>
