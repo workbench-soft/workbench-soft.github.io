@@ -6,7 +6,7 @@ export const de = {
   auto: 'Professionelle automatische Farbkorrektur',
   cancelAuto: 'Auto-Analyse abbrechen',
   autoWorking: 'Originalvorschau wird analysiert…',
-  autoCancelled: 'Auto-Analyse abgebrochen. Ihr Entwurf ist unverändert.',
+  autoCancelled: 'Auto-Analyse abgebrochen. Keine automatischen Änderungen angewendet.',
   before: 'Vorher',
   after: 'Nachher',
   split: 'Vorher/Nachher-Teilung',

@@ -6,7 +6,7 @@ export const nb = {
   auto: 'Profesjonell automatisk fargekorrigering',
   cancelAuto: 'Avbryt automatisk analyse',
   autoWorking: 'Analyserer originalvisningen…',
-  autoCancelled: 'Automatisk analyse avbrutt. Utkastet er uendret.',
+  autoCancelled: 'Automatisk analyse avbrutt. Ingen automatiske endringer ble brukt.',
   before: 'Før',
   after: 'Etter',
   split: 'Før/etter-deling',

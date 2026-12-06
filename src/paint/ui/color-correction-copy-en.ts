@@ -4,7 +4,7 @@ export const en = {
   auto: 'Professional auto color correction',
   cancelAuto: 'Cancel Auto analysis',
   autoWorking: 'Analyzing original preview…',
-  autoCancelled: 'Auto analysis canceled. Your draft is unchanged.',
+  autoCancelled: 'Auto analysis canceled. No automatic changes were applied.',
   before: 'Before',
   after: 'After',
   split: 'Before/after split',

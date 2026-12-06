@@ -6,7 +6,7 @@ export const zh = {
   auto: '专业自动色彩校正',
   cancelAuto: '取消自动分析',
   autoWorking: '正在分析原始预览…',
-  autoCancelled: '自动分析已取消。草稿保持不变。',
+  autoCancelled: '自动分析已取消。未应用自动调整。',
   before: '之前',
   after: '之后',
   split: '前后对比分割',

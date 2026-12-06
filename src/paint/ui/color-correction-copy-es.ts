@@ -6,7 +6,7 @@ export const es = {
   auto: 'Corrección de color automática profesional',
   cancelAuto: 'Cancelar análisis automático',
   autoWorking: 'Analizando la vista previa original…',
-  autoCancelled: 'Análisis automático cancelado. El borrador no ha cambiado.',
+  autoCancelled: 'Análisis automático cancelado. No se aplicaron cambios automáticos.',
   before: 'Antes',
   after: 'Después',
   split: 'División antes/después',

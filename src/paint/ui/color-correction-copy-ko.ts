@@ -6,7 +6,7 @@ export const ko = {
   auto: '전문 자동 색상 보정',
   cancelAuto: '자동 분석 취소',
   autoWorking: '원본 미리보기 분석 중…',
-  autoCancelled: '자동 분석을 취소했습니다. 초안은 변경되지 않았습니다.',
+  autoCancelled: '자동 분석을 취소했습니다. 자동 변경 사항은 적용되지 않았습니다.',
   before: '보정 전',
   after: '보정 후',
   split: '전후 분할',

@@ -6,7 +6,7 @@ export const fr = {
   auto: 'Correction colorimétrique automatique professionnelle',
   cancelAuto: 'Annuler l’analyse automatique',
   autoWorking: 'Analyse de l’aperçu d’origine…',
-  autoCancelled: 'Analyse automatique annulée. Votre brouillon reste inchangé.',
+  autoCancelled: 'Analyse automatique annulée. Aucune modification automatique appliquée.',
   before: 'Avant',
   after: 'Après',
   split: 'Séparation avant/après',

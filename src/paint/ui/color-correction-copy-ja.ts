@@ -6,7 +6,7 @@ export const ja = {
   auto: 'プロ向け自動カラー補正',
   cancelAuto: '自動分析をキャンセル',
   autoWorking: '元のプレビューを分析中…',
-  autoCancelled: '自動分析をキャンセルしました。下書きは変更されていません。',
+  autoCancelled: '自動分析をキャンセルしました。自動調整は適用されていません。',
   before: '補正前',
   after: '補正後',
   split: '補正前後の分割',
