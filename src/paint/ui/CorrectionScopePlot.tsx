@@ -34,7 +34,14 @@ export function CorrectionScopePlot({
         height={height}
         role="img"
         aria-label={label}
-        style={{ display: 'block', width: '100%', height: kind === 'vector' ? 'auto' : 96, background: '#171717', borderRadius: 4, maxWidth: kind === 'vector' ? 192 : undefined }}
+        style={{
+          display: 'block',
+          width: '100%',
+          height: kind === 'vector' ? 'auto' : 96,
+          background: '#171717',
+          borderRadius: 4,
+          maxWidth: kind === 'vector' ? 192 : undefined,
+        }}
       />
       <small>{axis}</small>
       {kind === 'histogram' && <small>P05 / P50 / P95: {scopePercentiles(data).join(' / ')}</small>}

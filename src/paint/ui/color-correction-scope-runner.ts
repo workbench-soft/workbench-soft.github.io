@@ -1,5 +1,11 @@
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
-import { calculateScopePreview, type ScopeReply, type ScopeResult, type ScopeView, type ScopeWork } from './color-correction-scope-job';
+import {
+  calculateScopePreview,
+  type ScopeReply,
+  type ScopeResult,
+  type ScopeView,
+  type ScopeWork,
+} from './color-correction-scope-job';
 import { createLatestScopeQueue } from './color-correction-scope-queue';
 
 export function createScopeRunner(

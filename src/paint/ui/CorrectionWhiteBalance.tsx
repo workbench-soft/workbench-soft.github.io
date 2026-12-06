@@ -39,21 +39,37 @@ function Picker({ source, settings, copy, labels, apply }: Props) {
           return (
             <label key={axis}>
               {name}
-              <CorrectionNumericInput label={name} min={0} max={(axis === 'x' ? source.width : source.height) - 1} value={point[axis]} onChange={(value) => {
-                if (Number.isInteger(value)) {
-                  setPoint((previous) => ({ ...previous, [axis]: value }));
-                  setResult(undefined);
-                }
-              }} />
+              <CorrectionNumericInput
+                label={name}
+                min={0}
+                max={(axis === 'x' ? source.width : source.height) - 1}
+                value={point[axis]}
+                onChange={(value) => {
+                  if (Number.isInteger(value)) {
+                    setPoint((previous) => ({ ...previous, [axis]: value }));
+                    setResult(undefined);
+                  }
+                }}
+              />
             </label>
           );
         })}
       </div>
-      <button type="button" onClick={() => sample(point)}>{labels.pick}</button>
+      <button type="button" onClick={() => sample(point)}>
+        {labels.pick}
+      </button>
       {result && (
         <p role="status">
           {result.ok
-            ? labels.sampleOk + ': ' + copy.temperature + ' ' + result.temperature + ' · ' + copy.tint + ' ' + result.tint
+            ? labels.sampleOk +
+              ': ' +
+              copy.temperature +
+              ' ' +
+              result.temperature +
+              ' · ' +
+              copy.tint +
+              ' ' +
+              result.tint
             : labels[result.reason === 'non-neutral' ? 'nonNeutral' : result.reason]}
         </p>
       )}
@@ -64,7 +80,10 @@ function Picker({ source, settings, copy, labels, apply }: Props) {
 export function CorrectionWhiteBalance(props: Props) {
   const [open, setOpen] = useState(false);
   return (
-    <details onToggle={(event) => setOpen(event.currentTarget.open)} style={{ border: '1px solid var(--rule)', borderRadius: 8, padding: 10 }}>
+    <details
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      style={{ border: '1px solid var(--rule)', borderRadius: 8, padding: 10 }}
+    >
       <summary style={{ fontWeight: 600, cursor: 'pointer' }}>{props.labels.picker}</summary>
       {open && <Picker {...props} />}
     </details>

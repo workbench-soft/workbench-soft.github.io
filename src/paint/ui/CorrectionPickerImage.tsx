@@ -27,7 +27,15 @@ export function CorrectionPickerImage({
       onClick={(event) => {
         if (event.detail === 0) sample(point);
         else if (canvas.current)
-          sample(previewPoint(canvas.current.getBoundingClientRect(), source.width, source.height, event.clientX, event.clientY));
+          sample(
+            previewPoint(
+              canvas.current.getBoundingClientRect(),
+              source.width,
+              source.height,
+              event.clientX,
+              event.clientY,
+            ),
+          );
       }}
     >
       <canvas

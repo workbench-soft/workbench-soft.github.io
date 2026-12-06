@@ -1,5 +1,10 @@
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
-import { calculateScopePreview, scopeTransfers, type ScopeMessage, type ScopeReply } from './color-correction-scope-job';
+import {
+  calculateScopePreview,
+  scopeTransfers,
+  type ScopeMessage,
+  type ScopeReply,
+} from './color-correction-scope-job';
 
 let source: ColorScopeInput | undefined;
 

@@ -4,7 +4,10 @@ import { openCorrectionAnalysisFixture } from './paint-browser-correction-analys
 export async function verifyCorrectionScopes(browser, url, axe) {
   const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe);
   try {
-    await dialog.locator('summary').filter({ hasText: /^Scopes$/ }).click();
+    await dialog
+      .locator('summary')
+      .filter({ hasText: /^Scopes$/ })
+      .click();
     const red = dialog.getByRole('figure', { name: 'Red · Histogram', exact: true });
     const initial = 'P05 / P50 / P95: 140 / 140 / 255';
     await red.getByText(initial, { exact: true }).waitFor();
@@ -35,7 +38,10 @@ export async function verifyCorrectionScopes(browser, url, axe) {
       return !!text && !text.includes('140 / 140');
     });
     await audit('Scopes compare corrected preview');
-    await dialog.locator('summary').filter({ hasText: /^Scopes$/ }).click();
+    await dialog
+      .locator('summary')
+      .filter({ hasText: /^Scopes$/ })
+      .click();
     await red.waitFor({ state: 'detached' });
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
@@ -48,8 +54,14 @@ export async function verifyCorrectionScopes(browser, url, axe) {
 export async function verifyCorrectionScopeFallback(browser, url, axe) {
   const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe, true);
   try {
-    await dialog.locator('summary').filter({ hasText: /^Scopes$/ }).click();
-    await dialog.getByRole('figure', { name: 'Red · Histogram', exact: true }).getByText('P05 / P50 / P95: 140 / 140 / 255', { exact: true }).waitFor();
+    await dialog
+      .locator('summary')
+      .filter({ hasText: /^Scopes$/ })
+      .click();
+    await dialog
+      .getByRole('figure', { name: 'Red · Histogram', exact: true })
+      .getByText('P05 / P50 / P95: 140 / 140 / 255', { exact: true })
+      .waitFor();
     assert.notEqual(await page.locator('html').getAttribute('data-scope-worker-reply'), 'true');
     await audit('Scope worker fallback');
     console.log('Scope worker unavailable: bounded CPU fallback and accessibility passed');
