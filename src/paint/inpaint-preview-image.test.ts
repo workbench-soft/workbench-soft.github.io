@@ -68,6 +68,14 @@ describe('Inpaint preview images and confirmation', () => {
     expect(f.update).not.toHaveBeenCalled();
   });
 
+  it.each(['', 'xx', 'constructor', '__proto__'])('falls back to English for unknown locale %s', (locale) => {
+    expect(inpaintPreviewLabels(locale)).toEqual(inpaintPreviewLabels('en'));
+  });
+
+  it('uses the primary language for regional locale tags', () => {
+    expect(inpaintPreviewLabels('RU-ru')).toEqual(inpaintPreviewLabels('ru'));
+  });
+
   it.each(['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'])('has complete preview copy for %s', (locale) => {
     const labels = inpaintPreviewLabels(locale);
     expect(Object.values(labels).every(Boolean)).toBe(true);

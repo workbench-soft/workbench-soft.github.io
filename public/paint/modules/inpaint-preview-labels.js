@@ -13,6 +13,7 @@ const labels = {
 
 export function inpaintPreviewLabels(locale) {
   const language = locale.toLowerCase().split('-')[0];
-  const [before, after, apply, review] = Object.hasOwn(labels, language) ? labels[language] : labels.en;
+  const key = Object.hasOwn(labels, language) ? language : 'en';
+  const [before, after, apply, review] = labels[key];
   return { before, after, apply, review };
 }
