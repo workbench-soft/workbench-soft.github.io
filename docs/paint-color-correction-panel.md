@@ -52,3 +52,9 @@ canceled. Every operation re-renders the original layer non-destructively and
 adds one undoable history step. Earlier enabled records affect the selected
 record's source preview; the full-size renderer applies the entire ordered
 stack. The implementation remains local-only, with shared editing gated.
+
+During asynchronous record switching, the previous dialog MUST block all
+edits, display a localized progress state and prevent accidental Escape
+closure until the replacement preview is ready. A failed switch MUST show
+an alert in the existing dialog without discarding the draft. Browser tests
+MUST wait for the new record identity, not merely an old open select control.

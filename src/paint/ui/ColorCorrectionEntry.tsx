@@ -64,7 +64,8 @@ export function ColorCorrectionEntry() {
       {loading && <p role="status">{copy.loading}</p>}
       {reason && <p role="status">{reason}</p>}
       {Panel && session && (
-        <Panel key={generation} session={session} onClose={close} onOpenRecord={(options) => void open(options)} />
+        <Panel key={generation} session={session} onClose={close} onOpenRecord={(options) => void open(options)}
+          switching={loading} switchError={reason} />
       )}
     </section>
   );

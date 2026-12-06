@@ -13,29 +13,35 @@ export function ColorCorrectionPanel({
   session,
   onClose,
   onOpenRecord,
+  switching,
+  switchError,
 }: {
   session: ColorCorrectionPanelSession;
   onClose: () => void;
   onOpenRecord: (options: CorrectionOpenOptions) => void;
+  switching: boolean;
+  switchError?: string;
 }) {
   const model = useColorCorrectionPanel(session);
   const actions = useCorrectionSessionActions(session, model, onClose);
   const copy = correctionCopy(session.locale);
   const trigger = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && actions.cancel()}>
+    <Dialog.Root open onOpenChange={(open) => !open && !switching && actions.cancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
         <Dialog.Content
           className="paint-modal-content"
           data-paint-modal=""
+          data-correction-mode={session.mode}
+          data-correction-index={session.index}
           style={{ width: 'min(920px, 94vw)', maxWidth: '94vw' }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             trigger.current?.focus({ preventScroll: true });
           }}
           onEscapeKeyDown={(event) => {
-            if (actions.pending.current) event.preventDefault();
+            if (actions.pending.current || switching) event.preventDefault();
           }}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
@@ -45,16 +51,18 @@ export function ColorCorrectionPanel({
             {copy.target}: {session.target}
             {session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
           </p>
+          {switching && <p role="status">{copy.loading}</p>}
+          {switchError && <p role="alert">{switchError}</p>}
           <CorrectionStackActions
             copy={copy}
             session={session}
-            disabled={actions.busy || model.autoBusy}
+            disabled={switching || actions.busy || model.autoBusy}
             dirty={model.dirty}
             onOpen={onOpenRecord}
             onRemove={() => void actions.remove()}
             onReorder={(direction) => void actions.reorder(direction)}
           />
-          <fieldset disabled={actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
+          <fieldset disabled={switching || actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
             <div
               style={{
                 display: 'grid',
@@ -70,7 +78,7 @@ export function ColorCorrectionPanel({
           {actions.busy && <p role="status">{copy.applying}</p>}
           <CorrectionPanelFooter
             copy={copy}
-            busy={actions.busy}
+            busy={switching || actions.busy}
             autoBusy={model.autoBusy}
             dirty={model.dirty}
             reset={model.reset}
