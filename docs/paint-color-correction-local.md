@@ -34,7 +34,14 @@ invalidate an open session; a new selection over an already corrected layer is
 blocked instead of silently replacing or stacking an existing record.
 Independent multi-device and photographic acceptance remain open.
 
-This slice supports a single non-destructive recipe per local active layer.
+The engine now supports a validated stack of up to eight ordered correction records
+per layer (correction metadata version 3). Legacy single-record versions 1 and 2
+remain intact, and project version 2 continues to carry metadata without raster
+conversion. Enabled records render in order over bounded tiles, with each
+record retaining its own feathered mask, source alpha and stable ID. Stack
+editing UI is pending; this does not yet complete the P25.6 user workflow.
+
+This slice supports local active-layer correction.
 Shared rooms are explicitly unsupported until their contracts are integrated.
 Sharing or destructive layer merging with retained corrections is blocked
 rather than silently losing metadata. Composition adjustment,
