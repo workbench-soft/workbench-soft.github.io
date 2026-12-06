@@ -78,7 +78,7 @@ export async function openStackFixture(browser, url, axe) {
     await editExposure(0.4);
     await open();
     await dialog().getByRole('button', { name: 'Add adjustment' }).click();
-    await dialog().getByRole('combobox', { name: 'Adjustments' }).waitFor();
+    await page.locator('[role="dialog"][data-correction-mode="append"]').waitFor();
     await editExposure(0.9);
     return save();
   }

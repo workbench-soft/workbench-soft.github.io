@@ -11,7 +11,7 @@ export async function verifyStackAppend(browser, url, axe) {
     assert.notDeepEqual(first, before);
     await f.open();
     await f.dialog().getByRole('button', { name: 'Add adjustment' }).click();
-    await f.dialog().getByRole('combobox', { name: 'Adjustments' }).waitFor();
+    await f.page.locator('[role="dialog"][data-correction-mode="append"]').waitFor();
     await f.audit('Add adjustment interaction');
     assert.equal(await f.dialog().getByRole('spinbutton', { name: 'Exposure (EV) — Value' }).inputValue(), '0');
     await f.editExposure(0.9);
@@ -30,6 +30,7 @@ export async function verifyStackAppend(browser, url, axe) {
     assert.deepEqual(await f.pixel(120, 30), after);
     await f.open();
     await f.dialog().getByRole('combobox', { name: 'Adjustments' }).selectOption('0');
+    await f.page.locator('[role="dialog"][data-correction-index="0"]').waitFor();
     await f.audit('Select earlier adjustment interaction');
     assert.equal(await f.dialog().getByRole('spinbutton', { name: 'Exposure (EV) — Value' }).inputValue(), '0.4');
     await f.page.keyboard.press('Escape');

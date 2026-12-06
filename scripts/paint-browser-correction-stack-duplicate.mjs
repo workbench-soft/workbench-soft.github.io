@@ -9,6 +9,7 @@ export async function verifyStackDuplicate(browser, url, axe) {
     const original = await f.save();
     await f.open();
     await f.dialog().getByRole('button', { name: 'Duplicate adjustment' }).click();
+    await f.page.locator('[role="dialog"][data-correction-mode="duplicate"]').waitFor();
     await f.audit('Duplicate adjustment interaction');
     assert.equal(await f.dialog().getByRole('spinbutton', { name: 'Exposure (EV) — Value' }).inputValue(), '0.6');
     assert.equal(await f.dialog().getByRole('button', { name: 'Apply', exact: true }).isEnabled(), true);
