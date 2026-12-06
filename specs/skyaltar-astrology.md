@@ -35,7 +35,7 @@ Each article says once that astrology is a cultural tradition and entertainment,
 | Numerology     | `/skyaltar/astrology/numerology/<n>/`          | `overview`, `1` to `9`, `11`, `22`, `33`                  |
 
 - **Articles** Markdown files in an Astro content collection, `src/content/astrology/<lang>/<group>/<slug>.md`, with `title` and `description` in the front matter.
-- **Topics** `src/astrology/topics.ts` lists each article and its links: a sign names its element, modality, ruling planet and compatibility hub. The related links come from there, in the reader's language.
+- **Topics** `src/astrology/topic-catalog.ts` lists each article; `src/astrology/topics.ts` computes related links and retains the public exports: a sign names its element, modality, ruling planet and compatibility hub. The related links come from there, in the reader's language.
 - **UI text** `src/astrology/i18n.ts` holds the labels in 9 languages, typed by English.
 - **Today** `src/astrology/sky.ts` works out the Sun's and the Moon's tropical longitude for a date with low precision formulas, accurate to about a degree. The page runs it in the browser. The tip for a sign comes from a pool picked by the date, so it changes each day and stays the same for each reader on that day. The reader's sign sits in `localStorage`.
 - **Pages** `src/pages/skyaltar/astrology/` builds English, `src/pages/[lang]/skyaltar/astrology/` the other 8 languages, both through `src/astrology/ArticlePage.astro`.
@@ -85,3 +85,13 @@ Each article says once that astrology is a cultural tradition and entertainment,
   - `src/data/projects.ts`, `src/i18n/*.ts` an Astrology guide link on the Sky Altar card in each language.
   - `src/i18n/index.ts` the link opens the guide in the reader's language.
 - **Docs** `CHANGELOG.md`.
+
+### 2026-12-06 Separate the topic catalogue from link policy
+
+- **Why** the 122-line topic module mixes route data with relationship rules.
+- **Changes** move the catalogue into `topic-catalog.ts`; retain the exports, IDs,
+  link order and existing route consumers of `topics.ts`. Share element and
+  modality lists instead of repeating them.
+- **Acceptance** all article IDs and ordered related links match the previous
+  version; tests cover group order, representative link order and uniqueness.
+- **Docs** this internal boundary changes no published feature or translation.
