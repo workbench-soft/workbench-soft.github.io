@@ -1,7 +1,7 @@
 import { createInpaintRequest, assertInpaintTarget } from './inpaint-transaction.js';
 import { samePixels } from './pixel-blending.js';
 import { prepareInpaintRegion, renderInpaintPatch } from './inpaint-region.js';
-import { generateInpaintRegion } from './inpaint-generation.js';
+import type { generateInpaintRegion } from './inpaint-generation.js';
 import type { InpaintGenerationPorts } from './inpaint-generation-types.js';
 
 type Options = {
@@ -36,6 +36,7 @@ type Ports<L, S extends Document<L>> = {
   snapshot(): Snapshot<S>;
   target(): Parameters<typeof assertInpaintTarget<L>>[1];
   context(): CanvasRenderingContext2D;
+  generate: typeof generateInpaintRegion;
   generation: Omit<InpaintGenerationPorts, 'current' | 'status'>;
   commit(state: S, pixels: ImageData, bounds: { left: number; top: number }): void;
   review(input: InpaintReview): Promise<boolean>;
@@ -66,7 +67,7 @@ export async function runInpaint<L, S extends Document<L>>(options: Options, por
       gemini,
       ports.generation.makeCanvas,
     );
-    const generated = await generateInpaintRegion(
+    const generated = await ports.generate(
       region,
       { gemini, texture, prompt, blend: options.blend, signal: request.signal },
       { ...ports.generation, current: request.current, status: ports.status },

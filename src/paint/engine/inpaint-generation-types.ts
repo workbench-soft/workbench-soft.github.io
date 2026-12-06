@@ -19,6 +19,11 @@ export type InpaintGenerationPorts = {
     texture: boolean,
     blend: string,
   ): Promise<HTMLCanvasElement>;
+  loadSeam(): Promise<InpaintSeam>;
+  imageData(pixels: Uint8ClampedArray<ArrayBuffer>, width: number, height: number): ImageData;
+};
+
+type InpaintSeam = {
   seamRadius(shortSide: number, blend: string): number;
   matchSeam(
     width: number,
@@ -29,5 +34,4 @@ export type InpaintGenerationPorts = {
     radius: number,
     soften: boolean,
   ): Uint8ClampedArray<ArrayBuffer>;
-  imageData(pixels: Uint8ClampedArray<ArrayBuffer>, width: number, height: number): ImageData;
 };

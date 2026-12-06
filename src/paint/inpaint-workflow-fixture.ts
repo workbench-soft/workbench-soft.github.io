@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+import { generateInpaintRegion } from './engine/inpaint-generation';
 
 export const options = {
   mode: 'texture',
@@ -36,8 +37,7 @@ export function fixture() {
       events.push('generate');
       return source;
     }),
-    seamRadius: vi.fn(() => 0),
-    matchSeam: vi.fn(() => generated),
+    loadSeam: vi.fn(async () => ({ seamRadius: () => 0, matchSeam: () => generated })),
     imageData: (data: Uint8ClampedArray<ArrayBuffer>, width: number, height: number) =>
       ({ data, width, height }) as ImageData,
   };
@@ -62,6 +62,7 @@ export function fixture() {
     }),
     target: () => target,
     context: () => originalContext,
+    generate: vi.fn(generateInpaintRegion),
     generation,
     commit: vi.fn(() => {
       events.push('commit');
