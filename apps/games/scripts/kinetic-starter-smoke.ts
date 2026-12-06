@@ -21,7 +21,10 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#starter-action').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await hint.waitFor({ state: 'detached' });
-    await until(() => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5, 'Ball rolls down the sample ramp');
+    await until(
+      () => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5,
+      'Ball rolls down the sample ramp',
+    );
     await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
@@ -48,7 +51,10 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
     assert.deepEqual(errors, []);
   } catch (error) {
-    console.error('Starter workshop state:', await page.locator('#mode, #notice, #starter-hint-reason').allTextContents());
+    console.error(
+      'Starter workshop state:',
+      await page.locator('#mode, #notice, #starter-hint-reason').allTextContents(),
+    );
     throw error;
   } finally {
     watch.stop();
