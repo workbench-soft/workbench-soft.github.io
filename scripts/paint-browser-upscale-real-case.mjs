@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { realUpscaleFixture } from './paint-browser-upscale-real-fixture.mjs';
 import { measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
@@ -29,8 +29,24 @@ export async function runRealUpscaleCase(
     await page.locator('#upscalePreview').waitFor({ state: 'visible', timeout: 240_000 });
     await page.waitForFunction(() => document.querySelector('#upscaleStatus').textContent.startsWith('Ready:'));
     const durationMs = performance.now() - start;
-    const { images, ...metrics } = await measureRealUpscale(page, reference, scale);
     const statuses = await page.evaluate(() => window.paintRealUpscaleStatuses);
+    const preview = await page.locator('#upscalePreview').evaluate((canvas) => ({
+      width: canvas.width,
+      height: canvas.height,
+    }));
+    const previewScale = Math.min(1, 768 / (Math.max(width, height) * scale));
+    assert.deepEqual(preview, {
+      width: Math.round(width * scale * previewScale),
+      height: Math.round(height * scale * previewScale),
+    });
+    const saving = page.waitForEvent('download');
+    await page.locator('#upscaleSave').click();
+    const download = await saving;
+    assert.equal(download.suggestedFilename(), 'paint-upscaled-' + width * scale + 'x' + height * scale + '.png');
+    const png = await readFile(await download.path());
+    const exported = 'data:image/png;base64,' + png.toString('base64');
+    const { images, ...metrics } = await measureRealUpscale(page, reference, scale, exported);
+    await writeFile(join(directory, name + '-neural.png'), png);
     for (const [kind, png] of Object.entries(images))
       await writeFile(join(directory, name + '-' + kind + '.png'), Buffer.from(png.split(',')[1], 'base64'));
     const completed = statuses
@@ -48,6 +64,7 @@ export async function runRealUpscaleCase(
       statuses,
       tileCount,
       provider,
+      preview,
       ...metrics,
     };
     await writeFile(join(directory, name + '.json'), JSON.stringify(result, null, 2) + '\n');

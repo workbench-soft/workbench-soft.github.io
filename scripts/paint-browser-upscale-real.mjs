@@ -31,7 +31,7 @@ const evidence = {
 try {
   browser = await chromium.launch({ headless: true });
   evidence.browser = browser.version();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true });
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('worker', (worker) => {
