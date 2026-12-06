@@ -77,4 +77,10 @@ export const de = {
   zone: 'Tonwertbereich',
   evReason: 'Belichtung angepasst',
   autoError: 'Automatik konnte die Vorschau nicht analysieren. Manuelle Korrektur bleibt verfügbar.',
+  enabled: 'Korrektur aktivieren',
+  busy: 'Beenden Sie zuerst den aktuellen Vorgang.',
+  sharedUnsupported: 'Farbkorrektur ist in gemeinsamen Räumen noch nicht verfügbar.',
+  selectionUnsupported: 'Heben Sie die Auswahl auf, um die ganze Ebene zu korrigieren.',
+  lockedHidden: 'Wählen Sie eine sichtbare, entsperrte Rasterebene.',
+  loading: 'Farbkorrektur wird geöffnet…',
 } satisfies CorrectionCopy;

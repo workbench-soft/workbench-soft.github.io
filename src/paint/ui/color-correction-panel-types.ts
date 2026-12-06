@@ -8,8 +8,14 @@ export type ColorCorrectionPanelSession = {
   preview: ColorScopeInput;
   initial: CorrectionRecipe;
   locale?: string;
-  apply: (settings: AdvancedCorrectionSettings) => void | Promise<void>;
+  enabled?: boolean;
+  apply: (settings: AdvancedCorrectionSettings, enabled: boolean) => void | Promise<void>;
   cancel: () => void;
 };
 
 export type CorrectionEdit = (settings: AdvancedCorrectionSettings) => void;
+
+export type CorrectionOpenReason = 'busy' | 'sharedUnsupported' | 'selectionUnsupported' | 'lockedHidden' | 'previewError';
+export type ColorCorrectionEditorPort = {
+  open(locale: string): { ok: true; session: ColorCorrectionPanelSession } | { ok: false; reason: CorrectionOpenReason };
+};

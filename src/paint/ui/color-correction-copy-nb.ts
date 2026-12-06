@@ -77,4 +77,10 @@ export const nb = {
   zone: 'Toneområde',
   evReason: 'Justerte eksponering',
   autoError: 'Automatisk analyse mislyktes. Du kan fortsatt justere manuelt.',
+  enabled: 'Aktiver korrigering',
+  busy: 'Fullfør den gjeldende operasjonen først.',
+  sharedUnsupported: 'Fargekorrigering er ennå ikke tilgjengelig i delte rom.',
+  selectionUnsupported: 'Fjern markeringen for å korrigere hele laget.',
+  lockedHidden: 'Velg et synlig, ulåst rasterlag.',
+  loading: 'Åpner fargekorrigering…',
 } satisfies CorrectionCopy;
