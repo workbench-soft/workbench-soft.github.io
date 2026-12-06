@@ -1,5 +1,7 @@
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
-import { createLayerCorrection, layerCorrectionChanged } from '../engine/color-correction-layer.js';
+import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
+import { layerCorrectionChanged } from '../engine/color-correction-layer.js';
+import { upsertCorrectionRecord, removeCorrectionRecord, reorderCorrectionRecord } from '../engine/color-correction-stack-ops.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
@@ -11,6 +13,8 @@ import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
 import type { captureCorrectionTarget } from './color-correction-capture.js';
 import type { Layer } from './types.js';
+
+type Target = Awaited<ReturnType<typeof captureCorrectionTarget>>;
 
 async function prepareDisplay(layers: readonly Layer[], assertCurrent: () => void) {
   const canvas = makeCanvas();
@@ -29,13 +33,8 @@ async function prepareDisplay(layers: readonly Layer[], assertCurrent: () => voi
   return canvas;
 }
 
-export async function applyLayerColorCorrection(
-  target: ReturnType<typeof captureCorrectionTarget>,
-  settings: AdvancedCorrectionSettings,
-  enabled: boolean,
-) {
+async function commitCorrection(target: Target, correction: LayerColorCorrection | undefined) {
   target.assertCurrent();
-  const correction = createLayerCorrection(settings, enabled, target.mask);
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
   await loadCorrectionRenderer();
   target.assertCurrent();
@@ -57,4 +56,20 @@ export async function applyLayerColorCorrection(
   }
   remember(before);
   renderLayers();
+}
+
+export async function applyLayerColorCorrection(target: Target, settings: AdvancedCorrectionSettings, enabled: boolean) {
+  target.assertCurrent();
+  const next = upsertCorrectionRecord(target.layer.colorCorrection, target.index, settings, enabled, target.mask);
+  return commitCorrection(target, next);
+}
+
+export async function removeLayerColorCorrection(target: Target) {
+  target.assertCurrent();
+  return commitCorrection(target, removeCorrectionRecord(target.layer.colorCorrection, target.index));
+}
+
+export async function reorderLayerColorCorrection(target: Target, direction: -1 | 1) {
+  target.assertCurrent();
+  return commitCorrection(target, reorderCorrectionRecord(target.layer.colorCorrection, target.index, direction));
 }

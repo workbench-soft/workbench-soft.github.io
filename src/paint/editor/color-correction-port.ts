@@ -1,49 +1,51 @@
 import type { ColorCorrectionEditorPort } from '../ui/color-correction-panel-types';
-import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureCorrectionTarget } from './color-correction-capture.js';
-import { applyLayerColorCorrection } from './color-correction-apply.js';
+import {
+  applyLayerColorCorrection, removeLayerColorCorrection, reorderLayerColorCorrection,
+} from './color-correction-apply.js';
 import { settleOpacity } from './document-raster.js';
 
 const port: ColorCorrectionEditorPort = {
-  open(locale) {
+  async open(locale, options) {
     const reason = correctionUnavailable();
     if (reason) return { ok: false, reason };
     try {
       settleOpacity();
-      const target = captureCorrectionTarget();
+      const target = await captureCorrectionTarget(options);
       let closed = false;
       let applying = false;
+      const assertOpen = () => {
+        if (closed) throw new Error('Correction session closed.');
+        target.assertCurrent();
+      };
+      async function commit(action: (target: typeof target) => Promise<void>) {
+        if (closed || applying) throw new Error('Correction session closed.');
+        applying = true;
+        try {
+          await action({ ...target, assertCurrent: assertOpen });
+          closed = true;
+        } finally {
+          applying = false;
+        }
+      }
       return {
         ok: true,
         session: {
           target: target.layer.name,
           targetKind: target.targetKind,
+          index: target.index,
+          count: target.count,
+          mode: target.mode,
+          forceDirty: target.forceDirty,
           preview: target.preview,
-          initial: target.layer.colorCorrection?.recipe ?? defaultAdvancedCorrection(),
-          enabled: target.layer.colorCorrection?.enabled ?? true,
+          initial: target.initial,
+          enabled: target.enabled,
           locale,
-          async apply(settings, enabled) {
-            if (closed || applying) throw new Error('Correction session closed.');
-            applying = true;
-            try {
-              await applyLayerColorCorrection(
-                {
-                  ...target,
-                  assertCurrent() {
-                    if (closed) throw new Error('Correction session closed.');
-                    target.assertCurrent();
-                  },
-                },
-                settings,
-                enabled,
-              );
-              closed = true;
-            } finally {
-              applying = false;
-            }
-          },
+          apply: (settings, enabled) => commit((current) => applyLayerColorCorrection(current, settings, enabled)),
+          remove: () => commit(removeLayerColorCorrection),
+          reorder: (direction) => commit((current) => reorderLayerColorCorrection(current, direction)),
           cancel() {
             closed = true;
           },
