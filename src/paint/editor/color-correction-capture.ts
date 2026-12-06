@@ -5,8 +5,7 @@ import { input } from './state-input.js';
 import { activeLayer } from './document-state.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureSelectionCorrectionMask } from './color-correction-selection.js';
-import { correctionMaskPreview } from '../engine/color-correction-mask-preview.js';
-import { correctionRecords, hasEnabledCorrection } from '../engine/color-correction-stack-ops.js';
+import { correctionRecords } from '../engine/color-correction-stack-ops.js';
 import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.js';
@@ -57,12 +56,14 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
       throw new Error('Correction target changed.');
   }
   const preceding = records.slice(0, index);
-  if (preceding.some((record) => record.enabled) && hasEnabledCorrection(layer.colorCorrection)) {
+  const earlierEnabled = preceding.some((record) => record.enabled);
+  if (mask || earlierEnabled) {
     await loadCorrectionRenderer();
     assertCurrent();
-    pixels = currentCorrectionRenderer().renderCorrectionRecordPreview(pixels, preview, source, preceding);
   }
-  const coverage = mask ? correctionMaskPreview(mask, source, preview) : undefined;
+  if (earlierEnabled)
+    pixels = currentCorrectionRenderer().renderCorrectionRecordPreview(pixels, preview, source, preceding);
+  const coverage = mask ? currentCorrectionRenderer().correctionMaskPreview(mask, source, preview) : undefined;
   assertCurrent();
   return {
     layer,
