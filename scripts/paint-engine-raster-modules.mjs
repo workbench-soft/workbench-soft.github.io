@@ -23,6 +23,5 @@ export const rasterModules = [
   'point-tool',
   'image-import',
   'text-lifecycle',
-  'text-placement',
   'text-bounds',
 ];

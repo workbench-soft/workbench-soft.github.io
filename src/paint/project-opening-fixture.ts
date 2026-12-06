@@ -18,7 +18,6 @@ export function projectOpeningFixture() {
   const ports = {
     busy: vi.fn(() => loading),
     generation: vi.fn((): unknown => 'document-generation'),
-    canReplace: vi.fn(() => true),
     setLoading: vi.fn((value: boolean) => {
       loading = value;
       calls.push('loading:' + value);

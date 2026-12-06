@@ -20,8 +20,8 @@ export async function openProject(file: File | null, draftId: string | null = nu
   if (blockSharedChange()) return;
   return openLayeredProject(file, draftId, {
     busy: () => Boolean(input.gesture || model.loadingProject),
-    generation: () => model.documentRevisions.generation,
-    canReplace: () => !input.gesture && !shared.sharedEditor?.active && !shared.sharedHold,
+    generation: () =>
+      input.gesture || shared.sharedEditor?.active || shared.sharedHold ? null : model.documentRevisions.generation,
     setLoading(loading) {
       model.loadingProject = loading;
       if (loading) say('Opening project…');

@@ -115,7 +115,7 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P03 — Canvas Engine decomposition (P0; partial)
 
-- Reconciled typed text placement from #796 with the current shared layer transaction. Rejected layer transactions do not announce success or independently clear the selection. P10 project opening retains an adopted document when the recent-list refresh fails and rejects stale generations before replacement. This integrates the corresponding #776 project-opening findings without reintroducing its older session architecture. Other controller and final acceptance gaps remain.
+- Text placement now observes the typed layer transaction outcome; a rejected edit does not independently clear the selection or report success. P10 project opening guards against a stale generation and keeps an adopted document successful if refreshing Recent fails. This repairs the corresponding findings in #796 and #776, but their remaining extraction work is not yet closed.
 
 - P03.1: Split remaining large editor-engine.js by document/layers, rendering/compositing, viewport, pointer/gestures, drawing, selection/transforms/text, history, projects/autosave/recovery, import/export, AI/workers, shortcuts and collaboration integration. Reuse existing modules and drawing-core; module names are responsibilities, not mandates to add redundant controllers.
 

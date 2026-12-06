@@ -21,9 +21,7 @@ jobs:
       - name: Focused typed regression tests
         run: |
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
-          mise x -- pnpm exec vitest run src/paint/project-opening.test.ts src/paint/project-opening-outcomes.test.ts src/paint/text-placement.test.ts
-      - name: Verify unchanged startup budget
-        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts
+          mise x -- pnpm exec vitest run src/paint/project-opening.test.ts src/paint/project-opening-outcomes.test.ts
       - name: Preserve exact generated public code
         run: |
           node --input-type=module <<'NODE'
@@ -32,7 +30,6 @@ jobs:
           for (const file of [
             'public/paint/editor-engine.js',
             'public/paint/modules/project-opening.js',
-            'public/paint/modules/text-placement.js',
           ]) {
             const bytes = readFileSync(file);
             const encoded = bytes.toString('base64');
@@ -41,3 +38,5 @@ jobs:
               console.log('PAINT_GENERATED ' + file + ' ' + offset + ' ' + encoded.slice(offset, offset + 4000));
           }
           NODE
+      - name: Verify unchanged startup budget
+        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts

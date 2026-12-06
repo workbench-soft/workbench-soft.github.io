@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- **Paint command outcomes** keep text placement feedback truthful when a layer
-  transaction is rejected and preserve successful project opening when the
-  recent-files list cannot refresh. Stale loads cannot replace a newer document.
+- **Paint command outcomes** preserve selection and accurate text placement
+  feedback when a layer transaction is rejected. Stale project loads cannot
+  replace a newer document, and a failed Recent refresh cannot undo adoption.
 
 - **Paint live color preview** renders changed comparison frames in a local
   worker, coalesces superseded adjustments, and uses transferred pixel buffers

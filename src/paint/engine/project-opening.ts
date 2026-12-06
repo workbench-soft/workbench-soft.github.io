@@ -10,7 +10,6 @@ type LoadedProject<S> = {
 type Ports<F, S, I> = {
   busy(): boolean;
   generation(): unknown;
-  canReplace(): boolean;
   setLoading(loading: boolean): void;
   load(file: F | null, draftId: I | null): Promise<LoadedProject<S>>;
   confirmDiscard(message: string): Promise<boolean>;
@@ -38,14 +37,11 @@ export async function openLayeredProject<F extends FileSource, S extends Project
 ) {
   if ((!file && !draftId) || ports.busy()) return;
   const generation = ports.generation();
-  const currentRequest = () => generation === ports.generation() && ports.canReplace();
-  const rejectStale = () => ports.say('Project opening cancelled. The active document changed.');
+  const stale = () => generation !== ports.generation() || generation === null;
   ports.setLoading(true);
   try {
     const { record, current, baseline, past, next } = await ports.load(file, draftId);
-    if (!currentRequest()) return rejectStale();
-    if (!(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
-    if (!currentRequest()) return rejectStale();
+    if (stale() || !(await ports.confirmDiscard('Open project? Unsaved changes will be lost.')) || stale()) return;
     ports.reset(current.width, current.height);
     ports.restore(current);
     ports.setBaseline(baseline);
@@ -62,18 +58,14 @@ export async function openLayeredProject<F extends FileSource, S extends Project
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
-    const opened = draftId
-      ? record?.baseline
-        ? 'Recent project opened with its edit history.'
-        : 'Legacy draft opened. Its recovered state is the new original.'
-      : 'Layered project opened.';
-    // The document is already adopted; a list read failure cannot undo a successful open.
-    try {
-      await ports.refreshRecent();
-      ports.say(opened);
-    } catch {
-      ports.say(opened + ' Could not refresh recent projects. Open Recent to retry.');
-    }
+    await ports.refreshRecent().catch(() => ports.status('Could not load recent projects. Try opening Recent again.'));
+    ports.say(
+      draftId
+        ? record?.baseline
+          ? 'Recent project opened with its edit history.'
+          : 'Legacy draft opened. Its recovered state is the new original.'
+        : 'Layered project opened.',
+    );
     return true;
   } catch (error) {
     const message = error && typeof error === 'object' && 'message' in error ? error.message : null;
