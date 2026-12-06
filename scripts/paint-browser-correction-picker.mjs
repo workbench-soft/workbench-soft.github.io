@@ -34,9 +34,13 @@ export async function verifyCorrectionPicker(browser, url, axe) {
     const pickerImage = dialog
       .getByRole('button', { name: 'Sample neutral gray on preview', exact: true })
       .locator('canvas');
+    await pickerImage.scrollIntoViewIfNeeded();
     const box = await pickerImage.boundingBox();
     assert.ok(box);
-    await pickerImage.click({ position: { x: box.width / 2, y: box.height / 2 } });
+    // Use an integer viewport coordinate inside pixel 50, not the rounded CSS midpoint.
+    const clientX = Math.ceil(box.x + box.width * 0.5);
+    assert.ok(clientX < box.x + box.width * 0.51);
+    await page.mouse.click(clientX, Math.ceil(box.y + box.height / 2));
     await dialog.getByText(/White balance proposal:/).waitFor();
     assert.equal(await x.inputValue(), '50');
     assert.deepEqual(await read(), proposal);
