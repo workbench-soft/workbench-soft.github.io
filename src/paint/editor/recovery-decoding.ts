@@ -5,6 +5,7 @@ import { newLayer } from './document-capture.js';
 import { prepareCorrectionProject, restoreCorrectionLayers } from '../engine/color-correction-project.js';
 import { decodeProjectState } from '../../../public/paint/modules/project-decoding.js';
 import { loadCorrectionRenderer } from './color-correction-renderer.js';
+import { hasEnabledCorrection } from '../engine/color-correction-stack-ops.js';
 import type { DocumentSnapshot } from './types.js';
 
 export async function decodeRecoveryState(
@@ -13,7 +14,7 @@ export async function decodeRecoveryState(
   pixels: Map<number, HTMLCanvasElement>,
 ): Promise<DocumentSnapshot> {
   const prepared = prepareCorrectionProject(project);
-  if (prepared.corrections.some((correction) => correction?.enabled)) await loadCorrectionRenderer();
+  if (prepared.corrections.some((correction) => hasEnabledCorrection(correction))) await loadCorrectionRenderer();
   const decoded: DocumentSnapshot = await decodeProjectState(prepared.project, draftId, pixels, {
     maxPixels: model.maxPixels,
     maxLayers: model.maxLayers,

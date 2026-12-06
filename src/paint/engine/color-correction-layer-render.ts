@@ -1,8 +1,8 @@
 import { renderLayersToCanvas } from './layer-compositor.js';
-import { renderColorCorrection } from './color-correction-raster.js';
-import { correctionMaskTile } from './color-correction-mask-tiles.js';
-import type { CorrectionMask } from './color-correction-mask.js';
-import type { CorrectionRecipe } from './color-correction-advanced-types.js';
+import { correctionRecords } from './color-correction-stack-ops.js';
+import { renderCorrectionRecordPreview, renderCorrectionRecordTile } from './color-correction-stack-render.js';
+import { hasEnabledCorrection } from './color-correction-stack-ops.js';
+import type { CorrectionRecord } from './color-correction-stack.js';
 import type { CorrectableLayer } from './color-correction-layer.js';
 import type { DirtyRegion } from './dirty-region.js';
 
@@ -14,6 +14,7 @@ type Layer = CorrectableLayer & {
 };
 type Size = { width: number; height: number };
 export const correctionTilePixels = 65_536;
+export { renderCorrectionRecordPreview };
 
 export function correctionRegion(size: Size, region: DirtyRegion | null): DirtyRegion {
   if (!region) return { x: 0, y: 0, w: size.width, h: size.height };
@@ -31,9 +32,8 @@ function drawCorrected(
   display: CanvasRenderingContext2D,
   layer: Layer,
   region: DirtyRegion,
-  recipe: CorrectionRecipe,
+  records: readonly CorrectionRecord[],
   makeCanvas: () => HTMLCanvasElement,
-  mask?: CorrectionMask,
 ) {
   const source = layer.canvas.getContext('2d');
   if (!source) throw new Error('Correction canvas unavailable.');
@@ -49,8 +49,7 @@ function drawCorrected(
     const count = Math.min(rows, h - offset);
     const tile = source.getImageData(x, y + offset, w, count);
     if (output.length !== tile.data.length) output = new Uint8ClampedArray(tile.data.length);
-    const coverage = mask ? correctionMaskTile(mask, { x, y: y + offset, w, h: count }) : undefined;
-    renderColorCorrection(tile.data, recipe, coverage, output);
+    renderCorrectionRecordTile(tile.data, records, { x, y: y + offset, w, h: count }, output);
     tile.data.set(output);
     ctx.putImageData(tile, 0, 0);
     display.drawImage(scratch, 0, 0, w, count, x, y + offset, w, count);
@@ -64,21 +63,13 @@ export function renderCorrectionLayers(
   makeCanvas: () => HTMLCanvasElement,
   dirty: DirtyRegion | null = null,
 ) {
-  if (!layers.some((layer) => layer.visible && layer.colorCorrection?.enabled))
+  if (!layers.some((layer) => layer.visible && hasEnabledCorrection(layer.colorCorrection)))
     return renderLayersToCanvas(display, size, layers, dirty);
   const region = correctionRegion(size, dirty);
   if (!region.w || !region.h) return;
   return renderLayersToCanvas(display, size, layers, region, (layer) => {
-    if (!layer.colorCorrection?.enabled) return false;
-    const correction = layer.colorCorrection;
-    drawCorrected(
-      display,
-      layer,
-      region,
-      correction.recipe,
-      makeCanvas,
-      correction.version === 2 ? correction.mask : undefined,
-    );
+    if (!hasEnabledCorrection(layer.colorCorrection)) return false;
+    drawCorrected(display, layer, region, correctionRecords(layer.colorCorrection), makeCanvas);
     return true;
   });
 }
