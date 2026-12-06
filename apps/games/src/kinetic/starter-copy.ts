@@ -41,5 +41,5 @@ const translations: Record<string, StarterCopy> = { en, ...europeanStarterCopy, 
 export function starterCopy(language: string): StarterCopy {
   const locale = language.toLowerCase().split('-')[0];
   const key = locale === 'no' ? 'nb' : locale;
-  return Object.hasOwn(translations, key) ? translations[key] : en;
+  return Object.hasOwn(translations, key) ? (translations[key] ?? en) : en;
 }
