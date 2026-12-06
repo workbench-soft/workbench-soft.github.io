@@ -236,6 +236,7 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P10.1: Preserve project format and IndexedDB/idb schema compatibility; version/migrate older projects, save atomically, maintain recent projects and autosave coalescing, protect dirty edits and recover after crash/restart.
 - P10.1a (partial, merged in #441 and #455; reload regression passed in browser CI): Recovery preference is an explicit engine value, not a checkbox read during autosave or dirty-state checks. React advanced controls send typed values; native controls retain the same commands. Verify preference persistence on reload and preserve existing project data.
 - P10.2: Test quota/failed writes, corrupt/missing assets, cleanup of unused data, explicit export/import and fallback without data loss; preserve layers, text, original object pixels and metadata.
+- P10.2: Once an imported or recovered project has been adopted, a failed Recent-list refresh must not report an open failure or keep the Recent panel stuck. Preserve identity, baseline, undo/redo and checkpoint; give retry feedback separately and always release the load lock. This is distinct from a failed decode, which must not replace artwork.
 - P10.3: Distinguish local/shared projects and consent; shared durability belongs to P18. Test reopen after offline startup, unsaved discard confirmations, and restoration across launcher versions.
 
 ### P11 — CRDT document schema (P0; partial, reconcile #427)
