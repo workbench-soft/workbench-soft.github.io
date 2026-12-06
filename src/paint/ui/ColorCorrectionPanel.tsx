@@ -30,7 +30,7 @@ export function ColorCorrectionPanel({
     setBusy(true);
     setError(false);
     try {
-      await session.apply(model.settings);
+      await session.apply(model.settings, model.enabled);
       onClose();
     } catch {
       pending.current = false;
@@ -68,7 +68,13 @@ export function ColorCorrectionPanel({
                 gap: 16,
               }}
             >
-              <CorrectionPreview source={model.source} settings={model.settings} copy={copy} />
+              <CorrectionPreview
+                source={model.source}
+                settings={model.settings}
+                enabled={model.enabled}
+                comparison={model.comparison}
+                copy={copy}
+              />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>
@@ -81,7 +87,7 @@ export function ColorCorrectionPanel({
             <button type="button" disabled={busy} onClick={cancel}>
               {copy.cancel}
             </button>
-            <button type="button" disabled={busy || !model.changes.length} onClick={() => void apply()}>
+            <button type="button" disabled={busy || !model.dirty} onClick={() => void apply()}>
               {copy.apply}
             </button>
           </div>
