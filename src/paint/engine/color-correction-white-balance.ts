@@ -11,7 +11,9 @@ export type WhiteBalanceResult =
 
 function sampleUsable(rgb: Float64Array) {
   const light = luminance(rgb[0], rgb[1], rgb[2]);
-  return light >= 0.015 && light <= 0.92 && Math.min(rgb[0], rgb[1], rgb[2]) > 0 && Math.max(rgb[0], rgb[1], rgb[2]) < 1;
+  return (
+    light >= 0.015 && light <= 0.92 && Math.min(rgb[0], rgb[1], rgb[2]) > 0 && Math.max(rgb[0], rgb[1], rgb[2]) < 1
+  );
 }
 
 // The picker works before advanced color stages; it never mutates the recipe.
@@ -41,7 +43,14 @@ export function sampleWhiteBalance(
       const pixel = sy * width + sx;
       if (pixelCoverage(input, pixel) < 0.95) continue;
       const i = pixel * 4;
-      if (pixels[i] <= 2 || pixels[i] >= 253 || pixels[i + 1] <= 2 || pixels[i + 1] >= 253 || pixels[i + 2] <= 2 || pixels[i + 2] >= 253)
+      if (
+        pixels[i] <= 2 ||
+        pixels[i] >= 253 ||
+        pixels[i + 1] <= 2 ||
+        pixels[i + 1] >= 253 ||
+        pixels[i + 2] <= 2 ||
+        pixels[i + 2] >= 253
+      )
         continue;
       for (let c = 0; c < 3; c++) rgb[c] = srgbToLinear[pixels[i + c]];
       correctLinearRgb(rgb, neutral);

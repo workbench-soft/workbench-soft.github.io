@@ -31,7 +31,7 @@ export function rgbToHsl(rgb: Float64Array, hsl: Float64Array) {
 }
 
 function hueChannel(hue: number, saturation: number, lightness: number, offset: number) {
-  const k = ((hue / 30 + offset) % 12 + 12) % 12;
+  const k = (((hue / 30 + offset) % 12) + 12) % 12;
   const a = saturation * Math.min(lightness, 1 - lightness);
   return lightness - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
 }

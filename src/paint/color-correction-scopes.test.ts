@@ -17,7 +17,12 @@ describe('P25 real pixel scopes', () => {
     expect(scopes.clipping.black).toBe(1);
     expect(scopes.clipping.white).toBe(0);
     expect(scopes.clipping.channelHigh).toBeCloseTo(weightedRed);
-    for (const density of [...Object.values(scopes.histograms), ...Object.values(scopes.parade), scopes.waveform, scopes.vectorscope])
+    for (const density of [
+      ...Object.values(scopes.histograms),
+      ...Object.values(scopes.parade),
+      scopes.waveform,
+      scopes.vectorscope,
+    ])
       expect(sum(density)).toBeCloseTo(scopes.coveredPixels);
   });
 

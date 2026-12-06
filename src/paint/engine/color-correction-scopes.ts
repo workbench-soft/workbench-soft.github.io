@@ -1,5 +1,11 @@
 import { clamp, luminance } from './color-correction-space.js';
-import { pixelCoverage, scopeBins, scopeColumns, validateScopeInput, vectorBins } from './color-correction-scope-types.js';
+import {
+  pixelCoverage,
+  scopeBins,
+  scopeColumns,
+  validateScopeInput,
+  vectorBins,
+} from './color-correction-scope-types.js';
 import type { ColorScopeInput } from './color-correction-scope-types.js';
 
 function density() {
@@ -32,7 +38,7 @@ export function calculateColorScopes(input: ColorScopeInput) {
       const r = pixels[i],
         g = pixels[i + 1],
         b = pixels[i + 2];
-      const yPrime = luminance(r, g, b);
+      const yPrime = r === g && g === b ? r : luminance(r, g, b);
       const light = Math.round(yPrime);
       coveredPixels += weight;
       histograms.red[r] += weight;
