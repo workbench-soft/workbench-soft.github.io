@@ -317,6 +317,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+The [local layer integration](paint-color-correction-local.md) connects the correction panel to editable layer recipes, composite rendering, project format v2 and the local history/recovery contracts. Selection/composition targets, shared editing, scope UI, worker performance and independent acceptance remain open.
+
 The [React correction panel](paint-color-correction-panel.md) implements real draft-side basic and advanced controls, Auto deltas, split preview and nine-language labels. The editor-owned apply, persistence, history and sharing integration are still required before exposing the entry point.
 
 The [scope and white-balance foundation](paint-color-correction-scopes.md) supplies real pixel histograms, waveform, RGB parade, vectorscope, neutral sample proposals and complete parameter comparisons. P25.1–P25.10 remain unverified as a user workflow.

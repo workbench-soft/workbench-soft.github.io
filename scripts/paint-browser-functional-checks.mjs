@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
@@ -45,6 +46,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
     await verifyEditorForms(browser, url, axe);
     await verifyExportDialog(browser, url);
     await verifyUpscaleDialog(browser, url);
+    await verifyColorCorrection(browser, url, axe);
   }
   await audit('Editor');
   await page.locator('#recentFiles').click();
