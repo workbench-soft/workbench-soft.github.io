@@ -30,18 +30,28 @@ export function CorrectionCurves({
       <label>
         {copy.channel}
         <select value={channel} onChange={(event) => setChannel(event.currentTarget.value as CurveChannel)}>
-          {curveChannels.map((item) => <option key={item} value={item}>{copy[item]}</option>)}
+          {curveChannels.map((item) => (
+            <option key={item} value={item}>
+              {copy[item]}
+            </option>
+          ))}
         </select>
       </label>
-      <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: '100%', maxHeight: 180, background: '#171717', borderRadius: 4 }}>
+      <svg
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+        style={{ width: '100%', maxHeight: 180, background: '#171717', borderRadius: 4 }}
+      >
         <path d="M0 100 L100 0" stroke="#777" strokeWidth="0.7" strokeDasharray="2 2" />
         <polyline
-          points={points.map((point) => (point.x * 100) + ',' + ((1 - point.y) * 100)).join(' ')}
+          points={points.map((point) => point.x * 100 + ',' + (1 - point.y) * 100).join(' ')}
           fill="none"
           stroke="#f2cc72"
           strokeWidth="1.5"
         />
-        {points.map((point, index) => <circle key={index} cx={point.x * 100} cy={(1 - point.y) * 100} r="2" fill="#f2cc72" />)}
+        {points.map((point, index) => (
+          <circle key={index} cx={point.x * 100} cy={(1 - point.y) * 100} r="2" fill="#f2cc72" />
+        ))}
       </svg>
       <CorrectionCurvePoints points={points} copy={copy} commit={commit} />
       <button type="button" disabled={points.length >= 32} onClick={() => commit(insertCurvePoint(points))}>
