@@ -29,5 +29,8 @@ export async function portPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[], 
   await portShot(a, 'paused-inspection');
   await portActivate(a, '#reset');
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await a.locator('#connect-selected').waitFor({ state: 'visible' });
+  await a.waitForFunction(() => !(document.getElementById('connect-selected') as HTMLButtonElement)?.disabled);
   assert.equal(await a.locator('#connect-selected').isEnabled(), true);
 }
