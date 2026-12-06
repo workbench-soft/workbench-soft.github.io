@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, libraryOrder, type LibraryRow } from '../../kinetic/library-model.ts';
+import { LibraryEntry } from './LibraryEntry.tsx';
 import { PartTile } from './PartTile.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
 import { LessonPartsNotice } from './LessonPartsNotice.tsx';
@@ -19,9 +20,11 @@ type Props = {
   selected: Kind | null;
   canEdit: boolean;
   onSelect: (kind: Kind) => void;
+  reason?: string;
+  onFreeWorkshop?: () => void;
 };
 
-export function PartsGrid({ room, rows, selected, canEdit, onSelect }: Props) {
+export function PartsGrid({ room, rows, selected, canEdit, onSelect, reason = '', onFreeWorkshop }: Props) {
   const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
   const { filter, setFilter, scope, setScope, guided } = useLessonLibrary(room);
   const allowedKinds = scope === 'all' ? null : new Set(scope === 'lesson' ? guided?.kinds : preferences[scope]);
@@ -49,6 +52,7 @@ export function PartsGrid({ room, rows, selected, canEdit, onSelect }: Props) {
   const visibleKinds = new Set(visible.map((row) => row.kind));
   return (
     <>
+      <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />
       <LibraryFilters
         filter={filter}
         scope={scope}

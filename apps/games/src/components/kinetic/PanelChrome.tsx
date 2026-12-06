@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'preact';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
+import { PlacementRailMount } from './PlacementRailMount.tsx';
 import { HistoryMount } from './HistoryMount.tsx';
 
 export type PanelActions = {
@@ -67,9 +68,11 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
           aria-expanded={model.visible[id]}
           onClick={() => actions?.toggle(id)}
         >
+          {id === 'library' && <span aria-hidden="true">＋ </span>}
           {panelName(id)}
         </button>
       ))}
+      <PlacementRailMount />
     </nav>
   );
 }
