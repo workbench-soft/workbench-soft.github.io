@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Paint recovery:** confirm an opened project even if refreshing Recent fails; keep the recovered identity and edit history and show how to retry the list.
+
 - Kinetic: organize the inspector around building and editing, with native
   expandable specialist sections and a compact first-build default.
 

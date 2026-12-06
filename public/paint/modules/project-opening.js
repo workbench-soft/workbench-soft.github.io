@@ -21,7 +21,11 @@ export async function openLayeredProject(file, draftId, ports) {
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
-    await ports.refreshRecent();
+    try {
+      await ports.refreshRecent();
+    } catch {
+      ports.status('Project opened, but Recent could not refresh. Open Recent to retry.');
+    }
     ports.say(
       draftId
         ? record?.baseline

@@ -55,7 +55,12 @@ export async function openLayeredProject<F extends FileSource, S extends Project
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
-    await ports.refreshRecent();
+    // The document is already adopted. A secondary list failure is not an open failure.
+    try {
+      await ports.refreshRecent();
+    } catch {
+      ports.status('Project opened, but Recent could not refresh. Open Recent to retry.');
+    }
     ports.say(
       draftId
         ? record?.baseline
