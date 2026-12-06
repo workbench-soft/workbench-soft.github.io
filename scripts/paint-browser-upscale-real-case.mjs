@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { realUpscaleFixture } from './paint-browser-upscale-real-fixture.mjs';
 import { measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
+import { verifyRealUpscaleApplication } from './paint-browser-upscale-real-apply.mjs';
+import { saveRealUpscalePng } from './paint-browser-upscale-real-export.mjs';
 
 export async function runRealUpscaleCase(
   page,
-  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false },
+  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false, apply = false },
 ) {
   const reference = await realUpscaleFixture(page, photo, name, { width, height });
   const before = await resourceArtwork(page);
@@ -39,14 +41,10 @@ export async function runRealUpscaleCase(
       width: Math.round(width * scale * previewScale),
       height: Math.round(height * scale * previewScale),
     });
-    const saving = page.waitForEvent('download');
-    await page.locator('#upscaleSave').click();
-    const download = await saving;
-    assert.equal(download.suggestedFilename(), 'paint-upscaled-' + width * scale + 'x' + height * scale + '.png');
-    const png = await readFile(await download.path());
-    const exported = 'data:image/png;base64,' + png.toString('base64');
+    const { exported, saveMs } = await saveRealUpscalePng(page, width * scale, height * scale, directory, name);
+    const metricsStart = performance.now();
     const { images, ...metrics } = await measureRealUpscale(page, reference, scale, exported);
-    await writeFile(join(directory, name + '-neural.png'), png);
+    const metricsMs = performance.now() - metricsStart;
     for (const [kind, png] of Object.entries(images))
       await writeFile(join(directory, name + '-' + kind + '.png'), Buffer.from(png.split(',')[1], 'base64'));
     const completed = statuses
@@ -61,6 +59,8 @@ export async function runRealUpscaleCase(
       sourceWidth: width,
       sourceHeight: height,
       durationMs,
+      saveMs,
+      metricsMs,
       statuses,
       tileCount,
       provider,
@@ -75,6 +75,12 @@ export async function runRealUpscaleCase(
     assert.ok(metrics.maxAlphaError <= 1, 'Alpha follows expected interpolation');
     assert.ok(metrics.neural.mae <= 45 && metrics.neural.range > 40, 'Nondegenerate color fidelity sanity bound');
     assert.deepEqual(await resourceArtwork(page), before, 'Preview does not alter source document or history');
+    if (apply) {
+      const application = await verifyRealUpscaleApplication(page, before, exported, metrics);
+      await writeFile(join(directory, name + '-apply.json'), JSON.stringify(application, null, 2) + '\n');
+      console.log(JSON.stringify({ name, application }));
+      return { ...result, application };
+    }
     await page.locator('#upscaleClose').click();
     await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
     return result;
