@@ -77,6 +77,8 @@ const arch: Arch = {
       'mcpproxy 把 5 个服务器放在一个 stdio 服务器后面，每个会话有自己的数据文件夹。代理先搜索工具，再调用它。',
     Releases: 'check workflow 在 main 上通过后，发布 workflow 启动。两个 shell 脚本选出日期标签并写出说明。',
     'Feature queue': '每个会话在这台 PC 主文件夹里的看板上写一个占用文件。文件有重叠的会话会等待，然后再查一次。',
+    'Continuous improvement':
+      '每个任务先继续未完成的工作，再检查无人负责的拉取请求和未实现的规格要求，最后审核已完成功能。任务轮换仓库，更新 main，检查最新改动，并验证测试和发布。未经验证的工作保持开放。',
   },
 };
 
