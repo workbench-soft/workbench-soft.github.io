@@ -19,6 +19,12 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-06 Contextual continuation in the private tools catalog
+
+- **Why** Pinatel now continues the requested task with relevant quality criteria and supports marked recurring cycles. The private app description still describes literal Continue.
+- **Changes** update `apps/private/src/apps/chatgpt-auto-continue.ts` in all nine locales. Explain that scheduled cycles can resume in the same chat after verified new work, with existing stop and service limits intact. Do not publish private conversation identifiers.
+- **Checks** verify the translated catalog and site build; publish through the existing gated site process.
+
 ### 2026-12-06 Continuous improvement in the studio catalog
 
 - **Why** describe the eight scheduled audit directions and the delivery priorities without publishing private findings or identifiers.
