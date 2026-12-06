@@ -5,8 +5,11 @@ import { realUpscaleFixture } from './paint-browser-upscale-real-fixture.mjs';
 import { measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
 
-export async function runRealUpscaleCase(page, { model, scale, photo, name, directory }) {
-  const reference = await realUpscaleFixture(page, photo, name);
+export async function runRealUpscaleCase(
+  page,
+  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false },
+) {
+  const reference = await realUpscaleFixture(page, photo, name, { width, height });
   const before = await resourceArtwork(page);
   await page.locator('#upscale').click();
   await page.locator('#upscaleModel').selectOption(model);
@@ -30,11 +33,28 @@ export async function runRealUpscaleCase(page, { model, scale, photo, name, dire
     const statuses = await page.evaluate(() => window.paintRealUpscaleStatuses);
     for (const [kind, png] of Object.entries(images))
       await writeFile(join(directory, name + '-' + kind + '.png'), Buffer.from(png.split(',')[1], 'base64'));
-    const result = { name, model, scale, durationMs, statuses, ...metrics };
+    const completed = statuses
+      .map((status) => /^(GPU|CPU) · tile (\d+) \/ (\d+)$/.exec(status))
+      .findLast((match) => match && Number(match[2]) === Number(match[3]));
+    const tileCount = completed ? Number(completed[3]) : null;
+    const provider = completed?.[1] ?? null;
+    const result = {
+      name,
+      model,
+      scale,
+      sourceWidth: width,
+      sourceHeight: height,
+      durationMs,
+      statuses,
+      tileCount,
+      provider,
+      ...metrics,
+    };
     await writeFile(join(directory, name + '.json'), JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify(result));
-    assert.equal(metrics.width, 64 * scale);
-    assert.equal(metrics.height, 48 * scale);
+    assert.equal(metrics.width, width * scale);
+    assert.equal(metrics.height, height * scale);
+    if (tiled) assert.ok(tileCount !== null && tileCount > 1, 'Actual model must complete multiple tiles');
     assert.ok(metrics.maxAlphaError <= 1, 'Alpha follows expected interpolation');
     assert.ok(metrics.neural.mae <= 45 && metrics.neural.range > 40, 'Nondegenerate color fidelity sanity bound');
     assert.deepEqual(await resourceArtwork(page), before, 'Preview does not alter source document or history');
