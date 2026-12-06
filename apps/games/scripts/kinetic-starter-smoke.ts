@@ -9,8 +9,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
   const page = await context.newPage();
   const watch = watchPositions(page);
   const errors: string[] = [];
-  const partOption = (label: string) =>
-    page.locator('#part-picker option').filter({ hasText: label });
+  const partOptions = page.locator('#part-picker option');
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
@@ -25,10 +24,8 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#starter-action').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await hint.waitFor({ state: 'detached' });
-    await until(
-      () => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5,
-      'Ball rolls down the sample ramp',
-    );
+    const ballMoved = () => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5;
+    await until(ballMoved, 'Ball rolls down the sample ramp');
     await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
@@ -44,19 +41,17 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('[data-kind="ball"]').click();
     await page.locator('#quick-place').click();
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-    await partOption('Brass ball').waitFor({ state: 'attached' });
+    await partOptions.filter({ hasText: 'Brass ball' }).waitFor({ state: 'attached' });
     await page.locator('[data-kind="ramp"]').click();
     await page.locator('#quick-place').click();
-    await partOption('Ramp').waitFor({ state: 'attached' });
+    await partOptions.filter({ hasText: 'Ramp' }).waitFor({ state: 'attached' });
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     await page.locator('#play').click();
     await page.waitForFunction(canPause);
     assert.deepEqual(errors, []);
   } catch (error) {
-    console.error(
-      'Starter workshop state:',
-      await page.locator('#mode, #notice, #starter-hint-reason').allTextContents(),
-    );
+    const state = await page.locator('#mode, #notice, #starter-hint-reason').allTextContents();
+    console.error('Starter workshop state:', state);
     throw error;
   } finally {
     watch.stop();
