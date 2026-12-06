@@ -19,6 +19,13 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-06 Continuous improvement in the Agent Skills project
+
+- **Why** describe the studio's scheduled, specialized software improvement process without exposing internal operational information.
+- **Content** add Continuous improvement to the existing Agent Skills private project panel in all nine locales, covering eight directions, rotating repositories, fresh-main reconciliation and verified release.
+- **Architecture** use the same feature key in all nine architecture records. The description distinguishes merge safeguards from guaranteed production acceptance.
+- **Checks** catalog shape, architecture feature parity, formatting, type checks, build and live deployment verification.
+
 ### 2026-12-05 Agent context in the existing studio projects
 
 - **Why** the shared instruction setup adds context discovery and an Archon task. The existing project descriptions need the same scope.
