@@ -56,15 +56,21 @@ for (let i = 0; i < 5; i++) {
   after.push(next.ms);
 }
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
-console.log(JSON.stringify({
-  node: process.version,
-  cpu: cpus()[0]?.model,
-  dimensions: [w, h],
-  selectedPixels: 640000,
-  beforeMs: before,
-  afterMs: after,
-  medianBeforeMs: median(before),
-  medianAfterMs: median(after),
-  avoidedInitialSolverBytes: w * h * 17,
-  exact: true,
-}, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      node: process.version,
+      cpu: cpus()[0]?.model,
+      dimensions: [w, h],
+      selectedPixels: 640000,
+      beforeMs: before,
+      afterMs: after,
+      medianBeforeMs: median(before),
+      medianAfterMs: median(after),
+      avoidedInitialSolverBytes: w * h * 17,
+      exact: true,
+    },
+    null,
+    2,
+  ),
+);
