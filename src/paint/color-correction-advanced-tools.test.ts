@@ -6,7 +6,11 @@ import { renderColorCorrection } from './engine/color-correction-raster';
 
 describe('P25 advanced rendering tools', () => {
   it('interpolates curves exactly at and between control points', () => {
-    const points = [{ x: 0, y: 0 }, { x: 0.5, y: 0.8 }, { x: 1, y: 1 }];
+    const points = [
+      { x: 0, y: 0 },
+      { x: 0.5, y: 0.8 },
+      { x: 1, y: 1 },
+    ];
     expect(evaluateCurve(points, 0.5)).toBe(0.8);
     expect(evaluateCurve(points, 0.25)).toBeCloseTo(0.4);
     expect(evaluateCurve(points, 0.75)).toBeCloseTo(0.9);
@@ -23,12 +27,18 @@ describe('P25 advanced rendering tools', () => {
 
   it('applies master and individual channels without altering untouched channels or alpha', () => {
     const recipe = defaultAdvancedCorrection();
-    recipe.advanced.curves.red = [{ x: 0, y: 0 }, { x: 1, y: 0.4 }];
+    recipe.advanced.curves.red = [
+      { x: 0, y: 0 },
+      { x: 1, y: 0.4 },
+    ];
     const source = Uint8ClampedArray.from([170, 170, 170, 200]);
     const result = renderColorCorrection(source, recipe);
     expect(result[0]).toBeLessThan(170);
     expect(result.slice(1)).toEqual(source.slice(1));
-    recipe.advanced.curves.master = [{ x: 0, y: 0 }, { x: 1, y: 0.5 }];
+    recipe.advanced.curves.master = [
+      { x: 0, y: 0 },
+      { x: 1, y: 0.5 },
+    ];
     expect(renderColorCorrection(source, recipe)[1]).toBeLessThan(170);
   });
 

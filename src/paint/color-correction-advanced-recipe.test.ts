@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { defaultCorrection } from './engine/color-correction-schema';
-import { defaultAdvancedCorrection, upgradeCorrection, validateCorrectionRecipe } from './engine/color-correction-recipe';
+import {
+  defaultAdvancedCorrection,
+  upgradeCorrection,
+  validateCorrectionRecipe,
+} from './engine/color-correction-recipe';
 import { renderColorCorrection } from './engine/color-correction-raster';
 import { createColorCorrectionDraft } from './engine/color-correction-draft';
 

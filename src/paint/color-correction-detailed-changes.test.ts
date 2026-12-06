@@ -17,7 +17,12 @@ describe('P25 complete parameter transparency', () => {
     expect(changes).toContainEqual({ kind: 'number', key: 'levels.gamma', from: 1, to: 2, delta: 1 });
     expect(changes).toContainEqual({ kind: 'number', key: 'mixer.red.hue', from: 0, to: -20, delta: -20 });
     const curve = changes.find((change) => change.kind === 'curve');
-    expect(curve).toEqual({ kind: 'curve', key: 'curves.master', from: before.advanced.curves.master, to: after.advanced.curves.master });
+    expect(curve).toEqual({
+      kind: 'curve',
+      key: 'curves.master',
+      from: before.advanced.curves.master,
+      to: after.advanced.curves.master,
+    });
     expect(detailedCorrectionChanges(after, after)).toEqual([]);
   });
 

@@ -51,7 +51,9 @@ export function createColorCorrectionDraft(
       assertCurrent(actualRevision);
       const before = draft;
       const result = proposeAutoCorrection(original, basicCorrection(before), locked, coverage);
-      draft = validateCorrectionRecipe(draft.version === 2 ? { ...draft, values: result.proposed.values } : result.proposed);
+      draft = validateCorrectionRecipe(
+        draft.version === 2 ? { ...draft, values: result.proposed.values } : result.proposed,
+      );
       return {
         ...result,
         proposed: validateCorrectionRecipe(draft),

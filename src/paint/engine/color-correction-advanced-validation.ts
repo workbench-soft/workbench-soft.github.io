@@ -53,11 +53,7 @@ function hsl(value: unknown, wheel: boolean): HslAdjustment {
   };
 }
 
-function mapFields<K extends string, T>(
-  value: unknown,
-  keys: readonly K[],
-  parse: (item: unknown) => T,
-): Record<K, T> {
+function mapFields<K extends string, T>(value: unknown, keys: readonly K[], parse: (item: unknown) => T): Record<K, T> {
   const fields = record(value, keys);
   const result = {} as Record<K, T>;
   for (const key of keys) result[key] = parse(fields[key]);
