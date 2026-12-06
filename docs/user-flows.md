@@ -180,3 +180,10 @@ flowchart LR
   page --> group["Join the Google Group"] --> join["Join the test"] --> install["Install"] --> keep["Keep 14 days"]
   join -->|App not available| later["Try again in a few days"]
 ```
+
+## Read about continuous improvement
+
+1. Open the Agent Skills private project in Internal studio tools.
+2. Read Continuous improvement to see the eight areas.
+3. Expand the feature to read the priority order, repository rotation, current-main synchronization and release verification.
+4. Switch languages to read the same information in another supported locale.

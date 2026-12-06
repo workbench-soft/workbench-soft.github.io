@@ -26,6 +26,12 @@ Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progre
 
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
+## Continuous improvement
+
+The Agent Skills private project panel describes eight scheduled audit areas: design and usability, accessibility, performance, builds, architecture, reliability, security and quality. The expanded feature explains repository rotation, branch synchronization and release verification in all nine languages. Unclaimed open PRs come first, then missing specification requirements, then audits of completed features. It documents the process; the public site does not execute tasks or expose private findings.
+
+Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
+
 ## Engineering
 
 - **What it does** shows how the studio builds software: live numbers about the code, a card per topic (code, tests, specs, docs, coding agents, tools) and the stack table.

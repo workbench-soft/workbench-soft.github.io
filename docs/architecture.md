@@ -201,3 +201,9 @@ Each choice below names what the repo picked, what it costs and what lost. The m
 - **Rejected**
   - **A headless CMS** the site calls no outside service for its content at run time.
 - **Cost to undo** low. The data sits in 2 files.
+
+## Continuous improvement project documentation
+
+The existing Agent Skills private project catalog lists the eight audit areas. Its nine architecture records share the English feature key `Continuous improvement`, with localized explanatory text. The site renders this documentation; scheduling and repository operations run outside the site.
+
+The workflow prioritizes unclaimed PRs, then missing specification requirements, then completed-feature audits. It preserves active work and reconciles each branch with current main before guarded merge.
