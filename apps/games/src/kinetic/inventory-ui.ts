@@ -7,6 +7,7 @@ import { chooseLevel } from './actions.ts';
 import { placementEditReason } from './placement-readiness.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { starterUsesBasics } from './starter-hint.ts';
+import { repeatPlacement, setRepeatPlacement } from './placement-mode.ts';
 import type { EditorState } from './state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -23,13 +24,20 @@ export function refreshInventory(s: EditorState) {
   if (!onSelect) return;
   const rows = libraryRows(s.design.parts, s.level);
   const reason = reasonFor(s);
-  const key = JSON.stringify([rows, reason, s.placement, s.level]);
+  const repeat = repeatPlacement(s);
+  const key = JSON.stringify([rows, reason, s.placement, s.level, repeat]);
   if (rendered.get(s) === key) return;
   render(
     h(PartsGrid, {
       room: s.room,
       sandbox: s.level === -1,
       preferBasics: starterUsesBasics(s),
+      repeat,
+      onRepeat: (value) => {
+        if (s.level !== -1) return;
+        setRepeatPlacement(s, value);
+        refreshInventory(s);
+      },
       rows,
       canEdit: !reason,
       reason,

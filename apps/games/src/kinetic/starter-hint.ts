@@ -8,6 +8,7 @@ import { placementEditReason } from './placement-readiness.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { starterHintModel, type StarterChoice } from './starter-hint-model.ts';
 import type { transportModel } from './transport-model.ts';
+import { setRepeatPlacement } from './placement-mode.ts';
 
 const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
 
@@ -23,6 +24,7 @@ export function bindStarterHint(s: EditorState) {
   if (!example || !privateRoom(s.room)) return;
   history.replaceState(null, '', location.pathname + location.search);
   active.set(s, { example, key: '' });
+  if (example === 'blank') setRepeatPlacement(s, false);
 }
 
 export function updateStarterHint(s: EditorState, transport: ReturnType<typeof transportModel>, run: () => void) {

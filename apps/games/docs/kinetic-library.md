@@ -19,7 +19,10 @@ ball and ramp first. Select Show all parts to reveal the entire catalogue in
 one action. Typing a search in Basic parts automatically switches to All parts,
 so advanced parts are never silently excluded by the starter collection.
 Basic parts can be selected in any free workshop. Mission and lesson
-collections keep their existing restrictions and behavior.
+collections keep their existing restrictions and behavior. A newly chosen
+blank workshop places one part at a time, then selects it for moving.
+Use Keep adding the same type for repeated placement; existing workshops
+and lessons default to repeat. This preference is local to the editor session.
 
 Filters are local to the current editor and do not change the shared
 blueprint, selected placement tool or the inventory. The server continues

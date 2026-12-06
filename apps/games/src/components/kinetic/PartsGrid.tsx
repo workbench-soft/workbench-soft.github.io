@@ -5,6 +5,7 @@ import { PartTile } from './PartTile.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
 import { LessonPartsNotice } from './LessonPartsNotice.tsx';
 import { BasicPartsNotice } from './BasicPartsNotice.tsx';
+import { RepeatPlacement } from './RepeatPlacement.tsx';
 import { collectionOrder, collectionKinds, collectionEmpty } from '../../kinetic/basic-parts.ts';
 import { useLessonLibrary } from '../../kinetic/use-lesson-library.ts';
 import { usePartPreferences } from '../../kinetic/use-part-preferences.ts';
@@ -13,6 +14,8 @@ type Props = {
   room: string;
   sandbox?: boolean;
   preferBasics?: boolean;
+  repeat?: boolean;
+  onRepeat?: (repeat: boolean) => void;
   rows: LibraryRow[];
   selected: Kind | null;
   canEdit: boolean;
@@ -46,6 +49,9 @@ export function PartsGrid(props: Props) {
       <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />
       {sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
+      )}
+      {sandbox && !guided && props.onRepeat && (
+        <RepeatPlacement repeat={props.repeat ?? true} onChange={props.onRepeat} />
       )}
       <LibraryFilters
         filter={filter}
