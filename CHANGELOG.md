@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Paint Inpaint** releases its own shared-edit reservation on Cancel even while loading the repair module; late cleanup cannot cancel a subsequent edit.
+
 - **Kinetic starter workshops** wait for actual simulation readiness before
   enabling Run, keep guidance until the room confirms motion, and provide a
   direct Add parts action for blank workshops.

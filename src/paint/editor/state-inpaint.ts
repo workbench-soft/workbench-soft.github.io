@@ -7,6 +7,7 @@ class InpaintState {
   nativeAiEvents!: AbortController;
   aiDialog!: EditorInpaintDialog;
   aiRequest!: AbortController | null;
+  aiRelease: (() => void) | null = null;
   aiFloating!: boolean;
   aiStatusRequest!: AbortController | null;
   aiFormState!: EditorInpaintForm;
