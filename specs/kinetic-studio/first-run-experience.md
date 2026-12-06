@@ -32,3 +32,10 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Changes** Add clear mode cards, independent example workshops and contextual next steps using the existing tutorial dialog.
 - **Steps** Land this spec first, add examples and launcher, integrate the chooser, add styles and regression tests.
 - **Docs** Update Games feature documentation and the Kinetic tutorial guide.
+
+### 2026-12-06 Context after opening an example
+
+- **Why** An editable example alone can still leave a novice unsure what to do.
+- **Changes** Show a one-time contextual hint in the new example workshop with the mechanism's name, parts and an accessible Run action. The blank workshop shows its first editing step.
+- **Safety** The hint is linked only to a short non-sensitive URL hash, cleared on load. It must not appear in invitations or saved project routes. It must not start simulation until the existing Run control is enabled.
+- **Checks** Verify sample hash parsing, fresh-room-only display, initial focus and disabled Run handling.
