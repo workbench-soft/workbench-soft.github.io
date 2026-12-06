@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/recovery-startup.ts. Do not edit directly.
 export async function initializeRecovery(ports) {
+  const generation = ports.generation();
   try {
     ports.setEnabled(ports.preference() !== 'off');
   } catch {}
@@ -16,7 +17,8 @@ export async function initializeRecovery(ports) {
       previousId = ports.previousId();
     } catch {}
     const { hasOriginal, busy } = ports.state();
-    if (previousId && !hasOriginal && !busy && ports.hasRecent(previousId)) await ports.openRecent(previousId);
+    if (generation === ports.generation() && previousId && !hasOriginal && !busy && ports.hasRecent(previousId))
+      await ports.openRecent(previousId);
     if (!ports.state().hasOriginal)
       ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
     ports.schedule();

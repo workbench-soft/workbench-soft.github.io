@@ -53,6 +53,7 @@ export function createSmartSelectionSession(ports) {
         event.preventDefault();
         failed(event.message || 'Could not load the local AI model.');
       };
+      worker.onmessageerror = () => failed('Could not read the recognition result.');
       worker.onmessage = ({ data }) =>
         dispatchSmartReply(data, id, valid(), pw, ph, {
           progress(message) {

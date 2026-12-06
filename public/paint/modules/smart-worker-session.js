@@ -24,6 +24,7 @@ export function createSmartWorkerSession(createWorker) {
       if (!previous) return;
       previous.onmessage = null;
       previous.onerror = null;
+      previous.onmessageerror = null;
       previous.terminate();
     },
   };
