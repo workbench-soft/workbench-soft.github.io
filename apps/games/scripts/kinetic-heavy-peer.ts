@@ -68,7 +68,8 @@ export async function openSoakSockets(page: Page, endpoint: string, participant:
 }
 
 export async function waitSoakPhase(page: Page, expectedPhase: string) {
-  await page.waitForFunction(
+  try {
+    await page.waitForFunction(
     (phase) => {
       const peers = (window as SoakWindow).kineticSoak ?? [];
       return (
@@ -77,7 +78,15 @@ export async function waitSoakPhase(page: Page, expectedPhase: string) {
     },
     expectedPhase,
     { timeout: 15000, polling: 50 },
-  );
+    );
+  } catch (error) {
+    const peers = await page.evaluate(() =>
+      (window as SoakWindow).kineticSoak?.map(({ phase, parts, count, failure, runId }) => ({
+        phase, parts, count, failure, runId,
+      })),
+    );
+    throw new Error(`Expected ${expectedPhase} in both soak sockets: ${JSON.stringify(peers)}`, { cause: error });
+  }
   const result = await page.evaluate(() => (window as SoakWindow).kineticSoak!.map((p) => p.failure ?? null));
   assert.deepEqual(result, [null, null]);
 }
