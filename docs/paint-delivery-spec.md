@@ -191,6 +191,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P08 — AI Inpainting and Gemini (P1; partial, actual provider unverified)
 
+- [Uniform-background repair](paint-inpaint-uniform.md) uses the exact constant-color fast path before allocating the iterative solver. Direct tests cover transparent/opaque backgrounds, maximum worker region and unchanged fallbacks. This is a P08/P20 optimization, not complete inference or user-workflow acceptance.
+
 - P08.1: Local repair and online prompt-driven inpaint; integrate the authorized existing Song Catalog/Aspiration Style Gemini account pool for local/private use. Reuse its account connection/disconnection and permitted rotation/failover, respect provider quotas and terms; no credentials in source or browser bundles, no public exposure of private accounts. Public/local modes must have a safe supported fallback.
 - P08.2: Editable mask, floating prompt panel, mask changes while open, preview, apply, feather/blend, undo, progress, cancellation, stale-response protection and clear unavailable/error states.
 - P08.3: Verify real inference on representative images and mask boundaries, worker responsiveness and cancellation; prevent late AI results overwriting newer edits. Coordinate shared immutable patches and base revision checks with P16.

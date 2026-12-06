@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Paint local repair** skips the iterative solver for exactly uniform
+  surroundings, including transparent backgrounds, while retaining the
+  existing feathering, error paths and texture fallback.
+
 - **Paint live color preview** renders changed comparison frames in a local
   worker, coalesces superseded adjustments, and uses transferred pixel buffers
   for instant before/after split movement. The CPU fallback retains identical
