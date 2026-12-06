@@ -43,7 +43,7 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
       setEnabledState(value);
     },
     comparison,
-    dirty: changes.length > 0 || enabled !== initialEnabled,
+    dirty: changes.length > 0 || enabled !== initialEnabled || session.forceDirty,
     changes,
     locked,
     auto,

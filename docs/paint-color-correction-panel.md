@@ -42,3 +42,13 @@ accessibility checks remain required after the editor port is connected.
 The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
 and white-balance picking. Next: selection and composition targets, shared collaboration and measured
 reference-device and real-image quality acceptance.
+
+### P25.6 ordered corrections
+
+The panel now provides a labeled record selector and direct Add, Duplicate,
+Move up/down and Remove actions. Controls preserve a pending manual draft;
+switching to another record is disabled until changes are committed or
+canceled. Every operation re-renders the original layer non-destructively and
+adds one undoable history step. Earlier enabled records affect the selected
+record's source preview; the full-size renderer applies the entire ordered
+stack. The implementation remains local-only, with shared editing gated.

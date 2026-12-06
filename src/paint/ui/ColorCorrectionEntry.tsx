@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import type { ColorCorrectionPanel } from './ColorCorrectionPanel';
 import { correctionCopy } from './color-correction-copy';
-import type { ColorCorrectionEditorPort, ColorCorrectionPanelSession } from './color-correction-panel-types';
+import type {
+  CorrectionOpenOptions, ColorCorrectionEditorPort, ColorCorrectionPanelSession,
+} from './color-correction-panel-types';
 
 export function ColorCorrectionEntry() {
   const copy = correctionCopy(navigator.language);
   const [port, setPort] = useState<ColorCorrectionEditorPort>();
   const [Panel, setPanel] = useState<typeof ColorCorrectionPanel>();
   const [session, setSession] = useState<ColorCorrectionPanelSession>();
+  const [generation, setGeneration] = useState(0);
   const [loading, setLoading] = useState(false);
   const [reason, setReason] = useState('');
   const button = useRef<HTMLButtonElement>(null);
@@ -22,7 +25,7 @@ export function ColorCorrectionEntry() {
       stop();
     };
   }, []);
-  async function open() {
+  async function open(options?: CorrectionOpenOptions) {
     if (!port || pending.current) return;
     pending.current = true;
     setReason('');
@@ -30,12 +33,15 @@ export function ColorCorrectionEntry() {
     try {
       const View = Panel ?? (await import('./ColorCorrectionPanel')).ColorCorrectionPanel;
       if (!mounted.current) return;
-      const result = port.open(navigator.language);
+      const result = await port.open(navigator.language, options);
+      if (!mounted.current) return;
       if (!result.ok) {
         setReason(copy[result.reason]);
         return;
       }
+      session?.cancel();
       setPanel(() => View);
+      setGeneration((value) => value + 1);
       setSession(result.session);
     } catch {
       if (mounted.current) setReason(copy.previewError);
@@ -55,7 +61,8 @@ export function ColorCorrectionEntry() {
       </button>
       {loading && <p role="status">{copy.loading}</p>}
       {reason && <p role="status">{reason}</p>}
-      {Panel && session && <Panel session={session} onClose={close} />}
+      {Panel && session && <Panel key={generation} session={session} onClose={close}
+        onOpenRecord={(options) => void open(options)} />}
     </section>
   );
 }

@@ -37,3 +37,14 @@ Status: implementation and acceptance in progress. This feature extends the mand
   new user interaction; verify real browser behavior and deployed main after merge.
 - The implementation MUST keep changed TypeScript files under 100 physical lines,
   add all interface strings in nine languages, and keep generated bundles in sync.
+
+## Editor wiring checkpoint (2026-12-06)
+
+The editor SHOULD expose each stored record through a keyboard-labeled choice.
+It MUST use a new bounded preview containing preceding enabled records and
+MUST prohibit silently discarding an unsaved draft while switching records.
+Add, duplicate, remove and reordering MUST be separate Undo transactions;
+non-neutral recipes MUST remain removable without raster baking. The active
+selection MUST stay blocked for already corrected layers until explicit
+mask-target behavior is specified. Browser evidence MUST include disabled,
+masked, undo/redo and save/reopen cases before marking this work verified.

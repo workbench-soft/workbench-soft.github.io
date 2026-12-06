@@ -6,16 +6,28 @@ import { activeLayer } from './document-state.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureSelectionCorrectionMask } from './color-correction-selection.js';
 import { correctionMaskPreview } from '../engine/color-correction-mask-preview.js';
-import { correctionRecords } from '../engine/color-correction-stack-ops.js';
+import { correctionRecords, hasEnabledCorrection } from '../engine/color-correction-stack-ops.js';
+import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
+import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
+import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.js';
 
-export function captureCorrectionTarget() {
+export async function captureCorrectionTarget(options: CorrectionOpenOptions = {}) {
   const layer = activeLayer();
   const revision = model.documentRevisions.revision;
   const generation = model.documentRevisions.generation;
   const rasterVersion = input.smartImageVersion;
   const selectionVersion = input.selectionVersion;
   const selected = input.selected;
-  const mask = selected ? captureSelectionCorrectionMask() : correctionRecords(layer.colorCorrection).at(-1)?.mask;
+  const records = correctionRecords(layer.colorCorrection);
+  const mode = options.mode ?? 'edit';
+  const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
+  const originalIndex = options.index ?? records.length - 1;
+  if (!Number.isSafeInteger(index) || index < 0 || index > records.length ||
+      (mode === 'edit' && index === records.length && records.length > 0) ||
+      (mode === 'duplicate' && (!Number.isSafeInteger(originalIndex) || originalIndex < 0 ||
+        originalIndex >= records.length))) throw new RangeError('Unknown correction record.');
+  const current = mode === 'duplicate' ? records[originalIndex] : records[index];
+  const mask = selected ? captureSelectionCorrectionMask() : current?.mask;
   const source = layer.canvas;
   const scale = Math.min(1, 512 / Math.max(source.width, source.height));
   const preview = makeCanvas();
@@ -24,8 +36,7 @@ export function captureCorrectionTarget() {
   const ctx = context2D(preview, { willReadFrequently: true });
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, 0, 0, preview.width, preview.height);
-  const pixels = ctx.getImageData(0, 0, preview.width, preview.height).data;
-  const coverage = mask ? correctionMaskPreview(mask, source, preview) : undefined;
+  let pixels = ctx.getImageData(0, 0, preview.width, preview.height).data;
   function assertCurrent() {
     if (
       correctionUnavailable() ||
@@ -40,9 +51,18 @@ export function captureCorrectionTarget() {
     )
       throw new Error('Correction target changed.');
   }
+  const preceding = records.slice(0, index);
+  if (preceding.some((record) => record.enabled) && hasEnabledCorrection(layer.colorCorrection)) {
+    await loadCorrectionRenderer();
+    assertCurrent();
+    pixels = currentCorrectionRenderer().renderCorrectionRecordPreview(pixels, preview, source, preceding);
+  }
+  const coverage = mask ? correctionMaskPreview(mask, source, preview) : undefined;
+  assertCurrent();
   return {
-    layer,
-    mask,
+    layer, mask, index, count: records.length, mode, forceDirty: mode === 'duplicate',
+    initial: current?.recipe ?? defaultAdvancedCorrection(),
+    enabled: current?.enabled ?? true,
     targetKind: mask ? ('selection' as const) : ('layer' as const),
     preview: { pixels, width: preview.width, height: preview.height, ...(coverage ? { mask: coverage } : {}) },
     assertCurrent,
