@@ -16,7 +16,11 @@ type Size = { width: number; height: number };
 export const correctionTilePixels = 65_536;
 export { renderCorrectionRecordPreview };
 export { correctionMaskPreview } from './color-correction-mask-preview.js';
-export { upsertCorrectionRecord, removeCorrectionRecord, reorderCorrectionRecord } from './color-correction-stack-ops.js';
+export {
+  upsertCorrectionRecord,
+  removeCorrectionRecord,
+  reorderCorrectionRecord,
+} from './color-correction-stack-ops.js';
 
 export function correctionRegion(size: Size, region: DirtyRegion | null): DirtyRegion {
   if (!region) return { x: 0, y: 0, w: size.width, h: size.height };
