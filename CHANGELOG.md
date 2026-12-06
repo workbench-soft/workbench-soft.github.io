@@ -6,6 +6,8 @@
   blocks, exposes Free workshop in the parts library, and offers direct centre
   placement from the panel rail without opening Inspector.
 
+- **Paint Inpaint** previews the selected region before applying a repair; cancellation leaves the artwork untouched and stale results cannot overwrite newer edits.
+
 - **Kinetic load verification** exercises a maximum-size dynamic sandbox with
   twelve real sockets across six authenticated participants, checking ordered
   delivery and frame bandwidth without relaxing admission limits.
