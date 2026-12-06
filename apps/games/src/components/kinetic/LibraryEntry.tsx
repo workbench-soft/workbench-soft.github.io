@@ -15,9 +15,9 @@ export function LibraryEntry({ limited, reason, onFreeWorkshop }: Props) {
           </button>
         </>
       )}
-      <p id="library-edit-reason" role="status" lang="en" hidden={!reason}>
+      <output id="library-edit-reason" lang="en" hidden={!reason}>
         {reason}
-      </p>
+      </output>
     </section>
   );
 }
