@@ -4,7 +4,7 @@ import { model } from './state-model.js';
 import { input } from './state-input.js';
 import { activeLayer } from './document-state.js';
 import { correctionUnavailable } from './color-correction-availability.js';
-import { captureSelectionCorrectionMask } from './color-correction-selection.js';
+import { surfaces } from './state-surfaces.js';
 import { correctionRecords } from '../engine/color-correction-stack-ops.js';
 import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
@@ -31,7 +31,7 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   )
     throw new RangeError('Unknown correction record.');
   const current = mode === 'duplicate' ? records[originalIndex] : records[index];
-  const mask = selected ? captureSelectionCorrectionMask() : current?.mask;
+  let mask = current?.mask;
   const source = layer.canvas;
   const scale = Math.min(1, 512 / Math.max(source.width, source.height));
   const preview = makeCanvas();
@@ -54,6 +54,13 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
       activeLayer().canvas !== source
     )
       throw new Error('Correction target changed.');
+  }
+  if (selected) {
+    await loadCorrectionRenderer();
+    assertCurrent();
+    const bounds = input.selectionBounds;
+    if (!bounds) throw new Error('Correction selection disappeared.');
+    mask = currentCorrectionRenderer().captureCorrectionSelectionAlpha(surfaces.mc, bounds, surfaces.mask);
   }
   const preceding = records.slice(0, index);
   const earlierEnabled = preceding.some((record) => record.enabled);

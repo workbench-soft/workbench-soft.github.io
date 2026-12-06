@@ -78,3 +78,11 @@ the same optional correction renderer. Source canvases remain untouched;
 Apply still checks the document revision before every tile, while rendering
 and before the single Undo transaction. The 65,536-pixel tile budget and
 startup gzip limit remain enforced, with no additional network module.
+
+## Lazy selection capture
+
+Converting a feathered live selection to the persistent alpha-mask record also
+runs in the existing same-origin optional color renderer, instead of loading
+base64 encoders on normal editor startup. A selection is revalidated after
+asynchronous module loading, and its exact antialias coverage is retained.
+This adds no network request to an ordinary uncorrected document.
