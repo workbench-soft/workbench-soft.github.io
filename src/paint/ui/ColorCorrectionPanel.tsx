@@ -4,7 +4,7 @@ import { correctionCopy } from './color-correction-copy';
 import type { ColorCorrectionPanelSession } from './color-correction-panel-types';
 import { useColorCorrectionPanel } from './use-color-correction-panel';
 import { CorrectionPanelControls } from './CorrectionPanelControls';
-import { CorrectionPreview } from './CorrectionPreview';
+import { CorrectionAnalysisColumn } from './CorrectionAnalysisColumn';
 
 export function ColorCorrectionPanel({
   session,
@@ -68,13 +68,7 @@ export function ColorCorrectionPanel({
                 gap: 16,
               }}
             >
-              <CorrectionPreview
-                source={model.source}
-                settings={model.settings}
-                enabled={model.enabled}
-                comparison={model.comparison}
-                copy={copy}
-              />
+              <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>

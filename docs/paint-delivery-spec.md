@@ -317,6 +317,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+The next local UI slice MUST expose preview-resolution luma/RGB histograms, waveform, RGB parade, vectorscope and coverage-weighted clipping metrics, with an explicit before/after source selector. It MUST calculate only while the scope section is open, coalesce superseded jobs in a disposable local worker, and use the same deterministic CPU renderer as the preview with a bounded fallback. The neutral-gray eyedropper MUST accept pointer/touch sampling and zero-based keyboard coordinates, reject unusable samples, and update only the existing temperature/tint draft controls. These controls MUST NOT commit until Apply. Actual device latency, other target modes and collaboration remain separate acceptance gates.
+
 The [local layer integration](paint-color-correction-local.md) connects the correction panel to editable layer recipes, composite rendering, project format v2 and the local history/recovery contracts. Selection/composition targets, shared editing, scope UI, worker performance and independent acceptance remain open.
 
 The [React correction panel](paint-color-correction-panel.md) implements real draft-side basic and advanced controls, Auto deltas, split preview and nine-language labels. The editor-owned apply, persistence, history and sharing integration are still required before exposing the entry point.

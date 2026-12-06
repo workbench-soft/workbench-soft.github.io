@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Paint color correction analysis** adds local preview histograms, waveform,
+  RGB parade, vectorscope, clipping metrics and a keyboard/pointer neutral-gray
+  picker. Scope jobs coalesce off the interaction path and stop on close;
+  accepted white-balance samples update the existing editable draft controls.
+
 - **Runner enrollment runtime** uses compatible, fail-closed GitHub redirects
   and tests member sign-in and one-time token delivery in the actual Worker runtime.
 
