@@ -26,9 +26,13 @@ metadata version 2, while existing unmasked recipes remain version 1. Portable
 projects and recovery still use project version 2. Untrusted masks are checked
 for bounds, byte count and valid base64 before decoding. A per-mask weak cache
 avoids repeated full-mask decode across viewport tiles. The image source and
-alpha remain untouched. The editor does not yet capture active selections into
-this contract; the manual panel still blocks selection mode until that wiring
-and browser acceptance exist.
+alpha remain untouched. The editor now captures a selection on a previously uncorrected local layer,
+includes its feather coverage in masked Auto, scopes and previews, and applies
+the recipe non-destructively. Reopening a saved masked correction without an
+active selection edits the identical retained mask. Changes to the selection
+invalidate an open session; a new selection over an already corrected layer is
+blocked instead of silently replacing or stacking an existing record.
+Independent multi-device and photographic acceptance remain open.
 
 This slice supports a single non-destructive recipe per local active layer.
 Shared rooms are explicitly unsupported until their contracts are integrated.

@@ -33,6 +33,7 @@ export const ja = {
   previewWorking: 'プレビューを更新中…',
   preview: 'レイヤープレビュー',
   target: '対象',
+  selectionTarget: '選択範囲',
   addPoint: 'ポイントを追加',
   removePoint: 'ポイントを削除',
   point: 'ポイント',

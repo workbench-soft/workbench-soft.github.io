@@ -33,6 +33,7 @@ export const ru = {
   previewWorking: 'Обновляем предпросмотр…',
   preview: 'Предпросмотр слоя',
   target: 'Объект коррекции',
+  selectionTarget: 'Область выделения',
   addPoint: 'Добавить точку',
   removePoint: 'Удалить точку',
   point: 'Точка',
