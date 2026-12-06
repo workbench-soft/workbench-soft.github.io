@@ -13,14 +13,19 @@ export async function generateInpaint(): Promise<void> {
     form.preview.apply();
     return;
   }
-  if (form.busy || !allowSharedTool('inpaint') || !beginSharedEdit()) return;
+  if (form.busy || form.generateDisabled || !allowSharedTool('inpaint') || !beginSharedEdit()) return;
+  const release = shared.sharedDocumentEdits.captureCancellation();
+  inpaint.aiRelease = release;
   try {
     return await runInpaint<Layer, DocumentSnapshot>(
       { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
       { ...createInpaintCapturePorts(), ...createInpaintTargetPorts(), ...createInpaintResultPorts() },
     );
   } finally {
-    shared.sharedDocumentEdits.cancel();
-    shared.sharedEditor?.flush();
+    if (inpaint.aiRelease === release) {
+      inpaint.aiRelease = null;
+      release();
+      shared.sharedEditor?.flush();
+    } else release();
   }
 }

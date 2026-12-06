@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { drag, pixel } from './paint-browser-move.mjs';
 import { select, settled, snapshot, source, sameSource } from './paint-browser-versioned-utils.mjs';
+import { verifyCancelledInpaintLoad } from './paint-browser-versioned-inpaint-cancel.mjs';
 
 export async function verifyVersionedMaskedResult(owner, editor) {
   await select(owner, 'Pattern');
@@ -15,7 +16,7 @@ export async function verifyVersionedMaskedResult(owner, editor) {
   const operationCount = (await snapshot(owner)).operations.length;
   const localBefore = await owner.locator('#image').evaluate((canvas) => canvas.toDataURL());
   const peerBefore = await source(editor);
-  await dialog.locator('#aiGenerate').click();
+  await verifyCancelledInpaintLoad(owner, dialog, before, operationCount);
   await dialog.locator('#aiPreview').waitFor();
   assert.equal(await owner.locator('#image').evaluate((canvas) => canvas.toDataURL()), localBefore);
   assert.deepEqual(await source(editor), peerBefore, 'Preview does not change the peer source');
