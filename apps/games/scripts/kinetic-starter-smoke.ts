@@ -8,7 +8,8 @@ export async function starterSmoke(browser: Browser, origin: string) {
   const watch = watchPositions(page);
   const errors: string[] = [];
   const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
-  const partOption = (label: string) => page.locator('#part-picker option').filter({ hasText: label });
+  const partOption = (label: string) =>
+    page.locator('#part-picker option').filter({ hasText: label });
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
