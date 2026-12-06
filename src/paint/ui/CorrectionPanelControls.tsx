@@ -22,8 +22,10 @@ export function CorrectionPanelControls({
         {copy.enabled}
       </label>
       <button type="button" onClick={model.runAuto} style={{ fontWeight: 600, minHeight: 44 }}>
-        {copy.auto}
+        {model.autoBusy ? copy.cancelAuto : copy.auto}
       </button>
+      {model.autoBusy && <p role="status">{copy.autoWorking}</p>}
+      {model.autoCancelled && <p role="status">{copy.autoCancelled}</p>}
       {model.autoError && <p role="alert">{copy.autoError}</p>}
       {model.auto && (
         <div role="status">

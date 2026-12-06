@@ -21,11 +21,12 @@ export function ColorCorrectionPanel({
   const trigger = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   function cancel() {
     if (pending.current) return;
+    model.cancelAuto();
     session.cancel();
     onClose();
   }
   async function apply() {
-    if (pending.current) return;
+    if (pending.current || model.autoBusy) return;
     pending.current = true;
     setBusy(true);
     setError(false);
@@ -81,7 +82,7 @@ export function ColorCorrectionPanel({
             <button type="button" disabled={busy} onClick={cancel}>
               {copy.cancel}
             </button>
-            <button type="button" disabled={busy || !model.dirty} onClick={() => void apply()}>
+            <button type="button" disabled={busy || model.autoBusy || !model.dirty} onClick={() => void apply()}>
               {copy.apply}
             </button>
           </div>
