@@ -12,7 +12,6 @@ export function colorCorrectionChanges(previous: CorrectionSettings, next: Corre
 }
 
 export function correctionValueLabel(key: CorrectionKey, value: number) {
-  const precision = key === 'exposure' ? 1 : 0;
-  const rounded = value.toFixed(precision);
+  const rounded = key === 'exposure' && Number.isInteger(value) ? value.toFixed(1) : String(value);
   return (value > 0 ? '+' : '') + rounded + (key === 'exposure' ? ' EV' : '');
 }
