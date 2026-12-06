@@ -7,7 +7,7 @@ import type {
   HslAdjustment,
 } from './color-correction-advanced-types.js';
 import { validateAdvancedControls } from './color-correction-advanced-validation.js';
-import { defaultCorrection, validateCorrection } from './color-correction-schema.js';
+import { correctionFields, defaultCorrection, validateCorrection } from './color-correction-schema.js';
 import type { CorrectionSettings } from './color-correction-schema.js';
 
 function fields<K extends string, T>(keys: readonly K[], create: () => T): Record<K, T> {
@@ -44,12 +44,9 @@ export function basicCorrection(recipe: CorrectionRecipe): CorrectionSettings {
 export function validateCorrectionRecipe(value: unknown): CorrectionRecipe {
   if (!value || typeof value !== 'object' || !('version' in value) || value.version !== 2)
     return validateCorrection(value);
-  const prototype: unknown = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError('Invalid correction recipe.');
-  const fields = value as Record<string, unknown>;
-  const keys = ['version', 'strength', 'values', 'advanced'];
-  if (Object.keys(fields).length !== keys.length || keys.some((key) => !Object.hasOwn(fields, key)))
+  if (!correctionFields(value, ['version', 'strength', 'values', 'advanced']))
     throw new TypeError('Invalid advanced correction recipe.');
+  const fields = value;
   const basic = validateCorrection({ version: 1, strength: fields.strength, values: fields.values });
   return { ...basic, version: 2, advanced: validateAdvancedControls(fields.advanced) };
 }

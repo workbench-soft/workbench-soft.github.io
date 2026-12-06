@@ -77,4 +77,10 @@ export const zh = {
   zone: '色调范围',
   evReason: '调整曝光',
   autoError: '自动分析预览失败。仍可手动编辑。',
+  enabled: '启用校正',
+  busy: '请先完成当前操作。',
+  sharedUnsupported: '共享房间暂不支持色彩校正。',
+  selectionUnsupported: '取消选区以校正整个图层。',
+  lockedHidden: '请选择可见且未锁定的栅格图层。',
+  loading: '正在打开色彩校正…',
 } satisfies CorrectionCopy;

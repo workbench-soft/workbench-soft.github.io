@@ -77,4 +77,10 @@ export const fr = {
   zone: 'Plage tonale',
   evReason: 'Exposition ajustée',
   autoError: 'L’analyse automatique a échoué. Les réglages manuels restent disponibles.',
+  enabled: 'Activer la correction',
+  busy: 'Terminez d’abord l’opération en cours.',
+  sharedUnsupported: 'La correction des couleurs n’est pas encore disponible dans les salles partagées.',
+  selectionUnsupported: 'Désélectionnez pour corriger tout le calque.',
+  lockedHidden: 'Sélectionnez un calque raster visible et déverrouillé.',
+  loading: 'Ouverture de la correction des couleurs…',
 } satisfies CorrectionCopy;

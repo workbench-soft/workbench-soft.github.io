@@ -15,11 +15,11 @@ export function renderColorCorrection(
   const validated = validateCorrectionRecipe(settings);
   const basic = basicCorrection(validated);
   const advanced = validated.version === 2 ? compileAdvancedCorrection(validated.advanced) : undefined;
-  if (source.length % 4 || source.length / 4 > 8_000_000) throw new RangeError('Invalid source raster size.');
-  if (mask && mask.length !== source.length / 4) throw new RangeError('Mask dimensions do not match the raster.');
+  if (source.length % 4 || source.length / 4 > 8_000_000) throw new RangeError('Invalid correction raster.');
+  if (mask && mask.length !== source.length / 4) throw new RangeError('Invalid correction mask.');
   const result = output ?? new Uint8ClampedArray(source.length);
   if (result.length !== source.length || result.buffer === source.buffer || (mask && result.buffer === mask.buffer)) {
-    throw new RangeError('A separate, equal-size output buffer is required.');
+    throw new RangeError('Invalid correction output buffer.');
   }
   result.set(source);
   const neutral = isNeutralCorrection(basic);

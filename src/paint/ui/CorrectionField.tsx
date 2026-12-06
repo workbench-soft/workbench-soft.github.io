@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { CorrectionNumericInput } from './CorrectionNumericInput';
 import type { CorrectionCopy } from './color-correction-copy';
 
 type Props = {
@@ -33,15 +34,12 @@ export function CorrectionField({ label, value, min, max, step, copy, onChange, 
           onChange={(event) => update(event.currentTarget.valueAsNumber)}
           style={{ width: '100%', minWidth: 0 }}
         />
-        <input
-          aria-label={label + ' — ' + copy.value}
-          type="number"
+        <CorrectionNumericInput
+          label={label + ' — ' + copy.value}
           min={min}
           max={max}
-          step="any"
           value={value}
-          onChange={(event) => update(event.currentTarget.valueAsNumber)}
-          style={{ width: '100%', minWidth: 0 }}
+          onChange={update}
         />
       </div>
       {(onLock || onReset) && (

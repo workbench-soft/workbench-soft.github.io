@@ -2,42 +2,41 @@ import { useEffect, useRef, useState } from 'react';
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types';
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 import type { CorrectionCopy } from './color-correction-copy';
-import { renderPanelPreview } from './color-correction-panel-model';
+import { createCorrectionPreviewCache } from './color-correction-preview-cache';
 import { paintCorrectionPreview } from './color-correction-preview-paint';
 
 export function CorrectionPreview({
   source,
   settings,
+  enabled,
+  comparison,
   copy,
 }: {
   source: ColorScopeInput;
   settings: AdvancedCorrectionSettings;
+  enabled: boolean;
+  comparison: { settings: AdvancedCorrectionSettings; enabled: boolean };
   copy: CorrectionCopy;
 }) {
   const [split, setSplit] = useState(0);
   const [error, setError] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const cache = useRef<{
-    settings: AdvancedCorrectionSettings;
-    source: ColorScopeInput;
-    pixels: Uint8ClampedArray;
-  } | null>(null);
+  const [beforeCache] = useState(createCorrectionPreviewCache);
+  const [afterCache] = useState(createCorrectionPreviewCache);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (!canvas.current) return;
       try {
-        if (cache.current?.settings !== settings || cache.current.source !== source) {
-          const reuse = cache.current?.pixels.length === source.pixels.length ? cache.current.pixels : undefined;
-          cache.current = { settings, source, pixels: renderPanelPreview(source, settings, reuse) };
-        }
-        paintCorrectionPreview(canvas.current, source, cache.current.pixels, split);
+        const before = split > 0 ? beforeCache(source, comparison.settings, comparison.enabled) : source.pixels;
+        const after = split < 100 ? afterCache(source, settings, enabled) : source.pixels;
+        paintCorrectionPreview(canvas.current, source, before, after, split);
         setError(false);
       } catch {
         setError(true);
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [source, settings, split]);
+  }, [source, settings, enabled, comparison, split, beforeCache, afterCache]);
   return (
     <section aria-label={copy.preview} style={{ display: 'grid', gap: 8, minWidth: 0, alignContent: 'start' }}>
       <canvas

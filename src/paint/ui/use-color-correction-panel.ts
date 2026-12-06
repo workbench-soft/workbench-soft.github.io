@@ -12,6 +12,9 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
   const [baseline] = useState(() => upgradeCorrection(session.initial));
   const [source] = useState(() => snapshotCorrectionPreview(session.preview));
   const [settings, setSettings] = useState(baseline);
+  const initialEnabled = session.enabled ?? true;
+  const [enabled, setEnabled] = useState(initialEnabled);
+  const [comparison, setComparison] = useState({ settings: baseline, enabled: initialEnabled });
   const [locked, setLocked] = useState<ReadonlySet<CorrectionKey>>(() => new Set());
   const [auto, setAuto] = useState<{ changes: DetailedCorrectionChange[]; reasons: AutoReason[] } | null>(null);
   const [autoError, setAutoError] = useState(false);
@@ -23,7 +26,9 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
   function runAuto() {
     try {
       const result = autoPanelCorrection(source, settings, locked);
+      setComparison({ settings, enabled });
       setSettings(result.proposed);
+      setEnabled(true);
       setAuto({ changes: result.changes, reasons: result.reasons });
       setAutoError(false);
     } catch {
@@ -33,6 +38,10 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
   return {
     source,
     settings,
+    enabled,
+    setEnabled,
+    comparison,
+    dirty: changes.length > 0 || enabled !== initialEnabled,
     changes,
     locked,
     auto,
@@ -40,7 +49,9 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     edit,
     runAuto,
     reset() {
+      setComparison({ settings, enabled });
       setSettings(defaultAdvancedCorrection());
+      setEnabled(true);
       setAuto(null);
       setAutoError(false);
     },
