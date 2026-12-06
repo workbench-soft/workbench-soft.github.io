@@ -18,7 +18,7 @@ const circuit: Blueprint = {
     { id: 'demo-motor', kind: 'switchedWheel', x: 470, y: 260, a: 0 },
     { id: 'demo-cushion', kind: 'cushion', x: 470, y: 430, a: 0 },
   ],
-  links: [{ id: 'demo-wire', from: 'demo-switch', to: 'demo-motor', length: 210, type: 'wire' }],
+  links: [{ id: 'demo-wire', from: 'demo-switch', to: 'demo-motor', length: 0, type: 'wire' }],
 };
 const designs: Record<StarterExample, Blueprint> = {
   gravity,
