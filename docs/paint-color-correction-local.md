@@ -62,13 +62,12 @@ before/after, accessibility, Apply, Undo/Redo, project save/reopen and Cancel.
 The test and implementation are not independent acceptance or deployment
 evidence; consult the actual CI runs.
 
-### Lazy advanced correction operations
+## Lazy advanced correction operations
 
 The source preview's feathered mask rasterizer and ordered-stack mutation
 operations live in the existing on-demand, same-origin correction module,
 not the startup editor. The editor opens that module only when a masked
 preview, preceding adjustment preview or committed correction requires it.
 Concurrent loads are coalesced, failed loads may retry, and an active stale
-session cannot commit after the load. This keeps the start bundle under its
-existing strict 90,000-byte gzip budget without increasing module requests
-for ordinary uncorrected documents.
+session cannot commit after the load. The startup bundle still must pass its existing strict 90,000-byte gzip
+gate, without new module requests for ordinary uncorrected documents.
