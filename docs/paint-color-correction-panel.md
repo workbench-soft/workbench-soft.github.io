@@ -43,7 +43,7 @@ The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
 and white-balance picking. Next: selection and composition targets, shared collaboration and measured
 reference-device and real-image quality acceptance.
 
-### P25.6 ordered corrections
+## P25.6 ordered corrections
 
 The panel now provides a labeled record selector and direct Add, Duplicate,
 Move up/down and Remove actions. Controls preserve a pending manual draft;
