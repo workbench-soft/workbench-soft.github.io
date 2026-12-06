@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
 
+const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
+
 export async function starterSmoke(browser: Browser, origin: string) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const watch = watchPositions(page);
   const errors: string[] = [];
-  const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
   const partOption = (label: string) =>
     page.locator('#part-picker option').filter({ hasText: label });
   page.on('pageerror', (error) => errors.push(error.message));
