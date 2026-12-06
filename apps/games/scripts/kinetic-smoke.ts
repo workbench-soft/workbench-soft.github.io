@@ -31,11 +31,13 @@ import { runSharedPhaseSmoke } from './kinetic-run-shared-phase-smoke.ts';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { audioSmoke } from './kinetic-audio-smoke.ts';
 import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
+import { starterSmoke } from './kinetic-starter-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await starterSmoke(browser, origin);
   await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

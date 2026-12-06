@@ -23,5 +23,7 @@ export async function openStarterWorkshop(
   } catch {
     // View preferences are optional; the new private workshop is already saved.
   }
-  location.assign(tutorialDestinationUrl({ kind: 'room', id: room }, new URL(location.href)));
+  const next = tutorialDestinationUrl({ kind: 'room', id: room }, new URL(location.href));
+  next.hash = 'sample-' + example;
+  location.assign(next);
 }
