@@ -24,7 +24,10 @@ preview pixel budget. The source is copied once to the worker; only changed
 or missing comparison frames are requested, with one active and one latest
 waiting job. Completed arrays transfer ownership, two frame slots retain the
 last valid pixels, and the UI labels pending or failed renders. Moving the
-split uses the existing frames without rerunning pixel correction. Worker
+split uses the existing frames without rerunning pixel correction. While the
+worker calculates a new recipe, a mismatched cached frame MUST NOT be shown as
+its result: use the original pixels with the existing busy indication until a
+matching frame arrives. Failure likewise MUST NOT reuse stale corrected pixels. Worker
 failure falls back to the same bounded CPU rendering; closing the session
 releases the worker and pending requests.
 
