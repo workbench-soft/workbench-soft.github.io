@@ -1,0 +1,19 @@
+.shared-room-dialog :is(input[type='text'], textarea, select) {
+  border-color: #897b66;
+}
+.shared-project-panel,
+.shared-room-error {
+  z-index: 90;
+}
+.shared-room-controls > .commands {
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .shared-room-controls {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .shared-room-error {
+    max-width: 100%;
+  }
+}

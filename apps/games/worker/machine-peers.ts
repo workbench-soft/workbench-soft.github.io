@@ -1,34 +1,49 @@
 import type { Command } from '../src/shared/machine-commands.ts';
-
-import { consumeEdit } from './machine-rate-limit.ts';
-
-export type Peer = { id: string; last: number; cursor: number; tokens?: number };
+import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
+import type { Participant } from './machine-member-capability.ts';
+import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
+import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
+import { consumePeerEdit } from './machine-peer-quota.ts';
+import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
+import { consumeInspection } from './machine-peer-inspection.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
 
   sockets() {
-    return this.ctx.getWebSockets().filter((ws) => ws.readyState === 1);
+    return this.ctx.getWebSockets().filter(activePeer);
   }
 
-  accept(server: WebSocket) {
+  accept(server: WebSocket, member?: Participant) {
     this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
-    server.serializeAttachment({ id, last: 0, cursor: 0 } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id }));
+    server.serializeAttachment({ id, last: 0, cursor: 0, member } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id, member }));
   }
 
-  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | undefined {
-    if (typeof raw !== 'string' || raw.length > 4096) return;
-    let msg: Command;
-    try {
-      msg = JSON.parse(raw);
-    } catch {
-      return;
-    }
-    if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
+  actorId(ws: WebSocket): string | undefined {
+    return (ws.deserializeAttachment() as Peer).member?.participantId;
+  }
+
+  prune(members: Participant[]) {
+    removeInactiveMembers(this.sockets(), members);
+  }
+
+  revoke(participantId: string) {
+    for (const ws of this.sockets()) if (this.actorId(ws) === participantId) revokePeer(ws);
+  }
+
+  parse(ws: WebSocket, raw: string | ArrayBuffer): Command | RunCommand | undefined {
+    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
+    const large = raw.length > ORDINARY_MESSAGE_LIMIT;
+    // Charge enlarged parsing work even when the payload turns out to be invalid.
+    if (large && !consumePeerEdit(ws, peer, now)) return;
+    const msg = parsePeerMessage(raw);
+    if (!msg) return;
+    const inspection = parseInspectionCommand(msg);
+    if (inspection) return consumeInspection(ws, peer, inspection, now) ? inspection : undefined;
     if (msg.t === 'cursor') {
       if (
         now - peer.cursor < 80 ||
@@ -43,11 +58,7 @@ export class MachinePeers {
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
-    if (!consumeEdit(peer, now)) {
-      ws.send(JSON.stringify({ t: 'notice', message: 'Please wait for the previous edit.' }));
-      return;
-    }
-    ws.serializeAttachment(peer);
+    if (!large && !consumePeerEdit(ws, peer, now)) return;
     return msg;
   }
 
@@ -56,8 +67,8 @@ export class MachinePeers {
   }
 
   send(value: unknown, ws?: WebSocket) {
-    if (ws) ws.send(JSON.stringify(value));
-    else this.broadcast(value);
+    if (!ws) this.broadcast(value);
+    else if (activePeer(ws)) ws.send(JSON.stringify(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -70,8 +81,8 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    for (const ws of this.ctx.getWebSockets()) {
-      if (ws !== except && ws.readyState === 1) {
+    for (const ws of this.sockets()) {
+      if (ws !== except) {
         try {
           ws.send(text);
         } catch {

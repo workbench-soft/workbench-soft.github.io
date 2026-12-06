@@ -8,7 +8,9 @@
   flex-wrap: wrap;
 }
 .options label > select,
+.options label > .paint-field-slot > select,
 .options label > input[type='text'],
+.options label > .paint-field-slot > input[type='text'],
 #recoveryDraft {
   width: 100%;
   max-width: 100%;

@@ -1,21 +1,35 @@
 import { createRecentList } from './recent-list.js';
 import { attachRecentDialog } from './recent-dialog.js';
-
+import { bindNativeRecentPanel } from './native-recent-panel.js';
 // Keep storage refresh and action state separate from native dialog positioning.
-export function createRecentPanel({ dialog, trigger, close, list, more, message, load, onOpen, onRemove, onError }) {
+export function createRecentPanel({
+  dialog,
+  trigger,
+  close,
+  list,
+  more,
+  message,
+  recovery,
+  load,
+  onOpen,
+  onRemove,
+  onError,
+}) {
   let request = 0;
   let entries = [];
   let pending = false;
-  const view = createRecentList(list, more, close);
+  const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
+  let native = dialog
+    ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
+    : null;
   function status(text) {
-    message.textContent = text;
+    view.setMessage(text);
+    native?.status(text);
   }
   function busy(value) {
     pending = value;
-    list.setAttribute('aria-busy', String(value));
-    for (const button of [close, more, ...list.querySelectorAll('button')]) {
-      button.setAttribute('aria-disabled', String(value));
-    }
+    view.setBusy(value);
+    native?.busy(value);
   }
   async function refresh() {
     const token = ++request;
@@ -23,7 +37,7 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       const result = await load();
       if (token !== request) return entries.length;
       entries = result;
-      if (dialog.open) {
+      if (popup.isOpen()) {
         view.update(entries);
         if (pending) busy(true);
       }
@@ -39,6 +53,7 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     trigger,
     close,
     canDismiss: () => !pending,
+    subscribe: view.rows.subscribe,
     onShow: () => {
       view.reset();
       view.update(entries);
@@ -46,17 +61,14 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
       refresh().catch(onError);
     },
   });
-  more.onclick = () => {
-    if (!pending) view.expand();
-  };
-  list.addEventListener('click', async (event) => {
-    const button = event.target.closest('button[data-project]');
-    if (!button || pending) return;
-    const removing = button.dataset.action === 'remove';
+  async function runAction(action, id) {
+    if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
+    if (action !== 'open' && action !== 'remove') return;
+    const removing = action === 'remove';
     busy(true);
     status(removing ? 'Removing project…' : 'Opening project…');
     try {
-      const success = await (removing ? onRemove : onOpen)(button.dataset.project);
+      const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
       else if (success) status('Recent project removed.');
       else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
@@ -65,6 +77,18 @@ export function createRecentPanel({ dialog, trigger, close, list, more, message,
     } finally {
       busy(false);
     }
+  }
+  popup.publish(trigger.ownerDocument, view.rows, () => {
+    view.claim();
+    native?.dispose();
+    native = null;
   });
-  return { refresh, dismiss: popup.dismiss, has: (id) => entries.some((entry) => entry.id === id) };
+  return {
+    refresh,
+    dismiss: popup.dismiss,
+    isOpen: popup.isOpen,
+    toggle: popup.toggle,
+    subscribeOpen: popup.subscribeOpen,
+    has: (id) => entries.some((entry) => entry.id === id),
+  };
 }

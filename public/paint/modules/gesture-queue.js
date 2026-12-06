@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/gesture-queue.ts. Do not edit directly.
 export function createGestureQueue(request, cancel, consume) {
   let frame = null;
   let pending = [];

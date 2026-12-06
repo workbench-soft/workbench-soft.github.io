@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/layer-transform.ts. Do not edit directly.
 export function layerAtPoint(layers, x, y) {
   x = Math.floor(x);
   y = Math.floor(y);
@@ -11,7 +12,6 @@ export function layerAtPoint(layers, x, y) {
   }
   return null;
 }
-
 export function rotationDelta(bounds, start, end, snap) {
   const cx = bounds.x + bounds.w / 2;
   const cy = bounds.y + bounds.h / 2;
@@ -19,7 +19,6 @@ export function rotationDelta(bounds, start, end, snap) {
   const angle = Math.atan2(Math.sin(delta), Math.cos(delta));
   return snap ? Math.round(angle / (Math.PI / 12)) * (Math.PI / 12) : angle;
 }
-
 export function transformText(text, a, b, c, d, e, f) {
   const [m0, m1, m2, m3] = text.matrix || [text.sx, 0, 0, text.sy];
   return {
@@ -29,22 +28,17 @@ export function transformText(text, a, b, c, d, e, f) {
     matrix: [a * m0 + c * m1, b * m0 + d * m1, a * m2 + c * m3, b * m2 + d * m3],
   };
 }
-
 export function moveLayerBounds(bounds, dx, dy, width, height) {
-  // Permit fully off-canvas positioning while bounding coordinates for safe recovery.
   const x = Math.max(-width - bounds.w, Math.min(width * 2, bounds.x + Math.round(dx)));
   const y = Math.max(-height - bounds.h, Math.min(height * 2, bounds.y + Math.round(dy)));
   return { ...bounds, x, y };
 }
-
 export function pickMoveLayer(layers, activeId, bounds, x, y, autoSelect = true, forcePick = false) {
   const active = layers.find((item) => item.id === activeId);
   if (!autoSelect && !forcePick) return active?.visible ? active : null;
   const hit = layerAtPoint(layers, x, y);
   if (forcePick || !active?.visible || active.locked || !bounds) return hit;
   const inside = x >= bounds.x && x < bounds.x + bounds.w && y >= bounds.y && y < bounds.y + bounds.h;
-  // Transparent gaps within an existing transform frame belong to that selection,
-  // unless a visible layer above it was explicitly hit.
   if (inside && (!hit || layers.indexOf(hit) <= layers.indexOf(active))) return active;
   return hit;
 }

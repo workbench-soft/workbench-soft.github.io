@@ -9,8 +9,8 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // Only room links and sockets run the Worker code. Every other path is a static file, which costs nothing.
-    "run_worker_first": ["/", "/games/ws/*", "/games/r/*"],
+    // Room links, sockets and requested final hints run the Worker before static assets.
+    "run_worker_first": ["/", "/games/ws/*", "/games/r/*", "/api/kinetic/campaign-hint"],
   },
   "durable_objects": {
     "bindings": [

@@ -1,23 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { upscalePlan } from '../../public/paint/modules/upscale-plan.js';
-import { extendTransparentRgb, sampleUpscaleAlpha } from '../../public/paint/modules/upscale-alpha.js';
-import { upscaleTiles } from '../../public/paint/modules/upscale-tiles.js';
-import { upscaleAttempts } from '../../public/paint/modules/upscale-attempts.js';
+import { upscalePlan } from './engine/upscale-plan';
+import { extendTransparentRgb, sampleUpscaleAlpha } from './engine/upscale-alpha';
+import { upscaleTiles } from './engine/upscale-tiles';
+import { upscaleAttempts } from './engine/upscale-attempts';
+import { nearest4x } from './upscale-tile-fixture';
 
 import { upscaleModels } from '../../public/paint/modules/model-config.js';
-
-// Simulate a native 4× planar RGB model. This exercises tile overlap, tensor layout,
-// cropping and output scale without downloading weights during the normal unit tests.
-async function nearest4x(input: Float32Array, w: number, h: number) {
-  const ow = w * 4;
-  const oh = h * 4;
-  const data = new Float32Array(ow * oh * 3);
-  for (let c = 0; c < 3; c++)
-    for (let y = 0; y < oh; y++)
-      for (let x = 0; x < ow; x++)
-        data[c * ow * oh + y * ow + x] = input[c * w * h + Math.floor(y / 4) * w + Math.floor(x / 4)];
-  return { data, dims: [1, 3, oh, ow] };
-}
 
 describe('Paint AI upscale', () => {
   it('uses native image and video neural models with pinned checksums', () => {

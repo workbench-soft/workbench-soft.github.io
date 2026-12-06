@@ -2,146 +2,32 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
-import { verifyRecovery } from './paint-browser-storage.mjs';
-import { verifyRecentDialog } from './paint-browser-recent.mjs';
-import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
-import { verifyInpaintWorker } from './paint-browser-workers.mjs';
-import { verifyMoveTool } from './paint-browser-move.mjs';
-import { verifyAlignment } from './paint-browser-alignment.mjs';
-import { verifySelectionMove } from './paint-browser-selection-move.mjs';
-import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
-import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
-import { verifyBrushFeather } from './paint-browser-brush.mjs';
-import { verifyRasterCompositing, verifyTextModifiers } from './paint-browser-raster.mjs';
+import { startOfflineProxy } from './paint-browser-offline.mjs';
+import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
+import { verifyPaintShell } from './paint-browser-shell.mjs';
+import { createPaintAudit } from './paint-browser-quality-audit.mjs';
+import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
+import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
 const axe = require.resolve('axe-core/axe.min.js');
 const { server, url } = await startPaintServer();
 let browser;
+let offline;
 try {
-  browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.addInitScript(() => {
-    const original = CanvasRenderingContext2D.prototype.drawImage;
-    window.paintWrites = [];
-    CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-      if (this.canvas.id === 'image' && args.length === 9) window.paintWrites.push(args[7] * args[8]);
-      return original.apply(this, args);
-    };
-  });
-  await page.goto(url);
-  await page
-    .waitForFunction(() => document.querySelector('#layerList .layer-row'), undefined, { timeout: 10000 })
-    .catch((error) => {
-      throw new Error('Paint initialization failed: ' + errors.join('; '), { cause: error });
-    });
-  if (process.env.PAINT_BROWSER_DIST === '1') {
-    await page.locator('#new[data-paint-react]').waitFor();
-    await page.locator('#fit[data-paint-react]').waitFor();
-    assert.equal(await page.locator('#undo').isDisabled(), true);
-    assert.equal(await page.locator('#redo').isDisabled(), true);
-  }
-  const layout = await page.evaluate(() => ({
-    bodyDisplay: getComputedStyle(document.body).display,
-    viewportPosition: getComputedStyle(document.getElementById('viewport')).position,
-    height: document.documentElement.scrollHeight,
-    innerHeight,
-    stylesheets: [...document.styleSheets].map((sheet) => sheet.href),
-  }));
-  assert.equal(layout.bodyDisplay, 'flex', 'Paint stylesheet must be applied: ' + JSON.stringify(layout));
-  assert.equal(layout.viewportPosition, 'relative', 'Canvas viewport must be positioned');
-  assert.ok(layout.height <= layout.innerHeight + 1, 'Paint must fit the viewport');
-  await page.addScriptTag({ path: axe });
-  async function audit(label) {
-    const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
-      });
-      return result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }));
-    });
-    console.log(label + ' accessibility:', JSON.stringify(violations));
-    assert.deepEqual(violations, [], label + ' accessibility violations');
-  }
-  await audit('Editor');
-  await page.locator('#recentFiles').click();
-  await audit('Recent files dialog');
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('#recoveryPanel').isVisible(), false);
-  await page.locator('[data-tool="smart"]').click();
-  await audit('Smart selection');
-  await page.locator('[data-tool="transform"]').click();
-  await audit('Move tool');
-  await page.locator('[data-tool="brush"]').click();
-  await verifyAlignment(page);
-  await verifyRecovery(page);
-  await verifyInpaintWorker(page);
-  await verifyInpaintBrush(browser, url);
-  await verifyRasterCompositing(page);
-  await verifyTextModifiers(page);
-  await verifyRecentDialog(browser, url);
-  await verifyMoveTool(browser, url);
-  await verifySelectionMove(browser, url);
-  await verifyBoundedMove(browser, url);
-  await verifyOffCanvasMove(browser, url);
-  await verifyBrushFeather(browser, url);
-  const stage = page.locator('#stage');
-  await stage.focus();
-  await page.keyboard.press('e');
-  assert.equal(await page.locator('[data-tool="eraser"]').getAttribute('aria-pressed'), 'true');
-  await page.locator('#size').focus();
-  await page.keyboard.press('b');
-  assert.equal(await page.locator('[data-tool="eraser"]').getAttribute('aria-pressed'), 'true');
-  await stage.focus();
-  await page.keyboard.press('b');
-  const box = await stage.boundingBox();
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 45, y, { steps: 15 });
-  await page.mouse.up();
-  const result = await page.evaluate(() => {
-    const canvas = document.getElementById('image');
-    const pixel = [...canvas.getContext('2d').getImageData(480, 300, 1, 1).data];
-    return { pixel, writes: window.paintWrites };
-  });
-  assert.notDeepEqual(result.pixel, [255, 255, 255, 255], 'stroke rendered');
-  assert.ok(result.writes.length > 0 && Math.max(...result.writes) < (960 * 600) / 4, 'dirty rectangle writes');
-  await page.locator('#undo').click();
-  const restored = await page.evaluate(() => [
-    ...document.getElementById('image').getContext('2d').getImageData(480, 300, 1, 1).data,
-  ]);
-  assert.deepEqual(restored, [255, 255, 255, 255], 'undo restores exact pixels');
-  await page.locator('#redo').click();
-  await page.locator('#upscale').click();
-  await audit('AI upscale dialog');
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('#upscaleDialog').isVisible(), false);
-  await page.locator('#save').click();
-  await audit('Export dialog');
-  await page.keyboard.press('Escape');
-  await page.setViewportSize({ width: 375, height: 667 });
-  await page.locator('#recentFiles').click();
-  assert.ok(
-    await page.locator('#recoveryPanel').evaluate((dialog) => dialog.getBoundingClientRect().right <= innerWidth),
-  );
-  await page.keyboard.press('Escape');
-  await page.locator('#upscale').click();
-  assert.ok(
-    await page.locator('#upscaleDialog').evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth + 1),
-    'mobile dialog reflows',
-  );
-  await page.keyboard.press('Escape');
-  assert.ok(
-    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    'mobile page has no horizontal overflow',
-  );
+  if (process.env.PAINT_BROWSER_OFFLINE === '1') offline = await startOfflineProxy(url);
+  browser = await chromium.launch({ headless: true, proxy: offline?.proxy });
+  await offline?.verify(browser);
+  const { page, errors } = await bootstrapPaintPage(browser, url);
+  await verifyPaintShell(page);
+  const audit = await createPaintAudit(page, axe);
+  await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });
+  await verifyPaintInteractionChecks(page, audit);
   assert.deepEqual(errors, [], 'No uncaught browser errors');
   console.log('Paint browser checks passed');
 } finally {
   await browser?.close();
+  offline?.close();
   server.close();
 }

@@ -1,87 +1,96 @@
-import { bodies, type Blueprint, type Body } from '../src/shared/machine.ts';
-import { reached } from '../src/shared/machine-levels.ts';
-import { step } from '../src/shared/machine-physics.ts';
-import { contacted } from '../src/shared/machine-contacts.ts';
+import type { Blueprint, Body } from '../src/shared/machine.ts';
+import { createRun } from '../src/shared/machine-run-lifecycle.ts';
+import type { SavedRun } from '../src/shared/machine-run-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
-import { drainImpact } from '../src/shared/machine-impacts.ts';
-import { framePoses } from './machine-frame.ts';
+import type { MachinePhase } from '../src/shared/machine-phase.ts';
+import { RunFrames, runFrameIdentity } from './machine-run-frames.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
-
-const RUN_LIMIT_MS = 120_000;
-const TIMEOUT_NOTICE = {
-  t: 'notice',
-  message: 'Time limit reached. Reset the machine or edit your design to try again.',
-};
-
+import { RunClock } from './machine-run-clock.ts';
+import { RunMetrics } from './machine-run-metrics.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
+import { TIMEOUT_NOTICE } from './machine-run-notices.ts';
+import { simulationSteps } from './machine-simulation-steps.ts';
+import { stopFinishedRun } from './machine-run-stop.ts';
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
   won = false;
+  controlRev = 0;
+  recoveryNotice?: string;
+  readonly clock = new RunClock();
   private timer: ReturnType<typeof setInterval> | null = null;
-  private frame = 0;
-  private started = 0;
-  private elapsed = 0;
+  private readonly frames = new RunFrames();
+  private readonly metrics = new RunMetrics();
+  private lastCheckpoint = 0;
 
+  get phase(): MachinePhase {
+    if (this.won) return 'victory';
+    if (this.running) return 'running';
+    if (this.clock.expired) return 'timeout';
+    return this.clock.runId ? 'paused' : 'edit';
+  }
   get outcome() {
     return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
   }
 
   reset(design: Blueprint) {
     this.stop();
-    this.elapsed = 0;
-    this.live = bodies(design);
+    this.clock.reset();
+    this.live = createRun(design);
     this.won = false;
+    this.recoveryNotice = undefined;
+  }
+  restore(live: Body[], saved: SavedRun) {
+    this.stop();
+    this.live = live;
+    this.clock.restore(saved.runId, saved.tick, saved.elapsedMs, saved.schemaVersion === 2 ? saved.timing : undefined);
+    this.won = saved.phase === 'victory';
   }
 
-  play(
-    design: Blueprint,
-    level: number,
-    hooks: {
-      hasPeers: () => boolean;
-      broadcast: (value: unknown) => void;
-      changed: () => void;
-      victory: () => void;
-    },
-  ) {
+  publish(hooks: RunHooks) {
+    const identity = runFrameIdentity(this.clock, this.controlRev);
+    this.frames.paused(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
+    hooks.observed?.(true);
+  }
+
+  play(design: Blueprint, level: number, hooks: RunHooks) {
     if (this.running) return;
-    if (this.elapsed >= RUN_LIMIT_MS) {
+    if (this.clock.expired) {
       hooks.broadcast(TIMEOUT_NOTICE);
       return;
     }
     this.running = true;
-    this.started = Date.now();
-    this.timer = setInterval(() => {
-      if (!hooks.hasPeers() || this.elapsed + Math.max(0, Date.now() - this.started) >= RUN_LIMIT_MS) {
-        this.stop();
-        if (this.elapsed >= RUN_LIMIT_MS) hooks.broadcast(TIMEOUT_NOTICE);
-        hooks.changed();
-        return;
-      }
-      // Fixed simulation step, independent of client frame rate. Send only transforms, at 15 Hz.
-      for (let i = 0; i < 4; i++) {
-        step(this.live, design.links);
-        if (reached(level, this.live, (id, kind) => contacted(this.live, id, kind))) {
-          this.won = true;
-          this.stop();
-          hooks.victory();
-          hooks.changed();
-          return;
-        }
-      }
-      hooks.broadcast({
-        t: 'frame',
-        frame: ++this.frame,
-        progress: completedGoals(this.live),
-        signals: activeSignals(this.live),
-        impact: drainImpact(this.live),
-        live: framePoses(this.live),
-      });
-    }, 1000 / 15);
+    this.recoveryNotice = undefined;
+    this.clock.start();
+    this.metrics.start();
+    this.lastCheckpoint = Date.now();
+    this.timer = setInterval(() => this.advance(design, level, hooks), 1000 / 15);
   }
 
+  private advance(design: Blueprint, level: number, hooks: RunHooks) {
+    if (stopFinishedRun(this, hooks)) return;
+    const pending = this.clock.pendingSteps;
+    if (simulationSteps(this.live, design, level, this.clock, this.metrics)) {
+      this.won = true;
+      this.stop();
+      hooks.victory();
+      return;
+    }
+    if (this.clock.expired && stopFinishedRun(this, hooks)) return;
+    const identity = runFrameIdentity(this.clock, this.controlRev);
+    this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
+    hooks.observed?.();
+    this.metrics.frame(pending, this.frames.lastPayloadBytes);
+    if (Date.now() - this.lastCheckpoint >= 4000) {
+      this.lastCheckpoint = Date.now();
+      hooks.checkpoint?.();
+    }
+  }
   stop() {
-    if (this.running) this.elapsed = Math.min(RUN_LIMIT_MS, this.elapsed + Math.max(0, Date.now() - this.started));
-    clearInterval(this.timer);
+    this.frames.clear();
+    this.metrics.flush('stop');
+    this.clock.stop();
+    if (this.timer !== null) clearInterval(this.timer);
     this.timer = null;
     this.running = false;
   }

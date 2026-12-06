@@ -29,6 +29,19 @@ export async function verifyInpaintBrush(browser, url) {
     await drag(at(150, 150), at(250, 150));
     assert.ok(await page.locator('#aiDialog').isVisible(), 'floating prompt appears after stroke');
     assert.equal(await page.locator('#aiDialog').evaluate((el) => el.matches(':modal')), false);
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await page.locator('#aiDialog[data-paint-react]').count(), 1);
+      assert.equal(await page.locator('#aiDialog[data-paint-modal]').count(), 0);
+    }
+    await page.locator('#aiMode').selectOption('texture');
+    assert.equal(await page.locator('#aiBlendField').isVisible(), true);
+    assert.match(await page.locator('#aiModeGuide').textContent(), /matching intact background/);
+    await page.locator('#aiBlend').selectOption('strong');
+    await page.locator('#aiMode').selectOption('local');
+    assert.equal(await page.locator('#aiBlendField').isVisible(), false);
+    await page.locator('#aiMode').selectOption('texture');
+    assert.equal(await page.locator('#aiBlend').inputValue(), 'strong');
+    await page.locator('#aiMode').selectOption('local');
     assert.ok((await alpha(200, 150)) > 0, 'mask is visible');
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'brush changes mask, not image');
     await page.locator('#inpaintMaskMode').selectOption('move');
@@ -60,6 +73,15 @@ export async function verifyInpaintBrush(browser, url) {
     await page.locator('#aiCancel').click();
     await page.locator('#inpaintClear').click();
     assert.equal(await alpha(150, 260), 0, 'clear mask');
+    await page.locator('[data-tool="rectSelect"]').click();
+    await drag(at(100, 100), at(200, 200));
+    await page.locator('#aiFillSelection').click();
+    await page.locator('#aiDialog').waitFor();
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await page.locator('#aiDialog[data-paint-modal]').count(), 1);
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('#aiDialog').waitFor({ state: 'hidden' });
     assert.deepEqual(errors, [], 'no browser errors');
   } finally {
     await page.close();

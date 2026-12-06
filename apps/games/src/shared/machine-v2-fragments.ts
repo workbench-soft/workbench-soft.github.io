@@ -1,0 +1,41 @@
+import type { Kind } from './machine.ts';
+
+type Fragment = Readonly<{ family: string; concept: string; kind?: Kind }>;
+// Each entry names a causal operation; cosmetic poses and timer presets are not fragments.
+export const V2_FRAGMENTS = {
+  manual: { family: 'switch', concept: 'initial-state', kind: 'manualSwitch' },
+  clock: { family: 'clock', concept: 'periodic-input', kind: 'clock' },
+  optical: { family: 'sensor', concept: 'latched-crossing', kind: 'sensor' },
+  contact: { family: 'sensor', concept: 'momentary-crossing', kind: 'contactSensor' },
+  pressure: { family: 'sensor', concept: 'weight-threshold', kind: 'pressureSwitch' },
+  limit: { family: 'sensor', concept: 'physical-contact', kind: 'limitSwitch' },
+  relay: { family: 'relay', concept: 'signal-route', kind: 'relay' },
+  delay: { family: 'timer', concept: 'continuous-delay', kind: 'adjustableTimer' },
+  debounce: { family: 'filter', concept: 'stable-input', kind: 'debounce' },
+  register: { family: 'memory', concept: 'previous-tick', kind: 'tickRegister' },
+  edge: { family: 'edge', concept: 'rising-edge', kind: 'edgeDetector' },
+  pulse: { family: 'pulse', concept: 'bounded-pulse', kind: 'pulseGenerator' },
+  counter: { family: 'counter', concept: 'third-pulse', kind: 'counterThree' },
+  toggle: { family: 'memory', concept: 'toggle-memory', kind: 'toggleLatch' },
+  latch: { family: 'memory', concept: 'set-reset-memory', kind: 'setResetLatch' },
+  not: { family: 'logic', concept: 'inversion', kind: 'notGate' },
+  and: { family: 'logic', concept: 'both-inputs', kind: 'andGate' },
+  or: { family: 'logic', concept: 'either-input', kind: 'orGate' },
+  xor: { family: 'logic', concept: 'exactly-one', kind: 'xorGate' },
+  nand: { family: 'logic', concept: 'not-both', kind: 'nandGate' },
+  nor: { family: 'logic', concept: 'both-low', kind: 'norGate' },
+  gear: { family: 'gear', concept: 'signal-to-torque', kind: 'switchedGear' },
+  pulley: { family: 'belt', concept: 'signal-to-belt', kind: 'switchedPulley' },
+  wheel: { family: 'motor', concept: 'start-stop', kind: 'switchedWheel' },
+  hamster: { family: 'contact-drive', concept: 'tangential-launch', kind: 'switchedHamster' },
+  conveyor: { family: 'conveyor', concept: 'surface-transport', kind: 'switchedBelt' },
+  fan: { family: 'air', concept: 'directional-airflow', kind: 'switchedNarrowFan' },
+  magnet: { family: 'magnet', concept: 'selective-attraction', kind: 'switchedSteelMagnet' },
+  'gear-mesh': { family: 'gear', concept: 'opposite-rotation' },
+  'gear-idler': { family: 'gear', concept: 'rotation-parity', kind: 'gearSmall' },
+  'belt-transfer': { family: 'belt', concept: 'same-direction-transfer' },
+  'ratio-branch': { family: 'transmission', concept: 'shared-drive-ratios' },
+  'resisting-load': { family: 'torque', concept: 'directed-work', kind: 'gearTorqueHeavy' },
+  'catch-barrier': { family: 'geometry', concept: 'ordered-interception', kind: 'beam' },
+} as const satisfies Record<string, Fragment>;
+export type V2FragmentId = keyof typeof V2_FRAGMENTS;

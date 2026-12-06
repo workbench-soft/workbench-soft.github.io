@@ -1,0 +1,7 @@
+[tools]
+node = "24.22.3"
+pnpm = "12.16.1"
+
+[tasks.check]
+description = "Check the authenticated Paint service"
+run = "pnpm check"

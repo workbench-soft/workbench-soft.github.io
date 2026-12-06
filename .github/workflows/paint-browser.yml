@@ -5,13 +5,18 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-*.mjs'
-      - 'astro.config.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
+      - 'astro*.config.mjs'
+      - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'mise.toml'
       - '.github/workflows/paint-browser.yml'
+      - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   push:
     branches: [main]
@@ -19,25 +24,36 @@ on:
       - 'public/paint/**'
       - 'src/paint/**'
       - 'src/pages/paint/**'
-      - 'scripts/paint-browser-*.mjs'
-      - 'astro.config.mjs'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'tsconfig.paint-*.json'
+      - 'astro*.config.mjs'
+      - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'mise.toml'
       - '.github/workflows/paint-browser.yml'
+      - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   browser:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
       - run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
       - name: Install pinned browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
@@ -52,4 +68,13 @@ jobs:
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
+        run: node scripts/paint-browser-check.mjs
+      - name: Build Paint without the rest of the website
+        run: mise x -- pnpm paint:build
+      - name: Test the shared local React editor without external network
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+          PAINT_BROWSER_OFFLINE: '1'
         run: node scripts/paint-browser-check.mjs

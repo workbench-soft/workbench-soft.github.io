@@ -1,4 +1,4 @@
-// Extend opaque colors into hidden RGB pixels to avoid black halos around transparent artwork.
+// Generated from src/paint/engine/upscale-alpha.ts. Do not edit directly.
 export function extendTransparentRgb(rgba, w, h) {
   const n = w * h;
   let invisible = 0,

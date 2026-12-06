@@ -1,78 +1,93 @@
 import type { EditorState } from './state.ts';
-import { PARTS, type Kind } from '../shared/machine.ts';
-import { locked, usedParts, partBudget } from '../shared/machine-levels.ts';
-import { el, text } from './dom.ts';
+import type { Kind } from '../shared/machine.ts';
+import { updatePartBudget } from './part-budget-ui.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
-import { canAddPart } from '../shared/machine-inventory.ts';
 import { updateConnectionControls } from './connection-ui.ts';
+import { updatePartSettings } from './part-settings-ui.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { updatePreciseEdit } from './precise-edit.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateInventory } from './inventory-ui.ts';
+import { updateSelection } from './selection-ui.ts';
+import { updateTransport } from './transport-ui.ts';
+import { updateGoalProgress } from './goal-progress.ts';
+import { updateCampaignBrowser } from './campaign-browser-ui.ts';
+import { updateCampaignJump } from './campaign-jump-ui.ts';
+import { updateMissionSelector } from './mission-selector-ui.ts';
+import { updateToolbar } from './toolbar-ui.ts';
+import { updatePartActions } from './part-actions-ui.ts';
+import { updateRoomAccess } from './private-room-ui.ts';
+import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
+import { updateLocalDrafts } from './local-drafts-ui.ts';
+import { updateProgressBackups } from './progress-backup-ui.ts';
+import { updateRejectedEdits } from './rejected-edits-ui.ts';
+import { cancelPointers } from './pointer-edit.ts';
+import { selectOnly } from './selection-state.ts';
+import { updateHistory } from './history-ui.ts';
+import { updateSelectionActions } from './selection-actions-ui.ts';
+import { armPlacement } from './placement-draft.ts';
+import { updateArrangement } from './arrange-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
+import { updateTutorial } from './tutorial-bridge.ts';
 
 export function inspector(s: EditorState) {
-  const p = s.design.parts.find((item) => item.id === s.selected);
-  text('selection', p ? PARTS[p.kind].name + (locked(p.id) ? ' (locked)' : '') : 'No part selected');
-  const picker = el<HTMLSelectElement>('part-picker');
-  const key = JSON.stringify(s.design.parts.map(({ id, kind }) => [id, kind]));
-  if (key !== s.partListKey) {
-    s.partListKey = key;
-    picker.replaceChildren(
-      new Option('Choose a part', ''),
-      ...s.design.parts.map(
-        (item, i) => new Option(`${i + 1}. ${PARTS[item.kind].name}${locked(item.id) ? ' (locked)' : ''}`, item.id),
-      ),
-    );
-  }
-  picker.value = s.selected;
-  const canEdit = s.connected && !s.running;
-  const canAdd = (kind: Kind) => canEdit && canAddPart(s.design.parts, s.level, kind);
-  el<HTMLButtonElement>('place-center').disabled = !s.placement || !canAdd(s.placement);
+  updateHistory(s);
+  updateSelection(
+    s,
+    (id) => {
+      selectOnly(s, id);
+      inspector(s);
+    },
+    () => inspector(s),
+  );
+  updateSelectionActions(s);
+  updateArrangement(s);
+  updatePartActions(s);
   updateConnectionControls(s);
   updatePreciseEdit(s);
   updateLinkPicker(s);
-  el<HTMLSelectElement>('level').disabled = !s.connected;
+  updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
-  text('pos-x', p ? String(Math.round(p.x)) : '—');
-  text('pos-y', p ? String(Math.round(p.y)) : '—');
-  text('angle', p ? Math.round((p.a * 180) / Math.PI) + '°' : '—');
-  text('count', usedParts(s.design.parts) + ' / ' + partBudget(s.level));
-  text('mode', s.running ? 'RUNNING' : 'EDIT');
-  for (const id of [
-    'rotate-left',
-    'rotate-right',
-    'duplicate',
-    'delete',
-    'move-up',
-    'move-down',
-    'move-left',
-    'move-right',
-  ]) {
-    el<HTMLButtonElement>(id).disabled = !p || locked(p.id) || s.running || !s.connected;
-  }
-  el<HTMLButtonElement>('duplicate').disabled ||= !p || !canAdd(p.kind);
-  el<HTMLButtonElement>('play').disabled = s.running || !s.connected;
-  el<HTMLButtonElement>('pause').disabled = !s.running || !s.connected;
-  el<HTMLButtonElement>('reset').disabled = !s.connected;
+  updateInspection(s);
+  updateReplayControls(s);
+  updatePartSettings(s);
+  updatePartBudget(s);
+  updateToolbar(s);
+  updateTransport(s);
+  updateCampaignJump(s);
+  updateCampaignBrowser(s);
+  updateGoalProgress(s, s.goalProgress);
+  updateRoomAccess(s);
+  updateRejectedEdits(s);
+  updateBlueprintBackups(s);
+  updateLocalDrafts(s);
+  updateProgressBackups(s);
+  updateTutorial(s);
   s.invalidate();
 }
 
 export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
+  cancelPointers(s);
   s.tool = next;
-  s.placement = kind;
+  const discarded = armPlacement(s, kind);
   s.firstLink = '';
+  if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
-  for (const id of ['select', 'pan', 'link']) el(id).setAttribute('aria-pressed', String(id === next && !kind));
-  text(
+  updateFeedback(
     'notice',
-    kind
-      ? 'Click the workbench to place a ' + kind + '.'
-      : next === 'link'
-        ? 'Select two parts to connect.'
-        : next === 'pan'
-          ? 'Drag to pan.'
-          : 'Drag parts to move them. Run to see what happens.',
+    (discarded ? 'Unfinished preview angle discarded. ' : '') +
+      (kind
+        ? 'Click the workbench to place a ' + kind + '.'
+        : next === 'link'
+          ? 'Select two parts to connect.'
+          : next === 'pan'
+            ? s.orbit
+              ? 'Drag to orbit. Middle-drag to pan.'
+              : 'Drag to pan.'
+            : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.'),
   );
   inspector(s);
 }

@@ -1,61 +1,68 @@
-import { validExportSize, exportFilename, encodeExport } from './export-image.js';
-import { bindExportFields } from './export-fields.js';
+import { registerPaintPort } from './paint-port-registry.js';
+import { createNativeExportView } from './native-export-view.js';
+import { createExportJob } from './export-job.js';
 
-export function createExportController({ $, image, makeCanvas, maxPixels, busy, beforeOpen, say, saveBlob }) {
-  const dialog = $('exportDialog');
-  const confirm = $('exportConfirm');
-  const error = $('exportError');
-  const fields = bindExportFields($, image, dialog);
-  let active = null;
+export function createExportController({
+  $,
+  image,
+  makeCanvas,
+  maxPixels,
+  busy,
+  beforeOpen,
+  say,
+  saveBlob,
+  eventTarget = /** @type {EventTarget | null} */ (null),
+}) {
+  const job = createExportJob({ image, makeCanvas, maxPixels, say, saveBlob });
+  let native = $('exportDialog') ? createNativeExportView($, image, job, maxPixels) : null;
+  let waitingForView = !native && Boolean(eventTarget);
+  let pendingOpen = false;
+  let view = null;
+  let request = null;
+  const isOpen = () => Boolean(request) || Boolean(native?.isOpen());
+
   function open() {
-    if (busy() || active || dialog.open) return;
-    fields.reset();
-    error.textContent = '';
-    beforeOpen();
-    dialog.showModal();
-  }
-  function resetJob() {
-    active = null;
-    confirm.disabled = false;
-    dialog.removeAttribute('aria-busy');
-  }
-  function cancel() {
-    resetJob();
-    dialog.close();
-  }
-  $('exportCancel').onclick = cancel;
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    cancel();
-  });
-  $('exportForm').onsubmit = async (event) => {
-    event.preventDefault();
-    if (active || !dialog.open) return;
-    const options = fields.read();
-    const { w, h, mime } = options;
-    error.textContent = '';
-    if (!validExportSize(w, h, maxPixels)) {
-      error.textContent = 'Choose up to 8 megapixels and 8192 pixels per side.';
-      $('exportWidth').focus();
+    if (busy() || job.isBusy() || isOpen()) return;
+    if (!view && !native) {
+      if (waitingForView) pendingOpen = true;
       return;
     }
-    const job = Symbol();
-    active = job;
-    confirm.disabled = true;
-    dialog.setAttribute('aria-busy', 'true');
-    try {
-      const name = exportFilename($('exportName').value, mime);
-      const blob = await encodeExport(image, options, makeCanvas);
-      if (active !== job || !dialog.open) return;
-      saveBlob(blob, name);
-      dialog.close();
-      say('Exported ' + w + ' × ' + h + ' px · ' + name.split('.').at(-1).toUpperCase());
-    } catch (err) {
-      if (active === job && dialog.open)
-        error.textContent = err instanceof Error ? err.message : 'Could not export image.';
-    } finally {
-      if (active === job) resetJob();
+    beforeOpen();
+    if (view) {
+      const current = {
+        width: image.width,
+        height: image.height,
+        submit: (name, options) =>
+          request === current ? job.submit(name, options) : Promise.resolve({ status: 'cancelled' }),
+        close() {
+          if (request !== current) return;
+          job.cancel();
+          request = null;
+        },
+      };
+      request = current;
+      view(current);
+      return;
     }
-  };
-  return { open, isBusy: () => active !== null };
+    native.open();
+  }
+
+  if (eventTarget) {
+    registerPaintPort(eventTarget, 'export-view', (show) => {
+      native?.dispose();
+      native = null;
+      view = show;
+      waitingForView = false;
+      if (pendingOpen) {
+        pendingOpen = false;
+        open();
+      }
+      return () => {
+        if (view !== show) return;
+        request?.close();
+        view = null;
+      };
+    });
+  }
+  return { open, isOpen, isBusy: job.isBusy };
 }

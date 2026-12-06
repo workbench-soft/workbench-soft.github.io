@@ -1,4 +1,4 @@
-// Coordinates and velocities are CSS pixels and pixels per millisecond.
+// Generated from src/paint/engine/viewport-motion.ts. Do not edit directly.
 export function createViewportMotion({ request, cancel, now, move, reduced }) {
   let frame = null;
   let last = 0;
@@ -8,7 +8,6 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
   let dy = 0;
   let sample = 0;
   let mode = null;
-
   function stop() {
     const wasAnimating = frame !== null;
     if (frame !== null) cancel(frame);
@@ -59,7 +58,6 @@ export function createViewportMotion({ request, cancel, now, move, reduced }) {
       return;
     }
     mode = 'wheel';
-    // Opposite input should respond immediately, not fight queued momentum.
     dx = x && Math.sign(x) !== Math.sign(dx) ? x : dx + x;
     dy = y && Math.sign(y) !== Math.sign(dy) ? y : dy + y;
     queue();

@@ -1,0 +1,37 @@
+.grid-snap-setting,
+.mechanical-snap-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dce7f1;
+  font-size: 12px;
+  min-height: 44px;
+}
+.snap-settings {
+  max-width: 240px;
+}
+.mechanical-snap-setting input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#mechanical-snap-help {
+  display: block;
+  color: #bdcddb;
+  font-size: 11px;
+}
+#grid-snap {
+  min-height: 44px;
+  min-width: 0;
+  flex: 1;
+  background: #263544;
+  color: #edf5ff;
+  border: 1px solid #70879c;
+  border-radius: 6px;
+  padding: 4px;
+  font: inherit;
+}
+#grid-snap:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}

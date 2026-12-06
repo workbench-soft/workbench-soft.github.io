@@ -1,10 +1,9 @@
 ---
-import { readFileSync } from 'node:fs';
-
-// The static file also serves the workspace launcher. Keep one engine while migrating the UI.
-const legacy = readFileSync('public/paint/index.html', 'utf8');
-const body = legacy.match(/<body>([\s\S]*?)<\/body>/)?.[1];
-if (!body) throw new Error('Paint legacy shell is missing its body.');
+import { PaintViewportSurface } from '../../paint/ui/PaintViewportSurface';
+import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
+import { PaintHeader } from '../../paint/ui/PaintHeader';
+import { PaintTools } from '../../paint/ui/ToolPaletteContent';
+import { PaintProperties } from '../../paint/ui/PaintProperties';
 ---
 
 <!doctype html>
@@ -24,12 +23,17 @@ if (!body) throw new Error('Paint legacy shell is missing its body.');
     <link rel="stylesheet" href="/paint/styles/recent-dialog.css" />
   </head>
   <body>
-    <Fragment set:html={body} />
+    <PaintHeader />
+    <main>
+      <PaintTools />
+      <PaintViewportSurface />
+      <PaintProperties />
+    </main>
+    <PaintStatusBar />
+    <script is:inline type="module" src="/paint/editor-engine.js"></script>
     <script>
-      import { installFileToolbar } from '../../paint/ui/mount-file-toolbar';
-      import { installViewportControls } from '../../paint/ui/mount-viewport-controls';
-      installFileToolbar();
-      installViewportControls();
+      import { installPaintEditor } from '../../paint/ui/install-paint-editor';
+      installPaintEditor();
     </script>
   </body>
 </html>

@@ -1,8 +1,10 @@
+import { awaitPaintPort } from '../../public/paint/modules/paint-port-registry.js';
+import type { RegisterExportView } from './ui/export-types';
 import { describe, expect, it, vi } from 'vitest';
 import { encodeExport, exportFilename, validExportSize } from '../../public/paint/modules/export-image.js';
 import { createExportController } from '../../public/paint/modules/export-controller.js';
 
-function setup() {
+function setup(eventTarget: EventTarget | null = null, native = true) {
   const fields = new Map();
   const field = (id: string) => {
     if (!fields.has(id)) fields.set(id, { value: '', checked: false, focus: vi.fn() });
@@ -35,7 +37,7 @@ function setup() {
   Object.assign(field('exportName'), { value: 'Artwork.png' });
   Object.assign(field('exportQuality'), { value: '92' });
   const api = createExportController({
-    $: field,
+    $: (id: string) => (native ? field(id) : null),
     image: { width: 100, height: 50 },
     makeCanvas: () => ({ ...canvas }),
     maxPixels: 8000000,
@@ -43,6 +45,7 @@ function setup() {
     beforeOpen: () => {},
     say,
     saveBlob,
+    eventTarget,
   });
   const submit = () => field('exportForm').onsubmit({ preventDefault() {} });
   return { api, field, callbacks, saveBlob, say, dialog, submit };
@@ -76,6 +79,47 @@ describe('Paint image export', () => {
     expect(saveBlob).toHaveBeenCalledExactlyOnceWith(blob, 'Artwork.png');
     expect(dialog.open).toBe(false);
     expect(api.isBusy()).toBe(false);
+  });
+
+  it('registers the React export view directly and releases it on disposal', () => {
+    const target = new EventTarget();
+    const { api, dialog, field } = setup(target);
+    const show = vi.fn();
+    let dispose: (() => void) | undefined;
+    awaitPaintPort<RegisterExportView>(target, 'export-view', (register) => {
+      dispose = register(show);
+    });
+    expect(field('exportForm').onsubmit).toBeNull();
+    expect(field('exportCancel').onclick).toBeNull();
+    expect(field('exportFormat').onchange).toBeNull();
+    expect(field('exportWidth').oninput).toBeNull();
+    expect(dialog.addEventListener.mock.calls[0][2].signal.aborted).toBe(true);
+    api.open();
+    expect(show).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(false);
+    expect(api.isOpen()).toBe(true);
+    dispose?.();
+    expect(api.isOpen()).toBe(false);
+    api.open();
+    expect(dialog.open).toBe(false);
+    expect(show).toHaveBeenCalledOnce();
+  });
+
+  it('opens a React-only editor without native export markup and preserves an early command', () => {
+    const target = new EventTarget();
+    const { api } = setup(target, false);
+    api.open();
+    const show = vi.fn();
+    let dispose: (() => void) | undefined;
+    awaitPaintPort<RegisterExportView>(target, 'export-view', (register) => {
+      dispose = register(show);
+    });
+    expect(show).toHaveBeenCalledOnce();
+    expect(api.isOpen()).toBe(true);
+    api.open();
+    expect(show).toHaveBeenCalledOnce();
+    dispose?.();
+    expect(api.isOpen()).toBe(false);
   });
 
   it('releases the temporary canvas even when the requested format is unsupported', async () => {

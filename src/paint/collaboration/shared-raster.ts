@@ -1,36 +1,21 @@
 import * as Y from 'yjs';
-import { replayRasterPatches, validateRasterPatch } from '../../../public/paint/modules/collaboration-raster.js';
-
-export type RasterPatch = { pixelCount: number; runs: { start: number; rgba: Uint8Array }[] };
-type Operation = { layerId: string; patch: RasterPatch };
-
-const maxPixels = 8_000_000;
-
-function validateOperation(operation: Operation) {
-  if (!operation || typeof operation.layerId !== 'string' || !operation.layerId || operation.layerId.length > 128)
-    throw new TypeError('Invalid shared layer ID.');
-  const patch = operation.patch;
-  if (!patch || patch.pixelCount > maxPixels) throw new RangeError('Invalid shared raster size.');
-  validateRasterPatch(patch, patch.pixelCount);
-}
-
-function copyPatch(patch: RasterPatch): RasterPatch {
-  return {
-    pixelCount: patch.pixelCount,
-    runs: patch.runs.map(({ start, rgba }) => ({ start, rgba: new Uint8Array(rgba) })),
-  };
-}
+import { replayRasterPatches } from '../../../public/paint/modules/collaboration-raster.js';
+import { createSharedHistory, type SharedHistory } from './shared-history';
+import { copyPatch, validateOperation, type Operation, type RasterPatch } from './shared-raster-operation';
+import { createSharedRasterRegionRenderer } from './shared-raster-region';
+import { createSharedRasterRegionSubscription } from './shared-raster-regions';
+export type { RasterPatch } from './shared-raster-operation';
 
 // Yjs owns ordering and convergence. The renderer owns pixels; the UI owns neither.
-export function createSharedRasterDocument(doc: Y.Doc) {
+export function createSharedRasterDocument(doc: Y.Doc, sharedHistory?: SharedHistory) {
+  if (sharedHistory && sharedHistory.doc !== doc) throw new Error('Shared history belongs to a different document.');
   const operations = doc.getArray<Operation>('paint:raster:v1');
-  const origin = Symbol('local-raster-edit');
-  const history = new Y.UndoManager(operations, { trackedOrigins: new Set([origin]), captureTimeout: 0 });
+  const history = sharedHistory ?? createSharedHistory(doc);
 
   function append(layerId: string, patch: RasterPatch) {
     validateOperation({ layerId, patch });
     if (!patch.runs.length) return;
-    doc.transact(() => operations.push([{ layerId, patch: copyPatch(patch) }]), origin);
+    history.transact(() => operations.push([{ layerId, patch: copyPatch(patch) }]));
   }
 
   function render(layerId: string, base: Uint8ClampedArray) {
@@ -50,11 +35,15 @@ export function createSharedRasterDocument(doc: Y.Doc) {
   return {
     append,
     render,
+    renderRegion: createSharedRasterRegionRenderer(operations),
+    subscribeRegions: createSharedRasterRegionSubscription(operations),
     subscribe,
     undo: () => history.undo(),
     redo: () => history.redo(),
     canUndo: () => history.canUndo(),
     canRedo: () => history.canRedo(),
-    destroy: () => history.destroy(),
+    destroy: () => {
+      if (!sharedHistory) history.destroy();
+    },
   };
 }

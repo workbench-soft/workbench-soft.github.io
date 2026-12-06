@@ -46,12 +46,17 @@ kbd {
 }
 .precise-panel summary {
   cursor: pointer;
-  padding: 8px 0;
+  min-height: 44px;
+  padding: 14px 0;
 }
 #precise-edit {
   display: grid;
   gap: 8px;
   min-width: 0;
+}
+.precise-field {
+  display: grid;
+  gap: 4px;
 }
 #precise-edit input,
 #connection-picker {
@@ -70,4 +75,26 @@ kbd {
 .precise-panel summary:focus-visible {
   outline: 2px solid #a9f3ba;
   outline-offset: 2px;
+}
+
+.shortcut-setting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #dce7f1;
+  font-size: 12px;
+}
+.shortcut-setting input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+#sound-panel {
+  display: grid;
+  gap: 6px;
+}
+#sound-volume {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #a9f3ba;
 }

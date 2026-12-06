@@ -1,12 +1,19 @@
+import { circuitLabel } from '../../shared/machine-circuit-label.ts';
 import { PARTS, type Kind } from '../../shared/machine.ts';
+import { MagneticIcon } from './MagneticIcon.tsx';
+import { BalloonIcon } from './BalloonIcon.tsx';
+import { PneumaticIcon } from './PneumaticIcon.tsx';
 
 export function PartIcon({ kind }: { kind: Kind }) {
   const p = PARTS[kind];
+  const label = circuitLabel(p.signal);
   const width = Math.min(76, p.w / 2);
   const height = Math.min(48, p.h / 2);
   return (
     <svg viewBox="0 0 100 64" aria-hidden="true">
-      {p.round ? (
+      {p.buoyancy ? (
+        <BalloonIcon color={p.color} />
+      ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
         <rect
@@ -27,15 +34,30 @@ export function PartIcon({ kind }: { kind: Kind }) {
           fill="none"
         />
       ) : null}
-      {p.pivot ? <circle cx="50" cy="32" r="6" fill="#182b40" /> : null}
-      {p.field === 'magnet' ? <path d="M42 23v15h16V23" fill="none" stroke="#182b40" strokeWidth="5" /> : null}
+      {p.spring ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
+      {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
+      {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
+      {kind === 'liftingBlock' ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
+      {p.weldMount ? <rect x="43" y="27" width="14" height="10" fill="#182b40" /> : null}
+      {p.rack ? <path d="M20 32l5-6 5 12 5-12 5 12 5-12 5 12 5-6h20" stroke="#182b40" fill="none" /> : null}
+      {p.slide && !p.rack ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
+      {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
+      {p.field === 'magnet' ? <MagneticIcon kind={kind} /> : null}
+      {p.pneumatic ? <PneumaticIcon profile={p.pneumatic} /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
-      {p.signal === 'and' || p.signal === 'or' || p.signal === 'not' ? (
+      {label ? (
         <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">
-          {p.signal.toUpperCase()}
+          {label}
         </text>
       ) : null}
-      {p.signal === 'sensor' ? <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray="4 3" /> : null}
+      {p.signal === 'sensor' ? (
+        <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray={p.sensorMode ? undefined : '4 3'} />
+      ) : null}
+      {p.sensorMode === 'pressure' || p.sensorMode === 'limit' ? (
+        <text x="50" y="26" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#182b40">
+          {p.sensorMode === 'pressure' ? '2 kg' : 'LIMIT'}
+        </text>
+      ) : null}
       {p.signal === 'timer' ? (
         <>
           <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="2" fill="none" />
@@ -45,6 +67,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.transmission ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#182b40" />
+          {p.clutch ? <path d="M42 32h16M50 24v16" stroke="#f8f2cd" strokeWidth="2" /> : null}
           <circle
             cx="50"
             cy="32"
@@ -56,7 +79,15 @@ export function PartIcon({ kind }: { kind: Kind }) {
           />
         </>
       ) : null}
-      {p.motor !== undefined ? (
+      {kind === 'switchedHamster' ? (
+        <>
+          <ellipse cx="48" cy="35" rx="10" ry="7" fill="#182b40" />
+          <circle cx="57" cy="31" r="6" fill="#182b40" />
+          <circle cx="55" cy="24" r="3" fill="#182b40" />
+          <path d="M67 23l-4 7h4l-3 7" stroke="#f8f2cd" fill="none" strokeWidth="2" />
+        </>
+      ) : null}
+      {p.motor !== undefined && kind !== 'switchedHamster' ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#111923" />
           <path d="M50 32 L67 32" stroke="#111923" strokeWidth="3" />

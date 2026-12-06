@@ -1,13 +1,13 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-export async function startPaintServer() {
+export async function startPaintServer({ instrumentWorker } = {}) {
   const built = process.env.PAINT_BROWSER_DIST === '1';
-  const root = built ? 'dist' : 'public';
+  const root = built ? process.env.PAINT_BROWSER_ROOT || 'dist' : 'public';
   const routes = {
     '/paint/': [root + '/paint/index.html', 'text/html'],
     '/paint/drawing-core.js': [
-      built ? 'dist/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js',
+      built ? root + '/paint/drawing-core.js' : 'node_modules/@workbench-soft/drawing-core/index.js',
       'text/javascript',
     ],
     '/paint/icon.svg': [root + '/paint/icon.svg', 'image/svg+xml'],
@@ -25,7 +25,10 @@ export async function startPaintServer() {
       return;
     }
     try {
-      const data = await readFile(route[0]);
+      let data = await readFile(route[0]);
+      if (instrumentWorker && path === '/paint/smart-selection-worker.js') {
+        data = instrumentWorker(data.toString('utf8'));
+      }
       res.writeHead(200, { 'Content-Type': route[1] }).end(data);
     } catch {
       res.writeHead(500).end();

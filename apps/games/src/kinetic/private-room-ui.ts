@@ -1,0 +1,64 @@
+import { h, render } from 'preact';
+import type { EditorState } from './state.ts';
+import { el } from './dom.ts';
+import { RoomAccess } from '../components/kinetic/RoomAccess.tsx';
+import { RoomShare } from '../components/kinetic/RoomShare.tsx';
+import { privateRoom, roomLink } from './room-address.ts';
+import { supportsMembership } from './member-connect.ts';
+import { createPrivateRoom } from './private-room-api.ts';
+import { newRoomId } from './room-resume.ts';
+import { updateFeedback } from './feedback-ui.ts';
+import { revealPanel } from './panel-ui.ts';
+import { localRoom } from './local-route.ts';
+
+const rendered = new WeakMap<EditorState, string>();
+
+async function share(s: EditorState) {
+  if (localRoom(s.room)) return;
+  if (privateRoom(s.room)) {
+    if (!s.connected || s.member?.role !== 'owner') return;
+    const details = document.querySelector<HTMLDetailsElement>('#private-invitations');
+    if (details) {
+      revealPanel('inspector');
+      details.open = true;
+      details.scrollIntoView({ block: 'nearest' });
+      details.querySelector('summary')?.focus();
+    }
+    return;
+  }
+  const invite = roomLink(new URL('/games/kinetic/', 'https://games.workbench-soft.com'), s.room);
+  try {
+    await navigator.clipboard.writeText(invite.href);
+    updateFeedback('notice', 'Invite copied. Anyone with the link can edit.');
+  } catch {
+    prompt('Copy invite link', invite.href);
+  }
+}
+
+export function updateRoomAccess(s: EditorState) {
+  const secure = supportsMembership(new URL(location.href));
+  const role = s.connected ? s.member?.role : undefined;
+  const isPrivate = privateRoom(s.room);
+  const local = localRoom(s.room);
+  const key = JSON.stringify([secure, role, s.room]);
+  if (rendered.get(s) === key) return;
+  render(
+    h(RoomAccess, {
+      room: s.room,
+      secure,
+      role,
+      local,
+      onCreate: async () => {
+        const room = await createPrivateRoom();
+        location.assign(roomLink(new URL(location.href), room));
+      },
+      onPublic: () => location.assign(roomLink(new URL(location.href), newRoomId())),
+    }),
+    el('room-access-panel'),
+  );
+  render(
+    h(RoomShare, { isPrivate, enabled: !local && (!isPrivate || role === 'owner'), onShare: () => void share(s) }),
+    el('share-panel'),
+  );
+  rendered.set(s, key);
+}

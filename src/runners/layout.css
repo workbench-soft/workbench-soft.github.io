@@ -1,0 +1,68 @@
+.runner-page {
+  max-width: 1120px;
+  padding-block: 32px 80px;
+}
+.runner-page a {
+  color: var(--cyan);
+  text-underline-offset: 4px;
+}
+.runner-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+.runner-hero {
+  padding-block: 64px 32px;
+  max-width: 860px;
+}
+.runner-eyebrow {
+  color: var(--cyan);
+  font: 500 12px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.runner-hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 18px 0 24px;
+}
+.runner-hero .runner-lead {
+  max-width: 680px;
+  color: var(--soft);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+.runner-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px 0 32px;
+  margin: 0;
+  counter-reset: steps;
+  list-style: none;
+}
+.runner-steps li {
+  border-top: 1px solid var(--line-2);
+  padding-top: 20px;
+  counter-increment: steps;
+}
+.runner-steps li::before {
+  content: '0' counter(steps);
+  display: block;
+  font: 500 12px var(--mono);
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+.runner-steps strong {
+  font-size: 1.05rem;
+  display: block;
+  margin-bottom: 6px;
+}
+.runner-steps p,
+.runner-detail {
+  color: var(--soft);
+  font-size: 0.95rem;
+  margin: 0;
+}

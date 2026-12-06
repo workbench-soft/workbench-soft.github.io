@@ -5,6 +5,7 @@ import { contacted } from './machine-contacts.ts';
 import { levelBlueprint, reached } from './machine-levels.ts';
 import { bodies } from './machine.ts';
 import { step } from './machine-physics.ts';
+import { referenceInputPlayer } from './machine-reference-inputs.ts';
 
 describe('Authored engineering challenges', () => {
   for (const [i, puzzle] of AUTHORED.entries()) {
@@ -19,24 +20,28 @@ describe('Authored engineering challenges', () => {
       for (const part of puzzle.solution) {
         if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid inventory');
       }
-      for (const [from, to] of puzzle.solutionWires ?? []) {
-        if (!applyEdit(design, id, { t: 'link', from, to })) throw Error('Invalid solution wire');
+      for (const [from, to, targetPort] of puzzle.solutionWires ?? []) {
+        if (!applyEdit(design, id, { t: 'link', from, to, targetPort })) throw Error('Invalid solution wire');
       }
       for (const wire of design.links) {
         const incomplete = bodies(design);
         const remaining = design.links.filter((l) => l !== wire);
+        const inputs = referenceInputPlayer(puzzle.solutionEvents, design.parts);
         for (let tick = 0; tick < 600; tick++) {
+          inputs(incomplete, tick);
           step(incomplete, remaining);
           if (reached(id, incomplete, (part, kind) => contacted(incomplete, part, kind)))
             throw Error('Missing wire wins');
         }
       }
       const live = bodies(design);
+      const inputs = referenceInputPlayer(puzzle.solutionEvents, design.parts);
       let won = false;
       let nearest = Infinity;
       let pose = '';
       const goal = puzzle.level.goals[0];
       for (let tick = 0; tick < 900; tick++) {
+        inputs(live, tick);
         step(live, design.links);
         const ball = live.find((part) => part.id === goal.id)!;
         if (goal.via && contacted(live, goal.id, goal.via)) {

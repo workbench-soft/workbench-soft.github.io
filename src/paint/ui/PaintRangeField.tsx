@@ -1,0 +1,23 @@
+import { rangeSettings } from '../../../public/paint/modules/tool-settings.js';
+import type { PropertyPanelControls } from './property-panel-types';
+
+type Props = { id: string; hidden?: boolean; option?: boolean; controls?: PropertyPanelControls };
+
+export function PaintRangeField({ id, hidden = false, option = true, controls }: Props) {
+  const setting = rangeSettings.find((field) => field.id === id);
+  if (!setting) throw new Error('Unknown Paint range field: ' + id);
+  return (
+    <label
+      id={option ? id + 'Option' : undefined}
+      hidden={option ? (controls?.hidden[id + 'Option'] ?? hidden) : hidden}
+    >
+      {controls?.tool(id) ?? (
+        <>
+          {setting.label}
+          <input id={id} type="range" min={setting.min} max={setting.max} defaultValue={setting.initial} />
+          <output id={id + 'Value'}>{setting.initial + setting.suffix}</output>
+        </>
+      )}
+    </label>
+  );
+}

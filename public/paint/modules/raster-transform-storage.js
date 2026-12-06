@@ -1,9 +1,10 @@
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
+import { projectRasterAdmission } from './project-raster-cache.js';
 
 export function encodeRasterSource(canvas, cache) {
   const source = cache?.record(canvas);
   if (!source) return undefined;
-  return { bounds: source.bounds, matrix: source.matrix, png: source.canvas.toDataURL('image/png') };
+  return { ...sourceMetadata(source, canvas), png: source.canvas.toDataURL('image/png') };
 }
 
 export async function encodeRecoverySource(canvas, cache, pixels, encode) {
@@ -11,23 +12,42 @@ export async function encodeRecoverySource(canvas, cache, pixels, encode) {
   if (!source) return undefined;
   if (!pixels.has(source.canvas)) pixels.set(source.canvas, pixels.size);
   const { png } = await encode({ canvas: source.canvas });
-  return { bounds: source.bounds, matrix: source.matrix, png, pixelId: pixels.get(source.canvas) };
+  return { ...sourceMetadata(source, canvas), png, pixelId: pixels.get(source.canvas) };
+}
+
+function sourceMetadata(source, canvas) {
+  const { width, height } = source.canvas;
+  return {
+    bounds: source.bounds,
+    matrix: source.matrix,
+    ...(width !== canvas.width || height !== canvas.height ? { width, height } : {}),
+  };
 }
 
 export function validateRasterSource(source, width, height, recovery) {
   if (source === undefined) return;
   const b = source?.bounds;
+  const sw = source?.width === undefined ? width : source.width;
+  const sh = source?.height === undefined ? height : source.height;
   const m = source?.matrix;
   const png = source?.png;
   if (
     !b ||
+    !Number.isSafeInteger(sw) ||
+    !Number.isSafeInteger(sh) ||
+    sw < 1 ||
+    sh < 1 ||
+    sw > 8192 ||
+    sh > 8192 ||
+    sw * sh > 8000000 ||
+    (source.width === undefined) !== (source.height === undefined) ||
     ![b.x, b.y, b.w, b.h].every(Number.isFinite) ||
     b.x < 0 ||
     b.y < 0 ||
     b.w <= 0 ||
     b.h <= 0 ||
-    b.x + b.w > width ||
-    b.y + b.h > height ||
+    b.x + b.w > sw ||
+    b.y + b.h > sh ||
     !Array.isArray(m) ||
     m.length !== 6 ||
     !m.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e8) ||
@@ -41,9 +61,12 @@ export function validateRasterSource(source, width, height, recovery) {
 export async function restoreRasterSource(item, source, width, height, options) {
   const { cache, pixels, recovery, newLayer } = options;
   if (!source || !cache) return;
+  width = source.width ?? width;
+  height = source.height ?? height;
   const key = recovery && Number.isInteger(source.pixelId) ? source.pixelId : null;
   let canvas = key === null ? null : pixels.get(key);
   if (!canvas) {
+    await projectRasterAdmission(pixels)(source.png, width, height);
     reserveRecoveryPixels(pixels, width, height);
     const bitmap = new Image();
     const url = recovery ? URL.createObjectURL(source.png) : source.png;

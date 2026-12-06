@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { createGestureQueue } from '../../public/paint/modules/gesture-queue.js';
+import { createGestureQueue } from './engine/gesture-queue';
 
 const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+const palette = readFileSync(new URL('./editor/native-palette.ts', import.meta.url), 'utf8');
 
 function setupQueue() {
   const frames = new Map<number, () => void>();
@@ -62,6 +64,14 @@ describe('Paint accessible input', () => {
     expect(html).toContain('id="canvasHelp"');
     expect(html).toContain('aria-label="Rectangle selection · M"');
     expect(html).toContain('aria-label="Ellipse selection"');
-    expect(html).toContain("b.setAttribute('aria-keyshortcuts'");
+    expect(palette).toContain("b.setAttribute('aria-keyshortcuts'");
   });
+});
+
+it('keeps standalone gesture scheduling synchronized with TypeScript', () => {
+  const source = readFileSync(new URL('./engine/gesture-queue.ts', import.meta.url), 'utf8');
+  const runtime = readFileSync(new URL('../../public/paint/modules/gesture-queue.js', import.meta.url), 'utf8');
+  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+  expect(compile(runtime)).toBe(compile(source));
 });

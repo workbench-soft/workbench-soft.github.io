@@ -1,11 +1,10 @@
-import * as Y from 'yjs';
 import { describe, expect, it } from 'vitest';
+import * as Y from 'yjs';
 import { createSharedRasterDocument } from './shared-raster';
 
 function patch(start: number, red: number) {
   return { pixelCount: 2, runs: [{ start, rgba: new Uint8Array([red, 0, 0, 255]) }] };
 }
-
 function sync(a: Y.Doc, b: Y.Doc) {
   const updateA = Y.encodeStateAsUpdate(a, Y.encodeStateVector(b));
   const updateB = Y.encodeStateAsUpdate(b, Y.encodeStateVector(a));

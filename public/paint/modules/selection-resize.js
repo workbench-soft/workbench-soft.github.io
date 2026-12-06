@@ -1,5 +1,6 @@
+// Generated from src/paint/engine/selection-resize.ts. Do not edit directly.
 import { unionRegion } from './dirty-region.js';
-
+import { createRasterSurface } from './raster-surface.js';
 export function resizeDirtyRegion(original, previous, next, width, height) {
   const region = unionRegion(unionRegion(original, previous), next);
   const x = Math.max(0, Math.min(width, Math.floor(region.x) - 2));
@@ -8,9 +9,6 @@ export function resizeDirtyRegion(original, previous, next, width, height) {
   const bottom = Math.max(y, Math.min(height, Math.ceil(region.y + region.h) + 2));
   return { x, y, w: right - x, h: bottom - y };
 }
-
-// The original layer is immutable during the gesture (copy-on-write).
-// Rebuild only the dirty rectangle, not a full-canvas ImageData on every move.
 export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   const { sourceCanvas, bounds, target, pixels, stencil } = gesture;
   const region = resizeDirtyRegion(bounds, target, next, sourceCanvas.width, sourceCanvas.height);
@@ -22,13 +20,25 @@ export function previewSelectionResize(ctx, maskCtx, gesture, next) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(x, y, w, h);
   ctx.drawImage(sourceCanvas, x, y, w, h, x, y, w, h);
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.drawImage(stencil, bounds.x, bounds.y);
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(pixels, next.x, next.y, next.w, next.h);
+  const unchanged = next.x === bounds.x && next.y === bounds.y && next.w === bounds.w && next.h === bounds.h;
+  if (!unchanged) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(stencil, bounds.x, bounds.y);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(pixels, next.x, next.y, next.w, next.h);
+  }
   ctx.restore();
   maskCtx.clearRect(x, y, w, h);
   maskCtx.drawImage(stencil, next.x, next.y, next.w, next.h);
   return region;
+}
+export function captureSelectionRaster(makeCanvas, source, mask, bounds) {
+  const pixels = createRasterSurface(makeCanvas, bounds.w, bounds.h);
+  const stencil = createRasterSurface(makeCanvas, bounds.w, bounds.h);
+  stencil.context.drawImage(mask, -bounds.x, -bounds.y);
+  pixels.context.drawImage(source, -bounds.x, -bounds.y);
+  pixels.context.globalCompositeOperation = 'destination-in';
+  pixels.context.drawImage(stencil.canvas, 0, 0);
+  return { pixels: pixels.canvas, stencil: stencil.canvas };
 }

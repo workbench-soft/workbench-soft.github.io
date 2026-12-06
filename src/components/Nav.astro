@@ -2,6 +2,7 @@
 import { langOf, locales, names, pathOf, tags } from "../i18n/locales";
 import { projectsIn, ui } from "../i18n";
 import { clientSites } from "../data/studio";
+import NavAppearance from "./NavAppearance.astro";
 import { guideLabels } from "../data/guide-links";
 
 const lang = langOf(Astro.currentLocale);
@@ -17,6 +18,7 @@ const sites = projects.flatMap((p) => {
   return p.id !== "games" && href && hosted(href) && !client.has(href) ? [{ href, label: p.name }] : [];
 });
 const links = [
+  { href: `${pathOf(lang)}apps/`, label: ui(lang).projects.kinds.app },
   { href: "#services", label: t.services },
   { href: "#projects", label: t.projects },
   { href: "#process", label: t.process },
@@ -87,118 +89,6 @@ const links = [
 </nav>
 
 <script>
-  // Each menu closes on a click outside it, on a pick, or on Escape.
-  for (const menu of document.querySelectorAll<HTMLDetailsElement>(".nav .menu")) {
-    document.addEventListener("click", (e) => {
-      if (!menu.contains(e.target as Node) || (e.target as Element).closest("a")) menu.open = false;
-    });
-    menu.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !menu.open) return;
-      menu.open = false;
-      menu.querySelector("summary")!.focus();
-    });
-  }
-
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav .links a")];
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        for (const a of links) a.classList.toggle("on", a.hash === `#${e.target.id}`);
-      }
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
-  for (const a of links) {
-    const target = document.querySelector(a.hash);
-    if (target) io.observe(target);
-  }
+  import "../lib/nav";
 </script>
-
-<style>
-  .nav {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 40;
-    height: 64px;
-    background: rgb(var(--bg-rgb) / 0.6);
-    backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid var(--line);
-  }
-  .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
-  .mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    background: conic-gradient(from 210deg, var(--cyan), var(--violet), var(--lime), var(--cyan));
-    color: var(--bg);
-    font: 700 12px var(--mono);
-    box-shadow: 0 0 24px rgb(92 242 255 / 0.35);
-  }
-  .links { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; }
-  .links a { text-decoration: none; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0.04em; transition: color 0.2s; white-space: nowrap; }
-  .links a:hover, .links a.on { color: var(--text); }
-  .menu { position: relative; }
-  .menu summary { list-style: none; cursor: pointer; }
-  .menu summary::-webkit-details-marker { display: none; }
-  .lang { margin-left: -16px; }
-  .lang summary { gap: 8px; }
-  .lang[open] summary { color: var(--text); border-color: var(--cyan); }
-  .games { margin-left: -6px; }
-  .games summary { display: flex; align-items: center; gap: 6px; padding: 12px 2px; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0.04em; white-space: nowrap; transition: color 0.2s; }
-  .games summary:hover, .games[open] summary { color: var(--text); }
-  .games[open] svg { rotate: 180deg; }
-  .games ul { left: 0; right: auto; min-width: 220px; }
-  .games a { white-space: nowrap; }
-  .menu ul {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    min-width: 180px;
-    margin: 0;
-    padding: 6px;
-    list-style: none;
-    background: rgb(var(--menu));
-    border: 1px solid var(--line-2);
-    border-radius: 12px;
-    box-shadow: 0 20px 60px -10px rgb(0 0 0 / 0.8);
-  }
-  .menu a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--soft); font-size: 14px; }
-  .menu a:hover { background: rgb(var(--tint) / 0.05); color: var(--text); }
-  .lang a[aria-current] { color: var(--cyan); }
-  .sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-  .head { padding: 12px 12px 4px; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .games ul { max-height: calc(100svh - 80px); overflow-y: auto; }
-  /* Below 980 px the section links fold into the menu button, the first item on the right. */
-  .sections { display: none; }
-  @media (max-width: 1180px) {
-    .links { display: none; }
-    .sections { display: block; margin-left: auto; }
-    .sections ul { left: 0; right: auto; }
-    .games ul { left: auto; right: 0; }
-  }
-  @media (max-width: 640px) {
-    .label, .kbtn[data-palette] kbd { display: none; }
-    /* A list hung from its button ran off the left edge, so on a phone it spans the screen under the header. */
-    .games ul, .sections ul { position: fixed; top: 72px; left: var(--gutter); right: var(--gutter); min-width: 0; }
-  }
-  /* Phones from 320 px: the mark stands for the name, so the language button stays on screen. */
-  @media (max-width: 480px) {
-    .wrap { gap: 14px; }
-    .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  }
-  @media (max-width: 360px) {
-    .wrap { padding-inline: 8px; }
-  }
-  /* The menu button took 40 px, so the narrowest phones keep search in the Find chip of Projects, and the language button stays on screen. */
-  @media (max-width: 400px) {
-    .wrap { gap: 6px; }
-    .kbtn[data-palette] { display: none; }
-    .lang { margin-left: 0; }
-    .games { margin-left: 0; }
-    .games summary { font-size: 12px; gap: 3px; }
-  }
-</style>
+<NavAppearance />

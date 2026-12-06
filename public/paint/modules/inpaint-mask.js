@@ -1,6 +1,6 @@
-import { stroke } from './drawing-paths.js';
+// Generated from src/paint/engine/inpaint-mask.ts. Do not edit directly.
+import { paintFeatheredSegment } from './brush-feather.js';
 import { strokeRegion, unionRegion } from './dirty-region.js';
-
 export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, width) {
   const original = document.createElement('canvas');
   original.width = mask.width;
@@ -18,13 +18,11 @@ export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, wid
     last: point,
   };
 }
-
 export function strokeMask(g, scratch, point) {
-  stroke(scratch.getContext('2d'), g.last, point, g.width, '#ffffff');
+  paintFeatheredSegment(scratch.getContext('2d'), g.last, point, g.width, '#ffffff', 0);
   g.dirtyRegion = unionRegion(g.dirtyRegion, strokeRegion(g.last, point, g.width, scratch.width, scratch.height));
   g.last = point;
 }
-
 export function previewMaskStroke(g, mask, scratch) {
   const region = g.dirtyRegion;
   if (!region || !region.w || !region.h) return;
@@ -38,7 +36,6 @@ export function previewMaskStroke(g, mask, scratch) {
   c.restore();
   g.dirtyRegion = null;
 }
-
 export function previewMaskTransform(g, mask, point, resizeGeometry, event) {
   const b = g.bounds;
   const delta = { x: point.x - g.start.x, y: point.y - g.start.y };
@@ -55,24 +52,9 @@ export function previewMaskTransform(g, mask, point, resizeGeometry, event) {
   g.target = target;
   g.last = point;
 }
-
 export function restoreMask(g, mask) {
   const c = mask.getContext('2d');
   c.clearRect(0, 0, mask.width, mask.height);
   c.drawImage(g.original, 0, 0);
 }
-
-// Blur coverage inward only: the original mask is still the hard boundary.
-export function featherMask(mask, radius) {
-  if (radius <= 0) return mask;
-  const result = document.createElement('canvas');
-  result.width = mask.width;
-  result.height = mask.height;
-  const c = result.getContext('2d');
-  c.filter = `blur(${radius}px)`;
-  c.drawImage(mask, 0, 0);
-  c.filter = 'none';
-  c.globalCompositeOperation = 'destination-in';
-  c.drawImage(mask, 0, 0);
-  return result;
-}
+export { featherMask } from './mask-feather.js';

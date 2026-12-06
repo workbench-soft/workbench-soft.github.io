@@ -1,0 +1,20 @@
+.part-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.part-tile[hidden] {
+  display: none;
+}
+.part-tile > .part {
+  flex: 1;
+}
+.part-favorite {
+  min-height: 44px;
+  color: #dbe7f1;
+  font-size: 19px;
+}
+.part-favorite[aria-pressed='true'] {
+  color: #f6d78b;
+}

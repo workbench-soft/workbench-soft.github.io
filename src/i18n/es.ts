@@ -859,8 +859,8 @@ const es: Catalog = {
     },
     games: {
       tagline: 'Juegos de fiesta para amigos y familia, sin registro.',
-      lede: 'Comparte un enlace de sala y dibuja, adivina o da pistas desde el móvil o navegador. Incluye modo infantil.',
-      links: ['Todos los juegos', 'Adivina el dibujo', 'Teléfono dibujado', 'Duelo de pistas'],
+      lede: 'Comparte un enlace de sala y dibuja, adivina o da pistas desde el móvil o navegador. Incluye modo infantil. Construye reacciones en cadena con tus amigos en Kinetic Studio.',
+      links: ['Todos los juegos', 'Adivina el dibujo', 'Teléfono dibujado', 'Duelo de pistas', 'Kinetic Studio'],
       groups: [
         {
           features: [
@@ -1052,6 +1052,10 @@ const es: Catalog = {
             [
               'Reglas de trabajo y de código',
               'Cada sesión planifica, publica e informa igual: primero una spec, un PR que se fusiona enseguida y un script para los pasos que quedan a una persona.',
+            ],
+            [
+              'Descubrimiento de contexto',
+              'Un mapa de fuentes y un catálogo de skills ayudan a cargar solo las reglas del repo correcto. Los chats en la nube necesitan acceso a las fuentes.',
             ],
           ],
         },
@@ -1385,6 +1389,10 @@ const es: Catalog = {
             ['Reglas', 'Las reglas que lee cada agente y lo que le falta a cada repo.'],
             ['Ramas', 'Cada rama y worktree, para conservar, fusionar o borrar.'],
             ['Paquetes', 'Cada paquete con su versión más nueva, actualizado por un agente.'],
+            [
+              'Contexto de agentes',
+              'Revisa reglas y skills del repo elegido sin cambiar la configuración de los agentes.',
+            ],
           ],
         },
         {
@@ -1434,7 +1442,10 @@ const es: Catalog = {
               'Revisa que cada repo tenga Checks y Release, y añade los que faltan. Un release se construye junto a Checks y se publica cuando pasan.',
             ],
             ['Renovar secretos', 'Renueva los secretos de CI y las claves, app por app.'],
-            ['Reglas de trabajo', 'Primero una spec, fusión enseguida, prueba en lote después.'],
+            [
+              'Reglas de trabajo',
+              'El instalador proporciona reglas privadas y un catálogo de skills a los agentes locales, incluido OpenCode.',
+            ],
             [
               'Pasarela MCP',
               'Un servidor pasarela sustituye a los de Google Play, GitHub, AdMob, AdSense y Reddit, y una sesión ve 7 herramientas en lugar de 238.',

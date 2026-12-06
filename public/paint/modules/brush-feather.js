@@ -1,7 +1,5 @@
+// Generated from src/paint/engine/brush-feather.ts. Do not edit directly.
 import { strokeRegion } from './dirty-region.js';
-
-// Use maximum coverage within a gesture rather than stacking translucent dabs.
-// This keeps feather and opacity independent of pointer speed and sample density.
 export function paintFeatheredSegment(ctx, a, b, width, color, feather) {
   const distance = Math.hypot(b.x - a.x, b.y - a.y);
   const steps = Math.max(1, Math.ceil(distance / Math.max(32, width)));
@@ -13,7 +11,6 @@ export function paintFeatheredSegment(ctx, a, b, width, color, feather) {
     from = to;
   }
 }
-
 function paintCoverage(ctx, a, b, width, rgb, feather) {
   const { x, y, w, h } = strokeRegion(a, b, width, ctx.canvas.width, ctx.canvas.height);
   if (!w || !h) return;
@@ -25,6 +22,8 @@ function paintCoverage(ctx, a, b, width, rgb, feather) {
   const radius = width / 2;
   const outer = radius + 0.5;
   const inner = Math.max(0, radius * (1 - feather) - 0.5);
+  const outerSquared = outer * outer;
+  const innerSquared = inner * inner;
   let changed = false;
   for (let row = 0; row < h; row++) {
     for (let col = 0; col < w; col++) {
@@ -33,8 +32,14 @@ function paintCoverage(ctx, a, b, width, rgb, feather) {
       const px = x + col + 0.5 - a.x;
       const py = y + row + 0.5 - a.y;
       const t = lengthSquared ? Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared)) : 0;
-      const d = Math.hypot(px - t * dx, py - t * dy);
-      const alpha = Math.round(255 * Math.max(0, Math.min(1, (outer - d) / (outer - inner))));
+      const ox = px - t * dx;
+      const oy = py - t * dy;
+      const distanceSquared = ox * ox + oy * oy;
+      if (distanceSquared >= outerSquared) continue;
+      const alpha =
+        distanceSquared <= innerSquared
+          ? 255
+          : Math.round((255 * (outer - Math.sqrt(distanceSquared))) / (outer - inner));
       if (alpha <= data[i + 3]) continue;
       data[i] = rgb[0];
       data[i + 1] = rgb[1];

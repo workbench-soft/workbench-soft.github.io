@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/drawing-paths.ts. Do not edit directly.
 export function stroke(c, a, b, width, color) {
   c.strokeStyle = color;
   c.fillStyle = color;
@@ -14,7 +15,6 @@ export function stroke(c, a, b, width, color) {
     c.fill();
   }
 }
-
 export function selectionPath(c, t, a, b, points) {
   c.beginPath();
   if (t === 'lasso') {
@@ -25,7 +25,6 @@ export function selectionPath(c, t, a, b, points) {
     c.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, Math.PI * 2);
   } else c.rect(a.x, a.y, b.x - a.x, b.y - a.y);
 }
-
 export function shape(c, t, a, b, g, w, h, shapePoints) {
   c.strokeStyle = g.color;
   c.fillStyle = g.color;
@@ -33,6 +32,7 @@ export function shape(c, t, a, b, g, w, h, shapePoints) {
   c.lineCap = 'round';
   c.lineJoin = 'round';
   const kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
+  if (kind !== 'rectangle' && kind !== 'circle' && kind !== 'line' && kind !== 'arrow') return;
   const normalize = (p) => ({ x: p.x / w, y: p.y / h });
   const points = shapePoints(kind, normalize(a), normalize(b), w / h, {
     clamp: false,

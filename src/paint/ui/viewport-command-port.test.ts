@@ -1,14 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { publishViewportPort, viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
 
 describe('Paint viewport UI boundary', () => {
   it('publishes only visible changes in zoom and wheel mode', () => {
     const target = new EventTarget();
     const commands = { zoomIn: vi.fn(), zoomOut: vi.fn(), actualSize: vi.fn(), fit: vi.fn(), toggleWheelMode: vi.fn() };
-    const published = publishViewportPort(target, commands, 1, 'zoom');
+    const releaseNative = vi.fn();
+    const published = publishViewportPort(target, commands, 1, 'zoom', releaseNative);
     const receive = vi.fn();
-    target.dispatchEvent(new CustomEvent('paint:request-viewport-port', { detail: receive }));
+    awaitPaintPort(target, 'viewport-port', receive);
     const port = receive.mock.calls[0][0];
+    expect(published.isReactOwned()).toBe(false);
+    port.claimReact();
+    port.claimReact();
+    expect(published.isReactOwned()).toBe(true);
+    expect(releaseNative).toHaveBeenCalledOnce();
     const listener = vi.fn();
     const unsubscribe = port.subscribe(listener);
     published.setView(1.001, 'zoom');
@@ -23,7 +30,7 @@ describe('Paint viewport UI boundary', () => {
     published.setView(1, 'pan');
     expect(listener).toHaveBeenCalledTimes(2);
     published.destroy();
-    target.dispatchEvent(new CustomEvent('paint:request-viewport-port', { detail: receive }));
+    awaitPaintPort(target, 'viewport-port', receive);
     expect(receive).toHaveBeenCalledOnce();
   });
 

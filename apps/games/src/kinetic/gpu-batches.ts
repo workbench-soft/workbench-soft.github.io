@@ -21,7 +21,7 @@ export class PartBatches {
         this.batches.set(part.kind, batch);
       }
       if (batch.count >= CAPACITY) continue;
-      if (part.kind === 'hamster') {
+      if (part.kind === 'hamster' || part.kind === 'switchedHamster') {
         this.hamsters ??= new Hamsters(this.scene);
         this.hamsters.add(part);
       }

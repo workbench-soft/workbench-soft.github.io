@@ -1,0 +1,299 @@
+# 02 — Физика и каталог механизмов
+
+## M01 — Контракт каждой детали (P0)
+
+Каждая запись каталога содержит stable kind, display/localization key,
+категорию, размеры, shape/collision proxy, массу/плотность, трение,
+restitution, fixed/dynamic/kinematic, ports, допустимые параметры и
+единицы, default orientation, ограничения, описание, доступные действия,
+2D icon, 3D model, audio cue, тесты и пример миссии. Все параметры проходят
+runtime validation на сервере. Не менять semantics опубликованного kind
+без миграции/version. В инвентаре показывать остаток и причины недоступности.
+
+Механизмы имеют единый lifecycle: create, connect, prepare, tick, reset,
+serialize; физические параметры не смешиваются с графическим кодом.
+Компонент может быть составным (несколько тел и шарниров), но для игрока
+это одна деталь с определёнными точками крепления. Серверная стоимость
+учитывает фактическое число тел и constraints, не только число деталей.
+
+## M02 — Базовая физика (P0)
+
+- Planck/Box2D: фиксированный шаг 1/60 с, разумное число итераций,
+  continuous collision detection для быстрых и малых объектов; не
+  привязывать время физики к FPS клиента. Стабильные координаты и units.
+- Коллизии, трение, масса, импульс, упругость, центр масс, ограничения
+  вращения, гравитация; столкновения разных материалов измеримо различны.
+- Валидировать finite values, ограничения скорости/силы, размеры,
+  стабильность joint graph. Случайно перекрытые детали подсветить
+  до запуска. Для допустимых пересечений (датчик, провод) исключить
+  ложные коллизии. Не допускать NaN, туннелирования, бесконечного разгона.
+- Сон тел, сброс миров/контактных историй; при удалении ссылок не оставлять
+  зависшие joints. Стабильный результат при одинаковой версии/seed/inputs.
+- При столкновении предсказуемые контактные события с source/target ID,
+  типом события и tick; не ограничиваться только видом детали, если
+  это позволяет засчитать случайное взаимодействие вместо требуемого.
+
+Приёмка: количественные тесты fall/bounce/friction, zero mass validation,
+fast projectile/CCD, chain length, нагрузки, 100 повторных reset, bounded
+forces, совместимость опубликованных эталонных решений.
+
+## M03 — Каталог: матрица целевых семейств (P1)
+
+Следующая матрица задаёт минимальную широту каталога, а не число разных
+цветов. Цель 200+ осмысленных моделей / 60+ семейств поведения. Варианты
+засчитывать, если физически изменены размеры, масса, материал, направление,
+передаточное отношение, range или другой параметр, влияющий на решение.
+Существующие детали входят в целевой объём; провести аудит по таблице,
+не удалять старые ID. Сначала реализовать базовый механизм семейства,
+затем добавить вариации с тестами.
+
+| Семейство                  | Обязательные представители / поведение                                                                                                          | Целевое число |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------: |
+| Грузы                      | Шарики brass/steel/rubber/glass/cork/wood, bowling, кубы, кирпичи, ящики, цилиндры, кольца, грузы с разными центрами масс                       |            20 |
+| Направляющие               | Короткие/длинные балки, наклонные, дуговые желоба, воронки, стены, рельсы, тоннели, уголки, односторонние проходы                               |            24 |
+| Материалы и упругость      | Лёд, резина, дерево, металл, покрытие, пружинный бампер, батуты, демпферы, мягкие стопоры, тормозные площадки                                   |            16 |
+| Рычаги и шарниры           | Качели, балансир, шарнирная балка, рычаг со смещённой осью, ограничители угла, дверца, защёлка, противовес, маятник                             |            18 |
+| Вращение                   | Шестерни разных диаметров, шкивы, моторы, холостые ролики, ремни, кривошипы, маховик, муфта, трещотка                                           |            24 |
+| Линейные передачи          | Рейка, ползунок, поршень, толкатель, подъёмная платформа, конвейеры, лифт, кулачковый толкатель                                                 |            14 |
+| Верёвки и пружины          | Верёвка, цепь, блок, подвес, лебёдка, растяжение, сжатие, пружинная катапульта, растяжка                                                        |            14 |
+| Домино и триггеры          | Домино разных масс/высот, ударные панели, нажимная плита, качающийся переключатель, защёлки                                                     |            12 |
+| Воздух и магниты           | Вентиляторы, направленный поток, управляемые клапаны, притяжение/отталкивание, избирательные поля, воздушный шар                                |            14 |
+| Электрика                  | Оптический/контактный датчики, limit switch, переключатель, кнопка, генератор импульса, relay, adjustable timer, latch, AND/OR/NOT/XOR/NAND/NOR |            20 |
+| Животные и игрушки         | Хомяк и колесо, мышь с приманкой, игрушечный автомобиль, пружинная игрушка, движущиеся персонажи с ясными триггерами                            |            12 |
+| Цели и специальные         | Корзина, звонок, флаг, счётчик, контейнер, весы, финишный сенсор, сортировщик, безопасный комический эффект                                     |            12 |
+| Комбинированные устройства | Электромеханические приводы, управляемые двери, сцепления, автоматические погрузчики, сортировочные ворота                                      |            12 |
+
+Сумма целевых вариантов 212. До реализации уточнить размер/массу,
+параметры и сложность каждой детали в отдельном data-driven registry.
+Избегать имитации настоящих опасных процессов: эффекты условные,
+семейные и игровые. Каталог расширяется без изменения старых решений.
+
+## M04 — Механические связи (P0/P1)
+
+- P0: существующие gear/belt/spring connections, визуальные точки
+  подключения, snapping к допустимому расстоянию, независимый budget,
+  направление/ratio, красная ошибка с объяснением; можно удалить одну
+  связь, не уничтожая все остальные. Учитывать изменение расстояния.
+- P1: верёвка с максимальной длиной (не толкает), pulley rope system,
+  натяжение и slack, spring stiffness/damping, motor torque, clutch,
+  fixed/revolute/prismatic joint, gear-rack, lever/counterweight.
+  Planck joints прежде custom solver; сложные constraints изолированы,
+  ограничены и покрыты численными тестами.
+- Связь описывает тип, порт с каждой стороны, параметры, validity;
+  явное направление, если требуется. Предотвратить циклы там, где
+  solver не поддерживает их устойчиво; разрешить физически корректные
+  замкнутые системы лишь после тестов.
+- При конфликтующих моторах симуляция ведёт себя определённо
+  (ограничение torque или диагностированная ошибка); не бесконечная
+  скорость. Передачи отображаются и в 2D, и в 3D.
+
+Приёмка: ratio 2:1, обратное/прямое вращение, idler, свободный ротор,
+срабатывание сцепления, груз на блоке, reset; результаты в численных
+допусках, известные невозможные соединения отклоняются до Run.
+
+## M05 — Электрика и причинность (P0/P1)
+
+- Существующий датчик latched; добавить отдельные momentary/contact
+  sensors, pressure switch с порогом массы, limit switch, manual switch.
+  Семантика latch/momentary явно написана в UI, не менять старый sensor.
+- P0: AND/OR/NOT, relay и управляемые устройства; корректное включение
+  и отключение, задержка 0.35 с, сброс pending timer, топологический
+  порядок, запрет недопустимых циклов. Различать high/low/disconnected.
+- P1: configurable delay (в миссии фиксирован/ограничен), edge detector,
+  pulse/clock, latch, XOR/NAND/NOR, счётчик, debounce; feedback только
+  через явный stateful элемент с детерминированным tick semantics.
+- Входы/выходы типизированы, несколько проводов от output допускаются,
+  число входов и fan-out ограничены; highlight source/destination.
+  UI объясняет почему устройство не работает: нет сигнала, неверный
+  порт, ожидание таймера, неполное AND, разомкнутая цепь.
+- Цели проверяют доказуемую causal path на сервере, включая состояние
+  сигнала, конкретный источник и последовательность событий. Для
+  switched gear проверять активный источник + реальное вращение
+  через действительную механическую связь, не просто наличие провода.
+
+Приёмка: truth tables, high/low transitions, missing wire, bypass,
+duplicate/invalid inputs, reset, timers, simultaneous events, random
+DAG, server replay; ни один запрещённый обход не засчитывает победу.
+
+Реализован отдельный `contactSensor`: momentary-выход, учитывающий все
+одновременные пересечения с подвижными объектами; прежний `sensor`
+остаётся latched. Новый механизм доступен в свободной мастерской.
+Добавлены pressure switch (твёрдая площадка, суммарная масса контактов
+от 2 кг), limit switch (твёрдый контактный выключатель), XOR/NAND/NOR
+(ровно два подключённых входа, неполная цепь не активируется).
+Контакты учитывают уникальные физические тела. Manual switch, учебные
+миссии и остальные P1-механизмы описаны ниже.
+
+Добавлены отдельное реле без задержки и таймеры с фиксированными
+длительностями 0.1, 1 и 2 с (6, 60 и 120 ticks). Новые элементы имеют
+один вход, сбрасывают ожидание при low и доступны в свободной мастерской;
+старый timer 0.35 с сохраняет прежнее поведение. Настраиваемая задержка
+описана ниже.
+
+Добавлены фиксированные stateful-механизмы: Clock 1 Hz (30 ticks high,
+30 low), Edge detector (1 tick), Pulse (6 ticks), Toggle latch (смена
+состояния по rising edge), Counter 3 (high после третьего rising edge),
+Debounce (6 последовательных одинаковых samples для каждого перехода).
+Новые элементы имеют один вход, кроме автономного Clock; состояние
+изолировано по run и восстанавливается детерминированным replay.
+Добавлен явный `tickRegister`: выдаёт предыдущий sample (начальный low),
+затем считывает вход после завершения текущего tick. Циклы разрешены
+только при разрыве комбинационной зависимости регистром; import/run
+проверяет валидность схемы. Set/reset latch имеет именованные SET/RESET порты, отдельные провода,
+reset priority и начальный low. Оба порта должны быть подключены.
+Роли хранятся в blueprint/backup, входят в хеши и causal evidence.
+Инспектор предоставляет явный выбор порта.
+
+Добавлены `adjustableTimer` (1–600 ticks, по умолчанию 60) и
+`manualSwitch` (начальное ON/OFF, по умолчанию OFF). Параметры меняются
+в инспекторе в edit, проходят серверную валидацию и revision precondition,
+сохраняются в room, backup и offline draft, входят в hash/fingerprint.
+Старые схемы без параметров остаются читаемыми. Manual Switch теперь
+принимает ON/OFF во время Run и Pause: сервер проверяет runId и номер
+события, атомарно сохраняет checkpoint и журнал, затем применяет команду
+на границе тика. При сбое записи старое состояние остаётся неизменным.
+Лимит — 256 событий на запуск; Reset очищает журнал. UI показывает
+подтверждённое сервером состояние, а не локальный оптимистичный toggle.
+
+Учебные миссии M05: конфигурируемая задержка перед запуском хомяка,
+сохранение импульса в toggle latch, ручной источник сигнала. Решения
+используют реальные физические взаимодействия и проверяют отсутствие
+победы при удалении каждого обязательного провода.
+
+Выход ограничен 16 проводами; capacity, редактирование и run validation
+используют общий лимит. Инспектор показывает fan-out и причину ожидания,
+выбранные провода выделяются с обозначением OUT/IN/SET/RESET. Тесты
+случайных DAG проверяют все логические операции независимым эталоном,
+разный порядок деталей и replay при меняющихся входах.
+
+`manualButton` дополняет M05 отдельной кнопкой импульса: серверный press
+выдаёт ровно 6 HIGH ticks, затем LOW; повторный press перезапускает
+импульс. События используют проверяемый runId/revision и атомарный
+журнал, восстанавливаются при replay и не требуют события release.
+Кнопка доступна с клавиатуры и touch, в Run/Pause; viewer не управляет
+ею. Две миссии проверяют автоотпускание и button → latch → hamster.
+Рецепты эталонных решений явно содержат пользовательские события;
+runtime сам не нажимает кнопку за игрока.
+
+## M06 — Поля и живые механизмы (P1)
+
+- Магнит: выбор материалов, ограниченные дальность и сила, переключение,
+  визуальный радиус. Вентилятор: конус потока, ориентация, сила, плавное
+  спадание, противодействие другим потокам. Учитывать массу/drag там,
+  где это важно для задачи. Простая модель игровая, не CFD.
+- Животные: хомяк действительно связан с мотором/колесом, визуально
+  бежит, может включаться от приманки/триггера в новых вариантах; не
+  просто бесконечно вращающееся украшение. Не менять старый wheel.
+- Новые движущиеся механизмы имеют понятный trigger, ограничение
+  траектории, взаимодействие с объектами; отсутствие скрытых скриптов,
+  специально подгоняющих объект под цель.
+- Для каждого семейства — минимум одна обучающая и одна комбинированная
+  миссия. Для каждого варианта — тест параметров, иконка, визуальная
+  модель, проверка что параметры читаются в инспекторе.
+
+Новые варианты поля: steel-only и iron-only magnets, narrow/wide blower,
+управляемые варианты steel magnet и narrow blower. Параметры общие для
+solver, радиуса в редакторе и инспектора. Сила ограничена, радиальный и
+угловой спад плавные, встречные воздушные потоки суммируются, скорость
+потока ограничивает тягу. Старые magnet/fan сохраняют прежние параметры.
+Обучающие и комбинированные миссии описаны ниже.
+
+Добавлен `switchedHamster`: реальный управляемый мотор колеса, который
+останавливается при low; 2D и GPU используют модель хомяка с движением
+от угла колеса. Обучающая миссия с датчиком и комбинированная с таймером
+проверяют обязательность проводов и causal path. Старый hamster неизменён.
+
+Добавлены учебные задачи на стальной магнит и узкий поток, а также
+комбинированные задачи на их электрически управляемые варианты.
+Тесты авторских миссий проверяют решения, обязательность проводов и
+невозможность победы пустой схемой. Новые ID добавлены в конец каталога.
+
+Добавлены steel/iron repellers и два управляемых варианта: ограниченная
+сила направлена от центра, материал и range сохранены; OUT arrows
+различают притяжение и отталкивание в иконке, 2D/GPU и инспекторе.
+Четыре миссии проверяют отталкивание и sensor → timer → repeller;
+прямой обход таймера не засчитывается даже при доставке груза.
+
+Пневматика: 120/240 kPa compressors, high-open/low-vent valve, два
+поршня с площадью 10/20 cm² и призматическими ограничителями хода.
+Типизированные AIR IN/OUT шланги: один inlet, четыре outlets, max
+720 px, отдельный budget, запрет циклов. Сила равна pressure × area;
+при low подача закрывается и выход стравливается, возвратная пружина
+ограничена 24/32 N. Pressure events и последующий физический контакт
+подтверждают causal path; compressor → piston bypass не заменяет valve.
+Две миссии и численные тесты проверяют нагрузку, stall, возврат и reset.
+Модель использует идеальный регулятор без накопления объёма газа или
+pressure losses; шланги не являются collision-enabled телами.
+
+Воздушный шар: 12 N подъёмной силы, линейный drag 2 N/(m/s), предел
+результирующей силы 24 N; реальные коллизии и подвес лёгкого/тяжёлого
+груза. Учебная и комбинированная миссии проверены solver/replay.
+
+PR #622 добавляет проверку параметров и GPU-геометрии шести новых полей,
+эпизодов реального воздействия при high/low и replay, а также проверку
+конкретного источника сигнала и действительной механической связи для
+switched gear. Пользовательское руководство: [Electrical and fields](../../apps/games/docs/kinetic-electrical-fields.md).
+
+## Changes
+
+### 2026-12-04 Bounded friction clutches (W03 / M03–M04, #381)
+
+The next W03 slice adds `lightFrictionClutch` and `heavyFrictionClutch`.
+Both are passive belt rotors with a signal input. HIGH permits bounded
+torque transfer; LOW or a disconnected input releases the coupling.
+Excess load causes slip. Existing `beltClutch` and published solutions
+retain their rigid on/off coupling.
+
+- **Profiles:** 64 px rotors with default limits of 4 and 24 N m at the
+  clutch shaft, per connected belt. Free workshop permits 0.5–120 N m
+  overrides through the validated `clutchTorque` instance parameter.
+  Branches each receive their own limit; this is not a shared motor budget.
+- **Physics:** preserve the existing signed belt ratio `r = -diameterB /
+  diameterA`. With shaft inertias `IA`, `IB`, solve the passive angular
+  impulse `P = -(omegaA + r * omegaB) / (1/IA + r*r/IB)` and clamp it to
+  the timestep times each clutch endpoint's torque limit, transformed by
+  the ratio. Accumulate and cap impulses inside Planck's velocity solver,
+  alongside motors and rigid transmissions. Use warm starting and no
+  position correction so overload can slip without snapping shaft angles.
+- **Native alternatives:** Planck's friction joint supports only equal
+  angular speeds. An auxiliary geared shaft adds inertia and transfers
+  energy even while released. An isolated custom Joint preserves
+  unequal-radius belts and exact endpoint limits without hidden bodies.
+  A guarded typed adapter accesses the solver velocity buffer of pinned
+  Planck 1.5.1. Integration tests cover that dependency boundary.
+- **Evidence:** measure the completed step's reaction impulse and shaft
+  velocities, using the existing transmission evidence convention.
+  Opposite signed shaft power establishes directed transferred power;
+  topology or HIGH alone does not count as physical transfer. Zero force
+  while released produces no new load/power evidence. Native resource
+  reservations include one joint per engaged belt. Release destroys that
+  joint; there are no additional native bodies.
+- **Integration:** add a separate catalogue and physics/evidence modules,
+  an append-only setting/signature slot, inspector limits and state,
+  distinct 2D/icon/GPU friction details, and appended learning/combined
+  missions after the current curated missions. Update generated public
+  mission data and advance replay identity from v32. Blueprints survive
+  incompatible running-checkpoint recovery.
+- **Acceptance:** numerical torque caps at both endpoints, passive energy,
+  overload slip, unequal-radius ratios, conflicting motors, HIGH/LOW,
+  disconnected inputs, deterministic reset/replay and actual resources.
+  Mission tests reject removed links, missing signals and direct-drive
+  bypasses. Browser coverage includes keyboard/touch, inspector edits,
+  collaboration, 2D/3D, saved-room recovery, reset and mission victory.
+- **Delivery:** commit this plan first, then physics, editor/content and
+  acceptance. Run Games/Edge/lint/browser gates before merge. Confirm
+  Games deployment and production smoke against the deployed SHA, then
+  record exact evidence in `08-status.md`. Update the mechanical guide,
+  feature/architecture/user-flow documentation and release notes.
+
+Baseline: main `791e0362bd02d8abd25c3f98384ab365413e132b`; 123 registered
+kinds including W04 additions. No open W03 mechanics PR was present.
+W02 #762 can overlap appended mission data; preserve existing IDs when
+integrating. W03 remains PARTIAL after this slice: full catalogue breadth,
+behavior-family evidence, other mechanical assemblies and device acceptance
+are still separate requirements.
+
+Implementation review rejected the initial once-per-tick impulse adapter:
+long under-limit chains lost speed before native motors ran. The final
+design solves the torque-limited constraint inside Planck's iterations.
+Acceptance therefore also covers long loaded chains in both link orders.

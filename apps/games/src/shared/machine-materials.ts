@@ -1,3 +1,7 @@
+import type { StatefulSignal } from './machine-stateful-kinds.ts';
+import type { BuoyancyProfile } from './machine-balloon-profile.ts';
+import type { PneumaticProfile } from './machine-pneumatic-profile.ts';
+
 export type PartSpec = {
   w: number;
   h: number;
@@ -13,11 +17,40 @@ export type PartSpec = {
   sphere?: boolean;
   belt?: number;
   field?: 'magnet' | 'fan';
+  buoyancy?: BuoyancyProfile;
+  pneumatic?: PneumaticProfile;
   pivot?: boolean;
+  pivotOffset?: number;
+  pivotLimit?: number;
+  slide?: { travel: number; speed?: number; force?: number };
+  winch?: { speed: number; force: number; minimum: number; payout?: number };
+  spring?: { frequency: number; damping: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
+  driveTorque?: number;
+  clutch?: boolean;
+  clutchTorque?: number;
+  rack?: boolean;
+  weldMount?: boolean;
   detail?: string;
-  signal?: 'sensor' | 'timer' | 'actuator' | 'and' | 'or' | 'not';
+  sensorMode?: 'momentary' | 'limit' | 'pressure';
+  sensorMass?: number;
+  timerTicks?: number;
+  signal?:
+    | 'sensor'
+    | 'manual'
+    | 'button'
+    | 'register'
+    | 'setReset'
+    | 'timer'
+    | 'actuator'
+    | 'and'
+    | 'or'
+    | 'not'
+    | 'xor'
+    | 'nand'
+    | 'nor'
+    | StatefulSignal;
 };
 
 export function payload(

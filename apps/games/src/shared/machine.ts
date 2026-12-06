@@ -1,11 +1,39 @@
+import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
+import { rememberRolePlacements } from './machine-role-placement.ts';
 
 export { PARTS };
 
 export type Kind = keyof typeof PARTS;
-export type Part = { id: string; kind: Kind; x: number; y: number; a: number };
+export type Part = {
+  id: string;
+  kind: Kind;
+  x: number;
+  y: number;
+  a: number;
+  delayTicks?: number;
+  switchOn?: boolean;
+  driveSpeed?: number;
+  driveTorque?: number;
+  springFrequency?: number;
+  springDamping?: number;
+  slideSpeed?: number;
+  slideForce?: number;
+  slideTravel?: number;
+  winchSpeed?: number;
+  winchForce?: number;
+  winchMinimum?: number;
+  clutchTorque?: number;
+};
 export type Body = Part & { vx: number; vy: number; spin: number };
-export type Link = { id: string; from: string; to: string; length: number; type?: 'wire' | 'gear' | 'belt' };
+export type Link = {
+  id: string;
+  from: string;
+  to: string;
+  length: number;
+  targetPort?: 'set' | 'reset';
+  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
+};
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;
 export const WORLD = 8192;
@@ -24,7 +52,8 @@ export function isPart(value: unknown): value is Part {
     Number.isFinite(p.a) &&
     Math.abs(p.x) <= WORLD &&
     Math.abs(p.y) <= WORLD &&
-    Math.abs(p.a) <= 10000
+    Math.abs(p.a) <= 10000 &&
+    validPartSettings(p)
   );
 }
 
@@ -49,5 +78,7 @@ export function seed(): Blueprint {
 }
 
 export function bodies(blueprint: Blueprint): Body[] {
-  return blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  const items = blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  rememberRolePlacements(items, blueprint.parts);
+  return items;
 }

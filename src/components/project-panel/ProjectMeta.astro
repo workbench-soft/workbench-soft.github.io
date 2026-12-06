@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../../data/projects";
+import { iconOf } from "../../data/media";
+import type { Lang } from "../../i18n/locales";
+import type { Ui } from "../../i18n/types";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+  project: Project;
+  number: number;
+  lang: Lang;
+  t: Ui["projects"];
+}
+
+const { project: p, number, lang, t } = Astro.props;
+const no = String(number).padStart(2, "0");
+const icon = iconOf(p.id);
+---
+
+<div class="meta">
+  <div class="code">{no} / {p.code}{p.source && <span class="oss">{t.openSource}</span>}</div>
+  <div class="head">
+    {icon ? <Image class="icon" src={icon} alt="" width={64} height={64} densities={[1, 2]} /> : <span class="icon mono" aria-hidden="true">{p.code}</span>}
+    <h3>{p.name}</h3>
+  </div>
+  <p class="tag">{p.tagline}</p>
+  <dl>
+    <div><dt>{t.platforms}</dt><dd>{p.platforms.map((x) => <span>{x}</span>)}</dd></div>
+    <div><dt>{t.stack}</dt><dd>{p.stack.map((x) => <span>{x}</span>)}</dd></div>
+  </dl>
+  <ProjectLinks project={p} lang={lang} t={t} />
+</div>
+
+<style>
+  @container projects (min-width: 900px) {
+    .meta { position: sticky; top: 92px; align-self: start; }
+  }
+  .code { display: flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: 0.12em; color: var(--acc); }
+  .code::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 16px var(--acc); }
+  .oss { margin-left: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--acc); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .head { display: flex; align-items: center; gap: 14px; margin: 16px 0 12px; }
+  .icon { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--glow); }
+  .mono { display: grid; place-items: center; font: 600 13px var(--mono); letter-spacing: 0.06em; color: var(--acc); background: var(--acc-a); }
+  h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1; margin: 0; }
+  .tag { color: var(--soft); margin: 0 0 22px; font-size: 1.05rem; }
+  dl { margin: 0 0 22px; display: grid; gap: 12px; }
+  dt { font: 500 10.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  dd span { font: 500 11.5px var(--mono); color: var(--soft); padding: 3px 8px; border-radius: 6px; background: rgb(var(--tint) / 0.04); border: 1px solid var(--line); }
+</style>

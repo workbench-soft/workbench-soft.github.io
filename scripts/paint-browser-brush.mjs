@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyLargeRasterStrokes } from './paint-browser-large-strokes.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
 
 export async function verifyBrushFeather(browser, url) {
@@ -9,6 +10,11 @@ export async function verifyBrushFeather(browser, url) {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     const feather = page.locator('#brushFeather');
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      await page.locator('#brushFeather[data-paint-react]').waitFor();
+      assert.equal(await page.locator('#color[data-paint-react]').count(), 1);
+      assert.equal(await page.locator('#opacity[data-paint-react]').count(), 1);
+    }
     assert.equal(await feather.inputValue(), '0');
     await feather.fill('100');
     assert.equal(await page.locator('#brushFeatherValue').textContent(), '100%');
@@ -39,6 +45,7 @@ export async function verifyBrushFeather(browser, url) {
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     assert.equal(await feather.inputValue(), '100', 'brush Feather survives reload');
     assert.deepEqual(errors, [], 'no uncaught Brush errors');
+    await verifyLargeRasterStrokes(page);
     console.log('Brush feather controls, real-pointer pixels, opacity, history and persistence passed');
   } finally {
     await page.close();

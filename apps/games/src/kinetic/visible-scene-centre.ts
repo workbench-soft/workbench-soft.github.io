@@ -1,0 +1,55 @@
+import { unproject } from './camera.ts';
+import type { EditorState } from './state.ts';
+
+export type Rectangle = { left: number; top: number; right: number; bottom: number };
+
+export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[]) {
+  // Native DOMRect coordinates are inherited accessors, so object spread loses them.
+  let regions = [{ left: board.left, top: board.top, right: board.right, bottom: board.bottom }];
+  for (const block of blockers) {
+    regions = regions.flatMap((region) => {
+      const left = Math.max(region.left, block.left),
+        right = Math.min(region.right, block.right);
+      const top = Math.max(region.top, block.top),
+        bottom = Math.min(region.bottom, block.bottom);
+      if (left >= right || top >= bottom) return [region];
+      return [
+        { ...region, bottom: top },
+        { ...region, top: bottom },
+        { left: region.left, right: left, top, bottom },
+        { left: right, right: region.right, top, bottom },
+      ].filter((item) => item.right > item.left && item.bottom > item.top);
+    });
+  }
+  return (
+    regions.toSorted((a, b) => (b.right - b.left) * (b.bottom - b.top) - (a.right - a.left) * (a.bottom - a.top))[0] ??
+    board
+  );
+}
+
+export function visibleSceneRegion(s: EditorState): Rectangle {
+  const board = s.board.getBoundingClientRect();
+  const blockers = [...document.querySelectorAll('.editor-panel, .canvas-top, .transport, .objective')]
+    .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden')
+    .map((node) => {
+      const rect = node.getBoundingClientRect();
+      // Keep the target stable while clipboard progress changes the notice text.
+      return node.matches('.transport')
+        ? { left: board.left, right: board.right, top: rect.top - 52, bottom: board.bottom }
+        : rect;
+    });
+  const area = clearSceneRegion(board, blockers);
+  return {
+    left: area.left - board.left,
+    right: area.right - board.left,
+    top: area.top - board.top,
+    bottom: area.bottom - board.top,
+  };
+}
+
+export function visibleSceneCentre(s: EditorState, area = visibleSceneRegion(s)) {
+  const x = ((area.left + area.right) / 2 - s.ox) / s.scale - 480;
+  const y = ((area.top + area.bottom) / 2 - s.oy) / s.scale - 310;
+  const point = s.orbit ? unproject(x, y, s.yaw, s.pitch) : { x, y };
+  return { x: point.x + 480, y: point.y + 310 };
+}

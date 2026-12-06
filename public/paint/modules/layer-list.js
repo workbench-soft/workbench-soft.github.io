@@ -1,9 +1,5 @@
 function button(label, action) {
-  const node = document.createElement('button');
-  node.type = 'button';
-  node.textContent = label;
-  node.onclick = action;
-  return node;
+  return Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
 
 function describe(node, label, pressed) {
@@ -75,6 +71,8 @@ export function createLayerList(list, actions) {
       const { row, visibility, lock, name, thumbnail, label } = entry;
       const active = item.id === activeId;
       row.dataset.active = String(active);
+      row.draggable = actions.editable?.() !== false;
+      visibility.disabled = lock.disabled = !row.draggable;
       visibility.textContent = item.visible ? '◉' : '○';
       lock.textContent = item.locked ? '🔒' : '🔓';
       describe(visibility, 'Visibility of ' + item.name, item.visible);

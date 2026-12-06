@@ -2,6 +2,35 @@
 
 Public files for the Workbench Soft apps. The code sits in private repos in this org.
 
+## Add a CI runner with one command
+
+On a fresh Mac, paste into Terminal:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.sh)"
+```
+
+On a fresh Windows 10/11 Intel or AMD 64-bit PC, paste into PowerShell:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.ps1)))
+```
+
+Setup installs the CI toolchain and Android SDK, opens GitHub sign-in in the
+browser, verifies active `workbench-soft` membership, registers one runner
+and waits for GitHub to report it online. It never asks for a registration
+token. Accept the OS administrator prompt and any GitHub authorization,
+two-factor or SSO prompt. macOS runs the service while the user is signed in;
+Windows starts it at boot. Keep the computer awake during jobs.
+
+The [runner setup page](https://workbench-soft.com/runners/) has copy buttons,
+live enrollment availability and troubleshooting. Enrollment requires the
+organization owner's [one-time GitHub App setup](apps/runner-enrollment/README.md#owner-setup).
+Until it is enabled, the commands stop before installing tools. Windows ARM,
+full Xcode/iOS provisioning and Linux container jobs are outside this installer.
+
+## Published apps
+
 - **Releases** each app's CI publishes its APKs and installers on the [releases page](https://github.com/workbench-soft/workbench-soft.github.io/releases). The tag starts with the repo name, such as `tickalot-v2025.10.28.3`. Each app keeps its last 3 releases.
 - **Shuttrix native libraries** [shuttrix-native.yml](.github/workflows/shuttrix-native.yml) builds a small ONNX Runtime and OpenCV for the Shuttrix APK from [native/shuttrix/](native/shuttrix/), and publishes them as a `shuttrix-native-<n>` prerelease. A person starts it by hand. [specs/shuttrix-native.md](specs/shuttrix-native.md) has the plan.
 - **Updates** the apps installed from an APK read the release list through the GitHub API and pick the newest tag with their own name.
@@ -58,6 +87,12 @@ The release jobs push with the `RELEASES_TOKEN` secret of each app repo. It is a
 ## Paint
 
 The browser image editor lives in [public/paint/](public/paint/). See the [Paint architecture and dependency policy](docs/paint-architecture.md) for shared libraries, candidate replacements and quality requirements.
+
+## Kinetic local projects
+
+Kinetic in `apps/games` supports named local projects with revision recovery and portable progress backups.
+Prepared local projects reopen and run offline with the shared physics engine.
+The [local project guide](apps/games/docs/kinetic-local-projects.md) explains saving, transfer, recovery and retention.
 
 ## Langflip
 

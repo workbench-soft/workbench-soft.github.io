@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/dirty-region.ts. Do not edit directly.
 export function strokeRegion(a, b, width, w, h) {
   const pad = Math.ceil(width / 2) + 3;
   const x = Math.max(0, Math.min(w, Math.floor(Math.min(a.x, b.x)) - pad));

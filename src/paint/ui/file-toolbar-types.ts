@@ -1,9 +1,14 @@
 export type HistoryAvailability = { canUndo: boolean; canRedo: boolean };
 
 export type FileCommandPort = {
+  claimReact?: () => void;
   commands: {
     newImage: () => unknown;
     openPicker: () => unknown;
+    openFile: (file: File) => unknown;
+    toggleRecent: () => void;
+    isRecentOpen: () => boolean;
+    subscribeRecentOpen: (listener: () => void) => () => void;
     download: () => unknown;
     undo: () => unknown;
     redo: () => unknown;

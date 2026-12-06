@@ -1,78 +1,72 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
-import { createViewportMotion } from '../../public/paint/modules/viewport-motion.js';
+import { afterEach, vi } from 'vitest';
+import { input } from './editor/state-input';
+import { view } from './editor/state-view';
+import { initializeInputState } from './editor/input-state';
+import { initializeViewportMotion } from './editor/viewport-motion';
+import { initializeViewportSettings } from './editor/viewport-settings';
+import { actualSize, fit, panTo, point, resizeViewport, setZoom, wheelNavigation } from './editor/viewport-navigation';
+import type { ViewportWheelEvent } from './editor/viewport-wheel';
+import { createTouchNavigation } from './engine/touch-navigation';
+import { createTouchTracker } from './engine/pointer-input';
+import { viewportFixtureSurfaces } from './viewport-fixture-surfaces';
+import { viewportFixtureClock } from './viewport-fixture-clock';
 
-export const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
-const viewportCode = html.slice(html.indexOf('      function localPoint(e)'), html.indexOf('      const altKey'));
+vi.mock('./editor/smart-selection', () => ({ refreshSmartCursor() {} }));
+vi.mock('./editor/pointer-indicators', () => ({ refreshCloneIndicators() {} }));
+vi.mock('./editor/selection-state', () => ({ refreshSelectionHandles() {} }));
+vi.mock('./editor/selection-preview', () => ({ refreshTransformFrame() {} }));
+vi.mock('./editor/tool-settings', () => ({ say() {} }));
+
+afterEach(() => {
+  view.viewportMotion.stop();
+  vi.unstubAllGlobals();
+});
+
+type Wheel = Omit<ViewportWheelEvent, 'ctrlKey' | 'metaKey' | 'shiftKey'> &
+  Partial<Pick<ViewportWheelEvent, 'ctrlKey' | 'metaKey' | 'shiftKey'>>;
 
 export function setup(reducedMotion = true) {
-  const frames = new Map<number, (time?: number) => void>();
-  const stage = { style: {}, dataset: {} };
-  const labels = {
-    zoom: { textContent: '' },
-    dimensions: { textContent: '' },
-    rasterSurface: { style: {}, dataset: {} },
-    minus: { disabled: false },
-    plus: { disabled: false },
-    rulersEnabled: { checked: false },
-    guidesEnabled: { checked: false },
-    addGuide: {},
-    clearGuides: {},
-  };
-  const viewport = { clientWidth: 1200, clientHeight: 800, getBoundingClientRect: () => ({ left: 100, top: 50 }) };
-  let frameId = 0;
-  let time = 0;
-  const api = runInNewContext(
-    `
-    let viewportCommandPort;
-    let zoom = 1, viewX = 0, viewY = 0, viewFrame = 0, fitMode = true;
-    let viewportWidth = 0, viewportHeight = 0, renderedZoom = 0, renderedWidth = 0, renderedHeight = 0;
-    let gesture = null, touchNavigation = false, pinch = null, tool = 'brush', clonePointer = null;
-    const touches = new Map();
-    const hoverLock = { axis: null };
-    let wheelMode = 'zoom', wheelAxis = null, lastWheelAt = -Infinity;
-    const viewportMotion = createViewportMotion({
-      request: requestAnimationFrame, cancel: cancelAnimationFrame, now: clock, reduced: () => reducedMotion,
-      move: (dx, dy) => {
-        const x = viewX, y = viewY;
-        panTo(x + dx, y + dy, !gesture && !touchNavigation);
-        return { x: viewX - x, y: viewY - y };
-      },
-    });
-    ${viewportCode}
-    fit();
-    ({ setZoom, panTo, fit, actualSize, point, wheelNavigation, resizeViewport, state: () => ({ zoom, viewX, viewY, fitMode }),
-      setGesture: (value) => { gesture = value; }, setWheelMode: (value) => { wheelMode = value; } });
-    `,
-    {
-      createViewportMotion,
-      reducedMotion,
-      clock: () => time,
-      image: { width: 960, height: 600 },
-      viewport,
-      stage,
-      $: (key: keyof typeof labels) => labels[key],
-      refreshCloneIndicators: () => {},
-      refreshSelectionHandles: () => {},
-      refreshTransformFrame: () => {},
-      refreshSmartCursor: () => {},
-      alignment: { rulers: () => {}, guides: () => {} },
-      manualGuides: { render: () => {} },
-      requestAnimationFrame: (callback: (time?: number) => void) => {
-        frames.set(++frameId, callback);
-        return frameId;
-      },
-      cancelAnimationFrame: (id: number) => frames.delete(id),
-      ResizeObserver: class {
-        observe() {}
-      },
+  const dom = viewportFixtureSurfaces(reducedMotion);
+  const clock = viewportFixtureClock();
+  initializeInputState();
+  input.touches = createTouchTracker();
+  input.hoverLock = { axis: null };
+  view.navigation = createTouchNavigation(input.touches);
+  initializeViewportSettings();
+  initializeViewportMotion();
+  fit();
+  const api = {
+    actualSize,
+    fit,
+    panTo,
+    point,
+    resizeViewport,
+    setZoom,
+    state: () => ({ zoom: view.zoom, viewX: view.viewX, viewY: view.viewY, fitMode: view.fitMode }),
+    setWheelMode(mode: 'pan' | 'zoom') {
+      view.wheelMode = mode;
     },
-  );
-  function step(ms = 16) {
-    time += ms;
-    const pending = [...frames.values()];
-    frames.clear();
-    for (const callback of pending) callback(time);
-  }
-  return { api, frames, stage, labels, viewport, step };
+    setGesture(value: { kind: 'brush' } | null) {
+      input.gesture = value
+        ? {
+            ...value,
+            pointerId: 1,
+            start: { x: 0, y: 0 },
+            last: { x: 0, y: 0 },
+            points: [],
+            mode: 'add',
+            pressure: 1,
+            width: 4,
+            color: '#000000',
+            opacity: 1,
+            feather: 0,
+            filled: false,
+          }
+        : null;
+    },
+    wheelNavigation(event: Wheel, now: number) {
+      wheelNavigation({ ctrlKey: false, metaKey: false, shiftKey: false, ...event }, now);
+    },
+  };
+  return { api, ...dom, ...clock };
 }

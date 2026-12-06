@@ -1,0 +1,74 @@
+#room-access-panel {
+  min-width: 0;
+}
+#room-access-panel label {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+#room-access-panel input,
+#room-access-panel select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: #202b39;
+  border: 1px solid #65798d;
+  border-radius: 6px;
+  padding: 8px;
+}
+#room-access-panel summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+#room-access-panel :is(summary, input, select):focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.room-members {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.room-members li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#room-access-panel button,
+#room-access-panel summary {
+  min-height: 44px;
+}
+#room-access-panel section > button {
+  width: 100%;
+  margin: 4px 0;
+}
+#save-status {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+#rejected-edits-panel {
+  min-width: 0;
+}
+#rejected-edits-panel textarea {
+  width: 100%;
+  max-width: 100%;
+  color: inherit;
+  background: #202b39;
+  border: 1px solid #65798d;
+  font: inherit;
+  resize: vertical;
+}
+#rejected-edits-panel summary,
+#rejected-edits-panel button {
+  min-height: 44px;
+}

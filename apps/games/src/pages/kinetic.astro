@@ -1,12 +1,5 @@
 ---
-import PartsLibrary from '../components/kinetic/PartsLibrary.astro';
-import Workbench from '../components/kinetic/Workbench.astro';
-import Inspector from '../components/kinetic/Inspector.astro';
-import { LEVELS, FIRST_CAMPAIGN } from '../shared/machine-levels.ts';
-import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
-import { POWER_START, POWER_COUNT } from '../shared/machine-power-remix.ts';
-import { REMIX_COUNT, REMIX_START } from '../shared/machine-remix.ts';
-import { CAMPAIGN_COUNT } from '../shared/machine-campaign.ts';
+import { EditorLayout } from '../components/kinetic/EditorLayout.tsx';
 import '../styles/kinetic.css';
 ---
 
@@ -14,25 +7,26 @@ import '../styles/kinetic.css';
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#111923" />
     <meta name="description" content="Build impossible chain reactions together in a shared physics workshop." />
     <title>Kinetic Studio — Workbench Games</title>
   </head>
   <body>
     <header>
-      <a class="brand" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
-      <div class="mission"><label for="level">MISSION</label><select id="level" aria-label="Mission" disabled><option value="-1">Free workshop</option><optgroup label="Inventor stories · authored">{AUTHORED.map(({level}, i) => <option value={authoredId(i)}>{level.title}</option>)}</optgroup><optgroup label="Power lab · endless">{Array.from({ length: POWER_COUNT }, (_, i) => <option value={POWER_START - i}>Power lab {i + 1}</option>)}</optgroup><optgroup label="Invention remix · endless">{Array.from({ length: REMIX_COUNT }, (_, i) => <option value={REMIX_START + i}>Remix {i + 1}</option>)}</optgroup><optgroup label="Gravity training">{Array.from({ length: CAMPAIGN_COUNT }, (_, i) => <option value={FIRST_CAMPAIGN + i}>Mission {i + 1}</option>)}</optgroup><optgroup label="Classic challenges">{LEVELS.map((level, i) => <option value={i}>{level.title}</option>)}</optgroup></select></div>
-      <div class="session"><span id="status" role="status">Connecting…</span><span id="people">0 online</span><button id="share" class="primary">Invite ↗</button></div>
+      <a class="brand" aria-label="Kinetic Studio home" href="/games/"><b class="mark">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
+      <div class="mission"><div class="mission" id="mission-selector"></div><div id="campaign-browser-panel"></div></div>
+      <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog">Help</button><span id="session-feedback"></span><span id="share-panel"></span></div>
     </header>
-    <main>
-      <PartsLibrary />
-      <Workbench />
-      <Inspector />
-    </main>
+    <div id="tutorial-root"></div>
+    <main id="editor-layout"><EditorLayout /></main>
     <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
     <script>
       import { start } from '../kinetic/editor.ts';
+      import { mountFeedback } from '../kinetic/feedback-ui.ts';
+      import { mountPanels } from '../kinetic/panel-ui.ts';
+      mountPanels();
+      mountFeedback();
       start();
     </script>
   </body>

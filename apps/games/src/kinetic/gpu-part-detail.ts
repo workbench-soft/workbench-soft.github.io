@@ -1,11 +1,19 @@
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { rackGeometry } from './gpu-rack-detail.ts';
+import { winchGeometry } from './gpu-winch-detail.ts';
 import { rotorGeometry } from './gpu-rotor-detail.ts';
+import { magneticGeometry } from './gpu-magnetic-detail.ts';
+import { balloonGeometry } from './gpu-balloon-detail.ts';
+import { pneumaticGeometry } from './gpu-pneumatic-detail.ts';
+import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
-  if (kind === 'hamster') return undefined;
+  if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
+  if (spec.buoyancy) return balloonGeometry(spec.w / 2);
+  if (kind === 'hamster' || kind === 'switchedHamster') return undefined;
   if (spec.transmission) return rotorGeometry(spec);
   if (spec.signal === 'not') return new TorusGeometry(10, 3, 8, 16);
   if (spec.signal === 'and' || spec.signal === 'or') {
@@ -13,8 +21,17 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
       ? new BoxGeometry(22, 22, 5)
       : new CylinderGeometry(12, 12, 5, 20).rotateX(Math.PI / 2);
   }
+  if (spec.signal === 'xor') return new TorusGeometry(12, 3, 8, 4).rotateZ(Math.PI / 4);
+  if (spec.signal === 'nand') return new BoxGeometry(26, 14, 5).rotateZ(Math.PI / 4);
+  if (spec.signal === 'nor') return new TorusGeometry(12, 4, 8, 16);
+  if (spec.sensorMode === 'pressure') return new BoxGeometry(spec.w * 0.8, 8, 5);
+  if (spec.sensorMode === 'limit') return new CylinderGeometry(6, 6, 5, 16).rotateX(Math.PI / 2);
   if (spec.signal === 'sensor') return new BoxGeometry(spec.w * 0.8, 3, 3);
   if (spec.signal === 'timer') return new TorusGeometry(12, 2, 8, 24);
+  if (spec.signal === 'manual') return new BoxGeometry(22, 7, 5).rotateZ(Math.PI / 6);
+  if (spec.signal === 'button') return new CylinderGeometry(12, 14, 8, 24).rotateX(Math.PI / 2);
+  if (spec.signal === 'setReset' || spec.signal === 'register' || isStatefulSignal(spec.signal))
+    return new BoxGeometry(25, 12, 5);
   if (spec.belt !== undefined) {
     const bars = Array.from({ length: 9 }, (_, i) =>
       new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0),
@@ -23,7 +40,21 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
-  if (spec.pivot) return new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
+  if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
+  if (spec.winch) return winchGeometry(!!spec.winch.payout);
+  if (kind === 'liftingBlock') {
+    const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));
+    const detail = mergeGeometries(wheels);
+    for (const wheel of wheels) wheel.dispose();
+    return detail;
+  }
+  if (spec.weldMount) return new BoxGeometry(18, 12, 7);
+  if (spec.rack) return rackGeometry(spec.w, spec.h);
+  if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);
+  if (spec.pivot) {
+    const axle = new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
+    return axle.translate(spec.pivotOffset ?? 0, 0, 0);
+  }
   if (spec.field === 'fan') {
     const ring = new TorusGeometry(17, 2.5, 8, 24);
     const blades = Array.from({ length: 3 }, (_, i) =>
@@ -35,15 +66,6 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const piece of pieces) piece.dispose();
     return detail;
   }
-  if (spec.field === 'magnet') {
-    const pieces = [
-      new BoxGeometry(10, 32, 5).translate(-12, 0, 0),
-      new BoxGeometry(10, 32, 5).translate(12, 0, 0),
-      new BoxGeometry(24, 8, 5).translate(0, -12, 0),
-    ];
-    const detail = mergeGeometries(pieces);
-    for (const piece of pieces) piece.dispose();
-    return detail;
-  }
+  if (spec.field === 'magnet') return magneticGeometry(kind);
   return spec.motor !== undefined ? new BoxGeometry(spec.w * 0.65, 6, 3) : undefined;
 }

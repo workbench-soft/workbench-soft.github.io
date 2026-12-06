@@ -1,84 +1,49 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
-import { PARTS, WORLD } from '../shared/machine.ts';
+import { ROTATION_STEP } from '../shared/machine-mechanism-actions.ts';
+import { WORLD } from '../shared/machine.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
-import { el, text } from './dom.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
-
-import { updateConnectionControls } from './connection-ui.ts';
-import { canConnect, makeConnection } from '../shared/machine-wires.ts';
+import { selectOnly, selectionCount } from './selection-state.ts';
+import { translateSelection } from './group-translation.ts';
+import { performGroupAction } from './group-actions.ts';
+import { performArrangement } from './arrange-actions.ts';
+import { localRoom } from './local-route.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
-export function place(s: EditorState, x: number, y: number) {
-  if (!s.placement || s.running || !s.connected || !canAddPart(s.design.parts, s.level, s.placement)) return;
-  const part = {
-    id: crypto.randomUUID(),
-    kind: s.placement,
-    x: bound(x),
-    y: bound(y),
-    a: s.placement === 'ramp' ? 0.3 : 0,
-  };
-  if (s.send({ t: 'put', part })) s.selected = part.id;
-}
-export function connectPart(s: EditorState, id: string) {
-  if (!id || s.running || !s.connected) return;
-  if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
-  if (s.firstLink === id) {
-    s.firstLink = '';
-    text('notice', 'Connection cancelled.');
-  } else if (s.firstLink) {
-    const a = s.design.parts.find((p) => p.id === s.firstLink);
-    const b = s.design.parts.find((p) => p.id === id);
-    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview');
-    if (!link)
-      text('notice', 'These parts cannot connect. Check the input, output, rotor spacing and available connectors.');
-    else {
-      s.send({ t: 'link', from: s.firstLink, to: id });
-      s.firstLink = '';
-      text(
-        'notice',
-        link.type === 'wire'
-          ? 'Signal wire connected.'
-          : link.type === 'gear'
-            ? 'Gears meshed.'
-            : link.type === 'belt'
-              ? 'Drive belt connected.'
-              : 'Spring connected.',
-      );
-    }
-  } else {
-    s.firstLink = id;
-    const first = s.design.parts.find((p) => p.id === id);
-    text('notice', first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.');
-  }
-  updateConnectionControls(s);
-  s.invalidate();
-}
+export { place } from './placement-action.ts';
 export function nudge(s: EditorState, x: number, y: number) {
+  if (selectionCount(s) > 1) return void translateSelection(s, x, y);
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+  if (p && !locked(p.id) && canEditScene(s))
+    s.send({ t: 'edit', base: p, part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
 }
 
 export function rotate(s: EditorState, direction: number) {
+  if (selectionCount(s) > 1) return void performArrangement(s, { t: 'rotate', angle: direction * ROTATION_STEP });
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running) s.send({ t: 'edit', part: { ...p, a: p.a + (direction * Math.PI) / 12 } });
+  if (p && !locked(p.id) && canEditScene(s))
+    s.send({ t: 'edit', base: p, part: { ...p, a: p.a + direction * ROTATION_STEP } });
 }
 export function remove(s: EditorState) {
-  if (s.selected && !locked(s.selected) && !s.running) s.send({ t: 'delete', id: s.selected });
+  if (selectionCount(s) > 1) return void performGroupAction(s, 'delete');
+  if (s.selected && !locked(s.selected) && canEditScene(s)) s.send({ t: 'delete', id: s.selected });
 }
 export function duplicate(s: EditorState) {
+  if (selectionCount(s) > 1) return void performGroupAction(s, 'duplicate');
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && !s.running && canAddPart(s.design.parts, s.level, p.kind)) {
+  if (p && !locked(p.id) && canEditScene(s) && canAddPart(s.design.parts, s.level, p.kind)) {
     const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
-    if (s.send({ t: 'put', part })) s.selected = part.id;
+    if (s.send({ t: 'put', part })) selectOnly(s, part.id);
   }
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level) return;
-  if (!confirm('Start a new mission? This replaces the shared blueprint for everyone.')) {
-    el<HTMLSelectElement>('level').value = String(s.level);
-    return;
-  }
-  if (!s.send({ t: 'level', level: next })) el<HTMLSelectElement>('level').value = String(s.level);
+  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
+  const message = localRoom(s.room)
+    ? 'Start a new mission in this local project? This replaces its current design. Earlier revisions remain recoverable.'
+    : 'Start a new mission? This replaces the shared blueprint for everyone.';
+  if (!s.connected || !confirm(message)) return;
+  s.send({ t: 'level', level: next });
 }

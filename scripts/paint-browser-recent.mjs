@@ -5,6 +5,11 @@ export async function verifyRecentDialog(browser, url) {
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await page.locator('dialog#recoveryPanel').count(), 0);
+      assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
+      assert.equal(await page.locator('[data-paint-recent-body]').count(), 1);
+    }
     await page.evaluate(async () => {
       const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
         await import('/paint/modules/recovery-store.js');
@@ -34,15 +39,33 @@ export async function verifyRecentDialog(browser, url) {
     });
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      await page.locator('#recoveryPanel[data-paint-modal]').waitFor();
+      await dialog.locator('#recentList[data-paint-react]').waitFor();
+      await dialog.locator('#recentMessage[data-paint-react]').waitFor({ state: 'attached' });
+      await dialog.locator('#recentClose[data-paint-react]').waitFor();
+      assert.equal(await dialog.locator('#recentMore[data-paint-react]').count(), 1);
+      const body = dialog.locator('[data-paint-recent-body]');
+      assert.equal(await body.locator(':scope > #recentMessage').count(), 1);
+      assert.equal(await body.locator(':scope > #recentList').count(), 1);
+      assert.equal(await body.locator(':scope > #recentMore').count(), 1);
+      assert.equal(await body.locator(':scope > .recent-settings #recoveryEnabled[data-paint-react]').count(), 1);
+      assert.equal(await body.locator(':scope > .recent-settings #resetOriginal[data-paint-react]').count(), 1);
+    }
     await dialog.getByRole('button', { name: 'Open First artwork' }).waitFor();
     const first = dialog.getByRole('button', { name: 'Open First artwork' });
     const originalButton = await first.elementHandle();
-    await page.keyboard.press('Escape');
+    const originalList = await dialog.locator('#recentList').elementHandle();
+    await dialog.getByRole('button', { name: 'Close recent files' }).click();
     await dialog.waitFor({ state: 'hidden' });
     await page.locator('#recentFiles').click();
     await first.waitFor();
     await page.waitForFunction(() => document.querySelector('#recentMessage').textContent === '');
     assert.equal(await originalButton.evaluate((button) => button.isConnected), true, 'unchanged rows retain identity');
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await originalList.evaluate((list) => list === document.querySelector('#recentList')), true);
+      assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
+    }
     const trigger = await page.locator('#recentFiles').boundingBox();
     const bounds = await dialog.boundingBox();
     assert.ok(bounds.y >= trigger.y + trigger.height, 'popup appears below toolbar button');
@@ -57,7 +80,7 @@ export async function verifyRecentDialog(browser, url) {
     await dialog.getByRole('button', { name: 'Open Second artwork' }).waitFor({ state: 'detached' });
     await page.mouse.click(4, 4);
     await dialog.waitFor({ state: 'hidden' });
-    assert.equal(await page.locator('#recentFiles').evaluate((el) => el === document.activeElement), true);
+    await page.waitForFunction(() => document.getElementById('recentFiles') === document.activeElement);
     await page.evaluate(async () => {
       const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
         await import('/paint/modules/recovery-store.js');
@@ -79,6 +102,8 @@ export async function verifyRecentDialog(browser, url) {
     assert.equal(await dialog.locator('li').count(), 40);
     await dialog.locator('#recentMore').click();
     assert.equal(await dialog.locator('li').count(), 45);
+    assert.equal(await dialog.locator('#recentMore').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-project')), 'test-4');
     await dialog.getByRole('button', { name: 'Open Test 44' }).click();
     await page.waitForFunction(() => document.querySelector('#recentMessage').textContent.includes('Invalid project'));
     assert.equal(await dialog.isVisible(), true, 'failed open reports the error without closing the dialog');
