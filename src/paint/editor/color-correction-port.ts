@@ -19,6 +19,7 @@ const port: ColorCorrectionEditorPort = {
         ok: true,
         session: {
           target: target.layer.name,
+          targetKind: target.targetKind,
           preview: target.preview,
           initial: target.layer.colorCorrection?.recipe ?? defaultAdvancedCorrection(),
           enabled: target.layer.colorCorrection?.enabled ?? true,

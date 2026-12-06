@@ -59,7 +59,7 @@ export function ColorCorrectionPanel({
           <Dialog.Title>{copy.title}</Dialog.Title>
           <Dialog.Description className="guide">{copy.description}</Dialog.Description>
           <p className="guide">
-            {copy.target}: {session.target}
+            {copy.target}: {session.target}{session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
           </p>
           <fieldset disabled={busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
             <div
