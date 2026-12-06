@@ -4,6 +4,9 @@ on:
     branches: [test/frontend-accessibility]
     paths:
       - '.github/workflows/paint-accessibility-discovery-candidate.yml'
+      - 'vendor/workbench-soft-accessibility-checks-0.1.10.tgz*'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,14 +27,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
-      - name: Fetch immutable released accessibility checks
+      - name: Verify immutable vendored accessibility checks
         working-directory: vendor
         run: |
-          archive=workbench-soft-accessibility-checks-0.1.10.tgz
-          release=https://github.com/workbench-soft/workspace/releases/download/accessibility-checks-v0.1.10
-          for asset in "$archive" "$archive.manifest.json" "$archive.sha256"; do
-            curl --fail --location --retry 2 --max-time 90 "$release/$asset" --output "$asset"
-          done
           sha256sum -c <<'SHA'
           25f2a1d584ee0f708a9d3c741d0a4decac206d8bf91d1b8cf0c0c46f6014557d  workbench-soft-accessibility-checks-0.1.10.tgz
           2197506bd7bd4607886d3d8f4cf8bdcda73a29f0e6e5ac35eaff5af15954223d  workbench-soft-accessibility-checks-0.1.10.tgz.manifest.json
@@ -39,8 +37,8 @@ jobs:
           SHA
       - name: Install candidate and verify its frozen dependency resolution
         run: |
-          mise x -- pnpm add --save-dev --ignore-scripts ./vendor/workbench-soft-accessibility-checks-0.1.10.tgz
           mise x -- pnpm install --frozen-lockfile
+          git diff --exit-code -- package.json pnpm-lock.yaml
           mise x -- node -e 'const p = require("./node_modules/@workbench-soft/accessibility-checks/package.json"); if (p.version !== "0.1.10") throw Error(p.version); console.log(p.version)'
       - name: Measure complete directory discovery without suppressions
         env:
