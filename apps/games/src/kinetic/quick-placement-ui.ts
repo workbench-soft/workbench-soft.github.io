@@ -14,18 +14,22 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
   const copy = libraryEntryCopy();
   render(
     model.name
-      ? h('button', {
-          id: 'quick-place',
-          type: 'button',
-          class: 'primary',
-          lang: copy.lang,
-          'aria-label': copy.place + ': ' + model.name + ' — ' + copy.placeTitle,
-          title: model.canPlace ? copy.placeTitle : model.status,
-          disabled: !model.canPlace,
-          onClick: () => {
-            if (placeAtCentre(s, context)) s.board.focus({ preventScroll: true });
+      ? h(
+          'button',
+          {
+            id: 'quick-place',
+            type: 'button',
+            class: 'primary',
+            lang: copy.lang,
+            'aria-label': copy.place + ': ' + model.name + ' — ' + copy.placeTitle,
+            title: model.canPlace ? copy.placeTitle : model.status,
+            disabled: !model.canPlace,
+            onClick: () => {
+              if (placeAtCentre(s, context)) s.board.focus({ preventScroll: true });
+            },
           },
-        }, copy.place)
+          copy.place,
+        )
       : null,
     el('quick-placement'),
   );

@@ -14,7 +14,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await connected(page);
     const hint = page.locator('.starter-hint');
     await hint.waitFor({ state: 'visible' });
-    assert.match(await hint.textContent() ?? '', /ball|ramp/i);
+    assert.match((await hint.textContent()) ?? '', /ball|ramp/i);
     await page.locator('#starter-action').click();
     await hint.waitFor({ state: 'detached' });
     await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
@@ -23,7 +23,9 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#tutorial-help').click();
     const sampleRoom = new URL(page.url()).searchParams.get('room');
     await page.locator('.starter-mode-grid [data-mode="blank"]').click();
-    await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true && url.searchParams.get('room') !== sampleRoom);
+    await page.waitForURL(
+      (url) => url.searchParams.get('room')?.startsWith('p-') === true && url.searchParams.get('room') !== sampleRoom,
+    );
     await connected(page);
     await page.locator('.starter-hint').waitFor({ state: 'visible' });
     assert.match((await page.locator('.starter-hint').textContent()) ?? '', /part|workshop/i);
