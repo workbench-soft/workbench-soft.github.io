@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Kinetic starter workshops** wait for actual simulation readiness before
+  enabling Run, keep guidance until the room confirms motion, and provide a
+  direct Add parts action for blank workshops.
+
 - **Paint startup** keeps textured donor search in the repair worker; object lift uses the same smooth solver without bundling the donor or scanning uniform backgrounds twice.
 
 - **Paint startup** defers Inpaint generation and private seam matching until needed, and prevents cancelled module loads from starting repair or upload.

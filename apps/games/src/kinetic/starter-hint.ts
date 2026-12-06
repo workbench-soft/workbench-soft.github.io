@@ -1,68 +1,66 @@
+import { h, render } from 'preact';
+import { StarterHint } from '../components/kinetic/StarterHint.tsx';
 import type { EditorState } from './state.ts';
 import { privateRoom } from './room-address.ts';
-import { starterCopy } from './starter-copy.ts';
-import { starterHintCopy } from './starter-hint-copy.ts';
-import type { StarterExample } from './starter-examples.ts';
+import { el } from './dom.ts';
+import { revealPanel } from './panel-ui.ts';
+import { placementEditReason } from './placement-readiness.ts';
+import { readSaveStatus } from './save-status-state.ts';
+import { starterHintModel, type StarterChoice } from './starter-hint-model.ts';
+import type { transportModel } from './transport-model.ts';
 
-export function sampleFromHash(hash: string): StarterExample | 'blank' | undefined {
+const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
+
+export function sampleFromHash(hash: string): StarterChoice | undefined {
   const match = /^#sample-(gravity|chain|circuit|blank)$/.exec(hash);
-  return match?.[1] as StarterExample | 'blank' | undefined;
+  return match?.[1] as StarterChoice | undefined;
 }
 
 export function bindStarterHint(s: EditorState) {
   const example = sampleFromHash(location.hash);
   if (!example || !privateRoom(s.room)) return;
   history.replaceState(null, '', location.pathname + location.search);
-  const target = document.querySelector('.workbench-overlays');
-  if (!target) return;
-  const language = navigator.language;
-  const copy = starterCopy(language);
-  const guidance = starterHintCopy(language);
-  const hint = document.createElement('section');
-  hint.className = 'starter-hint';
-  hint.lang = language;
-  hint.setAttribute('aria-label', example === 'blank' ? guidance.blankTitle : copy[example]);
-  const heading = document.createElement('h2');
-  heading.textContent = example === 'blank' ? guidance.blankTitle : copy[example];
-  const body = document.createElement('p');
-  body.textContent = example === 'blank' ? guidance.blankTip : copy[(example + 'Tip') as 'gravityTip' | 'chainTip' | 'circuitTip'];
-  const actions = document.createElement('div');
-  actions.className = 'starter-hint-actions';
-  const dismiss = document.createElement('button');
-  dismiss.type = 'button';
-  dismiss.textContent = guidance.dismiss;
+  active.set(s, { example, key: '' });
+}
+
+export function updateStarterHint(s: EditorState, transport: ReturnType<typeof transportModel>, run: () => void) {
+  const entry = active.get(s);
+  if (!entry) return;
+  const mount = el('starter-hint-panel');
   const close = () => {
-    observer.disconnect();
-    window.removeEventListener('pagehide', close);
-    hint.remove();
+    if (active.get(s) !== entry) return;
+    const restore = mount.contains(document.activeElement);
+    active.delete(s);
+    render(null, mount);
+    if (restore) s.board.focus({ preventScroll: true });
   };
-  dismiss.addEventListener('click', close);
-  actions.append(dismiss);
-  const run = document.createElement('button');
-  run.type = 'button';
-  run.className = 'primary';
-  run.textContent = guidance.run;
-  if (example !== 'blank') {
-    run.disabled = true;
-    run.addEventListener('click', () => {
-      const play = document.getElementById('play') as HTMLButtonElement | null;
-      if (!play || play.disabled) return;
-      play.click();
-      close();
-    });
-    actions.prepend(run);
+  const editReason = () => placementEditReason(s, readSaveStatus(s));
+  const model = starterHintModel(entry.example, transport, entry.example === 'blank' ? editReason() : '');
+  if (model.finished) {
+    close();
+    return;
   }
-  hint.append(heading, body, actions);
-  target.append(hint);
-  const transport = document.getElementById('transport-panel');
-  const update = () => {
-    const play = document.getElementById('play') as HTMLButtonElement | null;
-    run.disabled = !play || play.disabled;
-  };
-  const observer = new MutationObserver(update);
-  if (example !== 'blank' && transport) {
-    observer.observe(transport, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
-    update();
-  }
-  window.addEventListener('pagehide', close, { once: true });
+  const key = JSON.stringify(model);
+  if (entry.key === key) return;
+  entry.key = key;
+  const actionFocused = document.activeElement?.id === 'starter-action';
+  render(
+    h(StarterHint, {
+      example: entry.example,
+      language: navigator.language,
+      model,
+      onDismiss: close,
+      onAction: () => {
+        if (active.get(s) !== entry || !model.ready) return;
+        if (!model.blank) run();
+        else if (!editReason()) {
+          close();
+          revealPanel('library');
+          el('library-title').focus({ preventScroll: true });
+        }
+      },
+    }),
+    mount,
+  );
+  if (actionFocused && !model.ready) el('starter-dismiss').focus({ preventScroll: true });
 }

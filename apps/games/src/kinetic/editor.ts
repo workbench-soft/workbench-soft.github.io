@@ -45,9 +45,9 @@ export function start() {
   bindGridSnap(state);
   bindSound(state);
   bindShortcuts(state);
+  bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);
-  bindStarterHint(state);
   void setupOffline();
   if (local) void startLocalEditor(state, id);
   else {

@@ -15,17 +15,30 @@ export async function starterSmoke(browser: Browser, origin: string) {
     const hint = page.locator('.starter-hint');
     await hint.waitFor({ state: 'visible' });
     assert.match(await hint.textContent() ?? '', /ball|ramp/i);
-    await hint.locator('button.primary').click();
+    await page.locator('#starter-action').click();
     await hint.waitFor({ state: 'detached' });
-    await page.waitForFunction(() => !(document.getElementById('pause') as HTMLButtonElement)?.disabled);
+    await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
     await page.locator('#reset').click();
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
     await page.locator('#tutorial-help').click();
     const sampleRoom = new URL(page.url()).searchParams.get('room');
     await page.locator('.starter-mode-grid [data-mode="blank"]').click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true && url.searchParams.get('room') !== sampleRoom);
     await connected(page);
     await page.locator('.starter-hint').waitFor({ state: 'visible' });
-    assert.match(await page.locator('.starter-hint').textContent() ?? '', /part|workshop/i);
+    assert.match((await page.locator('.starter-hint').textContent()) ?? '', /part|workshop/i);
+    await page.locator('#starter-action').click();
+    await page.locator('#starter-hint-title').waitFor({ state: 'detached' });
+    await page.locator('[data-kind="ball"]').click();
+    await page.locator('#quick-place').click();
+    await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    await page.locator('#part-picker option').filter({ hasText: 'Brass ball' }).waitFor({ state: 'attached' });
+    await page.locator('[data-kind="ramp"]').click();
+    await page.locator('#quick-place').click();
+    await page.locator('#part-picker option').filter({ hasText: 'Ramp' }).waitFor({ state: 'attached' });
+    await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    await page.locator('#play').click();
+    await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
   } finally {
     await context.close();
   }

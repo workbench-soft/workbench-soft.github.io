@@ -11,8 +11,9 @@ The first visit starts with four clear routes: guided practice, campaign,
 free building and editable working examples. A campaign gives a goal; the
 free workshop has no win condition. Example cards explain their parts and
 launch independent private rooms. Each example opens with a one-time Run action and
-its part explanation; the blank workshop names the first placement step. The
-hint waits for the existing simulation controls to become available. Ball and ramp, chain reaction and wired
+its part explanation; the blank workshop has a direct Add parts action. The
+hint uses actual placement and simulation readiness, explains a temporary
+block, and stays visible until the room confirms that the example is running. Ball and ramp, chain reaction and wired
 motor examples use the real simulation and can be edited or reset. The
 chooser is accessible again through Help. Explicit project and invite links
 skip it. Mode labels are available in nine app languages; the longer guided
