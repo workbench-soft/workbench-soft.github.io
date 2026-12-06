@@ -12,11 +12,13 @@ An organization owner runs this one-time setup from the website checkout with No
 node apps/runner-enrollment/scripts/setup.mjs
 ```
 
-The wizard verifies organization ownership and repository administration, opens
-GitHub App creation with the supplied manifest, guides organization installation,
-saves generated credentials directly into Actions secrets, deploys the Worker,
-and waits for its checks and public readiness result. GitHub handles login, 2FA,
-App creation, and installation confirmation. No key files or tokens are copied by hand.
+The wizard checks whether enrollment is already ready, lists saved Actions secret
+names, and checks the existing App and installation before changing anything.
+Rerun the same command after an interruption. It resumes deployment instead of
+creating another App, and identifies credentials that need owner recovery.
+On a genuinely new setup, check the organization App settings when prompted and
+rerun with `--create` only if no enrollment App exists. The initial creation saves
+generated credentials directly to Actions secrets. GitHub handles authorization.
 
 The existing `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable
 must allow Worker deployment, SQLite Durable Objects, and the custom domain.
@@ -49,8 +51,9 @@ Wrangler bundles the production Worker separately. Secrets are absent from all c
 | `POST /v1/enrollments`              | Creates a 15-minute session and returns its browser URL and three-second poll interval         |
 | `GET /v1/enrollments/:id`           | Bearer client secret; pending `202`, denied `403`, one credential delivery `200`, replay `410` |
 | `POST /v1/enrollments/:id/complete` | Same bearer; verifies exact runner name/ID, private Default group, and online status           |
+| `POST /v1/enrollments/:id/promote`  | Lite-only bearer proof; drains jobs before changing labels to full capability                  |
 
-Creation accepts `{clientSecretHash,machineName,platform,arch}`. Generate 32 random
+Creation accepts `{clientSecretHash,machineName,platform,arch}` or the same fields plus `tier:'lite'|'full'`. Generate 32 random
 bytes, encode as base64url, and hash the UTF-8 encoded string with SHA-256 to get
 the lowercase hex `clientSecretHash`. Keep the raw secret only in the installer.
 Platforms are `osx` or `win`; architectures are `x64` or `arm64`.

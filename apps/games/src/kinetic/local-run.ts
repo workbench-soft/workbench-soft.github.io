@@ -1,69 +1,68 @@
 import { advanceRun, createRun } from '../shared/machine-run-lifecycle.ts';
-import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../shared/machine-checkpoint.ts';
-import { applySwitchEvent, MAX_SWITCH_EVENTS, type RunSwitchEvent } from '../shared/machine-run-switch-events.ts';
+import { RunTimebase } from '../shared/machine-run-timebase.ts';
+import { isRunSpeed, type RunSpeed } from '../shared/machine-run-control-command.ts';
+import type { RunSwitchEvent } from '../shared/machine-run-switch-events.ts';
 import type { Command } from '../shared/machine-commands.ts';
 import type { MachinePhase } from '../shared/machine-phase.ts';
+import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import type { LocalDraft } from './local-draft-record.ts';
+import { advanceLocalRun, switchLocalRun } from './local-run-advance.ts';
 
-export class LocalRun {
+export class LocalRun extends RunTimebase {
   live;
   phase: MachinePhase = 'edit';
-  runId?: string;
-  tick = 0;
-  elapsedMs = 0;
   events: RunSwitchEvent[] = [];
   overloaded = false;
+  controlRev = 0;
+  get clock() {
+    return this;
+  }
+  override get elapsedMs() {
+    return super.elapsedMs;
+  }
+  set elapsedMs(value: number) {
+    this.restore(this.runId, this.tick, value);
+  }
 
   constructor(readonly draft: LocalDraft) {
+    super();
     this.live = createRun(draft.backup.design);
   }
-
   play() {
-    if (this.phase === 'timeout' || this.phase === 'victory') return false;
-    this.runId ??= crypto.randomUUID();
+    if (this.expired || this.phase === 'timeout' || this.phase === 'victory') return false;
+    if (this.phase === 'running') return true;
+    this.prepare();
+    this.resumed();
     this.overloaded = false;
     this.phase = 'running';
+    this.controlRev++;
     return true;
   }
-
   pause() {
-    if (this.phase === 'running') this.phase = 'paused';
-  }
-
-  advance(milliseconds: number) {
-    if (this.phase !== 'running') return;
-    this.elapsedMs = Math.min(RUN_BUDGET_MS, this.elapsedMs + Math.max(0, milliseconds));
-    const target = Math.min(MAX_RUN_TICKS, Math.floor((this.elapsedMs * 60) / 1000));
-    const steps = Math.min(8, Math.max(0, target - this.tick));
-    for (let i = 0; i < steps; i++) {
-      this.tick++;
-      if (advanceRun(this.live, this.draft.backup.design, this.draft.backup.level)) {
-        this.phase = 'victory';
-        return;
-      }
-    }
-    if (target - this.tick > 0) {
-      this.elapsedMs = (this.tick * 1000) / 60;
-      this.overloaded = true;
+    if (this.phase === 'running') {
       this.phase = 'paused';
-      return;
+      this.controlRev++;
     }
-    if (this.elapsedMs >= RUN_BUDGET_MS || this.tick >= MAX_RUN_TICKS) this.phase = 'timeout';
   }
-
-  switch(command: Command) {
-    if (
-      !['running', 'paused'].includes(this.phase) ||
-      command.runId !== this.runId ||
-      command.switchRevision !== this.events.length ||
-      this.events.length >= MAX_SWITCH_EVENTS ||
-      typeof command.id !== 'string' ||
-      typeof command.on !== 'boolean'
-    )
-      return false;
-    const event = { tick: this.tick, partId: command.id, on: command.on };
-    if (!applySwitchEvent(this.live, event)) return false;
-    this.events.push(event);
+  setSpeed(speed: RunSpeed) {
+    if (!isRunSpeed(speed) || this.expired || this.phase === 'victory' || this.phase === 'timeout') return false;
+    this.speed = speed;
+    this.controlRev++;
     return true;
+  }
+  step() {
+    if ((this.phase !== 'edit' && this.phase !== 'paused') || this.expired) return false;
+    if (!this.runId && mechanicalRunIssue(this.draft.backup.design, this.draft.backup.level)) return false;
+    if (!this.manualStep()) return false;
+    const won = advanceRun(this.live, this.draft.backup.design, this.draft.backup.level);
+    this.phase = won ? 'victory' : this.expired ? 'timeout' : 'paused';
+    this.controlRev++;
+    return true;
+  }
+  advance(milliseconds: number) {
+    advanceLocalRun(this, milliseconds);
+  }
+  switch(command: Command) {
+    return switchLocalRun(this, command);
   }
 }

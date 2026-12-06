@@ -15,8 +15,13 @@ on:
       - '.github/workflows/kinetic-browser.yml'
   workflow_dispatch:
 permissions: { contents: read }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   browser:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     defaults:
@@ -28,6 +33,10 @@ jobs:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Profile port discovery and cached preview geometry
+        run: |
+          mkdir -p "${{ runner.temp }}/kinetic-browser-screenshots"
+          mise x -- node scripts/kinetic-port-profile.ts > "${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json"
       - run: mise run build
       - name: Run browser checks against the local Worker
         env:
@@ -72,6 +81,8 @@ jobs:
           path: |
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-trace-*.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Preserve W03 clutch acceptance evidence

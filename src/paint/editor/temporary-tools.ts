@@ -30,6 +30,7 @@ export function setAltHeld(held: boolean) {
   input.altHeld = held;
   syncTemporaryTool();
   refreshModifierHints();
+  if (input.tool === 'clone' && !input.gesture) refreshCloneIndicators(false);
 }
 
 export function scheduleHoverRefresh() {

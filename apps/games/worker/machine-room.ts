@@ -7,13 +7,15 @@ import { activePeer, finishPeerClose } from './machine-peer-access.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
-import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import { roomCommand } from './machine-room-command.ts';
+import { MachineInspection } from './machine-inspection-session.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
   private readonly peers: MachinePeers;
   private readonly queue = new RoomQueue();
   private readonly members: RoomMembers;
+  private readonly inspection = new MachineInspection();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -23,6 +25,7 @@ export class MachineRoom extends DurableObject<Env> {
     void ctx.blockConcurrencyWhile(async () => {
       await this.session.load();
       this.peers.prune(await this.members.roster());
+      this.inspection.restore(this.peers);
     });
   }
 
@@ -38,26 +41,8 @@ export class MachineRoom extends DurableObject<Env> {
     await this.queue.run(async () => {
       if (!activePeer(ws)) return;
       try {
-        if (msg.t === EDIT_COMMAND) {
-          const envelope = parseEditEnvelope(msg);
-          if (!envelope) {
-            this.peers.send({ t: 'notice', message: 'Invalid versioned edit command.' }, ws);
-            return;
-          }
-          const before = this.session.record.rev;
-          const result = await this.session.versionedEdit(envelope, this.peers.actorId(ws));
-          this.peers.send(result, ws);
-          this.sendState(this.session.record.rev === before ? ws : undefined);
-          return;
-        }
-        const actor = this.peers.actorId(ws);
-        if ((await this.session.transport(msg, this.hooks(), actor)) || (await this.session.edit(msg))) {
-          this.sendState();
-          return;
-        }
-        const message = 'Edit rejected: another player changed the part, or a limit was reached.';
-        this.peers.send({ t: 'notice', message }, ws);
-        this.sendState(ws);
+        if (await this.inspection.handle(this.session, this.peers, ws, msg)) return;
+        await roomCommand(this.session, this.peers, ws, msg, this.hooks(), (target) => this.sendState(target));
       } catch {
         this.saveFailed();
       }
@@ -65,13 +50,17 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private hooks() {
-    return checkpointHooks(
-      this.session,
-      this.peers,
-      this.queue,
-      () => this.sendState(),
-      () => this.saveFailed(),
-    );
+    return {
+      ...checkpointHooks(
+        this.session,
+        this.peers,
+        this.queue,
+        () => this.sendState(),
+        () => this.saveFailed(),
+      ),
+      observed: (force = false) => this.inspection.capture(this.session, this.peers, force),
+      frameBudget: () => this.inspection.frameBudget,
+    };
   }
   private saveFailed() {
     this.peers.broadcast({ t: 'notice', message: 'Room save failed. Last saved design retained; try again.' });
@@ -79,6 +68,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
+    this.inspection.remove(ws);
     finishPeerClose(ws);
     await this.queue.run(async () => {
       if (this.peers.disconnect(ws)) return;
@@ -94,5 +84,6 @@ export class MachineRoom extends DurableObject<Env> {
 
   private sendState(ws?: WebSocket) {
     sendRoomSnapshot(this.session, this.peers, ws);
+    this.inspection.capture(this.session, this.peers, true, ws);
   }
 }

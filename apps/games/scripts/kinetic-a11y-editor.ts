@@ -6,11 +6,17 @@ import { accessibilityShot, accessibilityObservations } from './kinetic-a11y-evi
 import { auditAccessibility } from './kinetic-a11y-axe.ts';
 import { computedEditorTree } from './kinetic-a11y-tree.ts';
 import { nativeLibraryChecks } from './kinetic-a11y-library.ts';
+import { nativePortAuthoring } from './kinetic-port-native.ts';
+import { nativePlacementPreview } from './kinetic-placement-preview-a11y.ts';
+import { nativeArrangeControls } from './kinetic-arrange-accessibility.ts';
+import { nativeTraceReplay } from './kinetic-trace-a11y.ts';
+import { nativeRunControls } from './kinetic-a11y-run-controls.ts';
+import { readablePhaseLabel } from './kinetic-a11y-phase-label.ts';
 
 export async function accessibleEditor(
   page: Page,
   watch: HistoryWatch,
-  ids: { ball: string; latch: string },
+  ids: { ball: string; latch: string; source: string },
   label: string,
 ) {
   const targets: Record<string, unknown> = {};
@@ -18,7 +24,10 @@ export async function accessibleEditor(
     targets[id] = await accessibleTarget(page, '#' + id, 44);
   await nativeOpenPanel(page, 'inspector');
   await nativeAccessibleEditing(page, watch, ids.ball);
+  await nativeArrangeControls(page, watch, label);
+  await nativePlacementPreview(page, watch, label);
   await nativeSelectLatch(page, ids.latch);
+  await nativePortAuthoring(page, watch, ids, label);
   for (const id of ['copy-selection', 'paste-selection', 'duplicate', 'delete']) {
     await nativeTabTo(page, '#' + id);
     targets[id] = await accessibleTarget(page, '#' + id, 44);
@@ -26,9 +35,13 @@ export async function accessibleEditor(
   await computedEditorTree(page, label + '-edit');
   await auditAccessibility(page, label + '-inspector');
   await accessibilityShot(page, label + '-inspector');
+  await nativeRunControls(page, label);
+  await nativeTraceReplay(page, label);
   await nativeTabTo(page, '#play');
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+  await readablePhaseLabel(page, label + '-running');
+  await accessibilityShot(page, label + '-run-running');
   await computedEditorTree(page, label + '-running', true);
   await nativeTabTo(page, '#pause');
   await page.keyboard.press('Enter');

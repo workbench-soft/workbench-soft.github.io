@@ -22,9 +22,12 @@ export async function browserProof(request: Request, session: Session) {
   }
   return value;
 }
-export async function clientProof(request: Request, session: Session) {
+export async function clientProofHash(request: Request, expected: string) {
   const bearer = request.headers.get('Authorization') ?? '';
-  if (!/^Bearer [A-Za-z0-9_-]{43}$/.test(bearer) || !same(await hash(bearer.slice(7)), session.clientSecretHash)) {
+  if (!/^Bearer [A-Za-z0-9_-]{43}$/.test(bearer) || !same(await hash(bearer.slice(7)), expected)) {
     fail(403, 'Invalid enrollment proof. Run the installer again.');
   }
+}
+export async function clientProof(request: Request, session: Session) {
+  await clientProofHash(request, session.clientSecretHash);
 }

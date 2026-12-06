@@ -1,5 +1,6 @@
 import { roomState } from './machine-room-state.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
+import { runControlCapabilities, uncommittedVictory } from './machine-run-control-view.ts';
 
 export type SnapshotPeers = {
   sockets(): WebSocket[];
@@ -10,8 +11,13 @@ export type SnapshotPeers = {
 // Each participant receives only their own history heads, never stored patches
 // or another participant's command identifiers.
 export function sendRoomSnapshot(session: MachineRoomSession, peers: SnapshotPeers, target?: WebSocket) {
+  // The queued victory commit or rollback will publish to all admitted peers.
+  if (uncommittedVictory(session)) return;
   const sockets = peers.sockets();
-  const state = roomState(session.record, session.sim, sockets.length, session.campaign.count);
+  const state = {
+    ...roomState(session.record, session.sim, sockets.length, session.campaign.count),
+    ...runControlCapabilities(session),
+  };
   const summaries = new Map<string | undefined, ReturnType<typeof session.history.view>>();
   for (const ws of target ? [target] : sockets) {
     const actorId = peers.actorId(ws);

@@ -25,7 +25,8 @@ export async function exchange(env: Env, code: string, verifier: string) {
       redirect_uri: `${ORIGIN}/oauth/callback`,
     }),
     signal: AbortSignal.timeout(8000),
-    redirect: 'error',
+    // Never follow redirects carrying GitHub credentials; reject non-2xx below.
+    redirect: 'manual',
   });
   if (!response.ok) fail(503, 'GitHub sign-in is unavailable. Run the installer again.');
   const result = await response.json<{ access_token?: unknown; error?: unknown }>();

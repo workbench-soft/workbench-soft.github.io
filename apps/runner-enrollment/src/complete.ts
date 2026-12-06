@@ -37,6 +37,17 @@ export async function complete(request: Request, env: Env, session: Session, sto
     fail(403, 'GitHub returned a different runner.');
   if (runner.status !== 'online' || !(await groupContains(token, groupId, runner.id)))
     return json({ status: 'pending' }, 202);
+  if (session.tier === 'lite') {
+    await storage.put('promotion', {
+      clientSecretHash: session.clientSecretHash,
+      runnerId: runner.id,
+      runnerName: runner.name,
+      login: session.login!,
+      platform: session.platform,
+      arch: session.arch,
+      stage: 'lite',
+    });
+  }
   session.stage = 'online';
   session.runnerId = runner.id;
   await storage.put('session', session);

@@ -39,7 +39,7 @@ async function route(request: Request, env: Env) {
   }
   if (url.origin !== ORIGIN) fail(400, 'Use the official Workbench Soft enrollment address.');
   if (url.pathname === '/v1/enrollments' && request.method === 'POST') return create(request, env);
-  const match = url.pathname.match(/^\/(?:v1\/enrollments|authorize)\/([a-f0-9]{32})(?:\/complete)?$/);
+  const match = url.pathname.match(/^\/(?:v1\/enrollments|authorize)\/([a-f0-9]{32})(?:\/(?:complete|promote))?$/);
   if (match) return session(env, match[1]).fetch(request);
   if (url.pathname === '/oauth/callback' && request.method === 'GET') {
     const state = url.searchParams.get('state') ?? '';

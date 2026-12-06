@@ -42,7 +42,10 @@ describe('Paint P25 correction draft transaction', () => {
     draft.edit(change, 'rev-a');
     const applied = draft.apply('rev-a');
     change.values.brightness = -30;
-    expect(applied).toEqual({ sourceRevision: 'rev-a', settings: { ...defaultCorrection(), values: { ...defaultCorrection().values, brightness: 30 } } });
+    expect(applied).toEqual({
+      sourceRevision: 'rev-a',
+      settings: { ...defaultCorrection(), values: { ...defaultCorrection().values, brightness: 30 } },
+    });
     expect(() => draft.apply('rev-a')).toThrow(/closed/);
   });
 

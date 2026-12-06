@@ -51,12 +51,12 @@ must be tested and refined with real reference photographs before claiming P25.4
 ## Verification and next integration
 
 Permanent 100-physical-line feature guards cover all new engine and test modules.
-Four independent Vitest suites cover parameter admission, exact neutral pixels,
+Five independent Vitest suites cover parameter admission, exact neutral pixels,
 alpha/mask/reused buffers, offline Auto confidence and repeatability, and visible
 signed changes. Repository CI runs the full formatter, strict type checks, Vitest suites and
-browser/build workflows; passing evidence must come from the feature PR, not an
-unverified local smoke claim. Hosted full checks, release evidence and deployment
-remain required.
+browser/build workflows. The main-first policy requires verified main checks,
+release evidence and deployment after the guarded merge, not a claim from an
+unverified local smoke or optional branch check.
 
 Next: a real React panel with manual sliders, preview/cancel/apply and changed
 values; non-destructive layer and portable/recovery persistence; shared-room

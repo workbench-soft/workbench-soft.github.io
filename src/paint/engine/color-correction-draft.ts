@@ -22,13 +22,20 @@ export function createColorCorrectionDraft(
 
   function assertCurrent(actualRevision: string) {
     if (state !== 'open') throw new Error('Color correction session is already closed.');
-    if (revision !== actualRevision) throw new Error('Image changed. Reopen color correction for the current revision.');
+    if (revision !== actualRevision)
+      throw new Error('Image changed. Reopen color correction for the current revision.');
   }
 
   return {
-    get state() { return state; },
-    get settings() { return validateCorrection(draft); },
-    changes() { return colorCorrectionChanges(baseline, draft); },
+    get state() {
+      return state;
+    },
+    get settings() {
+      return validateCorrection(draft);
+    },
+    changes() {
+      return colorCorrectionChanges(baseline, draft);
+    },
     edit(next: CorrectionSettings, actualRevision: string) {
       assertCurrent(actualRevision);
       draft = validateCorrection(next);

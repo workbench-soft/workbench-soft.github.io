@@ -2,6 +2,7 @@ import { EDIT_PROTOCOL, isCommandId, type EditAck, type EditReject } from '../sh
 import { HISTORY_CAPABILITY } from '../shared/machine-history-command.ts';
 import { FRAGMENT_CAPABILITY } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY } from '../shared/machine-group-actions.ts';
+import { ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
 
 export type SnapshotRevision = { rev: number; editProtocol: number; editCapabilities?: readonly string[] };
 type SnapshotMetadata = { rev?: unknown; editProtocol?: unknown; editCapabilities?: unknown };
@@ -36,6 +37,10 @@ export function supportsVersionedEdits(revision?: SnapshotRevision): boolean {
 
 export function supportsGroupEdits(revision?: SnapshotRevision): boolean {
   return supportsVersionedEdits(revision) && !!revision?.editCapabilities?.includes('translate-parts');
+}
+
+export function supportsArrangement(revision?: SnapshotRevision): boolean {
+  return supportsVersionedEdits(revision) && !!revision?.editCapabilities?.includes(ARRANGE_CAPABILITY);
 }
 
 export function supportsHistoryEdits(revision?: SnapshotRevision): boolean {
