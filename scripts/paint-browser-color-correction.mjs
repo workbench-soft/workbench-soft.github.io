@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { verifyAutoProposal, verifyAutoInteractions } from './paint-browser-correction-auto.mjs';
 
 export async function verifyColorCorrection(browser, url, axe) {
+  await verifyAutoInteractions(browser, url, axe);
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     acceptDownloads: true,
@@ -46,8 +48,7 @@ export async function verifyColorCorrection(browser, url, axe) {
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     const exposure = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
-    await dialog.getByRole('button', { name: 'Professional auto color correction' }).click();
-    assert.ok(Number(await exposure.inputValue()) > 0);
+    await verifyAutoProposal(page, dialog, exposure);
     await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).click();
     assert.ok(
       await dialog
