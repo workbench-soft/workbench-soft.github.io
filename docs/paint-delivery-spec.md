@@ -289,6 +289,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P20 — Performance and memory (P1; partial, audit and repair; reconcile #351)
 
+- P20.1/P20.3 [full-size editing endurance](paint-editor-endurance.md) adds a separate main workflow for 48 actual strokes on an 8M-pixel canvas, history bounds, durable recovery, full-size export and heap/process memory observations. Results are required before acceptance; physical and longer-session evidence remain outstanding.
+
 - P20.1: Measure startup/bundle, drawing latency/FPS, memory and history on representative images through the 8M-pixel limit; profile repeated transforms, thumbnails, selection, recent/layer lists and long sessions.
 - P20.2: Dirty regions, reusable buffers, copy-on-write, coalescing, worker transfer/cancellation and lazy AI loading. No per-pointer React rendering; consider virtualization or Comlink only with demonstrated benefit, avoid unnecessary framework rewrites.
 - P20.3: Bound shared traffic, awareness rate, replay, memory, resource quotas and server load; test leaks and record reproducible regression budgets based on measured baselines.
