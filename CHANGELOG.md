@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Paint command outcomes** keep text placement feedback truthful when a layer
+  transaction is rejected and preserve successful project opening when the
+  recent-files list cannot refresh. Stale loads cannot replace a newer document.
+
 - **Paint live color preview** renders changed comparison frames in a local
   worker, coalesces superseded adjustments, and uses transferred pixel buffers
   for instant before/after split movement. The CPU fallback retains identical

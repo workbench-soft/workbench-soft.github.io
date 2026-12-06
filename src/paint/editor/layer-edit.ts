@@ -13,22 +13,22 @@ import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
 
 export function changeLayers(action: () => void | false, kind: DocumentV2EditKind = 'result', reserved = false) {
-  if (input.gesture || model.loadingProject) return;
+  if (input.gesture || model.loadingProject) return false;
   settleOpacity();
-  if (shared.sharedDocumentEdits.pending && !reserved) return;
-  if (!shared.sharedDocumentEdits.pending && !beginSharedEdit(kind)) return;
-  if (shared.sharedDocumentEdits.committing || shared.sharedHold) return;
+  if (shared.sharedDocumentEdits.pending && !reserved) return false;
+  if (!shared.sharedDocumentEdits.pending && !beginSharedEdit(kind)) return false;
+  if (shared.sharedDocumentEdits.committing || shared.sharedHold) return false;
   const before = documentState();
   try {
     if (action() === false) {
       shared.sharedDocumentEdits.cancel();
-      return;
+      return false;
     }
   } catch (error) {
     restore(before);
     shared.sharedDocumentEdits.cancel();
     say(error instanceof Error && error.message ? error.message : 'The layer could not be changed.');
-    return;
+    return false;
   }
   if (before.activeId !== model.activeId) {
     clearMask();
@@ -40,4 +40,5 @@ export function changeLayers(action: () => void | false, kind: DocumentV2EditKin
   remember(before);
   renderDocument();
   renderLayers();
+  return true;
 }

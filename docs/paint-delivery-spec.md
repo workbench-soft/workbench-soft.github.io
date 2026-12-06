@@ -115,6 +115,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P03 — Canvas Engine decomposition (P0; partial)
 
+- Reconciled typed text placement from #796 with the current shared layer transaction. Rejected layer transactions do not announce success or independently clear the selection. P10 project opening retains an adopted document when the recent-list refresh fails and rejects stale generations before replacement. This integrates the corresponding #776 project-opening findings without reintroducing its older session architecture. Other controller and final acceptance gaps remain.
+
 - P03.1: Split remaining large editor-engine.js by document/layers, rendering/compositing, viewport, pointer/gestures, drawing, selection/transforms/text, history, projects/autosave/recovery, import/export, AI/workers, shortcuts and collaboration integration. Reuse existing modules and drawing-core; module names are responsibilities, not mandates to add redundant controllers.
 
 - P03.1 implementation with step 6: the remaining application adapter is now strictly checked TypeScript under `src/paint/editor`, split by those responsibilities with explicit synchronous initialization and live domain state. The standalone engine is a reproducible minified bundle instead of an authored monolith. Every changed source, service, test and browser fixture is covered by a permanent 100-physical-line gate; the production and offline builds both regenerate the engine and CSS. Existing kernel, identity, history and lifecycle assertions remain in place. The [controlled startup benchmark](paint-editor-performance.md) records the complete import-graph reduction and all samples; native bootstrap retirement and the wider P19–P24 acceptance remain separate.
