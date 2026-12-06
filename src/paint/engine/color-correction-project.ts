@@ -20,7 +20,9 @@ export function prepareCorrectionProject(value: unknown) {
     if (!plainCorrectionObject(layer) || layer.colorCorrection === undefined) corrections.push(undefined);
     else {
       if (value.version !== 2) throw new TypeError('Layer correction requires project version two.');
-      corrections.push(validateLayerCorrection(layer.colorCorrection));
+      const width = value.width as number;
+      const height = value.height as number;
+      corrections.push(validateLayerCorrection(layer.colorCorrection, { width, height }));
     }
   }
   return { project: value.version === 2 ? { ...value, version: 1 } : value, corrections };
