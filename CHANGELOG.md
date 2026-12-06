@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Continuous improvement** documents eight scheduled audit areas, fresh-main reconciliation and release verification in the Agent Skills project in all nine languages.
+
 - **Paint live color preview** renders changed comparison frames in a local
   worker, coalesces superseded adjustments, and uses transferred pixel buffers
   for instant before/after split movement. The CPU fallback retains identical

@@ -82,6 +82,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      'Hvert område går gjennom autoriserte repoer etter tur, synkroniserer grenen med oppdatert main før fletting og kontrollerer utgivelsen før arbeidet meldes ferdig.',
     'Move a repo':
       'Ferdigheten move-repo får agenten til å finne hver lenke til den gamle adressen med gh. Så flytter den repoet, gjør det privat og flytter CI-en til den egne runneren.',
     'CI and releases for every repo':

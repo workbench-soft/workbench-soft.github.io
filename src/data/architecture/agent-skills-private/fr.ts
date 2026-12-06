@@ -79,6 +79,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      'Chaque axe parcourt les dépôts autorisés à tour de rôle, synchronise sa branche avec main avant la fusion et vérifie la publication avant de déclarer le travail terminé.',
     'Move a repo':
       "Le skill move-repo fait trouver à l'agent chaque lien vers l'ancienne adresse avec gh. Il transfère ensuite le dépôt, le rend privé et passe la CI sur le runner auto-hébergé.",
     'CI and releases for every repo':

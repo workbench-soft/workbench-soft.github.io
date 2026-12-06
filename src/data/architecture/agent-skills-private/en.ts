@@ -70,6 +70,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      'Each area rotates through authorized repositories, reconciles its branch with current main before merging, and checks the resulting release before reporting completion.',
     'Move a repo':
       'The move-repo skill has the agent find each link to the old address with gh. It then transfers the repo, makes it private and moves CI to the self-hosted runner.',
     'CI and releases for every repo':

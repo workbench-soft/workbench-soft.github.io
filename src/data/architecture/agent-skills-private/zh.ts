@@ -67,6 +67,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      '各方向轮流检查获授权的仓库，在合并前将分支与最新的 main 同步，并在报告完成前验证发布结果。',
     'Move a repo':
       'move-repo 技能让代理用 gh 找出每个指向旧地址的链接。然后它转移仓库、设为私有，并把 CI 搬到自托管 runner。',
     'CI and releases for every repo':

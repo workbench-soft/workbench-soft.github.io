@@ -2,6 +2,10 @@
 
 Public files for the Workbench Soft apps. The code sits in private repos in this org.
 
+## Continuous improvement
+
+The Agent Skills private project panel describes the studio's eight scheduled audit areas and the branch reconciliation and release verification process. The project and its architecture details are available in all nine languages.
+
 ## Add a CI runner with one command
 
 On a fresh Mac, paste into Terminal:

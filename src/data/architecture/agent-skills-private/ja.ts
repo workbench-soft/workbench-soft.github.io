@@ -73,6 +73,8 @@ const arch: Arch = {
     ],
   },
   features: {
+    'Continuous improvement':
+      '各分野は許可されたリポジトリを順番に確認し、マージ前に最新のmainとブランチを同期し、完了を報告する前にリリースを検証します。',
     'Move a repo':
       'move-repo スキルが、旧アドレスへの各リンクを gh で探させます。そのあとリポジトリを移し、非公開にし、CI をセルフホストのランナーへ移します。',
     'CI and releases for every repo':
