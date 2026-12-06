@@ -1480,6 +1480,10 @@ const fr: Catalog = {
         {
           features: [
             [
+              'Amélioration continue',
+              'Huit axes de contrôle planifiés couvrent le design et l’ergonomie, l’accessibilité, les performances, les builds, l’architecture, la fiabilité, la sécurité et la qualité.',
+            ],
+            [
               'Déplacer un dépôt',
               'Déplace un dépôt dans l’organisation et le rend privé, avec une CI qui reste gratuite.',
             ],

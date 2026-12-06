@@ -1454,6 +1454,10 @@ const de: Catalog = {
       groups: [
         {
           features: [
+            [
+              'Kontinuierliche Verbesserung',
+              'Acht geplante Prüfbereiche decken Design und Benutzerfreundlichkeit, Barrierefreiheit, Leistung, Builds, Architektur, Zuverlässigkeit, Sicherheit und Qualität ab.',
+            ],
             ['Repo verschieben', 'Verschiebt ein Repo in die Organisation und macht es privat, CI bleibt kostenlos.'],
             [
               'CI und Releases für jedes Repo',

@@ -1347,6 +1347,10 @@ const nb: Catalog = {
       groups: [
         {
           features: [
+            [
+              'Kontinuerlig forbedring',
+              'Åtte planlagte revisjonsområder dekker design og brukervennlighet, tilgjengelighet, ytelse, bygg, arkitektur, pålitelighet, sikkerhet og kvalitet.',
+            ],
             ['Flytt et repo', 'Flytter et repo til organisasjonen og gjør det privat, med gratis CI beholdt.'],
             [
               'CI og releaser for hvert repo',
