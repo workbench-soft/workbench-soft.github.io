@@ -45,7 +45,8 @@ export async function starterSmoke(browser: Browser, origin: string) {
     const ball = await starterSinglePlacement(page, history);
     await page.locator('#play').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
-    await until(() => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5, 'Built ball rolls down the ramp');
+    const builtBallMoved = () => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5;
+    await until(builtBallMoved, 'Built ball rolls down the ramp');
     await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
