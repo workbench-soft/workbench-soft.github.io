@@ -11,13 +11,22 @@ export async function verifyStackReorder(browser, url, axe) {
     await f.dialog().getByRole('button', { name: 'Move adjustment up' }).click();
     await f.dialog().waitFor({ state: 'hidden' });
     const moved = await f.save();
-    assert.deepEqual(moved.layers[0].colorCorrection.records.map((item) => item.id), ids.slice().reverse());
+    assert.deepEqual(
+      moved.layers[0].colorCorrection.records.map((item) => item.id),
+      ids.slice().reverse(),
+    );
     await f.page.locator('#undo').click();
     const undo = await f.save();
-    assert.deepEqual(undo.layers[0].colorCorrection.records.map((item) => item.id), ids);
+    assert.deepEqual(
+      undo.layers[0].colorCorrection.records.map((item) => item.id),
+      ids,
+    );
     await f.page.locator('#redo').click();
     const redo = await f.save();
-    assert.deepEqual(redo.layers[0].colorCorrection.records.map((item) => item.id), ids.slice().reverse());
+    assert.deepEqual(
+      redo.layers[0].colorCorrection.records.map((item) => item.id),
+      ids.slice().reverse(),
+    );
     console.log('P25 correction reorder preserves identities, transactions and portable order');
   } finally {
     await f.page.close();
@@ -38,7 +47,10 @@ export async function verifyStackRemoval(browser, url, axe) {
     assert.equal(removed.layers[0].colorCorrection.records[0].id, ids[0]);
     await f.page.locator('#undo').click();
     const restored = await f.save();
-    assert.deepEqual(restored.layers[0].colorCorrection.records.map((item) => item.id), ids);
+    assert.deepEqual(
+      restored.layers[0].colorCorrection.records.map((item) => item.id),
+      ids,
+    );
     await f.page.locator('#redo').click();
     assert.equal((await f.save()).layers[0].colorCorrection.records.length, 1);
     console.log('P25 correction removal, undo/redo and export passed');

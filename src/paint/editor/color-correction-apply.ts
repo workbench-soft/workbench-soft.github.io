@@ -1,7 +1,11 @@
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
 import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
 import { layerCorrectionChanged } from '../engine/color-correction-layer.js';
-import { upsertCorrectionRecord, removeCorrectionRecord, reorderCorrectionRecord } from '../engine/color-correction-stack-ops.js';
+import {
+  upsertCorrectionRecord,
+  removeCorrectionRecord,
+  reorderCorrectionRecord,
+} from '../engine/color-correction-stack-ops.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
@@ -58,7 +62,11 @@ async function commitCorrection(target: Target, correction: LayerColorCorrection
   renderLayers();
 }
 
-export async function applyLayerColorCorrection(target: Target, settings: AdvancedCorrectionSettings, enabled: boolean) {
+export async function applyLayerColorCorrection(
+  target: Target,
+  settings: AdvancedCorrectionSettings,
+  enabled: boolean,
+) {
   target.assertCurrent();
   const next = upsertCorrectionRecord(target.layer.colorCorrection, target.index, settings, enabled, target.mask);
   return commitCorrection(target, next);

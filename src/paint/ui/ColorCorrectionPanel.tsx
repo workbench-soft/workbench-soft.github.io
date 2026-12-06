@@ -45,25 +45,38 @@ export function ColorCorrectionPanel({
             {copy.target}: {session.target}
             {session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
           </p>
-          <CorrectionStackActions copy={copy} session={session}
-            disabled={actions.busy || model.autoBusy} dirty={model.dirty}
-            onOpen={onOpenRecord} onRemove={() => void actions.remove()}
-            onReorder={(direction) => void actions.reorder(direction)} />
+          <CorrectionStackActions
+            copy={copy}
+            session={session}
+            disabled={actions.busy || model.autoBusy}
+            dirty={model.dirty}
+            onOpen={onOpenRecord}
+            onRemove={() => void actions.remove()}
+            onReorder={(direction) => void actions.reorder(direction)}
+          />
           <fieldset disabled={actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-              gap: 16,
-            }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+                gap: 16,
+              }}
+            >
               <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>
           {actions.error && <p role="alert">{copy.error}</p>}
           {actions.busy && <p role="status">{copy.applying}</p>}
-          <CorrectionPanelFooter copy={copy} busy={actions.busy} autoBusy={model.autoBusy}
-            dirty={model.dirty} reset={model.reset} cancel={actions.cancel}
-            apply={() => void actions.apply()} />
+          <CorrectionPanelFooter
+            copy={copy}
+            busy={actions.busy}
+            autoBusy={model.autoBusy}
+            dirty={model.dirty}
+            reset={model.reset}
+            cancel={actions.cancel}
+            apply={() => void actions.apply()}
+          />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
