@@ -5,10 +5,12 @@ export function createSmartWorker(): SmartWorker {
   const adapter: SmartWorker = {
     onmessage: null,
     onerror: null,
+    onmessageerror: null,
     terminate: () => worker.terminate(),
     postMessage: (prompt, transfer = []) => worker.postMessage(prompt, transfer),
   };
   worker.onmessage = (event) => adapter.onmessage?.(event);
   worker.onerror = (event) => adapter.onerror?.(event);
+  worker.onmessageerror = () => adapter.onmessageerror?.();
   return adapter;
 }

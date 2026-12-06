@@ -44,6 +44,17 @@ describe('Paint recovery initialization', () => {
     }
   });
 
+  it('does not restore an old session after a new blank document replaces the startup document', async () => {
+    const { ports, state } = recoveryStartupFixture();
+    ports.refreshRecent.mockImplementationOnce(async () => {
+      state.generation = Symbol();
+      return 2;
+    });
+    await initializeRecovery(ports);
+    expect(ports.openRecent).not.toHaveBeenCalled();
+    expect(ports.schedule).toHaveBeenCalledOnce();
+  });
+
   it('does not restore a missing draft and shows the empty storage message', async () => {
     const { ports } = recoveryStartupFixture();
     ports.hasRecent.mockReturnValue(false);

@@ -163,6 +163,7 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P04.1 (partial): Incremental TypeScript migration and typed commands/events/subscriptions for engine/UI/worker boundaries, explicit lifecycle and ownership; preserve runtime compatibility and build paths. Brush/shape/selection values merged in #470 (Pages 47074566514, browser 47074566371). Advanced settings reads and change effects merged in #472 (Pages 47078083196, browser 47078083279); DOM remains for initial state and browser validation/focus. All 19 property action commands merged in #476 (Pages 47079350679, browser 47079350655).
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
+- P04.3: A Smart Selection message-deserialization failure must clear its own timeout, release its worker and show retry guidance without affecting a replacement request.
 
 ### P05 — Drawing tools and raster quality (P1; partial, audit and repair)
 
@@ -236,6 +237,7 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P10.1: Preserve project format and IndexedDB/idb schema compatibility; version/migrate older projects, save atomically, maintain recent projects and autosave coalescing, protect dirty edits and recover after crash/restart.
 - P10.1a (partial, merged in #441 and #455; reload regression passed in browser CI): Recovery preference is an explicit engine value, not a checkbox read during autosave or dirty-state checks. React advanced controls send typed values; native controls retain the same commands. Verify preference persistence on reload and preserve existing project data.
 - P10.2: Test quota/failed writes, corrupt/missing assets, cleanup of unused data, explicit export/import and fallback without data loss; preserve layers, text, original object pixels and metadata.
+- P10.2: Capture the document generation before asynchronous opening and recovery startup; check it again after decode, after discard confirmation and before automatic restoration. A changed generation must never be replaced by stale work.
 - P10.2: Once an imported or recovered project has been adopted, a failed Recent-list refresh must not report an open failure or keep the Recent panel stuck. Preserve identity, baseline, undo/redo and checkpoint; give retry feedback separately and always release the load lock. This is distinct from a failed decode, which must not replace artwork.
 - P10.3: Distinguish local/shared projects and consent; shared durability belongs to P18. Test reopen after offline startup, unsaved discard confirmations, and restoration across launcher versions.
 
