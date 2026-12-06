@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import { verifyCorrectionScopes, verifyCorrectionScopeFallback } from './paint-browser-correction-scopes.mjs';
-import { verifyCorrectionPicker } from './paint-browser-correction-picker.mjs';
-import { verifyLazyCorrectionRenderer } from './paint-browser-correction-lazy.mjs';
-import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
+import { verifyCorrectionChecks } from './paint-browser-correction-checks.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
@@ -49,11 +46,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
     await verifyEditorForms(browser, url, axe);
     await verifyExportDialog(browser, url);
     await verifyUpscaleDialog(browser, url);
-    await verifyLazyCorrectionRenderer(browser, url, axe);
-    await verifyColorCorrection(browser, url, axe);
-    await verifyCorrectionScopes(browser, url, axe);
-    await verifyCorrectionScopeFallback(browser, url, axe);
-    await verifyCorrectionPicker(browser, url, axe);
+    await verifyCorrectionChecks(browser, url, axe);
   }
   await audit('Editor');
   await page.locator('#recentFiles').click();

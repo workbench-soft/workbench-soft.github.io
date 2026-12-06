@@ -30,6 +30,7 @@ export const ja = {
   applying: '適用中…',
   error: '適用できませんでした。元画像は変更されていません。開き直すか再試行してください。',
   previewError: 'プレビューを利用できません。開き直してください。',
+  previewWorking: 'プレビューを更新中…',
   preview: 'レイヤープレビュー',
   target: '対象',
   addPoint: 'ポイントを追加',

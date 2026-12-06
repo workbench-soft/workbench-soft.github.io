@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types';
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 import type { CorrectionCopy } from './color-correction-copy';
-import { createCorrectionPreviewCache } from './color-correction-preview-cache';
+import { useCorrectionPreview } from './use-color-correction-preview';
 import { paintCorrectionPreview } from './color-correction-preview-paint';
 
 export function CorrectionPreview({
@@ -21,14 +21,15 @@ export function CorrectionPreview({
   const [split, setSplit] = useState(0);
   const [error, setError] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [beforeCache] = useState(createCorrectionPreviewCache);
-  const [afterCache] = useState(createCorrectionPreviewCache);
+  const frames = useCorrectionPreview(source, comparison, { settings, enabled });
+  const failed = (split > 0 && frames.beforeError) || (split < 100 && frames.afterError);
+  const updating = !failed && ((split > 0 && !frames.before.ready) || (split < 100 && !frames.after.ready));
+  const before = frames.before.pixels;
+  const after = frames.after.pixels;
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (!canvas.current) return;
       try {
-        const before = split > 0 ? beforeCache(source, comparison.settings, comparison.enabled) : source.pixels;
-        const after = split < 100 ? afterCache(source, settings, enabled) : source.pixels;
         paintCorrectionPreview(canvas.current, source, before, after, split);
         setError(false);
       } catch {
@@ -36,12 +37,13 @@ export function CorrectionPreview({
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [source, settings, enabled, comparison, split, beforeCache, afterCache]);
+  }, [source, before, after, split]);
   return (
     <section aria-label={copy.preview} style={{ display: 'grid', gap: 8, minWidth: 0, alignContent: 'start' }}>
       <canvas
         ref={canvas}
         role="img"
+        aria-busy={updating}
         aria-label={copy.preview + ': ' + copy.before + ' / ' + copy.after}
         style={{ width: '100%', maxHeight: '40vh', objectFit: 'contain', background: '#202020', borderRadius: 8 }}
       />
@@ -64,7 +66,8 @@ export function CorrectionPreview({
           style={{ width: '100%' }}
         />
       </label>
-      {error && <p role="alert">{copy.previewError}</p>}
+      {updating && <p role="status">{copy.previewWorking}</p>}
+      {(error || failed) && <p role="alert">{copy.previewError}</p>}
     </section>
   );
 }

@@ -30,6 +30,7 @@ export const nb = {
   applying: 'Bruker…',
   error: 'Kunne ikke bruke endringene. Originalen er uendret. Åpne på nytt eller prøv igjen.',
   previewError: 'Forhåndsvisning utilgjengelig. Åpne på nytt.',
+  previewWorking: 'Oppdaterer forhåndsvisningen…',
   preview: 'Forhåndsvisning av lag',
   target: 'Mål',
   addPoint: 'Legg til punkt',

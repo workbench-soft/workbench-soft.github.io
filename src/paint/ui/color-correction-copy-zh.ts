@@ -30,6 +30,7 @@ export const zh = {
   applying: '正在应用…',
   error: '无法应用。原图未更改。请重新打开或重试。',
   previewError: '无法预览。请重新打开。',
+  previewWorking: '正在更新预览…',
   preview: '图层预览',
   target: '目标',
   addPoint: '添加点',

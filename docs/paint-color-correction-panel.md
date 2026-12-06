@@ -19,8 +19,14 @@ progress feedback; manual edits, locks, reset and close invalidate pending
 results. The same bounded CPU analysis runs only as a queued fallback when
 worker loading, execution or the five-second watchdog fails. The fallback
 samples approximately 16,384 pixels from the captured preview and cannot be
-interrupted once its synchronous calculation has begun. Split comparison uses the actual renderer, with a reusable output
-buffer, animation-frame coalescing and a 512 × 512 preview pixel budget.
+interrupted once its synchronous calculation has begun. Split comparison uses the actual renderer in a local worker with a 512 × 512
+preview pixel budget. The source is copied once to the worker; only changed
+or missing comparison frames are requested, with one active and one latest
+waiting job. Completed arrays transfer ownership, two frame slots retain the
+last valid pixels, and the UI labels pending or failed renders. Moving the
+split uses the existing frames without rerunning pixel correction. Worker
+failure falls back to the same bounded CPU rendering; closing the session
+releases the worker and pending requests.
 
 All panel labels and status messages have nine language variants. The modal
 uses the existing Radix dialog focus model. Apply accepts a validated recipe,
@@ -31,6 +37,5 @@ lock preservation and pixel equivalence. Per-interaction real browser and
 accessibility checks remain required after the editor port is connected.
 
 The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
-and white-balance picking. Next: off-thread preview rendering, selection and
-composition targets, shared collaboration and measured reference-device and
-real-image quality acceptance.
+and white-balance picking. Next: selection and composition targets, shared collaboration and measured
+reference-device and real-image quality acceptance.

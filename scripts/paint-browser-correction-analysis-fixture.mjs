@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { installPreviewProbe } from './paint-browser-correction-preview-probe.mjs';
 
-export async function openCorrectionAnalysisFixture(browser, url, axe, fallback = false) {
+export async function openCorrectionAnalysisFixture(browser, url, axe, fallback = false, previewMode) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'en-US' });
   try {
     await page.addInitScript((fallback) => {
@@ -19,6 +20,7 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
         },
       });
     }, fallback);
+    if (previewMode) await installPreviewProbe(page, previewMode);
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     const fixture = await page.evaluate(() => {

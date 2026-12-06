@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Paint live color preview** renders changed comparison frames in a local
+  worker, coalesces superseded adjustments, and uses transferred pixel buffers
+  for instant before/after split movement. The CPU fallback retains identical
+  output and the editor releases preview workers on close.
+
 - **Paint Auto correction** analyzes the captured original in a local worker,
   with a cancel action, progress status and bounded CPU fallback. Manual edits
   and locks invalidate pending proposals; repeated Auto preserves locked
