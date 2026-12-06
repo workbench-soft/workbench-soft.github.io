@@ -2,8 +2,8 @@ import type { Kind } from '../shared/machine.ts';
 import { libraryOrder, type LibraryFilter, type LibraryRow } from './library-model.ts';
 import type { LibraryPreferences, LibraryScope } from './library-preferences.ts';
 
-export const basicPartKinds: readonly Kind[] = ['ball', 'ramp', 'beam', 'domino', 'crate', 'wheel', 'cushion', 'paddle'];
-const basics = new Set(basicPartKinds);
+export const basicPartKinds = ['ball', 'ramp', 'beam', 'domino', 'crate', 'wheel', 'cushion', 'paddle'] as const;
+const basics = new Set<Kind>(basicPartKinds);
 
 export function availableCollection(scope: LibraryScope, hasLesson: boolean, sandbox: boolean): LibraryScope {
   if ((scope === 'lesson' && !hasLesson) || (scope === 'basics' && !sandbox)) return 'all';
