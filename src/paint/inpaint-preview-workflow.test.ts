@@ -70,7 +70,14 @@ describe('Inpaint result confirmation', () => {
     expect(f.ports.request.busy).toHaveBeenLastCalledWith(false);
   });
 
-  it.each(['inpaint-region', 'inpaint-generation', 'inpaint-workflow', 'inpaint-preview', 'inpaint-preview-labels'])(
+  it.each([
+    'inpaint-region',
+    'inpaint-generation',
+    'inpaint-workflow',
+    'inpaint-preview',
+    'inpaint-preview-labels',
+    'inpaint-solve',
+  ])(
     'keeps %s standalone runtime synchronized',
     (module) => {
       const source = readFileSync(new URL(`./engine/${module}.ts`, import.meta.url), 'utf8');
