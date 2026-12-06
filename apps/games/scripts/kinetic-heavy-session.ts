@@ -22,14 +22,19 @@ async function post(page: Page, endpoint: string, payload: unknown) {
   );
 }
 
-export async function createSoakRoom(page: Page) {
-  const parts = Array.from({ length: 240 }, (_, i) => ({
+export function soakParts() {
+  return Array.from({ length: 240 }, (_, i) => ({
     id: ('bench-' + i).padEnd(48, 'x'),
-    kind: 'steel',
-    x: (i % 20) * 100,
-    y: Math.floor(i / 20) * 100,
+    kind: 'steel' as const,
+    // Keep 240 dynamic bodies moving without creating overlapping piles.
+    x: -8000 + i * 66,
+    y: 100,
     a: 0,
   }));
+}
+
+export async function createSoakRoom(page: Page) {
+  const parts = soakParts();
   const result = await post(page, '/games/ws/machine-private/fork', {
     schemaVersion: 1,
     catalogVersion: 1,
