@@ -61,6 +61,8 @@ Compare the result with Show original, save it as PNG, or explicitly choose Open
 
 Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
 
+Generate a before/after preview of the selected region first. Apply to commit the repair, or cancel (Escape) to keep the original and its history.
+
 ## Private Gemini generative fill (local launcher only)
 
 Open the local Paint Studio launcher, select the region on an editable layer and open AI fill. Describe the replacement and submit. The tool sends cropped image context and a selection mask to the configured AI service, blends the generated result only inside the selected pixels, and records one undoable edit. Cancel if you no longer want the result; an old request cannot overwrite a changed document.
