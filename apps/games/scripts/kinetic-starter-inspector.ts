@@ -37,7 +37,8 @@ export async function starterInspectorSmoke(page: Page, watch: HistoryWatch) {
   await accessibleTarget(page, selector, 44);
   await summary.press('Enter');
   await port.waitFor({ state: 'visible' });
-  assert.equal(await summary.evaluate((node) => node === document.activeElement && node.matches(':focus-visible')), true);
+  const focused = await summary.evaluate((node) => node === document.activeElement && node.matches(':focus-visible'));
+  assert.equal(focused, true);
   await page.locator('#close-inspector').click();
   await openPanel(page, 'inspector');
   await port.waitFor({ state: 'visible' });
