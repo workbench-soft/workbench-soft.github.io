@@ -24,7 +24,7 @@ export async function admitRoomSocket(
   const full = peerAdmissionResponse(peerAdmission(peers.sockets(), member));
   if (full) return full;
   const [client, server] = Object.values(new WebSocketPair());
-  peers.accept(server, member);
+  peers.accept(server, member, new URL(request.url).searchParams.get('frameAck') === '1');
   sendState(server);
   peers.announce();
   return new Response(null, { status: 101, webSocket: client });

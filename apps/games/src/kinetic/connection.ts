@@ -36,7 +36,8 @@ export async function connect(s: EditorState) {
 function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
-  const socket = new WebSocket((location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room));
+  const endpoint = (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room);
+  const socket = new WebSocket(endpoint + '?frameAck=1');
   s.socket = socket;
   socket.addEventListener('open', () => {
     updateFeedback('status', 'Synchronizing…');
@@ -61,6 +62,8 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('error', () => socket.close());
   let welcomed = false;
+  let frameAck = false;
+  let frameCount = 0;
   socket.addEventListener('message', (event) => {
     if (s.socket !== socket || s.membershipDenied) return;
     let msg: Incoming;
@@ -78,8 +81,11 @@ function openSocket(s: EditorState) {
       }
       s.own = msg.id;
       welcomed = true;
+      frameAck = msg.frameAck === true;
     }
     if (!welcomed) return;
     receiveRoomMessage(s, msg, socket);
+    if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)
+      socket.send(JSON.stringify({ t: 'frame-ack', count: frameCount }));
   });
 }

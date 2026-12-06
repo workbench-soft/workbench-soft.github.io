@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic collaboration** negotiated connections bound outstanding simulation frames and reconnect a stalled client without interrupting healthy peers.
+
 - **Paint local repair** skips the iterative solver for exactly uniform
   surroundings, including transparent backgrounds, while retaining the
   existing feathering, error paths and texture fallback.
