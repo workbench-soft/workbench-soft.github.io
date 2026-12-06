@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: organize the inspector around building and editing, with native
+  expandable specialist sections and a compact first-build default.
+
 - Kinetic: after adding a part in a new blank workshop, select it for moving;
   enable repeat placement from the library when building multiple copies.
 

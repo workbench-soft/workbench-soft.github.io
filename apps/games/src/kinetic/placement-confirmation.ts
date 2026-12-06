@@ -64,10 +64,8 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     }
   }
   const saved = s.localSend ? 'Saved on this device.' : 'The room confirmed the placement.';
-  const restoreFocus =
-    finished &&
-    typeof document !== 'undefined' &&
-    !!document.activeElement?.closest('#place-panel, #quick-placement');
+  const focused = typeof document === 'undefined' ? undefined : document.activeElement;
+  const restoreFocus = finished && !!focused?.closest('#place-panel, #quick-placement');
   updateFeedback(
     'notice',
     `${PARTS[entry.part.kind].name} added. ${saved}` + (finished ? ' Drag to move it or choose another part.' : ''),

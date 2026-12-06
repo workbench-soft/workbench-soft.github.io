@@ -6,7 +6,12 @@ import { defaultPanelPreferences } from '../../kinetic/panel-model.ts';
 import { panelLayout } from '../../kinetic/panel-layout.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 
-type Props = { model?: PanelController['model']; actions?: PanelActions };
+type Props = {
+  model?: PanelController['model'];
+  actions?: PanelActions;
+  simpleInspector?: boolean;
+  locale?: string;
+};
 const initial = {
   ...panelLayout(defaultPanelPreferences(), 1280),
   mobilePanel: null,
@@ -17,7 +22,7 @@ const initial = {
   offset: 0,
 };
 
-export function EditorLayout({ model = initial, actions }: Props) {
+export function EditorLayout({ model = initial, actions, simpleInspector, locale }: Props) {
   return (
     <div
       class="studio-layout"
@@ -50,7 +55,7 @@ export function EditorLayout({ model = initial, actions }: Props) {
         hidden={!model.visible.inspector}
       >
         <PanelHeader id="inspector" actions={actions} />
-        <Inspector />
+        <Inspector simple={simpleInspector} locale={locale} />
       </aside>
       <PanelControls model={model} actions={actions} />
     </div>

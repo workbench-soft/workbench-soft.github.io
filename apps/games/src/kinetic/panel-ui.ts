@@ -7,6 +7,7 @@ import { browserStorage } from './library-preferences.ts';
 import type { PanelId } from './panel-model.ts';
 import { bindPanelViewport } from './panel-viewport.ts';
 import { bindPanelFocus } from './panel-focus.ts';
+import { simpleInspectorFor } from './inspector-startup.ts';
 
 let current: PanelController | undefined;
 let cancelGesture = () => {};
@@ -29,8 +30,10 @@ export function mountPanels() {
   const root = document.getElementById('editor-layout');
   if (!root) return;
   let initial = true;
+  const simpleInspector = simpleInspectorFor(new URL(location.href));
+  const locale = navigator.language;
   const state = new PanelController(() => {
-    const tree = h(EditorLayout, { model: state.model, actions });
+    const tree = h(EditorLayout, { model: state.model, actions, simpleInspector, locale });
     if (initial) {
       initial = false;
       // Hydrate the server defaults first, then apply the device's preferences.

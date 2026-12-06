@@ -29,6 +29,12 @@ blueprint, selected placement tool or the inventory. The server continues
 to validate all placement requests. The library keeps its keyed controls
 and local filter state when another player changes the inventory.
 
+The inspector puts placement, selection, movement, rotation and basic edit
+controls first. Connections, precision, simulation inspection, project recovery
+and keyboard shortcuts have native expandable groups. New blank workshops
+start with these groups closed; other rooms retain the full open inspector.
+Save status remains visible, and opening groups never changes the blueprint.
+
 The editor supplies a derived inventory snapshot, and the adapter skips
 rendering when the snapshot and editing state are unchanged. Canvas, physics,
 3D rendering and WebSocket transport remain independent of Preact.
