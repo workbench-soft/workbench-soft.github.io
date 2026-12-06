@@ -7,6 +7,8 @@ export const modelsModules = [
   'inpaint-region',
   'inpaint-generation',
   'inpaint-workflow',
+  'inpaint-preview',
+  'inpaint-preview-labels',
   'neural-upscale-worker',
   'neural-upscale-protocol',
   'upscale-tiles',

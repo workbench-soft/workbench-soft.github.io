@@ -34,6 +34,8 @@ Velg AI upscale, Real-ESRGAN-modell for foto, animasjon eller video og tilgjenge
 
 Save project bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
 
+Lag først en før-og-etter-forhåndsvisning av det valgte området. Bruk reparasjonen, eller avbryt med Escape for å beholde originalen og historikken.
+
 ## Privat Gemini (kun lokal oppstart)
 
 Velg område i lokal editor, beskriv erstatningen i AI fill og send. Tjenesten mottar beskåret bildekontekst og maske; resultatet blandes bare i markeringen og kan angres som ett trinn. Avbryt ved behov; gamle svar overskriver ikke endrede dokumenter. En autentisert lokal runner med kvote kreves, utilgjengelig for offentlige brukere. Ikke send konfidensielle bilder uten tillatelse.

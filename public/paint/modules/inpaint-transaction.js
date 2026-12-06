@@ -21,6 +21,7 @@ export function assertInpaintTarget(before, current, samePixels) {
   if (
     !current.editable ||
     current.activeId !== before.activeId ||
+    current.revision !== before.revision ||
     current.layers.length !== before.layers.length ||
     current.layers.some((item, i) => item !== before.layers[i]) ||
     current.width !== before.width ||
