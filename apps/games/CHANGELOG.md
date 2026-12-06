@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Kinetic campaign map:** choose a chapter directly and see verified
+  completion counts per chapter and across the curated campaign.
+
 - **Kinetic simulation:** adds one-tick Step and 0.25×/0.5×/1×/2× speed with
   fixed physics timing, visible run time and durable recovery in rooms and local
   projects. Paused blueprints require Reset before editing. Pending actions retain

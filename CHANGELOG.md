@@ -5,6 +5,9 @@
 - Kinetic: after adding a part in a new blank workshop, select it for moving;
   enable repeat placement from the library when building multiple copies.
 
+- **Kinetic campaign map:** choose a chapter directly and see verified
+  completion counts per chapter and across the curated campaign.
+
 - Kinetic: start a new blank workshop with eight familiar basic parts and
   one-click access to the full catalogue; searches include advanced parts.
 
