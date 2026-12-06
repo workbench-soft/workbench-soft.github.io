@@ -28,7 +28,11 @@ function ScopeContent({ source, current, comparison, copy, labels, locale }: Pro
       <p className="guide">{labels.scopeSource}</p>
       <label>
         {labels.scopeView}
-        <select value={side} onChange={(event) => setSide(event.currentTarget.value === 'before' ? 'before' : 'after')}>
+        <select
+          aria-label={labels.scopeView}
+          value={side}
+          onChange={(event) => setSide(event.currentTarget.value === 'before' ? 'before' : 'after')}
+        >
           <option value="before">{copy.before}</option>
           <option value="after">{copy.after}</option>
         </select>
