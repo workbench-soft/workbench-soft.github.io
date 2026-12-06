@@ -30,7 +30,8 @@ export function acceptPreviewFrames(slots: FrameSlots, request: PreviewRequest, 
 export function previewFrame(slots: FrameSlots, side: keyof FrameSlots, view: ScopeView, original: Uint8ClampedArray) {
   const frame = findFrame(slots, view);
   return {
-    pixels: !view.enabled ? original : (frame?.pixels ?? slots[side]?.pixels ?? original),
+    // A cached frame for another recipe is not a valid preview of the requested values.
+    pixels: !view.enabled ? original : (frame?.pixels ?? original),
     ready: !view.enabled || !!frame,
   };
 }
