@@ -14,7 +14,12 @@ and a graph; levels, eight HSL bands and four grading zones expose numeric
 equivalents. Auto uses the actual captured original preview, changes ordinary
 settings, preserves locked basic values and advanced manual adjustments, and
 shows exact signed before/after differences independently of later manual
-changes. Split comparison uses the actual renderer, with a reusable output
+changes. Auto analysis runs in a disposable worker, with explicit cancel and
+progress feedback; manual edits, locks, reset and close invalidate pending
+results. The same bounded CPU analysis runs only as a queued fallback when
+worker loading, execution or the five-second watchdog fails. The fallback
+samples approximately 16,384 pixels from the captured preview and cannot be
+interrupted once its synchronous calculation has begun. Split comparison uses the actual renderer, with a reusable output
 buffer, animation-frame coalescing and a 512 × 512 preview pixel budget.
 
 All panel labels and status messages have nine language variants. The modal
@@ -25,6 +30,7 @@ and model tests cover labels, native controls, localization, input admission,
 lock preservation and pixel equivalence. Per-interaction real browser and
 accessibility checks remain required after the editor port is connected.
 
-Next: add worker preview/scopes and white-balance picking, integrate selection
-and composition targets, and connect shared collaboration. Full-resolution and physical-device quality/performance
-gates remain open.
+The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
+and white-balance picking. Next: off-thread preview rendering, selection and
+composition targets, shared collaboration and measured reference-device and
+real-image quality acceptance.
