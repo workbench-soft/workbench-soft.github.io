@@ -46,10 +46,10 @@ export function createInpaintCapturePorts(): Pick<
     target: () => ({
       editable: Boolean(
         !input.gesture &&
-          !model.loadingProject &&
-          !shared.sharedHold &&
-          (!inpaint.aiFloating || value('inpaintFeather') === feather) &&
-          (shared.sharedDocumentEdits.pending || canEdit()),
+        !model.loadingProject &&
+        !shared.sharedHold &&
+        (!inpaint.aiFloating || value('inpaintFeather') === feather) &&
+        (shared.sharedDocumentEdits.pending || canEdit()),
       ),
       revision: model.documentRevisions.revision,
       activeId: model.activeId,

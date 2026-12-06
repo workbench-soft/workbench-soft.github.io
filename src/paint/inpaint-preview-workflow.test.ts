@@ -9,9 +9,10 @@ describe('Inpaint result confirmation', () => {
     const f = fixture();
     let decide!: (value: boolean) => void;
     const review = vi.fn(
-      () => new Promise<boolean>((resolve) => {
-        decide = resolve;
-      }),
+      () =>
+        new Promise<boolean>((resolve) => {
+          decide = resolve;
+        }),
     );
     const pending = runInpaint(options, { ...f.ports, review });
     await vi.waitFor(() => expect(review).toHaveBeenCalledOnce());

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { runInpaint } from './engine/inpaint-workflow';
 import { fixture, options } from './inpaint-workflow-fixture';
 
