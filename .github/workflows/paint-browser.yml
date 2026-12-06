@@ -53,6 +53,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
       - run: mise x -- pnpm install --frozen-lockfile
+      - name: Verify standalone editor bundle before browser tests
+        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts
       - uses: ./.github/actions/astro-assets
       - name: Install pinned browser test tools
         run: |

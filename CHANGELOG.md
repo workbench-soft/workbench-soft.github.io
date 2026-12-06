@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Paint startup** defers Inpaint generation and private seam matching until needed, and prevents cancelled module loads from starting repair or upload.
+
 - **Kinetic first build** explains mission restrictions and temporary editing
   blocks, exposes Free workshop in the parts library, and offers direct centre
   placement from the panel rail without opening Inspector.

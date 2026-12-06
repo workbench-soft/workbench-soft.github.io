@@ -3,7 +3,6 @@ import { samePixels } from './pixel-blending.js';
 import { prepareInpaintRegion, renderInpaintPatch } from './inpaint-region.js';
 import type { generateInpaintRegion } from './inpaint-generation.js';
 import type { InpaintGenerationPorts } from './inpaint-generation-types.js';
-
 type Options = {
   mode: string;
   prompt: string;
