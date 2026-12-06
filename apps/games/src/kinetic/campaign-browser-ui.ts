@@ -1,0 +1,82 @@
+import { h, render } from 'preact';
+import { CampaignBrowser } from '../components/kinetic/CampaignBrowser.tsx';
+import { loadCampaignRecords, type CampaignRecord } from './campaign-notebook.ts';
+import { openPersonalProgress } from './personal-progress-storage.ts';
+import { openRecentProjects } from './recent-project-storage.ts';
+import type { RecentProject } from './recent-project-record.ts';
+import type { EditorState } from './state.ts';
+import { openCampaignCheckpoints } from './campaign-checkpoint.ts';
+import { chooseLevel } from './actions.ts';
+import { roomLink } from './room-address.ts';
+import { campaignRefreshQueue } from './campaign-refresh-queue.ts';
+import { el } from './dom.ts';
+
+function mount(s: EditorState) {
+  let completed: number[] = [];
+  let records: CampaignRecord[] = [];
+  let projects: RecentProject[] = [];
+  let status = 'Loading progress on this device…';
+  let version = 0;
+  let last = '';
+  const show = () => {
+    const key = JSON.stringify([s.level, s.connected, s.member?.role, version]);
+    if (last === key) return;
+    last = key;
+    render(
+      h(CampaignBrowser, {
+        current: s.level,
+        room: s.room,
+        connected: s.connected && s.member?.role !== 'viewer',
+        completed,
+        records,
+        projects,
+        status,
+        onChoose: (id) => chooseLevel(s, id),
+        onRefresh: () => void refresh(),
+        onOpen: (room) => location.assign(roomLink(new URL(location.href), room)),
+        onBackups: openCampaignCheckpoints,
+      }),
+      el('campaign-browser-panel'),
+    );
+  };
+  const refresh = campaignRefreshQueue(async () => {
+    const results = await Promise.allSettled([
+      openPersonalProgress().then(async (db) => {
+        try {
+          return await db.list();
+        } finally {
+          db.close();
+        }
+      }),
+      loadCampaignRecords(),
+      openRecentProjects().then(async (db) => {
+        try {
+          return await db.list();
+        } finally {
+          db.close();
+        }
+      }),
+    ]);
+    if (results[0].status === 'fulfilled') completed = results[0].value.map((entry) => entry.level);
+    if (results[1].status === 'fulfilled') records = results[1].value;
+    if (results[2].status === 'fulfilled') projects = results[2].value;
+    completed = [...new Set([...completed, ...records.filter((entry) => entry.completed).map((entry) => entry.level)])];
+    status = results.some((result) => result.status === 'rejected')
+      ? 'Some saved progress is unavailable. Reopen the campaign to retry.'
+      : 'Progress is stored on this device. Shared victories are recorded from the server.';
+    version++;
+    show();
+  });
+  window.addEventListener('kinetic-campaign-updated', () => void refresh());
+  void refresh();
+  return show;
+}
+const panels = new WeakMap<EditorState, () => void>();
+export function updateCampaignBrowser(s: EditorState) {
+  let show = panels.get(s);
+  if (!show) {
+    show = mount(s);
+    panels.set(s, show);
+  }
+  show();
+}

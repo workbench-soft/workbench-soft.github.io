@@ -3,6 +3,7 @@ import type { Body, Link } from './machine.ts';
 import { trackImpacts } from './machine-impacts.ts';
 import { trackContacts } from './machine-contacts.ts';
 import { tickPhysics, type PhysicsTickContext } from './machine-physics-stages.ts';
+import { connectWelds } from './machine-weld-physics.ts';
 import { connectSprings } from './machine-spring-physics.ts';
 import { createEntries, PPM } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
@@ -11,6 +12,8 @@ import { connectHoists } from './machine-hoist-physics.ts';
 import { connectRopes } from './machine-rope-physics.ts';
 import { configureSignals } from './machine-signals.ts';
 import { observeTransmissionLoads } from './machine-transmission-observer.ts';
+import { balloonUpdater } from './machine-balloon-physics.ts';
+import { pneumaticUpdater } from './machine-pneumatic-physics.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
 type Simulation = PhysicsTickContext;
@@ -19,15 +22,18 @@ const simulations = new WeakMap<Body[], Simulation>();
 function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
   const entries = createEntries(world, items);
+  connectWelds(world, entries, links);
   connectSprings(world, entries, links);
-  const updateWinches = connectRopes(world, entries, links);
+  const updateWinches = connectRopes(world, entries, links, items);
   connectHoists(world, entries, links);
   const updateClutches = connectTransmissions(world, entries, links, items);
   trackContacts(world, items, entries);
-  trackImpacts(world, items);
+  trackImpacts(world, items, entries);
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
   const fields = fieldUpdater(world, entries, items);
+  const balloons = balloonUpdater(entries);
+  const pneumatics = pneumaticUpdater(entries, items, links);
   return {
     world,
     entries,
@@ -36,6 +42,8 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
       signals();
       updateClutches();
       fields();
+      balloons();
+      pneumatics();
       updateWinches();
     },
   };

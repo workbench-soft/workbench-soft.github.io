@@ -5,3 +5,4 @@ dist/
 .dev.vars
 .env*.local
 *.tsbuildinfo
+kinetic-v2-audit.json

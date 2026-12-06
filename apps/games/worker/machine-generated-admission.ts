@@ -1,6 +1,7 @@
 import { FIRST_CAMPAIGN } from '../src/shared/machine-campaign.ts';
 import { isPowerLevel } from '../src/shared/machine-power-remix.ts';
 import { verifyGeneratedReference } from '../src/shared/machine-generated-reference.ts';
+import { isV2Level } from '../src/shared/machine-v2-id.ts';
 
 export const GENERATED_CACHE_LIMIT = 128;
 export const GENERATED_PENDING_LIMIT = 4;
@@ -14,7 +15,7 @@ export function createGeneratedAdmission(verify: Verify = verifyGeneratedReferen
   const cached = new Map<number, boolean>();
   const pending = new Map<number, Promise<string | undefined>>();
   async function check(id: number): Promise<string | undefined> {
-    if (id < FIRST_CAMPAIGN && !isPowerLevel(id)) return;
+    if (id < FIRST_CAMPAIGN && !isPowerLevel(id) && !isV2Level(id)) return;
     const previous = cached.get(id);
     if (previous !== undefined) return previous ? undefined : unavailable;
     const active = pending.get(id);

@@ -1071,6 +1071,10 @@ const de: Catalog = {
               'Arbeits- und Coderegeln',
               'Jede Sitzung plant, liefert und berichtet gleich: zuerst eine Spezifikation, ein sofort gemergter PR und ein Skript für die Schritte, die einem Menschen bleiben.',
             ],
+            [
+              'Kontextsuche',
+              'Quellenkarte und Skill-Katalog helfen Agenten, nur die Regeln ihres Repos zu laden. Cloud-Chats brauchen Zugriff auf die Quellen.',
+            ],
           ],
         },
       ],
@@ -1409,6 +1413,7 @@ const de: Catalog = {
             ['Regeln', 'Die Regeln, die jeder Agent liest, und die Lücken jedes Repos.'],
             ['Branches', 'Jeder Branch und Worktree, mit Behalten, Mergen oder Löschen.'],
             ['Pakete', 'Jedes Paket mit seiner neuesten Version, aktualisiert von einem Agenten.'],
+            ['Agentenkontext', 'Prüft Regeln und Skills des gewählten Repos, ohne Agenteneinstellungen zu ändern.'],
           ],
         },
         {
@@ -1455,7 +1460,10 @@ const de: Catalog = {
               'Prüft jedes Repo auf Checks und Release und ergänzt die fehlenden. Ein Release baut neben Checks und erscheint, sobald sie bestehen.',
             ],
             ['Secrets erneuern', 'Erneuert CI-Secrets und Schlüssel, App für App.'],
-            ['Arbeitsregeln', 'Erst eine Spec, sofort mergen, später gesammelt testen.'],
+            [
+              'Arbeitsregeln',
+              'Der Installer teilt private Regeln und den Skill-Katalog mit lokalen Agenten, einschließlich OpenCode.',
+            ],
             [
               'MCP-Gateway',
               'Ein Gateway-Server steht für die Server von Google Play, GitHub, AdMob, AdSense und Reddit, sodass eine Sitzung 7 Werkzeuge statt 238 sieht.',
@@ -1464,6 +1472,10 @@ const de: Catalog = {
             [
               'Feature-Warteschlange',
               'Sitzungen an einer App wechseln sich bei gemeinsamen Dateien ab, danach folgt ein Release.',
+            ],
+            [
+              'Kontinuierliche Verbesserung',
+              'Acht stündliche ChatGPT-Aufgaben decken Design und Bedienbarkeit, Barrierefreiheit und Lokalisierung, Laufzeit, Builds und CI, Architektur, Zuverlässigkeit, Sicherheit und Qualität ab.',
             ],
           ],
         },

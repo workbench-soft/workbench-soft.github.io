@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+import * as Y from 'yjs';
+export { Y, randomUUID, assert };
+export const origin = 'http://127.0.0.1:8790';
+export const base = 'https://paint.test/v1';
+export const b64 = (bytes) => Buffer.from(bytes).toString('base64');
+export const unb64 = (value) => new Uint8Array(Buffer.from(value, 'base64'));
+export const secret = () => randomBytes(32).toString('hex');
+export const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');

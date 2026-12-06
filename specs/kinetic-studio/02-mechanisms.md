@@ -122,13 +122,13 @@ DAG, server replay; ни один запрещённый обход не зас�
 от 2 кг), limit switch (твёрдый контактный выключатель), XOR/NAND/NOR
 (ровно два подключённых входа, неполная цепь не активируется).
 Контакты учитывают уникальные физические тела. Manual switch, учебные
-миссии и остальные P1-механизмы остаются отдельными задачами W04.
+миссии и остальные P1-механизмы описаны ниже.
 
 Добавлены отдельное реле без задержки и таймеры с фиксированными
 длительностями 0.1, 1 и 2 с (6, 60 и 120 ticks). Новые элементы имеют
 один вход, сбрасывают ожидание при low и доступны в свободной мастерской;
-старый timer 0.35 с сохраняет прежнее поведение. Произвольная настройка
-длительности в инспекторе остаётся отдельной задачей схемы параметров.
+старый timer 0.35 с сохраняет прежнее поведение. Настраиваемая задержка
+описана ниже.
 
 Добавлены фиксированные stateful-механизмы: Clock 1 Hz (30 ticks high,
 30 low), Edge detector (1 tick), Pulse (6 ticks), Toggle latch (смена
@@ -166,6 +166,15 @@ reset priority и начальный low. Оба порта должны быт�
 случайных DAG проверяют все логические операции независимым эталоном,
 разный порядок деталей и replay при меняющихся входах.
 
+`manualButton` дополняет M05 отдельной кнопкой импульса: серверный press
+выдаёт ровно 6 HIGH ticks, затем LOW; повторный press перезапускает
+импульс. События используют проверяемый runId/revision и атомарный
+журнал, восстанавливаются при replay и не требуют события release.
+Кнопка доступна с клавиатуры и touch, в Run/Pause; viewer не управляет
+ею. Две миссии проверяют автоотпускание и button → latch → hamster.
+Рецепты эталонных решений явно содержат пользовательские события;
+runtime сам не нажимает кнопку за игрока.
+
 ## M06 — Поля и живые механизмы (P1)
 
 - Магнит: выбор материалов, ограниченные дальность и сила, переключение,
@@ -187,7 +196,7 @@ reset priority и начальный low. Оба порта должны быт�
 solver, радиуса в редакторе и инспектора. Сила ограничена, радиальный и
 угловой спад плавные, встречные воздушные потоки суммируются, скорость
 потока ограничивает тягу. Старые magnet/fan сохраняют прежние параметры.
-Варианты и физические тесты не заменяют отдельные обучающие миссии.
+Обучающие и комбинированные миссии описаны ниже.
 
 Добавлен `switchedHamster`: реальный управляемый мотор колеса, который
 останавливается при low; 2D и GPU используют модель хомяка с движением
@@ -198,3 +207,93 @@ solver, радиуса в редакторе и инспектора. Сила �
 комбинированные задачи на их электрически управляемые варианты.
 Тесты авторских миссий проверяют решения, обязательность проводов и
 невозможность победы пустой схемой. Новые ID добавлены в конец каталога.
+
+Добавлены steel/iron repellers и два управляемых варианта: ограниченная
+сила направлена от центра, материал и range сохранены; OUT arrows
+различают притяжение и отталкивание в иконке, 2D/GPU и инспекторе.
+Четыре миссии проверяют отталкивание и sensor → timer → repeller;
+прямой обход таймера не засчитывается даже при доставке груза.
+
+Пневматика: 120/240 kPa compressors, high-open/low-vent valve, два
+поршня с площадью 10/20 cm² и призматическими ограничителями хода.
+Типизированные AIR IN/OUT шланги: один inlet, четыре outlets, max
+720 px, отдельный budget, запрет циклов. Сила равна pressure × area;
+при low подача закрывается и выход стравливается, возвратная пружина
+ограничена 24/32 N. Pressure events и последующий физический контакт
+подтверждают causal path; compressor → piston bypass не заменяет valve.
+Две миссии и численные тесты проверяют нагрузку, stall, возврат и reset.
+Модель использует идеальный регулятор без накопления объёма газа или
+pressure losses; шланги не являются collision-enabled телами.
+
+Воздушный шар: 12 N подъёмной силы, линейный drag 2 N/(m/s), предел
+результирующей силы 24 N; реальные коллизии и подвес лёгкого/тяжёлого
+груза. Учебная и комбинированная миссии проверены solver/replay.
+
+PR #622 добавляет проверку параметров и GPU-геометрии шести новых полей,
+эпизодов реального воздействия при high/low и replay, а также проверку
+конкретного источника сигнала и действительной механической связи для
+switched gear. Пользовательское руководство: [Electrical and fields](../../apps/games/docs/kinetic-electrical-fields.md).
+
+## Changes
+
+### 2026-12-04 Bounded friction clutches (W03 / M03–M04, #381)
+
+The next W03 slice adds `lightFrictionClutch` and `heavyFrictionClutch`.
+Both are passive belt rotors with a signal input. HIGH permits bounded
+torque transfer; LOW or a disconnected input releases the coupling.
+Excess load causes slip. Existing `beltClutch` and published solutions
+retain their rigid on/off coupling.
+
+- **Profiles:** 64 px rotors with default limits of 4 and 24 N m at the
+  clutch shaft, per connected belt. Free workshop permits 0.5–120 N m
+  overrides through the validated `clutchTorque` instance parameter.
+  Branches each receive their own limit; this is not a shared motor budget.
+- **Physics:** preserve the existing signed belt ratio `r = -diameterB /
+  diameterA`. With shaft inertias `IA`, `IB`, solve the passive angular
+  impulse `P = -(omegaA + r * omegaB) / (1/IA + r*r/IB)` and clamp it to
+  the timestep times each clutch endpoint's torque limit, transformed by
+  the ratio. Accumulate and cap impulses inside Planck's velocity solver,
+  alongside motors and rigid transmissions. Use warm starting and no
+  position correction so overload can slip without snapping shaft angles.
+- **Native alternatives:** Planck's friction joint supports only equal
+  angular speeds. An auxiliary geared shaft adds inertia and transfers
+  energy even while released. An isolated custom Joint preserves
+  unequal-radius belts and exact endpoint limits without hidden bodies.
+  A guarded typed adapter accesses the solver velocity buffer of pinned
+  Planck 1.5.1. Integration tests cover that dependency boundary.
+- **Evidence:** measure the completed step's reaction impulse and shaft
+  velocities, using the existing transmission evidence convention.
+  Opposite signed shaft power establishes directed transferred power;
+  topology or HIGH alone does not count as physical transfer. Zero force
+  while released produces no new load/power evidence. Native resource
+  reservations include one joint per engaged belt. Release destroys that
+  joint; there are no additional native bodies.
+- **Integration:** add a separate catalogue and physics/evidence modules,
+  an append-only setting/signature slot, inspector limits and state,
+  distinct 2D/icon/GPU friction details, and appended learning/combined
+  missions after the current curated missions. Update generated public
+  mission data and advance replay identity from v32. Blueprints survive
+  incompatible running-checkpoint recovery.
+- **Acceptance:** numerical torque caps at both endpoints, passive energy,
+  overload slip, unequal-radius ratios, conflicting motors, HIGH/LOW,
+  disconnected inputs, deterministic reset/replay and actual resources.
+  Mission tests reject removed links, missing signals and direct-drive
+  bypasses. Browser coverage includes keyboard/touch, inspector edits,
+  collaboration, 2D/3D, saved-room recovery, reset and mission victory.
+- **Delivery:** commit this plan first, then physics, editor/content and
+  acceptance. Run Games/Edge/lint/browser gates before merge. Confirm
+  Games deployment and production smoke against the deployed SHA, then
+  record exact evidence in `08-status.md`. Update the mechanical guide,
+  feature/architecture/user-flow documentation and release notes.
+
+Baseline: main `791e0362bd02d8abd25c3f98384ab365413e132b`; 123 registered
+kinds including W04 additions. No open W03 mechanics PR was present.
+W02 #762 can overlap appended mission data; preserve existing IDs when
+integrating. W03 remains PARTIAL after this slice: full catalogue breadth,
+behavior-family evidence, other mechanical assemblies and device acceptance
+are still separate requirements.
+
+Implementation review rejected the initial once-per-tick impulse adapter:
+long under-limit chains lost speed before native motors ran. The final
+design solves the torque-limited constraint inside Planck's iterations.
+Acceptance therefore also covers long loaded chains in both link orders.

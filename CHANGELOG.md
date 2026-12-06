@@ -2,6 +2,98 @@
 
 ## Unreleased
 
+- **Kinetic release verification** checks deployed build identity, compiled assets
+  and disposable room transport after publishing, without relying on the browser
+  for raw socket diagnostics.
+
+- **Paint editable text** validates placement through a typed command and only reports success for an accepted layer transaction.
+
+- **Paint viewport** reuses high-DPI ruler buffers and avoids redundant manual-guide writes while retaining keyboard and reduced-motion navigation.
+
+- **Kinetic collaboration** negotiated connections bound outstanding simulation frames and reconnect a stalled client without interrupting healthy peers.
+
+- **Paint local repair** skips the iterative solver for exactly uniform
+  surroundings, including transparent backgrounds, while retaining the
+  existing feathering, error paths and texture fallback.
+
+- **Paint live color preview** renders changed comparison frames in a local
+  worker, coalesces superseded adjustments, and uses transferred pixel buffers
+  for instant before/after split movement. The CPU fallback retains identical
+  output and the editor releases preview workers on close.
+
+- **Paint Auto correction** analyzes the captured original in a local worker,
+  with a cancel action, progress status and bounded CPU fallback. Manual edits
+  and locks invalidate pending proposals; repeated Auto preserves locked
+  controls and reuses the same transparent parameter model.
+
+- **Paint startup** loads the deterministic color correction raster renderer
+  only on Apply or reopening a corrected project. Ordinary raster editing keeps
+  the original synchronous rendering path; failed module loading cannot commit
+  or silently discard a correction.
+
+- **Paint browser compatibility** retains layered project recovery and Undo/Redo
+  when WebKit cannot store PNG Blobs, and preserves selection feathering where
+  native Canvas 2D blur is unavailable. Cross-browser smoke verifies the actual
+  published editor; real neural model checks retain measured inference evidence.
+
+- **Paint color correction analysis** adds local preview histograms, waveform,
+  RGB parade, vectorscope, clipping metrics and a keyboard/pointer neutral-gray
+  picker. Scope jobs coalesce off the interaction path and stop on close;
+  accepted white-balance samples update the existing editable draft controls.
+
+- **Runner enrollment runtime** uses compatible, fail-closed GitHub redirects
+  and tests member sign-in and one-time token delivery in the actual Worker runtime.
+
+- **Runner enrollment recovery** owner setup now checks readiness, saved credential
+  names, existing App installation and active deployment runs before taking action.
+  Interrupted setup resumes the existing App; creation requires explicit opt-in.
+
+- **Agent instructions across clients** Agent Skills, Archon and private skills now describe scoped context discovery and local setup in all nine project catalogs and matching architecture cards. Cloud sessions still need their own account setup and repository access.
+
+- **App discovery and recovery** adds the Apps link to the studio navigation,
+  keeps the app catalog and detail pages in all nine languages, and separates
+  each platform's installation links from other official resources. A missing
+  private installer now opens a localized retry page instead of serving source
+  code. Paint puts tool controls first in both editor shells. Kinetic guided
+  practice opens a small lesson collection with an explicit All parts escape.
+
+- **Paint project loading** checks embedded PNG sizes and headers before image
+  decoding, including retained original images and recovered projects. Rejected
+  files leave the current artwork and Undo/Redo history intact.
+
+- **Kinetic guided practice** teaches eleven editor actions in a separate
+  private workshop, with English and Russian instructions, keyboard guidance,
+  explicit skipping and resumable progress. Help remains available in the
+  editor, and learners can return to their original workshop. The guide checks
+  saved actions, live motor signals and successful invitation creation.
+
+- **Kinetic group actions** duplicate or delete an entire selection in one
+  saved operation in shared rooms and local projects. Copies keep relative
+  positions, settings and internal connections. Shared-room Undo and Redo
+  restore the complete group; local projects use saved revision recovery.
+  Keyboard and touch controls explain inventory, connection, permission and
+  recovery limits.
+
+- **Kinetic W04 troubleshooting** adds a guide to signal diagnostics,
+  shared live-control limits, pneumatic stalls, fields and mission
+  requirements. Mechanism instructions clarify piston target speeds
+  and returning to edit mode before changing a construction.
+
+- **Kinetic electricity, pneumatics and fields** regulated compressors,
+  venting valves and force-limited pistons join magnetic repellers,
+  buoyant balloons and a pulse button. Ten new missions teach these
+  mechanisms, with readable pressure and signal state in 2D and 3D.
+  Existing blueprints survive the physics upgrade; incompatible active
+  runs restart. Electrical logic missions now reject direct-power bypasses.
+
+- **Kinetic reversible winch** a new cable winch pays out on low input and
+  reels in on high input, with bounded force and a native maximum cable
+  length. Its two-stage teaching mission requires lowering and retrieving
+  the load. Existing winches retain their behavior.
+- **Kinetic Generator V2** adds a separate seeded workshop with connected logic,
+  timing, transmission and physical delivery challenges, 100 distinct recommended
+  designs, bounded reference verification and preserved legacy progress.
+
 - **Install Lumiere across devices** the Archon page lists the shared Windows launcher in all 9 languages.
 
 - **Lumiere Playing button** the music bar returns to the current song, and the tree follows each different song automatically. The feature description covers this in all 9 languages.

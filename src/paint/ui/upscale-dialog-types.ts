@@ -1,3 +1,6 @@
+import type { UpscaleResultState } from '../engine/upscale-result-state';
+export type { UpscaleResultState } from '../engine/upscale-result-state';
+
 export type UpscaleActions = Record<
   'downloadAll' | 'cancelDownload' | 'persist' | 'deleteRuntime' | 'close' | 'compare' | 'save' | 'use' | 'start',
   () => void | Promise<void>
@@ -56,13 +59,6 @@ export type UpscaleSettingsState = {
 export type UpscaleSettingsView = {
   subscribe: (listener: () => void) => () => void;
   getSnapshot: () => UpscaleSettingsState;
-};
-
-export type UpscaleResultState = {
-  result: HTMLCanvasElement | null;
-  original: HTMLCanvasElement | null;
-  showingOriginal: boolean;
-  canUse: boolean;
 };
 
 export type UpscaleResultView = {

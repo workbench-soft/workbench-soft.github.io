@@ -7,7 +7,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import type { GridStep } from './grid-snap.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
 import { sendDurable } from './outbox-ui.ts';
-
+import { TouchGesture } from './pinch-gesture.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 
 export type Tool = 'select' | 'pan' | 'link';
@@ -15,8 +15,10 @@ export type Cursor = { x: number; y: number; at: number };
 
 export class EditorState {
   connected = false;
+  localSend?: (value: object) => boolean;
   revision?: SnapshotRevision;
   activePointer: number | null = null;
+  readonly touch = new TouchGesture();
   retry = 0;
   running = false;
   runControl?: { runId: string; switchRevision: number };
@@ -31,16 +33,19 @@ export class EditorState {
   pitch = 0.38;
   samples: Sample[] = [];
   velocity: Velocity = { x: 0, y: 0 };
+  inertia: 'pan' | 'orbit' = 'orbit';
   previousFrame = 0;
   turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
+  readonly selectedIds = new Set<string>();
   selectedLink = '';
   placement: Kind | null = null;
   gridStep: GridStep = 0;
+  mechanicalSnap = false;
   tool: Tool = 'select';
   firstLink = '';
-  drag: { id: string; x: number; y: number; startX: number; startY: number } | null = null;
+  drag: { id: string; x: number; y: number; startX: number; startY: number; base: Part } | null = null;
   pan: { x: number; y: number } | null = null;
   ghost: { x: number; y: number } | null = null;
   lastCursor = 0;
@@ -73,13 +78,12 @@ export class EditorState {
     readonly g: CanvasRenderingContext2D,
     readonly room: string,
   ) {}
-
   invalidate = () => {
     this.dirty = true;
     this.requestFrame?.();
   };
-
   send(value: object) {
+    if (this.localSend) return this.localSend(value);
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
       updateFeedback('notice', 'Connecting to the room. Please try again when connected.');
       return false;

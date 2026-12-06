@@ -1,6 +1,4 @@
 // Generated from src/paint/engine/stroke-compositor.ts. Do not edit directly.
-// Rebuild only the changed area from the immutable undo base, then apply the
-// accumulated stroke once. Masking a scratch surface preserves soft edges.
 export function createStrokeCompositor(makeCanvas, layer, mask) {
   const scratchCanvas = makeCanvas();
   return function composite(ctx, before, erase, opacity, selected, region = null) {

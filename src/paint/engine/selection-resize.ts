@@ -1,4 +1,5 @@
 import { unionRegion, type DirtyRegion } from './dirty-region.js';
+import { createRasterSurface } from './raster-surface.js';
 
 type SelectionResizeGesture = {
   sourceCanvas: HTMLCanvasElement;
@@ -54,4 +55,19 @@ export function previewSelectionResize(
   maskCtx.clearRect(x, y, w, h);
   maskCtx.drawImage(stencil, next.x, next.y, next.w, next.h);
   return region;
+}
+
+export function captureSelectionRaster(
+  makeCanvas: () => HTMLCanvasElement,
+  source: CanvasImageSource,
+  mask: CanvasImageSource,
+  bounds: DirtyRegion,
+) {
+  const pixels = createRasterSurface(makeCanvas, bounds.w, bounds.h);
+  const stencil = createRasterSurface(makeCanvas, bounds.w, bounds.h);
+  stencil.context.drawImage(mask, -bounds.x, -bounds.y);
+  pixels.context.drawImage(source, -bounds.x, -bounds.y);
+  pixels.context.globalCompositeOperation = 'destination-in';
+  pixels.context.drawImage(stencil.canvas, 0, 0);
+  return { pixels: pixels.canvas, stencil: stencil.canvas };
 }

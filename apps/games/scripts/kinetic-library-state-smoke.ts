@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { connected } from './kinetic-smoke-helpers.ts';
+import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
+import { librarySelected, libraryShot } from './kinetic-library-browser-support.ts';
+
+export async function libraryStateSmoke(page: Page) {
+  await openPanel(page, 'library');
+  const search = page.locator('#parts-search');
+  const collection = page.getByRole('combobox', { name: 'Part collection' });
+  const ball = page.locator('[data-kind="ball"]');
+  await search.fill('brass');
+  await ball.press('Space');
+  await librarySelected(page, 'ball');
+  const original = await ball.elementHandle();
+  await search.fill('no-such-part');
+  await ball.waitFor({ state: 'hidden' });
+  await search.fill('brass');
+  await ball.waitFor({ state: 'visible' });
+  assert.equal(await ball.evaluate((node, prior) => node === prior, original), true);
+  await librarySelected(page, 'ball');
+  const about = page.getByLabel('About Brass ball', { exact: true });
+  await about.press('Enter');
+  await search.fill('cog');
+  await search.fill('brass');
+  await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
+  await search.fill('');
+  const last = page.getByRole('button', { name: 'Favorite Switched motor pulley', exact: true });
+  await last.focus();
+  await last.scrollIntoViewIfNeeded();
+  const body = page.locator('#library-panel .panel-body');
+  const offset = await body.evaluate((node) => node.scrollTop);
+  assert.ok(offset > 100, 'Preference updates exercise a scrolled library');
+  await last.press('Space');
+  await paint(page);
+  assert.equal(await last.evaluate((node) => node === document.activeElement), true);
+  assert.equal(await body.evaluate((node) => node.scrollTop), offset, 'Favorite update preserves scroll');
+  await librarySelected(page, 'ball');
+  await page.locator('#toggle-library').click();
+  await openPanel(page, 'library');
+  assert.equal(await body.evaluate((node) => node.scrollTop), offset, 'Collapsing preserves library scroll');
+  await search.fill('wood');
+  await collection.selectOption('favorites');
+  await page.locator('[data-kind="crate"]').waitFor({ state: 'visible' });
+  await page.reload();
+  await connected(page);
+  await openPanel(page, 'library');
+  await collection.selectOption('favorites');
+  await page.locator('[data-kind="crate"]').waitFor({ state: 'visible' });
+  assert.equal(
+    await page.getByRole('button', { name: 'Favorite Wooden crate', exact: true }).getAttribute('aria-pressed'),
+    'true',
+  );
+  await collection.selectOption('recent');
+  await ball.waitFor({ state: 'visible' });
+  assert.equal(await page.locator('.part-tile:visible > .part').first().getAttribute('data-kind'), 'ball');
+  await collection.selectOption('all');
+  await libraryShot(page, 'saved-collections');
+  await original?.dispose();
+}

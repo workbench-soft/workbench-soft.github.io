@@ -4,15 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "check": "astro check",
+    "build": "pnpm paint:engine && astro build",
+    "check": "astro check && tsc -p tsconfig.paint-model-cache.json && tsc -p tsconfig.paint-editor.json",
     "preview": "astro preview",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "paint:build": "astro build --config astro.paint.config.mjs",
+    "paint:build": "pnpm paint:engine && astro build --config astro.paint.config.mjs",
     "paint:css": "node scripts/sync-paint-css.mjs",
-    "test": "vitest run --dir src"
+    "test": "vitest run --dir src",
+    "paint:engine": "node scripts/sync-paint-engine.mjs && node scripts/build-paint-engine.mjs && node scripts/sync-paint-css.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
@@ -35,11 +36,12 @@
     "@emnapi/runtime": "1.11.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fake-indexeddb": "6.2.5",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "6.2.8",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "typescript": "^6.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.16.1"
 }

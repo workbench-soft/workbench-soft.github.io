@@ -1,0 +1,89 @@
+name: Paint production smoke
+on:
+  workflow_run:
+    workflows: [Pages]
+    types: [completed]
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/paint-production-smoke.yml'
+      - 'src/paint/**'
+      - 'public/paint/**'
+      - 'scripts/paint-engine-*.mjs'
+      - 'scripts/build-paint-engine.mjs'
+      - 'scripts/paint-browser-production.mjs'
+      - 'scripts/paint-browser-combined-history.mjs'
+      - 'scripts/paint-browser-combined-project.mjs'
+      - 'scripts/paint-browser-recovery-observations.mjs'
+      - 'scripts/paint-browser-recovery-identity.mjs'
+      - 'scripts/paint-browser-selection-mask.mjs'
+      - 'scripts/paint-browser-fill.mjs'
+      - 'scripts/paint-browser-move.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.event.workflow_run.head_branch || github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  publication:
+    if: >-
+      (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.published.outputs.run }}
+    steps:
+      - name: Require an actual successful main deployment for Pages-triggered runs
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$EVENT" != workflow_run ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          deployed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name == "deploy") | .steps[] | select((.name | startswith("Run actions/deploy-pages@")) and .conclusion == "success") | .conclusion')
+          if [ "$deployed" = success ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Pages did not publish; no production acceptance result."
+          fi
+  smoke:
+    needs: publication
+    if: needs.publication.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - if: github.event_name == 'pull_request'
+        run: mise x -- pnpm install --frozen-lockfile
+      - if: github.event_name == 'pull_request'
+        run: mise x -- pnpm paint:build
+      - name: Install pinned browser
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps "$ENGINE"
+      - name: Verify candidate or actual published editor
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+          PAINT_BROWSER_ROOT: dist-paint
+          PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
+          PAINT_EXPECTED_RELEASE: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
+        run: node scripts/paint-browser-production.mjs

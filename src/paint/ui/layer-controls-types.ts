@@ -1,6 +1,10 @@
 export type LayerControlsState = {
   blend: string;
   opacity: number;
+  canEditProperties?: boolean;
+  canAdd?: boolean;
+  canDuplicate?: boolean;
+  canRename?: boolean;
   canDelete: boolean;
   canMerge: boolean;
   canMoveUp: boolean;

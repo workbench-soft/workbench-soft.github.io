@@ -136,6 +136,7 @@ const arch: Arch = {
     'Feature queue': '每个会话按仓库写一个占用文件，列出它改的文件。技能在选择 main 或工作树之前读取其他占用。',
     'Workflow and code rules':
       'install.sh 把规则文件链接到主目录，每个代理每回合都会读取。每个技能保存一项工作的规则。',
+    'Context discovery': '目录列出技能及其用途。本地代理获得规则入口，云端会话按需读取获准访问的来源。',
   },
 };
 

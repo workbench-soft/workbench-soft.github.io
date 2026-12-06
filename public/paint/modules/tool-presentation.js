@@ -44,7 +44,7 @@ const guides = {
     'Paint an editable mask. Add, erase or move it; drag corners to resize. Enter a prompt in the floating window.',
   text: 'Type text, choose font, size and color, then click the image to create an editable text layer.',
   clone:
-    'Press Set source and click a source, then drag over the destination. Feather softens edges. Shift locks direction.',
+    'Alt/Option + click or select Set anchor and tap the source. Drag over the destination. Feather softens edges.',
   smart: 'Click a letter, logo or object for fast local selection. Choose AI for complex photos.',
   transform:
     'Drag the selected object or layer. Corners resize; the round handle rotates. Arrows move; Ctrl+arrows resize; brackets rotate.',
@@ -65,7 +65,7 @@ export function toolGuide(tool, selection, shape) {
 export function toolStatus(tool, selection, shape) {
   if (tool === 'fill' || tool === 'eyedropper') return guides[tool];
   if (tool === 'inpaint') return 'Paint the area to regenerate. Adjust mask mode and feather in the properties.';
-  if (tool === 'clone') return 'Set clone source, then paint to copy pixels.';
+  if (tool === 'clone') return 'Set an anchor with Alt/Option + click or Set anchor, then paint to copy pixels.';
   if (tool === 'transform') return 'Click or drag a layer. Turn off Auto-select to keep the current layer.';
   if (tool === 'smart') return 'Click an object to select it. Fast mode needs no model download.';
   if (tool === 'wand') return 'Click a color to select similar pixels.';

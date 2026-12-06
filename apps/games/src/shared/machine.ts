@@ -1,5 +1,6 @@
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
+import { rememberRolePlacements } from './machine-role-placement.ts';
 
 export { PARTS };
 
@@ -22,6 +23,7 @@ export type Part = {
   winchSpeed?: number;
   winchForce?: number;
   winchMinimum?: number;
+  clutchTorque?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
@@ -30,7 +32,7 @@ export type Link = {
   to: string;
   length: number;
   targetPort?: 'set' | 'reset';
-  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack';
+  type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
 };
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;
@@ -76,5 +78,7 @@ export function seed(): Blueprint {
 }
 
 export function bodies(blueprint: Blueprint): Body[] {
-  return blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  const items = blueprint.parts.map((p) => ({ ...p, vx: 0, vy: 0, spin: 0 }));
+  rememberRolePlacements(items, blueprint.parts);
+  return items;
 }

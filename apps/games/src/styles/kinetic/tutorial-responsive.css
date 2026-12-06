@@ -1,0 +1,48 @@
+@media (forced-colors: active) {
+  .tutorial-dialog,
+  .tutorial-guide,
+  .tutorial-preview {
+    border-color: CanvasText;
+  }
+  .tutorial-highlight {
+    outline-color: Highlight;
+  }
+}
+@media (max-width: 850px) {
+  body:has(#tutorial-guide) {
+    grid-template-rows: 64px auto minmax(0, 1fr);
+  }
+}
+@media (max-height: 400px) {
+  body:has(#tutorial-guide) {
+    grid-template-rows: 48px auto minmax(0, 1fr);
+  }
+}
+@media (max-width: 850px) {
+  .tutorial-guide {
+    display: block;
+    padding: 8px 12px;
+  }
+  .tutorial-guide-actions {
+    margin-top: 8px;
+    justify-content: flex-start;
+  }
+  .tutorial-step-heading h2 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 560px) {
+  #tutorial-help {
+    padding-inline: 8px;
+  }
+}
+@media (forced-colors: active) {
+  .tutorial-guide,
+  .tutorial-count,
+  .tutorial-achieved,
+  .tutorial-status,
+  .tutorial-guide p {
+    color: CanvasText;
+    background: Canvas;
+  }
+}

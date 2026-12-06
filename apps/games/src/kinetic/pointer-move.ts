@@ -1,27 +1,30 @@
 import type { EditorState } from './state.ts';
 import { world } from './viewport.ts';
-import { snapPoint } from './grid-snap.ts';
+import { moveTouch } from './pointer-touch.ts';
+import { movePartDrag } from './part-drag.ts';
+import { moveGroupDrag } from './group-drag.ts';
+import { moveMarquee } from './selection-marquee.ts';
+import { updatePlacement } from './placement-ui.ts';
+import { moveRotationDrag } from './rotation-drag.ts';
 
 export function bindPointerMove(s: EditorState) {
   s.board.addEventListener('pointermove', (e) => {
+    if (moveTouch(s, e)) return;
     if (s.activePointer !== null && e.pointerId !== s.activePointer) return;
     const p = world(s, e);
-    if (s.turning) {
+    if (s.turning || s.pan) {
       s.samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
       if (s.samples.length > 20) s.samples.shift();
+    }
+    if (s.turning) {
       s.yaw = Math.max(-1.15, Math.min(1.15, s.turning.yaw + (e.clientX - s.turning.x) * 0.006));
       s.pitch = Math.max(-1.05, Math.min(1.05, s.turning.pitch + (e.clientY - s.turning.y) * 0.006));
     } else if (s.pan) {
       s.ox = e.clientX - s.pan.x;
       s.oy = e.clientY - s.pan.y;
-    } else if (s.drag) {
-      const part = s.current.get(s.drag.id);
-      if (part) {
-        const target = { x: s.drag.x + p.x - s.drag.startX, y: s.drag.y + p.y - s.drag.startY };
-        Object.assign(part, snapPoint(target, s.gridStep));
-      }
-    }
+    } else if (!moveRotationDrag(s, p, e.shiftKey) && !moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
     s.ghost = p;
+    if (s.placement) updatePlacement(s);
     const now = performance.now();
     if (now - s.lastCursor > 90 && s.connected) {
       s.lastCursor = now;

@@ -20,7 +20,9 @@ describe('W02 legacy generated reference contract', () => {
   for (const id of [FIRST_CAMPAIGN, REMIX_START, POWER_START]) {
     it('verifies the published recipe through the authoritative solver: ' + id, async () => {
       const reference = generatedReference(id)!;
-      expect(reference.puzzle.level).toEqual(getLevel(id));
+      // W05 redacts construction hints from public templates; every physical
+      // field, title and description still follows the original seed mapping.
+      expect({ ...reference.puzzle.level, hint: undefined }).toEqual({ ...getLevel(id), hint: undefined });
       const result = await verifyGeneratedReference(id);
       expect(result.seed).toBe(id);
       expect(result.generatorVersion).toBe(1);

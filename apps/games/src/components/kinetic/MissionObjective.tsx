@@ -1,9 +1,31 @@
+import { ObjectiveRequirements } from './ObjectiveRequirements.tsx';
+import { MissionHints } from './MissionHints.tsx';
+import { CampaignRunSummary } from './CampaignRunSummary.tsx';
+import { curatedMission } from '../../shared/machine-curated-campaign.ts';
 import type { Level } from '../../shared/machine-level-types.ts';
 import { objectiveRows } from '../../kinetic/objective-model.ts';
 
-type Props = { level: number; mission?: Level; progress: readonly number[]; won: boolean };
+type Props = {
+  level: number;
+  mission?: Level;
+  progress: readonly number[];
+  won: boolean;
+  canReplay: boolean;
+  onReplay: () => void;
+  onCheckpoint: () => Promise<void>;
+  onOpenCheckpoints: () => void;
+};
 
-export function MissionObjective({ level, mission, progress, won }: Props) {
+export function MissionObjective({
+  level,
+  mission,
+  progress,
+  won,
+  canReplay,
+  onReplay,
+  onCheckpoint,
+  onOpenCheckpoints,
+}: Props) {
   if (!mission) return null;
   const rows = objectiveRows(mission, progress, won);
   const done = rows.filter((row) => row.done).length;
@@ -15,22 +37,38 @@ export function MissionObjective({ level, mission, progress, won }: Props) {
       <output id="goal-progress">
         {done} / {rows.length} objectives complete
       </output>
-      {rows.length > 1 && (
+      {rows.length > 0 && (
         <details key={'goals-' + level}>
           <summary>Objective details</summary>
+          {rows.length > 1 && (
+            <p>
+              {mission.completion === 'accumulate'
+                ? 'Complete all objectives during the same run; they can finish at different times.'
+                : 'Meet all objectives at the same time.'}
+            </p>
+          )}
           <ol class="objective-list">
             {rows.map((row) => (
               <li key={row.index}>
                 {row.label}: {row.done ? 'Complete' : 'Pending'}
+                <ObjectiveRequirements requirements={row.requirements} />
               </li>
             ))}
           </ol>
         </details>
       )}
-      <details id="mission-hint" key={'hint-' + level} hidden={!mission.hint}>
-        <summary>Need a hint?</summary>
-        <p id="hint-copy">{mission.hint ?? ''}</p>
-      </details>
+      <MissionHints key={'hint-' + level} level={level} fallback={mission.hint} />
+      {curatedMission(level) && (
+        <CampaignRunSummary
+          key={'summary-' + level}
+          level={level}
+          won={won}
+          canReplay={canReplay}
+          onReplay={onReplay}
+          onCheckpoint={onCheckpoint}
+          onOpenCheckpoints={onOpenCheckpoints}
+        />
+      )}
     </div>
   );
 }

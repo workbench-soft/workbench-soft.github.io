@@ -29,4 +29,30 @@ export const FIELD_PARTS = {
     'Focused airflow, active when wired high.',
     true,
   ),
+  steelRepeller: field(
+    'Steel repeller',
+    'magnet',
+    '#bd9ee2',
+    'Repels steel bearings only, up to 160 px and 100 N. Outward arrows show the force direction.',
+  ),
+  ironRepeller: field(
+    'Iron repeller',
+    'magnet',
+    '#a7a7de',
+    'Repels iron weights only, up to 280 px and 150 N. Other materials are unaffected.',
+  ),
+  switchedSteelRepeller: field(
+    'Switched steel repeller',
+    'magnet',
+    '#bd9ee2',
+    'Repels steel bearings while wired high; low or disconnected switches the field off.',
+    true,
+  ),
+  switchedIronRepeller: field(
+    'Switched iron repeller',
+    'magnet',
+    '#a7a7de',
+    'Repels iron weights while wired high; low or disconnected switches the field off.',
+    true,
+  ),
 } as const;
