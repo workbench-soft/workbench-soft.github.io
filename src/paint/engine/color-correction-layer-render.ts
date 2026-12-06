@@ -1,5 +1,7 @@
 import { renderLayersToCanvas } from './layer-compositor.js';
 import { renderColorCorrection } from './color-correction-raster.js';
+import { correctionMaskTile } from './color-correction-mask-tiles.js';
+import type { CorrectionMask } from './color-correction-mask.js';
 import type { CorrectionRecipe } from './color-correction-advanced-types.js';
 import type { CorrectableLayer } from './color-correction-layer.js';
 import type { DirtyRegion } from './dirty-region.js';
@@ -31,6 +33,7 @@ function drawCorrected(
   region: DirtyRegion,
   recipe: CorrectionRecipe,
   makeCanvas: () => HTMLCanvasElement,
+  mask?: CorrectionMask,
 ) {
   const source = layer.canvas.getContext('2d');
   if (!source) throw new Error('Correction canvas unavailable.');
@@ -46,7 +49,8 @@ function drawCorrected(
     const count = Math.min(rows, h - offset);
     const tile = source.getImageData(x, y + offset, w, count);
     if (output.length !== tile.data.length) output = new Uint8ClampedArray(tile.data.length);
-    renderColorCorrection(tile.data, recipe, undefined, output);
+    const coverage = mask ? correctionMaskTile(mask, { x, y: y + offset, w, h: count }) : undefined;
+    renderColorCorrection(tile.data, recipe, coverage, output);
     tile.data.set(output);
     ctx.putImageData(tile, 0, 0);
     display.drawImage(scratch, 0, 0, w, count, x, y + offset, w, count);
@@ -66,7 +70,8 @@ export function renderCorrectionLayers(
   if (!region.w || !region.h) return;
   return renderLayersToCanvas(display, size, layers, region, (layer) => {
     if (!layer.colorCorrection?.enabled) return false;
-    drawCorrected(display, layer, region, layer.colorCorrection.recipe, makeCanvas);
+    const correction = layer.colorCorrection;
+    drawCorrected(display, layer, region, correction.recipe, makeCanvas, correction.version === 2 ? correction.mask : undefined);
     return true;
   });
 }

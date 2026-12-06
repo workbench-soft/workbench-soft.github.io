@@ -1,31 +1,42 @@
 import { correctionFields } from './color-correction-schema.js';
 import type { AdvancedCorrectionSettings, CorrectionRecipe } from './color-correction-advanced-types.js';
 import { defaultAdvancedCorrection, upgradeCorrection } from './color-correction-recipe.js';
+import { validateCorrectionMask } from './color-correction-mask.js';
+import type { CorrectionMask } from './color-correction-mask.js';
 
-export type LayerColorCorrection = { version: 1; enabled: boolean; recipe: AdvancedCorrectionSettings };
+type BasicLayerCorrection = { version: 1; enabled: boolean; recipe: AdvancedCorrectionSettings };
+type MaskedLayerCorrection = { version: 2; enabled: boolean; recipe: AdvancedCorrectionSettings; mask: CorrectionMask };
+export type LayerColorCorrection = BasicLayerCorrection | MaskedLayerCorrection;
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
 
-export function validateLayerCorrection(value: unknown): LayerColorCorrection {
-  if (
-    !correctionFields(value, ['version', 'enabled', 'recipe']) ||
-    value.version !== 1 ||
-    typeof value.enabled !== 'boolean'
-  )
+export function validateLayerCorrection(
+  value: unknown,
+  size?: { width: number; height: number },
+): LayerColorCorrection {
+  const basic = correctionFields(value, ['version', 'enabled', 'recipe']) && value.version === 1;
+  const masked = correctionFields(value, ['version', 'enabled', 'recipe', 'mask']) && value.version === 2;
+  if ((!basic && !masked) || typeof value.enabled !== 'boolean')
     throw new TypeError('Unsupported layer correction.');
-  const record = value as Record<string, unknown> & { enabled: boolean };
-  return { version: 1, enabled: record.enabled, recipe: upgradeCorrection(record.recipe) };
+  const recipe = upgradeCorrection(value.recipe);
+  if (masked) return { version: 2, enabled: value.enabled, recipe, mask: validateCorrectionMask(value.mask, size) };
+  return { version: 1, enabled: value.enabled, recipe };
 }
 
-// Validation normalizes the field and channel order; no UI delta construction is needed here.
 function sameRecipe(before: AdvancedCorrectionSettings, after: AdvancedCorrectionSettings) {
   return JSON.stringify(before) === JSON.stringify(after);
 }
 
-export function createLayerCorrection(recipe: CorrectionRecipe, enabled: boolean): LayerColorCorrection | undefined {
+export function createLayerCorrection(
+  recipe: CorrectionRecipe,
+  enabled: boolean,
+  mask?: CorrectionMask,
+): LayerColorCorrection | undefined {
   const validated = upgradeCorrection(recipe);
   if (sameRecipe(defaultAdvancedCorrection(), validated)) return undefined;
   if (typeof enabled !== 'boolean') throw new TypeError('Unsupported layer correction.');
-  return { version: 1, enabled, recipe: validated };
+  return mask
+    ? { version: 2, enabled, recipe: validated, mask: validateCorrectionMask(mask) }
+    : { version: 1, enabled, recipe: validated };
 }
 
 export function layerCorrectionChanged(
@@ -33,7 +44,12 @@ export function layerCorrectionChanged(
   after: LayerColorCorrection | undefined,
 ) {
   if (!before || !after) return before !== after;
-  return before.enabled !== after.enabled || !sameRecipe(before.recipe, after.recipe);
+  if (before.version !== after.version || before.enabled !== after.enabled ||
+      !sameRecipe(before.recipe, after.recipe)) return true;
+  if (before.version === 1 || after.version === 1) return false;
+  return before.mask.data !== after.mask.data ||
+    ['x', 'y', 'width', 'height'].some((key) =>
+      before.mask[key as 'x' | 'y' | 'width' | 'height'] !== after.mask[key as 'x' | 'y' | 'width' | 'height']);
 }
 
 export function hasLayerCorrection(layers: readonly CorrectableLayer[]) {
