@@ -31,7 +31,6 @@ The workflow also runs on matching pushes to `main`; optional pull request runs 
 `CHECKS_ON_BRANCHES`. Manual dispatch remains available. Main results and publication
 are separate from the previously recorded six-case evidence.
 
-
 ## Actual output review and larger cached inference gate
 
 Visual review of the PNG artifacts from workflow 47496309320 (General 15922183855, AnimeVideo 15922173975, Photo 15922373579), displayed at identical nearest-neighbor zoom against reference and interpolation:
