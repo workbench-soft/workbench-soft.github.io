@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
+import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 
 const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
 
@@ -38,6 +39,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
     assert.match((await page.locator('.starter-hint').textContent()) ?? '', /part|workshop/i);
     await page.locator('#starter-action').click();
     await page.locator('#starter-hint-title').waitFor({ state: 'detached' });
+    await basicCollectionSmoke(page, true);
     await page.locator('[data-kind="ball"]').click();
     await page.locator('#quick-place').click();
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });

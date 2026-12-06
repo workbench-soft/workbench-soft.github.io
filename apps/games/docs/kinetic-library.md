@@ -14,6 +14,13 @@ it there; the Place button in the panel rail also places it at the visible
 centre without opening Inspector. The library explains temporary edit
 restrictions and refreshes when the room or save state becomes ready.
 
+A newly chosen blank workshop starts with eight familiar Basic parts, with
+ball and ramp first. Select Show all parts to reveal the entire catalogue in
+one action. Typing a search in Basic parts automatically switches to All parts,
+so advanced parts are never silently excluded by the starter collection.
+Basic parts can be selected in any free workshop. Mission and lesson
+collections keep their existing restrictions and behavior.
+
 Filters are local to the current editor and do not change the shared
 blueprint, selected placement tool or the inventory. The server continues
 to validate all placement requests. The library keeps its keyed controls

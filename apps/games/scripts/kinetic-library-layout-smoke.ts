@@ -4,9 +4,11 @@ import { openPanel, paint, visibleControl } from './kinetic-panel-smoke-support.
 import { librarySelected, libraryShot, libraryTarget } from './kinetic-library-browser-support.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
+import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 
 export async function libraryLayoutSmoke(page: Page) {
   await openPanel(page, 'library');
+  await basicCollectionSmoke(page, false, true);
   const search = page.locator('#parts-search');
   await search.fill('brass');
   const ball = page.locator('[data-kind="ball"]');

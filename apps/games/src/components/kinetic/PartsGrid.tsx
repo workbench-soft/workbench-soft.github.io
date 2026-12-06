@@ -1,4 +1,3 @@
-import { useState } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kinetic/library-model.ts';
 import { LibraryEntry } from './LibraryEntry.tsx';
@@ -8,13 +7,7 @@ import { LessonPartsNotice } from './LessonPartsNotice.tsx';
 import { BasicPartsNotice } from './BasicPartsNotice.tsx';
 import { collectionOrder, collectionKinds, collectionEmpty } from '../../kinetic/basic-parts.ts';
 import { useLessonLibrary } from '../../kinetic/use-lesson-library.ts';
-import {
-  browserStorage,
-  readPreferences,
-  rememberPart,
-  savePreferences,
-  toggleFavorite,
-} from '../../kinetic/library-preferences.ts';
+import { usePartPreferences } from '../../kinetic/use-part-preferences.ts';
 
 type Props = {
   room: string;
@@ -31,24 +24,13 @@ type Props = {
 export function PartsGrid(props: Props) {
   const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect, reason = '', onFreeWorkshop } =
     props;
-  const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
+  const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
   const matches = libraryMatcher(filter);
   const visible = rows.filter((row) => matches(row) && (!allowedKinds || allowedKinds.has(row.kind)));
   const ordered = collectionOrder(rows, scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;
-  const remember = (kind: Kind) => {
-    const next = rememberPart(preferences, kind);
-    setPreferences(next);
-    savePreferences(browserStorage(), next);
-    onSelect(kind);
-  };
-  const favorite = (kind: Kind) => {
-    const next = toggleFavorite(preferences, kind);
-    setPreferences(next);
-    savePreferences(browserStorage(), next);
-  };
   const visibleKinds = new Set(visible.map((row) => row.kind));
   return (
     <>
