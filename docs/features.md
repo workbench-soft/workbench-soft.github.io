@@ -2,6 +2,15 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic campaign map
+
+The curated campaign shows ten chapters with verified completion counts and
+an overall progress bar. Select a chapter to filter the mission cards; All
+chapters clears only the chapter filter. Generated and unverified imported
+results do not count towards curated completion.
+
+Spec: [Campaign UX and progress](../specs/kinetic-studio/03-campaign.md).
+
 ## Kinetic local projects and progress backups
 
 Kinetic's inspector includes Local projects and Progress backups.

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Kinetic campaign map:** choose a chapter directly and see verified
+  completion counts per chapter and across the curated campaign.
+
 - Kinetic: start a new blank workshop with eight familiar basic parts and
   one-click access to the full catalogue; searches include advanced parts.
 
