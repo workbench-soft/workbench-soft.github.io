@@ -34,6 +34,8 @@ controls first. Connections, precision, simulation inspection, project recovery
 and keyboard shortcuts have native expandable groups. New blank workshops
 start with these groups closed; other rooms retain the full open inspector.
 Save status remains visible, and opening groups never changes the blueprint.
+Header invitations, saved-blueprint shortcuts and tutorial Show automatically
+open their containing groups and focus the requested control.
 
 The editor supplies a derived inventory snapshot, and the adapter skips
 rendering when the snapshot and editing state are unchanged. Canvas, physics,
