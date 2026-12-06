@@ -22,10 +22,15 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const mode = options.mode ?? 'edit';
   const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
   const originalIndex = options.index ?? records.length - 1;
-  if (!Number.isSafeInteger(index) || index < 0 || index > records.length ||
-      (mode === 'edit' && index === records.length && records.length > 0) ||
-      (mode === 'duplicate' && (!Number.isSafeInteger(originalIndex) || originalIndex < 0 ||
-        originalIndex >= records.length))) throw new RangeError('Unknown correction record.');
+  if (
+    !Number.isSafeInteger(index) ||
+    index < 0 ||
+    index > records.length ||
+    (mode === 'edit' && index === records.length && records.length > 0) ||
+    (mode === 'duplicate' &&
+      (!Number.isSafeInteger(originalIndex) || originalIndex < 0 || originalIndex >= records.length))
+  )
+    throw new RangeError('Unknown correction record.');
   const current = mode === 'duplicate' ? records[originalIndex] : records[index];
   const mask = selected ? captureSelectionCorrectionMask() : current?.mask;
   const source = layer.canvas;
@@ -60,7 +65,12 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const coverage = mask ? correctionMaskPreview(mask, source, preview) : undefined;
   assertCurrent();
   return {
-    layer, mask, index, count: records.length, mode, forceDirty: mode === 'duplicate',
+    layer,
+    mask,
+    index,
+    count: records.length,
+    mode,
+    forceDirty: mode === 'duplicate',
     initial: current?.recipe ?? defaultAdvancedCorrection(),
     enabled: current?.enabled ?? true,
     targetKind: mask ? ('selection' as const) : ('layer' as const),

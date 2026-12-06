@@ -3,7 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { pixel } from './paint-browser-move.mjs';
 
 export async function openStackFixture(browser, url, axe) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    locale: 'en-US',
+  });
   await page.goto(url);
   await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
   const project = await page.evaluate(() => {
@@ -12,18 +16,31 @@ export async function openStackFixture(browser, url, axe) {
     canvas.height = 64;
     const context = canvas.getContext('2d');
     for (let x = 0; x < 256; x++) {
-      context.fillStyle = 'rgb(' + Math.round(35 + 150 * x / 255) + ',65,85)';
+      context.fillStyle = 'rgb(' + Math.round(35 + (150 * x) / 255) + ',65,85)';
       context.fillRect(x, 0, 1, 64);
     }
     return {
-      format: 'workbench-paint', version: 1, width: 256, height: 64, active: 0,
-      layers: [{ name: 'Color photograph', visible: true, locked: false, opacity: 1,
-        blend: 'source-over', png: canvas.toDataURL('image/png') }],
+      format: 'workbench-paint',
+      version: 1,
+      width: 256,
+      height: 64,
+      active: 0,
+      layers: [
+        {
+          name: 'Color photograph',
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blend: 'source-over',
+          png: canvas.toDataURL('image/png'),
+        },
+      ],
     };
   });
   async function load(value) {
     await page.locator('#projectFile').setInputFiles({
-      name: 'correction-stack.paint.json', mimeType: 'application/json',
+      name: 'correction-stack.paint.json',
+      mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(value)),
     });
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
@@ -50,8 +67,9 @@ export async function openStackFixture(browser, url, axe) {
   }
   async function audit(label) {
     const violations = await page.evaluate(async () =>
-      (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }))
-        .violations.map((entry) => entry.id),
+      (
+        await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
+      ).violations.map((entry) => entry.id),
     );
     assert.deepEqual(violations, [], label);
   }

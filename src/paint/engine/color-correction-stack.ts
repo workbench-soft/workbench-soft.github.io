@@ -14,10 +14,7 @@ export type CorrectionStack = { version: 3; records: CorrectionRecord[] };
 export const maxCorrectionRecords = 8;
 export const legacyCorrectionId = '00000000000000000000000000000000';
 
-export function validateCorrectionRecord(
-  value: unknown,
-  size?: { width: number; height: number },
-): CorrectionRecord {
+export function validateCorrectionRecord(value: unknown, size?: { width: number; height: number }): CorrectionRecord {
   const plain = correctionFields(value, ['id', 'enabled', 'recipe']);
   const masked = correctionFields(value, ['id', 'enabled', 'recipe', 'mask']);
   if (!plain && !masked) throw new TypeError('Invalid color correction record.');
@@ -26,9 +23,7 @@ export function validateCorrectionRecord(
   if (typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id) || typeof enabled !== 'boolean')
     throw new TypeError('Invalid color correction record.');
   const recipe = upgradeCorrection(record.recipe);
-  return masked
-    ? { id, enabled, recipe, mask: validateCorrectionMask(record.mask, size) }
-    : { id, enabled, recipe };
+  return masked ? { id, enabled, recipe, mask: validateCorrectionMask(record.mask, size) } : { id, enabled, recipe };
 }
 
 export function validateCorrectionStack(value: unknown, size?: { width: number; height: number }): CorrectionStack {

@@ -13,9 +13,15 @@ type Props = {
 export function CorrectionPanelFooter({ copy, busy, autoBusy, dirty, reset, cancel, apply }: Props) {
   return (
     <div className="dialog-actions">
-      <button type="button" disabled={busy} onClick={reset}>{copy.reset}</button>
-      <button type="button" disabled={busy} onClick={cancel}>{copy.cancel}</button>
-      <button type="button" disabled={busy || autoBusy || !dirty} onClick={apply}>{copy.apply}</button>
+      <button type="button" disabled={busy} onClick={reset}>
+        {copy.reset}
+      </button>
+      <button type="button" disabled={busy} onClick={cancel}>
+        {copy.cancel}
+      </button>
+      <button type="button" disabled={busy || autoBusy || !dirty} onClick={apply}>
+        {copy.apply}
+      </button>
     </div>
   );
 }

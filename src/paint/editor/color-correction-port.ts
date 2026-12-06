@@ -3,7 +3,9 @@ import { registerPaintPort } from '../../../public/paint/modules/paint-port-regi
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureCorrectionTarget } from './color-correction-capture.js';
 import {
-  applyLayerColorCorrection, removeLayerColorCorrection, reorderLayerColorCorrection,
+  applyLayerColorCorrection,
+  removeLayerColorCorrection,
+  reorderLayerColorCorrection,
 } from './color-correction-apply.js';
 import { settleOpacity } from './document-raster.js';
 

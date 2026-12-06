@@ -3,7 +3,9 @@ import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registr
 import type { ColorCorrectionPanel } from './ColorCorrectionPanel';
 import { correctionCopy } from './color-correction-copy';
 import type {
-  CorrectionOpenOptions, ColorCorrectionEditorPort, ColorCorrectionPanelSession,
+  CorrectionOpenOptions,
+  ColorCorrectionEditorPort,
+  ColorCorrectionPanelSession,
 } from './color-correction-panel-types';
 
 export function ColorCorrectionEntry() {
@@ -61,8 +63,9 @@ export function ColorCorrectionEntry() {
       </button>
       {loading && <p role="status">{copy.loading}</p>}
       {reason && <p role="status">{reason}</p>}
-      {Panel && session && <Panel key={generation} session={session} onClose={close}
-        onOpenRecord={(options) => void open(options)} />}
+      {Panel && session && (
+        <Panel key={generation} session={session} onClose={close} onOpenRecord={(options) => void open(options)} />
+      )}
     </section>
   );
 }
