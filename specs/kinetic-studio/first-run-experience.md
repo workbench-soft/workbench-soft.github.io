@@ -45,3 +45,9 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Why** The starter Run button could appear enabled during a pending room action and dismiss guidance even when the editor rejected the action. The blank workshop required finding the Parts panel independently.
 - **Changes** Render the starter hint as a Preact island from the actual transport and placement readiness models. Keep Run disabled with a visible reason until allowed; dismiss the example only once the room reports a running phase. Provide a direct Add parts action and restore focus when guidance closes.
 - **Checks** Cover pending/ready/running states, keyboard focus, a blank workshop with actual part placement, and the existing architecture guard. Do not infer success from a click or a native disabled property alone.
+
+### 2026-12-06 Run the actual forked example
+
+- **Why** A new private room initializes controls for its default blueprint before a fork is imported. Retaining that hash makes the imported workshop unable to start.
+- **Changes** Commit matching initial run controls together with the new room and owner. Recover only an unused revision-zero legacy fork with the exact default hash and no checkpoint or receipts. Do not overwrite metadata for an existing run. Keep starter guidance until the authoritative running phase; the circuit example uses the canonical zero-length signal wire.
+- **Checks** Fork and start all examples and a blank room after a storage reload; test conservative legacy recovery and refusal to overwrite prior-run metadata. Verify that the sample ball actually moves down the ramp in the browser.

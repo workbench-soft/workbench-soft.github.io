@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
-import { connected } from './kinetic-smoke-helpers.ts';
+import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
 
 export async function starterSmoke(browser: Browser, origin: string) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
+  const watch = watchPositions(page);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
     await connected(page);
@@ -16,7 +19,9 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await hint.waitFor({ state: 'visible' });
     assert.match((await hint.textContent()) ?? '', /ball|ramp/i);
     await page.locator('#starter-action').click();
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     await hint.waitFor({ state: 'detached' });
+    await until(() => Math.abs((watch.positions.get('demo-ball') ?? 240) - 240) > 5, 'Ball rolls down the sample ramp');
     await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
@@ -41,7 +46,12 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     await page.locator('#play').click();
     await page.waitForFunction(() => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true');
+    assert.deepEqual(errors, []);
+  } catch (error) {
+    console.error('Starter workshop state:', await page.locator('#mode, #notice, #starter-hint-reason').allTextContents());
+    throw error;
   } finally {
+    watch.stop();
     await context.close();
   }
 }
