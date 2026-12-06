@@ -39,3 +39,9 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Changes** Show a one-time contextual hint in the new example workshop with the mechanism's name, parts and an accessible Run action. The blank workshop shows its first editing step.
 - **Safety** The hint is linked only to a short non-sensitive URL hash, cleared on load. It must not appear in invitations or saved project routes. It must not start simulation until the existing Run control is enabled.
 - **Checks** Verify sample hash parsing, fresh-room-only display, initial focus and disabled Run handling.
+
+### 2026-12-06 Confirmed starter actions and direct first placement
+
+- **Why** The starter Run button could appear enabled during a pending room action and dismiss guidance even when the editor rejected the action. The blank workshop required finding the Parts panel independently.
+- **Changes** Render the starter hint as a Preact island from the actual transport and placement readiness models. Keep Run disabled with a visible reason until allowed; dismiss the example only once the room reports a running phase. Provide a direct Add parts action and restore focus when guidance closes.
+- **Checks** Cover pending/ready/running states, keyboard focus, a blank workshop with actual part placement, and the existing architecture guard. Do not infer success from a click or a native disabled property alone.
