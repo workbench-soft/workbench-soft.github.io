@@ -45,8 +45,8 @@ describe('Paint exact uniform local repair', () => {
     const hidden = fixture(7, 5, [5, 6, 7, 0]);
     expect(uniformRepair(hidden.pixels, hidden.mask)).toBeNull();
     const output = localInpaint(7, 5, hidden.pixels, hidden.mask);
-    expect([...output.slice(0, 4)]).toEqual([5, 6, 7, 0]);
-    expect([...output.slice((2 * 7 + 2) * 4, (2 * 7 + 2) * 4 + 4)]).toEqual([0, 0, 0, 0]);
+    expect(output.slice(0, 4)).toEqual(Uint8ClampedArray.from([5, 6, 7, 0]));
+    expect(output.slice((2 * 7 + 2) * 4, (2 * 7 + 2) * 4 + 4)).toEqual(Uint8ClampedArray.from([0, 0, 0, 0]));
   });
 
   it('rejects an entirely selected region and keeps empty masks nondestructive', () => {
