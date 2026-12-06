@@ -1,6 +1,13 @@
 import { vi } from 'vitest';
 
-export const options = { mode: 'texture', prompt: '', blend: 'strong', disabled: false, geminiAvailable: false, local: false };
+export const options = {
+  mode: 'texture',
+  prompt: '',
+  blend: 'strong',
+  disabled: false,
+  geminiAvailable: false,
+  local: false,
+};
 export function fixture() {
   let controller: AbortController | null = null;
   const events: string[] = [];
