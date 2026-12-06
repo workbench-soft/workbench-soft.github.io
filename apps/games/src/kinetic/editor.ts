@@ -16,6 +16,7 @@ import { draftId, lastDraft, resumeLocalRoute } from './local-route.ts';
 import { startLocalEditor } from './local-editor.ts';
 import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
+import { bindStarterHint } from './starter-hint.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -46,6 +47,7 @@ export function start() {
   bindShortcuts(state);
   inspector(state);
   bindTutorial(state, firstVisit);
+  bindStarterHint(state);
   void setupOffline();
   if (local) void startLocalEditor(state, id);
   else {
