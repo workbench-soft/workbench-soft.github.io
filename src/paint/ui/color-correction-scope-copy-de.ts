@@ -9,6 +9,7 @@ export const de = {
   parade: 'RGB-Parade',
   vectorscope: 'Vektorskop',
   clipping: 'Clipping',
+  clippingDetected: 'Clipping in der Vorschau erkannt.',
   blackClip: 'Schwarz-Clipping',
   whiteClip: 'Weiß-Clipping',
   channelLow: 'Beliebiger Kanal bei 0',

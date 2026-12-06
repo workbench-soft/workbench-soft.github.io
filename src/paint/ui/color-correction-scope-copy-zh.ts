@@ -9,6 +9,7 @@ export const zh = {
   parade: 'RGB 分量图',
   vectorscope: '矢量示波器',
   clipping: '剪切',
+  clippingDetected: '预览中检测到剪切。',
   blackClip: '黑色剪切',
   whiteClip: '白色剪切',
   channelLow: '任一通道为 0',

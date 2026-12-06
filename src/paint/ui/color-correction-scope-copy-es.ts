@@ -9,6 +9,7 @@ export const es = {
   parade: 'Parada RGB',
   vectorscope: 'Vectorescopio',
   clipping: 'Recorte',
+  clippingDetected: 'Se detectó recorte en la vista previa.',
   blackClip: 'Recorte de negros',
   whiteClip: 'Recorte de blancos',
   channelLow: 'Algún canal en 0',

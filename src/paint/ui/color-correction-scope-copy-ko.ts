@@ -9,6 +9,7 @@ export const ko = {
   parade: 'RGB 퍼레이드',
   vectorscope: '벡터스코프',
   clipping: '클리핑',
+  clippingDetected: '미리보기에서 클리핑이 감지되었습니다.',
   blackClip: '검정 클리핑',
   whiteClip: '흰색 클리핑',
   channelLow: '임의 채널 0',

@@ -9,6 +9,7 @@ export const ru = {
   parade: 'Парад RGB',
   vectorscope: 'Вектороскоп',
   clipping: 'Клиппинг',
+  clippingDetected: 'В предпросмотре обнаружен клиппинг.',
   blackClip: 'Клиппинг чёрного',
   whiteClip: 'Клиппинг белого',
   channelLow: 'Любой канал на 0',

@@ -9,6 +9,7 @@ export const fr = {
   parade: 'Parade RVB',
   vectorscope: 'Vectorscope',
   clipping: 'Écrêtage',
+  clippingDetected: 'Écrêtage détecté dans l’aperçu.',
   blackClip: 'Écrêtage noir',
   whiteClip: 'Écrêtage blanc',
   channelLow: 'Un canal à 0',

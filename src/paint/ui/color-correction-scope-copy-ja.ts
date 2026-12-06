@@ -9,6 +9,7 @@ export const ja = {
   parade: 'RGB パレード',
   vectorscope: 'ベクトルスコープ',
   clipping: 'クリッピング',
+  clippingDetected: 'プレビューでクリッピングが検出されました。',
   blackClip: '黒つぶれ',
   whiteClip: '白飛び',
   channelLow: 'いずれかのチャンネルが 0',

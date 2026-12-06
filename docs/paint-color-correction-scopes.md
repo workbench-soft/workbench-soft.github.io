@@ -28,6 +28,21 @@ deltas and original/new curve-point arrays for the complete v2 model. Auto
 compares against the immediately preceding draft; the overall session
 comparison remains relative to opening settings.
 
-This is tested engine functionality, not a visible scope panel, wired eyedropper
-or device performance verification. Worker scheduling, real UI and full P25
-acceptance remain required.
+The React analysis column now exposes the four scopes, separate before/after
+selection, coverage-weighted clipping percentages and numeric histogram
+percentiles. The display explicitly describes preview-resolution sRGB
+measurements and logarithmic density. The section creates a local Worker only
+when opened; one job runs with a single latest waiting job. Typed arrays are
+transferred to the UI, obsolete replies cannot replace newer values, and
+closing the section terminates the worker. A worker failure or five-second
+watchdog falls back to the same bounded preview calculation.
+
+The white-balance section displays the original preview for mouse/touch
+sampling and provides zero-based X/Y coordinates plus a keyboard-operable
+sample action. Accepted proposals modify only draft temperature/tint and
+enable the correction. Rejected samples preserve the existing draft. The
+parent dialog still owns Apply/Cancel; no sampling commits original pixels.
+
+Full-resolution scopes, physical-device latency, all target modes,
+professional reference-photo review and shared editing remain separate
+acceptance gates. See the actual CI evidence for UI/browser verification.

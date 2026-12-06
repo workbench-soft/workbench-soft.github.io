@@ -9,6 +9,7 @@ export const nb = {
   parade: 'RGB-parade',
   vectorscope: 'Vektorskop',
   clipping: 'Klipping',
+  clippingDetected: 'Klipping oppdaget i forhåndsvisningen.',
   blackClip: 'Svartklipping',
   whiteClip: 'Hvitklipping',
   channelLow: 'En kanal ved 0',

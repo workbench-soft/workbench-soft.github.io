@@ -7,6 +7,7 @@ export const en = {
   parade: 'RGB parade',
   vectorscope: 'Vectorscope',
   clipping: 'Clipping',
+  clippingDetected: 'Clipping detected in the preview.',
   blackClip: 'Black clipping',
   whiteClip: 'White clipping',
   channelLow: 'Any channel at 0',
