@@ -16,12 +16,12 @@
     "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^8.4.2",
-    "@capacitor/android": "^8.6.2",
+    "@capacitor-community/admob": "^8.5.0",
+    "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
-    "@capacitor/core": "^8.6.2",
-    "@capacitor/ios": "^8.6.2",
-    "@capgo/native-purchases": "8.9.17",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capgo/native-purchases": "8.11.0",
     "@fontsource-variable/fredoka": "^5.3.0",
     "@preact/signals": "^2.11.4",
     "canvas-confetti": "^1.9.4",
@@ -32,19 +32,19 @@
   "devDependencies": {
     "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.6",
-    "@axe-core/playwright": "4.13.0",
-    "@capacitor/cli": "^8.6.2",
+    "@axe-core/playwright": "4.14.1",
+    "@capacitor/cli": "^8.6.3",
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
     "astro": "^7.4.13",
-    "fake-indexeddb": "6.2.5",
+    "fake-indexeddb": "6.2.8",
     "jsdom": "31.0.1",
-    "oxlint": "^1.94.0",
+    "oxlint": "^1.95.0",
     "playwright": "1.65.1",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1",
-    "wrangler": "^4.166.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
   },
   "packageManager": "pnpm@11.22.0"
 }

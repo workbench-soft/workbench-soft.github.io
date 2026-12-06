@@ -20,7 +20,7 @@ export async function nativeLibraryChecks(page: Page, label: string, targets: Re
   }
   const library = await page.locator('#library-panel').ariaSnapshot();
   assert.match(library, /searchbox "Find parts"/);
-  assert.match(library, /button "Brass ball,/);
+  assert.match(library, /button "Brass ball[^\n"]+×[^\n"]+px"/);
   await saveAccessibilityEvidence(label + '-library-tree', { tree: library });
   await auditAccessibility(page, label + '-library');
   await accessibilityShot(page, label + '-library');

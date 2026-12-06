@@ -12,7 +12,7 @@ export function RunOptions({
 }) {
   return (
     <details class="run-options" id="run-options" onToggle={onTiming}>
-      <summary aria-label="Simulation speed and timing">{model.value}×</summary>
+      <summary aria-label={`${model.value}×, simulation speed and timing`}>{model.value}×</summary>
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Focus enables native keyboard scrolling of bounded timing details. */}
       <section id="run-options-panel" class="run-options-panel" tabIndex={0} aria-label="Simulation timing">
         <label htmlFor="run-speed">Simulation speed</label>
