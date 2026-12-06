@@ -1,5 +1,6 @@
 import type { LibraryFilter } from '../../kinetic/library-model.ts';
 import type { LibraryScope } from '../../kinetic/library-preferences.ts';
+import { basicPartsCopy } from '../../kinetic/basic-parts-copy.ts';
 import { LibraryAvailability } from './LibraryAvailability.tsx';
 
 type Props = {
@@ -7,11 +8,21 @@ type Props = {
   scope: LibraryScope;
   hasUnavailable: boolean;
   hasLesson?: boolean;
+  hasBasics?: boolean;
   onFilter: (next: LibraryFilter) => void;
   onScope: (next: LibraryScope) => void;
 };
 
-export function LibraryFilters({ filter, scope, hasUnavailable, hasLesson = false, onFilter, onScope }: Props) {
+export function LibraryFilters({
+  filter,
+  scope,
+  hasUnavailable,
+  hasLesson = false,
+  hasBasics = false,
+  onFilter,
+  onScope,
+}: Props) {
+  const copy = basicPartsCopy();
   return (
     <div class="library-filter">
       <label htmlFor="parts-search">Find parts</label>
@@ -40,6 +51,11 @@ export function LibraryFilters({ filter, scope, hasUnavailable, hasLesson = fals
         onChange={(event) => onScope(event.currentTarget.value as LibraryScope)}
       >
         {hasLesson && <option value="lesson">Lesson parts</option>}
+        {hasBasics && (
+          <option value="basics" lang={copy.lang}>
+            {copy.basic}
+          </option>
+        )}
         <option value="all">All parts</option>
         <option value="favorites">Favorites</option>
         <option value="recent">Recent</option>

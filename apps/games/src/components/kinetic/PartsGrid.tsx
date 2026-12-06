@@ -1,10 +1,12 @@
 import { useState } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
-import { defaultLibraryFilter, libraryMatcher, libraryOrder, type LibraryRow } from '../../kinetic/library-model.ts';
+import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kinetic/library-model.ts';
 import { LibraryEntry } from './LibraryEntry.tsx';
 import { PartTile } from './PartTile.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
 import { LessonPartsNotice } from './LessonPartsNotice.tsx';
+import { BasicPartsNotice } from './BasicPartsNotice.tsx';
+import { collectionOrder, collectionKinds, collectionEmpty } from '../../kinetic/basic-parts.ts';
 import { useLessonLibrary } from '../../kinetic/use-lesson-library.ts';
 import {
   browserStorage,
@@ -16,6 +18,8 @@ import {
 
 type Props = {
   room: string;
+  sandbox?: boolean;
+  preferBasics?: boolean;
   rows: LibraryRow[];
   selected: Kind | null;
   canEdit: boolean;
@@ -24,20 +28,16 @@ type Props = {
   onFreeWorkshop?: () => void;
 };
 
-export function PartsGrid({ room, rows, selected, canEdit, onSelect, reason = '', onFreeWorkshop }: Props) {
+export function PartsGrid(props: Props) {
+  const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect, reason = '', onFreeWorkshop } =
+    props;
   const [preferences, setPreferences] = useState(() => readPreferences(browserStorage()));
-  const { filter, setFilter, scope, setScope, guided } = useLessonLibrary(room);
-  const allowedKinds = scope === 'all' ? null : new Set(scope === 'lesson' ? guided?.kinds : preferences[scope]);
+  const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
+  const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
   const matches = libraryMatcher(filter);
   const visible = rows.filter((row) => matches(row) && (!allowedKinds || allowedKinds.has(row.kind)));
-  const ordered = libraryOrder(rows, scope === 'recent' ? preferences.recent : []);
+  const ordered = collectionOrder(rows, scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;
-  const empty =
-    scope === 'all' || scope === 'lesson' || preferences[scope].length
-      ? 'No matching parts. Change the filters.'
-      : scope === 'favorites'
-        ? 'No favorites yet. Choose All parts and use a Favorite star.'
-        : 'No recent parts yet. Choose All parts and select a part.';
   const remember = (kind: Kind) => {
     const next = rememberPart(preferences, kind);
     setPreferences(next);
@@ -53,11 +53,15 @@ export function PartsGrid({ room, rows, selected, canEdit, onSelect, reason = ''
   return (
     <>
       <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />
+      {sandbox && scope !== 'lesson' && (
+        <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
+      )}
       <LibraryFilters
         filter={filter}
         scope={scope}
         hasUnavailable={unavailable > 0}
         hasLesson={!!guided}
+        hasBasics={sandbox}
         onFilter={setFilter}
         onScope={setScope}
       />
@@ -72,7 +76,7 @@ export function PartsGrid({ room, rows, selected, canEdit, onSelect, reason = ''
       <output id="library-results" class="library-results" aria-live="polite">
         {visible.length
           ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. Available parts first.`
-          : empty}
+          : collectionEmpty(scope, preferences)}
       </output>
       {unavailable > 0 && !filter.showUnavailable && (
         <p class="library-availability-help">{unavailable} parts are not supplied in this mission.</p>

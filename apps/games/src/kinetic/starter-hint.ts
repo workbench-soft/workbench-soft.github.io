@@ -11,6 +11,8 @@ import type { transportModel } from './transport-model.ts';
 
 const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
 
+export const starterUsesBasics = (s: EditorState) => active.get(s)?.example === 'blank';
+
 export function sampleFromHash(hash: string): StarterChoice | undefined {
   const match = /^#sample-(gravity|chain|circuit|blank)$/.exec(hash);
   return match?.[1] as StarterChoice | undefined;

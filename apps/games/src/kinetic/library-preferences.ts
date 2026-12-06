@@ -1,7 +1,7 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
 
 export type LibraryPreferences = { favorites: Kind[]; recent: Kind[] };
-export type LibraryScope = 'all' | 'favorites' | 'recent' | 'lesson';
+export type LibraryScope = 'all' | 'favorites' | 'recent' | 'lesson' | 'basics';
 const key = 'kinetic.library-preferences.v1';
 const empty = (): LibraryPreferences => ({ favorites: [], recent: [] });
 
