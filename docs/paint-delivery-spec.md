@@ -377,3 +377,7 @@ Each workstream should use scoped PRs with requirement IDs, tests and current ev
 ### P20/P21 — Ruler and guide rendering
 
 Preserve ruler backing buffers while panning and zooming, skip unchanged frames, redraw on viewport size or device pixel ratio changes and after context restoration. Manual guide rendering uses one view snapshot per changed zoom, document size or visibility and skips unchanged writes. Deterministic tests count allocation and repaint operations; browser motion checks cover normal and reduced motion, keyboard navigation and unchanged document pixels. Runtime performance and device acceptance remain pending until measured on the released build.
+
+### P03/P04 — Typed text placement
+
+The text placement command owns lazy settings reads, blank-content focus and validation, metadata and layer-name construction, capacity admission and success feedback. The editor adapter keeps canvas creation and the existing layer transaction, which owns selection cleanup, shared reservations and history. A refused transaction must not clear the existing selection or announce success. Direct command and standalone runtime parity tests accompany the migration; browser/device acceptance remains separate.
