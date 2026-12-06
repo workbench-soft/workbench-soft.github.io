@@ -34,7 +34,9 @@ describe('Paint exact uniform local repair', () => {
 
   it('supports the maximum worker region without iterative solver arrays', () => {
     const { pixels, mask, expected } = fixture(1024, 1024, [20, 70, 160, 255]);
-    expect(Buffer.compare(Buffer.from(uniformRepair(pixels, mask)), Buffer.from(expected))).toBe(0);
+    const repaired = uniformRepair(pixels, mask);
+    if (!repaired) throw new Error('Expected the uniform fast-path result.');
+    expect(Buffer.compare(Buffer.from(repaired), Buffer.from(expected))).toBe(0);
     expect(Buffer.compare(Buffer.from(localInpaint(1024, 1024, pixels, mask)), Buffer.from(expected))).toBe(0);
   });
 
