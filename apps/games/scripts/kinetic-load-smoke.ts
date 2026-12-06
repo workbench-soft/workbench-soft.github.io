@@ -26,8 +26,9 @@ export async function loadSmoke(page: Page) {
       socket.addEventListener('message', (event) => {
         const message: Message = JSON.parse(String(event.data));
         peer.messages.push(message);
-        if (mode === 'healthy' && message.t === 'frame' && ++frames % 4 === 0)
+        if (mode === 'healthy' && message.t === 'frame' && ++frames % 4 === 0) {
           socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
+        }
       });
       await until(() => peer.messages.some((m) => m.t === 'state'), 'initial state');
       return peer;
@@ -62,7 +63,15 @@ export async function loadSmoke(page: Page) {
       await until(() => resumed.messages.some((m) => m.t === 'frame'), 'rejoined frames');
       owner.socket.send(JSON.stringify({ t: 'reset' }));
       await until(() => peers.every((p) => p.messages.at(-1)?.phase === 'edit'), 'reset fanout');
-      return { counts, firstFrames, resumedRunning, negotiated, closeCode: stalled.closeCode, stalledFrames, legacyOpen };
+      return {
+        counts,
+        firstFrames,
+        resumedRunning,
+        negotiated,
+        closeCode: stalled.closeCode,
+        stalledFrames,
+        legacyOpen,
+      };
     } finally {
       for (const { socket } of peers) socket.close();
     }

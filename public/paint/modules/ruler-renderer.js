@@ -59,18 +59,24 @@ function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   return true;
 }
 
-/** @param {HTMLCanvasElement} canvas @param {boolean} vertical */
+/**
+ * @param {HTMLCanvasElement} canvas
+ * @param {boolean} vertical
+ */
 export function createRulerRenderer(canvas, vertical) {
   /** @type {number[]} */
   let previous = [];
-  canvas.addEventListener?.('contextrestored', () => { previous = []; });
+  canvas.addEventListener?.('contextrestored', () => {
+    previous = [];
+  });
   /** @type {(length: number, origin: number, zoom: number, size: number, dpr: number) => void} */
   const render = (length, origin, zoom, size, dpr) => {
     const next = [length, origin, zoom, size, dpr];
     if (!next.every(Number.isFinite) || length < 0 || zoom <= 0 || size < 0 || dpr <= 0) return;
     const width = Math.round((vertical ? 24 : length) * dpr);
     const height = Math.round((vertical ? length : 24) * dpr);
-    if (canvas.width === width && canvas.height === height && next.every((value, index) => value === previous[index])) return;
+    const sameSize = canvas.width === width && canvas.height === height;
+    if (sameSize && next.every((value, index) => value === previous[index])) return;
     if (drawRuler(canvas, length, origin, zoom, size, vertical, dpr)) previous = next;
     else previous = [];
   };
