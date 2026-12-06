@@ -659,6 +659,8 @@ W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
   push Games 47112248039 and Pages 47112247892 success. Bounded catch-up
   (up to eight fixed steps per frame), warning once per run, clock tests.
   Production device smoke and measured CPU/capacity remain unverified.
+  See [12-operations](12-operations.md) for the measured baselines,
+  dated capacity model, incident and rollback runbook. W01 remains PARTIAL.
 
 ### W03 / M03–M04 — механический каталог и связи
 

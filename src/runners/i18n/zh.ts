@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: '开始之前',
   notes: [
-    '请使用可信任的电脑。Mac 至少需要 20 GiB、Windows 至少需要 35 GiB 可用空间。首次安装需下载数 GB 文件，可能需要管理员授权。',
-    '安装程序将安装 Git、GitHub CLI、mise、Node.js、Python、Rust、Java、原生构建工具和 Android SDK。每台运行器一次只执行一项任务。',
+    'Lite 在 Windows 或 Mac 有 8 GiB 可用空间时即可安装，不包含 Android 或大型构建工具。Mac 达到 20 GiB、Windows 达到 35 GiB 时，同一条命令会自动安装 Full。',
+    'Lite 运行器使用独立的任务标签。释放磁盘空间后再次运行同一条命令，即可在无需重新登录 GitHub 的情况下，将原有运行器升级为 Full。',
   ],
   faq: [
     [

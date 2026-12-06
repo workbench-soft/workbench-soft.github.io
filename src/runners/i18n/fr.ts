@@ -35,8 +35,8 @@ export default {
   ],
   notesTitle: 'Avant de commencer',
   notes: [
-    'Utilisez un ordinateur fiable avec 20 Gio libres sur Mac ou 35 Gio sur Windows. Le premier téléchargement pèse plusieurs gigaoctets. Une autorisation administrateur peut être nécessaire.',
-    'L’outil installe Git, GitHub CLI, mise, Node.js, Python, Rust, Java, les outils de compilation et le SDK Android. Chaque runner exécute une tâche à la fois.',
+    'Lite nécessite 8 Gio libres sur Windows ou Mac, sans Android ni outils de compilation lourds. Avec 20 Gio sur Mac ou 35 Gio sur Windows, la même commande installe Full automatiquement.',
+    'Les runners Lite utilisent des étiquettes de tâches distinctes. Après avoir libéré de l’espace, relancez la même commande : elle installe Full sur le même runner, sans nouvelle connexion GitHub.',
   ],
   faq: [
     [

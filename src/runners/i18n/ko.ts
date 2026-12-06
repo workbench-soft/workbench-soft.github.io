@@ -32,8 +32,8 @@ export default {
   ],
   notesTitle: '시작하기 전에',
   notes: [
-    '신뢰할 수 있는 컴퓨터를 사용하세요. Mac에는 20 GiB, Windows에는 35 GiB 이상의 여유 공간이 필요합니다. 첫 설치는 수 GB를 내려받으며 관리자 승인이 필요할 수 있습니다.',
-    'Git, GitHub CLI, mise, Node.js, Python, Rust, Java, 빌드 도구와 Android SDK를 설치합니다. 러너 한 대는 한 번에 작업 하나를 실행합니다.',
+    'Lite는 Windows와 Mac에서 여유 공간이 8 GiB 이상이면 사용할 수 있습니다. Android와 무거운 빌드 도구는 설치하지 않습니다. Mac 20 GiB, Windows 35 GiB 이상이면 같은 명령으로 Full을 설치합니다.',
+    'Lite 러너는 별도 작업 레이블을 사용합니다. 디스크 공간을 확보한 후 같은 명령을 다시 실행하면 새 GitHub 로그인 없이 기존 러너를 Full로 업그레이드합니다.',
   ],
   faq: [
     [
