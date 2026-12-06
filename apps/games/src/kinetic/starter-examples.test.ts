@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { forkRecord } from '../shared/machine-fork-design.ts';
+import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { decodeBackup } from '../shared/machine-blueprint-backup.ts';
 import { starterBlueprint, starterExamples } from './starter-examples.ts';
 import { starterCopy } from './starter-copy.ts';
@@ -7,6 +9,8 @@ describe('starter example workshops', () => {
   it.each(starterExamples)('%s can be forked as a real editable blueprint', (id) => {
     const backup = starterBlueprint(id, 1000);
     expect(decodeBackup(backup)).toEqual(backup);
+    expect(forkRecord(backup)?.design).toEqual(backup.design);
+    expect(mechanicalRunIssue(backup.design, backup.level)).toBeUndefined();
     expect(backup.level).toBe(-1);
     expect(backup.design.parts.length).toBeGreaterThan(2);
     const partIds = new Set(backup.design.parts.map((part) => part.id));
