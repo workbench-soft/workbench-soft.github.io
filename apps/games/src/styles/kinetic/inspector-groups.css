@@ -1,0 +1,52 @@
+.inspector-build > h3 {
+  margin: 0 0 8px;
+  color: #edf1f7;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.inspector-build > #save-status-panel {
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.inspector-group {
+  min-width: 0;
+  margin: 10px 0;
+  border: 1px solid #61768a;
+  border-radius: 8px;
+  background: #182532;
+}
+.inspector-group > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 10px;
+  color: #e3ecf5;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.inspector-group > summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+  border-radius: 7px;
+}
+.inspector-group[open] > summary {
+  border-bottom: 1px solid #405369;
+}
+.inspector-group-body {
+  min-width: 0;
+  padding: 8px;
+}
+.inspector-simple #place-panel .placement-panel[data-preview-state='idle'] {
+  display: none;
+}
+@media (forced-colors: active) {
+  .inspector-group,
+  .inspector-group[open] > summary {
+    border-color: ButtonText;
+  }
+  .inspector-group > summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
