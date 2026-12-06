@@ -63,22 +63,10 @@ export function renderCorrectionLayers(
   if (!layers.some((layer) => layer.visible && layer.colorCorrection?.enabled))
     return renderLayersToCanvas(display, size, layers, dirty);
   const region = correctionRegion(size, dirty);
-  const { x, y, w, h } = region;
-  if (!w || !h) return;
-  display.save();
-  try {
-    display.beginPath();
-    display.rect(x, y, w, h);
-    display.clip();
-    display.clearRect(x, y, w, h);
-    for (const layer of layers) {
-      if (!layer.visible) continue;
-      display.globalAlpha = layer.opacity;
-      display.globalCompositeOperation = layer.blend;
-      if (layer.colorCorrection?.enabled) drawCorrected(display, layer, region, makeCanvas);
-      else display.drawImage(layer.canvas, x, y, w, h, x, y, w, h);
-    }
-  } finally {
-    display.restore();
-  }
+  if (!region.w || !region.h) return;
+  return renderLayersToCanvas(display, size, layers, region, (layer) => {
+    if (!layer.colorCorrection?.enabled) return false;
+    drawCorrected(display, layer, region, makeCanvas);
+    return true;
+  });
 }

@@ -1,6 +1,5 @@
 import type { CorrectionRecipe } from './color-correction-advanced-types.js';
 import { defaultAdvancedCorrection, upgradeCorrection, validateCorrectionRecipe } from './color-correction-recipe.js';
-import { detailedCorrectionChanges } from './color-correction-detailed-changes.js';
 
 export type LayerColorCorrection = { version: 1; enabled: boolean; recipe: CorrectionRecipe };
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
@@ -22,15 +21,20 @@ export function validateLayerCorrection(value: unknown): LayerColorCorrection {
   return { version: 1, enabled: record.enabled, recipe: validateCorrectionRecipe(record.recipe) };
 }
 
+// Validation normalizes the field and channel order; no UI delta construction is needed here.
+function sameRecipe(before: CorrectionRecipe, after: CorrectionRecipe) {
+  return JSON.stringify(upgradeCorrection(before)) === JSON.stringify(upgradeCorrection(after));
+}
+
 export function createLayerCorrection(recipe: CorrectionRecipe, enabled: boolean): LayerColorCorrection | undefined {
   const validated = upgradeCorrection(recipe);
-  if (!detailedCorrectionChanges(defaultAdvancedCorrection(), validated).length) return undefined;
+  if (sameRecipe(defaultAdvancedCorrection(), validated)) return undefined;
   return validateLayerCorrection({ version: 1, enabled, recipe: validated });
 }
 
 export function layerCorrectionChanged(before: LayerColorCorrection | undefined, after: LayerColorCorrection | undefined) {
   if (!before || !after) return before !== after;
-  return before.enabled !== after.enabled || detailedCorrectionChanges(before.recipe, after.recipe).length > 0;
+  return before.enabled !== after.enabled || !sameRecipe(before.recipe, after.recipe);
 }
 
 export function hasLayerCorrection(layers: readonly CorrectableLayer[]) {
