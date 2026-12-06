@@ -37,9 +37,9 @@ describe('Paint shared smooth repair', () => {
     const uniform = vi.fn(uniformRepair);
     const harmonic = vi.fn(fillHarmonic);
     const donor = vi.fn(() => null);
-    expect(solveInpaint(2, 1, pixels, mask, { uniformRepair: uniform, fillHarmonic: harmonic, textureRepair: donor })).toEqual(
-      new Uint8ClampedArray([20, 30, 40, 255, 20, 30, 40, 255]),
-    );
+    expect(
+      solveInpaint(2, 1, pixels, mask, { uniformRepair: uniform, fillHarmonic: harmonic, textureRepair: donor }),
+    ).toEqual(new Uint8ClampedArray([20, 30, 40, 255, 20, 30, 40, 255]));
     expect(uniform).toHaveBeenCalledOnce();
     expect(harmonic).not.toHaveBeenCalled();
     expect(donor).not.toHaveBeenCalled();
