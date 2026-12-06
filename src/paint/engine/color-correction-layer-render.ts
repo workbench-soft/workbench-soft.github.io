@@ -71,7 +71,14 @@ export function renderCorrectionLayers(
   return renderLayersToCanvas(display, size, layers, region, (layer) => {
     if (!layer.colorCorrection?.enabled) return false;
     const correction = layer.colorCorrection;
-    drawCorrected(display, layer, region, correction.recipe, makeCanvas, correction.version === 2 ? correction.mask : undefined);
+    drawCorrected(
+      display,
+      layer,
+      region,
+      correction.recipe,
+      makeCanvas,
+      correction.version === 2 ? correction.mask : undefined,
+    );
     return true;
   });
 }

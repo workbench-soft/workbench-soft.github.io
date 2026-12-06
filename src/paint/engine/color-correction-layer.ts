@@ -15,8 +15,7 @@ export function validateLayerCorrection(
 ): LayerColorCorrection {
   const basic = correctionFields(value, ['version', 'enabled', 'recipe']) && value.version === 1;
   const masked = correctionFields(value, ['version', 'enabled', 'recipe', 'mask']) && value.version === 2;
-  if ((!basic && !masked) || typeof value.enabled !== 'boolean')
-    throw new TypeError('Unsupported layer correction.');
+  if ((!basic && !masked) || typeof value.enabled !== 'boolean') throw new TypeError('Unsupported layer correction.');
   const recipe = upgradeCorrection(value.recipe);
   if (masked) return { version: 2, enabled: value.enabled, recipe, mask: validateCorrectionMask(value.mask, size) };
   return { version: 1, enabled: value.enabled, recipe };
@@ -44,12 +43,15 @@ export function layerCorrectionChanged(
   after: LayerColorCorrection | undefined,
 ) {
   if (!before || !after) return before !== after;
-  if (before.version !== after.version || before.enabled !== after.enabled ||
-      !sameRecipe(before.recipe, after.recipe)) return true;
+  if (before.version !== after.version || before.enabled !== after.enabled || !sameRecipe(before.recipe, after.recipe))
+    return true;
   if (before.version === 1 || after.version === 1) return false;
-  return before.mask.data !== after.mask.data ||
-    ['x', 'y', 'width', 'height'].some((key) =>
-      before.mask[key as 'x' | 'y' | 'width' | 'height'] !== after.mask[key as 'x' | 'y' | 'width' | 'height']);
+  return (
+    before.mask.data !== after.mask.data ||
+    ['x', 'y', 'width', 'height'].some(
+      (key) => before.mask[key as 'x' | 'y' | 'width' | 'height'] !== after.mask[key as 'x' | 'y' | 'width' | 'height'],
+    )
+  );
 }
 
 export function hasLayerCorrection(layers: readonly CorrectableLayer[]) {
