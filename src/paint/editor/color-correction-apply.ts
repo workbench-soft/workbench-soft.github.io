@@ -1,6 +1,6 @@
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
 import { createLayerCorrection, layerCorrectionChanged } from '../engine/color-correction-layer.js';
-import { correctionTilePixels, renderCorrectionLayers } from '../engine/color-correction-layer-render.js';
+import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
 import { context2D } from './dom.js';
@@ -18,6 +18,7 @@ async function prepareDisplay(layers: readonly Layer[], assertCurrent: () => voi
   canvas.width = width;
   canvas.height = height;
   const ctx = context2D(canvas);
+  const { correctionTilePixels, renderCorrectionLayers } = currentCorrectionRenderer();
   const rows = Math.max(1, Math.floor(correctionTilePixels / width));
   for (let y = 0; y < height; y += rows) {
     assertCurrent();
@@ -36,6 +37,8 @@ export async function applyLayerColorCorrection(
   target.assertCurrent();
   const correction = createLayerCorrection(settings, enabled);
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
+  await loadCorrectionRenderer();
+  target.assertCurrent();
   const before = documentState();
   const layers = model.layers.map((layer) =>
     layer.id === target.layer.id ? { ...layer, colorCorrection: correction } : layer,

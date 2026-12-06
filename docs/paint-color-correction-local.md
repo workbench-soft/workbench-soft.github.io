@@ -5,7 +5,10 @@ active visible and unlocked local layer. Auto proposes ordinary editable
 settings; numeric values, locks, reset and enabled state remain under manual
 control. Before/after compares the current draft with the state before Auto,
 including any previous adjustment. The source preview is bounded to 512 pixels
-per side.
+per side. The full-resolution deterministic renderer is a separately generated
+same-origin module. Ordinary startup does not request it; Apply and loading
+an enabled correction resolve it first. Concurrent loads share a promise and
+failed imports are retryable without committing the edit.
 
 Apply validates a recipe, prepares the full composite using bounded 65,536-pixel
 tiles, yields between rows and checks the captured document, revision and layer
