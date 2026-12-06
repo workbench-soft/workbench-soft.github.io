@@ -41,4 +41,27 @@ describe('Kinetic first run after private fork', () => {
       await restored.pause();
     }
   });
+
+  it('recovers an untouched legacy fork but never replaces metadata for a prior run', async () => {
+    const { members, session, storage } = await setup();
+    const initial = (await storage.get([RUN_CONTROLS_KEY])).get(RUN_CONTROLS_KEY);
+    const stale = decodeRunControls(initial);
+    expect(stale).toBeDefined();
+    const backup = starterBlueprint('gravity', 1000);
+    expect((await bootstrapFork(request(backup), members, session)).status).toBe(201);
+    await storage.put({ [RUN_CONTROLS_KEY]: initial });
+    const restored = new MachineRoomSession(storage);
+    await restored.load();
+    expect(restored.controls.available).toBe(true);
+    expect(restored.record.design).toEqual(backup.design);
+    expect((await storage.get([RUN_CONTROLS_KEY])).get(RUN_CONTROLS_KEY)).toMatchObject({
+      blueprintHash: await blueprintHash(restored.record),
+    });
+    const priorRun = { ...stale!, controlRev: 1 };
+    await storage.put({ [RUN_CONTROLS_KEY]: priorRun });
+    const disputed = new MachineRoomSession(storage);
+    await disputed.load();
+    expect(disputed.controls.available).toBe(false);
+    expect((await storage.get([RUN_CONTROLS_KEY])).get(RUN_CONTROLS_KEY)).toEqual(priorRun);
+  });
 });

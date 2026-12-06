@@ -52,10 +52,7 @@ export function updateStarterHint(s: EditorState, transport: ReturnType<typeof t
       onDismiss: close,
       onAction: () => {
         if (active.get(s) !== entry || !model.ready) return;
-        if (!model.blank) {
-          run();
-          close();
-        }
+        if (!model.blank) run();
         else if (!editReason()) {
           close();
           revealPanel('library');

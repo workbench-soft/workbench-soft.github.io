@@ -15,7 +15,9 @@ its part explanation; the blank workshop has a direct Add parts action. The
 hint uses actual placement and simulation readiness, explains a temporary
 block, and stays visible until the room confirms that the example is running. Ball and ramp, chain reaction and wired
 motor examples use the real simulation and can be edited or reset. The
-chooser is accessible again through Help. Explicit project and invite links
+private-room fork commits matching simulation controls with its blueprint.
+An untouched legacy fork is recovered without deleting parts; existing run
+metadata is not overwritten. The chooser is accessible again through Help. Explicit project and invite links
 skip it. Mode labels are available in nine app languages; the longer guided
 lesson currently supports English and Russian.
 
