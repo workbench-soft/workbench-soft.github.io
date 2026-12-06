@@ -3,7 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { drag, pixel } from './paint-browser-move.mjs';
 
 export async function verifySelectionColorCorrection(browser, url, axe) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    locale: 'en-US',
+  });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
@@ -20,14 +24,27 @@ export async function verifySelectionColorCorrection(browser, url, axe) {
         ctx.fillRect(x, 0, 1, 64);
       }
       return {
-        format: 'workbench-paint', version: 1, width: 256, height: 64, active: 0,
-        layers: [{ name: 'Gradient', visible: true, locked: false, opacity: 1,
-          blend: 'source-over', png: canvas.toDataURL('image/png') }],
+        format: 'workbench-paint',
+        version: 1,
+        width: 256,
+        height: 64,
+        active: 0,
+        layers: [
+          {
+            name: 'Gradient',
+            visible: true,
+            locked: false,
+            opacity: 1,
+            blend: 'source-over',
+            png: canvas.toDataURL('image/png'),
+          },
+        ],
       };
     });
     const open = async (data) => {
       await page.locator('#projectFile').setInputFiles({
-        name: 'selection.paint.json', mimeType: 'application/json',
+        name: 'selection.paint.json',
+        mimeType: 'application/json',
         buffer: Buffer.from(JSON.stringify(data)),
       });
       await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
