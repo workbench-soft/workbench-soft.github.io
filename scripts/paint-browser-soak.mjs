@@ -5,7 +5,12 @@ import { cpus, totalmem, platform, release } from 'node:os';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
-import { exerciseSoakBatch, openSoakDocument, rows, verifySoakReloadAndExport } from './paint-browser-soak-document.mjs';
+import {
+  exerciseSoakBatch,
+  openSoakDocument,
+  rows,
+  verifySoakReloadAndExport,
+} from './paint-browser-soak-document.mjs';
 import { waitForSoakCheckpoint } from './paint-browser-soak-checkpoint.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 
@@ -17,7 +22,13 @@ let browser;
 let offline;
 const report = {
   revision: process.env.GITHUB_SHA || null,
-  environment: { cpu: cpus()[0]?.model, logicalCpus: cpus().length, memory: totalmem(), platform: platform(), kernel: release() },
+  environment: {
+    cpu: cpus()[0]?.model,
+    logicalCpus: cpus().length,
+    memory: totalmem(),
+    platform: platform(),
+    kernel: release(),
+  },
   batches: [],
   errors: [],
   passed: false,
@@ -28,12 +39,18 @@ try {
   browser = await chromium.launch({ headless: true, proxy: offline.proxy });
   await offline.verify(browser);
   report.browser = browser.version();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    serviceWorkers: 'block',
+  });
   const page = await context.newPage();
   page.on('pageerror', (error) => report.errors.push(error.message));
   await page.goto(url);
   await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
-  await page.waitForFunction(() => !document.querySelector('#recoveryStatus').textContent.includes('Checking browser storage'));
+  await page.waitForFunction(
+    () => !document.querySelector('#recoveryStatus').textContent.includes('Checking browser storage'),
+  );
   await openSoakDocument(page);
   const session = await context.newCDPSession(page);
   const browserSession = await browser.newBrowserCDPSession();

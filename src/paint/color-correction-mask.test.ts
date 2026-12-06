@@ -39,7 +39,13 @@ describe('P25 alpha-accurate non-destructive selection masks', () => {
     recipe.values.exposure = 1;
     const corrected = createLayerCorrection(recipe, true, mask)!;
     expect(corrected.version).toBe(2);
-    const file = { format: 'workbench-paint', version: 2, width: 8, height: 6, layers: [{ colorCorrection: corrected }] };
+    const file = {
+      format: 'workbench-paint',
+      version: 2,
+      width: 8,
+      height: 6,
+      layers: [{ colorCorrection: corrected }],
+    };
     const loaded = prepareCorrectionProject(JSON.parse(JSON.stringify(file)));
     const layers = restoreCorrectionLayers([{ canvas: {} }], loaded.corrections);
     expect(layers[0].colorCorrection).toEqual(corrected);
