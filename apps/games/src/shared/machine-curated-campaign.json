@@ -1,0 +1,2417 @@
+[
+  {
+    "chapter": 1,
+    "difficulty": "Foundation",
+    "concepts": ["slope-handoff", "ordered-contacts"],
+    "estimateMinutes": 4,
+    "twist": "Join two slopes without launching the ball past the second surface.",
+    "hints": [
+      "A rolling ball needs a continuous downhill route.",
+      "Match the slope directions and overlap their usable ends without a step."
+    ],
+    "alternatives": ["Both ramp positions and angles can vary independently within the tested window."],
+    "forbidden": ["Skipping either ramp contact cannot complete the delivery."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -165,
+    "version": 1,
+    "title": "Continuous downhill handoff",
+    "fingerprint": "56fd003681cc0c101ecd569c3fb04be778ceaa83bdbd6486d4833cd6421756fd"
+  },
+  {
+    "chapter": 1,
+    "difficulty": "Engineer",
+    "concepts": ["gravity-runout", "impact-braking", "bounded-delivery"],
+    "estimateMinutes": 6,
+    "twist": "Use a slope to gain motion, then remove that motion inside a short landing bay.",
+    "hints": [
+      "Gravity supplies motion; a landing bay must remove it.",
+      "Catch the outgoing arc on the cushion and close its far end with the wall."
+    ],
+    "alternatives": ["The wall may be reached before or after the first cushion contact."],
+    "forbidden": ["A fly-through or delivery that misses the cushion or stop does not count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -166,
+    "version": 1,
+    "title": "Roll then rest",
+    "fingerprint": "2dc958a232d6bf5e83fa4f97a01482cd6208c1f57cb906ae8906453a8b08749c"
+  },
+  {
+    "chapter": 1,
+    "difficulty": "Engineer",
+    "concepts": ["impulse-relay", "ordered-contacts", "toppling"],
+    "estimateMinutes": 7,
+    "twist": "The last domino only counts after the complete four-contact chain.",
+    "hints": [
+      "Each falling domino must hand its impulse to the next.",
+      "Aim the ramp at the first domino rather than the last one."
+    ],
+    "alternatives": ["Small ramp shifts and rotations preserve the full relay."],
+    "forbidden": ["Directly striking the last domino bypasses the required relay."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -167,
+    "version": 1,
+    "title": "Three domino relay",
+    "fingerprint": "87f5ab88b72642fec80ad023ef1a50a655512a7dc6e020c429e214c2460fa593"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Foundation",
+    "concepts": ["bounce", "direction"],
+    "twist": "Delivery only counts on the upward journey.",
+    "estimateMinutes": 3,
+    "hints": [
+      "The receiver needs the ball to travel upward.",
+      "Let the ball build speed before it reaches the trampoline."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -3,
+    "version": 1,
+    "title": "Against gravity",
+    "fingerprint": "3c85cbcec4b61dccb6738255b11f2d69ce7e5dce016956f2c5cac4ac7ccfe3b8"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Foundation",
+    "concepts": ["landing", "speed"],
+    "twist": "Delivery requires a soft, slow landing.",
+    "estimateMinutes": 3,
+    "hints": [
+      "Reaching the receiver too quickly is not enough.",
+      "Put the absorbing surface below the receiving area."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -6,
+    "version": 1,
+    "title": "Feather landing",
+    "fingerprint": "a9a5bda4c38cac16c917e614aa08045476222a7d4d26143a15d3ebd4a30cdde1"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Apprentice",
+    "concepts": ["bounce", "angle"],
+    "twist": "An inclined cushion banks the ball into a side receiver.",
+    "estimateMinutes": 5,
+    "hints": ["The angle of a reflecting face changes the exit direction.", "Tilt the bouncer toward the receiver."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -4,
+    "version": 1,
+    "title": "Bank shot",
+    "fingerprint": "5183cda20c3386b6929ec7337e0e7403897081079d47f6e1dc7d27e7ef4e3708"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Apprentice",
+    "concepts": ["bounce", "multiple objects"],
+    "twist": "Two separate upward deliveries must both succeed.",
+    "estimateMinutes": 5,
+    "hints": ["Each ball needs its own return path.", "Give both trampolines a similar fall distance."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -5,
+    "version": 1,
+    "title": "The twins",
+    "fingerprint": "f270ce61d3a0432736128c85ebd6a3a72ea5233262da96b0accd65456979655e"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Apprentice",
+    "concepts": ["repeated-rebound", "event-delay", "accumulated-checkpoints"],
+    "estimateMinutes": 5,
+    "twist": "One trampoline must provide two separate impacts separated by a complete flight.",
+    "hints": [
+      "A single bounce cannot satisfy both checkpoints.",
+      "Leave room for the full return flight above the trampoline; the later impact unlocks the lower receiver."
+    ],
+    "alternatives": ["Small trampoline shifts and rotations preserve the two-impact route."],
+    "forbidden": ["A first-pass crossing of the lower receiver cannot replace the delayed second impact."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -169,
+    "version": 1,
+    "title": "One bounce two checkpoints",
+    "fingerprint": "64dafce15e12cc7daf3c0b0b8cf99c40917ffb1650e2313ca60ca1cc666fc2f9"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Engineer",
+    "concepts": ["shared-resource", "arrival-order", "accumulated-checkpoints"],
+    "estimateMinutes": 6,
+    "twist": "One limited surface serves two vertically staggered arrivals without reversing their order.",
+    "hints": [
+      "The different starting heights create a useful time gap.",
+      "Centre the trampoline between the two falling paths so both balls reach its flat section."
+    ],
+    "alternatives": ["The shared trampoline accepts small independent placement and angle changes."],
+    "forbidden": ["Reversing the contact order or failing either upward delivery cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -170,
+    "version": 1,
+    "title": "Staggered shared trampoline",
+    "fingerprint": "61163aeffb43317d6302873125244e800d4a679cd59d64ea2c35a27a2f9e1f68"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Engineer",
+    "concepts": ["angled-launch", "raised-landing", "braking"],
+    "estimateMinutes": 7,
+    "twist": "Convert vertical fall into a sideways flight onto a shelf above the launch surface.",
+    "hints": [
+      "Tilt the trampoline to combine upward and sideways motion.",
+      "Keep the raised catcher beyond the launch path and close its outer edge."
+    ],
+    "alternatives": ["The trampoline, shelf and stop each accept the tested placement window."],
+    "forbidden": ["A direct fall that never touches the trampoline cannot count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -171,
+    "version": 1,
+    "title": "Airborne shelf landing",
+    "fingerprint": "1dfe64ed9a8feca82bbaf73fcabb702a84a48943e48b991920258d2ac85893c1"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Engineer",
+    "concepts": ["bounce", "landing", "multiple objects"],
+    "twist": "One payload returns upward while another settles.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The two payloads need opposite responses to impact.",
+      "Use an elastic surface for one and an absorbing surface for the other."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -9,
+    "version": 1,
+    "title": "Opposite intentions",
+    "fingerprint": "f1980284e8ecbf80e1398298b3c4d3bb7c1dd67868bf4a9a938a66b7402d8c32"
+  },
+  {
+    "chapter": 2,
+    "difficulty": "Inventor",
+    "concepts": ["bank-rebound", "impact-braking", "enclosure"],
+    "estimateMinutes": 8,
+    "twist": "A fast inclined rebound must enter a two-sided catcher instead of escaping.",
+    "hints": [
+      "The bouncer changes direction but preserves considerable speed.",
+      "Send the arc above the near wall and use the far wall and cushion to absorb the landing."
+    ],
+    "alternatives": ["The ball may strike the far stop before the cushion, or the cushion before the stop."],
+    "forbidden": ["Missing the bouncer, cushion, stop, or low-speed receiver is not a valid finish."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -168,
+    "version": 1,
+    "title": "Rebound and brake",
+    "fingerprint": "213be4a9a2bf59fcf25b24efe165f51059041dd76b162bb68dfdb9f21251232a"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Foundation",
+    "concepts": ["lever", "pivot"],
+    "twist": "A load is caught near an offset hinge.",
+    "estimateMinutes": 3,
+    "hints": ["A lever moves least near its hinge.", "Keep the falling load on the short side of the pivot."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -28,
+    "version": 1,
+    "title": "Catch at the hinge",
+    "fingerprint": "f38f42bb932e1c5636896a54b202d3036f2611431e23bdf7c0fcda09f0bd2e79"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Apprentice",
+    "concepts": ["gravity", "domino"],
+    "twist": "A falling ball must tip a separate target.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A domino falls when it is struck away from its base.",
+      "Guide the falling ball toward the upper half of the domino."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -8,
+    "version": 1,
+    "title": "The last domino",
+    "fingerprint": "f0b783b99108a4626b57f451be441087f09ba860b03e7aba1ed9b83fae0d6c7b"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Apprentice",
+    "concepts": ["lift", "linear motion"],
+    "twist": "A guided carriage raises a load against gravity.",
+    "estimateMinutes": 5,
+    "hints": ["The carriage moves along its selected axis.", "Put the lifting surface beneath the payload."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -32,
+    "version": 1,
+    "title": "Lift against gravity",
+    "fingerprint": "b2be4a16b4ac074e8c35f1a1df5a7147b1b61b7ee43e1e7eabeb3f3fd0b32bfb"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Apprentice",
+    "concepts": ["spring", "damping", "speed"],
+    "twist": "A suspended load must settle instead of oscillating indefinitely.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A damper removes motion from a spring.",
+      "Suspend the payload from the damped spring near the receiver."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -38,
+    "version": 1,
+    "title": "Settle the suspension",
+    "fingerprint": "476fec4caeab536fc00cdb711d6fec78582caf0a680677d3bfe3c15ec46e2d67"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Apprentice",
+    "concepts": ["continuous-support", "bounded-lift", "duration"],
+    "estimateMinutes": 5,
+    "twist": "A sustained supported lift must replace a brief bounce or collision.",
+    "hints": [
+      "The receiver needs a supported rise, not a momentary impact.",
+      "Point the carriage upward under the payload and keep its broad face beneath the ball."
+    ],
+    "alternatives": ["Small carriage offsets and rotations retain the continuous-contact lift."],
+    "forbidden": ["A short collision or an unsupported upward crossing cannot count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -175,
+    "version": 1,
+    "title": "Rising load above the axle",
+    "fingerprint": "ef10572e0aeb59a0270edf8bc632392aeb9437963e7a40080986a465bcb07a21"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Engineer",
+    "concepts": ["bounded-actuator", "track-exit", "impact-braking"],
+    "estimateMinutes": 6,
+    "twist": "A finite-stroke pusher launches a payload that must coast into a separately built brake.",
+    "hints": [
+      "The pusher stops before the ball reaches its destination.",
+      "Keep the actuator clear of the track, then catch and stop the ball beyond the track end."
+    ],
+    "alternatives": ["The catcher and stop may be contacted in either order."],
+    "forbidden": ["A direct delivery without pusher, cushion and stop contact is rejected."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -174,
+    "version": 1,
+    "title": "Pusher with brake",
+    "fingerprint": "6d900dacceb4a7895c1ba8cb975c4cdfe6aaaba16440268c65365257f667db4d"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Engineer",
+    "concepts": ["pendulum", "rope-constraint", "impact-toppling"],
+    "estimateMinutes": 6,
+    "twist": "A tension-only rope redirects gravity into a lateral domino strike.",
+    "hints": [
+      "A rope turns falling motion into a sideways swing.",
+      "Place the anchor left of the ball and above the domino, then connect the ball before running."
+    ],
+    "alternatives": ["The anchor can shift within the tested window while keeping a valid rope length."],
+    "forbidden": ["A missing rope or a domino that falls without ball contact does not count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -176,
+    "version": 1,
+    "title": "Pendulum domino strike",
+    "fingerprint": "681e2b89873594815966fc7988bf1a6e727cc59ce24929106012846ecdd92d4b"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Engineer",
+    "concepts": ["passive-pivot", "runout-capture", "speed-limit"],
+    "estimateMinutes": 7,
+    "twist": "A moving lever chooses the outgoing path; the landing bay must tolerate that motion.",
+    "hints": [
+      "An off-centre load turns a free lever.",
+      "Place the axle to the left of the drop and the catcher beneath the departing right-hand path."
+    ],
+    "alternatives": ["Independent shifts of the pivot, catcher and stop preserve the tested route."],
+    "forbidden": ["Resting in the receiver without both lever and cushion contact does not count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -172,
+    "version": 1,
+    "title": "Lever to cushion",
+    "fingerprint": "9bed9e816c98dcb662a91dc7a65f2c6597e0ab888fe5ca4216575a33a61c2b97"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Engineer",
+    "concepts": ["counterweight", "lever-launch", "ordered-impact"],
+    "estimateMinutes": 7,
+    "twist": "A heavier delayed load launches an already-supported lighter payload.",
+    "hints": [
+      "The falling weight can trade its downward motion for the ball’s upward motion.",
+      "Put the long seesaw below both payloads, with the lighter ball on one arm and the iron weight on the other."
+    ],
+    "alternatives": ["The seesaw position and angle can vary inside the tested window."],
+    "forbidden": ["An upward crossing before the weight strikes the seesaw cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -173,
+    "version": 1,
+    "title": "Counterweight catapult",
+    "fingerprint": "97cd3d87f1658d4e8305d13f520deeadf90bfcfdcb61fb9db7ed0577888ecd73"
+  },
+  {
+    "chapter": 3,
+    "difficulty": "Engineer",
+    "concepts": ["lever", "pivot", "multiple objects"],
+    "twist": "Two opposite hinge arrangements catch separate loads.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The stable side changes when the hinge changes side.",
+      "Match each lever pivot to the corresponding payload."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -29,
+    "version": 1,
+    "title": "Opposite hinges",
+    "fingerprint": "8f1eef8179d492b127fa586625b5bc59700b8ae24dcb01d4a9afe11f3a69c8c3"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Foundation",
+    "concepts": ["hamster", "deflection"],
+    "twist": "A powered rim redirects a falling ball sideways.",
+    "estimateMinutes": 3,
+    "hints": ["A moving curved surface can add sideways motion.", "Meet the ball with the right edge of the wheel."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -2,
+    "version": 1,
+    "title": "Hamster express",
+    "fingerprint": "febeaed2f1040803f8085838222172a8ebf0fe91f281e8ff4518f1245ced7654"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Apprentice",
+    "concepts": ["hamster", "sensor"],
+    "twist": "A physical trigger wakes the deflecting wheel.",
+    "estimateMinutes": 5,
+    "hints": [
+      "The wheel needs permission before it can add sideways motion.",
+      "Wire the trigger to the wheel before the payload arrives."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -36,
+    "version": 1,
+    "title": "Wake the hamster",
+    "fingerprint": "05015189eef537b3d97f52d8db0f7c681bda4c3faf5c9a2d1904225974b261ad"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Apprentice",
+    "concepts": ["manual switch", "hamster"],
+    "twist": "An explicit switch setting supplies wheel permission.",
+    "estimateMinutes": 5,
+    "hints": ["A connected switch still has to be on.", "Enable the switch, then wire its output to the wheel."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -49,
+    "version": 1,
+    "title": "Manual permission",
+    "fingerprint": "f4b9b03c276441dee8866946d272780c803c39af9a2a0562877e906e0212761a"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Apprentice",
+    "concepts": ["powered-contact", "impulse-transfer", "toppling"],
+    "estimateMinutes": 5,
+    "twist": "Powered surface motion must become a collision with a different goal object.",
+    "hints": [
+      "The receiver is the domino, so the ball must carry its motion onward.",
+      "Aim the departing ball at the upper portion of the domino from the left."
+    ],
+    "alternatives": ["Small wheel position and angle changes preserve the causal strike."],
+    "forbidden": ["A domino that topples before the ball touches the wheel is not accepted."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -178,
+    "version": 1,
+    "title": "Hamster domino courier",
+    "fingerprint": "579701aa547800a6dc3931606794a5e0b88514273959b3f5a3832476a5218940"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Engineer",
+    "concepts": ["powered-contact", "capture", "speed-limit"],
+    "estimateMinutes": 6,
+    "twist": "The wheel supplies sideways motion that a separate stop must remove.",
+    "hints": [
+      "The spinning edge should meet the ball off-centre.",
+      "Catch the departing ball to the right and close the far edge so it cannot roll out."
+    ],
+    "alternatives": ["The catcher and stop may be struck in either order."],
+    "forbidden": ["A direct fall into the receiver without powered wheel contact cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -177,
+    "version": 1,
+    "title": "Hamster soft return",
+    "fingerprint": "e64ccf1dcbfe2e734adde952f3ccb623656f8ffb789a26ff45304d5e48ef84c1"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Engineer",
+    "concepts": ["parallel-routes", "arrival-order", "accumulated-checkpoints"],
+    "estimateMinutes": 7,
+    "twist": "Two powered routes preserve a required ordering created by different drop heights.",
+    "hints": [
+      "Both balls need their own powered contact, but the contacts should not be simultaneous.",
+      "Centre a wheel below and left of each falling ball; keep the two routes independent."
+    ],
+    "alternatives": ["Each wheel accepts independent position and angle changes inside its role area."],
+    "forbidden": ["One wheel cannot substitute for both designated contacts or reverse their order."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -181,
+    "version": 1,
+    "title": "Twin wheel arrivals",
+    "fingerprint": "86861ed87a072c876624ee2741edc6d2a5dfea2b88e7621fed1af856517e22bf"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Engineer",
+    "concepts": ["hamster", "routing"],
+    "twist": "Wheel contact must be followed by a supporting track.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The wheel supplies motion; another part extends its route.",
+      "Catch the outgoing ball on a track below the wheel."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -7,
+    "version": 1,
+    "title": "The relay",
+    "fingerprint": "584c94befe03be05117ae2a6f8754470a3eeafad98e7d7246088c3e75427d1b8"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Engineer",
+    "concepts": ["hamster", "timer"],
+    "twist": "A short delay schedules the wheel before contact.",
+    "estimateMinutes": 8,
+    "hints": [
+      "A delay changes when the rim becomes useful.",
+      "Keep the trigger early enough for the relay and the wheel."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -37,
+    "version": 1,
+    "title": "Hamster on schedule",
+    "fingerprint": "946270702993d92a4e54efd81677f4e3178c2f8de1e3070a34c176f3fd574344"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Inventor",
+    "concepts": ["powered-contact", "forbidden-contact", "clearance", "capture"],
+    "estimateMinutes": 8,
+    "twist": "A successful landing must also preserve clearance from an explicitly forbidden overhead fixture.",
+    "hints": [
+      "A tall arc may reach the receiver but still strike the forbidden roof.",
+      "Intercept the ball on the lower wheel edge and keep the landing bay beneath the roof."
+    ],
+    "alternatives": ["Both cushion-first and stop-first landings remain valid if the roof is never touched."],
+    "forbidden": ["Every contact with the overhead platform invalidates the delivery."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -179,
+    "version": 1,
+    "title": "Hamster under the bridge",
+    "fingerprint": "23c8bc21114ed7ab5123c4dc73faac9e8c16da789b6168b45ec09c5b2c92eb22"
+  },
+  {
+    "chapter": 4,
+    "difficulty": "Inventor",
+    "concepts": ["powered-contact", "slope-handoff", "ordered-route", "braking"],
+    "estimateMinutes": 9,
+    "twist": "Combine powered redirection, passive rolling and a bounded-speed final catcher in one route.",
+    "hints": [
+      "The wheel begins the journey; gravity should finish the transport.",
+      "Put the slope beneath the departing arc and continue its runout into the stopped cushion."
+    ],
+    "alternatives": ["The cushion and end stop may be contacted in either order after the wheel and slope."],
+    "forbidden": ["Skipping the wheel or slope, or finishing above the speed limit, is rejected."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -180,
+    "version": 1,
+    "title": "Hamster and gravity relay",
+    "fingerprint": "eccdb15017ced7e0c127b965af2d6f206e7cfd613d4ad6364fdcb25099bc0822"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Foundation",
+    "concepts": ["conveyor", "transport"],
+    "twist": "A moving belt carries a payload laterally.",
+    "estimateMinutes": 3,
+    "hints": [
+      "A belt can move a ball while supporting it.",
+      "Place its upper surface in the fall path and point it toward the receiver."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -10,
+    "version": 1,
+    "title": "Factory shift",
+    "fingerprint": "d97095435f590b30761442e9549a07b25f77444c4c1f366587b3037e1a14be6c"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Apprentice",
+    "concepts": ["magnet", "material"],
+    "twist": "A field must influence the magnetic payload.",
+    "estimateMinutes": 5,
+    "hints": [
+      "Magnetic influence can bend a path without a collision.",
+      "Attract the payload toward the receiver before it falls past."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -11,
+    "version": 1,
+    "title": "Magnetic rescue",
+    "fingerprint": "798ca0e460f60cd44ef061adb7b99ef4d8a629b74c42e946d35d4a536a09823a"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Apprentice",
+    "concepts": ["airflow", "direction"],
+    "twist": "Air pushes the payload into a side receiver.",
+    "estimateMinutes": 5,
+    "hints": ["A fan pushes rather than attracts.", "Aim the airflow across the falling path toward the target."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -12,
+    "version": 1,
+    "title": "A breath of air",
+    "fingerprint": "df872f35efc462c04315f84bdc24454b68ed6479438fd02654e3e0e0331f94f2"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Apprentice",
+    "concepts": ["magnet", "material selection"],
+    "twist": "A steel-selective field attracts the intended material.",
+    "estimateMinutes": 5,
+    "hints": [
+      "Fields can distinguish materials as well as position.",
+      "Keep the steel payload within the useful magnetic range."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -42,
+    "version": 1,
+    "title": "Selective attraction",
+    "fingerprint": "e0b5988c5fc24c959282d2da0bcd52810946ef9b07e4ac1721c73bf67853f8fe"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Apprentice",
+    "concepts": ["airflow", "focused field"],
+    "twist": "A narrow jet must intersect the payload path.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A focused jet has a smaller useful cross-section.",
+      "Aim its centre across the path, not merely toward the target."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -43,
+    "version": 1,
+    "title": "Focused airflow",
+    "fingerprint": "51abb87eb2b6324579d3c85849b23325e5d71349586ecd17a5d56deb50c51f84"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Apprentice",
+    "concepts": ["powered-transport", "incline", "direction"],
+    "estimateMinutes": 5,
+    "twist": "The belt must overcome the downhill component of gravity while carrying a non-round load.",
+    "hints": [
+      "A rising belt can move a crate against gravity.",
+      "Point the moving top surface uphill toward the receiver and start its low end below the crate."
+    ],
+    "alternatives": ["Small conveyor shifts and angle changes preserve upward delivery."],
+    "forbidden": ["Falling or rolling downward through the receiver cannot count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -182,
+    "version": 1,
+    "title": "Conveyor climbs the slope",
+    "fingerprint": "52f942ba9fff0e768b810a1f5df5fe4fa1177bfad716da84c84014ebc158fc32"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Engineer",
+    "concepts": ["powered-transport", "free-flight", "dissipation"],
+    "estimateMinutes": 6,
+    "twist": "A powered runout must end in a low-speed unpowered landing.",
+    "hints": [
+      "The belt should release the crate before the padded receiver.",
+      "Catch the crate beyond the moving belt’s far end rather than trapping it on the belt."
+    ],
+    "alternatives": ["Both belt and catcher may vary within the tested placement window."],
+    "forbidden": ["A delivery without both belt and cushion contact, or above the speed limit, cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -183,
+    "version": 1,
+    "title": "Conveyor to soft dock",
+    "fingerprint": "b8af3fe395d1cf832efd81db0afc52dbd7589e769e03aa0458dfe4a21246b6b7"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Engineer",
+    "concepts": ["conveyor-handoff", "height-transition", "ordered-route"],
+    "estimateMinutes": 6,
+    "twist": "A crate must transfer between two separated moving surfaces without bypassing either stage.",
+    "hints": [
+      "The first belt should deliver onto the second belt, not directly into the receiver.",
+      "Put the second belt below and slightly beyond the first belt’s exit."
+    ],
+    "alternatives": ["Each conveyor accepts independent placement and angle changes within its role area."],
+    "forbidden": ["Direct delivery from the first conveyor skips a required stage."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -184,
+    "version": 1,
+    "title": "Belt transfer with descending stage",
+    "fingerprint": "b211bd40a2c4d5790da7b076801ac7b2caa4df189ff245297c94a2e2f72f94d5"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Engineer",
+    "concepts": ["airflow", "free-flight", "braking"],
+    "estimateMinutes": 6,
+    "twist": "A directional air impulse must be followed by a passive controlled landing.",
+    "hints": [
+      "Air can provide the sideways motion without touching the ball.",
+      "Point the blower across the falling path and catch the ball beyond the airflow."
+    ],
+    "alternatives": ["The catcher and stop may be reached in either order."],
+    "forbidden": ["A direct fall without observed blower influence cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -186,
+    "version": 1,
+    "title": "Air assisted landing",
+    "fingerprint": "2c28b0bab59549810d07ab39492f58449ce16a865772c0e9bd6c6bb6b7108ba6"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Engineer",
+    "concepts": ["material-selectivity", "sorting", "multiple-payloads"],
+    "estimateMinutes": 7,
+    "twist": "One field separates two materials sharing the same drop column.",
+    "hints": [
+      "Only the steel bearing responds to the magnet.",
+      "Keep the magnetic side route clear and catch the unaffected brass ball below its original drop line."
+    ],
+    "alternatives": ["Independent magnet and cushion offsets preserve the tested separation."],
+    "forbidden": ["Delivering only one material cannot complete the sorting station."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -187,
+    "version": 1,
+    "title": "Selective sorting station",
+    "fingerprint": "1000dfa729ee54e5cd7cbb9199384fa6f98de7c02a116e8922220e5a9cc85450"
+  },
+  {
+    "chapter": 5,
+    "difficulty": "Inventor",
+    "concepts": ["field-transport", "field-exit", "enclosure", "braking"],
+    "estimateMinutes": 8,
+    "twist": "A non-contact accelerator must release the payload into a two-sided mechanical catcher.",
+    "hints": [
+      "The magnet gives the steel bearing sideways momentum even after it leaves the field.",
+      "Put the padded bay beyond the magnet’s influence and contain both sides of the landing."
+    ],
+    "alternatives": ["The cushion and far stop may be reached in either order."],
+    "forbidden": ["A bearing that never experiences the magnetic field cannot complete the route."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -185,
+    "version": 1,
+    "title": "Magnetic catch and release",
+    "fingerprint": "5fb77e802da54c2564eec6d6663da4e9a7f30be07aa86be0265ce859f6f9bae6"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Foundation",
+    "concepts": ["gear", "direction"],
+    "twist": "One meshing gear reverses the output direction.",
+    "estimateMinutes": 3,
+    "hints": [
+      "Touching gears rotate in opposite directions.",
+      "Place a driving gear close enough to mesh with the receiver."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -19,
+    "version": 1,
+    "title": "Reverse the rotation",
+    "fingerprint": "f0e2722ced4da7667d8c16ab6a724b7d968d249b254e6e0c3562312b79a47f3d"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Apprentice",
+    "concepts": ["belt", "distance"],
+    "twist": "A belt transmits rotation across a gap.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A belt can connect separated pulleys.",
+      "Connect the driven pulley to the receiving pulley with a belt."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -20,
+    "version": 1,
+    "title": "Across the gap",
+    "fingerprint": "5ed3ba57f4e4c5eff360b5e5bade82c2e86a3e8536b8775aaba4295ebe0a643b"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Apprentice",
+    "concepts": ["rope", "pendulum"],
+    "twist": "A maximum-length rope redirects the payload along an arc.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A rope limits distance while allowing a swing.",
+      "Anchor the rope above and to the side of the payload."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -30,
+    "version": 1,
+    "title": "Swing on a rope",
+    "fingerprint": "1abc95884870d485c550b08b41003774784bc552570aa05f3a3120f945bf1f48"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Apprentice",
+    "concepts": ["winch", "rope"],
+    "twist": "A powered cable shortens to retrieve a payload.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A winch changes the usable cable length.",
+      "Connect the cable to the load and pull toward the receiver."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -34,
+    "version": 1,
+    "title": "Cable retrieval",
+    "fingerprint": "bfefa069d7ae4bffd2b6c4d18f818b2f21b0b1a366e267d292b4783710efe82f"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["gear-branch", "ratio", "parallel-goals"],
+    "estimateMinutes": 6,
+    "twist": "One motor must satisfy two different speed thresholds simultaneously through separate meshes.",
+    "hints": [
+      "A single external mesh reverses direction, and a smaller receiver turns faster.",
+      "Mesh the same motor with both receiver gears while preserving both centre distances."
+    ],
+    "alternatives": ["The motor centre has a tested placement tolerance within both mesh-spacing limits."],
+    "forbidden": ["An unconnected receiver or only one successful speed target cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -190,
+    "version": 1,
+    "title": "Parallel opposite gear outputs",
+    "fingerprint": "d2df4687b97f1462ab53e9a5fb87a06420760be1214b10154282bb34ba639f2d"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["belt-branch", "ratio", "parallel-goals"],
+    "estimateMinutes": 6,
+    "twist": "One belt drive creates a simultaneous slow output and fast output without reversing either.",
+    "hints": [
+      "Belts retain direction while pulley diameter determines speed.",
+      "Place the motor far enough from both receivers to fit two belts, then connect each output."
+    ],
+    "alternatives": ["Motor position and angle changes inside the tested window preserve both ratios."],
+    "forbidden": ["Driving just one receiver or reversing an output does not satisfy the pair."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -192,
+    "version": 1,
+    "title": "Belt branching speed pair",
+    "fingerprint": "4f061a379a92eab33db62cf6d7396bef8c9461f21c0d75850678a4ff30ed409d"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["pendulum", "damping", "speed-limit"],
+    "estimateMinutes": 7,
+    "twist": "A bounded swinging load must lose energy through contact rather than merely crossing the target.",
+    "hints": [
+      "The rope gives the ball a fast sideways pass at the bottom of its swing.",
+      "Place the cushion near the lowest arc so repeated contact removes the swing’s energy."
+    ],
+    "alternatives": ["The anchor and cushion each accept independent small position and angle changes."],
+    "forbidden": ["A fast first pass or an unconnected free fall cannot complete the dock."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -189,
+    "version": 1,
+    "title": "Swing into the padded dock",
+    "fingerprint": "12472718ce428353d1a218fede23ae2fcfd052cc67921d1b81b16ae67f744371"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["double-reversal", "reduction", "sustained-load"],
+    "estimateMinutes": 7,
+    "twist": "Two gear reversals restore direction while the final joint must carry sustained physical load.",
+    "hints": [
+      "Two external meshes reverse rotation twice.",
+      "Put the small idler in the gap and connect both mesh pairs; the giant gear reduces the final speed."
+    ],
+    "alternatives": ["Small idler offsets remain valid inside the measured mesh tolerance."],
+    "forbidden": ["A bypass that skips the idler or lacks sustained joint load cannot count."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -191,
+    "version": 1,
+    "title": "Gear direction bridge",
+    "fingerprint": "74449edc9905c80dd4515bcc6daab8a05e482ac143911fcf9a3781a0d314e1dd"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["belt-relay", "intermediate-stage", "sustained-load"],
+    "estimateMinutes": 7,
+    "twist": "The final speed must come through a particular intermediate pulley and a sustained loaded belt.",
+    "hints": [
+      "The intermediate pulley carries the route without changing the final motor-to-receiver ratio.",
+      "Connect the motor to the intermediate pulley, then connect that pulley to the compact receiver."
+    ],
+    "alternatives": ["The intermediate pulley can move within the tested range while keeping both belts valid."],
+    "forbidden": ["A direct motor-to-receiver belt that skips the intermediate stage is rejected."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -193,
+    "version": 1,
+    "title": "Two stage belt delivery",
+    "fingerprint": "e9b596e537eaf5b0939de20498b69ea2c1c2ba4a78684ecf6aea6b196fffccea"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["angled-winch", "obstacle-routing", "accumulated-checkpoints"],
+    "estimateMinutes": 7,
+    "twist": "A shortening diagonal cable must guide a load through two separated checkpoints around a fixed overhang.",
+    "hints": [
+      "A winch can pull sideways as well as upward when its cable begins at an angle.",
+      "Place the winch above and left of the load so the cable draws the ball around the platform edge."
+    ],
+    "alternatives": ["The winch anchor accepts the tested independent placement and rotation changes."],
+    "forbidden": ["A missing cable, skipped checkpoint, or excessive speed at the upper receiver cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -194,
+    "version": 1,
+    "title": "Winch around the overhang",
+    "fingerprint": "2a84442d6497a091fefd210e791aa848e3fa4772f7f5cd00e15af9a3ddd682b7"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["gear", "idler"],
+    "twist": "An idler changes the parity of a gear chain.",
+    "estimateMinutes": 8,
+    "hints": ["Every gear mesh reverses the direction again.", "Fit the small idler between both fixed gears."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -21,
+    "version": 1,
+    "title": "Three in a row",
+    "fingerprint": "ccd24aee388ea50bc4cab4f4efd11a0838558c690bd38773b65646f74a5bb3c1"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["gear", "torque", "opposing motors"],
+    "twist": "Driving torque must overcome a competing gear motor.",
+    "estimateMinutes": 8,
+    "hints": [
+      "A desired speed is not guaranteed when motors oppose each other.",
+      "Use the high-torque motor to dominate the connected gear."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -39,
+    "version": 1,
+    "title": "Overcome a competing gear motor",
+    "fingerprint": "c779921bcc9f2e5ddfb4c49ebb8dbbc61e5b224f84eeeb1a7e594d8a6f817814"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["belt", "torque", "opposing motors"],
+    "twist": "A belt motor must overcome a resisting drive.",
+    "estimateMinutes": 8,
+    "hints": ["The receiving shaft also applies torque.", "Connect the stronger pulley drive to the resisting shaft."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -40,
+    "version": 1,
+    "title": "Overcome a competing belt motor",
+    "fingerprint": "a09177edc9897c45a4e7a4553cc1ee5061cfdf5f8a51c7dddfe3f60d049ed9ab"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["hoist", "counterweight"],
+    "twist": "A shared cable converts a falling counterweight into lift.",
+    "estimateMinutes": 8,
+    "hints": ["The two sides of the cable exchange height.", "Attach the lifted load to the other side of the hoist."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -33,
+    "version": 1,
+    "title": "Counterweight lift",
+    "fingerprint": "a40cfeed70fafd4bce3311567d80e166b2e57ed4d6dac3c689a1f724da075f28"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Engineer",
+    "concepts": ["winch", "mass", "torque"],
+    "twist": "A heavy iron load needs sufficient pulling force.",
+    "estimateMinutes": 8,
+    "hints": ["A heavier load demands more force from the cable.", "Use the heavy winch above the iron load."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -35,
+    "version": 1,
+    "title": "Lift the iron weight",
+    "fingerprint": "f469c625d84d850d1ef6a5807f92cdf24d028103682392241e3fc7ac4b1ce457"
+  },
+  {
+    "chapter": 6,
+    "difficulty": "Inventor",
+    "concepts": ["counterweight-hoist", "travel-stop", "accumulated-checkpoints"],
+    "estimateMinutes": 8,
+    "twist": "Braking the descending counterweight sets the useful travel of the ascending load.",
+    "hints": [
+      "Both loads share one cable constraint, so stopping one also stops the other.",
+      "Suspend each load from its own hoist side and place the cushion beneath the falling iron weight."
+    ],
+    "alternatives": ["Small hoist and cushion adjustments preserve both checkpoints."],
+    "forbidden": ["An incomplete hoist, missing rope, or uncaught counterweight cannot win."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -188,
+    "version": 1,
+    "title": "Hoist counterweight brake",
+    "fingerprint": "67ee1e8108d679199a9c4615c6ce295549cc35696eeca37fc04559e06c1b823d"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Foundation",
+    "concepts": ["relay", "duration"],
+    "twist": "A relay passes a sustained signal without an added delay.",
+    "estimateMinutes": 3,
+    "hints": ["A relay can carry permission immediately.", "Connect the steady source through the relay to the motor."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -60,
+    "version": 1,
+    "title": "Immediate relay",
+    "fingerprint": "59a347e74ae1c1e439e0d195f25de19afaa120b1895d2257c4d447a998bcd397"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "estimateMinutes": 4,
+    "concepts": ["clock", "delay", "automatic-stop"],
+    "twist": "A continuous-input delay shortens each clock pulse instead of shifting its falling edge.",
+    "hints": [
+      "A delay relay needs uninterrupted power and releases immediately when that power disappears.",
+      "Put the short timer between the clock and the wheel; watch the delayed start and immediate stop."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -135,
+    "version": 1,
+    "title": "Clockwork pause",
+    "fingerprint": "6651c069bd6456da2b61787cdda4cf751848fced768c93b9ce2f0bf7ded9cd93"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "concepts": ["timer", "time window"],
+    "twist": "A sustained output begins after one second.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A timer distinguishes immediate permission from delayed permission.",
+      "Pass the source through the one-second timer."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -61,
+    "version": 1,
+    "title": "One second delay",
+    "fingerprint": "1a82bed34bd904f7bdd371993cfecc51e7c5d2db7325190f069a0a808245ab14"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "concepts": ["pressure switch", "mass"],
+    "twist": "Weight supplies a physical start signal.",
+    "estimateMinutes": 5,
+    "hints": ["The trigger responds to load, not just wiring.", "Catch the falling weight on the pressure switch."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -78,
+    "version": 1,
+    "title": "Weight permission",
+    "fingerprint": "6ae3bcbba0a0bcdbe25ab43fdcf97ffda360b4492c573a0e5aaeb84e107db0ae"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "concepts": ["limit switch", "contact"],
+    "twist": "A physical end contact supplies permission.",
+    "estimateMinutes": 5,
+    "hints": ["A limit switch detects a mechanism reaching it.", "Place the switch in the payload contact path."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -79,
+    "version": 1,
+    "title": "Physical permission",
+    "fingerprint": "ddbeaebd50e45a4569bf88ac9bbcc14637e8f2f29f18adb96ad2c187a46f1b7b"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "concepts": ["contact sensor", "transient signal"],
+    "twist": "Passing contact must become a useful signal.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A short collision can still trigger a machine.",
+      "Intercept the moving payload with the contact sensor."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -80,
+    "version": 1,
+    "title": "Passing contact",
+    "fingerprint": "ead8a6e93bf298c60f7018525b603e6bed252ac2cbf9351636cc9aef46f68005"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Apprentice",
+    "concepts": ["register", "tick delay"],
+    "twist": "A register delays a clock edge by exactly one physics tick.",
+    "estimateMinutes": 5,
+    "hints": [
+      "A register preserves the previous tick rather than the current input.",
+      "Put the register between the clock and the wheel."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -59,
+    "version": 1,
+    "title": "One tick later",
+    "fingerprint": "7fee82d96e0e33e8290e8e613ce545b9f12026deca1261174715f867d6f24ba2"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["momentary-sensor", "memory", "persistence"],
+    "twist": "A passing physical trigger must be remembered after the contact sensor returns low.",
+    "hints": [
+      "A momentary contact cannot hold a motor on by itself. Store its rising edge.",
+      "The toggle latch belongs between the sensor and the wheel; the ball must leave the sensor."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -136,
+    "version": 1,
+    "title": "Remember a passing visitor",
+    "fingerprint": "6b7e539d970720f0672e1a48cb19a651b7b5a84bc7fce6a0855507fbb28162c7"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["edge-counting", "delay", "ordered-stages"],
+    "twist": "The settling delay starts only after the third clock edge, not on the first clock pulse.",
+    "hints": [
+      "Counting events and delaying a continuous signal are different operations.",
+      "Place the counter before the timer so the short clock pulses cannot repeatedly restart the wait."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -137,
+    "version": 1,
+    "title": "Three beats, then settle",
+    "fingerprint": "932d8852046714436b70e5e55683cd3f9b64522dd95822e63f5fe7a898b6526d"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["inversion", "debounce", "falling-edge"],
+    "twist": "Debouncing the inverted clock delays shutdown as well as startup without changing pulse width.",
+    "hints": [
+      "An inverter selects the quiet half of a clock. A debouncer waits for stable new input.",
+      "Invert first, then debounce; the wheel should continue briefly after the clock becomes high again."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -138,
+    "version": 1,
+    "title": "A calm shutdown",
+    "fingerprint": "9a39a5eebb3ccce0607ad842cc0a53ffc089f3070a8994b200a8f490e4e9fd95"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["adjustable-delay", "one-shot", "automatic-stop"],
+    "twist": "An adjustable delay schedules a one-shot pulse while the original supply remains permanently high.",
+    "hints": [
+      "A continuous supply needs both a delayed start and a device that can finish a pulse on its own.",
+      "Set the waiting time before the pulse generator. The last device determines the short running time."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -140,
+    "version": 1,
+    "title": "One short appointment",
+    "fingerprint": "830ad7934f799e7bedcb81e1cd088df66b59229dc4d3bf6d0b6a9a09a7258b3c"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["debounce", "continuous-delay", "signal-order"],
+    "twist": "Filtering before a timer shifts the release time; swapping the stages produces a different timing contract.",
+    "hints": [
+      "A debouncer and timer handle falling edges differently, so their order matters.",
+      "The debouncer should see the clock first. Use its stable output to start the timer."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -141,
+    "version": 1,
+    "title": "Stable before ready",
+    "fingerprint": "5ee1045ae2cf3570591af4b400c2e764f5be54236db5ebf007d05da115904ffe"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["sensor", "conveyor"],
+    "twist": "The falling payload activates its own transport.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Sensing contact can provide permission to a powered surface.",
+      "Put the trigger before the belt needs to carry the ball."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -15,
+    "version": 1,
+    "title": "Factory automation",
+    "fingerprint": "0d273ffddc708d457e01e2343fbcfcdffc509f4414929a0ea294486391d56e7d"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["timer", "magnet"],
+    "twist": "Magnetic transport starts only after a relay delay.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The field must wait for the right point in the fall.",
+      "Connect the trigger through the delay before the magnet."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -16,
+    "version": 1,
+    "title": "Delayed attraction",
+    "fingerprint": "da7d0cb292bf10f46ff653da2a6230d0b9553225004ac8824a4171b0912d4ecb"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["adjustable timer", "hamster"],
+    "twist": "An adjustable delay controls the powered deflection.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The timer setting is part of the design.",
+      "Set a delay that starts the wheel before the falling payload touches it."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -47,
+    "version": 1,
+    "title": "Set your delay",
+    "fingerprint": "b0c77a673ad4e4f455baaa175794c46199f691361a799574281bc2a3c7036e23"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["latch", "hamster"],
+    "twist": "A remembered trigger keeps the wheel available.",
+    "estimateMinutes": 8,
+    "hints": ["Memory can preserve a brief permission.", "Put the latch between the trigger and the wheel."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -48,
+    "version": 1,
+    "title": "Remember the trigger",
+    "fingerprint": "edb2dd3eb0677e22b6adfbeb0fd0d05039de770bd915467ef65eafef2de18a4c"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["edge detector", "pulse"],
+    "twist": "A rising edge becomes a single-tick output.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Detect the change into high, rather than the whole high interval.",
+      "Place the edge detector after the clock."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -63,
+    "version": 1,
+    "title": "Catch the edge",
+    "fingerprint": "e6b7c558459607cbb18f2645c4a6f7516a433689c35d42ac7f837d6e725af5c7"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["pulse generator", "duration"],
+    "twist": "A clock edge produces a six-tick output.",
+    "estimateMinutes": 8,
+    "hints": ["A pulse former controls how long permission lasts.", "Feed the clock edge through the pulse generator."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -64,
+    "version": 1,
+    "title": "Six tick pulse",
+    "fingerprint": "93f2f193fb2a139bcc1e10f9593ee2e9cd5b8f83ef3683628f2a0ba1459c8d05"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["counter", "event order"],
+    "twist": "The engine waits for the third rising edge.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Count arrivals instead of measuring one continuous interval.",
+      "Put the three-pulse counter between the clock and the engine."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -65,
+    "version": 1,
+    "title": "Third pulse",
+    "fingerprint": "d2f7c18d9b988d4a3da9c4b57a73f19be52cd320720715eb59fed2165f865067"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Engineer",
+    "concepts": ["debounce", "stable input"],
+    "twist": "A signal must stay stable before it can pass.",
+    "estimateMinutes": 8,
+    "hints": ["Brief noise should not become permission.", "Use the debounce stage after the steady source."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -66,
+    "version": 1,
+    "title": "Stable input",
+    "fingerprint": "775e7256dd173402ee25998ef798261117441635638ef97cef0ef0129cb5d07f"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["frequency-division", "skipped-beat", "pulse-shaping"],
+    "twist": "Divide the input frequency before turning rising edges into fixed-width motor pulses.",
+    "hints": [
+      "A toggle latch changes state on every rising edge, so its own rising edges happen half as often.",
+      "The pulse generator should see the toggle’s divided output, so the second clock beat produces no new pulse."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -139,
+    "version": 1,
+    "title": "Every other beat",
+    "fingerprint": "4c41f6fdf615e1767bf7cc9ec7003f7418e2e2165f21a2aca8d1225ec3b55969"
+  },
+  {
+    "chapter": 7,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["edge-detection", "tick-register", "memory"],
+    "twist": "A one-tick event crosses a register boundary before it becomes persistent state.",
+    "hints": [
+      "The register remembers a sampled input, while a toggle remembers that an event happened.",
+      "Make a one-tick pulse, pass it through the register, then latch the delayed event."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -142,
+    "version": 1,
+    "title": "Store yesterday’s edge",
+    "fingerprint": "c03c84d1c195902b20b27d113432cf6f4ba7583ae105524301bebb4a313a2e56"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Apprentice",
+    "estimateMinutes": 4,
+    "concepts": ["nor", "connected-low", "quiet-window"],
+    "twist": "An explicitly connected low input and a changing clock jointly grant permission during the quiet phase.",
+    "hints": [
+      "An absent input is not proof that a monitored room is quiet.",
+      "Both the clock and the OFF switch must feed a gate that requires two low inputs."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -145,
+    "version": 1,
+    "title": "Both rooms quiet",
+    "fingerprint": "d37d41768ec93f7e1c97c5d441d5c656c9ce33c5c8ff38be85c6a90d6b2de174"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["physical-permission", "and", "clock-window"],
+    "twist": "A physical readiness event must coincide with a later clock window instead of starting the motor immediately.",
+    "hints": [
+      "Readiness and the departure window must both be true.",
+      "Keep the optical sensor and clock as separate inputs to the same gate."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -143,
+    "version": 1,
+    "title": "Wait for the next train",
+    "fingerprint": "cfdf9bb388c387e36557be65a77f802f83b3b553406c01e220b41955be3e79b2"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["xor", "parallel-paths", "timed-window"],
+    "twist": "Parallel immediate and delayed copies create a temporary exclusive-permission window.",
+    "hints": [
+      "Exactly one high input is permission; two high inputs must cancel it.",
+      "Split the supply into a direct path and a delayed path before comparing them."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -144,
+    "version": 1,
+    "title": "Close when the second key arrives",
+    "fingerprint": "74ca25f57d4f00258e44a578d4c15e32c4cf863ab274e56b00ad9d32a78f9244"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["or", "inversion", "continuous-supply"],
+    "twist": "Complementary branches must cover each other’s low intervals to form a continuous supply.",
+    "hints": [
+      "Every clock high is followed by a low. A complementary branch can fill that gap.",
+      "Merge the original clock with an inverted copy, preserving both branches."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -146,
+    "version": 1,
+    "title": "A supply with no gaps",
+    "fingerprint": "4453cee28e859ece07ee8b9937349255d387356f378d20ad76e6bf1a7446ac1c"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["nand", "parallel-delays", "two-key-stop"],
+    "twist": "The first shutdown key alone must not stop the wheel; the second closes the interlock.",
+    "hints": [
+      "Running is allowed until both independent shutdown conditions are true.",
+      "Send the supply through both timers, then combine their outputs with NAND."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -147,
+    "version": 1,
+    "title": "Wait for both shutdown keys",
+    "fingerprint": "9944a0d4b0e3ba9f243f61d59599899389fc2277b92e94aeef14f616fc9fb245"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["set-reset", "named-ports", "reset-priority"],
+    "twist": "Simultaneously high SET and RESET must resolve to OFF after an initial running interval.",
+    "hints": [
+      "The latch has two different inputs. RESET has priority over SET.",
+      "Send the clock directly to SET and a delayed copy to RESET."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -148,
+    "version": 1,
+    "title": "Reset wins the argument",
+    "fingerprint": "666e3c71a19997913ab6d08bc2535f5827c0ee0cc4f72489a09f765f0392238f"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["set-reset", "interlock", "restart"],
+    "twist": "A permanently requested SET cannot overcome RESET; releasing RESET permits a later restart.",
+    "hints": [
+      "A request to run and permission to run are separate signals.",
+      "The ON switch should request SET; the clock should occupy RESET."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -149,
+    "version": 1,
+    "title": "Release before restart",
+    "fingerprint": "b7b1f39fd36ebfbee842dafc414457a1fc0e12fa4b6a10c307de093845af6e5e"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["logic AND", "conveyor"],
+    "twist": "Both trigger signals are required for transport.",
+    "estimateMinutes": 8,
+    "hints": ["One permission should not run the machine.", "Bring both sensor outputs into the same AND gate."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -17,
+    "version": 1,
+    "title": "Double permission",
+    "fingerprint": "b87e67e466fab0f576eb1e17672632a6048a6df1c943ca609b1363d88d9b4efd"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["logic NOT", "stop after start"],
+    "twist": "The engine must run and subsequently stop after a trigger.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Inversion can turn an arrival into a shutdown signal.",
+      "Let the motor run while the trigger is quiet, then invert the trigger."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -22,
+    "version": 1,
+    "title": "Emergency stop",
+    "fingerprint": "754d463875235897ceceac88552e0cd0f692d83ae5b97e7e0dbe7c24d99d9fbd"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["logic XOR", "low signal"],
+    "twist": "Exactly one high input enables the engine.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Exclusive OR distinguishes one permission from two.",
+      "Connect the ON and OFF inputs to the same XOR gate."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -55,
+    "version": 1,
+    "title": "Exactly one",
+    "fingerprint": "c2744581d8db378c5a6e81a2ad58230c399c7963b551df386d5dd21ff4337e45"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["logic NAND", "low signal"],
+    "twist": "The motor runs unless both inputs are high.",
+    "estimateMinutes": 8,
+    "hints": ["NAND denies only the all-high combination.", "Use both supplied switches as inputs to the gate."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -56,
+    "version": 1,
+    "title": "Not both",
+    "fingerprint": "dfa4e7747494dbaca78a2598c029dee74cff25af5c8cc6ad105ea6c5eecc2177"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["logic NOR", "low signal"],
+    "twist": "Connected low inputs must remain quiet long enough.",
+    "estimateMinutes": 8,
+    "hints": [
+      "A connected low signal is different from a missing wire.",
+      "Wire both OFF switches into NOR before its output reaches the motor."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -57,
+    "version": 1,
+    "title": "Both quiet",
+    "fingerprint": "3beddd1e0d26d1bebfe3d0af876daa4c34e2aba3b2b3deca7fd5a2dd3512000a"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Engineer",
+    "concepts": ["set reset latch", "ports"],
+    "twist": "SET high and connected RESET low hold the engine on.",
+    "estimateMinutes": 8,
+    "hints": ["The named input ports have different jobs.", "Send permission to SET and quiet to RESET."],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -58,
+    "version": 1,
+    "title": "Set without reset",
+    "fingerprint": "2552d45d4184276d093ce85a560fca48871f71deba69e4711cc2f7f51ad64e54"
+  },
+  {
+    "chapter": 8,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["xor", "tick-register", "both-edges"],
+    "twist": "Comparing a signal with its registered past detects falling edges as well as rising edges.",
+    "hints": [
+      "A change is a disagreement between now and the previous sample.",
+      "Keep one direct clock path and one path through a register, then compare them with XOR."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -150,
+    "version": 1,
+    "title": "Notice either kind of change",
+    "fingerprint": "4db8982c3b73c3420650e91337a115070acbdb906dc6bf9f3ed5dc8e2c2c3cb1"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Engineer",
+    "estimateMinutes": 5,
+    "concepts": ["continuous-delay", "belt-ratio", "electromechanical"],
+    "twist": "Electrical warm-up gates a mechanical speed increase across a distant belt connection.",
+    "hints": [
+      "The signal schedules when power becomes available; pulley size determines how fast the receiver turns.",
+      "Feed a one-second timer into the switched pulley, then belt the powered pulley to the smaller receiver."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -151,
+    "version": 1,
+    "title": "Warm up before transmission",
+    "fingerprint": "6949c8237e47a8ca16bc1ff93443c49588d72e1dae164396d1dc0409a50acc75"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Engineer",
+    "concepts": ["sensor", "magnet", "material selection"],
+    "twist": "A signal enables material-selective attraction.",
+    "estimateMinutes": 8,
+    "hints": [
+      "Selection and permission are separate parts of the machine.",
+      "Trigger the field early enough to bend the metal payload path."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -44,
+    "version": 1,
+    "title": "Magnetic permission",
+    "fingerprint": "324526400d36e6d9fe525d4fe74040ab779d5c7261adf2ec02f1aa94f5d99b08"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Engineer",
+    "concepts": ["sensor", "airflow", "focused field"],
+    "twist": "A trigger enables a directed jet.",
+    "estimateMinutes": 8,
+    "hints": [
+      "The air jet needs both power permission and useful alignment.",
+      "Wire the trigger to the fan and aim across the fall route."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -45,
+    "version": 1,
+    "title": "Air on demand",
+    "fingerprint": "99bb84c8a02c3f4375a8935e9800d41274e47f55fd1c5fefac5efc1a3c9f2f65"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Engineer",
+    "concepts": ["sensor", "gear", "power"],
+    "twist": "A physical trigger enables a mechanical output.",
+    "estimateMinutes": 8,
+    "hints": [
+      "A signal controls the motor; a gear connection carries torque.",
+      "Build the signal connection before the mechanical connection."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -23,
+    "version": 1,
+    "title": "Signal to steel",
+    "fingerprint": "e7cf3e7d7d13cd597245e91e28fdd75440f773a90d63547eef5d70bf45fa93fd"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["edge-counting", "and", "gear-reduction"],
+    "twist": "A counted event and an independent safety key jointly enable a direction-reversing gear reduction.",
+    "hints": [
+      "Neither a key alone nor a completed count alone is enough to release power.",
+      "Combine the counter output and ON key before the switched gear; use a meshed pair for reversal."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -152,
+    "version": 1,
+    "title": "Permission after three beats",
+    "fingerprint": "ae084a5304159453180db97ef8c6c1642f3b9c4e03fa347a3643fb8ae2c2e358"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["inversion", "gear-idler", "direction-parity"],
+    "twist": "Signal inversion selects the quiet phase while an idler restores mechanical rotation direction.",
+    "hints": [
+      "Electrical inversion changes permission; mechanical reversals change rotation.",
+      "Use NOT before the motor and a small idler between the motor and large receiver."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -153,
+    "version": 1,
+    "title": "Night-shift countershaft",
+    "fingerprint": "2571628af809cbc850d4757fb8c4f550f7c3cf1b28ae701c5503e9fbf8157613"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 6,
+    "concepts": ["edge-counting", "one-shot", "belt-acceleration"],
+    "twist": "A counted trigger opens a brief mechanical acceleration window instead of a permanently powered drive.",
+    "hints": [
+      "A counter supplies a permanent high, so shape its first rise into one short burst.",
+      "Put the pulse generator after the counter and before the motor; keep the belt ratio fast enough."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -154,
+    "version": 1,
+    "title": "A six-tick driving lesson",
+    "fingerprint": "4bdc80a657a8064efc23c7c9fae75128850c3e57574d7cf84a9044bcf815b56f"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 7,
+    "concepts": ["debounce", "and", "clutch", "belt-power"],
+    "twist": "Conditioned permission engages a passive clutch between an already-running motor and its load.",
+    "hints": [
+      "An enabled motor and an engaged clutch are different parts of the power path.",
+      "Filter the clock before combining it with the key, then control the clutch between the two pulleys."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -155,
+    "version": 1,
+    "title": "A steady hand on the clutch",
+    "fingerprint": "7e116b3dd577484f366d016f71a6b37ed9c5f95578cd195162aa3d919b25b4ab"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 7,
+    "concepts": ["momentary-sensor", "tick-register", "memory", "deflection"],
+    "twist": "A sampled, transient physical message becomes persistent motor permission before a later ball reaches the wheel.",
+    "hints": [
+      "The visitor leaves its sensor before the delivery ball reaches the hamster.",
+      "Pass the sensor through a register, then remember that delayed rising edge with a toggle latch."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -156,
+    "version": 1,
+    "title": "A remembered message for the hamster",
+    "fingerprint": "4514fbb79aad447013ffa16888e6bd7ee40692c711223541be6f2f3e87e66ba2"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 7,
+    "concepts": ["momentary-sensor", "debounce", "memory", "conveyor"],
+    "twist": "A physical trigger must be stable long enough to qualify and then survive its own disappearance as stored permission.",
+    "hints": [
+      "Filtering rejects brief contacts, but memory is needed to keep a later delivery powered.",
+      "Debounce before remembering the request, then send the stored output to the conveyor."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -157,
+    "version": 1,
+    "title": "Remember a verified dispatch",
+    "fingerprint": "4e74203c411940a6e5e9085ecb99796126a993ddaba2670f897d763421028282"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "estimateMinutes": 7,
+    "concepts": ["physical-permission", "and", "delay", "magnet"],
+    "twist": "A magnetic delivery depends on two independent permissions followed by a continuous safety delay.",
+    "hints": [
+      "The magnet must wait until both permissions have arrived; delaying just one input is a different circuit.",
+      "Combine sensor and key first, then delay that combined permission before energizing the magnet."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -158,
+    "version": 1,
+    "title": "Magnetic safety procedure",
+    "fingerprint": "f0677abd78ebbb22245b889c6edb2481ccf97145d1d5981485ffb2c9262d9e99"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "concepts": ["logic AND", "belt", "power"],
+    "twist": "Two permissions unlock one belt-driven receiver.",
+    "estimateMinutes": 12,
+    "hints": [
+      "The belt should run only after both trigger paths have fired.",
+      "Combine both sensor signals before enabling the pulley."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -24,
+    "version": 1,
+    "title": "Two keys, one engine",
+    "fingerprint": "116c9204c96ce20e8643c74547f5f95b14318f8e5e4f485a78246b215f59ae5b"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "concepts": ["timer", "gear", "idler"],
+    "twist": "A delayed start must preserve the intended output direction.",
+    "estimateMinutes": 12,
+    "hints": [
+      "Timing and direction must both be correct.",
+      "Delay the motor signal, then use two meshes to reach the receiver."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -25,
+    "version": 1,
+    "title": "Slow start",
+    "fingerprint": "6b71eee6f8e5509ae14d62252d6b0c59ecfee49dd4d596ff67a031a1a52f9e1e"
+  },
+  {
+    "chapter": 9,
+    "difficulty": "Inventor",
+    "concepts": ["clutch", "sensor", "belt"],
+    "twist": "Power crosses an engaged clutch after permission.",
+    "estimateMinutes": 12,
+    "hints": [
+      "A clutch separates power availability from power transmission.",
+      "Connect the signal to the clutch and route the belt through it."
+    ],
+    "alternatives": ["Any placement and connections satisfying every visible objective and causal rule are valid."],
+    "forbidden": ["An empty design or a missing required connection cannot complete this mission."],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -41,
+    "version": 1,
+    "title": "Engage the clutch",
+    "fingerprint": "d8e9e12bd9276ec7a85bc7db7d6fb316eb99cf3553e4a3f4bb9ee1272f989d4a"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 9,
+    "concepts": ["debounce", "tick-register", "counting", "delay", "belt-ratio"],
+    "twist": "Five stages convert stable samples across a register into counted events, a settling interval, and finally mechanical speed.",
+    "hints": [
+      "Counting raw clock edges is too early: each event must first survive the stability check.",
+      "Keep filtering and registration before counting; put settling and power transmission after it."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -159,
+    "version": 1,
+    "title": "Three qualified beats",
+    "fingerprint": "00073652746511bfd78cc7bbf2c5f8115a50a5bab9225c80e28d1a2cc1afe491"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 9,
+    "concepts": ["counting", "one-shot", "tick-register", "memory", "delay"],
+    "twist": "A finite counted message crosses a sampled boundary and becomes persistent state before the final waiting period.",
+    "hints": [
+      "The final delay is as long as the message itself, so delaying the message directly will not work.",
+      "Register and remember the message before starting the final continuous-input timer."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -160,
+    "version": 1,
+    "title": "An appointment that outlives its message",
+    "fingerprint": "3dfc03f2a55a64f805553c8fc2904367177df5f02433375db4188344e4ae2994"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 10,
+    "concepts": ["counting", "and", "settling", "parallel-delay", "xor"],
+    "twist": "An authorized, settled readiness signal splits into two paths whose disagreement defines a bounded inspection window.",
+    "hints": [
+      "First qualify the request. Only then should the two timing paths begin to disagree.",
+      "Count and authorize before the short wait; compare that result with its delayed copy."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -161,
+    "version": 1,
+    "title": "A qualified inspection window",
+    "fingerprint": "9a817b186516da22f6816f7cedb17669dae493647f933110ac7598004b4b918f"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 10,
+    "concepts": ["set-reset", "inversion", "interlock", "belt-ratio", "gear-idler"],
+    "twist": "One remembered permission controls two complementary mechanical branches, transferring work from belt to gear train.",
+    "hints": [
+      "Use the latch output for one drive and its inverse for the other, so the handover cannot power both together.",
+      "Delay RESET, then use the resulting permission change to start the double-reversal branch."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -162,
+    "version": 1,
+    "title": "Hand over the workshop",
+    "fingerprint": "84c78fa811564a35c3b036580de6c5ca84008062c8936781481f07fcf437ec77"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 10,
+    "concepts": ["debounce", "tick-register", "set-reset", "delay", "conveyor"],
+    "twist": "A qualified transient request crosses a register into reset-safe memory, then releases a delayed physical delivery.",
+    "hints": [
+      "The trigger disappears before delivery. Keep proof of a stable request and a connected, inactive RESET.",
+      "Filter before registering; register into SET, keep OFF on RESET, and delay the remembered output."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -163,
+    "version": 1,
+    "title": "A dispatch with a safety memory",
+    "fingerprint": "cf22ef30818f4fc774ba80f05934ce6419e62aec71d0fdbded30f8112987ca36"
+  },
+  {
+    "chapter": 10,
+    "difficulty": "Master",
+    "estimateMinutes": 10,
+    "concepts": ["frequency-division", "counting", "delay", "tick-register", "belt-reduction"],
+    "twist": "Nested event counting selects the fifth original beat, followed by a deterministic sampled boundary and mechanical speed reduction.",
+    "hints": [
+      "Three rises of a divided clock occur on the first, third, and fifth original beats.",
+      "The divider must precede the counter; the register belongs after the settling timer."
+    ],
+    "alternatives": ["Move or rotate signal components freely while preserving the required timing and causal route."],
+    "forbidden": [
+      "Direct output shortcuts, disconnected required inputs, and missing causal stages do not satisfy the goal."
+    ],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "id": -164,
+    "version": 1,
+    "title": "The fifth-beat engine",
+    "fingerprint": "0a2e191c614c07471be379e9b0817fe6f0304437c7fb2c772dda71d3e23763d3"
+  }
+]

@@ -76,10 +76,10 @@ export function createManualGuides(stage, overlay, view) {
       const state = view();
       const key = `${state.zoom}:${state.width}:${state.height}:${state.visible}`;
       if (key === rendered) return;
-      rendered = key;
       for (const axis of ['x', 'y']) {
         for (const [value, node] of guides[axis]) position(axis, value, node, state);
       }
+      rendered = key;
     },
   };
 }

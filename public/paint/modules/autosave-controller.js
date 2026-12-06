@@ -1,15 +1,15 @@
+// Generated from src/paint/engine/autosave-controller.ts. Do not edit directly.
 import { createAutosaveCheckpoint } from './autosave-checkpoint.js';
 import { encodeAutosaveRecord } from './autosave-record.js';
-
-// Serialize writes, coalesce edits and keep a stable checkpoint across async encoding.
-export function createAutosaveController({ read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit }) {
+export function createAutosaveController(options) {
+  const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
   const checkpoint = createAutosaveCheckpoint();
   let timer = null;
   let pending = null;
   let queue = Promise.resolve();
   const current = () => checkpoint.current(read());
   const cancel = () => {
-    clearTimeout(timer);
+    clearTimeout(timer ?? undefined);
     timer = null;
   };
   const mark = (state, past, next) => {
@@ -19,7 +19,7 @@ export function createAutosaveController({ read, snapshot, encode, write, onStat
   function enqueue(action) {
     const operation = queue.then(action);
     queue = operation.catch(onError);
-    return queue;
+    return operation;
   }
   function schedule() {
     const context = read();

@@ -1,9 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { separateObjectPixels } from '../../public/paint/modules/selection-move.js';
-
-const html = readFileSync(new URL('../../public/paint/index.html', import.meta.url), 'utf8');
+import { temporaryTool as setup } from './paint-temporary-tool-fixture';
 
 describe('Selection move with background repair', () => {
   it('moves foreground only, preserves holes and repairs the original position', () => {
@@ -33,23 +30,6 @@ describe('Selection move with background repair', () => {
 });
 
 describe('Alt temporary tool', () => {
-  const code = html.slice(
-    html.indexOf('      function syncTemporaryTool('),
-    html.indexOf('      function trackClonePointer('),
-  );
-
-  function setup(initial: string, last = 'brush') {
-    return runInNewContext(`
-      let tool = '${initial}', lastNonMoveTool = '${last}', altHeld = false, altReturnTool = null;
-      let gesture = null;
-      const touches = new Set();
-      const choose = (next) => { tool = next; };
-      const refreshModifierHints = () => {};
-      ${code}
-      ({ setAltHeld, syncTemporaryTool, tool: () => tool, setGesture: (g) => { gesture = g; } });
-    `);
-  }
-
   it('temporarily switches to Move and restores the previous tool', () => {
     const api = setup('smart');
     api.setAltHeld(true);

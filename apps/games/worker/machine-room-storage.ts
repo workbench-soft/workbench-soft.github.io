@@ -1,0 +1,58 @@
+import { isRoomRecord, migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
+
+import { receiptWrites, type EditReceipt } from './machine-edit-receipts.ts';
+import type { CampaignLedger } from '../src/shared/machine-campaign-ledger.ts';
+import { CAMPAIGN_KEY } from './machine-room-campaign.ts';
+import { CHECKPOINT_KEY } from './machine-checkpoint-storage.ts';
+
+export type RoomStorage = {
+  get(keys: string[]): Promise<Map<string, unknown>>;
+  put(entries: Record<string, unknown>): Promise<void>;
+};
+
+const KEY = 'room-v1';
+const LEGACY = ['design', 'rev', 'level', 'won'];
+
+export function roomWrites(record: RoomRecord) {
+  const { design, rev, level, won } = record;
+  return { [KEY]: record, design, rev, level, won, [CHECKPOINT_KEY]: null };
+}
+
+// Mirror legacy fields in the same atomic multi-key write for rollback compatibility.
+export async function saveRoom(
+  storage: RoomStorage,
+  record: RoomRecord,
+  receipts?: EditReceipt[],
+  campaign?: CampaignLedger,
+  progressWrites: Record<string, unknown> = {},
+): Promise<void> {
+  await storage.put({
+    ...roomWrites(record),
+    ...(receipts ? receiptWrites(receipts) : {}),
+    ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
+    ...progressWrites,
+  });
+}
+
+export async function loadRoom(storage: RoomStorage): Promise<RoomRecord> {
+  const entries = await storage.get([KEY, ...LEGACY]);
+  const current = entries.get(KEY);
+  if (current !== undefined) {
+    if (!isRoomRecord(current)) throw new Error('Unsupported or invalid Kinetic room record');
+    // Legacy rollback builds may have updated the mirrored fields.
+    const legacy = new Map(entries);
+    legacy.delete(KEY);
+    if (legacy.size !== LEGACY.length) throw new Error('Incomplete Kinetic room mirror');
+    const mirrored = migrateRoomRecord(legacy);
+    if (JSON.stringify(current) !== JSON.stringify(mirrored)) {
+      if (mirrored.rev < current.rev) throw new Error('Stale Kinetic room mirror');
+      await saveRoom(storage, mirrored);
+      return mirrored;
+    }
+    return current;
+  }
+  const record = migrateRoomRecord(entries);
+  if (entries.size) await storage.put({ 'room-legacy-backup': Object.fromEntries(entries) });
+  await saveRoom(storage, record);
+  return record;
+}

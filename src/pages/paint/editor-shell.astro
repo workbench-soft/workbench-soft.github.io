@@ -1,0 +1,39 @@
+---
+import { PaintViewportSurface } from '../../paint/ui/PaintViewportSurface';
+import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
+import { PaintHeader } from '../../paint/ui/PaintHeader';
+import { PaintTools } from '../../paint/ui/ToolPaletteContent';
+import { PaintProperties } from '../../paint/ui/PaintProperties';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free private online paint: draw, retouch, select and clone images directly in your browser."
+    />
+    <link rel="canonical" href="https://workbench-soft.com/paint/" />
+    <link rel="icon" type="image/svg+xml" href="/paint/icon.svg" />
+    <title>Paint — Workbench Soft</title>
+    <link rel="stylesheet" href="/paint/styles/paint.css" />
+    <link rel="stylesheet" href="/paint/styles/alignment.css" />
+    <link rel="stylesheet" href="/paint/styles/recent-dialog.css" />
+  </head>
+  <body>
+    <PaintHeader />
+    <main>
+      <PaintTools />
+      <PaintViewportSurface />
+      <PaintProperties />
+    </main>
+    <PaintStatusBar />
+    <script is:inline type="module" src="/paint/editor-engine.js"></script>
+    <script>
+      import { installPaintEditor } from '../../paint/ui/install-paint-editor';
+      installPaintEditor();
+    </script>
+  </body>
+</html>

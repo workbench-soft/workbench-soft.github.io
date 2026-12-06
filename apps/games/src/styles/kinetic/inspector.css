@@ -40,3 +40,61 @@ kbd {
   padding: 2px 5px;
   border-radius: 4px;
 }
+
+.precise-panel {
+  margin: 12px 0;
+}
+.precise-panel summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 14px 0;
+}
+#precise-edit {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.precise-field {
+  display: grid;
+  gap: 4px;
+}
+#precise-edit input,
+#connection-picker {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  color: #edf1f7;
+  background: #293544;
+  border: 1px solid #65788b;
+  border-radius: 6px;
+  padding: 10px;
+}
+#precise-edit input:focus-visible,
+#connection-picker:focus-visible,
+.precise-panel summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+
+.shortcut-setting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #dce7f1;
+  font-size: 12px;
+}
+.shortcut-setting input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+#sound-panel {
+  display: grid;
+  gap: 6px;
+}
+#sound-volume {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #a9f3ba;
+}

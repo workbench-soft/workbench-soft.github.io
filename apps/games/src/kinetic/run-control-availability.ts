@@ -1,0 +1,26 @@
+import type { EditorState } from './state.ts';
+import { updateTransport } from './transport-ui.ts';
+import { updateSelectionActions } from './selection-actions-ui.ts';
+import { updatePartActions } from './part-actions-ui.ts';
+import { updateHistory } from './history-ui.ts';
+import { updatePreciseEdit } from './precise-edit.ts';
+import { updatePartSettings } from './part-settings-ui.ts';
+import { updateConnectionControls } from './connection-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
+import { updateLinkPicker } from './link-picker.ts';
+import { updateArrangement } from './arrange-ui.ts';
+
+export function updateRunAvailability(s: EditorState) {
+  updateTransport(s);
+  updateSelectionActions(s);
+  updatePartActions(s);
+  updateHistory(s);
+  updatePreciseEdit(s);
+  updatePartSettings(s);
+  updateConnectionControls(s);
+  updateInspection(s);
+  updateReplayControls(s);
+  updateLinkPicker(s);
+  updateArrangement(s);
+}

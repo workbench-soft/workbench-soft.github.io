@@ -1,39 +1,71 @@
 import type { EditorState } from './state.ts';
-import { text } from './dom.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
-import { finish } from './pointer-input.ts';
+import { cancelPointers } from './pointer-edit.ts';
 import { type Incoming } from './protocol.ts';
-import { updateGoalProgress } from './goal-progress.ts';
-import { updateSignalStatus } from './signal-status.ts';
-import { applyState } from './room-state.ts';
+import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
+import { reconnect, denyMembership } from './connection-retry.ts';
+import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
+import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
+import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
+import { receiveRoomMessage } from './connection-message.ts';
+import { disconnectReplay } from './replay-capture.ts';
 
-export function connect(s: EditorState) {
+export async function connect(s: EditorState) {
+  if (s.connecting || s.membershipDenied || s.socket) return;
+  s.connecting = true;
+  try {
+    const member = await enrollMember(s.room, new URL(location.href));
+    if (s.member && !sameMember(s.member, member)) {
+      denyMembership(s, 'Room identity changed. Reload to recover your session.');
+      return;
+    }
+    s.member = member;
+    const url = new URL(location.href);
+    if (member && inviteFrom(url, s.room)) history.replaceState(null, '', roomLink(url, s.room));
+    await Promise.all([prepareOutbox(s), prepareRunOutbox(s)]);
+    openSocket(s);
+  } catch (error) {
+    if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
+    else reconnect(s, () => connect(s));
+  } finally {
+    s.connecting = false;
+  }
+}
+
+function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
-  const socket = new WebSocket(
-    (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + '/games/ws/machine/' + s.room,
-  );
+  const endpoint = (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room);
+  const socket = new WebSocket(endpoint + '?frameAck=1');
   s.socket = socket;
   socket.addEventListener('open', () => {
-    s.retry = 0;
-    text('status', 'Synchronizing…');
+    updateFeedback('status', 'Synchronizing…');
     inspector(s);
   });
   socket.addEventListener('close', () => {
+    if (s.socket !== socket) return;
+    disconnectReplay(s);
+    disconnectOutbox(s);
+    disconnectRunOutbox(s);
+    s.socket = undefined;
     s.connected = false;
+    s.sound.sync(false, false);
     s.running = false;
     s.signals.clear();
     s.firstLink = '';
-    s.activePointer = null;
-    finish(s, false);
+    cancelPointers(s, 'Move cancelled after losing the connection. Reconnect before editing.');
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
-    text('status', 'Reconnecting…');
-    setTimeout(() => connect(s), Math.min(10000, 700 * 2 ** Math.min(s.retry++, 4)));
+    if (!s.membershipDenied) reconnect(s, () => connect(s));
   });
   socket.addEventListener('error', () => socket.close());
+  let welcomed = false;
+  let frameAck = false;
+  let frameCount = 0;
   socket.addEventListener('message', (event) => {
+    if (s.socket !== socket || s.membershipDenied) return;
     let msg: Incoming;
     try {
       msg = JSON.parse(String(event.data)) as Incoming;
@@ -41,33 +73,19 @@ export function connect(s: EditorState) {
       return;
     }
     if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'welcome') s.own = msg.id;
-    if (msg.t === 'state') {
-      if (s.connected && !s.won && msg.won) s.sound.victory();
-      applyState(s, msg);
-    } else if (msg.t === 'frame') {
-      s.sound.impact(msg.impact ?? 0);
-      updateGoalProgress(s, msg.progress);
-      const signals = msg.signals ?? [];
-      if (signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id))) {
-        s.signals = new Set(signals);
-        updateSignalStatus(s);
+    if (msg.t === 'welcome') {
+      if (!sameMember(s.member, msg.member)) {
+        denyMembership(s, 'Room identity could not be verified. Reload to try again.');
+        socket.close(1000);
+        return;
       }
-      for (const [id, x, y, a] of msg.live) {
-        const p = s.targets.get(id);
-        if (p) Object.assign(p, { x, y, a });
-      }
-    } else if (msg.t === 'cursor' && msg.id !== s.own) {
-      s.cursors.set(msg.id, { x: msg.x, y: msg.y, at: performance.now() });
-      clearTimeout(s.cursorExpiry);
-      s.cursorExpiry = setTimeout(s.invalidate, 3050);
-    } else if (msg.t === 'leave') {
-      s.cursors.delete(msg.id);
-    } else if (msg.t === 'notice') {
-      text('notice', msg.message);
-    } else if (msg.t === 'peers') {
-      text('people', msg.count + ' online');
+      s.own = msg.id;
+      welcomed = true;
+      frameAck = msg.frameAck === true;
     }
-    s.invalidate();
+    if (!welcomed) return;
+    receiveRoomMessage(s, msg, socket);
+    if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)
+      socket.send(JSON.stringify({ t: 'frame-ack', count: frameCount }));
   });
 }

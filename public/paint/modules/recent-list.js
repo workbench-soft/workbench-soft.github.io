@@ -1,35 +1,67 @@
-function action(id, type, name, label) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.dataset.project = id;
-  button.dataset.action = type;
-  button.setAttribute('aria-label', label + ' ' + name);
-  return button;
-}
+import { createRecentRows } from './recent-rows-port.js';
+import { renderNativeRows } from './native-recent-rows.js';
+const pageSize = 40;
 
-export function renderRecentList(list, entries) {
-  const active = document.activeElement;
-  const focus = active?.dataset?.project ? { id: active.dataset.project, action: active.dataset.action } : null;
-  const rows = entries.map(({ id, name = 'Recovered artwork', updated }) => {
-    const row = document.createElement('li');
-    const open = action(id, 'open', name, 'Open');
-    open.className = 'recent-open';
-    const title = document.createElement('strong');
-    title.textContent = name;
-    const date = document.createElement('small');
-    date.textContent = new Date(updated).toLocaleString();
-    open.append(title, date);
-    const remove = action(id, 'remove', name, 'Remove');
-    remove.textContent = 'Remove';
-    row.append(open, remove);
-    return row;
-  });
-  list.replaceChildren(...rows);
-  if (focus) {
-    const buttons = [...list.querySelectorAll('button')];
-    const match = buttons.find(
-      (button) => button.dataset.project === focus.id && button.dataset.action === focus.action,
-    );
-    (match || buttons[0] || list.closest('dialog').querySelector('#recentClose')).focus();
+export function createRecentList(list, more, close, runAction, recovery, owner = list?.ownerDocument) {
+  let entries = [];
+  let limit = pageSize;
+  let rendered = [];
+  let busy = false;
+  const port = createRecentRows(runAction, expand, recovery);
+  let reactOwned = !list;
+  const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
+  const currentList = () => (reactOwned ? owner.getElementById('recentList') : list);
+  function render() {
+    const visible = entries.slice(0, limit);
+    const hasMore = visible.length < entries.length;
+    if (!reactOwned) more.hidden = !hasMore;
+    if (visible.length === rendered.length && visible.every((entry, i) => same(entry, rendered[i]))) {
+      port.setHasMore(hasMore);
+      return;
+    }
+    const before = currentList();
+    const active = document.activeElement;
+    const focus = before?.contains(active) ? active.dataset : null;
+    port.update(visible, hasMore);
+    if (!reactOwned) renderNativeRows(list, visible, rendered);
+    rendered = visible;
+    const after = currentList();
+    if (focus && after && !after.contains(document.activeElement)) {
+      const buttons = [...after.querySelectorAll('button')];
+      const match = buttons.find(
+        (button) => button.dataset.project === focus.project && button.dataset.action === focus.action,
+      );
+      (match || buttons[0] || owner.getElementById('recentClose') || close)?.focus();
+    }
   }
+  function expand() {
+    if (busy || limit >= entries.length) return;
+    const first = limit;
+    limit += pageSize;
+    render();
+    currentList()?.children[first]?.querySelector('button')?.focus();
+  }
+  return {
+    rows: port.view,
+    isReact: () => reactOwned,
+    claim: () => {
+      reactOwned = true;
+      list = null;
+      more = null;
+      close = null;
+    },
+    setBusy(value) {
+      busy = value;
+      port.setBusy(value);
+    },
+    setMessage: port.setMessage,
+    update(value) {
+      entries = value;
+      render();
+    },
+    reset() {
+      limit = pageSize;
+    },
+    expand,
+  };
 }

@@ -22,6 +22,8 @@ export async function verifySelectionMove(browser, url) {
       c.fillRect(20, 20, 20, 20);
       c.fillStyle = '#0000ff';
       c.fillRect(23, 23, 14, 14);
+      c.fillStyle = '#ff00ff';
+      c.fillRect(20, 70, 15, 15);
       return canvas.toDataURL('image/png');
     });
     const project = {
@@ -51,6 +53,7 @@ export async function verifySelectionMove(browser, url) {
     await page.keyboard.up('Alt');
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#layerList .layer-row').count(), 2);
+    assert.equal(await page.locator('#layerList [data-active="true"] .layer-select span').textContent(), 'Ring');
     assert.deepEqual(await pixel(page, 21, 21), [0, 0, 255, 255], 'source repaired');
     assert.deepEqual(await pixel(page, 25, 19), [0, 0, 255, 255], 'faint source outline removed');
     assert.deepEqual(await pixel(page, 65, 39), [64, 191, 0, 255], 'antialiased edge uses destination background');
@@ -61,13 +64,31 @@ export async function verifySelectionMove(browser, url) {
     assert.deepEqual(await pixel(page, 21, 21), [255, 0, 0, 255]);
     await page.locator('#redo').click();
     assert.deepEqual(await pixel(page, 70, 50), [0, 255, 0, 255]);
+    await page.locator('#smartX').fill('61');
+    await page.locator('#smartY').fill('41');
+    await page.locator('#smartSelectPoint').click();
+    assert.equal(
+      await page.locator('#layerList [data-active="true"] .layer-select span').textContent(),
+      'Ring selection',
+    );
     await page.locator('[data-tool="transform"]').click();
     await page.locator('#stage').focus();
     await page.keyboard.press('Shift+ArrowRight');
     assert.deepEqual(await pixel(page, 61, 41), [0, 255, 0, 255], 'keyboard moves source away');
     assert.deepEqual(await pixel(page, 71, 41), [255, 0, 0, 255], 'keyboard moves by ten pixels');
+    assert.equal(await page.locator('#layerList .layer-row').count(), 2, 'repeat move reuses object layer');
+    assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#layerList [data-active="true"] .layer-select span').textContent(), 'Ring');
+    await page.locator('#smartX').fill('22');
+    await page.locator('#smartY').fill('72');
+    await page.locator('#smartSelectPoint').click();
+    await page.waitForFunction(() => document.getElementById('status').textContent.includes('Object selected.'));
+    assert.equal(await page.locator('#layerList .layer-row').count(), 2, 'next object recognized on source');
+    await page.locator('#stage').focus();
     await page.keyboard.press('Control+z');
     assert.deepEqual(await pixel(page, 61, 41), [255, 0, 0, 255], 'keyboard move undo');
+    await page.locator('[data-tool="transform"]').click();
+    await page.locator('#stage').focus();
     await page.keyboard.down('Alt');
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     await page.keyboard.up('Alt');

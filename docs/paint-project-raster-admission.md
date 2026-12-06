@@ -1,0 +1,81 @@
+# Project and recovery PNG admission
+
+This P10.2/P04.3 slice checks encoded project images before allowing the browser
+to decode them or allocating the snapshot's layer canvases. It covers portable
+version-one project files and PNG Blobs read from existing recovery records.
+
+## Loading boundary
+
+Project metadata and retained-original geometry are validated first. Every
+layer PNG and retained original in a snapshot then passes the same typed
+admission helper. Only after all images in that snapshot pass does layer
+allocation begin. Retained originals use their own stored dimensions, including
+legacy records that inherit the document dimensions.
+
+The helper checks the PNG signature, first IHDR chunk, header checksum, legal
+header fields and exact expected dimensions. The existing 8,192-pixel side and
+8,000,000-pixel image limits also apply. Each encoded image is limited to 64 MiB,
+which leaves room above the 32,000,000 raw RGBA bytes of the largest supported
+image. Oversized input is rejected before reading a Blob or decoding base64.
+Blob inspection reads only the 33-byte header; portable data URLs decode only
+that header. Incorrect dimensions fail before scanning the payload. Valid data
+URLs retain strict encoding checks in 128 KiB chunks, yielding after a 6 ms work
+budget so large images keep the interface responsive.
+
+Admission results are cached only for the current open operation, keyed by exact
+immutable PNG bytes and expected dimensions. Its pixel map scopes the weakly
+held cache across current, baseline and undo/redo snapshots. Rejected checks are
+evicted, replacement checks retain ownership, and untrusted pixel IDs never
+authorize different bytes. Retained-original restore shares the same admission.
+
+Admission does not decode pixels or replace the browser's PNG decoder. The
+browser still validates the remaining compressed image, and the existing
+natural-dimension check remains after decoding. Temporary recovery object URLs
+are released on both success and failure. The direct retained-source restore
+entry point applies admission before decoding an uncached source as well.
+
+## Compatibility and failure behavior
+
+The project version, IndexedDB schema, persistent layer identities, original
+raster metadata and copy-on-write history representation are unchanged.
+Valid existing project and recovery images remain readable. Cached recovery
+pixel identities do not bypass image admission for an incoming snapshot.
+
+A rejected file or recovery record never reaches document replacement. The
+current artwork and its Undo/Redo history remain available. Opening announces
+its loading state through the existing live status bar, repeated failures remain
+announceable, and declining discard confirmation reports cancellation. Keyboard
+focus stays on the initiating control. This boundary is separate from the
+project lifecycle work in #776 and does not change sharing,
+model downloads, text placement, viewport behavior or accessibility ownership.
+
+## Verification
+
+Direct tests cover valid headers, malformed/truncated input, encoded-byte and
+dimension limits, legacy retained dimensions, early rejection before image or
+canvas allocation, cached identities and native decoder cleanup. Browser
+regressions exercise actual project import, Recent recovery, retained-original
+roundtrips and preservation of artwork, layer identity and Undo/Redo.
+
+Local verification on Node 24.22.3 / pnpm 12.16.1 passed 2,332 tests in 351 files
+after integration with current main (`ad6ab24`), alongside
+repository lint/format, Astro and strict TypeScript checks, the 100-line module
+gate, generated-runtime parity, and both production builds. The complete
+browser/axe suite passed on Chromium 134.0.6998.35 in standalone, published React
+and externally disconnected local React modes on the prior `119e2d9` integration.
+After `ad6ab24`, the combined temporary-tool, admission and feedback regressions
+pass in those same three modes; the final full hosted matrix is tracked in the PR.
+Six rejected candidates never reached
+native image decoding, and exact pixels, persistent layer keys, active selection
+and both history directions survived each failure. Hosted checks and production
+verification are recorded in [PR #833](https://github.com/workbench-soft/workbench-soft.github.io/pull/833);
+physical-device acceptance and the rest of P10 remain open.
+
+Operation-cache ownership, cooperative scheduling and real
+keyboard/loading/error/cancellation regressions also pass. The compiled
+keyboard test waits for React ownership and arms native file-chooser
+interception before activating the button; trusted Enter and focus assertions
+remain intact. The 375-pixel error layout was visually inspected and has no
+horizontal overflow. No additional motion is introduced.
+See [the reproducible performance measurements](paint-project-raster-performance.md)
+for the measured tradeoffs and final release evidence in the delivery register.

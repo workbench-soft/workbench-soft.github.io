@@ -1,0 +1,53 @@
+.shared-project {
+  position: relative;
+  flex: none;
+  font-size: 12px;
+}
+.shared-project > summary {
+  cursor: pointer;
+  min-height: 36px;
+  padding: 9px 10px;
+  color: var(--gold);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--raised);
+}
+.shared-project-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 150;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 12px 36px #0008;
+  font-size: 13px;
+}
+.shared-project-panel strong {
+  font-size: 15px;
+}
+.shared-project-panel p {
+  margin: 10px 0;
+}
+.shared-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 850px) {
+  header:has(.shared-project) {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 580px) {
+  .shared-project-panel {
+    position: fixed;
+    top: 100px;
+    right: 12px;
+  }
+}

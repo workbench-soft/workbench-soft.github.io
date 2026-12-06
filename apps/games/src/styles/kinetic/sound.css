@@ -1,0 +1,97 @@
+.sound-settings {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #788c9e;
+  border-radius: 12px;
+  background: #17232f;
+}
+.sound-settings legend {
+  padding: 0 6px;
+  color: #edf1f7;
+  font-size: 16px;
+  font-weight: 750;
+}
+.sound-toggle-row,
+.sound-channel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sound-toggle-row button {
+  flex: 1;
+}
+.sound-enabled {
+  min-width: 32px;
+  color: #d7e5f0;
+  font-weight: 700;
+}
+.sound-settings button {
+  min-height: 44px;
+  border-color: #788c9e;
+}
+.sound-channel {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #506779;
+}
+.sound-channel-heading {
+  color: #d7e5f0;
+  font-size: 13px;
+}
+.sound-channel output {
+  flex: none;
+  font-weight: 700;
+}
+#sound-panel input[type='range'] {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  margin: 8px 0;
+  accent-color: #b7f5c4;
+}
+.sound-help {
+  margin: 0;
+  color: #c3d1de;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sound-feedback {
+  margin: 14px 0 10px;
+  padding: 10px;
+  border: 1px solid #506779;
+  border-radius: 8px;
+  background: #213342;
+}
+.sound-feedback output {
+  display: block;
+}
+#sound-status {
+  margin: 0 0 6px;
+  color: #edf1f7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sound-actions {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sound-settings :is(button, input):focus-visible {
+  outline: 3px solid #fff0b3;
+  outline-offset: 3px;
+  scroll-margin-block: 12px;
+}
+@media (forced-colors: active) {
+  .sound-settings,
+  .sound-channel,
+  .sound-feedback,
+  .sound-settings button {
+    border-color: ButtonText;
+  }
+  .sound-settings :is(button, input):focus-visible {
+    outline-color: Highlight;
+  }
+}

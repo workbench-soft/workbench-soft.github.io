@@ -1,9 +1,19 @@
+/** @param {number} zoom */
 function stepFor(zoom) {
   const raw = 70 / zoom;
   const base = 10 ** Math.floor(Math.log10(raw));
   return Math.max(1, base * ([1, 2, 5, 10].find((n) => n * base >= raw) || 10));
 }
 
+/**
+ * @param {HTMLCanvasElement} canvas
+ * @param {number} length
+ * @param {number} origin
+ * @param {number} zoom
+ * @param {number} size
+ * @param {boolean} vertical
+ * @param {number} dpr
+ */
 function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   const width = vertical ? 24 : length;
   const height = vertical ? length : 24;
@@ -12,9 +22,11 @@ function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
   if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
   const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!ctx || ctx.isContextLost?.()) return false;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#201e1b';
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(0, 0, pixelWidth, pixelHeight);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.font = '10px system-ui';
   ctx.fillStyle = '#eee5d5';
   ctx.strokeStyle = '#a49a8a';
@@ -44,14 +56,23 @@ function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
     }
     ctx.stroke();
   }
+  return true;
 }
 
+/** @param {HTMLCanvasElement} canvas @param {boolean} vertical */
 export function createRulerRenderer(canvas, vertical) {
+  /** @type {number[]} */
   let previous = [];
-  return (length, origin, zoom, size, dpr) => {
+  canvas.addEventListener?.('contextrestored', () => { previous = []; });
+  /** @type {(length: number, origin: number, zoom: number, size: number, dpr: number) => void} */
+  const render = (length, origin, zoom, size, dpr) => {
     const next = [length, origin, zoom, size, dpr];
-    if (next.every((value, index) => value === previous[index])) return;
-    drawRuler(canvas, length, origin, zoom, size, vertical, dpr);
-    previous = next;
+    if (!next.every(Number.isFinite) || length < 0 || zoom <= 0 || size < 0 || dpr <= 0) return;
+    const width = Math.round((vertical ? 24 : length) * dpr);
+    const height = Math.round((vertical ? length : 24) * dpr);
+    if (canvas.width === width && canvas.height === height && next.every((value, index) => value === previous[index])) return;
+    if (drawRuler(canvas, length, origin, zoom, size, vertical, dpr)) previous = next;
+    else previous = [];
   };
+  return render;
 }

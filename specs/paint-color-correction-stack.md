@@ -1,0 +1,50 @@
+# Paint P25: ordered, non-destructive layer color adjustments
+
+Status: implementation and acceptance in progress. This feature extends the mandatory
+[Paint delivery specification](../docs/paint-delivery-spec.md), especially P25.6–P25.10.
+
+## User contract
+
+- A raster layer MAY hold an ordered stack of up to eight editable color corrections.
+  Each record MUST have a stable identity, enabled state, validated professional recipe
+  and optional cropped feathered alpha mask. The raster itself MUST NOT be baked.
+- Existing single layer corrections (record versions 1 and 2) MUST remain fully
+  readable and editable; project version 1 without adjustments MUST still load.
+  Project version 2 MAY contain a layer correction version 3 stack.
+- The renderer MUST execute enabled records in stable order, clipping each record
+  to its own mask and preserving source alpha and fully transparent pixels.
+  Disabled records MUST remain editable but have no visible effect.
+- The editor MUST support adding/duplicating, selecting, reordering, toggling,
+  re-editing and removing records with a complete undo/redo transaction per Apply,
+  and retain them in project saves, local recovery and export.
+- New record previews MUST include every preceding enabled record, while Before/After
+  MUST compare the currently edited record alone without hiding existing corrections.
+- A new selection MUST NOT silently overwrite an existing correction. Shared room
+  edits MUST stay gated until an authorized convergent shared schema is ready.
+  Full visible-composition adjustment and profile-dependent output remain separate
+  mandatory P25 acceptance items, not promised by this stack.
+
+## Safety, performance and verification
+
+- Validate record count, unique stable IDs, finite recipe values and masks against
+  document geometry before decoding untrusted projects. Do not load correction code
+  for documents without enabled corrections. Limit preview sources to 512x512 and
+  full-resolution work to 65,536 pixels per tile.
+- Preserve original layer canvases in Undo/Redo, portable projects and recovery.
+  Reject stale targets before commit. Reset/Cancel cannot mutate the original.
+- Tests MUST include stack migration, order, invalid records, alpha/soft masks,
+  disabled behavior, export, Undo/Redo, save/reopen and accessibility of each
+  new user interaction; verify real browser behavior and deployed main after merge.
+- The implementation MUST keep changed TypeScript files under 100 physical lines,
+  add all interface strings in nine languages, and keep generated bundles in sync.
+
+## Editor wiring checkpoint (2026-12-06)
+
+The editor SHOULD expose each stored record through a keyboard-labeled choice.
+It MUST use a new bounded preview containing preceding enabled records and
+MUST prohibit silently discarding an unsaved draft while switching records.
+Add, duplicate, remove and reordering MUST be separate Undo transactions;
+non-neutral recipes MUST remain removable without raster baking. The active
+selection MUST stay blocked for already corrected layers until explicit
+mask-target behavior is specified. Browser evidence MUST include disabled,
+masked, undo/redo and save/reopen cases before marking this work verified.

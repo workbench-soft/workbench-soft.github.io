@@ -43,6 +43,20 @@ describe('Paint resize performance', () => {
     expect(ctx.restore).toHaveBeenCalledOnce();
   });
 
+  it('restores original pixels without recompositing a feathered selection at its starting bounds', () => {
+    const ctx = { save: vi.fn(), restore: vi.fn(), resetTransform: vi.fn(), clearRect: vi.fn(), drawImage: vi.fn() };
+    const mask = { clearRect: vi.fn(), drawImage: vi.fn() };
+    const sourceCanvas = { width: 100, height: 100 };
+    const bounds = { x: 10, y: 20, w: 30, h: 40 };
+    const target = { ...bounds, w: 60 };
+    const stencil = {};
+    previewSelectionResize(ctx, mask, { sourceCanvas, bounds, target, pixels: {}, stencil }, { ...bounds });
+    expect(ctx.clearRect).toHaveBeenCalledWith(8, 18, 64, 44);
+    expect(ctx.drawImage.mock.calls).toEqual([[sourceCanvas, 8, 18, 64, 44, 8, 18, 64, 44]]);
+    expect(mask.drawImage).toHaveBeenCalledWith(stencil, 10, 20, 30, 40);
+    expect(ctx.restore).toHaveBeenCalledOnce();
+  });
+
   it('shares cached bounds across metadata changes and caches empty layers', () => {
     const first = {};
     const second = {};

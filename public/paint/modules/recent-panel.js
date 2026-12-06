@@ -1,21 +1,35 @@
-import { renderRecentList } from './recent-list.js';
-
-// Native dialog supplies modal focus containment, Escape and inert background.
-export function createRecentPanel({ dialog, trigger, close, list, message, load, onOpen, onRemove, onError }) {
+import { createRecentList } from './recent-list.js';
+import { attachRecentDialog } from './recent-dialog.js';
+import { bindNativeRecentPanel } from './native-recent-panel.js';
+// Keep storage refresh and action state separate from native dialog positioning.
+export function createRecentPanel({
+  dialog,
+  trigger,
+  close,
+  list,
+  more,
+  message,
+  recovery,
+  load,
+  onOpen,
+  onRemove,
+  onError,
+}) {
   let request = 0;
   let entries = [];
   let pending = false;
-  const dismiss = () => {
-    if (dialog.open) dialog.close();
-  };
-  function position() {
-    if (!dialog.open) return;
-    const rect = trigger.getBoundingClientRect();
-    const left = Math.max(8, Math.min(rect.left, innerWidth - dialog.offsetWidth - 8));
-    const top = Math.min(rect.bottom + 6, innerHeight - 80);
-    dialog.style.left = left + 'px';
-    dialog.style.top = Math.max(8, top) + 'px';
-    dialog.style.maxHeight = Math.max(64, innerHeight - Math.max(8, top) - 8) + 'px';
+  const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
+  let native = dialog
+    ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
+    : null;
+  function status(text) {
+    view.setMessage(text);
+    native?.status(text);
+  }
+  function busy(value) {
+    pending = value;
+    view.setBusy(value);
+    native?.busy(value);
   }
   async function refresh() {
     const token = ++request;
@@ -23,46 +37,58 @@ export function createRecentPanel({ dialog, trigger, close, list, message, load,
       const result = await load();
       if (token !== request) return entries.length;
       entries = result;
-      renderRecentList(list, entries);
-      message.textContent = entries.length ? '' : 'No other recent projects. Open or create a file to get started.';
+      if (popup.isOpen()) {
+        view.update(entries);
+        if (pending) busy(true);
+      }
+      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
       return entries.length;
     } catch (error) {
-      if (token === request) message.textContent = 'Could not load recent projects.';
+      if (token === request) status('Could not load recent projects. Try opening Recent again.');
       throw error;
     }
   }
-  trigger.onclick = () => {
-    if (dialog.open) return dismiss();
-    dialog.showModal();
-    trigger.setAttribute('aria-expanded', 'true');
-    position();
-    refresh().catch(onError);
-  };
-  close.onclick = dismiss;
-  dialog.addEventListener('close', () => {
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus();
+  const popup = attachRecentDialog({
+    dialog,
+    trigger,
+    close,
+    canDismiss: () => !pending,
+    subscribe: view.rows.subscribe,
+    onShow: () => {
+      view.reset();
+      view.update(entries);
+      status('Loading recent projects…');
+      refresh().catch(onError);
+    },
   });
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const { left, right, top, bottom } = dialog.getBoundingClientRect();
-    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dismiss();
-  });
-  list.addEventListener('click', async (event) => {
-    const button = event.target.closest('button[data-project]');
-    if (!button || pending) return;
-    pending = true;
-    list.setAttribute('aria-busy', 'true');
+  async function runAction(action, id) {
+    if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
+    if (action !== 'open' && action !== 'remove') return;
+    const removing = action === 'remove';
+    busy(true);
+    status(removing ? 'Removing project…' : 'Opening project…');
     try {
-      await (button.dataset.action === 'remove' ? onRemove : onOpen)(button.dataset.project);
-    } catch {
-      onError();
-      message.textContent = 'Could not complete the action.';
+      const success = await (removing ? onRemove : onOpen)(id);
+      if (success && !removing) popup.dismiss();
+      else if (success) status('Recent project removed.');
+      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+    } catch (error) {
+      status(removing ? 'Could not remove this project. Try again.' : error.message || 'Could not open this project.');
     } finally {
-      pending = false;
-      list.removeAttribute('aria-busy');
+      busy(false);
     }
+  }
+  popup.publish(trigger.ownerDocument, view.rows, () => {
+    view.claim();
+    native?.dispose();
+    native = null;
   });
-  window.addEventListener('resize', position);
-  return { refresh, dismiss, has: (id) => entries.some((entry) => entry.id === id) };
+  return {
+    refresh,
+    dismiss: popup.dismiss,
+    isOpen: popup.isOpen,
+    toggle: popup.toggle,
+    subscribeOpen: popup.subscribeOpen,
+    has: (id) => entries.some((entry) => entry.id === id),
+  };
 }

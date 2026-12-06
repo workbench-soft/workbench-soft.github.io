@@ -1,4 +1,4 @@
-// Preserve native text editing while supporting history from tool controls.
+// Generated from src/paint/engine/history-shortcut.ts. Do not edit directly.
 export function historyShortcut(event, editingText = false) {
   if (editingText || event.defaultPrevented || event.isComposing || event.altKey) return null;
   if (!event.ctrlKey && !event.metaKey) return null;

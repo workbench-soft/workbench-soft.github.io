@@ -1,0 +1,64 @@
+#selection-panel,
+#connection-panel {
+  display: contents;
+}
+.part-properties {
+  margin: 8px 0;
+  color: #dce7f1;
+  font-size: 12px;
+}
+.part-properties summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 14px 0;
+}
+.part-properties summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.part-properties dl {
+  margin: 0;
+}
+.part-properties dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.part-properties dd {
+  margin: 0;
+}
+
+#signal-state:not([hidden]) {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+#connect-action,
+#disconnect-action,
+#connection-metrics {
+  display: contents;
+}
+#connect-action > button,
+#disconnect-action > button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+#connection-status:not([hidden]),
+#transmission-warning:not([hidden]) {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+}
+#part-budget-panel {
+  display: contents;
+}
+#campaign-progress {
+  display: block;
+  color: #dce7f1;
+  font-size: 12px;
+  margin: 8px 0;
+}

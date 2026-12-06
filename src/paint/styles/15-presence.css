@@ -1,0 +1,43 @@
+.shared-presence-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.shared-presence-overlay[hidden] {
+  display: none;
+}
+.shared-participants {
+  margin-block: 12px;
+  padding-block: 10px;
+  border-block: 1px solid var(--rule);
+}
+.shared-participants h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.shared-participants ul {
+  display: grid;
+  gap: 8px;
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shared-participants li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shared-participant-color {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+}
+.shared-participants small {
+  margin-left: auto;
+  color: var(--muted);
+}

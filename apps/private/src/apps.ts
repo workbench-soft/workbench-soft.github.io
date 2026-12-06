@@ -1,4 +1,5 @@
 import type { Lang } from '../../../src/i18n/locales.ts';
+import { chatgptAutoContinue } from './apps/chatgpt-auto-continue.ts';
 import { chromeSiteSources } from './apps/chrome-site-sources.ts';
 import { diskReorg } from './apps/disk-reorg.ts';
 import { mp3Upscaler } from './apps/mp3-upscaler.ts';
@@ -13,7 +14,7 @@ export interface PrivateApp {
   repo: string;
   /** Only releases whose tag starts with this count, for a repo that releases several apps. */
   tagPrefix?: string;
-  /** A pattern for the release file to serve. Without one, or with no match, the source zip of the tag goes out. */
+  /** Required release-file pattern. Omit only for apps intentionally installed from source. */
   asset?: string;
   /** One line on what the app does, in each language. */
   about: Record<Lang, string>;
@@ -22,4 +23,12 @@ export interface PrivateApp {
 }
 
 // The apps the page lists, in this order. A new app is one more file in apps/ and one line here.
-export const apps: PrivateApp[] = [sunoDownload, mp3Upscaler, chromeSiteSources, redditDesk, songfactory, diskReorg];
+export const apps: PrivateApp[] = [
+  sunoDownload,
+  chatgptAutoContinue,
+  mp3Upscaler,
+  chromeSiteSources,
+  redditDesk,
+  songfactory,
+  diskReorg,
+];

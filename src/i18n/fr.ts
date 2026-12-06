@@ -884,8 +884,8 @@ const fr: Catalog = {
     },
     games: {
       tagline: 'Des jeux de société pour amis et famille, sans inscription.',
-      lede: 'Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus.',
-      links: ['Tous les jeux', 'Devine le dessin', 'Téléphone dessiné', "Duel d'indices"],
+      lede: 'Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus. Construisez ensemble des réactions en chaîne dans Kinetic Studio.',
+      links: ['Tous les jeux', 'Devine le dessin', 'Téléphone dessiné', "Duel d'indices", 'Kinetic Studio'],
       groups: [
         {
           features: [
@@ -1083,6 +1083,10 @@ const fr: Catalog = {
             [
               'Règles de travail et de code',
               'Chaque session planifie, livre et rend compte de la même façon : une spec d’abord, une PR fusionnée aussitôt et un script pour les étapes laissées à une personne.',
+            ],
+            [
+              'Découverte du contexte',
+              'Une carte des sources et un catalogue de skills aident les agents à charger les règles du bon dépôt. Les chats cloud ont besoin d’un accès aux sources.',
             ],
           ],
         },
@@ -1431,6 +1435,10 @@ const fr: Catalog = {
             ['Règles', 'Les règles que lit chaque agent, et les manques de chaque dépôt.'],
             ['Branches', 'Chaque branche et worktree, à garder, fusionner ou supprimer.'],
             ['Paquets', 'Chaque paquet avec sa dernière version, mis à jour par un agent.'],
+            [
+              'Contexte des agents',
+              'Vérifie les règles et skills du dépôt choisi sans modifier les réglages des agents.',
+            ],
           ],
         },
         {
@@ -1480,7 +1488,10 @@ const fr: Catalog = {
               'Vérifie que chaque dépôt a Checks et Release, et ajoute ceux qui manquent. Une release se construit à côté de Checks et sort une fois qu’ils passent.',
             ],
             ['Renouveler les secrets', 'Renouvelle les secrets de CI et les clés, app par app.'],
-            ['Règles de travail', 'Une spec d’abord, une fusion tout de suite, un test groupé ensuite.'],
+            [
+              'Règles de travail',
+              'L’installateur fournit les règles privées et le catalogue de skills aux agents locaux, dont OpenCode.',
+            ],
             [
               'Passerelle MCP',
               'Un serveur passerelle remplace les serveurs Google Play, GitHub, AdMob, AdSense et Reddit, et une session voit 7 outils au lieu de 238.',
@@ -1489,6 +1500,10 @@ const fr: Catalog = {
             [
               'File des fonctionnalités',
               'Les sessions sur une même app se relaient sur les fichiers partagés, puis une seule version sort.',
+            ],
+            [
+              'Amélioration continue',
+              'Huit tâches ChatGPT horaires couvrent le design et la facilité d’utilisation, l’accessibilité et la localisation, les performances, les builds et la CI, l’architecture, la fiabilité, la sécurité et la qualité.',
             ],
           ],
         },

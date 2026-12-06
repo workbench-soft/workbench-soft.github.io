@@ -1,0 +1,51 @@
+.replay-player {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 20px 0;
+}
+#replay-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 42dvh, 420px);
+  border: 1px solid #71869b;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: grab;
+  background: #111923;
+}
+#replay-canvas:active {
+  cursor: grabbing;
+}
+.replay-controls {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #43596e;
+  border-radius: 12px;
+}
+#replay-timeline {
+  width: 100%;
+  padding: 0;
+  accent-color: #a9f3ba;
+}
+#replay-clock {
+  font-variant-numeric: tabular-nums;
+}
+.replay-part-readout {
+  display: grid;
+  gap: 8px;
+}
+#replay-part-state {
+  line-height: 1.7;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  #replay-dialog *,
+  .inspection-panel *,
+  .replay-launcher * {
+    animation: none;
+    transition: none;
+  }
+}

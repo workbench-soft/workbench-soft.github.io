@@ -38,3 +38,57 @@
 [hidden] {
   display: none !important;
 }
+.paint-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  backdrop-filter: blur(4px);
+  z-index: 100;
+}
+.paint-modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 24px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 24px 100px #000b;
+  z-index: 101;
+}
+.paint-modal-content form,
+.paint-modal-content label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.paint-modal-content input {
+  width: 100%;
+  min-width: 0;
+}
+.paint-modal-content .dialog-actions {
+  display: flex;
+  gap: 8px;
+}
+.paint-modal-content textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  background: var(--raised);
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+}
+.paint-form-error {
+  color: #ffb6a6;
+  font-size: 12px;
+  margin: 0;
+}

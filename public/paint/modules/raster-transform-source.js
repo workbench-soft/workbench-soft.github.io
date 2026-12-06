@@ -1,0 +1,47 @@
+// Generated from src/paint/engine/raster-transform-source.ts. Do not edit directly.
+const identity = [1, 0, 0, 1, 0, 0];
+export function composeAffine(next, previous) {
+  const [a, b, c, d, e, f] = next;
+  const [g, h, i, j, k, l] = previous;
+  return [a * g + c * h, b * g + d * h, a * i + c * j, b * i + d * j, a * k + c * l + e, b * k + d * l + f];
+}
+export function transformedBounds(bounds, matrix) {
+  const [a, b, c, d, e, f] = matrix;
+  const corners = [
+    [bounds.x, bounds.y],
+    [bounds.x + bounds.w, bounds.y],
+    [bounds.x, bounds.y + bounds.h],
+    [bounds.x + bounds.w, bounds.y + bounds.h],
+  ].map(([x, y]) => [a * x + c * y + e, b * x + d * y + f]);
+  const xs = corners.map(([x]) => x);
+  const ys = corners.map(([, y]) => y);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+}
+export function createRasterTransformCache() {
+  const sources = new WeakMap();
+  return {
+    get(canvas, bounds) {
+      return sources.get(canvas) ?? { canvas, bounds, matrix: identity };
+    },
+    remember(canvas, source, delta) {
+      const record = { ...source, matrix: composeAffine(delta, source.matrix) };
+      sources.set(canvas, record);
+      return record;
+    },
+    record(canvas) {
+      return sources.get(canvas);
+    },
+    bounds(canvas) {
+      const source = sources.get(canvas);
+      return source ? transformedBounds(source.bounds, source.matrix) : null;
+    },
+    restore(canvas, source) {
+      sources.set(canvas, source);
+    },
+    retained(canvas) {
+      return sources.get(canvas)?.canvas;
+    },
+  };
+}

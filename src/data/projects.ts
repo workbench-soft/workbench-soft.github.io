@@ -1441,7 +1441,7 @@ export const projects: Project[] = [
     code: 'GAM',
     name: 'Workbench Games',
     tagline: 'Instant party games for friends and family, no sign-up required.',
-    lede: 'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games.',
+    lede: 'Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games. Build chain reactions together in Kinetic Studio.',
     platforms: ['Web'],
     stack: ['Astro', 'Preact', 'Cloudflare Workers', 'Durable Objects'],
     links: [
@@ -1449,6 +1449,7 @@ export const projects: Project[] = [
       { href: 'https://games.workbench-soft.com/games/guess-the-drawing/', label: 'Guess the drawing' },
       { href: 'https://games.workbench-soft.com/games/drawing-telephone/', label: 'Drawing telephone' },
       { href: 'https://games.workbench-soft.com/games/clue-duel/', label: 'Clue duel' },
+      { href: 'https://games.workbench-soft.com/games/kinetic/', label: 'Kinetic Studio' },
     ],
     groups: [
       {
@@ -1764,6 +1765,10 @@ export const projects: Project[] = [
           {
             name: 'Workflow and code rules',
             text: 'Every session plans, ships and reports the same way: a spec first, a PR merged at once, and one script for the steps left to a person.',
+          },
+          {
+            name: 'Context discovery',
+            text: 'A source map and skill index help agents load only the rules for their repository. Cloud chats still need authorized access.',
           },
         ],
       },
@@ -2356,6 +2361,10 @@ export const projects: Project[] = [
           { name: 'Rules', text: 'The rules every agent reads, and the gaps each repo has.' },
           { name: 'Branches', text: 'Each branch and worktree, with keep, merge or delete.' },
           { name: 'Packages', text: 'Each package with its newest version, updated by an agent.' },
+          {
+            name: 'Agent context',
+            text: "Checks the selected repository's rules and skill metadata without changing agent settings.",
+          },
         ],
       },
       {
@@ -2413,13 +2422,20 @@ export const projects: Project[] = [
             text: 'Checks each repo for Checks and Release, and adds the missing ones. A release builds beside Checks and publishes once they pass.',
           },
           { name: 'Rotate secrets', text: 'Renews the CI secrets and keys, app by app.' },
-          { name: 'Workflow rules', text: 'A spec first, a merge right away, a batch test later.' },
+          {
+            name: 'Workflow rules',
+            text: 'The installer shares private rules and a skill index with local coding agents, including OpenCode.',
+          },
           {
             name: 'MCP gateway',
             text: 'One gateway server stands in for the Google Play, GitHub, AdMob, AdSense and Reddit servers, so a session lists 7 tools in place of 238.',
           },
           { name: 'Releases', text: 'A dated release for each green push to main.' },
           { name: 'Feature queue', text: 'Sessions on one app take turns on shared files, and one release follows.' },
+          {
+            name: 'Continuous improvement',
+            text: 'Eight hourly ChatGPT tasks cover design and usability, accessibility and localization, runtime performance, builds and CI, architecture, reliability, security and quality.',
+          },
         ],
       },
     ],

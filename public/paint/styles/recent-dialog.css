@@ -8,6 +8,13 @@
   border-radius: 8px;
   box-shadow: 0 12px 36px #0009;
 }
+#recoveryPanel[data-paint-modal] {
+  transform: none;
+}
+.paint-recent-overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
 #recoveryPanel::backdrop {
   background: transparent;
   backdrop-filter: none;
@@ -65,4 +72,13 @@
 }
 .recent-settings .check {
   min-height: 32px;
+}
+#recentList[aria-busy='true'] button,
+#recoveryPanel button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.65;
+}
+#recentMore {
+  width: 100%;
+  margin-top: 8px;
 }

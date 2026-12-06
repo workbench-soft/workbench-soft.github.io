@@ -1,0 +1,35 @@
+# Kinetic Studio: searchable parts library
+
+The parts library is a Preact component inside the existing Astro workshop.
+Search by part name, identifier, category, material, purpose or curated
+synonym. Search ignores case, accents and punctuation. Select a category or
+enable Available only to hide exhausted parts. Mission-restricted parts
+remain hidden until Show unavailable parts is enabled; revealing them does
+not permit placement or grant stock. Available kinds come first.
+
+Filters are local to the current editor and do not change the shared
+blueprint, selected placement tool or the inventory. The server continues
+to validate all placement requests. The library keeps its keyed controls
+and local filter state when another player changes the inventory.
+
+The editor supplies a derived inventory snapshot, and the adapter skips
+rendering when the snapshot and editing state are unchanged. Canvas, physics,
+3D rendering and WebSocket transport remain independent of Preact.
+
+Favorites and recent parts persist locally. Native About disclosures provide
+purpose and honest material descriptions for touch and keyboard users;
+default dimensions remain visible on each tile. Existing click, keyboard,
+touch and drag-and-drop placement retain their server checks.
+
+The library implements the discovery portion of U02/E01. The placement
+preview adds native angle controls, transformed ghosts and placement at the
+visible scene centre. The expanded browser acceptance covers discovery,
+unavailable inspection, keyed focus/selection,
+stock updates and responsive native controls. Actual-catalogue measurements
+and a clearly labelled synthetic DOM stress fixture inform whether future
+virtualization is needed; a local unit pass is not browser acceptance.
+
+See [W07 U02 library discovery](kinetic-library-discovery.md) for metadata
+provenance, defaults, performance methodology and acceptance requirements.
+See [placement preview](kinetic-placement-preview.md) for placement input,
+confirmation, cancellation and angle behavior.

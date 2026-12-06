@@ -1,0 +1,38 @@
+import { bootstrapFork } from './machine-private-fork.ts';
+import type { MachineRoomSession } from './machine-room-session.ts';
+import { personalCreditResponse } from './machine-credit-http.ts';
+import { membershipResponse } from './machine-member-admission.ts';
+import { admitRoomSocket } from './machine-member-socket.ts';
+import { bootstrapPrivateRoom } from './machine-private-admission.ts';
+import { inviteResponse, joinPrivateRoom } from './machine-private-invite-http.ts';
+import { rosterResponse, revokeResponse } from './machine-private-management.ts';
+import { PrivateInvites } from './machine-private-invites.ts';
+import { privateRoomRoute } from './machine-private-path.ts';
+import type { RoomMembers } from './machine-room-members.ts';
+import type { MachinePeers } from './machine-peers.ts';
+import type { RoomStorage } from './machine-room-storage.ts';
+
+export async function fetchMachineRoom(
+  request: Request,
+  members: RoomMembers,
+  peers: MachinePeers,
+  storage: RoomStorage,
+  sendState: (ws: WebSocket) => void,
+  session: MachineRoomSession,
+): Promise<Response> {
+  const path = new URL(request.url).pathname;
+  if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
+  if (path.startsWith('/games/ws/machine-private/')) {
+    if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
+    if (path.endsWith('/bootstrap')) return bootstrapPrivateRoom(request, members);
+    const route = privateRoomRoute(path);
+    if (!route) return new Response('Not found', { status: 404 });
+    if (route.action === '/roster') return rosterResponse(request, members);
+    if (route.action === '/revoke') return revokeResponse(request, members, (id) => peers.revoke(id));
+    const invites = new PrivateInvites(storage, members);
+    if (route.action === '/invite') return inviteResponse(request, members, invites);
+    if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
+  }
+  if (path.endsWith('/membership')) return membershipResponse(request, members, peers);
+  return admitRoomSocket(request, members, peers, sendState);
+}

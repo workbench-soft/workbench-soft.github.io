@@ -20,7 +20,7 @@ export function fastObjectMask(rgba, w, h, x, y) {
   const ids = groupInk(parts, sample.radius, w, h, x, y);
   if (!ids) return null;
   const band = illustrationBand(parts, ids, sample.radius, w, h);
-  const selectedIds = band ? new Set(band.parts.map((part) => part.id)) : ids;
+  const selectedIds = band ? new Set([...ids, ...band.parts.map((part) => part.id)]) : ids;
   for (let i = 0; i < bits.length; i++) {
     if (!selectedIds.has(labels[i])) bits[i] = 0;
   }

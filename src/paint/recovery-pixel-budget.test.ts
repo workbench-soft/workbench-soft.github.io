@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reserveRecoveryPixels } from '../../public/paint/modules/recovery-pixel-budget.js';
+import { reserveRecoveryPixels } from './engine/recovery-pixel-budget';
 
 describe('Recovery pixel budget', () => {
   it('checks the aggregate across snapshots before allocating the next canvas', () => {

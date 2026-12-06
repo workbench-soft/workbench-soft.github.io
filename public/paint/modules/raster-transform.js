@@ -1,5 +1,4 @@
-// Draw from the immutable gesture source. For translation, only sample the
-// original object footprint, with transparent padding for interpolation.
+// Generated from src/paint/engine/raster-transform.ts. Do not edit directly.
 export function drawRasterTransform(ctx, source, matrix, region, footprint) {
   ctx.save();
   try {
@@ -18,7 +17,6 @@ export function drawRasterTransform(ctx, source, matrix, region, footprint) {
     ctx.restore();
   }
 }
-
 export function sourceCrop(bounds, width, height) {
   const x = Math.max(0, Math.floor(bounds.x) - 2);
   const y = Math.max(0, Math.floor(bounds.y) - 2);

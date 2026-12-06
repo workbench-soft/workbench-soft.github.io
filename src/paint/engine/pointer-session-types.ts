@@ -1,0 +1,26 @@
+export type SessionPointer = { pointerId: number; pointerType: string };
+export type SessionGesture = { pointerId?: number; kind: string };
+type Touches = { size: number; has(id: number): boolean; keys(): Iterable<number>; clear(): void };
+export type PointerSessionPorts<E extends SessionPointer> = {
+  state(): { loading: boolean; gesture: SessionGesture | null };
+  touches: Touches;
+  beginNavigation(event: E, cancel: () => void): 'draw' | 'defer' | 'navigate';
+  moveNavigation(event: E): boolean;
+  endNavigation(event: E, cancel: boolean): boolean;
+  resetNavigation(): void;
+  cancelGesture(pointerId: number): void;
+  capture(pointerId: number): void;
+  releaseCapture(pointerId: number): void;
+  clearPointer(): void;
+  clearHover(): void;
+  refreshNavigation(): void;
+  resize(): void;
+  start(event: E): void;
+  modifiers(event: E): void;
+  syncModifiers(event: E): void;
+  move(event: E): void;
+  track(event: E): void;
+  queue(event: E): void;
+  finish(event: E, cancel: boolean): void;
+  stopMotion(): void;
+};

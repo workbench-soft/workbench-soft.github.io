@@ -1,8 +1,16 @@
 import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
+import { trackSignalSensors } from './machine-sensor-contacts.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { signalState, hasSignal } from './machine-signal-graph.ts';
+import { signalReadRecorder } from './machine-signal-evidence.ts';
+import { statefulEvaluator } from './machine-stateful-signals.ts';
+import { isStatefulSignal } from './machine-stateful-kinds.ts';
+import { setResetEvaluator } from './machine-set-reset.ts';
+import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
+import { samplePulseButton } from './machine-button-pulse.ts';
+import { registerSignalInspection } from './machine-signal-inspection.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
 export function isPowered(items: Body[], model: Body) {
@@ -12,35 +20,37 @@ export function isPowered(items: Body[], model: Body) {
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].signal)) return () => {};
   const { active, provenance, history } = signalState(items);
-  const byBody = new Map(entries.map(({ model, body }) => [body, model]));
   const nodes = orderedSignalNodes(entries, links);
+  const observeReads = signalReadRecorder(items, nodes);
+  const evaluateLatch = setResetEvaluator();
+  const registers = tickRegisters(nodes);
   const pending = new Map<string, number>();
+  const evaluateStateful = statefulEvaluator();
   let tick = 0;
-  world.on('begin-contact', (contact) => {
-    const a = byBody.get(contact.getFixtureA().getBody());
-    const b = byBody.get(contact.getFixtureB().getBody());
-    if (!a || !b) return;
-    const sensor =
-      PARTS[a.kind].signal === 'sensor' && !PARTS[b.kind].fixed
-        ? a
-        : PARTS[b.kind].signal === 'sensor' && !PARTS[a.kind].fixed
-          ? b
-          : undefined;
-    if (sensor) {
-      active.add(sensor.id);
-      history.add(sensor.id);
-    }
-  });
+  registerSignalInspection(items, () => ({ tick, pending }));
+  trackSignalSensors(world, entries, active, history);
   return () => {
     tick++;
     for (const node of nodes) {
-      const { model, body } = node.entry;
+      const { model, body, axle } = node.entry;
       const id = model.id;
-      const sources = activeInputs(node, active);
+      if (node.kind !== 'register') observeReads(id, active);
+      const sources =
+        node.kind === 'button'
+          ? samplePulseButton(items, id)
+            ? []
+            : undefined
+          : node.kind === 'register'
+            ? registers.output(id)
+            : node.kind === 'setReset'
+              ? evaluateLatch(node, active)
+              : isStatefulSignal(node.kind)
+                ? evaluateStateful(node.kind, id, node.inputs, active, tick)
+                : activeInputs(node, active);
       let on = !!sources;
       if (node.kind === 'timer') {
         if (!sources) pending.delete(id);
-        else if (!pending.has(id)) pending.set(id, tick + 21);
+        else if (!pending.has(id)) pending.set(id, tick + (model.delayTicks ?? PARTS[model.kind].timerTicks ?? 21));
         on = !!sources && tick >= pending.get(id)!;
       }
       if (on && sources) provenance.set(id, sources);
@@ -50,8 +60,13 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         active.add(id);
         history.add(id);
       } else active.delete(id);
+      if (axle && PARTS[model.kind].drive !== undefined) {
+        axle.enableMotor(on);
+        body.setAwake(true);
+      }
       const speed = PARTS[model.kind].motor;
       if (speed !== undefined) body.setAngularVelocity(on ? speed : 0);
     }
+    registers.sample(active, observeReads);
   };
 }

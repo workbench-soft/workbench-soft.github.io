@@ -1,0 +1,28 @@
+import { installFileToolbar } from './mount-file-toolbar';
+import { installViewportControls } from './mount-viewport-controls';
+import { installSidebar } from './mount-sidebar';
+import { installToolPalette } from './mount-tool-palette';
+import { installEditorDialogs } from './mount-editor-dialogs';
+import { installExportDialog } from './mount-export-dialog';
+import { installUpscaleDialog } from './mount-upscale-dialog';
+import { installRecentDialog } from './mount-recent-dialog';
+import { installInpaintDialog } from './mount-inpaint-dialog';
+import { installSharedRooms } from '../collaboration/install-shared-rooms';
+
+const installed = new WeakSet<Document>();
+
+// Shared startup for the public and local compiled shell; individual Radix roots remain stable.
+export function installPaintEditor() {
+  if (installed.has(document)) return;
+  installed.add(document);
+  installSharedRooms(document);
+  installInpaintDialog();
+  installRecentDialog();
+  installUpscaleDialog();
+  installExportDialog();
+  installEditorDialogs();
+  installToolPalette();
+  installSidebar();
+  installFileToolbar();
+  installViewportControls();
+}

@@ -1,7 +1,10 @@
+// Generated from src/paint/engine/pixel-bounds.ts. Do not edit directly.
 export function pixelBounds(canvas) {
   const w = canvas.width,
-    h = canvas.height,
-    data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+    h = canvas.height;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D context is unavailable.');
+  const data = context.getImageData(0, 0, w, h).data;
   let left = w,
     right = -1,
     top = h,
@@ -16,7 +19,6 @@ export function pixelBounds(canvas) {
     }
   return right < left ? null : { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
 }
-
 export function createLayerBoundsCache(read = pixelBounds) {
   const cache = new WeakMap();
   return {

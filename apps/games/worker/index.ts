@@ -1,6 +1,8 @@
 import { BASE } from '../src/shared/paths.ts';
 import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
+import { routePrivateRoom } from './machine-private-router.ts';
+import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -10,12 +12,21 @@ const ROOM_PATH = new RegExp(`^${BASE}/(ws|r)/([A-Za-z0-9]+)/?$`);
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
-    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})\/?$/);
+    if (url.pathname.startsWith('/games/ws/machine-private/')) {
+      const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
+      return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
+    }
+
+    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/)?$/);
     if (machine) {
-      if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+      const http = machine[2] === '/membership' || machine[2] === '/credits';
+      if (!http && request.headers.get('Upgrade') !== 'websocket') {
+        return new Response('Expected a WebSocket', { status: 426 });
+      }
       if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
       const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
       return binding.get(binding.idFromName(machine[1])).fetch(request);

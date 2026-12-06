@@ -1,80 +1,89 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { AxeBuilder } from '@axe-core/playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
+import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
+import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
+import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { circuitSmoke } from './kinetic-circuit-smoke.ts';
 import { transmissionSmoke } from './kinetic-transmission-smoke.ts';
+import { precisionSmoke } from './kinetic-precision-smoke.ts';
 import { inverterSmoke } from './kinetic-inverter-smoke.ts';
+import { initialPlacementSmoke } from './kinetic-placement-smoke.ts';
+import { selectionSmoke } from './kinetic-selection-smoke.ts';
+import { keyboardSmoke } from './kinetic-keyboard-smoke.ts';
+import { toolbarSmoke } from './kinetic-toolbar-smoke.ts';
+import { editorSmoke } from './kinetic-editor-smoke.ts';
+import { resumeSmoke } from './kinetic-resume-smoke.ts';
+import { loadSmoke } from './kinetic-load-smoke.ts';
+import { campaignSmoke } from './kinetic-campaign-smoke.ts';
+import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
+import { winchSmoke } from './kinetic-winch-smoke.ts';
+import { weldSmoke } from './kinetic-weld-smoke.ts';
+import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
+import { v2Smoke } from './kinetic-v2-smoke.ts';
+import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
+import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
+import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
+import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
+import { runSharedPhaseSmoke } from './kinetic-run-shared-phase-smoke.ts';
+import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
+import { audioSmoke } from './kinetic-audio-smoke.ts';
+import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();
   const b = await mobile.newPage();
+  const hintRequests: string[] = [];
+  a.on('request', (request) => {
+    if (new URL(request.url()).pathname === CAMPAIGN_HINT_PATH) hintRequests.push(request.url());
+  });
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await dismissFirstVisitTutorial(a);
+  await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
+  await traceReplaySmoke(a);
+  await runControlSmoke(a);
+  await placementPreviewSmoke(a);
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
-  await a.locator('[data-kind="hamster"]').click();
-  await a.locator('#place-center').click();
-  await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
-  await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
-  assert.equal(await a.locator('[data-kind="hamster"]').isDisabled(), true);
-  assert.equal(await b.locator('[data-kind="ball"]').isVisible(), false);
-  const partId = await a.locator('#part-picker').inputValue();
-  assert.ok(partId, 'Keyboard placement selects the new object');
-  const x = Number(await a.locator('#pos-x').textContent());
-  await a.locator('#move-right').click();
-  await a.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x + 10);
-  await b.locator('#part-picker').selectOption(partId);
-  assert.equal(Number(await b.locator('#pos-x').textContent()), x + 10);
-  await a.locator('#play').click();
-  await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
-  await b.locator('#pause').click();
-  await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
-  await a.locator('#reset').click();
-  await a.locator('#orbit').click();
-  await a.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
-  await a.locator('#orbit').click();
-  await a.locator('canvas.kinetic-3d').waitFor({ state: 'hidden' });
+  const partId = await initialPlacementSmoke(a, b);
+  await selectionSmoke(a, b, partId);
+  await runSharedPhaseSmoke(a, b);
+  await toolbarSmoke(a, b);
+  await editorSmoke(a, b);
+  await arrangeSmoke(a);
   await circuitSmoke(a, b);
   await transmissionSmoke(a, b);
   await inverterSmoke(a, b);
-  const idleFrames = await a.evaluate(async () => {
-    let count = 0;
-    const original = window.requestAnimationFrame;
-    window.requestAnimationFrame = (callback) => {
-      count++;
-      return original.call(window, callback);
-    };
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      return count;
-    } finally {
-      window.requestAnimationFrame = original;
-    }
-  });
-  assert.ok(idleFrames <= 2, 'Idle editor does not schedule continuous frames: ' + idleFrames);
-  for (const page of [a, b]) {
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    assert.deepEqual(
-      results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
-      [],
-    );
-    assert.ok(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      'No page-level horizontal overflow',
-    );
-  }
+  await precisionSmoke(a, b);
+  await weldSmoke(a, b);
+  await v2Smoke(a, b);
+  await manualSwitchSmoke(a, b);
+  await pneumaticSmoke(a, b);
+  await pulseButtonSmoke(a, b);
+  await winchSmoke(a, b);
+  await frictionClutchSmoke(a, b);
+  await campaignSmoke(a, b, hintRequests);
+  await idleFrameSmoke(a);
+  await accessibilitySmoke([a, b]);
+  await loadSmoke(a);
+  await resumeSmoke(a);
+  await offlineProjectSmoke(a);
+  await offlineProjectSmoke(b);
+  await audioSmoke(browser, origin);
   assert.deepEqual(errors, []);
-  console.log(
-    'Kinetic browser smoke passed: two clients, keyboard editing, run/pause, GPU orbit, responsive layout and axe.',
-  );
+  console.log('Kinetic browser smoke passed: collaboration, editing, simulation, orbit, accessibility and resume.');
 } finally {
   await browser.close();
 }

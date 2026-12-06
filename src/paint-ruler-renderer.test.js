@@ -6,6 +6,7 @@ function fixture() {
   let height = 0;
   let allocations = 0;
   let paints = 0;
+  let restored = () => {};
   const noop = () => {};
   const context = {
     setTransform: noop,
@@ -36,8 +37,11 @@ function fixture() {
       allocations++;
     },
     getContext: () => context,
+    addEventListener: (name, callback) => {
+      if (name === 'contextrestored') restored = callback;
+    },
   };
-  return { canvas, counts: () => ({ width, height, allocations, paints }) };
+  return { canvas, counts: () => ({ width, height, allocations, paints }), restore: () => restored() };
 }
 
 describe('Paint ruler rendering', () => {
@@ -58,5 +62,15 @@ describe('Paint ruler rendering', () => {
     draw(600, 20, 1, 1000, 2);
     draw(700, 20, 1, 1000, 2);
     expect(counts()).toEqual({ width: 48, height: 1400, allocations: 5, paints: 3 });
+  });
+  it('repaints a restored context or externally resized buffer', () => {
+    const { canvas, counts, restore } = fixture();
+    const draw = createRulerRenderer(canvas, false);
+    draw(800, 0, 1, 1000, 1);
+    restore();
+    draw(800, 0, 1, 1000, 1);
+    canvas.width = 20;
+    draw(800, 0, 1, 1000, 1);
+    expect(counts()).toEqual({ width: 800, height: 24, allocations: 4, paints: 3 });
   });
 });

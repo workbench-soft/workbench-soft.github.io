@@ -1,0 +1,33 @@
+{
+  "measuredAt": "2026-12-04T19:17:21.634Z",
+  "sourceCommit": "caa77fa6ec9e2280eb871984cc8f316642cc0aa1",
+  "publishedEquivalentCommit": "73d63c936025f0e5b6c4b2877a523cff399b01c5",
+  "sourceTree": "f2accc0cc81e820e1a530213eb19c01c9ca09c9d",
+  "baselineRef": "ad6ab24ee3db9ebd03d865f93b1f914404b51271",
+  "bundle": {
+    "before": {
+      "bytes": 241129,
+      "gzipBytes": 83543,
+      "sha256": "4f38fe1773782c93d0b8255162d883da84c5509bfa769035def734a7928aa324"
+    },
+    "after": {
+      "bytes": 244226,
+      "gzipBytes": 84635,
+      "sha256": "cd7baab203d08bf5d1cff2cb85ba45f22f743ce39d85c865925a3e45bbab4ea8"
+    }
+  },
+  "admissionBenchmarkSource": "62c48b28d3dbeb43a7356058d6d13d1de1b07d17",
+  "moduleSha256": {
+    "public/paint/modules/project-decode.js": "39ae7cc9590e205f5a933050104daa78324a05c202a09a0836ebf2a5e04eb2c6",
+    "public/paint/modules/project-history-loader.js": "e9ff48540eeee6ee95f33034aa28d5d5877c265b89d1c636d42bf11db5addeb5",
+    "public/paint/modules/project-layer-decoder.js": "a00b9d1651b4154682e995061bc9f961572b6fd3dad0a8cfd61c2954ac338e09",
+    "public/paint/modules/project-raster-admission.js": "6b8e62d5eb3a6fff47c68d77c1f51aae7911aea7eb8f48d673f2ac752493feb5",
+    "public/paint/modules/project-raster-cache.js": "69676774bd80a1e60ee83a18754d6ec6d6517a74927380a1f83c0abb926e0cc2",
+    "public/paint/modules/project-raster-envelope.js": "a8be12d28fc1bc6384c9ea043b876e34f87eed555cde6b3b247e958f614914e1",
+    "public/paint/modules/raster-transform-storage.js": "f653af18b7603bd93422951401301ad91c1defa350a37484eab2ad405b588020"
+  },
+  "admissionModulesUnchanged": true,
+  "limits": [
+    "Bundle comparison after merging temporary-tool focus/access recovery. Admission timings remain pinned to the archived benchmark source; every admission module hash matches this integration."
+  ]
+}

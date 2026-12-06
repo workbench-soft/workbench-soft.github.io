@@ -1,0 +1,66 @@
+import type { Kind } from '../shared/machine.ts';
+
+// These base parts predate catalogue detail strings. Describe their implemented physical behavior.
+export const basePurposes: Partial<Record<Kind, string>> = {
+  ball: 'A loose brass sphere that rolls, falls and pushes other objects.',
+  crate: 'A loose wooden box that falls, stacks and pushes other objects.',
+  domino: 'An upright tile that can topple into the next object.',
+  beam: 'A fixed platform that supports loads and bridges gaps.',
+  ramp: 'Place at an angle to guide rolling loads down a slope.',
+  bumper: 'A fixed surface that makes colliding loads bounce back.',
+  wheel: 'A powered wheel that turns about its fixed axle to move nearby loads.',
+  paddle: 'A powered arm that rotates about its fixed axle to sweep loads along.',
+  marble: 'A small glass sphere that rolls and falls through a machine.',
+  steel: 'A dense rolling load affected by fields that target steel.',
+  rubber: 'A light, bouncy rubber sphere that rebounds after a collision.',
+  bowling: 'A large, heavy sphere that rolls and pushes other loads.',
+  cork: 'A light cork sphere that rolls and falls.',
+  weight: 'A dense iron load affected by fields that target iron.',
+  brick: 'A heavy rectangular load that falls, stacks and pushes other objects.',
+  block: 'A light foam block that falls and can be moved by other loads.',
+  dominoTall: 'A tall upright tile that can topple into the next object.',
+  dominoHeavy: 'A dense upright tile that can topple and push other loads.',
+  rail: 'A fixed steel track that supports and guides moving loads.',
+  timber: 'A fixed wooden track with more grip than the steel rail.',
+  grip: 'A fixed track with high friction to resist sliding.',
+  ice: 'A fixed track with very low friction for easy sliding.',
+  shortBeam: 'A short fixed platform that supports loads across a small gap.',
+  longBeam: 'A long fixed platform that supports loads across a wider gap.',
+  wall: 'A tall fixed barrier that blocks and redirects moving loads.',
+  peg: 'A small fixed steel obstacle that redirects moving loads.',
+  post: 'A fixed rubber obstacle that makes moving loads rebound.',
+  trampoline: 'A wide fixed surface that makes colliding loads bounce.',
+  cushion: 'A fixed surface with very little rebound to soften a collision.',
+  hamster: 'A powered wheel that rotates about its fixed axle to move loads.',
+  reverseWheel: 'A powered wheel that turns opposite to the Motor wheel.',
+  fastWheel: 'A small powered roller that turns faster than the Motor wheel.',
+  slowWheel: 'A large powered roller that turns slower than the Motor wheel.',
+  reverseArm: 'A powered arm that turns opposite to the Motor arm.',
+  longArm: 'A long powered arm that turns slowly and sweeps a wider area.',
+  spinner: 'A short powered arm that spins quickly about its fixed axle.',
+};
+
+// Material names are supported by the actual catalogue names, never inferred from icon colors or density.
+export const knownMaterials: Partial<Record<Kind, string>> = {
+  ball: 'Brass',
+  crate: 'Wood',
+  marble: 'Glass',
+  steel: 'Steel',
+  rubber: 'Rubber',
+  cork: 'Cork',
+  weight: 'Iron',
+  brick: 'Brick',
+  block: 'Foam',
+  rail: 'Steel',
+  timber: 'Wood',
+  ice: 'Ice',
+  peg: 'Steel',
+  post: 'Rubber',
+};
+
+export const materialTerms: Record<string, string> = {
+  Wood: 'wood wooden timber lumber',
+  Brass: 'brass metal',
+  Steel: 'steel metal ferrous',
+  Iron: 'iron metal ferrous',
+};

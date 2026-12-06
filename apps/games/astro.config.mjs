@@ -41,7 +41,12 @@ export default defineConfig({
   ],
   vite: {
     plugins: [roomLinks],
-    // The rooms run in `wrangler dev` on port 8787.
-    server: { proxy: { [`${BASE}/ws`]: { target: 'ws://localhost:8787', ws: true } } },
+    // Rooms and requested final hints run in `wrangler dev` on port 8787.
+    server: {
+      proxy: {
+        [`${BASE}/ws`]: { target: 'ws://localhost:8787', ws: true },
+        '/api/kinetic/campaign-hint': { target: 'http://localhost:8787' },
+      },
+    },
   },
 });

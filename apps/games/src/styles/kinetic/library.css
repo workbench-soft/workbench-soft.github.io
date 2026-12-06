@@ -1,7 +1,6 @@
 main {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 225px;
   min-height: 0;
+  min-width: 0;
 }
 aside {
   background: #1a2430;
@@ -34,7 +33,7 @@ p {
 }
 .parts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 .part {
@@ -59,7 +58,42 @@ p {
   margin-top: 22px;
 }
 .connect button,
-.inspector > button {
+.inspector > button,
+#place-panel > button,
+#edit-panel > button,
+#connection-panel > button {
   width: 100%;
   margin-top: 8px;
+}
+
+.part[hidden] {
+  display: none;
+}
+.library-filter {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.library-filter input[type='search'],
+.library-filter select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: #263544;
+  border: 1px solid #70879c;
+  border-radius: 8px;
+  padding: 6px;
+}
+.library-filter input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+.available-filter {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
 }

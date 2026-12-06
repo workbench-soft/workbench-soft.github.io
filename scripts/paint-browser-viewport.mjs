@@ -14,6 +14,8 @@ async function scroll(page) {
 export async function verifyViewportMotion(browser, url) {
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(url);
       await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
@@ -35,6 +37,7 @@ export async function verifyViewportMotion(browser, url) {
       }, before + 40);
       assert.equal(await raster.getAttribute('style'), original, 'panning does not resize the raster');
       assert.equal(await pixels(), beforePixels, 'panning never modifies document pixels');
+      assert.deepEqual(errors, [], 'No viewport runtime errors');
     } finally {
       await page.close();
     }
