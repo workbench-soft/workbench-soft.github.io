@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Kinetic release verification** checks deployed build identity, compiled assets
+  and disposable room transport after publishing, without relying on the browser
+  for raw socket diagnostics.
+
 - **Paint editable text** validates placement through a typed command and only reports success for an accepted layer transaction.
 
 - **Paint viewport** reuses high-DPI ruler buffers and avoids redundant manual-guide writes while retaining keyboard and reduced-motion navigation.

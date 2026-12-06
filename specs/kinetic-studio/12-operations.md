@@ -40,7 +40,7 @@ This confirms cumulative deployment, not a current production health check.
   accounts under WAN or sustained heavy production load.
 - Current main implements sustained-overload pausing in RunTimebase and
   stopFinishedRun. #610 still needs its integration evidence reconciled.
-  #739 frame ACK window and #742 heavy socket soak remain open.
+  #739 frame ACK window is merged; #742 heavy socket soak remains open.
 - Current production smoke on #853 (47577557460) and the deployed
   library profile (47577557507) record HTTP 500 membership responses.
   Treat live acceptance as blocked; the underlying cause is not verified.
@@ -61,7 +61,7 @@ That is a quota arithmetic ceiling, not a concurrency recommendation.
 Other games, storage, join/edit traffic and non-hibernating idle time
 reduce the available capacity.
 
-If the negotiated ACK proposal #739 ships, 15 frames/s and one ACK per
+With the negotiated ACK protocol in #739, 15 frames/s and one ACK per
 four frames give 3.75 incoming messages/s per active client. Cloudflare
 applies a 20:1 billing ratio to incoming WebSocket messages. At 12 clients
 this is approximately 8,100 metered requests per room-hour from ACKs
@@ -107,7 +107,7 @@ measuring runtime CPU and eviction/recovery.
 
 ## Remaining acceptance
 
-- Run open PR checks and merge only green, compatible changes.
+- Merge coherent compatible changes with the SHA guard; verify main checks and release gates afterward.
 - Verify actual latest cumulative deployment, live smoke and logs.
 - Measure 1/4/12 distinct clients across 0/30/100/240 parts including
   heavy links, fields and signals, full-duration run and reconnect storm.
@@ -118,3 +118,14 @@ measuring runtime CPU and eviction/recovery.
   retention, dashboard and rollback rehearsal with account access.
 - Verify dependencies W02/W09 and recovery acceptance #403/#408 before
   closing #379. Do not use local smoke as proof of production SLOs.
+
+### W01/Q02 — release transport smoke
+
+The local Worker browser workflow and the Games deployment both run the bounded
+Node smoke. It checks the HTML and a same-origin compiled JavaScript asset, opens
+two disposable public sockets, exercises sandbox/play/frame/pause/reconnect/reset,
+and closes every socket. Production must report the build commit in `release.json`
+before and after the smoke. This isolates raw transport failures without claiming
+membership, full browser, private-room, WAN or production SLO acceptance. The
+existing production browser membership checks remain necessary; HTTP 500 evidence
+is unresolved until a real successful run.

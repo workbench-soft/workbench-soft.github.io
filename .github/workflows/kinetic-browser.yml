@@ -13,6 +13,20 @@ on:
       - 'apps/games/package.json'
       - 'apps/games/pnpm-lock.yaml'
       - '.github/workflows/kinetic-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-*.ts'
+      - 'apps/games/src/shared/machine*'
+      - 'apps/games/src/pages/kinetic.astro'
+      - 'apps/games/src/styles/kinetic.css'
+      - 'apps/games/worker/**'
+      - 'apps/games/package.json'
+      - 'apps/games/pnpm-lock.yaml'
+      - '.github/workflows/kinetic-browser.yml'
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:
@@ -21,7 +35,7 @@ concurrency:
 
 jobs:
   browser:
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 12
     defaults:
@@ -48,6 +62,7 @@ jobs:
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-production-smoke.ts
           mise x -- pnpm test:kinetic-browser
       - name: Upload campaign screenshots
         if: always()

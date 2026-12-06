@@ -112,6 +112,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: mise x -- pnpm exec wrangler deploy
+      - name: Verify deployed Kinetic HTTP and room transport
+        working-directory: apps/games
+        env:
+          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+          KINETIC_EXPECTED_COMMIT: ${{ github.sha }}
+        run: mise x -- node scripts/kinetic-production-smoke.ts
       # Off: the games have their own host, and the apex of workbench-soft.com stays on GitHub Pages.
       - name: Install the edge
         if: vars.EDGE_ENABLED == 'true'
