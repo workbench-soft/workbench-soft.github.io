@@ -13,6 +13,9 @@ it('ships the optional correction renderer as one bounded local module, outside 
   expect(renderer.imports).toEqual([]);
   expect(renderer.inputs).toContain('src/paint/engine/color-correction-raster.ts');
   expect(renderer.inputs).toContain('src/paint/engine/color-correction-advanced-render.ts');
+  expect(renderer.inputs).toContain('src/paint/engine/color-correction-mask-preview.ts');
+  expect(renderer.inputs).toContain('src/paint/engine/color-correction-stack-ops.ts');
+  expect(editor.inputs).not.toContain('src/paint/engine/color-correction-mask-preview.ts');
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-layer-render.ts');
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-raster.ts');
   expect(gzipSync(renderer.code).byteLength).toBeLessThan(12_000);

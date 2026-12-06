@@ -1,11 +1,6 @@
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
 import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
 import { layerCorrectionChanged } from '../engine/color-correction-layer.js';
-import {
-  upsertCorrectionRecord,
-  removeCorrectionRecord,
-  reorderCorrectionRecord,
-} from '../engine/color-correction-stack-ops.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
@@ -68,16 +63,26 @@ export async function applyLayerColorCorrection(
   enabled: boolean,
 ) {
   target.assertCurrent();
-  const next = upsertCorrectionRecord(target.layer.colorCorrection, target.index, settings, enabled, target.mask);
+  await loadCorrectionRenderer();
+  target.assertCurrent();
+  const next = currentCorrectionRenderer().upsertCorrectionRecord(
+    target.layer.colorCorrection, target.index, settings, enabled, target.mask,
+  );
   return commitCorrection(target, next);
 }
 
 export async function removeLayerColorCorrection(target: Target) {
   target.assertCurrent();
-  return commitCorrection(target, removeCorrectionRecord(target.layer.colorCorrection, target.index));
+  await loadCorrectionRenderer();
+  target.assertCurrent();
+  const next = currentCorrectionRenderer().removeCorrectionRecord(target.layer.colorCorrection, target.index);
+  return commitCorrection(target, next);
 }
 
 export async function reorderLayerColorCorrection(target: Target, direction: -1 | 1) {
   target.assertCurrent();
-  return commitCorrection(target, reorderCorrectionRecord(target.layer.colorCorrection, target.index, direction));
+  await loadCorrectionRenderer();
+  target.assertCurrent();
+  const next = currentCorrectionRenderer().reorderCorrectionRecord(target.layer.colorCorrection, target.index, direction);
+  return commitCorrection(target, next);
 }
