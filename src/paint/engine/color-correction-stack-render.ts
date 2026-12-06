@@ -11,7 +11,7 @@ function renderRecords(
   source: Uint8ClampedArray,
   records: readonly CorrectionRecord[],
   coverage: (mask: CorrectionMask) => Uint8Array,
-  output = new Uint8ClampedArray(source.length),
+  output: Uint8ClampedArray<ArrayBuffer> = new Uint8ClampedArray(source.length),
 ) {
   const enabled = records.filter((record) => record.enabled);
   if (!enabled.length) {
@@ -34,7 +34,7 @@ export function renderCorrectionRecordTile(
   source: Uint8ClampedArray,
   records: readonly CorrectionRecord[],
   region: Region,
-  output?: Uint8ClampedArray,
+  output?: Uint8ClampedArray<ArrayBuffer>,
 ) {
   return renderRecords(source, records, (mask) => correctionMaskTile(mask, region), output);
 }
@@ -52,6 +52,7 @@ export function renderCorrectionRecordPreview(
     preview.height < 1 ||
     preview.width * preview.height > 512 * 512 ||
     source.length !== preview.width * preview.height * 4
-  ) throw new RangeError('Invalid color correction preview.');
+  )
+    throw new RangeError('Invalid color correction preview.');
   return renderRecords(source, records, (mask) => correctionMaskPreview(mask, image, preview));
 }

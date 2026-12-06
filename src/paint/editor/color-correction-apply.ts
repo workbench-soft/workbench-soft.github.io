@@ -1,5 +1,6 @@
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types.js';
-import { createLayerCorrection, layerCorrectionChanged } from '../engine/color-correction-layer.js';
+import { layerCorrectionChanged } from '../engine/color-correction-layer.js';
+import { correctionRecords, upsertCorrectionRecord } from '../engine/color-correction-stack-ops.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
@@ -35,7 +36,8 @@ export async function applyLayerColorCorrection(
   enabled: boolean,
 ) {
   target.assertCurrent();
-  const correction = createLayerCorrection(settings, enabled, target.mask);
+  const records = correctionRecords(target.layer.colorCorrection);
+  const correction = upsertCorrectionRecord(target.layer.colorCorrection, Math.max(0, records.length - 1), settings, enabled, target.mask);
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
   await loadCorrectionRenderer();
   target.assertCurrent();

@@ -8,7 +8,8 @@ import type { CorrectionMask } from './color-correction-mask.js';
 
 type BasicLayerCorrection = { version: 1; enabled: boolean; recipe: AdvancedCorrectionSettings };
 type MaskedLayerCorrection = { version: 2; enabled: boolean; recipe: AdvancedCorrectionSettings; mask: CorrectionMask };
-export type LayerColorCorrection = BasicLayerCorrection | MaskedLayerCorrection | CorrectionStack;
+export type SingleLayerCorrection = BasicLayerCorrection | MaskedLayerCorrection;
+export type LayerColorCorrection = SingleLayerCorrection | CorrectionStack;
 export type CorrectableLayer = { colorCorrection?: LayerColorCorrection };
 
 export function validateLayerCorrection(
@@ -32,7 +33,7 @@ export function createLayerCorrection(
   recipe: CorrectionRecipe,
   enabled: boolean,
   mask?: CorrectionMask,
-): LayerColorCorrection | undefined {
+): SingleLayerCorrection | undefined {
   const validated = upgradeCorrection(recipe);
   if (sameRecipe(defaultAdvancedCorrection(), validated)) return undefined;
   if (typeof enabled !== 'boolean') throw new TypeError('Unsupported layer correction.');
@@ -47,14 +48,17 @@ export function layerCorrectionChanged(
 ) {
   if (!before || !after) return before !== after;
   if (before.version !== after.version) return true;
-  if (before.version === 3 && after.version === 3) return JSON.stringify(before.records) !== JSON.stringify(after.records);
+  if (before.version === 3 && after.version === 3)
+    return JSON.stringify(before.records) !== JSON.stringify(after.records);
   if (before.version === 3 || after.version === 3) return true;
   if (before.enabled !== after.enabled || !sameRecipe(before.recipe, after.recipe)) return true;
   if (before.version === 1 || after.version === 1) return false;
-  return before.mask.data !== after.mask.data ||
+  return (
+    before.mask.data !== after.mask.data ||
     ['x', 'y', 'width', 'height'].some(
       (key) => before.mask[key as 'x' | 'y' | 'width' | 'height'] !== after.mask[key as 'x' | 'y' | 'width' | 'height'],
-    );
+    )
+  );
 }
 
 export function hasLayerCorrection(layers: readonly CorrectableLayer[]) {
