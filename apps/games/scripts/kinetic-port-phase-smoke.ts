@@ -5,8 +5,6 @@ import { paint } from './kinetic-panel-smoke-support.ts';
 import { portActivate, portDestination, portSelect, portShot, portStart } from './kinetic-port-support.ts';
 import type { PortFixture } from './kinetic-port-fixture.ts';
 
-const connectionReady = () => !(document.getElementById('connect-selected') as HTMLButtonElement)?.disabled;
-
 export async function portPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[], ids: PortFixture) {
   await portStart(a, ids.third, 'signal-out');
   await portDestination(a, ids.gate, 'signal-in');
@@ -32,7 +30,7 @@ export async function portPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[], 
   await portActivate(a, '#reset');
   await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
-  await a.locator('#connect-selected').waitFor({ state: 'visible' });
-  await a.waitForFunction(connectionReady);
+  const ready = a.locator('#connect-selected:not([disabled]):not([aria-disabled="true"])');
+  await ready.waitFor({ state: 'visible' });
   assert.equal(await a.locator('#connect-selected').isEnabled(), true);
 }
