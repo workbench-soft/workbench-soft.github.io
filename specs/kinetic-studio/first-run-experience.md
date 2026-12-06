@@ -78,3 +78,9 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Changes** Put placement and basic selection, movement, rotation, copy and delete before specialist controls. Group connections, precise arrangement, simulation inspection, project recovery, and shortcuts in labeled native disclosures. In a newly chosen blank workshop, start the specialist groups closed; existing projects retain open controls initially. Keep save status visible outside the groups. Native disclosure state survives resize, room updates and panel toggling without remounting the existing control islands.
 - **Accessibility** Preserve native keyboard operation and existing control IDs, 44-pixel disclosure targets, visible focus, forced colors, and logical DOM order. No change to edit guards or shared state.
 - **Checks** Verify the first-run disclosure defaults, expanding/collapsing with keyboard and touch, preserved control identities, accessible layout and ordinary project compatibility. Verify basic move and rotate actions remain usable without opening a specialist group.
+
+### 2026-12-06 Preserve shortcuts into inspector groups
+
+- **Why** Header invitations, campaign backups, and tutorial Show actions must remain reachable when a parent inspector disclosure is closed.
+- **Changes** Open containing native disclosures before scrolling to and focusing the requested inspector control. Open only its ancestor chain, not unrelated groups.
+- **Checks** Start with Project & recovery closed and verify the header and campaign shortcuts open the group and the intended nested disclosure, with focus on its summary. Preserve lesson target navigation.
