@@ -31,7 +31,11 @@ const evidence = {
 try {
   browser = await chromium.launch({ headless: true });
   evidence.browser = browser.version();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    serviceWorkers: 'block',
+    acceptDownloads: true,
+  });
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('worker', (worker) => {
@@ -54,14 +58,18 @@ try {
   await page.waitForFunction(() => document.querySelector('#layerList').textContent.includes('photo-2x'));
   evidence.cases.push(await runRealUpscaleCase(page, { model, scale: 4, name: 'transparent-offline-4x', directory }));
   if (model === 'general') {
-    const name = 'photo-tiled-offline-4x';
-    evidence.cases.push(
-      await measureRealUpscaleMemory(browser, context, page, directory, name, () =>
-        runRealUpscaleCase(page, { model, scale: 4, photo, name, directory, width: 320, height: 240, tiled: true }),
-      ),
-    );
+    for (const fixture of [
+      { name: 'photo-tiled-offline-4x', width: 320, height: 240 },
+      { name: 'photo-editable-limit-offline-4x', width: 1000, height: 500, apply: true },
+    ]) {
+      evidence.cases.push(
+        await measureRealUpscaleMemory(browser, context, page, directory, fixture.name, () =>
+          runRealUpscaleCase(page, { model, scale: 4, photo, directory, tiled: true, ...fixture }),
+        ),
+      );
+    }
   }
-  assert.ok(workers.length >= (model === 'general' ? 3 : 2), 'Every actual shipped worker started');
+  assert.ok(workers.length >= (model === 'general' ? 4 : 2), 'Every actual shipped worker started');
   assert.equal(
     denied.some((url) => /huggingface|cdn\.jsdelivr\.net.*onnxruntime/i.test(url)),
     false,
