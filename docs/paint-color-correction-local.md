@@ -51,8 +51,7 @@ reopen and accessibility. This is not yet independent device acceptance.
 This slice supports local active-layer correction.
 Shared rooms are explicitly unsupported until their contracts are integrated.
 Sharing or destructive layer merging with retained corrections is blocked
-rather than silently losing metadata. Composition adjustment,
-multiple ordered records, explicit baking, measured device performance,
+rather than silently losing metadata. Composition adjustment, explicit baking, measured device performance,
 professional reference-photo review and collaboration remain required before
 P25 acceptance. The local scope and eyedropper UI is described in
 [scope and white balance](paint-color-correction-scopes.md).
