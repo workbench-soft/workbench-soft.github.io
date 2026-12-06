@@ -33,6 +33,7 @@ export const de = {
   previewWorking: 'Vorschau wird aktualisiert…',
   preview: 'Ebenenvorschau',
   target: 'Ziel',
+  selectionTarget: 'Auswahlbereich',
   addPoint: 'Punkt hinzufügen',
   removePoint: 'Punkt entfernen',
   point: 'Punkt',

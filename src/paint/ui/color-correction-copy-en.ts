@@ -31,6 +31,7 @@ export const en = {
   previewWorking: 'Updating preview…',
   preview: 'Layer preview',
   target: 'Target',
+  selectionTarget: 'Selected area',
   addPoint: 'Add point',
   removePoint: 'Remove point',
   point: 'Point',

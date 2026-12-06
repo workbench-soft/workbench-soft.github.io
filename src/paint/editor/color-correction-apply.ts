@@ -35,7 +35,7 @@ export async function applyLayerColorCorrection(
   enabled: boolean,
 ) {
   target.assertCurrent();
-  const correction = createLayerCorrection(settings, enabled);
+  const correction = createLayerCorrection(settings, enabled, target.mask);
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
   await loadCorrectionRenderer();
   target.assertCurrent();

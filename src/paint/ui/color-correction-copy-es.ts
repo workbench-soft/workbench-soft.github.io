@@ -33,6 +33,7 @@ export const es = {
   previewWorking: 'Actualizando vista previa…',
   preview: 'Vista previa de la capa',
   target: 'Destino',
+  selectionTarget: 'Área seleccionada',
   addPoint: 'Añadir punto',
   removePoint: 'Eliminar punto',
   point: 'Punto',

@@ -23,7 +23,7 @@ export function correctionUnavailable(): CorrectionOpenReason | undefined {
     ui.exporter.isOpen()
   )
     return 'busy';
-  if (input.selected) return 'selectionUnsupported';
   const layer = activeLayer();
+  if (input.selected && (!input.selectionBounds || layer.colorCorrection)) return 'selectionUnsupported';
   if (!layer.visible || layer.locked) return 'lockedHidden';
 }

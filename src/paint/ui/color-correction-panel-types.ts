@@ -5,6 +5,7 @@ import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 // The panel receives only a bounded preview and returns a validated editable recipe.
 export type ColorCorrectionPanelSession = {
   target: string;
+  targetKind?: 'layer' | 'selection';
   preview: ColorScopeInput;
   initial: CorrectionRecipe;
   locale?: string;

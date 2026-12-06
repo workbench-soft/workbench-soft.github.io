@@ -33,6 +33,7 @@ export const ko = {
   previewWorking: '미리보기 업데이트 중…',
   preview: '레이어 미리보기',
   target: '대상',
+  selectionTarget: '선택 영역',
   addPoint: '점 추가',
   removePoint: '점 제거',
   point: '점',

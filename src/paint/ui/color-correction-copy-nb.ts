@@ -33,6 +33,7 @@ export const nb = {
   previewWorking: 'Oppdaterer forhåndsvisningen…',
   preview: 'Forhåndsvisning av lag',
   target: 'Mål',
+  selectionTarget: 'Merket område',
   addPoint: 'Legg til punkt',
   removePoint: 'Fjern punkt',
   point: 'Punkt',

@@ -33,6 +33,7 @@ export const fr = {
   previewWorking: 'Actualisation de l’aperçu…',
   preview: 'Aperçu du calque',
   target: 'Cible',
+  selectionTarget: 'Zone sélectionnée',
   addPoint: 'Ajouter un point',
   removePoint: 'Supprimer le point',
   point: 'Point',

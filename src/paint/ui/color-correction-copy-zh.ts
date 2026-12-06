@@ -33,6 +33,7 @@ export const zh = {
   previewWorking: '正在更新预览…',
   preview: '图层预览',
   target: '目标',
+  selectionTarget: '选区',
   addPoint: '添加点',
   removePoint: '移除点',
   point: '点',
