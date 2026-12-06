@@ -53,10 +53,18 @@ export async function heavySoak(source: Page) {
     const bytes = first.frames.reduce((sum, frame) => sum + Buffer.byteLength(frame), 0);
     const bytesPerSecond = Math.ceil((bytes * 1000) / elapsedMs);
     assert.ok(bytesPerSecond <= 64 * 1024, 'Mean frame payload stays within 64 KiB/s');
-    console.info('KINETIC_HEAVY_SOCKET_SOAK', JSON.stringify({
-      parts: 240, participants: identities.size, sockets: evidence.length,
-      elapsedMs, frames: first.frames.length, bytesPerSecond, identical: true,
-    }));
+    console.info(
+      'KINETIC_HEAVY_SOCKET_SOAK',
+      JSON.stringify({
+        parts: 240,
+        participants: identities.size,
+        sockets: evidence.length,
+        elapsedMs,
+        frames: first.frames.length,
+        bytesPerSecond,
+        identical: true,
+      }),
+    );
   } finally {
     // Closing all contexts closes every socket, even after failed invitation or assertion.
     await Promise.all(contexts.map((context) => context.close()));

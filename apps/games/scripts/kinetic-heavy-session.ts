@@ -8,15 +8,18 @@ export async function newSoakPage(context: BrowserContext, origin: string) {
   return page;
 }
 
-async function post(page: Page, path: string, body: unknown) {
-  return page.evaluate(async ({ path, body }) => {
-    const response = await fetch(path, {
-      method: 'POST',
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(10000),
-    });
-    return { status: response.status, data: response.ok ? await response.json() : null };
-  }, { path, body });
+async function post(page: Page, endpoint: string, payload: unknown) {
+  return page.evaluate(
+    async ({ path, body }) => {
+      const response = await fetch(path, {
+        method: 'POST',
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(10000),
+      });
+      return { status: response.status, data: response.ok ? await response.json() : null };
+    },
+    { path: endpoint, body: payload },
+  );
 }
 
 export async function createSoakRoom(page: Page) {
