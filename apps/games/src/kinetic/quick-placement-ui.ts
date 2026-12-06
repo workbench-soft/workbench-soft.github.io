@@ -19,7 +19,7 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
           type: 'button',
           class: 'primary',
           lang: copy.lang,
-          'aria-label': copy.placeTitle + ': ' + model.name,
+          'aria-label': copy.place + ': ' + model.name + ' — ' + copy.placeTitle,
           title: model.canPlace ? copy.placeTitle : model.status,
           disabled: !model.canPlace,
           onClick: () => {
