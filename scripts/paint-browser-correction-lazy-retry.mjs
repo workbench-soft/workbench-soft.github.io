@@ -4,9 +4,8 @@ import { openCorrectionAnalysisFixture } from './paint-browser-correction-analys
 export async function verifyCorrectionRendererRetry(browser, url, axe) {
   const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe);
   try {
-    const pixel = () => page.locator('#image').evaluate((canvas) =>
-      Array.from(canvas.getContext('2d').getImageData(50, 30, 1, 1).data),
-    );
+    const pixel = () =>
+      page.locator('#image').evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(50, 30, 1, 1).data));
     const original = await pixel();
     const requests = [];
     await page.route('**/color-correction-renderer.js*', async (route) => {
@@ -20,7 +19,9 @@ export async function verifyCorrectionRendererRetry(browser, url, axe) {
     assert.equal(requests.length, 0);
     const apply = dialog.getByRole('button', { name: 'Apply', exact: true });
     await apply.click();
-    await dialog.getByText('Could not apply. Your original is unchanged. Reopen or try again.', { exact: true }).waitFor();
+    await dialog
+      .getByText('Could not apply. Your original is unchanged. Reopen or try again.', { exact: true })
+      .waitFor();
     assert.deepEqual(await pixel(), original);
     assert.equal(await exposure.inputValue(), '1');
     assert.equal(requests.length, 1);

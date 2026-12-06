@@ -18,13 +18,37 @@ async function verifyColdProject(browser, url) {
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#808080';
       ctx.fillRect(0, 0, 16, 16);
-      const keys = ['exposure', 'brightness', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'temperature', 'tint', 'saturation', 'vibrance'];
+      const keys = [
+        'exposure',
+        'brightness',
+        'contrast',
+        'highlights',
+        'shadows',
+        'whites',
+        'blacks',
+        'temperature',
+        'tint',
+        'saturation',
+        'vibrance',
+      ];
       const values = Object.fromEntries(keys.map((key) => [key, key === 'exposure' ? 1 : 0]));
       return {
-        format: 'workbench-paint', version: 2, width: 16, height: 16, active: 0,
-        layers: [{ name: 'Adjusted gray', visible: true, locked: false, opacity: 1, blend: 'source-over', png: canvas.toDataURL(),
-          colorCorrection: { version: 1, enabled: true, recipe: { version: 1, strength: 100, values } },
-        }],
+        format: 'workbench-paint',
+        version: 2,
+        width: 16,
+        height: 16,
+        active: 0,
+        layers: [
+          {
+            name: 'Adjusted gray',
+            visible: true,
+            locked: false,
+            opacity: 1,
+            blend: 'source-over',
+            png: canvas.toDataURL(),
+            colorCorrection: { version: 1, enabled: true, recipe: { version: 1, strength: 100, values } },
+          },
+        ],
       };
     });
     await page.locator('#projectFile').setInputFiles({
@@ -34,9 +58,9 @@ async function verifyColdProject(browser, url) {
     });
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     assert.equal(requests.length, 1, 'cold adjusted project must load exactly one renderer module');
-    const pixel = await page.locator('#image').evaluate((canvas) =>
-      Array.from(canvas.getContext('2d').getImageData(8, 8, 1, 1).data),
-    );
+    const pixel = await page
+      .locator('#image')
+      .evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(8, 8, 1, 1).data));
     assert.deepEqual(pixel, [176, 176, 176, 255], 'cold corrected project must render its recipe');
     console.log('Correction renderer: no startup request, one cold load, exact corrected pixels');
   } finally {

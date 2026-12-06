@@ -2,7 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 import { buildPaintEngine } from '../../scripts/build-paint-engine.mjs';
-import { buildPaintCorrectionRenderer, correctionRendererOutput } from '../../scripts/build-paint-correction-renderer.mjs';
+import {
+  buildPaintCorrectionRenderer,
+  correctionRendererOutput,
+} from '../../scripts/build-paint-correction-renderer.mjs';
 
 it('ships the optional correction renderer as one bounded local module, outside the startup bundle', async () => {
   const [editor, renderer] = await Promise.all([buildPaintEngine(), buildPaintCorrectionRenderer()]);
