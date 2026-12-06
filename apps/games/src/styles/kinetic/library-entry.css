@@ -58,3 +58,30 @@
   outline: 2px solid #a9f3ba;
   outline-offset: -2px;
 }
+
+.repeat-placement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #d0dce7;
+  cursor: pointer;
+}
+.repeat-placement input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #a9f3ba;
+}
+.repeat-placement input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .repeat-placement input:focus-visible {
+    outline-color: Highlight;
+  }
+}
