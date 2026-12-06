@@ -1,0 +1,63 @@
+// Generated from src/paint/engine/inpaint-preview.ts. Do not edit directly.
+import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
+
+export function sampleInpaintPreview(source, bounds) {
+  const scale = Math.min(1, 384 / Math.max(bounds.width, bounds.height));
+  const width = Math.max(1, Math.round(bounds.width * scale));
+  const height = Math.max(1, Math.round(bounds.height * scale));
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const row = bounds.top + Math.floor(((y + 0.5) * bounds.height) / height);
+    for (let x = 0; x < width; x++) {
+      const column = bounds.left + Math.floor(((x + 0.5) * bounds.width) / width);
+      const from = (row * source.width + column) * 4;
+      const to = (y * width + x) * 4;
+      for (let channel = 0; channel < 4; channel++) data[to + channel] = source.data[from + channel];
+    }
+  }
+  return { data, width, height };
+}
+
+function encode(canvas, pixels, bounds) {
+  const sample = sampleInpaintPreview(pixels, bounds);
+  canvas.width = sample.width;
+  canvas.height = sample.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context is unavailable.');
+  ctx.putImageData(new ImageData(sample.data, sample.width, sample.height), 0, 0);
+  return canvas.toDataURL();
+}
+
+export function reviewInpaint(input, locale, update) {
+  if (input.signal.aborted) return Promise.resolve(false);
+  const canvas = document.createElement('canvas');
+  const { width, height } = input.bounds;
+  const before = encode(canvas, input.original, input.bounds);
+  const after = encode(canvas, input.result, { left: 0, top: 0, width, height });
+  const labels = inpaintPreviewLabels(locale);
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    function finish(accepted) {
+      if (settled) return;
+      settled = true;
+      input.signal.removeEventListener('abort', cancel);
+      try {
+        update(null, '');
+        resolve(accepted && !input.signal.aborted);
+      } catch (error) {
+        reject(error);
+      }
+    }
+    function cancel() {
+      finish(false);
+    }
+    input.signal.addEventListener('abort', cancel, { once: true });
+    try {
+      update({ before, after, labels, apply: () => finish(true) }, labels.review);
+    } catch (error) {
+      settled = true;
+      input.signal.removeEventListener('abort', cancel);
+      reject(error);
+    }
+  });
+}

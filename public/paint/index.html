@@ -679,6 +679,24 @@
           results.
         </p>
         <p class="guide">Only selected pixels on the active layer will change.</p>
+        <div id="aiPreview" class="export-sizes" hidden>
+          <div>
+            <p id="aiPreviewBeforeLabel" class="guide" aria-hidden="true"></p>
+            <img
+              id="aiPreviewBefore"
+              alt=""
+              style="width: 100%; height: auto; max-height: 24vh; object-fit: contain; background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px; border-radius: 4px"
+            />
+          </div>
+          <div>
+            <p id="aiPreviewAfterLabel" class="guide" aria-hidden="true"></p>
+            <img
+              id="aiPreviewAfter"
+              alt=""
+              style="width: 100%; height: auto; max-height: 24vh; object-fit: contain; background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px; border-radius: 4px"
+            />
+          </div>
+        </div>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>

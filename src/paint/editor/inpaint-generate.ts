@@ -8,8 +8,12 @@ import { createInpaintResultPorts } from './inpaint-result-ports.js';
 import { runInpaint } from '../engine/inpaint-workflow.js';
 
 export async function generateInpaint(): Promise<void> {
-  if (!allowSharedTool('inpaint') || !beginSharedEdit()) return;
   const form = inpaint.aiFormState.getSnapshot();
+  if (form.preview) {
+    form.preview.apply();
+    return;
+  }
+  if (form.busy || !allowSharedTool('inpaint') || !beginSharedEdit()) return;
   try {
     return await runInpaint<Layer, DocumentSnapshot>(
       { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
