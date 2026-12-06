@@ -6,7 +6,10 @@ export function createPreviewRunner(
   source: ColorScopeInput,
   deliver: (view: PreviewRequest, result: PreviewPixels | null) => void,
 ) {
-  return createColorWorkerRunner(source, calculatePreviewFrames, deliver, () =>
-    new Worker(new URL('./color-correction-preview.worker.ts', import.meta.url), { type: 'module' }),
+  return createColorWorkerRunner(
+    source,
+    calculatePreviewFrames,
+    deliver,
+    () => new Worker(new URL('./color-correction-preview.worker.ts', import.meta.url), { type: 'module' }),
   );
 }

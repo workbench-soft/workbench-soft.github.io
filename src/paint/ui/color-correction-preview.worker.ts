@@ -1,5 +1,10 @@
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
-import { calculatePreviewFrames, previewTransfers, type PreviewMessage, type PreviewReply } from './color-correction-preview-job';
+import {
+  calculatePreviewFrames,
+  previewTransfers,
+  type PreviewMessage,
+  type PreviewReply,
+} from './color-correction-preview-job';
 
 let source: ColorScopeInput | undefined;
 self.addEventListener('message', (event: MessageEvent<PreviewMessage>) => {

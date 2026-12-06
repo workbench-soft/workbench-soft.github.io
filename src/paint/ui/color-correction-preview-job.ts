@@ -5,7 +5,9 @@ import type { ColorReply, ColorWork } from './color-correction-worker-queue';
 
 export type PreviewRequest = { before?: ScopeView; after?: ScopeView };
 export type PreviewPixels = { before?: Uint8ClampedArray; after?: Uint8ClampedArray };
-export type PreviewMessage = { kind: 'source'; source: ColorScopeInput } | { kind: 'calculate'; work: ColorWork<PreviewRequest> };
+export type PreviewMessage =
+  | { kind: 'source'; source: ColorScopeInput }
+  | { kind: 'calculate'; work: ColorWork<PreviewRequest> };
 export type PreviewReply = ColorReply<PreviewPixels>;
 
 export function samePreviewView(a: ScopeView | undefined, b: ScopeView | undefined) {
@@ -28,5 +30,11 @@ export function calculatePreviewFrames(source: ColorScopeInput, request: Preview
 }
 
 export function previewTransfers(result: PreviewPixels): Transferable[] {
-  return [...new Set([result.before?.buffer, result.after?.buffer].filter((buffer): buffer is ArrayBuffer => buffer instanceof ArrayBuffer))];
+  return [
+    ...new Set(
+      [result.before?.buffer, result.after?.buffer].filter(
+        (buffer): buffer is ArrayBuffer => buffer instanceof ArrayBuffer,
+      ),
+    ),
+  ];
 }
