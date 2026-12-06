@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Paint viewport** reuses high-DPI ruler buffers and avoids redundant manual-guide writes while retaining keyboard and reduced-motion navigation.
+
 - **Kinetic collaboration** negotiated connections bound outstanding simulation frames and reconnect a stalled client without interrupting healthy peers.
 
 - **Paint local repair** skips the iterative solver for exactly uniform

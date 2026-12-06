@@ -373,3 +373,7 @@ Start P03/P04 and P11 contracts independently, coordinating shared files; P01/P0
 8. **Production and independent acceptance** (P23/P24): green required workflows, backend/site deployment with correct auth/storage, final two-device and offline acceptance, independent requirement-by-requirement review, release and rollback docs. No P0 or P1 requirement is optional.
 
 Each workstream should use scoped PRs with requirement IDs, tests and current evidence. Maintain a single authoritative specification; update status when merged and separately when production acceptance is verified. No requirement may be silently dropped. New implementation choices must preserve the existing architecture and be justified by measured benefits, security and maintainability.
+
+### P20/P21 — Ruler and guide rendering
+
+Preserve ruler backing buffers while panning and zooming, skip unchanged frames, redraw on viewport size or device pixel ratio changes and after context restoration. Manual guide rendering uses one view snapshot per changed zoom, document size or visibility and skips unchanged writes. Deterministic tests count allocation and repaint operations; browser motion checks cover normal and reduced motion, keyboard navigation and unchanged document pixels. Runtime performance and device acceptance remain pending until measured on the released build.
