@@ -57,3 +57,10 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Why** A catalogue of hundreds of technical parts overwhelms first-time builders even when the inventory is unrestricted.
 - **Changes** Open a newly chosen blank workshop with a curated eight-part collection, starting with ball and ramp. Show a prominent switch to the entire catalogue, keep the same real inventory cards, and search the whole catalogue automatically when a beginner enters a query. Other saved projects retain their existing default; campaign restrictions and lesson-specific collections remain authoritative.
 - **Checks** Verify that the default collection includes familiar usable parts, switching collections retains focus and resets filters, search finds advanced parts without a hidden restriction, and keyboard/touch targets remain accessible. The starter browser scenario must still place real parts and run. Fix the port phase acceptance race by waiting for both clients to observe the same reset before requiring edit controls to be enabled.
+
+### 2026-12-06 Compact guided lesson at 320 pixels
+
+- **Why** Mobile screenshot evidence shows the active lesson heading can scroll out of view when five action buttons wrap across four rows.
+- **Changes** Use two equal action columns at phone widths up to 360 pixels and allow enough guide height for the heading while preserving the canvas below it.
+- **Accessibility** Keep every action visible, 44-pixel touch targets, existing focus order and reduced-motion behavior. No action moves to a hidden menu.
+- **Checks** Re-run the 320 by 640 browser and Axe acceptance and inspect the captured guide screenshot.
