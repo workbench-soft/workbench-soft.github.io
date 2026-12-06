@@ -50,7 +50,7 @@ export function initializePointerModifiers() {
   ui.altKey = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Option' : 'Alt';
   ui.cloneButton = document.querySelector<HTMLElement>('[data-tool="clone"]');
   if (ui.cloneButton) {
-    ui.cloneButton.title = 'Clone stamp (C) · use Set source';
+    ui.cloneButton.title = `Clone stamp (C) · ${ui.altKey} + click or Set anchor`;
     ui.cloneButton.setAttribute('aria-label', ui.cloneButton.title);
   }
   ui.commandKey = ui.altKey === 'Option' ? '⌘ / Ctrl' : 'Ctrl';

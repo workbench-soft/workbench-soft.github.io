@@ -11,7 +11,7 @@ export function updateCloneIndicator(hover: Point | null, panning: boolean) {
   const { cloneCursor: cursor, cloneAnchor: anchor } = surfaces;
   const g = input.gesture;
   const active = input.tool === 'clone';
-  const picking = active && input.sampling && !g;
+  const picking = active && (input.sampling || (input.altHeld && input.altReturnTool === null)) && !g;
   ui.toolPalettePort?.update(input.tool, picking);
   if (ui.cloneButton?.isConnected && ui.cloneButton.dataset.sampling !== String(picking))
     ui.cloneButton.dataset.sampling = String(picking);

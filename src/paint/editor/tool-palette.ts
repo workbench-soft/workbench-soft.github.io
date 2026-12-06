@@ -46,7 +46,7 @@ export function updateGuide() {
     input.source,
   );
   refreshModifierHints();
-  setPropertyButton('sample', { label: input.sampling ? 'Cancel sampling' : 'Set source', pressed: input.sampling });
+  setPropertyButton('sample', { label: input.sampling ? 'Cancel anchor' : 'Set anchor', pressed: input.sampling });
   setPropertyButton('centerMoveLayer', { hidden: input.tool !== 'transform' });
   setAdvancedField('smartX', { max: String(surfaces.image.width - 1) });
   setAdvancedField('smartY', { max: String(surfaces.image.height - 1) });

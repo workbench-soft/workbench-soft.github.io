@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+- **Paint live color preview** renders changed comparison frames in a local
+  worker, coalesces superseded adjustments, and uses transferred pixel buffers
+  for instant before/after split movement. The CPU fallback retains identical
+  output and the editor releases preview workers on close.
+
+- **Paint Auto correction** analyzes the captured original in a local worker,
+  with a cancel action, progress status and bounded CPU fallback. Manual edits
+  and locks invalidate pending proposals; repeated Auto preserves locked
+  controls and reuses the same transparent parameter model.
+
+- **Paint startup** loads the deterministic color correction raster renderer
+  only on Apply or reopening a corrected project. Ordinary raster editing keeps
+  the original synchronous rendering path; failed module loading cannot commit
+  or silently discard a correction.
+
+- **Paint browser compatibility** retains layered project recovery and Undo/Redo
+  when WebKit cannot store PNG Blobs, and preserves selection feathering where
+  native Canvas 2D blur is unavailable. Cross-browser smoke verifies the actual
+  published editor; real neural model checks retain measured inference evidence.
+
+- **Paint color correction analysis** adds local preview histograms, waveform,
+  RGB parade, vectorscope, clipping metrics and a keyboard/pointer neutral-gray
+  picker. Scope jobs coalesce off the interaction path and stop on close;
+  accepted white-balance samples update the existing editable draft controls.
+
 - **Runner enrollment runtime** uses compatible, fail-closed GitHub redirects
   and tests member sign-in and one-time token delivery in the actual Worker runtime.
 

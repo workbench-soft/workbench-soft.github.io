@@ -8,6 +8,7 @@ import { makeCanvas, retainedBounds } from './surfaces.js';
 import { say } from './tool-settings.js';
 import { addLayer } from './layer-commands.js';
 import { insertLayer, deleteLayer } from '../engine/layer-stack.js';
+import { canMergeCorrectedLayers } from '../engine/color-correction-layer.js';
 import { mergeDown } from '../../../public/paint/modules/layer-operations.js';
 
 function moveAdjacent(direction: -1 | 1) {
@@ -29,6 +30,7 @@ export function createLayerStructureCommands(): LayerControlsPort['commands']['a
     layerRename: renameLayer,
     layerMerge: () =>
       changeLayers(() => {
+        if (!canMergeCorrectedLayers(model.layers, model.activeId)) return false;
         const merged = mergeDown(model.layers, model.activeId, makeCanvas, retainedBounds);
         if (!merged) return false;
         model.layers = merged.layers;

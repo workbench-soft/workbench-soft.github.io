@@ -14,6 +14,7 @@ on:
       - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - '.github/workflows/paint-browser.yml'
       - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
@@ -32,14 +33,20 @@ on:
       - 'mise.toml'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - '.github/workflows/paint-browser.yml'
       - '.github/actions/astro-assets/**'
       - 'vendor/workbench-soft-drawing-core-*.tgz'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   browser:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

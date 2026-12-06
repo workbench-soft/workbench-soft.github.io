@@ -30,7 +30,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 - **What it does** shows how the studio builds software: live numbers about the code, a card per topic (code, tests, specs, docs, coding agents, tools) and the stack table.
 - **Where** the Engineering link in the header, section 04.
-- **Runner enrollment** a callout links to `/runners/` for Windows and macOS setup commands. Only active Workbench Soft organization members can register runners after the owner enables enrollment. The callout is translated into all 9 site languages.
+- **Runner enrollment** a callout links to `/runners/` for Windows and macOS setup commands. Only active Workbench Soft organization members can register runners after the owner enables enrollment. The callout and the runner guide are translated into all 9 site languages. The guide preserves the same copyable commands, status feedback and membership warning in each locale.
 - **Numbers** lines of code, source files, functions, types, tests, modules, files under 100 lines, the median file, specs, doc pages, commits and merged PRs in 30 days, and lines per language.
 - **Limits** without the `CODE_STATS_TOKEN` secret the build skips the count and the numbers stay hidden, the hero lines of code too. A local build without `src/data/code-stats.json` hides the numbers.
 
@@ -71,6 +71,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md). How it is built: [
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Tools menu and Paint Studio
+
+Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md); the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with cancelable worker Auto analysis, worker-rendered live comparisons with stale-frame suppression, validated cropped selection-mask recipes, re-editable adjustments, lazy full-resolution rendering and local project/history persistence. Full P25 delivery and independent acceptance remain open.
 
 The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Public guide: <https://workbench-soft.com/docs/paint/>.
 

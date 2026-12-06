@@ -7,7 +7,8 @@ async function membershipFailure(reply: Response) {
   const headers = reply.headers();
   const correlation = headers['cf-ray'];
   const length = Number(headers['content-length']);
-  const body = !Number.isFinite(length) || length <= 65_536 ? await reply.text().catch(() => '') : '';
+  const bounded = Number.isSafeInteger(length) && length > 0 && length <= 65_536;
+  const body = bounded && !headers['content-encoding'] ? await reply.text().catch(() => '') : '';
   // Never retain a response body: report only a recognised provider code and correlation ID.
   const code = /\berror(?:\s+code)?\s*[:#]?\s*(10(?:15|19|27|33)|110[12])\b/i.exec(body.slice(0, 65_536))?.[1];
   return {
@@ -59,8 +60,9 @@ export async function openConnected(page: Page, url: string) {
       .then(async (reply) => (reply.ok() ? ((await reply.json()) as { commit?: unknown }).commit : null))
       .catch(() => null);
     const release = typeof marker === 'string' && /^[a-f0-9]{40}$/.test(marker) ? marker : null;
-    const failure = await Promise.race([firstFailure, delay(2000, null, { ref: false })]);
-    console.error(JSON.stringify({ check: 'kinetic-connection', release, status, events, failure }));
+    const failure = await Promise.race([firstFailure ?? Promise.resolve(null), delay(2000, null, { ref: false })]);
+    const safeStatus = /^[A-Za-z ]{1,60}$/.test(status) ? status : 'unavailable';
+    console.error(JSON.stringify({ check: 'kinetic-connection', release, status: safeStatus, events, failure }));
     throw cause;
   } finally {
     page.off('response', response);

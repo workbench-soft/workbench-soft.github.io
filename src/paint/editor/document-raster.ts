@@ -10,16 +10,33 @@ import { say } from './tool-settings.js';
 import { changeSharedLayer } from './shared-layer-actions.js';
 import { renderLayers } from './layer-presentation.js';
 import { remember } from './document-reset.js';
-import { renderLayersToCanvas } from '../engine/layer-compositor.js';
+import { renderEditorLayers } from './color-correction-renderer.js';
 import { patchLayer } from '../engine/layer-stack.js';
 import { copyRasterSurface } from '../engine/raster-surface.js';
 import { hasLayerRoom, countRetainedLayerPixels } from '../engine/document-model.js';
 import type { Bounds, Layer } from './types.js';
 
-export function renderDocument(region: Bounds | null = null) {
+function invalidateRasterAnalysis() {
   input.smartImageVersion++;
   if (input.smartPending) finishSmart('Image changed. Select an object again.');
-  renderLayersToCanvas(surfaces.displayCtx, surfaces.image, model.layers, region);
+}
+
+export function renderDocument(region: Bounds | null = null) {
+  invalidateRasterAnalysis();
+  renderEditorLayers(surfaces.displayCtx, surfaces.image, model.layers, makeCanvas, region);
+}
+
+export function publishCorrectionDisplay(canvas: HTMLCanvasElement) {
+  invalidateRasterAnalysis();
+  const ctx = surfaces.displayCtx;
+  ctx.save();
+  try {
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'copy';
+    ctx.drawImage(canvas, 0, 0);
+  } finally {
+    ctx.restore();
+  }
 }
 
 export function replaceActive(patch: Partial<Layer>) {

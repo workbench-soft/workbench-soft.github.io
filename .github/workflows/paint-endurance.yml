@@ -1,0 +1,55 @@
+name: Paint large canvas endurance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/paint/**'
+      - 'public/paint/**'
+      - 'src/pages/paint/**'
+      - 'scripts/paint-browser-soak*.mjs'
+      - 'scripts/paint-browser-move.mjs'
+      - 'scripts/paint-browser-server.mjs'
+      - 'scripts/paint-browser-offline.mjs'
+      - 'scripts/build-paint-*.mjs'
+      - 'scripts/sync-paint-*.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'astro.paint.config.mjs'
+      - '.github/workflows/paint-endurance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  endurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
+      - name: Install pinned browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: mise x -- pnpm paint:build
+      - name: Measure repeated full-size edits and real recovery
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+          PAINT_SOAK_OUTPUT: ${{ runner.temp }}/paint-endurance.json
+        run: mise x -- node scripts/paint-browser-soak.mjs
+      - name: Preserve observed measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paint-endurance
+          path: ${{ runner.temp }}/paint-endurance.json
+          if-no-files-found: error
+          retention-days: 14
