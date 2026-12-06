@@ -20,18 +20,18 @@ export function validateCorrectionRecord(
 ): CorrectionRecord {
   const plain = correctionFields(value, ['id', 'enabled', 'recipe']);
   const masked = correctionFields(value, ['id', 'enabled', 'recipe', 'mask']);
-  if ((!plain && !masked) || (typeof value.id !== 'string' || !/^[a-f0-9]{32}$/.test(value.id)) || typeof value.enabled !== 'boolean')
+  if (!plain && !masked) throw new TypeError('Invalid color correction record.');
+  const record = value as Record<string, unknown>;
+  const { id, enabled } = record;
+  if (typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id) || typeof enabled !== 'boolean')
     throw new TypeError('Invalid color correction record.');
-  const recipe = upgradeCorrection(value.recipe);
+  const recipe = upgradeCorrection(record.recipe);
   return masked
-    ? { id: value.id as string, enabled: value.enabled, recipe, mask: validateCorrectionMask(value.mask, size) }
-    : { id: value.id as string, enabled: value.enabled, recipe };
+    ? { id, enabled, recipe, mask: validateCorrectionMask(record.mask, size) }
+    : { id, enabled, recipe };
 }
 
-export function validateCorrectionStack(
-  value: unknown,
-  size?: { width: number; height: number },
-): CorrectionStack {
+export function validateCorrectionStack(value: unknown, size?: { width: number; height: number }): CorrectionStack {
   if (!correctionFields(value, ['version', 'records']) || value.version !== 3 || !Array.isArray(value.records))
     throw new TypeError('Unsupported color correction stack.');
   if (!value.records.length || value.records.length > maxCorrectionRecords)
@@ -47,6 +47,8 @@ export function createCorrectionRecord(
   enabled: boolean,
   mask?: CorrectionMask,
 ): CorrectionRecord {
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
+  );
   return validateCorrectionRecord({ id, enabled, recipe, ...(mask ? { mask } : {}) });
 }

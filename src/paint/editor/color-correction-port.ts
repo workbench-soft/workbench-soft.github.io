@@ -1,5 +1,6 @@
 import type { ColorCorrectionEditorPort } from '../ui/color-correction-panel-types';
 import { defaultAdvancedCorrection } from '../engine/color-correction-recipe.js';
+import { correctionRecords } from '../engine/color-correction-stack-ops.js';
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureCorrectionTarget } from './color-correction-capture.js';
@@ -13,6 +14,7 @@ const port: ColorCorrectionEditorPort = {
     try {
       settleOpacity();
       const target = captureCorrectionTarget();
+      const current = correctionRecords(target.layer.colorCorrection).at(-1);
       let closed = false;
       let applying = false;
       return {
@@ -21,8 +23,8 @@ const port: ColorCorrectionEditorPort = {
           target: target.layer.name,
           targetKind: target.targetKind,
           preview: target.preview,
-          initial: target.layer.colorCorrection?.recipe ?? defaultAdvancedCorrection(),
-          enabled: target.layer.colorCorrection?.enabled ?? true,
+          initial: current?.recipe ?? defaultAdvancedCorrection(),
+          enabled: current?.enabled ?? true,
           locale,
           async apply(settings, enabled) {
             if (closed || applying) throw new Error('Correction session closed.');

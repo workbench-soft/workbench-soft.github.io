@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { defaultAdvancedCorrection } from './engine/color-correction-recipe';
-import { createLayerCorrection, layerCorrectionChanged, validateLayerCorrection } from './engine/color-correction-layer';
 import {
-  correctionRecords, hasEnabledCorrection, removeCorrectionRecord,
-  reorderCorrectionRecord, upsertCorrectionRecord,
+  createLayerCorrection,
+  layerCorrectionChanged,
+  validateLayerCorrection,
+} from './engine/color-correction-layer';
+import {
+  correctionRecords,
+  hasEnabledCorrection,
+  removeCorrectionRecord,
+  reorderCorrectionRecord,
+  upsertCorrectionRecord,
 } from './engine/color-correction-stack-ops';
 import { renderCorrectionRecordTile } from './engine/color-correction-stack-render';
 import { renderColorCorrection } from './engine/color-correction-raster';
@@ -46,8 +53,7 @@ describe('P25 stack rendering order and disabled coverage', () => {
     expect(pixels[0]).toBe(50);
     expect(hasEnabledCorrection(stack)).toBe(true);
     const disabled = upsertCorrectionRecord(stack, 1, recipe(1), false, mask())!;
-    expect(renderCorrectionRecordTile(pixels, correctionRecords(disabled), { x: 0, y: 0, w: 3, h: 1 }))
-      .toEqual(step);
+    expect(renderCorrectionRecordTile(pixels, correctionRecords(disabled), { x: 0, y: 0, w: 3, h: 1 })).toEqual(step);
   });
 });
 
@@ -70,8 +76,9 @@ describe('P25 stack portable project migration and hostile input', () => {
     const stack = upsertCorrectionRecord(createLayerCorrection(recipe(1), true), 1, recipe(-0.5), false, mask())!;
     const file = { format: 'workbench-paint', version: 2, width: 4, height: 3, layers: [{ colorCorrection: stack }] };
     const decoded = prepareCorrectionProject(JSON.parse(JSON.stringify(file)));
-    expect(restoreCorrectionLayers([{ colorCorrection: undefined }], decoded.corrections)[0]!.colorCorrection)
-      .toEqual(stack);
+    expect(restoreCorrectionLayers([{ colorCorrection: undefined }], decoded.corrections)[0]!.colorCorrection).toEqual(
+      stack,
+    );
     expect(validateLayerCorrection(stack, { width: 4, height: 3 })).toEqual(stack);
   });
   it('rejects duplicate IDs, unsupported records and wrong project coordinates', () => {

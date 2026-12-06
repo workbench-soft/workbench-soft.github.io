@@ -6,6 +6,7 @@ import { activeLayer } from './document-state.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureSelectionCorrectionMask } from './color-correction-selection.js';
 import { correctionMaskPreview } from '../engine/color-correction-mask-preview.js';
+import { correctionRecords } from '../engine/color-correction-stack-ops.js';
 
 export function captureCorrectionTarget() {
   const layer = activeLayer();
@@ -14,11 +15,7 @@ export function captureCorrectionTarget() {
   const rasterVersion = input.smartImageVersion;
   const selectionVersion = input.selectionVersion;
   const selected = input.selected;
-  const mask = selected
-    ? captureSelectionCorrectionMask()
-    : layer.colorCorrection?.version === 2
-      ? layer.colorCorrection.mask
-      : undefined;
+  const mask = selected ? captureSelectionCorrectionMask() : correctionRecords(layer.colorCorrection).at(-1)?.mask;
   const source = layer.canvas;
   const scale = Math.min(1, 512 / Math.max(source.width, source.height));
   const preview = makeCanvas();
