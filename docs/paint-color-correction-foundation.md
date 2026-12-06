@@ -1,6 +1,6 @@
 # Paint P25 color correction — first implementation slice
 
-Status: implementation candidate, not final P25 acceptance. This document scopes the
+Status: basic engine merged and main CI passed; not final P25 acceptance. This document scopes the
 shared engine primitives without claiming that a shipped UI or complete professional
 workflow exists. See P25.1–P25.10 in the canonical Paint delivery register.
 
@@ -29,8 +29,9 @@ light against the original RGB. Final sRGB output is clamped and quantized once.
 Input pixels, alpha and fully transparent hidden RGB remain untouched. Preview must
 read the unmodified source every time, not its previous 8-bit result. An optional
 distinct output buffer supports reuse; source/output aliasing is refused. The
-working core assumes sRGB. Other profiles, advanced curves, levels, HSL, color
-wheels, scopes and calibrated managed-color output are not implemented yet.
+working core assumes sRGB. The [advanced recipe engine](paint-color-correction-advanced.md)
+adds curves, levels, HSL and grading. Other profiles, scopes and calibrated
+managed-color output remain outstanding.
 
 ## Conservative offline Auto contract
 
@@ -60,5 +61,5 @@ unverified local smoke or optional branch check.
 
 Next: a real React panel with manual sliders, preview/cancel/apply and changed
 values; non-destructive layer and portable/recovery persistence; shared-room
-authority/undo; advanced tools/scopes; responsive keyboard/screen reader checks;
+authority/undo; advanced tool UI and scopes; responsive keyboard/screen reader checks;
 real-device performance and professional reference-image acceptance.
