@@ -1,0 +1,58 @@
+name: Paint 776 temporary generation
+on:
+  push:
+    branches: [fix/paint-776-generation-worker-guards]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Format changed TypeScript and generate canonical runtime
+        run: |
+          git diff --name-only HEAD~2 HEAD -- '*.ts' | xargs -r mise x -- pnpm exec oxfmt
+          mise x -- pnpm paint:engine
+      - name: Return exact generated changes for the reconciled branch
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 10_000_000 });
+          const allowed = new Set(['public/paint/editor-engine.js', 'public/paint/modules/project-opening.js',
+            'public/paint/modules/recovery-startup.js', 'public/paint/modules/smart-selection-session.js',
+            'public/paint/modules/smart-worker-session.js']);
+          for (const path of git('diff', '--name-only').trim().split('\n').filter(Boolean)) {
+            if (!allowed.has(path) && !path.startsWith('src/paint/')) {
+              console.log('PAINT_UNRELATED_GENERATION ' + path); continue;
+            }
+            const old = git('show', 'HEAD:' + path);
+            const next = readFileSync(path, 'utf8');
+            const patches = [];
+            let i = 0, j = 0;
+            while (i < old.length || j < next.length) {
+              if (i < old.length && j < next.length && old[i] === next[j]) { i++; j++; continue; }
+              let a = old.length, b = next.length;
+              for (let k = j; k < Math.min(next.length - 48, j + 4096); k++) {
+                const m = old.indexOf(next.slice(k, k + 48), i);
+                if (m >= 0 && m - i <= 4096) { a = m; b = k; break; }
+              }
+              patches.push([i, a, next.slice(j, b)]);
+              i = a; j = b;
+            }
+            console.log('PAINT_GENERATED_HEADER ' + JSON.stringify({path, length: old.length, sha: git('hash-object', path).trim()}));
+            const encoded = Buffer.from(JSON.stringify(patches), 'utf8').toString('base64');
+            for (let i = 0; i < encoded.length; i += 8000) console.log('PAINT_GENERATED_CHUNK ' + encoded.slice(i, i + 8000));
+            console.log('PAINT_GENERATED_END');
+          }
+          NODE
+      - name: Focused project, recovery, recognition and bundle regressions
+        run: mise x -- pnpm exec vitest run src/paint/project-opening.test.ts src/paint/project-opening-failures.test.ts src/paint/project-opening-generation.test.ts src/paint/recovery-startup.test.ts src/paint/smart-selection-session.test.ts src/paint/smart-selection-ownership.test.ts src/paint/smart-selection-messageerror.test.ts src/paint/engine-bundle.test.ts
+      - name: Strict Paint editor types
+        run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
