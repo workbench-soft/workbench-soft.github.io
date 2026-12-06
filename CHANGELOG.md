@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Paint browser compatibility** retains layered project recovery and Undo/Redo
+  when WebKit cannot store PNG Blobs, and preserves selection feathering where
+  native Canvas 2D blur is unavailable. Cross-browser smoke verifies the actual
+  published editor; real neural model checks retain measured inference evidence.
+
 - **Paint color correction analysis** adds local preview histograms, waveform,
   RGB parade, vectorscope, clipping metrics and a keyboard/pointer neutral-gray
   picker. Scope jobs coalesce off the interaction path and stop on close;

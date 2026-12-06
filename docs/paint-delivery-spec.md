@@ -195,7 +195,9 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P08.2: Editable mask, floating prompt panel, mask changes while open, preview, apply, feather/blend, undo, progress, cancellation, stale-response protection and clear unavailable/error states.
 - P08.3: Verify real inference on representative images and mask boundaries, worker responsiveness and cancellation; prevent late AI results overwriting newer edits. Coordinate shared immutable patches and base revision checks with P16.
 
-### P09 — AI Upscaling and model infrastructure (P1; partial, actual inference unverified)
+### P09 — AI Upscaling and model infrastructure (P1; partial, small CPU inference verified)
+
+- P09.3 implementation slice ([#855](https://github.com/workbench-soft/workbench-soft.github.io/pull/855), merged as `c387d330`): [real neural inference evidence](paint-upscale-real.md) records six passing cases across the three shipped models, including a cached restart, alpha fidelity and CPU fallback. The small corpus and provisional quality bounds do not establish professional quality, large-image performance, physical GPU behavior or complete P09 acceptance.
 
 - P09.1: Evaluate quality and feasibility of available neural models, including SeedVR2 where appropriate; choose supported model/runtime based on quality, latency, memory, license and platform. Do not promise unsupported browser inference or mandate a model without evidence.
 - P09.2: Local/public execution paths, acceleration where supported and compatible fallback; persistent versioned model cache, integrity validation, safe download/retry and quota/eviction handling. No repeated download on normal restart; no exposed private model tokens.
@@ -298,6 +300,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 - P21.3: Playwright and axe-core plus manual keyboard, screen-reader and physical-device checks. Document gaps rather than claiming conformance from automated scans alone.
 
 ### P22 — Automated verification (P0; partial)
+
+- P19/P21/P22/P23/P24 integration ([#850](https://github.com/workbench-soft/workbench-soft.github.io/pull/850), merged as `7589388`): [WebKit recovery and feather compatibility](paint-webkit-recovery.md), a three-engine production smoke with deployed engine identity and the [final acceptance checklist](paint-final-acceptance.md). The integrated recovery writer preserves version-two color correction metadata; seven focused tests and strict types passed on the reconciled branch. Prior candidate browser results do not certify the new integrated production revision. Physical device, accessibility, performance and independent acceptance gates remain mandatory.
 
 - P22.1: Direct unit, integration and real-browser regression tests for P01–P21 and P25, including tools, pixel/layer fidelity, projects/recovery, actual inference where supported, UI/dialog and cancellation behavior.
 - P22.2: Multi-context tests for overlapping/disjoint edits, eraser, layer/transform/AI conflict, local undo, offline/reconnect, all-client closure, server restart, viewer/auth/revocation/assets and malformed/oversized requests.
