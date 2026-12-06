@@ -19,6 +19,14 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-06 Continuous improvement in the studio catalog
+
+- **Why** describe the eight scheduled audit directions and the delivery priorities without publishing private findings or identifiers.
+- **Project** add Continuous improvement to the existing internal Agent Skills panel, with matching descriptions and architecture details in all nine site languages.
+- **Flow** finish unclaimed pull requests and missing specification requirements before auditing completed features. Refresh main, review the updated change and verify checks and release.
+- **Checks** run catalog and architecture parity tests, lint, build and live site verification. Keep the project ID and kind unchanged.
+- **Scope** existing shared changelog changes remain with their active owner; this spec and the feature documentation record the catalog change.
+
 ### 2026-12-05 Agent context in the existing studio projects
 
 - **Why** the shared instruction setup adds context discovery and an Archon task. The existing project descriptions need the same scope.
