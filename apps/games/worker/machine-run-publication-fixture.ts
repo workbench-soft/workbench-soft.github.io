@@ -4,7 +4,7 @@ import { RoomQueue } from './machine-room-queue.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
-import type { Body } from '../src/shared/machine.ts';
+import type { Blueprint, Body } from '../src/shared/machine.ts';
 import type { Peer } from './machine-peer-access.ts';
 
 export function publicationGate<T = void>() {
@@ -22,9 +22,9 @@ export type PublishedRun = {
   runControl?: RunControlView;
   live?: Body[];
 };
-export async function publicationRoom() {
+export async function publicationRoom(design?: Blueprint, level = 0) {
   const finish = { parts: [{ id: 'challenge-ball', kind: 'ball' as const, x: 650, y: 400, a: 0 }], links: [] };
-  const { session, storage } = await runRoom(finish, 0),
+  const { session, storage } = await runRoom(design ?? finish, level),
     sockets: WebSocket[] = [],
     sent: { ws: WebSocket; message: PublishedRun }[] = [],
     failures: { tick: number; pendingVictory: boolean }[] = [];
