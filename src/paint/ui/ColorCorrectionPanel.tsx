@@ -1,46 +1,29 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { correctionCopy } from './color-correction-copy';
-import type { ColorCorrectionPanelSession } from './color-correction-panel-types';
+import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
 import { useColorCorrectionPanel } from './use-color-correction-panel';
+import { useCorrectionSessionActions } from './use-correction-session-actions';
 import { CorrectionPanelControls } from './CorrectionPanelControls';
 import { CorrectionAnalysisColumn } from './CorrectionAnalysisColumn';
+import { CorrectionStackActions } from './CorrectionStackActions';
+import { CorrectionPanelFooter } from './CorrectionPanelFooter';
 
 export function ColorCorrectionPanel({
   session,
   onClose,
+  onOpenRecord,
 }: {
   session: ColorCorrectionPanelSession;
   onClose: () => void;
+  onOpenRecord: (options: CorrectionOpenOptions) => void;
 }) {
   const model = useColorCorrectionPanel(session);
+  const actions = useCorrectionSessionActions(session, model, onClose);
   const copy = correctionCopy(session.locale);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
-  const pending = useRef(false);
   const trigger = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
-  function cancel() {
-    if (pending.current) return;
-    model.cancelAuto();
-    session.cancel();
-    onClose();
-  }
-  async function apply() {
-    if (pending.current || model.autoBusy) return;
-    pending.current = true;
-    setBusy(true);
-    setError(false);
-    try {
-      await session.apply(model.settings, model.enabled);
-      onClose();
-    } catch {
-      pending.current = false;
-      setBusy(false);
-      setError(true);
-    }
-  }
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && cancel()}>
+    <Dialog.Root open onOpenChange={(open) => !open && actions.cancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
         <Dialog.Content
@@ -52,7 +35,7 @@ export function ColorCorrectionPanel({
             trigger.current?.focus({ preventScroll: true });
           }}
           onEscapeKeyDown={(event) => {
-            if (pending.current) event.preventDefault();
+            if (actions.pending.current) event.preventDefault();
           }}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
@@ -62,31 +45,25 @@ export function ColorCorrectionPanel({
             {copy.target}: {session.target}
             {session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
           </p>
-          <fieldset disabled={busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-                gap: 16,
-              }}
-            >
+          <CorrectionStackActions copy={copy} session={session}
+            disabled={actions.busy || model.autoBusy} dirty={model.dirty}
+            onOpen={onOpenRecord} onRemove={() => void actions.remove()}
+            onReorder={(direction) => void actions.reorder(direction)} />
+          <fieldset disabled={actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+              gap: 16,
+            }}>
               <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>
-          {error && <p role="alert">{copy.error}</p>}
-          {busy && <p role="status">{copy.applying}</p>}
-          <div className="dialog-actions">
-            <button type="button" disabled={busy} onClick={model.reset}>
-              {copy.reset}
-            </button>
-            <button type="button" disabled={busy} onClick={cancel}>
-              {copy.cancel}
-            </button>
-            <button type="button" disabled={busy || model.autoBusy || !model.dirty} onClick={() => void apply()}>
-              {copy.apply}
-            </button>
-          </div>
+          {actions.error && <p role="alert">{copy.error}</p>}
+          {actions.busy && <p role="status">{copy.applying}</p>}
+          <CorrectionPanelFooter copy={copy} busy={actions.busy} autoBusy={model.autoBusy}
+            dirty={model.dirty} reset={model.reset} cancel={actions.cancel}
+            apply={() => void actions.apply()} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
