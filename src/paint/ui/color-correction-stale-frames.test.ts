@@ -27,11 +27,7 @@ describe('P25 stale preview prevention', () => {
     expect(pending.ready).toBe(false);
     expect(pending.pixels).toEqual(source.pixels);
     expect(pending.pixels).not.toEqual(cached.after?.pixels);
-    const resolved = acceptPreviewFrames(
-      next.frames,
-      next.request,
-      calculatePreviewFrames(source, next.request),
-    );
+    const resolved = acceptPreviewFrames(next.frames, next.request, calculatePreviewFrames(source, next.request));
     expect(previewFrame(resolved, 'after', nextView, source.pixels).ready).toBe(true);
     expect(previewFrame(resolved, 'after', nextView, source.pixels).pixels).not.toEqual(source.pixels);
   });
@@ -44,7 +40,9 @@ describe('P25 stale preview prevention', () => {
     const cached = { after: { view: first, pixels: Uint8ClampedArray.from([200, 220, 240, 255]) } };
     expect(previewFrame(cached, 'before', first, original).pixels).toBe(cached.after.pixels);
     expect(previewFrame(cached, 'after', second, original)).toEqual({ pixels: original, ready: false });
-    expect(previewFrame(cached, 'after', { ...second, enabled: false }, original))
-      .toEqual({ pixels: original, ready: true });
+    expect(previewFrame(cached, 'after', { ...second, enabled: false }, original)).toEqual({
+      pixels: original,
+      ready: true,
+    });
   });
 });
