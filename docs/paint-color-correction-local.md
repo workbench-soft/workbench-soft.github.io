@@ -70,3 +70,11 @@ preview, preceding adjustment preview or committed correction requires it.
 Concurrent loads are coalesced, failed loads may retry, and an active stale
 session cannot commit after the load. The startup bundle still must pass its existing strict 90,000-byte gzip
 gate, without new module requests for ordinary uncorrected documents.
+
+## Lazy full-resolution composition
+
+The full-resolution tile orchestration and per-row yielding are now part of
+the same optional correction renderer. Source canvases remain untouched;
+Apply still checks the document revision before every tile, while rendering
+and before the single Undo transaction. The 65,536-pixel tile budget and
+startup gzip limit remain enforced, with no additional network module.

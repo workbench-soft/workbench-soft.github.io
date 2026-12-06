@@ -1,4 +1,5 @@
 import { renderLayersToCanvas } from './layer-compositor.js';
+import { createCorrectionDisplayPreparer } from './color-correction-display-prep.js';
 import { correctionRecords } from './color-correction-stack-ops.js';
 import { renderCorrectionRecordPreview, renderCorrectionRecordTile } from './color-correction-stack-render.js';
 import { hasEnabledCorrection } from './color-correction-stack-ops.js';
@@ -79,3 +80,5 @@ export function renderCorrectionLayers(
     return true;
   });
 }
+
+export const prepareCorrectionDisplay = createCorrectionDisplayPreparer(renderCorrectionLayers, correctionTilePixels);
