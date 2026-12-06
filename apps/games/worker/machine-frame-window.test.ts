@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MachinePeers } from '../../worker/machine-peers.ts';
-import type { Peer } from '../../worker/machine-peer-access.ts';
-import { MAX_UNACKED_FRAMES, acknowledgeFrame, reserveFrame } from '../../worker/machine-frame-window.ts';
+import { MachinePeers } from './machine-peers.ts';
+import type { Peer } from './machine-peer-access.ts';
+import { MAX_UNACKED_FRAMES, acknowledgeFrame, reserveFrame } from './machine-frame-window.ts';
 
 function socket(negotiated: boolean, viewer = false) {
   let peer: Peer = {
@@ -29,8 +29,9 @@ function socket(negotiated: boolean, viewer = false) {
 describe('Kinetic per-connection frame credits', () => {
   it('rejects future, invalid and replayed acknowledgement counts', () => {
     const window = { sent: 8, acknowledged: 4 };
-    for (const count of [9, 4, 3, -1, 5.5, NaN, Infinity, '8', undefined])
+    for (const count of [9, 4, 3, -1, 5.5, NaN, Infinity, '8', undefined]) {
       expect(acknowledgeFrame(window, count)).toBe(false);
+    }
     expect(window.acknowledged).toBe(4);
     expect(acknowledgeFrame(window, 8)).toBe(true);
     expect(window.acknowledged).toBe(8);
@@ -50,8 +51,9 @@ describe('Kinetic per-connection frame credits', () => {
       for (let count = 1; count <= 40; count++) {
         const room = count === 32 ? new MachinePeers(ctx) : peers;
         room.broadcast({ t: 'frame', live: [] });
-        if (count % 4 === 0)
+        if (count % 4 === 0) {
           ackResults.push(room.parse(healthy.ws, JSON.stringify({ t: 'frame-ack', count })));
+        }
       }
       expect(ackResults).toEqual(Array.from({ length: 10 }, () => undefined));
       expect(stalled.send).toHaveBeenCalledTimes(30);
