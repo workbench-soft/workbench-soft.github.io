@@ -21,5 +21,7 @@ export async function decodeRecoveryState(
     resizeHistory: model.resizeHistory,
     rasterTransforms: surfaces.rasterTransforms,
   });
-  return { ...decoded, layers: restoreCorrectionLayers(decoded.layers, prepared.corrections) };
+  // Keep the snapshot identity registered in resizeHistory by decodeProjectState.
+  decoded.layers = restoreCorrectionLayers(decoded.layers, prepared.corrections);
+  return decoded;
 }
