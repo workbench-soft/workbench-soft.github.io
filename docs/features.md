@@ -18,6 +18,12 @@ Browser storage removal can erase local data, so the interface offers export.
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
 
+## Continuous improvement
+
+The Agent Skills project panel explains eight hourly ChatGPT audit directions, from design and accessibility to security and quality. The tasks prioritize unfinished pull requests and specification requirements, then audit completed features. Each delivery refreshes main, reviews the updated change and verifies checks and release. Limits and unverified work remain visible.
+
+Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
+
 ## Hero
 
 - **What it does** names the studio and what it builds, with a button that starts an email and counts of projects, features, lines of code and platforms.

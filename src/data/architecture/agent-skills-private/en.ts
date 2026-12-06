@@ -84,6 +84,8 @@ const arch: Arch = {
       'A release workflow starts once the check workflow passes on main. Two shell scripts pick the date tag and write the notes.',
     'Feature queue':
       'Each session writes a claim file on a board in the home folder of this PC. A session whose files overlap waits and checks again.',
+    'Continuous improvement':
+      'Each task resumes unfinished delivery, then checks unclaimed pull requests and missing specification requirements before auditing completed features. It rotates repositories, refreshes main, reviews the updated diff and verifies checks and releases. Unverified work remains open.',
   },
 };
 
