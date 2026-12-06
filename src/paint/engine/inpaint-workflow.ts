@@ -21,6 +21,12 @@ type Snapshot<S> = {
   mask: CanvasImageSource;
   coverage: Uint8ClampedArray;
 };
+export type InpaintReview = {
+  original: ImageData;
+  result: ImageData;
+  bounds: { left: number; top: number; width: number; height: number };
+  signal: AbortSignal;
+};
 type Ports<L, S extends Document<L>> = {
   busy(): boolean;
   hasSelection(): boolean;
@@ -32,6 +38,7 @@ type Ports<L, S extends Document<L>> = {
   context(): CanvasRenderingContext2D;
   generation: Omit<InpaintGenerationPorts, 'current' | 'status'>;
   commit(state: S, pixels: ImageData, bounds: { left: number; top: number }): void;
+  review?(input: InpaintReview): Promise<boolean>;
   complete(gemini: boolean): void;
 };
 
@@ -71,6 +78,20 @@ export async function runInpaint<L, S extends Document<L>>(options: Options, por
       samePixels,
     );
     const patch = renderInpaintPatch(region, generated, before.coverage, ports.context(), ports.generation.makeCanvas);
+    if (ports.review) {
+      const accepted = await ports.review({
+        original: before.pixels,
+        result: patch,
+        bounds: region.bounds,
+        signal: request.signal,
+      });
+      if (!accepted || !request.current()) return;
+      assertInpaintTarget(
+        { ...before.state, pixels: before.pixels.data, selection: before.selection.data },
+        ports.target(),
+        samePixels,
+      );
+    }
     ports.commit(before.state, patch, region.bounds);
     ports.complete(gemini);
   } catch (error) {

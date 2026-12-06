@@ -42,7 +42,13 @@ export function createInpaintCapturePorts(): Pick<
       return { state, pixels, selection, coverage, source: activeLayer().canvas, mask: surfaces.mask };
     },
     target: () => ({
-      editable: Boolean(shared.sharedDocumentEdits.pending || canEdit()),
+      editable: Boolean(
+        !input.gesture &&
+          !model.loadingProject &&
+          !shared.sharedHold &&
+          (shared.sharedDocumentEdits.pending || canEdit()),
+      ),
+      revision: model.documentRevisions.revision,
       activeId: model.activeId,
       layers: model.layers,
       width: surfaces.image.width,
