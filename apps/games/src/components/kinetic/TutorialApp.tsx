@@ -8,6 +8,7 @@ import { TutorialWelcome } from './TutorialWelcome.tsx';
 import { tutorialRecovery } from '../../kinetic/tutorial-guidance.ts';
 import { tutorialGuidanceCopy } from '../../kinetic/tutorial-guidance-copy.ts';
 import { useTutorialFocus } from '../../kinetic/tutorial-focus.ts';
+import { openStarterWorkshop } from '../../kinetic/starter-launch.ts';
 
 type Props = { session: TutorialSession; request: number; revision: number };
 
@@ -62,6 +63,7 @@ export function TutorialApp({ session, request }: Props) {
         copy={copy}
         request={request}
         onStart={(current) => launchTutorial(session.editor, session.language, record, current)}
+        onWorkshop={(example, current) => openStarterWorkshop(session.editor, example, current)}
         onResume={() => {
           if (!record) return;
           if (record.room === session.editor.room) session.setActive(true);

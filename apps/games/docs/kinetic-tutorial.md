@@ -5,6 +5,17 @@ The guide offers English and Russian instructions and names existing editor
 controls in English so learners can find them. It does not claim that the
 whole application has been localized.
 
+## Choosing what to do first
+
+The first visit starts with four clear routes: guided practice, campaign,
+free building and editable working examples. A campaign gives a goal; the
+free workshop has no win condition. Example cards explain their parts and
+launch independent private rooms. Ball and ramp, chain reaction and wired
+motor examples use the real simulation and can be edited or reset. The
+chooser is accessible again through Help. Explicit project and invite links
+skip it. Mode labels are available in nine app languages; the longer guided
+lesson currently supports English and Russian.
+
 ## Starting and returning
 
 Help remains available from the editor. An optional first-visit welcome must
