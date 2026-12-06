@@ -38,12 +38,23 @@ export async function runRealUpscaleCase(
       .findLast((match) => match && Number(match[2]) === Number(match[3]));
     const tileCount = completed ? Number(completed[3]) : null;
     const provider = completed?.[1] ?? null;
-    const result = { name, model, scale, sourceWidth: width, sourceHeight: height, durationMs, statuses, tileCount, provider, ...metrics };
+    const result = {
+      name,
+      model,
+      scale,
+      sourceWidth: width,
+      sourceHeight: height,
+      durationMs,
+      statuses,
+      tileCount,
+      provider,
+      ...metrics,
+    };
     await writeFile(join(directory, name + '.json'), JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify(result));
     assert.equal(metrics.width, width * scale);
     assert.equal(metrics.height, height * scale);
-    if (tiled) assert.ok(tileCount > 1, 'Actual model must complete multiple tiles');
+    if (tiled) assert.ok(tileCount !== null && tileCount > 1, 'Actual model must complete multiple tiles');
     assert.ok(metrics.maxAlphaError <= 1, 'Alpha follows expected interpolation');
     assert.ok(metrics.neural.mae <= 45 && metrics.neural.range > 40, 'Nondegenerate color fidelity sanity bound');
     assert.deepEqual(await resourceArtwork(page), before, 'Preview does not alter source document or history');
