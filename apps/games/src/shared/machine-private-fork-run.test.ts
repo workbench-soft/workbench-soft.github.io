@@ -14,7 +14,7 @@ const hooks = {
 };
 
 describe('Kinetic first run after private fork', () => {
-  it.each([...starterExamples, 'blank' as const])('starts %s without resetting the imported design', async (example) => {
+  it.each([...starterExamples, 'blank' as const])('runs %s after fork', async (example) => {
     const { members, session, storage } = await setup();
     const backup = starterBlueprint(example === 'blank' ? 'gravity' : example, 1000);
     if (example === 'blank') backup.design = { parts: [], links: [] };
