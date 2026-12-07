@@ -20,7 +20,7 @@ export async function reserve(room: PaintRoom, request: Request) {
     [...body.name].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
   )
     fail(400, 'invalid-reservation');
-  if (body.documentVersion === 3 && request.headers.get('X-Paint-Document-Version') !== '3')
+  if ((body.documentVersion === 3) !== (request.headers.get('X-Paint-Document-Version') === '3'))
     fail(409, 'document-version-conflict');
   const digest = await hash(body.token);
   if (room.record) {
