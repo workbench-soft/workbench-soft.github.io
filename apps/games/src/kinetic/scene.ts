@@ -2,19 +2,27 @@ import { Color, DirectionalLight, GridHelper, HemisphereLight, OrthographicCamer
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
+import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality, type RenderTier } from './scene-quality.ts';
 
 export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 30000);
-  private readonly batches = new PartBatches(this.scene);
+  private batches: PartBatches;
+  private readonly capacity: DeviceCapacity;
+  private tier: RenderTier;
+  private mode: RenderQuality;
   private readonly grid = new GridHelper(16384, 512, '#365267', '#263b4d');
   private width = 0;
   private height = 0;
   private ratio = 0;
   readonly canvas: HTMLCanvasElement;
 
-  constructor(parent: HTMLElement, onLoss: () => void) {
+  constructor(parent: HTMLElement, onLoss: () => void, mode: RenderQuality = 'auto') {
+    this.capacity = { cores: navigator.hardwareConcurrency, memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory };
+    this.mode = mode;
+    this.tier = qualityTier(mode, this.capacity);
+    this.batches = new PartBatches(this.scene, this.tier);
     this.renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
@@ -44,8 +52,20 @@ export class WorkshopScene {
     this.canvas.style.display = visible ? 'block' : 'none';
   }
 
+  setQuality(mode: RenderQuality) {
+    if (this.mode === mode) return;
+    this.mode = mode;
+    const nextTier = qualityTier(mode, this.capacity);
+    if (this.tier !== nextTier) {
+      this.batches.dispose();
+      this.tier = nextTier;
+      this.batches = new PartBatches(this.scene, nextTier);
+    }
+    this.ratio = 0;
+  }
+
   render(parts: Iterable<Part>, view: View) {
-    const ratio = Math.min(1.5, devicePixelRatio || 1, Math.sqrt(4_000_000 / (view.width * view.height)));
+    const ratio = pixelRatioForTier(this.tier, view.width, view.height, devicePixelRatio || 1);
     if (view.width !== this.width || view.height !== this.height || ratio !== this.ratio) {
       this.width = view.width;
       this.height = view.height;

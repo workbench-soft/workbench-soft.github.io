@@ -3,17 +3,20 @@ import { browserStorage } from './library-preferences.ts';
 import { applyView, captureView, decodeView, VIEW_KEY } from './view-preferences.ts';
 import { enableScene } from './scene-control.ts';
 import { updateToolbar } from './toolbar-ui.ts';
+import { restoreRenderQuality } from './quality-control.ts';
 
 export function restoreView(s: EditorState) {
+  restoreRenderQuality(s);
   try {
     const saved = decodeView(browserStorage()?.getItem(VIEW_KEY) ?? null);
-    if (!saved) return;
-    applyView(s, saved);
-    if (s.orbit) void enableScene(s);
-    updateToolbar(s);
+    if (saved) {
+      applyView(s, saved);
+      if (s.orbit) void enableScene(s);
+    }
   } catch {
     /* View preferences do not block the editor. */
   }
+  updateToolbar(s);
 }
 
 export function bindViewStorage(s: EditorState) {
