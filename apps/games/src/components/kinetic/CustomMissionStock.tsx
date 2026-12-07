@@ -43,7 +43,9 @@ export function CustomMissionStock({ design, options, onChange }: Props) {
               onInput={(event) => onChange({ ...stock, budget: event.currentTarget.valueAsNumber })}
             />
           </label>
-          <p>Available stock: at most {LIMIT} parts across all types, with up to {maxBudget} placed.</p>
+          <p>
+            Available stock: at most {LIMIT} parts across all types, with up to {maxBudget} placed.
+          </p>
           <CustomMissionStockFields stock={stock} onChange={onChange} />
         </>
       )}

@@ -17,12 +17,7 @@ export function customDraftStock(reference: readonly Part[], lockedCount: number
   if (input === undefined) return required;
   if (!isMissionRecord(input) || Object.keys(input).length !== 2) throw Error('Enter valid part stock and budget.');
   const { budget } = input;
-  if (
-    typeof budget !== 'number' ||
-    !Number.isSafeInteger(budget) ||
-    budget < 1 ||
-    budget + lockedCount > LIMIT
-  )
+  if (typeof budget !== 'number' || !Number.isSafeInteger(budget) || budget < 1 || budget + lockedCount > LIMIT)
     throw Error('Choose a part budget within the remaining workshop capacity.');
   let inventory: Inventory;
   try {
