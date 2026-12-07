@@ -44,6 +44,10 @@ File/history commands and native bindings, layer rows and controls, tool palette
 
 Advanced field schemas and settings, property buttons and command publication, and native property presentation now use strict canonical TypeScript with shared contracts and generated standalone paths. Existing schema defaults, subscriptions, native-to-React event retirement and modifier hint identity are preserved. Direct regressions and runtime parity cover the five modules. Native fallback remains until P19 is verified.
 
+## Typed AI dialog checkpoint (2026-12-08)
+
+The Inpaint and Upscale dialog ports, floating drag and native Upscale action dispatcher now use strict canonical TypeScript with the existing React contracts. Pending open replay, cancellation, native-to-React ownership and event cleanup are retained, with direct regressions and runtime parity coverage. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

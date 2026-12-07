@@ -1,6 +1,11 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { createUpscaleDialogPort } from '../../../public/paint/modules/upscale-dialog-port.js';
+import { createUpscaleDialogPort } from '../engine/upscale-dialog-port.js';
+import { createUpscaleModelView } from '../engine/upscale-model-view.js';
+import { createUpscaleFeedback } from '../engine/upscale-feedback.js';
+import { createUpscaleSettings } from '../engine/upscale-settings.js';
+import { createUpscaleResultView } from '../engine/upscale-result-state.js';
+import { mockUpscaleActions } from './upscale-action-test-fixture';
 import type { UpscaleDialogPort } from './upscale-dialog-types';
 
 describe('Paint upscale dialog port', () => {
@@ -10,7 +15,15 @@ describe('Paint upscale dialog port', () => {
     const show = vi.fn();
     dialog.showModal();
     expect(dialog.open).toBe(true);
-    dialog.publish(target, vi.fn(), {}, {}, {}, {}, {});
+    dialog.publish(
+      target,
+      vi.fn(),
+      mockUpscaleActions(),
+      { ...createUpscaleModelView(vi.fn()), activate: vi.fn() },
+      createUpscaleFeedback(vi.fn()),
+      createUpscaleSettings(vi.fn()),
+      createUpscaleResultView<HTMLCanvasElement>(vi.fn()),
+    );
     awaitPaintPort<UpscaleDialogPort>(target, 'upscale-dialog', (port) => {
       expect(port.register(show)).toBe(true);
     });
@@ -39,11 +52,11 @@ describe('Paint upscale dialog port', () => {
     const target = new EventTarget();
     const cancel = vi.fn();
     const show = vi.fn();
-    const actions = { start: vi.fn() };
-    const modelView = { subscribe: vi.fn(), getSnapshot: vi.fn(), activate: vi.fn() };
-    const feedback = { subscribe: vi.fn(), getSnapshot: vi.fn() };
-    const settings = { subscribe: vi.fn(), getSnapshot: vi.fn() };
-    const result = { subscribe: vi.fn(), getSnapshot: vi.fn() };
+    const actions = mockUpscaleActions();
+    const modelView = { ...createUpscaleModelView(vi.fn()), activate: vi.fn() };
+    const feedback = createUpscaleFeedback(vi.fn());
+    const settings = createUpscaleSettings(vi.fn());
+    const result = createUpscaleResultView<HTMLCanvasElement>(vi.fn());
     const release = vi.fn();
     dialog.publish(target, cancel, actions, modelView, feedback, settings, result, release);
 
@@ -56,6 +69,10 @@ describe('Paint upscale dialog port', () => {
     expect(port.settings).toBe(settings);
     expect(port.result).toBe(result);
     expect(dialog.isReactOwned()).toBe(false);
+    dialog.showModal();
+    expect(port.register(show)).toBe(false);
+    expect(release).not.toHaveBeenCalled();
+    dialog.close();
     expect(port.register(show)).toBe(true);
     expect(port.register(show)).toBe(false);
     expect(dialog.isReactOwned()).toBe(true);

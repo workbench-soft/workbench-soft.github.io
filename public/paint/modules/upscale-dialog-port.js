@@ -1,6 +1,5 @@
+// Generated from src/paint/engine/upscale-dialog-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
-// Keep modal state independent of the native or React presentation.
 export function createUpscaleDialogPort(native) {
   let view = null;
   let opened = false;

@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/upscale-actions.ts. Do not edit directly.
 const clickActions = {
   modelDownloadAll: 'downloadAll',
   modelDownloadCancel: 'cancelDownload',
@@ -8,9 +9,6 @@ const clickActions = {
   upscaleSave: 'save',
   upscaleUse: 'use',
 };
-
-// A shared action contract; no copying handlers from legacy DOM nodes.
-/** @param {string | boolean} [value] */
 export function dispatchUpscaleAction(actions, type, id, value = undefined) {
   if (type === 'click' && Object.hasOwn(clickActions, id)) {
     void actions[clickActions[id]]();
@@ -28,7 +26,6 @@ export function dispatchUpscaleAction(actions, type, id, value = undefined) {
     actions.setOption(key, value);
   }
 }
-
 export function bindNativeUpscaleActions(form, actions) {
   const controller = new AbortController();
   const options = { signal: controller.signal };

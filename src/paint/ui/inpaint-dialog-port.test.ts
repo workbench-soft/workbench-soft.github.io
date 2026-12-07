@@ -1,16 +1,26 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
+import { createInpaintDialogPort } from '../engine/inpaint-dialog-port.js';
+import { createInpaintFormState } from '../engine/inpaint-form-state.js';
 import type { InpaintDialogPort } from './inpaint-dialog-types';
+
+const targetForDialog = () => Object.assign(new EventTarget(), { getElementById: () => null });
+const mockActions = () => ({
+  cancel: vi.fn(),
+  setMode: vi.fn(),
+  setBlend: vi.fn(),
+  setPrompt: vi.fn(),
+  generate: vi.fn(async () => {}),
+});
 
 describe('Paint inpaint dialog bridge', () => {
   it('opens without native markup and replays a pending floating request', async () => {
     const dialog = createInpaintDialogPort(null, null);
-    const target = new EventTarget();
+    const target = targetForDialog();
     const show = vi.fn();
     dialog.showFloating({ x: 12, y: 34 });
     expect(dialog.open).toBe(true);
-    dialog.publish(target, { cancel: vi.fn() }, {});
+    dialog.publish(target, mockActions(), createInpaintFormState(vi.fn()));
     awaitPaintPort<InpaintDialogPort>(target, 'inpaint-dialog', (port) => {
       expect(port.register(show)).toBe(true);
     });
@@ -21,13 +31,28 @@ describe('Paint inpaint dialog bridge', () => {
     expect(show).toHaveBeenLastCalledWith(null);
   });
 
+  it('does not replay an open cancelled before the registration microtask', async () => {
+    const dialog = createInpaintDialogPort(null, null);
+    const target = targetForDialog();
+    const show = vi.fn();
+    dialog.showModal();
+    dialog.publish(target, mockActions(), createInpaintFormState(vi.fn()));
+    awaitPaintPort<InpaintDialogPort>(target, 'inpaint-dialog', (port) => {
+      expect(port.register(show)).toBe(true);
+    });
+    dialog.close();
+    await Promise.resolve();
+    expect(show).toHaveBeenCalledExactlyOnceWith(null);
+    expect(dialog.open).toBe(false);
+  });
+
   it('keeps modal and floating state mutually exclusive', () => {
     const native = { open: false, showModal: vi.fn(), close: vi.fn() };
-    const dialog = createInpaintDialogPort(native, {});
-    const target = new EventTarget();
+    const dialog = createInpaintDialogPort(native as unknown as HTMLDialogElement, null);
+    const target = targetForDialog();
     const cancel = vi.fn();
-    const actions = { cancel, setMode: vi.fn(), setBlend: vi.fn(), setPrompt: vi.fn(), generate: vi.fn() };
-    const formState = { subscribe: vi.fn(), getSnapshot: vi.fn() };
+    const actions = { ...mockActions(), cancel };
+    const formState = createInpaintFormState(vi.fn());
     const release = vi.fn();
     dialog.publish(target, actions, formState, release);
     const receive = vi.fn();
