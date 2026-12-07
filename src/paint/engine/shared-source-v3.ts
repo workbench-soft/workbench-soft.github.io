@@ -1,4 +1,10 @@
-import { captureSharedSource, sharedSourceSummary, type SharedSourceState, type SharedSourceCache, type ShareableLayer } from './shared-source-capture.js';
+import {
+  captureSharedSource,
+  sharedSourceSummary,
+  type SharedSourceState,
+  type SharedSourceCache,
+  type ShareableLayer,
+} from './shared-source-capture.js';
 import { correctionRecords } from './color-correction-stack-ops.js';
 import { validateLayerCorrection, type CorrectableLayer } from './color-correction-layer.js';
 import { validateCompositionStack } from './color-correction-composition-stack.js';
@@ -17,7 +23,8 @@ export function hasSourceCorrections(state: VersionedSourceState) {
 export function correctedSourceSummary(state: VersionedSourceState, cache: SharedSourceCache) {
   const base = sharedSourceSummary(state, cache);
   let adjustments = state.compositionCorrection?.records.length ?? 0;
-  let correctionMasks = 0, correctionMaskBytes = 0;
+  let correctionMasks = 0,
+    correctionMaskBytes = 0;
   for (const layer of state.layers) {
     const records = correctionRecords(layer.colorCorrection);
     adjustments += records.length;
@@ -37,10 +44,14 @@ export function captureCorrectedSource(state: VersionedSourceState, cache: Share
     ...captured,
     layers: captured.layers.map((layer, index) => {
       const correction = state.layers[index]!.colorCorrection;
-      return correction ? { ...layer, colorCorrection: validateLayerCorrection(structuredClone(correction), state) } : layer;
+      return correction
+        ? { ...layer, colorCorrection: validateLayerCorrection(structuredClone(correction), state) }
+        : layer;
     }),
-    ...(state.compositionCorrection ? {
-      compositionCorrection: validateCompositionStack(structuredClone(state.compositionCorrection), state),
-    } : {}),
+    ...(state.compositionCorrection
+      ? {
+          compositionCorrection: validateCompositionStack(structuredClone(state.compositionCorrection), state),
+        }
+      : {}),
   };
 }
