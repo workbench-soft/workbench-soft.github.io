@@ -48,6 +48,10 @@ Advanced field schemas and settings, property buttons and command publication, a
 
 The Inpaint and Upscale dialog ports, floating drag and native Upscale action dispatcher now use strict canonical TypeScript with the existing React contracts. Pending open replay, cancellation, native-to-React ownership and event cleanup are retained, with direct regressions and runtime parity coverage. Native fallback remains until P19 is verified.
 
+## Typed export checkpoint (2026-12-08)
+
+The export controller, native field binding and native export presentation now use canonical TypeScript and shared editor/React export contracts. Native input values are strings, matching HTML input semantics. Typed direct regressions cover size/format fields, pending open replay, cancellation, stale request exclusion and handoff cleanup. Generated runtime parity uses canonical formatting; native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

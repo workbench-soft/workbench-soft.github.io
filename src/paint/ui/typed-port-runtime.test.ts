@@ -42,6 +42,9 @@ const modules = [
   'property-button-schema',
   'property-actions-port',
   'native-property-presentation',
+  'export-controller',
+  'export-fields',
+  'native-export-view',
 ];
 
 it.each(modules)('ships the canonical %s port at its standalone path', async (name) => {
