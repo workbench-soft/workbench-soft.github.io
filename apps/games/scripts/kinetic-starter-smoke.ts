@@ -3,8 +3,9 @@ import type { Browser } from 'playwright';
 import { connected, until, watchPositions } from './kinetic-smoke-helpers.ts';
 import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
-import { starterSinglePlacement, starterRepeatPlacement } from './kinetic-starter-placement.ts';
+import { starterSinglePlacement, starterRepeatPlacement, starterDragPlaced } from './kinetic-starter-placement.ts';
 import { inspectorDefaults, starterInspectorSmoke } from './kinetic-starter-inspector.ts';
+import { starterMobileBuild } from './kinetic-starter-mobile-build.ts';
 
 const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
 
@@ -54,6 +55,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await starterDragPlaced(page, history);
     await starterInspectorSmoke(page, history);
     await starterRepeatPlacement(page, history);
     assert.deepEqual(errors, []);
@@ -65,4 +67,5 @@ export async function starterSmoke(browser: Browser, origin: string) {
     watch.stop();
     await context.close();
   }
+  await starterMobileBuild(browser, origin);
 }

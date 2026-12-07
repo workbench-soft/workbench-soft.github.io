@@ -9,15 +9,25 @@ import { starterBuildCopy } from './starter-build-copy.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { setTool } from './inspector.ts';
 import { closeCompactPanels } from './panel-ui.ts';
+import { rememberRampSuggestion } from './starter-ramp-placement.ts';
+import { updatePlacement } from './placement-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateQuickPlacement(s: EditorState, model: PlacementModel, context: string) {
   const next = model.name ? undefined : starterBuildNext(s, readSaveStatus(s));
-  const key = JSON.stringify([model.name, model.canPlace, model.canPlace ? '' : model.status, context, next]);
+  const key = JSON.stringify([
+    model.name,
+    model.canPlace,
+    model.canPlace ? '' : model.status,
+    context,
+    next,
+    model.suggested,
+  ]);
   if (rendered.get(s) === key) return;
   rendered.set(s, key);
   const copy = libraryEntryCopy();
+  const title = model.suggested ? starterBuildCopy().addRamp : copy.placeTitle;
   render(
     model.name
       ? h(
@@ -27,11 +37,12 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
             type: 'button',
             class: 'primary',
             lang: copy.lang,
-            'aria-label': copy.place + ': ' + model.name + ' — ' + copy.placeTitle,
-            title: model.canPlace ? copy.placeTitle : model.status,
+            'aria-label': model.suggested ? title : copy.place + ': ' + model.name + ' — ' + title,
+            'data-suggested': model.suggested,
+            title: model.canPlace ? title : model.status,
             disabled: !model.canPlace,
             onClick: () => {
-              if (placeAtCentre(s, context)) s.board.focus({ preventScroll: true });
+              if (placeAtCentre(s, context, model.suggested)) s.board.focus({ preventScroll: true });
             },
           },
           copy.place,
@@ -61,6 +72,11 @@ function starterButton(s: EditorState, next: NonNullable<ReturnType<typeof start
         if (!current || current.kind !== next.kind || current.reason) return;
         setTool(s, 'select', current.kind);
         closeCompactPanels(true);
+        if (current.kind === 'ramp') {
+          rememberRampSuggestion(s);
+          updatePlacement(s);
+          s.invalidate();
+        }
         s.board.focus({ preventScroll: true });
       },
     },

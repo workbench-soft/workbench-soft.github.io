@@ -30,7 +30,10 @@ Use Keep adding the same type for repeated placement; existing workshops
 and lessons default to repeat. This preference is local to the editor session.
 The first blank workshop also suggests Ball and then Ramp in the placement
 rail. These shortcuts choose a part for normal placement; they do not add
-anything automatically. They disappear after the initial two-part build.
+anything automatically. The Ramp shortcut previews a suitable position below
+the ball when visible; Place or Enter confirms that position. Click or tap
+elsewhere for manual placement. A changed draft or hidden suggestion restores
+ordinary centre placement. They disappear after the initial two-part build.
 Keyboard activation of a library tile moves focus to the canvas so Enter
 can place the selected type without traversing the full catalogue.
 
