@@ -36,7 +36,7 @@ export function replayLauncherCopy(locale = typeof navigator === 'undefined' ? '
     ...copy,
     lang: russian ? 'ru' : 'en',
     reason: (reason: string) => {
-      const key = reasons.find((key) => en[key] === reason);
+      const key = reasons.find((candidate) => en[candidate] === reason);
       return { text: key ? copy[key] : reason, lang: key && russian ? 'ru' : 'en' };
     },
   };
