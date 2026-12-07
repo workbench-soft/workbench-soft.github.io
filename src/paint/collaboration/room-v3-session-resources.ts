@@ -27,7 +27,12 @@ export async function openV3SessionResources(options: V3SessionOptions, signal: 
       const cache = createRoomAssetCache(context);
       const writer = createRoomAssetWriter(context);
       return {
-        identity, credential, api, journal, cache, writer,
+        identity,
+        credential,
+        api,
+        journal,
+        cache,
+        writer,
         close() {
           writer.dispose();
           cache.dispose();
