@@ -64,7 +64,11 @@ MUST wait for the new record identity, not merely an old open select control.
 The Auto runner validates every proposal against the captured draft before
 publishing it. The reply must contain a valid version-two recipe, recognized
 unique rationale codes and unchanged strength, advanced controls and locked
-basic values. The visible signed change summary is recomputed from admitted
+basic values. Unlocked basic values must also satisfy the narrower shared
+Auto-only bounds and step contract; manual-only controls must remain neutral.
+Exposure, shadow, white-balance and vibrance reasons must agree with the
+unlocked proposal. Highlight-headroom may also describe an exposure limit,
+not only a changed highlight slider. The visible signed change summary is recomputed from admitted
 settings rather than trusting worker-provided differences. Malformed replies
 retire the worker and use the existing bounded CPU fallback; queued events
 from retired workers cannot interrupt that fallback. Cancellation suppresses
