@@ -40,10 +40,14 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
     setMessage(revoke ? 'Revoking access…' : 'Generating ' + mode + ' link…');
     try {
       if (revoke) {
-        await api.revoke(profileId, revision, controller.signal, ...(mode === 'viewer' ? ['viewer'] as const : []));
+        if (mode === 'viewer') await api.revoke(profileId, revision, controller.signal, mode);
+        else await api.revoke(profileId, revision, controller.signal);
         if (!controller.signal.aborted) setMessage('Link revoked. Previously downloaded copies remain.');
       } else {
-        const result = await api.issue(profileId, revision, controller.signal, ...(mode === 'viewer' ? ['viewer'] as const : []));
+        const result =
+          mode === 'viewer'
+            ? await api.issue(profileId, revision, controller.signal, mode)
+            : await api.issue(profileId, revision, controller.signal);
         if (controller.signal.aborted) return;
         setLink({ url: customShareLink(location.origin, result.code), expiresAt: result.expiresAt });
         setMessage('Link ready. Any previous link for this revision and mode is now invalid.');
