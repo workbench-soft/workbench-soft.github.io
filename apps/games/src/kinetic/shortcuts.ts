@@ -16,6 +16,7 @@ import { performHistoryAction } from './history-ui.ts';
 import { selectionShortcut } from './selection-shortcuts.ts';
 import { performSelectionAction } from './selection-actions.ts';
 import { rotatePlacement } from './placement-ui.ts';
+import { handleArrowShortcut } from './arrow-shortcut.ts';
 
 export function bindShortcuts(s: EditorState) {
   const mount = el('shortcut-settings');
@@ -66,16 +67,8 @@ export function bindShortcuts(s: EditorState) {
       return;
     }
     if (!enabled || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key.startsWith('Arrow')) {
-      e.preventDefault();
-      if (e.repeat) return;
-      const delta = e.shiftKey ? 1 : 10;
-      nudge(
-        s,
-        e.key === 'ArrowLeft' ? -delta : e.key === 'ArrowRight' ? delta : 0,
-        e.key === 'ArrowUp' ? -delta : e.key === 'ArrowDown' ? delta : 0,
-      );
-    } else if (e.key === 'Enter' && s.placement) {
+    if (handleArrowShortcut(s, e, (x, y) => nudge(s, x, y))) return;
+    if (e.key === 'Enter' && s.placement) {
       e.preventDefault();
       if (!e.repeat) performPartAction(s, 'place');
     } else if (e.key === ' ') {
