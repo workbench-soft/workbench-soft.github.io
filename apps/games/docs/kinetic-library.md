@@ -107,3 +107,9 @@ catalogue metadata. The redundant unfiltered result count is announced
 without taking visible space; filtered results and empty-state messages
 remain visible. On narrow panels the preview height is reduced without
 removing the part name, stock count or dimensions.
+
+On portrait phones the task sheet uses more of the available height and
+compact horizontal part cards put the picture beside the name and stock.
+The existing notice and simulation clearance is retained. Closing the sheet
+returns to the mechanism. The focused browser acceptance checks the first
+enabled illustrated tile at both 320 × 640 and 390 × 844 without scrolling.

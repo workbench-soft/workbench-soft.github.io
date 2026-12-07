@@ -7,7 +7,8 @@ export async function selectionSmoke(a: Page, b: Page, partId: string) {
   assert.equal(await card.locator('svg').isVisible(), true);
   assert.equal(await a.locator('#context-settings').count(), 0);
   await a.locator('#context-connections').click();
-  assert.equal(await a.locator('#connection-port').evaluate((node) => node === document.activeElement), true);
+  assert.equal(await a.locator('#connection-on-board').evaluate((node) => node === document.activeElement), true);
+  assert.equal(await a.locator('#connection-port').isVisible(), true);
   const panel = a.locator('#part-properties');
   await panel.locator('summary').click();
   assert.match(await panel.innerText(), /Motor-driven/);
