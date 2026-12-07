@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { fillHarmonic } from './engine/inpaint-harmonic';
 
 describe('Paint canonical local repair helpers', () => {
-  it.each(['inpaint-uniform', 'inpaint-harmonic'])('keeps %s synchronized with canonical TypeScript', (name) => {
+  it.each([
+    'inpaint-uniform',
+    'inpaint-harmonic',
+    'inpaint-donor-search',
+    'inpaint-donor',
+    'inpaint-seam',
+  ])('keeps %s synchronized with canonical TypeScript', (name) => {
     const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
     const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };

@@ -1,11 +1,10 @@
+// Generated from src/paint/engine/inpaint-seam.ts. Do not edit directly.
 export function seamRadius(shortSide, mode = 'auto') {
   if (mode === 'off') return 0;
   const scale = mode === 'gentle' ? 0.075 : mode === 'strong' ? 0.3 : 0.15;
   return Math.max(2, Math.min(mode === 'strong' ? 32 : 16, Math.round(shortSide * scale)));
 }
 export function matchInpaintSeam(w, h, original, generated, coverage, radius, soften = false) {
-  // Match the new patch to the real exterior, never mix the old object back in.
-  // Propagate exterior color differences a short distance inside the selection.
   const n = w * h;
   const result = new Uint8ClampedArray(original);
   if (radius <= 0) {
@@ -57,7 +56,6 @@ export function matchInpaintSeam(w, h, original, generated, coverage, radius, so
       queue[tail++] = q;
     });
   }
-  // Smooth propagated offsets across neighboring bands without blurring the image itself.
   for (let pass = 0; pass < 2; pass++) {
     for (let i = 0; i < tail; i++) {
       const p = queue[pass ? tail - 1 - i : i];
