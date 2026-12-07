@@ -37,6 +37,9 @@ export type SharePreview = Readonly<{
   bytes: number;
   originals?: number;
   textLayers?: number;
+  adjustments?: number;
+  correctionMasks?: number;
+  correctionMaskBytes?: number;
   reason?: 'busy' | 'unsupported' | 'limit';
 }>;
 export type SharedRoomMember = Readonly<{ id: string; role: SharedRoomRole; expiresAt: number }>;
