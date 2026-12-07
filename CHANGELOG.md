@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: pan the camera using arrow keys in Pan mode without moving selected
+  parts, including fine and repeated keyboard movement.
+
 - Kinetic: localize the camera toolbar, mechanism overview and graphics quality
   controls in Russian while preserving keyboard navigation and camera actions.
 

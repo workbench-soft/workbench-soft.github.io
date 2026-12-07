@@ -33,3 +33,27 @@ In Russian, **Обзор** fits the complete mechanism; the view menu also conta
 selection fitting, reset and all four graphics-quality presets. Keyboard focus
 and camera actions remain the same in either language. Other languages fall
 back to English for these controls.
+
+### Keyboard camera movement
+
+Focus the canvas and press **H** to activate Pan. Arrow keys move the view by
+48 screen pixels, or 12 with Shift, in both 2D and 3D. Holding an arrow repeats
+camera movement without sending blueprint edits or starting inertia. In Select
+mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
+Press **V** to return to Select. Canvas shortcuts can be disabled in the
+Shortcuts section.
+
+## Selected-part tools
+
+Build & edit shows an illustrated card for the selected part with its name,
+lock status and dimensions. Show on mechanism frames the selected part or
+group using the same camera action as Fit selection. Connections identifies
+belts, gears, signals or air hoses for the relevant catalogue part and opens
+the native port picker; the attached-link count comes from the blueprint.
+Settings links appear only for controls supported in the current mission or
+free workshop, including the pulse button and manual switch. Group selection
+keeps camera framing but leaves individual settings and connections in their
+existing inspector sections. Navigation opens and focuses the existing
+control, never edits the blueprint, and does not open sections merely because
+the selection changes. Idle placement controls no longer take up space;
+choosing a new part restores its full preview and confirmation controls.

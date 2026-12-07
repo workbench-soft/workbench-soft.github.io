@@ -21,7 +21,9 @@ export function InspectorShortcuts() {
         <br />
         <kbd>Enter</kbd> Place at visible centre <kbd>Esc</kbd> Cancel placement
         <br />
-        <kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> Move (Shift: 1 px)
+        <kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> Move selection (Shift: 1 px)
+        <br />
+        In Pan mode, arrow keys move the view (Shift: fine movement).
       </p>
     </>
   );
