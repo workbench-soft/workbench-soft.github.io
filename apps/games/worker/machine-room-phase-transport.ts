@@ -46,8 +46,7 @@ export async function changeRunPhase(
     if (sim.recoveryNotice === CHECKPOINT_UNSAVED) sim.recoveryNotice = CHECKPOINT_RECOVERED;
   } else if (op.t === 'play') {
     if (op.restart !== record.won) return reject('conflict');
-    if (!hooks?.hasPeers() || sim.running || (!record.won && (sim.won || sim.clock.expired)))
-      return reject('invalid');
+    if (!hooks?.hasPeers() || sim.running || (!record.won && (sim.won || sim.clock.expired))) return reject('invalid');
     const issue = mechanicalRunIssue(record.design, record.level);
     if (issue) {
       hooks.broadcast({ t: 'notice', message: issue });
