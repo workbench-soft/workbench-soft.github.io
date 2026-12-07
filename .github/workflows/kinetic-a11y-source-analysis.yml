@@ -1,0 +1,27 @@
+name: Kinetic accessibility source analysis
+on:
+  push:
+    branches: ['kinetic/a11y-source-analysis-20261207']
+    paths: ['.github/workflows/kinetic-a11y-source-analysis.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Archive source and the pinned shared matcher
+        run: |
+          tar -czf "$RUNNER_TEMP/kinetic-a11y-source.tar.gz" \
+            apps/games/src apps/games/scripts apps/games/vendor \
+            apps/games/package.json apps/games/tsconfig.json \
+            apps/games/pnpm-lock.yaml apps/games/vitest.config.ts \
+            apps/games/vitest.setup.ts specs/kinetic-studio
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
+        with:
+          name: kinetic-a11y-source
+          path: ${{ runner.temp }}/kinetic-a11y-source.tar.gz
+          retention-days: 2
