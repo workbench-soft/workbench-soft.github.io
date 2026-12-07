@@ -7,7 +7,11 @@ export function CustomPlayerPartList({ placed, onEdit, onRemove }: Props) {
       {placed.map((part) => (
         <li key={part.id}>
           {PARTS[part.kind].name} at ({part.x}, {part.y})
-          <button type="button" aria-label={'Edit ' + PARTS[part.kind].name + ' ' + part.id} onClick={() => onEdit(part)}>
+          <button
+            type="button"
+            aria-label={'Edit ' + PARTS[part.kind].name + ' ' + part.id}
+            onClick={() => onEdit(part)}
+          >
             Edit
           </button>
           <button

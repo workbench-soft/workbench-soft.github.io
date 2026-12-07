@@ -19,9 +19,10 @@ export function navigateSelectionContext(s: EditorState, model: SelectionContext
   if (!target) return;
   openContainingDetails(target);
   // A locked control still has a readable section; never activate it automatically.
-  const fallback = action === 'settings'
-    ? document.getElementById('part-settings-panel')
-    : document.querySelector<HTMLElement>('#inspector-connections > summary');
+  const fallback =
+    action === 'settings'
+      ? document.getElementById('part-settings-panel')
+      : document.querySelector<HTMLElement>('#inspector-connections > summary');
   const focus = target.matches(':disabled') ? fallback : target;
   focus?.focus({ preventScroll: true });
   focus?.scrollIntoView({ block: 'nearest', inline: 'nearest' });

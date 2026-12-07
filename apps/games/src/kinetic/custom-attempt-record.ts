@@ -34,6 +34,10 @@ export function decodeCustomAttempt(value: unknown): SavedCustomAttempt {
   return attempt;
 }
 
-export function newCustomAttempt(challenge: PlayerChallenge, placed: readonly Part[], id: string = crypto.randomUUID()) {
+export function newCustomAttempt(
+  challenge: PlayerChallenge,
+  placed: readonly Part[],
+  id: string = crypto.randomUUID(),
+) {
   return decodeCustomAttempt({ schemaVersion: 1, id, savedAt: Date.now(), challenge, placed });
 }

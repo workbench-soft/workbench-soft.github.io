@@ -17,7 +17,16 @@ type Props = {
   onClear: () => void;
 };
 
-export function SelectionPanel({ options, selected, details, onSelect, group, context, onContextAction, ...actions }: Props) {
+export function SelectionPanel({
+  options,
+  selected,
+  details,
+  onSelect,
+  group,
+  context,
+  onContextAction,
+  ...actions
+}: Props) {
   return (
     <>
       <label class="picker-label" htmlFor="part-picker">

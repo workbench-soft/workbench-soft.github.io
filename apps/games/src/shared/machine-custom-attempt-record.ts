@@ -46,4 +46,3 @@ export function parsePlayerSession(raw: string): PlayerAttempt {
   if (isMissionRecord(value) && value.kind === 'kinetic-player-attempt') return decodePlayerAttempt(value);
   return createPlayerAttempt(value, []);
 }
-

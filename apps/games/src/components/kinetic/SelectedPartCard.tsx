@@ -16,7 +16,11 @@ export function SelectedPartCard({ model, details, onAction }: Props) {
         <div>
           <p id="selection">{details.name + (details.locked ? ' (locked)' : '')}</p>
           <p>{model.count > 1 ? model.count + ' parts selected' : details.size}</p>
-          {model.count === 1 && <p>{model.links} {model.links === 1 ? 'attached link' : 'attached links'}</p>}
+          {model.count === 1 && (
+            <p>
+              {model.links} {model.links === 1 ? 'attached link' : 'attached links'}
+            </p>
+          )}
         </div>
       </div>
       <button id="context-fit" type="button" onClick={() => onAction('fit')}>

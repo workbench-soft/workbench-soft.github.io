@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { withCustomAttempts, type AttemptStoreKind } from '../../kinetic/custom-attempt-storage.ts';
 import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
 
@@ -10,39 +10,47 @@ export function CustomPlayerSavedList({ onOpen, disabled, kind = 'checkpoint' }:
   const [message, setMessage] = useState('Loading saved attempts…');
   const [busy, setBusy] = useState(true);
   const active = useRef(false);
-  async function refresh(removeId?: string) {
-    setBusy(true);
-    try {
-      const library = await withCustomAttempts(async (store) => {
-        if (removeId !== undefined) await store.remove(removeId);
-        return store.list();
-      }, kind);
-      if (!active.current) return;
-      setAttempts(library.attempts);
-      setIssues(library.issues);
-      setMessage(
-        library.attempts.length || library.issues.length
-          ? ''
-          : recovery
-            ? 'No automatic recoveries yet.'
-            : 'No saved attempts yet.',
-      );
-    } catch {
-      if (active.current) setMessage('Saved attempts are unavailable on this device. You can still play a file.');
-    } finally {
-      if (active.current) setBusy(false);
-    }
-  }
+  const refresh = useCallback(
+    async (removeId?: string) => {
+      setBusy(true);
+      try {
+        const library = await withCustomAttempts(async (store) => {
+          if (removeId !== undefined) await store.remove(removeId);
+          return store.list();
+        }, kind);
+        if (!active.current) return;
+        setAttempts(library.attempts);
+        setIssues(library.issues);
+        setMessage(
+          library.attempts.length || library.issues.length
+            ? ''
+            : recovery
+              ? 'No automatic recoveries yet.'
+              : 'No saved attempts yet.',
+        );
+      } catch {
+        if (active.current) setMessage('Saved attempts are unavailable on this device. You can still play a file.');
+      } finally {
+        if (active.current) setBusy(false);
+      }
+    },
+    [kind, recovery],
+  );
   useEffect(() => {
     active.current = true;
     void refresh();
     return () => {
       active.current = false;
     };
-  }, []);
+  }, [refresh]);
 
   function remove(id: string) {
-    if (busy || disabled || !confirm(recovery ? 'Remove this automatic recovery?' : 'Remove this saved checkpoint from this device?')) return;
+    if (
+      busy ||
+      disabled ||
+      !confirm(recovery ? 'Remove this automatic recovery?' : 'Remove this saved checkpoint from this device?')
+    )
+      return;
     void refresh(id);
   }
   return (
