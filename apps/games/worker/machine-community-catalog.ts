@@ -1,8 +1,6 @@
 import { CommunityStorage } from './machine-community-storage.ts';
-import { communityRevisionKey } from './machine-community-record.ts';
-import { decodeCustomRevision } from './machine-custom-publication-record.ts';
-import { communitySummary } from '../src/shared/machine-community-summary.ts';
-import { matchesMissionValue } from '../src/shared/machine-custom-canonical.ts';
+import { communitySnapshot } from './machine-community-snapshot.ts';
+import { isReviewState } from '../src/shared/machine-community-rules.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
 
 export class CommunityCatalog {
@@ -19,13 +17,21 @@ export class CommunityCatalog {
     return this.storage.run(async (records) => {
       const record = records.find((r) => r.summary.listingId === listingId && r.state === 'approved');
       if (!record) return;
-      const revision = await decodeCustomRevision(
-        await this.storage.snapshot(communityRevisionKey(listingId)),
-        record.summary.revisionId,
-      );
-      if (!matchesMissionValue(communitySummary(listingId, revision.revisionId, revision.challenge), record.summary))
-        throw Error('Inconsistent community revision.');
-      return revision;
+      return communitySnapshot(this.storage, record);
+    });
+  }
+
+  reviewRead(listingId: string) {
+    if (!isCustomRevisionId(listingId)) throw Error('Invalid community listing ID.');
+    return this.storage.run(async (records) => {
+      const record = records.find((r) => r.summary.listingId === listingId);
+      if (!record || !isReviewState(record.state)) return;
+      const review = {
+        summary: record.summary,
+        state: record.state,
+        reasons: record.reports.map((report) => report.reason),
+      };
+      return { review, revision: await communitySnapshot(this.storage, record) };
     });
   }
 
@@ -38,7 +44,7 @@ export class CommunityCatalog {
   // Internal moderation queue only. Never expose reporter identities or owner credentials.
   reviewQueue() {
     return this.storage.run(async (records) =>
-      records.filter((r) => r.state === 'pending' || r.state === 'flagged').map(({ summary, state, reports }) => ({
+      records.filter((r) => isReviewState(r.state)).map(({ summary, state, reports }) => ({
         summary,
         state,
         reasons: reports.map((report) => report.reason),

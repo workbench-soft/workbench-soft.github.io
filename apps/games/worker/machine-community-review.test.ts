@@ -35,6 +35,7 @@ describe('Community publication review', () => {
     expect(await catalog.read(id)).toBeUndefined();
     expect(await catalog.list()).toEqual([]);
     expect(await catalog.reviewQueue()).toHaveLength(1);
+    expect(await catalog.reviewRead(id)).toMatchObject({ revision, review: { state: 'pending', reasons: [] } });
     expect(await review.decide(id, 'approved')).toBe(true);
     const restored = new CommunityCatalog(new CommunityStorage(memory));
     expect(await restored.read(id)).toEqual(revision);
@@ -43,6 +44,7 @@ describe('Community publication review', () => {
     expect(await review.report(reporter, id, 'unsafe-text')).toBe('recorded');
     expect(await review.report(reporter, id, 'other')).toBe('duplicate');
     expect(await review.decide(id, 'approved', 0)).toBe(false);
+    expect(await review.decide(id, 'approved', 1, 'pending')).toBe(false);
     expect(await restored.list()).toEqual([]);
     expect(await restored.read(id)).toBeUndefined();
     expect(await restored.reviewQueue()).toMatchObject([{ state: 'flagged', reasons: ['unsafe-text'] }]);
@@ -65,6 +67,11 @@ describe('Community publication review', () => {
     expect(await catalog.reviewQueue()).toEqual([]);
     memory.fail = false;
     const { listingId } = await review.submit(owner, revision.revisionId, privateStore);
+    const snapshot = memory.entries.get(communityRevisionKey(listingId));
+    memory.entries.delete(communityRevisionKey(listingId));
+    await expect(review.decide(listingId, 'approved', 0, 'pending')).rejects.toThrow('Invalid custom revision');
+    expect(await catalog.list()).toEqual([]);
+    memory.entries.set(communityRevisionKey(listingId), snapshot);
     await review.decide(listingId, 'approved');
     memory.entries.delete(communityRevisionKey(listingId));
     await expect(catalog.read(listingId)).rejects.toThrow('Invalid custom revision');
