@@ -26,7 +26,10 @@ describe('Private custom revision library', () => {
           headers: { Origin: origin, Cookie: credential, 'Content-Type': 'application/json' },
           body: JSON.stringify(body),
         }),
-        id, 'custom-list', sessions, queue,
+        id,
+        'custom-list',
+        sessions,
+        queue,
       );
     const envelope = { expectedProfileId: id };
     expect((await reply(envelope, '')).status).toBe(403);

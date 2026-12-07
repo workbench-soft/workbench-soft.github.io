@@ -5,7 +5,10 @@ import { useCustomRevisionLibrary } from './use-custom-revision-library.ts';
 
 type Props = { profileId: string; client?: CustomRevisionClient; shareClient?: CustomShareClient };
 export function CustomRevisionLibrary({ profileId, client, shareClient }: Props) {
-  const { revisions, selected, setSelected, busy, message, refresh, download } = useCustomRevisionLibrary(profileId, client);
+  const { revisions, selected, setSelected, busy, message, refresh, download } = useCustomRevisionLibrary(
+    profileId,
+    client,
+  );
   const current = revisions?.find((item) => item.revisionId === selected);
   return (
     <details>
