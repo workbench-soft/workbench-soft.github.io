@@ -56,7 +56,7 @@ export function createRoomReconnect(
         throw error;
       })
       .finally(() => {
-        runtime.connecting = undefined;
+        if (runtime.epoch === generation) runtime.connecting = undefined;
       });
     return runtime.connecting;
   }
