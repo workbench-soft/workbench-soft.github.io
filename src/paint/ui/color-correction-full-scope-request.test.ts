@@ -19,7 +19,11 @@ function fixture() {
     resolve = yes;
     reject = no;
   });
-  const source = { width: 4000, height: 2000, measure: vi.fn((_view: typeof view, _signal: AbortSignal) => pending) } satisfies FullScopeSource;
+  const source = {
+    width: 4000,
+    height: 2000,
+    measure: vi.fn((_view: typeof view, _signal: AbortSignal) => pending),
+  } satisfies FullScopeSource;
   const publish = vi.fn();
   return { source, publish, resolve, reject };
 }
@@ -63,6 +67,21 @@ describe('P25 explicit full-size scope request', () => {
     else f.reject(new Error('late error'));
     await flush();
     expect(f.publish).not.toHaveBeenCalled();
+  });
+
+  it('cannot clear a newer request after supersession', async () => {
+    const a = fixture();
+    const b = fixture();
+    const cancel = startFullScopeRequest(a.source, view, a.publish);
+    await flush();
+    cancel();
+    startFullScopeRequest(b.source, view, b.publish);
+    await flush();
+    b.resolve(result);
+    a.resolve({ ...result, coveredPixels: 2 });
+    await flush();
+    expect(a.publish).not.toHaveBeenCalled();
+    expect(b.publish).toHaveBeenCalledExactlyOnceWith(result);
   });
 
   it('reports active failure and rejects inconsistent density totals', async () => {
