@@ -42,6 +42,7 @@ describe('Community publication review', () => {
     expect(JSON.stringify(await restored.list())).not.toContain(owner);
     expect(await review.report(reporter, id, 'unsafe-text')).toBe('recorded');
     expect(await review.report(reporter, id, 'other')).toBe('duplicate');
+    expect(await review.decide(id, 'approved', 0)).toBe(false);
     expect(await restored.list()).toEqual([]);
     expect(await restored.read(id)).toBeUndefined();
     expect(await restored.reviewQueue()).toMatchObject([{ state: 'flagged', reasons: ['unsafe-text'] }]);

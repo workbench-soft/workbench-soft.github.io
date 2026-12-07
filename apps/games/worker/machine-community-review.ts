@@ -41,12 +41,13 @@ export class CommunityReview {
   }
 
   // Only a trusted moderator boundary may call this method. There is no public route.
-  decide(listingId: string, decision: 'approved' | 'rejected') {
+  decide(listingId: string, decision: 'approved' | 'rejected', expectedReports?: number) {
     if (!isCustomRevisionId(listingId) || (decision !== 'approved' && decision !== 'rejected'))
       throw Error('Invalid moderation decision.');
     return this.storage.run(async (records) => {
       const record = records.find((r) => r.summary.listingId === listingId);
       if (!record || record.state === 'withdrawn') return false;
+      if (expectedReports !== undefined && record.reports.length !== expectedReports) return false;
       await this.storage.save(records.map((r) => r === record ? { ...r, state: decision } : r));
       return true;
     });

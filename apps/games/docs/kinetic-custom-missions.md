@@ -213,3 +213,21 @@ owner and 16 distinct reporters per listing. Entries are not silently evicted.
 This is an internal storage and state-machine layer, not a deployed moderation
 service. Moderator authentication, reporter admission/abuse safeguards, retention,
 public browser and owner opt-in transport must be completed before enabling it.
+
+### Gated community transport
+
+The community service uses a reserved Durable Object name in the existing
+profile namespace, inaccessible as a normal profile ID. Three flags must be
+explicitly enabled: `PROFILE_API_ENABLED`, `CUSTOM_PUBLICATION_ENABLED` and
+`COMMUNITY_API_ENABLED`. All are disabled by default. Same-origin JSON POSTs
+under `/games/profile/kinetic/community-*` are bounded and no-store. Listing and
+reading expose only approved snapshots. Owner-list, submit, withdraw and report
+require a current authenticated profile and matching expected profile ID. The
+router fetches the verified revision from the authenticated owner's object,
+never trusting a client-supplied revision. Review and decide additionally require
+an explicitly configured `COMMUNITY_MODERATOR_PROFILE_ID` and a live session
+for that exact profile; no moderator is configured by default. A decision is
+conditional on the reviewed report count, so a new report invalidates stale
+approval. The moderator receives only listing metadata and report categories.
+No credentials are forwarded to the catalog. This does not yet provide a
+moderator UI, production abuse admission or retention policy; keep gates off.

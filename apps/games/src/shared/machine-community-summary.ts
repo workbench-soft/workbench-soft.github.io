@@ -26,7 +26,7 @@ export function communityText(value: string, limit: number) {
 
 export function communitySummary(listingId: string, revisionId: string, challenge: PlayerChallenge): CommunitySummary {
   const { level, maxTicks } = challenge;
-  const kinds = [...new Set([...level.parts.map((p) => p.kind), ...(Object.keys(level.inventory) as Kind[])])].sort();
+  const kinds = [...new Set([...level.parts.map((p) => p.kind), ...(Object.keys(level.inventory) as Kind[])])].toSorted();
   return {
     listingId,
     revisionId,
@@ -63,7 +63,7 @@ export function decodeCommunitySummary(value: unknown): CommunitySummary {
     description: communityText(value.description, 400),
     budget: value.budget,
     maxTicks: value.maxTicks,
-    kinds: [...new Set(value.kinds)].sort(),
+    kinds: [...new Set(value.kinds)].toSorted(),
   };
   if (!matchesMissionValue(value, result)) throw Error('Invalid community mission summary.');
   return result;

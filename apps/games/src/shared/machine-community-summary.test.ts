@@ -16,7 +16,7 @@ describe('Public mission summary admission', () => {
     expect(communityText('  Build a bridge  ', 80)).toBe('Build a bridge');
     expect(communityText('Мост', 80)).toBe('Мост');
     for (const text of ['<img>', 'hello\u202e', 'https://example.com', 'me@example.com'])
-      expect(() => communityText(text, 80)).toThrow();
+      expect(() => communityText(text, 80)).toThrow(/Public mission text|Remove links/);
   });
 
   it('rejects malformed, oversized or secret-bearing summaries', () => {
@@ -29,6 +29,6 @@ describe('Public mission summary admission', () => {
       { ...summary, budget: 0 },
       { ...summary, listingId: 'not-valid' },
     ])
-      expect(() => decodeCommunitySummary(changed)).toThrow();
+      expect(() => decodeCommunitySummary(changed)).toThrow(/Invalid community mission summary|Enter valid mission text/);
   });
 });
