@@ -92,6 +92,14 @@ active player's departure pauses and saves the simulation, even if viewers
 remain. Rejoining does not spend the paused time budget; an owner or editor
 can explicitly resume. Duplicate socket close/error events do not save twice.
 
+The release transport smoke exercises real WebSocket fanout and reconnects
+at 2, 4 and 12 connections, and compares the paused snapshot across peers.
+The private browser smoke additionally checks that the last editor leaving
+pauses a workshop while a viewer remains, and that the same authenticated
+owner returns to the same paused tick and remaining budget. These checks
+must run against the relevant release; merged test code alone is not evidence
+of production acceptance.
+
 For connection recovery, the editor retries with bounded backoff and resumes
 when connectivity returns. Compatible servers support heartbeat checks while
 the editor is visible. An unresponsive connection is closed and re-established

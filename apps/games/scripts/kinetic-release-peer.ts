@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
+import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
 
 type Message = {
   t: string;
   phase?: string;
   level?: number;
   runId?: string;
+  runControl?: RunControlView;
   count?: number;
   live?: unknown[];
   frameAck?: boolean;
