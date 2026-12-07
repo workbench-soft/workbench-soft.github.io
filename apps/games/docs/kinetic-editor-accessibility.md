@@ -155,3 +155,15 @@ The codemod's file discovery matches all 258 Vitest Kinetic files, but some
 logic-only suites require classifier fixes and rendered suites need independent
 fixtures before that full command can pass. Focused audits do not certify all
 WCAG 2.2 AA criteria or replace native screen-reader verification.
+
+## Rendered component interaction inventory
+
+Real Preact component interaction tests now live under `src/components/kinetic`.
+The shared `wbs-a11y check dom src/components/kinetic` gate checks that
+frontend directory. Pure physics, storage and controller tests remain in
+`src/kinetic` and continue to run in the normal Vitest suite. The UI root
+includes independent DOM axe checks for the library, filter states, part
+selection, invalid placement and first tutorial step. Native browser, keyboard,
+forced-colour and reduced-motion checks remain independent. Review any mounted
+UI tests still outside this frontend inventory before asserting complete
+coverage or WCAG conformance.

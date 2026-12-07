@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic rendered accessibility tests:** group real Preact interaction audits under the component frontend root; preserve mounted library collection behavior and add a tutorial guide audit.
+
 - **Kinetic accessibility tooling:** upgrade the verified shared matcher/codemod to 0.2.0 with an immutable archive and lockfile. Interaction-level migration remains open; existing rendered audits and browser acceptance are retained.
 
 - **Kinetic DOM accessibility:** add the verified shared accessibility matcher and real Preact audits for library, placement and filter controls; preserve incomplete codemod coverage for follow-up.

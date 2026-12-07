@@ -49,3 +49,18 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Steps** vendor the tagged release, preview and apply the current codemod, compare runner inventories, classify unresolved cases, and verify repeat application is a no-op.
 - **CI** retain independent rendered audits while the strict interaction coverage/lint gate is prepared; do not claim the full rollout complete while review cases remain. Browser and native evidence remain independent.
 - **Inventory evidence** the first full 0.2.0 preview reported 199 authored test files needing review. Preserve this failing result while verifying each real UI path and the shared classifier.
+
+### 2026-12-07 Enroll rendered Preact components separately from physics tests
+
+- **Why** the original codemod root mixed interaction tests with pure physics,
+  storage and state suites, creating false review findings.
+- **Changes** enroll `src/components/kinetic` for DOM interaction audits and
+  keep pure domain Vitest tests under `src/kinetic`. Real mounted library
+  behavior and tutorial entry controls receive their own accessible fixtures.
+- **Proof** compare actual Vitest file paths with codemod discovery, run each
+  audit and existing behavioral test, and enforce keyboard/browser acceptance.
+- **Scope boundary** any actual rendered test remaining outside the enrolled
+  component root needs migration; a pass for this directory alone does not
+  establish complete WCAG conformance.
+- **Delivery** keep tests, spec and changelog together, respect the immutable
+  shared 0.2.1 package release, and verify main CI and deployed behavior.
