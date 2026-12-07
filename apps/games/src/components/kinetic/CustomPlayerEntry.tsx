@@ -31,10 +31,10 @@ export function CustomPlayerEntry() {
     setBusy(true);
     setMessage('Reading player challenge…');
     try {
-      const { readPlayerChallenge } = await import('../../kinetic/custom-player-file.ts');
-      const value = await readPlayerChallenge(file);
+      const { readPlayerSession } = await import('../../kinetic/custom-player-file.ts');
+      const value = await readPlayerSession(file);
       if (pending.current !== request) return;
-      setSession({ challenge: value });
+      setSession({ challenge: value.challenge, initial: value.placed });
       setMessage('');
       restore.current = true;
     } catch (error) {
@@ -52,7 +52,7 @@ export function CustomPlayerEntry() {
     <section aria-label="Play a custom mission">
       {!session && (
         <label>
-          Open player challenge file
+          Open player challenge or saved attempt
           <input
             ref={input}
             type="file"

@@ -38,7 +38,7 @@ source of campaign progress.
 
 ## Play a local challenge
 
-Use **Campaign → Custom → Open player challenge file** and select the exported
+Use **Campaign → Custom → Open player challenge or saved attempt** and select the exported
 player JSON (not the private author file). The importer checks the engine and
 schema versions, bounds, fixed starting parts, delivery goal and exact inventory.
 The player sees the mission and a scene preview, adds available parts by X/Y
@@ -64,4 +64,10 @@ Saving is explicit, not automatic. Storage failures are reported without
 discarding the current construction. Close and discard unsaved changes leaves
 saved checkpoints intact. Local test outcomes are not persisted as victory
 receipts: run the restored construction again. Browser data deletion removes
-these checkpoints; device sync and portable attempt exports are not included.
+these checkpoints. Device sync is not included.
+
+**Export attempt file** saves the same challenge and construction in a separate
+versioned JSON. Open it using the player file picker on this or another device.
+Import validates the engine, schema, part budget, locked IDs and available types;
+no victory, credit or reference solution is stored. Test the restored construction
+again. This file also works when browser checkpoint storage is unavailable.

@@ -2,6 +2,7 @@
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CustomPlayerEntry } from './CustomPlayerEntry.tsx';
+import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
 import { REPLAY_ENGINE } from '../../shared/machine-checkpoint.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
 
@@ -47,5 +48,20 @@ describe('Player challenge entry', () => {
     );
     close?.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));
+  });
+});
+
+describe('Portable player attempt', () => {
+  it('restores added parts and remaining stock without restoring victory', async () => {
+    render(<CustomPlayerEntry />, document.body);
+    choose(JSON.stringify(createPlayerAttempt(fixture, [part('player-0', 'beam', 480, 300)])));
+    await vi.waitFor(() => expect(document.querySelector('h3')?.textContent).toBe('Delivery challenge'));
+    expect(document.body.textContent).toContain('Parts used: 1 / 1');
+    expect(document.body.textContent).toContain('Platform at (480, 300)');
+    expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
+    expect(document.body.textContent).not.toContain('Solved locally');
+    expect(document.body.textContent).toContain('Export attempt file');
+    expect(document.body.textContent).toContain('Save attempt checkpoint');
+    await expect(document.body).toBeAccessible();
   });
 });

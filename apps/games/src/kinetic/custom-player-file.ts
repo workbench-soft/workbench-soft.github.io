@@ -1,7 +1,15 @@
-import { parsePlayerChallenge } from '../shared/machine-custom-player-import.ts';
+import { createPlayerAttempt, parsePlayerSession } from '../shared/machine-custom-attempt-record.ts';
 import { PRIVATE_MISSION_BYTES } from '../shared/machine-custom-draft-import.ts';
+import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
+import type { Part } from '../shared/machine.ts';
+import { downloadMissionJson } from './custom-mission-download.ts';
 
-export async function readPlayerChallenge(file: File) {
+export async function readPlayerSession(file: File) {
   if (file.size > PRIVATE_MISSION_BYTES) throw Error('Player challenge file is too large.');
-  return parsePlayerChallenge(await file.text());
+  return parsePlayerSession(await file.text());
+}
+
+export function downloadPlayerAttempt(challenge: PlayerChallenge, placed: readonly Part[]) {
+  const attempt = createPlayerAttempt(challenge, placed);
+  downloadMissionJson(attempt, attempt.challenge.level.title, '.player-attempt.json');
 }
