@@ -11,11 +11,11 @@ const code = profileId + '.' + 'b'.repeat(64);
 const revisionId = 'c'.repeat(64);
 const challenge = customAttemptFixture();
 
-function fixture(): CustomShareClient {
+function fixture(mode: 'player' | 'viewer' = 'player'): CustomShareClient {
   return {
     issue: vi.fn<CustomShareClient['issue']>().mockResolvedValue({ code, expiresAt: Date.now() + 60_000 }),
     revoke: vi.fn<CustomShareClient['revoke']>().mockResolvedValue(undefined),
-    read: vi.fn<CustomShareClient['read']>().mockResolvedValue({ challenge, revisionId }),
+    read: vi.fn<CustomShareClient['read']>().mockResolvedValue({ challenge, revisionId, mode }),
   };
 }
 afterEach(() => {
@@ -35,6 +35,19 @@ describe('Shared mission UI', () => {
     buttons[1].click();
     await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('revoked'));
     expect(document.querySelector('input[readonly]')).toBeNull();
+    await expect(document.body).toBeAccessible();
+  });
+
+  it('opens viewer access without construction, testing or saving controls', async () => {
+    history.replaceState(null, '', '/games/kinetic-shared/#mission=' + code);
+    const client = fixture('viewer');
+    render(<SharedMissionPage client={client} />, document.body);
+    await vi.waitFor(() => expect(location.hash).toBe(''));
+    document.querySelector('form')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Read-only mission'));
+    expect(document.body.textContent).not.toContain('Test construction');
+    expect(document.body.textContent).not.toContain('Save attempt checkpoint');
+    expect(document.querySelector('svg')).not.toBeNull();
     await expect(document.body).toBeAccessible();
   });
 

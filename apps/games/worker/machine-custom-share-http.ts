@@ -44,8 +44,8 @@ export async function sharedRevisionResponse(request: Request, shares: CustomSha
   try {
     const body = await readCustomOwnerBody(request, 1024);
     if (Object.keys(body).length !== 1 || !validToken(body.token)) return unavailable();
-    const revision = await shares.read(body.token);
-    return revision ? Response.json({ mode: 'player', revision }, { headers: CUSTOM_OWNER_HEADERS }) : unavailable();
+    const shared = await shares.read(body.token);
+    return shared ? Response.json(shared, { headers: CUSTOM_OWNER_HEADERS }) : unavailable();
   } catch {
     return unavailable();
   }
