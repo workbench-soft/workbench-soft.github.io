@@ -23,12 +23,21 @@ export async function prepareV3Checkpoint(options: {
 }): Promise<V3CheckpointDraft> {
   const { identity, projection, assertCurrent } = options;
   assertCurrent();
-  const state = readRoomV3State(options.state, { ...identity, epoch: options.state.epoch, revision: options.state.revision });
+  const state = readRoomV3State(options.state, {
+    ...identity,
+    epoch: options.state.epoch,
+    revision: options.state.revision,
+  });
   if (state.member.role !== 'owner') throw new SharedRoomFailure('access');
-  const snapshot = projection.snapshot, raster = snapshot.raster;
+  const snapshot = projection.snapshot,
+    raster = snapshot.raster;
   const { width, height } = raster.header;
-  if (raster.epoch !== state.epoch || projection.raster.epoch !== state.epoch ||
-      projection.raster.width !== width || projection.raster.height !== height)
+  if (
+    raster.epoch !== state.epoch ||
+    projection.raster.epoch !== state.epoch ||
+    projection.raster.width !== width ||
+    projection.raster.height !== height
+  )
     throw new SharedRoomFailure('generation');
   const pixels = new Map(projection.raster.layers.map((layer) => [layer.id, layer.pixels]));
   const dirty = new Set(raster.operations.map((operation) => operation.layerId));

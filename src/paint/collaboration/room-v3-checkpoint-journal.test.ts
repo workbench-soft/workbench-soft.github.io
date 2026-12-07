@@ -22,16 +22,28 @@ it('serializes checkpoint and ordinary drafts across tabs and requires an exact 
     const state = { ...f.state(1), member: { ...f.state(1).member, role: 'owner' as const } };
     const signal = new AbortController().signal;
     const projection = await prepareDocumentV3Projection(readDocumentV3(f.doc), f.read, signal);
-    const stage = vi.fn(async () => { throw new Error('Unchanged layer must not be staged'); });
-    const prepare = (id: string) => prepareV3Checkpoint({ identity, state, projection, stage, id, assertCurrent: () => {} });
-    await expect(prepareV3Checkpoint({ identity, state: f.state(1), projection, stage, id: v2Id(1), assertCurrent: () => {} }))
-      .rejects.toMatchObject({ code: 'access' });
+    const stage = vi.fn(async () => {
+      throw new Error('Unchanged layer must not be staged');
+    });
+    const prepare = (id: string) =>
+      prepareV3Checkpoint({ identity, state, projection, stage, id, assertCurrent: () => {} });
+    await expect(
+      prepareV3Checkpoint({ identity, state: f.state(1), projection, stage, id: v2Id(1), assertCurrent: () => {} }),
+    ).rejects.toMatchObject({ code: 'access' });
     const draft = await prepare(v2Id(82));
     expect(stage).not.toHaveBeenCalled();
     await journal.saveCheckpoint(state);
     const raster = prepareRoomV3Raster({
-      identity, state, id: v2Id(83), assertCurrent: () => {},
-      input: { epoch: 1, revision: 1, layerId: v2Layer, patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(1, 2, 3, 255) }] } },
+      identity,
+      state,
+      id: v2Id(83),
+      assertCurrent: () => {},
+      input: {
+        epoch: 1,
+        revision: 1,
+        layerId: v2Layer,
+        patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(1, 2, 3, 255) }] },
+      },
     });
     await journal.enqueue(raster);
     await expect(peer.enqueueGeneration(draft)).rejects.toMatchObject({ code: 'conflict' });
@@ -41,14 +53,18 @@ it('serializes checkpoint and ordinary drafts across tabs and requires an exact 
     await expect(peer.enqueue(raster)).rejects.toMatchObject({ code: 'conflict' });
     await expect(peer.enqueueGeneration(draft)).rejects.toMatchObject({ code: 'conflict' });
     const receipt = { id: draft.request.id, epoch: 2, revision: 2 };
-    await expect(journal.acknowledgeGeneration({ ...receipt, id: v2Id(84) })).rejects.toMatchObject({ code: 'operation' });
+    await expect(journal.acknowledgeGeneration({ ...receipt, id: v2Id(84) })).rejects.toMatchObject({
+      code: 'operation',
+    });
     Y.applyUpdate(next, decodeRoomBytes(draft.request.update, 524_288));
     const canonical = { ...state, epoch: 2, revision: 2, update: draft.request.update };
     await expect(peer.saveCheckpoint(canonical)).rejects.toMatchObject({ code: 'conflict' });
     expect(await peer.latestCheckpoint()).toEqual(state);
     expect((await peer.readGeneration())?.draft).toEqual(draft);
     await journal.acknowledgeGeneration(receipt);
-    await expect(peer.saveCheckpoint({ ...canonical, update: state.update })).rejects.toMatchObject({ code: 'generation' });
+    await expect(peer.saveCheckpoint({ ...canonical, update: state.update })).rejects.toMatchObject({
+      code: 'generation',
+    });
     expect(await peer.readGeneration()).toMatchObject({ receipt });
     await peer.saveCheckpoint(canonical);
     expect(await journal.readGeneration()).toBeUndefined();

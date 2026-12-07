@@ -30,8 +30,10 @@ export async function requireGenerationHandoff(
       requireCheckpointReceipt(draft, entry.receipt);
       if (next.epoch < entry.receipt.epoch || next.revision < entry.receipt.revision)
         throw new SharedRoomFailure('generation');
-      if (next.revision === entry.receipt.revision &&
-          (next.epoch !== entry.receipt.epoch || encodeRoomBytes(Y.encodeStateAsUpdate(doc)) !== draft.request.update))
+      if (
+        next.revision === entry.receipt.revision &&
+        (next.epoch !== entry.receipt.epoch || encodeRoomBytes(Y.encodeStateAsUpdate(doc)) !== draft.request.update)
+      )
         throw new SharedRoomFailure('conflict');
       await tx.objectStore('generation').delete(key);
     }

@@ -29,8 +29,11 @@ export function createCorrectionJournalActions(
       const pending = tx.objectStore('pending');
       try {
         const checkpoint = await tx.objectStore('checkpoint').get(key);
-        if ((await pending.get(key)) || (await tx.objectStore('generation').get(key)) ||
-            (checkpoint && checkpoint.epoch !== admission.value.draft.commit.epoch))
+        if (
+          (await pending.get(key)) ||
+          (await tx.objectStore('generation').get(key)) ||
+          (checkpoint && checkpoint.epoch !== admission.value.draft.commit.epoch)
+        )
           throw new SharedRoomFailure('conflict');
         const history = {
           correction: await tx.objectStore('history').get(key),

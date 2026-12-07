@@ -12,22 +12,28 @@ export function liveCheckpointEntries(snapshot: DocumentV3Snapshot) {
 }
 
 export function requireCheckpointShape(before: DocumentV3Snapshot, after: DocumentV3Snapshot) {
-  const a = before.raster, b = after.raster;
+  const a = before.raster,
+    b = after.raster;
   if (
     b.epoch !== a.epoch + 1 ||
     b.operations.length ||
     b.layers.some((layer) => layer.deleted) ||
     JSON.stringify(a.header) !== JSON.stringify(b.header)
-  ) throw new SharedRoomFailure('generation');
+  )
+    throw new SharedRoomFailure('generation');
   const metadata = (raster: typeof a) =>
-    raster.layers.filter((layer) => !layer.deleted).map(({ asset: _asset, object: _object, ...layer }) => ({
-      ...layer,
-      object: raster.objects.get(layer.id) ?? null,
-    }));
+    raster.layers
+      .filter((layer) => !layer.deleted)
+      .map(({ asset: _asset, object: _object, ...layer }) => ({
+        ...layer,
+        object: raster.objects.get(layer.id) ?? null,
+      }));
   if (JSON.stringify(metadata(a)) !== JSON.stringify(metadata(b))) throw new SharedRoomFailure('conflict');
   const entries = liveCheckpointEntries(before);
-  if (entries.length !== after.entries.size ||
-      entries.some(([key, value]) => JSON.stringify(value) !== JSON.stringify(after.entries.get(key)))) {
+  if (
+    entries.length !== after.entries.size ||
+    entries.some(([key, value]) => JSON.stringify(value) !== JSON.stringify(after.entries.get(key)))
+  ) {
     throw new SharedRoomFailure('conflict');
   }
 }

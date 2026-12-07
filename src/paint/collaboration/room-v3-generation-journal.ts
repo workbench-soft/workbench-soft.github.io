@@ -27,7 +27,9 @@ export function createGenerationJournal(
         if ((await generation.get(key)) || (await tx.objectStore('pending').get(key)))
           throw new SharedRoomFailure('conflict');
         const saved = readRoomV3State(await tx.objectStore('checkpoint').get(key), {
-          ...identity, epoch: draft.request.expectedEpoch, revision: draft.request.expectedRevision,
+          ...identity,
+          epoch: draft.request.expectedEpoch,
+          revision: draft.request.expectedRevision,
         });
         if (saved.member.role !== 'owner') throw new SharedRoomFailure('access');
         if (saved.revision !== draft.request.expectedRevision || saved.update !== draft.base)
@@ -35,7 +37,9 @@ export function createGenerationJournal(
         await generation.add({ draft }, key);
         await tx.done;
       } catch (error) {
-        try { tx.abort(); } catch {}
+        try {
+          tx.abort();
+        } catch {}
         await tx.done.catch(() => {});
         throw error;
       }

@@ -5,7 +5,7 @@ import { limits, serviceOrigin } from '../../../apps/paint/src/protocol';
 import { roomV3Fixture, member, credential } from './room-v3-fixture';
 import { encodeRoomBytes, decodeRoomBytes } from './room-bytes';
 import { membershipAssetResponse } from './room-v3-membership-asset-fixture';
-import { TestRoomSocket } from './room-session-socket-fixture';
+import { checkpointSocket } from './room-v3-checkpoint-socket-fixture';
 import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3CheckpointReceipt } from './room-v3-checkpoint-draft';
 
@@ -19,12 +19,20 @@ export async function v3CheckpointServiceFixture() {
   const requests: string[] = [];
   let receipt: V3CheckpointReceipt | undefined;
   const uploads: string[] = [];
-  const state = () => ({ ...f.state(revision), member: owner, epoch, update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)) });
+  const state = () => ({
+    ...f.state(revision),
+    member: owner,
+    epoch,
+    update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
+  });
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const path = new URL(String(input)).pathname;
     const headers = new Headers(init?.headers);
-    if (headers.get('X-Paint-Document-Version') !== '3' ||
-        headers.get('Authorization') !== 'Bearer ' + credential.token) return new Response(null, { status: 403 });
+    if (
+      headers.get('X-Paint-Document-Version') !== '3' ||
+      headers.get('Authorization') !== 'Bearer ' + credential.token
+    )
+      return new Response(null, { status: 403 });
     const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body;
     if (path.endsWith('/tickets'))
       return Response.json({ v: 1, ticket: 'c'.repeat(64), expiresAt: Date.now() + 30_000 });
@@ -47,7 +55,8 @@ export async function v3CheckpointServiceFixture() {
     if (receipt) {
       if (requests[0] !== requests.at(-1)) return new Response(null, { status: 409 });
     } else {
-      if (body.expectedEpoch !== epoch || body.expectedRevision !== revision) return new Response(null, { status: 409 });
+      if (body.expectedEpoch !== epoch || body.expectedRevision !== revision)
+        return new Response(null, { status: 409 });
       const next = new Y.Doc();
       Y.applyUpdate(next, decodeRoomBytes(body.update, limits.documentBytes));
       doc = next;
@@ -72,15 +81,7 @@ export async function v3CheckpointServiceFixture() {
     journalName: key,
     assetDatabase: key + ':assets',
     enableCheckpoints: true,
-    websocket() {
-      const socket = new TestRoomSocket();
-      socket.protocol = 'paint.v3';
-      queueMicrotask(() => {
-        socket.open();
-        socket.receive(state());
-      });
-      return socket;
-    },
+    websocket: () => checkpointSocket(state),
   };
   return {
     ...f,
@@ -92,9 +93,6 @@ export async function v3CheckpointServiceFixture() {
     loseResponse: () => {
       lost = true;
     },
-    close() {
-      if (doc !== f.doc) doc.destroy();
-      f.doc.destroy();
-    },
+    close: () => new Set([doc, f.doc]).forEach((value) => value.destroy()),
   };
 }

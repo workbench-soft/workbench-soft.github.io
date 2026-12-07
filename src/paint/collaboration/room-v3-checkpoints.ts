@@ -13,7 +13,9 @@ export function createCorrectionCheckpoints(
   return {
     async latestCheckpoint() {
       const raw = await database.get('checkpoint', key);
-      return raw === undefined ? undefined : readRoomV3State(raw, { ...identity, epoch: raw.epoch, revision: 0 }, undefined, true);
+      return raw === undefined
+        ? undefined
+        : readRoomV3State(raw, { ...identity, epoch: raw.epoch, revision: 0 }, undefined, true);
     },
     async checkpoint(epoch: number) {
       const raw = await database.get('checkpoint', key);
@@ -44,7 +46,9 @@ export function createCorrectionCheckpoints(
         await store.put(snapshot, key);
         await tx.done;
       } catch (error) {
-        try { tx.abort(); } catch {}
+        try {
+          tx.abort();
+        } catch {}
         await tx.done.catch(() => {});
         throw error;
       }

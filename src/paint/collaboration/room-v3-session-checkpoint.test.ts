@@ -37,9 +37,15 @@ it('recovers an exact lost checkpoint receipt, adopts the next epoch and clears 
     expect(pixels()).toEqual(Uint8ClampedArray.of(20, 21, 22, 255));
     const uploads = [...f.uploads];
     await session.close();
-    const next = await resumeV3Membership({
-      api: createRoomV3Api(f.options), storage, assertActive: () => {}, claim: async () => {},
-    }, record.id);
+    const next = await resumeV3Membership(
+      {
+        api: createRoomV3Api(f.options),
+        storage,
+        assertActive: () => {},
+        claim: async () => {},
+      },
+      record.id,
+    );
     expect(next).toMatchObject({ epoch: 2, revision: 4 });
     expect(await storage.get(record.id)).toEqual(record);
     session = await openRoomV3Session({ ...f.options, epoch: next.epoch, minimumRevision: next.revision });

@@ -19,7 +19,13 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const state = createV3SessionState(options, ports, assertActive);
   const uuid = options.uuid ?? (() => crypto.randomUUID());
   const commands = createV3SessionCommands(ports, state, owner.signal, uuid);
-  const generation = createV3CheckpointCommands({ ports, state, signal: owner.signal, uuid, enabled: options.enableCheckpoints });
+  const generation = createV3CheckpointCommands({
+    ports,
+    state,
+    signal: owner.signal,
+    uuid,
+    enabled: options.enableCheckpoints,
+  });
   const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
     options,
@@ -57,11 +63,12 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       const captured = structuredClone(input);
       return runtime.action(() => commands.raster(captured));
     },
-    checkpoint: () => runtime.action(async () => {
-      const receipt = await generation.checkpoint();
-      runtime.fail(new SharedRoomFailure('generation'));
-      return receipt;
-    }),
+    checkpoint: () =>
+      runtime.action(async () => {
+        const receipt = await generation.checkpoint();
+        runtime.fail(new SharedRoomFailure('generation'));
+        return receipt;
+      }),
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
     retry: () =>

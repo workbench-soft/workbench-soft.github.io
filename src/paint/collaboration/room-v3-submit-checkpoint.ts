@@ -26,12 +26,21 @@ export async function submitV3Checkpoint(options: {
   const info = roomObject(await api.room(credential, '/session'));
   roomKeys(info, ['v', 'room', 'name', 'member', 'initialized', 'revision', 'documentVersion', 'epoch']);
   const member = serverMember(info.member);
-  if (info.v !== 1 || info.documentVersion !== 3 || info.room !== identity.room ||
-      member.id !== identity.memberId || member.role !== 'owner')
+  if (
+    info.v !== 1 ||
+    info.documentVersion !== 3 ||
+    info.room !== identity.room ||
+    member.id !== identity.memberId ||
+    member.role !== 'owner'
+  )
     throw new SharedRoomFailure('access');
-  if (info.initialized !== true || !Number.isSafeInteger(info.epoch) ||
-      (info.epoch as number) < draft.request.expectedEpoch || !Number.isSafeInteger(info.revision) ||
-      (info.revision as number) < draft.request.expectedRevision)
+  if (
+    info.initialized !== true ||
+    !Number.isSafeInteger(info.epoch) ||
+    (info.epoch as number) < draft.request.expectedEpoch ||
+    !Number.isSafeInteger(info.revision) ||
+    (info.revision as number) < draft.request.expectedRevision
+  )
     throw new SharedRoomFailure('generation');
   signal?.throwIfAborted();
   if (info.epoch === draft.request.expectedEpoch && info.revision === draft.request.expectedRevision)
@@ -39,8 +48,14 @@ export async function submitV3Checkpoint(options: {
   signal?.throwIfAborted();
   const value = roomObject(await api.room(credential, '/generations', 'POST', draft.request));
   roomKeys(value, ['v', 'type', 'id', 'epoch', 'revision', 'durable']);
-  if (value.v !== 1 || value.type !== 'ack' || value.durable !== true ||
-      typeof value.id !== 'string' || !Number.isSafeInteger(value.epoch) || !Number.isSafeInteger(value.revision))
+  if (
+    value.v !== 1 ||
+    value.type !== 'ack' ||
+    value.durable !== true ||
+    typeof value.id !== 'string' ||
+    !Number.isSafeInteger(value.epoch) ||
+    !Number.isSafeInteger(value.revision)
+  )
     throw new SharedRoomFailure('operation');
   const receipt = { id: value.id, epoch: value.epoch as number, revision: value.revision as number };
   requireCheckpointReceipt(draft, receipt);
