@@ -4,6 +4,8 @@ import { createV3SessionState } from './room-v3-session-state';
 import { createV3SessionCommands } from './room-v3-session-commands';
 import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
+import { createV3SessionConnect } from './room-v3-session-connect';
+import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
 import type { V3SessionOptions, V3CorrectionInput } from './room-v3-session-types';
 import type { V3RasterInput } from './room-v3-prepare-raster';
 
@@ -15,7 +17,9 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     options.assertActive();
   };
   const state = createV3SessionState(options, ports, assertActive);
-  const commands = createV3SessionCommands(ports, state, owner.signal, options.uuid ?? (() => crypto.randomUUID()));
+  const uuid = options.uuid ?? (() => crypto.randomUUID());
+  const commands = createV3SessionCommands(ports, state, owner.signal, uuid);
+  const generation = createV3CheckpointCommands({ ports, state, signal: owner.signal, uuid, enabled: options.enableCheckpoints });
   const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
     options,
@@ -33,38 +37,15 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       }),
     runtime.fail,
   );
-  let connecting: Promise<void> | undefined;
+  const connection = createV3SessionConnect({
+    runtime,
+    transport,
+    beforeConnect: () => generation.reconcile(options.epoch),
+    reconcile: commands.reconcile,
+  });
   let closing: Promise<void> | undefined;
-  function connect() {
-    assertActive();
-    if (connecting) return connecting;
-    if (runtime.snapshot().busy) return Promise.reject(new SharedRoomFailure('conflict'));
-    runtime.clearError();
-    runtime.setPhase('connecting');
-    connecting = (async () => {
-      await transport.connect();
-      await runtime.queue(async () => {
-        try {
-          await commands.reconcile();
-        } finally {
-          await runtime.flags();
-        }
-      });
-      assertActive();
-      runtime.setPhase('ready');
-    })()
-      .catch((error) => {
-        runtime.fail(error);
-        if (runtime.snapshot().phase === 'connecting') runtime.setPhase('ready');
-        throw error;
-      })
-      .finally(() => {
-        connecting = undefined;
-      });
-    return connecting;
-  }
   return {
-    connect,
+    connect: connection.connect,
     status: runtime.snapshot,
     awareness: transport.awareness,
     presenceSize: state.presenceSize,
@@ -76,6 +57,11 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       const captured = structuredClone(input);
       return runtime.action(() => commands.raster(captured));
     },
+    checkpoint: () => runtime.action(async () => {
+      const receipt = await generation.checkpoint();
+      runtime.fail(new SharedRoomFailure('generation'));
+      return receipt;
+    }),
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
     retry: () =>
@@ -90,7 +76,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       transport.disconnect();
       transport.dispose();
       state.dispose();
-      closing = Promise.allSettled([connecting, runtime.drain()]).then(() => ports.close());
+      closing = Promise.allSettled([connection.drain(), runtime.drain()]).then(() => ports.close());
       return closing;
     },
   };

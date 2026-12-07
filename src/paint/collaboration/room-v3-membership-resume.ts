@@ -39,7 +39,9 @@ export async function resumeV3Membership(context: V3MembershipContext, id: strin
   }
   const info = readV3MembershipInfo(await context.api.room(record, '/session'), record);
   if (!info.initialized) throw new SharedRoomFailure('operation');
-  await membershipStorage(() => context.storage.save(info));
+  // The editor must verify and durably save the newer canonical projection
+  // before membership storage moves to it. Keep the old record on failure.
+  if (info.epoch === record.epoch) await membershipStorage(() => context.storage.save(info));
   context.assertActive();
   return info;
 }

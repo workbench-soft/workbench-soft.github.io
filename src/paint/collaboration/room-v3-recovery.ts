@@ -35,6 +35,7 @@ export async function recoverV3Projection(
       const journal = await openRoomV3Journal(identity, options.journalName);
       try {
         const draft = await journal.read();
+        const generation = await journal.readGeneration();
         const checkpoint = await journal.latestCheckpoint();
         if (checkpoint && checkpoint.epoch < record.epoch) throw new SharedRoomFailure('generation');
         if (draft && (!draft.receipt || !checkpoint || checkpoint.revision < draft.receipt.revision)) {
@@ -47,7 +48,7 @@ export async function recoverV3Projection(
         } else if (checkpoint) {
           Y.applyUpdate(doc, decodeRoomBytes(checkpoint.update, limits.documentBytes));
           revision = checkpoint.revision;
-          pending = !!draft;
+          pending = !!draft || !!generation;
           loaded = true;
         }
       } finally {
