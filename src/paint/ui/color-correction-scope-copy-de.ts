@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const de = {
   scopes: 'Scopes',
   scopeSource: 'Messwerte der sRGB-Vorschau, nicht des Bildes in voller Auflösung. Dichte logarithmisch.',
+  fullMeasure: 'Volle Auflösung messen',
+  fullBack: 'Zur Live-Vorschau zurück',
+  fullSource: 'sRGB-Messungen in voller Auflösung. Die Dichte wird logarithmisch dargestellt.',
+  fullGuide: 'Messung auf Anforderung. Bearbeiten oder Zurückkehren zur Live-Vorschau bricht die Messung ab.',
+  fullMeasuring: 'Volle Auflösung wird gemessen…',
+  fullUnavailable: 'Messung in voller Auflösung nicht verfügbar. Kehren Sie zur Live-Vorschau zurück und versuchen Sie es erneut.',
+  fullClippingDetected: 'Clipping im Bild mit voller Auflösung erkannt.',
   scopeView: 'Scope-Vergleich',
   histogram: 'Histogramm',
   waveform: 'Wellenform',
