@@ -40,6 +40,15 @@ describe('Precise pose model', () => {
     expect(parsePose(exact, ['4,5', values[1], values[2]], [true, false, false])).toEqual({ ...exact, x: 4.5 });
   });
 
+  it('localizes validation without changing numeric admission', () => {
+    expect(poseFieldError('1,2.3', 0, 'ru-RU')).toContain('конечное число');
+    expect(poseFieldError('8192,1', 0, 'ru-RU')).toContain('координату');
+    expect(poseFieldError('900000', 2, 'ru-RU')).toContain('Угол');
+    expect(poseFieldError('1,2.3', 0, 'de-DE')).toContain('finite number');
+    expect(poseFieldError('4,25', 0, 'ru-RU')).toBe('');
+    expect(parsePose(part, ['4,25', '2', '90'])).toEqual({ ...part, x: 4.25 });
+  });
+
   it('preserves untouched subpixel coordinates and radians despite rounded display values', () => {
     const exact = { ...part, x: 1.0000001, y: 2.0000002, a: 0.3 };
     const values = poseSnapshot(exact).values;
