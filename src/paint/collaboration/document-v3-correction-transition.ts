@@ -2,6 +2,7 @@ import type * as Y from 'yjs';
 import { correctionKeyTarget, documentV3CorrectionRoot, readDocumentV3 } from './document-v3-read';
 import { prepareSharedCorrectionEdit } from './shared-correction-edit';
 import { v2Uuid } from './document-v2-object';
+import { sameDocumentV2Operation } from './document-v2-transition';
 import type { CorrectionAuthority } from './document-v3-correction-command';
 
 function identity(root: Y.Map<unknown>, key: string) {
@@ -29,6 +30,15 @@ export function validateDocumentV3CorrectionTransition(
   const changed = [...keys].filter((key) => identity(oldRoot, key) !== identity(newRoot, key));
   if (!changed.length) return null;
   if (changed.length !== 1) throw new Error('Correction commands must change exactly one target.');
+  if (
+    JSON.stringify(before.raster.header) !== JSON.stringify(after.raster.header) ||
+    JSON.stringify(before.raster.layers) !== JSON.stringify(after.raster.layers) ||
+    before.raster.operations.length !== after.raster.operations.length ||
+    before.raster.operations.some(
+      (operation, index) => !sameDocumentV2Operation(operation, after.raster.operations[index]!),
+    )
+  )
+    throw new Error('Correction commands cannot mix raster or layer edits.');
   const key = changed[0]!;
   const entry = after.entries.get(key);
   if (!entry) throw new Error('Correction history marker cannot be deleted.');
