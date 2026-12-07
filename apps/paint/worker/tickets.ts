@@ -19,10 +19,11 @@ export async function issueTicket(room: PaintRoom, request: Request, member: Mem
 export async function admitSocket(room: PaintRoom, request: Request) {
   if (request.method !== 'GET' || request.headers.get('Upgrade')?.toLowerCase() !== 'websocket')
     fail(426, 'expected-websocket');
+  const protocol = room.required().documentVersion === 3 ? 'paint.v3' : socketProtocol;
   const protocols = (request.headers.get('Sec-WebSocket-Protocol') ?? '').split(',').map((value) => value.trim());
   if (
     protocols.length !== 2 ||
-    protocols[0] !== socketProtocol ||
+    protocols[0] !== protocol ||
     !protocols[1].startsWith('ticket.') ||
     !tokenPattern.test(protocols[1].slice(7))
   )
@@ -40,5 +41,5 @@ export async function admitSocket(room: PaintRoom, request: Request) {
   const [client, server] = Object.values(new WebSocketPair());
   room.peers.accept(server, member);
   server.send(JSON.stringify(room.state(member)));
-  return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': socketProtocol } });
+  return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': protocol } });
 }
