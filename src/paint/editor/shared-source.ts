@@ -33,9 +33,11 @@ export function initializeSharedSource() {
       return source.capture(id, version);
     },
     async captureCurrent() {
+      const commands = shared.sharedEditor.commands;
       const current = await load();
       if (
         !shared.sharedEditor.active ||
+        shared.sharedEditor.commands !== commands ||
         (!shared.sharedHold &&
           (shared.sharedEditor.port.busy() || !shared.sharedEditor.commands?.document?.access('result').allowed))
       )
