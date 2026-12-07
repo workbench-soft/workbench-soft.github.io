@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: show the restored simulation phase for read-only observers instead
+  of a stale saving indicator, without granting any run controls.
+
 - Kinetic: accept decimal commas in precise coordinates and rotation, explain
   invalid values and focus the first invalid field before sending any edit.
 
