@@ -29,6 +29,7 @@ export function ColorCorrectionPanel({
   const baseCopy = correctionCopy(session.locale);
   const composition = session.targetKind === 'composition';
   const copy = composition ? { ...baseCopy, preview: labels.preview, description: labels.description } : baseCopy;
+  const fullScope = switching || actions.busy ? undefined : session.fullScope;
   const trigger = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   return (
     <Dialog.Root open onOpenChange={(open) => !open && !switching && actions.cancel()}>
@@ -76,7 +77,7 @@ export function ColorCorrectionPanel({
                 gap: 16,
               }}
             >
-              <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} />
+              <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} fullScope={fullScope} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>
