@@ -8,7 +8,9 @@ import type { RoomMembers } from './machine-room-members.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
-const denied = () => new Response('Profile unlink denied', { status: 403, headers });
+function denied() {
+  return new Response('Profile unlink denied', { status: 403, headers });
+}
 
 // Under the authoritative room queue, remove only the authenticated actor's link.
 export async function unlinkProfile(storage: RoomStorage, actor: string, profileId: string) {

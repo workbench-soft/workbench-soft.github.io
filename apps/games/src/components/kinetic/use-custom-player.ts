@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
-import { playerDesign, runPlayerAttempt } from '../../shared/machine-custom-player-attempt.ts';
+import { playerDesign } from '../../shared/machine-custom-player-attempt.ts';
+import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
+import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomRecovery } from './use-custom-recovery.ts';
 
@@ -39,7 +41,8 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     setBusy(true);
     setMessage('Simulating your construction…');
     try {
-      const result = await runPlayerAttempt(challenge, placed, controller.signal);
+      const attempt = createPlayerAttempt(challenge, placed);
+      const result = await runCustomMissionWorker({ kind: 'attempt', attempt }, controller.signal);
       if (!controller.signal.aborted)
         setMessage(
           result.kind === 'solved'
