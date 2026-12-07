@@ -1,10 +1,6 @@
 import { openDB } from 'idb';
 import { SharedRoomFailure } from './room-api';
-import {
-  admitRoomV3Draft,
-  roomV3DraftKey,
-  type RoomV3DraftIdentity,
-} from './room-v3-draft';
+import { admitRoomV3Draft, roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 
 import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
