@@ -8,6 +8,8 @@ describe('Guest profile client', () => {
   it('distinguishes disabled, signed-out, expired and active profiles', async () => {
     const request = vi.fn<typeof fetch>();
     const api = guestProfileClient(request);
+    request.mockResolvedValueOnce(Response.json({ disabled: true }));
+    expect(await api.read()).toEqual({ kind: 'disabled' });
     request.mockResolvedValueOnce(new Response(null, { status: 404 }));
     expect(await api.read()).toEqual({ kind: 'disabled' });
     request.mockResolvedValueOnce(Response.json({ profileId: null }));
@@ -17,7 +19,7 @@ describe('Guest profile client', () => {
     request.mockResolvedValueOnce(Response.json({ profileId: id, credits }));
     expect(await api.read()).toEqual({ kind: 'active', profile: { profileId: id, credits } });
     request.mockResolvedValueOnce(Response.json({ profileId: id, credits: { ...credits, completed: [-1] } }));
-    await expect(api.read()).rejects.toThrow();
+    await expect(api.read()).rejects.toThrow('Invalid room campaign ledger');
   });
 
   it('sends transfer secrets only in same-origin POST bodies and rejects mismatched identities', async () => {
