@@ -36,16 +36,20 @@ describe('Paint v3 correction durable outbox', () => {
   it('rejects competing tab writes, forged drafts, wrong room identity and invalid receipts', async () => {
     const f = await outboxFixture();
     const { draft } = (await f.prepare())!;
-    const journal = await f.journal(), second = await f.journal();
-    await expect(journal.enqueue({ ...draft, memberId: '00000000-0000-4000-8000-000000000009' }))
-      .rejects.toMatchObject({ code: 'access' });
-    await expect(journal.enqueue({ ...draft, commit: { ...draft.commit, id: '00000000-0000-4000-8000-000000000009' } }))
-      .rejects.toMatchObject({ code: 'operation' });
+    const journal = await f.journal(),
+      second = await f.journal();
+    await expect(journal.enqueue({ ...draft, memberId: '00000000-0000-4000-8000-000000000009' })).rejects.toMatchObject(
+      { code: 'access' },
+    );
+    await expect(
+      journal.enqueue({ ...draft, commit: { ...draft.commit, id: '00000000-0000-4000-8000-000000000009' } }),
+    ).rejects.toMatchObject({ code: 'operation' });
     const results = await Promise.allSettled([journal.enqueue(draft), second.enqueue(draft)]);
     expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
     expect(results.filter((r) => r.status === 'rejected')).toHaveLength(1);
-    await expect(sendRoomV3Correction({ ...f, journal, credential: { ...f.credential, room: 'b'.repeat(32) } }))
-      .rejects.toMatchObject({ code: 'access' });
+    await expect(
+      sendRoomV3Correction({ ...f, journal, credential: { ...f.credential, room: 'b'.repeat(32) } }),
+    ).rejects.toMatchObject({ code: 'access' });
     expect(f.requests).toEqual([]);
     f.badReceipt(true);
     await expect(sendRoomV3Correction({ ...f, journal })).rejects.toMatchObject({ code: 'operation' });
