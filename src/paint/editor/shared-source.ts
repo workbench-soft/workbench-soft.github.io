@@ -31,7 +31,8 @@ export function initializeSharedSource() {
         ...(model.compositionCorrection || hasLayerCorrection(model.layers) ? { reason: 'unsupported' as const } : {}),
       }),
       capture() {
-        if (model.compositionCorrection || hasLayerCorrection(model.layers)) throw new Error('Cannot share color corrections.');
+        if (model.compositionCorrection || hasLayerCorrection(model.layers))
+          throw new Error('Cannot share color corrections.');
         return captureSharedSource(documentState(), surfaces.rasterTransforms);
       },
       captureCurrent() {
