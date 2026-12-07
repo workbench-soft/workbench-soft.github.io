@@ -43,7 +43,10 @@ export async function roomCommand(
     sendState(session.record.rev === before ? ws : undefined);
     return;
   }
-  if ((await session.transport(msg as Command, hooks, actor)) || (await session.edit(msg as Command))) {
+  if (
+    (await session.transport(msg as Command, hooks, actor)) ||
+    (await session.edit(msg as Command, undefined, actor))
+  ) {
     sendState();
     return;
   }
