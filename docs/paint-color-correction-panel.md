@@ -58,3 +58,16 @@ edits, display a localized progress state and prevent accidental Escape
 closure until the replacement preview is ready. A failed switch MUST show
 an alert in the existing dialog without discarding the draft. Browser tests
 MUST wait for the new record identity, not merely an old open select control.
+
+## Auto worker reply admission
+
+The Auto runner validates every proposal against the captured draft before
+publishing it. The reply must contain a valid version-two recipe, recognized
+unique rationale codes and unchanged strength, advanced controls and locked
+basic values. The visible signed change summary is recomputed from admitted
+settings rather than trusting worker-provided differences. Malformed replies
+retire the worker and use the existing bounded CPU fallback; queued events
+from retired workers cannot interrupt that fallback. Cancellation suppresses
+both paths. Direct regression tests cover these boundaries. This hardens
+P04.3/P25.5/P25.8; professional reference-image and device acceptance are
+still separate.
