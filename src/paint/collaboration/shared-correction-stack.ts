@@ -32,7 +32,7 @@ export function validateSharedCorrectionStack(
   size: Size,
   target: CorrectionTarget,
 ): SharedCorrectionStack {
-  validateDocumentV2Header({ version: 1, ...size });
+  validateDocumentV2Header({ version: 1, width: size.width, height: size.height });
   if (target !== 'layer' && target !== 'composition') throw new TypeError('Invalid correction target.');
   if (!correctionFields(value, ['version', 'records']) || value.version !== 3 || !Array.isArray(value.records))
     throw new TypeError('Invalid shared correction stack.');
