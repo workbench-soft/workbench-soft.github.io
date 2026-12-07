@@ -20,7 +20,13 @@ export function CustomPlayerSavedList({ onOpen, disabled, kind = 'checkpoint' }:
       if (!active.current) return;
       setAttempts(library.attempts);
       setIssues(library.issues);
-      setMessage(library.attempts.length || library.issues.length ? '' : recovery ? 'No automatic recoveries yet.' : 'No saved attempts yet.');
+      setMessage(
+        library.attempts.length || library.issues.length
+          ? ''
+          : recovery
+            ? 'No automatic recoveries yet.'
+            : 'No saved attempts yet.',
+      );
     } catch {
       if (active.current) setMessage('Saved attempts are unavailable on this device. You can still play a file.');
     } finally {
@@ -53,7 +59,8 @@ export function CustomPlayerSavedList({ onOpen, disabled, kind = 'checkpoint' }:
               {attempt.challenge.level.title} · {attempt.placed.length} added parts ·{' '}
               {new Date(attempt.savedAt).toLocaleString()}
               <button type="button" disabled={busy || disabled} onClick={() => onOpen(attempt)}>
-                {recovery ? 'Recover ' : 'Resume '}{attempt.challenge.level.title}
+                {recovery ? 'Recover ' : 'Resume '}
+                {attempt.challenge.level.title}
               </button>
               <button type="button" disabled={busy || disabled} onClick={() => remove(attempt.id)}>
                 {recovery ? 'Remove recovery' : 'Remove checkpoint'}
