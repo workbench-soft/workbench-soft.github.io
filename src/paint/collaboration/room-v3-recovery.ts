@@ -15,12 +15,18 @@ export function v3MembershipIdentity(record: V3Membership) {
   if (!record.member) throw new SharedRoomFailure('access');
   return { origin: record.origin, room: record.room, memberId: record.member.id };
 }
-export async function recoverV3Projection(record: V3Membership, storage: V3MembershipStorage,
-  options: V3RecoveryOptions, signal: AbortSignal) {
+export async function recoverV3Projection(
+  record: V3Membership,
+  storage: V3MembershipStorage,
+  options: V3RecoveryOptions,
+  signal: AbortSignal,
+) {
   const doc = new Y.Doc();
   let cache: Awaited<ReturnType<typeof openRoomStorage>> | undefined;
   let cacheId: string | undefined;
-  let revision = record.revision, pending = false, loaded = false;
+  let revision = record.revision,
+    pending = false,
+    loaded = false;
   try {
     if (record.member) {
       const identity = v3MembershipIdentity(record);
@@ -54,16 +60,20 @@ export async function recoverV3Projection(record: V3Membership, storage: V3Membe
     signal.throwIfAborted();
     const snapshot = readDocumentV3(doc);
     if (snapshot.raster.epoch !== record.epoch) throw new SharedRoomFailure('generation');
-    const projection = await prepareDocumentV3Projection(snapshot, async (digest) => {
-      signal.throwIfAborted();
-      const ref = snapshot.assets.get(digest);
-      if (!ref) throw new SharedRoomFailure('storage');
-      const staged = await storage.asset(record.id, digest);
-      if (staged) return (await verifiedRoomAsset(staged, record.id, digest, ref, 2)).bytes;
-      const cached = cacheId && await cache?.asset(cacheId, digest);
-      if (!cached || !cacheId) throw new SharedRoomFailure('storage');
-      return (await verifiedRoomAsset(cached, cacheId, digest, ref, 2)).bytes;
-    }, signal);
+    const projection = await prepareDocumentV3Projection(
+      snapshot,
+      async (digest) => {
+        signal.throwIfAborted();
+        const ref = snapshot.assets.get(digest);
+        if (!ref) throw new SharedRoomFailure('storage');
+        const staged = await storage.asset(record.id, digest);
+        if (staged) return (await verifiedRoomAsset(staged, record.id, digest, ref, 2)).bytes;
+        const cached = cacheId && (await cache?.asset(cacheId, digest));
+        if (!cached || !cacheId) throw new SharedRoomFailure('storage');
+        return (await verifiedRoomAsset(cached, cacheId, digest, ref, 2)).bytes;
+      },
+      signal,
+    );
     return { projection, revision, pending };
   } finally {
     cache?.close();
