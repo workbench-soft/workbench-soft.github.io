@@ -1,3 +1,4 @@
+import { linkRoomProfile } from './machine-room-profile-runtime.ts';
 import { bootstrapFork } from './machine-private-fork.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { personalCreditResponse } from './machine-credit-http.ts';
@@ -19,8 +20,11 @@ export async function fetchMachineRoom(
   storage: RoomStorage,
   sendState: (ws: WebSocket) => void,
   session: MachineRoomSession,
+  env?: Env,
 ): Promise<Response> {
   const path = new URL(request.url).pathname;
+  if (path.endsWith('/profile-link'))
+    return env ? linkRoomProfile(request, members, storage, env) : new Response('Not found', { status: 404 });
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
     if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
