@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { projectAdmissionFixture, invalidAdmissionProjects } from './paint-browser-project-admission-fixture.mjs';
-import { openAdmissionFile, readAdmissionPixels, prepareCancellationHistory } from './paint-browser-project-admission-state.mjs';
+import {
+  openAdmissionFile,
+  readAdmissionPixels,
+  prepareCancellationHistory,
+} from './paint-browser-project-admission-state.mjs';
 
 export async function verifyProjectAdmissionFeedback(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
