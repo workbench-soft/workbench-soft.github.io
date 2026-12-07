@@ -545,3 +545,21 @@ preservation of shared workshop history, requires a checked confirmation,
 supports cancellation, and announces acceptance without claiming cleanup
 has completed. Keyboard focus enters the confirmation and returns on
 cancellation; after acceptance the profile section remains reachable.
+
+### Production profile inventory (rollout evidence)
+
+The Kinetic profile inventory workflow performs read-only Cloudflare API
+queries on main, using the existing deployment credential only during
+the inventory step. It checks the profile API configuration is disabled,
+identifies the production MachineProfile namespace and walks its object
+inventory. Only aggregate counts appear in logs; no identifiers, binding
+values or credentials are printed. Nonzero stored objects, incomplete
+pagination, ambiguity or API errors fail the audit. The audit makes no
+changes to live storage and does not enable any flag.
+
+A zero count is evidence about existing profile storage, not a standalone
+proof of historical room-link absence. Cross-check the complete version
+and deployment history for the period before room registration, including
+any out-of-band deployments or storage resets. If this cannot be verified,
+migrate existing room associations before enabling deletion. Keep the
+profile and deletion flags disabled until the release gates pass.
