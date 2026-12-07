@@ -1,6 +1,13 @@
 export const en = {
   scopes: 'Scopes',
   scopeSource: 'Measurements of the sRGB preview, not the full-resolution image. Density is shown logarithmically.',
+  fullMeasure: 'Measure full resolution',
+  fullBack: 'Return to live preview',
+  fullSource: 'Full-resolution sRGB measurements. Density is shown logarithmically.',
+  fullGuide: 'Measure on demand. Editing or returning to the live preview cancels the measurement.',
+  fullMeasuring: 'Measuring full resolution…',
+  fullUnavailable: 'Full-resolution scopes unavailable. Return to the live preview to retry.',
+  fullClippingDetected: 'Clipping detected in the full-resolution image.',
   scopeView: 'Scope comparison',
   histogram: 'Histogram',
   waveform: 'Waveform',
