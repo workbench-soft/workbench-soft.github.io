@@ -1,5 +1,7 @@
 import { calculateAutoWork, type AutoResult, type AutoWork } from './color-correction-auto-job';
 
+import { admitAutoReply } from './color-correction-auto-reply';
+
 type WorkerPort = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'onmessageerror' | 'onerror'>;
 
 export function startAutoCorrection(
@@ -51,12 +53,20 @@ export function startAutoCorrection(
 
   try {
     worker = makeWorker();
-    worker.onmessage = (event: MessageEvent<AutoResult | null>) => finish(event.data);
+    const current = worker;
+    worker.onmessage = (event: MessageEvent<unknown>) => {
+      if (worker !== current || closed) return;
+      const result = admitAutoReply(work, event.data);
+      if (result) finish(result);
+      else fallback();
+    };
     worker.onerror = (event) => {
       event.preventDefault();
-      fallback();
+      if (worker === current && !closed) fallback();
     };
-    worker.onmessageerror = fallback;
+    worker.onmessageerror = () => {
+      if (worker === current && !closed) fallback();
+    };
     timer = setTimeout(fallback, 5000);
     worker.postMessage(work);
   } catch {
