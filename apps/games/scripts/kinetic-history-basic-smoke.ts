@@ -50,13 +50,7 @@ export async function historyBasicSmoke(a: Page, watches: HistoryWatch[], ids: s
     ...moved,
     parts: moved.parts.map((part) => (part.id === ids[0] ? { ...part, driveSpeed: 2.25 } : part)),
   };
-  await historyCommit(
-    a,
-    watches,
-    () => apply.click(),
-    setting,
-    'edit',
-  );
+  await historyCommit(a, watches, () => apply.click(), setting, 'edit');
   await historyReverse(a, watches, 'undo', moved);
   await historyReverse(a, watches, 'redo', setting);
   await historyReverse(a, watches, 'undo', moved);
