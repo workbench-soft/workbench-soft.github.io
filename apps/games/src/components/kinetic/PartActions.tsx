@@ -34,15 +34,26 @@ export function MovePart({ model, onAction }: Props) {
           →
         </button>
       </fieldset>
-      <div class="field">
-        {model.group ? 'Primary position X' : 'Position X'} <output id="pos-x">{model.x}</output>
-      </div>
-      <div class="field">
-        {model.group ? 'Primary position Y' : 'Position Y'} <output id="pos-y">{model.y}</output>
-      </div>
-      <div class="field">
-        {model.group ? 'Primary rotation' : 'Rotation'} <output id="angle">{model.angle}</output>
-      </div>
+      <dl class="pose-readout" aria-label={model.group ? 'Primary part pose' : 'Selected part pose'}>
+        <div>
+          <dt>Position X</dt>
+          <dd>
+            <output id="pos-x">{model.x}</output>
+          </dd>
+        </div>
+        <div>
+          <dt>Position Y</dt>
+          <dd>
+            <output id="pos-y">{model.y}</output>
+          </dd>
+        </div>
+        <div>
+          <dt>Rotation</dt>
+          <dd>
+            <output id="angle">{model.angle}</output>
+          </dd>
+        </div>
+      </dl>
     </>
   );
 }

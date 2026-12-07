@@ -23,19 +23,21 @@ export function SelectedPartCard({ model, details, onAction }: Props) {
           )}
         </div>
       </div>
-      <button id="context-fit" type="button" onClick={() => onAction('fit')}>
-        {model.count > 1 ? 'Show selection on mechanism' : 'Show on mechanism'}
-      </button>
-      {model.connectionLabel && (
-        <button id="context-connections" type="button" onClick={() => onAction('connections')}>
-          {model.connectionLabel}
+      <div class="selected-part-actions">
+        <button id="context-fit" type="button" onClick={() => onAction('fit')}>
+          {model.count > 1 ? 'Show selection on mechanism' : 'Show on mechanism'}
         </button>
-      )}
-      {model.settingsLabel && (
-        <button id="context-settings" type="button" onClick={() => onAction('settings')}>
-          {model.settingsLabel}
-        </button>
-      )}
+        {model.connectionLabel && (
+          <button id="context-connections" type="button" onClick={() => onAction('connections')}>
+            {model.connectionLabel}
+          </button>
+        )}
+        {model.settingsLabel && (
+          <button id="context-settings" type="button" onClick={() => onAction('settings')}>
+            {model.settingsLabel}
+          </button>
+        )}
+      </div>
     </section>
   );
 }
