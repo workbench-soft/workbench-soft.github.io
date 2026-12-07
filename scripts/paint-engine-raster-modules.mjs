@@ -13,6 +13,7 @@ export const rasterModules = [
   'smart-edge-support',
   'smart-edge-matte',
   'smart-object-extraction',
+  'smart-object-layers',
   'smart-fast-selection',
   'smart-ink',
   'smart-ink-components',
