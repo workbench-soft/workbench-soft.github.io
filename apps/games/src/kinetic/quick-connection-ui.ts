@@ -8,6 +8,7 @@ import { closeCompactPanels, revealPanel } from './panel-ui.ts';
 import { openContainingDetails } from './inspector-reveal.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { el } from './dom.ts';
+import { fitWorkbench } from './fit-workbench.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const currentModel = (s: EditorState) => quickConnectionModel(s, readSaveStatus(s));
@@ -31,10 +32,12 @@ export function updateQuickConnection(s: EditorState) {
             if (keyboard && !current.active) {
               revealPanel('inspector');
               openContainingDetails(el('connect-action'));
+              openContainingDetails(el('part-picker'));
               el('part-picker').focus();
               updateFeedback('notice', 'Choose a part, start its connection, then choose a compatible destination.');
             } else if (!keyboard) {
-              closeCompactPanels(true);
+              if (current.active) closeCompactPanels(true);
+              else fitWorkbench(s, false, true);
               s.board.focus({ preventScroll: true });
               if (!current.active)
                 updateFeedback(

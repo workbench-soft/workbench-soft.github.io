@@ -14,6 +14,7 @@ export function LibraryFiltersView(props: ViewProps) {
   const { filter, scope, onFilter, onScope, expanded, setExpanded } = props;
   const copy = libraryOptionsCopy();
   const basic = scope === 'basics';
+  const collapsible = basic || !!props.compactOptions;
   return (
     <div class="library-filter">
       <label htmlFor="parts-search">Find parts</label>
@@ -25,16 +26,16 @@ export function LibraryFiltersView(props: ViewProps) {
         value={filter.query}
         onInput={(event) => onFilter({ ...filter, query: event.currentTarget.value })}
       />
-      <p id="parts-search-help">Try “wood”, “cog” or “lift”. Size is shown in scene pixels.</p>
+      <p id="parts-search-help" hidden={props.compactOptions}>Try “wood”, “cog” or “lift”. Size is shown in scene pixels.</p>
       <details
         id="library-options"
         class="library-options"
-        open={!basic || expanded}
+        open={!collapsible || expanded}
         onToggle={(event) => {
-          if (basic) setExpanded(event.currentTarget.open);
+          if (collapsible) setExpanded(event.currentTarget.open);
         }}
       >
-        <summary hidden={!basic} lang={copy.lang}>
+        <summary hidden={!collapsible} lang={copy.lang}>
           {copy.options}
         </summary>
         <LibraryOptions

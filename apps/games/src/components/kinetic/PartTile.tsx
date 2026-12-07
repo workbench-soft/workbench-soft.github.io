@@ -8,6 +8,7 @@ import { PartLibraryInfo } from './PartLibraryInfo.tsx';
 
 type Props = {
   row: LibraryRow;
+  compact?: boolean;
   selected: boolean;
   favorite: boolean;
   visible: boolean;
@@ -16,7 +17,7 @@ type Props = {
   onFavorite: (kind: Kind) => void;
 };
 
-export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, onFavorite }: Props) {
+export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, onFavorite, compact }: Props) {
   const { kind, available, allowed, label } = row;
   const name = PARTS[kind].name;
   const { purpose, dimensions } = libraryMetadata(kind);
@@ -52,7 +53,7 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
           {dimensions}
         </small>
       </button>
-      <PartLibraryInfo kind={kind} favorite={favorite} onFavorite={onFavorite} />
+      <PartLibraryInfo kind={kind} favorite={favorite} onFavorite={onFavorite} compact={compact} />
     </div>
   );
 }

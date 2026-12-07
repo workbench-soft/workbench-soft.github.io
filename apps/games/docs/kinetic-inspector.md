@@ -15,3 +15,13 @@ rotation, connection and simulation controls continue to work through
 the existing editor. Editable parameters are available for supported
 parts; see [electrical and field mechanisms](kinetic-electrical-fields.md)
 for timer and switch controls. Multiselection remains a separate feature.
+
+## Compact inspector
+
+The six independent accordion groups keep existing controls mounted. Build &
+edit starts expanded; advanced groups start closed. The save state is outside
+the accordions. Multiple sections can be opened at once, and the native
+summary controls work with pointer, touch and keyboard. Tall desktop panels
+keep group headings visible while one or two open groups scroll internally.
+Use Fit all above the workbench to return to the mechanism, even after opening
+an editing sheet or changing the camera. No blueprint data is affected.
