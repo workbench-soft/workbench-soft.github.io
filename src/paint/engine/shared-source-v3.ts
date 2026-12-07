@@ -5,7 +5,7 @@ import { validateCompositionStack } from './color-correction-composition-stack.j
 import type { CorrectionStack } from './color-correction-stack.js';
 import type { ShareSource } from '../collaboration/share-source-types';
 
-export type VersionedSourceState = SharedSourceState & {
+export type VersionedSourceState = Omit<SharedSourceState, 'layers'> & {
   layers: readonly (ShareableLayer & CorrectableLayer)[];
   compositionCorrection?: CorrectionStack;
 };
