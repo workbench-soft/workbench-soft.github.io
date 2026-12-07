@@ -3,16 +3,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'preact';
 import { PartLibraryInfo } from '../components/kinetic/PartLibraryInfo.tsx';
 
-const root = document.createElement('div');
-afterEach(() => {
-  render(null, root);
-  root.remove();
-});
+afterEach(() => render(null, document.body));
 
 describe('Part library information', () => {
   beforeEach(() => {
-    document.body.append(root);
-    render(<PartLibraryInfo kind="ball" favorite={false} onFavorite={() => {}} />, root);
+    render(<PartLibraryInfo kind="ball" favorite={false} onFavorite={() => {}} />, document.body);
   });
 
   it('is accessible', async () => {
