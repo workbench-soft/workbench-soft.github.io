@@ -1,9 +1,8 @@
+// Generated from src/paint/engine/project-encoding.ts. Do not edit directly.
 import { projectHeader } from './project-format.js';
 import { createRecoveryEncoder } from './recovery-encoder.js';
 import { encodeRecoverySource } from './raster-transform-storage.js';
 import { encodeProjectSnapshot } from './project-snapshot.js';
-
-// Copy-on-write canvases share compressed pixels across history checkpoints.
 export function createProjectEncoder(resizeHistory, cache) {
   const encodeRecoveryLayer = createRecoveryEncoder();
   const ports = {

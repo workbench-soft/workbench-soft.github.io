@@ -28,6 +28,8 @@
     "src/paint/engine/manual-guides.ts",
     "src/paint/engine/smart-fast-selection.ts",
     "src/paint/engine/smart-object-layers.ts",
-    "src/paint/engine/text-metadata.ts"
+    "src/paint/engine/text-metadata.ts",
+    "src/paint/engine/project-format.ts",
+    "src/paint/engine/project-encoding.ts"
   ]
 }
