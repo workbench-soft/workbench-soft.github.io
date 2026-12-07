@@ -8,7 +8,12 @@ import { replayPlaybackCopy } from '../../kinetic/replay-playback-copy.ts';
 afterEach(() => render(null, document.body));
 
 it('localizes the timeline, speed and transport without changing the simulation commands', async () => {
-  const player = { seek: vi.fn<(tick: number) => void>(), play: vi.fn(), pause: vi.fn(), speed: 1 };
+  const player = {
+    seek: vi.fn<(tick: number) => void>(),
+    play: vi.fn<() => void>(),
+    pause: vi.fn<() => void>(),
+    speed: 1,
+  };
   const props = { player: player as unknown as ReplayPlayback, tick: 90, end: 180, locale: 'ru-RU' };
   render(<ReplayControls {...props} playing={false} />, document.body);
   const controls = document.querySelector<HTMLElement>('.replay-controls')!;

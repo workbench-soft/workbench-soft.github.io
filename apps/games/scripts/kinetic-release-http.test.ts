@@ -29,7 +29,8 @@ describe('Kinetic release HTML consistency', () => {
   });
 
   it('requires every referenced compiled script from the canonical page', async () => {
-    const fetcher = vi.fn<typeof fetch>()
+    const fetcher = vi
+      .fn<typeof fetch>()
       .mockResolvedValueOnce(page(html(commit, [entry, second, entry])))
       .mockResolvedValueOnce(asset())
       .mockResolvedValueOnce(new Response(null, { status: 404 }));
@@ -43,7 +44,10 @@ describe('Kinetic release HTML consistency', () => {
   });
 
   it('accepts matching local HTML with available assets', async () => {
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(page(html(null))).mockResolvedValueOnce(asset());
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(page(html(null)))
+      .mockResolvedValueOnce(asset());
     vi.stubGlobal('fetch', fetcher);
     await expect(verifyAssets(origin, null)).resolves.toBeUndefined();
   });
