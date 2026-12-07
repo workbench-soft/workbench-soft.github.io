@@ -16,7 +16,14 @@ test('isolated Worker package admits v3 corrections without a website installati
   const dir = await mkdtemp(join(process.cwd(), '.schema-v3-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const outfile = join(dir, 'schema.mjs');
-  await build({ entryPoints: ['worker/schema-v3.ts'], outfile, bundle: true, platform: 'node', format: 'esm', packages: 'external' });
+  await build({
+    entryPoints: ['worker/schema-v3.ts'],
+    outfile,
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    packages: 'external',
+  });
   const { validateV3 } = await import(pathToFileURL(outfile).href);
   const doc = new Y.Doc();
   t.after(() => doc.destroy());
@@ -25,21 +32,49 @@ test('isolated Worker package admits v3 corrections without a website installati
   metadata.set('epoch', 1);
   const entry = new Y.Map();
   for (const [key, value] of Object.entries({
-    name: 'Ink', visible: true, locked: false, opacity: 1, blend: 'source-over',
-    asset: null, order: 0, deleted: false, createdBy: member, object: null,
-  })) entry.set(key, value);
+    name: 'Ink',
+    visible: true,
+    locked: false,
+    opacity: 1,
+    blend: 'source-over',
+    asset: null,
+    order: 0,
+    deleted: false,
+    createdBy: member,
+    object: null,
+  }))
+    entry.set(key, value);
   doc.getMap('paint:layers:v2').set(layer, entry);
   doc.getMap(root).set('schema', 1);
-  const values = Object.fromEntries([
-    'exposure', 'brightness', 'contrast', 'highlights', 'shadows', 'whites', 'blacks',
-    'temperature', 'tint', 'saturation', 'vibrance',
-  ].map((key) => [key, key === 'exposure' ? 1 : 0]));
+  const values = Object.fromEntries(
+    [
+      'exposure',
+      'brightness',
+      'contrast',
+      'highlights',
+      'shadows',
+      'whites',
+      'blacks',
+      'temperature',
+      'tint',
+      'saturation',
+      'vibrance',
+    ].map((key) => [key, key === 'exposure' ? 1 : 0]),
+  );
   doc.getMap(root).set('layer:' + layer, {
-    id: edit, author: member,
-    stack: { version: 3, records: [{
-      id: 'c'.repeat(32), enabled: true, recipe: { version: 1, strength: 100, values },
-      mask: { format: 'alpha8-rgba-v1', asset: digest, x: 0, y: 0, width: 2, height: 2 },
-    }] },
+    id: edit,
+    author: member,
+    stack: {
+      version: 3,
+      records: [
+        {
+          id: 'c'.repeat(32),
+          enabled: true,
+          recipe: { version: 1, strength: 100, values },
+          mask: { format: 'alpha8-rgba-v1', asset: digest, x: 0, y: 0, width: 2, height: 2 },
+        },
+      ],
+    },
   });
   const asset = { width: 2, height: 2, bytes: 16, createdAt: 1, pinned: false, kind: 'rgba' };
   assert.throws(() => validateV3(doc, {}, 1), /missing-or-mismatched-asset/);
