@@ -4,8 +4,9 @@ This increment connects the [v3 projection](paint-shared-correction-client.md),
 [durable outbox](paint-shared-correction-outbox.md) and
 [author-local history](paint-shared-correction-history.md) to a single
 authenticated session lifecycle. The controller requires explicit
-consent and an active editor lease assertion. It is not yet attached
-to the production editor's user interface.
+consent and an active editor lease assertion. The [editor adapter](paint-shared-correction-editor.md) and
+[versioned membership lifecycle](paint-shared-correction-membership.md)
+attach it to the room controls behind the explicit rollout gate.
 
 The session negotiates paint.v3 with an origin-bound one-use ticket.
 It processes initial state and consecutive durable updates in a
