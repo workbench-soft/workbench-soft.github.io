@@ -22,7 +22,11 @@ export async function prepareRoomV3Correction(options: {
 }) {
   const { identity, assertCurrent } = options;
   assertCurrent();
-  const state = readRoomV3State(options.state, { ...identity, epoch: options.state.epoch, revision: options.state.revision });
+  const state = readRoomV3State(options.state, {
+    ...identity,
+    epoch: options.state.epoch,
+    revision: options.state.revision,
+  });
   const target = structuredClone(options.target);
   const authority = { memberId: state.member.id, role: state.member.role, revision: state.revision };
   const doc = new Y.Doc();
@@ -32,23 +36,41 @@ export async function prepareRoomV3Correction(options: {
     const request = { epoch: state.epoch, expectedRevision: state.revision, target };
     // Deny a viewer, locked layer or wrong generation before staging assets.
     prepareSharedCorrectionEdit(before.raster, authority, before.correction, { ...request, stack: null });
-    const stack = options.correction === null ? null : await stageSharedCorrections(
-      options.correction, before.raster.header, target.kind, async ({ ref, bytes }) => {
-        const digest = await options.stage({ kind: 'rgba', width: ref.width, height: ref.height, bytes });
-        if (digest !== ref.asset) throw new SharedRoomFailure('operation');
-      }, assertCurrent,
-    );
+    const stack =
+      options.correction === null
+        ? null
+        : await stageSharedCorrections(
+            options.correction,
+            before.raster.header,
+            target.kind,
+            async ({ ref, bytes }) => {
+              const digest = await options.stage({ kind: 'rgba', width: ref.width, height: ref.height, bytes });
+              if (digest !== ref.asset) throw new SharedRoomFailure('operation');
+            },
+            assertCurrent,
+          );
     assertCurrent();
     const vector = Y.encodeStateVector(doc);
     const edit = transactDocumentV3Correction(doc, authority, { ...request, stack }, options.id, 'correction-draft');
     if (!edit.changed) return null;
     const update = Y.encodeStateAsUpdate(doc, vector);
     if (update.length > limits.updateBytes) throw new SharedRoomFailure('limit');
-    const result = admitRoomV3Draft({
-      ...identity, version: 1, base: state.update,
-      commit: { v: 1, type: 'commit', id: options.id, epoch: state.epoch, expectedRevision: state.revision,
-        update: encodeRoomBytes(update) },
-    }, identity);
+    const result = admitRoomV3Draft(
+      {
+        ...identity,
+        version: 1,
+        base: state.update,
+        commit: {
+          v: 1,
+          type: 'commit',
+          id: options.id,
+          epoch: state.epoch,
+          expectedRevision: state.revision,
+          update: encodeRoomBytes(update),
+        },
+      },
+      identity,
+    );
     assertCurrent();
     return result;
   } finally {
