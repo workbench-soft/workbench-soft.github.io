@@ -43,13 +43,15 @@ export function createColorWorkerRunner<V, R>(
       }
     }
     timer = setTimeout(() => {
+      const latest = queue.takeLatest(work.id);
+      if (!latest) return;
       let result: R | null;
       try {
-        result = calculate(source, work.view);
+        result = calculate(source, latest.view);
       } catch {
         result = null;
       }
-      queue.receive({ id: work.id, result });
+      queue.receive({ id: latest.id, result });
     }, 0);
   }
 
