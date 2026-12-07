@@ -22,6 +22,9 @@
     "src/paint/engine/inpaint.ts",
     "src/paint/engine/smart-edge-*.ts",
     "src/paint/engine/smart-object-extraction.ts",
-    "src/paint/engine/raster-transform-storage.ts"
+    "src/paint/engine/raster-transform-storage.ts",
+    "src/paint/engine/ruler-renderer.ts",
+    "src/paint/engine/alignment-overlay.ts",
+    "src/paint/engine/manual-guides.ts"
   ]
 }

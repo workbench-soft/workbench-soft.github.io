@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/manual-guides.ts. Do not edit directly.
 export function createManualGuides(stage, overlay, view) {
   const guides = { x: new Map(), y: new Map() };
   let preview = null;
