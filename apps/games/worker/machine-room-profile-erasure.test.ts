@@ -46,9 +46,7 @@ describe('Internal room profile erasure', () => {
     expect(
       (await roomProfileErasure(request(PROFILE, 'https://example.test/erase-profile'), storage, erased)).status,
     ).toBe(404);
-    expect((await roomProfileErasure(request(PROFILE, ROOM_PROFILE_ERASE, 'GET'), storage, erased)).status).toBe(
-      404,
-    );
+    expect((await roomProfileErasure(request(PROFILE, ROOM_PROFILE_ERASE, 'GET'), storage, erased)).status).toBe(404);
     expect((await roomProfileErasure(request('bad'), storage, erased)).status).toBe(400);
     expect((await roomProfileErasure(request(), storage, async () => 'active')).status).toBe(403);
     expect((await roomProfileErasure(request(), storage, async () => 'missing')).status).toBe(403);

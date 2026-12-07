@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/recent-rows-port.ts. Do not edit directly.
 export function createRecentRows(runAction, expand, recovery) {
-    let state = { entries: [], busy: false, hasMore: false, message: 'Loading recent projects…' };
+  let state = { entries: [], busy: false, hasMore: false, message: 'Loading recent projects…' };
   const listeners = new Set();
   const port = {
     getState: () => state,
