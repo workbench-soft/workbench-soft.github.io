@@ -602,3 +602,14 @@ The studio needed one public site for its apps and their installers.
 - **Validation** retain catalog keys, placeholders, feature order and architecture parity tests; the translated-feature loader checks each name/text pair has exactly two strings. JSON contains static data only; executable modules remain subject to the source-line rule.
 - **Coverage** document the Play edition and accessible guide controls of Baristep, KeepPad readability, Memoire recovery, Sky Altar first-use controls and the SongCatcher launcher widget in all nine languages, with implementation details in architecture. These entries describe the documented implementations, not independent native release verification.
 - **Audit** the workspace checker accepts the new project JSON and legacy TypeScript catalogs when inspecting historical revisions. No change to release gates.
+
+### 2026-12-07 Search, authoring and desktop settings documentation
+
+- **Coverage** reconcile Medpoisk manufacturer search and provider recovery,
+  NeuroHop recoverable editor drafts and free-only browsing, and Langflip
+  exception editing. Add the feature and architecture entries in all nine
+  languages, preserving the previous feature order and texts.
+- **Data** use strict declarative JSON for these three architecture sets,
+  with the existing typed loader paths preserved. No source-line exemption.
+- **Acceptance** compare the translated catalogs and architecture keys with
+  English, run website checks and verify publication before reporting delivery.

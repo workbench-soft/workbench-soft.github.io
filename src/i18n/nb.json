@@ -909,7 +909,11 @@
             ["Systemstatusfeltmeny", "Et høyreklikk på ikonet åpner menyen."],
             ["Beslutningslogg", "En loggfil viser hva Langflip bestemte for hvert ord, og hvorfor."],
             ["Oppdatering fra GitHub", "Ser etter en ny versjon én gang om dagen og oppdaterer seg med ett klikk."],
-            ["Velkomst ved første start", "En dialog nevner tastene og viser hvor ikonet sitter."]
+            ["Velkomst ved første start", "En dialog nevner tastene og viser hvor ikonet sitter."],
+            [
+              "Unntaksvindu",
+              "Rediger ord som skal stå som skrevet, og ord som alltid skal rettes. Lim inn flere ord, lagre begge listene eller avbryt uten å endre innstillingene."
+            ]
           ]
         }
       ]
@@ -1174,6 +1178,14 @@
             [
               "Språk og oppdateringer",
               "Appen følger språket på telefonen, og Innstillinger har 9 å velge mellom. Ved hver start ser den etter en nyere APK og tilbyr å installere den."
+            ],
+            [
+              "Gjenoppretting av søk",
+              "Ved leverandørfeil beholdes vellykkede tilbud, søk og produsent; bare mislykkede kilder prøves på nytt. Ugyldig antall beholder siste gyldige totalsum."
+            ],
+            [
+              "Produsentsøk",
+              "Velg produsent fra katalogen, søk med eller uten produktnavn eller filtrer direkte fra et tilbuds- eller kartkort. Produsent og selger vises separat."
             ]
           ]
         }
@@ -1994,6 +2006,14 @@
             [
               "Appikon og butikkoppføring",
               "En myk, smilende hjerne på en ferskenfarget flis. Android-appen kommer på Google Play når gjennomgangen er godkjent, og iPhone-appen følger etter."
+            ],
+            [
+              "Gjenoppretting av utkast",
+              "Redigeringen beholder et lokalt utkast og tilbyr gjenoppretting eller bekreftet forkasting. Prøv lagring på nytt eller eksporter sikkerhetskopi; nyere endringer overlever treg lagring."
+            ],
+            [
+              "Gratis spill og gjenoppretting av priser",
+              "Se gratis spill, inkludert ukens gratisspill, med et filter som kan deles. Prøv utilgjengelige butikkpriser på nytt uten å logge ut."
             ]
           ]
         }
