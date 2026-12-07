@@ -19,23 +19,40 @@ describe('mixed room coordinator with explicitly enabled v3', () => {
       return { replace: vi.fn(async () => {}), refresh: vi.fn(), detach };
     });
     registerPaintPort(target, 'collaboration-editor', {
-      attachV3, busy: () => false, prepare: async () => {}, exportProject: vi.fn(),
+      attachV3,
+      busy: () => false,
+      prepare: async () => {},
+      exportProject: vi.fn(),
     });
     registerPaintPort(target, 'sharing-source', {
       preview: () => ({ id: 'preview', name: 'Paint', width: 4, height: 2, layers: 1, bytes: 32 }),
       capture: () => f.source,
     });
     const coordinator = await createSharedRoomCoordinator({
-      target, api: legacy.api, storage: legacy.storage, locks: legacy.locks,
-      v3: { createRooms: true, fetch: f.fetch, storage: f.storage,
-        websocket: f.websocket, journalName: f.journalName, assetDatabase: f.assetDatabase },
+      target,
+      api: legacy.api,
+      storage: legacy.storage,
+      locks: legacy.locks,
+      v3: {
+        createRooms: true,
+        fetch: f.fetch,
+        storage: f.storage,
+        websocket: f.websocket,
+        journalName: f.journalName,
+        assetDatabase: f.assetDatabase,
+      },
     });
     const { port } = coordinator;
     const status = getEditorStatus(target);
     try {
       const preview = await port.preview();
       await port.create({ previewId: preview.id, name: 'Shared art', identity: f.identity, consent: true });
-      expect(port.getSnapshot()).toMatchObject({ mode: 'shared', documentVersion: 3, role: 'owner', canCheckpoint: false });
+      expect(port.getSnapshot()).toMatchObject({
+        mode: 'shared',
+        documentVersion: 3,
+        role: 'owner',
+        canCheckpoint: false,
+      });
       expect(commands?.correction?.capture()).toEqual({ epoch: 1, revision: 1 });
       const [record] = await f.storage.list();
       expect(record?.initialization).toBeUndefined();
