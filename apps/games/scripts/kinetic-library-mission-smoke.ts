@@ -10,6 +10,8 @@ export async function libraryMissionSmoke(page: Page) {
   const original = await hamster.elementHandle();
   await hamster.press('Enter');
   await librarySelected(page, 'hamster');
+  assert.equal(await search.isVisible(), false, 'Task stock is shown before catalogue filters');
+  await page.locator('#library-options > summary').click();
   await search.fill('wood');
   await page.getByText('No matching parts. Change the filters.', { exact: true }).waitFor();
   const show = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });

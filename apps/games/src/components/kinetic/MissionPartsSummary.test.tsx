@@ -8,7 +8,7 @@ afterEach(() => render(null, document.body));
 
 describe('Task stock summary', () => {
   it('counts only remaining supplied pieces and types and resets filters', () => {
-    const reset = vi.fn();
+    const reset = vi.fn<() => void>();
     render(
       <MissionPartsSummary
         rows={[

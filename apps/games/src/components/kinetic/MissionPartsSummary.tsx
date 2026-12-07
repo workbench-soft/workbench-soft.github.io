@@ -18,7 +18,7 @@ export function MissionPartsSummary({ rows, filter, scope, onReset }: Props) {
       <output aria-live="polite">
         {count} {count === 1 ? 'piece' : 'pieces'} left · {available.length} {available.length === 1 ? 'type' : 'types'}
       </output>
-      <p>Select a part, then tap the workbench or drag it into place.</p>
+      <p>Choose a part, then tap or drag to place it.</p>
       {filtered && (
         <button type="button" onClick={onReset}>
           Show all task parts

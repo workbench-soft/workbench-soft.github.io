@@ -14,7 +14,7 @@ export type PanelActions = {
 export const panelName = (id: PanelId) => (id === 'library' ? 'Parts' : 'Inspector');
 type Props = { id: PanelId; model: PanelController['model']; actions?: PanelActions };
 
-export function PanelHeader({ id, actions }: Pick<Props, 'id' | 'actions'>) {
+export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' | 'actions'> & { compact?: boolean }) {
   const Heading = id === 'library' ? 'h1' : 'h2';
   return (
     <div class="panel-header">
@@ -22,8 +22,13 @@ export function PanelHeader({ id, actions }: Pick<Props, 'id' | 'actions'>) {
       <Heading id={id + '-title'} tabIndex={-1}>
         {id === 'library' ? 'Parts library' : 'Inspector'}
       </Heading>
-      <button id={'close-' + id} type="button" aria-label={'Close ' + panelName(id)} onClick={() => actions?.close(id)}>
-        Close
+      <button
+        id={'close-' + id}
+        type="button"
+        aria-label={compact ? 'Back to mechanism — close ' + panelName(id) : 'Close ' + panelName(id)}
+        onClick={() => actions?.close(id)}
+      >
+        {compact ? 'Back to mechanism' : 'Close'}
       </button>
     </div>
   );

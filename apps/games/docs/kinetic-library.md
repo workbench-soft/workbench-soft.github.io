@@ -7,8 +7,8 @@ enable Available only to hide exhausted parts. Mission-restricted parts
 remain hidden until Show unavailable parts is enabled; revealing them does
 not permit placement or grant stock. Available kinds come first.
 
-To build without mission-specific stock limits, use Free workshop at the top of
-the restricted library. Switching still requires confirmation because it
+To build without mission-specific stock limits, use Free workshop below
+the restricted task parts. Switching still requires confirmation because it
 replaces the shared blueprint. Choose a part, then click/tap the scene or drag
 it there; the Place button in the panel rail also places it at the visible
 centre without opening Inspector. The library explains temporary edit
@@ -53,7 +53,10 @@ group scrolls within the inspector so the other section headings stay in view;
 short screens and three or more open groups use natural scrolling.
 Opening groups never changes the blueprint.
 Mission libraries show remaining task stock, illustrated part buttons and
-a placement hint before secondary catalogue options. About retains descriptions
+a placement hint and a single Find or filter parts disclosure, closed by
+default, so the illustrated stock appears without a search form taking up the
+sheet. Search, category, collection and availability remain inside that
+disclosure. About retains descriptions
 and favorites; advanced filters and Free workshop remain available. Show all
 task parts resets active filters or collections without editing the mechanism.
 When the scene contains at least two parts, Connect is available next to Parts

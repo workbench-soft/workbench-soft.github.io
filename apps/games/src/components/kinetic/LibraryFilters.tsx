@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { LibraryScope } from '../../kinetic/library-preferences.ts';
 import { libraryOptionsCopy } from '../../kinetic/library-options-copy.ts';
 import { LibraryOptions, type LibraryOptionsProps } from './LibraryOptions.tsx';
+import { LibrarySearch } from './LibrarySearch.tsx';
 
 export function LibraryFilters(props: LibraryOptionsProps) {
   const [expanded, setExpanded] = useState(false);
@@ -17,18 +18,7 @@ export function LibraryFiltersView(props: ViewProps) {
   const collapsible = basic || !!props.compactOptions;
   return (
     <div class="library-filter">
-      <label htmlFor="parts-search">Find parts</label>
-      <input
-        id="parts-search"
-        type="search"
-        placeholder="Name, material or purpose"
-        aria-describedby="parts-search-help"
-        value={filter.query}
-        onInput={(event) => onFilter({ ...filter, query: event.currentTarget.value })}
-      />
-      <p id="parts-search-help" hidden={props.compactOptions}>
-        Try “wood”, “cog” or “lift”. Size is shown in scene pixels.
-      </p>
+      {!props.compactOptions && <LibrarySearch filter={filter} onFilter={onFilter} />}
       <details
         id="library-options"
         class="library-options"
@@ -37,9 +27,10 @@ export function LibraryFiltersView(props: ViewProps) {
           if (collapsible) setExpanded(event.currentTarget.open);
         }}
       >
-        <summary hidden={!collapsible} lang={copy.lang}>
-          {copy.options}
+        <summary hidden={!collapsible} lang={props.compactOptions ? 'en' : copy.lang}>
+          {props.compactOptions ? 'Find or filter parts' : copy.options}
         </summary>
+        {props.compactOptions && <LibrarySearch filter={filter} onFilter={onFilter} compact />}
         <LibraryOptions
           {...props}
           onScope={(next: LibraryScope) => {

@@ -1,6 +1,6 @@
 .mission-parts-summary {
-  margin: 0 0 10px;
-  padding: 10px;
+  margin: 0 0 6px;
+  padding: 8px;
   background: #20352f;
   border: 1px solid #709b83;
   border-radius: 8px;
@@ -29,6 +29,9 @@
 .mission-parts .part {
   width: 100%;
   border-color: #61768a;
+}
+.mission-parts .part svg {
+  max-height: 70px;
 }
 .mission-parts .part:not(:disabled) [data-stock] {
   color: #c6fbd1;

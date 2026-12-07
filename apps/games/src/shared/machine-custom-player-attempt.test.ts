@@ -22,10 +22,11 @@ function fixture(): PlayerChallenge {
   };
 }
 
+const parse = (value: unknown) => parsePlayerChallenge(JSON.stringify(value));
+
 describe('Local custom mission player', () => {
   it('rejects untrusted payloads, private reference data and inconsistent stock', () => {
     const input = fixture();
-    const parse = (value: unknown) => parsePlayerChallenge(JSON.stringify(value));
     expect(parse(input)).toEqual(input);
     expect(() => parse({ ...input, solution: [] })).toThrow('Invalid or unsupported player challenge.');
     expect(() => parse({ ...input, engine: 'old' })).toThrow('Invalid or unsupported player challenge.');
