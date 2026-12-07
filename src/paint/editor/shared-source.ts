@@ -45,29 +45,29 @@ export function initializeSharedSource() {
       return current.captureCurrent();
     },
     hold(recovery = false) {
-        if (
-          !shared.sharedEditor.active ||
-          shared.sharedHold ||
-          shared.sharedEditor.port.busy() ||
-          shared.sharedDocumentEdits.pending ||
-          (!recovery && !shared.sharedEditor.commands?.document?.access('result').allowed)
-        )
-          throw new Error('Finish the current edit before changing the shared generation.');
-        shared.sharedHold = true;
-        model.loadingProject = true;
+      if (
+        !shared.sharedEditor.active ||
+        shared.sharedHold ||
+        shared.sharedEditor.port.busy() ||
+        shared.sharedDocumentEdits.pending ||
+        (!recovery && !shared.sharedEditor.commands?.document?.access('result').allowed)
+      )
+        throw new Error('Finish the current edit before changing the shared generation.');
+      shared.sharedHold = true;
+      model.loadingProject = true;
+      refreshHistory();
+      renderLayers();
+      let held = true;
+      return () => {
+        if (!held) return;
+        held = false;
+        shared.sharedHold = false;
+        model.loadingProject = false;
+        reconcileSharedTool();
         refreshHistory();
         renderLayers();
-        let held = true;
-        return () => {
-          if (!held) return;
-          held = false;
-          shared.sharedHold = false;
-          model.loadingProject = false;
-          reconcileSharedTool();
-          refreshHistory();
-          renderLayers();
-          shared.sharedEditor.flush();
-        };
+        shared.sharedEditor.flush();
+      };
     },
   };
   registerPaintPort(document, 'sharing-source', port);
