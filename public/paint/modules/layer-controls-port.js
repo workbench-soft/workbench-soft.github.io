@@ -1,13 +1,5 @@
+// Generated from src/paint/engine/layer-controls-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
-// Publish only changes to controls, never the raster or gesture state.
-/**
- * @typedef {{blend: string, opacity: number, canEditProperties?: boolean, canAdd?: boolean, canDuplicate?: boolean, canRename?: boolean, canDelete: boolean, canMerge: boolean, canMoveUp: boolean, canMoveDown: boolean}} LayerControlsState
- * @param {EventTarget} target
- * @param {object} commands
- * @param {LayerControlsState} initial
- * @param {() => void} [releaseNative]
- */
 export function publishLayerControls(target, commands, initial, releaseNative = () => {}) {
   let state = initial;
   const listeners = new Set();

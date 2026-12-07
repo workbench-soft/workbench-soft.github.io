@@ -20,6 +20,12 @@ const modules = [
   'upscale-settings',
   'upscale-model-view',
   'upscale-result-view',
+  'file-command-port',
+  'file-commands',
+  'layer-command-port',
+  'layer-controls-port',
+  'viewport-command-port',
+  'tool-palette-port',
 ];
 
 it.each(modules)('ships the canonical %s port at its standalone path', (name) => {

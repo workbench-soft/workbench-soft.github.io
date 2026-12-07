@@ -1,12 +1,13 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { createLayerPresentation, publishLayerPort } from '../../../public/paint/modules/layer-command-port.js';
+import { createLayerPresentation, publishLayerPort } from '../engine/layer-command-port.js';
 
 describe('Paint layer presentation', () => {
   it('releases native layer rows exactly once while keeping snapshots live', () => {
     const target = new EventTarget();
     const release = vi.fn();
-    const published = publishLayerPort(target, {}, release);
+    const actions = { busy: () => false, select: vi.fn(), rename: vi.fn(), toggle: vi.fn(), move: vi.fn() };
+    const published = publishLayerPort(target, actions, release);
     const receive = vi.fn();
     awaitPaintPort(target, 'layer-port', receive);
     const port = receive.mock.calls[0][0];
@@ -15,16 +16,16 @@ describe('Paint layer presentation', () => {
     port.claimReact();
     expect(release).toHaveBeenCalledOnce();
     expect(published.isReactOwned()).toBe(true);
-    published.update([{ id: 1, name: 'Ink', visible: true, locked: false, canvas: {} }], 1, false);
+    published.update([{ id: 1, name: 'Ink', visible: true, locked: false, canvas: {} as HTMLCanvasElement }], 1, false);
     expect(port.getState().rows[0].name).toBe('Ink');
   });
 
   it('keeps unchanged rows stable and refreshes only the affected thumbnail', () => {
     const presentation = createLayerPresentation();
     const layers = [
-      { id: 1, name: 'Background', visible: true, locked: false, canvas: {} },
-      { id: 2, name: 'Ink', visible: true, locked: false, canvas: {} },
-      { id: 3, name: 'Details', visible: true, locked: false, canvas: {} },
+      { id: 1, name: 'Background', visible: true, locked: false, canvas: {} as HTMLCanvasElement },
+      { id: 2, name: 'Ink', visible: true, locked: false, canvas: {} as HTMLCanvasElement },
+      { id: 3, name: 'Details', visible: true, locked: false, canvas: {} as HTMLCanvasElement },
     ];
     expect(presentation.update(layers, 2)).toBe(true);
     const initial = presentation.getState();

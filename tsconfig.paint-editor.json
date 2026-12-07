@@ -47,6 +47,12 @@
     "src/paint/engine/tool-settings.ts",
     "src/paint/engine/tool-settings-port.ts",
     "src/paint/engine/recent-rows-port.ts",
-    "src/paint/engine/upscale-feedback.ts"
+    "src/paint/engine/upscale-feedback.ts",
+    "src/paint/engine/file-command-port.ts",
+    "src/paint/engine/file-commands.ts",
+    "src/paint/engine/layer-command-port.ts",
+    "src/paint/engine/layer-controls-port.ts",
+    "src/paint/engine/viewport-command-port.ts",
+    "src/paint/engine/tool-palette-port.ts"
   ]
 }

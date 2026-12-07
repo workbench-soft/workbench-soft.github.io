@@ -42,4 +42,10 @@ export const documentModules = [
   'tool-settings-port',
   'recent-rows-port',
   'upscale-feedback',
+  'file-command-port',
+  'file-commands',
+  'layer-command-port',
+  'layer-controls-port',
+  'viewport-command-port',
+  'tool-palette-port',
 ];

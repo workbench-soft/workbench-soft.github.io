@@ -1,6 +1,6 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { publishToolPalette } from '../../../public/paint/modules/tool-palette-port.js';
+import { publishToolPalette } from '../engine/tool-palette-port.js';
 import { toolGroups, toolShortcut } from './tool-palette-items';
 import { toolNames } from '../../../public/paint/modules/tool-presentation.js';
 

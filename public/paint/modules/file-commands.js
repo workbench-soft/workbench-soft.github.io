@@ -1,27 +1,4 @@
-/**
- * File and history actions owned by the editor, not by the UI.
- * @typedef {{
- *   newImage: () => unknown,
- *   openFile: (file: File) => unknown,
- *   download: () => unknown,
- *   undo: () => unknown,
- *   redo: () => unknown,
- * }} FileCommands
- */
-
-/**
- * Legacy DOM adapter. A React toolbar can consume the same commands without
- * owning the canvas, local history or project lifecycle.
- * @param {{
- *   newButton: HTMLButtonElement,
- *   openButton: HTMLButtonElement,
- *   fileInput: HTMLInputElement,
- *   exportButton: HTMLButtonElement,
- *   undoButton: HTMLButtonElement,
- *   redoButton: HTMLButtonElement,
- * }} elements
- * @param {FileCommands} commands
- */
+// Generated from src/paint/engine/file-commands.ts. Do not edit directly.
 export function bindFileCommands(elements, commands) {
   const { newButton, openButton, fileInput, exportButton, undoButton, redoButton } = elements;
   newButton.onclick = () => commands.newImage();
@@ -43,13 +20,6 @@ export function bindFileCommands(elements, commands) {
     redoButton.onclick = null;
   };
 }
-
-/**
- * @param {HTMLButtonElement} undoButton
- * @param {HTMLButtonElement} redoButton
- * @param {boolean} canUndo
- * @param {boolean} canRedo
- */
 export function updateHistoryButtons(undoButton, redoButton, canUndo, canRedo) {
   undoButton.disabled = !canUndo;
   redoButton.disabled = !canRedo;
