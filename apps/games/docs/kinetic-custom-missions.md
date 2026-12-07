@@ -511,3 +511,16 @@ Revoked profiles cannot register new rooms. This is a forward-only
 discovery boundary, not the deletion feature: historical inactive links
 still need migration and the profile cleanup must consume the registry
 outside the profile mutation queue before exposing public deletion.
+
+### Resumable profile-driven workshop cleanup (internal)
+
+Revocation atomically records the pending workshop cleanup identity.
+The cleanup alarm runs outside the authoritative profile mutation queue,
+so in-flight room authorization cannot deadlock with a profile waiting
+for room cleanup. At most eight registered rooms are processed per batch;
+a discovery key is removed only after that room confirms durable cleanup.
+Unconfirmed rooms are retried, including after object restart. Physical
+profile deletion waits until every registered room has confirmed cleanup.
+The revocation marker remains after all private data is removed.
+This orchestration covers recorded rooms only; legacy inactive links
+still require an inventory/migration before public deletion is enabled.
