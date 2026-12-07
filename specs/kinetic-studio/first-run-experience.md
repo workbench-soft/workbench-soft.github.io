@@ -91,3 +91,9 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Changes** Offer a direct Connect action beside Parts and Inspector whenever two or more parts exist. It shares the placement action's rail space, so placing a part never competes with starting a connection. Use the existing two-endpoint canvas tool, with a clear Cancel action and visible instruction to select two parts or use the precise inspector controls. Cancel works even if editing becomes unavailable. Preserve the existing library and inspector entry points and connection validation.
 - **Safety** Use the current port edit guard, save state and connector allowances before starting. No extra per-frame work or shared state mutations when toggling the tool. Existing connection commands remain authoritative.
 - **Checks** Verify disabled, placement, active and cancelled states; native mouse and touch connection between real parts, exact authoritative link and undo; 320-pixel rail fit and accessible controls.
+
+### 2026-12-07 Connect without a pointer
+
+- **Why** Keyboard activation of the quick Connect action currently focuses a canvas that requires pointer coordinates. The precise inspector route is not obvious, especially when Connections starts closed.
+- **Changes** When activated from the keyboard or an assistive technology, reveal Connections and focus the native part picker. Pointer activation keeps direct canvas authoring. Both use the same guarded connection commands and remain cancellable. Explain the next step in the existing notice. Keep the same button available and focused when cancelling by keyboard.
+- **Checks** Complete a real link through native keyboard selection from the quick action, with Connections initially closed; cover focus, cancellation, exact durable link and undo, and retain mouse/touch and reflow acceptance. Bring each peer to the foreground before native keyboard navigation and report focus progression on failure.

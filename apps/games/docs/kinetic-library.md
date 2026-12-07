@@ -36,8 +36,10 @@ start with these groups closed; other rooms retain the full open inspector.
 Save status remains visible, and opening groups never changes the blueprint.
 When the scene contains at least two parts, Connect is available next to Parts
 and Inspector unless placement is armed. Click or tap the two compatible parts;
-Cancel returns to selection, including when editing is blocked. For keyboard or
-explicit port selection, use Inspector → Connections. Connection validation and
+Cancel returns to selection, including when editing is blocked. Keyboard
+activation opens Inspector → Connections and focuses the part picker, so the
+same connection can be created using native selections without the canvas.
+Connection validation and
 existing library and inspector controls are unchanged.
 Header invitations, saved-blueprint shortcuts and tutorial Show automatically
 open their containing groups and focus the requested control.

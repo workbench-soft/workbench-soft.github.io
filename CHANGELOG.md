@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: keyboard activation of Connect opens the precise connection controls
+  and focuses part selection; mouse and touch keep direct scene authoring.
+
 - Kinetic: expose Connect beside the workbench panel controls, with clear
   two-part guidance and cancellation on desktop and touch.
 
