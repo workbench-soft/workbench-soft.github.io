@@ -11,7 +11,7 @@ export async function loadRoomAssets({
   api,
 }: {
   storage: RoomStorage;
-  record: StoredRoom;
+  record: Pick<StoredRoom, 'id' | 'room' | 'token'>;
   document: RoomDocument;
   api?: RoomApi;
 }): Promise<Map<string, StoredRoomAsset>> {

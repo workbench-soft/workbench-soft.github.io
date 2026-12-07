@@ -14,7 +14,7 @@ export function createRoomV3Receiver(options: {
   identity: RoomV3Identity;
   ensureAssets: (snapshot: { assets: Map<string, DocumentV2AssetRef> }, signal: AbortSignal) => Promise<void>;
   readAsset: ReadDocumentV2Asset;
-  publish: (projection: CorrectionProjection, state: RoomV3State) => void;
+  publish: (projection: CorrectionProjection, state: RoomV3State) => void | Promise<void>;
 }) {
   const owner = new AbortController();
   let accepted: { doc: Y.Doc; projection: CorrectionProjection; state: RoomV3State } | undefined;
@@ -52,7 +52,7 @@ export function createRoomV3Receiver(options: {
       );
       owner.signal.throwIfAborted();
       state = { ...state, update: encodeRoomBytes(encoded) };
-      options.publish(projection, state);
+      await options.publish(projection, state);
       owner.signal.throwIfAborted();
       accepted?.doc.destroy();
       accepted = { doc, projection, state };
