@@ -20,7 +20,6 @@ function invalidateRasterAnalysis() {
   input.smartImageVersion++;
   if (input.smartPending) finishSmart('Image changed. Select an object again.');
 }
-
 export function renderDocument(region: Bounds | null = null) {
   invalidateRasterAnalysis();
   renderEditorLayers(
@@ -32,7 +31,6 @@ export function renderDocument(region: Bounds | null = null) {
     model.compositionCorrection,
   );
 }
-
 export function publishCorrectionDisplay(canvas: HTMLCanvasElement) {
   invalidateRasterAnalysis();
   const ctx = surfaces.displayCtx;
@@ -45,7 +43,6 @@ export function publishCorrectionDisplay(canvas: HTMLCanvasElement) {
     ctx.restore();
   }
 }
-
 export function replaceActive(patch: Partial<Layer>) {
   model.layers = patchLayer(model.layers, model.activeId, patch);
   bindActive();
@@ -64,7 +61,6 @@ export function prepareEdit() {
   replaceActive({ canvas });
   return before;
 }
-
 export function layerRoom() {
   if (
     !hasLayerRoom(
@@ -83,7 +79,6 @@ export function layerRoom() {
   }
   return true;
 }
-
 export function settleOpacity() {
   const result = model.opacityTransaction.settle(activeLayer());
   if (!result) return;
