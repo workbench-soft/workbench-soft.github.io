@@ -9,7 +9,7 @@ type Props = {
 
 const fields = [
   { id: 'precise-x', label: 'X (px)' },
-  { id: 'precise-y', label: 'Y (px)', min: -8192, max: 8192 },
+  { id: 'precise-y', label: 'Y (px)' },
   { id: 'precise-angle', label: 'Rotation (degrees)' },
 ];
 
