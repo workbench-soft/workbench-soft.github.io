@@ -19,3 +19,11 @@ whether the failure is in routing, runtime initialization or transport.
 The 2026-12-07 deployments of source `47ee05fa` reproduced close code 1006
 before the initial snapshot in jobs 147002682691 and 147005555252.
 The root cause is unverified; the release gate remains mandatory.
+
+On source `ed996c29`, job 147011289831 recorded HTTP 500, Cloudflare error
+1101 and ray `a666cad9cc7896e3-PIT`. After a failed initial snapshot, the
+paired diagnostic also sends an anonymous GET to the same disposable room's
+`/membership` route. This does not issue credentials or grant access. A 403
+shows that the room could respond to an HTTP request on that attempt; a 500
+or timeout on both probes points toward shared routing or initialization.
+Neither result proves the original cause or bypasses the mandatory socket gate.
