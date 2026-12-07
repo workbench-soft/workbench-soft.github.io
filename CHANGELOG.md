@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: rotate or tilt the 3D view in bounded steps from the existing
+  camera menu without dragging or editing the shared mechanism.
+
 - Kinetic: pan the camera using arrow keys in Pan mode without moving selected
   parts, including fine and repeated keyboard movement.
 

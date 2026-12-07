@@ -1,4 +1,5 @@
 import type { ToolbarModel, ViewAction } from '../../kinetic/toolbar-model.ts';
+import { isOrbitStep, type OrbitStep } from '../../kinetic/orbit-step.ts';
 import type { viewControlsCopy } from '../../kinetic/view-controls-copy.ts';
 
 type Props = {
@@ -16,6 +17,12 @@ export function ViewOptions({ model, onAction, copy }: Props) {
     ['zoom-reset', copy.fitMenu],
     ['zoom-in', copy.zoomIn],
   ];
+  const orbitActions: [OrbitStep, string][] = [
+    ['orbit-left', copy.orbitLeft],
+    ['orbit-right', copy.orbitRight],
+    ['orbit-up', copy.orbitUp],
+    ['orbit-down', copy.orbitDown],
+  ];
   const qualityLabel = `${copy.quality}: ${copy.qualityName(model.quality)}`;
   return (
     <select
@@ -30,6 +37,7 @@ export function ViewOptions({ model, onAction, copy }: Props) {
         event.currentTarget.value = '';
         if (
           menuActions.some(([value]) => value === action) ||
+          (model.orbit && isOrbitStep(action)) ||
           action === 'fit-selection' ||
           action === 'reset-view' ||
           copy.options.some(([quality]) => action === `quality-${quality}`)
@@ -50,6 +58,15 @@ export function ViewOptions({ model, onAction, copy }: Props) {
           </option>
         ))}
       </optgroup>
+      {model.orbit && (
+        <optgroup label={copy.orbitDirections}>
+          {orbitActions.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </optgroup>
+      )}
       <optgroup label={qualityLabel}>
         {copy.options.map(([quality, label]) => (
           <option key={quality} value={`quality-${quality}`}>

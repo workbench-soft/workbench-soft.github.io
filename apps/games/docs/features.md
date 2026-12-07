@@ -10,6 +10,16 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 
 # Features
 
+## Kinetic 3D camera without dragging
+
+- **Where:** enable 3D, then open More view controls (⋯).
+- **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
+- **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
+- **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.
+
+Guide: [camera controls](kinetic-inspector.md).
+Spec: [U03](../../../specs/kinetic-studio/04-experience.md).
+
 ## Kinetic private mission drafts
 
 - **Private verification:** a gated profile-only panel submits matching draft and player attempt files for server replay. Public sharing remains unavailable.
