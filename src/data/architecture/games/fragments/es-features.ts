@@ -1,0 +1,31 @@
+import type { Arch } from '../../types';
+
+const features: Arch['features'] = {
+  'Rooms by link':
+    'El Worker asigna a cada código de sala su propio Durable Object. Un token aleatorio en el navegador representa al jugador, y la sala guarda solo su hash.',
+  'Kids mode':
+    'La voz del navegador lee cada palabra en alto. La lista infantil une 80 palabras con un dibujo en cada uno de los 9 idiomas.',
+  'Guess the drawing':
+    'El objeto de la sala elige la palabra y comprueba cada intento en el servidor. Las alarmas cierran cada turno, y los puntos siguen la rapidez del acierto.',
+  'Drawing telephone':
+    'La sala pasa cada frase y cada dibujo al siguiente jugador con un temporizador. Cada historia queda en el almacén de la sala para el álbum.',
+  'Clue duel':
+    'La sala reparte un tablero común de 12 palabras y 2 palabras secretas por equipo. El servidor cuenta aparte las palabras propias y las robadas.',
+  'Drawing tools':
+    'El pintor del lienzo convierte cada trazo en acciones sobre una rejilla fija. La sala las manda a los demás jugadores cada 80 ms, y deshacer quita la última acción.',
+  Languages:
+    'La app de la sala guarda sus textos en 9 archivos, y las listas de palabras vienen en 9 idiomas. Astro construye las páginas en inglés y en ruso.',
+  Ads: 'AdSense pone el banner en las páginas del sitio. En las apps lo muestra el plugin de AdMob tras el formulario de consentimiento que pide la ley.',
+  'Android and iOS apps':
+    'Capacitor empaqueta las páginas construidas en apps nativas que las cargan desde archivos locales. Las apps abren sus sockets en el Worker de los juegos.',
+  'Party look':
+    'Un CSS común pone el brillo nocturno, los pasteles claros y un color por juego. El movimiento se detiene con el ajuste de reducir movimiento.',
+  'Kinetic first-run choices':
+    'El inicio abre la práctica, la campaña o un taller privado editable. Los enlaces directos omiten la selección y un error de creación conserva el diseño anterior.',
+  'Kinetic sound mixer':
+    'El estado de audio local separa el volumen general, los efectos y la música. Pausa, reinicio, desconexión y segundo plano liberan los sonidos activos.',
+  'Kinetic friction clutches':
+    'El motor físico limita el par transmitido por cada correa en el eje del embrague; la sobrecarga permite el deslizamiento y el desacoplamiento elimina la unión.',
+};
+
+export default features;

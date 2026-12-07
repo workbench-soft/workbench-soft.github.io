@@ -18,6 +18,8 @@ export type Incoming =
       history?: HistoryView;
       runProtocol?: number;
       runCapabilities?: readonly string[];
+      transportProtocol?: number;
+      transportCapabilities?: readonly string[];
       runControl?: RunControlView;
       inspectionProtocol?: number;
       design: Blueprint;

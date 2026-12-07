@@ -74,7 +74,7 @@ const arch: Arch = {
   },
   features: {
     'Compare a lease, a loan and cash':
-      '순수 TypeScript 함수가 입력을 받아 선택지마다 총액 하나를 돌려줍니다. 입력할 때마다 브라우저에서 돌고, 숫자를 보는 서버는 없습니다.',
+      '원시 금액, 이율과 날짜의 즉시 및 지연 값을 모두 검증합니다. 유효하지 않으면 결과 표시를 중단하고 안내가 해당 필드를 열고 초점을 맞춥니다.',
     'Where the money goes': '비교는 총액 옆에 그 구성을 함께 돌려줍니다. 설명 모듈이 숫자마다 옆에 항목과 식을 씁니다.',
     'Lease and loan settings':
       '입력 모듈이 입력한 글을 숫자로 바꾸고 변경마다 localStorage에 저장합니다. 반쯤 입력한 값도 화면에 남습니다.',
@@ -112,7 +112,7 @@ const arch: Arch = {
     'Remove ads on the iPhone':
       'StoreKit 2가 Google Play와 같은 상품 id를 팝니다. 구매 복원은 App Store에 지난 구매를 묻습니다.',
     'Share the result':
-      '페이지가 링크를 붙인 결론 한 줄을 만듭니다. iPhone 앱은 iOS 공유 시트를 열고, 휴대폰 브라우저는 Web Share를 씁니다.',
+      '검토한 텍스트는 결과와 같은 계산 입력 스냅샷을 사용합니다. 조건은 선택 사항이며 복사, 수동 선택과 지원 환경의 기본 공유 또는 Web Share를 사용할 수 있습니다.',
   },
 };
 

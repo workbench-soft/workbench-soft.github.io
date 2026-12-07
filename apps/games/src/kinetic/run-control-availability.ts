@@ -11,9 +11,15 @@ import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateArrangement } from './arrange-ui.ts';
+import { updateCampaignBrowser } from './campaign-browser-ui.ts';
+import { updateCampaignJump } from './campaign-jump-ui.ts';
+import { updateMissionSelector } from './mission-selector-ui.ts';
 
 export function updateRunAvailability(s: EditorState) {
   updateTransport(s);
+  updateMissionSelector(s);
+  updateCampaignJump(s);
+  updateCampaignBrowser(s);
   updateSelectionActions(s);
   updatePartActions(s);
   refreshInventory(s);

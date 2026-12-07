@@ -2,20 +2,10 @@ import { h, render } from 'preact';
 import { CampaignProgress } from '../components/kinetic/ProgressMetrics.tsx';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
-import { fetchPersonalCredit } from './personal-credit-client.ts';
-import { CreditSync, type CreditSyncStatus } from './campaign-credit-sync.ts';
-import { refreshDeviceProgress, readDeviceProgress } from './campaign-progress-device.ts';
+import { CreditSync } from './campaign-credit-sync.ts';
+import { readDeviceProgress } from './campaign-progress-device.ts';
+import { refreshCampaign, type Progress } from './campaign-progress-refresh.ts';
 
-type Progress = {
-  completed: number | null;
-  shared?: number;
-  verified?: number;
-  last?: string;
-  rendered?: string;
-  queue: Promise<void>;
-  sync?: CreditSync;
-  status?: CreditSyncStatus;
-};
 const states = new WeakMap<EditorState, Progress>();
 
 function show(progress: Progress) {
@@ -29,31 +19,9 @@ function show(progress: Progress) {
   progress.rendered = key;
 }
 
-async function refresh(progress: Progress, level: number, won: boolean, room: string, actor?: string) {
-  let credits: Awaited<ReturnType<typeof fetchPersonalCredit>> | undefined;
-  if (actor) {
-    try {
-      credits = await fetchPersonalCredit(room, actor);
-      progress.verified = credits.completed.length;
-    } catch {
-      // Retain the last confirmed count; the sync status explains it may be stale.
-    }
-  }
-  let saved = false;
-  try {
-    progress.completed = await refreshDeviceProgress(level, won, actor, credits);
-    saved = true;
-  } catch {
-    if (!actor) progress.last = undefined;
-  }
-  show(progress);
-  if (saved) window.dispatchEvent(new Event('kinetic-campaign-updated'));
-  return saved && (!actor || credits !== undefined);
-}
-
 function creditSync(s: EditorState, progress: Progress) {
   return new CreditSync(
-    () => refresh(progress, s.level, false, s.room, s.member?.participantId),
+    () => refreshCampaign(progress, s, s.level, false, show, s.member?.participantId),
     () => s.connected && !!s.member && !s.membershipDenied && navigator.onLine !== false,
     (status) => {
       progress.status = status;
@@ -81,9 +49,13 @@ export function updateCampaign(s: EditorState, roomCompleted?: number, reconnect
   else {
     const target = progress;
     target.queue = target.queue.then(async () => {
-      await refresh(target, level, won, s.room);
+      await refreshCampaign(target, s, level, won, show);
     });
   }
+}
+
+export function refreshRoomCredits(s: EditorState) {
+  if (s.connected && s.member && !s.membershipDenied) states.get(s)?.sync?.request();
 }
 
 export async function refreshDeviceCampaign(s: EditorState) {

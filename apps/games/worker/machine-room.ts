@@ -3,13 +3,15 @@ import { MachinePeers } from './machine-peers.ts';
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { RoomMembers } from './machine-room-members.ts';
-import { activePeer, finishPeerClose } from './machine-peer-access.ts';
+import { activePeer } from './machine-peer-access.ts';
+import { closeRoomPeer } from './machine-room-peer-close.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
+import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -65,21 +67,17 @@ export class MachineRoom extends DurableObject<Env> {
     };
   }
   private saveFailed() {
-    this.peers.broadcast({ t: 'notice', message: 'Room save failed. Last saved design retained; try again.' });
+    const message =
+      this.session.sim.recoveryNotice === CHECKPOINT_UNSAVED
+        ? CHECKPOINT_UNSAVED
+        : 'Room save failed. Last saved design retained; try again.';
+    this.peers.broadcast({ t: 'notice', message });
     this.sendState();
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
     this.inspection.remove(ws);
-    finishPeerClose(ws);
-    await this.queue.run(async () => {
-      if (this.peers.disconnect(ws)) return;
-      try {
-        await this.session.pause();
-      } catch {
-        this.saveFailed();
-      }
-    });
+    await closeRoomPeer(this.session, this.peers, this.queue, ws, () => this.sendState(), () => this.saveFailed());
   }
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);

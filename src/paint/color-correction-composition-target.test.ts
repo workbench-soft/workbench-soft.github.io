@@ -72,6 +72,8 @@ describe('Paint P25 composition correction target', () => {
       })),
     };
     expect(() => planCompositionRecord(full, size, { mode: 'append' })).toThrow('Correction stack is full');
-    expect(() => planCompositionRecord(full, size, { index: 0, mode: 'duplicate' })).toThrow('Correction stack is full');
+    expect(() => planCompositionRecord(full, size, { index: 0, mode: 'duplicate' })).toThrow(
+      'Correction stack is full',
+    );
   });
 });

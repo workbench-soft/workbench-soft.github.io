@@ -11,6 +11,7 @@ import type { RunHooks } from './machine-run-hooks.ts';
 import { TIMEOUT_NOTICE } from './machine-run-notices.ts';
 import { simulationSteps } from './machine-simulation-steps.ts';
 import { stopFinishedRun } from './machine-run-stop.ts';
+import { CheckpointCadence } from './machine-checkpoint-cadence.ts';
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
@@ -21,7 +22,7 @@ export class MachineSimulation {
   private timer: ReturnType<typeof setInterval> | null = null;
   private readonly frames = new RunFrames();
   private readonly metrics = new RunMetrics();
-  private lastCheckpoint = 0;
+  private readonly checkpoints = new CheckpointCadence();
 
   get phase(): MachinePhase {
     if (this.won) return 'victory';
@@ -63,7 +64,7 @@ export class MachineSimulation {
     this.recoveryNotice = undefined;
     this.clock.start();
     this.metrics.start();
-    this.lastCheckpoint = Date.now();
+    this.checkpoints.begin(this.clock);
     this.timer = setInterval(() => this.advance(design, level, hooks), 1000 / 15);
   }
 
@@ -81,10 +82,7 @@ export class MachineSimulation {
     this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
     hooks.observed?.();
     this.metrics.frame(pending, this.frames.lastPayloadBytes);
-    if (Date.now() - this.lastCheckpoint >= 4000) {
-      this.lastCheckpoint = Date.now();
-      hooks.checkpoint?.();
-    }
+    this.checkpoints.request(this.clock, hooks.checkpoint);
   }
   stop() {
     this.frames.clear();

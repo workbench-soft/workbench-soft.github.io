@@ -2,6 +2,8 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import { hasActivePlayers } from './machine-player-presence.ts';
+import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
 
 export function checkpointHooks(
   session: MachineRoomSession,
@@ -12,7 +14,7 @@ export function checkpointHooks(
 ): RunHooks {
   let pending = false;
   function save(periodic: boolean) {
-    if (periodic && pending) return;
+    if (periodic && pending) return false;
     if (periodic) pending = true;
     const runId = session.sim.clock.runId;
     void queue.run(async () => {
@@ -23,16 +25,19 @@ export function checkpointHooks(
         else await session.transition();
         if (!periodic) changed();
       } catch {
-        session.sim.stop();
-        failed();
+        if (await recoverPausedCheckpoint(session)) {
+          peers.broadcast({ t: 'notice', message: CHECKPOINT_RECOVERED });
+          changed();
+        } else failed();
       } finally {
         if (periodic) pending = false;
       }
     });
+    return true;
   }
 
   return {
-    hasPeers: () => peers.sockets().length > 0,
+    hasPeers: () => hasActivePlayers(peers),
     broadcast: (value) => peers.broadcast(value),
     changed: () => save(false),
     checkpoint: () => save(true),

@@ -24,20 +24,34 @@ Use the layer stack to select the active layer, change its order, hide or lock i
 
 ## Color correction
 
-Select a visible, unlocked layer in a local project and open Color correction
-in the sidebar. Use Professional auto color correction for an editable
+In a local project, choose **Active layer / selection** (the default) or
+**Whole visible composition** in the Color correction sidebar, then open the
+panel. Layer correction requires a visible, unlocked layer. Composition
+correction works on the blended visible artwork, including locked visible
+layers, without modifying any source layer. Use Professional auto color correction for an editable
 proposal or adjust exposure, light, color, curves, levels, HSL and grading
 manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
 manual edits also cancel pending automatic changes. Review the changed values and compare Before and After. Apply saves
-an editable recipe; Cancel leaves the layer unchanged. Save a layered project
-to retain the settings and original pixels.
+an editable recipe; Cancel leaves your artwork unchanged. Add, duplicate,
+reorder, disable or remove adjustments using the adjustment controls. Undo
+and Redo restore both the artwork and its settings. Save a layered project
+to retain the settings and original pixels. Image export includes the visible
+corrections.
+
+To deliberately turn saved adjustments into raster pixels, choose **Bake
+adjustments** and confirm **Bake now**. Layer baking preserves the layer's
+opacity and blend but rasterizes editable text. Composition baking combines
+all layers into one raster layer and requires every layer to be visible and
+unlocked. Undo restores the original editable layers and recipes.
 
 Open White balance eyedropper to sample a neutral gray area on the original
 preview, or enter its X and Y pixel coordinates and choose Sample neutral
 gray. Open Scopes to compare preview-resolution histograms, waveform, RGB
 parade, vectorscope and clipping before and after correction. Scopes and
-sampling run locally without uploading the artwork. Selection-only,
-whole-composition and shared-room correction are not available yet.
+sampling run locally without uploading the artwork. A selection can be used
+for a layer adjustment, including feathered coverage. Whole-composition
+adjustments ignore the selection. Color correction in shared rooms is not yet
+available.
 
 ## Navigate the canvas
 

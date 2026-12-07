@@ -71,8 +71,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'Android autocomplete matches loaded app names and package IDs locally. The activity filters cards before grouping and keeps the query through screen rotation. The update queue keeps the full list.',
-    'Update all':
-      'The update run queues each app that is behind and downloads it in 64 KB chunks. Shizuku installs each one as the shell user, and Cancel stops before the next chunk.',
+    'Update installed apps':
+      'The reviewed release selection is retained during Shizuku setup and validated against the installed list before queue execution. A changed release or missing app stops the batch for another review.',
     'Self update':
       'The updater ships to the same releases under its own tag and installs itself last. One shell command through Shizuku installs it and reopens the app once the old process ends.',
     'Update one app':

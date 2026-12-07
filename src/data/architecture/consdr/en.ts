@@ -80,7 +80,7 @@ const arch: Arch = {
   },
   features: {
     'Compare a lease, a loan and cash':
-      'A plain TypeScript function takes the fields and returns one total per option. It runs in the browser on each edit, and no server sees the numbers.',
+      'Raw amount, rate and date checks validate both immediate and deferred values. Result views pause while invalid, and the recovery notice opens and focuses affected fields.',
     'Where the money goes':
       'The comparison returns the parts of each total beside the total itself. A notes module writes the line and the formula next to each number.',
     'Lease and loan settings':
@@ -121,7 +121,7 @@ const arch: Arch = {
     'Remove ads on the iPhone':
       'StoreKit 2 sells the same product id as Google Play. Restore purchase asks the App Store for past purchases.',
     'Share the result':
-      'The page builds the verdict line with the link. The iPhone app opens the iOS share sheet, and a phone browser uses Web Share.',
+      'The reviewed text uses the same calculated input snapshot as the result. Assumptions are opt-in; copy and manual selection remain available, with the native bridge or Web Share where supported.',
   },
 };
 

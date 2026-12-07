@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { verifyAssets, verifyRelease } from './kinetic-release-http.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
+import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
 
 const origin = new URL(process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787');
 assert.ok(
@@ -51,10 +52,19 @@ try {
   assert.equal(a.state?.runId, undefined);
   assert.equal(resumed.state?.runId, undefined);
   assert.deepEqual(a.state?.live, resumed.state?.live);
+  const recoveryCounts = await multiPeerRecovery(origin);
   if (expected) assert.equal(await verifyRelease(origin, expected), release);
   console.info(
     'KINETIC_RELEASE_SMOKE',
-    JSON.stringify({ origin: origin.origin, release, http: true, asset: true, sockets: 2, resume: true }),
+    JSON.stringify({
+      origin: origin.origin,
+      release,
+      http: true,
+      asset: true,
+      sockets: 2,
+      resume: true,
+      recoveryCounts,
+    }),
   );
 } finally {
   for (const peer of all) peer.socket.close();

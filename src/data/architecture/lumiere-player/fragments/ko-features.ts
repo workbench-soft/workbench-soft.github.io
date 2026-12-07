@@ -1,0 +1,73 @@
+import type { Arch } from '../../types';
+
+const features: Arch['features'] = {
+  'Direct folder browsing and playback':
+    'USB 폴더는 Android 파일 시스템으로 열고 SMB 공유는 libVLC가 탐색합니다. 저장된 NAS 목록은 기기에 남고 Android 백업에서 빠집니다.',
+  Resume:
+    '플레이어는 5초마다 그리고 종료할 때 위치를 SQLite에 저장합니다. 파일 목록은 같은 표를 읽어 파일 아래에 막대를 보여 줍니다.',
+  'Subtitles and audio':
+    'libVLC가 내장 트랙과 폴더 안의 자막 파일을 나열합니다. 텍스트 자막은 UTF-8로 읽고 안 되면 Windows-1251로 읽습니다.',
+  Controls: '플레이어가 libVLC의 건너뛰기와 속도를 조절합니다. 대기열 모듈이 재생 순서, 셔플, 반복을 맡습니다.',
+  Updates:
+    '시작할 때 APK가 GitHub의 최신 릴리스를 읽고 새 APK를 내려받습니다. 그다음 Android 설치 프로그램이 확인을 묻습니다.',
+  Ads: 'AdMob은 Google 동의 양식 뒤에 휴대폰에 배너를 보여 줍니다. 광고 제거나 Pro를 사면 검사 하나가 배너를 숨기고, TV에는 광고가 없습니다.',
+  Languages:
+    'Android 문자열 리소스가 9개 언어를 담습니다. AppCompat 언어 API가 설정의 선택이나 기기 언어를 적용합니다.',
+  'Touch on a phone':
+    '영상 위의 제스처 층이 탭과 드래그를 건너뛰기, 탐색, 밝기, 음량으로 바꿉니다. TV 리모컨은 이 층을 거치지 않습니다.',
+  'Panel buttons':
+    '고른 버튼 묶음은 기기의 플레이어 설정에 남습니다. 플레이어는 그 묶음으로 버튼 줄을 만들고 libVLC가 화면 비율을 바꿉니다.',
+  'Sponsor skip':
+    '플레이어는 파일 속 SponsorBlock 챕터를 읽거나 영상 ID의 해시로 SponsorBlock API에 묻습니다. 그다음 libVLC가 각 구간을 건너뜁니다.',
+  'Phone speaker':
+    '내장 스피커를 고르는 무음 오디오 트랙이 libVLC 소리도 함께 끌고 갑니다. 1초마다 하는 검사가 소리 없는 블루투스를 스피커로 되돌립니다.',
+  Look: '코드로 만든 단순한 Android Views가 색, 글꼴, 포커스 알약을 함께 씁니다. 로고는 Instrument Serif입니다.',
+  'Music library':
+    'WorkManager 작업이 폴더를 하나씩 돌며 libVLC로 태그를 읽습니다. 노래는 기기의 SQLite에 들어가고 Android 백업에서 빠집니다.',
+  'Music player':
+    'Media3 세션이 libVLC로 노래를 영상 없이 재생합니다. 알림과 잠금 화면 조작을 그리고 플레이어 바는 화면마다 이를 따릅니다.',
+  'MusicBrainz and YouTube':
+    'MusicBrainz가 노래, 아티스트, 앨범 이름을 줍니다. yt-dlp는 Chaquopy를 통해 Python에서 돌며 YouTube에서 소리를 가져옵니다. GitHub APK 전용입니다.',
+  Audiobooks:
+    '스캔이 OPF 파일, 태그, 폴더 이름으로 오디오 파일을 책으로 묶습니다. Wikidata가 저자를 알려 주고 SQLite가 책마다 위치를 담습니다.',
+  'Video library':
+    '스캔은 영상마다 경로만 SQLite에 저장합니다. 파서가 이름에서 시리즈, 시즌, 회차를 읽고 Wikidata가 다른 이름을 더합니다. 휴대폰은 smbj로 SMB를 통해 LG TV가 NAS의 영화 옆에 두는 영화 정보 파일을 읽고 씁니다.',
+  'Find tabs':
+    '플레이어 바가 아티스트와 제목이 담긴 Android 링크를 Guitar Upscale에 보냅니다. Android가 그 앱을 찾을 때만 버튼이 보입니다.',
+  'Google Play build':
+    '두 번째 빌드 유형은 자체 업데이트, 넓은 파일 접근, 온라인 모듈을 뺍니다. 업데이트는 Google Play가 맡습니다.',
+  'Voice commands':
+    'sherpa-onnx가 휴대폰에서 Hey Lumi를 듣고 Android 음성 인식이 명령을 받습니다. 매처가 노래, 책, 영상을 찾고 음성 합성이 답합니다.',
+  'Online music':
+    '온라인 모듈이 Chaquopy의 Python에서 yt-dlp를 실행합니다. MusicBrainz가 노래 이름을, YouTube가 소리를 주며 64비트 휴대폰의 GitHub APK에만 있습니다.',
+  'Lumiere Pro':
+    'Google Play Billing이 Pro 상품 하나를 팔고 앱은 시작할 때마다 Google Play에 묻습니다. 앱 안의 검사 하나가 음성 기능을 열고 배너를 숨깁니다.',
+  'LG webOS app':
+    'TypeScript 웹 페이지가 TV 내장 플레이어로 재생해요. 같은 webOS 패키지의 Node 서비스가 USB 메모리와 NAS를 WebDAV로 읽고 파일을 페이지로 보내요.',
+  'Optional library setup and NAS finder':
+    'NasFind는 TV의 /24 네트워크 전체에서 445 포트를 확인하고 NetBIOS로 각 이름을 묻습니다. 로그인 후 libVLC가 공유 폴더를 나열하고, 라이브러리 폴더는 폴더마다 종류를 SharedPreferences에 저장합니다.',
+  'Windows and Mac app':
+    'Electron이 webOS 페이지와 Node 서비스를 그대로 실행합니다. 페이지는 자체 lumiere:// 출처에서 열리고, 서비스는 USB 대신 홈 폴더와 드라이브를 나열합니다.',
+  'Continue Watching':
+    '두 앱 모두 저장된 재생 위치로 행을 만들고, 최신 순으로 최대 20개를 보여 줍니다. 95%에 이른 위치는 본 것으로 치고, 다 본 에피소드는 다음 화로 바뀝니다.',
+  'Film look':
+    '그레인 레이어는 영상 위에 그려 디코더에 부담을 주지 않으므로 HDR과 하드웨어 디코딩이 그대로 유지됩니다. Android 12 이상에서는 영화의 프레임 레이트를 Surface.setFrameRate에 넘깁니다.',
+  'Caught songs':
+    'GitHub APK의 리시버가 SongCatcher가 보낸 것인지 확인한 뒤 노래를 liked-songs.db에 저장합니다. 폴더에 있는 노래는 그 파일을 가리키고, 다른 노래는 YouTube 주소를 저장합니다.',
+  'Titles of films, series and books':
+    '영화 조회가 Wikidata에서 러시아어와 영어 제목, 연도를 가져옵니다. 앱마다 함수 하나가 줄을 만듭니다. Android는 Titles.label, webOS는 titleLine입니다.',
+  'Library scan':
+    '라이브러리의 각 폴더는 단계를 가진 작업입니다. 함수 하나가 작업들로 끝난 비율과 남은 시간을 계산합니다. Android는 ScanProgress.kt, webOS는 scan-progress.ts이며 테스트는 같습니다. 폴더는 기기별로 묶고 3개 그룹을 동시에 실행합니다.',
+  'Play all and Shuffle all on a folder':
+    'Android의 FolderPlay.kt와 webOS의 folder-play.ts가 폴더와 그 안의 각 폴더를 트리 순서대로 깊이 우선으로 훑습니다. 노래는 음악 대기열로, 동영상은 동영상 대기열로 가며 무작위 재생은 먼저 설정합니다.',
+  'Breadcrumbs and one level up or down':
+    'Android의 CrumbTrail.kt와 webOS의 crumbs.ts가 보여 줄 경로 항목을 고릅니다. 4개까지는 모두, 그보다 많으면 첫 항목, 줄임표, 마지막 두 항목입니다. 각 화면은 한 단계 위로 갈 때 포커스할 행을 기억합니다.',
+  'Lumiere as the default player':
+    'Android의 OpenActivity가 동영상과 음악 파일을 받아 읽기 권한을 플레이어에 넘깁니다. 데스크톱에서는 설치 프로그램이 형식을 등록하고, 페이지가 /luna/opened에서 파일을 한 번 받아 그 폴더에서 재생합니다.',
+  'Four home destinations and a content filter':
+    '홈 메뉴와 미디어 유형 필터는 별개의 상태입니다. 기기 폴더 탐색은 일치하는 파일과 상위 폴더를 유지하고 모두 재생 및 셔플에도 필터를 적용합니다.',
+  'Headset seeking':
+    '공통 탐색 정책은 수신한 방향 명령을 짧거나 가속된 간격으로 변환하고 버튼을 놓으면 반복을 중지하며 고정 간격을 설정에 저장합니다.',
+};
+
+export default features;

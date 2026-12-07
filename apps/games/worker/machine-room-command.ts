@@ -5,6 +5,8 @@ import { parseRunCommand } from '../src/shared/machine-run-control-envelope.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import { TRANSPORT_COMMAND, parseTransportCommand } from '../src/shared/machine-transport-command.ts';
+import { replaceRoom } from './machine-room-replacement.ts';
 import { runControlState } from './machine-run-control-view.ts';
 
 export async function roomCommand(
@@ -16,6 +18,14 @@ export async function roomCommand(
   sendState: (target?: WebSocket) => void,
 ) {
   const actor = peers.actorId(ws);
+  if (msg.t === TRANSPORT_COMMAND) {
+    const command = parseTransportCommand(msg);
+    if (!command) return;
+    const before = session.record.rev;
+    peers.send(await replaceRoom(session, command, actor), ws);
+    sendState(session.record.rev === before ? ws : undefined);
+    return;
+  }
   if (msg.t === RUN_COMMAND) {
     const command = parseRunCommand(msg);
     if (!command) return;

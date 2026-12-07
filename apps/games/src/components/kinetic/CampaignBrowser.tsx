@@ -58,6 +58,8 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
                 current={props.current}
                 connected={props.connected}
                 completed={new Set(props.completed)}
+                roomHistory={props.roomHistory}
+                roomConnected={props.roomConnected}
                 records={props.records}
                 onChoose={choose}
               />

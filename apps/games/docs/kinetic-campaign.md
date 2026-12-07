@@ -56,6 +56,12 @@ blueprint for everyone.
 ## Shared workshop progress and personal credit
 
 Shared completion counts and personal verified completions are distinct.
+In the Campaign map, choose **Progress view → In this workshop** to see
+shared chapter progress, completed mission filters and recommendations.
+Switch back to **On this device** for personal progress and observed attempts.
+The workshop view is read-only history, not a grant of personal credit.
+It shows the last synchronized history during a network outage; older servers
+without shared history leave this view unavailable.
 Authenticated owners and editors earn room credit through accepted contributions
 to the current mission, including successful edits using older clients.
 Participation is stored with the design change, so disconnecting before victory
@@ -70,10 +76,45 @@ attempts, use **Refresh personal progress** or reconnect to try again.
 A delayed sync does not undo a room victory or erase previously saved progress.
 The last confirmed counts remain visible while sync is delayed.
 
+During a shared simulation, the server requests a durable checkpoint after
+four active seconds or 240 simulation ticks, whichever comes first. At 2×
+speed the tick threshold requests a save sooner. Pausing and resuming also
+preserve the saved time budget. A restarted room restores the last compatible
+checkpoint in a paused state; movement after that checkpoint may be lost.
+The five-second rollback goal is a target, not a guarantee during storage
+failure or sustained overload.
+If a checkpoint write fails, the simulation pauses and makes one bounded save
+retry. A successful retry keeps the paused position; otherwise the room reports
+that recent movement is not saved. Resume or pause again to retry. Previously
+committed blueprints and completions are retained.
+Closing one player's connection leaves other active editors running. The last
+active player's departure pauses and saves the simulation, even if viewers
+remain. Rejoining does not spend the paused time budget; an owner or editor
+can explicitly resume. Duplicate socket close/error events do not save twice.
+
+The release transport smoke exercises real WebSocket fanout and reconnects
+at 2, 4 and 12 connections, and compares the paused snapshot across peers.
+The private browser smoke additionally checks that the last editor leaving
+pauses a workshop while a viewer remains, and that the same authenticated
+owner returns to the same paused tick and remaining budget. These checks
+must run against the relevant release; merged test code alone is not evidence
+of production acceptance.
+
 For connection recovery, the editor retries with bounded backoff and resumes
 when connectivity returns. Compatible servers support heartbeat checks while
 the editor is visible. An unresponsive connection is closed and re-established
 through the normal room recovery flow.
+
+The server now also supports versioned Reset and mission replacement commands
+with actor-scoped receipts and design/run-control revision checks. Repeating
+an already committed command returns its original receipt rather than resetting
+a newer run. Compatible browsers save Reset and mission changes in the same local durable
+outbox as Step and Speed before sending them. The controls wait for a matching
+receipt and authoritative replacement snapshot. Reconnect or reload to recover
+an interrupted request; stale operations are rejected rather than rebased.
+Older servers retain legacy transport for new actions, never as a fallback for
+an already pending durable operation. Local projects retain their local storage
+flow. Play/Pause remain separate protocol work.
 
 These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress

@@ -10,11 +10,12 @@ describe('trace replay outbound isolation', () => {
         { t: 'replay-request', requestId: 'capture' },
         { t: 'frame-ack', count: 4 },
         { t: 'frame-ack', count: 8 },
+        { t: 'ping', v: 1 },
       ]),
     ).toEqual([]);
   });
 
-  it('retains mutations, unknown commands and malformed acknowledgements', () => {
+  it('retains mutations, unknown commands and malformed transport packets', () => {
     const violations = [
       { t: 'run-command' },
       { t: 'play' },
@@ -24,6 +25,9 @@ describe('trace replay outbound isolation', () => {
       { t: 'frame-ack', count: 3 },
       { t: 'frame-ack', count: '4' },
       { t: 'frame-ack', count: 4, partId: 'ball' },
+      { t: 'ping' },
+      { t: 'ping', v: 2 },
+      { t: 'ping', v: 1, partId: 'ball' },
     ];
     expect(traceMutationPackets([{ t: 'frame-ack', count: 4 }, ...violations])).toEqual(violations);
   });

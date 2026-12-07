@@ -1,3 +1,4 @@
+import { CorrectionBakeAction } from './CorrectionBakeAction';
 import type { CorrectionCopy } from './color-correction-copy-en';
 import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
 
@@ -8,10 +9,11 @@ type Props = {
   dirty: boolean;
   onOpen: (options: CorrectionOpenOptions) => void;
   onRemove: () => void;
+  onBake: () => void;
   onReorder: (direction: -1 | 1) => void;
 };
 
-export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen, onRemove, onReorder }: Props) {
+export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen, onRemove, onReorder, onBake }: Props) {
   const inactive = disabled || dirty;
   const existing = session.index < session.count;
   return (
@@ -58,6 +60,7 @@ export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen,
         <button type="button" disabled={inactive || !existing} onClick={onRemove}>
           {copy.removeAdjustment}
         </button>
+        <CorrectionBakeAction session={session} copy={copy} disabled={inactive} busy={disabled} onBake={onBake} />
       </div>
       {dirty && (
         <p role="status" className="guide">
