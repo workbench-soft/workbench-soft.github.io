@@ -33,3 +33,12 @@ In Russian, **Обзор** fits the complete mechanism; the view menu also conta
 selection fitting, reset and all four graphics-quality presets. Keyboard focus
 and camera actions remain the same in either language. Other languages fall
 back to English for these controls.
+
+### Keyboard camera movement
+
+Focus the canvas and press **H** to activate Pan. Arrow keys move the view by
+48 screen pixels, or 12 with Shift, in both 2D and 3D. Holding an arrow repeats
+camera movement without sending blueprint edits or starting inertia. In Select
+mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
+Press **V** to return to Select. Canvas shortcuts can be disabled in the
+Shortcuts section.
