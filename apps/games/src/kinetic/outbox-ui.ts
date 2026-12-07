@@ -10,6 +10,7 @@ import { showSaveStatus } from './save-status-ui.ts';
 import { admitDurableEdit } from './outbox-edit-guard.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
+import { sendReplacement } from './run-outbox-ui.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -79,6 +80,8 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     notice('Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
+  const replacement = sendReplacement(s, value);
+  if (replacement !== undefined) return replacement;
   if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
     notice('Edit could not be queued. Review your change and try again.');

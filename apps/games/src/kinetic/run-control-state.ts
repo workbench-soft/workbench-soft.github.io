@@ -3,6 +3,7 @@ import { parseRunView } from './run-control-parse.ts';
 import type { EditorState } from './state.ts';
 import { MAX_RUN_TICKS, RUN_BUDGET_MS } from '../shared/machine-checkpoint.ts';
 import { runViewFollows } from './run-control-order.ts';
+import { TRANSPORT_CAPABILITIES, TRANSPORT_PROTOCOL } from '../shared/machine-transport-command.ts';
 
 export type RunPose = Pick<RunControlView, 'runId' | 'controlRev' | 'tick'>;
 export type RunStatus = 'loading' | 'idle' | 'saving' | 'pending' | 'offline' | 'unsupported' | 'error';
@@ -37,9 +38,17 @@ export function applyRunView(s: EditorState, value: unknown, capabilities?: read
 
 export function applyRunSnapshot(
   s: EditorState,
-  msg: { runProtocol?: number; runCapabilities?: readonly string[]; runControl?: unknown },
+  msg: {
+    runProtocol?: number;
+    runCapabilities?: readonly string[];
+    runControl?: unknown;
+    transportProtocol?: number;
+    transportCapabilities?: readonly string[];
+  },
 ) {
-  const capabilities = msg.runProtocol === RUN_PROTOCOL ? (msg.runCapabilities ?? []) : [];
+  const capabilities = msg.runProtocol === RUN_PROTOCOL ? [...(msg.runCapabilities ?? [])] : [];
+  if (msg.transportProtocol === TRANSPORT_PROTOCOL && Array.isArray(msg.transportCapabilities))
+    capabilities.push(...TRANSPORT_CAPABILITIES.filter((op) => msg.transportCapabilities!.includes(op)));
   const state = runClient(s);
   state.restriction = undefined;
   if (msg.runProtocol !== RUN_PROTOCOL) {

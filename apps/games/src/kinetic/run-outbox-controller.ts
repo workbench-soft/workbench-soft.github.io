@@ -1,4 +1,4 @@
-import type { RunOperation } from '../shared/machine-run-control-command.ts';
+import type { DurableOperation } from './run-outbox-command.ts';
 import { RunFlight, type RunSnapshot, type RunReceipt } from './run-outbox-flight.ts';
 import type { RunOutboxStorage } from './run-outbox-storage.ts';
 import type { RunStatus } from './run-control-state.ts';
@@ -41,7 +41,7 @@ export class RunOutboxController {
     this.timer = undefined;
     this.pump();
   }
-  submit(op: RunOperation, id = crypto.randomUUID()) {
+  submit(op: DurableOperation, id = crypto.randomUUID()) {
     if (this.blocked || !this.link) return false;
     const entry = this.flight.create(op, id);
     if (!entry) return false;

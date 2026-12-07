@@ -12,6 +12,7 @@ import { campaignRefreshQueue } from './campaign-refresh-queue.ts';
 import { el } from './dom.ts';
 import { roomCampaignHistory, type RoomCampaignHistory } from './room-campaign-history.ts';
 import { refreshRoomCredits } from './campaign-ui.ts';
+import { runBlocked } from './run-control-state.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
@@ -23,7 +24,7 @@ function mount(s: EditorState) {
   let lastHistory: RoomCampaignHistory | undefined;
   const show = () => {
     const history = roomCampaignHistory(s);
-    const key = JSON.stringify([s.level, s.connected, s.member?.role, s.membershipDenied, version]);
+    const key = JSON.stringify([s.level, s.connected, s.member?.role, s.membershipDenied, version, runBlocked(s)]);
     if (last === key && lastHistory === history) return;
     last = key;
     lastHistory = history;
@@ -31,7 +32,7 @@ function mount(s: EditorState) {
       h(CampaignBrowser, {
         current: s.level,
         room: s.room,
-        connected: s.connected && s.member?.role !== 'viewer',
+        connected: s.connected && s.member?.role !== 'viewer' && !runBlocked(s),
         completed,
         roomHistory: history,
         roomConnected: s.connected,
