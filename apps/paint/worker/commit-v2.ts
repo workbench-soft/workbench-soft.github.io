@@ -6,8 +6,7 @@ import { base64 } from './bytes';
 import { fail, RoomError } from './errors';
 import type { PaintRoom } from './room';
 import type { MemberRecord } from './record';
-import { validateV2 } from './schema-v2';
-import { transitionV2 } from './transition-v2';
+import { admitVersionedCommit } from './versioned-commit-schema';
 import { limitCommit } from './rate';
 import { assetKey, assetMatches } from './assets';
 import { receiptKey } from './store';
@@ -36,9 +35,7 @@ export async function commitV2(room: PaintRoom, member: MemberRecord, input: unk
     } catch {
       fail(400, 'malformed-document');
     }
-    const schema = validateV2(candidate, record.assets, record.epoch!);
-    const before = record.initialized ? validateV2(room.doc, record.assets, record.epoch!) : null;
-    const puts = await transitionV2(room, candidate, before, schema, member, body);
+    const { schema, before, puts } = await admitVersionedCommit(room, candidate, member, body);
     for (const digest of schema.assets)
       if (!before?.assets.has(digest))
         if (
