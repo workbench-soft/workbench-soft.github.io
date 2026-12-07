@@ -524,3 +524,17 @@ profile deletion waits until every registered room has confirmed cleanup.
 The revocation marker remains after all private data is removed.
 This orchestration covers recorded rooms only; legacy inactive links
 still require an inventory/migration before public deletion is enabled.
+
+### Authenticated profile deletion request (gated)
+
+The same-origin POST deletion action requires the active profile cookie,
+an exact expected profile identity and explicit confirmation. It returns
+202 only after durable revocation and retry scheduling succeed, and clears
+the initiating browser's profile cookie. Every device and pending transfer
+is revoked immediately; distributed data cleanup continues by alarm.
+An accepted request is not a claim that physical deletion is complete.
+The active profile response advertises deletion capability only when both
+the profile API and independent PROFILE_ERASURE_ENABLED flags are enabled.
+The new gate defaults to 0 until historical link migration or absence has
+been verified, the user confirmation UI is ready, and release acceptance
+passes. No existing release gate is enabled by this implementation.
