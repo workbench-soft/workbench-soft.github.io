@@ -1,19 +1,18 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
+import { preciseCopy } from '../../kinetic/precise-copy.ts';
 import { poseFieldError, type PoseSnapshot, type PoseValues, type PoseChanges } from '../../kinetic/precise-model.ts';
 
 type Props = {
   pose: PoseSnapshot;
   enabled: boolean;
+  locale?: string;
   onApply: (key: string, values: PoseValues, changes: PoseChanges) => string;
 };
 
-const fields = [
-  { id: 'precise-x', label: 'X (px)' },
-  { id: 'precise-y', label: 'Y (px)' },
-  { id: 'precise-angle', label: 'Rotation (degrees)' },
-];
+const fields = ['precise-x', 'precise-y', 'precise-angle'];
 
-export function PrecisePanel({ pose, enabled, onApply }: Props) {
+export function PrecisePanel({ pose, enabled, onApply, locale }: Props) {
+  const copy = preciseCopy(locale);
   const [draft, setDraft] = useState(pose);
   const [dirty, setDirty] = useState(false);
   const [changes, setChanges] = useState<PoseChanges>([false, false, false]);
@@ -25,37 +24,37 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
   useLayoutEffect(() => {
     if (!changed) return;
     setDraft(pose);
-    setStatus(dirty ? 'Position changed. Unsubmitted values were refreshed.' : '');
+    setStatus(dirty ? copy.refreshed : '');
     setDirty(false);
     setInvalid(-1);
     setChanges([false, false, false]);
-  }, [changed, dirty, pose]);
+  }, [changed, dirty, pose, copy.refreshed]);
 
   return (
-    <details class="precise-panel">
-      <summary>Precise position and rotation</summary>
+    <details class="precise-panel" lang={copy.lang}>
+      <summary>{copy.title}</summary>
       <form
         id="precise-edit"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
           if (!enabled || changed) return;
-          const index = values.findIndex((value, i) => changes[i] && poseFieldError(value, i));
+          const index = values.findIndex((value, i) => changes[i] && poseFieldError(value, i, copy.lang));
           setInvalid(index);
           if (index !== -1) {
-            setStatus(fields[index].label + ': ' + poseFieldError(values[index], index));
-            event.currentTarget.querySelector<HTMLInputElement>('#' + fields[index].id)?.focus();
+            setStatus(copy.fields[index] + ': ' + poseFieldError(values[index], index, copy.lang));
+            event.currentTarget.querySelector<HTMLInputElement>('#' + fields[index])?.focus();
             return;
           }
           const message = onApply(pose.key, values, changes);
           setStatus(message);
-          if (message === 'Position change sent.') setDirty(false);
+          if (message === copy.sent) setDirty(false);
         }}
       >
-        <p id="precise-number-help">Use a decimal point or comma, without thousands separators.</p>
-        {fields.map(({ id, label }, index) => (
+        <p id="precise-number-help">{copy.help}</p>
+        {fields.map((id, index) => (
           <div class="precise-field" key={id}>
-            <label htmlFor={id}>{label}</label>
+            <label htmlFor={id}>{copy.fields[index]}</label>
             <input
               id={id}
               type="text"
@@ -80,7 +79,7 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
           </div>
         ))}
         <button id="apply-pose" type="submit" disabled={!enabled}>
-          Apply position
+          {copy.apply}
         </button>
         <output id="precise-status">{status}</output>
       </form>

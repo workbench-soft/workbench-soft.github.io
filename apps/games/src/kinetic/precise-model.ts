@@ -1,4 +1,5 @@
 import { isPart, MAX_PART_ANGLE, WORLD, type Part } from '../shared/machine.ts';
+import { preciseCopy } from './precise-copy.ts';
 
 export type PoseValues = [string, string, string];
 export type PoseChanges = [boolean, boolean, boolean];
@@ -20,12 +21,12 @@ function decimalNumber(value: string) {
   return Number(text.replace(',', '.'));
 }
 
-export function poseFieldError(value: string, index: number) {
+export function poseFieldError(value: string, index: number, locale = 'en') {
+  const copy = preciseCopy(locale);
   const number = decimalNumber(value);
-  if (!Number.isFinite(number)) return 'Enter a finite number using a decimal point or comma.';
-  if (index < 2 && Math.abs(number) > WORLD) return `Use a coordinate from -${WORLD} to ${WORLD} px.`;
-  if (index === 2 && Math.abs((number * Math.PI) / 180) > MAX_PART_ANGLE)
-    return 'Rotation is outside the supported range.';
+  if (!Number.isFinite(number)) return copy.finite;
+  if (index < 2 && Math.abs(number) > WORLD) return copy.coordinate;
+  if (index === 2 && Math.abs((number * Math.PI) / 180) > MAX_PART_ANGLE) return copy.rotation;
   return '';
 }
 

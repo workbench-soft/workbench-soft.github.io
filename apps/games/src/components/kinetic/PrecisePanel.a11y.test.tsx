@@ -37,4 +37,39 @@ describe('Accessible decimal coordinate input', () => {
     expect(apply).toHaveBeenCalledWith(pose.key, ['4,25', '20', '0'], [true, false, false]);
     await expect(document.body).toBeAccessible();
   });
+  it('announces validation and refreshed remote coordinates in Russian', async () => {
+    const apply = vi.fn<(key: string, values: PoseValues, changes: PoseChanges) => string>();
+    render(<PrecisePanel pose={pose} enabled onApply={apply} locale="ru-RU" />, document.body);
+    const panel = document.querySelector<HTMLDetailsElement>('.precise-panel')!;
+    panel.open = true;
+    expect(panel.lang).toBe('ru');
+    expect(panel.querySelector('summary')?.textContent).toBe('Точные координаты и поворот');
+    expect(document.querySelector('#apply-pose')?.textContent).toBe('Применить положение');
+    fill('1,2.3');
+    await vi.waitFor(() => expect(input().value).toBe('1,2.3'));
+    submit();
+    await vi.waitFor(() => expect(input().getAttribute('aria-invalid')).toBe('true'));
+    expect(document.activeElement).toBe(input());
+    expect(document.querySelector('#precise-status')?.textContent).toContain('конечное число');
+    expect(apply).not.toHaveBeenCalled();
+    await expect(document.body).toBeAccessible();
+    const moved = poseSnapshot({ id: 'ball', kind: 'ball', x: 12, y: 20, a: 0 });
+    render(<PrecisePanel pose={moved} enabled onApply={apply} locale="ru-RU" />, document.body);
+    await vi.waitFor(() => expect(input().value).toBe('12'));
+    await vi.waitFor(() =>
+      expect(document.querySelector('#precise-status')?.textContent).toContain('Несохранённые значения обновлены'),
+    );
+    expect(input().getAttribute('aria-invalid')).toBe('false');
+    expect(document.activeElement).toBe(input());
+    expect(apply).not.toHaveBeenCalled();
+    apply.mockReturnValue('Изменение положения отправлено.');
+    fill('15,5');
+    await vi.waitFor(() => expect(input().value).toBe('15,5'));
+    submit();
+    expect(apply).toHaveBeenCalledExactlyOnceWith(moved.key, ['15,5', '20', '0'], [true, false, false]);
+    await vi.waitFor(() =>
+      expect(document.querySelector('#precise-status')?.textContent).toBe('Изменение положения отправлено.'),
+    );
+    await expect(document.body).toBeAccessible();
+  });
 });
