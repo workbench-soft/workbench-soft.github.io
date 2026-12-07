@@ -41,3 +41,10 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Steps** record the dependency provenance and lockfile, preview codemod changes, apply supported transformations, review uncertain cases, and verify idempotence.
 - **CI** run the verified rendered audits while the shared codemod reviews are classified; keep the full coverage command failing until all reviewed suites are resolved.
 - **Evidence** the 258-file inventory comparison passed, but the generator still reports unclassified suites. Full generated coverage is pending, not certified.
+
+### 2026-12-07 Adopt the released interaction coverage contract
+
+- **Why** the 0.1.8 codemod reports pure logic suites as uncertain and does not enforce each interaction's own audit.
+- **Changes** upgrade to the immutable 0.2.0 package, preserve its source manifest, and migrate rendered interactions with owned real-UI fixtures.
+- **Steps** vendor the tagged release, preview and apply the current codemod, compare runner inventories, classify unresolved cases, and verify repeat application is a no-op.
+- **CI** require the interaction coverage/lint gates and actual audit execution before claiming complete rollout. Browser and native evidence remain independent.
