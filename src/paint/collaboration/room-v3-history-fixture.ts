@@ -18,13 +18,22 @@ export async function correctionHistoryFixture() {
     const correction = structuredClone(f.local);
     correction.records[0]!.recipe.values.exposure = exposure;
     return prepareRoomV3Correction({
-      ...f.options, state: f.state(f.revision()), correction, target, id: v2Id(++sequence),
+      ...f.options,
+      state: f.state(f.revision()),
+      correction,
+      target,
+      id: v2Id(++sequence),
     });
   }
   async function inverse(direction: 'undo' | 'redo') {
     return prepareRoomV3HistoryCorrection({
-      identity: f.identity, state: f.state(f.revision()), history: await journal.history(),
-      direction, id: v2Id(++sequence), ensureAssets, assertCurrent: () => {},
+      identity: f.identity,
+      state: f.state(f.revision()),
+      history: await journal.history(),
+      direction,
+      id: v2Id(++sequence),
+      ensureAssets,
+      assertCurrent: () => {},
     });
   }
   async function commit(draft: RoomV3CorrectionDraft, mode: CorrectionHistoryMode = 'edit') {
@@ -35,9 +44,20 @@ export async function correctionHistoryFixture() {
     return receipt!;
   }
   return {
-    ...f, prepare, inverse, commit,
-    get journalPort() { return journal; },
-    async reopen() { journal.close(); journal = await f.journal(); },
-    close() { journal.close(); f.doc.destroy(); },
+    ...f,
+    prepare,
+    inverse,
+    commit,
+    get journalPort() {
+      return journal;
+    },
+    async reopen() {
+      journal.close();
+      journal = await f.journal();
+    },
+    close() {
+      journal.close();
+      f.doc.destroy();
+    },
   };
 }
