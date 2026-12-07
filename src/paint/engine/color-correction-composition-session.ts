@@ -38,25 +38,37 @@ export function createCompositionCorrectionSession<S extends CompositionCorrecti
     ports.assertCurrent();
   }
 
+  async function transact(action: () => Promise<boolean>) {
+    if (applying) throw new Error('Correction session busy.');
+    assertCurrent();
+    applying = true;
+    try {
+      const result = await action();
+      closed = true;
+      return result;
+    } finally {
+      applying = false;
+    }
+  }
+
   return {
-    async apply(correction?: CorrectionStack) {
-      if (applying) throw new Error('Correction session busy.');
-      assertCurrent();
-      const next = withCompositionCorrection(before, correction);
-      if (JSON.stringify(next.compositionCorrection) === JSON.stringify(before.compositionCorrection)) {
-        closed = true;
-        return false;
-      }
-      applying = true;
-      try {
+    apply(correction?: CorrectionStack) {
+      return transact(async () => {
+        const next = withCompositionCorrection(before, correction);
+        if (JSON.stringify(next.compositionCorrection) === JSON.stringify(before.compositionCorrection)) {
+          return false;
+        }
         const prepared = await ports.prepare(next, assertCurrent);
         assertCurrent();
         ports.commit(before, next, prepared);
-        closed = true;
         return true;
-      } finally {
-        applying = false;
-      }
+      });
+    },
+    async bake(action: (guard: () => void) => Promise<void>) {
+      await transact(async () => {
+        await action(assertCurrent);
+        return true;
+      });
     },
     cancel() {
       closed = true;

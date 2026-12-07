@@ -65,6 +65,7 @@ export function ColorCorrectionPanel({
             dirty={model.dirty}
             onOpen={onOpenRecord}
             onRemove={() => void actions.remove()}
+            onBake={() => void actions.bake()}
             onReorder={(direction) => void actions.reorder(direction)}
           />
           <fieldset disabled={switching || actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>

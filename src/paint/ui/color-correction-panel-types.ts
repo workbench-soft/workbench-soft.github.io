@@ -23,6 +23,7 @@ export type ColorCorrectionPanelSession = {
   apply: (settings: AdvancedCorrectionSettings, enabled: boolean) => void | Promise<void>;
   remove: () => Promise<void>;
   reorder: (direction: -1 | 1) => Promise<void>;
+  bake?: () => Promise<void>;
   cancel: () => void;
 };
 
