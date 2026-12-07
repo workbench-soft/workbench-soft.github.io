@@ -7,7 +7,7 @@ import { roomAssetIdentity } from './room-asset-identity';
 describe('Paint v3 explicit client transport', () => {
   it('negotiates only v3 requests and keeps ticket and credentials out of URLs', async () => {
     const f = await roomV3Fixture();
-    const fetch = vi.fn(async (input: RequestInfo | URL, request?: RequestInit) => {
+    const fetch = vi.fn(async (input: RequestInfo | URL, _request?: RequestInit) => {
       const path = new URL(String(input)).pathname;
       if (path.endsWith('/tickets')) return Response.json({ v: 1, ticket: 'a'.repeat(64), expiresAt: Date.now() + 30000 });
       if (path.endsWith('/state')) return Response.json(f.state(1));
