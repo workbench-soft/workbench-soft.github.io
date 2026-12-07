@@ -1,7 +1,6 @@
 import { dispatchSmartReply, smartPromptGeometry } from './smart-worker-dispatch.js';
 import { createSmartWorkerSession } from './smart-worker-session.js';
 import type { SmartPoint, SmartResult, SmartSessionPorts, SmartWorker } from './smart-selection-session-types.js';
-
 export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Timer>) {
   const workers = createSmartWorkerSession(ports.worker);
   let timer: Timer | null = null;
