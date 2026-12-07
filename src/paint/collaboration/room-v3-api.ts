@@ -11,7 +11,7 @@ export function createRoomV3Api(options: Omit<RoomHttpOptions, 'documentVersion'
     ...api,
     reserve(credential: RoomCredential, name: string) {
       api.path(credential);
-      return api.json('/rooms', 'POST', { v: 1, ...credential, name, documentVersion: 3 });
+      return api.json('/rooms', 'POST', { v: 1, room: credential.room, token: credential.token, name, documentVersion: 3 });
     },
     async state(credential: RoomCredential, expected: Omit<RoomV3Identity, 'room'>) {
       return readRoomV3State(await api.room(credential, '/state'), { ...expected, room: credential.room });
