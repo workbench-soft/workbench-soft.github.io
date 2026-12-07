@@ -31,11 +31,13 @@ const ru: typeof en = {
 };
 
 const messages: Record<string, string> = {
-  'Replay preparation cancelled. Choose a run to preview.': 'Подготовка повтора отменена. Выберите запись для просмотра.',
+  'Replay preparation cancelled. Choose a run to preview.':
+    'Подготовка повтора отменена. Выберите запись для просмотра.',
   'Reading replay…': 'Чтение повтора…',
   'Rebuilding fixed physics ticks…': 'Восстановление шагов физической симуляции…',
   'Replay ready. Your workshop is unchanged.': 'Повтор готов. Ваша мастерская не изменилась.',
-  'Replay worker could not start. Reload and try again.': 'Не удалось запустить обработчик повтора. Перезагрузите страницу.',
+  'Replay worker could not start. Reload and try again.':
+    'Не удалось запустить обработчик повтора. Перезагрузите страницу.',
   'Replay could not be opened.': 'Не удалось открыть повтор.',
   'Replay files must be at most 256 KiB.': 'Размер файла повтора не должен превышать 256 КиБ.',
   'Choose a valid Kinetic replay JSON file.': 'Выберите корректный JSON-файл повтора Kinetic.',
@@ -64,7 +66,9 @@ export function replayStudioCopy(locale?: string) {
     prepared: (tick: number) =>
       russian ? `Подготовлено шагов физики: ${formatter.format(tick)}.` : `Prepared ${tick} physics ticks.`,
     parts,
-    result: (count: number, phase: string) =>
-      `${parts(count)} · ${phase === 'victory' ? labels.victory : phase === 'timeout' ? labels.timeout : labels.paused}`,
+    result: (count: number, phase: string) => {
+      const status = phase === 'victory' ? labels.victory : phase === 'timeout' ? labels.timeout : labels.paused;
+      return `${parts(count)} · ${status}`;
+    },
   };
 }
