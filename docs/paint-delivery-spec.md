@@ -363,6 +363,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+- P25.4/P25.7/P25.10 (2026-12-07): do not add automatic vibrance when a white-balance correction is proposed or at least half the admitted coverage is near-neutral. Avoid amplifying an unwanted cast or a mostly neutral palette; preserve independent manual vibrance and locks. Verify rendered pixels, not just slider direction, against deterministic synthetic grayscale, exposure, cast, mixed-color and masked reference fixtures. These are partial reference-corpus regressions, not independent professional photographic acceptance.
+
 - P25.2/P25.7/P25.10 (2026-12-07): white-balance sampling must independently admit the selected center after basic tonal correction, before averaging neighbors. Reject clipped, transparent or strongly chromatic centers even if their neighborhood would average to gray; exclude unsuitable neighboring pixels using the same admission rules. Preserve the existing neutral-sample thresholds, bounded gain solver and draft-only effect. Verify mixed-color neighborhoods and tone-induced clipping.
 
 - P25.4/P25.5/P04.3 (2026-12-07): use one explicit bounded basic-control proposal contract for deterministic Auto and admission of asynchronous Auto results. Reject unlocked values outside the Auto ranges or quantization, including nonzero manual-only values; retain arbitrary valid locked manual values. Do not describe shadow, highlight or vibrance adjustments suppressed by locks. Preserve CPU fallback and existing advanced controls; test the actual producer and Worker admission.

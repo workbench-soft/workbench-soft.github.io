@@ -1,0 +1,51 @@
+# Paint P25 rendered reference regressions
+
+This is the initial synthetic reference subset for P25.4/P25.7/P25.10, not
+professional photographic acceptance. All inputs are procedural sRGB byte
+arrays; no third-party images, model downloads or network requests are needed.
+
+Run `pnpm exec vitest run src/paint/color-correction-reference.test.ts` with
+the repository's pinned toolchain. The fixtures use the production Auto
+engine, version-two recipe and complete CPU raster renderer. The reference
+ramps are chosen independently of the proposal. The grayscale error is mean
+absolute RGB byte error. Relative chroma is the pixel mean of
+(max linear RGB - min linear RGB) / max(1e-12, sum linear RGB); it isolates
+color spread from uniform exposure gain. Neither metric is a perceptual
+color-difference standard or an aesthetic score.
+
+## Initial results (2026-12-07)
+
+| Synthetic input | Source metric | Previous Auto | Updated Auto |
+| --- | ---: | ---: | ---: |
+| Underexposed ramp, byte error | 22.500 | 9.441 | 9.441 |
+| Overexposed ramp, byte error | 37.500 | 14.695 | 14.695 |
+| Warm cast, relative chroma | 0.087307 | 0.083601 | 0.081729 |
+| Cool cast, relative chroma | 0.087307 | 0.083536 | 0.081729 |
+| Green cast, relative chroma | 0.074099 | 0.074099 | 0.074099 |
+| Magenta cast, relative chroma | 0.075514 | 0.075547 | 0.073794 |
+
+Both exposure ramps retain neutral RGB and introduce no black/white clipping.
+Green is unchanged at byte precision, not claimed to improve. The mixed
+neutral-light fixture no longer gets Vibrance +5, while the colorful fixture
+still does. A balanced chart with three skin-like patches preserves every
+byte instead of changing the red/blue values by one byte in each patch.
+Low-key and balanced grayscale fixtures remain exactly unchanged. The
+feathered-mask fixture checks input immutability, excluded RGB, alpha and
+byte-exact equality with the same manual basic parameters.
+
+The previous producer fails three of the five new tests; the updated
+producer passes all five with the complete raster module and dependencies.
+This was verified in an isolated Node 22.16.0 harness executing the same
+test functions with Node assertions in place of Vitest, after strict
+TypeScript 5.8.3 compilation. Hosted pinned Vitest/browser checks remain
+separate. A local checkout was unavailable (DNS).
+
+## Remaining reference acceptance
+
+Extend the corpus with licensed real portraits and landscapes, indoor and
+mixed lighting, night and high-key scenes, saturated artwork and varied
+profiles. Preserve actual before/after image artifacts and compare against
+independently authored professional edits; record visual review, hue and
+skin-tone fidelity, clipping and supported color management. These synthetic
+ramps and patches are not evidence of portrait-quality correction, physical
+device latency or a completed P25.

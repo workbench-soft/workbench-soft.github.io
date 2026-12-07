@@ -78,6 +78,13 @@ machine-readable rationale codes. Recompute from the underlying original, while
 preserving explicitly locked parameters and prior strength. The same renderer
 produces the exact same output from auto-generated or manually entered values.
 
+Auto does not add vibrance when white-balance correction is proposed or at
+least half of the admitted coverage is near-neutral. This conservative
+heuristic avoids amplifying a cast or a neutral-dominated palette. Manual
+vibrance and locked values are unaffected. See the
+[rendered reference regressions](paint-color-correction-reference.md) for
+before/after metrics through the actual renderer.
+
 These heuristics are a foundation, not a validated professional aesthetic result:
 portrait/skin-tone, mixed-light, highlight detail, wide-gamut and GPU quality
 must be tested and refined with real reference photographs before claiming P25.4.

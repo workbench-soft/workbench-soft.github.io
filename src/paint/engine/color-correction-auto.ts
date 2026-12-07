@@ -70,6 +70,8 @@ export function proposeAutoCorrection(
     }
     if (
       !locked.has('vibrance') &&
+      !reasons.includes('white-balance') &&
+      metrics.neutralCount < metrics.count * 0.5 &&
       metrics.meanChroma > 0.025 &&
       metrics.meanChroma < 0.13 &&
       metrics.high - metrics.low > 0.15
