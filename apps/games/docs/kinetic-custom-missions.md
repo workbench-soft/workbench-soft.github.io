@@ -483,3 +483,17 @@ stock and additional objectives remain separate work.
 When community gates are disabled, the same-origin catalog availability probe
 returns only a non-cacheable disabled marker, without contacting the catalog.
 The browser hides community controls; all other disabled actions remain closed.
+
+### Workshop profile erasure boundary (internal)
+
+An internal room-only POST can remove every pending or already delivered
+link for a revoked profile, without touching local earned credits, other
+members' links, or workshop history. The room mutation queue serializes
+cleanup with link changes and delayed delivery acknowledgements. A read-only
+profile status check must confirm a durable erasure marker before cleanup;
+missing or active profiles are denied, and transient failures are retryable.
+Repeated successful cleanup makes no further writes. The public Worker does
+not expose this route. Distributed room discovery, migration of historical
+links, and resumable profile-driven orchestration are still required before
+exposing deletion; orchestration must not hold the profile mutation queue
+while waiting for a room. Existing release flags remain disabled.
