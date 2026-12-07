@@ -20,10 +20,11 @@ export function updateReplayControls(s: EditorState) {
       opening: busy,
       onOpen: (capture) => {
         if (opening.has(s)) return;
+        const launcherId = capture ? 'replay-capture' : 'replay-open';
         opening.add(s);
         updateReplayControls(s);
         void import('./replay-studio.ts')
-          .then(({ openReplayStudio }) => openReplayStudio(s, capture))
+          .then(({ openReplayStudio }) => openReplayStudio(s, capture, launcherId))
           .catch(() => updateFeedback('notice', 'Replay studio could not load. Reconnect and try again.'))
           .finally(() => {
             opening.delete(s);
