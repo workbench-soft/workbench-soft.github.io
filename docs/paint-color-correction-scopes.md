@@ -48,9 +48,42 @@ sample action. Accepted proposals modify only draft temperature/tint and
 enable the correction. Rejected samples preserve the existing draft. The
 parent dialog still owns Apply/Cancel; no sampling commits original pixels.
 
-Full-resolution scopes, physical-device latency, all target modes,
+## Bounded full-resolution measurement foundation
+
+The engine now supports exact scope measurement from contiguous full-width
+row strips, each at most 65,536 pixels. All strips contribute to one density
+accumulator in the original row order, so the horizontal bins, clipping and
+fractional coverage match the existing whole-image calculation exactly.
+Invalid geometry, gaps, duplicates, oversized strips and incomplete images
+are rejected. The asynchronous reader checks a caller-owned revision and
+cancellation guard before and after reads, yields between strips, and
+returns only complete results. The caller must own the source and recipe
+snapshot and must not reuse a live mutable raster without a revision guard.
+
+This is a prerequisite for a full-resolution editor/React measurement port;
+the current panel still displays explicitly labeled preview measurements.
+The reader can accept original or already corrected row pixels, but it does
+not itself capture editor targets, render a draft, or schedule a worker.
+
+Isolated verification on Node 22.16.0 / TypeScript 5.8.3 strict (2026-12-08):
+all seven independent tests passed, with exact comparisons against the prior
+whole-image implementation at five dimensions, including 4000 × 2000 and
+8192 × 12. The 8M-pixel case requested 125 strips and yielded 124 times.
+Maximum RGBA plus mask input per strip was 320,000 bytes versus 40,000,000
+bytes for the complete input (125× less staged pixel data); this excludes
+the existing source, scope arrays, allocator/GC overhead and canvas memory.
+
+A CPU-only alternating benchmark with a preallocated synthetic source,
+100 measured preview pairs after 30 warmups, gave 512 × 512 one-shot
+median 6.808 → 6.856 ms, p95 8.017 → 9.307 ms. At 4000 × 2000, ten
+measured pairs after three warmups gave whole-image versus tiled median
+221.953 → 238.213 ms, p95 230.422 → 256.289 ms, using subarray views and
+a zero-delay test yield. This is not a browser latency or memory SLA;
+the default asynchronous yield and real pixel readback costs are separate.
+
+Full-resolution UI integration, physical-device latency, all target modes,
 professional reference-photo review and shared editing remain separate
-acceptance gates. See the actual CI evidence for UI/browser verification.
+acceptance gates. See actual CI evidence for UI/browser verification.
 
 Scope replies are checked before publication for exact typed-array geometry,
 finite nonnegative densities and bounded coverage/clipping counts. Every

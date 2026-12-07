@@ -55,6 +55,9 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** add a bounded, cancellation-aware engine for
+  full-resolution scope accumulation; the panel still uses preview scopes.
+
 - **Paint color correction:** avoid automatic vibrance amplifying neutral
   color casts; add rendered synthetic reference regressions.
 
