@@ -613,3 +613,16 @@ The studio needed one public site for its apps and their installers.
   with the existing typed loader paths preserved. No source-line exemption.
 - **Acceptance** compare the translated catalogs and architecture keys with
   English, run website checks and verify publication before reporting delivery.
+
+### 2026-12-07 Accessibility and recoverable workflows documentation
+
+- **Coverage** add the public accessibility test generation skill, photography
+  accessibility and booking/gallery recovery, design generation recovery and
+  SongFactory catalog recovery. Document supported behavior without asserting
+  universal accessibility compliance, deployment or access to client-only data.
+- **Data** add all five feature and architecture entries to nine languages.
+  Store the four affected architecture sets as declarative JSON with the
+  existing typed import interfaces. Preserve previous data and ordering.
+- **Acceptance** verify catalog and architecture parity, source limits, main
+  checks and actual publication. Keep private audit and release evidence in
+  the corresponding repositories.
