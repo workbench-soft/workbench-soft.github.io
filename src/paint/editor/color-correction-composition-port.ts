@@ -1,3 +1,4 @@
+import { createSharedCompositionSession } from './color-correction-shared-composition.js';
 import { bakeCorrection } from './color-correction-bake.js';
 import { captureCompositionTarget } from './color-correction-composition-capture.js';
 import { currentCorrectionRenderer } from './color-correction-renderer.js';
@@ -12,6 +13,7 @@ export async function openCompositionSession(
   options?: CorrectionOpenOptions,
 ): Promise<ColorCorrectionPanelSession> {
   const target = await captureCompositionTarget(options);
+  if (target.sharedCorrection) return createSharedCompositionSession(target, locale);
   const renderer = currentCorrectionRenderer();
   const before = target.before;
   const session = renderer.createCompositionCorrectionSession(before, {
