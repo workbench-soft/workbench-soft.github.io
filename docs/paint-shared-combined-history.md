@@ -26,6 +26,7 @@ policy intentionally does not yet merge disjoint same-layer strokes.
 
 Tests exercise interleaving, overlapping local strokes, exact retry
 and history after reopen, peer write protection and cross-domain redo
-invalidation. Canvas gesture integration, broader conflict UX,
-generation transitions and production acceptance are still required.
+invalidation. [Canvas gestures](paint-shared-raster-gestures.md) use
+this history. Broader conflict UX, generation transitions and
+production acceptance are still required.
 V3 production reservations remain disabled.

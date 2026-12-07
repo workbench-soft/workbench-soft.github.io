@@ -15,8 +15,9 @@ store and engine subscription. Offline read-only recovery does not
 attach presence. Invalid/out-of-bounds samples are rejected; outbound
 frames use the existing byte and buffer limits.
 
-Raster tools are still gated in v3, so stroke previews are suppressed
-in both directions until synchronized raster editing is implemented.
+[Guarded raster gestures](paint-shared-raster-gestures.md) are now integrated.
+Stroke previews remain suppressed pending their explicit transient admission
+and live multi-device verification.
 The existing controller coalesces local motion at 50 ms intervals
 and clears transient geometry when the document becomes hidden.
 
@@ -24,5 +25,5 @@ Session regressions cover socket admission, malformed coordinates,
 leave, disconnect/reconnect, revocation and journal exclusion.
 The coordinator regression covers participant-store attachment and
 cleanup including cached recovery. Live multi-device verification,
-raster and combined history, generation transitions and conflict UX
+generation transitions and conflict UX
 remain mandatory before enabling production v3 reservations.

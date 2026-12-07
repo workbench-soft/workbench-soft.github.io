@@ -33,6 +33,8 @@ export async function browserV3Service(publish: (message: unknown) => void) {
     update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
   });
   const requests: string[] = [];
+  let gate: Promise<void> | undefined;
+  let release: (() => void) | undefined;
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const headers = new Headers(init?.headers);
     if (
@@ -54,6 +56,7 @@ export async function browserV3Service(publish: (message: unknown) => void) {
         },
       });
     if (!path.endsWith('/commits')) return new Response(null, { status: 404 });
+    await gate;
     const commit = JSON.parse(String(init?.body));
     if (commit.expectedRevision !== revision) return new Response(null, { status: 409 });
     Y.applyUpdate(doc, decodeRoomBytes(commit.update, limits.updateBytes));
@@ -63,5 +66,15 @@ export async function browserV3Service(publish: (message: unknown) => void) {
     publish({ ...ack, type: 'update', update: commit.update });
     return Response.json(ack);
   };
-  return { credential, member, state, fetch, requests, doc };
+  return {
+    credential, member, state, fetch, requests, doc,
+    pause() {
+      gate = new Promise<void>((resolve) => { release = resolve; });
+    },
+    resume() {
+      release?.();
+      gate = undefined;
+      release = undefined;
+    },
+  };
 }
