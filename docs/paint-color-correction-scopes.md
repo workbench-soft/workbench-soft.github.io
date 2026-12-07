@@ -81,6 +81,38 @@ measured pairs after three warmups gave whole-image versus tiled median
 a zero-delay test yield. This is not a browser latency or memory SLA;
 the default asynchronous yield and real pixel readback costs are separate.
 
+### Full-size layer and composition target adapters
+
+The layer/selection reader captures original canvas rows, renders only the
+preceding enabled adjustment records, and uses the exact retained feather
+mask in image coordinates. The composition reader uses the production layer
+compositor in a translated strip-sized destination, retaining visible-layer
+ordering, opacity, blend modes and layer adjustments. It then renders the
+preceding composition stack and performs the same Canvas alpha roundtrip
+as the staged display. Both readers snapshot recipes before yielding and
+apply the selected enabled draft with the ordinary raster engine. Later
+adjustments are excluded, just as in the panel's selected-record preview.
+The revision/cancellation guard is required; source canvases remain owned
+by the editor. Composition releases its temporary destination and scratch
+canvas in a finally block, including cancellation.
+
+On 2026-12-08, an isolated strict TypeScript 5.8.3 build of these modules
+and their actual dependency graph passed. The permanent browser fixtures
+ran in local Chromium 144.0.7559.96 via a small inline module loader (not
+the pinned esbuild/browser suite). All 14 scenarios passed: five layer/
+selection cases, including mutable-recipe snapshot isolation and a resized
+source, plus eight exact before/after composition cases across source-over,
+multiply, destination-in and copy, and a cancelled composition case. All
+density arrays, coverage and clipping match the independent full-size
+reference rendering. At 517 × 265, the largest observed strip canvas was
+65,142 pixels; all 18 temporary canvases were reset to zero dimensions.
+This is functional Canvas evidence, not a cross-device latency or memory SLA.
+
+The browser-quality suite now builds these fixtures from source. The target
+adapters are not yet exported by the generated renderer or connected to
+the editor session/UI; the current panel still uses preview measurements.
+No production runtime bundle or startup import changes in this checkpoint.
+
 Full-resolution UI integration, physical-device latency, all target modes,
 professional reference-photo review and shared editing remain separate
 acceptance gates. See actual CI evidence for UI/browser verification.
