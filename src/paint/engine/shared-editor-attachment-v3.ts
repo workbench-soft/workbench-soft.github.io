@@ -18,14 +18,16 @@ export function createV3EditorAttachment<Local, Prepared>(
     const guard = (assert: () => void) => {
       assert();
       if (!current || state.current !== current) throw new Error('Shared editor attachment has ended.');
-      if (ports.busy()) throw new Error('Finish the current gesture before projecting shared changes.');
     };
     return {
       async replace(next, assert) {
         lease.cancelGesture();
         const check = () => guard(assert);
         check();
+        if (ports.busy()) throw new Error('Finish the current gesture before projecting shared changes.');
         const document = await ports.prepareV3!(next, previous, check);
+        // Navigation may have started while the optional surface prepared.
+        lease.cancelGesture();
         check();
         lease.replacePrepared(document);
         previous = next;
