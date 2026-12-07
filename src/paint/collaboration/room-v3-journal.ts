@@ -1,8 +1,17 @@
 import { openDB, type DBSchema } from 'idb';
 import { SharedRoomFailure } from './room-api';
-import { admitRoomV3Draft, roomV3DraftKey, type RoomV3CorrectionDraft, type RoomV3DraftIdentity } from './room-v3-draft';
+import {
+  admitRoomV3Draft,
+  roomV3DraftKey,
+  type RoomV3CorrectionDraft,
+  type RoomV3DraftIdentity,
+} from './room-v3-draft';
 
-type JournalEntry = { key: string; draft: RoomV3CorrectionDraft; receipt?: { id: string; epoch: number; revision: number } };
+type JournalEntry = {
+  key: string;
+  draft: RoomV3CorrectionDraft;
+  receipt?: { id: string; epoch: number; revision: number };
+};
 interface Schema extends DBSchema {
   pending: { key: string; value: JournalEntry };
 }
@@ -13,7 +22,9 @@ interface Schema extends DBSchema {
 export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
   const key = roomV3DraftKey(identity);
   const database = await openDB<Schema>(name, 1, {
-    upgrade(db) { db.createObjectStore('pending', { keyPath: 'key' }); },
+    upgrade(db) {
+      db.createObjectStore('pending', { keyPath: 'key' });
+    },
   });
   return {
     async read() {
@@ -34,8 +45,12 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
     async acknowledge(receipt: NonNullable<JournalEntry['receipt']>) {
       const tx = database.transaction('pending', 'readwrite');
       const entry = await tx.store.get(key);
-      if (!entry || receipt.id !== entry.draft.commit.id || receipt.epoch !== entry.draft.commit.epoch ||
-        receipt.revision !== entry.draft.commit.expectedRevision + 1) {
+      if (
+        !entry ||
+        receipt.id !== entry.draft.commit.id ||
+        receipt.epoch !== entry.draft.commit.epoch ||
+        receipt.revision !== entry.draft.commit.expectedRevision + 1
+      ) {
         await tx.done;
         throw new SharedRoomFailure('operation');
       }
@@ -46,8 +61,13 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
     async complete(id: string, confirmed: { epoch: number; revision: number }) {
       const tx = database.transaction('pending', 'readwrite');
       const entry = await tx.store.get(key);
-      if (!entry?.receipt || entry.receipt.id !== id || confirmed.epoch !== entry.receipt.epoch ||
-        confirmed.revision < entry.receipt.revision || !Number.isSafeInteger(confirmed.revision)) {
+      if (
+        !entry?.receipt ||
+        entry.receipt.id !== id ||
+        confirmed.epoch !== entry.receipt.epoch ||
+        confirmed.revision < entry.receipt.revision ||
+        !Number.isSafeInteger(confirmed.revision)
+      ) {
         await tx.done;
         throw new SharedRoomFailure('operation');
       }
