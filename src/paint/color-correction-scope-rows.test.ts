@@ -1,17 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { calculateColorScopes } from './engine/color-correction-scopes';
-import { createColorScopeAccumulator, measureColorScopeRows, scopeStripPixels } from './engine/color-correction-scope-rows';
-
-function strip(width: number, firstRow: number, height: number) {
-  const pixels = new Uint8ClampedArray(width * height * 4);
-  const mask = new Uint8Array(width * height);
-  for (let i = 0; i < mask.length; i++) {
-    const pixel = firstRow * width + i;
-    pixels.set([pixel % 256, (pixel * 13) % 256, (pixel * 37) % 256, (pixel * 7) % 256], i * 4);
-    mask[i] = (pixel * 19) % 256;
-  }
-  return { width, height, firstRow, pixels, mask };
-}
+import {
+  createColorScopeAccumulator,
+  measureColorScopeRows,
+  scopeStripPixels,
+} from './engine/color-correction-scope-rows';
+import { strip } from './color-correction-scope-row-fixture';
 
 const current = () => {};
 const yieldControl = () => Promise.resolve();
@@ -58,30 +52,33 @@ describe('Paint P25 full-resolution scope row measurement', () => {
     expect(() => accumulator.append(strip(256, 257, 1))).toThrow();
   });
 
-  it.each(['read', 'yield'] as const)('abandons obsolete work during %s without reading another strip', async (phase) => {
-    let active = true;
-    let reads = 0;
-    const result = measureColorScopeRows(
-      { width: 1024, height: 160 },
-      {
-        async readRows(firstRow, rowCount) {
-          reads++;
-          await Promise.resolve();
-          if (phase === 'read') active = false;
-          return strip(1024, firstRow, rowCount);
+  it.each(['read', 'yield'] as const)(
+    'abandons obsolete work during %s without reading another strip',
+    async (phase) => {
+      let active = true;
+      let reads = 0;
+      const result = measureColorScopeRows(
+        { width: 1024, height: 160 },
+        {
+          async readRows(firstRow, rowCount) {
+            reads++;
+            await Promise.resolve();
+            if (phase === 'read') active = false;
+            return strip(1024, firstRow, rowCount);
+          },
+          assertCurrent() {
+            if (!active) throw new Error('Stale scope target.');
+          },
+          yieldControl() {
+            if (phase === 'yield') active = false;
+            return Promise.resolve();
+          },
         },
-        assertCurrent() {
-          if (!active) throw new Error('Stale scope target.');
-        },
-        yieldControl() {
-          if (phase === 'yield') active = false;
-          return Promise.resolve();
-        },
-      },
-    );
-    await expect(result).rejects.toThrow('Stale scope target.');
-    expect(reads).toBe(1);
-  });
+      );
+      await expect(result).rejects.toThrow('Stale scope target.');
+      expect(reads).toBe(1);
+    },
+  );
 
   it('refuses a short or reordered response before publishing any result', async () => {
     for (const readRows of [
