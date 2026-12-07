@@ -42,7 +42,9 @@ describe('Verified private mission library UI', () => {
     document.querySelectorAll('summary')[1]?.click();
     await expect(document.body).toBeAccessible();
     button('Generate or replace player link')?.click();
-    await vi.waitFor(() => expect(shareClient.issue).toHaveBeenCalledWith(profileId, second.revisionId, expect.any(AbortSignal)));
+    await vi.waitFor(() =>
+      expect(shareClient.issue).toHaveBeenCalledWith(profileId, second.revisionId, expect.any(AbortSignal)),
+    );
     await expect(document.body).toBeAccessible();
   });
 
@@ -56,7 +58,9 @@ describe('Verified private mission library UI', () => {
     button('Load saved revisions')?.click();
     await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toBe('Unavailable'));
     button('Load saved revisions')?.click();
-    await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('No verified private missions'));
+    await vi.waitFor(() =>
+      expect(document.querySelector('output')?.textContent).toContain('No verified private missions'),
+    );
     expect(document.querySelector('select')).toBeNull();
     await expect(document.body).toBeAccessible();
   });

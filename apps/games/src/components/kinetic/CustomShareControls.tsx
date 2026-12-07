@@ -10,7 +10,11 @@ type Props = {
   client?: CustomShareClient;
 };
 export function CustomShareControls({ profileId, initialRevision, fixedRevision, disabled, client }: Props) {
-  const { revision, mode, link, busy, message, ready, select, changeMode, run } = useCustomShare(profileId, initialRevision, client);
+  const { revision, mode, link, busy, message, ready, select, changeMode, run } = useCustomShare(
+    profileId,
+    initialRevision,
+    client,
+  );
   return (
     <details>
       <summary>Manage mission sharing</summary>

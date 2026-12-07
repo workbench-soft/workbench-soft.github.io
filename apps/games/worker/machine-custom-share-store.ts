@@ -35,7 +35,8 @@ export class CustomShareStore {
   }
 
   async revoke(revisionId: string, now = Date.now(), mode: CustomShareMode = 'player') {
-    if (!isRevisionId(revisionId) || !isCustomShareMode(mode) || !(await this.publications.read(revisionId))) return false;
+    if (!isRevisionId(revisionId) || !isCustomShareMode(mode) || !(await this.publications.read(revisionId)))
+      return false;
     const entries = await this.active(now);
     const remaining = entries.filter((entry) => entry.revisionId !== revisionId || entry.mode !== mode);
     if (remaining.length !== entries.length) await this.storage.put({ [CUSTOM_SHARES_KEY]: remaining });

@@ -4,8 +4,7 @@ import { LIMIT } from './machine.ts';
 
 export const CUSTOM_REVISION_LIMIT = 32;
 export type CustomRevisionSummary = { revisionId: string; title: string; description: string; budget: number };
-export const isCustomRevisionId = (id: unknown): id is string =>
-  typeof id === 'string' && /^[a-f0-9]{64}$/.test(id);
+export const isCustomRevisionId = (id: unknown): id is string => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id);
 
 function decodeSummary(value: unknown): CustomRevisionSummary {
   if (
@@ -30,8 +29,7 @@ function decodeSummary(value: unknown): CustomRevisionSummary {
 }
 
 export function decodeCustomRevisionList(value: unknown): CustomRevisionSummary[] {
-  if (!Array.isArray(value) || value.length > CUSTOM_REVISION_LIMIT)
-    throw Error('Invalid private mission library.');
+  if (!Array.isArray(value) || value.length > CUSTOM_REVISION_LIMIT) throw Error('Invalid private mission library.');
   const summaries = value.map(decodeSummary);
   if (new Set(summaries.map((item) => item.revisionId)).size !== summaries.length)
     throw Error('Duplicate private mission revision.');
