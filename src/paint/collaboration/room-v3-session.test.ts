@@ -38,8 +38,9 @@ describe('Paint v3 correction session lifecycle', () => {
     let session = await openRoomV3Session(f.options);
     await session.connect();
     f.loseResponse();
-    await expect(session.edit({ epoch: 1, revision: 1, target: { kind: 'layer', layerId: v2Layer }, correction: f.local }))
-      .rejects.toMatchObject({ code: 'network' });
+    await expect(
+      session.edit({ epoch: 1, revision: 1, target: { kind: 'layer', layerId: v2Layer }, correction: f.local }),
+    ).rejects.toMatchObject({ code: 'network' });
     expect(session.status()).toMatchObject({ phase: 'offline', pending: true });
     await session.close();
     session = await openRoomV3Session(f.options);
