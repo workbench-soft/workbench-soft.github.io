@@ -58,9 +58,9 @@ describe('Viewer profile sign-out cancellation', () => {
         throw new Error('Missing cancel control');
       }
     });
-    document.querySelector<HTMLButtonElement>(
-      '[aria-label="Confirm profile access change"] button:last-of-type',
-    )!.click();
+    document
+      .querySelector<HTMLButtonElement>('[aria-label="Confirm profile access change"] button:last-of-type')!
+      .click();
     await vi.waitFor(() => {
       if (document.querySelector('[aria-label="Confirm profile access change"]')) {
         throw new Error('Confirmation remains open');

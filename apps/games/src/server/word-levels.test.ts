@@ -7,7 +7,9 @@ import { makeRoom } from './test-helpers.ts';
 import { levelWords } from './word-levels.ts';
 import { guessChoices, WORD_LISTS } from './word-source.ts';
 
-const levelOf = new Map((en as [string, number, string][]).concat(ru as [string, number, string][]).map(([t, l]) => [t, l]));
+const levelOf = new Map(
+  (en as [string, number, string][]).concat(ru as [string, number, string][]).map(([t, l]) => [t, l]),
+);
 const settings = (over: Partial<Settings>): Settings => ({ ...DEFAULT_SETTINGS, ...over });
 
 describe('word levels', () => {

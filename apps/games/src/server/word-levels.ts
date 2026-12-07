@@ -1,4 +1,12 @@
-import { fromTerms, hasPos, levelPlan, pickByPlan, type Mix, type PoolTerm, type PoolWord } from '@workbench-soft/word-pool';
+import {
+  fromTerms,
+  hasPos,
+  levelPlan,
+  pickByPlan,
+  type Mix,
+  type PoolTerm,
+  type PoolWord,
+} from '@workbench-soft/word-pool';
 import en from '@workbench-soft/word-pool/en-terms.json';
 import ru from '@workbench-soft/word-pool/ru-terms.json';
 import type { Difficulty, Lang } from '../shared/protocol.ts';
