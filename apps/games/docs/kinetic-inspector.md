@@ -56,6 +56,15 @@ mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
 Press **V** to return to Select. Canvas shortcuts can be disabled in the
 Shortcuts section.
 
+## Dragging a single part
+
+A drag keeps the original authoritative part as its edit precondition.
+Unrelated room snapshots retain the preview. A different selection, changed
+part, replaced mission or non-editable room cancels the drag instead of
+sending an outdated command. Cancellation restores only the latest shared
+position; a deleted part is never recreated. Invalid pointer coordinates
+are ignored, and the final pose is validated before sending.
+
 ## Precise coordinates
 
 In Precision, enter X, Y and rotation with a decimal point or comma (for
