@@ -40,6 +40,9 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** avoid global Auto white-balance shifts when
+  neutral samples disagree, including mixed lighting and local color casts.
+
 - **Paint color correction:** reject inconsistent scope totals and clipping
   percentages when measuring transparent or masked pixels.
 

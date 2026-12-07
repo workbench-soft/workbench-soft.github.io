@@ -1,3 +1,4 @@
+import { recordCastEvidence, type CastEvidence } from './color-correction-cast.js';
 import { luminance, srgbToLinear } from './color-correction-space.js';
 
 export type CorrectionMetrics = {
@@ -8,6 +9,7 @@ export type CorrectionMetrics = {
   nearWhite: number;
   peak99: number;
   neutralCount: number;
+  castEvidence: CastEvidence;
   neutralRed: number;
   neutralGreen: number;
   neutralBlue: number;
@@ -37,6 +39,7 @@ export function measureColorCorrection(
   let random = 0x9e3779b9;
   let count = 0;
   let neutralCount = 0;
+  const castEvidence: CastEvidence = { warm: 0, cool: 0, green: 0, magenta: 0 };
   let neutralRed = 0;
   let neutralGreen = 0;
   let neutralBlue = 0;
@@ -69,6 +72,7 @@ export function measureColorCorrection(
       neutralGreen += green * weight;
       neutralBlue += blue * weight;
       neutralCount += weight;
+      recordCastEvidence(castEvidence, red, green, blue, weight);
     }
   }
   const divisor = neutralCount || 1;
@@ -80,6 +84,7 @@ export function measureColorCorrection(
     nearWhite: percentile(histogram, count, 0.99),
     peak99: srgbToLinear[Math.round(percentile(peakHistogram, count, 0.99) * 255)],
     neutralCount,
+    castEvidence,
     neutralRed: neutralRed / divisor,
     neutralGreen: neutralGreen / divisor,
     neutralBlue: neutralBlue / divisor,

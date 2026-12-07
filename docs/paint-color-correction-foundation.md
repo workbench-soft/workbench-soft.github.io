@@ -49,6 +49,15 @@ rounded down to the displayed 0.1 EV step with a 3% linear-light headroom
 reserve. This protects bright colored detail from unnecessary exposure lift;
 it is a sampled heuristic, not a guarantee against all clipping or subsequent
 manual adjustments. Explicitly locked exposure is preserved.
+Global white balance now requires agreement among near-neutral samples on each
+axis separately: a linear-light cast outside the ±0.008 deadband must have
+at least 75% of the neutral coverage weight in the mean cast's direction.
+Opposing and neutral samples reduce confidence, so mixed lighting and isolated
+casts do not automatically tint the whole target. This uses the existing
+deterministic alpha/mask-weighted sample pass; locked temperature and tint do
+not generate a white-balance rationale. This is a conservative heuristic,
+not a skin-tone classifier or independently validated photographic correction.
+
 The returned proposal contains only ordinary, editable basic parameters and
 machine-readable rationale codes. Recompute from the underlying original, while
 preserving explicitly locked parameters and prior strength. The same renderer
