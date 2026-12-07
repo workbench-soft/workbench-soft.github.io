@@ -1,8 +1,7 @@
+// Generated from src/paint/engine/property-actions-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { initialPropertyButtons } from './property-button-schema.js';
-
 export const propertyActionIds = Object.keys(initialPropertyButtons());
-
 export function applyPropertyButton(button, patch) {
   if ('disabled' in patch) button.disabled = patch.disabled;
   if ('title' in patch) button.title = patch.title;
@@ -10,13 +9,11 @@ export function applyPropertyButton(button, patch) {
   if ('label' in patch) button.textContent = patch.label;
   if ('pressed' in patch) button.setAttribute('aria-pressed', String(patch.pressed));
 }
-
 export function createPropertyActions(target) {
   const state = initialPropertyButtons();
   const listeners = new Set();
   const nativeStops = [];
   let reactOwned = false;
-
   function update(id, patch) {
     const current = state[id];
     if (!current || Object.keys(patch).every((key) => patch[key] === current[key])) return;
@@ -25,7 +22,6 @@ export function createPropertyActions(target) {
     if (button && !button.hasAttribute('data-paint-react')) applyPropertyButton(button, patch);
     for (const listener of listeners) listener(id, state[id]);
   }
-
   function publish(commands) {
     for (const id of propertyActionIds) {
       const button = target.getElementById(id);
@@ -50,6 +46,5 @@ export function createPropertyActions(target) {
     };
     registerPaintPort(target, 'property-actions', port);
   }
-
   return { update, publish };
 }

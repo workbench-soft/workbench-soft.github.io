@@ -53,6 +53,11 @@
     "src/paint/engine/layer-command-port.ts",
     "src/paint/engine/layer-controls-port.ts",
     "src/paint/engine/viewport-command-port.ts",
-    "src/paint/engine/tool-palette-port.ts"
+    "src/paint/engine/tool-palette-port.ts",
+    "src/paint/engine/advanced-field-schema.ts",
+    "src/paint/engine/advanced-settings-port.ts",
+    "src/paint/engine/property-button-schema.ts",
+    "src/paint/engine/property-actions-port.ts",
+    "src/paint/engine/native-property-presentation.ts"
   ]
 }

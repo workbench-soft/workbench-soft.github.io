@@ -40,6 +40,10 @@ Inpaint form state, upscale settings, model inventory snapshots and bounded resu
 
 File/history commands and native bindings, layer rows and controls, tool palette and viewport publication now use strict canonical TypeScript and shared React-facing contracts. Generated standalone paths preserve native event ownership, subscription lifecycles, and stable row/thumbnail identities. Direct-import regressions and runtime parity cover the six modules. Native fallback remains until P19 is verified.
 
+## Typed advanced properties checkpoint (2026-12-08)
+
+Advanced field schemas and settings, property buttons and command publication, and native property presentation now use strict canonical TypeScript with shared contracts and generated standalone paths. Existing schema defaults, subscriptions, native-to-React event retirement and modifier hint identity are preserved. Direct regressions and runtime parity cover the five modules. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { initialPropertyButtons } from '../../../public/paint/modules/property-button-schema.js';
+import { initialPropertyButtons } from '../engine/property-button-schema.js';
 import { PaintProperties } from './PaintProperties';
 
 describe('Paint property button schema', () => {
