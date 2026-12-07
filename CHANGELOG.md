@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: highlight valid connection targets with checkmarks and precise-port
+  destinations with diamonds; synchronize the selected canvas part and inspector.
+
 - Kinetic: keyboard activation of Connect opens the precise connection controls
   and focuses part selection; mouse and touch keep direct scene authoring.
 

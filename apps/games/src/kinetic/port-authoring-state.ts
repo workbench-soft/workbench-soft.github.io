@@ -15,6 +15,7 @@ function validChoice(s: PortContext, choice: Choice | undefined, partId: string)
 
 export const selectedPort = (s: PortContext, partId = s.selected) => validChoice(s, choices.get(s), partId);
 export const sourcePort = (s: PortContext) => validChoice(s, sources.get(s), s.firstLink);
+export const portChoiceIdentity = (s: PortContext) => JSON.stringify(choices.get(s) ?? null);
 
 export function choosePort(s: PortContext, portId: string) {
   const part = s.design.parts.find((item) => item.id === s.selected);

@@ -39,8 +39,11 @@ and Inspector unless placement is armed. Click or tap the two compatible parts;
 Cancel returns to selection, including when editing is blocked. Keyboard
 activation opens Inspector → Connections and focuses the part picker, so the
 same connection can be created using native selections without the canvas.
-Connection validation and
-existing library and inspector controls are unchanged.
+After choosing a source, a check in a circle marks a part that can connect
+directly; a diamond marks a destination requiring a precise port choice.
+The notice explains these symbols and counts the distinct compatible parts.
+The clicked source also becomes the inspector selection. Connection validation
+and existing library and inspector controls are unchanged.
 Header invitations, saved-blueprint shortcuts and tutorial Show automatically
 open their containing groups and focus the requested control.
 
