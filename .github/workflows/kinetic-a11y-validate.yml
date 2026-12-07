@@ -26,6 +26,6 @@ jobs:
       - name: Check focused real-renderer suites
         run: mise x -- pnpm exec vitest run src/kinetic/part-library.a11y.test.tsx src/kinetic/library-controls.test.ts src/kinetic/placement-controls.test.ts src/kinetic/library-filters.a11y.test.tsx
       - name: Check types
-        run: mise x -- pnpm typecheck
+        run: timeout 180s mise x -- pnpm typecheck
       - name: Build production
-        run: mise run build
+        run: timeout 360s mise run build
