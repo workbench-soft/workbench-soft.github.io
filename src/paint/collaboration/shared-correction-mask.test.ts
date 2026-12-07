@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { correctionMaskPixels, encodeCorrectionMask } from '../engine/color-correction-mask';
 import { documentV2AssetId } from './document-v2-asset';
-import { restoreCorrectionMaskAsset, stageCorrectionMaskAsset, validateSharedCorrectionMask } from './shared-correction-mask';
+import {
+  restoreCorrectionMaskAsset,
+  stageCorrectionMaskAsset,
+  validateSharedCorrectionMask,
+} from './shared-correction-mask';
 
 const size = { width: 8, height: 6 };
 const bounds = { x: 2, y: 1, width: 2, height: 2 };
