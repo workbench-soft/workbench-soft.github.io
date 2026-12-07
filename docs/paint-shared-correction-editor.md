@@ -4,8 +4,8 @@ The [negotiated v3 session controller](paint-shared-correction-session.md)
 now has a trusted editor attachment adapter. It requires explicit
 consent, an authenticated session, an active caller assertion, and the
 registered editor's v3 capability. It restores the local project when
-the lease ends. Room creation, joining and recovery do not yet invoke
-this adapter in the production room UI.
+the lease ends. The [versioned room coordinator](paint-shared-correction-membership.md)
+invokes this adapter when the explicit client rollout gate is enabled.
 
 The layer and composition panels capture the current epoch, revision,
 target and editor lease. Their commits use the session's guarded
