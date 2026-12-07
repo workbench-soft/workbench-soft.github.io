@@ -16,6 +16,7 @@ export function CustomMissionViewer({ challenge, onClose }: { challenge: PlayerC
       </h3>
       <p>Viewer access · Read-only mission</p>
       <p>{level.description}</p>
+      {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
       <p>
         Delivery target: ({goal.x}, {goal.y}). Maximum {maxTicks / 60} seconds. Part budget: {level.budget}.
       </p>

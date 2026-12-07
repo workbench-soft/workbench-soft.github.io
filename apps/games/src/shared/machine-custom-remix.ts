@@ -1,0 +1,33 @@
+import { createCustomDraft } from './machine-custom-draft.ts';
+import type { PrivateMissionEditor } from './machine-custom-draft-import.ts';
+import { decodePlayerChallenge } from './machine-custom-player-import.ts';
+import { playerDesign } from './machine-custom-player-attempt.ts';
+import { isCustomRevisionId } from './machine-custom-revision-id.ts';
+import type { Part } from './machine.ts';
+
+// The source ID comes from the digest-checked editor link response.
+// The new reference comes exclusively from the recipient's construction.
+export function remixCustomMission(
+  input: unknown,
+  sourceRevisionId: string,
+  placed: readonly Part[],
+): PrivateMissionEditor {
+  if (!isCustomRevisionId(sourceRevisionId)) throw Error('Invalid source revision attribution.');
+  const challenge = decodePlayerChallenge(input);
+  if (!placed.length) throw Error('Build at least one part of your own before creating a remix.');
+  const design = playerDesign(challenge, placed);
+  const { level } = challenge;
+  const goal = level.goals[0];
+  const options = {
+    sourceRevisionId,
+    title: ('Remix: ' + level.title).slice(0, 80),
+    description: level.description,
+    hint: '',
+    targetId: goal.id,
+    lockedIds: level.parts.filter((part) => part.id !== goal.id).map((part) => part.id),
+    x: goal.x,
+    y: goal.y,
+  };
+  createCustomDraft(design, options);
+  return { design, options };
+}

@@ -1,4 +1,5 @@
 import { PARTS, WORLD, type Blueprint } from './machine.ts';
+import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { missionIssue } from './machine-mission-validation.ts';
@@ -6,6 +7,7 @@ import type { Inventory } from './machine-level-types.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 
 export type CustomDraftOptions = {
+  sourceRevisionId?: string;
   title: string;
   description: string;
   hint: string;
@@ -14,7 +16,7 @@ export type CustomDraftOptions = {
   x: number;
   y: number;
 };
-export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private' };
+export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private'; sourceRevisionId?: string };
 
 export function customMissionText(value: string, limit: number, required = true) {
   const text = value.trim();
@@ -29,6 +31,8 @@ export function customMissionText(value: string, limit: number, required = true)
 // First draft format supports connection-free delivery puzzles.
 // Never mutate a live room or infer a published mission identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
+  if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
+    throw Error('Invalid source revision attribution.');
   if (!isBlueprint(design) || design.links.length)
     throw Error('Use a valid workshop without connections for this draft format.');
   if (design.parts.some(hasMechanicalSettings)) throw Error('Use default mechanical settings for this mission.');
@@ -59,6 +63,7 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   const draft: PrivateMissionDraft = {
     schemaVersion: 1,
     visibility: 'private',
+    ...(options.sourceRevisionId ? { sourceRevisionId: options.sourceRevisionId } : {}),
     level: {
       title: customMissionText(options.title, 80),
       description: customMissionText(options.description, 400),

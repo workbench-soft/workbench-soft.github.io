@@ -3,6 +3,7 @@ import { customShareCode } from '../../kinetic/custom-share-address.ts';
 import { customShareClient, type CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import { CustomMissionViewer } from './CustomMissionViewer.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+import { CustomSharedEditor } from './CustomSharedEditor.tsx';
 
 export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
   const api = useRef(client ?? customShareClient()).current;
@@ -45,6 +46,14 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
       }
     }
   }
+  if (session?.mode === 'editor')
+    return (
+      <CustomSharedEditor
+        challenge={session.challenge}
+        revisionId={session.revisionId}
+        onClose={() => setSession(undefined)}
+      />
+    );
   if (session)
     return session.mode === 'viewer' ? (
       <CustomMissionViewer challenge={session.challenge} onClose={() => setSession(undefined)} />

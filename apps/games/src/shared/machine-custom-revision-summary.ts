@@ -1,10 +1,11 @@
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
 import { customMissionText } from './machine-custom-draft.ts';
 import { LIMIT } from './machine.ts';
+import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 
 export const CUSTOM_REVISION_LIMIT = 32;
 export type CustomRevisionSummary = { revisionId: string; title: string; description: string; budget: number };
-export const isCustomRevisionId = (id: unknown): id is string => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id);
+export { isCustomRevisionId } from './machine-custom-revision-id.ts';
 
 function decodeSummary(value: unknown): CustomRevisionSummary {
   if (
