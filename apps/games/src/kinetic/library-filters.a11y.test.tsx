@@ -11,30 +11,33 @@ afterEach(() => {
   root.remove();
 });
 
-function auditScope(scope: LibraryScope) {
-  describe('Library filters in ' + scope + ' scope', () => {
-    beforeEach(() => {
-      document.body.append(root);
-      render(
-        <LibraryFiltersView
-          filter={defaultLibraryFilter}
-          scope={scope}
-          hasUnavailable={true}
-          hasBasics={true}
-          onFilter={() => {}}
-          onScope={() => {}}
-          expanded={false}
-          setExpanded={() => {}}
-        />,
-        root,
-      );
-    });
-
-    it('is accessible', async () => {
-      await expect(document.body).toBeAccessible();
-    });
-  });
+function renderScope(scope: LibraryScope) {
+  document.body.append(root);
+  render(
+    <LibraryFiltersView
+      filter={defaultLibraryFilter}
+      scope={scope}
+      hasUnavailable={true}
+      hasBasics={true}
+      onFilter={() => {}}
+      onScope={() => {}}
+      expanded={false}
+      setExpanded={() => {}}
+    />,
+    root,
+  );
 }
 
-auditScope('all');
-auditScope('basics');
+describe('Library filters in all scope', () => {
+  beforeEach(() => renderScope('all'));
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Library filters in basics scope', () => {
+  beforeEach(() => renderScope('basics'));
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
