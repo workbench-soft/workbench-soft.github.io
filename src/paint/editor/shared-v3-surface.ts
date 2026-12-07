@@ -1,7 +1,5 @@
 import type { CorrectionProjection } from '../collaboration/document-v3-projection';
-import { prepareSharedV3Surface } from '../engine/shared-editor-surface-v3.js';
-import { validateCorrectionStack } from '../engine/color-correction-stack.js';
-import { validateCompositionStack } from '../engine/color-correction-composition-stack.js';
+import { loadV3Editor, currentV3Editor } from './shared-v3-editor-loader.js';
 import { loadCorrectionRenderer } from './color-correction-renderer.js';
 import { newLayer } from './document-capture.js';
 import { model } from './state-model.js';
@@ -15,32 +13,15 @@ export async function prepareSharedV3EditorSurface(
   previous: CorrectionProjection | undefined,
   assertCurrent: () => void,
 ): Promise<DocumentSnapshot> {
+  await loadV3Editor();
   const document = projection.document;
-  // The renderer is lazy loaded, including for the initial shared document.
   if (document.compositionCorrection || document.layers.some((layer) => layer.colorCorrection))
     await loadCorrectionRenderer();
   assertCurrent();
-  if (previous?.raster === projection.raster) {
-    const layers = new Map(model.layers.map((layer) => [layer.layerKey, layer]));
-    return {
-      width: document.width,
-      height: document.height,
-      revision: Symbol(),
-      activeId: model.activeId,
-      compositionCorrection: document.compositionCorrection
-        ? validateCompositionStack(document.compositionCorrection, document)
-        : undefined,
-      layers: document.layers.map((layer) => {
-        const current = layers.get(layer.id);
-        if (!current) throw new Error('The shared raster surface changed.');
-        return {
-          ...current,
-          colorCorrection: layer.colorCorrection ? validateCorrectionStack(layer.colorCorrection, document) : undefined,
-        };
-      }),
-    };
-  }
-  return prepareSharedV3Surface(document, newLayer, recovery.blendModes, {
+  const editor = currentV3Editor();
+  if (previous?.raster === projection.raster)
+    return editor.projectV3CorrectionMetadata(document, model.layers, model.activeId);
+  return editor.prepareSharedV3Surface(document, newLayer, recovery.blendModes, {
     makeCanvas,
     rasterTransforms: surfaces.rasterTransforms,
   });
