@@ -42,6 +42,7 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
           >
             <option value="player">Player — build and test locally</option>
             <option value="viewer">Viewer — inspect only</option>
+            <option value="editor">Editor — create a private remix</option>
           </select>
         </label>
         <div class="campaign-actions">

@@ -176,3 +176,20 @@ solution-free challenge. Viewer mode controls this application's experience;
 it cannot prevent recipients from independently copying information they can
 read. Editor mode and attributed remixing are not enabled yet. All sharing
 remains behind the existing disabled release flags.
+
+### Editor access and private remixes
+
+Choose **Editor — create a private remix** to grant a separate seven-day link.
+Like player access, it exposes only the solution-free challenge. The recipient
+builds their own construction, then chooses **Create private remix draft** to
+edit the title, description, hint, destination and locked starting parts. The
+new reference contains only the recipient's added parts; no original private
+reference or hint is copied. Export the draft and independently solve the new
+player challenge before submitting it for verification. The original revision
+is immutable. A source revision ID is preserved in the private draft, player
+challenge and resulting content digest. This is a source attribution claim,
+not cryptographic proof of authorship or permission for independently imported
+files; the editor link supplies the exact digest-checked parent ID. A recipient
+can edit only their local copy, never the original owner's published revision.
+All remote sharing and publication remain gated. Community moderation and
+broader sandbox authoring remain pending.

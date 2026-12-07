@@ -9,9 +9,14 @@ import { CustomPlayerPartList } from './CustomPlayerPartList.tsx';
 import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
 
-type Props = { challenge: PlayerChallenge; initial?: Part[]; onClose: () => void };
+type Props = {
+  challenge: PlayerChallenge;
+  initial?: Part[];
+  onClose: () => void;
+  onRemix?: (placed: readonly Part[]) => void;
+};
 
-export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
+export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Props) {
   const { placed, message, busy, place, change, run, cancel, recovery } = useCustomPlayer(challenge, initial);
   const [editing, setEditing] = useState<Part>();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,6 +28,7 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
         {challenge.level.title}
       </h3>
       <p>{challenge.level.description}</p>
+      {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
       <p>
         Deliver {PARTS[challenge.level.parts.find((p) => p.id === goal.id)!.kind].name} to ({goal.x}, {goal.y}). Maximum{' '}
         {challenge.maxTicks / 60} seconds. Parts used: {placed.length} / {challenge.level.budget}.
@@ -66,6 +72,15 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
           </button>
         )}
         <CustomPlayerSave challenge={challenge} placed={placed} disabled={busy} />
+        {onRemix && (
+          <button
+            type="button"
+            disabled={busy || !placed.length || recovery.state.kind === 'saving'}
+            onClick={() => onRemix(placed)}
+          >
+            Create private remix draft
+          </button>
+        )}
         <button type="button" disabled={recovery.state.kind === 'saving'} onClick={onClose}>
           {recovery.state.kind === 'failed' ? 'Close and discard unsaved changes' : 'Close player attempt'}
         </button>

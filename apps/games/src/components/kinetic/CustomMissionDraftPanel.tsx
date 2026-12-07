@@ -16,6 +16,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
       <h3 ref={heading} tabIndex={-1}>
         Private mission draft
       </h3>
+      {options.sourceRevisionId && <p>Remix source revision: {options.sourceRevisionId}</p>}
       <p>Captured workshop: {design.parts.length} parts. Export is private and does not publish a level.</p>
       <fieldset disabled={busy}>
         <legend>Delivery mission rules</legend>

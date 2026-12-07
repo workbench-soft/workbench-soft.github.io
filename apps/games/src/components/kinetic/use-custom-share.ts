@@ -40,12 +40,12 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
     setMessage(revoke ? 'Revoking access…' : 'Generating ' + mode + ' link…');
     try {
       if (revoke) {
-        if (mode === 'viewer') await api.revoke(profileId, revision, controller.signal, mode);
+        if (mode !== 'player') await api.revoke(profileId, revision, controller.signal, mode);
         else await api.revoke(profileId, revision, controller.signal);
         if (!controller.signal.aborted) setMessage('Link revoked. Previously downloaded copies remain.');
       } else {
         const result =
-          mode === 'viewer'
+          mode !== 'player'
             ? await api.issue(profileId, revision, controller.signal, mode)
             : await api.issue(profileId, revision, controller.signal);
         if (controller.signal.aborted) return;
