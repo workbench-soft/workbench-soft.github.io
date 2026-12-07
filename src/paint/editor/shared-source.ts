@@ -28,10 +28,10 @@ export function initializeSharedSource() {
         height: surfaces.image.height,
         layers: model.layers.length,
         ...sharedSourceSummary(documentState(), surfaces.rasterTransforms),
-        ...(hasLayerCorrection(model.layers) ? { reason: 'unsupported' as const } : {}),
+        ...(model.compositionCorrection || hasLayerCorrection(model.layers) ? { reason: 'unsupported' as const } : {}),
       }),
       capture() {
-        if (hasLayerCorrection(model.layers)) throw new Error('Cannot share corrected layers.');
+        if (model.compositionCorrection || hasLayerCorrection(model.layers)) throw new Error('Cannot share color corrections.');
         return captureSharedSource(documentState(), surfaces.rasterTransforms);
       },
       captureCurrent() {
