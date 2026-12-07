@@ -2,7 +2,6 @@ import { SharedRoomFailure } from './room-api';
 import { readV3MembershipInfo, requireV3Membership } from './room-v3-membership-info';
 import { initializeV3Membership } from './room-v3-initialize';
 import { membershipStorage, type V3MembershipContext } from './room-v3-membership-context';
-import type { V3Membership } from './room-v3-membership-types';
 
 export async function resumeV3Membership(context: V3MembershipContext, id: string) {
   context.assertActive();
