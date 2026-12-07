@@ -13,6 +13,7 @@ export type SharedEditorBindingPorts<Local, Prepared> = {
     previous: CorrectionProjection | undefined,
     assertCurrent: () => void,
   ) => Promise<Prepared>;
+  loadV3Attachment?: () => Promise<typeof import('./shared-editor-attachment-v3.js').createV3EditorAttachment>;
   capture: () => Local;
   enter: (document: Prepared) => void;
   restore: (local: Local) => void;
