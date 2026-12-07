@@ -12,7 +12,7 @@ import { renderDocument } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { renderOverlay } from './selection-preview.js';
 import { fit } from './viewport-navigation.js';
-import { trimHistory } from '../../../public/paint/modules/history-budget.js';
+import { trimHistory } from '../engine/history-budget.js';
 import { resetDocument, resizeDocumentSurfaces } from '../engine/document-lifecycle.js';
 import type { DocumentSnapshot } from './types.js';
 import type { DocumentV2Edit } from '../collaboration/document-v2-editor-types';

@@ -15,6 +15,7 @@
     "src/paint/editor/**/*.ts",
     "src/paint/engine/upscale-*.ts",
     "src/paint/engine/neural-upscale*.ts",
-    "src/paint/engine/inpaint-*.ts"
+    "src/paint/engine/inpaint-*.ts",
+    "src/paint/engine/equal-gap.ts"
   ]
 }

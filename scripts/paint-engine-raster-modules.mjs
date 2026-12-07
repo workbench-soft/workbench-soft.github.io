@@ -7,6 +7,8 @@ export const rasterModules = [
   'raster-transform',
   'dirty-region',
   'pixel-blending',
+  'flood-fill',
+  'paint-fill',
   'pixel-bounds',
   'import-geometry',
   'export-image',

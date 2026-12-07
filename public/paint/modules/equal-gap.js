@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/equal-gap.ts. Do not edit directly.
 export function equalGap(bounds, objects, axis, tolerance) {
   const length = axis === 'x' ? 'w' : 'h';
   const other = axis === 'x' ? 'y' : 'x';
