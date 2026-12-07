@@ -48,8 +48,9 @@ multi-browser acceptance.
 
 ## Remaining release gates
 
-Combine raster and correction history and synchronized raster tools; complete
-presence, generation transitions and conflict presentation. Automatic
+[Transient presence](paint-shared-correction-presence.md) reuses the authenticated
+room channel. Combine raster and correction history and synchronized raster tools;
+complete stroke previews, generation transitions and conflict presentation. Automatic
 startup recovery remains on the legacy path; v3 recovery is explicit.
 Test independent browsers and physical devices against the live service.
 Do not enable production reservations until those gates pass.

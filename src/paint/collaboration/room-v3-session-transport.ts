@@ -55,9 +55,11 @@ export function createV3SessionTransport(
           await receive(message, assertConnection);
           assertConnection();
           if (message.type === 'state') {
-            presence.replace(state.current().state.participants);
+            // The state envelope has been admitted. Validate coordinates against
+            // the actual canvas, not the provisional pre-decode dimensions.
+            presence.replace(message.participants);
             ready = true;
-            presence.republish();
+            if (presence.awareness.getStates().has(0)) presence.republish();
           }
         },
         failed(error, code) {

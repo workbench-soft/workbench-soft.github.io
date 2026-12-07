@@ -41,8 +41,9 @@ Generated bundle equality and the optional module boundary are tested.
 
 ## Remaining release gates
 
-Expose corrected local artwork through the sharing-source UI, integrate
-raster writes and combined history, reconnection/offline conflict presentation,
-presence and generation transitions. Verify real independent browsers
+[Corrected artwork sharing](paint-shared-correction-source.md) and
+[transient presence](paint-shared-correction-presence.md) have separate implementation slices.
+Integrate raster writes and combined history, reconnection/offline conflict presentation,
+full stroke presence and generation transitions. Verify real independent browsers
 and physical-device acceptance against the live Worker before enabling
 production v3 reservations. The service flag remains disabled.
