@@ -44,3 +44,11 @@ persistence, asset resolution, conflict recovery, editor Undo/Redo
 controls, combined raster/correction history and generation handling.
 This local correction history does not constitute a complete live
 multiplayer Undo/Redo acceptance run.
+
+## Verification checkpoint
+
+[Branch CI 47790410559](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47790410559)
+passed 57 tests across 20 suites, Astro type checking, changed-file lint
+and formatting, and the 100-line source limit. All changed source and test
+modules are at most 87 physical lines. The temporary verification workflow
+was removed before merge.
