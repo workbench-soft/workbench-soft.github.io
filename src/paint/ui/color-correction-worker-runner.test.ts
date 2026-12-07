@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 import { createColorWorkerRunner } from './color-correction-worker-runner';
 
 function fixture() {
@@ -10,7 +11,7 @@ function fixture() {
     postMessage: vi.fn(),
     terminate: vi.fn(),
   } as unknown as Worker;
-  const calculate = vi.fn((_source: typeof source, view: number) => view * 2);
+  const calculate = vi.fn((_source: ColorScopeInput, view: number) => view * 2);
   const deliver = vi.fn();
   const runner = createColorWorkerRunner(
     source,
