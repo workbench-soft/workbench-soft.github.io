@@ -1,0 +1,45 @@
+name: Paint composition branch verification
+
+on:
+  push:
+    branches: ['paint/p25-live-composition-projects']
+    paths: ['.github/workflows/paint-composition-branch-build.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - name: Format authored changes and build with pinned toolchain
+        run: |
+          mapfile -t paths < <(git diff --name-only 1ae7beef1d318775e10505eabaeec9adc2a43f0c HEAD -- src/paint scripts docs/paint-composition-correction.md)
+          mise x -- pnpm exec oxfmt "${paths[@]}"
+          mise x -- pnpm paint:engine
+      - name: Emit exact changed public source and generated assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const paths = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n');
+          for (const path of paths) {
+            if (!/^(src\/paint\/|scripts\/|public\/paint\/|docs\/paint-composition-correction\.md$)/.test(path)) continue;
+            const data = readFileSync(path);
+            const sha = execFileSync('git', ['hash-object', path], { encoding: 'utf8' }).trim();
+            const encoded = data.toString('base64');
+            const chunks = encoded.match(/.{1,3000}/g) || [];
+            console.log('PAINT_FILE ' + path + ' ' + sha + ' ' + chunks.length);
+            chunks.forEach((part, i) => console.log('PAINT_CHUNK ' + path + ' ' + i + ' ' + part));
+          }
+          NODE
+      - name: Check editor types
+        run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+      - name: Run correction and bundle tests
+        run: mise x -- pnpm exec vitest run src/paint/color-correction src/paint/engine-bundle.test.ts src/paint/module-engine-architecture.test.ts
