@@ -1,7 +1,6 @@
-// Estimate local background and snap a click in a letter's gap to nearby ink.
+// Generated from src/paint/engine/smart-ink.ts. Do not edit directly.
 const distance = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
 const colorAt = (rgba, i) => [rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2], rgba[i * 4 + 3]];
-
 export function findInk(rgba, w, h, x, y) {
   const radius = Math.max(6, Math.min(32, Math.round(Math.min(w, h) * 0.04)));
   const bins = new Map();
@@ -37,7 +36,6 @@ export function findInk(rgba, w, h, x, y) {
   }
   return ink ? { ink, bg, radius } : null;
 }
-
 export function inkMask(rgba, w, h, ink, bg) {
   const bits = new Uint8Array(w * h);
   const separation = distance(ink, bg);
