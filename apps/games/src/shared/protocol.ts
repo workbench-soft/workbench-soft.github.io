@@ -1,32 +1,10 @@
 import type { Action, Op } from './canvas.ts';
+import type { Lang } from './langs.ts';
+import type { Settings } from './settings.ts';
 
-/** The languages of the game screens and the word lists. */
-export const LANGS = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'] as const;
-export type Lang = (typeof LANGS)[number];
-/** The static pages come in English and Russian only. */
-export type SiteLang = 'en' | 'ru';
-export const LANG_NAMES: Record<Lang, string> = {
-  en: 'English',
-  ru: 'Русский',
-  de: 'Deutsch',
-  fr: 'Français',
-  es: 'Español',
-  zh: '中文',
-  ja: '日本語',
-  ko: '한국어',
-  nb: 'Norsk',
-};
-export const isLang = (v: unknown): v is Lang => LANGS.includes(v as Lang);
-/** The page language for a game language: Russian stays, the rest read the English pages. */
-export const siteLang = (lang: Lang): SiteLang => (lang === 'ru' ? 'ru' : 'en');
-export type Mode = 'guess' | 'telephone' | 'duel';
-export type Speed = 'fast' | 'normal' | 'slow';
-/** How hard the words of guess the drawing are. */
-export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
-export type Difficulty = (typeof DIFFICULTIES)[number];
-/** Word languages of the shared pool. Medium and hard take it, the others keep the hand made lists. */
-export const LEVEL_LANGS: readonly Lang[] = ['en', 'ru'];
-export const isDifficulty = (v: unknown): v is Difficulty => DIFFICULTIES.includes(v as Difficulty);
+export * from './langs.ts';
+export * from './settings.ts';
+
 export type Phase = 'lobby' | 'choosing' | 'drawing' | 'turnEnd' | 'gameEnd' | 'tele' | 'album' | 'duel';
 export type TeleKind = 'write' | 'draw' | 'describe';
 export type Team = 'red' | 'blue';
@@ -52,37 +30,6 @@ export const MAX_CHAT = 100;
 export const MAX_PHRASE = 80;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
-
-export type Settings = {
-  mode: Mode;
-  rounds: number;
-  drawTime: number;
-  wordLang: Lang;
-  hints: boolean;
-  customWords: string;
-  customOnly: boolean;
-  speed: Speed;
-  /** Kids mode: picture words, tap guesses, longer turns, no letter hints. */
-  kids: boolean;
-  /** Easy takes the hand made lists. Medium and hard take the shared word pool in English and Russian. */
-  difficulty: Difficulty;
-};
-
-export const DEFAULT_SETTINGS: Settings = {
-  mode: 'guess',
-  rounds: 3,
-  drawTime: 80,
-  wordLang: 'en',
-  hints: true,
-  customWords: '',
-  customOnly: false,
-  speed: 'normal',
-  kids: false,
-  difficulty: 'medium',
-};
-
-export const ROUND_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10];
-export const DRAW_TIME_OPTIONS = [30, 45, 60, 80, 100, 120, 150, 180];
 
 export type PlayerView = {
   id: string;

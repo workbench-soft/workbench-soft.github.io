@@ -42,7 +42,9 @@ describe('Player challenge entry', () => {
     expect(document.querySelector('svg')?.getAttribute('role')).toBe('img');
     expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
     await expect(document.body).toBeAccessible();
-    const close = [...document.querySelectorAll('button')].find((button) => button.textContent?.includes('Close and discard'));
+    const close = [...document.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Close and discard'),
+    );
     close?.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));
   });

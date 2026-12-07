@@ -26,7 +26,9 @@ export function LibraryFiltersView(props: ViewProps) {
         value={filter.query}
         onInput={(event) => onFilter({ ...filter, query: event.currentTarget.value })}
       />
-      <p id="parts-search-help" hidden={props.compactOptions}>Try “wood”, “cog” or “lift”. Size is shown in scene pixels.</p>
+      <p id="parts-search-help" hidden={props.compactOptions}>
+        Try “wood”, “cog” or “lift”. Size is shown in scene pixels.
+      </p>
       <details
         id="library-options"
         class="library-options"

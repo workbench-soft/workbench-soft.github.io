@@ -18,7 +18,13 @@ function inventoryOf(value: unknown, budget: number): Inventory {
   const inventory: Inventory = {};
   let total = 0;
   for (const [kind, count] of Object.entries(value)) {
-    if (!Object.hasOwn(PARTS, kind) || typeof count !== 'number' || !Number.isInteger(count) || count < 1 || count > budget)
+    if (
+      !Object.hasOwn(PARTS, kind) ||
+      typeof count !== 'number' ||
+      !Number.isInteger(count) ||
+      count < 1 ||
+      count > budget
+    )
       invalid();
     inventory[kind as Kind] = count;
     total += count;

@@ -63,7 +63,8 @@
     scroll-padding-top: 48px;
   }
   .inspector-body:not(:has(.inspector-group[open] ~ .inspector-group[open] ~ .inspector-group[open]))
-    > .inspector-group[open] > summary {
+    > .inspector-group[open]
+    > summary {
     position: sticky;
     top: 0;
     z-index: 1;

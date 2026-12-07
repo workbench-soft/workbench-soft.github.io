@@ -14,7 +14,12 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
       aria-label="Construction preview with starting parts, added parts and delivery target"
       width="100%"
       height="180"
-      viewBox={[bounds.left - 16, bounds.top - 16, bounds.right - bounds.left + 32, bounds.bottom - bounds.top + 32].join(' ')}
+      viewBox={[
+        bounds.left - 16,
+        bounds.top - 16,
+        bounds.right - bounds.left + 32,
+        bounds.bottom - bounds.top + 32,
+      ].join(' ')}
       style={{ display: 'block', border: '1px solid currentColor', borderRadius: '8px' }}
     >
       <rect
@@ -31,7 +36,10 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
         const spec = PARTS[part.kind];
         const locked = part.id.startsWith('challenge-');
         return (
-          <g key={part.id} transform={'translate(' + part.x + ' ' + part.y + ') rotate(' + (part.a * 180) / Math.PI + ')'}>
+          <g
+            key={part.id}
+            transform={'translate(' + part.x + ' ' + part.y + ') rotate(' + (part.a * 180) / Math.PI + ')'}
+          >
             {spec.round ? (
               <ellipse rx={spec.w / 2} ry={spec.h / 2} fill={spec.color} />
             ) : (
