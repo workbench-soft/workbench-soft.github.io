@@ -27,7 +27,7 @@ describe('Kinetic personal credit import', () => {
       const decoded = decodePersonalCredit({ ...credits, sharedCompleted: [-19, 3, 4] }, actor);
       expect(decoded.sharedCompleted).toEqual([-19, 3, 4]);
       await db.importCredits(decoded);
-      expect((await db.list()).map((entry) => entry.level).sort()).toEqual([-19, 3]);
+      expect((await db.list()).map((entry) => entry.level).toSorted((a, b) => a - b)).toEqual([-19, 3]);
     } finally {
       db.close();
     }
