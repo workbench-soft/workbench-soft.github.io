@@ -70,3 +70,19 @@
     border-color: ButtonText;
   }
 }
+
+/* Before filtering, the inventory summary already gives the useful count. */
+.library-results-quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+@container panel (max-width: 420px) {
+  .mission-parts .part svg {
+    max-height: 56px;
+  }
+}

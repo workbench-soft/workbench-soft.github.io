@@ -99,3 +99,11 @@ See [W07 U02 library discovery](kinetic-library-discovery.md) for metadata
 provenance, defaults, performance methodology and acceptance requirements.
 See [placement preview](kinetic-placement-preview.md) for placement input,
 confirmation, cancellation and angle behavior.
+
+### Task stock first
+
+The task inventory summary and illustrated part tiles take priority over
+catalogue metadata. The redundant unfiltered result count is announced
+without taking visible space; filtered results and empty-state messages
+remain visible. On narrow panels the preview height is reduced without
+removing the part name, stock count or dimensions.
