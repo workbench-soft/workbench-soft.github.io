@@ -15,8 +15,7 @@ export type RoomV3CorrectionDraft = RoomV3DraftIdentity & {
 };
 
 export function roomV3DraftKey(identity: RoomV3DraftIdentity) {
-  if (!/^[a-f0-9]{32}$/.test(identity.room) || !roomUuid.test(identity.memberId))
-    throw new SharedRoomFailure('access');
+  if (!/^[a-f0-9]{32}$/.test(identity.room) || !roomUuid.test(identity.memberId)) throw new SharedRoomFailure('access');
   return JSON.stringify([identity.origin, identity.room, identity.memberId]);
 }
 
@@ -25,19 +24,30 @@ export function roomV3DraftKey(identity: RoomV3DraftIdentity) {
 export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
   const value = roomObject(raw);
   roomKeys(value, ['version', 'origin', 'room', 'memberId', 'base', 'commit']);
-  if (value.version !== 1 || value.origin !== identity.origin ||
-    value.room !== identity.room || value.memberId !== identity.memberId)
+  if (
+    value.version !== 1 ||
+    value.origin !== identity.origin ||
+    value.room !== identity.room ||
+    value.memberId !== identity.memberId
+  )
     throw new SharedRoomFailure('access');
   roomV3DraftKey(identity);
   const commit = roomObject(value.commit);
   roomKeys(commit, ['v', 'type', 'id', 'epoch', 'expectedRevision', 'update']);
   if (
-    commit.v !== 1 || commit.type !== 'commit' || typeof commit.id !== 'string' || !roomUuid.test(commit.id) ||
-    !Number.isSafeInteger(commit.epoch) || (commit.epoch as number) < 1 ||
-    !Number.isSafeInteger(commit.expectedRevision) || (commit.expectedRevision as number) < 1
-  ) throw new SharedRoomFailure('operation');
+    commit.v !== 1 ||
+    commit.type !== 'commit' ||
+    typeof commit.id !== 'string' ||
+    !roomUuid.test(commit.id) ||
+    !Number.isSafeInteger(commit.epoch) ||
+    (commit.epoch as number) < 1 ||
+    !Number.isSafeInteger(commit.expectedRevision) ||
+    (commit.expectedRevision as number) < 1
+  )
+    throw new SharedRoomFailure('operation');
   const draft = structuredClone(value) as RoomV3CorrectionDraft;
-  const before = new Y.Doc(), after = new Y.Doc();
+  const before = new Y.Doc(),
+    after = new Y.Doc();
   try {
     const base = decodeRoomBytes(draft.base, limits.documentBytes);
     Y.applyUpdate(before, base);
@@ -45,9 +55,16 @@ export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
     Y.applyUpdate(after, decodeRoomBytes(draft.commit.update, limits.updateBytes));
     const previous = readDocumentV3(before);
     const next = readDocumentV3(after);
-    const edit = validateDocumentV3CorrectionTransition(before, after, {
-      memberId: identity.memberId, role: 'editor', revision: draft.commit.expectedRevision,
-    }, draft.commit.expectedRevision);
+    const edit = validateDocumentV3CorrectionTransition(
+      before,
+      after,
+      {
+        memberId: identity.memberId,
+        role: 'editor',
+        revision: draft.commit.expectedRevision,
+      },
+      draft.commit.expectedRevision,
+    );
     if (previous.raster.epoch !== draft.commit.epoch || !edit || edit.entry.id !== draft.commit.id)
       throw new SharedRoomFailure('operation');
     return { draft, assets: newCorrectionAssets(next.assets, previous.assets), edit };
