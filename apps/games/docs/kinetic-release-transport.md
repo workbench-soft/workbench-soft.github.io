@@ -59,3 +59,8 @@ both stateless and Durable Object execution. The initial metadata-only
 classifier did not identify the exception. The expanded classifier examines
 bounded structured exception/message fields as well, still emitting only
 fixed categories. The original failure remains unresolved.
+
+Suspected service quota exhaustion: new standalone live room probes now
+require an explicit manual dispatch with `probe_live` enabled. The historical
+incident query remains read-only. Do not rerun live capacity checks during
+a quota incident; the mandatory Games release gate remains unchanged.
