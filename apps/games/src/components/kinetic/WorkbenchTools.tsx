@@ -38,8 +38,13 @@ export function WorkbenchTools({ model, onAction }: Props) {
       <button id="zoom-out" aria-label="Zoom out" onClick={() => onAction('zoom-out')}>
         −
       </button>
-      <button id="zoom-reset" aria-label="Fit view" onClick={() => onAction('zoom-reset')}>
-        Fit
+      <button
+        id="zoom-reset"
+        aria-label="Fit all — show entire mechanism"
+        title="Show entire mechanism"
+        onClick={() => onAction('zoom-reset')}
+      >
+        Fit all
       </button>
       <button id="zoom-in" aria-label="Zoom in" onClick={() => onAction('zoom-in')}>
         +

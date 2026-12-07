@@ -1,17 +1,18 @@
-.inspector-build > h3 {
-  margin: 0 0 8px;
-  color: #edf1f7;
-  font-size: 15px;
-  letter-spacing: -0.015em;
+.inspector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
 }
-.inspector-build > #save-status-panel {
-  margin-bottom: 12px;
+.inspector-body > #save-status-panel {
+  flex: none;
   font-size: 12px;
   line-height: 1.5;
 }
 .inspector-group {
+  flex: none;
   min-width: 0;
-  margin: 10px 0;
+  margin: 0;
   border: 1px solid #61768a;
   border-radius: 8px;
   background: #182532;
@@ -19,20 +20,30 @@
 .inspector-group > summary {
   box-sizing: border-box;
   min-height: 44px;
-  padding: 12px 10px;
+  padding: 10px;
   color: #e3ecf5;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   line-height: 1.5;
+  background: #263544;
+  border-radius: 7px;
+  list-style-position: inside;
+}
+.inspector-group > summary:hover {
+  background: #314356;
 }
 .inspector-group > summary:focus-visible {
   outline: 2px solid #a9f3ba;
   outline-offset: -2px;
-  border-radius: 7px;
+}
+.inspector-group[open] {
+  border-color: #83b5a0;
 }
 .inspector-group[open] > summary {
-  border-bottom: 1px solid #405369;
+  border-bottom: 1px solid #61768a;
+  border-radius: 7px 7px 0 0;
+  color: #c6fbd1;
 }
 .inspector-group-body {
   min-width: 0;
@@ -40,6 +51,23 @@
 }
 .inspector-simple #place-panel .placement-panel[data-preview-state='idle'] {
   display: none;
+}
+/* Keep section headings on screen during normal desktop editing.
+   Many expanded sections or short screens retain natural scrolling. */
+@container studio (min-width: 851px) and (min-height: 580px) {
+  .inspector-body:not(:has(.inspector-group[open] ~ .inspector-group[open] ~ .inspector-group[open]))
+    > .inspector-group[open] {
+    flex: 1 1 0;
+    min-height: 132px;
+    overflow: auto;
+    scroll-padding-top: 48px;
+  }
+  .inspector-body:not(:has(.inspector-group[open] ~ .inspector-group[open] ~ .inspector-group[open]))
+    > .inspector-group[open] > summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
 }
 @media (forced-colors: active) {
   .inspector-group,

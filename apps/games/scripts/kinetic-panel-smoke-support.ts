@@ -4,11 +4,19 @@ import type { Locator, Page } from 'playwright';
 export type PanelName = 'library' | 'inspector';
 export const panelNames: PanelName[] = ['library', 'inspector'];
 
-export async function openPanel(page: Page, name: PanelName) {
+export async function openPanel(page: Page, name: PanelName, expandTools = true) {
   const toggle = page.locator('#toggle-' + name);
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   await page.locator('#' + name + '-panel .panel-body').waitFor({ state: 'visible' });
+  if (name === 'inspector' && expandTools) await expandInspectorTools(page);
+}
+
+// Existing editor scenarios exercise all tool bodies; startup tests opt out.
+export async function expandInspectorTools(page: Page) {
+  await page.locator('.inspector-group').evaluateAll((nodes) => {
+    for (const node of nodes) (node as HTMLDetailsElement).open = true;
+  });
 }
 
 export async function closePanels(page: Page) {

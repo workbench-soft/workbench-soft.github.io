@@ -11,6 +11,7 @@ import { setRenderQuality } from './quality-control.ts';
 import type { RenderQuality } from './scene-quality.ts';
 import { fit, resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
+import { fitWorkbench } from './fit-workbench.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -20,8 +21,7 @@ function viewAction(s: EditorState, action: ViewAction) {
   else if (action === 'zoom-in') zoom(s, 1.25);
   else if (action === 'zoom-out') zoom(s, 0.8);
   else if (action === 'zoom-reset' || action === 'fit-selection') {
-    if (fit(s, action === 'fit-selection'))
-      updateFeedback('notice', 'Scene centered at minimum zoom. Pan to inspect distant parts.');
+    fitWorkbench(s, action === 'fit-selection');
   } else if (action === 'reset-view') resetView(s);
   else if (action.startsWith('quality-')) {
     setRenderQuality(s, action.slice(8) as RenderQuality);
@@ -50,7 +50,9 @@ export function updateToolbar(s: EditorState) {
       active: model.link,
       enabled: model.canLink,
       onSelect: () => {
-        if (toolbarModel(s).canLink) setTool(s, 'link');
+        if (!toolbarModel(s).canLink) return;
+        setTool(s, 'link');
+        fitWorkbench(s, false, true);
       },
     }),
     el('link-tool-panel'),

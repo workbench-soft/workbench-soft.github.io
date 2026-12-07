@@ -6,18 +6,18 @@ import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 
-export async function inspectorDefaults(page: Page, simple: boolean) {
-  await openPanel(page, 'inspector');
+export async function inspectorDefaults(page: Page) {
+  await openPanel(page, 'inspector', false);
   const groups = page.locator('.inspector-group');
-  assert.equal(await groups.count(), 5);
+  assert.equal(await groups.count(), 6);
   const open = await groups.evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open));
-  assert.deepEqual(open, Array(5).fill(!simple));
+  assert.deepEqual(open, [true, false, false, false, false, false]);
   assert.equal(await page.locator('#save-status').isVisible(), true);
   assert.equal(await page.locator('#part-picker').isVisible(), true);
 }
 
 export async function starterInspectorSmoke(page: Page, watch: HistoryWatch) {
-  await inspectorDefaults(page, true);
+  await inspectorDefaults(page);
   const ramp = historyState(watch).design.parts.find((part) => part.kind === 'ramp');
   assert.ok(ramp);
   assert.equal(await page.locator('#part-picker').inputValue(), ramp.id);
@@ -37,15 +37,16 @@ export async function starterInspectorSmoke(page: Page, watch: HistoryWatch) {
   await accessibleTarget(page, selector, 44);
   await summary.press('Enter');
   await port.waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#inspector-build').getAttribute('open'), '');
   const focused = await summary.evaluate((node) => node === document.activeElement && node.matches(':focus-visible'));
   assert.equal(focused, true);
   await page.locator('#close-inspector').click();
-  await openPanel(page, 'inspector');
+  await openPanel(page, 'inspector', false);
   await port.waitFor({ state: 'visible' });
   assert.equal(await port.evaluate((node, prior) => node === prior, original), true);
   await page.setViewportSize({ width: 390, height: 844 });
   await paint(page);
-  await openPanel(page, 'inspector');
+  await openPanel(page, 'inspector', false);
   await summary.scrollIntoViewIfNeeded();
   await accessibleTarget(page, selector, 44);
   await summary.tap();

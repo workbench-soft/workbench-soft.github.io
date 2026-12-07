@@ -19,7 +19,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
   try {
     await page.goto(origin + '/games/kinetic/?new=1');
     await connected(page);
-    await inspectorDefaults(page, false);
+    await inspectorDefaults(page);
     await page.locator('#tutorial-help').click();
     await page.locator('.starter-example-grid button').first().click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);

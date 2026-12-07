@@ -14,21 +14,18 @@ export class Inspector extends Component<Props> {
 
   render({ simple = false, locale }: Props) {
     const copy = inspectorCopy(locale);
-    const group = { open: !simple, lang: copy.lang };
+    const group = { open: false, lang: copy.lang };
     return (
       <div class={'panel-body inspector-body' + (simple ? ' inspector-simple' : '')}>
-        <section class="inspector-build" aria-labelledby="inspector-build-title">
-          <h3 id="inspector-build-title" lang={copy.lang}>
-            {copy.build}
-          </h3>
-          <div id="save-status-panel"></div>
+        <div id="save-status-panel"></div>
+        <InspectorGroup id="inspector-build" title={copy.build} lang={copy.lang} open={true}>
           <div id="place-panel"></div>
           <div id="selection-panel"></div>
           <div id="move-panel"></div>
           <div id="edit-panel"></div>
           <div id="selection-actions-panel"></div>
           <div id="history-panel"></div>
-        </section>
+        </InspectorGroup>
         <InspectorGroup id="inspector-connections" title={copy.connections} {...group}>
           <div id="connect-action"></div>
           <div id="connection-panel"></div>
