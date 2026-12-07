@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const es = {
   scopes: 'Ámbitos',
   scopeSource: 'Mediciones de la vista previa sRGB, no de la imagen a resolución completa. Densidad logarítmica.',
+  fullMeasure: 'Medir a resolución completa',
+  fullBack: 'Volver a la vista previa en directo',
+  fullSource: 'Mediciones sRGB a resolución completa. La densidad se muestra en escala logarítmica.',
+  fullGuide: 'Medición bajo demanda. Editar o volver a la vista previa en directo cancela la medición.',
+  fullMeasuring: 'Midiendo a resolución completa…',
+  fullUnavailable: 'Mediciones a resolución completa no disponibles. Vuelve a la vista previa para reintentar.',
+  fullClippingDetected: 'Recorte detectado en la imagen a resolución completa.',
   scopeView: 'Comparación de ámbitos',
   histogram: 'Histograma',
   waveform: 'Forma de onda',

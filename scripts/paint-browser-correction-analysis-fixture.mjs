@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { installPreviewProbe } from './paint-browser-correction-preview-probe.mjs';
 
-export async function openCorrectionAnalysisFixture(browser, url, axe, fallback = false, previewMode) {
+export async function openCorrectionAnalysisFixture(browser, url, axe, fallback = false, previewMode, install) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'en-US' });
   try {
     await page.addInitScript((fallback) => {
@@ -59,6 +59,7 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
       buffer: Buffer.from(JSON.stringify(fixture)),
     });
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
+    if (install) await install(page);
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();

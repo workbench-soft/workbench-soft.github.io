@@ -1,5 +1,6 @@
 import type { AdvancedCorrectionSettings, CorrectionRecipe } from '../engine/color-correction-advanced-types';
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
+import type { FullScopeSource } from './color-correction-full-scope-request';
 
 export type CorrectionTarget = 'layer' | 'composition';
 export type CorrectionOpenOptions = {
@@ -17,6 +18,7 @@ export type ColorCorrectionPanelSession = {
   mode: 'edit' | 'append' | 'duplicate';
   forceDirty: boolean;
   preview: ColorScopeInput;
+  fullScope?: FullScopeSource;
   initial: CorrectionRecipe;
   locale?: string;
   enabled?: boolean;

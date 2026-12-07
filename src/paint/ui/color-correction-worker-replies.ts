@@ -42,7 +42,11 @@ function admitClipping(value: unknown, covered: number, tolerance: number) {
   );
 }
 
-export function admitScopeResult(source: ColorScopeInput, _view: ScopeView, value: unknown): value is ScopeResult {
+export function admitScopeResult(
+  source: Pick<ColorScopeInput, 'width' | 'height'>,
+  _view: ScopeView,
+  value: unknown,
+): value is ScopeResult {
   const max = source.width * source.height;
   if (
     !plainCorrectionObject(value) ||
