@@ -71,7 +71,13 @@ export function advanceRasterHistory(
   } else {
     if (mode !== 'undo' && mode !== 'redo') throw new SharedRoomFailure('operation');
     const plan = planRasterHistory(history, basis, draft.memberId, mode);
-    if (before || !chain || !plan || plan.layerId !== operation.layerId || !sameRasterPatch(plan.patch, operation.patch))
+    if (
+      before ||
+      !chain ||
+      !plan ||
+      plan.layerId !== operation.layerId ||
+      !sameRasterPatch(plan.patch, operation.patch)
+    )
       throw new SharedRoomFailure('conflict');
     if (mode === 'undo') chain.steps[--chain.cursor]!.undoneAt = revision;
     else delete chain.steps[chain.cursor++]!.undoneAt;

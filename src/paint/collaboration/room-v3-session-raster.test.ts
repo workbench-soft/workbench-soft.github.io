@@ -47,9 +47,9 @@ it('persists a raster draft before sending and retries the exact bytes after a l
     await expect(session.raster(input)).rejects.toMatchObject({ code: 'conflict' });
     expect(await session.undo()).toBe(true);
     expect(f.requests).toHaveLength(4);
-    expect(Array.from(vi.mocked(f.options.publish).mock.calls.at(-1)![0].document.layers[0]!.pixels.slice(8, 12))).toEqual([
-      128, 128, 128, 128,
-    ]);
+    expect(
+      Array.from(vi.mocked(f.options.publish).mock.calls.at(-1)![0].document.layers[0]!.pixels.slice(8, 12)),
+    ).toEqual([128, 128, 128, 128]);
   } finally {
     await session.close();
     journal.close();

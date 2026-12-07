@@ -3,7 +3,8 @@ import { correctionFields } from '../engine/color-correction-schema';
 import { v2Uuid } from './document-v2-object';
 import { maxRasterHistorySteps, type RasterHistory } from './room-v3-raster-history-types';
 
-export const rasterHistoryInteger = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+export const rasterHistoryInteger = (value: unknown): value is number =>
+  Number.isSafeInteger(value) && (value as number) >= 0;
 export const emptyRasterHistory = (epoch: number, floor = 0, last: string | null = null): RasterHistory => ({
   version: 1,
   epoch,
@@ -12,7 +13,6 @@ export const emptyRasterHistory = (epoch: number, floor = 0, last: string | null
   last,
   chains: [],
 });
-
 
 export function readRasterHistoryHeader(raw: unknown, epoch: number) {
   if (raw === undefined) return emptyRasterHistory(epoch);
