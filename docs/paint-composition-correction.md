@@ -53,3 +53,29 @@ The codec regression tests cover legacy compatibility, JSON and structured
 clone roundtrips, independent layer masks, disabled adjustments, snapshot
 isolation, malformed metadata and the legacy reader's version gate. They
 do not establish a shipped editor save/reopen or history workflow.
+
+## Document snapshot and history transaction
+
+The typed `DocumentSnapshot` contract now carries optional composition
+correction metadata. `createCompositionCorrectionSession` prepares a candidate
+snapshot without changing its layers or allocating replacement source rasters.
+It shares stack admission with the portable project codec and staged
+composition renderer. Selection masks remain layer-owned.
+
+The session accepts the editor's current-target guard and a staged renderer.
+Apply clones and validates the proposed recipes, skips identical settings,
+rejects concurrent Apply, and rechecks the guard after preparation. Cancel
+invalidates a pending render; a preparation failure leaves the original
+snapshot and history untouched and may be retried if the target is still current.
+
+Publication is a synchronous atomic port: the editor must install the prepared
+display and candidate stack, advance its revision, and remember the previous
+snapshot exactly once, or restore the original state/display on failure.
+The regression fixture uses the existing document history engine rather than
+a second adjustment history. It proves Undo/Redo, removal, raster identity,
+draft isolation, no-op, cancellation, stale revision and retry behavior.
+
+The live editor capture/restore/reset adapters and redraw/export paths still
+need to use the new snapshot field and transaction port together. No version-3
+project is admitted to the live editor, and no composition Apply entry is
+exposed by this slice. The runtime bundle remains unchanged.
