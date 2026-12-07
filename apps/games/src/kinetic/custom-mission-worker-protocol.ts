@@ -4,6 +4,7 @@ import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-c
 
 import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
 import { CUSTOM_SEARCH_LIMIT } from '../shared/machine-custom-search-candidates.ts';
+import { CUSTOM_DRAFT_TICK_LIMIT } from '../shared/machine-custom-time.ts';
 
 export type CustomMissionVerificationJob =
   | { kind: 'draft'; draft: PrivateMissionDraft }
@@ -15,7 +16,7 @@ export type CustomMissionOutcome = CustomMissionVerdict | CustomMissionSearchVer
 export type CustomMissionReply = { type: 'result'; result: CustomMissionOutcome } | { type: 'error'; message: string };
 
 function validTicks(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 900;
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= CUSTOM_DRAFT_TICK_LIMIT;
 }
 
 export function decodeCustomMissionReply(value: unknown): CustomMissionReply {

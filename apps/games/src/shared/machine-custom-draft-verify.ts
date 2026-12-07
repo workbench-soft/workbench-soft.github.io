@@ -5,14 +5,21 @@ import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { Level } from './machine-level-types.ts';
 import type { PrivateMissionDraft } from './machine-custom-draft.ts';
 
-export const CUSTOM_DRAFT_TICK_LIMIT = 900;
+import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
+export { CUSTOM_DRAFT_TICK_LIMIT };
 
-export async function solveCustomLevel(level: Level, design: Blueprint, signal?: AbortSignal) {
+export async function solveCustomLevel(
+  level: Level,
+  design: Blueprint,
+  signal?: AbortSignal,
+  maxTicks = CUSTOM_DRAFT_TICK_LIMIT,
+) {
+  const limit = customTickLimit(maxTicks);
   const live = bodies(design);
-  for (let tick = 0; tick <= CUSTOM_DRAFT_TICK_LIMIT; tick++) {
+  for (let tick = 0; tick <= limit; tick++) {
     signal?.throwIfAborted();
     if (evaluateLevelGoals(level, live)) return tick;
-    if (tick === CUSTOM_DRAFT_TICK_LIMIT) break;
+    if (tick === limit) break;
     step(live, design.links);
     if ((tick + 1) % 60 === 0) await new Promise<void>((resolve) => setTimeout(resolve, 0));
   }
@@ -22,11 +29,12 @@ export async function solveCustomLevel(level: Level, design: Blueprint, signal?:
 // A local check is not a publication receipt.
 export async function verifyCustomDraft(input: PrivateMissionDraft, signal?: AbortSignal) {
   const draft = structuredClone(input);
+  const limit = customTickLimit(draft.maxTicks);
   const initial = { parts: draft.level.parts, links: [] };
   const reference = { parts: [...draft.level.parts, ...draft.solution], links: [] };
   const issue = mechanicalRunIssue(reference, -1);
   if (issue) throw Error(issue);
-  if ((await solveCustomLevel(draft.level, initial, signal)) !== undefined) return { kind: 'trivial' } as const;
-  const ticks = await solveCustomLevel(draft.level, reference, signal);
+  if ((await solveCustomLevel(draft.level, initial, signal, limit)) !== undefined) return { kind: 'trivial' } as const;
+  const ticks = await solveCustomLevel(draft.level, reference, signal, limit);
   return ticks === undefined ? ({ kind: 'unsolved' } as const) : ({ kind: 'solved', ticks } as const);
 }

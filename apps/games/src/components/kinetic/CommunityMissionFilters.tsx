@@ -51,8 +51,9 @@ export function CommunityMissionFilters({ filters, categories, onChange }: Props
           onChange={(event) => onChange({ ...filters, seconds: Number(event.currentTarget.value) })}
         >
           <option value="0">Any duration</option>
+          <option value="5">5 seconds or less</option>
+          <option value="10">10 seconds or less</option>
           <option value="15">15 seconds or less</option>
-          <option value="30">30 seconds or less</option>
         </select>
       </label>
       <label>

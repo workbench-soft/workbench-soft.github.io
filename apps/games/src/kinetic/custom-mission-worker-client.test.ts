@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CUSTOM_MISSION_JOB_TIMEOUT, runCustomMissionWorker } from './custom-mission-worker-client.ts';
 import { createPlayerAttempt } from '../shared/machine-custom-attempt-record.ts';
 import { customAttemptFixture } from './custom-attempt-fixture.ts';
-import type { CustomMissionJob } from './custom-mission-worker-protocol.ts';
+import type { CustomMissionVerificationJob } from './custom-mission-worker-protocol.ts';
 
-const job: CustomMissionJob = { kind: 'attempt', attempt: createPlayerAttempt(customAttemptFixture(), []) };
+const job: CustomMissionVerificationJob = { kind: 'attempt', attempt: createPlayerAttempt(customAttemptFixture(), []) };
 class MissionWorker extends EventTarget {
   terminate = vi.fn<() => void>();
   postMessage = vi.fn<Worker['postMessage']>();
@@ -38,6 +38,15 @@ describe('Mission worker lifecycle', () => {
     const result = run();
     worker.reply({ type: 'result', result: { kind: 'solved', ticks: 901 } });
     await expect(result).rejects.toThrow('Invalid mission worker response');
+    expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
+  it('rejects a solved verdict outside the authored limit even when it is below the hard cap', async () => {
+    const { worker, controller } = fixture();
+    const attempt = createPlayerAttempt({ ...customAttemptFixture(), maxTicks: 60 }, []);
+    const result = runCustomMissionWorker({ kind: 'attempt', attempt }, controller.signal, () => worker as unknown as Worker);
+    worker.reply({ type: 'result', result: { kind: 'solved', ticks: 61 } });
+    await expect(result).rejects.toThrow('exceeded the selected time limit');
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
 

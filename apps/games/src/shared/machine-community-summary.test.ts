@@ -21,12 +21,15 @@ describe('Public mission summary admission', () => {
 
   it('rejects malformed, oversized or secret-bearing summaries', () => {
     expect(decodeCommunitySummary(summary)).toEqual(summary);
+    expect(decodeCommunitySummary({ ...summary, maxTicks: 300 }).maxTicks).toBe(300);
     for (const changed of [
       { ...summary, ownerId: 'secret' },
       { ...summary, title: 'x'.repeat(81) },
       { ...summary, kinds: ['beam', 'beam'] },
       { ...summary, kinds: ['unknown'] },
       { ...summary, budget: 0 },
+      { ...summary, maxTicks: 901 },
+      { ...summary, maxTicks: 61 },
       { ...summary, listingId: 'not-valid' },
     ])
       expect(() => decodeCommunitySummary(changed)).toThrow(

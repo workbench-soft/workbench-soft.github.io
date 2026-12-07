@@ -3,6 +3,7 @@ import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
+import { customTickLimit } from '../../shared/machine-custom-time.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
   const [options, setOptions] = useState<CustomDraftOptions>(
     initial ?? {
@@ -53,7 +54,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
           ? 'Local reference solved in ' + result.ticks + ' ticks. Not published.'
           : result.kind === 'trivial'
             ? 'The starting scene already wins. Change the destination or locked parts.'
-            : 'Reference did not solve within 900 ticks. Edit the workshop or destination and try again.',
+            : 'Reference did not solve within ' + customTickLimit(draft.maxTicks) + ' ticks. Edit the mission and try again.',
       );
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Validation failed.');

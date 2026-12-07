@@ -8,6 +8,7 @@ import {
 } from './custom-mission-worker-protocol.ts';
 import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
 import { customSearchCandidates } from '../shared/machine-custom-search-candidates.ts';
+import { customTickLimit } from '../shared/machine-custom-time.ts';
 
 export const CUSTOM_MISSION_JOB_TIMEOUT = 30_000;
 
@@ -61,6 +62,8 @@ export async function runCustomMissionWorker(
           const search =
             result.kind === 'alternative' || result.kind === 'no-alternative' || result.kind === 'search-trivial';
           if (search !== (job.kind === 'search')) throw Error('Unexpected mission worker outcome.');
+          const limit = job.kind === 'draft' ? customTickLimit(job.draft.maxTicks) : job.attempt.challenge.maxTicks;
+          if ('ticks' in result && result.ticks > limit) throw Error('Mission worker exceeded the selected time limit.');
           if (
             job.kind === 'search' &&
             result.kind === 'alternative' &&
