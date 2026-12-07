@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: reset tutorial progress directly from Help, replay the first-visit
+  welcome, and start fresh without deleting workshops or campaign progress.
+
 - Kinetic: keep all first-build rail buttons visible and touchable at 320 px,
   including translated placement labels and narrow resized desktop canvases.
 
