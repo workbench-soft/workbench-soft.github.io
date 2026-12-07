@@ -55,6 +55,9 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** avoid automatic vibrance amplifying neutral
+  color casts; add rendered synthetic reference regressions.
+
 - **Paint color correction:** reject invalid white-balance picker centers
   even beside neutral pixels, and exclude colorful or clipped neighbors.
 

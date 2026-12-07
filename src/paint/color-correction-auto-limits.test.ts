@@ -12,6 +12,13 @@ function gradient(start: number, end: number, red = 0, blue = 0) {
   return pixels;
 }
 
+function colorfulScene() {
+  const pixels = new Uint8ClampedArray(2048);
+  pixels.set(gradient(60, 185, 15, -15));
+  pixels.set(gradient(60, 185, -15, 15), 1024);
+  return pixels;
+}
+
 describe('Paint P25 bounded Auto proposal contract', () => {
   it('admits the producer across varied scenes and arbitrary locked manual settings', () => {
     const before = defaultCorrection();
@@ -51,7 +58,7 @@ describe('Paint P25 bounded Auto proposal contract', () => {
   it.each([
     { key: 'shadows', reason: 'shadow-detail', source: gradient(0, 220) },
     { key: 'highlights', reason: 'highlight-headroom', source: gradient(215, 255) },
-    { key: 'vibrance', reason: 'subtle-vibrance', source: gradient(60, 185, 8, -8) },
+    { key: 'vibrance', reason: 'subtle-vibrance', source: colorfulScene() },
   ] satisfies { key: CorrectionKey; reason: AutoReason; source: Uint8ClampedArray }[])(
     'does not advertise $key when locked',
     ({ key, reason, source }) => {
