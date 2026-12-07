@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { upsertCompositionRecord } from './engine/color-correction-composition-edit';
+import { applyCompositionRecord } from './engine/color-correction-composition-target';
+import type { CorrectionStack } from './engine/color-correction-stack';
+import type { AdvancedCorrectionSettings } from './engine/color-correction-advanced-types';
 import { defaultAdvancedCorrection } from './engine/color-correction-recipe';
 import { removeCorrectionRecord, reorderCorrectionRecord } from './engine/color-correction-stack-ops';
 import { recipe } from './color-correction-composition-project-fixture';
+
+const size = { width: 2, height: 2 };
+const upsertCompositionRecord = (before: CorrectionStack | undefined, index: number, recipe: AdvancedCorrectionSettings, enabled: boolean) =>
+  applyCompositionRecord(before, size, index, recipe, enabled);
 
 describe('composition adjustment record editing', () => {
   it('creates a version-3 stack and preserves the ID on edits', () => {
