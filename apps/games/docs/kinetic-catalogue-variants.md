@@ -4,14 +4,14 @@ W03/M03, issue [#381](https://github.com/workbench-soft/workbench-soft.github.io
 
 Six stable catalogue IDs cover three independent workshop needs:
 
-| Part | Physical distinction |
-| --- | --- |
-| Wooden ball | 44 px sphere, density 0.55, friction 0.55, restitution 0.22 |
-| Hardwood cube | 48 px square, density 0.85, friction 0.8, restitution 0.08 |
-| Extended steel rail | 280 × 16 px fixed steel collision box |
-| Thin steel guide | 150 × 8 px fixed steel collision box |
-| Rubber braking track | 150 × 16 px, friction 2, restitution 0.02 |
-| Felt landing pad | 150 × 16 px, friction 1.15, restitution 0 |
+| Part                 | Physical distinction                                        |
+| -------------------- | ----------------------------------------------------------- |
+| Wooden ball          | 44 px sphere, density 0.55, friction 0.55, restitution 0.22 |
+| Hardwood cube        | 48 px square, density 0.85, friction 0.8, restitution 0.08  |
+| Extended steel rail  | 280 × 16 px fixed steel collision box                       |
+| Thin steel guide     | 150 × 8 px fixed steel collision box                        |
+| Rubber braking track | 150 × 16 px, friction 2, restitution 0.02                   |
+| Felt landing pad     | 150 × 16 px, friction 1.15, restitution 0                   |
 
 Use the All parts collection and search for wood, clearance or brake in the free workshop.
 The existing shape-based 2D/3D renderers and library controls render each new part.

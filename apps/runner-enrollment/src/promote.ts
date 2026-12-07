@@ -38,8 +38,7 @@ export async function promote(request: Request, env: Env, storage: Storage) {
   const names = (runner.labels ?? []).map((label) => label.name);
   const expectedNative = nativeLabels(record);
   const missingNative = expectedNative.some((name) => !names.some((item) => item.toLowerCase() === name.toLowerCase()));
-  if (missingNative)
-    fail(409, 'Legacy Lite runner is missing native labels. Re-enroll with the current installer.');
+  if (missingNative) fail(409, 'Legacy Lite runner is missing native labels. Re-enroll with the current installer.');
   const full = customFullLabels(record);
   if (record.stage === 'full') return json({ status: 'full' });
   if (body.phase === 'prepare') {
@@ -70,7 +69,8 @@ export async function promote(request: Request, env: Env, storage: Storage) {
   );
   if (
     ![...expectedNative, ...full].every((label) =>
-      updated.labels?.some((entry) => entry.name.toLowerCase() === label.toLowerCase())) ||
+      updated.labels?.some((entry) => entry.name.toLowerCase() === label.toLowerCase()),
+    ) ||
     updated.labels.some((entry) => entry.name === 'lite' || entry.name === 'upgrading')
   )
     fail(503, 'GitHub did not apply the full runner labels.');

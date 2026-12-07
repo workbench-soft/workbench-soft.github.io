@@ -24,7 +24,9 @@ describe('3D rendering quality policy', () => {
         const ratio = pixelRatioForTier(tier, width, height, dpr);
         expect(Number.isFinite(ratio) && ratio > 0).toBe(true);
         expect(ratio).toBeLessThanOrEqual(profile.maxDpr);
-        expect(Math.max(1, width) * Math.max(1, height) * ratio * ratio).toBeLessThanOrEqual(profile.pixelBudget + 1e-6);
+        expect(Math.max(1, width) * Math.max(1, height) * ratio * ratio).toBeLessThanOrEqual(
+          profile.pixelBudget + 1e-6,
+        );
       }
     }
   });

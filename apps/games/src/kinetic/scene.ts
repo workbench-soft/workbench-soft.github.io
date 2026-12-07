@@ -2,7 +2,13 @@ import { OrthographicCamera, Scene, WebGLRenderer } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
-import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality, type RenderTier } from './scene-quality.ts';
+import {
+  pixelRatioForTier,
+  qualityTier,
+  type DeviceCapacity,
+  type RenderQuality,
+  type RenderTier,
+} from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
 import { lightWorkshop } from './gpu-lighting.ts';
 import type { GridHelper } from 'three';

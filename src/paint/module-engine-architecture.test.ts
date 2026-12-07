@@ -20,7 +20,10 @@ describe('Paint engine architecture', () => {
         if (/^(?:react(?:-dom)?(?:\/|$)|\.\.\/(?:editor|ui)\/)/.test(dependency))
           violations.push(path + ': ' + dependency);
       }
-      graph.set(path, imports.flatMap((dependency) => localModule(path, dependency, paths) ?? []));
+      graph.set(
+        path,
+        imports.flatMap((dependency) => localModule(path, dependency, paths) ?? []),
+      );
     }
     expect(violations).toEqual([]);
     expect(firstModuleCycle(graph)).toBeNull();

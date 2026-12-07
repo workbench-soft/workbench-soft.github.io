@@ -5,7 +5,9 @@ function runtimeImport(node: ts.ImportDeclaration) {
   if (!clause) return true;
   if (clause.isTypeOnly) return false;
   const bindings = clause.namedBindings;
-  return !!clause.name || !bindings || !ts.isNamedImports(bindings) || bindings.elements.some((item) => !item.isTypeOnly);
+  return (
+    !!clause.name || !bindings || !ts.isNamedImports(bindings) || bindings.elements.some((item) => !item.isTypeOnly)
+  );
 }
 
 function runtimeExport(node: ts.ExportDeclaration) {
