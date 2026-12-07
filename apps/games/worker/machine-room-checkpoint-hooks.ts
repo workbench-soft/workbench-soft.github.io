@@ -2,6 +2,7 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import type { MachineInspection } from './machine-inspection-session.ts';
 import { hasActivePlayers } from './machine-player-presence.ts';
 import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
 
@@ -11,6 +12,7 @@ export function checkpointHooks(
   queue: RoomQueue,
   changed: () => void,
   failed: () => void,
+  inspection?: MachineInspection,
 ): RunHooks {
   let pending = false;
   function save(periodic: boolean) {
@@ -38,6 +40,12 @@ export function checkpointHooks(
 
   return {
     hasPeers: () => hasActivePlayers(peers),
+    ...(inspection
+      ? {
+          observed: (force = false) => inspection.capture(session, peers, force),
+          frameBudget: () => inspection.frameBudget,
+        }
+      : {}),
     broadcast: (value) => peers.broadcast(value),
     changed: () => save(false),
     checkpoint: () => save(true),

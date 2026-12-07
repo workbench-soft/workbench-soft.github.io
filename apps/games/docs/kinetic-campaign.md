@@ -159,10 +159,20 @@ unrecoverable. Codes belong in request bodies, not links or backups.
 
 These are backend guest-profile identity endpoints, not signed-in accounts.
 The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
-credit delivery, abuse controls and the recovery interface are ready.
+abuse controls and the recovery interface are ready.
+An explicit room-to-profile link requires both same-origin authenticated
+sessions. A room participant can link to only one profile; a conflicting
+link is refused. The room commits the earned-credit ledger and its delivery
+generation together. Durable alarms deliver snapshots in batches of four,
+with a ten-second request timeout, a one-minute interruption watchdog and
+exponential retry delays capped at 15 minutes. Remote writes merge
+idempotently, including delivery for disconnected players. Acknowledging an
+older snapshot cannot discard credit earned during the request. The room
+does not wait for remote delivery before committing a victory.
+
 Account-provider integration, accessible transfer UI, abuse limits,
-room-to-profile credit delivery, deletion and cross-device acceptance remain
-open. Offline data and arbitrary browser credit writes are never trusted as
+unlink/deletion controls and cross-device acceptance remain open. Offline data
+and arbitrary browser credit writes are never trusted as
 verified results. The storage tests do not establish signed-in synchronization.
 
 ## Content and compatibility contract
