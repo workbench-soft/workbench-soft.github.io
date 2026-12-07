@@ -1,6 +1,6 @@
+// Generated from src/paint/engine/project-decoding.ts. Do not edit directly.
 import { decodeProject } from './project-decode.js';
 import { restoreRecoveryRasters } from './recovery-raster-storage.js';
-
 export async function decodeProjectState(project, draftId, pixels, options) {
   const { maxPixels, maxLayers, maxLayerPixels, blendModes, newLayer, resizeHistory, rasterTransforms } = options;
   const restored = draftId ? await restoreRecoveryRasters(project, pixels) : project;

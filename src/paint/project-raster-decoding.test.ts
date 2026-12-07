@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { decodeProject } from '../../public/paint/modules/project-decode.js';
+import { decodeProject } from './engine/project-decode';
 import { projectRasterFixture } from './project-raster-decoding-fixture';
 
 afterEach(() => vi.restoreAllMocks());
@@ -36,7 +36,7 @@ describe.each([false, true])('Project PNG preflight (recovery=%s)', (recovery) =
     const { project, layer, options, newLayer } = projectRasterFixture(recovery);
     const png = recovery ? new Blob(['corrupt'], { type: 'image/png' }) : 'data:image/png;base64,Y29ycnVwdA==';
     const candidate = { ...project, layers: [layer, { ...layer, pixelId: 7, png }] };
-    const pixels = new Map([[7, { width: 1, height: 1 }]]);
+    const pixels = new Map([[7, { width: 1, height: 1 } as HTMLCanvasElement]]);
     await expect(decodeProject(candidate, { ...options, pixels })).rejects.toThrow(/PNG/);
     expect(newLayer).not.toHaveBeenCalled();
   });

@@ -15,6 +15,8 @@ export const documentModules = [
   'project-snapshot',
   'project-format',
   'project-encoding',
+  'project-decode',
+  'project-decoding',
   'recovery-encoder',
   'recovery-pixel-budget',
   'recovery-drafts',

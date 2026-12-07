@@ -1,9 +1,9 @@
+// Generated from src/paint/engine/project-decode.ts. Do not edit directly.
 import { validateProject, validateLayer, layerMetadata } from './project-format.js';
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { validateRasterSource, restoreRasterSource } from './raster-transform-storage.js';
 import { decodeProjectLayers } from './project-layer-decoder.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
-
 export async function decodeProject(p, { limits, blendModes, recovery, newLayer, pixels = new Map(), cache }) {
   const validate = projectRasterAdmission(pixels);
   return decodeProjectLayers(p, pixels, {
