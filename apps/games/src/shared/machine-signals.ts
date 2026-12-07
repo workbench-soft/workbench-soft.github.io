@@ -1,7 +1,8 @@
 import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import { trackSignalSensors } from './machine-sensor-contacts.ts';
-import type { Entry } from './machine-physics-bodies.ts';
+import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { prepareMechanism } from './machine-mechanism-handlers.ts';
 import { signalState, hasSignal } from './machine-signal-graph.ts';
 import { signalReadRecorder } from './machine-signal-evidence.ts';
 import { statefulEvaluator } from './machine-stateful-signals.ts';
@@ -60,9 +61,9 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         active.add(id);
         history.add(id);
       } else active.delete(id);
-      if (on && axle && PARTS[model.kind].releaseLatch) {
-        const limit = PARTS[model.kind].pivotLimit ?? 1.25;
-        axle.setLimits(-limit, limit);
+      if (on && PARTS[model.kind].releaseLatch && body.isStatic()) {
+        body.setDynamic();
+        prepareMechanism({ world, body, model, spec: PARTS[model.kind], ppm: PPM });
         body.setAwake(true);
       }
       if (axle && PARTS[model.kind].drive !== undefined) {
