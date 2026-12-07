@@ -37,6 +37,20 @@ describe('Kinetic legacy contributor credit', () => {
     expect(storage.values.has(creditKey(RUN_PEER))).toBe(false);
   });
 
+  it('does not record participation until the design write commits successfully', async () => {
+    const { session, storage, existing, send } = await fixture();
+    const revision = session.record.rev;
+    const before = storage.values.get(PARTICIPATION_KEY);
+    storage.fail = true;
+    await expect(send(existing, edit)).rejects.toThrow('Storage unavailable');
+    expect(session.record.rev).toBe(revision);
+    expect(storage.values.get(PARTICIPATION_KEY)).toEqual(before);
+    storage.fail = false;
+    await send(existing, edit);
+    expect(storage.values.get(PARTICIPATION_KEY)).toMatchObject({ actors: [RUN_ACTOR] });
+    expect(session.record.rev).toBe(revision + 1);
+  });
+
   it('does not record a viewer, invalid command or anonymous claimed identity', async () => {
     const { session, storage, existing, observer, socket, peers, send } = await fixture();
     const anonymous = socket();
