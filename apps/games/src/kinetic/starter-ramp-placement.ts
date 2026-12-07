@@ -16,12 +16,12 @@ export function rememberRampSuggestion(s: EditorState) {
   intents.set(s, { room: s.room, generation: placementDraft(s).generation, ball: { ...ball } });
 }
 
-export function suggestedRampPoint(s: EditorState, area: Rectangle) {
+export function rampSuggestionSource(s: EditorState) {
   const intent = intents.get(s);
+  if (!intent) return;
   const draft = placementDraft(s);
   const ball = s.design.parts[0];
   if (
-    !intent ||
     s.room !== intent.room ||
     s.level !== -1 ||
     s.phase !== 'edit' ||
@@ -34,6 +34,13 @@ export function suggestedRampPoint(s: EditorState, area: Rectangle) {
     repeatPlacement(s)
   )
     return;
+  return ball;
+}
+
+export function suggestedRampPoint(s: EditorState, area: Rectangle) {
+  const ball = rampSuggestionSource(s);
+  if (!ball) return;
+  const draft = placementDraft(s);
   const point = { x: ball.x + 28, y: ball.y + 72 };
   if (Math.abs(point.x) > WORLD || Math.abs(point.y) > WORLD) return;
   const raw: Part = { id: 'placement-preview', kind: 'ramp', ...point, a: draft.angle };
@@ -52,7 +59,8 @@ export function suggestedRampPoint(s: EditorState, area: Rectangle) {
   return inside ? point : undefined;
 }
 
-export function defaultPlacement(s: EditorState, area = visibleSceneRegion(s)) {
-  const suggested = suggestedRampPoint(s, area);
-  return { point: suggested ?? visibleSceneCentre(s, area), suggested: !!suggested };
+export function defaultPlacement(s: EditorState, area?: Rectangle) {
+  const suggested = rampSuggestionSource(s) && suggestedRampPoint(s, area ?? visibleSceneRegion(s));
+  if (suggested) return { point: suggested, suggested: true };
+  return { point: area ? visibleSceneCentre(s, area) : visibleSceneCentre(s), suggested: false };
 }

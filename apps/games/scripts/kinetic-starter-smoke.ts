@@ -5,6 +5,7 @@ import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
 import { starterSinglePlacement, starterRepeatPlacement, starterDragPlaced } from './kinetic-starter-placement.ts';
 import { inspectorDefaults, starterInspectorSmoke } from './kinetic-starter-inspector.ts';
+import { starterMobileBuild } from './kinetic-starter-mobile-build.ts';
 
 const canPause = () => document.getElementById('pause')?.getAttribute('aria-disabled') !== 'true';
 
@@ -66,4 +67,5 @@ export async function starterSmoke(browser: Browser, origin: string) {
     watch.stop();
     await context.close();
   }
+  await starterMobileBuild(browser, origin);
 }

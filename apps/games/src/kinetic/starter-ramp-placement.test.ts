@@ -53,7 +53,9 @@ describe('Suggested first ramp position', () => {
     rememberRampSuggestion(s);
     s.gridStep = 12;
     expect(suggestedRampPoint(s, area)).toEqual({ x: 428, y: 292 });
-    s.gridStep = 200;
+    s.design.parts[0].y = 239;
+    rememberRampSuggestion(s);
+    s.gridStep = 48;
     expect(suggestedRampPoint(s, area)).toBeUndefined();
   });
 });

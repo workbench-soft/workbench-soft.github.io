@@ -13,7 +13,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 import { updateQuickPlacement } from './quick-placement-ui.ts';
-import { defaultPlacement } from './starter-ramp-placement.ts';
+import { defaultPlacement, rampSuggestionSource } from './starter-ramp-placement.ts';
 
 const bound = new WeakSet<EditorState>();
 const rendered = new WeakMap<EditorState, string>();
@@ -22,14 +22,17 @@ export function placementModel(s: EditorState) {
   const draft = placementDraft(s);
   const status = readSaveStatus(s);
   const base = placementBaseReason(s, status);
-  const target = draft.kind ? defaultPlacement(s) : undefined;
-  const point = target && (s.ghost ?? target.point);
+  // Ordinary pointer moves do not measure layout. Only the explicit starter ramp needs a second target.
+  const target = draft.kind && (!s.ghost || rampSuggestionSource(s)) ? defaultPlacement(s) : undefined;
+  const point = draft.kind ? (s.ghost ?? target?.point) : undefined;
   const reason = point ? placementPreview(s, point, status).reason : base;
+  const targetValid = s.ghost && target ? placementPreview(s, target.point, status).valid : !!s.ghost || !reason;
+  const canPlace = !base && targetValid;
   return {
     ...placementDescription(s),
     text: draft.text,
     error: draft.error,
-    canPlace: !base && !!target && placementPreview(s, target.point, status).valid,
+    canPlace,
     suggested: target?.suggested ?? false,
     state: !draft.kind ? 'idle' : reason ? 'invalid' : 'valid',
     status:
