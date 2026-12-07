@@ -33,3 +33,10 @@ recovery, exact mask and raster preservation, cancellation, corruption,
 revision gaps, explicit negotiation and legacy asset transport. The
 canvas-surface test uses the existing canvas fixture; it is not a physical
 device or a real-browser rendering acceptance run.
+
+## Verification checkpoint
+
+[Branch CI 47778532251](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47778532251)
+passed 47 tests across 14 suites, Astro type checking and changed-file
+lint and formatting. The source and test modules are at most 93 physical
+lines. The temporary verification workflow was removed before merging.
