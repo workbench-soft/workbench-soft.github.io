@@ -27,11 +27,14 @@ describe('Inspector single and group selection callbacks', () => {
     const onGroupChange = vi.fn<() => void>();
     updateSelection(s, onSelect, onGroupChange);
     const trees = vi.mocked(render).mock.calls.map(([tree]) => tree as VNode);
-    const props = (trees.findLast((tree) => tree.type === SelectionPanel) as VNode<ComponentProps<typeof SelectionPanel>>)
-      .props;
-    const group = (trees.findLast((tree) => tree.type === SelectionDetailsPanel) as VNode<
-      ComponentProps<typeof SelectionDetailsPanel>
-    >).props;
+    const props = (
+      trees.findLast((tree) => tree.type === SelectionPanel) as VNode<ComponentProps<typeof SelectionPanel>>
+    ).props;
+    const group = (
+      trees.findLast((tree) => tree.type === SelectionDetailsPanel) as VNode<
+        ComponentProps<typeof SelectionDetailsPanel>
+      >
+    ).props;
     props.onSelect('b');
     expect(cancelPointers).toHaveBeenCalledWith(s);
     expect(s.firstLink).toBe('a');
