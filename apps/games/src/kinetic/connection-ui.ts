@@ -6,10 +6,12 @@ import { connectPart } from './connection-actions.ts';
 import { el } from './dom.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { portHandlers } from './port-authoring-ui.ts';
+import { updateQuickConnection } from './quick-connection-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateConnectionControls(s: EditorState) {
+  updateQuickConnection(s);
   const model = connectionModel(s, readSaveStatus(s));
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: expose Connect beside the workbench panel controls, with clear
+  two-part guidance and cancellation on desktop and touch.
+
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
 - **Paint recovery:** confirm an opened project even if refreshing Recent fails; keep the recovered identity and edit history and show how to retry the list.
