@@ -14,7 +14,12 @@ export function generationRaster(schema: V3Schema) {
   return { ...schema.raster, refs: schema.refs, assets: schema.assets };
 }
 
-export function generationSchema(doc: Y.Doc, assets: Record<string, Asset>, epoch: number, version: number | undefined) {
+export function generationSchema(
+  doc: Y.Doc,
+  assets: Record<string, Asset>,
+  epoch: number,
+  version: number | undefined,
+) {
   if (version === 3) {
     const corrections = validateV3(doc, assets, epoch);
     return { raster: generationRaster(corrections), corrections };
