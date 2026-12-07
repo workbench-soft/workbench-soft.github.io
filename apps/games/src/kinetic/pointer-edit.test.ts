@@ -52,6 +52,7 @@ describe('part drag settlement', () => {
   it('restores authority when durable enqueue refuses the move', () => {
     const s = dragged(false);
     finish(s, true);
+    expect(s.send).toHaveBeenCalledOnce();
     expect(s.current.get('part')).toEqual(s.design.parts[0]);
     expect(s.drag).toBeNull();
   });
