@@ -29,7 +29,7 @@ export type RoomRecord = {
   logCount: number;
   logBytes: number;
   receipts: number;
-  documentVersion?: 1 | 2;
+  documentVersion?: 1 | 2 | 3;
   epoch?: number;
   operationCount?: number;
   epochAssets?: string[];
@@ -45,7 +45,7 @@ export const roomKey = 'room-v1';
 export function publicMember({ id, role, expiresAt }: MemberRecord): Member {
   return { id, role, expiresAt };
 }
-export function freshRecord(room: string, name: string, owner: MemberRecord, documentVersion: 1 | 2 = 1): RoomRecord {
+export function freshRecord(room: string, name: string, owner: MemberRecord, documentVersion: 1 | 2 | 3 = 1): RoomRecord {
   const now = Date.now();
   return {
     version: 1,
@@ -61,7 +61,7 @@ export function freshRecord(room: string, name: string, owner: MemberRecord, doc
     logCount: 0,
     logBytes: 0,
     receipts: 0,
-    ...(documentVersion === 2
+    ...(documentVersion !== 1
       ? { documentVersion, epoch: 1, operationCount: 0, epochAssets: [], generationReceipts: [] }
       : {}),
     members: [owner],
