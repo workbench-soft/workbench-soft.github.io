@@ -3,7 +3,7 @@ const MAX_BYTES = 1024;
 export async function readPrivateBody(request: Request): Promise<Record<string, unknown>> {
   if (!request.body || request.body.locked) return {};
   const reader = request.body.getReader();
-  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: false });
   let size = 0;
   let raw = '';
   try {
