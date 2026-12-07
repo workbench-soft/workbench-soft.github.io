@@ -1,6 +1,5 @@
 import type { SharedEditorPort } from '../collaboration/editor-port';
 import { attachSharedEditor } from './shared-editor-attachment.js';
-import { createV3EditorAttachment } from './shared-editor-attachment-v3.js';
 import type { SharedEditorBindingPorts, SharedEditorBindingState } from './shared-editor-binding-types';
 
 // One exclusive lease suspends the local document without changing its history.
@@ -10,7 +9,12 @@ export function createSharedEditorBinding<Local, Prepared>(ports: SharedEditorBi
   const port: SharedEditorPort = {
     ...(ports.updateLayers ? { layerMetadata: true as const } : {}),
     ...(ports.replaceDocument ? { documentV2: true as const } : {}),
-    ...(ports.prepareV3 && ports.replaceDocument ? { attachV3: createV3EditorAttachment(ports, state) } : {}),
+    ...(ports.prepareV3 && ports.replaceDocument && ports.loadV3Attachment
+      ? {
+          attachV3: async (...args: Parameters<NonNullable<SharedEditorPort['attachV3']>>) =>
+            (await ports.loadV3Attachment!())(ports, state)(...args),
+        }
+      : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {
