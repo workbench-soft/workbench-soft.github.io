@@ -15,7 +15,8 @@ export function createRoomMessageReceiver(
       return;
     }
     if (message.type === 'generation') {
-      if (options.cache.record.documentVersion !== 2) throw new SharedRoomFailure('operation');
+      if (options.cache.record.documentVersion !== 2 || message.documentVersion !== 2)
+        throw new SharedRoomFailure('operation');
       if (message.epoch > options.cache.record.epoch!) return options.generation(message.epoch);
       if (message.epoch !== options.cache.record.epoch || message.revision > options.cache.record.revision)
         throw new SharedRoomFailure('operation');

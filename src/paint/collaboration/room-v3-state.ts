@@ -36,6 +36,8 @@ export function readRoomV3State(
     (expected.memberId !== undefined && member.id !== expected.memberId)
   )
     throw new SharedRoomFailure('access');
+  if (Number.isSafeInteger(input.epoch) && (input.epoch as number) > expected.epoch)
+    throw new SharedRoomFailure('generation');
   if (
     input.v !== 1 ||
     input.type !== 'state' ||
