@@ -2,10 +2,12 @@ import type { Kind } from '../shared/machine.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
 
 const groups: [Kind[], string][] = [
-  [['ball', 'marble', 'steel', 'rubber', 'bowling', 'cork'], 'sphere orb rolling round load'],
-  [['crate'], 'box cargo container stack load'],
+  [['ball', 'marble', 'steel', 'rubber', 'bowling', 'cork', 'woodBall'], 'sphere orb rolling round load'],
+  [['crate', 'hardwoodCube'], 'box cargo container stack load'],
   [['domino', 'dominoTall', 'dominoHeavy'], 'tile topple chain reaction'],
   [['beam', 'shortBeam', 'longBeam', 'rail', 'timber', 'grip', 'ice'], 'platform bridge track support'],
+  [['extendedRail', 'thinGuide'], 'platform bridge track support clearance'],
+  [['rubberBrake', 'feltBrake'], 'brake friction grip braking damp rebound stop'],
   [['ramp'], 'slope incline inclined plane slide'],
   [['bumper', 'post', 'trampoline', 'rubber'], 'bounce bouncy rebound'],
   [['grip'], 'grippy rough traction friction'],

@@ -10504,5 +10504,209 @@
     "budget": 1,
     "wires": 1,
     "transmissions": 2
+  },
+  {
+    "title": "Soft landing: Wooden ball",
+    "description": "Catch the falling wooden ball on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "woodBall",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 316,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Hardwood cube",
+    "description": "Catch the falling hardwood cube on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "hardwoodCube",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 314,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Reach beyond the standard rail",
+    "description": "Catch the falling crate with the extended steel rail and keep it inside the receiver.",
+    "hint": "Use the long rail to reach the offset load.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 575,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 575,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "extendedRail": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "extendedRail"
+      }
+    ]
+  },
+  {
+    "title": "Thin guide landing",
+    "description": "Catch the falling crate with the thin steel guide and keep it inside the receiver.",
+    "hint": "Support the crate with a narrow vertical profile.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 322,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "thinGuide": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "thinGuide"
+      }
+    ]
+  },
+  {
+    "title": "Rubber brake landing",
+    "description": "Catch the falling crate with the rubber braking track and keep it inside the receiver.",
+    "hint": "Use the high-grip surface to settle the falling load.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "rubberBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "rubberBrake"
+      }
+    ]
+  },
+  {
+    "title": "Felt pad landing",
+    "description": "Catch the falling crate with the felt landing pad and keep it inside the receiver.",
+    "hint": "Place the low-rebound pad below the crate.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "feltBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "feltBrake"
+      }
+    ]
   }
 ]
