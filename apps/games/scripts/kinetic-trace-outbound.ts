@@ -1,3 +1,5 @@
+import { HEARTBEAT_PING } from '../src/shared/machine-heartbeat.ts';
+
 type Packet = { t: string; [key: string]: unknown };
 
 // Credit acknowledgements release transport backpressure; they do not edit the room.
@@ -15,6 +17,9 @@ function isFrameAck(packet: Packet) {
 
 export function traceMutationPackets<T extends Packet>(packets: readonly T[]): T[] {
   return packets.filter(
-    (packet) => !['cursor', 'inspect-subscribe', 'replay-request'].includes(packet.t) && !isFrameAck(packet),
+    (packet) =>
+      !['cursor', 'inspect-subscribe', 'replay-request'].includes(packet.t) &&
+      !isFrameAck(packet) &&
+      JSON.stringify(packet) !== HEARTBEAT_PING,
   );
 }
