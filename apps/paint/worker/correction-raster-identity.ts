@@ -12,8 +12,7 @@ function sameFields(a: Y.Map<unknown>, b: Y.Map<unknown>) {
 export function requireUnchangedRasterStructure(before: Y.Doc, after: Y.Doc, reason: string) {
   const a = before.getMap<Y.Map<unknown>>(roots.layers);
   const b = after.getMap<Y.Map<unknown>>(roots.layers);
-  if (!sameFields(before.getMap(roots.metadata), after.getMap(roots.metadata)) || a.size !== b.size)
-    fail(409, reason);
+  if (!sameFields(before.getMap(roots.metadata), after.getMap(roots.metadata)) || a.size !== b.size) fail(409, reason);
   for (const [key, fields] of a) {
     const other = b.get(key);
     if (!other || itemIdentity(fields._item) !== itemIdentity(other._item) || !sameFields(fields, other))

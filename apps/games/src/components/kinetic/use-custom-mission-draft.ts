@@ -3,15 +3,17 @@ import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
-  const [options, setOptions] = useState<CustomDraftOptions>(initial ?? {
-    title: 'My delivery mission',
-    description: '',
-    hint: '',
-    targetId: '',
-    lockedIds: [],
-    x: 480,
-    y: 320,
-  });
+  const [options, setOptions] = useState<CustomDraftOptions>(
+    initial ?? {
+      title: 'My delivery mission',
+      description: '',
+      hint: '',
+      targetId: '',
+      lockedIds: [],
+      x: 480,
+      y: 320,
+    },
+  );
   const [message, setMessage] = useState(initial ? 'Private draft reopened. Validate again after editing.' : '');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);

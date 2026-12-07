@@ -49,7 +49,9 @@ describe('Reopen private mission draft', () => {
     const snapshot = vi.fn<() => Blueprint | undefined>();
     render(<CustomMissionDraftEntry snapshot={snapshot} />, document.body);
     select('{');
-    await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('Invalid private mission JSON'));
+    await vi.waitFor(() =>
+      expect(document.querySelector('output')?.textContent).toContain('Invalid private mission JSON'),
+    );
     expect(document.querySelector<HTMLInputElement>('input[type="file"]')?.disabled).toBe(false);
     await expect(document.body).toBeAccessible();
     select(JSON.stringify(draft));
