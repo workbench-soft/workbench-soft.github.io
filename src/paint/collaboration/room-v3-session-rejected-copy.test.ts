@@ -18,8 +18,7 @@ it('retains the exact rejected edit across reconnects, recovers its pixels and d
   const journal = await openRoomV3Journal(identity, f.options.journalName);
   let session = await openRoomV3Session(f.options);
   const raster = (revision: number) => session.raster({ epoch: 1, revision, layerId: v2Layer, patch: localPatch });
-  const pixels = () =>
-    vi.mocked(f.options.publish).mock.calls.at(-1)![0].raster.layers[0]!.pixels.slice(0, 4);
+  const pixels = () => vi.mocked(f.options.publish).mock.calls.at(-1)![0].raster.layers[0]!.pixels.slice(0, 4);
   try {
     await session.connect();
     offline = true;
