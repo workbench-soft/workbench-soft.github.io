@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import { memberSmoke } from './kinetic-member-smoke.ts';
 import { privateRoomSmoke } from './kinetic-private-room-smoke.ts';
 import { privateUiSmoke } from './kinetic-private-ui-smoke.ts';
@@ -21,11 +22,13 @@ export async function resumeSmoke(page: Page) {
   await connected();
   assert.equal(new URL(page.url()).searchParams.get('room'), room);
   assert.equal(await page.locator('#count').textContent(), count);
+  await openPanel(page, 'inspector');
   await page.locator('#new-workshop').click();
   await page.waitForURL((url) => url.searchParams.get('room') !== room);
   await connected();
   assert.equal(await page.locator('#objective-title').textContent(), 'Hamster express');
   assert.notEqual(new URL(page.url()).searchParams.get('room'), room);
+  await openPanel(page, 'inspector');
   const recent = page.locator('#recent-projects-panel');
   await recent.locator('summary').click();
   const entry = recent.locator('li').filter({ has: page.getByRole('button', { name: 'Forget workshop ' + room }) });
