@@ -596,3 +596,19 @@ cleanup alarm. Both workshops must accept a replacement profile without
 an explicit unlink, and the local/shared credit responses must remain
 unchanged. The unrelated profile stays active. Temporary storage is
 discarded; no production user or credential is used.
+
+### Verified profile erasure rollout evidence
+
+The historical audit [47935174846](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935174846)
+on 2026-12-07 UTC found zero profile objects, including zero stored
+objects, before and after auditing 47 Worker versions and 47 deployments.
+All inspected versions with profile bindings explicitly disabled the API.
+The isolated real-Worker acceptance
+[47935073216](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935073216)
+on source `f2d3bfa2` passed its build, two settled workshop link removals,
+two device revocations, outstanding transfer rejection and unchanged
+workshop credit responses. This is local acceptance, not live release
+evidence. The dedicated workflow also runs strict Games types, lint and
+focused profile regression tests without cancelling for unrelated pushes.
+Production activation remains gated on cumulative checks and exact-source
+release acceptance; the separate live transport incident is still open.
