@@ -72,7 +72,9 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
       </div>
       <output aria-live="polite">{message}</output>
       <CustomPlayerRecoveryStatus recovery={recovery} placed={placed} />
-      <p>Use checkpoints or export for permanent copies. Recovery stays on this device. No campaign credit is awarded.</p>
+      <p>
+        Use checkpoints or export for permanent copies. Recovery stays on this device. No campaign credit is awarded.
+      </p>
     </>
   );
 }

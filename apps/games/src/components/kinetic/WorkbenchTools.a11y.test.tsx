@@ -18,7 +18,10 @@ afterEach(() => render(null, document.body));
 
 describe('Localized workbench view controls', () => {
   it.each(['en-US', 'fr-FR'])('keeps the English controls for %s', async (locale) => {
-    render(<WorkbenchTools model={model} onAction={vi.fn<(action: ViewAction) => void>()} locale={locale} />, document.body);
+    render(
+      <WorkbenchTools model={model} onAction={vi.fn<(action: ViewAction) => void>()} locale={locale} />,
+      document.body,
+    );
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     expect(fit.textContent).toBe('Fit all');
     expect(fit.getAttribute('aria-label')).toBe('Fit all — show entire mechanism');

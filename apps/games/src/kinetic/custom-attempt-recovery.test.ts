@@ -47,7 +47,9 @@ describe('Custom attempt automatic recovery', () => {
       await db.writeRecovery(first, challenge, []);
       for (let i = 1; i < CUSTOM_ATTEMPT_LIMIT; i++) await db.writeRecovery(crypto.randomUUID(), challenge, []);
       await db.writeRecovery(first, challenge, [beam]);
-      await expect(db.writeRecovery(crypto.randomUUID(), challenge, [])).rejects.toThrow('Saved attempt limit reached.');
+      await expect(db.writeRecovery(crypto.randomUUID(), challenge, [])).rejects.toThrow(
+        'Saved attempt limit reached.',
+      );
       const records = (await db.list()).attempts;
       expect(records).toHaveLength(CUSTOM_ATTEMPT_LIMIT);
       expect(records.find((entry) => entry.id === first)?.placed).toEqual([beam]);

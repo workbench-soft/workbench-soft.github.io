@@ -59,7 +59,10 @@ describe('Canvas arrow shortcuts', () => {
     handleArrowShortcut(state, key('ArrowRight'), move);
     handleArrowShortcut(state, key('ArrowUp', true), move);
     handleArrowShortcut(state, key('ArrowDown', false, true), move);
-    expect(move.mock.calls).toEqual([[10, 0], [0, -1]]);
+    expect(move.mock.calls).toEqual([
+      [10, 0],
+      [0, -1],
+    ]);
     expect(state).toMatchObject({ ox: 100, oy: 200 });
     expect(state.invalidate).not.toHaveBeenCalled();
   });

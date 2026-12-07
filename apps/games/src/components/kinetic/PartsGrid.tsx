@@ -45,15 +45,14 @@ export function PartsGrid(props: Props) {
   const unavailable = rows.filter((row) => !row.allowed).length;
   const visibleKinds = new Set(visible.map((row) => row.kind));
   const mission = !sandbox;
+  const reset = () => {
+    setScope('all');
+    setFilter(defaultLibraryFilter);
+  };
   const entry = <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />;
   return (
     <>
-      {mission ? (
-        <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={() => {
-          setScope('all');
-          setFilter(defaultLibraryFilter);
-        }} />
-      ) : entry}
+      {mission ? <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} /> : entry}
       {sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
       )}
@@ -69,14 +68,7 @@ export function PartsGrid(props: Props) {
         repeat={props.repeat}
         onRepeat={sandbox && !guided ? props.onRepeat : undefined}
       />
-      <LessonPartsNotice
-        active={scope === 'lesson'}
-        total={rows.length}
-        showAll={() => {
-          setScope('all');
-          setFilter(defaultLibraryFilter);
-        }}
-      />
+      <LessonPartsNotice active={scope === 'lesson'} total={rows.length} showAll={reset} />
       <output id="library-results" class="library-results" aria-live="polite">
         {visible.length
           ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. Available parts first.`
@@ -84,8 +76,14 @@ export function PartsGrid(props: Props) {
       </output>
       {mission && reason && <p class="mission-parts-reason">{reason}</p>}
       <LibraryTiles
-        rows={ordered} visibleKinds={visibleKinds} compact={mission} selected={selected}
-        favorites={preferences.favorites} canEdit={canEdit} onSelect={remember} onFavorite={favorite}
+        rows={ordered}
+        visibleKinds={visibleKinds}
+        compact={mission}
+        selected={selected}
+        favorites={preferences.favorites}
+        canEdit={canEdit}
+        onSelect={remember}
+        onFavorite={favorite}
       />
       {unavailable > 0 && !filter.showUnavailable && (
         <p class="library-availability-help">{unavailable} parts are not supplied in this mission.</p>

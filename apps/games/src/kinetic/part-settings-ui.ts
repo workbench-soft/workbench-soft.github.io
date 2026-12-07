@@ -2,10 +2,7 @@ import { canEditScene } from './scene-edit-guard.ts';
 import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
 import { validPartSettings } from '../shared/machine-part-settings.ts';
-import {
-  instanceParameterValue,
-  type InstanceParameter,
-} from '../shared/machine-instance-parameters.ts';
+import { instanceParameterValue, type InstanceParameter } from '../shared/machine-instance-parameters.ts';
 import { liveSwitchSetting, runSwitchCommand } from './run-switch-model.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { Part } from '../shared/machine.ts';
