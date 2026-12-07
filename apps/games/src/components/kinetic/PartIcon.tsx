@@ -25,7 +25,6 @@ export function PartIcon({ kind }: { kind: Kind }) {
           height={height}
           rx="3"
           fill={p.color}
-          transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''}
         />
       )}
       {p.belt !== undefined ? (

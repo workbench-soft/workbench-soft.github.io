@@ -1,5 +1,4 @@
 import { useState } from 'preact/hooks';
-import type { LibraryFilter } from '../../kinetic/library-model.ts';
 import type { LibraryScope } from '../../kinetic/library-preferences.ts';
 import { libraryOptionsCopy } from '../../kinetic/library-options-copy.ts';
 import { LibraryOptions, type LibraryOptionsProps } from './LibraryOptions.tsx';

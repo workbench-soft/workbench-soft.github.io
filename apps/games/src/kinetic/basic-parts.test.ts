@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { basicPartKinds, availableCollection, collectionForFilter, collectionKinds } from './basic-parts.ts';
 import { defaultLibraryFilter, libraryMatches, libraryOrder, libraryRows } from './library-model.ts';
 import { basicPartsCopy } from './basic-parts-copy.ts';
+import { libraryOptionsCopy } from './library-options-copy.ts';
 import type { LibraryPreferences } from './library-preferences.ts';
 
 describe('Basic parts collection', () => {
@@ -40,5 +41,7 @@ describe('Basic parts collection', () => {
     expect(copy.lang).toBe(locale);
     expect(copy.basic).not.toBe(copy.all);
     expect(copy.hint.length).toBeGreaterThan(0);
+    expect(libraryOptionsCopy(locale)).toEqual({ lang: locale, options: expect.any(String) });
+    expect(libraryOptionsCopy(locale).options.length).toBeGreaterThan(0);
   });
 });

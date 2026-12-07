@@ -14,7 +14,7 @@ function detail(kind: BasicKind) {
       return (
         <g fill="none" stroke="#633e2e" strokeWidth="3">
           <rect x="-18" y="-18" width="36" height="36" rx="2" />
-          <path d="M-17 -17 17 17M17 -17-17 17" />
+          <path d="M-17 -17L17 17M17 -17L-17 17" />
         </g>
       );
     case 'domino':
@@ -32,7 +32,7 @@ function detail(kind: BasicKind) {
       return (
         <g fill="none" stroke="#182b40" strokeWidth="3" strokeLinecap="round">
           <circle r="17" />
-          <path d="M0 -17V17M-17 0H17M-12 -12 12 12M12 -12-12 12" />
+          <path d="M0 -17V17M-17 0H17M-12 -12L12 12M12 -12L-12 12" />
           <circle r="5" fill="#182b40" />
         </g>
       );

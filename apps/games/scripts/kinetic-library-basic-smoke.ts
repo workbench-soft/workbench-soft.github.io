@@ -51,8 +51,10 @@ export async function basicCollectionSmoke(page: Page, startsBasic: boolean, tou
   assert.equal(await scope.inputValue(), 'all');
   assert.ok((await tiles.count()) > basicPartKinds.length);
   if (!touch) assert.equal(await toggle.evaluate((node) => node === document.activeElement), true);
-  await scope.selectOption('basics');
+  await scope.press('Home');
+  assert.equal(await scope.inputValue(), 'basics');
   assert.equal(await options.getAttribute('open'), '');
+  assert.equal(await scope.evaluate((node) => node === document.activeElement), true);
   assert.equal(await scope.isVisible(), true);
   await activateOptions();
   if (!startsBasic) await activate();
