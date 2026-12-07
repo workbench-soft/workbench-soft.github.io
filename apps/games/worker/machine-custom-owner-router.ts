@@ -17,7 +17,8 @@ export async function routeCustomOwner(request: Request, binding: DurableObjectN
     return ownerError(413, 'Submission too large');
   url.pathname = PROFILE_PATH + '/' + credential.profileId + '/' + action;
   url.search = '';
-  // Forward the body stream for bounded reading after actual authentication.
+  // Forward only the body stream and required headers; the owner object bounds
+  // the read before entering its authenticated profile queue.
   const forwarded = new Request(new Request(url, request), {
     headers: {
       Origin: url.origin,

@@ -333,3 +333,16 @@ share a quota. The secret must be provisioned securely before enabling the
 profile service. No secret is checked into source control. Production flags
 remain disabled pending acceptance, upstream traffic protection, and privacy
 review. This admission only bounds new profiles, not all profile requests.
+
+### Request admission and stalled-stream protection
+
+Custom mission, community and profile-creation JSON readers enforce a total
+10-second request-body deadline as well as their byte limits. Client aborts
+cancel reads; cancellation does not wait for an uncooperative producer. Owner
+uploads are read before entering the profile queue, and live authentication
+still occurs inside the queue before processing. Only one guest share read
+can occupy or wait in an owner's queue at a time; an owner request can follow
+that guest, and further guests receive a retryable busy response until the
+owner operation finishes. These controls limit per-object queue and stream
+abuse; they do not provide global admission for arbitrary guessed profile IDs.
+All existing release flags stay disabled pending operational acceptance.
