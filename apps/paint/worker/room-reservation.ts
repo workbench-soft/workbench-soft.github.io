@@ -38,7 +38,9 @@ export async function reserve(room: PaintRoom, request: Request) {
     hash: digest,
     expiresAt: Date.now() + 365 * day,
   };
-  await room.save(freshRecord(body.room, body.name.trim(), owner, (body.documentVersion as 1 | 2 | 3 | undefined) ?? 1));
+  await room.save(
+    freshRecord(body.room, body.name.trim(), owner, (body.documentVersion as 1 | 2 | 3 | undefined) ?? 1),
+  );
   await room.schedule();
   return room.info(owner, 201);
 }
