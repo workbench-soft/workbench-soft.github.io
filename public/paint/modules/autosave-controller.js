@@ -30,14 +30,18 @@ export function createAutosaveController(options) {
   }
   async function commit(context, state, past, next) {
     try {
-      const record = await encodeAutosaveRecord(context, state, past, next, encode);
+      const source = context;
+      const record = await encodeAutosaveRecord(source, state, past, next, encode);
       const latest = read();
       if (context.generation !== latest.generation || !latest.enabled || !latest.ready) return false;
       await write(record);
       if (context.generation !== read().generation) return false;
       mark(state, past, next);
       onCommit();
-      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
+      if (read().enabled) {
+        const status = 'Saved locally: ' + context.name + '. Original and undo/redo retained.';
+        onStatus(status);
+      }
       return true;
     } catch {
       onError();
