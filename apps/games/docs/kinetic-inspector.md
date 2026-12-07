@@ -65,6 +65,8 @@ invalid input is announced and focus returns to the first invalid field.
 The shared blueprint is unchanged until a valid edit is sent. Changing the
 selection or receiving a remote pose refresh discards unfinished values with
 an explicit notice. Unchanged fields retain their exact stored precision.
+Applying an identical pose reports that nothing changed; it does not send
+an edit, advance the room revision or add an Undo item.
 The precise editor uses English or Russian according to the browser language;
 Russian labels, validation, remote-change notices and send outcomes all carry
 `lang="ru"`. The same decimal syntax and authoritative edit checks apply in

@@ -48,7 +48,11 @@ export function PrecisePanel({ pose, enabled, onApply, locale }: Props) {
           }
           const message = onApply(pose.key, values, changes);
           setStatus(message);
-          if (message === copy.sent) setDirty(false);
+          if (message === copy.sent || message === copy.unchanged) setDirty(false);
+          if (message === copy.unchanged) {
+            setDraft(pose);
+            setChanges([false, false, false]);
+          }
         }}
       >
         <p id="precise-number-help">{copy.help}</p>

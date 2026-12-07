@@ -12,6 +12,7 @@ const en = {
   blocked: 'Position cannot be edited right now.',
   stale: 'Position changed. Review the latest values before applying.',
   invalid: 'Enter finite coordinates and an angle within the allowed range.',
+  unchanged: 'Position has not changed.',
   sent: 'Position change sent.',
   notSent: 'Position change not sent. Try again.',
 };
@@ -28,6 +29,7 @@ const ru: typeof en = {
   blocked: 'Сейчас положение нельзя изменить.',
   stale: 'Положение изменилось. Проверьте актуальные значения перед применением.',
   invalid: 'Введите конечные координаты и угол в допустимом диапазоне.',
+  unchanged: 'Положение не изменилось.',
   sent: 'Изменение положения отправлено.',
   notSent: 'Изменение положения не отправлено. Попробуйте снова.',
 };
