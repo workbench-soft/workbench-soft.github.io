@@ -193,3 +193,23 @@ files; the editor link supplies the exact digest-checked parent ID. A recipient
 can edit only their local copy, never the original owner's published revision.
 All remote sharing and publication remain gated. Community moderation and
 broader sandbox authoring remain pending.
+
+### Community moderation foundation (internal only)
+
+A separate bounded review store is implemented before any public directory route
+is exposed. A trusted caller submits an existing verified owner revision for
+explicit review; ordinary private verification does not list a mission. The
+review store saves a digest-checked, solution-free snapshot atomically with its
+pending entry. It rejects public text containing markup, hidden formatting,
+URLs or email-like addresses. Structural filtering is not content moderation:
+a trusted reviewer must approve the exact revision before the catalog exposes
+it. Approved listings contain only the opaque listing ID, immutable revision,
+plain text, part budget, part kinds and tick limit. A new report from a distinct
+authenticated reporter quarantines the listing until review; report reasons
+are fixed categories and reporter IDs are hashed per listing. Owner withdrawal
+removes public access and cannot be overridden by approval. Reports never alter
+the owner's private revision or reference. Limits are 64 entries, eight per
+owner and 16 distinct reporters per listing. Entries are not silently evicted.
+This is an internal storage and state-machine layer, not a deployed moderation
+service. Moderator authentication, reporter admission/abuse safeguards, retention,
+public browser and owner opt-in transport must be completed before enabling it.
