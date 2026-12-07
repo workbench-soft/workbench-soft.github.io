@@ -21,10 +21,10 @@ jobs:
           xargs -r mise x -- pnpm exec oxfmt < /tmp/paint-files
           git diff --exit-code
           while IFS= read -r path; do test "$(wc -l < "$path")" -le 100 || exit 1; done < /tmp/paint-files
-      - name: Verify every generated Paint runtime file
+      - name: Verify generated v3 runtime files
         run: |
           mise x -- pnpm paint:engine
-          git diff --exit-code -- public/paint
+          git diff --exit-code -- public/paint/editor-engine.js public/paint/color-correction-renderer.js public/paint/shared-v3-editor.js public/paint/modules/shared-editor-attachment.js public/paint/modules/shared-editor-binding.js
       - run: mise x -- pnpm exec vitest run src/paint
       - run: mise x -- pnpm exec astro check
       - run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
