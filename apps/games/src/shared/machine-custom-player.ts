@@ -7,6 +7,7 @@ import type { Inventory, Level } from './machine-level-types.ts';
 
 export type PlayerChallenge = {
   schemaVersion: 1;
+  sourceRevisionId?: string;
   kind: 'kinetic-player-challenge';
   engine: typeof REPLAY_ENGINE;
   maxTicks: typeof CUSTOM_DRAFT_TICK_LIMIT;
@@ -18,6 +19,7 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
   const { title, description, parts, goals, budget, inventory } = draft.level;
   const challenge: PlayerChallenge = {
     schemaVersion: 1,
+    ...(draft.sourceRevisionId ? { sourceRevisionId: draft.sourceRevisionId } : {}),
     kind: 'kinetic-player-challenge',
     engine: REPLAY_ENGINE,
     maxTicks: CUSTOM_DRAFT_TICK_LIMIT,

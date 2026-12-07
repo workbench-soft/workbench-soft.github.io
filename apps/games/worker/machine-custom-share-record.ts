@@ -5,7 +5,7 @@ import { CUSTOM_REVISION_LIMIT, isRevisionId } from './machine-custom-publicatio
 
 export const CUSTOM_SHARES_KEY = 'custom-player-shares-v1';
 export const CUSTOM_SHARE_LIFETIME = 7 * 24 * 60 * 60 * 1000;
-export const CUSTOM_SHARE_LIMIT = CUSTOM_REVISION_LIMIT * 2;
+export const CUSTOM_SHARE_LIMIT = CUSTOM_REVISION_LIMIT * 3;
 export type CustomShare = { revisionId: string; hash: string; expiresAt: number; mode: CustomShareMode };
 
 function decodeShare(value: unknown): CustomShare {

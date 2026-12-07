@@ -52,6 +52,8 @@ describe('Shared mission client', () => {
     request.mockResolvedValueOnce(Response.json({ mode: 'viewer', revision }));
     expect(await client.read(code, signal)).toEqual({ challenge, revisionId, mode: 'viewer' });
     request.mockResolvedValueOnce(Response.json({ mode: 'editor', revision }));
+    expect(await client.read(code, signal)).toEqual({ challenge, revisionId, mode: 'editor' });
+    request.mockResolvedValueOnce(Response.json({ mode: 'owner', revision }));
     await expect(client.read(code, signal)).rejects.toThrow('Invalid shared mission response');
     request.mockResolvedValueOnce(Response.json({ mode: 'player', revision: { ...revision, reference: [] } }));
     await expect(client.read(code, signal)).rejects.toThrow('Invalid shared mission revision');

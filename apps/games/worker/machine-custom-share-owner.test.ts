@@ -43,7 +43,10 @@ describe('Owner share management', () => {
     const viewer = await reply('custom-share', { ...input, mode: 'viewer' });
     expect(viewer.status).toBe(201);
     expect(await viewer.json()).toMatchObject({ mode: 'viewer', revisionId: input.revisionId });
-    expect((await reply('custom-share', { ...input, mode: 'editor' })).status).toBe(400);
+    const editor = await reply('custom-share', { ...input, mode: 'editor' });
+    expect(editor.status).toBe(201);
+    expect(await editor.json()).toMatchObject({ mode: 'editor', revisionId: input.revisionId });
+    expect((await reply('custom-share', { ...input, mode: 'owner' })).status).toBe(400);
     expect((await reply('custom-revoke-share', { ...input, mode: 'viewer' })).status).toBe(200);
     expect((await reply('custom-revoke-share', input)).status).toBe(200);
     await sessions.signOut(token);

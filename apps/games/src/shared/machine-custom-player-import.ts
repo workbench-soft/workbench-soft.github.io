@@ -1,4 +1,5 @@
 import { LIMIT, PARTS, WORLD, type Kind } from './machine.ts';
+import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { customMissionText } from './machine-custom-draft.ts';
@@ -42,6 +43,8 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     value.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT
   )
     invalid();
+  const sourceRevisionId = value.sourceRevisionId;
+  if (sourceRevisionId !== undefined && !isCustomRevisionId(sourceRevisionId)) invalid();
   const level = value.level;
   if (!isMissionRecord(level) || typeof level.title !== 'string' || typeof level.description !== 'string') invalid();
   const { budget } = level;
@@ -65,6 +68,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
   if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload') invalid();
   const challenge: PlayerChallenge = {
     schemaVersion: 1,
+    ...(sourceRevisionId ? { sourceRevisionId } : {}),
     kind: 'kinetic-player-challenge',
     engine: REPLAY_ENGINE,
     maxTicks: CUSTOM_DRAFT_TICK_LIMIT,

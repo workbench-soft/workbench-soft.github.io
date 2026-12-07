@@ -38,11 +38,14 @@ describe('Revocable custom player capabilities', () => {
     const viewer = (await store.issue(revision.revisionId, 1, 'viewer'))!;
     expect(await store.read(token, 2)).toEqual({ mode: 'player', revision });
     expect(await store.read(viewer.token, 2)).toEqual({ mode: 'viewer', revision });
+    const editor = (await store.issue(revision.revisionId, 2, 'editor'))!;
+    expect(await store.read(editor.token, 2)).toEqual({ mode: 'editor', revision });
     const replacement = (await store.issue(revision.revisionId, 3, 'viewer'))!;
     expect(await store.read(viewer.token, 4)).toBeUndefined();
     expect(await store.revoke(revision.revisionId, 5, 'viewer')).toBe(true);
     expect(await store.read(replacement.token, 6)).toBeUndefined();
     expect(await store.read(token, 6)).toEqual({ mode: 'player', revision });
+    expect(await store.read(editor.token, 6)).toEqual({ mode: 'editor', revision });
   });
 
   it('rotates and revokes capabilities without changing the verified mission', async () => {
