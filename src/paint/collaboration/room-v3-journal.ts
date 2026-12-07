@@ -41,6 +41,11 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       await tx.store.put({ ...entry, receipt: structuredClone(receipt) });
       await tx.done;
     },
+    async forget() {
+      const tx = database.transaction(['pending', 'history', 'checkpoint'], 'readwrite');
+      for (const name of ['pending', 'history', 'checkpoint'] as const) await tx.objectStore(name).delete(key);
+      await tx.done;
+    },
     close: () => database.close(),
   };
 }
