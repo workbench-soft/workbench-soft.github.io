@@ -30,9 +30,16 @@ export async function commitV2(room: PaintRoom, member: MemberRecord, input: unk
   const candidate = new Y.Doc();
   try {
     try {
-      Y.applyUpdate(candidate, Y.encodeStateAsUpdate(room.doc));
+      const current = Y.encodeStateAsUpdate(room.doc);
+      Y.applyUpdate(candidate, current);
       if (!checkpoint) Y.applyUpdate(candidate, update);
-    } catch {
+      if (record.documentVersion === 3 && kind === 'commit') {
+        const next = Y.encodeStateAsUpdate(candidate);
+        if (next.length === current.length && next.every((byte, index) => byte === current[index]))
+          fail(409, 'empty-versioned-commit');
+      }
+    } catch (error) {
+      if (error instanceof RoomError) throw error;
       fail(400, 'malformed-document');
     }
     const { schema, before, puts } = await admitVersionedCommit(room, candidate, member, body);
