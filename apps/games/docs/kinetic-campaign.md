@@ -87,6 +87,10 @@ If a checkpoint write fails, the simulation pauses and makes one bounded save
 retry. A successful retry keeps the paused position; otherwise the room reports
 that recent movement is not saved. Resume or pause again to retry. Previously
 committed blueprints and completions are retained.
+Closing one player's connection leaves other active editors running. The last
+active player's departure pauses and saves the simulation, even if viewers
+remain. Rejoining does not spend the paused time budget; an owner or editor
+can explicitly resume. Duplicate socket close/error events do not save twice.
 
 For connection recovery, the editor retries with bounded backoff and resumes
 when connectivity returns. Compatible servers support heartbeat checks while
