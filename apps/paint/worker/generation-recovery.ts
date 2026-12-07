@@ -6,10 +6,10 @@ import { fail, exactKeys } from './errors';
 import { requireOwner } from './auth';
 import { loadRetained, retainedPrefix, retentionPins } from './generation-storage';
 import { deletePrefix } from './storage-batches';
-import { validateV2 } from './schema-v2';
+import { generationEnabled, generationSchema } from './generation-version';
 export async function generationRecovery(room: PaintRoom, member: MemberRecord, request: Request, suffix: string) {
   const record = room.required();
-  if (record.documentVersion !== 2 || !record.initialized) fail(409, 'generation-not-supported');
+  if (!record.initialized || !generationEnabled(room, record.documentVersion)) fail(409, 'generation-not-supported');
   const retained = record.retained && record.retained.expiresAt > Date.now() ? record.retained : undefined;
   if (!suffix && request.method === 'GET')
     return Response.json({
@@ -48,7 +48,7 @@ export async function generationRecovery(room: PaintRoom, member: MemberRecord, 
   if (request.method !== 'GET') fail(405, 'method-not-allowed');
   const doc = await loadRetained(room.ctx.storage, retained);
   try {
-    validateV2(doc, record.assets, retained.epoch);
+    generationSchema(doc, record.assets, retained.epoch, record.documentVersion);
     return Response.json({
       v: 1,
       type: 'state',
@@ -56,7 +56,7 @@ export async function generationRecovery(room: PaintRoom, member: MemberRecord, 
       name: record.name,
       member: publicMember(member),
       revision: retained.revision,
-      documentVersion: 2,
+      documentVersion: record.documentVersion === 3 ? 3 : 2,
       epoch: retained.epoch,
       update: base64(Y.encodeStateAsUpdate(doc)),
       durable: true,

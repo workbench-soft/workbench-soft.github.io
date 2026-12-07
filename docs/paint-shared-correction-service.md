@@ -41,9 +41,10 @@ correction sessions. [Guarded raster appends](paint-shared-raster-v3.md)
 restrict ordinary V3 commit admission to one authorized, revision-bound
 patch while client outbox and combined history integration remain gated.
 
-Explicit resize, retained-generation recovery and epoch checkpoints
-remain disabled for v3 until correction-equivalence and history
-invalidation are integrated. Same-epoch log folding uses the existing
+Explicit resize and restore remain disabled for v3. The [lossless V3
+checkpoint contract](paint-shared-generation-v3.md) and retained-generation
+reads are available only behind a separate default-off experimental binding;
+client generation handoff and history invalidation remain required. Same-epoch log folding uses the existing
 durable commit implementation. Do not enable production reservations
 before those generation, client projection, author-local undo/redo,
 offline recovery and real multi-device acceptance paths pass.

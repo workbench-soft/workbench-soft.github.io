@@ -74,7 +74,7 @@ export type GenerationMessage = {
   id: string;
   epoch: number;
   revision: number;
-  documentVersion: 2;
+  documentVersion: 2 | 3;
   reason: GenerationReason;
   durable: true;
 };
