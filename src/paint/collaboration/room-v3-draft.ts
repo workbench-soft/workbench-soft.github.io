@@ -67,7 +67,7 @@ export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
     );
     if (previous.raster.epoch !== draft.commit.epoch || !edit || edit.entry.id !== draft.commit.id)
       throw new SharedRoomFailure('operation');
-    return { draft, assets: newCorrectionAssets(next.assets, previous.assets), edit };
+    return { draft, assets: newCorrectionAssets(next.assets, previous.assets), edit, basis: previous };
   } finally {
     before.destroy();
     after.destroy();
