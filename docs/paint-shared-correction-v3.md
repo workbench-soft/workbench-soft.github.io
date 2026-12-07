@@ -38,3 +38,11 @@ malicious rewrites, viewer restrictions, mixed edits and unavailable
 private asset references. This does not yet enable a version-three
 reservation, socket or commit route. Current live room protocols and
 the local correction sharing gate remain unchanged.
+
+## Verification checkpoint
+
+The read-only [branch CI run 47772118393](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47772118393)
+passed all 26 focused tests in nine suites, Astro type checking and the
+changed-file lint and formatting checks. The temporary verification workflow
+was removed before merge. This does not close P25.9 or verify live v3 room
+negotiation, service persistence or production deployment.
