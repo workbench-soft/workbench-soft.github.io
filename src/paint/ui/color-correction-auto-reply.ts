@@ -32,11 +32,12 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
   try {
     const before = upgradeCorrection(work.settings);
     const proposed = upgradeCorrection(value.proposed);
+    const locked = new Set(work.locked);
     if (
       before.strength !== proposed.strength ||
       JSON.stringify(before.advanced) !== JSON.stringify(proposed.advanced) ||
       work.locked.some((key) => before.values[key] !== proposed.values[key]) ||
-      !admitAutoValues(proposed.values, new Set(work.locked))
+      !admitAutoValues(proposed.values, locked)
     )
       return null;
     const reasons: AutoReason[] = [];
@@ -45,6 +46,22 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
       if (!reason || reasons.includes(reason)) return null;
       reasons.push(reason);
     }
+    const { exposure, shadows, highlights, temperature, tint, vibrance } = proposed.values;
+    const exposureChanged = !locked.has('exposure') && Math.abs(exposure) >= 0.1;
+    const shadowChanged = !locked.has('shadows') && shadows > 0;
+    const highlightChanged = !locked.has('highlights') && highlights < 0;
+    const whiteBalanceChanged =
+      (!locked.has('temperature') && Math.abs(temperature) >= 2) || (!locked.has('tint') && Math.abs(tint) >= 2);
+    const vibranceChanged = !locked.has('vibrance') && vibrance > 0;
+    if (
+      reasons.includes('exposure') !== exposureChanged ||
+      reasons.includes('shadow-detail') !== shadowChanged ||
+      reasons.includes('white-balance') !== whiteBalanceChanged ||
+      reasons.includes('subtle-vibrance') !== vibranceChanged ||
+      (highlightChanged && !reasons.includes('highlight-headroom')) ||
+      (locked.has('exposure') && !highlightChanged && reasons.includes('highlight-headroom'))
+    )
+      return null;
     return { proposed, reasons, changes: detailedCorrectionChanges(before, proposed) };
   } catch {
     return null;
