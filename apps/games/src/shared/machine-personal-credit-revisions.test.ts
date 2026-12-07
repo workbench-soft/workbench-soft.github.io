@@ -5,7 +5,7 @@ import { authoredId } from './machine-authored.ts';
 import { currentMissionProgressIdentity } from './machine-mission-progress.ts';
 
 describe('W02 versioned personal credit', () => {
-  it('records a newly verified identity for both legacy and new participants without duplicating credit', async () => {
+  it('retains legacy completion on read and records the identity of a newly earned victory', async () => {
     const id = authoredId(0);
     const oldKey = creditKey('existing');
     const newKey = creditKey('new');
@@ -16,16 +16,16 @@ describe('W02 versioned personal credit', () => {
         for (const [key, value] of Object.entries(entries)) values.set(key, structuredClone(value));
       },
     };
+    expect(decodeCredit(values.get(oldKey))).toEqual({ schemaVersion: 1, completed: [id] });
     const writes = await creditWrites(storage, id, ['existing', 'new']);
     const identity = await currentMissionProgressIdentity(id);
     expect(identity).toBeDefined();
-    expect(decodeCredit(values.get(oldKey))).toEqual({ schemaVersion: 1, completed: [id] });
-    expect(writes[oldKey]).toEqual({ schemaVersion: 1, completed: [id], identities: [identity] });
     expect(writes[newKey]).toEqual({ schemaVersion: 1, completed: [id], identities: [identity] });
+    expect(writes[oldKey]).toEqual(writes[newKey]);
     await storage.put(writes);
     expect(decodeCredit(values.get(newKey))).toEqual(writes[newKey]);
-    expect(decodeCredit(values.get(oldKey))).toEqual(writes[oldKey]);
     expect(await creditWrites(storage, id, ['existing', 'new'])).toEqual({});
+    expect(decodeCredit(values.get(oldKey))).toEqual(writes[oldKey]);
   });
 
   it('rejects unattached revision claims', async () => {
