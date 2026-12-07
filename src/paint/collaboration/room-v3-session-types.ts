@@ -1,3 +1,4 @@
+import type { SharedRoomError } from './shared-room-types';
 import type { RoomCredential } from './room-api';
 import type { RoomHttpOptions } from './room-http';
 import type { CorrectionProjection } from './document-v3-projection';
@@ -12,6 +13,7 @@ export type V3SessionStatus = {
   busy: boolean;
   revision: number | null;
   pending: boolean;
+  error: SharedRoomError | null;
   canUndo: boolean;
   canRedo: boolean;
 };
