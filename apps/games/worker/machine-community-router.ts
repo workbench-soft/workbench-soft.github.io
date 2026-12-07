@@ -6,7 +6,7 @@ import { authenticateCommunityProfile, forwardCommunity, ownerRevision } from '.
 import { ownerError } from './machine-custom-owner-path.ts';
 import { isMissionRecord } from '../src/shared/machine-custom-canonical.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
-import { isReportReason } from './machine-community-record.ts';
+import { COMMUNITY_REPORT_LIMIT, isReportReason, isReviewState } from '../src/shared/machine-community-rules.ts';
 
 export async function routeCommunity(request: Request, binding: DurableObjectNamespace, env: CommunityEnv) {
   const action = communityAction(new URL(request.url).pathname);
@@ -26,7 +26,7 @@ export async function routeCommunity(request: Request, binding: DurableObjectNam
     if (!credential) return ownerError(403, 'Profile access denied');
     const profileId = credential.profileId;
     if (body.expectedProfileId !== profileId) return ownerError(409, 'Profile session changed');
-    if (action === 'review' || action === 'decide') {
+    if (action === 'review' || action === 'review-read' || action === 'decide') {
       if (!validProfileId(env.COMMUNITY_MODERATOR_PROFILE_ID) || env.COMMUNITY_MODERATOR_PROFILE_ID !== profileId)
         return ownerError(403, 'Moderator access denied');
     }
@@ -43,19 +43,26 @@ export async function routeCommunity(request: Request, binding: DurableObjectNam
     }
     if (!isCustomRevisionId(body.listingId)) return ownerError(400, 'Invalid listing ID');
     const common = { profileId, listingId: body.listingId };
+    if (action === 'review-read' && count === 2) return await forwardCommunity(binding, action, common);
     if (action === 'withdraw' && count === 2) return await forwardCommunity(binding, action, common);
     if (action === 'report' && count === 3 && isReportReason(body.reason))
       return await forwardCommunity(binding, action, { ...common, reason: body.reason });
     if (
       action === 'decide' &&
-      count === 4 &&
+      count === 5 &&
+      isReviewState(body.expectedState) &&
       (body.decision === 'approved' || body.decision === 'rejected') &&
       typeof body.expectedReports === 'number' &&
       Number.isInteger(body.expectedReports) &&
       body.expectedReports >= 0 &&
-      body.expectedReports <= 16
+      body.expectedReports <= COMMUNITY_REPORT_LIMIT
     )
-      return await forwardCommunity(binding, action, { ...common, decision: body.decision, expectedReports: body.expectedReports });
+      return await forwardCommunity(binding, action, {
+        ...common,
+        decision: body.decision,
+        expectedState: body.expectedState,
+        expectedReports: body.expectedReports,
+      });
     return ownerError(400, 'Invalid request');
   } catch {
     return ownerError(503, 'Community service unavailable');

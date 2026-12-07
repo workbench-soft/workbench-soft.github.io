@@ -5,6 +5,7 @@ import { CustomPlayerEntry } from './CustomPlayerEntry.tsx';
 import { CustomPublicationEntry } from './CustomPublicationEntry.tsx';
 import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
 import { CommunityMissionBrowser } from './CommunityMissionBrowser.tsx';
+import { CommunityModerationPanel } from './CommunityModerationPanel.tsx';
 
 type Props = {
   room: string;
@@ -42,6 +43,7 @@ export function CustomCampaign({
       <CustomPlayerEntry />
       <CommunityMissionBrowser key={profileId ?? 'guest'} profileId={profileId} />
       {profileId && <CustomPublicationEntry key={profileId} profileId={profileId} />}
+      {profileId && <CommunityModerationPanel key={'review-' + profileId} profileId={profileId} />}
       <ul class="campaign-workshops">
         {projects.map((project) => (
           <li key={project.room}>
