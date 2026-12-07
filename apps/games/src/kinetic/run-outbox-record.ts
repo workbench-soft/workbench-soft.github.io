@@ -1,7 +1,13 @@
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
 import { parseDurableRun, type DurableRunCommand } from './run-outbox-command.ts';
 
-export type PendingRun = { schemaVersion: 1; room: string; actor: string; createdAt: number; command: DurableRunCommand };
+export type PendingRun = {
+  schemaVersion: 1;
+  room: string;
+  actor: string;
+  createdAt: number;
+  command: DurableRunCommand;
+};
 export const runOutboxKey = (room: string, actor: string) => JSON.stringify([room, actor]);
 
 export function decodePendingRun(value: unknown): PendingRun | undefined {
