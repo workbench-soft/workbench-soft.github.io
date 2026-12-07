@@ -16,10 +16,7 @@ describe('Paint P25 guarded shared correction edits', () => {
     expect(result.changed).toBe(true);
     expect(result.previous).toBeNull();
     expect(result.conditions).toEqual({ epoch: 2, expectedRevision: 5 });
-    expect(result.document.layers).toEqual([
-      { layerId: first, stack: correction() },
-      ...before.layers,
-    ]);
+    expect(result.document.layers).toEqual([{ layerId: first, stack: correction() }, ...before.layers]);
     expect(before.layers).toHaveLength(1);
     const next = prepareSharedCorrectionEdit(base, authority, result.document, request());
     expect(next.changed).toBe(false);
@@ -46,7 +43,9 @@ describe('Paint P25 guarded shared correction edits', () => {
     base.layers[0]!.locked = true;
     base.layers[1]!.visible = false;
     for (const id of [first, second, removed, '0'.repeat(32)])
-      expect(() => prepareSharedCorrectionEdit(base, authority, metadata(), request(id))).toThrow('layer is unavailable');
+      expect(() => prepareSharedCorrectionEdit(base, authority, metadata(), request(id))).toThrow(
+        'layer is unavailable',
+      );
   });
 
   it('permits non-destructive composition edits even with locked visible layers, without changing layer state', () => {
