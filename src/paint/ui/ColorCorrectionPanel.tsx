@@ -77,7 +77,7 @@ export function ColorCorrectionPanel({
                 gap: 16,
               }}
             >
-              <CorrectionAnalysisColumn model={model} copy={copy} locale={session.locale} fullScope={fullScope} />
+              <CorrectionAnalysisColumn {...{ model, copy, locale: session.locale, fullScope }} />
               <CorrectionPanelControls model={model} copy={copy} />
             </div>
           </fieldset>
