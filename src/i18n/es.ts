@@ -891,6 +891,18 @@ const es: Catalog = {
               'Aspecto de fiesta',
               'Brillo de fiesta nocturna, o pasteles de caramelo en modo claro, con un color para cada juego.',
             ],
+            [
+              'Opciones de inicio de Kinetic',
+              'Empieza con práctica guiada, campaña, un taller vacío o un ejemplo editable. Ayuda vuelve a abrir las opciones; los enlaces de proyecto e invitación se abren directamente.',
+            ],
+            [
+              'Mezclador de sonido de Kinetic',
+              'Ajusta por separado el volumen general, los efectos y la música, con una vista previa discreta y reintento de audio. El sonido empieza silenciado, espera un gesto y es local para cada jugador.',
+            ],
+            [
+              'Embragues de fricción de Kinetic',
+              'Los embragues pasivos ligeros y pesados limitan el par de cada correa. La sobrecarga provoca deslizamiento y el desacoplamiento deja que el receptor siga por inercia. El límite se ajusta en talleres libres.',
+            ],
           ],
         },
       ],
@@ -1996,6 +2008,14 @@ const es: Catalog = {
             [
               'Lumiere como reproductor predeterminado',
               'Elige Lumiere una vez en «Abrir con», y una película o una canción de un gestor de archivos, las descargas, un chat o el Explorador se reproduce en Lumiere al momento, sin escanear la biblioteca. En el móvil, el Google TV, Windows y el Mac. El televisor LG no da tipos de archivo a las apps.',
+            ],
+            [
+              'Cuatro destinos y filtro de contenido',
+              'Recientes / Continuar, Favoritos, Dispositivos y Biblioteca permanecen visibles. Filtra películas, series, dibujos, música o audiolibros independientemente del destino; Atrás desde una raíz vuelve a Recientes.',
+            ],
+            [
+              'Desplazamiento con auriculares',
+              'Siguiente y Anterior por Bluetooth desplazan la posición del medio actual. Auto usa cinco segundos por pulsación y acelera las pulsaciones mantenidas hasta pasos de 120 segundos; también hay pasos fijos. El dispositivo debe transmitir el comando.',
             ],
           ],
         },

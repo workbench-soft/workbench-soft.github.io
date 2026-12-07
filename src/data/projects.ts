@@ -1165,6 +1165,14 @@ export const projects: Project[] = [
             name: 'Lumiere as the default player',
             text: 'Pick Lumiere once in Open with, and a film or a song from a file manager, Downloads, a chat or Explorer plays in Lumiere at once, with no library scan. On the phone, the Google TV, Windows and the Mac. The LG TV gives no app a file type.',
           },
+          {
+            name: 'Four home destinations and a content filter',
+            text: 'Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent.',
+          },
+          {
+            name: 'Headset seeking',
+            text: 'Bluetooth Next and Previous seek the current media. Auto uses five seconds per tap and accelerates held commands up to 120-second steps; fixed steps are optional. Hardware must deliver the command.',
+          },
         ],
       },
     ],
@@ -1487,6 +1495,18 @@ export const projects: Project[] = [
           {
             name: 'Party look',
             text: 'A night party glow, or candy pastels in light mode, with a colour for each game.',
+          },
+          {
+            name: 'Kinetic first-run choices',
+            text: 'Start with guided practice, campaign, an empty workshop or an editable sample. Help reopens the chooser; an explicit project or invitation link opens directly.',
+          },
+          {
+            name: 'Kinetic sound mixer',
+            text: 'Adjust master, effects and music levels independently, with a quiet preview and audio retry. Sound starts muted, waits for a gesture and remains local to each player.',
+          },
+          {
+            name: 'Kinetic friction clutches',
+            text: 'Use light and heavy passive clutches to limit belt torque. Overload causes slip; disengagement lets the receiver coast. Free workshops can tune the torque limit.',
           },
         ],
       },

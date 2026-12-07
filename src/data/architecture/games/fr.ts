@@ -96,6 +96,12 @@ const arch: Arch = {
       'Capacitor emballe les pages construites dans des apps natives qui les chargent depuis des fichiers locaux. Les apps ouvrent leurs sockets sur le Worker des jeux.',
     'Party look':
       'Un CSS commun pose la lueur de nuit, les pastels clairs et une couleur par jeu. Le mouvement s’arrête avec le réglage de réduction des animations.',
+    'Kinetic first-run choices':
+      'Le démarrage ouvre un exercice, la campagne ou un atelier privé modifiable. Les liens explicites ignorent ce choix ; un échec de création préserve le projet précédent.',
+    'Kinetic sound mixer':
+      'L’état audio local sépare les gains général, effets et musique. Pause, réinitialisation, déconnexion et passage en arrière-plan arrêtent les sons actifs.',
+    'Kinetic friction clutches':
+      'Le moteur physique limite le couple transmis par chaque courroie à l’arbre d’embrayage. La surcharge permet le glissement ; le désengagement retire le couplage.',
   },
 };
 

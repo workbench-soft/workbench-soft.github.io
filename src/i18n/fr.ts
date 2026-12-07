@@ -916,6 +916,18 @@ const fr: Catalog = {
             ['Publicité', 'Les jeux restent gratuits, avec une bannière sur les pages, le salon et les résultats.'],
             ['Apps Android et iOS', 'Les mêmes jeux dans une app installée.'],
             ['Look de fête', 'Une lueur de soirée, ou des pastels bonbon en mode clair, avec une couleur par jeu.'],
+            [
+              'Choix au premier lancement de Kinetic',
+              'Commencez par un exercice guidé, la campagne, un atelier vide ou un exemple modifiable. L’aide rouvre le choix ; les liens de projet et d’invitation s’ouvrent directement.',
+            ],
+            [
+              'Mixeur audio de Kinetic',
+              'Réglez séparément le volume général, les effets et la musique, avec un aperçu discret et une nouvelle tentative en cas d’erreur. Le son démarre coupé, attend un geste et reste propre à chaque joueur.',
+            ],
+            [
+              'Embrayages à friction de Kinetic',
+              'Les embrayages passifs légers et lourds limitent le couple de chaque courroie. En surcharge, ils patinent ; après désengagement, le récepteur continue sur son élan. Le couple est réglable dans les ateliers libres.',
+            ],
           ],
         },
       ],
@@ -2054,6 +2066,14 @@ const fr: Catalog = {
             [
               'Lumiere comme lecteur par défaut',
               'Choisissez Lumiere une fois dans « Ouvrir avec », et un film ou une chanson venant d’un gestionnaire de fichiers, des téléchargements, d’une messagerie ou de l’Explorateur se lit tout de suite dans Lumiere, sans analyse de la bibliothèque. Sur le téléphone, le Google TV, Windows et le Mac. Le téléviseur LG ne donne aucun type de fichier aux applications.',
+            ],
+            [
+              'Quatre destinations et filtre de contenu',
+              'Récents / Reprendre, Favoris, Appareils et Bibliothèque restent visibles. Filtrez films, séries, dessins animés, musique ou livres audio indépendamment de la destination ; Retour depuis une racine ramène aux récents.',
+            ],
+            [
+              'Recherche dans le média avec un casque',
+              'Les commandes Bluetooth Suivant et Précédent déplacent la position du média en cours. Le mode Auto utilise cinq secondes par pression et accélère les pressions maintenues jusqu’à 120 secondes ; des pas fixes sont disponibles. Le matériel doit transmettre la commande.',
             ],
           ],
         },

@@ -96,6 +96,12 @@ const arch: Arch = {
       'Capacitor packt die gebauten Seiten in native Apps, die sie aus lokalen Dateien laden. Die Apps öffnen ihre Sockets beim Worker der Spiele.',
     'Party look':
       'Gemeinsames CSS setzt das nächtliche Leuchten, die hellen Pastelltöne und eine Farbe pro Spiel. Die Bewegung stoppt bei der Einstellung für reduzierte Bewegung.',
+    'Kinetic first-run choices':
+      'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf.',
+    'Kinetic sound mixer':
+      'Der lokale Tonzustand trennt Gesamtlautstärke, Effekte und Musik. Pause, Reset, Trennung und Hintergrundwechsel beenden aktive Töne.',
+    'Kinetic friction clutches':
+      'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
   },
 };
 

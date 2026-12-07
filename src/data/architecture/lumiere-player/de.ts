@@ -150,6 +150,10 @@ const arch: Arch = {
       'CrumbTrail.kt auf Android und crumbs.ts auf webOS wählen die sichtbaren Brotkrumen: bis 4 jede, sonst die erste, Auslassungspunkte und die letzten zwei. Jeder Bildschirm merkt sich die Zeile für den Fokus, wenn er eine Ebene höher geht.',
     'Lumiere as the default player':
       'OpenActivity auf Android nimmt jede Video- und Musikdatei an und gibt die Leseberechtigung an den Player weiter. Auf dem Desktop registriert das Installationsprogramm die Typen, und die Seite holt die Datei einmal über /luna/opened und spielt sie aus ihrem Ordner.',
+    'Four home destinations and a content filter':
+      'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe.',
+    'Headset seeking':
+      'Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite.',
   },
 };
 

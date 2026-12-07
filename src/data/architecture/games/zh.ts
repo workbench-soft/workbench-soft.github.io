@@ -81,6 +81,12 @@ const arch: Arch = {
     'Android and iOS apps':
       'Capacitor 把构建好的页面打包成原生应用，从本地文件加载页面。应用在游戏 Worker 上打开它们的连接。',
     'Party look': '共享的 CSS 设定夜间光晕、浅色粉彩和每个游戏的颜色。开启减少动态效果时动画会停下。',
+    'Kinetic first-run choices':
+      '启动选择器打开练习、战役或私有可编辑工坊。直接链接绕过选择器，创建失败时保留原有设计。',
+    'Kinetic sound mixer':
+      '本地音频状态分别控制主音量、音效和音乐。暂停、重置、断开连接及切换到后台时释放活动音频。',
+    'Kinetic friction clutches':
+      '物理引擎限制离合器轴处每条皮带传递的扭矩；超载允许打滑，脱开时移除耦合。',
   },
 };
 

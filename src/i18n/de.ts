@@ -903,6 +903,18 @@ const de: Catalog = {
               'Party-Look',
               'Partyglühen bei Nacht oder Bonbonpastell im hellen Modus, mit einer Farbe für jedes Spiel.',
             ],
+            [
+              'Kinetic: Auswahl beim ersten Start',
+              'Starten Sie mit Übungen, Kampagne, einer leeren Werkstatt oder einem bearbeitbaren Beispiel. Hilfe öffnet die Auswahl erneut; Projekt- und Einladungslinks öffnen direkt.',
+            ],
+            [
+              'Kinetic: Tonmischer',
+              'Stellen Sie Gesamtlautstärke, Effekte und Musik separat ein, mit leiser Vorschau und erneutem Versuch bei Fehlern. Der Ton beginnt stumm, wartet auf eine Geste und bleibt lokal.',
+            ],
+            [
+              'Kinetic: Reibkupplungen',
+              'Leichte und schwere passive Kupplungen begrenzen das Drehmoment eines Riemens. Bei Überlast rutschen sie; nach dem Auskuppeln läuft die Abtriebsseite aus. In freien Werkstätten ist das Limit einstellbar.',
+            ],
           ],
         },
       ],
@@ -2011,6 +2023,14 @@ const de: Catalog = {
             [
               'Lumiere als Standardplayer',
               'Wähle Lumiere einmal unter „Öffnen mit“, und ein Film oder Song aus einem Dateimanager, den Downloads, einem Chat oder dem Explorer spielt sofort in Lumiere, ohne Scan der Mediathek. Auf dem Handy, dem Google TV, Windows und dem Mac. Der LG-Fernseher gibt Apps keine Dateitypen.',
+            ],
+            [
+              'Vier Startbereiche und Inhaltsfilter',
+              'Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt.',
+            ],
+            [
+              'Spulen mit dem Headset',
+              'Bluetooth Weiter und Zurück spulen die aktuelle Datei. Automatik nutzt fünf Sekunden pro Tipp und beschleunigt gehaltene Befehle auf Schritte bis 120 Sekunden; feste Schritte sind wählbar. Das Gerät muss den Befehl liefern.',
             ],
           ],
         },
