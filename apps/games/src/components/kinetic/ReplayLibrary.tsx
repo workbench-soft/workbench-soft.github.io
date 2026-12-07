@@ -11,7 +11,7 @@ type Props = {
 };
 export function ReplayLibrary(p: Props) {
   return (
-    <details class="replay-library" open>
+    <details lang="en" class="replay-library" open>
       <summary>Saved replays · {p.entries.length}/5</summary>
       <p>Up to five replays and 1 MiB on this device. Export a file to keep a separate copy.</p>
       <button type="button" disabled={p.busy} onClick={() => void p.onRefresh()}>
