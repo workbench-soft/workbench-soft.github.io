@@ -67,6 +67,10 @@ selection or receiving a remote pose refresh discards unfinished values with
 an explicit notice. Unchanged fields retain their exact stored precision.
 Applying an identical pose reports that nothing changed; it does not send
 an edit, advance the room revision or add an Undo item.
+While an edit is saving or waiting for synchronization, Apply is disabled
+with a localized explanation. The numeric draft stays editable; a new
+pose from the room still refreshes it with the existing notice. Apply
+becomes available when saving completes or a rejected edit is retained.
 The precise editor uses English or Russian according to the browser language;
 Russian labels, validation, remote-change notices and send outcomes all carry
 `lang="ru"`. The same decimal syntax and authoritative edit checks apply in
