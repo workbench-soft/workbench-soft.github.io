@@ -1,5 +1,7 @@
 import type { SharedEditorCommands, SharedRole } from './editor-port';
 import type { RoomV3Session } from './room-v3-session';
+import { sharedRasterTools } from './tool-access';
+import { createV3RasterEditorCommands } from './room-v3-editor-raster';
 
 const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
 
@@ -9,6 +11,7 @@ export function createV3EditorCommands(options: {
   epoch: number;
   busy: () => boolean;
   failed: (error: unknown) => void;
+  rasterTarget?: (layerId: string, revision: number) => boolean;
 }): SharedEditorCommands {
   function capture() {
     const status = options.session().status();
@@ -23,6 +26,7 @@ export function createV3EditorCommands(options: {
       return null;
     return { epoch: options.epoch, revision: status.revision };
   }
+  const raster = options.rasterTarget ? createV3RasterEditorCommands(options, options.rasterTarget) : undefined;
   const move = (direction: 'undo' | 'redo') => {
     if (!capture()) return;
     const session = options.session();
@@ -33,11 +37,13 @@ export function createV3EditorCommands(options: {
     access(tool) {
       if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
       const status = options.session().status();
+      if (raster && sharedRasterTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready')
+        return { allowed: true, reason: null };
       if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
         return { allowed: true, reason: null };
       return {
         allowed: false,
-        reason: 'Only synchronized correction and local selection tools are available in this room.',
+        reason: 'This tool is unavailable in the current shared room or connection state.',
       };
     },
     canUndo: () => !!capture() && options.session().status().canUndo,
@@ -45,6 +51,7 @@ export function createV3EditorCommands(options: {
     undo: () => move('undo'),
     redo: () => move('redo'),
     flush: () => {},
+    ...(raster ? { raster } : {}),
     correction: {
       capture,
       edit(input) {

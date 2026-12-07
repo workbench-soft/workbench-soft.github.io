@@ -4,6 +4,7 @@ import type { LayerObject } from './document-v2-types';
 import type { CorrectionProjection } from './document-v3-projection';
 import type { V3CorrectionInput } from './room-v3-session-types';
 import type { DocumentV2EditorCommands } from './document-v2-editor-types';
+import type { V3RasterInput } from './room-v3-prepare-raster';
 
 export type SharedRole = 'owner' | 'editor' | 'viewer';
 export type SharedCanvasDocument = {
@@ -33,6 +34,11 @@ export type SharedEditorCommands = {
   layers?: SharedLayerCommands;
   document?: DocumentV2EditorCommands;
   correction?: SharedCorrectionCommands;
+  raster?: SharedV3RasterCommands;
+};
+export type SharedV3RasterCommands = {
+  capture: (layerId: string) => Omit<V3RasterInput, 'patch'> | null;
+  commit: (input: V3RasterInput) => Promise<boolean>;
 };
 export type SharedCorrectionCommands = {
   capture: () => Pick<V3CorrectionInput, 'epoch' | 'revision'> | null;
@@ -55,6 +61,7 @@ export type SharedEditorLease = {
 export type SharedEditorPort = {
   layerMetadata?: true;
   documentV2?: true;
+  rasterV3?: true;
   attachV3?: (
     projection: CorrectionProjection,
     commands: SharedEditorCommands,

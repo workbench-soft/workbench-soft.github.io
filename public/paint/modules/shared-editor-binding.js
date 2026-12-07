@@ -7,6 +7,7 @@ export function createSharedEditorBinding(ports) {
     ...(ports.replaceDocument ? { documentV2: true } : {}),
     ...(ports.prepareV3 && ports.replaceDocument && ports.loadV3Attachment
       ? {
+          rasterV3: true,
           attachV3: async (...args) => (await ports.loadV3Attachment())(ports, state)(...args),
         }
       : {}),

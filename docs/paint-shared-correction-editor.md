@@ -13,9 +13,10 @@ durable writes rather than the local mutation/history path. Undo and
 redo use author-local durable history; new editing is blocked while
 a write is pending, on stale revisions, or for a viewer. The shared
 surface installs corrected metadata without replacing unchanged raster
-canvases. Destructive baking and unsynchronized raster tools remain
-unavailable in v3. Local selection, navigation and eyedropper tools
-are retained within the role and readiness checks.
+canvases. Destructive baking and unsupported structural tools remain
+unavailable. [Guarded raster gestures](paint-shared-raster-gestures.md)
+use the same durable journal and combined author-local history.
+Local selection, navigation and eyedropper tools are retained.
 
 The optional editor capability is loaded on demand from
 `shared-v3-editor.js`. It contains no Yjs runtime and is not part of
@@ -43,7 +44,7 @@ Generated bundle equality and the optional module boundary are tested.
 
 [Corrected artwork sharing](paint-shared-correction-source.md) and
 [transient presence](paint-shared-correction-presence.md) have separate implementation slices.
-Integrate raster writes and combined history, reconnection/offline conflict presentation,
-full stroke presence and generation transitions. Verify real independent browsers
+Complete reconnection/offline conflict presentation, full stroke presence,
+generation transitions and the remaining device acceptance matrix. Verify real independent browsers
 and physical-device acceptance against the live Worker before enabling
 production v3 reservations. The service flag remains disabled.
