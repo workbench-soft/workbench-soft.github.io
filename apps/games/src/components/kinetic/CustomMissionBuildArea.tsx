@@ -28,8 +28,7 @@ export function CustomMissionBuildArea({ parts, area, onChange }: Props) {
       {area && (
         <>
           <p>
-            Only added part centres must be inside this rectangle. Locked parts and simulated movement are
-            unrestricted.
+            Only added part centres must be inside this rectangle. Locked parts and simulated movement are unrestricted.
           </p>
           {fields.map(([key, label]) => (
             <label key={key}>
