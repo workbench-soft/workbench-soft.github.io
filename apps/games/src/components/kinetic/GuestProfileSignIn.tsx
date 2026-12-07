@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { validTransferCode } from '../../kinetic/guest-profile-client.ts';
+import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
 
 type Props = { busy: boolean; onCreate: () => void; onRedeem: (code: string) => void };
 export function GuestProfileSignIn({ busy, onCreate, onRedeem }: Props) {
@@ -7,6 +8,7 @@ export function GuestProfileSignIn({ busy, onCreate, onRedeem }: Props) {
   return (
     <>
       <p>Create a guest profile or enter a code from an authorized device. This is not an account login.</p>
+      <KineticPrivacyLink />
       <button type="button" disabled={busy} onClick={onCreate}>
         Create guest profile
       </button>
