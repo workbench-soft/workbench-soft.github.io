@@ -113,7 +113,37 @@ adapters are not yet exported by the generated renderer or connected to
 the editor session/UI; the current panel still uses preview measurements.
 No production runtime bundle or startup import changes in this checkpoint.
 
-Full-resolution UI integration, physical-device latency, all target modes,
+### Explicit full-resolution request UI contract
+
+A correction session can expose a typed `fullScope` capability containing
+the original target width and height and an asynchronous measurement
+function accepting the selected before/after view and an AbortSignal.
+Absent or invalid capabilities keep the existing preview-only experience.
+The panel validates geometry and all density/coverage counters before
+displaying a full-size result, without allocating another image.
+
+Live preview remains the default. The explicit Measure full resolution
+action switches to a separately labeled result, suspends preview scope
+calculation and provides Return to live preview to cancel or retry. Editing
+either the draft or selected comparison retires the full-size request and
+returns to preview. Closing the scope section, switching records or
+committing the session cancels work; a restored capability cannot restart
+a retired intent. Cancellation is cooperative in the editor and suppresses
+late success or failure in the UI even if the provider ignores the signal.
+All seven additional strings are translated into the nine editor languages.
+
+The independent Node 22.16.0 tests passed eight request lifecycle cases
+after strict TypeScript 5.8.3 compilation, including same-turn cancellation,
+late success and error, stale replies, malformed density totals, supersession
+and synchronous failure. The permanent Vitest tests and Chromium scenario
+exercise the boundary with a controlled test capability; the browser
+scenario includes native keyboard activation, focus, error/status and axe
+checks. The pinned React/browser run remains necessary. The existing
+generated editor does not yet advertise this optional capability: connecting
+the real target adapters and rebuilding the generated renderer/engine is
+still required before the feature is available in production.
+
+Full-resolution editor port integration, physical-device latency, all target modes,
 professional reference-photo review and shared editing remain separate
 acceptance gates. See actual CI evidence for UI/browser verification.
 
