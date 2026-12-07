@@ -5,7 +5,15 @@ const profileId = 'a'.repeat(32);
 const revisionId = 'b'.repeat(64);
 const listingId = 'c'.repeat(64);
 const signal = new AbortController().signal;
-const summary = { listingId, revisionId, title: 'Catch', description: 'Catch the ball.', budget: 1, maxTicks: 900, kinds: ['ball', 'beam'] };
+const summary = {
+  listingId,
+  revisionId,
+  title: 'Catch',
+  description: 'Catch the ball.',
+  budget: 1,
+  maxTicks: 900,
+  kinds: ['ball', 'beam'],
+};
 
 describe('Community owner client', () => {
   it('checks status without mutating, bounds records and rejects private fields', async () => {

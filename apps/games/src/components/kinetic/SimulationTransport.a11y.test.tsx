@@ -11,7 +11,11 @@ afterEach(() => render(null, document.body));
 
 describe('Read-only simulation transport recovery', () => {
   it('renders the first paused snapshot with disabled controls even before outbox initialization', async () => {
-    const state = { connected: true, phase: 'paused', member: { role: 'viewer', participantId: runActor } } as EditorState;
+    const state = {
+      connected: true,
+      phase: 'paused',
+      member: { role: 'viewer', participantId: runActor },
+    } as EditorState;
     const run = runControlModel(
       state,
       { view: controlView(), capabilities: ['step', 'speed'], status: 'loading' },

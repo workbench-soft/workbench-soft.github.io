@@ -37,8 +37,7 @@ describe('local simulation scheduling and terminal durability', () => {
     run.setSpeed(2);
     run.play();
     context.saved = context.previous;
-    for (let i = 1; i <= 30; i++)
-      advanceLocalSimulation(context, context.previous + 40, i % RUN_FRAME_CALLBACKS === 0);
+    for (let i = 1; i <= 30; i++) advanceLocalSimulation(context, context.previous + 40, i % RUN_FRAME_CALLBACKS === 0);
     expect(run.elapsedMs).toBe(1200);
     expect(run.tick).toBe(144);
     expect(run.pendingSteps).toBe(0);

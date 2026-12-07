@@ -7,7 +7,11 @@ import {
 import { communityText } from '../../shared/machine-community-summary.ts';
 import type { CustomRevisionSummary } from '../../shared/machine-custom-revision-summary.ts';
 
-export function useCommunityPublication(profileId: string, revision: CustomRevisionSummary, client?: CommunityOwnerClient) {
+export function useCommunityPublication(
+  profileId: string,
+  revision: CustomRevisionSummary,
+  client?: CommunityOwnerClient,
+) {
   const api = useRef(client ?? communityOwnerClient()).current;
   const [status, setStatus] = useState<'unknown' | 'disabled' | 'ready'>('unknown');
   const [listing, setListing] = useState<CommunitySubmission>();

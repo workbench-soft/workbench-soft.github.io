@@ -10,7 +10,15 @@ import { part } from './machine-puzzle-builder.ts';
 function fixture() {
   return createCustomDraft(
     { parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] },
-    { title: 'Catch', description: 'Catch the ball.', hint: 'Private hint', targetId: 'ball', lockedIds: [], x: 480, y: 270 },
+    {
+      title: 'Catch',
+      description: 'Catch the ball.',
+      hint: 'Private hint',
+      targetId: 'ball',
+      lockedIds: [],
+      x: 480,
+      y: 270,
+    },
   );
 }
 describe('Private mission remix', () => {

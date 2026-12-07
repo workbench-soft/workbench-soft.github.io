@@ -3,11 +3,21 @@ import { DEFAULT_COMMUNITY_FILTERS as defaults, filterCommunity, communityCatego
 import type { CommunitySummary } from '../shared/machine-community-summary.ts';
 
 const first: CommunitySummary = {
-  listingId: 'a'.repeat(64), revisionId: 'b'.repeat(64),
-  title: 'Catch the ball', description: 'Make a platform', budget: 1, maxTicks: 900, kinds: ['ball', 'beam'],
+  listingId: 'a'.repeat(64),
+  revisionId: 'b'.repeat(64),
+  title: 'Catch the ball',
+  description: 'Make a platform',
+  budget: 1,
+  maxTicks: 900,
+  kinds: ['ball', 'beam'],
 };
 const second: CommunitySummary = {
-  ...first, listingId: 'c'.repeat(64), title: 'Air delivery', description: 'Use an air blower', budget: 10, kinds: ['fan'],
+  ...first,
+  listingId: 'c'.repeat(64),
+  title: 'Air delivery',
+  description: 'Use an air blower',
+  budget: 10,
+  kinds: ['fan'],
 };
 describe('Community filters', () => {
   it('filters actual metadata and sorts without mutating the catalog', () => {

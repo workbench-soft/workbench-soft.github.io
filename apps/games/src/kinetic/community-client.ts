@@ -1,6 +1,15 @@
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
-import { communitySummary, decodeCommunitySummary, type CommunitySummary } from '../shared/machine-community-summary.ts';
-import { COMMUNITY_LIMIT, isReportReason, isReportResult, type ReportReason } from '../shared/machine-community-rules.ts';
+import {
+  communitySummary,
+  decodeCommunitySummary,
+  type CommunitySummary,
+} from '../shared/machine-community-summary.ts';
+import {
+  COMMUNITY_LIMIT,
+  isReportReason,
+  isReportResult,
+  type ReportReason,
+} from '../shared/machine-community-rules.ts';
 import { decodePlayerChallenge } from '../shared/machine-custom-player-import.ts';
 import { digest } from '../shared/machine-mission-rule-digest.ts';
 
@@ -62,7 +71,11 @@ export function communityClient(request = fetch) {
       const response = await post('report', { expectedProfileId: profileId, listingId, reason }, signal, true);
       if (!response) throw Error('Reporting unavailable.');
       const value: unknown = await response.json();
-      if (!isMissionRecord(value) || !isReportResult(value.result) || !matchesMissionValue(value, { result: value.result }))
+      if (
+        !isMissionRecord(value) ||
+        !isReportResult(value.result) ||
+        !matchesMissionValue(value, { result: value.result })
+      )
         throw Error('Invalid community report response.');
       return value.result;
     },

@@ -44,11 +44,13 @@ export class CommunityCatalog {
   // Internal moderation queue only. Never expose reporter identities or owner credentials.
   reviewQueue() {
     return this.storage.run(async (records) =>
-      records.filter((r) => isReviewState(r.state)).map(({ summary, state, reports }) => ({
-        summary,
-        state,
-        reasons: reports.map((report) => report.reason),
-      })),
+      records
+        .filter((r) => isReviewState(r.state))
+        .map(({ summary, state, reports }) => ({
+          summary,
+          state,
+          reasons: reports.map((report) => report.reason),
+        })),
     );
   }
 }

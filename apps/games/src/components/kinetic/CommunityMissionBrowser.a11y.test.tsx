@@ -40,14 +40,20 @@ describe('Accessible community browser', () => {
     await expect(document.body).toBeAccessible();
     document.querySelector<HTMLButtonElement>('[aria-label="Play mission: Catch"]')?.click();
     await vi.waitFor(() => expect(document.body.textContent).toContain('Parts used: 0 / 1'));
-    const close = [...document.querySelectorAll('button')].find((button) => button.textContent?.trim() === 'Close player attempt');
+    const close = [...document.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Close player attempt',
+    );
     close?.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('summary')));
     document.querySelectorAll('summary')[1]?.click();
     const reason = document.querySelector<HTMLSelectElement>('.community-mission-card select')!;
     reason.value = 'unsafe-text';
     reason.dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() => expect(document.querySelector<HTMLButtonElement>('.community-mission-card button[type="submit"]')?.disabled).toBe(false));
+    await vi.waitFor(() =>
+      expect(document.querySelector<HTMLButtonElement>('.community-mission-card button[type="submit"]')?.disabled).toBe(
+        false,
+      ),
+    );
     reason.form?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await vi.waitFor(() => expect(document.body.textContent).toContain('Report recorded'));
     expect(client.report).toHaveBeenCalledWith(profileId, summary.listingId, 'unsafe-text', expect.any(AbortSignal));

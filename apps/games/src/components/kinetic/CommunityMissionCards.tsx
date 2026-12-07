@@ -17,8 +17,12 @@ export function CommunityMissionCards({ listings, signedIn, busy, onOpen, onRepo
         <li key={item.listingId} class="community-mission-card">
           <h4>{item.title}</h4>
           <p>{item.description}</p>
-          <p class="community-mission-meta">{item.budget} parts · {item.maxTicks / 60}s time limit</p>
-          <p class="community-mission-meta">{[...new Set(item.kinds.map((kind) => PARTS[kind].category))].join(' · ')}</p>
+          <p class="community-mission-meta">
+            {item.budget} parts · {item.maxTicks / 60}s time limit
+          </p>
+          <p class="community-mission-meta">
+            {[...new Set(item.kinds.map((kind) => PARTS[kind].category))].join(' · ')}
+          </p>
           <button type="button" disabled={busy} aria-label={'Play mission: ' + item.title} onClick={() => onOpen(item)}>
             Play mission
           </button>

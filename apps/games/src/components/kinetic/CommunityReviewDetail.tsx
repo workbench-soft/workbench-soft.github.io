@@ -23,7 +23,9 @@ export function CommunityReviewDetail({ review, challenge, busy, onDecide, onClo
   const goal = level.goals[0];
   return (
     <section class="community-mission-card" aria-label="Inspect mission for moderation">
-      <h3 ref={heading} tabIndex={-1}>{level.title}</h3>
+      <h3 ref={heading} tabIndex={-1}>
+        {level.title}
+      </h3>
       <p>{level.description}</p>
       <p>Revision: {review.summary.revisionId}</p>
       {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
@@ -33,19 +35,31 @@ export function CommunityReviewDetail({ review, challenge, busy, onDecide, onClo
         <ul>
           {Object.entries(REPORT_REASONS).map(([reason, label]) => {
             const count = review.reasons.filter((entry) => entry === reason).length;
-            return count ? <li key={reason}>{label} ({count})</li> : null;
+            return count ? (
+              <li key={reason}>
+                {label} ({count})
+              </li>
+            ) : null;
           })}
         </ul>
-      ) : <p>No reports.</p>}
+      ) : (
+        <p>No reports.</p>
+      )}
       <h4>Starting scene and objective</h4>
-      <p>Deliver to ({goal.x}, {goal.y}) within {maxTicks / 60}s. Part budget: {level.budget}.</p>
+      <p>
+        Deliver to ({goal.x}, {goal.y}) within {maxTicks / 60}s. Part budget: {level.budget}.
+      </p>
       <CustomPlayerPreview challenge={challenge} placed={[]} />
       <CustomPlayerStartingParts parts={level.parts} />
       <h4>Available stock</h4>
       <ul>
         {Object.entries(PARTS).map(([kind, spec]) => {
           const count = level.inventory[kind as keyof typeof PARTS];
-          return count ? <li key={kind}>{spec.name}: {count}</li> : null;
+          return count ? (
+            <li key={kind}>
+              {spec.name}: {count}
+            </li>
+          ) : null;
         })}
       </ul>
       <fieldset disabled={busy}>
@@ -55,9 +69,15 @@ export function CommunityReviewDetail({ review, challenge, busy, onDecide, onClo
           I reviewed the public text, mission and reported concerns.
         </label>
         <div class="campaign-actions">
-          <button type="button" disabled={!confirmed} onClick={() => onDecide('approved')}>Approve for community</button>
-          <button type="button" disabled={!confirmed} onClick={() => onDecide('rejected')}>Reject mission</button>
-          <button type="button" onClick={onClose}>Back to review queue</button>
+          <button type="button" disabled={!confirmed} onClick={() => onDecide('approved')}>
+            Approve for community
+          </button>
+          <button type="button" disabled={!confirmed} onClick={() => onDecide('rejected')}>
+            Reject mission
+          </button>
+          <button type="button" onClick={onClose}>
+            Back to review queue
+          </button>
         </div>
       </fieldset>
     </section>
