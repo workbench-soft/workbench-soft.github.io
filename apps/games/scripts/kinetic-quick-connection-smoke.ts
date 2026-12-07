@@ -6,6 +6,7 @@ import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { accessibleTarget } from './kinetic-a11y-focus.ts';
 import { paint, closePanels } from './kinetic-panel-smoke-support.ts';
 import type { PortFixture } from './kinetic-port-fixture.ts';
+import { portActivate, portDestination, portSelect } from './kinetic-port-support.ts';
 
 export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], ids: PortFixture, touch = false) {
   await historySaved(page);
@@ -21,7 +22,7 @@ export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], 
     if (touch) await page.touchscreen.tap(p.x, p.y);
     else await page.mouse.click(p.x, p.y);
   };
-  const activate = () => (touch ? control.tap() : control.press('Enter'));
+  const activate = () => (touch ? control.tap() : control.click());
   await accessibleTarget(page, '#quick-connect', 44);
   await activate();
   assert.equal(await control.getAttribute('data-connecting'), 'true');
@@ -31,13 +32,13 @@ export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], 
   await page.locator('#notice').filter({ hasText: 'Choose the second part' }).waitFor();
   assert.equal(watches[0].commands.length, count, 'Choosing the first part sends no edit');
   const link = await historyCommit(page, watches, () => point(second), undefined, 'link');
-  assert.deepEqual(link.after.design.links.map((item) => [item.from, item.to, item.type]), [
-    [ids.source, ids.gate, 'wire'],
-  ]);
+  const actualLinks = link.after.design.links.map((item) => [item.from, item.to, item.type]);
+  assert.deepEqual(actualLinks, [[ids.source, ids.gate, 'wire']]);
   await activate();
   assert.equal(await control.getAttribute('data-connecting'), 'false');
   assert.equal(await page.locator('#select').getAttribute('aria-pressed'), 'true');
   await historyReverse(page, watches, 'undo', baseline);
+  if (!touch) await keyboardConnection(page, watches, ids);
   if (touch) {
     const original = page.viewportSize();
     assert.ok(original);
@@ -50,4 +51,24 @@ export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], 
     await page.setViewportSize(original);
     await paint(page);
   }
+}
+
+async function keyboardConnection(page: Page, watches: HistoryWatch[], ids: PortFixture) {
+  const group = page.locator('#inspector-connections');
+  if ((await group.getAttribute('open')) !== null) await group.locator('summary').click();
+  const baseline = historyState(watches[0]).design;
+  await portActivate(page, '#quick-connect');
+  assert.equal(await group.getAttribute('open'), '');
+  assert.equal(await page.locator('#part-picker').evaluate((node) => node === document.activeElement), true);
+  await portSelect(page, '#part-picker', ids.source);
+  await portSelect(page, '#connection-port', 'signal-out');
+  await portActivate(page, '#connect-selected');
+  await portDestination(page, ids.gate, 'signal-in');
+  const result = await historyCommit(page, watches, () => portActivate(page, '#connect-selected'), undefined, 'link');
+  const actualLinks = result.after.design.links.map((item) => [item.from, item.to, item.type]);
+  assert.deepEqual(actualLinks, [[ids.source, ids.gate, 'wire']]);
+  await portActivate(page, '#quick-connect');
+  assert.equal(await page.locator('#quick-connect').getAttribute('data-connecting'), 'false');
+  assert.equal(await page.locator('#quick-connect').evaluate((node) => node === document.activeElement), true);
+  await historyReverse(page, watches, 'undo', baseline);
 }

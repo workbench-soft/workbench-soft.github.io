@@ -8,6 +8,7 @@ export type PortInput = 'keyboard' | 'touch';
 export const portEndpoint = (id: string, port: PortId) => JSON.stringify([id, port]);
 
 export async function portFocus(page: Page, selector: string) {
+  await page.bringToFront();
   const backwards = await page
     .locator(selector)
     .evaluate(

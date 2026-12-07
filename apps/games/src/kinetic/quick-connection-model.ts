@@ -8,11 +8,8 @@ type State = ConnectionState & Pick<EditorState, 'tool' | 'placement'>;
 export function quickConnectionModel(s: State, status?: SaveStatus) {
   const active = s.tool === 'link' && !s.placement;
   const visible = !s.placement && (active || s.design.parts.length >= 2);
-  const reason =
-    visible && !active
-      ? portUnavailable(s, status) ||
-        (canConnect(s.design.links, s.level) ? '' : 'All connector allowances are used.')
-      : '';
+  const budgetReason = canConnect(s.design.links, s.level) ? '' : 'All connector allowances are used.';
+  const reason = visible && !active ? portUnavailable(s, status) || budgetReason : '';
   return { visible, active, reason };
 }
 
