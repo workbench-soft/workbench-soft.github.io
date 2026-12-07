@@ -1,4 +1,4 @@
-name: Paint v3 editor integration verification
+name: Paint v3 editor final verification
 on:
   push:
     branches: [paint/p25-v3-editor-integration]
@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -19,18 +19,13 @@ jobs:
           git diff --name-only 72267ae0fa4e5ee0cabd5a874675c8eb981838ea HEAD -- src/paint scripts > /tmp/paint-files
           xargs -r mise x -- pnpm exec oxlint --deny-warnings < /tmp/paint-files
           xargs -r mise x -- pnpm exec oxfmt < /tmp/paint-files
-          git diff --
-          while IFS= read -r path; do wc -l "$path"; done < /tmp/paint-files
-      - name: Build generated editor
-        run: mise x -- pnpm paint:engine
-      - name: Capture exact generated editor
+          git diff --exit-code
+          while IFS= read -r path; do test "$(wc -l < "$path")" -le 100 || exit 1; done < /tmp/paint-files
+      - name: Verify every generated Paint runtime file
         run: |
-          git diff --name-only -- public/paint
-          for path in public/paint/editor-engine.js public/paint/shared-v3-editor.js public/paint/color-correction-renderer.js; do
-            echo "PAINT_FILE:$path:$(git hash-object "$path")"
-            mise x -- node --input-type=module -e 'import {readFileSync} from "node:fs";import {gzipSync} from "node:zlib";const p=process.argv[1];const s=readFileSync(p,"utf8");console.log("PAINT_GZIP:"+p+":"+gzipSync(s).length);for(let i=0;i<s.length;i+=3000)console.log("PAINT_GENERATED:"+p+":"+JSON.stringify(s.slice(i,i+3000)))' "$path"
-          done
-      - run: mise x -- pnpm exec vitest run src/paint/collaboration src/paint/shared-editor src/paint/engine-bundle.test.ts src/paint/color-correction-renderer-bundle.test.ts src/paint/module-boundaries.test.ts src/paint/shared-v3-editor-bundle.test.ts
+          mise x -- pnpm paint:engine
+          git diff --exit-code -- public/paint
+      - run: mise x -- pnpm exec vitest run src/paint
       - run: mise x -- pnpm exec astro check
       - run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
       - uses: ./.github/actions/astro-assets
@@ -40,10 +35,10 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
           "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
-      - name: Real browser v3 correction scenario
+      - name: Full correction browser regressions
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
           PAINT_BROWSER_ROOT: dist-paint
         run: |
-          node --input-type=module -e 'import {createRequire} from "node:module";import {join} from "node:path";import {startPaintServer} from "./scripts/paint-browser-server.mjs";import {verifyV3Editor} from "./scripts/paint-browser-v3-editor.mjs";const req=createRequire(join(process.env.PAINT_BROWSER_TOOLS,"package.json"));const {server,url}=await startPaintServer();const browser=await req("playwright").chromium.launch({headless:true});try{await verifyV3Editor(browser,url,req.resolve("axe-core/axe.min.js"))}finally{await browser.close();server.close()}'
+          node --input-type=module -e 'import {createRequire} from "node:module";import {join} from "node:path";import {startPaintServer} from "./scripts/paint-browser-server.mjs";import {verifyCorrectionChecks} from "./scripts/paint-browser-correction-checks.mjs";const req=createRequire(join(process.env.PAINT_BROWSER_TOOLS,"package.json"));const {server,url}=await startPaintServer();const browser=await req("playwright").chromium.launch({headless:true});try{await verifyCorrectionChecks(browser,url,req.resolve("axe-core/axe.min.js"))}finally{await browser.close();server.close()}'
