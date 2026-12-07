@@ -6,17 +6,31 @@ import type { V3Membership, V3MembershipStorage } from './room-v3-membership-typ
 import type { SharedEditorCommands } from './editor-port';
 
 const commands: SharedEditorCommands = {
-  access: (tool) => ['hand', 'eyedropper'].includes(tool)
-    ? { allowed: true, reason: null }
-    : { allowed: false, reason: 'Cached shared artwork is read only.' },
-  canUndo: () => false, canRedo: () => false, undo: () => {}, redo: () => {}, flush: () => {},
+  access: (tool) =>
+    ['hand', 'eyedropper'].includes(tool)
+      ? { allowed: true, reason: null }
+      : { allowed: false, reason: 'Cached shared artwork is read only.' },
+  canUndo: () => false,
+  canRedo: () => false,
+  undo: () => {},
+  redo: () => {},
+  flush: () => {},
 };
 
-export async function attachV3Recovery(options: V3RecoveryOptions & {
-  target: Document; record: V3Membership; storage: V3MembershipStorage; signal: AbortSignal;
-  assertActive: () => void; onLeave: () => void | Promise<void>;
-}) {
-  const guard = () => { options.signal.throwIfAborted(); options.assertActive(); };
+export async function attachV3Recovery(
+  options: V3RecoveryOptions & {
+    target: Document;
+    record: V3Membership;
+    storage: V3MembershipStorage;
+    signal: AbortSignal;
+    assertActive: () => void;
+    onLeave: () => void | Promise<void>;
+  },
+) {
+  const guard = () => {
+    options.signal.throwIfAborted();
+    options.assertActive();
+  };
   const { editor } = await roomEngine(options.target, options.signal);
   await editor.prepare?.();
   guard();
@@ -38,11 +52,20 @@ export async function attachV3Recovery(options: V3RecoveryOptions & {
   }
   try {
     guard();
-    status = publishEditorStatus(options.target, {
-      projectName: options.record.name, role: 'viewer', connection: 'offline',
-      providerSynced: false, localReady: true, pendingOperations: Number(recovered.pending),
-      durable: false, error: 'connection',
-    }, { leave, exportProject: editor.exportProject });
+    status = publishEditorStatus(
+      options.target,
+      {
+        projectName: options.record.name,
+        role: 'viewer',
+        connection: 'offline',
+        providerSynced: false,
+        localReady: true,
+        pendingOperations: Number(recovered.pending),
+        durable: false,
+        error: 'connection',
+      },
+      { leave, exportProject: editor.exportProject },
+    );
     return { leave };
   } catch (error) {
     await leave();
