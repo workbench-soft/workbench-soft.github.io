@@ -18,7 +18,10 @@ export async function fragmentTab(page: Page, selector: string, backwards = fals
   }
   const visited: string[] = [];
   // Each catalogue tile contributes several native focus stops. Bound by the actual DOM, not a fixed 300.
-  const limit = await page.locator('button, a[href], input, select, textarea, summary, [tabindex]').count();
+  const stops = await page.locator('button, a[href], input, select, textarea, summary, [tabindex]').count();
+  // Chromium can traverse document focus scopes in both directions during responsive changes.
+  // Allow a second circuit while still requiring native keyboard focus and a visible indicator.
+  const limit = stops * 2;
   for (let step = 0; step <= limit + 2; step++) {
     const focus = await target.evaluate((node) => ({
       reached: node === document.activeElement,
