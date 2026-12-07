@@ -27,9 +27,9 @@ describe('Server custom publication verification', () => {
   it('rejects mismatched revisions and fabricated client victory fields', async () => {
     const input = publicationFixture();
     await expect(verifyCustomPublication({ ...input, won: true })).rejects.toThrow('Invalid custom publication');
-    await expect(
-      verifyCustomPublication({ ...input, attempt: { ...input.attempt, won: true } }),
-    ).rejects.toThrow('Invalid or unsupported player attempt.');
+    await expect(verifyCustomPublication({ ...input, attempt: { ...input.attempt, won: true } })).rejects.toThrow(
+      'Invalid or unsupported player attempt.',
+    );
     await expect(
       verifyCustomPublication({ ...input, attempt: publicationFixture('Different mission').attempt }),
     ).rejects.toThrow('Player attempt belongs to another mission revision.');
