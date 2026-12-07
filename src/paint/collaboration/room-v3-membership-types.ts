@@ -21,6 +21,7 @@ export type V3Membership = RoomCredential & {
   initialized: boolean;
   initialization?: { id: string; document: Uint8Array; author: string };
   invitation?: string;
+  invitationKey?: string;
   updatedAt: number;
 };
 export type V3MembershipStorage = {
