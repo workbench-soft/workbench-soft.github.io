@@ -3,6 +3,9 @@ on:
   push:
     branches: ['kinetic/a11y-codemod-20261207']
     paths: ['.github/workflows/kinetic-a11y-generate.yml']
+concurrency:
+  group: kinetic-a11y-codemod-work-branch
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
