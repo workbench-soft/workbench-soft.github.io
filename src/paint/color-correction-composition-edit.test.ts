@@ -7,8 +7,12 @@ import { removeCorrectionRecord, reorderCorrectionRecord } from './engine/color-
 import { recipe } from './color-correction-composition-project-fixture';
 
 const size = { width: 2, height: 2 };
-const upsertCompositionRecord = (before: CorrectionStack | undefined, index: number, recipe: AdvancedCorrectionSettings, enabled: boolean) =>
-  applyCompositionRecord(before, size, index, recipe, enabled);
+const upsertCompositionRecord = (
+  before: CorrectionStack | undefined,
+  index: number,
+  recipe: AdvancedCorrectionSettings,
+  enabled: boolean,
+) => applyCompositionRecord(before, size, index, recipe, enabled);
 
 describe('composition adjustment record editing', () => {
   it('creates a version-3 stack and preserves the ID on edits', () => {
