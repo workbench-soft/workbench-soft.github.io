@@ -8,7 +8,7 @@ export async function verifyCorrectionScopes(browser, url, axe) {
       .locator('summary')
       .filter({ hasText: /^Scopes$/ })
       .click();
-    assert.equal(await dialog.getByRole('button', { name: 'Measure full resolution', exact: true }).count(), 0);
+    assert.equal(await dialog.getByRole('button', { name: 'Measure full resolution', exact: true }).count(), 1);
     const red = dialog.getByRole('figure', { name: 'Red · Histogram', exact: true });
     const initial = 'P05 / P50 / P95: 140 / 140 / 255';
     await red.getByText(initial, { exact: true }).waitFor();
