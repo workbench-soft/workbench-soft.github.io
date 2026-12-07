@@ -42,3 +42,13 @@ authoritative snapshot, and closes the peer without editing. On failure it
 runs the bounded paired probes above. The before/after release markers must
 match; a changed release makes the observation inconclusive. It is not a
 substitute for the exact-source 2/4/12-peer production release gate.
+
+The independent run [47932351326](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47932351326)
+observed the same live source `ed996c29` before and after both HTTP 500 /
+1101 responses, at 22:17:08 UTC. The two synthetic rays are used by a separate
+incident job in the diagnostic workflow. Its Cloudflare Observability query
+is a dry run restricted to the Games service, those rays, a 30-second window
+and at most 20 events per ray. It prints fixed exception categories only,
+not raw messages, request URLs, identifiers or headers. The job needs the
+existing token to have the Observability query permission; HTTP rejection
+or absent matching events is incomplete evidence, not a successful recovery.
