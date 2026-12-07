@@ -43,7 +43,9 @@ export function ShareProjectForm({
       <SharedIdentityFields value={state.identity} change={state.setIdentity} disabled={pending} />
       <p id={consentDescription} className="guide">
         The complete project will be uploaded to the Paint collaboration service: all layers, editable text, object
-        metadata and retained original images, including pixels outside the canvas. People you invite can access and
+        metadata and retained original images, including pixels outside the canvas. {Boolean(state.preview?.adjustments) &&
+          'Editable colour adjustments and their selection masks are included, without baking them into the original pixels. '}
+        People you invite can access and
         export this content. Your previous local project is kept for your return.
       </p>
       <label className="check shared-consent">
