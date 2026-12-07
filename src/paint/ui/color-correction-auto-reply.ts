@@ -1,5 +1,6 @@
 import { plainCorrectionObject } from '../engine/color-correction-schema';
 import type { AutoReason } from '../engine/color-correction-auto';
+import { admitAutoValues } from '../engine/color-correction-auto-limits';
 import { upgradeCorrection } from '../engine/color-correction-recipe';
 import { detailedCorrectionChanges } from '../engine/color-correction-detailed-changes';
 import type { AutoResult, AutoWork } from './color-correction-auto-job';
@@ -34,7 +35,8 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
     if (
       before.strength !== proposed.strength ||
       JSON.stringify(before.advanced) !== JSON.stringify(proposed.advanced) ||
-      work.locked.some((key) => before.values[key] !== proposed.values[key])
+      work.locked.some((key) => before.values[key] !== proposed.values[key]) ||
+      !admitAutoValues(proposed.values, new Set(work.locked))
     )
       return null;
     const reasons: AutoReason[] = [];
