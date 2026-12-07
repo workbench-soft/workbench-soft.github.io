@@ -27,7 +27,8 @@ export function linkRoomProfile(request: Request, members: RoomMembers, storage:
 
 export function deliverRoomProfiles(storage: RoomStorage, queue: RoomQueue, env: Env) {
   return deliverProfileCredits(storage, queue, async (profileId, credits) => {
-    const response = await profileTarget(env as Env & ProfileEnv, profileId).fetch(PROFILE_INTERNAL_ORIGIN + '/credit', {
+    const target = profileTarget(env as Env & ProfileEnv, profileId);
+    const response = await target.fetch(PROFILE_INTERNAL_ORIGIN + '/credit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credits),
