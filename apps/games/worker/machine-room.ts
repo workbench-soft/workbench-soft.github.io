@@ -9,6 +9,7 @@ import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
+import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -19,6 +20,7 @@ export class MachineRoom extends DurableObject<Env> {
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(HEARTBEAT_PING, HEARTBEAT_PONG));
     this.peers = new MachinePeers(ctx);
     this.members = new RoomMembers(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);

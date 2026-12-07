@@ -7,6 +7,7 @@ import { consumePeerEdit } from './machine-peer-quota.ts';
 import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
 import { consumeInspection } from './machine-peer-inspection.ts';
 import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
+import { HEARTBEAT_VERSION } from '../src/shared/machine-heartbeat.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -20,7 +21,7 @@ export class MachinePeers {
     const id = crypto.randomUUID();
     const frameWindow = frameAck ? { sent: 0, acknowledged: 0 } : undefined;
     server.serializeAttachment({ id, last: 0, cursor: 0, member, frameWindow } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck }));
+    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck, heartbeat: HEARTBEAT_VERSION }));
   }
 
   actorId(ws: WebSocket): string | undefined {

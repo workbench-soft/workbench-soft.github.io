@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { revokeSmoke } from './kinetic-private-revoke-smoke.ts';
+import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 
 async function post(page: Page, path: string, payload = {}) {
   return page.evaluate(
@@ -33,12 +34,13 @@ export async function privateRoomSmoke(page: Page) {
     assert.equal(joined.status, 201);
     assert.equal(joined.data.role, 'viewer');
     assert.equal((await post(guest, path + '/invite', { role: 'editor' })).status, 403);
-    const result = await guest.evaluate((endpoint) => {
-      return new Promise<{ member: unknown; notice: string }>((resolve, reject) => {
+    const result = await guest.evaluate(({ endpoint, ping, pong }) => {
+      return new Promise<{ member: unknown; notice: string; heartbeat: boolean }>((resolve, reject) => {
         const url = new URL(endpoint, location.href);
         url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const socket = new WebSocket(url);
         let member: unknown;
+        let heartbeat = false;
         const timeout = setTimeout(() => {
           socket.close();
           reject(new Error('Private viewer check timed out'));
@@ -51,15 +53,21 @@ export async function privateRoomSmoke(page: Page) {
           const message = JSON.parse(String(event.data));
           if (message.t === 'welcome') {
             member = message.member;
+            if (message.heartbeat !== 1) return;
+            socket.send(ping);
+          }
+          if (event.data === pong) {
+            heartbeat = true;
             socket.send(JSON.stringify({ t: 'reset' }));
           }
           if (message.t !== 'notice') return;
           clearTimeout(timeout);
           socket.close();
-          resolve({ member, notice: message.message });
+          resolve({ member, notice: message.message, heartbeat });
         });
       });
-    }, path);
+    }, { endpoint: path, ping: HEARTBEAT_PING, pong: HEARTBEAT_PONG });
+    assert.equal(result.heartbeat, true);
     assert.deepEqual(result.member, joined.data);
     assert.match(result.notice, /View-only/);
     await revokeSmoke(page, guest, path, joined.data.participantId);
