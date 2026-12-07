@@ -1,0 +1,72 @@
+import { membershipOrigin } from './machine-member-cookie.ts';
+import { profileCookie, validProfileId } from './machine-profile-credential.ts';
+import { CUSTOM_OWNER_HEADERS, ownerError, type CustomOwnerAction } from './machine-custom-owner-path.ts';
+import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
+import { reserveCustomVerification } from './machine-custom-owner-quota.ts';
+import { CustomPublicationStore, CustomPublicationCapacityError } from './machine-custom-publication-store.ts';
+import { InvalidCustomSubmission } from './machine-custom-publication-verify.ts';
+import { isRevisionId } from './machine-custom-publication-record.ts';
+import type { ProfileSessions } from './machine-profile-sessions.ts';
+import type { RoomQueue } from './machine-room-queue.ts';
+import type { RoomStorage } from './machine-room-storage.ts';
+
+export class CustomOwnerHttp {
+  private readonly publications: CustomPublicationStore;
+  private active = false;
+
+  constructor(private readonly storage: RoomStorage, private readonly now = Date.now) {
+    this.publications = new CustomPublicationStore(storage);
+  }
+
+  async respond(
+    request: Request,
+    profileId: string,
+    action: CustomOwnerAction,
+    sessions: ProfileSessions,
+    queue: RoomQueue,
+  ) {
+    if (!validProfileId(profileId) || request.method !== 'POST' || !membershipOrigin(request))
+      return ownerError(403, 'Forbidden');
+    const credential = profileCookie(request);
+    if (credential?.profileId !== profileId) return ownerError(403, 'Profile access denied');
+    if (this.active) return ownerError(429, 'Custom mission verification is busy');
+    this.active = true;
+    try {
+      return await queue.run(async () => {
+        if (!(await sessions.authenticate(credential.token))) return ownerError(403, 'Profile access denied');
+        let body;
+        try {
+          body = await readCustomOwnerBody(request, action === 'custom-read' ? 1024 : undefined);
+        } catch {
+          return ownerError(400, 'Invalid or oversized submission');
+        }
+        if (body.expectedProfileId !== profileId) return ownerError(409, 'Profile session changed');
+        const field = action === 'custom-read' ? 'revisionId' : 'submission';
+        if (Object.keys(body).length !== 2 || !Object.hasOwn(body, field))
+          return ownerError(400, 'Invalid submission envelope');
+        if (action === 'custom-read') {
+          if (!isRevisionId(body.revisionId)) return ownerError(400, 'Invalid revision ID');
+          const revision = await this.publications.read(body.revisionId);
+          return revision
+            ? Response.json({ revision }, { headers: CUSTOM_OWNER_HEADERS })
+            : ownerError(404, 'Revision not found');
+        }
+        if (!(await reserveCustomVerification(this.storage, this.now())))
+          return ownerError(429, 'Wait before submitting another verification');
+        const result = await this.publications.submit(body.submission, request.signal);
+        if (result.kind === 'trivial' || result.kind === 'unsolved')
+          return Response.json({ kind: result.kind }, { status: 422, headers: CUSTOM_OWNER_HEADERS });
+        return Response.json(result, {
+          status: result.kind === 'stored' ? 201 : 200,
+          headers: CUSTOM_OWNER_HEADERS,
+        });
+      });
+    } catch (error) {
+      if (error instanceof InvalidCustomSubmission) return ownerError(422, 'Invalid player attempt or mission');
+      if (error instanceof CustomPublicationCapacityError) return ownerError(429, 'Custom revision limit reached');
+      return ownerError(503, 'Custom mission verification unavailable');
+    } finally {
+      this.active = false;
+    }
+  }
+}

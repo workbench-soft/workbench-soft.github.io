@@ -88,5 +88,21 @@ starting scene, goal, stock and player-facing text. The server-generated
 reference and tick count are stored separately in one atomic write; existing
 revisions are immutable and exact retries cannot overwrite them. Internal
 storage is bounded to 32 revisions per owner namespace and one active
-verification per store instance. No HTTP route, owner authorization, public
-listing or publication UI is enabled yet; these remain release prerequisites.
+verification per store instance. The owner HTTP boundary is wired but disabled in production. Public listing,
+sharing and publication UI remain release prerequisites.
+
+### Authenticated owner API (disabled by default)
+
+The existing profile Worker routes `POST /games/profile/kinetic/custom-submit`
+and `custom-read` to the authenticated owner's Durable Object only when both
+`PROFILE_API_ENABLED` and `CUSTOM_PUBLICATION_ENABLED` are enabled. Both remain
+zero in deployment configuration. Requests require an exact same-origin POST,
+a valid current profile session, and an explicit expected profile ID. Submit
+accepts `{expectedProfileId, submission}` (the existing draft/attempt envelope);
+read accepts `{expectedProfileId, revisionId}`. The server bounds streamed
+JSON to 256 KiB for submission and 1 KiB for reads, serializes access against
+session changes, and reserves one verification per profile per 30 seconds
+before running physics. This cooldown survives reconstruction and applies to
+failed attempts. Only the solution-free revision is returned, never its stored
+reference. Cross-profile reads, malformed payloads, forged wins and stale
+sessions are rejected. There is no public listing or sharing endpoint yet.

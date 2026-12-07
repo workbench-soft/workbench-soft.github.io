@@ -5,6 +5,8 @@ import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
 import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
+import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-path.ts';
+import { routeCustomOwner } from './machine-custom-owner-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -16,7 +18,13 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    const profileEnv = env as Env & { PROFILES: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+    const profileEnv = env as Env & {
+      PROFILES: DurableObjectNamespace;
+      PROFILE_API_ENABLED?: string;
+      CUSTOM_PUBLICATION_ENABLED?: string;
+    };
+    if (customOwnerAction(url.pathname))
+      return routeCustomOwner(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
     if (
       profileEnv.PROFILE_API_ENABLED !== '1' &&
       (url.pathname.startsWith(PROFILE_PATH + '/') ||
