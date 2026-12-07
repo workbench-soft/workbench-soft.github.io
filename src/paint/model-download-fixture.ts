@@ -1,6 +1,6 @@
 import { webcrypto } from 'node:crypto';
 import { vi } from 'vitest';
-import { createModelIO } from '../../public/paint/modules/model-io.js';
+import { createModelIO } from './engine/model-io';
 
 export function downloadFixture(response: Response) {
   const fetch = vi.fn(async (_url: string, _init?: RequestInit) => response);

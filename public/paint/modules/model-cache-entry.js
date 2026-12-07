@@ -1,7 +1,5 @@
+// Generated from src/paint/engine/model-cache-entry.ts. Do not edit directly.
 import { readModelResponse } from './model-response.js';
-/** @import { ModelCache, ModelIntegrity, ModelIO } from '../../../src/paint/engine/model-cache-types.js' */
-
-/** @param {Response} response @param {ModelIntegrity} integrity @param {ModelIO} io @param {AbortSignal} [signal] */
 export async function readVerifiedModel(response, integrity, io, signal) {
   let bytes;
   try {
@@ -16,14 +14,6 @@ export async function readVerifiedModel(response, integrity, io, signal) {
   signal?.throwIfAborted();
   return verified ? bytes : null;
 }
-
-/**
- * @param {ModelCache | null} cache
- * @param {string} key
- * @param {ModelIntegrity} integrity
- * @param {ModelIO} io
- * @param {AbortSignal} [signal]
- */
 export async function readCachedModel(cache, key, integrity, io, signal) {
   signal?.throwIfAborted();
   const stored = await cache?.match(key);

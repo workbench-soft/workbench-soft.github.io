@@ -1,12 +1,9 @@
+// Generated from src/paint/engine/model-weights.ts. Do not edit directly.
 import { modelHeaders } from './model-config.js';
 import { readCachedModel, readVerifiedModel } from './model-cache-entry.js';
 import { createDiskStore } from './model-disk.js';
-/** @import { GetModelBytes, ModelIO, ModelPlatform } from '../../../src/paint/engine/model-cache-types.js' */
-
-/** @param {ModelPlatform} platform @param {ModelIO} io */
 export function createWeightStore(platform, io) {
   const { modelKey, modelUrl, openModelCache, verifyModel, downloadBytes } = io;
-  /** @type {GetModelBytes} */
   const getModelBytes = async (id, model, disk, signal, progress = () => {}) => {
     signal?.throwIfAborted();
     const key = modelKey(model);
@@ -23,7 +20,6 @@ export function createWeightStore(platform, io) {
         if (response.status !== 404) throw new Error('Could not read the shared model cache.');
       }
     }
-    // Migrate an already downloaded browser model to the shared cache on demand.
     const cache = await openModelCache();
     signal?.throwIfAborted();
     let bytes = await readCachedModel(cache, key, model, io, signal);

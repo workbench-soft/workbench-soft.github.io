@@ -1,14 +1,8 @@
-/**
- * @param {Response} response
- * @param {AbortSignal} [signal]
- * @param {(bytes: number, total: number) => void} [progress]
- * @param {number} [maxBytes]
- */
+// Generated from src/paint/engine/model-response.ts. Do not edit directly.
 export async function readModelResponse(response, signal, progress = () => {}, maxBytes = 80 * 1024 * 1024) {
   const length = Number(response.headers.get('content-length'));
   const total = Number.isFinite(length) && length > 0 ? length : 0;
   const encoding = response.headers.get('content-encoding')?.trim().toLowerCase();
-  // Fetch decodes the body, while Content-Length may describe compressed transfer bytes.
   const progressTotal = encoding && encoding !== 'identity' ? 0 : total;
   try {
     signal?.throwIfAborted();
@@ -23,7 +17,6 @@ export async function readModelResponse(response, signal, progress = () => {}, m
       return bytes;
     }
   } catch (error) {
-    // A cached Response clone is a tee branch: cancellation can await an unread sibling.
     void response.body?.cancel().catch(() => {});
     throw error;
   }
