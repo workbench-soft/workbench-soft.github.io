@@ -13,8 +13,9 @@ owner-bound initialization bytes and request ID are saved before upload
 and commit. Reopening retries this same request after a lost response.
 Staged assets are removed only after the editor has saved a canonical
 checkpoint. The initializer accepts layer and composition correction
-recipes, including deduplicated mask assets; the current GUI sharing-source
-preview still excludes already-corrected local projects.
+recipes, including deduplicated mask assets. The version-aware GUI
+sharing preview includes ordered adjustments and selection masks in v3.
+See [corrected artwork capture](paint-shared-correction-source.md).
 
 V3 invitation URLs carry an explicit version marker. Redemption persists
 the member token before contacting the Worker; a hashed invitation key
@@ -47,8 +48,7 @@ multi-browser acceptance.
 
 ## Remaining release gates
 
-Expose corrected local artwork through the sharing-source UI; combine
-raster and correction history and synchronized raster tools; complete
+Combine raster and correction history and synchronized raster tools; complete
 presence, generation transitions and conflict presentation. Automatic
 startup recovery remains on the legacy path; v3 recovery is explicit.
 Test independent browsers and physical devices against the live service.
