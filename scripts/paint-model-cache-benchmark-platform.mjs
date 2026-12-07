@@ -24,7 +24,7 @@ export function createBenchmarkPlatform(artifacts) {
   const entries = new Map();
   const metrics = { requests: 0, bytes: 0, hashMs: 0, hashes: 0 };
   const state = { offline: false };
-  /** @type {import('../public/paint/modules/model-store.js').ModelPlatform} */
+  /** @type {import('../src/paint/engine/model-cache-types.js').ModelPlatform} */
   const platform = {
     location: { hostname: 'paint.benchmark', origin: 'https://paint.benchmark' },
     caches: {
