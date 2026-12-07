@@ -23,7 +23,14 @@ function invalidateRasterAnalysis() {
 
 export function renderDocument(region: Bounds | null = null) {
   invalidateRasterAnalysis();
-  renderEditorLayers(surfaces.displayCtx, surfaces.image, model.layers, makeCanvas, region, model.compositionCorrection);
+  renderEditorLayers(
+    surfaces.displayCtx,
+    surfaces.image,
+    model.layers,
+    makeCanvas,
+    region,
+    model.compositionCorrection,
+  );
 }
 
 export function publishCorrectionDisplay(canvas: HTMLCanvasElement) {
