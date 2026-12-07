@@ -16,8 +16,7 @@ export function validateSharedCorrectionMask(value: unknown, size: Size): Shared
   if (!correctionFields(value, ['format', 'asset', 'x', 'y', 'width', 'height']))
     throw new TypeError('Invalid shared correction mask fields.');
   const { format, asset, x, y, width, height } = value;
-  if (format !== 'alpha8-rgba-v1' || !v2Hash(asset))
-    throw new TypeError('Invalid shared correction mask identity.');
+  if (format !== 'alpha8-rgba-v1' || !v2Hash(asset)) throw new TypeError('Invalid shared correction mask identity.');
   const coordinates = [x, y, width, height];
   if (!coordinates.every((item) => typeof item === 'number' && Number.isSafeInteger(item)))
     throw new RangeError('Invalid shared correction mask bounds.');
