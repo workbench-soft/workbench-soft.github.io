@@ -26,6 +26,7 @@
     "src/paint/engine/ruler-renderer.ts",
     "src/paint/engine/alignment-overlay.ts",
     "src/paint/engine/manual-guides.ts",
-    "src/paint/engine/smart-fast-selection.ts"
+    "src/paint/engine/smart-fast-selection.ts",
+    "src/paint/engine/smart-object-layers.ts"
   ]
 }

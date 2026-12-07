@@ -1,16 +1,12 @@
+// Generated from src/paint/engine/smart-object-layers.ts. Do not edit directly.
 import { layerAtPoint } from './layer-transform.js';
-
-// Older Paint versions named automatically extracted layers "... selection".
 export function isObjectLayer(layer) {
   return Boolean(layer && (layer.objectLayer ?? (layer.name || '').endsWith(' selection')));
 }
-
 export function objectAtPoint(layers, x, y, getBounds) {
   const hit = layerAtPoint(layers, x, y);
   if (isObjectLayer(hit)) return hit;
   if (!getBounds) return null;
-  // The same small snap radius as fast recognition makes thin strokes easy to pick.
-  // Never select an object hidden beneath the topmost opaque layer at this point.
   const stop = hit ? layers.indexOf(hit) : -1;
   let closest = null;
   let distance = Infinity;
@@ -36,7 +32,6 @@ export function objectAtPoint(layers, x, y, getBounds) {
   }
   return closest;
 }
-
 function nearbyInk(canvas, x, y, radius) {
   const left = Math.max(0, Math.floor(x) - radius);
   const top = Math.max(0, Math.floor(y) - radius);
@@ -52,7 +47,6 @@ function nearbyInk(canvas, x, y, radius) {
   }
   return best;
 }
-
 export function sourceForObject(layers, object) {
   if (!isObjectLayer(object)) return null;
   if (object.objectOrigin) {
@@ -60,14 +54,12 @@ export function sourceForObject(layers, object) {
     return source?.visible ? source : null;
   }
   const index = layers.findIndex((layer) => layer.id === object.id);
-  // Legacy projects have no persisted origin key. Prefer the closest base below.
   for (let i = index - 1; i >= 0; i--) {
     const layer = layers[i];
     if (layer.visible && !isObjectLayer(layer)) return layer;
   }
   return null;
 }
-
 export function objectMetadata(layer) {
   const metadata = {};
   if (typeof layer.objectLayer === 'boolean') metadata.objectLayer = layer.objectLayer;
