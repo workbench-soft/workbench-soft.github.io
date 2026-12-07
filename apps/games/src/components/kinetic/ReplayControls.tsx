@@ -1,3 +1,5 @@
+import { useMemo } from 'preact/hooks';
+import { replayPlaybackCopy } from '../../kinetic/replay-playback-copy.ts';
 import type { ReplayPlayback } from '../../kinetic/replay-playback.ts';
 
 export function ReplayControls({
@@ -5,15 +7,18 @@ export function ReplayControls({
   tick,
   playing,
   end,
+  locale,
 }: {
   player?: ReplayPlayback;
   tick: number;
   playing: boolean;
   end: number;
+  locale?: string;
 }) {
+  const copy = useMemo(() => replayPlaybackCopy(locale), [locale]);
   return (
-    <div class="replay-controls">
-      <label htmlFor="replay-timeline">Replay position</label>
+    <div class="replay-controls" lang={copy.lang}>
+      <label htmlFor="replay-timeline">{copy.position}</label>
       <input
         id="replay-timeline"
         type="range"
@@ -21,11 +26,11 @@ export function ReplayControls({
         max={end}
         step={1}
         value={Math.round(tick)}
-        aria-valuetext={`${(tick / 60).toFixed(2)} seconds of ${(end / 60).toFixed(2)} seconds`}
+        aria-valuetext={copy.timeline(tick, end)}
         onInput={(e) => player?.seek(Number(e.currentTarget.value))}
       />
       <output id="replay-clock" aria-live="off">
-        {(tick / 60).toFixed(2)} / {(end / 60).toFixed(2)} s · tick {Math.floor(tick)}
+        {copy.clock(tick, end)}
       </output>
       <div class="replay-buttons">
         <button
@@ -34,19 +39,19 @@ export function ReplayControls({
           aria-pressed={playing}
           onClick={() => (playing ? player?.pause() : player?.play())}
         >
-          {playing ? 'Pause preview' : 'Play preview'}
+          {playing ? copy.pause : copy.play}
         </button>
         <button type="button" onClick={() => player?.seek(0)}>
-          Start
+          {copy.start}
         </button>
-        <button type="button" aria-label="−4 ticks, previous preview sample" onClick={() => player?.seek(tick - 4)}>
-          −4 ticks
+        <button type="button" aria-label={copy.previousLabel} onClick={() => player?.seek(tick - 4)}>
+          {copy.previous}
         </button>
-        <button type="button" aria-label="+4 ticks, next preview sample" onClick={() => player?.seek(tick + 4)}>
-          +4 ticks
+        <button type="button" aria-label={copy.nextLabel} onClick={() => player?.seek(tick + 4)}>
+          {copy.next}
         </button>
         <label>
-          Playback speed
+          {copy.speed}
           <select
             id="replay-speed"
             defaultValue="1"
@@ -54,10 +59,10 @@ export function ReplayControls({
               if (player) player.speed = Number(e.currentTarget.value);
             }}
           >
-            <option value="0.25">0.25×</option>
-            <option value="0.5">0.5×</option>
-            <option value="1">1×</option>
-            <option value="2">2×</option>
+            <option value="0.25">{copy.rate(0.25)}</option>
+            <option value="0.5">{copy.rate(0.5)}</option>
+            <option value="1">{copy.rate(1)}</option>
+            <option value="2">{copy.rate(2)}</option>
           </select>
         </label>
       </div>
