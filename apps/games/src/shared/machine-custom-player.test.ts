@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createCustomDraft } from './machine-custom-draft.ts';
+import { parsePlayerChallenge } from './machine-custom-player-import.ts';
 import { preparePlayerChallenge } from './machine-custom-player.ts';
 import { part } from './machine-puzzle-builder.ts';
 
@@ -26,6 +27,7 @@ describe('W12 player-only challenge package', () => {
       budget: 1,
       inventory: { beam: 1 },
     });
+    expect(parsePlayerChallenge(JSON.stringify(challenge))).toEqual(challenge);
     expect(challenge.maxTicks).toBe(900);
     expect(challenge.schemaVersion).toBe(1);
     expect(challenge.kind).toBe('kinetic-player-challenge');

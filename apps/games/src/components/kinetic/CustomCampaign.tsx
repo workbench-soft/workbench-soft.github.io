@@ -1,6 +1,7 @@
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { getLevel } from '../../shared/machine-levels.ts';
 import type { Blueprint } from '../../shared/machine.ts';
+import { CustomPlayerEntry } from './CustomPlayerEntry.tsx';
 import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
 
 type Props = {
@@ -26,6 +27,7 @@ export function CustomCampaign({ room, projects, connected, onChoose, onOpen, on
         </button>
       </div>
       <CustomMissionDraftEntry snapshot={onSnapshot} />
+      <CustomPlayerEntry />
       <ul class="campaign-workshops">
         {projects.map((project) => (
           <li key={project.room}>

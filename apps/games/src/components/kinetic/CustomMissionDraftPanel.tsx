@@ -48,7 +48,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           Close draft
         </button>
       </div>
-      <p>The player file is a local preview format without the reference or hint. Player import is not available yet.</p>
+      <p>Open the player file in Custom to test a construction without the reference or hint.</p>
       <output aria-live="polite">{message}</output>
     </section>
   );

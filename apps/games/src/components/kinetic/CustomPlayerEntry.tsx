@@ -1,0 +1,71 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+
+export function CustomPlayerEntry() {
+  const [challenge, setChallenge] = useState<PlayerChallenge>();
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const pending = useRef<object | undefined>(undefined);
+  const input = useRef<HTMLInputElement>(null);
+  const restore = useRef(false);
+  useEffect(
+    () => () => {
+      pending.current = undefined;
+    },
+    [],
+  );
+  useEffect(() => {
+    if (!challenge && restore.current) {
+      restore.current = false;
+      input.current?.focus();
+    }
+  }, [challenge]);
+
+  async function open(file: File) {
+    if (pending.current) return;
+    const request = {};
+    pending.current = request;
+    setBusy(true);
+    setMessage('Reading player challenge…');
+    try {
+      const { readPlayerChallenge } = await import('../../kinetic/custom-player-file.ts');
+      const value = await readPlayerChallenge(file);
+      if (pending.current !== request) return;
+      setChallenge(value);
+      setMessage('');
+      restore.current = true;
+    } catch (error) {
+      if (pending.current === request)
+        setMessage(error instanceof Error ? error.message : 'Unable to open player challenge.');
+    } finally {
+      if (pending.current === request) {
+        pending.current = undefined;
+        setBusy(false);
+      }
+    }
+  }
+
+  return (
+    <section aria-label="Play a custom mission">
+      {!challenge && (
+        <label>
+          Open player challenge file
+          <input
+            ref={input}
+            type="file"
+            accept=".json,application/json"
+            disabled={busy}
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = '';
+              if (file) void open(file);
+            }}
+          />
+        </label>
+      )}
+      {message && <output aria-live="polite">{message}</output>}
+      {challenge && <CustomPlayerPanel challenge={challenge} onClose={() => setChallenge(undefined)} />}
+    </section>
+  );
+}

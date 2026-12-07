@@ -3,14 +3,14 @@ import { reopenPrivateMission } from './machine-custom-draft-import.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, verifyCustomDraft } from './machine-custom-draft-verify.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
-import type { Level } from './machine-level-types.ts';
+import type { Inventory, Level } from './machine-level-types.ts';
 
 export type PlayerChallenge = {
   schemaVersion: 1;
   kind: 'kinetic-player-challenge';
   engine: typeof REPLAY_ENGINE;
   maxTicks: typeof CUSTOM_DRAFT_TICK_LIMIT;
-  level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget' | 'inventory'>;
+  level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
 };
 
 // Local-only packaging, never a server receipt or proof supplied by the client.
