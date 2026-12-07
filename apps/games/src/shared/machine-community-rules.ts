@@ -16,3 +16,10 @@ export type ReportResult = 'recorded' | 'duplicate' | 'capacity' | 'unavailable'
 export function isReportResult(value: unknown): value is ReportResult {
   return value === 'recorded' || value === 'duplicate' || value === 'capacity' || value === 'unavailable';
 }
+
+export const COMMUNITY_OWNER_LIMIT = 8;
+export type CommunityState = 'pending' | 'approved' | 'flagged' | 'rejected' | 'withdrawn';
+
+export function isCommunityState(value: unknown): value is CommunityState {
+  return value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn';
+}
