@@ -66,6 +66,13 @@ deterministic alpha/mask-weighted sample pass; locked temperature and tint do
 not generate a white-balance rationale. This is a conservative heuristic,
 not a skin-tone classifier or independently validated photographic correction.
 
+The Auto producer and asynchronous reply admission share one explicit basic
+control limit table: exposure ±0.8 EV in tenths, shadows 0–12, highlights
+−18–0, temperature ±14, tint ±12, and vibrance either 0 or 5. The remaining
+unlocked basic values must be neutral. Locked manual controls retain their
+valid original values, even outside these narrower Auto ranges. Locks are
+checked before generating shadow, highlight and vibrance rationale.
+
 The returned proposal contains only ordinary, editable basic parameters and
 machine-readable rationale codes. Recompute from the underlying original, while
 preserving explicitly locked parameters and prior strength. The same renderer
