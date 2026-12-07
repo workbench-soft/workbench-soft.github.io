@@ -10,7 +10,8 @@ export function createSharedCompositionSession(target: Target, locale: string): 
   if (!shared) throw new Error('Shared correction editing is unavailable.');
   const renderer = currentCorrectionRenderer();
   const before = target.before;
-  let closed = false, busy = false;
+  let closed = false,
+    busy = false;
   async function apply(build: () => CorrectionStack | undefined) {
     if (closed || busy) throw new Error('Correction session closed.');
     target.assertCurrent();
@@ -23,14 +24,25 @@ export function createSharedCompositionSession(target: Target, locale: string): 
     }
   }
   return {
-    target: '', targetKind: target.targetKind,
-    index: target.index, count: target.count, mode: target.mode,
-    forceDirty: target.forceDirty, preview: target.preview, initial: target.initial,
-    enabled: target.enabled, locale,
-    apply: (settings, enabled) => apply(() =>
-      renderer.applyCompositionRecord(before.compositionCorrection, before, target.index, settings, enabled)),
+    target: '',
+    targetKind: target.targetKind,
+    index: target.index,
+    count: target.count,
+    mode: target.mode,
+    forceDirty: target.forceDirty,
+    preview: target.preview,
+    initial: target.initial,
+    enabled: target.enabled,
+    locale,
+    apply: (settings, enabled) =>
+      apply(() =>
+        renderer.applyCompositionRecord(before.compositionCorrection, before, target.index, settings, enabled),
+      ),
     remove: () => apply(() => renderer.removeCorrectionRecord(before.compositionCorrection, target.index)),
-    reorder: (direction) => apply(() => renderer.reorderCorrectionRecord(before.compositionCorrection, target.index, direction)),
-    cancel() { closed = true; },
+    reorder: (direction) =>
+      apply(() => renderer.reorderCorrectionRecord(before.compositionCorrection, target.index, direction)),
+    cancel() {
+      closed = true;
+    },
   };
 }
