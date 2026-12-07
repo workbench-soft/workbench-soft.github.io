@@ -113,3 +113,7 @@ compact horizontal part cards put the picture beside the name and stock.
 The existing notice and simulation clearance is retained. Closing the sheet
 returns to the mechanism. The focused browser acceptance checks the first
 enabled illustrated tile at both 320 × 640 and 390 × 844 without scrolling.
+
+Single-part missions use a full-width illustrated row. The stock summary
+supplies the placement instruction; secondary catalogue counts appear only
+when filtering. The free-workshop action and editing guard remain available.

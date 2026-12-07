@@ -2,17 +2,17 @@
   display: none;
 }
 #quick-connection {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 44px;
 }
 .panel-controls #quick-connect {
   min-width: 44px;
-  max-width: 76px;
+  max-width: none;
   padding: 4px 6px;
   border-color: #70879c;
   font-size: 12px;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 #quick-connect[data-connecting='true'] {
   background: #314a40;

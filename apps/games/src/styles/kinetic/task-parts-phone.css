@@ -32,3 +32,26 @@
     font-size: 11px;
   }
 }
+
+.mission-parts-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mission-parts-single .part {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 6px;
+}
+.mission-parts-single .part[hidden] {
+  display: none;
+}
+.mission-parts-single .part svg {
+  grid-row: 1 / span 3;
+  width: 52px;
+  height: 52px;
+}
+.mission-parts-reason:not([hidden]) {
+  display: block;
+}
