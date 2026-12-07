@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: localize the camera toolbar, mechanism overview and graphics quality
+  controls in Russian while preserving keyboard navigation and camera actions.
+
 - Kinetic: reset tutorial progress directly from Help, replay the first-visit
   welcome, and start fresh without deleting workshops or campaign progress.
 
