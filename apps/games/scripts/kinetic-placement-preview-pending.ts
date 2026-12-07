@@ -3,7 +3,7 @@ import type { Page } from 'playwright';
 import { until } from './kinetic-smoke-helpers.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
-import { paint } from './kinetic-panel-smoke-support.ts';
+import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { previewKind, placementShot } from './kinetic-placement-preview-support.ts';
 import type { PlacementHold } from './kinetic-placement-preview-route.ts';
 
@@ -53,17 +53,24 @@ export async function placementPhaseSmoke(page: Page, watch: HistoryWatch) {
       await page.locator('#pause').click();
       await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
     }
+    await openPanel(page, 'inspector');
+    const idle = page.locator('#place-panel .placement-panel[data-preview-state="idle"]');
+    await idle.waitFor({ state: 'attached' });
+    assert.equal(await idle.isVisible(), false, 'Inactive placement controls stay hidden during simulation');
+    assert.equal(await page.locator('#placement-angle').count(), 0, 'Starting a run disarms the angle draft');
     assert.equal(await page.locator('#place-center').isDisabled(), true);
     assert.match((await page.locator('#placement-status').textContent()) ?? '', /Reset the simulation/);
     await page.locator('#board').press('Enter');
     await paint(page);
     assert.equal(watch.commands.length, count, 'Run and Pause never enqueue a placement');
   }
-  await page.locator('#placement-status').scrollIntoViewIfNeeded();
+  await page.locator('#mode').scrollIntoViewIfNeeded();
   await placementShot(page, 'paused');
   await page.locator('#reset').click();
   await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   assert.equal(await page.locator('#place-center').isDisabled(), true, 'Run cancels the previous placement draft');
+  assert.equal(await page.locator('#placement-angle').count(), 0);
+  assert.equal(await page.locator('#place-panel .placement-panel').isVisible(), false);
   await previewKind(page, 'ramp', '45');
   await page.locator('#place-center:enabled').waitFor({ state: 'attached' });
 }
