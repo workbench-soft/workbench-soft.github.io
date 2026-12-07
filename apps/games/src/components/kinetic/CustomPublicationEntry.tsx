@@ -22,8 +22,14 @@ export function CustomPublicationEntry({ profileId, client }: Props) {
   if (status === 'error')
     return (
       <div>
-        <p role="status">Private mission verification is temporarily unavailable.</p>
-        <button type="button" onClick={() => { setStatus('loading'); setRetry(retry + 1); }}>
+        <output aria-live="polite">Private mission verification is temporarily unavailable.</output>
+        <button
+          type="button"
+          onClick={() => {
+            setStatus('loading');
+            setRetry(retry + 1);
+          }}
+        >
           Retry verification availability
         </button>
       </div>
