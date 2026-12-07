@@ -37,6 +37,8 @@ The generated startup bundle measured 89,944 gzip bytes against the
 90,000-byte limit; the optional v3 editor measured 3,776 bytes.
 Generated bundle equality and the optional module boundary are tested.
 
+[Full verification 47797015727](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47797015727) passed all 1,718 Paint tests in 398 suites, generated v3 runtime parity, type checks, build and the complete correction browser regression sequence. The pure composition controller now resides in the engine directory, preserving the runtime architecture boundary. Unrelated pre-existing generated-module whitespace drift was left unchanged.
+
 ## Remaining release gates
 
 Integrate negotiated v3 creation, join and recovery UX, raster writes
