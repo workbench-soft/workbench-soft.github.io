@@ -1,4 +1,6 @@
-export function findDonor({ w, h, known, values, bounds, bw, bh, stride, integral, samples, sampleStep, candidates }) {
+// Generated from src/paint/engine/inpaint-donor-search.ts. Do not edit directly.
+export function findDonor(input) {
+  const { w, h, known, values, bounds, bw, bh, stride, integral, samples, sampleStep, candidates } = input;
   let best = null;
   let bestScore = Infinity;
   const evaluate = (dx, dy) => {
