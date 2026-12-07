@@ -17,7 +17,7 @@ function encodeInitial(doc: Y.Doc) {
       snapshot.raster.layers.some((layer) => layer.deleted))
     throw new SharedRoomFailure('operation');
   const bytes = Y.encodeStateAsUpdate(doc);
-  if (bytes.length > limits.updateBytes) throw new SharedRoomFailure('limit');
+  if (bytes.length > limits.documentBytes) throw new SharedRoomFailure('limit');
   return bytes;
 }
 
