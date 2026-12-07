@@ -4,7 +4,8 @@ import type { MemberRecord, Receipt } from './record';
 import type { Ack, GenerationReason } from '../src/protocol';
 import { activeMember } from './auth';
 import { fail, RoomError } from './errors';
-import { validateV2 } from './schema-v2';
+import { generationSchema } from './generation-version';
+import { verifyV3Generation } from './generation-v3-verify';
 import { assetKey, assetMatches } from './assets';
 import { verifyCheckpoint } from './generation-verify';
 import { storeGeneration } from './generation-storage';
@@ -30,8 +31,11 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
     } catch {
       fail(400, 'malformed-document');
     }
-    const schema = validateV2(candidate, record.assets, record.epoch! + 1),
-      before = validateV2(room.doc, record.assets, record.epoch!);
+    const version = record.documentVersion;
+    const incoming = generationSchema(candidate, record.assets, record.epoch! + 1, version);
+    const current = generationSchema(room.doc, record.assets, record.epoch!, version);
+    const schema = incoming.raster,
+      before = current.raster;
     if (schema.operations.length || schema.layers.some((layer) => layer.deleted) || update.length > 512 * 1024)
       fail(400, 'fresh-generation-required');
     for (const layer of schema.layers)
@@ -43,14 +47,20 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
     for (const digest of schema.assets)
       if (!assetMatches(await room.env.PAINT_ASSETS.head(assetKey(record.room, digest)), record.assets[digest], digest))
         fail(503, 'asset-integrity');
+    const puts =
+      current.corrections && incoming.corrections
+        ? await verifyV3Generation(current.corrections, incoming.corrections)
+        : {};
     if (body.reason === 'checkpoint') await verifyCheckpoint(room, before, schema);
     if (!activeMember(room.record, member.id)) fail(403, 'access-denied');
     const archive = body.retainPrevious === false ? null : Y.encodeStateAsUpdate(room.doc);
     const next = generationRecord(record, before, schema, archive, key, body.reason as GenerationReason);
+    next.operationCount = Object.keys(puts).length;
     const receipt = { fingerprint, epoch: next.epoch, revision: next.revision };
     try {
       await room.store.commit(record, next, candidate, new Uint8Array([0, 0]), key, receipt, true, {
         prepare: (txn) => storeGeneration(txn, record, next, archive),
+        put: puts,
       });
     } catch (error) {
       await room.reload();
@@ -66,7 +76,7 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
       id: id,
       epoch: next.epoch,
       revision: next.revision,
-      documentVersion: 2,
+      documentVersion: version === 3 ? 3 : 2,
       reason: body.reason as GenerationReason,
       durable: true,
     });

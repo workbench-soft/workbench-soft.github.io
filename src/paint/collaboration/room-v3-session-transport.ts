@@ -52,6 +52,8 @@ export function createV3SessionTransport(
             presence.receive(message);
             return;
           }
+          if (message.type === 'generation' && message.documentVersion === 3 && message.epoch > options.epoch)
+            throw new SharedRoomFailure('generation');
           await receive(message, assertConnection);
           assertConnection();
           if (message.type === 'state') {

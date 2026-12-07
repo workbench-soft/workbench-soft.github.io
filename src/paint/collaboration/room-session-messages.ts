@@ -60,7 +60,7 @@ export function readRoomMessage(raw: unknown): ServerMessage {
     const next = epoch(value.epoch);
     if (
       !next.epoch ||
-      value.documentVersion !== 2 ||
+      (value.documentVersion !== 2 && value.documentVersion !== 3) ||
       value.durable !== true ||
       !['resize', 'checkpoint', 'restore'].includes(String(value.reason))
     )
@@ -71,7 +71,7 @@ export function readRoomMessage(raw: unknown): ServerMessage {
       id: id(value.id),
       epoch: next.epoch,
       revision: revision(value.revision),
-      documentVersion: 2,
+      documentVersion: value.documentVersion,
       reason: value.reason as 'resize' | 'checkpoint' | 'restore',
       durable: true,
     };

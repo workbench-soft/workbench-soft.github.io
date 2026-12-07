@@ -2,7 +2,12 @@ import {
   decodeCustomMissionReply,
   type CustomMissionJob,
   type CustomMissionVerdict,
+  type CustomMissionOutcome,
+  type CustomMissionSearchJob,
+  type CustomMissionVerificationJob,
 } from './custom-mission-worker-protocol.ts';
+import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
+import { customSearchCandidates } from '../shared/machine-custom-search-candidates.ts';
 
 export const CUSTOM_MISSION_JOB_TIMEOUT = 30_000;
 
@@ -11,11 +16,21 @@ function createWorker() {
 }
 
 // No main-thread fallback. Failure and cancellation leave the draft and construction intact.
+export function runCustomMissionWorker(
+  job: CustomMissionVerificationJob,
+  signal: AbortSignal,
+  makeWorker?: () => Worker,
+): Promise<CustomMissionVerdict>;
+export function runCustomMissionWorker(
+  job: CustomMissionSearchJob,
+  signal: AbortSignal,
+  makeWorker?: () => Worker,
+): Promise<CustomMissionSearchVerdict>;
 export async function runCustomMissionWorker(
   job: CustomMissionJob,
   signal: AbortSignal,
   makeWorker = createWorker,
-): Promise<CustomMissionVerdict> {
+): Promise<CustomMissionOutcome> {
   signal.throwIfAborted();
   const worker = makeWorker();
   return new Promise((resolve, reject) => {
@@ -41,7 +56,19 @@ export async function runCustomMissionWorker(
       try {
         const reply = decodeCustomMissionReply(event.data);
         if (reply.type === 'error') finish(() => reject(Error(reply.message)));
-        else finish(() => resolve(reply.result));
+        else {
+          const result = reply.result;
+          const search =
+            result.kind === 'alternative' || result.kind === 'no-alternative' || result.kind === 'search-trivial';
+          if (search !== (job.kind === 'search')) throw Error('Unexpected mission worker outcome.');
+          if (
+            job.kind === 'search' &&
+            result.kind === 'alternative' &&
+            !customSearchCandidates(job.attempt.challenge, job.attempt.placed)[result.candidateIndex]
+          )
+            throw Error('Invalid nearby search candidate.');
+          finish(() => resolve(result));
+        }
       } catch (error) {
         finish(() => reject(error));
       }
