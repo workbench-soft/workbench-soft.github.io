@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { fastObjectMask } from './engine/smart-fast-selection';
 import { inkComponents, groupInk } from './engine/smart-ink-components';
 
-const modules = ['smart-fast-selection', 'smart-ink', 'smart-ink-components', 'smart-illustration', 'smart-illustration-ink'];
+const modules = [
+  'smart-fast-selection',
+  'smart-ink',
+  'smart-ink-components',
+  'smart-illustration',
+  'smart-illustration-ink',
+];
 const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
 const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
 
