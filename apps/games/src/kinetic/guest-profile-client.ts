@@ -33,6 +33,7 @@ export function guestProfileClient(request = fetch) {
       if (response.status === 403) return { kind: 'expired' };
       if (!response.ok) throw Error('Profile progress unavailable.');
       const data = await response.json();
+      if (data?.disabled === true) return { kind: 'disabled' };
       if (data?.profileId === null) return { kind: 'signed-out' };
       if (!validId(data?.profileId)) throw Error('Invalid profile response.');
       return { kind: 'active', profile: { profileId: data.profileId, credits: decodeVerifiedCredits(data.credits) } };
