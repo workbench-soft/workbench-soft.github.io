@@ -1,4 +1,4 @@
-import { selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
@@ -15,7 +15,12 @@ export async function winchSmoke(a: Page, b: Page) {
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const winch = await a.locator('#part-picker').inputValue();
   assert.ok(winch);
+  await openPanel(a, 'inspector', false);
+  const precision = a.locator('#inspector-precision');
+  if (!(await precision.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await precision.locator(':scope > summary').click();
   const precise = a.locator('.precise-panel');
+  await precise.waitFor({ state: 'visible' });
   if (!(await precise.evaluate((element) => (element as HTMLDetailsElement).open)))
     await precise.locator('summary').click();
   await a.locator('#precise-x').fill('480');
