@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Word level in guess the drawing:** the host picks Easy, Medium or Hard. Hard deals real C2 words in English and Russian, now and then a simpler one, from the word pool Memoire uses. The artist still picks 1 of 3.
+- **Slower letter hints:** the letters of the word open evenly over the whole turn, up to half of them.
+- **Arrow and snapping:** both drawing games get an arrow, Shift for a 45° line, a square or a round circle, and Alt to draw from the centre, from the drawing tools Paint shares.
+
 - **Kinetic rendered accessibility tests:** group real Preact interaction audits under the component frontend root; preserve mounted library collection behavior and add a tutorial guide audit.
 
 - **Kinetic accessibility tooling:** upgrade the verified shared matcher/codemod to 0.2.0 with an immutable archive and lockfile. Interaction-level migration remains open; existing rendered audits and browser acceptance are retained.

@@ -67,7 +67,9 @@ Spec: [party-games](../../../specs/party-games.md).
 
 - **For the person** draw a word, guess the others' drawings, race for points. A guess earns 50 to 300 by speed, a little more for a longer word. The artist earns the guessers' points split over all guessers, so a fast guess by everyone pays most.
 - **Where** the first game in the lobby.
-- **Limits** word lists in English, Russian, German, French, Spanish, Chinese, Japanese, Korean and Norwegian. The host can add words, and with 12 or more use only those.
+- **Word level** the host picks Easy, Medium or Hard. Easy takes the hand made lists of things to draw. Medium aims at B2 and Hard at real C2 words, with about 1 in 5 a simpler C1 or B2 word. Medium and Hard come from the word pool Memoire teaches from.
+- **Letter hints** the letters open evenly over the turn, up to half the word by the end.
+- **Limits** word lists in English, Russian, German, French, Spanish, Chinese, Japanese, Korean and Norwegian. Medium and Hard exist in English and Russian, and the other languages keep the hand made list. The host can add words, and with 12 or more use only those.
 
 Spec: [party-games](../../../specs/party-games.md).
 
@@ -89,7 +91,7 @@ Spec: [party-games](../../../specs/party-games.md).
 
 ## Drawing tools
 
-- **For the person** pen, eraser, fill, line, rectangle and circle, 20 colors and 4 sizes, or 12 big colors and 3 sizes in kids mode, undo with Ctrl+Z, clear on a second tap.
+- **For the person** pen, eraser, fill, line, arrow, rectangle and circle from the drawing tools Paint shares, Shift for a 45° line, a square or a round circle, Alt to draw from the centre, 20 colors and 4 sizes, or 12 big colors and 3 sizes in kids mode, undo with Ctrl+Z, clear on a second tap.
 - **Where** under the canvas when it is your turn to draw.
 - **Limits** a drawing holds up to 40,000 points.
 

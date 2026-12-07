@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Signal } from '@preact/signals';
 import { COLORS, Drawing, HEIGHT, SIZES, WIDTH, type Action, type Op } from '../shared/canvas.ts';
-import { t } from '../game/i18n.ts';
+import { t, type Key } from '../game/i18n.ts';
 import { Painter, RES } from './painter.ts';
 import { SHAPES, shapePoints, type Shape } from './shapes.ts';
 
 type Tool = 'pen' | 'eraser' | 'fill' | Shape;
 const isShape = (tool: Tool): tool is Shape => (SHAPES as readonly string[]).includes(tool);
+const LABELS: Record<Tool, Key> = {
+  pen: 'pen',
+  eraser: 'eraser',
+  fill: 'fill',
+  line: 'line',
+  arrow: 'arrow',
+  rectangle: 'rect',
+  circle: 'circle',
+};
+type Drag = { x0: number; y0: number; x1: number; y1: number; snap: boolean; centre: boolean };
 
 /** Ops leave the artist's browser this often. Fewer messages keep the free plan going longer. */
 const SEND_EVERY = 80;
@@ -47,7 +57,7 @@ let strokeIds = Math.floor(Math.random() * 1e6);
 export function Board({ drawing, version, editable = false, onOps, simple = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
-  const drag = useRef<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const drag = useRef<Drag | null>(null);
   const painter = useRef<Painter | null>(null);
   const [tool, setTool] = useState<Tool>('pen');
   const [color, setColor] = useState('#000000');
@@ -117,7 +127,7 @@ export function Board({ drawing, version, editable = false, onOps, simple = fals
     if (tool === 'fill') return emit({ k: 'f', x, y, c: color });
     canvasRef.current!.setPointerCapture(e.pointerId);
     if (isShape(tool)) {
-      drag.current = { x0: x, y0: y, x1: x, y1: y };
+      drag.current = { x0: x, y0: y, x1: x, y1: y, snap: e.shiftKey, centre: e.altKey };
       return preview();
     }
     const id = ++strokeIds;
@@ -142,7 +152,7 @@ export function Board({ drawing, version, editable = false, onOps, simple = fals
     canvas.height = HEIGHT * RES;
     const d = drag.current;
     if (!d || !isShape(tool)) return;
-    const p = shapePoints(tool, d.x0, d.y0, d.x1, d.y1);
+    const p = shapePoints(tool, d.x0, d.y0, d.x1, d.y1, d);
     ctx.strokeStyle = color;
     ctx.lineWidth = size * RES;
     ctx.lineCap = 'round';
@@ -156,6 +166,8 @@ export function Board({ drawing, version, editable = false, onOps, simple = fals
     const d = drag.current;
     if (d) {
       [d.x1, d.y1] = toGrid(e);
+      d.snap = e.shiftKey;
+      d.centre = e.altKey;
       return preview();
     }
     const s = stroke.current;
@@ -175,7 +187,7 @@ export function Board({ drawing, version, editable = false, onOps, simple = fals
     drag.current = null;
     preview();
     if (d && isShape(tool))
-      emit({ k: 's', id: ++strokeIds, c: color, w: size, p: shapePoints(tool, d.x0, d.y0, d.x1, d.y1) });
+      emit({ k: 's', id: ++strokeIds, c: color, w: size, p: shapePoints(tool, d.x0, d.y0, d.x1, d.y1, d) });
   };
 
   const cancel = () => {
@@ -216,8 +228,8 @@ export function Board({ drawing, version, editable = false, onOps, simple = fals
               <button
                 type="button"
                 class={`icon-btn${tool === name ? ' on' : ''}`}
-                title={t(name)}
-                aria-label={t(name)}
+                title={t(LABELS[name])}
+                aria-label={t(LABELS[name])}
                 aria-pressed={tool === name}
                 onClick={() => setTool(name)}
               >
@@ -299,7 +311,8 @@ const PATHS: Record<string, string> = {
   eraser: 'M8 20h12M5 15l8-8 6 6-6 6H9l-4-4z',
   fill: 'M5 12l7-7 7 7-7 7-7-7zM19 15c0 2 1 3 1 4a1 1 0 0 1-2 0c0-1 1-2 1-4z',
   line: 'M5 19L19 5',
-  rect: 'M4 6h16v12H4z',
+  arrow: 'M5 19L19 5M10 5h9v9',
+  rectangle: 'M4 6h16v12H4z',
   circle: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z',
   undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   clear: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',

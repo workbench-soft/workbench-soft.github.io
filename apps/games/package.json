@@ -26,6 +26,8 @@
     "@capgo/native-purchases": "8.11.0",
     "@fontsource-variable/fredoka": "^5.3.0",
     "@preact/signals": "^2.11.4",
+    "@workbench-soft/drawing-core": "file:vendor/workbench-soft-drawing-core-0.2.0.tgz",
+    "@workbench-soft/word-pool": "file:vendor/workbench-soft-word-pool-0.1.1.tgz",
     "canvas-confetti": "^1.9.4",
     "planck": "1.5.1",
     "preact": "^11.2.0",

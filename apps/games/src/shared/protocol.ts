@@ -21,6 +21,12 @@ export const isLang = (v: unknown): v is Lang => LANGS.includes(v as Lang);
 export const siteLang = (lang: Lang): SiteLang => (lang === 'ru' ? 'ru' : 'en');
 export type Mode = 'guess' | 'telephone' | 'duel';
 export type Speed = 'fast' | 'normal' | 'slow';
+/** How hard the words of guess the drawing are. */
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+/** Word languages of the shared pool. Medium and hard take it, the others keep the hand made lists. */
+export const LEVEL_LANGS: readonly Lang[] = ['en', 'ru'];
+export const isDifficulty = (v: unknown): v is Difficulty => DIFFICULTIES.includes(v as Difficulty);
 export type Phase = 'lobby' | 'choosing' | 'drawing' | 'turnEnd' | 'gameEnd' | 'tele' | 'album' | 'duel';
 export type TeleKind = 'write' | 'draw' | 'describe';
 export type Team = 'red' | 'blue';
@@ -58,6 +64,8 @@ export type Settings = {
   speed: Speed;
   /** Kids mode: picture words, tap guesses, longer turns, no letter hints. */
   kids: boolean;
+  /** Easy takes the hand made lists. Medium and hard take the shared word pool in English and Russian. */
+  difficulty: Difficulty;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -70,6 +78,7 @@ export const DEFAULT_SETTINGS: Settings = {
   customOnly: false,
   speed: 'normal',
   kids: false,
+  difficulty: 'medium',
 };
 
 export const ROUND_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10];

@@ -2,7 +2,7 @@ import type { ClientMsg, GuessView } from '../shared/protocol.ts';
 import { isClose, letterPositions, maskWord, normalize } from '../shared/words.ts';
 import type { Player, Room } from './room.ts';
 import { minTime, sample, shuffle } from './util.ts';
-import { wordsFor } from './word-source.ts';
+import { guessChoices, wordsFor } from './word-source.ts';
 
 export const CHOOSE_TIME = 15_000;
 export const TURN_END_TIME = 6_000;
@@ -15,6 +15,8 @@ export const KIDS_DRAW_TIME = 120;
 /** Kids mode: a wrong picture costs this much of the guess. */
 export const WRONG_COST = 100;
 const OPTIONS = 4;
+/** Letter hints open at most this share of the word by the end of the turn. */
+export const MAX_HINT_SHARE = 0.5;
 
 type Stage = 'choosing' | 'drawing' | 'turnEnd';
 
@@ -201,9 +203,7 @@ export class GuessGame {
       this.turn = 0;
     }
     this.drawerId = this.order[this.turn];
-    const words = wordsFor(room.settings, room.settings.kids);
-    const pool = words.filter((w) => !this.used.includes(w));
-    this.choices = sample(pool.length >= 3 ? pool : words, 3, room.random);
+    this.choices = guessChoices(room.settings, this.used, room.random);
     this.options = [];
     this.wrong.clear();
     this.word = '';
@@ -239,12 +239,10 @@ export class GuessGame {
     // Letters mean nothing to a child who can't read, so kids mode shows the pictures instead.
     if (room.settings.hints && !kids) {
       const letters = letterPositions(word);
-      const count = Math.min(3, Math.floor(letters.length / 3));
+      const count = Math.floor(letters.length * MAX_HINT_SHARE);
       this.hintPos = shuffle(letters, room.random).slice(0, count);
-      // Hints come in the second half of the turn, spread evenly.
-      this.hintAt = this.hintPos.map(
-        (_, i) => now + Math.round(this.turnTime * (0.5 + (count > 1 ? (0.4 * i) / (count - 1) : 0))),
-      );
+      // The letters open evenly over the whole turn, the last one a share before the time runs out.
+      this.hintAt = this.hintPos.map((_, i) => now + Math.round((this.turnTime * (i + 1)) / (count + 1)));
     }
     room.sys('drawing', room.name(this.drawerId));
     room.setPhase('drawing');
