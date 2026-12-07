@@ -4,7 +4,9 @@ import type { SharedRoomControlsPort } from './shared-room-types';
 
 export type SharedRoomCoordinator = { port: SharedRoomControlsPort; dispose: () => Promise<void> };
 
-export async function createSharedRoomCoordinator(options: SharedRoomCoordinatorOptions): Promise<SharedRoomCoordinator> {
+export async function createSharedRoomCoordinator(
+  options: SharedRoomCoordinatorOptions,
+): Promise<SharedRoomCoordinator> {
   const legacy = await createLegacyRoomCoordinator(options);
   if (!options.v3) return legacy;
   try {
