@@ -44,11 +44,9 @@ async function fixture() {
 describe('Custom mission request admission', () => {
   it('bounds guest queue admission while allowing an owner request to follow the admitted guest', async () => {
     const { api, queue, owner } = await fixture();
-    let release: () => void = () => undefined;
+    const gate = new AbortController();
     const blocked = queue.run(
-      () => new Promise<void>((resolve) => {
-        release = resolve;
-      }),
+      () => new Promise<void>((resolve) => gate.signal.addEventListener('abort', () => resolve(), { once: true })),
     );
     await Promise.resolve();
     const guest = api.shared(shareRequest(), queue);
@@ -58,7 +56,7 @@ describe('Custom mission request admission', () => {
     expect(statuses).toEqual(Array.from({ length: 8 }, () => 429));
     const pendingOwner = owner(JSON.stringify({ expectedProfileId: profileId }));
     expect((await api.shared(shareRequest(), queue)).status).toBe(429);
-    release();
+    gate.abort();
     await blocked;
     expect((await guest).status).toBe(404);
     expect((await pendingOwner).status).toBe(200);
