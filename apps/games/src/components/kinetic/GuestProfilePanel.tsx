@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { GuestProfileUnlink } from './GuestProfileUnlink.tsx';
 import { GuestProfileDevices } from './GuestProfileDevices.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
 import { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
@@ -30,7 +31,7 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
           {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
           {confirmLink === profile.profileId && (
             <section aria-label="Confirm workshop link">
-              <p>This participant’s past and future earned credits go to this profile. Links cannot yet be changed.</p>
+              <p>This participant’s past and future earned credits go to this profile. You can unlink this workshop later.</p>
               <button
                 type="button"
                 disabled={busy || !eligible}
@@ -50,6 +51,9 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
                 Cancel link
               </button>
             </section>
+          )}
+          {eligible && (
+            <GuestProfileUnlink key={room + ':' + profile.profileId} room={room} profileId={profile.profileId} state={state} />
           )}
           <GuestProfileDevices
             key={profile.profileId}

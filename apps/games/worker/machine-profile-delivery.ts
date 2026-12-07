@@ -22,7 +22,8 @@ async function scheduleNext(storage: RoomStorage, entries: ProfileDelivery[], no
 }
 
 function settle(entry: ProfileDelivery, sent: ProfileDelivery, ok: boolean, now: number) {
-  if (entry.profileId !== sent.profileId || entry.delivered >= sent.generation) return entry;
+  if (entry.profileId !== sent.profileId || entry.linkId !== sent.linkId || entry.delivered >= sent.generation)
+    return entry;
   if (ok) return { ...entry, delivered: sent.generation, attempts: 0, retryAt: 0 };
   if (entry.generation !== sent.generation) return entry;
   const attempts = Math.min(entry.attempts + 1, 10);

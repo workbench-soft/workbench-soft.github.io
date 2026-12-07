@@ -63,6 +63,15 @@ export function guestProfileClient(request = fetch) {
         throw Error('Invalid transfer response.');
       return { code: data.code, expiresAt: data.expiresAt };
     },
+    unlink: async (room: string, expectedProfileId: string) => {
+      if (!validId(expectedProfileId)) throw Error('Invalid profile identity.');
+      const response = await post(roomEndpoint(room) + '/profile-unlink', { expectedProfileId });
+      if (response.status === 409) throw Error('Workshop link or profile session changed. Refresh and retry.');
+      if (!response.ok) throw Error('Workshop unlink unavailable (' + response.status + ').');
+      const data = await response.json();
+      if (data?.profileId !== expectedProfileId || data.status !== 'unlinked')
+        throw Error('Invalid workshop unlink response.');
+    },
     link: async (room: string, expectedProfileId: string) => {
       const response = await post(roomEndpoint(room) + '/profile-link', { expectedProfileId });
       if (response.status === 409)

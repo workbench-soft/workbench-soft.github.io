@@ -19,6 +19,7 @@ export function guestProfileFixture() {
       signOut: vi.fn<GuestProfileClient['signOut']>(),
       revokeOthers: vi.fn<GuestProfileClient['revokeOthers']>(),
       transfer: vi.fn<GuestProfileClient['transfer']>(),
+      unlink: vi.fn<GuestProfileClient['unlink']>(),
       link: vi.fn<GuestProfileClient['link']>(async () => ({ profileId, pending: true })),
     },
     onProfile: vi.fn<(value?: GuestProfile) => void>(),
