@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { expect, it } from 'vitest';
 import * as Y from 'yjs';
 import { limits, serviceOrigin } from '../../../apps/paint/src/protocol';
