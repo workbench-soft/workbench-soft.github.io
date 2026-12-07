@@ -3,7 +3,11 @@ import { scopeBins, scopeColumns, vectorBins, type ColorScopeInput } from '../en
 import type { PreviewPixels, PreviewRequest } from './color-correction-preview-job';
 import type { ScopeResult, ScopeView } from './color-correction-scope-job';
 
-export function admitPreviewPixels(source: ColorScopeInput, view: PreviewRequest, value: unknown): value is PreviewPixels {
+export function admitPreviewPixels(
+  source: ColorScopeInput,
+  view: PreviewRequest,
+  value: unknown,
+): value is PreviewPixels {
   if (!plainCorrectionObject(value)) return false;
   const matches = (requested: boolean, frame: unknown) =>
     requested ? frame instanceof Uint8ClampedArray && frame.length === source.pixels.length : frame === undefined;
