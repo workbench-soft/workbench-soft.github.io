@@ -1,5 +1,4 @@
-// Illustrated line art often consists of disconnected strokes of the same ink.
-// Locate the vertical artwork band, separated from neighboring captions by blank rows.
+// Generated from src/paint/engine/smart-illustration.ts. Do not edit directly.
 export function illustrationBand(parts, ids, radius, w, h) {
   const usable = parts.filter((p) => p.area >= 3 && p.area < w * h * 0.45);
   const seed = usable.reduce((best, p) => (ids.has(p.id) && (!best || p.near < best.near) ? p : best), null);
@@ -20,7 +19,6 @@ export function illustrationBand(parts, ids, radius, w, h) {
   }
   const vertical = bands.find((b) => b.parts.some((p) => p.id === seed.id));
   if (!vertical) return null;
-  // A wide, short band of glyphs must keep the existing word grouping.
   const grouped = vertical.parts.filter((p) => ids.has(p.id));
   const groupWidth = Math.max(...grouped.map((p) => p.right)) - Math.min(...grouped.map((p) => p.left)) + 1;
   const groupHeight = Math.max(...grouped.map((p) => p.bottom)) - Math.min(...grouped.map((p) => p.top)) + 1;
@@ -29,16 +27,13 @@ export function illustrationBand(parts, ids, radius, w, h) {
   if (!band) return null;
   const height = band.bottom - band.top + 1;
   const width = band.right - band.left + 1;
-  // Keep the original text grouping for short horizontal bands.
   if (height < radius * 3 || width < radius * 2 || height < width * 0.48) return null;
   if (height > h * 0.85 || width > w * 0.98) return null;
-  // Include small details inside this band, but never connect across a blank caption gap.
   band.parts = usable.filter(
     (p) => p.top >= band.top && p.bottom <= band.bottom && p.left >= band.left && p.right <= band.right,
   );
   return band;
 }
-
 function horizontalIsland(band, seedId, radius) {
   const gap = Math.max(radius, Math.round((band.bottom - band.top) * 0.16));
   const islands = [];

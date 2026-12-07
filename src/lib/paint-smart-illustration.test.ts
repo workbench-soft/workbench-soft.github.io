@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { fastObjectMask } from '../../public/paint/modules/smart-fast-selection.js';
-import { illustrationBand } from '../../public/paint/modules/smart-illustration.js';
-import { extendIllustration } from '../../public/paint/modules/smart-illustration-ink.js';
+import { fastObjectMask } from '../paint/engine/smart-fast-selection';
+import { illustrationBand } from '../paint/engine/smart-illustration';
+import { extendIllustration } from '../paint/engine/smart-illustration-ink';
 
 function artwork() {
   const w = 200;
