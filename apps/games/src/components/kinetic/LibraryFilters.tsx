@@ -4,9 +4,15 @@ import { libraryOptionsCopy } from '../../kinetic/library-options-copy.ts';
 import { LibraryOptions, type LibraryOptionsProps } from './LibraryOptions.tsx';
 
 export function LibraryFilters(props: LibraryOptionsProps) {
-  const { filter, scope, onFilter, onScope } = props;
-  const copy = libraryOptionsCopy();
   const [expanded, setExpanded] = useState(false);
+  return <LibraryFiltersView {...props} expanded={expanded} setExpanded={setExpanded} />;
+}
+
+type ViewProps = LibraryOptionsProps & { expanded: boolean; setExpanded: (value: boolean) => void };
+
+export function LibraryFiltersView(props: ViewProps) {
+  const { filter, scope, onFilter, onScope, expanded, setExpanded } = props;
+  const copy = libraryOptionsCopy();
   const basic = scope === 'basics';
   return (
     <div class="library-filter">
