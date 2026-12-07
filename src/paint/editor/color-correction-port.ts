@@ -1,6 +1,7 @@
 import type { ColorCorrectionEditorPort } from '../ui/color-correction-panel-types';
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { correctionUnavailable } from './color-correction-availability.js';
+import { openCompositionSession } from './color-correction-composition-port.js';
 import { captureCorrectionTarget } from './color-correction-capture.js';
 import {
   applyLayerColorCorrection,
@@ -11,10 +12,12 @@ import { settleOpacity } from './document-raster.js';
 
 const port: ColorCorrectionEditorPort = {
   async open(locale, options) {
-    const reason = correctionUnavailable();
+    const reason = correctionUnavailable(options?.target);
     if (reason) return { ok: false, reason };
     try {
       settleOpacity();
+      if (options?.target === 'composition')
+        return { ok: true, session: await openCompositionSession(locale, options) };
       const target = await captureCorrectionTarget(options);
       let closed = false;
       let applying = false;

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import type { ColorCorrectionPanel } from './ColorCorrectionPanel';
+import { CorrectionTargetSelector } from './CorrectionTargetSelector';
 import { correctionCopy } from './color-correction-copy';
 import type {
   CorrectionOpenOptions,
+  CorrectionTarget,
   ColorCorrectionEditorPort,
   ColorCorrectionPanelSession,
 } from './color-correction-panel-types';
@@ -14,6 +16,7 @@ export function ColorCorrectionEntry() {
   const [Panel, setPanel] = useState<typeof ColorCorrectionPanel>();
   const [session, setSession] = useState<ColorCorrectionPanelSession>();
   const [generation, setGeneration] = useState(0);
+  const [target, setTarget] = useState<CorrectionTarget>('layer');
   const [loading, setLoading] = useState(false);
   const [reason, setReason] = useState('');
   const button = useRef<HTMLButtonElement>(null);
@@ -35,7 +38,7 @@ export function ColorCorrectionEntry() {
     try {
       const View = Panel ?? (await import('./ColorCorrectionPanel')).ColorCorrectionPanel;
       if (!mounted.current) return;
-      const result = await port.open(navigator.language, options);
+      const result = await port.open(navigator.language, target === 'composition' ? { ...options, target } : options);
       if (!mounted.current) return;
       if (!result.ok) {
         setReason(copy[result.reason]);
@@ -58,6 +61,12 @@ export function ColorCorrectionEntry() {
   }
   return (
     <section aria-label={copy.title} style={{ display: 'grid', gap: 6, padding: '8px 0' }}>
+      <CorrectionTargetSelector
+        locale={navigator.language}
+        target={target}
+        disabled={!port || loading}
+        onChange={setTarget}
+      />
       <button ref={button} id="colorCorrection" type="button" disabled={!port || loading} onClick={() => void open()}>
         {copy.title}
       </button>

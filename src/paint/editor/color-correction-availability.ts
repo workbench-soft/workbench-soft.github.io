@@ -7,7 +7,7 @@ import { upscale } from './state-upscale.js';
 import { ui } from './state-ui.js';
 import { activeLayer } from './document-state.js';
 
-export function correctionUnavailable(): CorrectionOpenReason | undefined {
+export function correctionUnavailable(target: 'layer' | 'composition' = 'layer'): CorrectionOpenReason | undefined {
   if (shared.sharedEditor?.active) return 'sharedUnsupported';
   if (
     !model.layers.length ||
@@ -23,6 +23,7 @@ export function correctionUnavailable(): CorrectionOpenReason | undefined {
     ui.exporter.isOpen()
   )
     return 'busy';
+  if (target === 'composition') return;
   const layer = activeLayer();
   if (input.selected && (!input.selectionBounds || layer.colorCorrection)) return 'selectionUnsupported';
   if (!layer.visible || layer.locked) return 'lockedHidden';

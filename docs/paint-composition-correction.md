@@ -101,3 +101,27 @@ saves original raster data and adjustment metadata, edits a layer, exercises
 undo/redo, reopens the saved project, and checks disabled and legacy states.
 The separate whole-composition target selector and edit session UI remain
 outstanding; this checkpoint supports local projects containing the metadata.
+
+## Interactive whole-composition target
+
+Choose **Whole visible composition** in the Color correction target selector.
+The active-layer/selection option remains the default. Composition
+adjustments affect the blended visible result, including locked visible
+layers, without altering any layer's original pixels, opacity, visibility,
+or lock state. The selection mask is not applied to the composition target.
+
+The panel starts with a staged blend of the original layer stack and preceding
+enabled composition records, then downsamples to its bounded 512-pixel preview.
+The same manual controls, Auto, scopes, before/after, enabled state, ordered
+record management and keyboard controls are available. Apply stages the full
+composition and remembers one undoable edit; Cancel, stale document revisions
+and failed preparation leave the document unchanged. Resetting the last
+adjustment removes its composition stack and permits the legacy project format
+when there are no independent layer adjustments. The target selector and
+composition-specific descriptions are localized in all nine editor languages.
+
+The local browser scenarios verify the two-layer blended preview, locked
+layer preservation, apply/cancel, history, project roundtrip, record
+duplication/reorder/removal and switching back to layer correction. Shared
+composition corrections remain unsupported until authorized collaboration
+metadata and rendering are integrated.

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { correctionTargetCopy } from './color-correction-target-copy';
 import { correctionCopy } from './color-correction-copy';
 import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
 import { useColorCorrectionPanel } from './use-color-correction-panel';
@@ -24,7 +25,10 @@ export function ColorCorrectionPanel({
 }) {
   const model = useColorCorrectionPanel(session);
   const actions = useCorrectionSessionActions(session, model, onClose);
-  const copy = correctionCopy(session.locale);
+  const labels = correctionTargetCopy(session.locale);
+  const baseCopy = correctionCopy(session.locale);
+  const composition = session.targetKind === 'composition';
+  const copy = composition ? { ...baseCopy, preview: labels.preview, description: labels.description } : baseCopy;
   const trigger = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   return (
     <Dialog.Root open onOpenChange={(open) => !open && !switching && actions.cancel()}>
@@ -33,6 +37,7 @@ export function ColorCorrectionPanel({
         <Dialog.Content
           className="paint-modal-content"
           data-paint-modal=""
+          data-correction-target={session.targetKind ?? 'layer'}
           data-correction-mode={session.mode}
           data-correction-index={session.index}
           style={{ width: 'min(920px, 94vw)', maxWidth: '94vw' }}
@@ -48,7 +53,7 @@ export function ColorCorrectionPanel({
           <Dialog.Title>{copy.title}</Dialog.Title>
           <Dialog.Description className="guide">{copy.description}</Dialog.Description>
           <p className="guide">
-            {copy.target}: {session.target}
+            {copy.target}: {composition ? labels.composition : session.target}
             {session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
           </p>
           {switching && <p role="status">{copy.loading}</p>}
