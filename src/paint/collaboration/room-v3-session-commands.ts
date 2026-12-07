@@ -21,8 +21,12 @@ export function createV3SessionCommands(
     if (!pending) return false;
     const current = state.current().state;
     if (pending.draft.commit.epoch !== current.epoch) throw new SharedRoomFailure('generation');
+    if (!pending.receipt && current.member.role === 'viewer') throw new SharedRoomFailure('access');
     const receipt = pending.receipt ?? await sendRoomV3Correction({
       ...ports, signal, uploadAssets: writer.upload,
+    }).catch((error: unknown) => {
+      if (error instanceof SharedRoomFailure && error.status === 409) throw new SharedRoomFailure('conflict', 409);
+      throw error;
     });
     if (!receipt) throw new SharedRoomFailure('operation');
     await state.refresh(receipt.revision);
