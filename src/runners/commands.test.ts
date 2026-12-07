@@ -15,9 +15,10 @@ describe('runner onboarding commands', () => {
   it('keeps the main README and the website on the same setup entrypoints', () => {
     const readme = readFileSync('README.md', 'utf8');
     for (const item of runnerCommands) expect(readme).toContain(item.command);
-    const page = readFileSync('src/pages/runners.astro', 'utf8');
-    expect(page).toContain('<Commands />');
-    expect(page).toContain('owner-setup');
+    const page = readFileSync('src/runners/RunnerPage.astro', 'utf8');
+    const notes = readFileSync('src/runners/RunnerNotes.astro', 'utf8');
+    expect(page).toContain('<Commands lang={lang} />');
+    expect(notes).toContain('owner-setup');
     expect(page).toContain('role="status"');
   });
 });

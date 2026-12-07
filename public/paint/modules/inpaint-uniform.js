@@ -17,6 +17,8 @@ export function uniformRepair(rgba, coverage) {
       return null;
   }
   if (first < 0) return null;
+  // Preserve the existing solver's treatment of noncanonical transparent RGB.
+  if (!rgba[first + 3] && (rgba[first] || rgba[first + 1] || rgba[first + 2])) return null;
   const result = new Uint8ClampedArray(rgba);
   if (!holes) return result;
   for (let i = 0; i < result.length; i += 4) {

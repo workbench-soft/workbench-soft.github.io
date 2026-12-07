@@ -10,6 +10,7 @@ import {
   traceProgress,
   privatePackets,
 } from './kinetic-trace-observer.ts';
+import { traceMutationPackets } from './kinetic-trace-outbound.ts';
 import { traceRoute } from './kinetic-trace-route.ts';
 import { traceFixture } from './kinetic-trace-fixture.ts';
 import { traceAvailability } from './kinetic-trace-availability.ts';
@@ -70,10 +71,7 @@ export async function traceReplaySmoke(source: Page) {
     await closeTrace(viewer);
     await traceLocal(host);
     assert.deepEqual(privatePackets(watches[0]), [], 'Private packets never leak to the unsubscribed host');
-    assert.deepEqual(
-      watches[1].sent.filter((value) => !['cursor', 'inspect-subscribe', 'replay-request'].includes(value.t)),
-      [],
-    );
+    assert.deepEqual(traceMutationPackets(watches[1].sent), [], 'The viewer never sends a room mutation');
     assert.deepEqual(
       watches.flatMap((watch) => [...watch.rejected, ...watch.runRejected]),
       [],

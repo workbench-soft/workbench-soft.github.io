@@ -53,10 +53,15 @@ const pivot: MechanismHandler = {
     const anchor = body.getWorldPoint({ x: (spec.pivotOffset ?? 0) / ppm, y: 0 });
     const axle = world.createBody({ position: anchor });
     const limit = spec.pivotLimit ?? 1.25;
-    world.createJoint(
-      new RevoluteJoint({ enableLimit: true, lowerAngle: -limit, upperAngle: limit }, axle, body, anchor),
+    const joint = world.createJoint(
+      new RevoluteJoint(
+        { enableLimit: true, lowerAngle: -limit, upperAngle: limit },
+        axle,
+        body,
+        anchor,
+      ),
     );
-    return undefined;
+    return spec.releaseLatch ? (joint ?? undefined) : undefined;
   },
 };
 
@@ -68,7 +73,10 @@ const secondaryHandlers = [slide, pivot] as const;
 export function prepareMechanism(context: MechanismContext): RevoluteJoint | undefined {
   if (rotor.supports(context.spec)) return rotor.prepare(context);
   for (const handler of secondaryHandlers) {
-    if (handler.supports(context.spec)) handler.prepare(context);
+    if (handler.supports(context.spec)) {
+      const joint = handler.prepare(context);
+      if (joint) return joint;
+    }
   }
   return undefined;
 }

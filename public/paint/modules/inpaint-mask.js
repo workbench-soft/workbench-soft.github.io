@@ -57,16 +57,4 @@ export function restoreMask(g, mask) {
   c.clearRect(0, 0, mask.width, mask.height);
   c.drawImage(g.original, 0, 0);
 }
-export function featherMask(mask, radius) {
-  if (radius <= 0) return mask;
-  const result = document.createElement('canvas');
-  result.width = mask.width;
-  result.height = mask.height;
-  const c = result.getContext('2d');
-  c.filter = `blur(${radius}px)`;
-  c.drawImage(mask, 0, 0);
-  c.filter = 'none';
-  c.globalCompositeOperation = 'destination-in';
-  c.drawImage(mask, 0, 0);
-  return result;
-}
+export { featherMask } from './mask-feather.js';

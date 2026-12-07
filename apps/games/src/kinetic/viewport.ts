@@ -6,6 +6,7 @@ import { cancelPointers } from './pointer-edit.ts';
 import { fitCamera, sceneBounds, resizeCamera, MIN_VIEW_SCALE, MAX_VIEW_SCALE } from './viewport-fit.ts';
 import { isSelected } from './selection-state.ts';
 import { bindViewStorage, restoreView } from './view-storage.ts';
+import { updatePlacement } from './placement-ui.ts';
 
 export function fit(s: EditorState, selection = false) {
   const parts = [...s.current.values()].filter((part) => !selection || isSelected(s, part.id));
@@ -70,6 +71,7 @@ export function bindViewport(s: EditorState) {
       resetView(s);
       restoreView(s);
     }
+    if (s.placement) updatePlacement(s);
     s.invalidate();
   }).observe(s.board);
 }

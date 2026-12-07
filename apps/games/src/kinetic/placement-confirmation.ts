@@ -3,7 +3,8 @@ import { samePose } from '../shared/machine-edit-base.ts';
 import type { EditorState } from './state.ts';
 import { selectOnly, selectionVersion } from './selection-state.ts';
 import { selectionActor } from './selection-action-context.ts';
-import { placementDraft } from './placement-draft.ts';
+import { armPlacement, placementDraft } from './placement-draft.ts';
+import { repeatPlacement } from './placement-mode.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 
@@ -14,6 +15,7 @@ type Pending = {
   level: number;
   selection: number;
   generation: number;
+  repeat: boolean;
 };
 const pending = new WeakMap<EditorState, Pending>();
 
@@ -25,6 +27,7 @@ export function rememberPlacement(s: EditorState, part: Part) {
     level: s.level,
     selection: selectionVersion(s),
     generation: placementDraft(s).generation,
+    repeat: repeatPlacement(s),
   });
 }
 
@@ -44,6 +47,7 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     return;
   }
   const part = s.design.parts.find((item) => item.id === entry.part.id);
+  let finished = false;
   if (
     part &&
     samePose(part, entry.part) &&
@@ -51,11 +55,21 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     s.phase === 'edit' &&
     entry.selection === selectionVersion(s) &&
     entry.generation === placementDraft(s).generation
-  )
+  ) {
     selectOnly(s, part.id);
+    if (!entry.repeat && !repeatPlacement(s)) {
+      armPlacement(s, null);
+      s.ghost = null;
+      finished = true;
+    }
+  }
+  const saved = s.localSend ? 'Saved on this device.' : 'The room confirmed the placement.';
+  const focused = typeof document === 'undefined' ? undefined : document.activeElement;
+  const restoreFocus = finished && !!focused?.closest('#place-panel, #quick-placement');
   updateFeedback(
     'notice',
-    `${PARTS[entry.part.kind].name} added. ${s.localSend ? 'Saved on this device.' : 'The room confirmed the placement.'}`,
+    `${PARTS[entry.part.kind].name} added. ${saved}` + (finished ? ' Drag to move it or choose another part.' : ''),
   );
   inspector(s);
+  if (restoreFocus) s.board.focus({ preventScroll: true });
 }

@@ -2,6 +2,102 @@
 
 ## Unreleased
 
+- Kinetic: keep all first-build rail buttons visible and touchable at 320 px,
+  including translated placement labels and narrow resized desktop canvases.
+
+- Kinetic: suggest a visible downhill ramp beneath the first ball, so a new
+  mechanism can run without moving the ball first.
+
+- Kinetic: first-build Ball and Ramp shortcuts and direct keyboard focus on the
+  canvas after choosing a library part.
+
+- Kinetic: recognizable starter part previews and a compact Basic parts palette
+  with progressive filter and placement options.
+
+- Kinetic: highlight valid connection targets with checkmarks and precise-port
+  destinations with diamonds; synchronize the selected canvas part and inspector.
+
+- Kinetic: keyboard activation of Connect opens the precise connection controls
+  and focuses part selection; mouse and touch keep direct scene authoring.
+
+- Kinetic: expose Connect beside the workbench panel controls, with clear
+  two-part guidance and cancellation on desktop and touch.
+
+- **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
+
+- **Paint recovery:** confirm an opened project even if refreshing Recent fails; keep the recovered identity and edit history and show how to retry the list.
+
+- Kinetic: organize the inspector around building and editing, with native
+  expandable specialist sections and a compact first-build default.
+
+- Kinetic: after adding a part in a new blank workshop, select it for moving;
+  enable repeat placement from the library when building multiple copies.
+
+- **Kinetic campaign map:** choose a chapter directly and see verified
+  completion counts per chapter and across the curated campaign.
+
+- Kinetic: start a new blank workshop with eight familiar basic parts and
+  one-click access to the full catalogue; searches include advanced parts.
+
+- **Paint Inpaint** releases its own shared-edit reservation on Cancel even while loading the repair module; late cleanup cannot cancel a subsequent edit.
+
+- **Kinetic starter workshops** wait for actual simulation readiness before
+  enabling Run, keep guidance until the room confirms motion, and provide a
+  direct Add parts action for blank workshops.
+
+- **Paint startup** keeps textured donor search in the repair worker; object lift uses the same smooth solver without bundling the donor or scanning uniform backgrounds twice.
+
+- **Paint startup** defers Inpaint generation and private seam matching until needed, and prevents cancelled module loads from starting repair or upload.
+
+- **Kinetic first build** explains mission restrictions and temporary editing
+  blocks, exposes Free workshop in the parts library, and offers direct centre
+  placement from the panel rail without opening Inspector.
+
+- **Paint Inpaint** previews the selected region before applying a repair; cancellation leaves the artwork untouched and stale results cannot overwrite newer edits.
+
+- **Kinetic load verification** exercises a maximum-size dynamic sandbox with
+  twelve real sockets across six authenticated participants, checking ordered
+  delivery and frame bandwidth without relaxing admission limits.
+
+- **Kinetic release verification** checks deployed build identity, compiled assets
+  and disposable room transport after publishing, without relying on the browser
+  for raw socket diagnostics.
+
+- **Paint editable text** validates placement through a typed command and only reports success for an accepted layer transaction.
+
+- **Paint viewport** reuses high-DPI ruler buffers and avoids redundant manual-guide writes while retaining keyboard and reduced-motion navigation.
+
+- **Kinetic collaboration** negotiated connections bound outstanding simulation frames and reconnect a stalled client without interrupting healthy peers.
+
+- **Paint local repair** skips the iterative solver for exactly uniform
+  surroundings, including transparent backgrounds, while retaining the
+  existing feathering, error paths and texture fallback.
+
+- **Paint live color preview** renders changed comparison frames in a local
+  worker, coalesces superseded adjustments, and uses transferred pixel buffers
+  for instant before/after split movement. The CPU fallback retains identical
+  output and the editor releases preview workers on close.
+
+- **Paint Auto correction** analyzes the captured original in a local worker,
+  with a cancel action, progress status and bounded CPU fallback. Manual edits
+  and locks invalidate pending proposals; repeated Auto preserves locked
+  controls and reuses the same transparent parameter model.
+
+- **Paint startup** loads the deterministic color correction raster renderer
+  only on Apply or reopening a corrected project. Ordinary raster editing keeps
+  the original synchronous rendering path; failed module loading cannot commit
+  or silently discard a correction.
+
+- **Paint browser compatibility** retains layered project recovery and Undo/Redo
+  when WebKit cannot store PNG Blobs, and preserves selection feathering where
+  native Canvas 2D blur is unavailable. Cross-browser smoke verifies the actual
+  published editor; real neural model checks retain measured inference evidence.
+
+- **Paint color correction analysis** adds local preview histograms, waveform,
+  RGB parade, vectorscope, clipping metrics and a keyboard/pointer neutral-gray
+  picker. Scope jobs coalesce off the interaction path and stop on close;
+  accepted white-balance samples update the existing editable draft controls.
+
 - **Runner enrollment runtime** uses compatible, fail-closed GitHub redirects
   and tests member sign-in and one-time token delivery in the actual Worker runtime.
 

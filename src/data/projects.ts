@@ -2432,6 +2432,10 @@ export const projects: Project[] = [
           },
           { name: 'Releases', text: 'A dated release for each green push to main.' },
           { name: 'Feature queue', text: 'Sessions on one app take turns on shared files, and one release follows.' },
+          {
+            name: 'Continuous improvement',
+            text: 'Eight hourly ChatGPT tasks cover design and usability, accessibility and localization, runtime performance, builds and CI, architecture, reliability, security and quality.',
+          },
         ],
       },
     ],

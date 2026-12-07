@@ -8,7 +8,6 @@ export class PartsLibrary extends Component {
   render() {
     return (
       <div class="panel-body">
-        <p>Use the available pieces to build your route.</p>
         <div id="parts-library" class="library-content"></div>
         <div class="connect">
           <span class="eyebrow">02 / CONNECT</span>

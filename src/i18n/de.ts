@@ -1473,6 +1473,10 @@ const de: Catalog = {
               'Feature-Warteschlange',
               'Sitzungen an einer App wechseln sich bei gemeinsamen Dateien ab, danach folgt ein Release.',
             ],
+            [
+              'Kontinuierliche Verbesserung',
+              'Acht stündliche ChatGPT-Aufgaben decken Design und Bedienbarkeit, Barrierefreiheit und Lokalisierung, Laufzeit, Builds und CI, Architektur, Zuverlässigkeit, Sicherheit und Qualität ab.',
+            ],
           ],
         },
       ],

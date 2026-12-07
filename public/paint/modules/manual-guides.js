@@ -1,6 +1,7 @@
 export function createManualGuides(stage, overlay, view) {
   const guides = { x: new Map(), y: new Map() };
   let preview = null;
+  let rendered = null;
 
   function line(axis) {
     const node = document.createElement('div');
@@ -10,8 +11,7 @@ export function createManualGuides(stage, overlay, view) {
     return node;
   }
 
-  function position(axis, coordinate, node) {
-    const { zoom, width, height, visible } = view();
+  function position(axis, coordinate, node, { zoom, width, height, visible } = view()) {
     node.hidden = !visible || coordinate < 0 || coordinate > (axis === 'x' ? width : height);
     node.style[axis === 'x' ? 'left' : 'top'] = coordinate * zoom + 'px';
   }
@@ -73,9 +73,13 @@ export function createManualGuides(stage, overlay, view) {
       };
     },
     render() {
+      const state = view();
+      const key = `${state.zoom}:${state.width}:${state.height}:${state.visible}`;
+      if (key === rendered) return;
       for (const axis of ['x', 'y']) {
-        for (const [value, node] of guides[axis]) position(axis, value, node);
+        for (const [value, node] of guides[axis]) position(axis, value, node, state);
       }
+      rendered = key;
     },
   };
 }

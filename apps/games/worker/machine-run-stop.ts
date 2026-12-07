@@ -7,7 +7,10 @@ export function stopFinishedRun(sim: MachineSimulation, hooks: RunHooks) {
   if (hooks.hasPeers() && !sim.clock.expired && !overloaded) return false;
   sim.stop();
   if (sim.clock.expired) hooks.broadcast(TIMEOUT_NOTICE);
-  else if (overloaded) hooks.broadcast(OVERLOAD_NOTICE);
+  else if (overloaded) {
+    console.warn('KINETIC_RUN_OVERLOAD', { pendingTicks: sim.clock.pendingSteps });
+    hooks.broadcast(OVERLOAD_NOTICE);
+  }
   hooks.changed();
   return true;
 }

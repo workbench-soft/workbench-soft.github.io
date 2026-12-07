@@ -1,0 +1,88 @@
+name: Paint real neural upscale
+on:
+  pull_request:
+    paths:
+      - 'src/paint/engine/upscale-*.ts'
+      - 'src/paint/engine/neural-upscale*.ts'
+      - 'src/paint/engine/model-*.ts'
+      - 'src/paint/editor/upscale-*.ts'
+      - 'src/paint/editor/model-manager.ts'
+      - 'src/paint/ui/Upscale*.tsx'
+      - 'public/paint/modules/model-*.js'
+      - 'public/paint/upscale-worker.js'
+      - 'scripts/build-paint-upscale-worker.mjs'
+      - 'scripts/paint-browser-upscale-real*.mjs'
+      - 'scripts/paint-browser-upscale-resources-support.mjs'
+      - 'scripts/paint-browser-soak-memory.mjs'
+      - 'scripts/paint-browser-server.mjs'
+      - '.github/workflows/paint-upscale-real.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/paint/engine/upscale-*.ts'
+      - 'src/paint/engine/neural-upscale*.ts'
+      - 'src/paint/engine/model-*.ts'
+      - 'src/paint/editor/upscale-*.ts'
+      - 'src/paint/editor/model-manager.ts'
+      - 'src/paint/ui/Upscale*.tsx'
+      - 'public/paint/modules/model-*.js'
+      - 'public/paint/upscale-worker.js'
+      - 'scripts/build-paint-upscale-worker.mjs'
+      - 'scripts/paint-browser-upscale-real*.mjs'
+      - 'scripts/paint-browser-upscale-resources-support.mjs'
+      - 'scripts/paint-browser-soak-memory.mjs'
+      - 'scripts/paint-browser-server.mjs'
+      - '.github/workflows/paint-upscale-real.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  inference:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [general, video, photo]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
+      - name: Install pinned browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Build compiled React editor
+        run: mise x -- pnpm paint:build
+      - name: Download public photo fixture
+        run: |
+          curl --fail --location --retry 2 --max-time 180 https://www.cis.upenn.edu/~jshi/ped_html/PennFudanPed.zip --output "$RUNNER_TEMP/PennFudanPed.zip"
+          unzip -q "$RUNNER_TEMP/PennFudanPed.zip" 'PennFudanPed/PNGImages/FudanPed00001.png' -d "$RUNNER_TEMP"
+      - name: Exercise downloaded neural model and cached inference
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+          PAINT_UPSCALE_MODEL: ${{ matrix.model }}
+          PAINT_UPSCALE_PHOTO: ${{ runner.temp }}/PennFudanPed/PNGImages/FudanPed00001.png
+          PAINT_UPSCALE_EVIDENCE: ${{ runner.temp }}/paint-upscale-evidence
+        run: mise x -- node scripts/paint-browser-upscale-real.mjs
+      - name: Preserve actual outputs and measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paint-upscale-${{ matrix.model }}
+          path: ${{ runner.temp }}/paint-upscale-evidence
+          if-no-files-found: ignore
+          retention-days: 14

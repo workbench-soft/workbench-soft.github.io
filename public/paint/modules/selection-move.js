@@ -1,6 +1,9 @@
-import { localInpaint } from './inpaint.js';
+import { solveInpaint } from './inpaint-solve.js';
+import { fillHarmonic } from './inpaint-harmonic.js';
 import { uniformRepair } from './inpaint-uniform.js';
 import { blendMaskedPixel } from './pixel-blending.js';
+
+const smooth = { uniformRepair, fillHarmonic };
 
 // A bounded repair is fast even on large documents. Only masked source pixels change.
 export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, y: 0 }) {
@@ -28,7 +31,7 @@ export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, 
   );
   const coverage = ctx.getImageData(0, 0, sw, sh);
   if (!coverage.data.some((v, i) => i % 4 === 3 && !v)) return null;
-  pixels.data.set(uniformRepair(pixels.data, coverage.data) ?? localInpaint(sw, sh, pixels.data, coverage.data));
+  pixels.data.set(solveInpaint(sw, sh, pixels.data, coverage.data, smooth));
   ctx.putImageData(pixels, 0, 0);
   const patch = makeCanvas();
   patch.width = bounds.w;

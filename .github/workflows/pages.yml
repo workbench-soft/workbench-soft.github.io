@@ -21,11 +21,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   # The github-pages environment deploys only from main, and a release runs on its tag.
   # So a property-trends web release starts this workflow again on main.
   redeploy:
-    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'property-trends-web-')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'property-trends-web-'))
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -35,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       - env:
           GH_TOKEN: ${{ github.token }}
         run: mise run deploy
@@ -43,7 +47,7 @@ jobs:
   # Says whether a file of the site changed since the commit of the last green run on main. Only a push asks.
   # A pull request, a run by hand and the nightly run build everything.
   affected:
-    if: github.event_name == 'push'
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -65,7 +69,7 @@ jobs:
   checks:
     needs: affected
     # A skipped affected job leaves run empty, so every run but a push with no site change goes on.
-    if: ${{ !cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false' }}
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -82,7 +86,7 @@ jobs:
 
   build:
     needs: affected
-    if: ${{ !cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false' }}
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -90,7 +94,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       - name: Count the code on GitHub
         # CODE_STATS_TOKEN reads the private repos. Without it the site hides the numbers, since the public repos alone undercount.
         env:
@@ -172,7 +176,7 @@ jobs:
   deploy:
     needs: [build, checks]
     # A manual run skips affected. Override the implicit success() guard on that skipped ancestor.
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.checks.result == 'success' }}
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.checks.result == 'success')
     runs-on: ubuntu-latest
     # Builds run side by side and deploys queue. A build of an older commit skips the deploy,
     # since the run of the newer commit publishes the site.

@@ -3,6 +3,8 @@ import type { Page } from 'playwright';
 import type { InspectionFrame } from '../src/shared/machine-inspection-protocol.ts';
 import { emptyRunWatch, recordRun, runState, runView, type RunWatch } from './kinetic-run-observer.ts';
 
+import { traceMutationPackets } from './kinetic-trace-outbound.ts';
+
 export type TracePacket = { t: string; requestId?: string; partId?: string | null; [key: string]: unknown };
 export type TraceWatch = RunWatch & {
   sent: TracePacket[];
@@ -42,7 +44,7 @@ export function traceStamp(watches: TraceWatch[]) {
     completed: runState(watch).roomCompleted,
     progress: watch.progress,
     view: runView(watch),
-    sent: watch.sent.filter((value) => !['cursor', 'inspect-subscribe', 'replay-request'].includes(value.t)),
+    sent: traceMutationPackets(watch.sent),
   }));
 }
 export const traceProgress = (page: Page) =>

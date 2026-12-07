@@ -45,6 +45,9 @@ export function PaintPropertyContents({
           Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
           Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
         </p>
+        <p className="guide">
+          Clone stamp: <kbd>C</kbd> selects the tool; <kbd>Alt/Option</kbd> + click sets the anchor.
+        </p>
       </details>
     </>
   );

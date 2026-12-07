@@ -5,6 +5,22 @@ The guide offers English and Russian instructions and names existing editor
 controls in English so learners can find them. It does not claim that the
 whole application has been localized.
 
+## Choosing what to do first
+
+The first visit starts with four clear routes: guided practice, campaign,
+free building and editable working examples. A campaign gives a goal; the
+free workshop has no win condition. Example cards explain their parts and
+launch independent private rooms. Each example opens with a one-time Run action and
+its part explanation; the blank workshop has a direct Add parts action. The
+hint uses actual placement and simulation readiness, explains a temporary
+block, and stays visible until the room confirms that the example is running. Ball and ramp, chain reaction and wired
+motor examples use the real simulation and can be edited or reset. The
+private-room fork commits matching simulation controls with its blueprint.
+An untouched legacy fork is recovered without deleting parts; existing run
+metadata is not overwritten. The chooser is accessible again through Help. Explicit project and invite links
+skip it. Mode labels are available in nine app languages; the longer guided
+lesson currently supports English and Russian.
+
 ## Starting and returning
 
 Help remains available from the editor. An optional first-visit welcome must
@@ -69,7 +85,9 @@ send a message to another person.
 ## Accessibility and performance
 
 The guide must support keyboard navigation, visible focus, explicit dismissal,
-focus return, small screens, zoom, forced colours and reduced motion. A target
+focus return, small screens, zoom, forced colours and reduced motion. On 320px
+phones, two-column actions keep the current task heading in view without hiding
+Skip, Stop, Return or their accessible touch targets. A target
 highlight supplements the written instruction and must not cover or intercept
 the editor control. Language selection changes guide copy; sound and 2D/3D
 choices retain the existing editor's activation and fallback behavior.

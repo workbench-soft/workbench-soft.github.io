@@ -37,11 +37,18 @@ export async function loadRetained(storage: DurableObjectStorage, retained: Reta
   const doc = new Y.Doc(),
     bytes = new Uint8Array(retained.bytes);
   try {
-    for (let i = 0; i < retained.chunks; i++) {
-      const chunk = await storage.get<Uint8Array>(prefix(retained.epoch) + i);
-      if (!(chunk instanceof Uint8Array) || chunk.length !== Math.min(chunkSize, bytes.length - i * chunkSize))
-        fail(503, 'corrupt-room');
-      bytes.set(chunk, i * chunkSize);
+    // Read at most 1 MiB of chunks alongside the reconstruction buffer.
+    for (let start = 0; start < retained.chunks; start += 16) {
+      const count = Math.min(16, retained.chunks - start);
+      const keys = Array.from({ length: count }, (_, i) => prefix(retained.epoch) + (start + i));
+      const chunks = await storage.get<Uint8Array>(keys);
+      for (const [i, key] of keys.entries()) {
+        const offset = (start + i) * chunkSize;
+        const chunk = chunks.get(key);
+        if (!(chunk instanceof Uint8Array) || chunk.length !== Math.min(chunkSize, bytes.length - offset))
+          fail(503, 'corrupt-room');
+        bytes.set(chunk, offset);
+      }
     }
     Y.applyUpdate(doc, bytes);
     return doc;

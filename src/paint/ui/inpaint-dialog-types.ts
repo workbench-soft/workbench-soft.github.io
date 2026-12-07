@@ -6,7 +6,14 @@ export type InpaintActions = {
   cancel: () => void;
   generate: () => Promise<void>;
 };
+export type InpaintPreview = {
+  before: string;
+  after: string;
+  labels: { before: string; after: string; apply: string; review: string };
+  apply: () => void;
+};
 export type InpaintFormSnapshot = {
+  preview: InpaintPreview | null;
   mode: string;
   blend: string;
   prompt: string;

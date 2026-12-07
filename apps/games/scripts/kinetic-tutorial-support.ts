@@ -43,6 +43,10 @@ export async function tutorialSaved(page: Page) {
 
 export async function openTutorialHelp(page: Page) {
   await page.locator('#tutorial-help').click();
+  await page.locator('.starter-mode-grid [data-mode="learn"]').waitFor({ state: 'visible' });
+  await page.locator('.starter-example-grid button').first().waitFor({ state: 'visible' });
+  const guide = page.locator('.starter-guide-options');
+  if ((await guide.getAttribute('open')) === null) await guide.locator('summary').click();
   await page.locator('#tutorial-start').waitFor({ state: 'visible' });
   await page.locator('#tutorial-language').selectOption('en');
 }

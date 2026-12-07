@@ -3,23 +3,10 @@ import { CampaignTabs, type CampaignTab } from './CampaignTabs.tsx';
 import { CuratedCampaign } from './CuratedCampaign.tsx';
 import { GeneratedCampaign } from './GeneratedCampaign.tsx';
 import { CustomCampaign } from './CustomCampaign.tsx';
-import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
-import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 
-type Props = {
-  current: number;
-  room: string;
-  connected: boolean;
-  completed: number[];
-  records: CampaignRecord[];
-  projects: RecentProject[];
-  status: string;
-  onChoose: (id: number) => void;
-  onOpen: (room: string) => void;
-  onBackups: () => void;
-  onRefresh: () => void;
-};
-export function CampaignBrowser(props: Props) {
+import type { CampaignBrowserProps } from './campaign-browser-props.ts';
+
+export function CampaignBrowser(props: CampaignBrowserProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
   const [tab, setTab] = useState<CampaignTab>('curated');
@@ -85,6 +72,7 @@ export function CampaignBrowser(props: Props) {
                 connected={props.connected}
                 onChoose={choose}
                 onOpen={props.onOpen}
+                onSnapshot={props.onSnapshot}
                 onBackups={() => {
                   close();
                   props.onBackups();

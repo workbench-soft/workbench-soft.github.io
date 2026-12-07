@@ -70,6 +70,7 @@ export function resizeSurfaces(w: number, h: number) {
 }
 
 export function clearSelectionState() {
+  input.selectionVersion++;
   input.selected = false;
   input.selectionBounds = null;
   input.smartSelectionLayer = null;

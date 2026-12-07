@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { updateTransport } from './transport-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
+import { refreshInventory } from './inventory-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateHistory } from './history-ui.ts';
 import { updatePreciseEdit } from './precise-edit.ts';
@@ -15,6 +16,7 @@ export function updateRunAvailability(s: EditorState) {
   updateTransport(s);
   updateSelectionActions(s);
   updatePartActions(s);
+  refreshInventory(s);
   updateHistory(s);
   updatePreciseEdit(s);
   updatePartSettings(s);

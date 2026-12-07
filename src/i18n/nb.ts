@@ -1363,6 +1363,10 @@ const nb: Catalog = {
             ],
             ['Utgivelser', 'En datert utgivelse for hver grønne push til main.'],
             ['Funksjonskø', 'Økter på samme app bytter på delte filer, og det kommer én utgivelse til slutt.'],
+            [
+              'Kontinuerlig forbedring',
+              'Åtte ChatGPT-oppgaver hver time dekker design og brukervennlighet, tilgjengelighet og lokalisering, ytelse, bygg og CI, arkitektur, pålitelighet, sikkerhet og kvalitet.',
+            ],
           ],
         },
       ],

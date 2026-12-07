@@ -17,6 +17,8 @@
 @import './kinetic/library-preferences.css';
 @import './kinetic/library-discovery.css';
 @import './kinetic/library-compact.css';
+@import './kinetic/library-entry.css';
+@import './kinetic/library-options.css';
 @import './kinetic/grid-snap.css';
 @import './kinetic/room-access.css';
 @import './kinetic/local-projects.css';
@@ -24,6 +26,7 @@
 @import './kinetic/campaign-cards.css';
 @import './kinetic/campaign-browser-controls.css';
 @import './kinetic/campaign-browser-mobile.css';
+@import './kinetic/campaign-map.css';
 @import './kinetic/view-options.css';
 @import './kinetic/panel-layout.css';
 @import './kinetic/panel-surface.css';
@@ -49,3 +52,8 @@
 @import './kinetic/tutorial-preview.css';
 @import './kinetic/tutorial-responsive.css';
 @import './kinetic/tutorial-header.css';
+@import './kinetic/starter-modes.css';
+@import './kinetic/starter-hint.css';
+@import './kinetic/inspector-groups.css';
+@import './kinetic/quick-connection.css';
+@import './kinetic/narrow-rail.css';

@@ -1,5 +1,7 @@
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { getLevel } from '../../shared/machine-levels.ts';
+import type { Blueprint } from '../../shared/machine.ts';
+import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
 
 type Props = {
   room: string;
@@ -8,8 +10,9 @@ type Props = {
   onChoose: (id: number) => void;
   onOpen: (room: string) => void;
   onBackups: () => void;
+  onSnapshot?: () => Blueprint | undefined;
 };
-export function CustomCampaign({ room, projects, connected, onChoose, onOpen, onBackups }: Props) {
+export function CustomCampaign({ room, projects, connected, onChoose, onOpen, onBackups, onSnapshot }: Props) {
   return (
     <>
       <h3>Your workshops</h3>
@@ -22,6 +25,7 @@ export function CustomCampaign({ room, projects, connected, onChoose, onOpen, on
           Open saved blueprints
         </button>
       </div>
+      {onSnapshot && <CustomMissionDraftEntry snapshot={onSnapshot} />}
       <ul class="campaign-workshops">
         {projects.map((project) => (
           <li key={project.room}>

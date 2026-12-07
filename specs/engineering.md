@@ -89,3 +89,11 @@ comments and strings for code.
 - **Changes** Engineering shows a localized callout that links to `/runners/`, where Windows and macOS setup commands and enrollment status live.
 - **Access** the callout says registration is only for active Workbench Soft organization members. The organization owner must enable enrollment first.
 - **Docs** `docs/features.md` describes the link and access restriction.
+
+### 2026-12-06 Localized runner onboarding guide
+
+- **Why** the Engineering callout is translated but its destination has English-only setup instructions.
+- **Flow** each home-page locale opens the same language at `/LOCALE/runners/`, with Windows/macOS commands, accessible copy and health feedback, an organization-member warning and the owner setup instructions.
+- **Design** the guide reuses one page component, one translation type, and a shared command list. It keeps a visible language switcher and an English canonical route.
+- **Checks** unit tests verify all 9 language keys, runner command parity and copy/health status labels. CI checks build and browser interactions before merge.
+- **Docs** update `docs/features.md` and the runner docs.

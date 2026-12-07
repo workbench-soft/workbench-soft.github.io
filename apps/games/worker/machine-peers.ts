@@ -6,6 +6,7 @@ import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } fro
 import { consumePeerEdit } from './machine-peer-quota.ts';
 import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
 import { consumeInspection } from './machine-peer-inspection.ts';
+import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -14,11 +15,12 @@ export class MachinePeers {
     return this.ctx.getWebSockets().filter(activePeer);
   }
 
-  accept(server: WebSocket, member?: Participant) {
+  accept(server: WebSocket, member?: Participant, frameAck = false) {
     this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
-    server.serializeAttachment({ id, last: 0, cursor: 0, member } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id, member }));
+    const frameWindow = frameAck ? { sent: 0, acknowledged: 0 } : undefined;
+    server.serializeAttachment({ id, last: 0, cursor: 0, member, frameWindow } satisfies Peer);
+    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck }));
   }
 
   actorId(ws: WebSocket): string | undefined {
@@ -42,6 +44,10 @@ export class MachinePeers {
     if (large && !consumePeerEdit(ws, peer, now)) return;
     const msg = parsePeerMessage(raw);
     if (!msg) return;
+    if (msg.t === 'frame-ack') {
+      if (!large) acceptFrameAck(ws, peer, msg);
+      return;
+    }
     const inspection = parseInspectionCommand(msg);
     if (inspection) return consumeInspection(ws, peer, inspection, now) ? inspection : undefined;
     if (msg.t === 'cursor') {
@@ -68,7 +74,7 @@ export class MachinePeers {
 
   send(value: unknown, ws?: WebSocket) {
     if (!ws) this.broadcast(value);
-    else if (activePeer(ws)) ws.send(JSON.stringify(value));
+    else if (activePeer(ws)) sendPeerMessage(ws, JSON.stringify(value), isFrame(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -81,14 +87,7 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    for (const ws of this.sockets()) {
-      if (ws !== except) {
-        try {
-          ws.send(text);
-        } catch {
-          ws.close(1011, 'Socket unavailable');
-        }
-      }
-    }
+    const frame = isFrame(value);
+    for (const ws of this.sockets()) if (ws !== except) sendPeerMessage(ws, text, frame);
   }
 }

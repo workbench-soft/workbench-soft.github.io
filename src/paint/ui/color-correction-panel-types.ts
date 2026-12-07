@@ -1,0 +1,37 @@
+import type { AdvancedCorrectionSettings, CorrectionRecipe } from '../engine/color-correction-advanced-types';
+import type { ColorScopeInput } from '../engine/color-correction-scope-types';
+
+export type CorrectionOpenOptions = { index?: number; mode?: 'edit' | 'append' | 'duplicate' };
+
+// The editor owns the original, full-resolution rendering, history and revision check.
+export type ColorCorrectionPanelSession = {
+  target: string;
+  targetKind?: 'layer' | 'selection';
+  index: number;
+  count: number;
+  mode: 'edit' | 'append' | 'duplicate';
+  forceDirty: boolean;
+  preview: ColorScopeInput;
+  initial: CorrectionRecipe;
+  locale?: string;
+  enabled?: boolean;
+  apply: (settings: AdvancedCorrectionSettings, enabled: boolean) => void | Promise<void>;
+  remove: () => Promise<void>;
+  reorder: (direction: -1 | 1) => Promise<void>;
+  cancel: () => void;
+};
+
+export type CorrectionEdit = (settings: AdvancedCorrectionSettings) => void;
+export type CorrectionOpenReason =
+  | 'busy'
+  | 'sharedUnsupported'
+  | 'selectionUnsupported'
+  | 'lockedHidden'
+  | 'previewError';
+
+export type ColorCorrectionEditorPort = {
+  open(
+    locale: string,
+    options?: CorrectionOpenOptions,
+  ): Promise<{ ok: true; session: ColorCorrectionPanelSession } | { ok: false; reason: CorrectionOpenReason }>;
+};

@@ -659,6 +659,8 @@ W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
   push Games 47112248039 and Pages 47112247892 success. Bounded catch-up
   (up to eight fixed steps per frame), warning once per run, clock tests.
   Production device smoke and measured CPU/capacity remain unverified.
+  See [12-operations](12-operations.md) for the measured baselines,
+  dated capacity model, incident and rollback runbook. W01 remains PARTIAL.
 
 ### W03 / M03–M04 — механический каталог и связи
 
@@ -924,6 +926,36 @@ for this continuation are verified by the evidence above. The
 [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
 remains **unverified**. W04 and issue #382 stay PARTIAL/open until actual
 manual/device results are recorded; no manual pass is inferred from CI.
+
+### W04 browser and release-gate hardening (2026-12-07 AEDT)
+
+[PR #1005](https://github.com/workbench-soft/workbench-soft.github.io/pull/1005)
+merged as `da0cad946757d6878d1da8dcfaca27a8bcec5159`. The
+[Firefox and WebKit CI matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47741562828)
+passed both engine lanes using a local HTTPS Worker, preserving the
+production `Secure; HttpOnly; SameSite=Strict` membership cookie.
+It covers live switching, pressure-driven extension/vent/spring return,
+pulse timing, viewer restrictions, reconnect/reset, keyboard/touch and
+automated accessibility. This is simulated browser coverage, **not**
+physical iPhone, Android or assistive-technology acceptance. PR #1009
+merged as `2f1c79c1fb1f2da2ec47c2e9cb105cbe19330ff5`; its
+[Firefox/WebKit rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47742010146)
+passed after formatting the optional 3D fallback guard.
+
+[PR #1006](https://github.com/workbench-soft/workbench-soft.github.io/pull/1006)
+made production smoke verify the exact release marker.
+[PR #1008](https://github.com/workbench-soft/workbench-soft.github.io/pull/1008)
+gates W04 smoke on the actual successful Games deployment step, not
+unrelated site-lint workflow status. After an unrelated Games completion
+canceled a running acceptance run (#47742127425),
+[PR #1010](https://github.com/workbench-soft/workbench-soft.github.io/pull/1010)
+moved the concurrency key inside the gated production job. The
+first post-fix uninterrupted live run remains to be recorded separately
+when its production job actually passes; green or skipped gate-only runs
+are not production acceptance evidence.
+
+W04 remains PARTIAL and issue #382 open. Physical device, real screen
+reader, FPS and 4G startup measurements are not verified by this work.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 

@@ -32,15 +32,26 @@ const t = ui(langOf(Astro.currentLocale));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The index reads the rendered panels, so it lists what the page shows.
+  function* readItems(): Generator<Item> {
+    for (const p of document.querySelectorAll<HTMLElement>(".proj")) {
+      const project = p.querySelector("h3")!.textContent!;
+      const tag = p.querySelector(".tag")!.textContent!;
+      yield { kind: "project", label: project, project, hay: `${project} ${tag}`.toLowerCase(), el: p };
+      for (const f of p.querySelectorAll<HTMLElement>(".feat")) {
+        const label = f.querySelector("b")!.textContent!;
+        const text = f.querySelector("span")!.textContent!;
+        yield { kind: "feature", label, project, hay: `${label} ${project} ${text}`.toLowerCase(), el: f };
+      }
+    }
+  }
+
   const items: Item[] = [];
-  for (const p of document.querySelectorAll<HTMLElement>(".proj")) {
-    const project = p.querySelector("h3")!.textContent!;
-    const tag = p.querySelector(".tag")!.textContent!;
-    items.push({ kind: "project", label: project, project, hay: `${project} ${tag}`.toLowerCase(), el: p });
-    for (const f of p.querySelectorAll<HTMLElement>(".feat")) {
-      const label = f.querySelector("b")!.textContent!;
-      const text = f.querySelector("span")!.textContent!;
-      items.push({ kind: "feature", label, project, hay: `${label} ${project} ${text}`.toLowerCase(), el: f });
+  const unread = readItems();
+  function* searchItems() {
+    yield* items;
+    for (let next = unread.next(); !next.done; next = unread.next()) {
+      items.push(next.value);
+      yield next.value;
     }
   }
 
@@ -49,7 +60,11 @@ const t = ui(langOf(Astro.currentLocale));
 
   function render() {
     const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    shown = items.filter((it) => terms.every((t) => it.hay.includes(t))).slice(0, 40);
+    shown = [];
+    for (const item of searchItems()) {
+      if (terms.every((term) => item.hay.includes(term))) shown.push(item);
+      if (shown.length === 40) break;
+    }
     sel = 0;
     list.replaceChildren();
     if (!shown.length) {

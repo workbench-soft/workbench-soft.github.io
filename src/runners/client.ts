@@ -1,7 +1,6 @@
 export {};
 
-const buttons = document.querySelectorAll<HTMLButtonElement>('[data-runner-copy]');
-for (const button of buttons) {
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-runner-copy]')) {
   button.addEventListener('click', async () => {
     if (button.disabled) return;
     const id = button.dataset.runnerCopy;
@@ -10,8 +9,8 @@ for (const button of buttons) {
     if (!code || !status) return;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = 'Copying…';
-    status.textContent = 'Copying command…';
+    button.textContent = button.dataset.copying ?? '';
+    status.textContent = button.dataset.copying ?? '';
     let timeout: number | undefined;
     let copied = false;
     try {
@@ -20,7 +19,7 @@ for (const button of buttons) {
       });
       await Promise.race([navigator.clipboard.writeText(code.textContent ?? ''), deadline]);
       copied = true;
-      status.textContent = 'Copied. Paste into your terminal and press Enter.';
+      status.textContent = button.dataset.success ?? '';
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
@@ -28,12 +27,12 @@ for (const button of buttons) {
       selection?.removeAllRanges();
       selection?.addRange(range);
       code.parentElement?.focus();
-      status.textContent = 'Clipboard unavailable. The command is selected; copy it with your keyboard.';
+      status.textContent = button.dataset.fallback ?? '';
     } finally {
       window.clearTimeout(timeout);
       button.disabled = false;
       button.removeAttribute('aria-busy');
-      button.textContent = copied ? 'Copied' : 'Copy command';
+      button.textContent = copied ? (button.dataset.copied ?? '') : (button.dataset.copy ?? '');
     }
   });
 }
@@ -45,7 +44,8 @@ async function checkEnrollment() {
   if (!check || !status || !panel || check.disabled) return;
   check.disabled = true;
   panel.setAttribute('aria-busy', 'true');
-  status.textContent = 'Checking enrollment availability…';
+  panel.dataset.state = 'checking';
+  status.textContent = panel.dataset.checking ?? '';
   try {
     const response = await fetch('https://runners.workbench-soft.com/health', {
       credentials: 'omit',
@@ -55,13 +55,10 @@ async function checkEnrollment() {
     const result = await response.json();
     const ready = response.ok && result?.ready === true;
     panel.dataset.state = ready ? 'ready' : 'pending';
-    status.textContent = ready
-      ? 'Enrollment is ready. Sign in with an active workbench-soft membership.'
-      : 'Owner setup is pending. The command stops before installing tools until enrollment is enabled.';
+    status.textContent = ready ? (panel.dataset.ready ?? '') : (panel.dataset.pending ?? '');
   } catch {
     panel.dataset.state = 'unavailable';
-    status.textContent =
-      'Enrollment could not be reached. Check again shortly. The installer also checks before making changes.';
+    status.textContent = panel.dataset.unavailable ?? '';
   } finally {
     check.disabled = false;
     panel.removeAttribute('aria-busy');

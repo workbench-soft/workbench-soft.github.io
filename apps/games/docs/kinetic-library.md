@@ -7,10 +7,60 @@ enable Available only to hide exhausted parts. Mission-restricted parts
 remain hidden until Show unavailable parts is enabled; revealing them does
 not permit placement or grant stock. Available kinds come first.
 
+To build without mission-specific stock limits, use Free workshop at the top of
+the restricted library. Switching still requires confirmation because it
+replaces the shared blueprint. Choose a part, then click/tap the scene or drag
+it there; the Place button in the panel rail also places it at the visible
+centre without opening Inspector. The library explains temporary edit
+restrictions and refreshes when the room or save state becomes ready.
+
+A newly chosen blank workshop starts with eight familiar Basic parts, with
+ball and ramp first. Select Show all parts to reveal the entire catalogue in
+one action. Typing a search in Basic parts automatically switches to All parts,
+so advanced parts are never silently excluded by the starter collection.
+The eight previews use recognizable silhouettes and material details matching
+actual part geometry. Basic parts keeps search visible and groups category,
+collection, availability and repeat placement in Filters and placement options,
+closed initially. Full collections keep their options visible. The same controls
+retain their identity when searching or changing scope.
+Basic parts can be selected in any free workshop. Mission and lesson
+collections keep their existing restrictions and behavior. A newly chosen
+blank workshop places one part at a time, then selects it for moving.
+Use Keep adding the same type for repeated placement; existing workshops
+and lessons default to repeat. This preference is local to the editor session.
+The first blank workshop also suggests Ball and then Ramp in the placement
+rail. These shortcuts choose a part for normal placement; they do not add
+anything automatically. The Ramp shortcut previews a suitable position below
+the ball when visible; Place or Enter confirms that position. Click or tap
+elsewhere for manual placement. A changed draft or hidden suggestion restores
+ordinary centre placement. At canvas widths up to 380 CSS px, the rail
+shares its space between history, panels and the active shortcut without
+clipping the translated labels or reducing the 44 px targets. They disappear after the initial two-part build.
+Keyboard activation of a library tile moves focus to the canvas so Enter
+can place the selected type without traversing the full catalogue.
+
 Filters are local to the current editor and do not change the shared
 blueprint, selected placement tool or the inventory. The server continues
 to validate all placement requests. The library keeps its keyed controls
 and local filter state when another player changes the inventory.
+
+The inspector puts placement, selection, movement, rotation and basic edit
+controls first. Connections, precision, simulation inspection, project recovery
+and keyboard shortcuts have native expandable groups. New blank workshops
+start with these groups closed; other rooms retain the full open inspector.
+Save status remains visible, and opening groups never changes the blueprint.
+When the scene contains at least two parts, Connect is available next to Parts
+and Inspector unless placement is armed. Click or tap the two compatible parts;
+Cancel returns to selection, including when editing is blocked. Keyboard
+activation opens Inspector → Connections and focuses the part picker, so the
+same connection can be created using native selections without the canvas.
+After choosing a source, a check in a circle marks a part that can connect
+directly; a diamond marks a destination requiring a precise port choice.
+The notice explains these symbols and counts the distinct compatible parts.
+The clicked source also becomes the inspector selection. Connection validation
+and existing library and inspector controls are unchanged.
+Header invitations, saved-blueprint shortcuts and tutorial Show automatically
+open their containing groups and focus the requested control.
 
 The editor supplies a derived inventory snapshot, and the adapter skips
 rendering when the snapshot and editing state are unchanged. Canvas, physics,

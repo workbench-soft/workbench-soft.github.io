@@ -6,11 +6,14 @@ import { surfaces } from './state-surfaces.js';
 import { documentState, warnBeforeUnload } from './document-capture.js';
 import { recoveryError, recoveryRequest, recoveryStatus } from './project-save.js';
 import { createAutosaveController } from '../engine/autosave-controller.js';
+import { versionCorrectionProject } from '../engine/color-correction-project.js';
 import { createProjectEncoder } from '../../../public/paint/modules/project-encoding.js';
+import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
 import { writeRecoveryProject } from '../engine/recovery-drafts.js';
 import type { DocumentSnapshot } from './types.js';
 
 export function initializeRecoveryAutosave() {
+  const encode = createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms);
   recovery.autosave = createAutosaveController<DocumentSnapshot, unknown>({
     read: () => ({
       id: recovery.recoveryId,
@@ -28,8 +31,10 @@ export function initializeRecoveryAutosave() {
       opacityEdit: model.opacityTransaction.pending,
     }),
     snapshot: documentState,
-    encode: createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms),
-    write: (record) => recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
+    encode: async (state, pixels) => versionCorrectionProject(await encode(state, pixels), state.layers),
+    write: createRecoveryWriter((record) =>
+      recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
+    ),
     onStatus: recoveryStatus,
     onError: recoveryError,
     onCheckpoint: () => {

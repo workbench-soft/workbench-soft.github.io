@@ -5,6 +5,13 @@ export function createSharedDocumentEdits(ports) {
   let held,
     starting = false;
   const completed = new WeakSet();
+  function cancel() {
+    if (!held || held.committing) return;
+    const current = held;
+    held = undefined;
+    current.commands.cancel(current.ticket);
+    ports.changed();
+  }
   return {
     get pending() {
       return !!held;
@@ -64,12 +71,14 @@ export function createSharedDocumentEdits(ports) {
     published(before) {
       return completed.has(before);
     },
-    cancel() {
-      if (!held || held.committing) return;
-      const current = held;
-      held = undefined;
-      current.commands.cancel(current.ticket);
-      ports.changed();
+    cancel,
+    captureCancellation() {
+      let captured = held;
+      return () => {
+        const current = captured;
+        captured = undefined;
+        if (current && held === current) cancel();
+      };
     },
   };
 }

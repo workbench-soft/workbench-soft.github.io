@@ -16,6 +16,7 @@ export const ordinaryMedia = {
 } as const;
 export const accessibilityCases = [
   { name: 'native-100', zoom: 1, media: {} },
+  { name: 'light-100', zoom: 1, media: { colorScheme: 'light' } },
   { name: 'native-200', zoom: 2, media: {} },
   { name: 'native-400', zoom: 4, media: {} },
   { name: 'forced-colors-light', zoom: 2, media: { forcedColors: 'active', colorScheme: 'light', contrast: 'more' } },

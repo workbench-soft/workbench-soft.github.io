@@ -2,7 +2,11 @@ import { fail, objectBody } from './http.ts';
 import type { Machine } from './types.ts';
 export async function machine(request: Request): Promise<Machine> {
   const body = await objectBody(request);
-  if (Object.keys(body).sort().join(',') !== 'arch,clientSecretHash,machineName,platform')
+  const fields = Object.keys(body).sort().join(',');
+  if (
+    fields !== 'arch,clientSecretHash,machineName,platform' &&
+    fields !== 'arch,clientSecretHash,machineName,platform,tier'
+  )
     fail(400, 'Invalid enrollment fields.');
   if (typeof body.clientSecretHash !== 'string' || !/^[a-fA-F0-9]{64}$/.test(body.clientSecretHash))
     fail(400, 'Invalid client proof.');
@@ -14,7 +18,9 @@ export async function machine(request: Request): Promise<Machine> {
     fail(400, 'Invalid computer name.');
   if (body.platform !== 'osx' && body.platform !== 'win') fail(400, 'Unsupported operating system.');
   if (body.arch !== 'x64' && body.arch !== 'arm64') fail(400, 'Unsupported architecture.');
+  if (body.tier !== undefined && body.tier !== 'lite' && body.tier !== 'full') fail(400, 'Invalid runner tier.');
   return {
+    tier: body.tier === 'lite' ? 'lite' : 'full',
     clientSecretHash: body.clientSecretHash.toLowerCase(),
     machineName: body.machineName,
     platform: body.platform,

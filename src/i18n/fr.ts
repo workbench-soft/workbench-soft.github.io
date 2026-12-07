@@ -1501,6 +1501,10 @@ const fr: Catalog = {
               'File des fonctionnalités',
               'Les sessions sur une même app se relaient sur les fichiers partagés, puis une seule version sort.',
             ],
+            [
+              'Amélioration continue',
+              'Huit tâches ChatGPT horaires couvrent le design et la facilité d’utilisation, l’accessibilité et la localisation, les performances, les builds et la CI, l’architecture, la fiabilité, la sécurité et la qualité.',
+            ],
           ],
         },
       ],

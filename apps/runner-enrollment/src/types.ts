@@ -15,6 +15,7 @@ export interface Machine {
   machineName: string;
   platform: 'osx' | 'win';
   arch: 'x64' | 'arm64';
+  tier: 'lite' | 'full';
 }
 export interface Credential {
   token: string;
@@ -34,4 +35,13 @@ export interface Session extends Machine {
   checkedAt?: number;
   message?: string;
 }
-export type Storage = Pick<DurableObjectStorage, 'get' | 'put' | 'deleteAll' | 'setAlarm'>;
+export interface Promotion {
+  clientSecretHash: string;
+  runnerId: number;
+  runnerName: string;
+  login: string;
+  platform: 'osx' | 'win';
+  arch: 'x64' | 'arm64';
+  stage: 'lite' | 'upgrading' | 'full';
+}
+export type Storage = Pick<DurableObjectStorage, 'get' | 'put' | 'delete' | 'deleteAll' | 'setAlarm'>;

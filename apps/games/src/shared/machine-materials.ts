@@ -20,6 +20,7 @@ export type PartSpec = {
   buoyancy?: BuoyancyProfile;
   pneumatic?: PneumaticProfile;
   pivot?: boolean;
+  releaseLatch?: boolean;
   pivotOffset?: number;
   pivotLimit?: number;
   slide?: { travel: number; speed?: number; force?: number };

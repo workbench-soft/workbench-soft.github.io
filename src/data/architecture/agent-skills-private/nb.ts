@@ -96,6 +96,8 @@ const arch: Arch = {
       'En release-workflow starter når workflowen check består på main. To shell-skript velger datotaggen og skriver notatene.',
     'Feature queue':
       'Hver økt skriver en reservasjonsfil på en tavle i hjemmemappen på denne PC-en. En økt med overlappende filer venter og sjekker på nytt.',
+    'Continuous improvement':
+      'Hver oppgave gjenopptar uferdig arbeid, sjekker deretter pull requests uten eier og manglende krav i spesifikasjoner før den vurderer ferdige funksjoner. Den roterer repoer, oppdaterer main, sjekker endringer og verifiserer tester og utgivelser. Uverifisert arbeid forblir åpent.',
   },
 };
 

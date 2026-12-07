@@ -4,6 +4,7 @@ import { ui } from './state-ui.js';
 import { newImage, openFile } from './file-import.js';
 import { requiredElement } from './dom.js';
 import { redo, undo } from './document-restore.js';
+import { initializeColorCorrectionPort } from './color-correction-port.js';
 import { layerControlState } from './layer-presentation.js';
 import { publishFileCommandPort } from '../../../public/paint/modules/file-command-port.js';
 import { publishLayerControls } from '../../../public/paint/modules/layer-controls-port.js';
@@ -31,4 +32,5 @@ export function initializePublishDocument() {
     layerControlState(),
     ui.releaseNativeLayerControls,
   );
+  initializeColorCorrectionPort();
 }

@@ -10,7 +10,7 @@ function derive(state) {
   return {
     ...state,
     guide: guides[state.mode],
-    generateDisabled: state.busy || (state.mode === 'gemini' && !state.geminiAvailable),
+    generateDisabled: !state.preview && (state.busy || (state.mode === 'gemini' && !state.geminiAvailable)),
   };
 }
 
@@ -20,6 +20,7 @@ export function createInpaintFormState(renderNative) {
     blend: 'auto',
     prompt: '',
     busy: false,
+    preview: null,
     status: '',
     geminiAvailable: false,
     geminiVisible: false,
@@ -65,7 +66,7 @@ export function renderNativeInpaintForm($, state) {
   $('aiBlendField').hidden = state.mode === 'local';
   $('aiPrompt').required = state.mode === 'gemini';
   $('aiModeGuide').textContent = state.guide;
-  $('aiGenerate').textContent = state.mode === 'gemini' ? 'Generate' : 'Repair';
+  $('aiGenerate').textContent = state.preview?.labels.apply ?? (state.mode === 'gemini' ? 'Generate' : 'Repair');
   $('aiGenerate').disabled = state.generateDisabled;
   $('aiStatus').textContent = state.status;
 }

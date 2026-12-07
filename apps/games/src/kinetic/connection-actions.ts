@@ -9,6 +9,7 @@ import { portUnavailable } from './port-authoring-availability.ts';
 import { beginPortConnection, clearPortConnection, selectedPort, sourcePort } from './port-authoring-state.ts';
 import { portCandidate } from './port-authoring-candidate.ts';
 import { portProblem } from './port-authoring-problem.ts';
+import { connectionTargetNotice } from './connection-target-guidance.ts';
 
 export function connectPart(s: EditorState, id: string, targetPort?: Link['targetPort']) {
   if (!id) return;
@@ -59,7 +60,8 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
     const first = s.design.parts.find((p) => p.id === id);
     updateFeedback(
       'notice',
-      first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.',
+      (first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.') +
+        connectionTargetNotice(s),
     );
   }
   updateConnectionControls(s);

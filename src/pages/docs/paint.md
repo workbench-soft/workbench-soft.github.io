@@ -22,6 +22,23 @@ Smart selection is color-based, not semantic object recognition. Existing raster
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
 
+## Color correction
+
+Select a visible, unlocked layer in a local project and open Color correction
+in the sidebar. Use Professional auto color correction for an editable
+proposal or adjust exposure, light, color, curves, levels, HSL and grading
+manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
+manual edits also cancel pending automatic changes. Review the changed values and compare Before and After. Apply saves
+an editable recipe; Cancel leaves the layer unchanged. Save a layered project
+to retain the settings and original pixels.
+
+Open White balance eyedropper to sample a neutral gray area on the original
+preview, or enter its X and Y pixel coordinates and choose Sample neutral
+gray. Open Scopes to compare preview-resolution histograms, waveform, RGB
+parade, vectorscope and clipping before and after correction. Scopes and
+sampling run locally without uploading the artwork. Selection-only,
+whole-composition and shared-room correction are not available yet.
+
 ## Navigate the canvas
 
 Pan from the empty workspace, with Space held, or with the middle mouse button. Zoom around the pointer with the wheel; use the wheel preference to choose zoom or pan. Fit and actual size return to useful views. On touch screens, use a two-finger pinch; the hand tool also supports arrow-key panning. Zoom changes the view, not the image resolution.
@@ -43,6 +60,8 @@ Compare the result with Show original, save it as PNG, or explicitly choose Open
 ## Saving and unsaved changes
 
 Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
+
+Generate a before/after preview of the selected region first. Apply to commit the repair, or cancel (Escape) to keep the original and its history.
 
 ## Private Gemini generative fill (local launcher only)
 

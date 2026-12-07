@@ -1455,6 +1455,10 @@ const es: Catalog = {
               'Cola de funciones',
               'Las sesiones de una app se turnan en los archivos compartidos y sale una sola versión.',
             ],
+            [
+              'Mejora continua',
+              'Ocho tareas de ChatGPT cada hora abarcan diseño y usabilidad, accesibilidad y localización, rendimiento, compilaciones y CI, arquitectura, fiabilidad, seguridad y calidad.',
+            ],
           ],
         },
       ],

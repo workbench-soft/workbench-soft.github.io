@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
 import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
+import { ColorCorrectionEntry } from './ColorCorrectionEntry';
 import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
 import type { LayerPort } from './layer-types';
@@ -34,6 +35,7 @@ function mount(ports: Ports) {
     root.render(
       <>
         <PropertyPanel ports={ports} stores={stores} />
+        <ColorCorrectionEntry />
         <SidebarLayers
           list={ports.list}
           controls={ports.controls}

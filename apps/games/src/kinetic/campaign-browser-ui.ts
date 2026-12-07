@@ -35,6 +35,10 @@ function mount(s: EditorState) {
         onRefresh: () => void refresh(),
         onOpen: (room) => location.assign(roomLink(new URL(location.href), room)),
         onBackups: openCampaignCheckpoints,
+        onSnapshot: () =>
+          s.connected && s.member?.role !== 'viewer' && s.level === -1 && s.phase === 'edit'
+            ? structuredClone(s.design)
+            : undefined,
       }),
       el('campaign-browser-panel'),
     );

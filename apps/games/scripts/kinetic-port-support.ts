@@ -8,6 +8,7 @@ export type PortInput = 'keyboard' | 'touch';
 export const portEndpoint = (id: string, port: PortId) => JSON.stringify([id, port]);
 
 export async function portFocus(page: Page, selector: string) {
+  await page.bringToFront();
   const backwards = await page
     .locator(selector)
     .evaluate(
@@ -46,6 +47,7 @@ export async function portActivate(page: Page, selector: string, input: PortInpu
 }
 
 export async function portStart(page: Page, part: string, port: PortId | '', input: PortInput = 'keyboard') {
+  await page.bringToFront();
   for (const panel of ['library', 'inspector']) {
     const toggle = page.locator('#toggle-' + panel);
     if ((await toggle.getAttribute('aria-expanded')) === 'true')

@@ -1,3 +1,4 @@
+import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
 import type { TextMetadata } from '../engine/text-lifecycle.js';
 import type { BlendMode } from '../collaboration/layer-metadata';
 export type { EditorGesture } from './gesture-types.js';
@@ -15,6 +16,7 @@ export type Layer = {
   opacity: number;
   blend: BlendMode;
   canvas: HTMLCanvasElement;
+  colorCorrection?: LayerColorCorrection;
   text?: TextMetadata | null;
   objectLayer?: boolean;
   objectOrigin?: string;

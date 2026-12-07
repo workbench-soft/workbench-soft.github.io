@@ -13,11 +13,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   # Says whether a file of the games or the edge changed since the commit of the last green run on main.
   # Only a push asks, so a pull request and a run by hand check everything.
   affected:
-    if: github.event_name == 'push'
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -40,19 +44,19 @@ jobs:
   # and the Markdown of apps/ too. So the same lint runs here first.
   site-lint:
     needs: affected
-    if: ${{ !cancelled() && needs.affected.outputs.run != 'false' }}
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       - run: |
           mise x -- pnpm install --frozen-lockfile
           mise run lint
 
   check:
     needs: affected
-    if: ${{ !cancelled() && needs.affected.outputs.run != 'false' }}
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -64,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Node and pnpm come from the mise.toml of each app, the same pins as on the PC.
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           working_directory: apps/${{ matrix.app }}
       - run: mise x -- pnpm install --frozen-lockfile
@@ -81,7 +85,7 @@ jobs:
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Deploys queue, so two pushes never run wrangler at once.
@@ -93,7 +97,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           working_directory: apps/games
       - name: Build the games
@@ -108,6 +112,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: mise x -- pnpm exec wrangler deploy
+      - name: Verify deployed Kinetic HTTP and room transport
+        working-directory: apps/games
+        env:
+          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+          KINETIC_EXPECTED_COMMIT: ${{ github.sha }}
+        run: mise x -- node scripts/kinetic-production-smoke.ts
       # Off: the games have their own host, and the apex of workbench-soft.com stays on GitHub Pages.
       - name: Install the edge
         if: vars.EDGE_ENABLED == 'true'

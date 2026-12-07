@@ -1,0 +1,100 @@
+.tutorial-dialog {
+  width: min(780px, calc(100% - 24px));
+}
+.starter-modes h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 20px 0 8px;
+}
+.starter-modes h3 {
+  margin: 20px 0 10px;
+  font-size: 17px;
+}
+.starter-mode-grid,
+.starter-example-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tutorial-dialog .starter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  min-height: 126px;
+  padding: 17px;
+  text-align: left;
+  border: 1px solid #667f94;
+  border-radius: 14px;
+  background: #233545;
+  color: #f4f7fb;
+  cursor: pointer;
+}
+.tutorial-dialog .starter-card strong {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.tutorial-dialog .starter-card span {
+  color: #c9d6e1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tutorial-dialog .starter-card[data-mode='learn'] {
+  border-color: #a9edca;
+  background: #214439;
+}
+.tutorial-dialog .starter-card:hover:not(:disabled) {
+  border-color: #f6b85b;
+  background: #304658;
+}
+.tutorial-dialog .starter-card:focus-visible {
+  outline: 3px solid #f6b85b;
+  outline-offset: 3px;
+}
+.tutorial-dialog .starter-card:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.tutorial-dialog .starter-card .starter-illustration {
+  display: block;
+  font-size: 25px;
+  letter-spacing: 2px;
+  color: #f6b85b;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+}
+.starter-guide-options {
+  margin-top: 22px;
+  border-top: 1px solid #536d80;
+  padding-top: 15px;
+}
+.starter-guide-options summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+}
+@media (max-width: 620px) {
+  .starter-mode-grid,
+  .starter-example-grid {
+    grid-template-columns: 1fr;
+  }
+  .tutorial-dialog .starter-card {
+    min-height: 72px;
+    padding: 12px 14px;
+    gap: 5px;
+  }
+}
+@media (forced-colors: active) {
+  .tutorial-dialog .starter-card {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-dialog .starter-card {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

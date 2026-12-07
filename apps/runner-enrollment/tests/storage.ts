@@ -10,6 +10,9 @@ export class MemoryStorage {
   async put(key: string, value: unknown) {
     this.values.set(key, structuredClone(value));
   }
+  async delete(key: string) {
+    return this.values.delete(key);
+  }
   async deleteAll() {
     this.values.clear();
   }

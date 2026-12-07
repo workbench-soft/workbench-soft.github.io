@@ -1,0 +1,92 @@
+.library-entry {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #17232f;
+  border: 1px solid #3b4a5b;
+  border-radius: 8px;
+}
+.library-entry p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.library-entry p[hidden] {
+  display: none;
+}
+.library-entry button {
+  min-height: 44px;
+  border-color: #a9f3ba;
+}
+#toggle-library {
+  border-color: #a9f3ba;
+  font-weight: 750;
+}
+#quick-placement:empty {
+  display: none;
+}
+#quick-placement {
+  flex: 0 1 auto;
+  min-width: 44px;
+}
+.panel-controls :is(#quick-place, #quick-starter-part) {
+  min-width: 44px;
+  max-width: 88px;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+}
+
+.basic-parts-notice {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.basic-parts-notice button {
+  width: 100%;
+  min-height: 44px;
+  border-color: #a9f3ba;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.basic-parts-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.basic-parts-notice button:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+
+.repeat-placement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #d0dce7;
+  cursor: pointer;
+}
+.repeat-placement input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #a9f3ba;
+}
+.repeat-placement input:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .repeat-placement input:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+#quick-starter-part {
+  border-color: #a9f3ba;
+  font-weight: 700;
+}

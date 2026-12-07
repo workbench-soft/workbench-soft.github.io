@@ -11,7 +11,9 @@ accessibility auditing and Upscale work remain separate.
 ## Behavior
 
 - Alt/Option temporarily selects Move. From explicit Move, it temporarily selects
-  the last ordinary tool. Inpaint keeps its existing mask workflow.
+  the last ordinary tool. Inpaint keeps its existing mask workflow. Explicit
+  Clone Stamp reserves Alt/Option + click for setting the source anchor; its
+  Set anchor button enables the same one-shot action by mouse, pen or touch.
 - A temporary switch records its return tool only after the editor accepts it.
   Rejected activation cannot lock the palette or open an unrelated tool dialog.
 - Releasing Alt/Option during a gesture defers restoration until that gesture

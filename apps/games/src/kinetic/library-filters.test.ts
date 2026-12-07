@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { LibraryAvailability } from '../components/kinetic/LibraryAvailability.tsx';
-import { LibraryFilters } from '../components/kinetic/LibraryFilters.tsx';
+import { LibraryFiltersView } from '../components/kinetic/LibraryFilters.tsx';
+import { LibraryOptions } from '../components/kinetic/LibraryOptions.tsx';
 import { defaultLibraryFilter, type LibraryFilter } from './library-model.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
+import type { LibraryScope } from './library-preferences.ts';
 
 describe('Native library discovery filters', () => {
   it('keeps Available only and Show unavailable parts mutually exclusive without discarding the query or category', () => {
@@ -36,25 +38,46 @@ describe('Native library discovery filters', () => {
   });
 
   it('uses a labelled search input with purpose/material help and distinct named category/collection controls', () => {
-    const controls = libraryElements(
-      LibraryFilters({
-        filter: defaultLibraryFilter,
-        scope: 'all',
-        hasUnavailable: true,
-        onFilter: () => {},
-        onScope: () => {},
-      }),
-    );
+    const props = {
+      filter: defaultLibraryFilter,
+      scope: 'all' as const,
+      hasUnavailable: true,
+      onFilter: () => {},
+      onScope: () => {},
+    };
+    const controls = libraryElements(LibraryFiltersView({ ...props, expanded: false, setExpanded: () => {} }));
+    const options = libraryElements(LibraryOptions(props));
     expect(controls.find((node) => node.type === 'input')?.props).toMatchObject({
       id: 'parts-search',
       type: 'search',
       'aria-describedby': 'parts-search-help',
     });
     expect(controls.find((node) => node.type === 'label')?.props.htmlFor).toBe('parts-search');
-    expect(controls.filter((node) => node.type === 'select').map((node) => node.props['aria-label'])).toEqual([
+    expect(options.filter((node) => node.type === 'select').map((node) => node.props['aria-label'])).toEqual([
       'Part category',
       'Part collection',
     ]);
     expect(controls.find((node) => node.props.id === 'parts-search-help')?.props.children).toContain('wood');
+  });
+
+  it('closes only basic options by default and preserves explicit disclosure state', () => {
+    const props = {
+      filter: defaultLibraryFilter,
+      scope: 'basics' as const,
+      hasUnavailable: false,
+      onFilter: () => {},
+      onScope: vi.fn<(scope: LibraryScope) => void>(),
+      expanded: false,
+      setExpanded: vi.fn<(expanded: boolean) => void>(),
+    };
+    const details = (expanded: boolean) =>
+      libraryElements(LibraryFiltersView({ ...props, expanded })).find((node) => node.type === 'details');
+    expect(details(false)?.props.open).toBe(false);
+    expect(details(true)?.props.open).toBe(true);
+    const options = libraryElements(LibraryFiltersView(props)).find((node) => node.type === LibraryOptions);
+    if (!options) throw new Error('Missing part collection control');
+    (options.props.onScope as (scope: LibraryScope) => void)('basics');
+    expect(props.setExpanded).toHaveBeenCalledExactlyOnceWith(true);
+    expect(props.onScope).toHaveBeenCalledExactlyOnceWith('basics');
   });
 });

@@ -8,15 +8,24 @@ import { createInpaintResultPorts } from './inpaint-result-ports.js';
 import { runInpaint } from '../engine/inpaint-workflow.js';
 
 export async function generateInpaint(): Promise<void> {
-  if (!allowSharedTool('inpaint') || !beginSharedEdit()) return;
   const form = inpaint.aiFormState.getSnapshot();
+  if (form.preview) {
+    form.preview.apply();
+    return;
+  }
+  if (form.busy || form.generateDisabled || !allowSharedTool('inpaint') || !beginSharedEdit()) return;
+  const release = shared.sharedDocumentEdits.captureCancellation();
+  inpaint.aiRelease = release;
   try {
     return await runInpaint<Layer, DocumentSnapshot>(
       { ...form, disabled: form.generateDisabled, local: location.hostname === '127.0.0.1' },
       { ...createInpaintCapturePorts(), ...createInpaintTargetPorts(), ...createInpaintResultPorts() },
     );
   } finally {
-    shared.sharedDocumentEdits.cancel();
-    shared.sharedEditor?.flush();
+    if (inpaint.aiRelease === release) {
+      inpaint.aiRelease = null;
+      release();
+      shared.sharedEditor?.flush();
+    } else release();
   }
 }

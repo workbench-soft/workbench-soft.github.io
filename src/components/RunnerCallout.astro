@@ -2,7 +2,9 @@
 import { langOf } from '../i18n/locales';
 import { runnerText } from '../data/runner-cta';
 
-const t = runnerText[langOf(Astro.currentLocale)];
+const lang = langOf(Astro.currentLocale);
+const t = runnerText[lang];
+const href = lang === 'en' ? '/runners/' : `/${lang}/runners/`;
 ---
 
 <aside class="runner-callout rv" aria-labelledby="runner-title">
@@ -11,7 +13,7 @@ const t = runnerText[langOf(Astro.currentLocale)];
     <p>{t.detail}</p>
     <p class="runner-restriction">{t.restriction}</p>
   </div>
-  <a class="runner-link" href="/runners/">{t.link}<span aria-hidden="true"> →</span></a>
+  <a class="runner-link" href={href}>{t.link}<span aria-hidden="true"> →</span></a>
 </aside>
 
 <style>

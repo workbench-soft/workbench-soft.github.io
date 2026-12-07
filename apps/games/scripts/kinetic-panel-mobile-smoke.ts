@@ -46,6 +46,7 @@ export async function panelMobileSmoke(page: Page) {
   const count = await page.locator('#part-picker option').count();
   await page.locator('[data-kind="ball"]').click();
   await panelExpanded(page, 'library', false);
+  await visibleControl(page, page.locator('#quick-place'));
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   assert.equal(await page.locator('#part-picker option').count(), count, 'Choosing a tile only arms placement');
 }

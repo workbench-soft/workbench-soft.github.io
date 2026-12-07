@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { drag } from './paint-browser-move.mjs';
 import { projectAdmissionFixture, invalidAdmissionProjects } from './paint-browser-project-admission-fixture.mjs';
-import { openAdmissionFile, readAdmissionPixels } from './paint-browser-project-admission-state.mjs';
+import {
+  openAdmissionFile,
+  readAdmissionPixels,
+  prepareCancellationHistory,
+} from './paint-browser-project-admission-state.mjs';
 
 export async function verifyProjectAdmissionFeedback(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -69,9 +72,7 @@ export async function verifyProjectAdmissionFeedback(browser, url) {
     await page.locator('#recoveryEnabled').uncheck();
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement?.id === 'recentFiles');
-    await page.locator('[data-tool="brush"]').click();
-    await drag(page, { x: 5, y: 16 }, { x: 32, y: 16 });
-    const before = await readAdmissionPixels(page);
+    const { before, later } = await prepareCancellationHistory(page);
     const confirming = page.waitForEvent('dialog');
     await openAdmissionFile(page, fixture, 'cancel.paint.json');
     const confirmation = await confirming;
@@ -82,6 +83,11 @@ export async function verifyProjectAdmissionFeedback(browser, url) {
     );
     assert.deepEqual(await readAdmissionPixels(page), before);
     assert.equal(await page.locator('#undo').isEnabled(), true);
+    assert.equal(await page.locator('#redo').isEnabled(), true);
+    await page.locator('#redo').click();
+    assert.deepEqual(await readAdmissionPixels(page), later);
+    await page.locator('#undo').click();
+    assert.deepEqual(await readAdmissionPixels(page), before);
     assert.deepEqual(errors, []);
     console.log('Project opening announces loading, repeated errors and cancellation with keyboard focus retained');
   } finally {

@@ -93,6 +93,8 @@ const arch: Arch = {
       'Un workflow de release démarre une fois le workflow check passé sur main. Deux scripts shell choisissent le tag daté et écrivent les notes.',
     'Feature queue':
       'Chaque session écrit un fichier de réservation sur un tableau dans le dossier personnel de ce PC. Une session dont les fichiers se croisent attend et revérifie.',
+    'Continuous improvement':
+      'Chaque tâche reprend le travail en cours, puis vérifie les pull requests sans responsable et les exigences manquantes des spécifications avant d’auditer les fonctions terminées. Elle alterne les dépôts, actualise main et vérifie les modifications, les tests et les releases. Le travail non vérifié reste ouvert.',
   },
 };
 

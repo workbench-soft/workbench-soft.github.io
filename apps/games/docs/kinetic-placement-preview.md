@@ -108,3 +108,9 @@ both rotation buttons and cancellation. The matrix checks full 44px target
 visibility, centre-button access, focus return, axe and an unchanged design
 and edit-command count. Its angle and centre screenshots use the existing
 accessibility artifact and require the same actual visual review.
+
+In a newly chosen blank workshop, confirmed placement returns to selection so
+the user can immediately drag the new object or move it with the arrow keys.
+Keep adding the same type in the free-workshop library enables repeat mode.
+The mode is session-local; a failed edit or a changed preview never clears a
+newer placement intent.

@@ -8,7 +8,7 @@ async function assertBusy(page, button) {
       label: element.textContent,
       status: document.getElementById('windows-status').textContent,
     })),
-    { disabled: true, busy: 'true', label: 'Copying…', status: 'Copying command…' },
+    { disabled: true, busy: 'true', label: 'Copying…', status: 'Copying…' },
   );
   assert.equal(await page.locator('[data-runner-copy="mac"]').isEnabled(), true);
 }

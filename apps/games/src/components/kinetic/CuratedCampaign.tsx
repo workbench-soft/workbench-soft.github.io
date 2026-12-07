@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
-import { CampaignFilters } from './CampaignFilters.tsx';
 import { CampaignCards } from './CampaignCards.tsx';
+import { CampaignFilters } from './CampaignFilters.tsx';
+import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
@@ -26,6 +27,11 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
+      <CampaignMap
+        selected={filters.chapter}
+        completed={props.completed}
+        onSelect={(chapter) => setFilters({ ...filters, chapter })}
+      />
       <CampaignFilters value={filters} onChange={setFilters} />
       <output aria-live="polite">{missions.length} missions shown</output>
       {!missions.length && (
