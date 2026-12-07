@@ -39,6 +39,6 @@ export function deliverRoomProfiles(storage: RoomStorage, queue: RoomQueue, env:
       body: JSON.stringify(credits),
       signal: AbortSignal.timeout(10000),
     });
-    return response.status === 204;
+    return response.status === 410 ? 'erased' : response.status === 204;
   });
 }

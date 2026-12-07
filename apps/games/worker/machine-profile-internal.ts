@@ -3,6 +3,7 @@ import { decodeProfileAccess, PROFILE_ACCESS_KEY } from './machine-profile-acces
 import type { ProfileSessions } from './machine-profile-sessions.ts';
 import type { ProfileProgress } from './machine-profile-progress.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
 
 export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
 
@@ -20,7 +21,9 @@ export async function internalProfileResponse(
     return new Response(null, { status: (await sessions.authenticate(token)) ? 204 : 403 });
   }
   if (url.pathname !== '/credit') return new Response(null, { status: 404 });
-  const access = decodeProfileAccess((await storage.get([PROFILE_ACCESS_KEY])).get(PROFILE_ACCESS_KEY));
+  const entries = await storage.get([PROFILE_ACCESS_KEY, PROFILE_ERASURE_KEY]);
+  if (entries.has(PROFILE_ERASURE_KEY)) return new Response(null, { status: 410 });
+  const access = decodeProfileAccess(entries.get(PROFILE_ACCESS_KEY));
   if (!access) return new Response(null, { status: 404 });
   // A durable explicit room link may receive already earned credit even when
   // every device is offline. Only authenticated internal room code can call it.

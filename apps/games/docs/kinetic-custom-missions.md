@@ -384,3 +384,20 @@ close terminates the job, and a 30-second local deadline also terminates it.
 Worker startup or execution errors are shown without falling back to blocking
 UI-thread physics. No local result is a server publication receipt. This
 isolation does not yet implement the C04 bounded alternative-search planner.
+
+### Profile-local erasure boundary (not yet exposed)
+
+The ordinary profile object now supports an internal erasure primitive. Under
+the profile queue, it authenticates the initiating session and commits a durable
+revocation marker before attempting physical deletion. Every old device session,
+transfer, share capability, verified credit and immutable mission is denied as
+soon as that marker exists, even when deletion fails. Cleanup enumerates the
+isolated profile's keys in bounded deletion batches, removes old and unindexed
+records, and retries via its alarm; the minimal marker remains to prevent ID
+reuse and late credit restoration. Reserved catalog and admission objects never
+run this cleanup. A terminal internal 410 credit response drops the matching
+room delivery link without removing room achievements; a stale reply cannot
+remove a replacement link. A nonpending room link still requires explicit
+cross-room cleanup. This primitive is deliberately not exposed to a browser:
+community erasure, distributed link cleanup and a resumable authenticated
+orchestration must be implemented first. All feature gates remain disabled.

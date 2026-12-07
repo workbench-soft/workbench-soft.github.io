@@ -1,6 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { ProfileSessions } from './machine-profile-sessions.ts';
 import { ProfileProgress } from './machine-profile-progress.ts';
+import { ProfileErasure } from './machine-profile-erasure.ts';
 import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
@@ -15,6 +16,7 @@ import { CREATION_OBJECT_NAME, CREATION_ORIGIN, ProfileCreationHttp } from './ma
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
   private readonly progress = new ProfileProgress(this.ctx.storage);
+  private readonly erasure = new ProfileErasure(this.ctx.storage, this.sessions);
   private readonly queue = new RoomQueue();
   private readonly custom = new CustomOwnerHttp(this.ctx.storage);
   private readonly community = new CommunityHttp(this.ctx.storage);
@@ -28,6 +30,7 @@ export class MachineProfile extends DurableObject<Env> {
   alarm() {
     if (this.isReservedObject(COMMUNITY_OBJECT_NAME)) return this.community.alarm();
     if (this.isReservedObject(CREATION_OBJECT_NAME)) return this.creation.alarm();
+    return this.queue.run(() => this.erasure.cleanup());
   }
 
   fetch(request: Request) {
