@@ -44,7 +44,8 @@ describe('Paint P25 shared correction room admission', () => {
   it('applies the existing room-wide asset count and byte limits to adjustments', () => {
     const base = room();
     const input = { ...metadata(), layers: [{ layerId: first, stack: correction(true) }] };
-    for (let i = 0; i < 512; i++) base.assets.set(i.toString(16).padStart(64, '0'), { kind: 'rgba', width: 1, height: 1 });
+    for (let i = 0; i < 512; i++)
+      base.assets.set(i.toString(16).padStart(64, '0'), { kind: 'rgba', width: 1, height: 1 });
     expect(() => admitSharedCorrectionDocument(base, input)).toThrow('resource bounds');
     base.assets.clear();
     for (let i = 0; i < 16; i++)
