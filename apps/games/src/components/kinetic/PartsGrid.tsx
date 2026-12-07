@@ -1,7 +1,8 @@
 import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kinetic/library-model.ts';
 import { LibraryEntry } from './LibraryEntry.tsx';
-import { PartTile } from './PartTile.tsx';
+import { MissionPartsSummary } from './MissionPartsSummary.tsx';
+import { LibraryTiles } from './LibraryTiles.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
 import { LessonPartsNotice } from './LessonPartsNotice.tsx';
 import { BasicPartsNotice } from './BasicPartsNotice.tsx';
@@ -43,9 +44,16 @@ export function PartsGrid(props: Props) {
   const ordered = collectionOrder(rows, scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;
   const visibleKinds = new Set(visible.map((row) => row.kind));
+  const mission = !sandbox;
+  const entry = <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />;
   return (
     <>
-      <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} />
+      {mission ? (
+        <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={() => {
+          setScope('all');
+          setFilter(defaultLibraryFilter);
+        }} />
+      ) : entry}
       {sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
       )}
@@ -55,6 +63,7 @@ export function PartsGrid(props: Props) {
         hasUnavailable={unavailable > 0}
         hasLesson={!!guided}
         hasBasics={sandbox}
+        compactOptions={mission}
         onFilter={setFilter}
         onScope={setScope}
         repeat={props.repeat}
@@ -73,23 +82,15 @@ export function PartsGrid(props: Props) {
           ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. Available parts first.`
           : collectionEmpty(scope, preferences)}
       </output>
+      {mission && reason && <p class="mission-parts-reason">{reason}</p>}
+      <LibraryTiles
+        rows={ordered} visibleKinds={visibleKinds} compact={mission} selected={selected}
+        favorites={preferences.favorites} canEdit={canEdit} onSelect={remember} onFavorite={favorite}
+      />
       {unavailable > 0 && !filter.showUnavailable && (
         <p class="library-availability-help">{unavailable} parts are not supplied in this mission.</p>
       )}
-      <div class="parts">
-        {ordered.map((row) => (
-          <PartTile
-            key={row.kind}
-            row={row}
-            selected={selected === row.kind}
-            favorite={preferences.favorites.includes(row.kind)}
-            visible={visibleKinds.has(row.kind)}
-            canEdit={canEdit}
-            onSelect={remember}
-            onFavorite={favorite}
-          />
-        ))}
-      </div>
+      {mission && entry}
     </>
   );
 }

@@ -33,6 +33,8 @@ export async function libraryDiscoverySmoke(source: Page) {
     for (const page of [a, b]) {
       await openPanel(page, 'library');
       assert.equal(await page.locator('[data-kind="hamster"]').isDisabled(), true);
+      if ((await page.locator('#library-options').getAttribute('open')) === null)
+        await page.locator('#library-options > summary').click();
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).check();
       await page.locator('[data-kind="hamster"]').waitFor({ state: 'hidden' });
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).uncheck();

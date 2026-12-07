@@ -1,0 +1,69 @@
+.mission-parts-summary {
+  margin: 0 0 10px;
+  padding: 10px;
+  background: #20352f;
+  border: 1px solid #709b83;
+  border-radius: 8px;
+}
+.mission-parts-summary h2 {
+  margin: 0 0 4px;
+  color: #e3f7e8;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.mission-parts-summary output {
+  display: block;
+  color: #c6fbd1;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mission-parts-summary p {
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+.mission-parts-summary button {
+  margin-top: 6px;
+  min-height: 44px;
+  width: 100%;
+}
+.mission-parts .part {
+  width: 100%;
+  border-color: #61768a;
+}
+.mission-parts .part:not(:disabled) [data-stock] {
+  color: #c6fbd1;
+  font-weight: 750;
+}
+.mission-parts .part-info summary {
+  margin-right: 0;
+}
+.mission-parts .part-info .part-favorite {
+  position: static;
+  width: 100%;
+  margin-top: 3px;
+}
+.mission-parts-reason {
+  margin: 4px 0 8px;
+  color: #ffdcaa;
+}
+.mission-parts + .library-availability-help {
+  margin-top: 8px;
+}
+.tools #zoom-reset {
+  border-color: #83b5a0;
+  color: #c6fbd1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@container studio (max-height: 220px) and (width < 600px) {
+  .studio-layout[data-layout='compact'] .tools > #zoom-reset {
+    display: inline-block;
+  }
+}
+@media (forced-colors: active) {
+  .mission-parts-summary,
+  .mission-parts .part,
+  .tools #zoom-reset {
+    border-color: ButtonText;
+  }
+}

@@ -45,10 +45,17 @@ to validate all placement requests. The library keeps its keyed controls
 and local filter state when another player changes the inventory.
 
 The inspector puts placement, selection, movement, rotation and basic edit
-controls first. Connections, precision, simulation inspection, project recovery
-and keyboard shortcuts have native expandable groups. New blank workshops
-start with these groups closed; other rooms retain the full open inspector.
-Save status remains visible, and opening groups never changes the blueprint.
+controls in the first expandable group. All sessions start with only that
+group open. Connections, precision, simulation inspection, project recovery
+and keyboard shortcuts are independently expandable, with visually separated
+headers. Save status remains visible. On normal desktop heights the open
+group scrolls within the inspector so the other section headings stay in view;
+short screens and three or more open groups use natural scrolling.
+Opening groups never changes the blueprint.
+Mission libraries show remaining task stock, illustrated part buttons and
+a placement hint before secondary catalogue options. About retains descriptions
+and favorites; advanced filters and Free workshop remain available. Show all
+task parts resets active filters or collections without editing the mechanism.
 When the scene contains at least two parts, Connect is available next to Parts
 and Inspector unless placement is armed. Click or tap the two compatible parts;
 Cancel returns to selection, including when editing is blocked. Keyboard
@@ -57,6 +64,9 @@ same connection can be created using native selections without the canvas.
 After choosing a source, a check in a circle marks a part that can connect
 directly; a diamond marks a destination requiring a precise port choice.
 The notice explains these symbols and counts the distinct compatible parts.
+The Fit all control closes an overlapping compact sheet and frames the scene
+after the canvas settles. Entering canvas connection mode also reframes an
+offscreen mechanism or a scene previously covered by a compact sheet.
 The clicked source also becomes the inspector selection. Connection validation
 and existing library and inspector controls are unchanged.
 Header invitations, saved-blueprint shortcuts and tutorial Show automatically
