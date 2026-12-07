@@ -21,11 +21,11 @@ export function negotiated(service) {
     },
   };
 }
-export async function initializeV3(service) {
+export async function initializeV3(service, layerOptions = {}) {
   const reserve = reservation();
   const data = await successful(await service.request('/rooms', { method: 'POST', json: reserve }), 201);
   const layerId = secret().slice(0, 32);
-  const doc = document(1, 8, 8, [layer(layerId, data.member.id)]);
+  const doc = document(1, 8, 8, [layer(layerId, data.member.id, null, layerOptions)]);
   doc.getMap(root).set('schema', 1);
   const f = { data, doc, layerId, ownerToken: reserve.token, path: '/rooms/' + reserve.room };
   await successful(
