@@ -20,6 +20,7 @@ import { commitRunControl } from './machine-run-control-commit.ts';
 import { versionedRunControl } from './machine-versioned-run-control.ts';
 import type { RunReceipt } from './machine-run-control-record.ts';
 import { rollbackVictory } from './machine-victory-rollback.ts';
+import { pauseAndPersist } from './machine-checkpoint-recovery.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
@@ -39,11 +40,8 @@ export class MachineRoomSession {
   checkpoint(actor?: string) {
     return this.campaign.checkpoint(this.storage, this.current, this.sim, actor);
   }
-  async pause() {
-    const running = this.sim.running;
-    this.sim.stop();
-    if (running) await this.transition();
-    else await this.checkpoint();
+  pause() {
+    return pauseAndPersist(this);
   }
   private async commit(
     next: RoomRecord,
