@@ -35,7 +35,7 @@ describe('Paint v3 history storage compatibility and limits', () => {
   it('evicts oldest contiguous steps without inventing an inverse beyond the retained boundary', async () => {
     const f = await correctionHistoryFixture();
     for (let i = 0; i < maxCorrectionHistorySteps + 2; i++) {
-      await f.commit((await f.prepare(i % 2 + 1))!.draft);
+      await f.commit((await f.prepare((i % 2) + 1))!.draft);
     }
     const history = (await f.journalPort.history())!;
     expect(history.chains[0]?.steps).toHaveLength(maxCorrectionHistorySteps);
