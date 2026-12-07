@@ -70,5 +70,4 @@ describe('Part library accessible native controls', () => {
     (favorite.props.onClick as () => void)();
     expect(onFavorite).toHaveBeenCalledExactlyOnceWith('ball');
   });
-
 });

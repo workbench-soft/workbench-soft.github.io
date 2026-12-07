@@ -4,7 +4,6 @@ import { placementModel } from './placement-ui.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
 
-
 describe('Native placement controls and error descriptions', () => {
   it('keeps a distinct connection restriction visible alongside an unfinished angle', () => {
     const s = placementState();
