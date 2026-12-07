@@ -71,9 +71,16 @@ describe('Gated community router', () => {
     expect(requests[0].headers.get('Authorization')).toBeNull();
     expect(requests[0].url).toBe(COMMUNITY_ORIGIN + '/submit');
     expect(await (await call('list', {})).json()).toEqual({ listings: [] });
-    const decision = { expectedProfileId: moderator, listingId: value.listingId, decision: 'approved', expectedReports: 0 };
+    const inspect = { expectedProfileId: moderator, listingId: value.listingId };
+    expect((await call('review-read', { ...inspect, expectedProfileId: owner }, owner)).status).toBe(403);
+    const reviewed = await call('review-read', inspect, moderator);
+    expect(await reviewed.json()).toMatchObject({ revision, review: { state: 'pending', reasons: [] } });
+    const decision = { ...inspect, decision: 'approved', expectedReports: 0, expectedState: 'pending' };
+    expect((await call('decide', { ...decision, expectedState: 'flagged' }, moderator)).status).toBe(409);
     expect((await call('decide', decision, moderator)).status).toBe(200);
     expect(await (await call('read', { listingId: value.listingId })).json()).toEqual({ revision });
+    expect((await call('decide', decision, moderator)).status).toBe(409);
+    expect((await call('review-read', inspect, moderator)).status).toBe(404);
     expect((await call('report', { expectedProfileId: owner, listingId: value.listingId, reason: 'other' }, owner)).status).toBe(200);
     expect((await call('decide', decision, moderator)).status).toBe(409);
     expect((await call('read', { listingId: value.listingId })).status).toBe(404);
