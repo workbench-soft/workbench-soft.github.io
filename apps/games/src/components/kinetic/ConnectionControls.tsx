@@ -1,12 +1,15 @@
 import type { ConnectionModel } from '../../kinetic/connection-model.ts';
 import { PortControls, type PortHandlers } from './PortControls.tsx';
+import { CanvasConnectionAction, type CanvasConnectionProps } from './CanvasConnectionAction.tsx';
 
 type Props = { model: ConnectionModel; onAction: () => void };
-type ConnectProps = PortHandlers & { model: ConnectionModel; onAction: (port?: 'set' | 'reset') => void };
+type ConnectProps = PortHandlers &
+  CanvasConnectionProps & { model: ConnectionModel; onAction: (port?: 'set' | 'reset') => void };
 
-export function ConnectAction({ model, onAction, ...ports }: ConnectProps) {
+export function ConnectAction({ model, onAction, canvas, onCanvas, ...ports }: ConnectProps) {
   return (
     <>
+      <CanvasConnectionAction canvas={canvas} onCanvas={onCanvas} />
       <PortControls model={model.ports} {...ports} />
       <button
         id="connect-selected"

@@ -69,11 +69,11 @@ export function inspector(s: EditorState) {
   s.invalidate();
 }
 
-export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
+export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, resumeConnection = false) {
   cancelPointers(s);
   s.tool = next;
   const discarded = armPlacement(s, kind);
-  s.firstLink = '';
+  if (next !== 'link' || !resumeConnection) s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
   updateFeedback(

@@ -7,17 +7,22 @@ import { el } from './dom.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { portHandlers } from './port-authoring-ui.ts';
 import { updateQuickConnection } from './quick-connection-ui.ts';
+import { canvasConnectionModel } from './canvas-connection-model.ts';
+import { openCanvasConnection } from './canvas-connection-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateConnectionControls(s: EditorState) {
   updateQuickConnection(s);
   const model = connectionModel(s, readSaveStatus(s));
-  const key = JSON.stringify(model);
+  const canvas = canvasConnectionModel(s, readSaveStatus(s));
+  const key = JSON.stringify([model, canvas]);
   if (rendered.get(s) === key) return;
   render(
     h(ConnectAction, {
       model,
+      canvas,
+      onCanvas: () => openCanvasConnection(s, canvas),
       ...portHandlers(s),
       onAction: (port) => {
         const current = connectionModel(s, readSaveStatus(s));
