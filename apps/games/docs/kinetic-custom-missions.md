@@ -538,3 +538,10 @@ the profile API and independent PROFILE_ERASURE_ENABLED flags are enabled.
 The new gate defaults to 0 until historical link migration or absence has
 been verified, the user confirmation UI is ready, and release acceptance
 passes. No existing release gate is enabled by this implementation.
+
+The guest profile panel displays a deletion control only when the server
+advertises the capability. It explains irreversible profile removal and
+preservation of shared workshop history, requires a checked confirmation,
+supports cancellation, and announces acceptance without claiming cleanup
+has completed. Keyboard focus enters the confirmation and returns on
+cancellation; after acceptance the profile section remains reachable.

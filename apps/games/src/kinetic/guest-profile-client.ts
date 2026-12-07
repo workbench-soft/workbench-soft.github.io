@@ -6,7 +6,7 @@ const ID = /^[a-f0-9]{32}$/;
 const CODE = /^[a-f0-9]{32}\.[a-f0-9]{64}$/;
 const validId = (value: unknown): value is string => typeof value === 'string' && ID.test(value);
 export const validTransferCode = (value: string) => CODE.test(value.trim());
-export type GuestProfile = { profileId: string; credits: VerifiedCredits };
+export type GuestProfile = { profileId: string; credits: VerifiedCredits; deletionEnabled?: true };
 export type GuestProfileStatus =
   | { kind: 'disabled' | 'signed-out' | 'expired' }
   | { kind: 'active'; profile: GuestProfile };
@@ -36,7 +36,14 @@ export function guestProfileClient(request = fetch) {
       if (data?.disabled === true) return { kind: 'disabled' };
       if (data?.profileId === null) return { kind: 'signed-out' };
       if (!validId(data?.profileId)) throw Error('Invalid profile response.');
-      return { kind: 'active', profile: { profileId: data.profileId, credits: decodeVerifiedCredits(data.credits) } };
+      return {
+        kind: 'active',
+        profile: {
+          profileId: data.profileId,
+          credits: decodeVerifiedCredits(data.credits),
+          ...(data.deletionEnabled === true ? { deletionEnabled: true as const } : {}),
+        },
+      };
     },
     create: async () => {
       await action('create');
@@ -47,6 +54,12 @@ export function guestProfileClient(request = fetch) {
     },
     signOut: async (expectedProfileId?: string) => {
       await action('sign-out', { expectedProfileId });
+    },
+    erase: async (expectedProfileId: string) => {
+      if (!validId(expectedProfileId)) throw Error('Invalid profile identity.');
+      const response = await action('delete', { expectedProfileId, confirm: true });
+      if (response.status !== 202 || (await response.json())?.status !== 'deletion-requested')
+        throw Error('Invalid profile deletion acknowledgement.');
     },
     revokeOthers: async (expectedProfileId: string) => {
       await action('revoke-others', { expectedProfileId });
