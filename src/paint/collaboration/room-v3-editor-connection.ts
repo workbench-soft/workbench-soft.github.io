@@ -6,10 +6,13 @@ import type { RoomV3State } from './room-v3-state';
 import { createV3EditorCommands } from './room-v3-editor-commands';
 import { publishEditorStatus } from './editor-status';
 import { v3EditorStatus } from './room-v3-editor-status';
+import { attachV3EditorPresence } from './room-v3-editor-presence';
+import type { PresenceIdentity } from './presence-types';
 
 export async function connectRoomV3Editor(
   options: Omit<V3SessionOptions, 'publish'> & {
     target: EventTarget;
+    identity?: PresenceIdentity;
     onError: (error: unknown) => void;
     onLeave?: () => void | Promise<void>;
   },
@@ -20,6 +23,7 @@ export async function connectRoomV3Editor(
   await port.prepare?.();
   let lease: SharedEditorV3Lease | undefined, state: RoomV3State | undefined;
   let presentation: ReturnType<typeof publishEditorStatus> | undefined;
+  let presence: ReturnType<typeof attachV3EditorPresence>;
   let session: RoomV3Session;
   let stopped = false;
   const guard = () => {
@@ -32,7 +36,11 @@ export async function connectRoomV3Editor(
       stopped = true;
       const cleanup = session?.close();
       try {
-        lease?.detach();
+        try {
+          presence?.dispose();
+        } finally {
+          lease?.detach();
+        }
       } finally {
         presentation?.dispose();
         try {
@@ -80,6 +88,7 @@ export async function connectRoomV3Editor(
   try {
     await session.connect();
     guard();
+    presence = attachV3EditorPresence(options.target, options.identity, session);
     return { session, leave, member: () => state?.member };
   } catch (error) {
     await leave();

@@ -4,23 +4,32 @@ import { openRoomSocket, type RoomConnection } from './room-session-socket';
 import { roomScheduler } from './room-session-types';
 import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3SessionResources } from './room-v3-session-resources';
+import type { V3SessionState } from './room-v3-session-state';
+import { createV3SessionPresence } from './room-v3-session-presence';
 
 export function createV3SessionTransport(
   options: V3SessionOptions,
   ports: V3SessionResources,
+  state: V3SessionState,
   assertActive: () => void,
   receive: (message: ServerMessage, assertConnection: () => void) => Promise<void>,
   failed: (error: unknown) => void,
 ) {
   let generation = 0;
   let socket: RoomConnection | undefined;
+  let ready = false;
+  const presence = createV3SessionPresence(state, () => (ready ? socket : undefined), failed);
   function disconnect() {
     generation++;
+    ready = false;
     socket?.close();
     socket = undefined;
+    presence.clearRemote();
   }
   return {
     disconnect,
+    awareness: presence.awareness,
+    dispose: presence.dispose,
     async connect() {
       disconnect();
       const captured = generation;
@@ -39,7 +48,17 @@ export function createV3SessionTransport(
         message: async (message) => {
           assertConnection();
           if (message.type === 'access-denied') throw new SharedRoomFailure('access');
+          if (message.type === 'presence' || message.type === 'leave') {
+            presence.receive(message);
+            return;
+          }
           await receive(message, assertConnection);
+          assertConnection();
+          if (message.type === 'state') {
+            presence.replace(state.current().state.participants);
+            ready = true;
+            presence.republish();
+          }
         },
         failed(error, code) {
           if (captured !== generation) return;
