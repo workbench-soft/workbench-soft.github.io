@@ -20,7 +20,7 @@ describe('W02 catalog metadata contract', () => {
       expect(contract.kind).toBe(kind);
       expect(contract.displayName.length).toBeGreaterThan(0);
       expect(contract.localizationKey).toBe('kinetic.part.' + kind);
-      expect(entry.body.getType(), kind).toBe(contract.bodyType);
+      expect({ kind, bodyType: entry.body.getType() }).toEqual({ kind, bodyType: contract.bodyType });
       expect(fixture.getType()).toBe(contract.geometry.shape === 'box' ? 'polygon' : 'circle');
       expect(fixture.isSensor()).toBe(contract.sensor);
       expect(fixture.getDensity()).toBe(contract.material.density);
