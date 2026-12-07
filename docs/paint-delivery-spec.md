@@ -359,6 +359,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+- P25.3/P25.7/P25.10 (2026-12-07): require each Worker scope density total to agree with the reported covered pixel count within a documented floating-point summation tolerance. Require clipping to be bounded by coverage and all-channel clipping to be a subset of any-channel clipping. Reject inconsistent replies using the existing fallback; verify empty and feathered inputs without changing scope mathematics.
+
 - P25.8 (2026-12-07): when a preview or scope job falls back to the CPU, select the latest pending request immediately before starting synchronous rendering. Skip superseded work without dropping the final request or changing the active Worker contract. Test calculation counts, unavailable Worker and disposal; measure actual performance separately.
 
 - P04.3/P25.8/P25.10 (2026-12-07): validate the current preview/scope Worker response envelope and result dimensions before publication. Reject invalid active replies, retire the Worker and use the existing bounded CPU fallback; ignore obsolete request IDs and retired callbacks. Verify valid and malformed replies, coalescing and disposal with focused tests. This is a boundary-hardening slice, not full P25 acceptance.
