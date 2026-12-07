@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RunTimebase, TICK_DEMAND } from './machine-run-timebase.ts';
+import { RunTimebase, TICK_DEMAND, OVERLOAD_CALLBACKS } from './machine-run-timebase.ts';
 import { MAX_RUN_TICKS, RUN_BUDGET_MS } from './machine-checkpoint.ts';
 
 describe('Fixed-step speed scheduling', () => {
@@ -58,7 +58,7 @@ describe('Fixed-step speed scheduling', () => {
   it('pauses only sustained overload and retains all bounded debt for resumption', () => {
     const clock = new RunTimebase();
     clock.accrue(1000);
-    for (let i = 0; i < 14; i++) expect(clock.isOverloaded()).toBe(false);
+    for (let i = 0; i < OVERLOAD_CALLBACKS - 1; i++) expect(clock.isOverloaded()).toBe(false);
     expect(clock.isOverloaded()).toBe(true);
     clock.resumed();
     expect(clock.isOverloaded()).toBe(false);
