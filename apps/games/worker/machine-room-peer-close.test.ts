@@ -9,8 +9,7 @@ afterEach(() => vi.useRealTimers());
 async function workshop() {
   const room = await publicationRoom(runDesign, -1);
   const failure = vi.fn<() => void>();
-  const close = (ws: WebSocket) =>
-    closeRoomPeer(room.session, room.peers, room.queue, ws, room.sendState, failure);
+  const close = (ws: WebSocket) => closeRoomPeer(room.session, room.peers, room.queue, ws, room.sendState, failure);
   const join = (participantId: string, role: 'editor' | 'viewer' = 'editor') => {
     const ws = room.socket();
     room.peers.accept(ws, { participantId, role });
