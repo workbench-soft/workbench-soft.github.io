@@ -1,9 +1,10 @@
-import { Color, DirectionalLight, HemisphereLight, OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import { OrthographicCamera, Scene, WebGLRenderer } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
 import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality, type RenderTier } from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
+import { lightWorkshop } from './gpu-lighting.ts';
 import type { GridHelper } from 'three';
 
 export class WorkshopScene {
@@ -39,15 +40,7 @@ export class WorkshopScene {
       onLoss();
     });
     parent.prepend(this.canvas);
-    this.scene.background = new Color('#132433');
-    this.scene.add(new HemisphereLight('#e0efff', '#405063', 2.1));
-    const key = new DirectionalLight('#fff0d3', 2.4);
-    key.position.set(-350, 500, 900);
-    this.scene.add(key);
-    const rim = new DirectionalLight('#78bbff', 1.6);
-    rim.position.set(500, -300, 200);
-    this.scene.add(rim);
-
+    lightWorkshop(this.scene);
     this.scene.add(this.grid);
   }
 
