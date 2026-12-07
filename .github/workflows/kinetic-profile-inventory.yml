@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'apps/games/scripts/kinetic-profile-inventory*.ts'
+      - 'apps/games/scripts/kinetic-profile-history*.ts'
       - '.github/workflows/kinetic-profile-inventory.yml'
   workflow_dispatch:
 
@@ -20,7 +21,7 @@ jobs:
   inventory:
     if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -28,7 +29,7 @@ jobs:
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           working_directory: apps/games
-      - name: Count existing profile objects without exposing identifiers
+      - name: Audit profile inventory and historical gates without exposing identifiers
         working-directory: apps/games
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
