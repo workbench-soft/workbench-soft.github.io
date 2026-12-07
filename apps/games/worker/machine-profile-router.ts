@@ -8,6 +8,7 @@ import {
 } from './machine-profile-credential.ts';
 import { readPrivateBody } from './machine-private-body.ts';
 import { signedOut } from './machine-profile-http.ts';
+import { admitProfileCreation } from './machine-profile-creation-router.ts';
 
 const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others']);
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
@@ -20,7 +21,7 @@ export function disabledProfileResponse(request: Request) {
   return new Response('Not found', { status: 404, headers });
 }
 
-export async function routeProfile(request: Request, binding: DurableObjectNamespace) {
+export async function routeProfile(request: Request, binding: DurableObjectNamespace, admissionSecret?: string) {
   const url = new URL(request.url);
   const action = url.pathname.slice(PROFILE_PATH.length + 1);
   if (!url.pathname.startsWith(PROFILE_PATH + '/') || !actions.has(action))
@@ -32,8 +33,15 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
   let body: string | undefined;
   if (action === 'create' || action === 'redeem') {
     if (cookie !== undefined) return new Response('Sign out before switching profiles', { status: 409, headers });
-    if (action === 'create') profileId = newProfileId();
-    else {
+    if (action === 'create') {
+      const admitted = await admitProfileCreation(request, binding, admissionSecret);
+      if (admitted !== 204)
+        return new Response(admitted === 429 ? 'Profile creation limit reached. Try again later.' : 'Profile creation unavailable.', {
+          status: admitted,
+          headers: { ...headers, ...(admitted === 429 ? { 'Retry-After': '3600' } : {}) },
+        });
+      profileId = newProfileId();
+    } else {
       const code = parseProfileCredential((await readPrivateBody(request)).code);
       if (!code) return new Response('Invalid transfer code', { status: 403, headers });
       profileId = code.profileId;
