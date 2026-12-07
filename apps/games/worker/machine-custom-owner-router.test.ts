@@ -33,16 +33,24 @@ describe('Custom publication owner routing', () => {
     expect(customOwnerEnabled({ PROFILE_API_ENABLED: '1', CUSTOM_PUBLICATION_ENABLED: '1' })).toBe(true);
     expect((await routeCustomOwner(request(), binding, false)).status).toBe(404);
     expect((await routeCustomOwner(request('custom-read', 'https://foreign.test'), binding, true)).status).toBe(403);
-    expect((await routeCustomOwner(request('custom-read', origin, cookie + '; ' + cookie), binding, true)).status).toBe(403);
+    expect((await routeCustomOwner(request('custom-read', origin, cookie + '; ' + cookie), binding, true)).status).toBe(
+      403,
+    );
     expect((await routeCustomOwner(request(id + '/custom-read'), binding, true)).status).toBe(404);
     expect(requests).toHaveLength(0);
-    const response = await routeCustomOwner(request('custom-read', origin, 'other=secret; ' + cookie), binding, true);
+    const incoming = request('custom-read', origin, 'other=secret; ' + cookie);
+    incoming.headers.set('X-Untrusted', 'ignored');
+    incoming.headers.set('X-Profile-Id', 'spoofed');
+    const response = await routeCustomOwner(incoming, binding, true);
     expect(await response.json()).toEqual({ name: id });
     const forwarded = requests[0];
     expect(new URL(forwarded.url).pathname).toBe(PROFILE_PATH + '/' + id + '/custom-read');
     expect(new URL(forwarded.url).search).toBe('');
     expect(forwarded.headers.get('Cookie')).toBe(cookie);
-    expect(forwarded.headers.get('Authorization')).toBeNull();
+    expect([...forwarded.headers.keys()]).toEqual(['content-type', 'cookie', 'origin']);
+    expect(forwarded.headers.get('Origin')).toBe(origin);
+    expect(forwarded.headers.get('Content-Type')).toBe('application/json');
+    expect(forwarded.method).toBe('POST');
     expect(await forwarded.text()).toBe(body);
   });
 });
