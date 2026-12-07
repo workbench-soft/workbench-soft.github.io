@@ -4,6 +4,8 @@ import type { Page, WebSocket } from 'playwright';
 
 export const connected = (page: Page) =>
   page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+export const waitForPhase = (page: Page, phase: 'RUNNING' | 'PAUSED' | 'EDIT') =>
+  page.waitForFunction((expected) => document.getElementById('mode')?.textContent === expected, phase);
 export const pressure = (page: Page, value: number) =>
   page.waitForFunction(
     (text) => (' ' + document.getElementById('signal-state')?.textContent).includes(' ' + text),

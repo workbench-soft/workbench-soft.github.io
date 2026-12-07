@@ -9,6 +9,7 @@ import {
   pressure,
   switchTo,
   until,
+  waitForPhase,
   watchPositions,
 } from './kinetic-smoke-helpers.ts';
 import { pneumaticScreenshots } from './kinetic-smoke-screenshots.ts';
@@ -57,31 +58,35 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
     await selectPart(a, source);
     await selectPart(b, piston);
     await a.locator('#play').click();
-    await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+    await Promise.all([waitForPhase(a, 'RUNNING'), waitForPhase(b, 'RUNNING')]);
     await pressure(b, 0);
     await switchTo(a, true);
     await pressure(b, 120);
     await until(() => (positions.get(piston) ?? 0) > 585, 'The powered piston extends through authoritative frames');
     await a.locator('#pause').click();
-    await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
+    await Promise.all([waitForPhase(a, 'PAUSED'), waitForPhase(b, 'PAUSED')]);
     await pneumaticScreenshots(a, b, piston);
     positions.clear();
     await b.reload();
     await connected(b);
+    await waitForPhase(b, 'PAUSED');
     await selectPart(b, piston);
     await pressure(b, 120);
     await until(() => (positions.get(piston) ?? 0) > 585, 'Fresh viewer state restores the extended piston');
     await a.reload();
     await connected(a);
+    await waitForPhase(a, 'PAUSED');
     await selectPart(a, source);
     assert.equal(await a.locator('#part-setting').inputValue(), '1');
     assert.match((await a.locator('#hose-count').textContent()) ?? '', /^2 \/ /);
     await a.locator('#play').click();
+    await Promise.all([waitForPhase(a, 'RUNNING'), waitForPhase(b, 'RUNNING')]);
+    await pressure(b, 120);
     await switchTo(a, false);
     await pressure(b, 0);
     await until(() => (positions.get(piston) ?? Infinity) < 445, 'Venting lets the piston spring return');
     await a.locator('#reset').click();
-    await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await Promise.all([waitForPhase(a, 'EDIT'), waitForPhase(b, 'EDIT')]);
     assert.equal(await a.locator('#part-setting').inputValue(), '0');
     await until(() => positions.get(piston) === 440, 'Reset restores the original piston position');
     assert.match((await b.locator('#hose-count').textContent()) ?? '', /^2 \/ /);

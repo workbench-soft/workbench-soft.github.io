@@ -58,6 +58,15 @@ authoritative and deterministically replayed by the server.
 See [W04 troubleshooting](kinetic-w04-troubleshooting.md) for pressure,
 valve and stalled-piston guidance.
 
+## Browser recovery acceptance
+
+The pneumatic smoke scenario verifies the owner and viewer agree on Run,
+Pause and Edit. After reloading both pages, it requires the restored paused
+phase and extended piston, then waits for both clients to confirm Run and
+120 kPa before switching OFF. The viewer must observe zero pressure and the
+authoritative piston returning before Reset. This sequence does not replace
+physical-device or independent W04 acceptance.
+
 ## Краткое руководство
 
 Соедините компрессор → клапан → поршень шлангами, а выключатель → клапан
