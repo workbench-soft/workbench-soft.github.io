@@ -57,7 +57,12 @@ export function PanelSeparator({ id, model, actions }: Props) {
 
 export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
   return (
-    <nav id="panel-controls" class="panel-controls" aria-label="Workshop panels and edit history">
+    <nav
+      id="panel-controls"
+      class="panel-controls"
+      data-narrow={model.canvasWidth <= 380}
+      aria-label="Workshop panels and edit history"
+    >
       <HistoryMount />
       {(['library', 'inspector'] as const).map((id) => (
         <button

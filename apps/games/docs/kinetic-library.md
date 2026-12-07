@@ -33,7 +33,9 @@ rail. These shortcuts choose a part for normal placement; they do not add
 anything automatically. The Ramp shortcut previews a suitable position below
 the ball when visible; Place or Enter confirms that position. Click or tap
 elsewhere for manual placement. A changed draft or hidden suggestion restores
-ordinary centre placement. They disappear after the initial two-part build.
+ordinary centre placement. At canvas widths up to 380 CSS px, the rail
+shares its space between history, panels and the active shortcut without
+clipping the translated labels or reducing the 44 px targets. They disappear after the initial two-part build.
 Keyboard activation of a library tile moves focus to the canvas so Enter
 can place the selected type without traversing the full catalogue.
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: keep all first-build rail buttons visible and touchable at 320 px,
+  including translated placement labels and narrow resized desktop canvases.
+
 - Kinetic: suggest a visible downhill ramp beneath the first ball, so a new
   mechanism can run without moving the ball first.
 
