@@ -1,12 +1,12 @@
 import * as Y from 'yjs';
 import { limits, type Update } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
-import { decodeRoomBytes } from './room-bytes';
+import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
 import { readDocumentV3 } from './document-v3-read';
 import { validateDocumentV2Transition } from './document-v2-transition';
 import { prepareDocumentV3Projection, type CorrectionProjection } from './document-v3-projection';
 import { readRoomV3State, type RoomV3Identity, type RoomV3State } from './room-v3-state';
-import { roomKeys, roomObject, roomUuid } from './room-load-values';
+import { roomKeys, roomObject, roomUuid, serverMember } from './room-load-values';
 import type { ReadDocumentV2Asset } from './document-v2-replay';
 import type { DocumentV2AssetRef } from './document-v2-types';
 
@@ -42,9 +42,17 @@ export function createRoomV3Receiver(options: {
         if (encoded.length !== previous.length || encoded.some((byte, i) => byte !== previous[i]))
           throw new SharedRoomFailure('operation');
       }
-      await options.ensureAssets(snapshot, owner.signal);
+      const assets = new Map<string, DocumentV2AssetRef>();
+      for (const [digest, ref] of snapshot.assets) {
+        const previous = accepted?.projection.snapshot.assets.get(digest);
+        if (previous && (previous.kind !== ref.kind || previous.width !== ref.width || previous.height !== ref.height))
+          throw new SharedRoomFailure('operation');
+        if (!previous) assets.set(digest, ref);
+      }
+      await options.ensureAssets({ assets }, owner.signal);
       const projection = await prepareDocumentV3Projection(snapshot, options.readAsset, owner.signal, accepted?.projection);
       owner.signal.throwIfAborted();
+      state = { ...state, update: encodeRoomBytes(encoded) };
       options.publish(projection, state);
       owner.signal.throwIfAborted();
       accepted?.doc.destroy();
@@ -66,6 +74,7 @@ export function createRoomV3Receiver(options: {
       if (!accepted || message.v !== 1 || message.type !== 'update' || message.durable !== true ||
         typeof message.id !== 'string' || !roomUuid.test(message.id) || message.epoch !== identity.epoch ||
         message.revision !== accepted.state.revision + 1) throw new SharedRoomFailure('operation');
+      serverMember(accepted.state.member);
       await admit({ ...accepted.state, revision: raw.revision, update: raw.update },
         decodeRoomBytes(raw.update, limits.documentBytes), true);
     }),
