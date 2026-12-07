@@ -9,8 +9,7 @@ type Reservation = { source: string; at: number };
 
 function decode(value: unknown): Reservation[] {
   if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > CREATION_GLOBAL_LIMIT)
-    throw Error('Invalid profile creation ledger.');
+  if (!Array.isArray(value) || value.length > CREATION_GLOBAL_LIMIT) throw Error('Invalid profile creation ledger.');
   const result: Reservation[] = [];
   for (const item of value) {
     if (

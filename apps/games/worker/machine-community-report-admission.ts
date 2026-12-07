@@ -40,7 +40,10 @@ export function admitCommunityReport(value: unknown, actor: string, now: number)
   // Fail closed during a backwards clock jump rather than resetting quotas.
   if ((records.at(-1)?.at ?? 0) > now) return;
   const active = records.filter((entry) => now - entry.at < REPORT_WINDOW_MS);
-  if (active.length >= REPORT_GLOBAL_LIMIT || active.filter((entry) => entry.actor === actor).length >= REPORT_PROFILE_LIMIT)
+  if (
+    active.length >= REPORT_GLOBAL_LIMIT ||
+    active.filter((entry) => entry.actor === actor).length >= REPORT_PROFILE_LIMIT
+  )
     return;
   return [...active, { actor, at: now }];
 }

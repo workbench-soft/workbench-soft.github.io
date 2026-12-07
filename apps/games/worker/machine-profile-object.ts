@@ -34,7 +34,8 @@ export class MachineProfile extends DurableObject<Env> {
     const url = new URL(request.url);
     const env = this.env as Env & CommunityEnv & { PROFILES: DurableObjectNamespace };
     if (this.isReservedObject(COMMUNITY_OBJECT_NAME)) return this.community.respond(request, env);
-    if (this.isReservedObject(CREATION_OBJECT_NAME)) return this.creation.respond(request, env.PROFILE_API_ENABLED === '1');
+    if (this.isReservedObject(CREATION_OBJECT_NAME))
+      return this.creation.respond(request, env.PROFILE_API_ENABLED === '1');
     if (url.origin === COMMUNITY_ORIGIN || url.origin === CREATION_ORIGIN) return ownerError(404, 'Not found');
     if (url.origin === PROFILE_INTERNAL_ORIGIN) {
       if (url.pathname === CUSTOM_SHARE_INTERNAL_PATH)

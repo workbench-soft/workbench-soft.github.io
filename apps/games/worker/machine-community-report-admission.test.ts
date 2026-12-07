@@ -42,7 +42,10 @@ describe('Community report admission ledger', () => {
       [...entries, entries[0]],
       [{ actor, at: -1 }],
       [{ actor, at: 1, profileId: 'secret' }],
-      [{ actor, at: 2 }, { actor, at: 1 }],
+      [
+        { actor, at: 2 },
+        { actor, at: 1 },
+      ],
     ])
       expect(() => admitCommunityReport(malformed, actor, now)).toThrow('Invalid community report admission record');
   });

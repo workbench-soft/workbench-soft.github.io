@@ -1,6 +1,9 @@
 import { COMMUNITY_TERMINAL_RETENTION_MS, isTerminalCommunityState } from '../src/shared/machine-community-rules.ts';
 import { COMMUNITY_INDEX, communityRevisionKey, type CommunityRecord } from './machine-community-record.ts';
-import { COMMUNITY_REPORT_ADMISSION_KEY, expireCommunityReportAdmission } from './machine-community-report-admission.ts';
+import {
+  COMMUNITY_REPORT_ADMISSION_KEY,
+  expireCommunityReportAdmission,
+} from './machine-community-report-admission.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 export type CommunityBackend = RoomStorage & {
