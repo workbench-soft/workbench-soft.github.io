@@ -19,7 +19,10 @@ export function roomInfo(room: PaintRoom, member: MemberRecord, status = 200) {
     { status },
   );
 }
-export function roomState(room: PaintRoom, member: MemberRecord): State | (Omit<State, 'documentVersion'> & { documentVersion: 3 }) {
+export function roomState(
+  room: PaintRoom,
+  member: MemberRecord,
+): State | (Omit<State, 'documentVersion'> & { documentVersion: 3 }) {
   const record = room.required();
   return {
     v: 1,
