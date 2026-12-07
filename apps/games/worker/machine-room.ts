@@ -37,9 +37,9 @@ export class MachineRoom extends DurableObject<Env> {
   }
   async fetch(request: Request): Promise<Response> {
     const send = (ws: WebSocket) => this.sendState(ws);
-    return this.queue.run(() =>
-      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session, this.env),
-    );
+    const { members, peers, session, env } = this;
+    const { storage, id } = this.ctx;
+    return this.queue.run(() => fetchMachineRoom(request, members, peers, storage, send, session, env, id.toString()));
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer): Promise<void> {

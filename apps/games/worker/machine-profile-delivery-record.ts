@@ -2,6 +2,7 @@ import { isCommandId } from '../src/shared/machine-edit-envelope.ts';
 import { validProfileId } from './machine-profile-credential.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { creditKey } from './machine-personal-credit.ts';
+import type { ProfileRoomRegistration } from './machine-profile-room-index.ts';
 
 export const PROFILE_DELIVERY_KEY = 'room-profile-delivery-v1';
 const LIMIT = 64;
@@ -71,16 +72,24 @@ export async function profileCreditWrites(storage: RoomStorage, credits: Record<
   return { [PROFILE_DELIVERY_KEY]: next };
 }
 
-export async function linkProfile(storage: RoomStorage, actor: string, profileId: string) {
+export async function linkProfile(
+  storage: RoomStorage,
+  actor: string,
+  profileId: string,
+  register?: () => Promise<ProfileRoomRegistration>,
+) {
   if (!isCommandId(actor) || !validProfileId(profileId)) throw Error('Invalid profile link');
   const entries = await readProfileDeliveries(storage);
   const existing = entries.find((entry) => entry.actor === actor);
+  if (existing && existing.profileId !== profileId) return 'conflict' as const;
+  if (!existing && entries.length >= LIMIT) return 'full' as const;
+  const registration = await register?.();
+  if (registration === 'denied') return 'registration-denied' as const;
+  if (registration === 'full') return 'registration-full' as const;
   if (existing) {
-    if (existing.profileId !== profileId) return 'conflict' as const;
     if (pendingDelivery(existing)) await scheduleProfileDelivery(storage, Date.now() + 1000);
     return 'linked' as const;
   }
-  if (entries.length >= LIMIT) return 'full' as const;
   const entry = { actor, profileId, linkId: crypto.randomUUID(), generation: 1, delivered: 0, attempts: 0, retryAt: 0 };
   await scheduleProfileDelivery(storage, Date.now() + 1000);
   await storage.put({ [PROFILE_DELIVERY_KEY]: [...entries, entry] });

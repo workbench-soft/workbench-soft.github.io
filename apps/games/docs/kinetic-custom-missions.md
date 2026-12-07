@@ -497,3 +497,19 @@ not expose this route. Distributed room discovery, migration of historical
 links, and resumable profile-driven orchestration are still required before
 exposing deletion; orchestration must not hold the profile mutation queue
 while waiting for a room. Existing release flags remain disabled.
+
+### Durable workshop discovery (internal)
+
+New and explicitly renewed workshop links first register the authoritative
+room Durable Object ID in the authenticated profile's private index. The
+profile queue serializes that registration with revocation; the room queue
+serializes the later local association commit. A failed registration leaves
+no new room link. An interrupted room write can leave a harmless extra target
+for eventual erasure; repeated registration is idempotent. The index holds
+at most 256 distinct workshop targets and fails closed at capacity, without
+silent eviction. It is never exposed in the browser. Unlink still preserves
+local and profile progress; registered targets are conservatively retained
+until distributed cleanup is wired. Already dormant, pre-index room links
+cannot be discovered from this index alone; historical migration, index
+retirement and lock-safe deletion orchestration remain release prerequisites.
+No feature flags have changed.

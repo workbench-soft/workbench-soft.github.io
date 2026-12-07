@@ -4,6 +4,7 @@ import type { ProfileSessions } from './machine-profile-sessions.ts';
 import type { ProfileProgress } from './machine-profile-progress.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
+import { PROFILE_ROOM_REGISTER_PATH, registerProfileRoomResponse } from './machine-profile-room-index.ts';
 
 export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
 
@@ -16,6 +17,7 @@ export async function internalProfileResponse(
 ) {
   const url = new URL(request.url);
   if (url.origin !== PROFILE_INTERNAL_ORIGIN || request.method !== 'POST') return new Response(null, { status: 403 });
+  if (url.pathname === PROFILE_ROOM_REGISTER_PATH) return registerProfileRoomResponse(request, storage, sessions);
   if (url.pathname === '/authorize') {
     const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
     return new Response(null, { status: (await sessions.authenticate(token)) ? 204 : 403 });

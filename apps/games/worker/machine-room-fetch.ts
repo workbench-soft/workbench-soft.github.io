@@ -22,12 +22,13 @@ export async function fetchMachineRoom(
   sendState: (ws: WebSocket) => void,
   session: MachineRoomSession,
   env?: Env,
+  roomId?: string,
 ): Promise<Response> {
   const url = new URL(request.url);
   if (url.origin === 'https://kinetic-room.internal') return eraseRoomProfile(request, storage, env);
   const path = url.pathname;
   if (path.endsWith('/profile-link') || path.endsWith('/profile-unlink'))
-    return env ? linkRoomProfile(request, members, storage, env) : new Response('Not found', { status: 404 });
+    return env ? linkRoomProfile(request, members, storage, env, roomId) : new Response('Not found', { status: 404 });
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
     if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
