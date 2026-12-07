@@ -63,7 +63,9 @@ describe('Private mission draft close request', () => {
   });
 
   it('requests closure without publishing', () => {
-    expect(document.querySelector('.campaign-actions > button:last-of-type')?.textContent).toMatch(/^\s*Close draft\s*$/);
+    expect(document.querySelector('.campaign-actions > button:last-of-type')?.textContent).toMatch(
+      /^\s*Close draft\s*$/,
+    );
     expect(onClose).toHaveBeenCalledOnce();
   });
 

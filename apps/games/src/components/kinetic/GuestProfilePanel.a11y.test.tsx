@@ -20,7 +20,9 @@ describe('Guest workshop link confirmation', () => {
     });
     document.querySelector<HTMLButtonElement>('details > button:first-of-type')!.click();
     await vi.waitFor(() => {
-      if (!document.querySelector('[aria-label="Confirm workshop link"]')) throw new Error('Missing link confirmation');
+      if (!document.querySelector('[aria-label="Confirm workshop link"]')) {
+        throw new Error('Missing link confirmation');
+      }
     });
   });
 
@@ -50,13 +52,18 @@ describe('Guest workshop link pending delivery', () => {
     });
     document.querySelector<HTMLButtonElement>('details > button:first-of-type')!.click();
     await vi.waitFor(() => {
-      if (!document.querySelector('[aria-label="Confirm workshop link"] button'))
+      if (!document.querySelector('[aria-label="Confirm workshop link"] button')) {
         throw new Error('Missing link confirmation');
+      }
     });
     document.querySelector<HTMLButtonElement>('[aria-label="Confirm workshop link"] button')!.click();
     await vi.waitFor(() => {
-      if (document.querySelector('details > output:first-of-type')?.textContent !== 'Workshop linked. Credit delivery pending; check again to confirm.')
+      if (
+        document.querySelector('details > output:first-of-type')?.textContent !==
+        'Workshop linked. Credit delivery pending; check again to confirm.'
+      ) {
         throw new Error('Missing pending status');
+      }
     });
   });
 

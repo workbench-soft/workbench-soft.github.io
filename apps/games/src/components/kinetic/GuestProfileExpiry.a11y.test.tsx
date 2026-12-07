@@ -21,8 +21,9 @@ describe('Guest profile expired on refresh', () => {
     state.current = { kind: 'expired' };
     document.querySelector<HTMLButtonElement>('details > button:last-of-type')!.click();
     await vi.waitFor(() => {
-      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Clear expired profile session')
+      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Clear expired profile session') {
         throw new Error('Expired session controls have not loaded');
+      }
     });
   });
 
@@ -31,9 +32,7 @@ describe('Guest profile expired on refresh', () => {
     expect(onProfile).toHaveBeenLastCalledWith(undefined);
     expect(document.body.textContent).not.toContain('Link or check this workshop');
     expect(document.body.textContent).not.toContain('verified profile completions');
-    expect(document.querySelector('details > button:first-of-type')?.textContent).toBe(
-      'Clear expired profile session',
-    );
+    expect(document.querySelector('details > button:first-of-type')?.textContent).toBe('Clear expired profile session');
   });
 
   it('is accessible', async () => {
