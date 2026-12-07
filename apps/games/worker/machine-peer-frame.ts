@@ -1,4 +1,5 @@
-import type { Peer } from './machine-peer-access.ts';
+import { markPeerClosing, type Peer } from './machine-peer-access.ts';
+import { samePublication, type PublishedRoomCursor } from './machine-peer-publication.ts';
 import { acknowledgeFrame, reserveFrame } from './machine-frame-window.ts';
 
 export function isFrame(value: unknown) {
@@ -10,7 +11,8 @@ export function acceptFrameAck(ws: WebSocket, peer: Peer, msg: object) {
     ws.serializeAttachment(peer);
 }
 
-function closePeer(ws: WebSocket, code: number, reason: string) {
+export function closePeer(ws: WebSocket, code: number, reason: string) {
+  markPeerClosing(ws);
   try {
     const peer = ws.deserializeAttachment() as Peer | null;
     if (peer) ws.serializeAttachment({ ...peer, revoked: true });
@@ -24,11 +26,12 @@ function closePeer(ws: WebSocket, code: number, reason: string) {
   }
 }
 
-export function sendPeerMessage(ws: WebSocket, text: string, frame: boolean) {
+export function sendPeerMessage(ws: WebSocket, text: string, frame: boolean, publication?: PublishedRoomCursor) {
   try {
-    if (frame) {
+    if (frame || publication) {
       const peer = ws.deserializeAttachment() as Peer;
-      if (peer.frameWindow) {
+      let changed = false;
+      if (frame && peer.frameWindow) {
         if (!reserveFrame(peer.frameWindow)) {
           console.warn('KINETIC_FRAME_BACKPRESSURE', {
             pendingFrames: peer.frameWindow.sent - peer.frameWindow.acknowledged,
@@ -36,8 +39,13 @@ export function sendPeerMessage(ws: WebSocket, text: string, frame: boolean) {
           closePeer(ws, 1013, 'Frame acknowledgement stalled');
           return;
         }
-        ws.serializeAttachment(peer);
+        changed = true;
       }
+      if (publication && !samePublication(peer.publishedRun, publication)) {
+        peer.publishedRun = publication;
+        changed = true;
+      }
+      if (changed) ws.serializeAttachment(peer);
     }
     ws.send(text);
   } catch {

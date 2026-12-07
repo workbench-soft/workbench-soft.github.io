@@ -122,6 +122,13 @@ The browser acceptance suite covers lost acknowledgements, reload while
 transport capabilities are withheld, exact command replay after capabilities
 return, and conflicting Reset gestures from independent authenticated browsers.
 These checks are required on the relevant build before release acceptance.
+A reconstructed Worker keeps sockets already observing the exact saved idle
+state, but closes stale running or unknown sockets with a restart code. The
+browser reconnects using its existing membership and durable outbox, accepts
+the restored paused position, and never resumes automatically. A visible
+running client also reconnects if accepted physics frames stop for 10 seconds,
+even if transport heartbeat replies continue. Hidden and idle clients do not
+run this stream watchdog.
 
 These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress

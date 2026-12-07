@@ -8,6 +8,7 @@ import { parseInspectionCommand } from '../src/shared/machine-inspection-protoco
 import { consumeInspection } from './machine-peer-inspection.ts';
 import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
 import { HEARTBEAT_VERSION } from '../src/shared/machine-heartbeat.ts';
+import { publishedRoomCursor } from './machine-peer-publication.ts';
 
 export class MachinePeers {
   constructor(private readonly ctx: DurableObjectState) {}
@@ -75,7 +76,7 @@ export class MachinePeers {
 
   send(value: unknown, ws?: WebSocket) {
     if (!ws) this.broadcast(value);
-    else if (activePeer(ws)) sendPeerMessage(ws, JSON.stringify(value), isFrame(value));
+    else if (activePeer(ws)) sendPeerMessage(ws, JSON.stringify(value), isFrame(value), publishedRoomCursor(value));
   }
 
   disconnect(ws: WebSocket) {
@@ -88,7 +89,8 @@ export class MachinePeers {
 
   broadcast(value: unknown, except?: WebSocket) {
     const text = JSON.stringify(value);
-    const frame = isFrame(value);
-    for (const ws of this.sockets()) if (ws !== except) sendPeerMessage(ws, text, frame);
+    const frame = isFrame(value),
+      publication = publishedRoomCursor(value);
+    for (const ws of this.sockets()) if (ws !== except) sendPeerMessage(ws, text, frame, publication);
   }
 }
