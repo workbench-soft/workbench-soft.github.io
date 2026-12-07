@@ -1,6 +1,6 @@
+// Generated from src/paint/engine/native-export-view.ts. Do not edit directly.
 import { validExportSize } from './export-image.js';
 import { bindExportFields } from './export-fields.js';
-
 export function createNativeExportView($, image, job, maxPixels) {
   const dialog = $('exportDialog');
   const confirm = $('exportConfirm');
@@ -10,7 +10,6 @@ export function createNativeExportView($, image, job, maxPixels) {
   const form = $('exportForm');
   const events = new AbortController();
   let nativeToken = null;
-
   function resetNative() {
     nativeToken = null;
     job.cancel();
@@ -50,7 +49,6 @@ export function createNativeExportView($, image, job, maxPixels) {
     else if (result.status === 'error') error.textContent = result.message;
     resetNative();
   };
-
   return {
     isOpen: () => dialog.open,
     open() {
