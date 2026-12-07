@@ -64,3 +64,16 @@ Suspected service quota exhaustion: new standalone live room probes now
 require an explicit manual dispatch with `probe_live` enabled. The historical
 incident query remains read-only. Do not rerun live capacity checks during
 a quota incident; the mandatory Games release gate remains unchanged.
+
+## Static release consistency
+
+Games deployment [47937306856](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47937306856)
+uploaded the compiled Kinetic entry script, but its subsequent HTTP
+acceptance returned 404. The root cause was not established by that log.
+The build now stamps the exact release identity into the entry HTML
+before generating the offline asset manifest, and serves that entry with
+revalidation required. Hashed assets retain immutable caching.
+The production smoke requires the canonical HTML to match the release
+marker and verifies every distinct compiled JavaScript reference.
+It fails on stale HTML, missing or invalid assets; it does not substitute
+a cache-busting URL for the canonical page or bypass transport checks.
