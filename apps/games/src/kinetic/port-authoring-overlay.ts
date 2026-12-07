@@ -2,6 +2,7 @@ import type { EditorState } from './state.ts';
 import { portPreview } from './port-authoring-preview.ts';
 import { portUnavailable } from './port-authoring-availability.ts';
 import { readSaveStatus } from './save-status-state.ts';
+import { paintConnectionTargets } from './connection-target-markers.ts';
 
 export function paintPortPreview(s: EditorState) {
   if (s.drag || !s.firstLink || portUnavailable(s, readSaveStatus(s))) return;
@@ -11,13 +12,8 @@ export function paintPortPreview(s: EditorState) {
     unit = 1 / s.scale;
   g.save();
   g.lineWidth = 2 * unit;
-  g.strokeStyle = '#a9f3ba';
   g.setLineDash([]);
-  for (const point of preview.targets) {
-    g.beginPath();
-    g.arc(point.x, point.y, 10 * unit, 0, Math.PI * 2);
-    g.stroke();
-  }
+  paintConnectionTargets(s);
   g.strokeStyle = '#ffdc9b';
   g.strokeRect(preview.source.x - 7 * unit, preview.source.y - 7 * unit, 14 * unit, 14 * unit);
   if (preview.line) {

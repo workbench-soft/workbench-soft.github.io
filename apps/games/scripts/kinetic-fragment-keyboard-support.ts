@@ -5,10 +5,17 @@ import type { Page } from 'playwright';
 export async function fragmentTab(page: Page, selector: string, backwards = false) {
   const target = page.locator(selector);
   const visited: string[] = [];
-  for (let step = 0; step < 300; step++) {
+  // Each catalogue tile contributes several native focus stops. Bound by the actual DOM, not a fixed 300.
+  const limit = await page.locator('button, a[href], input, select, textarea, summary, [tabindex]').count();
+  for (let step = 0; step <= limit + 2; step++) {
     const focus = await target.evaluate((node) => ({
       reached: node === document.activeElement,
-      id: document.activeElement?.id || document.activeElement?.tagName || 'none',
+      id:
+        document.activeElement?.id ||
+        document.activeElement?.closest('.part-tile')?.querySelector('[data-kind]')?.getAttribute('data-kind') ||
+        document.activeElement?.textContent?.trim().slice(0, 40) ||
+        document.activeElement?.tagName ||
+        'none',
       foreground: document.hasFocus(),
     }));
     if (focus.reached) {

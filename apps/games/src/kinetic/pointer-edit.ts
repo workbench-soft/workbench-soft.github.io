@@ -55,7 +55,11 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
   if (editable && s.placement) place(s, point.x, point.y);
   else if (editable && s.tool === 'link') {
     const item = hit(s, point.x, point.y);
-    if (item) connectPart(s, item.id);
+    if (item) {
+      selectOnly(s, item.id);
+      connectPart(s, item.id);
+      inspector(s);
+    }
   } else {
     const item = hit(s, point.x, point.y);
     if (!item) return editable ? beginMarquee(s, e) : undefined;

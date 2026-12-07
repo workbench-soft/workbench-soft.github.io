@@ -30,7 +30,10 @@ export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], 
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   const count = watches[0].commands.length;
   await point(first);
-  await page.locator('#notice').filter({ hasText: 'Choose the second part' }).waitFor();
+  const notice = page.locator('#notice');
+  await notice.filter({ hasText: 'Choose the second part' }).waitFor();
+  await notice.filter({ hasText: 'Ready to connect: 2' }).waitFor();
+  assert.equal(await page.locator('#part-picker').inputValue(), ids.source, 'The clicked source is selected');
   assert.equal(watches[0].commands.length, count, 'Choosing the first part sends no edit');
   const link = await historyCommit(page, watches, () => point(second), undefined, 'link');
   const actualLinks = link.after.design.links.map((item) => [item.from, item.to, item.type]);
