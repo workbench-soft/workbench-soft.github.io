@@ -35,7 +35,7 @@ it('persists a raster draft before sending and retries the exact bytes after a l
     await session.connect();
     expect(f.requests).toEqual([f.requests[0], f.requests[1], f.requests[1]]);
     expect(f.receipts.size).toBe(2);
-    expect(session.status()).toMatchObject({ phase: 'ready', revision: 3, pending: false, canUndo: false });
+    expect(session.status()).toMatchObject({ phase: 'ready', revision: 3, pending: false, canUndo: true });
     expect(await journal.read()).toBeUndefined();
     expect(await journal.history()).toEqual(history);
     expect((await journal.checkpoint(1))?.revision).toBe(3);
@@ -45,8 +45,11 @@ it('persists a raster draft before sending and retries the exact bytes after a l
     const projection = vi.mocked(f.options.publish).mock.calls.at(-1)![0].document;
     expect(Array.from(projection.layers[0]!.pixels.slice(8, 12))).toEqual([9, 8, 7, 255]);
     await expect(session.raster(input)).rejects.toMatchObject({ code: 'conflict' });
-    expect(await session.undo()).toBe(false);
-    expect(f.requests).toHaveLength(3);
+    expect(await session.undo()).toBe(true);
+    expect(f.requests).toHaveLength(4);
+    expect(Array.from(vi.mocked(f.options.publish).mock.calls.at(-1)![0].document.layers[0]!.pixels.slice(8, 12))).toEqual([
+      128, 128, 128, 128,
+    ]);
   } finally {
     await session.close();
     journal.close();

@@ -12,32 +12,11 @@ import {
   type RasterHistoryChain,
 } from './room-v3-raster-history-types';
 
-const integer = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
-export const emptyRasterHistory = (epoch: number, floor = 0, last: string | null = null): RasterHistory => ({
-  version: 1,
-  epoch,
-  revision: floor,
-  floor,
-  last,
-  chains: [],
-});
+import { readRasterHistoryHeader, rasterHistoryInteger as integer } from './room-v3-raster-history-header';
+export { emptyRasterHistory } from './room-v3-raster-history-header';
 
-export function readRasterHistory(raw: unknown, basis: DocumentV3Snapshot, memberId: string): RasterHistory {
-  if (raw === undefined) return emptyRasterHistory(basis.raster.epoch);
-  if (
-    !correctionFields(raw, ['version', 'epoch', 'revision', 'floor', 'last', 'chains']) ||
-    raw.version !== 1 ||
-    !integer(raw.epoch) ||
-    raw.epoch < 1 ||
-    !integer(raw.revision) ||
-    !integer(raw.floor) ||
-    raw.floor > raw.revision ||
-    (raw.last !== null && !v2Uuid(raw.last)) ||
-    !Array.isArray(raw.chains) ||
-    raw.chains.length > maxRasterHistorySteps
-  )
-    throw new SharedRoomFailure('storage');
-  if (raw.epoch !== basis.raster.epoch) return emptyRasterHistory(basis.raster.epoch);
+export function readRasterHistory(input: unknown, basis: DocumentV3Snapshot, memberId: string): RasterHistory {
+  const raw = readRasterHistoryHeader(input, basis.raster.epoch);
   const operations = new Map(basis.raster.operations.map((op) => [op.id, op]));
   const owned = (id: unknown, layerId?: string) => {
     const op = typeof id === 'string' ? operations.get(id) : undefined;

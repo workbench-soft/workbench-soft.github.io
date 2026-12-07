@@ -6,8 +6,7 @@ import type { RoomV3State } from './room-v3-state';
 import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3SessionResources } from './room-v3-session-resources';
 import { serverMember } from './room-load-values';
-import { readCorrectionHistory } from './room-v3-history-read';
-import { planCorrectionHistory } from './room-v3-history-plan';
+import { planCombinedHistory } from './room-v3-combined-history-plan';
 
 export function createV3SessionState(options: V3SessionOptions, ports: V3SessionResources, assertActive: () => void) {
   const { identity, credential, api, cache, journal } = ports;
@@ -64,11 +63,11 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
     async availability() {
       if (!accepted || accepted.state.member.role === 'viewer') return { canUndo: false, canRedo: false };
       const { snapshot } = accepted.projection;
-      const history = readCorrectionHistory(await journal.history(), snapshot);
-      if (history.revision > accepted.state.revision) return { canUndo: false, canRedo: false };
+      const history = await journal.histories();
+      const revision = accepted.state.revision;
       return {
-        canUndo: !!planCorrectionHistory(history, snapshot, identity.memberId, 'undo'),
-        canRedo: !!planCorrectionHistory(history, snapshot, identity.memberId, 'redo'),
+        canUndo: !!planCombinedHistory(history, snapshot, identity.memberId, revision, 'undo'),
+        canRedo: !!planCombinedHistory(history, snapshot, identity.memberId, revision, 'redo'),
       };
     },
     dispose() {

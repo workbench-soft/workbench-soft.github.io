@@ -28,7 +28,7 @@ function trim(history: CorrectionHistory) {
   }
 }
 
-export function advanceCorrectionHistory(raw: unknown, admission: Admission, mode: CorrectionHistoryMode) {
+export function advanceCorrectionHistory(raw: unknown, admission: Admission, mode: CorrectionHistoryMode, floor = 0) {
   const { basis, draft, edit } = admission;
   const history = readCorrectionHistory(raw, basis);
   if (history.revision > draft.commit.expectedRevision) throw new SharedRoomFailure('conflict');
@@ -54,7 +54,7 @@ export function advanceCorrectionHistory(raw: unknown, admission: Admission, mod
     chain.cursor++;
   } else {
     if (mode !== 'undo' && mode !== 'redo') throw new SharedRoomFailure('operation');
-    requireHistoryPlan(history, basis, draft.memberId, mode, edit.key, edit.stack);
+    requireHistoryPlan(history, basis, draft.memberId, mode, edit.key, edit.stack, floor);
     if (!chain) throw new SharedRoomFailure('conflict');
     if (mode === 'undo') chain.steps[--chain.cursor]!.undoneAt = revision;
     else delete chain.steps[chain.cursor++]!.undoneAt;
