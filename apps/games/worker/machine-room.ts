@@ -10,6 +10,7 @@ import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
+import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -65,7 +66,11 @@ export class MachineRoom extends DurableObject<Env> {
     };
   }
   private saveFailed() {
-    this.peers.broadcast({ t: 'notice', message: 'Room save failed. Last saved design retained; try again.' });
+    const message =
+      this.session.sim.recoveryNotice === CHECKPOINT_UNSAVED
+        ? CHECKPOINT_UNSAVED
+        : 'Room save failed. Last saved design retained; try again.';
+    this.peers.broadcast({ t: 'notice', message });
     this.sendState();
   }
 

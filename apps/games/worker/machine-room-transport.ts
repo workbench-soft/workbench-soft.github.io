@@ -6,6 +6,7 @@ import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { generatedAdmissionIssue } from './machine-generated-admission.ts';
+import { CHECKPOINT_RECOVERED } from './machine-checkpoint-recovery.ts';
 
 export async function transportRoom(
   session: MachineRoomSession,
@@ -28,7 +29,7 @@ export async function transportRoom(
   } else if (msg.t === 'reset') {
     await reset({ ...record, rev: record.rev + 1, won: false });
   } else if (msg.t === 'pause') {
-    await session.pause();
+    if (await session.pause()) hooks.broadcast({ t: 'notice', message: CHECKPOINT_RECOVERED });
   } else if (msg.t === 'play') {
     const issue = mechanicalRunIssue(record.design, record.level);
     if (issue) {

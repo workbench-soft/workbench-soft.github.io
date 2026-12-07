@@ -83,6 +83,10 @@ preserve the saved time budget. A restarted room restores the last compatible
 checkpoint in a paused state; movement after that checkpoint may be lost.
 The five-second rollback goal is a target, not a guarantee during storage
 failure or sustained overload.
+If a checkpoint write fails, the simulation pauses and makes one bounded save
+retry. A successful retry keeps the paused position; otherwise the room reports
+that recent movement is not saved. Resume or pause again to retry. Previously
+committed blueprints and completions are retained.
 
 For connection recovery, the editor retries with bounded backoff and resumes
 when connectivity returns. Compatible servers support heartbeat checks while
