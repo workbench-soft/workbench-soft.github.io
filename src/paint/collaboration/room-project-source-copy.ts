@@ -7,6 +7,8 @@ import type { ShareSource } from './share-source-types';
 
 // Capture every value synchronously before hashing can yield to another editor command.
 export function copyRoomSourceV2(source: ShareSource) {
+  if (source.compositionCorrection || source.layers?.some((layer) => layer.colorCorrection))
+    throw new SharedRoomFailure('operation');
   const header = validateDocumentV2Header({ version: 1, width: source.width, height: source.height });
   if (!Array.isArray(source.layers) || !source.layers.length || source.layers.length > layerCapacity(header))
     throw new SharedRoomFailure('limit');

@@ -38,12 +38,12 @@ export function createV3CoordinatorPort(
   return {
     getSnapshot: state.getSnapshot,
     subscribe: state.subscribe,
-    preview: async () => (await engine()).source.preview(),
+    preview: async () => (await engine()).source.preview(3),
     create: (input) =>
       mutate(async () => {
         if (!settings.createRooms || input.consent !== true) throw new SharedRoomFailure('operation');
         const { source } = await prepare();
-        await active.open(await createV3Membership(context, { ...input, source: source.capture(input.previewId) }));
+        await active.open(await createV3Membership(context, { ...input, source: source.capture(input.previewId, 3) }));
       }, 'creating'),
     join: (invitation, identity) =>
       mutate(async () => {

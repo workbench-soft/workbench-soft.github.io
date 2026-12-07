@@ -3,13 +3,8 @@ import type { RoomCredential } from './room-api';
 import type { PresenceIdentity } from './presence-types';
 import type { StoredRoomAsset } from './room-storage-types';
 import type { ShareSource } from './share-source-types';
-import type { LayerColorCorrection } from '../engine/color-correction-layer';
-import type { CorrectionStack } from '../engine/color-correction-stack';
 
-export type V3ShareSource = Omit<ShareSource, 'layers'> & {
-  layers: (ShareSource['layers'][number] & { colorCorrection?: LayerColorCorrection })[];
-  compositionCorrection?: CorrectionStack;
-};
+export type V3ShareSource = ShareSource;
 export type V3Membership = RoomCredential & {
   id: string;
   origin: string;

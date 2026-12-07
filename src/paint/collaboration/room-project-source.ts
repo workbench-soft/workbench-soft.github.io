@@ -10,6 +10,8 @@ import type { StoredRoomAsset } from './room-storage-types';
 import { captureRoomSourceV2 } from './room-project-source-v2';
 
 export async function captureRoomSource(source: ShareSource, roomId: string, documentVersion: 1 | 2 = 1) {
+  if (source.compositionCorrection || source.layers?.some((layer) => layer.colorCorrection))
+    throw new SharedRoomFailure('operation');
   if (documentVersion === 2) return captureRoomSourceV2(source, roomId);
   const header = validateHeader({ version: 1, width: source.width, height: source.height });
   if (!Array.isArray(source.layers) || !source.layers.length || source.layers.length > layerCapacity(header))

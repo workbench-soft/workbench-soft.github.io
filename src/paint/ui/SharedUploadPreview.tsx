@@ -19,13 +19,27 @@ export function SharedUploadPreview({ preview, loading = false }: { preview: Sha
           <dd>{preview.layers}, including hidden layers</dd>
         </div>
         <div>
-          <dt>Artwork size</dt>
+          <dt>Artwork size (estimated)</dt>
           <dd>{sharedBytes(preview.bytes)}</dd>
         </div>
         {Boolean(preview.originals) && (
           <div>
             <dt>Retained original images</dt>
             <dd>{preview.originals}, including off-canvas source pixels</dd>
+          </div>
+        )}
+        {Boolean(preview.adjustments) && (
+          <div>
+            <dt>Editable colour adjustments</dt>
+            <dd>{preview.adjustments}, including disabled adjustments</dd>
+          </div>
+        )}
+        {Boolean(preview.correctionMasks) && (
+          <div>
+            <dt>Selection masks</dt>
+            <dd>
+              {preview.correctionMasks} ({sharedBytes(preview.correctionMaskBytes ?? 0)})
+            </dd>
           </div>
         )}
         {Boolean(preview.textLayers) && (
