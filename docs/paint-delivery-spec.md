@@ -359,6 +359,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+- P25.4/P25.5 (2026-12-07): require coherent coverage-weighted near-neutral cast evidence before proposing global Auto temperature or tint. Neutral or conflicting samples reduce confidence independently on each axis; preserve locked controls and do not report a white-balance adjustment when no unlocked white-balance parameter is proposed. Keep deterministic sampling, manual rendering and existing bounds; validate mixed illumination and masked coverage, with photographic acceptance still separate.
+
 - P25.3/P25.7/P25.10 (2026-12-07): require each Worker scope density total to agree with the reported covered pixel count within a documented floating-point summation tolerance. Require clipping to be bounded by coverage and all-channel clipping to be a subset of any-channel clipping. Reject inconsistent replies using the existing fallback; verify empty and feathered inputs without changing scope mathematics.
 
 - P25.8 (2026-12-07): when a preview or scope job falls back to the CPU, select the latest pending request immediately before starting synchronous rendering. Skip superseded work without dropping the final request or changing the active Worker contract. Test calculation counts, unavailable Worker and disposal; measure actual performance separately.
