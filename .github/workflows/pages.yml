@@ -45,9 +45,9 @@ jobs:
         run: mise run deploy
 
   # Says whether a file of the site changed since the commit of the last green run on main. Only a push asks.
-  # A pull request, a run by hand and the nightly run build everything.
+  # Other checks still enforce source size; their empty affected output runs the full build.
   affected:
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'push')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -60,7 +60,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+        if: github.event_name != 'push'
       - id: affected
+        if: github.event_name == 'push'
         uses: workbench-soft/ci/actions/affected@main
         with:
           since: checks
@@ -68,8 +71,8 @@ jobs:
 
   checks:
     needs: affected
-    # A skipped affected job leaves run empty, so every run but a push with no site change goes on.
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false')
+    # A successful guard is required; non-push checks leave the affected output empty.
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -86,7 +89,7 @@ jobs:
 
   build:
     needs: affected
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'release' && needs.affected.outputs.run != 'false')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     permissions:
       contents: read
