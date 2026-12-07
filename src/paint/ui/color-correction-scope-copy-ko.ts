@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const ko = {
   scopes: '스코프',
   scopeSource: '전체 해상도 이미지가 아닌 sRGB 미리보기 측정값입니다. 밀도는 로그로 표시됩니다.',
+  fullMeasure: '전체 해상도로 측정',
+  fullBack: '실시간 미리보기로 돌아가기',
+  fullSource: '전체 해상도의 sRGB 측정 결과입니다. 밀도는 로그 스케일로 표시됩니다.',
+  fullGuide: '필요할 때 측정합니다. 설정을 변경하거나 실시간 미리보기로 돌아가면 측정이 취소됩니다.',
+  fullMeasuring: '전체 해상도 측정 중…',
+  fullUnavailable: '전체 해상도 측정을 사용할 수 없습니다. 실시간 미리보기로 돌아가 다시 시도하세요.',
+  fullClippingDetected: '전체 해상도 이미지에서 클리핑이 감지되었습니다.',
   scopeView: '스코프 비교',
   histogram: '히스토그램',
   waveform: '파형',

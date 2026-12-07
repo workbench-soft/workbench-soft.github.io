@@ -3,8 +3,8 @@ import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 import type { CorrectionCopy } from './color-correction-copy';
 import type { ScopeCopy } from './color-correction-scope-copy';
 import type { ScopeView } from './color-correction-scope-job';
-import { useCorrectionScopes } from './use-color-correction-scopes';
-import { CorrectionScopeResults } from './CorrectionScopeResults';
+import { fullScopeAvailable, type FullScopeSource } from './color-correction-full-scope-request';
+import { FullScopeMeasurement, LiveScopeMeasurement } from './CorrectionScopeMeasurement';
 
 type Props = {
   source: ColorScopeInput;
@@ -13,19 +13,35 @@ type Props = {
   copy: CorrectionCopy;
   labels: ScopeCopy;
   locale?: string;
+  fullScope?: FullScopeSource;
 };
 
-function ScopeContent({ source, current, comparison, copy, labels, locale }: Props) {
+function ScopeContent({ source, current, comparison, copy, labels, locale, fullScope }: Props) {
   const [side, setSide] = useState<'before' | 'after'>('after');
   const selected = side === 'before' ? comparison : current;
   const view = useMemo(
     () => ({ settings: selected.settings, enabled: selected.enabled }),
     [selected.settings, selected.enabled],
   );
-  const result = useCorrectionScopes(source, view);
+  const [requested, setRequested] = useState<{
+    source: FullScopeSource;
+    view: ScopeView;
+    draft: ScopeView;
+  }>();
+  const available = fullScopeAvailable(fullScope);
+  const request =
+    available &&
+    requested?.source === fullScope &&
+    requested.view === view &&
+    requested.draft.settings === current.settings &&
+    requested.draft.enabled === current.enabled
+      ? requested
+      : undefined;
+  // Retire the intent as well as the result; restoring a capability cannot restart old work.
+  if (requested && !request) setRequested(undefined);
   return (
     <div style={{ display: 'grid', gap: 8, paddingTop: 8 }}>
-      <p className="guide">{labels.scopeSource}</p>
+      <p className="guide">{request ? labels.fullSource : labels.scopeSource}</p>
       <label>
         {labels.scopeView}
         <select
@@ -37,12 +53,21 @@ function ScopeContent({ source, current, comparison, copy, labels, locale }: Pro
           <option value="after">{copy.after}</option>
         </select>
       </label>
-      {result === undefined ? (
-        <p role="status">{labels.measuring}</p>
-      ) : result === null ? (
-        <p role="alert">{labels.unavailable}</p>
+      {available && (
+        <>
+          <p className="guide">{labels.fullGuide}</p>
+          <button
+            type="button"
+            onClick={() => setRequested(request ? undefined : { source: fullScope, view, draft: current })}
+          >
+            {request ? labels.fullBack : labels.fullMeasure}
+          </button>
+        </>
+      )}
+      {request ? (
+        <FullScopeMeasurement source={request.source} view={view} copy={copy} labels={labels} locale={locale} />
       ) : (
-        <CorrectionScopeResults result={result} copy={copy} labels={labels} locale={locale} />
+        <LiveScopeMeasurement source={source} view={view} copy={copy} labels={labels} locale={locale} />
       )}
     </div>
   );

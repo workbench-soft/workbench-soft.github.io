@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const ja = {
   scopes: 'スコープ',
   scopeSource: 'フル解像度ではなく sRGB プレビューの測定値です。密度は対数表示です。',
+  fullMeasure: 'フル解像度で測定',
+  fullBack: 'ライブプレビューに戻る',
+  fullSource: 'フル解像度の sRGB 測定結果です。密度は対数スケールで表示されます。',
+  fullGuide: '必要に応じて測定します。設定の変更やライブプレビューへの復帰で測定を中止します。',
+  fullMeasuring: 'フル解像度を測定中…',
+  fullUnavailable: 'フル解像度で測定できません。ライブプレビューに戻って再試行してください。',
+  fullClippingDetected: 'フル解像度の画像でクリッピングが検出されました。',
   scopeView: 'スコープ比較',
   histogram: 'ヒストグラム',
   waveform: '波形',

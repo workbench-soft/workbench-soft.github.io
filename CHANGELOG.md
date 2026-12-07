@@ -55,6 +55,10 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** prepare the localized, explicit full-resolution
+  scope request UI with cancellation and validated results. The generated
+  editor port still needs integration; existing sessions retain preview scopes.
+
 - **Paint color correction:** add full-size scope target readers for original
   layers, feathered selections and visible compositions, with exact Canvas
   reference tests; panel integration remains open.
