@@ -2,6 +2,7 @@ import { Drawing, isColor, type Action } from '../shared/canvas.ts';
 import {
   DEFAULT_SETTINGS,
   DRAW_TIME_OPTIONS,
+  isDifficulty,
   isLang,
   MAX_CHAT,
   MAX_NAME,
@@ -401,6 +402,7 @@ export class Room {
     if (isLang(next.wordLang)) s.wordLang = next.wordLang;
     if (typeof next.hints === 'boolean') s.hints = next.hints;
     if (typeof next.kids === 'boolean') s.kids = next.kids;
+    if (isDifficulty(next.difficulty)) s.difficulty = next.difficulty;
     if (typeof next.customOnly === 'boolean') s.customOnly = next.customOnly;
     if (typeof next.customWords === 'string') s.customWords = next.customWords.slice(0, 5000);
     if (next.speed === 'fast' || next.speed === 'normal' || next.speed === 'slow') s.speed = next.speed;

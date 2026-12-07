@@ -8,7 +8,7 @@ describe('shapePoints', () => {
   });
 
   it('closes a rectangle on its first corner', () => {
-    expect(shapePoints('rect', 10, 20, 30, 40)).toEqual([10, 20, 30, 20, 30, 40, 10, 40, 10, 20]);
+    expect(shapePoints('rectangle', 10, 20, 30, 40)).toEqual([10, 20, 30, 20, 30, 40, 10, 40, 10, 20]);
   });
 
   it('keeps a circle inside its drag box and closes it', () => {
@@ -26,6 +26,24 @@ describe('shapePoints', () => {
     const p = shapePoints('circle', -50, -50, WIDTH + 50, HEIGHT + 50);
     expect(Math.min(...p)).toBe(0);
     expect(Math.max(...p.filter((_, i) => i % 2 === 0))).toBe(WIDTH);
+  });
+
+  it('draws an arrow with its head at the end', () => {
+    const p = shapePoints('arrow', 100, 300, 500, 300);
+    expect(p.slice(0, 4)).toEqual([100, 300, 500, 300]);
+    expect(p).toHaveLength(10);
+    expect(p[4]).toBeLessThan(500);
+  });
+
+  it('snaps a line to 45 degrees and a box to a square with Shift', () => {
+    const line = shapePoints('line', 0, 0, 100, 90, { snap: true });
+    expect(line[2]).toBe(line[3]);
+    const square = shapePoints('rectangle', 10, 10, 110, 60, { snap: true });
+    expect(square.slice(4, 6)).toEqual([110, 110]);
+  });
+
+  it('draws from the centre with Alt', () => {
+    expect(shapePoints('rectangle', 100, 100, 150, 120, { centre: true }).slice(0, 2)).toEqual([50, 80]);
   });
 
   it('lands in a drawing as one stroke', () => {
