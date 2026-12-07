@@ -43,7 +43,7 @@ describe('Gated community router', () => {
       revision,
       revision: { revisionId },
     } = saved;
-    const catalog = new CommunityHttp(new PublicationMemory());
+    const catalog = new CommunityHttp(new PublicationMemory(), async () => 'active');
     const requests: Request[] = [];
     const binding = {
       idFromName: (name: string) => name,

@@ -416,3 +416,22 @@ The original construction and checkpoints are not changed. Use Edit to
 try the suggested position. No match is not proof of unsolvability. The
 existing cancellation and 30-second job deadline also apply. This is a
 limited geometric search, not a general planner or publication receipt.
+
+### Community profile erasure (internal)
+
+An erased profile's owned listings are made terminal before their snapshots
+are deleted, then removed from the catalog index. Other authors' missions are
+unchanged. Reporter pseudonyms on other listings are replaced by fresh random
+values, retaining only anonymous categorical safety evidence and report counts;
+this does not lift a quarantine or silently approve a mission. The erased
+profile's rolling report quota pseudonym is removed. Interrupted cleanup is
+idempotent and can resume from the durable pending profile record. A read-only
+internal status check runs within the serialized catalog submit/report operation,
+so an earlier authorized request cannot restore erased data after cleanup.
+The status check never enters the profile mutation queue, avoiding a circular
+wait while erasure holds that queue. Only a durable erasure marker authorizes
+the internal catalog purge; cleanup continues even if community feature flags
+are switched off. The profile-local erasure primitive records the pending
+community identity in the same write as revocation and clears it only after
+catalog cleanup is confirmed. This remains internal, not a public deletion
+control. Cross-room nonpending links and end-to-end deletion acceptance remain.

@@ -15,14 +15,20 @@ import { validProfileId } from './machine-profile-credential.ts';
 import { decodeCustomRevision } from './machine-custom-publication-record.ts';
 import type { CustomPublicationStore } from './machine-custom-publication-store.ts';
 import { reportCommunityMission } from './machine-community-report.ts';
+import type { CommunityProfileGuard } from './machine-community-profile-guard.ts';
 
 export class CommunityReview {
-  constructor(private readonly storage: CommunityStorage) {}
+  constructor(
+    private readonly storage: CommunityStorage,
+    private readonly profileGuard?: CommunityProfileGuard,
+  ) {}
 
   // Internal callers must authenticate the owner and supply their own publication store.
   submit(ownerId: string, revisionId: string, publications: Pick<CustomPublicationStore, 'read'>) {
     if (!validProfileId(ownerId) || !isCustomRevisionId(revisionId)) throw Error('Invalid listing request.');
     return this.storage.run(async (records) => {
+      if (this.profileGuard && (await this.profileGuard(ownerId)) !== 'active')
+        throw Error('Profile unavailable.');
       const existing = records.find((r) => r.ownerId === ownerId && r.summary.revisionId === revisionId);
       if (existing) return { listingId: existing.summary.listingId, state: existing.state };
       if (
@@ -70,6 +76,6 @@ export class CommunityReview {
   }
 
   report(reporterId: string, listingId: string, reason: ReportReason, now = Date.now()) {
-    return reportCommunityMission(this.storage, reporterId, listingId, reason, now);
+    return reportCommunityMission(this.storage, reporterId, listingId, reason, now, this.profileGuard);
   }
 }
