@@ -14,7 +14,9 @@ export async function privateUiSmoke(page: Page) {
   await page.getByRole('button', { name: 'New private workshop' }).click();
   await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await connected(page);
+  await openPanel(page, 'library');
   await page.locator('[data-kind="hamster"]').click();
+  await openPanel(page, 'inspector');
   await page.locator('#place-center').click();
   await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });

@@ -15,7 +15,9 @@ export async function autosaveSmoke(page: Page) {
     await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     await panel.getByText('Local recovery copy saved.').waitFor();
+    await openPanel(workshop, 'library');
     await workshop.locator('[data-kind="hamster"]').click();
+    await openPanel(workshop, 'inspector');
     await workshop.locator('#place-center').click();
     await workshop.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
     await panel.getByText(/Revision \d+ · \d+ parts/).waitFor();

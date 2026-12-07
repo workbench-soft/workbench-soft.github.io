@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import type { EditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
 export async function outboxSmoke(page: Page) {
@@ -29,7 +30,9 @@ export async function outboxSmoke(page: Page) {
     url.hash = '';
     await guest.goto(url.href);
     await guest.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+    await openPanel(guest, 'library');
     await guest.locator('[data-kind="hamster"]').click();
+    await openPanel(guest, 'inspector');
     await guest.locator('#place-center').click();
     await guest.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
     await guest.locator('#save-status[data-status="saving"]').waitFor();
