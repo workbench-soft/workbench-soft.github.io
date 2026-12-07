@@ -6,9 +6,11 @@ import type { CorrectionRecipe } from './color-correction-advanced-types.js';
 import { correctLinearRgb } from './color-correction-tone.js';
 import type { CorrectionValues } from './color-correction-schema.js';
 
+type SampleRejection = 'transparent' | 'clipped' | 'non-neutral';
+
 export type WhiteBalanceResult =
   | { ok: true; temperature: number; tint: number; sampleCount: number }
-  | { ok: false; reason: 'outside' | 'transparent' | 'clipped' | 'non-neutral' };
+  | { ok: false; reason: 'outside' | SampleRejection };
 
 function sampleUsable(rgb: Float64Array) {
   const light = luminance(rgb[0], rgb[1], rgb[2]);
@@ -17,14 +19,12 @@ function sampleUsable(rgb: Float64Array) {
   );
 }
 
-type SampleRejection = 'transparent' | 'clipped' | 'non-neutral';
-
 function readSample(
   input: ColorScopeInput,
   pixel: number,
   neutral: CorrectionValues,
   rgb: Float64Array,
-): SampleRejection | undefined {
+): SampleRejection | null {
   if (pixelCoverage(input, pixel) < 0.95) return 'transparent';
   for (let c = 0; c < 3; c++) {
     const value = input.pixels[pixel * 4 + c];
@@ -34,6 +34,7 @@ function readSample(
   correctLinearRgb(rgb, neutral);
   if (!sampleUsable(rgb)) return 'clipped';
   if (Math.max(rgb[0], rgb[1], rgb[2]) / Math.min(rgb[0], rgb[1], rgb[2]) > 1.8) return 'non-neutral';
+  return null;
 }
 
 // The picker works before advanced color stages; it never mutates the recipe.
