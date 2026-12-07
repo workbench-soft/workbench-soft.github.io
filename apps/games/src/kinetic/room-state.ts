@@ -5,7 +5,7 @@ import { updateRecentProjects } from './recent-project-ui.ts';
 import { observeCampaign } from './campaign-notebook.ts';
 import { updateCampaign } from './campaign-ui.ts';
 import { readRunControl } from './run-switch-model.ts';
-import { samePose } from '../shared/machine-edit-base.ts';
+import { restorePartDrag } from './part-drag.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
@@ -31,7 +31,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   s.connected = true;
   updateFeedback('status', 'Connected');
   const oldDrag = s.drag && s.current.get(s.drag.id);
-  const previousPart = oldDrag && s.design.parts.find((p) => p.id === oldDrag.id);
   s.design = msg.design;
   s.running = msg.running;
   s.runControl = readRunControl(msg);
@@ -66,19 +65,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   );
   const group = restoreGroupDrag(s, replaced);
   restoreRotationDrag(s, replaced);
-  if (
-    !group &&
-    s.drag &&
-    oldDrag &&
-    previousPart &&
-    !s.running &&
-    s.design.parts.some((p) => samePose(p, previousPart))
-  ) {
-    s.current.set(oldDrag.id, oldDrag);
-  } else if (!group && s.drag) {
-    s.drag = null;
-    updateFeedback('notice', 'Move cancelled because the shared part or simulation changed.');
-  }
+  if (!group) restorePartDrag(s, oldDrag, replaced);
   updateFeedback('people', msg.count + ' online');
   inspector(s);
 }
