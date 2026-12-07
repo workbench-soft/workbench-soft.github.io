@@ -31,7 +31,7 @@ export async function json(response: Response) {
   return value as Record<string, unknown>;
 }
 
-function cookie(response: Response, name: string) {
+function issuedCookie(response: Response, name: string) {
   const value = response.headers.get('Set-Cookie')?.split(';')[0];
   assert.ok(value?.startsWith(name + '='), 'Expected issued cookie');
   return value!;
@@ -48,7 +48,7 @@ export async function createProfile(): Promise<Profile> {
   status(response, 201, 'Create profile');
   const { profileId } = await json(response);
   assert.ok(typeof profileId === 'string' && /^[a-f0-9]{32}$/.test(profileId), 'Expected profile identity');
-  return { id: profileId, credential: cookie(response, 'kinetic_profile_v1') };
+  return { id: profileId, credential: issuedCookie(response, 'kinetic_profile_v1') };
 }
 
 export async function createWorkshop(): Promise<Workshop> {
@@ -56,7 +56,7 @@ export async function createWorkshop(): Promise<Workshop> {
   status(response, 201, 'Create private workshop');
   const { room } = await json(response);
   assert.ok(typeof room === 'string' && /^[a-f0-9]{24}$/.test(room), 'Expected workshop identity');
-  return { path: roomRoot + room, credential: cookie(response, 'kinetic_member_v1') };
+  return { path: roomRoot + room, credential: issuedCookie(response, 'kinetic_member_v1') };
 }
 
 export async function link(workshop: Workshop, profile: Profile) {
@@ -84,5 +84,5 @@ export async function issueTransfer(profile: Profile) {
 export async function redeemTransfer(code: string) {
   const response = await profilePost('redeem', { code });
   status(response, 201, 'Redeem second device');
-  return cookie(response, 'kinetic_profile_v1');
+  return issuedCookie(response, 'kinetic_profile_v1');
 }
