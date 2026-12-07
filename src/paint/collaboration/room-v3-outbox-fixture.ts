@@ -22,8 +22,13 @@ export async function outboxFixture() {
     return digest;
   });
   const options = {
-    identity, state: f.state(1), target: { kind: 'layer' as const, layerId: v2Layer },
-    correction: f.local, id: v2Id(98), stage, assertCurrent: () => {},
+    identity,
+    state: f.state(1),
+    target: { kind: 'layer' as const, layerId: v2Layer },
+    correction: f.local,
+    id: v2Id(98),
+    stage,
+    assertCurrent: () => {},
   };
   const requests: string[] = [];
   const receipts = new Map<string, { body: string; ack: unknown }>();
@@ -34,8 +39,7 @@ export async function outboxFixture() {
     const body = String(init?.body);
     const commit = JSON.parse(body);
     requests.push(body);
-    if (new Headers(init?.headers).get('X-Paint-Document-Version') !== '3')
-      return new Response(null, { status: 409 });
+    if (new Headers(init?.headers).get('X-Paint-Document-Version') !== '3') return new Response(null, { status: 409 });
     let receipt = receipts.get(commit.id);
     if (receipt && receipt.body !== body) return new Response(null, { status: 409 });
     if (!receipt) {
@@ -44,17 +48,30 @@ export async function outboxFixture() {
       receipt = { body, ack: { v: 1, type: 'ack', id: commit.id, epoch: 1, revision: ++revision, durable: true } };
       receipts.set(commit.id, receipt);
     }
-    if (loseResponse) { loseResponse = false; throw new Error('Response lost'); }
-    return Response.json(badReceipt ? { ...receipt.ack as object, durable: false } : receipt.ack);
+    if (loseResponse) {
+      loseResponse = false;
+      throw new Error('Response lost');
+    }
+    return Response.json(badReceipt ? { ...(receipt.ack as object), durable: false } : receipt.ack);
   });
   return {
-    ...f, identity, credential, stage, options, requests, receipts,
+    ...f,
+    identity,
+    credential,
+    stage,
+    options,
+    requests,
+    receipts,
     journal: () => openRoomV3Journal(identity, name),
     prepare: () => prepareRoomV3Correction(options),
     api: createRoomV3Api({ fetch }),
     uploadAssets: vi.fn(async () => {}),
-    loseResponse: () => { loseResponse = true; },
-    badReceipt: (value: boolean) => { badReceipt = value; },
+    loseResponse: () => {
+      loseResponse = true;
+    },
+    badReceipt: (value: boolean) => {
+      badReceipt = value;
+    },
     revision: () => revision,
   };
 }
