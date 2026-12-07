@@ -9,7 +9,7 @@ class BoundedMemory extends PublicationMemory {
   readonly removals: number[] = [];
   async list(options: { limit: number }) {
     this.scans.push(options.limit);
-    return new Map([...this.entries].sort(([a], [b]) => a.localeCompare(b)).slice(0, options.limit));
+    return new Map([...this.entries].toSorted(([a], [b]) => a.localeCompare(b)).slice(0, options.limit));
   }
   async delete(keys: string[]) {
     this.removals.push(keys.length);
