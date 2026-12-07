@@ -28,7 +28,7 @@ export function ReplayLauncher({
           if (!opening) onOpen(true);
         }}
       >
-        Capture replay
+        {copy.capture}
       </button>
       <button
         id="replay-open"
@@ -38,7 +38,7 @@ export function ReplayLauncher({
           if (!opening) onOpen(false);
         }}
       >
-        Open replay library
+        {copy.library}
       </button>
       <output id="replay-launch-help" lang={feedback.lang}>
         {feedback.text}
