@@ -22,3 +22,34 @@ The regression tests exercise the render ordering, correction of the resulting
 RGBA, disabled records, invalid dimensions and stale-target cancellation. The
 test surface is a controlled compositor fixture; browser blend-mode fidelity,
 real-device timing and production acceptance remain open.
+
+## Portable and recovery metadata contract
+
+A composition adjustment is independent of layer corrections and original
+raster surfaces. Project version 3 is reserved for documents with an explicit
+top-level `compositionCorrection` stack. It uses the existing version-3
+adjustment record schema (one to eight unique stable IDs, ordered recipes and
+enabled flags). The whole-composition target rejects selection masks; feathered
+selection adjustments remain layer-owned.
+
+`encodeCompositionProject` accepts the existing version-1 or version-2
+portable/recovery payload and preserves all layer and raster references. With
+no composition stack it returns that payload unchanged. With a stack it
+validates and clones the recipes so later edits cannot rewrite a saved
+checkpoint. `prepareCompositionProject` validates the version and stack before
+returning the legacy raster payload, independent layer corrections and the
+document stack separately. Existing raster admission remains mandatory.
+Each current, baseline, undo and redo recovery entry can carry its own
+validated stack, including disabled records; no preview images are persisted.
+
+The editor must still capture and restore the stack in every document
+snapshot, clear it on a new document, preserve it through dimensions changes,
+and render it after layer blending during redraw and export. Do not enable
+version-3 saving or opening in the live editor until all those paths honor
+the same stack. The current raster-only reader rejects version 3 rather than
+silently displaying an unadjusted document.
+
+The codec regression tests cover legacy compatibility, JSON and structured
+clone roundtrips, independent layer masks, disabled adjustments, snapshot
+isolation, malformed metadata and the legacy reader's version gate. They
+do not establish a shipped editor save/reopen or history workflow.
