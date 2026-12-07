@@ -4,16 +4,18 @@ import { admitRoomV3Draft, roomV3DraftKey, type RoomV3DraftIdentity } from './ro
 
 import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
+import { createCorrectionCheckpoints } from './room-v3-checkpoints';
 
 // Separate database: legacy room enumeration and recovery cannot accidentally
 // open a new-format correction draft. A single pending request per identity
 // blocks competing writers across tabs until reconciliation.
 export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
   const key = roomV3DraftKey(identity);
-  const database = await openDB<CorrectionJournalSchema>(name, 2, {
+  const database = await openDB<CorrectionJournalSchema>(name, 3, {
     upgrade(db, previous) {
       if (previous < 1) db.createObjectStore('pending', { keyPath: 'key' });
       if (previous < 2) db.createObjectStore('history');
+      if (previous < 3) db.createObjectStore('checkpoint');
     },
   });
   return {
@@ -23,6 +25,7 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       return entry;
     },
     ...createCorrectionJournalActions(database, key, identity),
+    ...createCorrectionCheckpoints(database, key, identity),
     async acknowledge(receipt: NonNullable<JournalEntry['receipt']>) {
       const tx = database.transaction('pending', 'readwrite');
       const entry = await tx.store.get(key);
