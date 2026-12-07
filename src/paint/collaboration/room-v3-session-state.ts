@@ -33,7 +33,8 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
   async function refresh(revision = 0) {
     assertActive();
     const state = await api.state(credential, {
-      memberId: identity.memberId, epoch: options.epoch,
+      memberId: identity.memberId,
+      epoch: options.epoch,
       revision: Math.max(revision, accepted?.state.revision ?? 0),
     });
     assertActive();
