@@ -10,7 +10,11 @@ type Actions = {
   bake: (target: Target) => Promise<void>;
 };
 
-export function createLayerCorrectionPanelSession(target: Target, locale: string, actions: Actions): ColorCorrectionPanelSession {
+export function createLayerCorrectionPanelSession(
+  target: Target,
+  locale: string,
+  actions: Actions,
+): ColorCorrectionPanelSession {
   let closed = false;
   let applying = false;
   const assertOpen = () => {
