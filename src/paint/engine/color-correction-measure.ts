@@ -31,14 +31,25 @@ export function measureColorCorrection(
   if (mask && mask.length !== source.length / 4) throw new RangeError('Invalid analysis mask.');
   const histogram = new Float64Array(256);
   const pixels = source.length / 4;
-  const stride = Math.max(1, Math.floor(pixels / 16384));
+  const sampleCount = Math.min(pixels, 16384);
+  let random = 0x9e3779b9;
   let count = 0;
   let neutralCount = 0;
   let neutralRed = 0;
   let neutralGreen = 0;
   let neutralBlue = 0;
   let chroma = 0;
-  for (let pixel = 0; pixel < pixels; pixel += stride) {
+  for (let sample = 0; sample < sampleCount; sample++) {
+    let pixel = sample;
+    if (pixels > sampleCount) {
+      // Jitter one sample per disjoint stratum to avoid aliasing repeating detail or masks.
+      const start = Math.floor((sample * pixels) / sampleCount);
+      const end = Math.floor(((sample + 1) * pixels) / sampleCount);
+      random ^= random << 13;
+      random ^= random >>> 17;
+      random ^= random << 5;
+      pixel = start + ((random >>> 0) % (end - start));
+    }
     const i = pixel * 4;
     const weight = (source[i + 3] / 255) * (mask ? mask[pixel] / 255 : 1);
     if (weight < 0.01) continue;
