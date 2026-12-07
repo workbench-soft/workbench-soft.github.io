@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MeshStandardMaterial, Scene } from 'three';
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { createBatch } from './gpu-batch-factory.ts';
+import { createQualityGrid } from './gpu-grid.ts';
 import { PartBatches } from './gpu-batches.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 
@@ -33,6 +34,15 @@ describe('GPU quality geometry and lifecycle', () => {
       expect(scene.children).toHaveLength(0);
     }
     metal.dispose();
+  });
+
+  it('keeps the grid visible while reducing low-tier line geometry', () => {
+    const low = createQualityGrid('low');
+    const high = createQualityGrid('high');
+    expect(low.geometry.getAttribute('position').count).toBeLessThan(high.geometry.getAttribute('position').count);
+    expect(low.position.z).toBe(high.position.z);
+    low.dispose();
+    high.dispose();
   });
 
   it('removes disposed instanced nodes across repeated quality rebuilds', () => {

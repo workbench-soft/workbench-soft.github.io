@@ -10,9 +10,9 @@ import type { SnapshotRevision } from './revision-sync.ts';
 import { sendDurable } from './outbox-ui.ts';
 import { TouchGesture } from './pinch-gesture.ts';
 import type { Participant } from '../shared/machine-participant.ts';
+
 export type Tool = 'select' | 'pan' | 'link';
 export type Cursor = { x: number; y: number; at: number };
-
 export class EditorState {
   connected = false;
   localSend?: (value: object) => boolean;

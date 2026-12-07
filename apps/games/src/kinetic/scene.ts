@@ -1,8 +1,10 @@
-import { Color, DirectionalLight, GridHelper, HemisphereLight, OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import { Color, DirectionalLight, HemisphereLight, OrthographicCamera, Scene, WebGLRenderer } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
 import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality, type RenderTier } from './scene-quality.ts';
+import { createQualityGrid } from './gpu-grid.ts';
+import type { GridHelper } from 'three';
 
 export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
@@ -12,17 +14,21 @@ export class WorkshopScene {
   private readonly capacity: DeviceCapacity;
   private tier: RenderTier;
   private mode: RenderQuality;
-  private readonly grid = new GridHelper(16384, 512, '#365267', '#263b4d');
+  private grid: GridHelper;
   private width = 0;
   private height = 0;
   private ratio = 0;
   readonly canvas: HTMLCanvasElement;
 
   constructor(parent: HTMLElement, onLoss: () => void, mode: RenderQuality = 'auto') {
-    this.capacity = { cores: navigator.hardwareConcurrency, memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory };
+    this.capacity = {
+      cores: navigator.hardwareConcurrency,
+      memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory,
+    };
     this.mode = mode;
     this.tier = qualityTier(mode, this.capacity);
     this.batches = new PartBatches(this.scene, this.tier);
+    this.grid = createQualityGrid(this.tier);
     this.renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
@@ -42,8 +48,6 @@ export class WorkshopScene {
     rim.position.set(500, -300, 200);
     this.scene.add(rim);
 
-    this.grid.rotation.x = Math.PI / 2;
-    this.grid.position.z = -40;
     this.scene.add(this.grid);
   }
 
@@ -58,7 +62,11 @@ export class WorkshopScene {
     const nextTier = qualityTier(mode, this.capacity);
     if (this.tier !== nextTier) {
       this.batches.dispose();
+      this.grid.removeFromParent();
+      this.grid.dispose();
       this.tier = nextTier;
+      this.grid = createQualityGrid(nextTier);
+      this.scene.add(this.grid);
       this.batches = new PartBatches(this.scene, nextTier);
     }
     this.ratio = 0;
@@ -80,6 +88,7 @@ export class WorkshopScene {
 
   dispose() {
     this.batches.dispose();
+    this.grid.removeFromParent();
     this.grid.dispose();
     this.renderer.dispose();
     this.canvas.remove();

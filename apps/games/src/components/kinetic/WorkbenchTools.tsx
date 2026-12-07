@@ -1,5 +1,5 @@
 import type { ToolbarModel, ViewAction } from '../../kinetic/toolbar-model.ts';
-import type { RenderQuality } from '../../kinetic/scene-quality.ts';
+import { qualityOptions } from '../../kinetic/quality-options.ts';
 
 type Props = { model: ToolbarModel; onAction: (action: ViewAction) => void };
 const menuActions: [ViewAction, string][] = [
@@ -9,13 +9,6 @@ const menuActions: [ViewAction, string][] = [
   ['zoom-out', 'Zoom out'],
   ['zoom-reset', 'Fit view'],
   ['zoom-in', 'Zoom in'],
-];
-
-const qualityOptions: [RenderQuality, string][] = [
-  ['auto', 'Auto (recommended)'],
-  ['low', 'Low (battery saving)'],
-  ['medium', 'Medium (balanced)'],
-  ['high', 'High (sharpest details)'],
 ];
 
 export function WorkbenchTools({ model, onAction }: Props) {
