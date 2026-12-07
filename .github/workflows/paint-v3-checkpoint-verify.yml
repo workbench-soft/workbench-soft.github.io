@@ -20,11 +20,11 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Format and report exact changes
         run: |
-          git diff --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration docs/paint-shared-generation-client.md docs/paint-shared-generation-v3.md -z | xargs -0 mise x -- pnpm exec oxfmt
+          git diff -z --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration docs/paint-shared-generation-client.md docs/paint-shared-generation-v3.md | xargs -0 mise x -- pnpm exec oxfmt
           git diff
-          git diff --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration | xargs wc -l | awk '$2 != "total" && $1 > 100 {print}'
+          git diff -z --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration | xargs -0 wc -l | awk '$2 != "total" && $1 > 100 {print}'
       - name: Verify checkpoint and session contracts
         run: |
           mise x -- pnpm exec vitest run src/paint/collaboration/room-v3-checkpoint-journal.test.ts src/paint/collaboration/room-v3-session-checkpoint.test.ts src/paint/collaboration/room-v3-session-generation.test.ts src/paint/collaboration/room-v3-session-rejected-copy.test.ts src/paint/collaboration/room-v3-membership.test.ts src/paint/collaboration/room-v3-history-storage.test.ts
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
-          git diff --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration -z | xargs -0 mise x -- pnpm exec oxlint --deny-warnings
+          git diff -z --name-only --diff-filter=ACM e1aabf113fb1ca102a4b4baff17c0a9814723016 HEAD -- src/paint/collaboration | xargs -0 mise x -- pnpm exec oxlint --deny-warnings
