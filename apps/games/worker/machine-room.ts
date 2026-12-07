@@ -13,7 +13,7 @@ import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
 import { reconcileRecoveredPeers } from './machine-room-rehydrate.ts';
-import { deliverRoomProfiles, linkRoomProfile } from './machine-room-profile-runtime.ts';
+import { deliverRoomProfiles } from './machine-room-profile-runtime.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -36,10 +36,9 @@ export class MachineRoom extends DurableObject<Env> {
     });
   }
   async fetch(request: Request): Promise<Response> {
+    const send = (ws: WebSocket) => this.sendState(ws);
     return this.queue.run(() =>
-      new URL(request.url).pathname.endsWith('/profile-link')
-        ? linkRoomProfile(request, this.members, this.ctx.storage, this.env)
-        : fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, (ws) => this.sendState(ws), this.session),
+      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session, this.env),
     );
   }
 
