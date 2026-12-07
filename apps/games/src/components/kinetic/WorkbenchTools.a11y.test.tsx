@@ -1,0 +1,52 @@
+// @vitest-environment jsdom
+import { render } from 'preact';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ToolbarModel } from '../../kinetic/toolbar-model.ts';
+import { WorkbenchTools } from './WorkbenchTools.tsx';
+
+const model: ToolbarModel = {
+  select: true,
+  pan: false,
+  link: false,
+  orbit: false,
+  quality: 'auto',
+  canFitSelection: false,
+  canLink: false,
+};
+
+afterEach(() => render(null, document.body));
+
+describe('Localized workbench view controls', () => {
+  it.each(['en-US', 'fr-FR'])('keeps the English controls for %s', async (locale) => {
+    render(<WorkbenchTools model={model} onAction={vi.fn()} locale={locale} />, document.body);
+    const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
+    expect(fit.textContent).toBe('Fit all');
+    expect(fit.getAttribute('aria-label')).toBe('Fit all — show entire mechanism');
+    expect(fit.lang).toBe('en');
+    await expect(document.body).toBeAccessible();
+  });
+
+  it('localizes Russian view controls without changing camera actions or focus', async () => {
+    const action = vi.fn();
+    render(<WorkbenchTools model={model} onAction={action} locale="ru-RU" />, document.body);
+    const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
+    const menu = document.querySelector<HTMLSelectElement>('#view-options')!;
+    expect(fit.textContent).toBe('Обзор');
+    expect(fit.getAttribute('aria-label')).toBe('Обзор — показать весь механизм');
+    expect(menu.lang).toBe('ru');
+    expect(menu.getAttribute('aria-label')).toContain('Качество 3D-графики');
+    expect(menu.querySelector<HTMLOptionElement>('[value="fit-selection"]')?.disabled).toBe(true);
+    expect(menu.querySelector('[value="quality-high"]')?.textContent).toBe('Высокое (чёткие детали)');
+    fit.click();
+    expect(action).toHaveBeenLastCalledWith('zoom-reset');
+    menu.focus();
+    menu.value = 'quality-high';
+    menu.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(action).toHaveBeenLastCalledWith('quality-high');
+    expect(menu.value).toBe('');
+    render(<WorkbenchTools model={{ ...model, quality: 'high' }} onAction={action} locale="ru-RU" />, document.body);
+    expect(document.activeElement).toBe(menu);
+    expect(menu.querySelector('[value="quality-high"]')?.textContent).toContain('Текущее:');
+    await expect(document.body).toBeAccessible();
+  });
+});
