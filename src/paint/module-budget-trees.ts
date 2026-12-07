@@ -1,5 +1,6 @@
 export const budgetTrees = [
   'src/paint/editor',
+  'src/paint/engine',
   'src/paint/collaboration',
   'src/paint/ui',
   'src/paint/styles',

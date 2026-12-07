@@ -61,7 +61,7 @@ export const budgetGroups: readonly (readonly [string, readonly string[]])[] = [
       'color-correction-',
     ],
   ],
-  ['src/lib', ['paint-layers.', 'paint-selection-', 'paint-temporary-tool-', 'paint-smart-request-']],
+  ['src/lib', ['paint-layers.', 'paint-selection-', 'paint-temporary-tool-', 'paint-smart-request-', 'paint-move-']],
   [
     'scripts',
     [
