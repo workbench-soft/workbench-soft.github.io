@@ -1,0 +1,63 @@
+name: Kinetic W04 browser engines
+on:
+  pull_request:
+    paths:
+      - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/src/pages/kinetic.astro'
+      - 'apps/games/scripts/kinetic-*.ts'
+      - 'apps/games/worker/**'
+      - '.github/workflows/kinetic-w04-browser-engines.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/src/pages/kinetic.astro'
+      - 'apps/games/scripts/kinetic-*.ts'
+      - 'apps/games/worker/**'
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  engines:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - name: Validate workflow
+        if: matrix.browser == 'firefox'
+        run: mise x -- actionlint ../../.github/workflows/kinetic-w04-browser-engines.yml
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Test existing W04 membership contracts
+        if: matrix.browser == 'firefox'
+        run: mise x -- pnpm exec vitest run worker/machine-member-socket.test.ts src/kinetic/member-connect.test.ts
+      - run: mise run build
+      - name: W04 cross-engine browser acceptance
+        env:
+          KINETIC_BROWSER: ${{ matrix.browser }}
+        run: |
+          mise x -- pnpm exec wrangler dev --local --local-protocol https --port 8787 > /tmp/kinetic-w04-worker.log 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-w04-worker.log' EXIT
+          curl -k --fail --retry 30 --retry-connrefused --retry-delay 1 https://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-w04-cross-browser.ts
