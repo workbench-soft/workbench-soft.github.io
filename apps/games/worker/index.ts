@@ -31,7 +31,7 @@ export default {
 
     const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/)?$/);
     if (machine) {
-      const http = machine[2] === '/membership' || machine[2] === '/credits';
+      const http = ['/membership', '/credits', '/profile-link'].includes(machine[2]);
       if (!http && request.headers.get('Upgrade') !== 'websocket') {
         return new Response('Expected a WebSocket', { status: 426 });
       }

@@ -1,0 +1,29 @@
+import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
+import { decodeProfileAccess, PROFILE_ACCESS_KEY } from './machine-profile-access.ts';
+import type { ProfileSessions } from './machine-profile-sessions.ts';
+import type { ProfileProgress } from './machine-profile-progress.ts';
+import type { RoomStorage } from './machine-room-storage.ts';
+
+export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
+
+// These routes are never forwarded by the public Worker router.
+export async function internalProfileResponse(
+  request: Request,
+  storage: RoomStorage,
+  sessions: ProfileSessions,
+  progress: ProfileProgress,
+) {
+  const url = new URL(request.url);
+  if (url.origin !== PROFILE_INTERNAL_ORIGIN || request.method !== 'POST') return new Response(null, { status: 403 });
+  if (url.pathname === '/authorize') {
+    const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
+    return new Response(null, { status: (await sessions.authenticate(token)) ? 204 : 403 });
+  }
+  if (url.pathname !== '/credit') return new Response(null, { status: 404 });
+  const access = decodeProfileAccess((await storage.get([PROFILE_ACCESS_KEY])).get(PROFILE_ACCESS_KEY));
+  if (!access) return new Response(null, { status: 404 });
+  // A durable explicit room link may receive already earned credit even when
+  // every device is offline. Only authenticated internal room code can call it.
+  await progress.mergeEarned(decodeVerifiedCredits(await request.json()));
+  return new Response(null, { status: 204 });
+}
