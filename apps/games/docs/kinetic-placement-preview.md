@@ -28,6 +28,10 @@ discarded unfinished angle. Reselecting or dragging the same kind retains
 the chosen angle. Escape on the canvas or Cancel placement disarms the draft.
 The Cancel button returns keyboard focus to the canvas without scrolling.
 Starting the simulation also cancels placement; choose a part again after Reset.
+The compact inspector hides inactive placement controls, including after Run,
+Pause and Reset. The browser acceptance asserts the cancelled draft, hidden
+controls, blocked placement and unchanged command count, then captures the
+actual paused workbench rather than scrolling to a hidden element.
 
 ## Position, geometry and availability
 
