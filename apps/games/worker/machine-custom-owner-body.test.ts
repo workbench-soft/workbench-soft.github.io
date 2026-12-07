@@ -28,7 +28,7 @@ describe('Bounded custom request body', () => {
 
   it('releases a stalled stream by the total deadline even when cancellation never settles', async () => {
     vi.useFakeTimers();
-    const cancel = vi.fn(() => new Promise<void>(() => undefined));
+    const cancel = vi.fn<() => Promise<void>>(() => new Promise<void>(() => undefined));
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(encoder.encode('{}'));
@@ -36,9 +36,10 @@ describe('Bounded custom request body', () => {
       cancel,
     });
     const incoming = request(body);
-    const rejected = expect(readCustomOwnerBody(incoming)).rejects.toThrow('timed out');
-    await vi.advanceTimersByTimeAsync(CUSTOM_BODY_TIMEOUT_MS);
-    await rejected;
+    await Promise.all([
+      expect(readCustomOwnerBody(incoming)).rejects.toThrow('timed out'),
+      vi.advanceTimersByTimeAsync(CUSTOM_BODY_TIMEOUT_MS),
+    ]);
     expect(cancel).toHaveBeenCalledOnce();
     expect(incoming.body?.locked).toBe(false);
   });
@@ -46,11 +47,11 @@ describe('Bounded custom request body', () => {
   it('stops reading immediately on request abort and clears the deadline', async () => {
     vi.useFakeTimers();
     const controller = new AbortController();
-    const cancel = vi.fn();
+    const cancel = vi.fn<() => void>();
     const incoming = request(new ReadableStream<Uint8Array>({ cancel }), controller.signal);
-    const rejected = expect(readCustomOwnerBody(incoming)).rejects.toThrow('client disconnected');
+    const reading = readCustomOwnerBody(incoming);
     controller.abort(new Error('client disconnected'));
-    await rejected;
+    await expect(reading).rejects.toThrow('client disconnected');
     expect(cancel).toHaveBeenCalledOnce();
     expect(incoming.body?.locked).toBe(false);
     expect(vi.getTimerCount()).toBe(0);

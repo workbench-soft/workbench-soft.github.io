@@ -6,7 +6,7 @@ import {
   PROFILE_COOKIE,
   PROFILE_PATH,
 } from './machine-profile-credential.ts';
-import { readPrivateBody } from './machine-private-body.ts';
+import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 import { signedOut } from './machine-profile-http.ts';
 import { admitProfileCreation } from './machine-profile-creation-router.ts';
 
@@ -45,7 +45,8 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
         );
       profileId = newProfileId();
     } else {
-      const code = parseProfileCredential((await readPrivateBody(request)).code);
+      const input = await readCustomOwnerBody(request, 1024).catch(() => undefined);
+      const code = parseProfileCredential(input?.code);
       if (!code) return new Response('Invalid transfer code', { status: 403, headers });
       profileId = code.profileId;
       body = JSON.stringify({ secret: code.token });
@@ -53,7 +54,11 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
   }
   if (action === 'read' && cookie === undefined) return Response.json({ profileId: null }, { headers });
   if (action === 'transfer' || action === 'sign-out' || action === 'revoke-others') {
-    const { expectedProfileId } = await readPrivateBody(request);
+    const input = request.body ? await readCustomOwnerBody(request, 1024).catch(() => undefined) : {};
+    if (!input) return new Response('Invalid profile request', { status: 400, headers });
+    const { expectedProfileId } = input;
+    if (action !== 'sign-out' && expectedProfileId === undefined)
+      return new Response('Expected profile ID required', { status: 400, headers });
     if (expectedProfileId !== undefined && expectedProfileId !== cookie?.profileId)
       return new Response('Profile session changed; refresh before continuing', { status: 409, headers });
   }

@@ -20,7 +20,7 @@ export async function readCustomOwnerBody(request: Request, maxBytes = PRIVATE_M
   const timer = setTimeout(stop, CUSTOM_BODY_TIMEOUT_MS);
   request.signal.addEventListener('abort', stop, { once: true });
   try {
-    while (!stopped) {
+    while (true) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;

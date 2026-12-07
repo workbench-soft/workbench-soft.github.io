@@ -361,3 +361,13 @@ unique durable link ID, so even relinking to the same profile cannot let an old
 acknowledgement mark newly earned credit as delivered. Legacy links remain
 readable. The profile API release flag stays off; this is not yet complete
 profile erasure or cross-room deletion.
+
+### Profile mutation body admission
+
+Transfer redemption and profile mutation requests now share the bounded JSON
+reader. Malformed, oversized, aborted and timed-out bodies cannot silently
+become an empty mutation request. Transfer issuance and other-device
+revocation require the expected profile ID; ordinary sign-out may still clear
+an expired session. Existing signed-in requests continue to authenticate at
+the destination object. This is an input-admission repair, not profile deletion
+or protection against distributed requests to guessed profile IDs.
