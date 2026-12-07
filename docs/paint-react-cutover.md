@@ -20,6 +20,10 @@ Checkpoint: 2026-12-04. Compiled public and local editor migration changes are m
 
 These are PR checks, not a claim that every subsequent main deployment passed. Verify the latest deployed revision separately. Browser quality exercises standalone, compiled public, and compiled local with a denying external-network proxy. It is not physical Windows or live AI inference acceptance.
 
+## Typed React boundary checkpoint (2026-12-08)
+
+The port registry, editor status, editor forms and recovery view now use canonical strict TypeScript with generated JavaScript at the existing standalone paths. React subscriptions, request results, native event ownership and the shared symbol registry retain their behavior. Source/runtime parity and direct cross-bundle tests guard this slice; full hosted and physical-device acceptance remain required. Do not remove the native fallback before P19 passes.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

@@ -1,8 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
-import { awaitPaintPort, registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { awaitPaintPort, getPaintPort, registerPaintPort, requestPaintView } from '../engine/paint-port-registry.js';
+import { registerPaintPort as registerRuntimePort } from '../../../public/paint/modules/paint-port-registry.js';
 import { connectPaintPort } from './paint-mount-lifecycle';
 
 describe('Paint direct port registry', () => {
+  it('shares registrations and requests across canonical and standalone runtime copies', () => {
+    const target = new EventTarget();
+    const other = new EventTarget();
+    const receive = vi.fn();
+    const handler = vi.fn();
+    const port = { ready: true };
+    awaitPaintPort(target, 'shared', receive);
+    const unregister = registerRuntimePort(target, 'shared', port);
+    expect(receive).toHaveBeenCalledExactlyOnceWith(port);
+    expect(getPaintPort<typeof port>(target, 'shared')).toBe(port);
+    expect(getPaintPort(other, 'shared')).toBeUndefined();
+    registerRuntimePort(target, 'form', handler);
+    expect(requestPaintView(target, 'form', port)).toBe(true);
+    expect(handler).toHaveBeenCalledExactlyOnceWith(port);
+    expect(requestPaintView(target, 'shared', port)).toBe(false);
+    unregister();
+    expect(getPaintPort(target, 'shared')).toBeUndefined();
+  });
+
   it('supports early and late consumers, independently scoped by target', () => {
     const target = new EventTarget();
     const other = new EventTarget();

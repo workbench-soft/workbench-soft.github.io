@@ -36,6 +36,10 @@
     "src/paint/engine/export-job.ts",
     "src/paint/engine/download-blob.ts",
     "src/paint/engine/collaboration-raster.ts",
-    "src/paint/engine/collaboration-region.ts"
+    "src/paint/engine/collaboration-region.ts",
+    "src/paint/engine/paint-port-registry.ts",
+    "src/paint/engine/editor-status.ts",
+    "src/paint/engine/editor-forms.ts",
+    "src/paint/engine/recovery-view.ts"
   ]
 }

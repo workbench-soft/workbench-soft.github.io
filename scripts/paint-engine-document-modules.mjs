@@ -31,4 +31,8 @@ export const documentModules = [
   'recovery-preference',
   'new-image',
   'history-shortcut',
+  'paint-port-registry',
+  'editor-status',
+  'editor-forms',
+  'recovery-view',
 ];

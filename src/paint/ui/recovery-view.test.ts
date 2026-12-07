@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createRecoveryView } from '../../../public/paint/modules/recovery-view.js';
+import { createRecoveryView } from '../engine/recovery-view.js';
 
 describe('Recent recovery view', () => {
   it('keeps authoritative recovery state without native controls', () => {
@@ -16,7 +16,7 @@ describe('Recent recovery view', () => {
     const checkbox = Object.assign(new EventTarget(), { checked: true });
     const button = Object.assign(new EventTarget(), { disabled: true });
     const reset = vi.fn();
-    const enabled = vi.fn((value: boolean) => view.update({ enabled: value }));
+    const enabled = vi.fn((value: boolean): void => view.update({ enabled: value }));
     const view = createRecoveryView(checkbox, button, enabled, reset);
     view.reset();
     expect(reset).not.toHaveBeenCalled();
