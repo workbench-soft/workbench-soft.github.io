@@ -4,6 +4,7 @@ import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { RUN_COMMAND, type RunCommand } from '../src/shared/machine-run-control-command.ts';
+import { TRANSPORT_COMMAND, parseTransportCommand } from '../src/shared/machine-transport-command.ts';
 import { parseRunCommand } from '../src/shared/machine-run-control-envelope.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
 import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
@@ -25,6 +26,8 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   if (msg.t === 'inspect-subscribe' || msg.t === 'replay-request')
     return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseInspectionCommand(msg) : undefined;
   if (msg.t === 'step' || msg.t === 'speed' || msg.t === 'run-step' || msg.t === 'run-speed') return;
+  if (msg.t === TRANSPORT_COMMAND)
+    return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseTransportCommand(msg) : undefined;
   if (msg.t === RUN_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseRunCommand(msg) : undefined;
   // Bulk design edits and history are never legacy, unreceipted operations.
   if (
