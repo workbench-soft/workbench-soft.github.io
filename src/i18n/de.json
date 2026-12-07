@@ -1123,6 +1123,10 @@
             [
               "Kontextsuche",
               "Quellenkarte und Skill-Katalog helfen Agenten, nur die Regeln ihres Repos zu laden. Cloud-Chats brauchen Zugriff auf die Quellen."
+            ],
+            [
+              "Barrierefreiheitstests erzeugen",
+              "Prüfen und nutzen Sie den Accessibility-Codemod, ergänzen Sie echte gerenderte Testfälle und prüfen Sie die Erkennung aller Testsuiten. Führen Sie unabhängige Audits aus und prüfen Sie, dass eine Wiederholung nichts ändert."
             ]
           ]
         }
@@ -1201,6 +1205,14 @@
             [
               "Suche",
               "Jede Seite hat Titel, Beschreibung und Fotokarte für Suche und Linkvorschau. Eine eigene Seite gilt dem Sutherland Shire."
+            ],
+            [
+              "Barrierefreiheitsprüfungen",
+              "Tastaturbedienbare Fotobetrachter, lesbare Bildunterschriften, benannte Steuerelemente und reduzierte Bewegung. Produktionsseiten, Formulare und Studioansichten werden auf Desktop- und Mobilbreiten geprüft."
+            ],
+            [
+              "Zuverlässige Wiederherstellung",
+              "Wiederholen Sie vorübergehend fehlgeschlagene Galerie- oder Verfügbarkeitsanfragen ohne Auswahlverlust. Unterbrochene Buchungen behalten Eingaben; bestätigte Buchungen bleiben auch bei einem Anzeigefehler bestätigt."
             ]
           ]
         }
@@ -1230,6 +1242,10 @@
             [
               "Suche",
               "Yandex und Google lesen Titel, Beschreibung, Teilen-Foto und strukturierte Daten jeder Seite. Die Sitemap listet die Seiten."
+            ],
+            [
+              "Wiederherstellbare Generatoranfragen",
+              "Warten Sie nach Verbindungsfehler oder Neuladen auf die bestehende Bildgenerierung weiter, ohne einen doppelten Auftrag zu starten. Anhangs- und Entwurfsfehler behalten die Arbeit mit Wiederholungs- und Ersatzoptionen."
             ]
           ]
         }
@@ -2296,6 +2312,10 @@
             [
               "Video mit ComfyStack und Bilder vom Roboter",
               "Die Clip-Kachel animiert das Cover mit LTX 2.3 in einem lokalen ComfyUI, macht es lippensynchron zu jedem Song, schließt die Schleife mit Wan 2.2 und skaliert es mit SeedVR2 auf 1080p. Ohne Cover malt ein Roboter eines in Gemini, Google Flow, Krea oder SeaArt."
+            ],
+            [
+              "Katalogwiederherstellung",
+              "Ein ungespeicherter Bibliotheksordner bleibt bei Fehlern, erneutem Öffnen der Einstellungen und Sprachwechsel erhalten. Laden und Speichern lassen sich wiederholen; Bestätigungen beginnen mit Abbrechen und geben den Fokus zurück."
             ]
           ]
         }

@@ -1105,6 +1105,10 @@
             [
               "Descubrimiento de contexto",
               "Un mapa de fuentes y un catálogo de skills ayudan a cargar solo las reglas del repo correcto. Los chats en la nube necesitan acceso a las fuentes."
+            ],
+            [
+              "Generación de pruebas de accesibilidad",
+              "Previsualiza y aplica el codemod de accesibilidad, completa pruebas con renderizados reales y comprueba que se detecten todas las suites. Ejecuta auditorías independientes y comprueba que una segunda aplicación no cambie nada."
             ]
           ]
         }
@@ -1180,6 +1184,14 @@
             [
               "Búsqueda",
               "Cada página tiene título, descripción y foto para buscadores y vistas previas. Una página local cubre el Sutherland Shire."
+            ],
+            [
+              "Comprobaciones de accesibilidad",
+              "Visores de fotos con teclado, pies legibles, controles con nombre y movimiento reducido. Las páginas de producción, formularios y vistas del estudio se comprueban en tamaños de escritorio y móvil."
+            ],
+            [
+              "Recuperación fiable",
+              "Reintenta fallos temporales de galería o disponibilidad sin perder la selección. Una reserva interrumpida conserva los datos y una reserva confirmada sigue confirmada aunque falle su pantalla."
             ]
           ]
         }
@@ -1209,6 +1221,10 @@
             [
               "Búsqueda",
               "Yandex y Google leen el título, la descripción, la foto para compartir y los datos estructurados de cada página. El mapa del sitio lista las páginas."
+            ],
+            [
+              "Recuperación de solicitudes del generador",
+              "Reanuda la espera de una generación existente después de un fallo de conexión o recarga sin duplicar la solicitud. Los fallos de adjuntos y borradores conservan el trabajo y permiten reintentar o sustituir."
             ]
           ]
         }
@@ -2275,6 +2291,10 @@
             [
               "Vídeo con ComfyStack e imágenes del robot",
               "El bloque de clips anima la portada con LTX 2.3 en un ComfyUI local, sincroniza los labios con cada canción, cierra el bucle con Wan 2.2 y la escala a 1080p con SeedVR2. Sin portada, un robot dibuja una en Gemini, Google Flow, Krea o SeaArt."
+            ],
+            [
+              "Recuperación del catálogo",
+              "Conserva la carpeta sin guardar tras fallos, al reabrir ajustes o cambiar de idioma. Reintenta la carga o el guardado; las confirmaciones empiezan en Cancelar y devuelven el foco."
             ]
           ]
         }

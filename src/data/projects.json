@@ -2439,6 +2439,10 @@
           {
             "name": "Context discovery",
             "text": "A source map and skill index help agents load only the rules for their repository. Cloud chats still need authorized access."
+          },
+          {
+            "name": "Accessibility test generation",
+            "text": "Preview and apply the accessibility codemod, complete real rendered fixtures, and verify every authored test suite is discovered. Run independent audits and check that applying it again makes no changes."
           }
         ]
       }
@@ -2742,6 +2746,14 @@
           {
             "name": "Search",
             "text": "Each page has a title, a description and a photo card for search and link previews. A local page covers the Sutherland Shire."
+          },
+          {
+            "name": "Accessibility checks",
+            "text": "Keyboard-accessible photo viewers, readable captions, named controls and reduced-motion support. Production pages, forms and studio views are checked at desktop and phone widths."
+          },
+          {
+            "name": "Reliable recovery",
+            "text": "Retry temporary gallery or availability failures without losing selections. Interrupted booking requests retain entered details; confirmed bookings stay confirmed even if the confirmation view fails."
           }
         ]
       }
@@ -2790,6 +2802,10 @@
           {
             "name": "Search",
             "text": "Yandex and Google read a title, a description, a share photo and structured data on each page. The sitemap lists the pages."
+          },
+          {
+            "name": "Recoverable generator requests",
+            "text": "Resume waiting for an existing image generation after a connection failure or reload, without creating a duplicate request. Attachment and draft failures retain work and provide retry or replacement controls."
           }
         ]
       }
@@ -3172,6 +3188,10 @@
           {
             "name": "ComfyStack video and robot pictures",
             "text": "The clips tile animates the cover with LTX 2.3 in a local ComfyUI, lip syncs it to each song, closes the loop with Wan 2.2 and upscales it to 1080p with SeedVR2. With no cover, a robot draws one on Gemini, Google Flow, Krea or SeaArt."
+          },
+          {
+            "name": "Catalog recovery",
+            "text": "Keep an unsaved library folder through request failures, reopening settings or language changes. Retry failed loading or saving; confirmation dialogs start on Cancel and restore focus when dismissed."
           }
         ]
       }
