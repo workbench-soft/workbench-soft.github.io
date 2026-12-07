@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createUpscaleModelView, modelDownloadFeedback } from '../../../public/paint/modules/upscale-model-view.js';
+import { createUpscaleModelView, modelDownloadFeedback } from '../engine/upscale-model-view.js';
 
 describe('Upscale model view', () => {
   it('keeps stable snapshots and publishes only to the active UI', () => {

@@ -1,4 +1,4 @@
-// Stable snapshots for React; the native fallback uses the same state.
+// Generated from src/paint/engine/upscale-model-view.ts. Do not edit directly.
 export function createUpscaleModelView(renderNative) {
   let state = {
     rows: [],
