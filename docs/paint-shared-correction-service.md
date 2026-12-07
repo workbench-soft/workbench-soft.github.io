@@ -45,3 +45,11 @@ invalidation are integrated. Same-epoch log folding uses the existing
 durable commit implementation. Do not enable production reservations
 before those generation, client projection, author-local undo/redo,
 offline recovery and real multi-device acceptance paths pass.
+
+## Verification checkpoint
+
+[Branch CI 47776644997](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47776644997)
+passed the isolated service suite (53 tests), Worker build and Wrangler
+dry-run, 26 focused browser-side contract tests, Astro type checking,
+changed-file lint and formatting. The temporary workflow was removed
+before merging. Production reservation remains disabled.
