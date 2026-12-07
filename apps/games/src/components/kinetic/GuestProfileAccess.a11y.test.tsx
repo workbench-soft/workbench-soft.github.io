@@ -20,8 +20,9 @@ describe('Viewer profile sign-out confirmation', () => {
     });
     document.querySelector<HTMLButtonElement>('details > button:nth-of-type(4)')!.click();
     await vi.waitFor(() => {
-      if (!document.querySelector('[aria-label="Confirm profile access change"]'))
+      if (!document.querySelector('[aria-label="Confirm profile access change"]')) {
         throw new Error('Missing sign-out confirmation');
+      }
     });
   });
 
@@ -53,13 +54,17 @@ describe('Viewer profile sign-out cancellation', () => {
     });
     document.querySelector<HTMLButtonElement>('details > button:nth-of-type(4)')!.click();
     await vi.waitFor(() => {
-      if (!document.querySelector('[aria-label="Confirm profile access change"] button:last-of-type'))
+      if (!document.querySelector('[aria-label="Confirm profile access change"] button:last-of-type')) {
         throw new Error('Missing cancel control');
+      }
     });
-    document.querySelector<HTMLButtonElement>('[aria-label="Confirm profile access change"] button:last-of-type')!.click();
+    document.querySelector<HTMLButtonElement>(
+      '[aria-label="Confirm profile access change"] button:last-of-type',
+    )!.click();
     await vi.waitFor(() => {
-      if (document.querySelector('[aria-label="Confirm profile access change"]'))
+      if (document.querySelector('[aria-label="Confirm profile access change"]')) {
         throw new Error('Confirmation remains open');
+      }
     });
   });
 
