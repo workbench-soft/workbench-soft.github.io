@@ -1,0 +1,31 @@
+name: Kinetic accessibility focused validation
+on:
+  push:
+    branches: ['kinetic/a11y-codemod-20261207']
+    paths: ['.github/workflows/kinetic-a11y-validate.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kinetic-a11y-focused-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v2
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check focused real-renderer suites
+        run: mise x -- pnpm exec vitest run src/kinetic/part-library.a11y.test.tsx src/kinetic/library-controls.test.ts src/kinetic/placement-controls.test.ts src/kinetic/library-filters.a11y.test.tsx
+      - name: Check types
+        run: mise x -- pnpm typecheck
+      - name: Build production
+        run: mise run build
