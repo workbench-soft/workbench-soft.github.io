@@ -48,6 +48,7 @@ export function resetCanvas(w: number, h: number) {
     resize: resizeSurfaces,
     resetOpacity: model.opacityTransaction.reset,
     createBackground() {
+      model.compositionCorrection = undefined;
       model.layers = [newLayer('Background')];
       model.activeId = model.layers[0].id;
       bindActive();
