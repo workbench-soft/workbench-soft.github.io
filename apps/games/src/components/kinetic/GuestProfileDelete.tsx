@@ -35,8 +35,8 @@ export function GuestProfileDelete({ profileId, state }: Props) {
         <fieldset disabled={busy}>
           <legend>Confirm permanent profile deletion</legend>
           <p>
-            This removes profile achievements, owned published missions and profile links, and revokes every device
-            and unused transfer code. Shared workshop history and local workshop credits remain. This cannot be undone.
+            This removes profile achievements, owned published missions and profile links, and revokes every device and
+            unused transfer code. Shared workshop history and local workshop credits remain. This cannot be undone.
           </p>
           <label>
             <input

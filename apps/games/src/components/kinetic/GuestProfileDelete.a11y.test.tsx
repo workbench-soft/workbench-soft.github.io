@@ -4,8 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import { guestProfileFixture, profile, profileId, room } from './guest-profile-test-fixture.ts';
 
-const button = (label: string) =>
-  [...document.querySelectorAll('button')].find((item) => item.textContent === label);
+const button = (label: string) => [...document.querySelectorAll('button')].find((item) => item.textContent === label);
 
 afterEach(() => render(null, document.body));
 
@@ -44,7 +43,9 @@ describe('Permanent profile deletion confirmation', () => {
     await vi.waitFor(() => expect(button('Request permanent deletion')?.disabled).toBe(false));
     button('Request permanent deletion')?.click();
     await vi.waitFor(() =>
-      expect(document.body.textContent).toContain('Profile deletion requested. All devices revoked; data cleanup continues.'),
+      expect(document.body.textContent).toContain(
+        'Profile deletion requested. All devices revoked; data cleanup continues.',
+      ),
     );
     expect(api.erase).toHaveBeenCalledExactlyOnceWith(profileId);
     expect(onProfile).toHaveBeenLastCalledWith(undefined);
