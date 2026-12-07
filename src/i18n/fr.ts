@@ -546,6 +546,10 @@ const fr: Catalog = {
             ['Mises à jour Android', "L'APK de GitHub installe sa version plus récente. Play met à jour la sienne."],
             ['Publicité', "Des pubs jusqu'à l'achat de Remove ads. Le téléphone du développeur s'en passe."],
             ['Langues', 'Les écrans suivent le téléphone ou le navigateur, et les leçons existent en 10 langues.'],
+            [
+              'Relancer le téléchargement des sons',
+              'Relancez le téléchargement des sons sans recharger la page. Fermer le message n’interrompt pas un téléchargement ; le texte d’aide et les liens gardent leurs actions habituelles.',
+            ],
           ],
         },
       ],
@@ -607,6 +611,10 @@ const fr: Catalog = {
             [
               'Listes longues',
               'Sur Android, un curseur vert au bord droit mène une liste de 80 articles à n’importe quel point. Il s’efface 1,5 seconde après l’arrêt.',
+            ],
+            [
+              'Enregistrer les modifications et réessayer une annulation',
+              'Les valeurs saisies restent affichées jusqu’à leur enregistrement. Terminé et Retour attendent les dernières modifications ; un échec d’enregistrement ou d’annulation peut être retenté.',
             ],
           ],
         },
@@ -1820,6 +1828,10 @@ const fr: Catalog = {
             [
               'Réactions et mains levées',
               'Un cœur, un bravo, un rire, une fête ou un feu d’artifice s’élève de votre vignette et au-dessus du tableau. Une main levée reste jusqu’à ce que vous la baissiez.',
+            ],
+            [
+              'Récupérer une invitation',
+              'Annulez ou modifiez la recherche d’un code de salle en cours. Si la copie ou le partage échoue, sélectionnez le texte complet de l’invitation et envoyez-le manuellement.',
             ],
           ],
         },

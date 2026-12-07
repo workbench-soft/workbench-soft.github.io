@@ -130,6 +130,8 @@ const arch: Arch = {
       'Ein Build-Task sammelt den Lizenztext jedes Pakets in eine Datei in der App. Die Einstellungen listen sie aus dieser Datei.',
     'Long lists':
       'Das Studiopaket fast-scroll umhüllt jede lange Liste. Die Liste folgt dem Regler in jedem Frame, und ein versteckter Regler lässt Tipps durch.',
+    'Saving edits and recovering Undo':
+      'Das Formular behält den letzten Entwurf bis zur Speicherbestätigung. Die Navigation wartet auf offene Schreibvorgänge; die Rückgängig-Leiste behält fehlgeschlagene Aktionen für einen erneuten Versuch.',
   },
 };
 

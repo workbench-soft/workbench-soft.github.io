@@ -156,6 +156,8 @@ const arch: Arch = {
       'One shared module shows the bubble after a hover or a long press. A long press shows the name and holds back the tap.',
     'Close Farnear and take back its permissions':
       'The page ends the call and the ring, then asks the Android wrapper to drop its permissions and close. A browser gets the steps to reset them by hand.',
+    'Recovering an invitation':
+      'A room-code lookup keeps its cancellation state and ignores late answers. A failed clipboard or sharing operation keeps the complete invitation in a selectable field.',
   },
 };
 

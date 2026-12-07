@@ -498,6 +498,10 @@ const nb: Catalog = {
             ['Android-oppdateringer', 'APK-en fra GitHub installerer den nyere utgivelsen. Play oppdaterer sitt bygg.'],
             ['Reklame', 'Reklame til Remove ads er kjøpt. Utviklerens telefon åpner uten.'],
             ['Språk', 'Skjermene følger telefonen eller nettleseren, og leksjonene finnes på 10 språk.'],
+            [
+              'Gjenopprette lydnedlastinger',
+              'Prøv mislykkede lydnedlastinger på nytt uten å laste inn siden på nytt. Å lukke meldingen avbryter ikke nedlastingen; hjelpetekst og lenker beholder vanlig nettleseroppførsel.',
+            ],
           ],
         },
       ],
@@ -547,6 +551,10 @@ const nb: Catalog = {
             [
               'Lange lister',
               'På Android drar en grønn knott i høyre kant en liste med 80 ting til hvilket som helst punkt. Den blekner 1,5 sekunder etter at listen stopper.',
+            ],
+            [
+              'Lagre endringer og prøve angre på nytt',
+              'Redigerte verdier beholdes til lagringen lykkes. Ferdig og Tilbake venter på de siste endringene. Mislykket lagring eller angring kan prøves på nytt uten å miste gjenopprettingshandlingen.',
             ],
           ],
         },
@@ -1652,6 +1660,10 @@ const nb: Catalog = {
             [
               'Reaksjoner og hender i været',
               'Et hjerte, klapp, latter, fest eller fyrverkeri stiger fra flisen din og over tavlen. En hånd i været blir til du senker den.',
+            ],
+            [
+              'Gjenopprette en invitasjon',
+              'Avbryt eller endre søket etter en romkode mens det pågår. Hvis kopiering eller deling mislykkes, kan du velge hele invitasjonsteksten og sende den manuelt.',
             ],
           ],
         },

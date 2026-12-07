@@ -536,6 +536,10 @@ const de: Catalog = {
             ['Android-Updates', 'Die APK von GitHub installiert ihr neueres Release. Play aktualisiert seinen Build.'],
             ['Werbung', 'Werbung, bis Remove ads gekauft ist. Das Telefon des Entwicklers bleibt ohne.'],
             ['Sprachen', 'Die Bildschirme folgen Telefon oder Browser, die Lernseiten gibt es in 10 Sprachen.'],
+            [
+              'Sound-Downloads wiederherstellen',
+              'Laden Sie fehlende Sounds erneut, ohne die Seite neu zu laden. Das Schließen der Meldung unterbricht den Download nicht; Hilfetext und Links verhalten sich wie gewohnt im Browser.',
+            ],
           ],
         },
       ],
@@ -588,6 +592,10 @@ const de: Catalog = {
             [
               'Lange Listen',
               'Auf Android zieht ein grüner Regler am rechten Rand eine Liste mit 80 Einträgen an jede Stelle. Er blendet 1,5 Sekunden nach dem Stopp aus.',
+            ],
+            [
+              'Änderungen speichern und Rückgängig wiederholen',
+              'Eingegebene Werte bleiben bis zum erfolgreichen Speichern erhalten. Fertig und Zurück warten auf die letzten Änderungen; fehlgeschlagene Speicher- und Rückgängig-Aktionen lassen sich wiederholen.',
             ],
           ],
         },
@@ -1789,6 +1797,10 @@ const de: Catalog = {
             [
               'Reaktionen und gehobene Hände',
               'Ein Herz, Applaus, Lachen, Party oder Feuerwerk steigt von deiner Kachel und über der Tafel auf. Eine gehobene Hand bleibt, bis du sie senkst.',
+            ],
+            [
+              'Einladung wiederherstellen',
+              'Brechen Sie die Suche nach einem Raumcode ab oder ändern Sie ihn während der Suche. Schlägt das Kopieren oder Teilen fehl, können Sie die ganze Einladung auswählen und manuell senden.',
             ],
           ],
         },

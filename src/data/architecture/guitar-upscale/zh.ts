@@ -116,6 +116,8 @@ const arch: Arch = {
     'Android updates': 'GitHub 版本在启动和回到前台时向 GitHub Releases 查询更新的 APK。原生插件下载它并打开安装程序。',
     Ads: 'AdMob 在应用里显示横幅和全屏广告。在 Google Play 购买 Remove ads 或手机上的开发者密钥会关掉广告。',
     Languages: 'i18next 用 10 个语言包保存应用文字，并跟随手机或浏览器的语言。课程页面按语言在各自的路径下构建。',
+    'Recovering sound downloads':
+      '声音就绪状态会记录下载错误，并在重试时重新请求音频样本。关闭提示只会改变显示状态，不会取消正在进行的下载请求。',
   },
 };
 

@@ -587,6 +587,10 @@ export const projects: Project[] = [
             name: 'Languages',
             text: 'The screens follow the phone or browser, and the lesson pages read in 10 languages.',
           },
+          {
+            name: 'Recovering sound downloads',
+            text: 'Retry failed sound samples without reloading the page. Close dismisses the message without interrupting a download; help text and links retain normal browser actions.',
+          },
         ],
       },
     ],
@@ -656,6 +660,10 @@ export const projects: Project[] = [
           {
             name: 'Long lists',
             text: 'On Android a green thumb at the right edge drags an 80 item list to any point. It fades 1.5 seconds after the list stops.',
+          },
+          {
+            name: 'Saving edits and recovering Undo',
+            text: 'Edited values stay until saving succeeds. Done and Back wait for the latest edits; retry a failed save or Undo without losing the recovery action.',
           },
         ],
       },
@@ -903,6 +911,10 @@ export const projects: Project[] = [
           {
             name: 'Reactions and raised hands',
             text: 'A heart, clap, laugh, party or fireworks rises from your tile and over the board. A raised hand stays until you lower it.',
+          },
+          {
+            name: 'Recovering an invitation',
+            text: 'Cancel or edit a room-code lookup while it searches. If copying or sharing fails, select the full invitation text and send it manually.',
           },
         ],
       },
