@@ -166,3 +166,12 @@ For focused verification, the Kinetic inspector acceptance workflow runs
 on the relevant main changes or manual dispatch, with per-commit
 concurrency. It does not replace the full Games, browser or production
 gates. Its screenshot artifact records the exact checked source.
+
+### Replay launcher language
+
+The Run replays section follows the browser language: English or Russian,
+with English fallback for other languages. The capture and library buttons,
+opening state, and all five capture restrictions use the same language and
+carry language metadata for assistive technology. Capture stays disabled
+when unavailable, while the library remains accessible. The read-only replay
+studio itself and server error messages still need a separate localization pass.
