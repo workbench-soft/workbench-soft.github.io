@@ -14,9 +14,9 @@ describe('Paint canonical object layer metadata', () => {
 
   it('preserves explicit false and accepts only bounded string provenance', () => {
     const key = 'x'.repeat(128);
-    expect(objectMetadata({ name: 'Old selection', objectLayer: false, objectOrigin: 42, objectSourceKey: key })).toEqual(
-      { objectLayer: false, objectSourceKey: key },
-    );
+    expect(
+      objectMetadata({ name: 'Old selection', objectLayer: false, objectOrigin: 42, objectSourceKey: key }),
+    ).toEqual({ objectLayer: false, objectSourceKey: key });
     expect(objectMetadata({ name: 'Old selection', objectOrigin: key + 'x' })).toEqual({ objectLayer: true });
   });
 });
