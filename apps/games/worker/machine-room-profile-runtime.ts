@@ -22,7 +22,8 @@ export function linkRoomProfile(request: Request, members: RoomMembers, storage:
   const roomName = profileLinkRoomName(path);
   if (!unlink && !roomName) return new Response('Not found', { status: 404 });
   const authorize: ProfileAuthorizer = async ({ profileId, token }) => {
-    const response = await profileTarget(config, profileId).fetch(PROFILE_INTERNAL_ORIGIN + (unlink ? '/authorize' : PROFILE_REGISTER_ROOM_PATH), {
+    const endpoint = PROFILE_INTERNAL_ORIGIN + (unlink ? '/authorize' : PROFILE_REGISTER_ROOM_PATH);
+    const response = await profileTarget(config, profileId).fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token },
       ...(unlink ? {} : { body: JSON.stringify({ roomName }) }),
