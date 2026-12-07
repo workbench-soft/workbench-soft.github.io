@@ -136,3 +136,10 @@ is accepted by the entrypoint.
 - [Playwright: focus emulation and native fullscreen](https://github.com/microsoft/playwright/issues/34687)
 - [Playwright: CDP connection without default overrides](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp)
 - [Chrome DevTools: visible screenshot capture](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot)
+
+## Normal light colour preference
+
+The native browser acceptance matrix also opens a populated editor at 100% zoom
+with the operating system's normal light colour preference. It runs the same
+keyboard, focus and axe assertions as the dark default. Forced-colours light
+remains a separate test and does not substitute for this case.
