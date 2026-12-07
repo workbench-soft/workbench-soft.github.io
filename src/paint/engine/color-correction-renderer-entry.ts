@@ -4,3 +4,5 @@ export { createCompositionCorrectionSession } from './color-correction-compositi
 export { applyCompositionRecord } from './color-correction-composition-target.js';
 export { captureCompositionCorrectionTarget } from './color-correction-composition-preview.js';
 export { canBakeCorrection, prepareCorrectionBake } from './color-correction-bake.js';
+export { captureLayerCorrectionPreview } from './color-correction-layer-preview.js';
+export { createLayerCorrectionPanelSession } from './color-correction-layer-panel-session.js';
