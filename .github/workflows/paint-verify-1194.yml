@@ -16,7 +16,7 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Verify merged conflict and editor status regressions
         run: |
-          mise x -- pnpm exec vitest run src/paint/collaboration/room-v3-session-rejected-copy.test.ts src/paint/collaboration/room-v3-session-raster-offline.test.ts src/paint/collaboration/room-v3-session-raster.test.ts src/paint/collaboration/room-v3-session.test.ts src/paint/collaboration/editor-status-render.test.tsx src/paint/collaboration/editor-status.test.ts src/paint/collaboration/editor-status-ownership.test.ts
+          mise x -- pnpm exec vitest run src/paint/collaboration/room-v3-session-rejected-copy.test.ts src/paint/collaboration/room-v3-session-raster-offline.test.ts src/paint/collaboration/room-v3-session-raster.test.ts src/paint/collaboration/room-v3-session.test.ts src/paint/collaboration/editor-status-render.test.tsx src/paint/collaboration/editor-status.test.ts src/paint/collaboration/editor-status-ownership.test.ts src/paint/color-correction-scope-rows.test.ts
       - name: Strict types and scoped lint
         run: |
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json

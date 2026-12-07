@@ -53,7 +53,9 @@ export class CustomOwnerHttp {
     try {
       // Read before entering the profile queue so a stalled upload cannot block
       // unrelated profile operations. Authenticate inside the queue before any write.
-      const body = await readCustomOwnerBody(request, action === 'custom-submit' ? undefined : 1024).catch(() => undefined);
+      const body = await readCustomOwnerBody(request, action === 'custom-submit' ? undefined : 1024).catch(
+        () => undefined,
+      );
       return await queue.run(async () => {
         if (!(await sessions.authenticate(credential.token))) return ownerError(403, 'Profile access denied');
         if (!body) return ownerError(400, 'Invalid, oversized or timed-out submission');

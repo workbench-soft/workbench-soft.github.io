@@ -24,7 +24,9 @@ export function linkRoomProfile(request: Request, members: RoomMembers, storage:
     });
     return response.status === 204;
   };
-  const respond = new URL(request.url).pathname.endsWith('/profile-unlink') ? profileUnlinkResponse : profileLinkResponse;
+  const respond = new URL(request.url).pathname.endsWith('/profile-unlink')
+    ? profileUnlinkResponse
+    : profileLinkResponse;
   return respond(request, members, storage, authorize);
 }
 
