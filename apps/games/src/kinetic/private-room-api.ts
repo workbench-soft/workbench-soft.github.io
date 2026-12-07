@@ -40,6 +40,10 @@ export async function createInvitation(room: string, role: 'editor' | 'viewer') 
   return result.token as string;
 }
 
+export async function revokeInvitations(room: string) {
+  await post(roomEndpoint(room) + '/revoke-invitations');
+}
+
 export async function getRoster(room: string) {
   const response = await post(roomEndpoint(room) + '/roster');
   const data: unknown = await response.json();

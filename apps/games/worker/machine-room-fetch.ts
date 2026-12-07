@@ -4,7 +4,7 @@ import { personalCreditResponse } from './machine-credit-http.ts';
 import { membershipResponse } from './machine-member-admission.ts';
 import { admitRoomSocket } from './machine-member-socket.ts';
 import { bootstrapPrivateRoom } from './machine-private-admission.ts';
-import { inviteResponse, joinPrivateRoom } from './machine-private-invite-http.ts';
+import { inviteResponse, joinPrivateRoom, revokeInvitationsResponse } from './machine-private-invite-http.ts';
 import { rosterResponse, revokeResponse } from './machine-private-management.ts';
 import { PrivateInvites } from './machine-private-invites.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
@@ -31,6 +31,7 @@ export async function fetchMachineRoom(
     if (route.action === '/revoke') return revokeResponse(request, members, (id) => peers.revoke(id));
     const invites = new PrivateInvites(storage, members);
     if (route.action === '/invite') return inviteResponse(request, members, invites);
+    if (route.action === '/revoke-invitations') return revokeInvitationsResponse(request, members, invites);
     if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
   if (path.endsWith('/membership')) return membershipResponse(request, members, peers);

@@ -19,6 +19,12 @@ export async function inviteResponse(request: Request, members: RoomMembers, inv
     : new Response('Invitation limit reached', { status: 429 });
 }
 
+export async function revokeInvitationsResponse(request: Request, members: RoomMembers, invites: PrivateInvites) {
+  if (request.method !== 'POST' || (await privateMember(request, members))?.role !== 'owner') return denied();
+  await invites.revokeAll();
+  return new Response(null, { status: 204, headers: noStore });
+}
+
 export async function joinPrivateRoom(
   request: Request,
   members: RoomMembers,
