@@ -17,10 +17,9 @@ receipt and a durable canonical checkpoint containing the exact
 immutable raster operation. Cached recovery can reconstruct the
 unsent artwork from the original draft.
 
-Correction history is retained. Correction-only undo/redo is
-conservatively disabled when the current author has raster patches:
-it must not skip a newer raster operation. The integrated history
-contract and gesture tools are not yet enabled. V3 production room
+The [combined author-local history](paint-shared-combined-history.md)
+now orders raster patches and correction edits by their durable
+revisions. Gesture tools are not yet enabled. V3 production room
 creation remains gated.
 
 The session tests cover durable raster writes, exact lost-response

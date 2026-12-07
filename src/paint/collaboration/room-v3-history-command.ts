@@ -14,6 +14,7 @@ export async function prepareRoomV3HistoryCorrection(options: {
   identity: RoomV3DraftIdentity;
   state: RoomV3State;
   history: unknown;
+  floor?: number;
   direction: 'undo' | 'redo';
   id: string;
   ensureAssets: (snapshot: { assets: Map<string, DocumentV2AssetRef> }) => Promise<void>;
@@ -34,7 +35,7 @@ export async function prepareRoomV3HistoryCorrection(options: {
     if (basis.raster.epoch !== state.epoch) throw new SharedRoomFailure('generation');
     const history = readCorrectionHistory(options.history, basis);
     if (history.revision > state.revision) throw new SharedRoomFailure('conflict');
-    const plan = planCorrectionHistory(history, basis, identity.memberId, direction);
+    const plan = planCorrectionHistory(history, basis, identity.memberId, direction, options.floor);
     if (!plan) return null;
     const prepared = buildRoomV3CorrectionDraft(doc, state, identity, plan.target, plan.stack, options.id);
     if (!prepared) throw new SharedRoomFailure('conflict');

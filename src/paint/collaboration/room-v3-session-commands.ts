@@ -1,11 +1,10 @@
 import { SharedRoomFailure } from './room-api';
 import { prepareRoomV3Correction } from './room-v3-prepare-correction';
-import { prepareRoomV3HistoryCorrection } from './room-v3-history-command';
 import { sendRoomV3Correction } from './room-v3-send-correction';
 import type { V3SessionState } from './room-v3-session-state';
 import type { V3SessionResources } from './room-v3-session-resources';
 import type { V3CorrectionInput } from './room-v3-session-types';
-import { prepareRoomV3Raster, type V3RasterInput } from './room-v3-prepare-raster';
+import { createV3HistoryCommands } from './room-v3-session-history';
 
 export function createV3SessionCommands(
   ports: V3SessionResources,
@@ -13,7 +12,7 @@ export function createV3SessionCommands(
   signal: AbortSignal,
   uuid: () => string,
 ) {
-  const { journal, writer, cache, identity } = ports;
+  const { journal, writer, identity } = ports;
   const guard = (epoch: number, revision: number) => {
     signal.throwIfAborted();
     const current = state.current().state;
@@ -66,33 +65,6 @@ export function createV3SessionCommands(
       await journal.enqueue(prepared.draft);
       return retry();
     },
-    async raster(input: V3RasterInput) {
-      const current = await writable();
-      guard(input.epoch, input.revision);
-      const draft = prepareRoomV3Raster({
-        identity,
-        state: current,
-        input,
-        id: uuid(),
-        assertCurrent: () => guard(input.epoch, input.revision),
-      });
-      await journal.enqueue(draft);
-      return retry();
-    },
-    async inverse(direction: 'undo' | 'redo') {
-      const current = await writable();
-      const prepared = await prepareRoomV3HistoryCorrection({
-        identity,
-        state: current,
-        history: await journal.history(),
-        direction,
-        id: uuid(),
-        ensureAssets: (manifest) => cache.ensure(manifest, signal),
-        assertCurrent: () => guard(current.epoch, current.revision),
-      });
-      if (!prepared) return false;
-      await journal.enqueue(prepared.draft, direction);
-      return retry();
-    },
+    ...createV3HistoryCommands({ ports, state, signal, uuid, guard, writable, retry }),
   };
 }
