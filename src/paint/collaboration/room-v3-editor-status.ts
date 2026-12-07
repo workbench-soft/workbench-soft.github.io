@@ -10,8 +10,10 @@ export function v3EditorStatus(status: V3SessionStatus, state: RoomV3State): Par
         ? 'access'
         : status.error === 'storage'
           ? 'storage'
-          : status.error === 'network'
-            ? 'connection'
+          : status.rejected
+            ? 'rejected-draft'
+            : status.error === 'network'
+              ? 'connection'
             : status.error === 'conflict' || status.error === 'generation'
               ? 'conflict'
               : 'commit';

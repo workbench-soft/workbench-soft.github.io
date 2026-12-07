@@ -1,7 +1,8 @@
 import { SharedRoomFailure } from './room-api';
 import { roomEngine } from './room-engine';
 import { publishEditorStatus } from './editor-status';
-import { recoverV3Projection, type V3RecoveryOptions } from './room-v3-recovery';
+import { recoverV3Projection, v3MembershipIdentity, type V3RecoveryOptions } from './room-v3-recovery';
+import { openRoomV3Journal } from './room-v3-journal';
 import type { V3Membership, V3MembershipStorage } from './room-v3-membership-types';
 import type { SharedEditorCommands } from './editor-port';
 
@@ -27,7 +28,9 @@ export async function attachV3Recovery(
     onLeave: () => void | Promise<void>;
   },
 ) {
+  let closing: Promise<void> | undefined;
   const guard = () => {
+    if (closing) throw new SharedRoomFailure('operation');
     options.signal.throwIfAborted();
     options.assertActive();
   };
@@ -39,7 +42,6 @@ export async function attachV3Recovery(
   guard();
   const lease = await editor.attachV3(recovered.projection, commands, guard);
   let status: ReturnType<typeof publishEditorStatus> | undefined;
-  let closing: Promise<void> | undefined;
   function leave() {
     return (closing ??= Promise.resolve().then(async () => {
       try {
@@ -62,9 +64,24 @@ export async function attachV3Recovery(
         localReady: true,
         pendingOperations: Number(recovered.pending),
         durable: false,
-        error: 'connection',
+        error: recovered.rejectedId ? 'rejected-copy' : 'connection',
       },
-      { leave, exportProject: editor.exportProject },
+      {
+        leave,
+        exportProject: editor.exportProject,
+        async discardRejected() {
+          guard();
+          if (!recovered.rejectedId || editor.busy()) throw new SharedRoomFailure('operation');
+          const journal = await openRoomV3Journal(v3MembershipIdentity(options.record), options.journalName);
+          try {
+            guard();
+            await journal.discardRejected(recovered.rejectedId);
+          } finally {
+            journal.close();
+          }
+          await leave();
+        },
+      },
     );
     return { leave };
   } catch (error) {

@@ -13,11 +13,12 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
     const items: SharedRecovery[] = [];
     for (const record of records.sort((a, b) => b.updatedAt - a.updatedAt)) {
       let pending = 0,
-        checkpoint = false;
+        checkpoint = false,
+        rejected = false;
       if (record.member) {
         const journal = await openRoomV3Journal(v3MembershipIdentity(record), options.journalName);
         try {
-          ({ pending, checkpoint } = await journal.recoverySummary());
+          ({ pending, checkpoint, rejected } = await journal.recoverySummary());
         } finally {
           journal.close();
         }
@@ -29,7 +30,11 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
         epoch: record.epoch,
         pendingOperations: pending + Number(!record.initialized && !!record.initialization),
         canRecover: checkpoint || pending > 0 || !!record.initialization,
-        ...(record.member && record.member.expiresAt <= Date.now() ? { reason: 'access' as const } : {}),
+        ...(record.member && record.member.expiresAt <= Date.now()
+          ? { reason: 'access' as const }
+          : rejected
+            ? { reason: 'commit' as const }
+            : {}),
       });
     }
     return items;

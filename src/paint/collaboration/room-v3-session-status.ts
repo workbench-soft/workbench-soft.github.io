@@ -4,7 +4,8 @@ import type { V3SessionOptions, V3SessionPhase, V3SessionStatus } from './room-v
 export function createV3SessionStatus(options: V3SessionOptions, revision: () => number | null) {
   let phase: V3SessionPhase = 'idle',
     busy = false,
-    pending = false;
+    pending = false,
+    rejected = false;
   let error: SharedRoomError | null = null;
   let availability = { canUndo: false, canRedo: false };
   function snapshot(): V3SessionStatus {
@@ -14,7 +15,8 @@ export function createV3SessionStatus(options: V3SessionOptions, revision: () =>
       busy,
       revision: revision(),
       pending,
-      error,
+      rejected,
+      error: error ?? (rejected ? 'conflict' : null),
       canUndo: enabled && availability.canUndo,
       canRedo: enabled && availability.canRedo,
     };
@@ -33,8 +35,9 @@ export function createV3SessionStatus(options: V3SessionOptions, revision: () =>
     error(value: SharedRoomError | null) {
       error = value;
     },
-    flags(value: boolean, next: typeof availability) {
+    flags(value: boolean, next: typeof availability, rejectedDraft = false) {
       pending = value;
+      rejected = rejectedDraft;
       availability = next;
       emit();
     },

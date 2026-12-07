@@ -13,6 +13,7 @@ export type V3SessionStatus = {
   busy: boolean;
   revision: number | null;
   pending: boolean;
+  rejected: boolean;
   error: SharedRoomError | null;
   canUndo: boolean;
   canRedo: boolean;

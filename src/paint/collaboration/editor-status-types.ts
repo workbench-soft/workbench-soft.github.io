@@ -1,6 +1,6 @@
 import type { SharedRole } from './editor-port';
 
-export type EditorStatusError = 'connection' | 'storage' | 'access' | 'conflict' | 'projection' | 'commit';
+export type EditorStatusError = 'connection' | 'storage' | 'access' | 'conflict' | 'projection' | 'commit' | 'rejected-draft' | 'rejected-copy';
 export type EditorStatusSnapshot = Readonly<{
   projectName: string;
   role: SharedRole;
@@ -11,7 +11,11 @@ export type EditorStatusSnapshot = Readonly<{
   durable: boolean;
   error: EditorStatusError | null;
 }>;
-export type EditorStatusActions = { leave: () => unknown; exportProject: () => unknown };
+export type EditorStatusActions = {
+  leave: () => unknown;
+  exportProject: () => unknown;
+  discardRejected?: () => Promise<void>;
+};
 export type EditorStatusLease = {
   update: (patch: Partial<EditorStatusSnapshot>) => void;
   dispose: () => void;

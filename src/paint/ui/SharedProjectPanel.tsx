@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { editorSaveMessage, editorStatusErrors, needsLeaveConfirmation } from '../collaboration/editor-status-model';
 import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/editor-status-types';
 import { useSharedConfirmation } from './use-shared-confirmation';
+import { SharedRevokeButton } from './SharedRevokeButton';
 
 export function SharedProjectPanel({
   state,
@@ -50,12 +51,14 @@ export function SharedProjectPanel({
       {failed && <p role="alert">The action could not finish. Complete the current edit and try again.</p>}
       {confirming && (
         <p role="alert" id="shared-leave-warning">
-          A server save has not been confirmed. Export a project copy before leaving to avoid losing shared changes.
+          {state.error === 'rejected-draft'
+            ? 'Your rejected change stays in Saved shared projects when you leave. Open that cached copy to export it.'
+            : 'A server save has not been confirmed. Export a project copy before leaving to avoid losing shared changes.'}
         </p>
       )}
       <div className="shared-project-actions">
         <button type="button" disabled={busy} onClick={() => void run(port.exportProject)}>
-          Export project copy
+          {state.error === 'rejected-draft' ? 'Export current server version' : 'Export project copy'}
         </button>
         {confirming ? (
           <>
@@ -77,6 +80,15 @@ export function SharedProjectPanel({
           </button>
         )}
       </div>
+      {state.error === 'rejected-copy' && port.discardRejected && (
+        <SharedRevokeButton
+          label="Discard rejected change"
+          confirm="Delete rejected change only"
+          warning="Export this recovery copy first. This removes only the rejected local edit. The current server project, saved history and membership stay intact. Reconnect afterward."
+          disabled={busy}
+          run={() => run(port.discardRejected!)}
+        />
+      )}
     </section>
   );
 }

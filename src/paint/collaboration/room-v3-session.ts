@@ -45,7 +45,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       await transport.connect();
       await runtime.queue(async () => {
         try {
-          await commands.retry();
+          await commands.reconcile();
         } finally {
           await runtime.flags();
         }

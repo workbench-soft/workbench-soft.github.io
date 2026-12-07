@@ -22,6 +22,7 @@ export function createV3SessionCommands(
   async function retry() {
     const pending = await journal.read();
     if (!pending) return false;
+    if (pending.rejected && !pending.receipt) throw new SharedRoomFailure('conflict', 409);
     const current = state.current().state;
     if (pending.draft.commit.epoch !== current.epoch) throw new SharedRoomFailure('generation');
     if (!pending.receipt && current.member.role === 'viewer') throw new SharedRoomFailure('access');
@@ -31,8 +32,12 @@ export function createV3SessionCommands(
         ...ports,
         signal,
         uploadAssets: writer.upload,
-      }).catch((error: unknown) => {
-        if (error instanceof SharedRoomFailure && error.status === 409) throw new SharedRoomFailure('conflict', 409);
+      }).catch(async (error: unknown) => {
+        if (error instanceof SharedRoomFailure && error.code === 'conflict' && error.status === 409) {
+          const latest = (await state.refresh()).state;
+          if (latest.revision > pending.draft.commit.expectedRevision)
+            await journal.markRejected(pending.draft.commit.id);
+        }
         throw error;
       }));
     if (!receipt) throw new SharedRoomFailure('operation');
@@ -49,6 +54,14 @@ export function createV3SessionCommands(
   }
   return {
     retry,
+    async reconcile() {
+      try {
+        await retry();
+      } catch (error) {
+        if (!(error instanceof SharedRoomFailure && error.code === 'conflict' && error.status === 409 && (await journal.read())?.rejected))
+          throw error;
+      }
+    },
     async edit(input: V3CorrectionInput) {
       const current = await writable();
       guard(input.epoch, input.revision);
