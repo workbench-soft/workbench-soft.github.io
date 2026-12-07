@@ -56,7 +56,12 @@ export function CustomPublicationForm({ profileId, client }: Props) {
         </label>
       )}
       <p>This saves a private, immutable revision. It does not automatically share it or award campaign credit.</p>
-      <CustomShareControls key={revision ?? 'manual'} profileId={profileId} initialRevision={revision} disabled={busy} />
+      <CustomShareControls
+        key={revision ?? 'manual'}
+        profileId={profileId}
+        initialRevision={revision}
+        disabled={busy}
+      />
     </details>
   );
 }

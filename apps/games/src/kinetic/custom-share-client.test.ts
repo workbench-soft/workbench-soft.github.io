@@ -44,7 +44,10 @@ describe('Shared mission client', () => {
     request.mockResolvedValueOnce(Response.json({ mode: 'player', revision }));
     expect(await client.read(code, signal)).toEqual({ challenge, revisionId });
     expect(request.mock.calls[0][1]).toMatchObject({
-      credentials: 'omit', method: 'POST', body: JSON.stringify({ code }), referrerPolicy: 'no-referrer',
+      credentials: 'omit',
+      method: 'POST',
+      body: JSON.stringify({ code }),
+      referrerPolicy: 'no-referrer',
     });
     request.mockResolvedValueOnce(Response.json({ mode: 'player', revision: { ...revision, reference: [] } }));
     await expect(client.read(code, signal)).rejects.toThrow('Invalid shared mission revision');
