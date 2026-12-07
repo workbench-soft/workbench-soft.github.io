@@ -46,9 +46,9 @@ describe('Paint P25 version-three correction Yjs transactions', () => {
     transactDocumentV3Correction(after, authority, request(), v2Id(10), 'local');
     expect(validateDocumentV3CorrectionTransition(before, after, authority, 7)?.changed).toBe(true);
     expect(() => validateDocumentV3CorrectionTransition(before, after, authority, 6)).toThrow('revision conflict');
-    expect(() =>
-      validateDocumentV3CorrectionTransition(before, after, { ...authority, memberId: v2Peer }, 7),
-    ).toThrow('author mismatch');
+    expect(() => validateDocumentV3CorrectionTransition(before, after, { ...authority, memberId: v2Peer }, 7)).toThrow(
+      'author mismatch',
+    );
     const cleared = v2PeerDocument(after);
     transactDocumentV3Correction(cleared, authority, { ...request(), stack: null }, v2Id(11), 'local');
     expect(validateDocumentV3CorrectionTransition(after, cleared, authority, 7)?.entry.stack).toBeNull();
