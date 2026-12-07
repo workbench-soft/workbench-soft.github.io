@@ -10,7 +10,7 @@ export function createRoomAssetCache(context: RoomAssetContext) {
   const owner = new AbortController();
   let manifest = new Map<string, DocumentV2AssetRef>();
   let pending = Promise.resolve();
-  function ensure(snapshot: DocumentV2Snapshot, signal?: AbortSignal, cacheOnly = false) {
+  function ensure(snapshot: Pick<DocumentV2Snapshot, 'assets'>, signal?: AbortSignal, cacheOnly = false) {
     const requested = new Map([...snapshot.assets].map(([digest, ref]) => [digest, { ...ref }]));
     const operation = pending.then(() =>
       roomAssetTask(owner.signal, signal, async (task) => {
