@@ -58,7 +58,8 @@ export function advanceRasterHistory(
   }
   let chain = history.chains.find((value) => value.layerId === operation.layerId);
   if (mode === 'edit') {
-    if (!before || !sameRasterPatchShape(before, operation.patch)) throw new SharedRoomFailure('operation');
+    if (!before || !sameRasterPatchShape(before, operation.patch) || sameRasterPatch(before, operation.patch))
+      throw new SharedRoomFailure('operation');
     clearRasterRedo(history);
     if (!chain?.steps.length || !currentRasterChain(chain, basis, draft.memberId)) {
       history.chains = history.chains.filter((value) => value.layerId !== operation.layerId);

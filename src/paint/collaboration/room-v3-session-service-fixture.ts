@@ -91,8 +91,8 @@ export async function v3SessionServiceFixture() {
       revoked = true;
       publish({ v: 1, type: 'access-denied', reason: 'access-expired-or-revoked' });
     },
-    peerEdit() {
-      const update = f.edit(revision);
+    peerEdit(apply = f.edit) {
+      const update = apply(revision);
       revision++;
       publish(update);
     },

@@ -3,7 +3,7 @@ import { correctionFields } from '../engine/color-correction-schema';
 import { v2Uuid } from './document-v2-object';
 import { validateDocumentV2Operation } from './document-v2-schema';
 import type { DocumentV3Snapshot } from './document-v3-read';
-import { sameRasterPatchShape } from './room-v3-raster-history-patch';
+import { sameRasterPatch, sameRasterPatchShape } from './room-v3-raster-history-patch';
 import {
   maxRasterHistoryBytes,
   maxRasterHistorySteps,
@@ -60,7 +60,11 @@ export function readRasterHistory(input: unknown, basis: DocumentV3Snapshot, mem
       const original = owned(step.id, chain.layerId);
       if (!original) throw new SharedRoomFailure('storage');
       const inverse = validateDocumentV2Operation({ ...original, patch: step.before }, basis.raster.header, raw.epoch);
-      if (inverse.kind !== 'patch' || !sameRasterPatchShape(original.patch, inverse.patch))
+      if (
+        inverse.kind !== 'patch' ||
+        !sameRasterPatchShape(original.patch, inverse.patch) ||
+        sameRasterPatch(original.patch, inverse.patch)
+      )
         throw new SharedRoomFailure('storage');
       bytes += rasterHistoryBytes(inverse.patch);
       if (bytes > maxRasterHistoryBytes) throw new SharedRoomFailure('storage');

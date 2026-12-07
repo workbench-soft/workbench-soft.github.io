@@ -15,11 +15,7 @@ export function planCombinedHistory(
 ) {
   const correction = readCorrectionHistory(raw.correction, snapshot);
   const raster = readRasterHistory(raw.raster, snapshot, memberId);
-  if (
-    correction.revision > revision ||
-    raster.revision > revision ||
-    !rasterHistoryIsCurrent(raster, snapshot, memberId)
-  )
+  if (correction.revision > revision || raster.revision > revision || !rasterHistoryIsCurrent(raster, snapshot, memberId))
     return null;
   const a = planCorrectionHistory(correction, snapshot, memberId, direction, raster.floor);
   const b = planRasterHistory(raster, snapshot, memberId, direction);
