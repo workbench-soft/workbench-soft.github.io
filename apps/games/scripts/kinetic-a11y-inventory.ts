@@ -19,8 +19,8 @@ function paths(input: string) {
 const expected = paths(runner);
 const found = paths(codemod);
 assert.ok(expected.size, 'Vitest did not list authored Kinetic test files');
-const missing = [...expected].filter((path) => !found.has(path)).sort();
-const unexpected = [...found].filter((path) => !expected.has(path)).sort();
+const missing = [...expected].filter((path) => !found.has(path)).toSorted();
+const unexpected = [...found].filter((path) => !expected.has(path)).toSorted();
 console.log(JSON.stringify({ expected: expected.size, discovered: found.size, missing, unexpected }, null, 2));
 assert.deepEqual(missing, [], 'Codemod skipped runner-selected authored suites');
 assert.deepEqual(unexpected, [], 'Codemod listed files not selected by Vitest');
