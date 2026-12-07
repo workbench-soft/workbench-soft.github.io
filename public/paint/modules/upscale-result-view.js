@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/upscale-result-view.ts. Do not edit directly.
 export { createUpscaleResultView } from './upscale-result-state.js';
 
 export function drawUpscalePreview(canvas, source) {

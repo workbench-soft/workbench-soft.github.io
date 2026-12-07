@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createUpscaleResultView } from '../engine/upscale-result-state';
-import { drawUpscalePreview } from '../../../public/paint/modules/upscale-result-view.js';
+import { drawUpscalePreview } from '../engine/upscale-result-view.js';
 
 describe('Upscale result view', () => {
   it('retains original and enhanced references, limits opening, and releases both on clear', () => {
@@ -49,7 +49,7 @@ describe('Upscale result view', () => {
   });
 
   it('draws a bounded preview and clears the pixel buffer without replacing the canvas', () => {
-    const context = { imageSmoothingQuality: '', drawImage: vi.fn() };
+    const context = { imageSmoothingQuality: 'low' as ImageSmoothingQuality, drawImage: vi.fn() };
     const canvas = { width: 0, height: 0, getContext: () => context };
     const source = { width: 3840, height: 2400 };
     drawUpscalePreview(canvas, source);

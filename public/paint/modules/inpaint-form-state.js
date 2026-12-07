@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/inpaint-form-state.ts. Do not edit directly.
 const guides = {
   local: 'Reconstruct simple backgrounds from surrounding pixels. No upload or account required. Not prompt-based.',
   texture:

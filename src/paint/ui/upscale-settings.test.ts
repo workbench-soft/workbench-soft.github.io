@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createUpscaleSettings } from '../../../public/paint/modules/upscale-settings.js';
+import { createUpscaleSettings } from '../engine/upscale-settings.js';
 
 describe('Upscale settings', () => {
   it('validates options, blocks edits while busy, and derives start availability', () => {

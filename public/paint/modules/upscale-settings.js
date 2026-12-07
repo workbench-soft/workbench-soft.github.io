@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/upscale-settings.ts. Do not edit directly.
 function derive(state) {
   return {
     ...state,

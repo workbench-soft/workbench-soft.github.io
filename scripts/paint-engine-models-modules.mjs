@@ -53,4 +53,8 @@ export const modelsModules = [
   'model-removal',
   'model-persistence',
   'repair-worker',
+  'inpaint-form-state',
+  'upscale-settings',
+  'upscale-model-view',
+  'upscale-result-view',
 ];

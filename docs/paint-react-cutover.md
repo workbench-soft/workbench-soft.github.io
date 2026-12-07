@@ -32,6 +32,10 @@ Tool guidance, keyboard hints and property-panel snapshots now have canonical st
 
 Tool settings and their commands, recent-project rows, and upscale feedback use canonical TypeScript. The React and standalone entrypoints share the same runtime behavior, with declaration bridges and permanent parity coverage. Native fallback remains until P19 is verified.
 
+## Typed AI presentation checkpoint (2026-12-08)
+
+Inpaint form state, upscale settings, model inventory snapshots and bounded result previews now have canonical strict TypeScript implementations and generated standalone modules. The existing DOM element map also exposes a typed lookup contract for native adapters. React and native consumers continue to share state, validation and rendering semantics. Direct behavior and runtime parity regressions cover this slice. The native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
