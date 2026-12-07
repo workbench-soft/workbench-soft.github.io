@@ -20,7 +20,8 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
       assertActive();
       await journal.saveCheckpoint(state);
       assertActive();
-      options.publish(projection, state);
+      await options.publish(projection, state);
+      assertActive();
       accepted = { projection, state };
     },
   });

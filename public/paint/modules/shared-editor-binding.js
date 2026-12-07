@@ -5,6 +5,11 @@ export function createSharedEditorBinding(ports) {
   const port = {
     ...(ports.updateLayers ? { layerMetadata: true } : {}),
     ...(ports.replaceDocument ? { documentV2: true } : {}),
+    ...(ports.prepareV3 && ports.replaceDocument && ports.loadV3Attachment
+      ? {
+          attachV3: async (...args) => (await ports.loadV3Attachment())(ports, state)(...args),
+        }
+      : {}),
     busy: ports.busy,
     exportProject: ports.exportProject,
     async prepare() {

@@ -16,6 +16,7 @@ type Target = Awaited<ReturnType<typeof captureCorrectionTarget>>;
 async function commitCorrection(target: Target, correction: LayerColorCorrection | undefined) {
   target.assertCurrent();
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
+  if (target.sharedCorrection) return target.sharedCorrection.apply(correction);
   await loadCorrectionRenderer();
   target.assertCurrent();
   const before = documentState();

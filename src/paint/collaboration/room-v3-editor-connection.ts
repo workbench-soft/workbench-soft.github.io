@@ -1,0 +1,81 @@
+import { getPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { openRoomV3Session, type RoomV3Session } from './room-v3-session';
+import type { V3SessionOptions } from './room-v3-session-types';
+import type { SharedEditorPort, SharedEditorV3Lease, SharedRole } from './editor-port';
+import type { RoomV3State } from './room-v3-state';
+import { createV3EditorCommands } from './room-v3-editor-commands';
+import { publishEditorStatus } from './editor-status';
+import { v3EditorStatus } from './room-v3-editor-status';
+
+export async function connectRoomV3Editor(
+  options: Omit<V3SessionOptions, 'publish'> & {
+    target: EventTarget;
+    onError: (error: unknown) => void;
+  },
+) {
+  if (options.consent !== true) throw new Error('Shared editing requires consent.');
+  const port = getPaintPort(options.target, 'collaboration-editor') as SharedEditorPort | undefined;
+  if (!port?.attachV3) throw new Error('The editor does not support shared corrections.');
+  await port.prepare?.();
+  let lease: SharedEditorV3Lease | undefined, state: RoomV3State | undefined;
+  let presentation: ReturnType<typeof publishEditorStatus> | undefined;
+  let session: RoomV3Session;
+  let stopped = false;
+  const guard = () => {
+    if (stopped) throw new Error('Shared editor attachment has ended.');
+    options.assertActive();
+  };
+  async function leave() {
+    if (stopped) return;
+    stopped = true;
+    const closing = session?.close();
+    try {
+      lease?.detach();
+    } finally {
+      presentation?.dispose();
+      await closing;
+    }
+  }
+  const commands = createV3EditorCommands({
+    session: () => session,
+    role: (): SharedRole => state?.member.role ?? 'viewer',
+    epoch: options.epoch,
+    busy: port.busy,
+    failed: options.onError,
+  });
+  session = await openRoomV3Session({
+    ...options,
+    assertActive: guard,
+    async publish(projection, next) {
+      guard();
+      if (!lease) {
+        state = next;
+        lease = await port.attachV3!(projection, commands, guard);
+        guard();
+        presentation = publishEditorStatus(options.target, v3EditorStatus(session.status(), next), {
+          leave,
+          exportProject: port.exportProject,
+        });
+      } else if (next.revision !== state?.revision) {
+        await lease.replace(projection, guard);
+      }
+      guard();
+      state = next;
+      lease.refresh();
+    },
+    changed(status) {
+      if (stopped) return;
+      if (state) presentation?.update(v3EditorStatus(status, state));
+      lease?.refresh();
+      options.changed?.(status);
+    },
+  });
+  try {
+    await session.connect();
+    guard();
+    return { session, leave };
+  } catch (error) {
+    await leave();
+    throw error;
+  }
+}
