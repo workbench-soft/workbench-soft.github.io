@@ -6,7 +6,11 @@ import type { RoomStorage } from './machine-room-storage.ts';
 import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
 
 import { readPrivateBody } from './machine-private-body.ts';
-import { PROFILE_REGISTER_ROOM_PATH, registerProfileRoom, validProfileRoomName } from './machine-profile-room-registry.ts';
+import {
+  PROFILE_REGISTER_ROOM_PATH,
+  registerProfileRoom,
+  validProfileRoomName,
+} from './machine-profile-room-registry.ts';
 
 export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
 
