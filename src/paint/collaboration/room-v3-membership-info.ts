@@ -1,0 +1,35 @@
+import { SharedRoomFailure } from './room-api';
+import { roomKeys, roomObject, serverMember, serverName, roomUuid } from './room-load-values';
+import type { V3Membership } from './room-v3-membership-types';
+
+export function readV3MembershipInfo(value: unknown, record: V3Membership) {
+  const input = roomObject(value);
+  roomKeys(input, ['v', 'room', 'name', 'member', 'initialized', 'revision', 'documentVersion', 'epoch']);
+  const member = serverMember(input.member);
+  if (input.v !== 1 || input.documentVersion !== 3 || input.room !== record.room ||
+      (record.member && member.id !== record.member.id))
+    throw new SharedRoomFailure('access');
+  if (input.epoch !== record.epoch || !Number.isSafeInteger(input.revision) ||
+      (input.revision as number) < record.revision || typeof input.initialized !== 'boolean' ||
+      (input.initialized ? (input.revision as number) < 1 : input.revision !== 0) ||
+      (record.initialized && !input.initialized))
+    throw new SharedRoomFailure('operation');
+  return {
+    ...record, member, name: serverName(input.name),
+    revision: input.revision as number, initialized: input.initialized, updatedAt: Date.now(),
+  };
+}
+
+export function requireV3Membership(record: V3Membership, origin: string) {
+  if (record.origin !== origin || !roomUuid.test(record.id) ||
+      !/^[a-f0-9]{32}$/.test(record.room) || !/^[a-f0-9]{64}$/.test(record.token) ||
+      record.epoch !== 1 || !Number.isSafeInteger(record.revision) || record.revision < 0 ||
+      typeof record.initialized !== 'boolean' || (record.initialized && !record.member) ||
+      (record.invitation && !/^[a-f0-9]{64}$/.test(record.invitation)) ||
+      (record.invitation && record.initialization) ||
+      (record.initialization && (!roomUuid.test(record.initialization.id) ||
+        !roomUuid.test(record.initialization.author) ||
+        !(record.initialization.document instanceof Uint8Array))))
+    throw new SharedRoomFailure('access');
+  return record;
+}
