@@ -16,7 +16,7 @@ export type CustomDraftOptions = {
 };
 export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private' };
 
-function textField(value: string, limit: number, required = true) {
+export function customMissionText(value: string, limit: number, required = true) {
   const text = value.trim();
   const hasControl = Array.from(text).some((character) => {
     const code = character.charCodeAt(0);
@@ -60,9 +60,9 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     schemaVersion: 1,
     visibility: 'private',
     level: {
-      title: textField(options.title, 80),
-      description: textField(options.description, 400),
-      hint: textField(options.hint, 200, false),
+      title: customMissionText(options.title, 80),
+      description: customMissionText(options.description, 400),
+      hint: customMissionText(options.hint, 200, false),
       parts: initial,
       goals: [{ id: targetId, kind: 'deliver', x: options.x, y: options.y, maxSpeed: 35 }],
       inventory,

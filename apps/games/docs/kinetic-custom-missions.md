@@ -33,5 +33,20 @@ file. It contains the starting scene, delivery target, inventory, budget, title,
 description, engine version and tick limit. The private solution and optional
 hint are excluded by default. Review the title and description before sharing.
 Cancellation, invalid drafts and unsuccessful validation never export a player
-file. This preview format does not yet have a player import screen or server
-publication receipt; it is not a share link and does not award progress.
+file. This preview format is not a server publication receipt, share link or
+source of campaign progress.
+
+## Play a local challenge
+
+Use **Campaign → Custom → Open player challenge file** and select the exported
+player JSON (not the private author file). The importer checks the engine and
+schema versions, bounds, fixed starting parts, delivery goal and exact inventory.
+The player sees the mission and a scene preview, adds available parts by X/Y
+coordinates and rotation, edits or removes those parts, then selects **Test
+construction**. The same physics solver checks the real delivery goal within
+900 ticks; the test is cancellable and leaves the construction editable.
+Starting parts cannot be moved or removed and inventory limits are enforced by
+the shared rules, not just by disabled buttons. A trivial starting scene is
+rejected. The player never needs the author's reference. Closing or leaving the
+panel discards the attempt; this is a numeric, local preview, not the full
+canvas editor, durable progress, server-authoritative publication or shared room.

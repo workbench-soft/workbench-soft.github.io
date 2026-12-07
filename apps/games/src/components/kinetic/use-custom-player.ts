@@ -1,0 +1,64 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Part } from '../../shared/machine.ts';
+import { playerDesign, runPlayerAttempt } from '../../shared/machine-custom-player-attempt.ts';
+import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+
+export function useCustomPlayer(challenge: PlayerChallenge) {
+  const [placed, setPlaced] = useState<Part[]>([]);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const pending = useRef<AbortController | undefined>(undefined);
+  const serial = useRef(0);
+  useEffect(() => () => pending.current?.abort(), []);
+  function change(next: Part[]) {
+    if (pending.current) return false;
+    try {
+      playerDesign(challenge, next);
+      setPlaced(next);
+      setMessage('');
+      return true;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Unable to edit attempt.');
+      return false;
+    }
+  }
+  function place(part: Omit<Part, 'id'>, id?: string) {
+    const value = { ...part, id: id ?? 'player-' + serial.current };
+    const next = id ? placed.map((p) => (p.id === id ? value : p)) : [...placed, value];
+    const accepted = change(next);
+    if (accepted && !id) serial.current++;
+    return accepted;
+  }
+  async function run() {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setMessage('Simulating your construction…');
+    try {
+      const result = await runPlayerAttempt(challenge, placed, controller.signal);
+      if (!controller.signal.aborted)
+        setMessage(
+          result.kind === 'solved'
+            ? 'Solved locally in ' + result.ticks + ' ticks!'
+            : result.kind === 'trivial'
+              ? 'Invalid challenge: the starting scene already wins.'
+              : 'Goal not reached. Adjust your construction and try again.',
+        );
+    } catch (error) {
+      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Simulation failed.');
+    } finally {
+      if (pending.current === controller) {
+        pending.current = undefined;
+        setBusy(false);
+      }
+    }
+  }
+  function cancel() {
+    pending.current?.abort();
+    pending.current = undefined;
+    setBusy(false);
+    setMessage('Simulation cancelled. Your construction is unchanged.');
+  }
+  return { placed, message, busy, place, change, run, cancel };
+}
