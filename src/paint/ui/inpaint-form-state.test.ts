@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createInpaintFormState } from '../../../public/paint/modules/inpaint-form-state.js';
+import { createInpaintFormState } from '../engine/inpaint-form-state.js';
 
 describe('Inpaint form state', () => {
   it('shares stable snapshots, blocks invalid modes and preserves input while busy', () => {

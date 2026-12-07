@@ -16,6 +16,10 @@ const modules = [
   'tool-settings-port',
   'recent-rows-port',
   'upscale-feedback',
+  'inpaint-form-state',
+  'upscale-settings',
+  'upscale-model-view',
+  'upscale-result-view',
 ];
 
 it.each(modules)('ships the canonical %s port at its standalone path', (name) => {
