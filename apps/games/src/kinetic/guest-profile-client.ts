@@ -41,7 +41,7 @@ export function guestProfileClient(request = fetch) {
         profile: {
           profileId: data.profileId,
           credits: decodeVerifiedCredits(data.credits),
-          ...(data.deletionEnabled === true ? { deletionEnabled: true } : {}),
+          ...(data.deletionEnabled === true ? { deletionEnabled: true as const } : {}),
         },
       };
     },
