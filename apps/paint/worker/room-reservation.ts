@@ -9,7 +9,7 @@ export async function reserve(room: PaintRoom, request: Request) {
   exactKeys(body, ['v', 'room', 'token', 'name', 'documentVersion']);
   if (
     body.v !== 1 ||
-    (body.documentVersion !== undefined && body.documentVersion !== 1 && body.documentVersion !== 2) ||
+    (body.documentVersion !== undefined && ![1, 2, 3].includes(body.documentVersion as number)) ||
     typeof body.room !== 'string' ||
     !roomPattern.test(body.room) ||
     typeof body.token !== 'string' ||
@@ -20,6 +20,8 @@ export async function reserve(room: PaintRoom, request: Request) {
     [...body.name].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
   )
     fail(400, 'invalid-reservation');
+  if (body.documentVersion === 3 && request.headers.get('X-Paint-Document-Version') !== '3')
+    fail(409, 'document-version-conflict');
   const digest = await hash(body.token);
   if (room.record) {
     const owner = room.record.members.find(
@@ -29,13 +31,14 @@ export async function reserve(room: PaintRoom, request: Request) {
     if ((room.record.documentVersion ?? 1) !== (body.documentVersion ?? 1)) fail(409, 'document-version-conflict');
     return room.info(owner);
   }
+  if (body.documentVersion === 3 && room.env.PAINT_ENABLE_V3 !== 'true') fail(409, 'document-version-not-enabled');
   const owner: MemberRecord = {
     id: crypto.randomUUID(),
     role: 'owner',
     hash: digest,
     expiresAt: Date.now() + 365 * day,
   };
-  await room.save(freshRecord(body.room, body.name.trim(), owner, (body.documentVersion as 1 | 2 | undefined) ?? 1));
+  await room.save(freshRecord(body.room, body.name.trim(), owner, (body.documentVersion as 1 | 2 | 3 | undefined) ?? 1));
   await room.schedule();
   return room.info(owner, 201);
 }
