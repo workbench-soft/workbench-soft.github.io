@@ -14,7 +14,11 @@ const labels: Record<CommunityState, string> = {
 
 type Props = { profileId: string; revision: CustomRevisionSummary; disabled?: boolean; client?: CommunityOwnerClient };
 export function CommunityPublicationControls({ profileId, revision, disabled, client }: Props) {
-  const { status, listing, busy, message, refresh, submit, withdraw } = useCommunityPublication(profileId, revision, client);
+  const { status, listing, busy, message, refresh, submit, withdraw } = useCommunityPublication(
+    profileId,
+    revision,
+    client,
+  );
   const [consent, setConsent] = useState(false);
   const [confirmWithdrawal, setConfirmWithdrawal] = useState(false);
   const locked = disabled || busy;
