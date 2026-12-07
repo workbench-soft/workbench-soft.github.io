@@ -1,3 +1,4 @@
+import type { CommunityProfileGuard } from './machine-community-profile-guard.ts';
 import type { CommunityStorage } from './machine-community-storage.ts';
 import {
   COMMUNITY_REPORT_LIMIT,
@@ -17,10 +18,12 @@ export function reportCommunityMission(
   listingId: string,
   reason: ReportReason,
   now: number,
+  profileGuard?: CommunityProfileGuard,
 ): Promise<ReportResult> {
   if (!validProfileId(reporterId) || !isCustomRevisionId(listingId) || !isReportReason(reason))
     throw Error('Invalid report.');
   return storage.run(async (records) => {
+    if (profileGuard && (await profileGuard(reporterId)) !== 'active') return 'unavailable';
     const record = records.find((r) => r.summary.listingId === listingId);
     if (!record || (record.state !== 'approved' && record.state !== 'flagged')) return 'unavailable';
     const reporterHash = await hashMemberToken(listingId + ':' + reporterId);

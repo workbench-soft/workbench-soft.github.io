@@ -2,6 +2,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { ProfileSessions } from './machine-profile-sessions.ts';
 import { ProfileProgress } from './machine-profile-progress.ts';
 import { ProfileErasure } from './machine-profile-erasure.ts';
+import { communityProfileGuard, communityProfileStatus, eraseProfileCommunity, PROFILE_COMMUNITY_STATUS } from './machine-community-profile-guard.ts';
 import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
@@ -16,10 +17,13 @@ import { CREATION_OBJECT_NAME, CREATION_ORIGIN, ProfileCreationHttp } from './ma
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
   private readonly progress = new ProfileProgress(this.ctx.storage);
-  private readonly erasure = new ProfileErasure(this.ctx.storage, this.sessions);
+  private readonly binding = (this.env as Env & { PROFILES: DurableObjectNamespace }).PROFILES;
+  private readonly erasure = new ProfileErasure(this.ctx.storage, this.sessions, Date.now, (id) =>
+    eraseProfileCommunity(this.binding, id),
+  );
   private readonly queue = new RoomQueue();
   private readonly custom = new CustomOwnerHttp(this.ctx.storage);
-  private readonly community = new CommunityHttp(this.ctx.storage);
+  private readonly community = new CommunityHttp(this.ctx.storage, communityProfileGuard(this.binding));
   private readonly creation = new ProfileCreationHttp(this.ctx.storage);
 
   private isReservedObject(name: string) {
@@ -41,6 +45,7 @@ export class MachineProfile extends DurableObject<Env> {
       return this.creation.respond(request, env.PROFILE_API_ENABLED === '1');
     if (url.origin === COMMUNITY_ORIGIN || url.origin === CREATION_ORIGIN) return ownerError(404, 'Not found');
     if (url.origin === PROFILE_INTERNAL_ORIGIN) {
+      if (request.url === PROFILE_COMMUNITY_STATUS) return communityProfileStatus(request, this.ctx.storage);
       if (url.pathname === CUSTOM_SHARE_INTERNAL_PATH)
         return customOwnerEnabled(env) ? this.custom.shared(request, this.queue) : ownerError(404, 'Not found');
       return this.queue.run(() => internalProfileResponse(request, this.ctx.storage, this.sessions, this.progress));

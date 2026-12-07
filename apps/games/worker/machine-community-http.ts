@@ -9,6 +9,7 @@ import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts'
 import { decodeCustomRevision } from './machine-custom-publication-record.ts';
 import { COMMUNITY_REPORT_LIMIT, isReportReason, isReviewState } from '../src/shared/machine-community-rules.ts';
 import type { CommunityBackend } from './machine-community-retention.ts';
+import { COMMUNITY_ERASE_PATH, type CommunityProfileGuard } from './machine-community-profile-guard.ts';
 
 function json(value: unknown, status = 200) {
   return Response.json(value, { status, headers: CUSTOM_OWNER_HEADERS });
@@ -21,9 +22,9 @@ export class CommunityHttp {
 
   private readonly storage: CommunityStorage;
 
-  constructor(storage: CommunityBackend) {
+  constructor(storage: CommunityBackend, private readonly profileGuard: CommunityProfileGuard) {
     this.storage = new CommunityStorage(storage);
-    this.review = new CommunityReview(this.storage);
+    this.review = new CommunityReview(this.storage, profileGuard);
     this.catalog = new CommunityCatalog(this.storage);
   }
 
@@ -33,13 +34,20 @@ export class CommunityHttp {
 
   async respond(request: Request, env: CommunityEnv) {
     const url = new URL(request.url);
-    if (!communityEnabled(env) || url.origin !== COMMUNITY_ORIGIN || request.method !== 'POST')
+    if (url.origin !== COMMUNITY_ORIGIN || request.method !== 'POST')
+      return ownerError(404, 'Not found');
+    if (url.pathname !== COMMUNITY_ERASE_PATH && !communityEnabled(env))
       return ownerError(404, 'Not found');
     if (this.active >= 8) return ownerError(429, 'Community service busy');
     this.active++;
     try {
       const action = url.pathname.slice(1);
       const body = await readCustomOwnerBody(request, action === 'submit' ? undefined : 1024);
+      if (url.pathname === COMMUNITY_ERASE_PATH) {
+        if (Object.keys(body).length !== 1 || !validProfileId(body.profileId)) return ownerError(400, 'Invalid profile');
+        await this.storage.eraseProfile(body.profileId, this.profileGuard);
+        return new Response(null, { status: 204, headers: CUSTOM_OWNER_HEADERS });
+      }
       if (action === 'list') return json({ listings: await this.catalog.list() });
       if (action === 'read' && isCustomRevisionId(body.listingId)) {
         const revision = await this.catalog.read(body.listingId);

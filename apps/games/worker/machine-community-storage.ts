@@ -1,4 +1,6 @@
 import { RoomQueue } from './machine-room-queue.ts';
+import { eraseCommunityRecords } from './machine-community-erasure.ts';
+import type { CommunityProfileGuard } from './machine-community-profile-guard.ts';
 import { COMMUNITY_INDEX, decodeCommunityIndex, type CommunityRecord } from './machine-community-record.ts';
 import {
   COMMUNITY_REPORT_ADMISSION_KEY,
@@ -41,6 +43,10 @@ export class CommunityStorage {
       await scheduleCommunityCleanup(this.storage, deadline, now);
     }
     await this.storage.put({ ...extra, [COMMUNITY_INDEX]: stamped });
+  }
+
+  eraseProfile(profileId: string, guard: CommunityProfileGuard) {
+    return this.run((records) => eraseCommunityRecords(this.storage, records, profileId, this.now(), guard));
   }
 
   alarm() {
