@@ -30,3 +30,24 @@ it('does not disclose unclassified errors or unexpected outcome values', () => {
     ),
   ).toEqual([{ model: 'unknown', outcome: 'other', categories: ['unclassified-exception'] }]);
 });
+
+it('classifies nested exception messages but never arbitrary fields or raw log content', () => {
+  const metadata = { rayId: ray, service: 'workbench-games', error: 'Error' };
+  expect(
+    incidentSummary(
+      [
+        {
+          $metadata: metadata,
+          source: { exceptions: [{ message: 'Durable Object exceeded daily limit', name: 'Error' }] },
+        },
+        { $metadata: metadata, source: { message: 'Cannot perform I/O on behalf of a different request' } },
+        { $metadata: metadata, source: { request: { token: 'quota-private' } } },
+      ],
+      ray,
+    ),
+  ).toEqual([
+    { model: 'unknown', outcome: 'other', categories: ['service-limit', 'quota-or-storage-limit'] },
+    { model: 'unknown', outcome: 'other', categories: ['request-context'] },
+    { model: 'unknown', outcome: 'other', categories: ['unclassified-exception'] },
+  ]);
+});
