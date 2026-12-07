@@ -6,7 +6,8 @@ afterEach(() => mock.restoreAll());
 test('a verified Lite runner upgrades in place after its installer changes toolchains', async () => {
   let name = '';
   let busy = true;
-  let labels = ['lite'];
+  const native = ['self-hosted', 'macOS', 'ARM64'];
+  let labels = [...native, 'lite'];
   const setup = fixture((url, init) => {
     if (url.endsWith('/runners/123'))
       return Response.json({
@@ -18,7 +19,7 @@ test('a verified Lite runner upgrades in place after its installer changes toolc
       });
     if (url.includes('/runner-groups/1/runners?')) return Response.json({ runners: [{ id: 123 }] });
     if (url.endsWith('/runners/123/labels') && init?.method === 'PUT') {
-      labels = JSON.parse(String(init.body)).labels;
+      labels = [...native, ...JSON.parse(String(init.body)).labels];
       return Response.json({ labels: labels.map((label) => ({ name: label })) });
     }
   });
@@ -46,8 +47,11 @@ test('a verified Lite runner upgrades in place after its installer changes toolc
   assert.equal((await setup.send(path, request('prepare', 'bad'))).status, 403);
   assert.equal((await setup.send(path, request('prepare', created.secret, 999))).status, 403);
   assert.equal((await setup.send(path, request('complete'))).status, 409);
+  labels = ['lite'];
+  assert.equal((await setup.send(path, request('prepare'))).status, 409);
+  labels = [...native, 'lite'];
   assert.equal((await setup.send(path, request('prepare'))).status, 202);
-  assert.deepEqual(labels, ['upgrading']);
+  assert.deepEqual(labels, [...native, 'upgrading']);
   busy = false;
   assert.equal((await setup.send(path, request('prepare'))).status, 200);
   const store = setup.stores.get(created.id)!;

@@ -4,6 +4,7 @@ import { groupContains, privateDefaultGroup } from './group.ts';
 import { fail, json, objectBody } from './http.ts';
 import { installationToken } from './installation.ts';
 import { activeMember } from './membership.ts';
+import { nativeLabels, customFullLabels } from './promotion-labels.ts';
 import { ORG, type Env, type Promotion, type Storage } from './types.ts';
 interface Runner {
   id: number;
@@ -35,14 +36,11 @@ export async function promote(request: Request, env: Env, storage: Storage) {
   )
     fail(403, 'Runner registration changed.');
   const names = (runner.labels ?? []).map((label) => label.name);
-  const full = [
-    'self-hosted',
-    record.platform === 'win' ? 'Windows' : 'macOS',
-    record.arch === 'arm64' ? 'ARM64' : 'X64',
-    'local',
-    'android',
-    ...(record.platform === 'win' ? ['heavy'] : []),
-  ];
+  const expectedNative = nativeLabels(record);
+  const missingNative = expectedNative.some((name) => !names.some((item) => item.toLowerCase() === name.toLowerCase()));
+  if (missingNative)
+    fail(409, 'Legacy Lite runner is missing native labels. Re-enroll with the current installer.');
+  const full = customFullLabels(record);
   if (record.stage === 'full') return json({ status: 'full' });
   if (body.phase === 'prepare') {
     if (record.stage === 'lite') {
@@ -71,7 +69,8 @@ export async function promote(request: Request, env: Env, storage: Storage) {
     { labels: full },
   );
   if (
-    !full.every((label) => updated.labels?.some((entry) => entry.name === label)) ||
+    ![...expectedNative, ...full].every((label) =>
+      updated.labels?.some((entry) => entry.name.toLowerCase() === label.toLowerCase())) ||
     updated.labels.some((entry) => entry.name === 'lite' || entry.name === 'upgrading')
   )
     fail(503, 'GitHub did not apply the full runner labels.');
