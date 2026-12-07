@@ -17,12 +17,16 @@ import { refreshCloneIndicators } from './pointer-indicators.js';
 import { sampleSharedPresence } from './tool-palette.js';
 import { beginDrawingGesture } from '../engine/drawing-start.js';
 import { clearEditableText } from '../engine/text-lifecycle.js';
+import { prepareRasterGesture } from './shared-raster-gesture.js';
 
 export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode: string) {
   const kind = input.tool;
   if (!isDrawingKind(kind)) return;
   if (shared.sharedDocumentEdits.pending || !allowSharedTool(input.tool)) return;
-  if (!input.selections.has(input.tool) && objectRasterEdit() && !beginSharedEdit()) return;
+  const selection = input.selections.has(input.tool);
+  if (!selection && objectRasterEdit() && !beginSharedEdit()) return;
+  const prepare = selection ? prepareEdit : prepareRasterGesture();
+  if (!prepare) return;
   beginDrawingGesture<HTMLCanvasElement, DocumentSnapshot, DrawingKind | SelectionKind>(
     kind,
     p,
@@ -46,7 +50,7 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       },
       capture: (pointerId) => surfaces.stage.setPointerCapture(pointerId),
       refreshSelection: refreshSelectionHandles,
-      prepareEdit,
+      prepareEdit: prepare,
       sourceCanvas: (state) => {
         const layer = state.layers.find((item) => item.id === model.activeId);
         if (!layer) throw new Error('The original drawing layer is missing.');

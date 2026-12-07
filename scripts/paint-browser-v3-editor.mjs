@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
+import { verifyV3RasterGestures } from './paint-browser-v3-raster.mjs';
 
 export async function verifyV3Editor(browser, url, axe) {
   const f = await openStackFixture(browser, url, axe);
@@ -47,6 +48,7 @@ export async function verifyV3Editor(browser, url, axe) {
     assert.ok((await f.pixel(8, 4))[0] > corrected[0]);
     assert.equal((await snapshot()).correction.composition.records.length, 1);
     assert.equal((await snapshot()).commits, 4);
+    await verifyV3RasterGestures(f, snapshot, waitRevision);
     await f.page.evaluate(() => Reflect.get(window, 'paintV3Fixture').leave());
     assert.deepEqual(await f.pixel(120, 30), local, 'leaving restores local canvas');
     console.log('P25 v3 real editor layer/composition correction, durable history and local restoration passed');

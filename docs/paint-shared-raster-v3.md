@@ -23,5 +23,5 @@ stale and viewer rejection, protected layers, and actual Worker
 commit admission, exact retries and rejection of structural changes.
 The [durable raster outbox](paint-shared-raster-outbox.md) shares the
 existing receipt and checkpoint pipeline. [Combined history](paint-shared-combined-history.md) is now wired
-into the session. Canvas gesture integration and generation transitions
-remain subsequent requirements. The production V3 flags remain disabled.
+into the session. [Canvas gesture integration](paint-shared-raster-gestures.md)
+uses this guarded contract. Generation transitions remain required. The production V3 flags remain disabled.

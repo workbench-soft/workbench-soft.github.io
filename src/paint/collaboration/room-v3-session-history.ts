@@ -35,7 +35,10 @@ export function createV3HistoryCommands(options: {
   }
   return {
     async raster(input: V3RasterInput) {
-      const current = await writable();
+      // Persist the exact gesture against the admitted base before any HTTP
+      // refresh. A lost connection must not discard a completed stroke.
+      if (await journal.read()) throw new SharedRoomFailure('conflict');
+      const current = state.current().state;
       const draft = prepare(current, input);
       const before = captureRasterHistoryPatch(pixels(input.layerId), input.patch);
       if (sameRasterPatch(before, input.patch)) return false;

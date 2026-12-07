@@ -8,6 +8,7 @@ import { publishEditorStatus } from './editor-status';
 import { v3EditorStatus } from './room-v3-editor-status';
 import { attachV3EditorPresence } from './room-v3-editor-presence';
 import type { PresenceIdentity } from './presence-types';
+import { createV3EditorRasterTarget } from './room-v3-editor-raster-target';
 
 export async function connectRoomV3Editor(
   options: Omit<V3SessionOptions, 'publish'> & {
@@ -25,15 +26,14 @@ export async function connectRoomV3Editor(
   let presentation: ReturnType<typeof publishEditorStatus> | undefined;
   let presence: ReturnType<typeof attachV3EditorPresence>;
   let session: RoomV3Session;
-  let stopped = false;
+  const raster = createV3EditorRasterTarget();
+  let closing: Promise<void> | undefined;
   const guard = () => {
-    if (stopped) throw new Error('Shared editor attachment has ended.');
+    if (closing) throw new Error('Shared editor attachment has ended.');
     options.assertActive();
   };
-  let closing: Promise<void> | undefined;
   function leave() {
     return (closing ??= Promise.resolve().then(async () => {
-      stopped = true;
       const cleanup = session?.close();
       try {
         try {
@@ -53,10 +53,11 @@ export async function connectRoomV3Editor(
   }
   const commands = createV3EditorCommands({
     session: () => session,
-    role: (): SharedRole => state?.member.role ?? 'viewer',
+    role: (): SharedRole => (state && state.member.expiresAt > Date.now() ? state.member.role : 'viewer'),
     epoch: options.epoch,
     busy: port.busy,
     failed: options.onError,
+    rasterTarget: port.rasterV3 ? raster.allowed : undefined,
   });
   session = await openRoomV3Session({
     ...options,
@@ -72,14 +73,15 @@ export async function connectRoomV3Editor(
           exportProject: port.exportProject,
         });
       } else if (next.revision !== state?.revision) {
-        await lease.replace(projection, guard);
+        await raster.project(() => lease!.replace(projection, guard));
       }
       guard();
       state = next;
+      raster.accept(projection, next);
       lease.refresh();
     },
     changed(status) {
-      if (stopped) return;
+      if (closing) return;
       if (state) presentation?.update(v3EditorStatus(status, state));
       lease?.refresh();
       options.changed?.(status);

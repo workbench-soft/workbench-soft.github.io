@@ -44,9 +44,17 @@ export async function attach() {
   return {
     snapshot() {
       const data = readDocumentV3(service.doc);
-      return { status: connection.session.status(), correction: data.correction, commits: service.requests.length };
+      return {
+        status: connection.session.status(),
+        correction: data.correction,
+        commits: service.requests.length,
+        rasterOperations: data.raster.operations.length,
+      };
     },
+    pause: service.pause,
+    resume: service.resume,
     async leave() {
+      service.resume();
       await connection.leave();
       service.doc.destroy();
     },
