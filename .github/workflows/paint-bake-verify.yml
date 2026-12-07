@@ -48,7 +48,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
           "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
-      - name: Test correction in the actual browser
+      - name: Test exact baked checkpoints in the actual browser
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
@@ -58,13 +58,13 @@ jobs:
           import { createRequire } from 'node:module';
           import { join } from 'node:path';
           import { startPaintServer } from './scripts/paint-browser-server.mjs';
-          import { verifyCorrectionChecks } from './scripts/paint-browser-correction-checks.mjs';
+          import { verifyBakeRecovery } from './scripts/paint-browser-correction-bake-recovery.mjs';
           const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
           const { chromium } = require('playwright');
           const { server, url } = await startPaintServer();
           const browser = await chromium.launch({ headless: true });
           try {
-            await verifyCorrectionChecks(browser, url, require.resolve('axe-core/axe.min.js'));
+            await verifyBakeRecovery(browser, url, require.resolve('axe-core/axe.min.js'));
           } finally {
             await browser.close();
             server.close();

@@ -1,26 +1,28 @@
 import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
 
 async function reloadBakedCheckpoint(page, version) {
-  const checkpoint = await page.waitForFunction(
-    async (expected) => {
-      const id = sessionStorage.getItem('paint-recent-project');
-      if (!id) return false;
+  const deadline = Date.now() + 15_000;
+  let id;
+  while (Date.now() < deadline) {
+    id = await page.evaluate(async (expected) => {
+      const current = sessionStorage.getItem('paint-recent-project');
+      if (!current) return false;
       const { openRecoveryDatabase, runRecoveryTransaction } = await import('/paint/modules/recovery-store.js');
       const db = await openRecoveryDatabase();
       try {
-        const record = await runRecoveryTransaction(db, 'readonly', (store) => store.get(id));
+        const record = await runRecoveryTransaction(db, 'readonly', (store) => store.get(current));
         if (!record || record.project.version !== 1 || record.undo.at(-1)?.version !== expected) return false;
-        return document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:') && id;
+        return document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:') && current;
       } finally {
         db.close();
       }
-    },
-    version,
-    { polling: 100 },
-  );
-  const id = await checkpoint.jsonValue();
-  await checkpoint.dispose();
+    }, version);
+    if (id) break;
+    await delay(100);
+  }
+  assert.ok(id, 'The exact baked raster and pre-bake history must be durably saved.');
   await page.reload();
   await page.waitForFunction(
     () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
