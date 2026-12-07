@@ -25,3 +25,9 @@ summary controls work with pointer, touch and keyboard. Tall desktop panels
 keep group headings visible while one or two open groups scroll internally.
 Use Fit all above the workbench to return to the mechanism, even after opening
 an editing sheet or changing the camera. No blueprint data is affected.
+
+The camera toolbar uses the browser language for Russian and English labels.
+In Russian, **Обзор** fits the complete mechanism; the view menu also contains
+selection fitting, reset and all four graphics-quality presets. Keyboard focus
+and camera actions remain the same in either language. Other languages fall
+back to English for these controls.
