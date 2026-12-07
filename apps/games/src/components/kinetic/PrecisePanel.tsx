@@ -6,12 +6,13 @@ type Props = {
   pose: PoseSnapshot;
   enabled: boolean;
   locale?: string;
+  saveBlocked?: string;
   onApply: (key: string, values: PoseValues, changes: PoseChanges) => string;
 };
 
 const fields = ['precise-x', 'precise-y', 'precise-angle'];
 
-export function PrecisePanel({ pose, enabled, onApply, locale }: Props) {
+export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' }: Props) {
   const copy = preciseCopy(locale);
   const [draft, setDraft] = useState(pose);
   const [dirty, setDirty] = useState(false);
@@ -38,7 +39,7 @@ export function PrecisePanel({ pose, enabled, onApply, locale }: Props) {
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          if (!enabled || changed) return;
+          if (!enabled || changed || saveBlocked) return;
           const index = values.findIndex((value, i) => changes[i] && poseFieldError(value, i, copy.lang));
           setInvalid(index);
           if (index !== -1) {
@@ -82,10 +83,16 @@ export function PrecisePanel({ pose, enabled, onApply, locale }: Props) {
             />
           </div>
         ))}
-        <button id="apply-pose" type="submit" disabled={!enabled}>
+        <button
+          id="apply-pose"
+          type="submit"
+          disabled={!enabled || !!saveBlocked}
+          aria-describedby={saveBlocked ? 'precise-save-status' : undefined}
+        >
           {copy.apply}
         </button>
         <output id="precise-status">{status}</output>
+        <output id="precise-save-status">{saveBlocked}</output>
       </form>
     </details>
   );
