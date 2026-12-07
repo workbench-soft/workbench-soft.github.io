@@ -4,6 +4,7 @@ import { ProfileProgress } from './machine-profile-progress.ts';
 import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
+import { internalProfileResponse, PROFILE_INTERNAL_ORIGIN } from './machine-profile-internal.ts';
 
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
@@ -11,7 +12,10 @@ export class MachineProfile extends DurableObject<Env> {
   private readonly queue = new RoomQueue();
 
   fetch(request: Request) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    if (url.origin === PROFILE_INTERNAL_ORIGIN)
+      return this.queue.run(() => internalProfileResponse(request, this.ctx.storage, this.sessions, this.progress));
+    const path = url.pathname;
     const [profileId, action, extra] = path.slice(PROFILE_PATH.length + 1).split('/');
     if (!path.startsWith(PROFILE_PATH + '/') || !validProfileId(profileId) || !action || extra !== undefined)
       return new Response('Not found', { status: 404 });

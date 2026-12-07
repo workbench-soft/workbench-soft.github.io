@@ -59,11 +59,11 @@ describe('Private mission draft close request', () => {
     onClose.mockClear();
     render(<CustomMissionDraftPanel design={design} onClose={onClose} />, document.body);
     const close = document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!;
-    expect(close.textContent).toMatch(/^\s*Close draft\s*$/);
     close.click();
   });
 
   it('requests closure without publishing', () => {
+    expect(document.querySelector('.campaign-actions > button:last-of-type')?.textContent).toMatch(/^\s*Close draft\s*$/);
     expect(onClose).toHaveBeenCalledOnce();
   });
 

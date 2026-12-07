@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { Miniflare, convertV4MiniflareOptions, Log, LogLevel } from 'miniflare';
 import { origin, base } from './fixture-bytes.mjs';
-export async function startService({ origin: allowedOrigin = origin, port = 0 } = {}) {
+export async function startService({ origin: allowedOrigin = origin, port = 0, enableV3 = false } = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'paint-service-'));
   const compiled = await build({
     entryPoints: [fileURLToPath(new URL('../worker/index.ts', import.meta.url))],
@@ -35,6 +35,7 @@ export async function startService({ origin: allowedOrigin = origin, port = 0 } 
           PAINT_ALLOWED_ORIGINS: 'https://workbench-soft.com',
           PAINT_LOCAL_ORIGINS: allowedOrigin,
           PAINT_RELEASE: 'integration-test',
+          ...(enableV3 ? { PAINT_ENABLE_V3: 'true' } : {}),
         },
         log: new Log(LogLevel.ERROR),
         logRequests: false,

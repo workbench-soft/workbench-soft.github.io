@@ -1,0 +1,43 @@
+import { openDB } from 'idb';
+import { SharedRoomFailure } from './room-api';
+import { admitRoomV3Draft, roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
+
+import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
+import { createCorrectionJournalActions } from './room-v3-journal-actions';
+
+// Separate database: legacy room enumeration and recovery cannot accidentally
+// open a new-format correction draft. A single pending request per identity
+// blocks competing writers across tabs until reconciliation.
+export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
+  const key = roomV3DraftKey(identity);
+  const database = await openDB<CorrectionJournalSchema>(name, 2, {
+    upgrade(db, previous) {
+      if (previous < 1) db.createObjectStore('pending', { keyPath: 'key' });
+      if (previous < 2) db.createObjectStore('history');
+    },
+  });
+  return {
+    async read() {
+      const entry = await database.get('pending', key);
+      if (entry) admitRoomV3Draft(entry.draft, identity);
+      return entry;
+    },
+    ...createCorrectionJournalActions(database, key, identity),
+    async acknowledge(receipt: NonNullable<JournalEntry['receipt']>) {
+      const tx = database.transaction('pending', 'readwrite');
+      const entry = await tx.store.get(key);
+      if (
+        !entry ||
+        receipt.id !== entry.draft.commit.id ||
+        receipt.epoch !== entry.draft.commit.epoch ||
+        receipt.revision !== entry.draft.commit.expectedRevision + 1
+      ) {
+        await tx.done;
+        throw new SharedRoomFailure('operation');
+      }
+      await tx.store.put({ ...entry, receipt: structuredClone(receipt) });
+      await tx.done;
+    },
+    close: () => database.close(),
+  };
+}

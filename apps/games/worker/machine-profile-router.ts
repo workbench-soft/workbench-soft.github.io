@@ -1,10 +1,24 @@
 import { membershipOrigin } from './machine-member-cookie.ts';
-import { newProfileId, parseProfileCredential, profileCookie, PROFILE_COOKIE, PROFILE_PATH } from './machine-profile-credential.ts';
+import {
+  newProfileId,
+  parseProfileCredential,
+  profileCookie,
+  PROFILE_COOKIE,
+  PROFILE_PATH,
+} from './machine-profile-credential.ts';
 import { readPrivateBody } from './machine-private-body.ts';
 import { signedOut } from './machine-profile-http.ts';
 
 const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others']);
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+
+// Availability probing must not activate the disabled profile service.
+export function disabledProfileResponse(request: Request) {
+  const path = new URL(request.url).pathname;
+  if (path === PROFILE_PATH + '/read' && request.method === 'POST' && membershipOrigin(request))
+    return Response.json({ disabled: true }, { headers });
+  return new Response('Not found', { status: 404, headers });
+}
 
 export async function routeProfile(request: Request, binding: DurableObjectNamespace) {
   const url = new URL(request.url);
@@ -25,6 +39,12 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
       profileId = code.profileId;
       body = JSON.stringify({ secret: code.token });
     }
+  }
+  if (action === 'read' && cookie === undefined) return Response.json({ profileId: null }, { headers });
+  if (action === 'transfer' || action === 'sign-out' || action === 'revoke-others') {
+    const { expectedProfileId } = await readPrivateBody(request);
+    if (expectedProfileId !== undefined && expectedProfileId !== cookie?.profileId)
+      return new Response('Profile session changed; refresh before continuing', { status: 409, headers });
   }
   if (!profileId)
     return action === 'sign-out' ? signedOut() : new Response('Profile access denied', { status: 403, headers });

@@ -34,3 +34,4 @@ export function validateV3(doc: Y.Doc, available: Record<string, Asset>, expecte
   }
   return { ...schema, refs: schema.assets, assets: new Set(schema.assets.keys()) };
 }
+export type V3Schema = ReturnType<typeof validateV3>;

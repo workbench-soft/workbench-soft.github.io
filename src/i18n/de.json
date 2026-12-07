@@ -992,7 +992,11 @@
               "Update von GitHub",
               "Sucht einmal am Tag nach einer neuen Version und aktualisiert sich nach einem Klick."
             ],
-            ["Willkommen beim ersten Start", "Ein Dialog nennt die Tasten und zeigt, wo das Symbol sitzt."]
+            ["Willkommen beim ersten Start", "Ein Dialog nennt die Tasten und zeigt, wo das Symbol sitzt."],
+            [
+              "Ausnahmenfenster",
+              "Bearbeiten Sie Wörter, die unverändert bleiben oder immer korrigiert werden sollen. Fügen Sie mehrere Wörter ein, speichern Sie beide Listen oder brechen Sie ohne Änderungen ab."
+            ]
           ]
         }
       ]
@@ -1269,6 +1273,14 @@
             [
               "Sprachen und Updates",
               "Die App folgt der Sprache des Telefons, und in den Einstellungen stehen 9 zur Wahl. Bei jedem Start sucht sie eine neuere APK und bietet die Installation an."
+            ],
+            [
+              "Wiederherstellung der Suche",
+              "Bei einem Anbieterfehler bleiben erfolgreiche Angebote, Suche und Hersteller erhalten. Nur fehlgeschlagene Quellen werden erneut abgefragt; ungültige Mengen behalten die letzte gültige Summe."
+            ],
+            [
+              "Herstellersuche",
+              "Wählen Sie einen Hersteller aus dem Katalog, suchen Sie mit oder ohne Produktname oder filtern Sie direkt aus einer Angebots- oder Kartenansicht. Hersteller und Verkäufer werden getrennt angezeigt."
             ]
           ]
         }
@@ -2134,6 +2146,14 @@
             [
               "App-Symbol und Store-Eintrag",
               "Ein weiches, lächelndes Gehirn auf pfirsichfarbener Kachel. Die Android-App kommt nach der Prüfung zu Google Play, die iPhone-App folgt."
+            ],
+            [
+              "Wiederherstellbare Entwürfe",
+              "Der Editor behält einen lokalen Entwurf und bietet Wiederherstellen oder bestätigtes Verwerfen. Wiederholen Sie fehlgeschlagene Speicherung oder exportieren Sie eine Sicherung; neuere Änderungen überstehen langsames Speichern."
+            ],
+            [
+              "Kostenlose Spiele und Preiswiederherstellung",
+              "Entdecken Sie kostenlose Spiele einschließlich des Spiels der Woche mit einem teilbaren Filter. Nicht verfügbare Storepreise lassen sich ohne Abmeldung erneut laden."
             ]
           ]
         }

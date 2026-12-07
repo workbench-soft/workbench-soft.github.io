@@ -968,7 +968,11 @@
             ["Menú de la bandeja", "Un clic derecho en el icono abre el menú."],
             ["Registro de decisiones", "Un archivo de registro dice qué decidió Langflip para cada palabra y por qué."],
             ["Actualización desde GitHub", "Busca una versión nueva una vez al día y se actualiza con un clic."],
-            ["Bienvenida al primer inicio", "Un diálogo nombra las teclas y muestra dónde está el icono."]
+            ["Bienvenida al primer inicio", "Un diálogo nombra las teclas y muestra dónde está el icono."],
+            [
+              "Ventana de excepciones",
+              "Edita las palabras que se dejan tal cual y las que siempre se corrigen. Pega varias palabras, guarda ambas listas o cancela sin cambiar los ajustes."
+            ]
           ]
         }
       ]
@@ -1248,6 +1252,14 @@
             [
               "Idiomas y actualizaciones",
               "La app sigue el idioma del teléfono, y Ajustes ofrece 9. En cada inicio busca un APK más nuevo y ofrece instalarlo."
+            ],
+            [
+              "Recuperación de búsquedas",
+              "Si falla un proveedor, conserva las ofertas válidas, la búsqueda y el fabricante y reintenta solo las fuentes fallidas. Una cantidad inválida mantiene el último total válido."
+            ],
+            [
+              "Búsqueda por fabricante",
+              "Selecciona un fabricante del catálogo, con o sin nombre de producto, o filtra desde una oferta o su tarjeta del mapa. Fabricante y vendedor aparecen por separado."
             ]
           ]
         }
@@ -2122,6 +2134,14 @@
             [
               "Icono y ficha de la tienda",
               "Un cerebro suave y sonriente sobre un fondo melocotón. La app de Android llega a Google Play cuando pase la revisión, y después la de iPhone."
+            ],
+            [
+              "Recuperación de borradores",
+              "El editor conserva un borrador local y permite restaurarlo o confirmar su descarte. Reintenta el almacenamiento o exporta una copia; los cambios posteriores sobreviven a un guardado lento."
+            ],
+            [
+              "Juegos gratuitos y recuperación de precios",
+              "Explora juegos gratuitos, incluido el de la semana, con un filtro que puedes compartir. Reintenta los precios de tienda no disponibles sin cerrar sesión."
             ]
           ]
         }

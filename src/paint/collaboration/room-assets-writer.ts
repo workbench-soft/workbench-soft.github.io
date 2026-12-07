@@ -6,7 +6,7 @@ import { stageRoomAsset } from './room-assets-stage';
 import type { RoomAssetInput } from './room-project-types';
 import type { DocumentV2Snapshot } from './document-v2-read';
 
-export function createRoomAssetWriter(context: RoomAssetContext, canonical?: DocumentV2Snapshot) {
+export function createRoomAssetWriter(context: RoomAssetContext, canonical?: Pick<DocumentV2Snapshot, 'assets'>) {
   const owner = new AbortController();
   const uploaded = new Map(canonical?.assets);
   const staged = new Map<string, DocumentV2AssetRef>();
@@ -36,7 +36,7 @@ export function createRoomAssetWriter(context: RoomAssetContext, canonical?: Doc
           inFlightBytes -= bytes;
         }
       }),
-    upload: (snapshot: DocumentV2Snapshot, signal?: AbortSignal) =>
+    upload: (snapshot: Pick<DocumentV2Snapshot, 'assets'>, signal?: AbortSignal) =>
       roomAssetTask(owner.signal, signal, async (task) => {
         if (!context.api) throw new SharedRoomFailure('access');
         if (

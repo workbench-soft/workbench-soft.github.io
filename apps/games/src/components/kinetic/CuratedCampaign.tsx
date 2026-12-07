@@ -5,6 +5,7 @@ import { CampaignProgressScope } from './CampaignProgressScope.tsx';
 import type { RoomCampaignHistory } from '../../kinetic/room-campaign-history.ts';
 import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
+import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
 type Props = {
@@ -14,13 +15,20 @@ type Props = {
   records: CampaignRecord[];
   roomHistory?: RoomCampaignHistory;
   roomConnected?: boolean;
+  profile?: GuestProfile;
   onChoose: (id: number) => void;
 };
 export function CuratedCampaign(props: Props) {
   const [filters, setFilters] = useState(initialCampaignFilters);
   const [preferShared, setShared] = useState(false);
+  const [preferProfile, setProfile] = useState(false);
   const shared = preferShared && !!props.roomHistory;
-  const completed = shared ? new Set(props.roomHistory!.completed) : props.completed;
+  const personal = preferProfile && !!props.profile;
+  const completed = personal
+    ? new Set(props.profile!.credits.completed)
+    : shared
+      ? new Set(props.roomHistory!.completed)
+      : props.completed;
   const missions = filteredCampaign(filters, completed);
   const recommendation = recommendedMission(completed);
   return (
@@ -30,7 +38,16 @@ export function CuratedCampaign(props: Props) {
         shared={shared}
         history={props.roomHistory}
         connected={props.roomConnected ?? false}
-        onChange={setShared}
+        profile={props.profile}
+        profileSelected={personal}
+        onProfile={() => {
+          setShared(false);
+          setProfile(true);
+        }}
+        onChange={(value) => {
+          setShared(value);
+          setProfile(false);
+        }}
       />
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
@@ -55,7 +72,12 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
-      <CampaignCards {...props} completed={completed} records={shared ? [] : props.records} missions={missions} />
+      <CampaignCards
+        {...props}
+        completed={completed}
+        records={shared || personal ? [] : props.records}
+        missions={missions}
+      />
     </>
   );
 }

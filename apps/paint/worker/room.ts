@@ -10,6 +10,7 @@ import { maintain, scheduleMaintenance } from './maintenance';
 import type { MemberRecord, RoomRecord } from './record';
 import { validateDocument } from './schema';
 import { validateV2 } from './schema-v2';
+import { validateV3 } from './schema-v3';
 import { roomInfo, roomState } from './room-response';
 
 export class PaintRoom extends DurableObject<Env> {
@@ -32,7 +33,8 @@ export class PaintRoom extends DurableObject<Env> {
     try {
       const next = await this.store.load();
       if (next.record?.initialized && !next.record.deleted) {
-        if (next.record.documentVersion === 2) validateV2(next.doc, next.record.assets, next.record.epoch!);
+        if (next.record.documentVersion === 3) validateV3(next.doc, next.record.assets, next.record.epoch!);
+        else if (next.record.documentVersion === 2) validateV2(next.doc, next.record.assets, next.record.epoch!);
         else validateDocument(next.doc, next.record.assets);
       }
       this.doc.destroy();
