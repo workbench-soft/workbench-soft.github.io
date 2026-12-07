@@ -13,7 +13,7 @@ function phase(sim: MachineSimulation, value: (typeof phases)[number]) {
 }
 
 describe('Translation simulation phase boundary', () => {
-  it('rejects new commands in paused, victory and timeout without changing the legacy single-edit policy', async () => {
+  it('rejects both group and single-part blueprint edits in paused, victory and timeout', async () => {
     for (const value of phases) {
       const { session, storage, envelope } = await translationRoom();
       const before = structuredClone(session.record);
@@ -23,7 +23,9 @@ describe('Translation simulation phase boundary', () => {
       expect(session.record).toEqual(before);
       expect(storage.writes).toBe(writes);
       const part = before.design.parts[0];
-      expect(await session.edit({ t: 'edit', base: part, part: { ...part, x: part.x + 1 } })).toBe(true);
+      expect(await session.edit({ t: 'edit', base: part, part: { ...part, x: part.x + 1 } })).toBe(false);
+      expect(session.record).toEqual(before);
+      expect(storage.writes).toBe(writes);
     }
   });
 

@@ -6,6 +6,10 @@ import { createEntries } from './machine-physics-bodies.ts';
 import { validInstanceParameter } from './machine-instance-parameters.ts';
 
 describe('W02 catalog metadata contract', () => {
+  it('describes the initial static body of an unreleased gravity latch', () => {
+    expect(mechanismContract('releaseLatch').bodyType).toBe('static');
+  });
+
   it('matches actual solver bodies and fixtures for every published kind', () => {
     for (const kind of Object.keys(PARTS) as Kind[]) {
       const contract = mechanismContract(kind);
@@ -16,7 +20,7 @@ describe('W02 catalog metadata contract', () => {
       expect(contract.kind).toBe(kind);
       expect(contract.displayName.length).toBeGreaterThan(0);
       expect(contract.localizationKey).toBe('kinetic.part.' + kind);
-      expect(entry.body.getType()).toBe(contract.bodyType);
+      expect({ kind, bodyType: entry.body.getType() }).toEqual({ kind, bodyType: contract.bodyType });
       expect(fixture.getType()).toBe(contract.geometry.shape === 'box' ? 'polygon' : 'circle');
       expect(fixture.isSensor()).toBe(contract.sensor);
       expect(fixture.getDensity()).toBe(contract.material.density);

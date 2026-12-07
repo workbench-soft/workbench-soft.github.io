@@ -1,0 +1,18 @@
+---
+import { locales, names, pathOf, tags, type Lang } from '../../i18n/locales';
+import { ui } from '../../i18n';
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+---
+<details class="app-language">
+  <summary>{ui(lang).nav.language}: {names[lang]}</summary>
+  <ul>{locales.map(l => <li><a href={`${pathOf(l)}${path}`} hreflang={tags[l]} lang={tags[l]} aria-current={l === lang ? 'page' : undefined}>{names[l]}</a></li>)}</ul>
+</details>
+<style>
+  details { position: relative; }
+  summary { cursor: pointer; padding: 8px; border-radius: 8px; }
+  ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; margin: 4px 0; padding: 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); box-shadow: 0 12px 32px #0003; }
+  a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--soft); text-decoration: none; }
+  a[aria-current], a:hover { color: var(--cyan); background: rgb(var(--tint) / 0.05); }
+  :is(a, summary):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+</style>

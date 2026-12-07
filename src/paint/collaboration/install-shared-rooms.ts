@@ -28,7 +28,12 @@ export function installSharedRooms(
   const load = () =>
     (pending ??= (
       options.create?.() ??
-      import('./room-coordinator').then((module) => module.createSharedRoomCoordinator({ target }))
+      import('./room-coordinator').then((module) =>
+        module.createSharedRoomCoordinator({
+          target,
+          ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3 === 'true' ? { v3: { createRooms: true } } : {}),
+        }),
+      )
     )
       .then(async (coordinator) => {
         if (disposed) {

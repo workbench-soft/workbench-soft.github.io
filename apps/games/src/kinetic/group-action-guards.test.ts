@@ -45,6 +45,9 @@ describe('Group action callbacks', () => {
     expect(nudge).not.toHaveBeenCalled();
     s.selectedIds.delete('b');
     performPartAction(s, 'rotate-right');
+    expect(rotate).not.toHaveBeenCalled();
+    s.phase = 'edit';
+    performPartAction(s, 'rotate-right');
     expect(rotate).toHaveBeenCalledExactlyOnceWith(s, 1);
     s.selectedIds.add('b');
     performPartAction(s, 'rotate-right');

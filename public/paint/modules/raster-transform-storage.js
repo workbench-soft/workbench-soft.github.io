@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/raster-transform-storage.ts. Do not edit directly.
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
 

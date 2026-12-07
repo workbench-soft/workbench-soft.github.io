@@ -51,6 +51,11 @@ export async function tutorialAccessibility(browser: Browser, origin: string) {
       await page.locator('#tutorial-skip').click();
       await tutorialStep(page, 'platform');
       await tutorialHeadingFocused(page);
+      if (viewport.width === 320) {
+        const heading = await page.locator('#tutorial-step-title').boundingBox();
+        const guide = await page.locator('#tutorial-guide').boundingBox();
+        assert.ok(heading && guide && heading.y >= guide.y, 'Current lesson heading stays visible on small phones');
+      }
       assert.deepEqual(latest(watch).design, before, 'Skipping is explicit and never performs the task');
       assert.equal(watch.edits.length, edits);
       await tutorialShot(page, 'guide-' + viewport.width + 'x' + viewport.height);

@@ -1,0 +1,73 @@
+# Paint P25 correction panel
+
+This React panel implements the draft-side controls for P25.1–P25.5. Its editor
+session contract accepts a target name, a bounded original layer preview, a
+versioned initial recipe and apply/cancel callbacks. The editor must own full
+resolution rendering, authorization, revision checks and durable persistence
+before the panel is mounted in the editor. The [local integration](paint-color-correction-local.md)
+provides the editor port, lazy sidebar entry and project/history contract.
+
+The panel uses the same validated recipes and deterministic renderer as the
+engine. Manual numeric inputs, native keyboard-operable sliders, lock controls
+and resets cover light, color and strength. Curves expose numeric control points
+and a graph; levels, eight HSL bands and four grading zones expose numeric
+equivalents. Auto uses the actual captured original preview, changes ordinary
+settings, preserves locked basic values and advanced manual adjustments, and
+shows exact signed before/after differences independently of later manual
+changes. Auto analysis runs in a disposable worker, with explicit cancel and
+progress feedback; manual edits, locks, reset and close invalidate pending
+results. The same bounded CPU analysis runs only as a queued fallback when
+worker loading, execution or the five-second watchdog fails. The fallback
+samples approximately 16,384 pixels from the captured preview and cannot be
+interrupted once its synchronous calculation has begun. Split comparison uses the actual renderer in a local worker with a 512 × 512
+preview pixel budget. The source is copied once to the worker; only changed
+or missing comparison frames are requested, with one active and one latest
+waiting job. Completed arrays transfer ownership, two frame slots retain the
+last valid pixels, and the UI labels pending or failed renders. Moving the
+split uses the existing frames without rerunning pixel correction. While the
+worker calculates a new recipe, a mismatched cached frame MUST NOT be shown as
+its result: use the original pixels with the existing busy indication until a
+matching frame arrives. Failure likewise MUST NOT reuse stale corrected pixels. Worker
+failure falls back to the same bounded CPU rendering; closing the session
+releases the worker and pending requests.
+
+All panel labels and status messages have nine language variants. The modal
+uses the existing Radix dialog focus model. Apply accepts a validated recipe,
+is guarded against duplicate submission, and reports failure without replacing
+the underlying source in the panel. Cancel never invokes apply. Static markup
+and model tests cover labels, native controls, localization, input admission,
+lock preservation and pixel equivalence. Per-interaction real browser and
+accessibility checks remain required after the editor port is connected.
+
+The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
+and white-balance picking. Next: selection and composition targets, shared collaboration and measured
+reference-device and real-image quality acceptance.
+
+## P25.6 ordered corrections
+
+The panel now provides a labeled record selector and direct Add, Duplicate,
+Move up/down and Remove actions. Controls preserve a pending manual draft;
+switching to another record is disabled until changes are committed or
+canceled. Every operation re-renders the original layer non-destructively and
+adds one undoable history step. Earlier enabled records affect the selected
+record's source preview; the full-size renderer applies the entire ordered
+stack. The implementation remains local-only, with shared editing gated.
+
+During asynchronous record switching, the previous dialog MUST block all
+edits, display a localized progress state and prevent accidental Escape
+closure until the replacement preview is ready. A failed switch MUST show
+an alert in the existing dialog without discarding the draft. Browser tests
+MUST wait for the new record identity, not merely an old open select control.
+
+## Auto worker reply admission
+
+The Auto runner validates every proposal against the captured draft before
+publishing it. The reply must contain a valid version-two recipe, recognized
+unique rationale codes and unchanged strength, advanced controls and locked
+basic values. The visible signed change summary is recomputed from admitted
+settings rather than trusting worker-provided differences. Malformed replies
+retire the worker and use the existing bounded CPU fallback; queued events
+from retired workers cannot interrupt that fallback. Cancellation suppresses
+both paths. Direct regression tests cover these boundaries. This hardens
+P04.3/P25.5/P25.8; professional reference-image and device acceptance are
+still separate.

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'preact';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
+import { PlacementRailMount } from './PlacementRailMount.tsx';
 import { HistoryMount } from './HistoryMount.tsx';
 
 export type PanelActions = {
@@ -56,7 +57,12 @@ export function PanelSeparator({ id, model, actions }: Props) {
 
 export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
   return (
-    <nav id="panel-controls" class="panel-controls" aria-label="Workshop panels and edit history">
+    <nav
+      id="panel-controls"
+      class="panel-controls"
+      data-narrow={model.canvasWidth <= 380}
+      aria-label="Workshop panels and edit history"
+    >
       <HistoryMount />
       {(['library', 'inspector'] as const).map((id) => (
         <button
@@ -67,9 +73,11 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
           aria-expanded={model.visible[id]}
           onClick={() => actions?.toggle(id)}
         >
+          {id === 'library' && <span aria-hidden="true">＋ </span>}
           {panelName(id)}
         </button>
       ))}
+      <PlacementRailMount />
     </nav>
   );
 }

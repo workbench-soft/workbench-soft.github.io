@@ -1,18 +1,16 @@
-# Accessibility checks source proof
+# Accessibility checks provenance
 
-The development dependency is the official `accessibility-checks-v0.1.7` release
-from [Workspace](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.1.7).
-The adjacent archive, SHA-256 file and manifest are the unchanged release assets.
+Development dependency: `@workbench-soft/accessibility-checks` 0.2.1.
 
-- Source commit: `4cb5edded0abf6bf27371e1eaf199620112083ae`.
-- Archive: `workbench-soft-accessibility-checks-0.1.7.tgz`.
-- Size: 348,174 bytes.
-- SHA-256: `028fe8a4c56cbd88bd185d1aadf3b68df3afec5792693a455a10bd50afc731fc`.
-- All 65 packed paths, file modes and source Git blob identities were verified
-  against the immutable release. The only package metadata normalization is
-  pnpm's documented removal of `packageManager`.
+- Immutable release: `accessibility-checks-v0.2.1`.
+- Source commit: `01d2b03e0f6f6a6db61131fcd80326fa1a0c1d8a`.
+- Package tree: `8fc82ddebbdd5a5560aee083fc240aaf36066175`.
+- Archive: `workbench-soft-accessibility-checks-0.2.1.tgz`, 375,824 bytes.
+- SHA-256: `eb7e34d188abb66272378f273a41c305a191bb68cfd4875ef76f4e77723b00d8`.
+- All 125 packed paths are listed in the adjacent source manifest.
+- The archive was downloaded from the tagged workspace release, verified with its
+  published checksum, and transferred unchanged into this repository.
 
-The browser adapter explicitly imports the released `axeSource`. It preserves
-all A/AA rules, including contrast, and rejects unresolved contrast results.
-No installed dependency is rewritten. The package stays in `devDependencies`;
-production builds do not import its parser or scanner.
+The 0.2.1 interaction contract requires a dedicated rendered accessibility audit
+per interaction and recognizes the actual Preact DOM renderer. Proven logic-only tests remain outside that audit requirement.
+Native accessibility and browser contrast still require separate verification.

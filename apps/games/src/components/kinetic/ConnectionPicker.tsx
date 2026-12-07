@@ -4,11 +4,12 @@ type Props = {
   options: LinkOption[];
   selected: string;
   enabled: boolean;
+  reason: string;
   onSelect: (id: string) => void;
   onRemove: () => void;
 };
 
-export function ConnectionPicker({ options, selected, enabled, onSelect, onRemove }: Props) {
+export function ConnectionPicker({ options, selected, enabled, reason, onSelect, onRemove }: Props) {
   return (
     <>
       <label htmlFor="connection-picker">Connections of selected part</label>
@@ -25,9 +26,17 @@ export function ConnectionPicker({ options, selected, enabled, onSelect, onRemov
           </option>
         ))}
       </select>
-      <button id="unlink-selected" disabled={!enabled || !selected} onClick={onRemove}>
+      <button
+        id="unlink-selected"
+        aria-disabled={!enabled || !selected || undefined}
+        aria-describedby="connection-remove-reason"
+        onClick={onRemove}
+      >
         Remove selected connection
       </button>
+      <p id="connection-remove-reason" hidden={!reason}>
+        {reason}
+      </p>
     </>
   );
 }

@@ -6,14 +6,16 @@ import type { RoomScheduler, RoomSocket } from './room-session-types';
 export function openRoomSocket(options: {
   url: string;
   ticket: string;
+  protocol?: 'paint.v1' | 'paint.v3';
   create: (url: string, protocols: string[]) => RoomSocket;
   scheduler: RoomScheduler;
   message: (message: ServerMessage) => Promise<void>;
   failed: (error: unknown, code?: number) => void;
 }) {
+  const protocol = options.protocol ?? socketProtocol;
   let socket: RoomSocket;
   try {
-    socket = options.create(options.url, [socketProtocol, 'ticket.' + options.ticket]);
+    socket = options.create(options.url, [protocol, 'ticket.' + options.ticket]);
   } catch {
     throw new SharedRoomFailure('network');
   }
@@ -31,7 +33,7 @@ export function openRoomSocket(options: {
     options.failed(error, code);
   }
   const opened = () => {
-    if (socket.protocol !== socketProtocol) fail(new TypeError('Unexpected room socket protocol.'));
+    if (socket.protocol !== protocol) fail(new TypeError('Unexpected room socket protocol.'));
   };
   const closed = (event: Event) => fail(new SharedRoomFailure('network'), (event as CloseEvent).code);
   const errored = () => fail(new SharedRoomFailure('network'));

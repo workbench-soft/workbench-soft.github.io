@@ -90,6 +90,16 @@ flowchart LR
   list --> none["No match"] --> type
 ```
 
+## A visitor checks agent guidance
+
+1. Open the projects section and find Agent Skills or Archon.
+2. Expand the project features to read Context discovery or Agent context.
+3. Open the feature explanation for source scope and setup limits.
+4. Use the public source link on Agent Skills to find the installer documentation.
+
+Private rules remain outside the public site. Local installation does not change
+ChatGPT or Claude account instructions.
+
 ## A visitor opens a game
 
 1. The visitor presses Games in the header.

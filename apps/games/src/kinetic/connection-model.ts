@@ -1,32 +1,31 @@
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { SIGNAL_FAN_OUT, hasSignalOutput } from '../shared/machine-ports.ts';
 import { PARTS } from '../shared/machine.ts';
-import { canConnect, makeConnection } from '../shared/machine-wires.ts';
+import { canConnect } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
 import { hoseBudget, ropeBudget, wireBudget, transmissionBudget, weldBudget } from '../shared/machine-inventory.ts';
 import { isTransmission, validSpacing } from '../shared/machine-transmission-rules.ts';
 import { cachedOverlaps } from './overlap-overlay.ts';
-import type { EditorState } from './state.ts';
-import { selectionCount } from './selection-state.ts';
+import type { SaveStatus } from './save-status.ts';
+import { portUnavailable, type ConnectionState } from './port-authoring-availability.ts';
+import { portAuthoringModel } from './port-authoring-model.ts';
+import { portCandidate } from './port-authoring-candidate.ts';
+import { selectedPort, sourcePort } from './port-authoring-state.ts';
 
-type ConnectionState = Pick<
-  EditorState,
-  'design' | 'selected' | 'firstLink' | 'connected' | 'running' | 'level' | 'member'
-> & { selectedIds?: Set<string> };
-
-export function connectionModel(s: ConnectionState) {
+export function connectionModel(s: ConnectionState, status?: SaveStatus) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const first = s.design.parts.find((part) => part.id === s.firstLink);
-  const enabled = s.connected && !s.running && s.member?.role !== 'viewer' && selectionCount(s) <= 1;
+  const unavailable = portUnavailable(s, status),
+    enabled = !unavailable;
   const available = canConnect(s.design.links, s.level);
   const compatible =
     !!p &&
-    (!first || p.id === first.id || !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts));
+    (!first || p.id === first.id || !!portCandidate(s.design, s.level, first.id, p.id, sourcePort(s), selectedPort(s)));
   const namedPorts =
     first && p && enabled && p.kind === 'setResetLatch'
       ? (['set', 'reset'] as const).filter(
-          (port) => !!makeConnection(first, p, s.design.links, s.level, 'preview', s.design.parts, port),
+          (port) => !!portCandidate(s.design, s.level, first.id, p.id, sourcePort(s), port, port),
         )
       : [];
   const outputs =
@@ -47,7 +46,13 @@ export function connectionModel(s: ConnectionState) {
     return !a || !b || !validRopePose(a, b, link.length);
   });
   return {
+    ports: portAuthoringModel(
+      s,
+      unavailable ||
+        (!available ? 'All connector allowances are used. Remove a connection before adding another.' : ''),
+    ),
     namedPorts,
+    hasNamedPorts: p?.kind === 'setResetLatch',
     outputs,
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),

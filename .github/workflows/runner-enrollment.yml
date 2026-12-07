@@ -1,0 +1,71 @@
+name: Runner enrollment
+run-name: Runner enrollment · ${{ inputs.setup_id || github.sha }}
+
+on:
+  pull_request:
+    paths: ['apps/runner-enrollment/**', '.github/workflows/runner-enrollment.yml']
+  push:
+    branches: [main]
+    paths: ['apps/runner-enrollment/**', '.github/workflows/runner-enrollment.yml']
+  workflow_dispatch:
+    inputs:
+      setup_id:
+        description: Owner setup correlation ID
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/runner-enrollment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: apps/runner-enrollment
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise run check
+
+  deploy:
+    needs: check
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: runner-enrollment-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: apps/runner-enrollment
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: apps/runner-enrollment
+      - run: mise x -- pnpm install --frozen-lockfile
+      # Only deployment gets credentials; dependencies and tests cannot read them.
+      - name: Deploy enrollment service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RUNNER_GITHUB_APP_ID: ${{ secrets.RUNNER_GITHUB_APP_ID }}
+          RUNNER_GITHUB_CLIENT_ID: ${{ secrets.RUNNER_GITHUB_CLIENT_ID }}
+          RUNNER_GITHUB_CLIENT_SECRET: ${{ secrets.RUNNER_GITHUB_CLIENT_SECRET }}
+          RUNNER_GITHUB_APP_PRIVATE_KEY: ${{ secrets.RUNNER_GITHUB_APP_PRIVATE_KEY }}
+        run: mise x -- node scripts/deploy.mjs

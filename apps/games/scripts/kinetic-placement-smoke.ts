@@ -7,8 +7,10 @@ export async function initialPlacementSmoke(a: Page, b: Page) {
   await librarySmoke(a);
   await openPanel(a, 'library');
   await a.locator('[data-kind="hamster"]').click();
+  if ((await a.locator('#toggle-inspector').getAttribute('aria-expanded')) === 'true')
+    await a.locator('#close-inspector').click();
+  await a.locator('#quick-place').click();
   await openPanel(a, 'inspector');
-  await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   assert.equal(await a.locator('[data-kind="hamster"]').isDisabled(), true);
@@ -18,6 +20,7 @@ export async function initialPlacementSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="hamster"]').waitFor({ state: 'visible' });
   await openPanel(b, 'library');
   assert.equal(await b.locator('[data-kind="ball"]').isVisible(), false);
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const partId = await a.locator('#part-picker').inputValue();
   assert.ok(partId, 'Keyboard placement selects the new object');
   const x = Number(await a.locator('#pos-x').textContent());

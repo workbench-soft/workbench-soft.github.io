@@ -1,0 +1,74 @@
+# Paint P25 color correction — first implementation slice
+
+Status: basic engine merged and main CI passed; not final P25 acceptance. This document scopes the
+shared engine primitives without claiming that a shipped UI or complete professional
+workflow exists. See P25.1–P25.10 in the canonical Paint delivery register.
+
+## Versioned basic parameter contract
+
+The first version has 11 independently editable basic settings, a version number and
+strength. Exposure is in EV and ranges from -5 to +5; brightness, contrast, highlights,
+shadows, whites, blacks, temperature, tint, saturation and vibrance range -100 to +100.
+Strength ranges 0–100%. Every basic slider's neutral value is zero. Unknown fields,
+missing fields, unknown versions, non-finite values and out-of-range inputs fail closed.
+Settings are cloned on validation; previews never mutate a caller's settings.
+
+## Deterministic sRGB rendering
+
+The pipeline decodes sRGB to linear RGB, applies exposure (multiplication by 2^EV),
+contrast around linear 0.18 with slope (1 + 0.007 * setting), brightness with
+0.0018 linear units per point, and bounded smoothstep-weighted shadow/highlight/
+black/white offsets. Relative white balance uses temperature red/blue gains of
++/-0.0015 per point and green tint gain of 0.0012 per point, followed by linear
+luminance-based saturation (0.008 per point) and vibrance (0.006 per point,
+attenuated for already-saturated RGB). These are documented relative controls,
+not calibrated camera-temperature Kelvin or HDR processing.
+
+Strength and optional single-channel feather-mask coverage interpolate in linear
+light against the original RGB. Final sRGB output is clamped and quantized once.
+Input pixels, alpha and fully transparent hidden RGB remain untouched. Preview must
+read the unmodified source every time, not its previous 8-bit result. An optional
+distinct output buffer supports reuse; source/output aliasing is refused. The
+working core assumes sRGB. The [advanced recipe engine](paint-color-correction-advanced.md)
+adds curves, levels, HSL and grading. Other profiles, scopes and calibrated
+managed-color output remain outstanding.
+
+## Conservative offline Auto contract
+
+Analysis visits at most 16,384 source pixels, weighted by alpha and selection
+coverage. Small inputs are examined exhaustively; larger inputs use one sample
+from each disjoint stratum with a fixed-seed deterministic jitter. This avoids
+the periodic blind spots of a fixed stride while preserving repeatability. A
+256-bin linear-luminance histogram estimates 10/50/90/99 percentiles and
+near-neutral channel balance. Flat/empty and intentional low-key
+samples produce no speculative exposure lift. Adjustments are conservative and
+bounded (Auto exposure within +/-0.8 EV, white balance and tonal deltas smaller).
+Positive Auto exposure is further limited by the coverage-weighted 99th
+percentile of the brightest RGB channel, not luminance alone. The gain is
+rounded down to the displayed 0.1 EV step with a 3% linear-light headroom
+reserve. This protects bright colored detail from unnecessary exposure lift;
+it is a sampled heuristic, not a guarantee against all clipping or subsequent
+manual adjustments. Explicitly locked exposure is preserved.
+The returned proposal contains only ordinary, editable basic parameters and
+machine-readable rationale codes. Recompute from the underlying original, while
+preserving explicitly locked parameters and prior strength. The same renderer
+produces the exact same output from auto-generated or manually entered values.
+
+These heuristics are a foundation, not a validated professional aesthetic result:
+portrait/skin-tone, mixed-light, highlight detail, wide-gamut and GPU quality
+must be tested and refined with real reference photographs before claiming P25.4.
+
+## Verification and next integration
+
+Permanent 100-physical-line feature guards cover all new engine and test modules.
+Five independent Vitest suites cover parameter admission, exact neutral pixels,
+alpha/mask/reused buffers, offline Auto confidence and repeatability, and visible
+signed changes. Repository CI runs the full formatter, strict type checks, Vitest suites and
+browser/build workflows. The main-first policy requires verified main checks,
+release evidence and deployment after the guarded merge, not a claim from an
+unverified local smoke or optional branch check.
+
+Next: a real React panel with manual sliders, preview/cancel/apply and changed
+values; non-destructive layer and portable/recovery persistence; shared-room
+authority/undo; advanced tool UI and scopes; responsive keyboard/screen reader checks;
+real-device performance and professional reference-image acceptance.

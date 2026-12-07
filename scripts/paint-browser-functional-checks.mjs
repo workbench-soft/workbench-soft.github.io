@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { verifyCorrectionChecks } from './paint-browser-correction-checks.mjs';
 import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
+import { verifyTextureRepair } from './paint-browser-inpaint-texture.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyUpscaleDialog } from './paint-browser-upscale-dialog.mjs';
@@ -45,6 +47,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
     await verifyEditorForms(browser, url, axe);
     await verifyExportDialog(browser, url);
     await verifyUpscaleDialog(browser, url);
+    await verifyCorrectionChecks(browser, url, axe);
   }
   await audit('Editor');
   await page.locator('#recentFiles').click();
@@ -62,6 +65,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyProjectionSurface(page);
   await verifyInpaintWorker(page);
   await verifyInpaintBrush(browser, url);
+  await verifyTextureRepair(browser, url, axe);
   await verifyRasterCompositing(page);
   await verifyTextModifiers(page);
   await verifyRecentDialog(browser, url);

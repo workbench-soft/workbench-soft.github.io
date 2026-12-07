@@ -3,8 +3,10 @@ import { PARTS, type Kind } from '../../shared/machine.ts';
 import { MagneticIcon } from './MagneticIcon.tsx';
 import { BalloonIcon } from './BalloonIcon.tsx';
 import { PneumaticIcon } from './PneumaticIcon.tsx';
+import { BasicPartIcon, isBasicIcon } from './BasicPartIcon.tsx';
 
 export function PartIcon({ kind }: { kind: Kind }) {
+  if (isBasicIcon(kind)) return <BasicPartIcon kind={kind} />;
   const p = PARTS[kind];
   const label = circuitLabel(p.signal);
   const width = Math.min(76, p.w / 2);
@@ -16,15 +18,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
-        <rect
-          x={50 - width / 2}
-          y={32 - height / 2}
-          width={width}
-          height={height}
-          rx="3"
-          fill={p.color}
-          transform={kind === 'ramp' ? 'rotate(19 50 32)' : ''}
-        />
+        <rect x={50 - width / 2} y={32 - height / 2} width={width} height={height} rx="3" fill={p.color} />
       )}
       {p.belt !== undefined ? (
         <path

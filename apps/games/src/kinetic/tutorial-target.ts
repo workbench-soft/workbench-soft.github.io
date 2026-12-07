@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import type { TutorialRecord } from './tutorial-types.ts';
 import { TUTORIAL_STEPS } from './tutorial-steps.ts';
+import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel, closeCompactPanels } from './panel-ui.ts';
 import { learningPlatform } from './tutorial-objectives.ts';
 import { tutorialObservation } from './tutorial-observation.ts';
@@ -75,6 +76,7 @@ export function showTutorialTarget(s: EditorState, record: TutorialRecord) {
   }
   if (step === 'invite') document.getElementById('share')?.click();
   let target = document.querySelector<HTMLElement>(selectors[step]);
+  if (target?.closest('#inspector-panel')) openContainingDetails(target);
   if (!target?.getClientRects().length) {
     const fallback = step === 'inventory' || step === 'ball' ? 'parts-search' : 'part-picker';
     target = document.getElementById(fallback);

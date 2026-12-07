@@ -3,6 +3,7 @@ import type { EditorState } from './state.ts';
 import { finish, cancelPointers } from './pointer-edit.ts';
 import { TouchGesture } from './pinch-gesture.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { leaveSceneEditing } from './run-phase-ui.ts';
 
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>() }));
@@ -64,14 +65,24 @@ describe('part drag settlement', () => {
     expect(s.board.releasePointerCapture).toHaveBeenCalledWith(1);
     expect(updateFeedback).toHaveBeenCalledWith('notice', 'Connection lost.');
   });
-  it('does not submit a disconnected or running gesture', () => {
-    for (const field of ['connected', 'running'] as const) {
+  it('does not submit a disconnected, running or paused gesture', () => {
+    for (const field of ['connected', 'running', 'phase'] as const) {
       const s = dragged();
       if (field === 'connected') s.connected = false;
-      else s.running = true;
+      else if (field === 'running') s.running = true;
+      else s.phase = 'paused';
       finish(s, true);
       expect(s.send).not.toHaveBeenCalled();
       expect(s.current.get('part')).toEqual(s.design.parts[0]);
     }
+  });
+  it('cancels a captured preview and link tool on the authoritative first Step', () => {
+    const s = dragged();
+    Object.assign(s, { phase: 'edit', tool: 'link', firstLink: 'part' });
+    leaveSceneEditing(s, 'paused');
+    expect(s.send).not.toHaveBeenCalled();
+    expect(s.current.get('part')).toEqual(s.design.parts[0]);
+    expect(s.board.releasePointerCapture).toHaveBeenCalledWith(1);
+    expect(s).toMatchObject({ drag: null, activePointer: null, firstLink: '', tool: 'select' });
   });
 });

@@ -9,6 +9,7 @@ type LoadedProject<S> = {
 };
 type Ports<F, S, I> = {
   busy(): boolean;
+  generation(): unknown;
   setLoading(loading: boolean): void;
   load(file: F | null, draftId: I | null): Promise<LoadedProject<S>>;
   confirmDiscard(message: string): Promise<boolean>;
@@ -35,10 +36,17 @@ export async function openLayeredProject<F extends FileSource, S extends Project
   ports: Ports<F, S, I>,
 ) {
   if (ports.busy()) return;
+  const generation = ports.generation();
+  const currentGeneration = () => {
+    if (generation === ports.generation()) return true;
+    ports.say('Project opening cancelled because the document changed.');
+    return false;
+  };
   ports.setLoading(true);
   try {
     const { record, current, baseline, past, next } = await ports.load(file, draftId);
-    if (!(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+    if (!currentGeneration() || !(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+    if (!currentGeneration()) return;
     ports.reset(current.width, current.height);
     ports.restore(current);
     ports.setBaseline(baseline);
@@ -55,7 +63,12 @@ export async function openLayeredProject<F extends FileSource, S extends Project
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
-    await ports.refreshRecent();
+    // The document is already adopted. A secondary list failure is not an open failure.
+    try {
+      await ports.refreshRecent();
+    } catch {
+      ports.status('Project opened, but Recent could not refresh. Open Recent to retry.');
+    }
     ports.say(
       draftId
         ? record?.baseline

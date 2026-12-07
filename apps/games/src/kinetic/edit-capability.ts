@@ -1,6 +1,7 @@
 import { HISTORY_CAPABILITY, isHistoryType } from '../shared/machine-history-command.ts';
 import { FRAGMENT_CAPABILITY, isFragmentType } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY, isGroupActionType } from '../shared/machine-group-actions.ts';
+import { ARRANGE_PARTS, ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
 
 const ordinaryEdits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
 
@@ -8,6 +9,7 @@ const ordinaryEdits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 
 // escape through a legacy transport while a capability is unavailable.
 export function editCapability(edit: object): string | undefined {
   if (!('t' in edit)) return;
+  if (edit.t === ARRANGE_PARTS) return ARRANGE_CAPABILITY;
   if (edit.t === 'translate-parts') return 'translate-parts';
   if (isGroupActionType(edit.t)) return GROUP_ACTIONS_CAPABILITY;
   if (isHistoryType(edit.t)) return HISTORY_CAPABILITY;
@@ -30,6 +32,7 @@ export function capabilityNotice(capability: string): string {
 export const durableEditTypes = new Set([
   ...ordinaryEdits,
   'translate-parts',
+  ARRANGE_PARTS,
   'delete-parts',
   'duplicate-parts',
   'insert-fragment',

@@ -1,15 +1,28 @@
 import type { Participant } from './machine-member-capability.ts';
+import type { InspectionAttachment } from './machine-inspection-attachment.ts';
+import type { FrameWindow } from './machine-frame-window.ts';
+import type { PublishedRoomCursor } from './machine-peer-publication.ts';
 
 export type Peer = {
   id: string;
   last: number;
   cursor: number;
   tokens?: number;
+  read?: { last: number; tokens?: number };
+  replayAt?: number;
+  inspection?: InspectionAttachment;
   member?: Participant;
   revoked?: boolean;
+  frameWindow?: FrameWindow;
+  publishedRun?: PublishedRoomCursor;
 };
 
+const closedPeers = new WeakSet<WebSocket>();
+const closingPeers = new WeakSet<WebSocket>();
+export const markPeerClosing = (ws: WebSocket) => closingPeers.add(ws);
+
 export function activePeer(ws: WebSocket): boolean {
+  if (closedPeers.has(ws) || closingPeers.has(ws)) return false;
   const peer = ws.deserializeAttachment() as Peer | null;
   return ws.readyState === 1 && !!peer && !peer.revoked;
 }
@@ -35,9 +48,12 @@ export function removeInactiveMembers(sockets: WebSocket[], members: Participant
 
 // Complete the reciprocal close on runtimes without automatic replies.
 export function finishPeerClose(ws: WebSocket) {
+  if (closedPeers.has(ws)) return false;
+  closedPeers.add(ws);
   try {
     ws.close();
   } catch {
     // Already closed or failed sockets still need room cleanup.
   }
+  return true;
 }

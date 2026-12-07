@@ -1,11 +1,11 @@
 import WebSocket from 'ws';
 import { assert } from './fixture-bytes.mjs';
 import { successful } from './room-fixture.mjs';
-export async function socket(service, f, token) {
+export async function socket(service, f, token, protocol = 'paint.v1') {
   const ticket = await successful(await service.request(f.path + '/tickets', { method: 'POST', token }));
   const address = new URL('/v1' + f.path + '/socket', await service.runtime.ready);
   address.protocol = 'ws:';
-  const ws = new WebSocket(address, ['paint.v1', 'ticket.' + ticket.ticket], {
+  const ws = new WebSocket(address, [protocol, 'ticket.' + ticket.ticket], {
     origin: service.origin,
     closeTimeout: 200,
   });
@@ -24,7 +24,7 @@ export async function socket(service, f, token) {
     ws.once('open', resolve);
     ws.once('error', reject);
   });
-  assert.equal(ws.protocol, 'paint.v1');
+  assert.equal(ws.protocol, protocol);
   const wait = (predicate, timeout = 5000) =>
     new Promise((resolve, reject) => {
       let timer;

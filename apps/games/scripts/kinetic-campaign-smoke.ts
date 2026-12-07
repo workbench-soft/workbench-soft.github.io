@@ -3,6 +3,7 @@ import type { Page } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
 import { generatedCampaignSmoke } from './kinetic-campaign-generated-smoke.ts';
+import { campaignMapSmoke } from './kinetic-campaign-map-smoke.ts';
 import { campaignFailureEvidence, campaignFilterLabels, campaignScreenshot } from './kinetic-campaign-smoke-support.ts';
 
 const open = async (page: Page) => {
@@ -15,6 +16,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   await open(a);
   const dialog = a.getByRole('dialog');
   await campaignFilterLabels(dialog);
+  await campaignMapSmoke(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
   await dialog.getByText('2 missions shown', { exact: true }).waitFor();
   assert.deepEqual(

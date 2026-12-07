@@ -8,6 +8,8 @@ import { CHECKPOINT_KEY } from './machine-checkpoint-storage.ts';
 export type RoomStorage = {
   get(keys: string[]): Promise<Map<string, unknown>>;
   put(entries: Record<string, unknown>): Promise<void>;
+  getAlarm?(): Promise<number | null>;
+  setAlarm?(when: number): Promise<void>;
 };
 
 const KEY = 'room-v1';

@@ -3,13 +3,14 @@ import { getLevel } from '../shared/machine-levels.ts';
 import { openBackups } from './blueprint-backup-storage.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
 
 export function openCampaignCheckpoints() {
   const details = el('blueprint-backups-panel').querySelector('details');
   if (!details) return;
   revealPanel('inspector');
-  details.open = true;
+  openContainingDetails(details);
   details.scrollIntoView({ block: 'center' });
   details.querySelector('summary')?.focus();
 }

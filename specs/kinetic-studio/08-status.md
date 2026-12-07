@@ -102,6 +102,54 @@ device acceptance. E01, W07, W09 and PRG01 remain partial.
 Полный реестр 25 issues и зависимости: [11-task-register](11-task-register.md).
 Ни один открытый parent issue не закрывается по этому срезу.
 
+### W07 / U02 — library discovery (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #817](https://github.com/workbench-soft/workbench-soft.github.io/pull/817)
+merged and deployed as `3ee6b27918284da9428d9bfef990a594327ee162`.
+The [release evidence](evidence/w07-library-discovery-3ee6b279.json) records final
+head CI, the actual Games deploy job, exact-source production W07 and associated
+regressions, artifact digest, all 14 reviewed library screenshots and the real
+100-part / 99-link exported file.
+
+All 125 catalogue kinds have curated material/purpose/synonym discovery, native
+About controls, visible dimensions and mission availability reasons. Keyed
+controls retain focus, scroll and favorites/recent state. The same-runner search
+p95 changed from 23.3 to 22.3 ms; the live production query p95 was 31.4 ms.
+A synthetic 256-row DOM mount took 41.9 ms in production acceptance. That fixture
+clones DOM, not catalogue functionality or Preact commits. Native nonvirtualized
+controls remain appropriate at the measured catalogue size.
+
+This evidence applies to the released library slice. The subsequent accessibility
+change exposed an unreadable selected-card backplate in forced-colors screenshots;
+its correction remains under final visual acceptance. Placement, endpoints,
+arrange tools, simulation/trace/replay integration and physical-device/manual
+accessibility gates remain separate unfinished W07 work.
+
+### W07 / U03–P03 — clipboard and complete project workflows (VERIFIED slice, 2026-12-05 AEDT)
+
+[PR #811](https://github.com/workbench-soft/workbench-soft.github.io/pull/811)
+merged as `881da56d3f39ead568f0b4f9a8b598a532807bc2`. Its final head `d557823`
+passed 411 files / 2,385 tests, app/Worker types, lint, formatting, architecture,
+build and the complete hosted browser suite. The actual Games deployment and
+exact-source production W07, W10, W03, W04, campaign, V2 and corpus checks passed.
+The [release report](evidence/w07-fragments-881da56d.json) records each run,
+artifact digest, measured costs, exact source and acceptance boundary.
+
+Native clipboard/fallback, async cancellation, lost acknowledgements with
+capability loss, author-isolated history and local persistence were exercised.
+The browser constructed equivalent connected 30-part machines with keyboard and
+touch controls, then saved/exported/imported/restored/reloaded a 100-part scene
+and copied/undid its group. The actual downloaded export contains 100 parts and
+99 links. Production screenshots of native paste, landscape controls and the
+restored 100-part scene were visually reviewed after ZIP digest verification.
+
+The entry script grew by 5,371 gzip bytes (3.733%) over the group-action release,
+with no dependency added. Local 100-part admission p95 was 0.442 ms; production
+browser insertion p95 was 193 ms and the full save/export/import/restore/reload
+flow took 1,763 ms. These measure different scopes; neither establishes physical
+device input latency. W07 remains **PARTIAL** for the remaining library/placement,
+endpoint/rotation/alignment, Step/speed/trace/replay and manual device gates.
+
 ### W07 / U03 — atomic group duplication and deletion (VERIFIED slice, 2026-12-05 AEDT)
 
 [PR #810](https://github.com/workbench-soft/workbench-soft.github.io/pull/810)
@@ -611,6 +659,8 @@ W02/W09/PRG-S02 and W10/PRG-S08 retain their shared contract/project scope.
   push Games 47112248039 and Pages 47112247892 success. Bounded catch-up
   (up to eight fixed steps per frame), warning once per run, clock tests.
   Production device smoke and measured CPU/capacity remain unverified.
+  See [12-operations](12-operations.md) for the measured baselines,
+  dated capacity model, incident and rollback runbook. W01 remains PARTIAL.
 
 ### W03 / M03–M04 — механический каталог и связи
 
@@ -876,6 +926,36 @@ for this continuation are verified by the evidence above. The
 [physical-device checklist](../../apps/games/docs/kinetic-w04-device-acceptance.md)
 remains **unverified**. W04 and issue #382 stay PARTIAL/open until actual
 manual/device results are recorded; no manual pass is inferred from CI.
+
+### W04 browser and release-gate hardening (2026-12-07 AEDT)
+
+[PR #1005](https://github.com/workbench-soft/workbench-soft.github.io/pull/1005)
+merged as `da0cad946757d6878d1da8dcfaca27a8bcec5159`. The
+[Firefox and WebKit CI matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47741562828)
+passed both engine lanes using a local HTTPS Worker, preserving the
+production `Secure; HttpOnly; SameSite=Strict` membership cookie.
+It covers live switching, pressure-driven extension/vent/spring return,
+pulse timing, viewer restrictions, reconnect/reset, keyboard/touch and
+automated accessibility. This is simulated browser coverage, **not**
+physical iPhone, Android or assistive-technology acceptance. PR #1009
+merged as `2f1c79c1fb1f2da2ec47c2e9cb105cbe19330ff5`; its
+[Firefox/WebKit rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47742010146)
+passed after formatting the optional 3D fallback guard.
+
+[PR #1006](https://github.com/workbench-soft/workbench-soft.github.io/pull/1006)
+made production smoke verify the exact release marker.
+[PR #1008](https://github.com/workbench-soft/workbench-soft.github.io/pull/1008)
+gates W04 smoke on the actual successful Games deployment step, not
+unrelated site-lint workflow status. After an unrelated Games completion
+canceled a running acceptance run (#47742127425),
+[PR #1010](https://github.com/workbench-soft/workbench-soft.github.io/pull/1010)
+moved the concurrency key inside the gated production job. The
+first post-fix uninterrupted live run remains to be recorded separately
+when its production job actually passes; green or skipped gate-only runs
+are not production acceptance evidence.
+
+W04 remains PARTIAL and issue #382 open. Physical device, real screen
+reader, FPS and 4G startup measurements are not verified by this work.
 
 ### W02 / M01–M02, C04 — domain contracts (2026-12-04 AEDT)
 
@@ -1320,23 +1400,23 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                                             |
-| ----- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                                           |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                                       |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                                      |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                                          |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                                 |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                                            |
-| W07   | PARTIAL  | Clipboard, endpoint/rotation/alignment, library discovery, step/speed/trace/replay, full project/device gates |
-| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance                           |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                                            |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance                      |
-| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity                            |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                               |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                                         |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                             |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                                   |
+| Пакет | Статус   | Следующие обязательные результаты                                                        |
+| ----- | -------- | ---------------------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
+| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates  |
+| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
+| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity       |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
 
 ## Текущий стек и границы
 
@@ -1645,3 +1725,24 @@ and platform work, physical-device and spoken-screen-reader acceptance remain
 open. Guide EN/RU copy and automated accessibility checks do not establish
 application-wide localization or full WCAG conformance. See the
 [tutorial guide](../../apps/games/docs/kinetic-tutorial.md).
+
+## 2026-12-07 — W09 / PRG-S04 / PRG-S07 / W14 recovery slices
+
+**Status: PARTIAL.** The following implementation slices are merged to main:
+
+- [#1028](https://github.com/workbench-soft/workbench-soft.github.io/pull/1028): owner cancellation of unused private invitations.
+- [#1029](https://github.com/workbench-soft/workbench-soft.github.io/pull/1029) and [#1032](https://github.com/workbench-soft/workbench-soft.github.io/pull/1032): bounded streaming request bodies and Worker decoder compatibility.
+- [#1035](https://github.com/workbench-soft/workbench-soft.github.io/pull/1035) and [#1037](https://github.com/workbench-soft/workbench-soft.github.io/pull/1037): coalesced jittered reconnect, visible/online recovery and negotiated heartbeat.
+- [#1039](https://github.com/workbench-soft/workbench-soft.github.io/pull/1039) and [#1041](https://github.com/workbench-soft/workbench-soft.github.io/pull/1041): initial latch body metadata parity and strict test lint/format fixes.
+- [#1043](https://github.com/workbench-soft/workbench-soft.github.io/pull/1043): single-flight personal credit import, bounded retries, explicit status and refresh.
+- [#1047](https://github.com/workbench-soft/workbench-soft.github.io/pull/1047): authenticated legacy edit participation committed atomically with the design; restart, failed-write and viewer/anonymous negative coverage.
+
+The [Games run for #1041](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755234868) passed the 3,343-test suite, lint, types and Edge checks, but its deploy was superseded.
+The [#1043 run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755565162) passed site lint and Edge; Games checks were cancelled, and the shared source-line gate reported unrelated website modules.
+The [#1047 cumulative Games run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755856015) was not complete at the documentation cut.
+Do not infer exact-source deployment or completed recovery acceptance from merges.
+
+User behavior: [campaign guide](../../apps/games/docs/kinetic-campaign.md).
+The parent W09/W10/W14 and PRG-S03/S04/S07 requirements remain open, including
+account/profile credit delivery, secure cross-device identity, fault injection
+and full 2/4/12-client recovery acceptance.

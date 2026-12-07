@@ -8,6 +8,7 @@ import { verifyPaintShell } from './paint-browser-shell.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
+import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -24,6 +25,7 @@ try {
   const audit = await createPaintAudit(page, axe);
   await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });
   await verifyPaintInteractionChecks(page, audit);
+  await verifyViewportMotion(browser, url);
   assert.deepEqual(errors, [], 'No uncaught browser errors');
   console.log('Paint browser checks passed');
 } finally {

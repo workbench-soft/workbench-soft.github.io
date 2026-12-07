@@ -5,11 +5,13 @@ import { boardCentre, dispatchTouch, expectPose, partCount, renderedBoard } from
 import { withCameraTouch } from './kinetic-camera-support.ts';
 import { idleFrameSmoke } from './kinetic-idle-frame-smoke.ts';
 
-async function placeAtCentre(a: Page, b: Page, x: number, y: number) {
+async function placeAtBoardCentre(a: Page, b: Page, x: number, y: number) {
   await a.locator('[data-kind="ball"]').click();
-  await a.locator('#place-center').click();
+  const centre = await boardCentre(a);
+  await a.mouse.click(centre.x, centre.y);
   await partCount(a, 3);
   await partCount(b, 3);
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const id = await a.locator('#part-picker').inputValue();
   assert.ok(id);
   await expectPose(a, id, x, y);
@@ -28,12 +30,12 @@ export async function cameraViewSmoke(a: Page, b: Page, driver: string) {
   await a.keyboard.press('f');
   await a.keyboard.press('Enter');
   assert.equal(await more.evaluate((node) => node === document.activeElement), true);
-  await placeAtCentre(a, b, 400, 300);
+  await placeAtBoardCentre(a, b, 400, 300);
   await more.focus();
   await a.keyboard.press('Space');
   await a.keyboard.press('r');
   await a.keyboard.press('Enter');
-  await placeAtCentre(a, b, 480, 310);
+  await placeAtBoardCentre(a, b, 480, 310);
 
   await withCameraTouch(a, async (session) => {
     for (const reduced of [false, true]) {

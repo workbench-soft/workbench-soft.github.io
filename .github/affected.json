@@ -18,6 +18,12 @@
         "app-ads.txt",
         "robots.txt",
         "astro.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "mise.toml",
+        "vendor/workbench-soft-drawing-core-*.tgz",
+        ".github/affected.json",
         "tsconfig.json",
         ".github/workflows/pages.yml"
       ]

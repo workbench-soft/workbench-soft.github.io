@@ -2,7 +2,11 @@
 export function attachSharedEditor(ports, state, document, commands) {
   if (state.current || ports.busy() || ports.canAttach?.() === false)
     throw new Error('Finish the current edit before joining a shared project.');
-  const prepared = ports.prepare(document);
+  return attachPreparedSharedEditor(ports, state, ports.prepare(document), commands);
+}
+export function attachPreparedSharedEditor(ports, state, prepared, commands) {
+  if (state.current || ports.busy() || ports.canAttach?.() === false)
+    throw new Error('Finish the current edit before joining a shared project.');
   const current = { local: ports.capture(), commands };
   state.current = current;
   try {
@@ -13,11 +17,17 @@ export function attachSharedEditor(ports, state, document, commands) {
     ports.restore(current.local);
     throw error;
   }
+  function replacePrepared(document) {
+    if (state.current !== current || ports.busy() || !ports.replaceDocument)
+      throw new Error('The editor cannot replace the shared document now.');
+    ports.replaceDocument(document);
+  }
   return {
+    replacePrepared,
     replaceDocument(document) {
       if (state.current !== current || ports.busy() || !ports.replaceDocument)
         throw new Error('The editor cannot replace the shared document now.');
-      ports.replaceDocument(ports.prepare(document));
+      replacePrepared(ports.prepare(document));
     },
     cancelGesture() {
       if (state.current === current) ports.cancel();

@@ -1,0 +1,56 @@
+# Real neural upscale acceptance
+
+P09/P20/P22: the [real neural upscale workflow](../.github/workflows/paint-upscale-real.yml)
+uses each shipped model (General v3, AnimeVideo v3 and Photo x4plus) with the actual compiled
+React editor, model/runtime downloads, cache and worker. No model, runtime or worker is mocked.
+
+Each model processes a public Penn-Fudan photo crop (64×48 to 128×96) and a transparent synthetic
+fixture (64×48 to 256×192). The first run downloads and checks the pinned assets. The second reloads
+the editor in the same browser context with non-loopback requests denied by Playwright, using cached
+assets. The source project and undo/redo state must remain unchanged. The test independently
+verifies the stored SHA-256 hashes and lengths of runtime assets and the model hash.
+
+Artifacts preserve the exact photo fixture hash, browser version, provider/progress observations,
+timings, reference, interpolation baseline and actual neural PNGs, with alpha error, MAE, RMSE and
+PSNR. The reference is the original crop or authored illustration, resized to output dimensions.
+Metrics compare RGB composited on white; alpha is checked separately against pixel-centred bilinear
+interpolation. The MAE ≤45 and color range >40 bounds are provisional nondegeneracy sanity checks,
+not a claim that the neural model universally beats interpolation. Review the actual outputs for
+artifacts and record model-specific quality findings before final P09 acceptance.
+
+This evidence excludes real GPU/VRAM exhaustion, large-image stress, SeedVR2, Gemini/Inpaint,
+browser-wide network isolation and physical device acceptance. See the
+[resource lifecycle evidence](paint-upscale-resources.md) for deterministic cleanup/fallback tests
+and the [delivery register](paint-delivery-spec.md) for remaining mandatory requirements.
+
+## First executed results (2026-12-05)
+
+All six inference cases passed at revision `78e92e7` in [workflow 47496309320](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47496309320). The [recorded measurements](evidence/paint-upscale-real.json) preserve the actual job results. All three models fell back from GPU attempts to CPU on this runner; this is not physical GPU evidence. The synthetic image had higher PSNR with interpolation than any neural model. These checks prove execution and basic fidelity, not superiority or general professional quality. The PNG comparisons are available in the workflow artifacts for visual assessment. No P09 acceptance gate is waived.
+
+The workflow also runs on matching pushes to `main`; optional pull request runs follow
+`CHECKS_ON_BRANCHES`. Manual dispatch remains available. Main results and publication
+are separate from the previously recorded six-case evidence.
+
+## Actual output review and larger cached inference gate
+
+Visual review of the PNG artifacts from workflow 47496309320 (General 15922183855, AnimeVideo 15922173975, Photo 15922373579), displayed at identical nearest-neighbor zoom against reference and interpolation:
+
+- Photo crop: General and Photo produce sharper building and clothing edges, but exaggerate contrast and invent or smooth small textures. AnimeVideo is softer and has the highest neural PSNR in this one crop (24.07 dB versus interpolation 23.75 dB); that is not a general model ranking.
+- Transparent illustration: all three neural outputs sharpen the thin white lines but introduce edge/color halos, especially at the overlapping rectangles. Interpolation preserves the reference more closely by PSNR (24.34 dB versus 23.07–23.59 dB). Alpha error remains within the existing one-unit gate.
+- This is a limited artifact review, not independent professional acceptance. Keep interpolation available and avoid claiming any model is universally superior.
+
+The additional General v3 case runs with cached assets and non-loopback requests denied: 320×240 input, 1280×960 output (1,228,800 pixels). It requires completion of more than one real inference tile, records provider/status, actual PNGs, fidelity, alpha and end-to-end time, and verifies unchanged source document/history. It samples Chromium process proportional set size at approximately 500 ms intervals without forcing GC during inference; baseline and final samples also record JS heap and DOM after GC. Report incomplete process samples explicitly. Sampled peak PSS is not an exact peak allocation or a GPU VRAM measurement. The 8M-pixel maximum, real GPU/OOM, cross-device and SeedVR2 requirements remain open. Record results from the exact main run; no success is implied by adding this case.
+
+### Full-resolution evidence correction
+
+[Main run 47644956992](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47644956992) completed all six small cases and all 12 actual CPU tiles in the larger General case. The larger test then failed because it treated the deliberately 768-pixel-bounded display canvas as the full-size output. The sampled process PSS peak was 585,450,496 bytes (35 complete samples; before 390,439,936, after 288,982,016). This is diagnostic evidence only, not a passing larger case. The corrected test independently checks the bounded preview dimensions and obtains the actual full-resolution PNG through Save PNG. It validates the filename and decoded dimensions, preserves the original downloaded bytes and calculates fidelity and alpha against those pixels rather than a resized display preview. No preview cap or quality threshold is relaxed.
+
+### Verified intermediate result and editable-limit extension
+
+[Main run 47648315002](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47648315002), revision `9e4fc546d3e7ac13666f82df896d16d70fa4044f` (#965), passed all seven real cases, including the full-resolution General v3 PNG at 1280×960, with external requests denied and an independently capped 768×576 preview. Inference took 17,553.12 ms, CPU completed 12/12 tiles, alpha error was 0, neural MAE 10.7344 and PSNR 23.6994 dB versus interpolation MAE 6.2997 and PSNR 28.3632 dB. Observed PSS: 266,723,328 bytes before, 569,470,976 sampled peak, 313,229,312 after, 38 complete samples. Both attempted GPU paths failed on the hosted runner. These results prove intermediate-scale inference and full-resolution export, not professional superiority, leak-free repeated sessions or physical GPU support.
+
+The next General v3 case uses cached 1000×500 input → 4000×2000 (8 MP), the editable-canvas boundary. In addition to the previous exact export and alpha/fidelity checks, it explicitly applies the real result through Open as new image, compares every applied pixel against the downloaded PNG in bounded stripes, then verifies Undo restores the original source and that Redo remains available. Save, apply and undo durations are recorded independently of time to preview. The memory sampling interval covers fixture opening, inference, export, analysis, application and undo; retained history at the final sample is expected. The full 24 MP export-only boundary is separate. The new case is unverified until its main workflow completes.
+
+### Verified 8 MP editable boundary
+
+[Main run 47648599469](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47648599469), revision `05a49c3aa40246408a595b94831988ef0ba0b76b` (#966), completed all eight real cases. General v3 completed 66 CPU tiles at 4000×2000, with two unsuccessful GPU attempts and no model/runtime downloads after the cached restart. Time to result: 72,179.38 ms; PNG save: 878.42 ms; metric calculation: 3,998.04 ms; application: 120.43 ms; Undo: 142.24 ms. All 8,000,000 applied RGBA pixels matched the actual exported PNG; Undo restored the original and Redo was available. Alpha error 0. Neural MAE 9.4504, PSNR 24.2557 dB; interpolation MAE 2.0271, PSNR 38.3756 dB. The reference was resized from a smaller source photograph, so this comparison favors preservation of that interpolated reference rather than perceptual detail restoration. Observed process PSS: 318,396,416 bytes before, 883,510,272 sampled peak, 728,288,256 after application and undo, 156 complete samples. The final reading includes retained history. It is not a GPU VRAM measurement or proof of leak freedom. 24 MP export-only inference, physical GPU and actual provider quality remain open.

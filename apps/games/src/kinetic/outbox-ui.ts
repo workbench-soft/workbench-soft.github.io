@@ -3,12 +3,14 @@ import { EditFlight } from './outbox-flight.ts';
 import { DurableEditController } from './outbox-controller.ts';
 import { openOutbox } from './outbox-storage.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
-import { capabilityNotice, editCapability, isDurableEdit } from './edit-capability.ts';
+import { isDurableEdit } from './edit-capability.ts';
 import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
+import { admitDurableEdit } from './outbox-edit-guard.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
+import { sendReplacement } from './run-outbox-ui.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -67,14 +69,7 @@ export function receiveEditResult(s: EditorState, value: unknown) {
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
 export function sendDurable(s: EditorState, value: object): boolean | undefined {
   if (!('t' in value) || value.t === 'cursor') return;
-  const capability = editCapability(value);
-  if (
-    capability &&
-    (!s.member || !supportsVersionedEdits(s.revision) || !s.revision?.editCapabilities?.includes(capability))
-  ) {
-    notice(capabilityNotice(capability));
-    return false;
-  }
+  if (!admitDurableEdit(s, value)) return false;
   if (!s.member) return;
   if (!supportsVersionedEdits(s.revision)) {
     notice('Room edit protocol is unavailable. Reconnect before editing.');
@@ -85,6 +80,8 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     notice('Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
+  const replacement = sendReplacement(s, value);
+  if (replacement !== undefined) return replacement;
   if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
     notice('Edit could not be queued. Review your change and try again.');

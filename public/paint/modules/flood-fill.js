@@ -1,4 +1,4 @@
-/** @param {(index: number) => boolean} [allowed] */
+// Generated from src/paint/engine/flood-fill.ts. Do not edit directly.
 export function flood(data, w, h, x, y, tolerance, contiguous, allowed) {
   const result = new Uint8Array(w * h);
   if (x < 0 || x >= w || y < 0 || y >= h) return result;

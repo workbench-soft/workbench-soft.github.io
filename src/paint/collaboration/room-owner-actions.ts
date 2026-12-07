@@ -1,7 +1,9 @@
 import type { SharedInviteRole, SharedRoomMember, SharedRoomInvite } from './shared-room-types';
 import { roomInvitationUrl } from './room-invitation';
 import { SharedRoomFailure, type RoomApi } from './room-api';
-import type { ActiveRoom } from './room-active';
+import type { RoomCredential } from './room-api';
+import type { SharedRoomRole } from './shared-room-types';
+type OwnerRoom = { record: RoomCredential; session: { role: () => SharedRoomRole } | null; documentVersion?: 3 };
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 function member(value: SharedRoomMember) {
@@ -19,7 +21,7 @@ function invite(value: SharedRoomInvite) {
   if (result.role === 'owner') throw new SharedRoomFailure('operation');
   return { ...result, role: result.role as SharedInviteRole };
 }
-export function createOwnerActions(api: RoomApi, active: () => ActiveRoom | null) {
+export function createOwnerActions(api: RoomApi, active: () => OwnerRoom | null) {
   const owner = () => {
     const room = active();
     if (!room?.session || room.session.role() !== 'owner') throw new SharedRoomFailure('access');
@@ -48,7 +50,7 @@ export function createOwnerActions(api: RoomApi, active: () => ActiveRoom | null
     async invite(role: SharedInviteRole, expiresInSeconds: number) {
       const room = owner();
       const result = await request('/invites', 'POST', { role, expiresInSeconds });
-      return { ...invite(result), url: roomInvitationUrl(room.record.room, result.token) };
+      return { ...invite(result), url: roomInvitationUrl(room.record.room, result.token, room.documentVersion) };
     },
     async updateMember(id: string, role: SharedInviteRole) {
       const current = (await members()).find((value) => value.id === id && value.role !== 'owner');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { snapBounds, snapTargets } from '../../public/paint/modules/smart-snap.js';
+import { snapBounds, snapTargets } from './engine/smart-snap';
 
 describe('Paint smart snapping', () => {
   const targets = snapTargets(200, 100, 16, [{ x: 40, y: 20, w: 30, h: 20 }]);

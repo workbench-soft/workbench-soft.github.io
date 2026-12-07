@@ -97,6 +97,12 @@ offline import. Черновик восстанавливается; польз�
 Приёмка: viewer cannot mutate, revoked token fails, editor cannot
 escalate, room ID guessing/invalid invite не открывает private blueprint,
 12 player cap атомарен, reconnect своего участника не крадёт место.
+Browser membership is stable across tabs: allow at most two concurrent
+sockets per authenticated participant, twelve distinct active participants,
+and twelve room sockets total until W01 capacity evidence supports expansion.
+Enforce the same policy before membership issuance and again at WebSocket
+upgrade. Native/anonymous sockets count individually until platform secure
+identity is implemented; never infer identity from IP.
 
 ## N05–N08 — Режимы совместной игры (P1)
 

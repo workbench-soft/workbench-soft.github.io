@@ -11,8 +11,11 @@ tools. Very short compact layouts now keep 44 px controls, a scrollable notice a
 all view actions in the existing More view controls menu. The reduced-motion
 panel selector has the specificity needed to override its compact transition.
 Forced-colour styles use system text, field, button, selection and disabled
-colours explicitly, keeping computed text colours consistent with native paint.
-The user's palette remains active; no `forced-color-adjust: none` override is used.
+colours explicitly. The user's palette remains active. Only the selected card's
+three text labels use `forced-color-adjust: none` with the explicit system
+`HighlightText`/`Highlight` pair, preventing Chromium's Canvas-colour backplates
+from obscuring the text. Computed styles alone do not establish visible contrast;
+both selected light and dark palette screenshots must also be reviewed.
 The integrated library exposed tiles taller than their scrollport at native 200%
 and 400% zoom. Short compact panels now use horizontal tiles; very short panels
 keep the icon, full name, availability and dimensions within the same focused
@@ -133,3 +136,34 @@ is accepted by the entrypoint.
 - [Playwright: focus emulation and native fullscreen](https://github.com/microsoft/playwright/issues/34687)
 - [Playwright: CDP connection without default overrides](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp)
 - [Chrome DevTools: visible screenshot capture](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot)
+
+## Normal light colour preference
+
+The native browser acceptance matrix also opens a populated editor at 100% zoom
+with the operating system's normal light colour preference. It runs the same
+keyboard, focus and axe assertions as the dark default. Forced-colours light
+remains a separate test and does not substitute for this case.
+
+## Shared rendered accessibility tests
+
+The game now registers the verified shared Vitest matcher and tests real Preact
+library details, library filters, part tiles and placement validation with axe.
+Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
+
+The pinned 0.2.0 interaction checker audits each authored Kinetic suite; the full `mise x -- pnpm a11y:coverage` gate still fails on review cases.
+The codemod's file discovery matches all 258 Vitest Kinetic files, but some
+logic-only suites require classifier fixes and rendered suites need independent
+fixtures before that full command can pass. Focused audits do not certify all
+WCAG 2.2 AA criteria or replace native screen-reader verification.
+
+## Rendered component interaction inventory
+
+Real Preact component interaction tests now live under `src/components/kinetic`.
+The shared `wbs-a11y check dom src/components/kinetic` gate checks that
+frontend directory. Pure physics, storage and controller tests remain in
+`src/kinetic` and continue to run in the normal Vitest suite. The UI root
+includes independent DOM axe checks for the library, filter states, part
+selection, invalid placement and first tutorial step. Native browser, keyboard,
+forced-colour and reduced-motion checks remain independent. Review any mounted
+UI tests still outside this frontend inventory before asserting complete
+coverage or WCAG conformance.

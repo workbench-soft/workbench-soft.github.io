@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { edgeBounds, edgeSupport } from '../../public/paint/modules/smart-edge-support.js';
-import { separateSmartEdges } from '../../public/paint/modules/smart-edge-matte.js';
+import { edgeBounds, edgeSupport } from '../paint/engine/smart-edge-support';
+import { separateSmartEdges } from '../paint/engine/smart-edge-matte';
 
 describe('Smart edge matte', () => {
   it('transfers faint antialiasing without leaving the original outline or carrying background', () => {

@@ -3,17 +3,22 @@ import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { type Incoming } from './protocol.ts';
-import { applyRoomEvent } from './connection-events.ts';
-import { applyState } from './room-state.ts';
-import { rememberRoom } from './room-resume.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
-import { reconnect, denyMembership } from './connection-retry.ts';
+import { reconnect, denyMembership, cancelReconnect } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
-import { acceptRoomSnapshot } from './room-revision-ui.ts';
-import { prepareOutbox, syncOutbox, disconnectOutbox, receiveEditResult } from './outbox-ui.ts';
+import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
+import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
+import { receiveRoomMessage } from './connection-message.ts';
+import { disconnectReplay } from './replay-capture.ts';
+import { watchSocket } from './socket-liveness.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
+  cancelReconnect(s);
+  if (navigator.onLine === false) {
+    reconnect(s, () => connect(s));
+    return;
+  }
   s.connecting = true;
   try {
     const member = await enrollMember(s.room, new URL(location.href));
@@ -24,7 +29,7 @@ export async function connect(s: EditorState) {
     s.member = member;
     const url = new URL(location.href);
     if (member && inviteFrom(url, s.room)) history.replaceState(null, '', roomLink(url, s.room));
-    await prepareOutbox(s);
+    await Promise.all([prepareOutbox(s), prepareRunOutbox(s)]);
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
@@ -33,19 +38,22 @@ export async function connect(s: EditorState) {
     s.connecting = false;
   }
 }
-
 function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
-  const socket = new WebSocket((location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room));
+  const endpoint = (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room);
+  const socket = new WebSocket(endpoint + '?frameAck=1');
   s.socket = socket;
+  const liveness = watchSocket(socket);
   socket.addEventListener('open', () => {
     updateFeedback('status', 'Synchronizing…');
     inspector(s);
   });
   socket.addEventListener('close', () => {
     if (s.socket !== socket) return;
+    disconnectReplay(s);
     disconnectOutbox(s);
+    disconnectRunOutbox(s);
     s.socket = undefined;
     s.connected = false;
     s.sound.sync(false, false);
@@ -60,6 +68,8 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('error', () => socket.close());
   let welcomed = false;
+  let frameAck = false;
+  let frameCount = 0;
   socket.addEventListener('message', (event) => {
     if (s.socket !== socket || s.membershipDenied) return;
     let msg: Incoming;
@@ -77,16 +87,14 @@ function openSocket(s: EditorState) {
       }
       s.own = msg.id;
       welcomed = true;
+      frameAck = msg.frameAck === true;
+      liveness.welcome(msg.heartbeat);
     }
     if (!welcomed) return;
-    if (msg.t === 'state') {
-      if (!acceptRoomSnapshot(s, msg)) return;
-      s.retry = 0;
-      if (!s.connected) rememberRoom(s.room);
-      applyState(s, msg);
-      syncOutbox(s, socket);
-    } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);
-    else applyRoomEvent(s, msg);
-    s.invalidate();
+    if (msg.t === 'pong') return liveness.pong(msg.v);
+    receiveRoomMessage(s, msg, socket);
+    if (msg.t === 'state' && s.connected) liveness.synchronized();
+    if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)
+      socket.send(JSON.stringify({ t: 'frame-ack', count: frameCount }));
   });
 }

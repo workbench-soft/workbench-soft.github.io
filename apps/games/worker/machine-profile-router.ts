@@ -1,0 +1,58 @@
+import { membershipOrigin } from './machine-member-cookie.ts';
+import {
+  newProfileId,
+  parseProfileCredential,
+  profileCookie,
+  PROFILE_COOKIE,
+  PROFILE_PATH,
+} from './machine-profile-credential.ts';
+import { readPrivateBody } from './machine-private-body.ts';
+import { signedOut } from './machine-profile-http.ts';
+
+const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others']);
+const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+
+// Availability probing must not activate the disabled profile service.
+export function disabledProfileResponse(request: Request) {
+  const path = new URL(request.url).pathname;
+  if (path === PROFILE_PATH + '/read' && request.method === 'POST' && membershipOrigin(request))
+    return Response.json({ disabled: true }, { headers });
+  return new Response('Not found', { status: 404, headers });
+}
+
+export async function routeProfile(request: Request, binding: DurableObjectNamespace) {
+  const url = new URL(request.url);
+  const action = url.pathname.slice(PROFILE_PATH.length + 1);
+  if (!url.pathname.startsWith(PROFILE_PATH + '/') || !actions.has(action))
+    return new Response('Not found', { status: 404, headers });
+  if (request.method !== 'POST' || !membershipOrigin(request))
+    return new Response('Forbidden', { status: 403, headers });
+  const cookie = profileCookie(request);
+  let profileId = cookie?.profileId;
+  let body: string | undefined;
+  if (action === 'create' || action === 'redeem') {
+    if (cookie !== undefined) return new Response('Sign out before switching profiles', { status: 409, headers });
+    if (action === 'create') profileId = newProfileId();
+    else {
+      const code = parseProfileCredential((await readPrivateBody(request)).code);
+      if (!code) return new Response('Invalid transfer code', { status: 403, headers });
+      profileId = code.profileId;
+      body = JSON.stringify({ secret: code.token });
+    }
+  }
+  if (action === 'read' && cookie === undefined) return Response.json({ profileId: null }, { headers });
+  if (action === 'transfer' || action === 'sign-out' || action === 'revoke-others') {
+    const { expectedProfileId } = await readPrivateBody(request);
+    if (expectedProfileId !== undefined && expectedProfileId !== cookie?.profileId)
+      return new Response('Profile session changed; refresh before continuing', { status: 409, headers });
+  }
+  if (!profileId)
+    return action === 'sign-out' ? signedOut() : new Response('Profile access denied', { status: 403, headers });
+  url.pathname = PROFILE_PATH + '/' + profileId + '/' + action;
+  url.search = '';
+  const forwarded = new Headers({ Origin: url.origin });
+  if (cookie) forwarded.set('Cookie', PROFILE_COOKIE + '=' + cookie.profileId + '.' + cookie.token);
+  if (body) forwarded.set('Content-Type', 'application/json');
+  const target = binding.get(binding.idFromName(profileId));
+  return target.fetch(new Request(url, { method: 'POST', headers: forwarded, body }));
+}

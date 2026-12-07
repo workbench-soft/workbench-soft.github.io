@@ -1,29 +1,9 @@
-import { createAutosaveCheckpoint, type CheckpointContext, type RevisionState } from './autosave-checkpoint.js';
-import { encodeAutosaveRecord, type AutosaveRecord, type EncodeState } from './autosave-record.js';
-
-type Context<S extends RevisionState> = CheckpointContext<S> & {
-  name: string;
-  original: S | null;
-  ready: boolean;
-  enabled: boolean;
-  gesture: unknown;
-  loading: boolean;
-  opacityEdit: unknown;
-};
-
-type Options<S extends RevisionState, E> = {
-  read: () => Context<S>;
-  snapshot: () => S;
-  encode: EncodeState<S, E>;
-  write: (record: AutosaveRecord<E>) => Promise<unknown>;
-  onStatus: (status: string) => void;
-  onError: (error?: unknown) => void;
-  onCheckpoint: () => void;
-  onCommit: () => void;
-};
+import { createAutosaveCheckpoint, type RevisionState } from './autosave-checkpoint.js';
+import { encodeAutosaveRecord } from './autosave-record.js';
+import type { AutosaveContext, AutosaveOptions } from './autosave-controller-types.js';
 
 // Serialize writes, coalesce edits and keep a stable checkpoint across async encoding.
-export function createAutosaveController<S extends RevisionState, E>(options: Options<S, E>) {
+export function createAutosaveController<S extends RevisionState, E>(options: AutosaveOptions<S, E>) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
   const checkpoint = createAutosaveCheckpoint<S>();
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -50,16 +30,20 @@ export function createAutosaveController<S extends RevisionState, E>(options: Op
     onStatus('Saving ' + context.name + ' locally…');
     timer = setTimeout(() => void flush(), 350);
   }
-  async function commit(context: Context<S>, state: S, past: readonly S[], next: readonly S[]) {
+  async function commit(context: AutosaveContext<S>, state: S, past: readonly S[], next: readonly S[]) {
     try {
-      const record = await encodeAutosaveRecord(context as Context<S> & { original: S }, state, past, next, encode);
+      const source = context as AutosaveContext<S> & { original: S };
+      const record = await encodeAutosaveRecord(source, state, past, next, encode);
       const latest = read();
       if (context.generation !== latest.generation || !latest.enabled || !latest.ready) return false;
       await write(record);
       if (context.generation !== read().generation) return false;
       mark(state, past, next);
       onCommit();
-      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
+      if (read().enabled) {
+        const status = 'Saved locally: ' + context.name + '. Original and undo/redo retained.';
+        onStatus(status);
+      }
       return true;
     } catch {
       onError();

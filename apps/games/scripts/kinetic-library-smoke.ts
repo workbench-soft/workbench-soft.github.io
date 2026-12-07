@@ -40,6 +40,7 @@ export async function librarySmoke(page: Page) {
   await collection.selectOption('all');
   await hamster.dragTo(page.locator('#board'), { targetPosition: { x: 180, y: 180 } });
   await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const placed = await page.locator('#part-picker').inputValue();
   assert.ok(placed);
   await page.locator('#delete').click();

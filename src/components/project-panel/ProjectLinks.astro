@@ -1,0 +1,65 @@
+---
+import type { Project } from "../../data/projects";
+import { guideLinkFor } from "../../data/guide-links";
+import type { Lang } from "../../i18n/locales";
+import type { Ui } from "../../i18n/types";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  t: Ui["projects"];
+}
+
+const { project: p, lang, t } = Astro.props;
+const guide = guideLinkFor(p.id, lang);
+---
+
+{
+  (p.links.length > 0 || p.source || guide) && (
+    <div class="links">
+      {p.links.map((l) => {
+        const apple = l.href.startsWith("https://apps.apple.com/");
+        const play = l.href.startsWith("https://play.google.com/store/apps/details?");
+        const tuner = play && l.href.endsWith("=com.workbenchsoft.guitartuner");
+        return apple || play ? (
+          <a class:list={["store-link", { "tuner-link": tuner }]} href={l.href} aria-label={`${p.name} — ${l.label}`} title={l.label}>
+            {apple ? (
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                <path d="M17.05 12.54c.03 3.07 2.69 4.09 2.72 4.1-.02.07-.42 1.45-1.39 2.87-.84 1.23-1.71 2.45-3.08 2.48-1.35.02-1.79-.8-3.33-.8s-2.03.78-3.31.83c-1.33.05-2.34-1.33-3.19-2.55-1.73-2.5-3.05-7.06-1.27-10.15a4.94 4.94 0 0 1 4.2-2.55c1.3-.02 2.52.87 3.32.87.8 0 2.29-1.07 3.86-.91.66.03 2.5.27 3.69 2-.1.06-2.25 1.31-2.22 3.81ZM14.55 5.07c.7-.85 1.18-2.03 1.05-3.2-1.01.04-2.23.67-2.96 1.52-.65.75-1.23 1.95-1.07 3.1 1.13.09 2.28-.57 2.98-1.42Z"/>
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path fill="#4285F4" d="M3 2.5v19L13 12Z"/>
+                <path fill="#34A853" d="m3 2.5 14 7.8L13 12Z"/>
+                <path fill="#FBBC04" d="m17 10.3 4 2-4 2.2-4-2.5Z"/>
+                <path fill="#EA4335" d="m3 21.5 14-7L13 12Z"/>
+              </svg>
+            )}
+            {tuner && <span>GuitarUp Tuner</span>}
+          </a>
+        ) : <a href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>;
+      })}
+      {p.source && <a href={p.source}>{t.source} <span aria-hidden="true">↗</span></a>}
+      {guide && <a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a>}
+    </div>
+  )
+}
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    font: 600 13px var(--sans);
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--acc);
+    color: var(--acc);
+    background: var(--acc-a);
+    transition: background 0.2s, color 0.2s;
+  }
+  .links a:hover { background: var(--acc); color: var(--bg); }
+  .links .store-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--text); }
+  .links .tuner-link { width: auto; padding: 0 10px; gap: 6px; }
+  .links .store-link:hover { background: var(--acc-a); color: var(--text); }
+  .links .store-link:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+</style>

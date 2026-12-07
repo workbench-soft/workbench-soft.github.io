@@ -8,6 +8,8 @@
   "ignorePatterns": [
     "public/paint/vendor/**",
     "public/paint/editor-engine.js",
+    "public/paint/color-correction-renderer.js",
+    "public/paint/shared-v3-editor.js",
     "public/paint/upscale-worker.js",
     "dist/**",
     ".astro/**",

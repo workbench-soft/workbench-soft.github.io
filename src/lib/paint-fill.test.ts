@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fillPatch, sampledColor } from '../../public/paint/modules/paint-fill.js';
+import { fillPatch, sampledColor } from '../paint/engine/paint-fill';
 
 describe('Paint fill and eyedropper', () => {
   const white = new Uint8ClampedArray(5 * 4).fill(255);

@@ -3,6 +3,8 @@ import { inviteRole, type PrivateInvites } from './machine-private-invites.ts';
 import { privateMember, privateMembershipResponse } from './machine-private-admission.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import { readPrivateBody } from './machine-private-body.ts';
+import type { AdmissionPeers } from './machine-peer-admission.ts';
+import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 const noStore = { 'Cache-Control': 'no-store' };
@@ -17,11 +19,31 @@ export async function inviteResponse(request: Request, members: RoomMembers, inv
     : new Response('Invitation limit reached', { status: 429 });
 }
 
-export async function joinPrivateRoom(request: Request, members: RoomMembers, invites: PrivateInvites) {
+export async function revokeInvitationsResponse(request: Request, members: RoomMembers, invites: PrivateInvites) {
+  if (request.method !== 'POST' || (await privateMember(request, members))?.role !== 'owner') return denied();
+  await invites.revokeAll();
+  return new Response(null, { status: 204, headers: noStore });
+}
+
+export async function joinPrivateRoom(
+  request: Request,
+  members: RoomMembers,
+  invites: PrivateInvites,
+  peers: AdmissionPeers,
+) {
   if (request.method !== 'POST' || !membershipOrigin(request)) return denied();
-  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members);
+  if (memberCookie(request) !== undefined) return privateMembershipResponse(request, members, peers);
+  const full = peerAdmissionResponse(peerAdmission(peers.sockets()));
+  if (full) return full;
   const { invite } = await readPrivateBody(request);
-  const issued = await invites.redeem(invite);
+  let issued;
+  try {
+    issued = await invites.redeem(invite);
+  } catch (error) {
+    if (error instanceof Error && error.message === 'Kinetic room membership limit reached')
+      return new Response('Room participant limit reached.', { status: 429, headers: noStore });
+    throw error;
+  }
   if (!issued) return denied();
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
   const headers = new Headers(noStore);

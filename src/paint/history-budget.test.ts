@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trimHistory } from '../../public/paint/modules/history-budget.js';
+import { trimHistory } from './engine/history-budget';
 
 const canvas = (width = 10, height = 10) => ({ width, height });
 const state = (...canvases: ReturnType<typeof canvas>[]) => ({ layers: canvases.map((canvas) => ({ canvas })) });
@@ -30,5 +30,16 @@ describe('Paint history memory budget', () => {
     trimHistory(history, state(shared).layers);
     expect(history).toHaveLength(25);
     expect(history.at(-1)).toBe(newest);
+  });
+  it('counts retained source rasters once without discarding the newest undo state', () => {
+    const original = canvas();
+    const a = canvas();
+    const b = canvas();
+    const history = [state(a), state(b)];
+    const retained = (value: ReturnType<typeof canvas>) => (value === a || value === b ? original : null);
+    trimHistory(history, [], 25, 1200, retained);
+    expect(history).toHaveLength(2);
+    trimHistory(history, [], 25, 800, retained);
+    expect(history).toEqual([state(b)]);
   });
 });

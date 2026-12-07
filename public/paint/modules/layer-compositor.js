@@ -1,5 +1,5 @@
 // Generated from src/paint/engine/layer-compositor.ts. Do not edit directly.
-export function renderLayersToCanvas(displayCtx, image, layers, region = null) {
+export function renderLayersToCanvas(displayCtx, image, layers, region = null, draw) {
   displayCtx.save();
   try {
     if (region) {
@@ -12,6 +12,7 @@ export function renderLayersToCanvas(displayCtx, image, layers, region = null) {
       if (!item.visible) continue;
       displayCtx.globalAlpha = item.opacity;
       displayCtx.globalCompositeOperation = item.blend;
+      if (draw?.(item)) continue;
       if (region) {
         const { x, y, w, h } = region;
         displayCtx.drawImage(item.canvas, x, y, w, h, x, y, w, h);

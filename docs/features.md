@@ -2,6 +2,15 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic campaign map
+
+The curated campaign shows ten chapters with verified completion counts and
+an overall progress bar. Select a chapter to filter the mission cards; All
+chapters clears only the chapter filter. Generated and unverified imported
+results do not count towards curated completion.
+
+Spec: [Campaign UX and progress](../specs/kinetic-studio/03-campaign.md).
+
 ## Kinetic local projects and progress backups
 
 Kinetic's inspector includes Local projects and Progress backups.
@@ -18,6 +27,39 @@ Browser storage removal can erase local data, so the interface offers export.
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
 
+## Kinetic first-run choices
+
+Choose guided practice, campaign, an empty workshop or an editable mechanism
+sample. Help reopens the chooser; explicit project and invitation links bypass
+it. A failed new workshop leaves the previous design intact.
+
+Guide: [guided practice](../apps/games/docs/kinetic-tutorial.md).
+Spec: [first-run experience](../specs/kinetic-studio/first-run-experience.md).
+
+## Kinetic sound mixer
+
+The Sound inspector provides local master, effects and music levels, a quiet
+preview and Retry. Audio starts muted and requires a gesture after reload;
+pause, reset, disconnect and background transitions release active sounds.
+
+Guide: [sound](../apps/games/docs/kinetic-audio.md).
+Spec: [Kinetic experience](../specs/kinetic-studio/04-experience.md).
+
+## Kinetic friction clutches
+
+Light and heavy passive clutches limit torque per belt and slip when overloaded.
+Free workshops expose the torque setting; authored missions keep fixed settings.
+Disengagement lets the receiver coast. Temperature and wear are not simulated.
+
+Guide: [friction clutches](../apps/games/docs/kinetic-friction-clutches.md).
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
+
+## Continuous improvement
+
+The Agent Skills project panel explains eight hourly ChatGPT audit directions, from design and accessibility to security and quality. The tasks prioritize unfinished pull requests and specification requirements, then audit completed features. Each delivery refreshes main, reviews the updated change and verifies checks and release. Limits and unverified work remain visible.
+
+Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
+
 ## Hero
 
 - **What it does** names the studio and what it builds, with a button that starts an email and counts of projects, features, lines of code and platforms.
@@ -30,6 +72,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 - **What it does** shows how the studio builds software: live numbers about the code, a card per topic (code, tests, specs, docs, coding agents, tools) and the stack table.
 - **Where** the Engineering link in the header, section 04.
+- **Runner enrollment** a callout links to `/runners/` for Windows and macOS setup commands. Only active Workbench Soft organization members can register runners after the owner enables enrollment. The callout and the runner guide are translated into all 9 site languages. The guide preserves the same copyable commands, status feedback and membership warning in each locale.
 - **Numbers** lines of code, source files, functions, types, tests, modules, files under 100 lines, the median file, specs, doc pages, commits and merged PRs in 30 days, and lines per language.
 - **Limits** without the `CODE_STATS_TOKEN` secret the build skips the count and the numbers stay hidden, the hero lines of code too. A local build without `src/data/code-stats.json` hides the numbers.
 
@@ -54,6 +97,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 - **Screenshots** a strip under the text scrolls sideways. A click opens the full image.
 - **Features** one line each, the name then the text, in two columns. The first 6 show, and Show all opens the rest.
 - **Source** each project lists the headings of its repo's `docs/features.md`, as a feature or a group title.
+- **Agent context** the Agent Skills, Archon and private-skills panels explain the shared rule and skill catalogs. All nine languages include matching architecture details.
 - **How it works** a click on a feature opens one or two sentences on the modules and data behind it.
 - **How it is built** a folded block under the features gives the parts of the project and the job of each, the data flow step by step, and the projects and services it talks to. A project link scrolls to that panel. Below them, 8 short lists describe the system: scale and limits, data, interfaces, reliability, security and privacy, performance, build and release, and the trade-offs.
 - **Limits** links go to the public sites, the install pages and the releases page. The other code repos are private. A project with no icon shows its code on a tile, and one with no screenshots shows none.
@@ -70,7 +114,9 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Tools menu and Paint Studio
 
-The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Public guide: <https://workbench-soft.com/docs/paint/>.
+Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md); the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with cancelable worker Auto analysis, worker-rendered live comparisons with stale-frame suppression, selected-area Auto/manual correction with validated feather masks, re-editable adjustments, an editable ordered adjustment stack (add, duplicate, reorder, remove), lazy full-resolution rendering and local project/history persistence. Full P25 delivery and independent acceptance remain open.
+
+The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Object lift uses bounded smooth repair without loading textured donor search. Cancel releases the current Inpaint reservation immediately, even during module loading, without canceling newer shared edits. Inpaint loads generation only after capturing the selected crop and loads private seam processing before sending a Gemini request. Inpaint generates a bounded before/after comparison before applying a result; cancel or Escape leaves artwork and history unchanged. Local repair uses an exact, low-allocation path for uniform backgrounds before falling back to the existing texture and smooth reconstruction. Public guide: <https://workbench-soft.com/docs/paint/>.
 
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 

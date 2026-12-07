@@ -1,5 +1,6 @@
 type Ports<D> = {
   preference(): string | null;
+  generation(): unknown;
   setEnabled(enabled: boolean): void;
   openDatabase(unavailable: () => void): Promise<D>;
   setDatabase(database: D): void;
@@ -15,6 +16,7 @@ type Ports<D> = {
 };
 
 export async function initializeRecovery<D>(ports: Ports<D>) {
+  const generation = ports.generation();
   // A blocked preference store must not disable available project storage.
   try {
     ports.setEnabled(ports.preference() !== 'off');
@@ -33,7 +35,8 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
       previousId = ports.previousId();
     } catch {}
     const { hasOriginal, busy } = ports.state();
-    if (previousId && !hasOriginal && !busy && ports.hasRecent(previousId)) await ports.openRecent(previousId);
+    if (generation === ports.generation() && previousId && !hasOriginal && !busy && ports.hasRecent(previousId))
+      await ports.openRecent(previousId);
     if (!ports.state().hasOriginal)
       ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
     ports.schedule();

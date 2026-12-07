@@ -40,7 +40,7 @@ export function RoomAccess({ room, secure, role, local, onCreate, onPublic }: Pr
         {busy ? 'Creating…' : 'New private workshop'}
       </button>
       {!secure && <p>Private workshops require a secure browser.</p>}
-      {isPrivate && role === 'owner' && <RoomInvitations room={room} />}
+      {isPrivate && role === 'owner' && <RoomInvitations key={room} room={room} />}
       <output>{error}</output>
     </section>
   );

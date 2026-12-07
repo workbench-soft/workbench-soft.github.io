@@ -1,91 +1,95 @@
 import { migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
-import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
-import * as editProtocol from '../src/shared/machine-edit-envelope.ts';
-import * as journal from './machine-edit-receipts.ts';
+import type { Command } from '../src/shared/machine-commands.ts';
+import type { EditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
+import type { RunSwitchEvent } from '../src/shared/machine-run-switch-events.ts';
+import type { EditReceipt } from './machine-edit-receipts.ts';
 import { MachineSimulation } from './machine-simulation.ts';
-import { loadRoom, saveRoom, type RoomStorage } from './machine-room-storage.ts';
-import { restoreCheckpoint } from './machine-checkpoint-storage.ts';
+import { loadRoom, type RoomStorage } from './machine-room-storage.ts';
+import { loadSession } from './machine-session-load.ts';
 import { commitRunSwitch } from './machine-room-switch.ts';
 import { transportRoom } from './machine-room-transport.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { RoomProgress } from './machine-room-progress.ts';
-import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
-import { isHistoryEdit, isHistoryType } from '../src/shared/machine-history-command.ts';
-import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
-import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
 import { RoomEditHistory } from './machine-edit-history.ts';
-import { HISTORY_KEY } from './machine-history-record.ts';
 import { versionedRoomEdit } from './machine-versioned-edit.ts';
+import { sessionEdit } from './machine-session-edit.ts';
+import { commitSession } from './machine-session-commit.ts';
+import { RoomRunControls } from './machine-run-controls.ts';
+import { commitRunControl } from './machine-run-control-commit.ts';
+import { versionedRunControl } from './machine-versioned-run-control.ts';
+import type { RunReceipt } from './machine-run-control-record.ts';
+import { rollbackVictory } from './machine-victory-rollback.ts';
+import { pauseAndPersist } from './machine-checkpoint-recovery.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
   readonly sim = new MachineSimulation();
   readonly campaign = new RoomProgress();
   readonly history = new RoomEditHistory();
-  private receipts: journal.EditReceipt[] = [];
+  readonly controls = new RoomRunControls();
+  private receipts: EditReceipt[] = [];
   constructor(private readonly storage: RoomStorage) {}
   get record() {
     return this.current;
   }
   async load() {
     this.current = await loadRoom(this.storage);
-    await this.campaign.load(this.storage, this.current);
-    const entries = await this.storage.get([journal.RECEIPTS_KEY, journal.MEMBER_RECEIPTS_KEY, HISTORY_KEY]);
-    this.receipts = journal.readReceiptJournals(entries, this.current.rev);
-    await this.history.load(entries.get(HISTORY_KEY), this.current);
-    this.sim.reset(this.current.design);
-    this.sim.won = this.current.won;
-    await restoreCheckpoint(this.storage, this.current, this.sim);
+    this.receipts = await loadSession(this, this.storage);
   }
-  async checkpoint(actor?: string) {
-    await this.campaign.checkpoint(this.storage, this.current, this.sim, actor);
+  checkpoint(actor?: string) {
+    return this.campaign.checkpoint(this.storage, this.current, this.sim, actor);
   }
-  async pause() {
-    this.sim.stop();
-    await this.checkpoint();
+  pause() {
+    return pauseAndPersist(this);
   }
-  private async commit(next: RoomRecord, receipt?: journal.EditReceipt, command?: Command) {
-    const receipts = receipt ? journal.appendReceipt(this.receipts, receipt) : undefined;
-    const progress = await this.campaign.prepare(this.storage, this.current, next, receipt?.actorId);
-    const history = await this.history.prepare(this.current, next, receipt, command);
-    await saveRoom(this.storage, next, receipts, progress.campaign, { ...progress.writes, [HISTORY_KEY]: history });
-    this.campaign.committed(progress);
-    this.history.committed(history);
+  private async commit(
+    next: RoomRecord,
+    receipt?: EditReceipt,
+    command?: Command,
+    runReceipt?: RunReceipt,
+    actor?: string,
+  ) {
+    this.receipts = await commitSession(this, this.storage, next, this.receipts, receipt, command, runReceipt, actor);
     this.current = next;
-    if (receipts) this.receipts = receipts;
   }
-  private async resetTo(next: RoomRecord, receipt?: journal.EditReceipt, command?: Command) {
-    // Freeze the old run while storage is pending. Do not discard it before commit.
+  async resetTo(next: RoomRecord, receipt?: EditReceipt, command?: Command, actor?: string, runReceipt?: RunReceipt) {
     this.sim.stop();
-    await this.commit(next, receipt, command);
+    await this.commit(next, receipt, command, runReceipt, actor);
     this.sim.reset(next.design);
+    if (command?.t === 'play' && runReceipt?.runId) this.sim.clock.restore(runReceipt.runId, 0, 0);
   }
-  async edit(msg: Command, receipt?: journal.EditReceipt) {
-    const special =
-      msg.t === TRANSLATE_PARTS || isHistoryType(msg.t) || isFragmentType(msg.t) || isGroupActionType(msg.t);
-    if (this.sim.running || (special && (!editProtocol.isCommandId(receipt?.actorId) || this.sim.phase !== 'edit')))
-      return false;
-    const history = isHistoryEdit(msg);
-    const design = history
-      ? this.history.apply(this.current, msg, receipt!.actorId!)
-      : structuredClone(this.current.design);
-    if (!design || (!history && !applyEdit(design, this.current.level, msg))) return false;
-    await this.resetTo({ ...this.current, design, rev: this.current.rev + 1, won: false }, receipt, msg);
-    return true;
+  edit(msg: Command, receipt?: EditReceipt, actor?: string) {
+    return sessionEdit(this, msg, receipt, actor);
   }
-  versionedEdit(envelope: editProtocol.EditEnvelope, actorId?: string) {
+  versionedEdit(envelope: EditEnvelope, actorId?: string) {
     return versionedRoomEdit(this, this.receipts, envelope, actorId);
   }
+  transition(actor?: string, events?: readonly RunSwitchEvent[], receipt?: RunReceipt) {
+    return commitRunControl(this, this.storage, receipt, actor, events);
+  }
+  runCommand(command: RunCommand, actor: string | undefined, hooks: RunHooks) {
+    return versionedRunControl(this, command, actor, hooks);
+  }
   transport(msg: Command, hooks: RunHooks, actor?: string) {
-    if (msg.t === 'run-switch') return commitRunSwitch(this.storage, this.current, this.sim, msg, hooks);
+    if (msg.t === 'run-switch')
+      return commitRunSwitch(this.storage, this.current, this.sim, msg, hooks, (events) =>
+        this.transition(actor, events),
+      );
     return transportRoom(this, msg, hooks, (next) => this.resetTo(next, undefined, msg), actor);
   }
-  async victory() {
+  async victory(receipt?: RunReceipt, actor?: string) {
     if (this.current.won) return;
     try {
-      await this.commit({ ...this.current, rev: this.current.rev + 1, won: true });
+      await this.commit(
+        { ...this.current, rev: this.current.rev + 1, won: true },
+        undefined,
+        undefined,
+        receipt,
+        actor,
+      );
     } catch (error) {
-      // An uncommitted outcome must not be announced as a victory.
+      if (!receipt && this.sim.won) rollbackVictory(this.sim, this.current);
       this.sim.won = false;
       throw error;
     }

@@ -12,6 +12,7 @@ export async function verifyRecoveryIdentity(browser, url) {
       async ({ baseKey, copyKey }) => {
         const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
           await import('/paint/modules/recovery-store.js');
+        const { createRecoveryWriter } = await import('/paint/modules/recovery-raster-storage.js');
         const canvas = document.createElement('canvas');
         canvas.width = 32;
         canvas.height = 24;
@@ -34,17 +35,18 @@ export async function verifyRecoveryIdentity(browser, url) {
         const project = { ...baseline, active: 1, layers: [base, copy] };
         const db = await openRecoveryDatabase();
         try {
-          await runRecoveryTransaction(db, 'readwrite', (store) =>
-            writeRecoveryProject(store, {
-              id: 'identity-history',
-              name: 'Identity history',
-              updated: Date.now(),
-              project,
-              baseline,
-              undo: [baseline],
-              redo: [],
-            }),
+          const save = createRecoveryWriter((record) =>
+            runRecoveryTransaction(db, 'readwrite', (store) => writeRecoveryProject(store, record)),
           );
+          await save({
+            id: 'identity-history',
+            name: 'Identity history',
+            updated: Date.now(),
+            project,
+            baseline,
+            undo: [baseline],
+            redo: [],
+          });
         } finally {
           db.close();
         }
@@ -62,12 +64,31 @@ export async function verifyRecoveryIdentity(browser, url) {
       const data = JSON.parse((await readFile(await (await downloading).path())).toString());
       return { keys: data.layers.map((layer) => layer.layerKey), active: data.active };
     };
+    const draftIdentity = () => page.evaluate(() => sessionStorage.getItem('paint-recent-project'));
+    const reloadCheckpoint = async () => {
+      await page.waitForFunction(() =>
+        document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: Identity history.'),
+      );
+      await page.reload();
+      await page.waitForFunction(
+        () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
+      );
+      assert.equal(await draftIdentity(), 'identity-history');
+    };
+    assert.equal(await draftIdentity(), 'identity-history');
     assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
     await page.locator('#undo').click();
     assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    await reloadCheckpoint();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    assert.equal(await page.locator('#redo').isEnabled(), true);
     await page.locator('#redo').click();
     assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
-    console.log('Persistent layer identities and active layer survive recovered undo/redo');
+    await reloadCheckpoint();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
+    await page.locator('#undo').click();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    console.log('Persistent project and layer identities survive recovered undo/redo and durable reload');
   } finally {
     await page.close();
   }

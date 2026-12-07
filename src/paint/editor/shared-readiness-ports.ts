@@ -10,11 +10,13 @@ import { upscale } from './state-upscale.js';
 import { saveProject } from './project-save.js';
 import { newLayer } from './document-capture.js';
 import { makeCanvas } from './surfaces.js';
+import { loadV3Editor, currentV3Editor } from './shared-v3-editor-loader.js';
+import { prepareSharedV3EditorSurface } from './shared-v3-surface.js';
 import { prepareSharedSurface } from '../engine/shared-editor-surface.js';
 
 export function createSharedReadinessPorts(): Pick<
   EditorSharedPorts,
-  'ready' | 'busy' | 'canAttach' | 'prepareLocal' | 'exportProject' | 'prepare'
+  'ready' | 'busy' | 'canAttach' | 'prepareLocal' | 'exportProject' | 'prepare' | 'prepareV3' | 'loadV3Attachment'
 > {
   return {
     ready: () => recovery.recoveryStartup,
@@ -44,6 +46,11 @@ export function createSharedReadinessPorts(): Pick<
     exportProject() {
       if (!saveProject()) throw new Error('Could not export the shared project.');
     },
+    async loadV3Attachment() {
+      await loadV3Editor();
+      return currentV3Editor().createV3EditorAttachment;
+    },
+    prepareV3: prepareSharedV3EditorSurface,
     prepare: (shared) =>
       prepareSharedSurface(shared, newLayer, recovery.blendModes, {
         makeCanvas,

@@ -77,13 +77,15 @@ const arch: Arch = {
     'Rotate secrets':
       'PowerShell 스크립트가 각 저장소의 시크릿 목록을 읽고 새 값을 gh로 저장합니다. 값은 사람이 복사하므로 에이전트는 보지 못합니다.',
     'Workflow rules':
-      'Markdown 규칙 파일을 Claude Code, Codex, Kimi Code가 매 턴 불러옵니다. 각 작업이 불러올 스킬도 거기에 적혀 있습니다.',
+      '비공개 설치 프로그램이 OpenCode 등 로컬 에이전트에 규칙을 추가합니다. 목록에서 작업에 맞는 스킬을 고릅니다.',
     'MCP gateway':
       'mcpproxy가 서버 5개를 stdio 서버 하나 뒤에서 돌리고, 세션마다 데이터 폴더를 따로 줍니다. 에이전트는 도구를 검색한 뒤 호출합니다.',
     Releases:
       'main에서 check workflow가 통과하면 릴리스 workflow가 시작됩니다. shell 스크립트 2개가 날짜 태그를 정하고 노트를 씁니다.',
     'Feature queue':
       '각 세션이 이 PC 홈 폴더의 보드에 점유 파일을 씁니다. 파일이 겹치는 세션은 기다렸다가 다시 확인합니다.',
+    'Continuous improvement':
+      '각 작업은 미완료 작업을 재개한 뒤 담당자가 없는 풀 리퀘스트와 미구현 명세를 확인하고 완료된 기능을 점검합니다. 저장소를 순환하고 main을 최신 상태로 맞춘 뒤 변경 사항, 테스트, 릴리스를 검증합니다. 검증되지 않은 작업은 열린 상태로 남깁니다.',
   },
 };
 

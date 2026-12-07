@@ -1,3 +1,5 @@
+import { blueprintHash } from '../src/shared/machine-checkpoint.ts';
+import { RUN_CONTROLS_KEY, type RunControlRecord } from './machine-run-control-record.ts';
 import { forkRecord } from '../src/shared/machine-fork-design.ts';
 import { membershipOrigin, memberCookieHeader } from './machine-member-cookie.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
@@ -32,7 +34,17 @@ export async function bootstrapFork(
   if (!record) return new Response('Blueprint violates current mission rules', { status: 400, headers });
   const issue = await admit(record.level);
   if (issue) return new Response(issue, { status: 422, headers });
-  const issued = await members.issue('owner', roomWrites(record));
+  // The constructor may already have saved controls for the default blueprint.
+  // The new owner, imported design, and matching controls must commit together.
+  const controls: RunControlRecord = {
+    schemaVersion: 1,
+    designRev: record.rev,
+    blueprintHash: await blueprintHash(record),
+    controlRev: 0,
+    speed: 1,
+    receipts: [],
+  };
+  const issued = await members.issue('owner', { ...roomWrites(record), [RUN_CONTROLS_KEY]: controls });
   await session.load();
   return Response.json(
     { room: route.room, member: issued.member },

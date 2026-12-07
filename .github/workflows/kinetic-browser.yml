@@ -15,21 +15,46 @@ on:
       - 'apps/games/a11y/**'
       - 'apps/games/vendor/**'
       - '.github/workflows/kinetic-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/kinetic/**'
+      - 'apps/games/src/components/kinetic/**'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-*.ts'
+      - 'apps/games/src/shared/machine*'
+      - 'apps/games/src/pages/kinetic.astro'
+      - 'apps/games/src/styles/kinetic.css'
+      - 'apps/games/worker/**'
+      - 'apps/games/package.json'
+      - 'apps/games/pnpm-lock.yaml'
+      - 'apps/games/a11y/**'
+      - 'apps/games/vendor/**'
+      - '.github/workflows/kinetic-browser.yml'
   workflow_dispatch:
 permissions: { contents: read }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   browser:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true' || (github.event.pull_request.number == 841 && github.event.pull_request.head.repo.full_name == github.repository)) && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 12
     defaults:
       run: { working-directory: apps/games }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Profile port discovery and cached preview geometry
+        run: |
+          mkdir -p "${{ runner.temp }}/kinetic-browser-screenshots"
+          mise x -- node scripts/kinetic-port-profile.ts > "${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json"
       - run: mise run build
       - name: Run browser checks against the local Worker
         env:
@@ -41,10 +66,11 @@ jobs:
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-production-smoke.ts
           mise x -- pnpm test:kinetic-browser
       - name: Upload campaign screenshots
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kinetic-campaign-screenshots
           path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-campaign-*.png
@@ -68,7 +94,7 @@ jobs:
           retention-days: 14
       - name: Preserve W04 visual acceptance evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w04-browser
           path: ${{ runner.temp }}/kinetic-browser-screenshots/w04-*.png
@@ -82,6 +108,8 @@ jobs:
           path: |
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
             ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json
+            ${{ runner.temp }}/kinetic-browser-screenshots/w07-trace-*.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Preserve W03 clutch acceptance evidence

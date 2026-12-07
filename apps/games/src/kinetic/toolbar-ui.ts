@@ -7,6 +7,8 @@ import { el } from './dom.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { enableScene } from './scene-control.ts';
+import { setRenderQuality } from './quality-control.ts';
+import type { RenderQuality } from './scene-quality.ts';
 import { fit, resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
 
@@ -21,7 +23,10 @@ function viewAction(s: EditorState, action: ViewAction) {
     if (fit(s, action === 'fit-selection'))
       updateFeedback('notice', 'Scene centered at minimum zoom. Pan to inspect distant parts.');
   } else if (action === 'reset-view') resetView(s);
-  else {
+  else if (action.startsWith('quality-')) {
+    setRenderQuality(s, action.slice(8) as RenderQuality);
+    updateToolbar(s);
+  } else {
     s.orbit = !s.orbit;
     s.scene?.setVisible(s.orbit);
     if (s.orbit) void enableScene(s);

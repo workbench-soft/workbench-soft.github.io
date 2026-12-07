@@ -14,7 +14,7 @@ export interface PrivateApp {
   repo: string;
   /** Only releases whose tag starts with this count, for a repo that releases several apps. */
   tagPrefix?: string;
-  /** A pattern for the release file to serve. Without one, or with no match, the source zip of the tag goes out. */
+  /** Required release-file pattern. Omit only for apps intentionally installed from source. */
   asset?: string;
   /** One line on what the app does, in each language. */
   about: Record<Lang, string>;

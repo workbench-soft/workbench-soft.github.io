@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
-import { connected } from './kinetic-smoke-helpers.ts';
+import { openConnected } from './kinetic-connection-evidence.ts';
 import { libraryProfile } from './kinetic-library-profile.ts';
 import { libraryInventoryProfile } from './kinetic-library-inventory-profile.ts';
 import { libraryDomStress } from './kinetic-library-dom-stress.ts';
@@ -23,8 +23,7 @@ try {
   }
   if (process.env.KINETIC_RELEASE_SHA)
     assert.deepEqual(release, { schemaVersion: 1, commit: process.env.KINETIC_RELEASE_SHA });
-  await page.goto(origin + '/games/kinetic/?new=1');
-  await connected(page);
+  await openConnected(page, origin + '/games/kinetic/?new=1');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const inventory = await libraryInventoryProfile(page, 'hamster');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });

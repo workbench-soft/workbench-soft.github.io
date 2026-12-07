@@ -1,37 +1,71 @@
 import type { TransportAction, transportModel } from '../../kinetic/transport-model.ts';
+import type { runControlModel } from '../../kinetic/run-control-model.ts';
+import type { RunSpeed } from '../../shared/machine-run-control-command.ts';
+import { RunOptions } from './RunOptions.tsx';
 
 type Props = {
   model: ReturnType<typeof transportModel>;
   onAction: (action: TransportAction) => void;
+  run: ReturnType<typeof runControlModel>;
+  onStep: () => void;
+  onSpeed: (speed: RunSpeed) => void;
+  onTiming: () => void;
 };
 
-export function SimulationTransport({ model, onAction }: Props) {
+export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onTiming }: Props) {
   return (
     <>
-      <output id="mode" class="transport-mode" title={model.blockedReason} aria-label={model.blockedReason}>
-        {model.label}
-      </output>
-      <button
-        id="reset"
-        aria-label="Reset simulation"
-        title="Reset simulation"
-        disabled={!model.reset}
-        onClick={() => onAction('reset')}
-      >
-        ↶
-      </button>
-      <button
-        id="play"
-        class="primary"
-        disabled={!model.play}
+      <output
+        id="mode"
+        class="transport-mode"
         title={model.blockedReason}
-        onClick={() => onAction('play')}
+        aria-label={run.pending ? 'Saving simulation action' : model.blockedReason}
       >
-        ▶ {model.playLabel}
-      </button>
-      <button id="pause" aria-label="Pause simulation" disabled={!model.pause} onClick={() => onAction('pause')}>
-        Ⅱ
-      </button>
+        {run.pending ? 'SAVING…' : model.label}
+      </output>
+      <div class="transport-main" aria-busy={run.pending}>
+        <button
+          id="reset"
+          aria-label="Reset simulation"
+          title="Reset simulation"
+          disabled={!model.reset && !run.pending}
+          aria-disabled={!model.reset || undefined}
+          onClick={() => onAction('reset')}
+        >
+          ↶
+        </button>
+        <button
+          id="play"
+          class="primary"
+          disabled={!model.play && !run.pending}
+          aria-disabled={!model.play || undefined}
+          title={model.blockedReason}
+          aria-label={model.playLabel}
+          onClick={() => onAction('play')}
+        >
+          ▶ <span class="run-caption">{model.playLabel}</span>
+        </button>
+        <button
+          id="step"
+          disabled={!run.step && !run.pending}
+          aria-disabled={!run.step || undefined}
+          title={run.stepReason || 'Advance exactly one fixed physics step'}
+          aria-label="Step simulation by one sixtieth of a second"
+          onClick={() => run.step && onStep()}
+        >
+          Step
+        </button>
+        <RunOptions model={run} onSpeed={onSpeed} onTiming={onTiming} />
+        <button
+          id="pause"
+          aria-label="Pause simulation"
+          disabled={!model.pause && !run.pending}
+          aria-disabled={!model.pause || undefined}
+          onClick={() => onAction('pause')}
+        >
+          Ⅱ
+        </button>
+      </div>
     </>
   );
 }

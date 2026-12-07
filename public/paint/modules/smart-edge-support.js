@@ -1,5 +1,4 @@
-// Level-order traversal gives each fringe pixel its nearest core without a
-// separate distance buffer. Interior cores need not enter the frontier.
+// Generated from src/paint/engine/smart-edge-support.ts. Do not edit directly.
 export function edgeSupport(coverage, w, h, radius) {
   const n = w * h;
   const nearest = new Int32Array(n).fill(-1);
@@ -20,7 +19,6 @@ export function edgeSupport(coverage, w, h, radius) {
   const queue = new Int32Array(n);
   let end = 0;
   if (coreCount * 4 < n) {
-    // Sparse text and line art: one linear pass is cheaper than checking each boundary.
     for (let i = 0; i < n; i++) {
       if (nearest[i] === i) queue[end++] = i;
     }

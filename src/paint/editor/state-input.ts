@@ -11,6 +11,7 @@ class InputState {
   smartKeyboardPoint!: Point | null;
   tool!: string;
   selected!: boolean;
+  selectionVersion = 0;
   selectionBounds!: Bounds | null;
   source!: Point | null;
   sampling!: boolean;

@@ -2,7 +2,7 @@ import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
 import { beginPartDrag } from '../../kinetic/library-drop.ts';
-import { closeCompactPanels } from '../../kinetic/panel-ui.ts';
+import { closeCompactPanels, focusWorkbench } from '../../kinetic/panel-ui.ts';
 import { libraryMetadata } from '../../kinetic/library-metadata.ts';
 import { PartLibraryInfo } from './PartLibraryInfo.tsx';
 
@@ -26,8 +26,7 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         class="part"
         data-kind={kind}
         aria-pressed={selected}
-        aria-label={name + ', ' + label}
-        aria-describedby={'part-size-' + kind + ' part-purpose-' + kind + ' part-material-' + kind}
+        aria-describedby={'part-purpose-' + kind + ' part-material-' + kind}
         title={purpose}
         hidden={!visible}
         disabled={!canEdit || !allowed || available === 0}
@@ -39,10 +38,11 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
           }
           onSelect(kind);
         }}
-        onClick={() => {
+        onClick={(event) => {
           if (!canEdit || !allowed || !available || !visible) return;
           onSelect(kind);
           closeCompactPanels(true);
+          if (event.detail === 0) focusWorkbench();
         }}
       >
         <PartIcon kind={kind} />

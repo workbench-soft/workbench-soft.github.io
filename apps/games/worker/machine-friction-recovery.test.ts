@@ -47,7 +47,7 @@ async function fixture(legacy = false) {
 function advance(session: MachineRoomSession, ticks: number) {
   for (let tick = 0; tick < ticks; tick++) {
     expect(advanceRun(session.sim.live, session.record.design, session.record.level)).toBe(false);
-    session.sim.clock.tick++;
+    expect(session.sim.clock.manualStep()).toBe(true);
   }
 }
 

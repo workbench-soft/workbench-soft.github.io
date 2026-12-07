@@ -12,7 +12,7 @@ export function transportModel(
   const visible: TransportPhase = connected ? phase : 'disconnected';
   return {
     phase: visible,
-    label: visible === 'edit' && blockedReason ? 'FIX LINKS' : visible.toUpperCase(),
+    label: !connected ? 'OFFLINE' : visible === 'edit' && blockedReason ? 'FIX LINKS' : visible.toUpperCase(),
     blockedReason,
     playLabel: phase === 'paused' ? 'Resume' : phase === 'victory' ? 'Run again' : 'Run machine',
     play: connected && canControl && !blockedReason && phase !== 'running' && phase !== 'timeout',

@@ -88,6 +88,8 @@ const arch: Arch = {
       'Expo writes an HTML page per route and language at build time. A script then sets the page language, writes the 404 page and builds the sitemap.',
     'Dark mode':
       'Each colour is a token with a light and a dark value. The phone picks the set from the system theme, and the website uses CSS variables with prefers-color-scheme.',
+    'Search and saved-trip recovery':
+      'Pending searches reserve allowance until a valid flight result commits it. Retry reuses the reservation, leaving releases it, and saved-trip deletion waits for confirmation and storage success.',
   },
 };
 

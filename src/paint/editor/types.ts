@@ -1,3 +1,5 @@
+import type { CompositionCorrectionState } from '../engine/color-correction-composition-session.js';
+import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
 import type { TextMetadata } from '../engine/text-lifecycle.js';
 import type { BlendMode } from '../collaboration/layer-metadata';
 export type { EditorGesture } from './gesture-types.js';
@@ -15,6 +17,7 @@ export type Layer = {
   opacity: number;
   blend: BlendMode;
   canvas: HTMLCanvasElement;
+  colorCorrection?: LayerColorCorrection;
   text?: TextMetadata | null;
   objectLayer?: boolean;
   objectOrigin?: string;
@@ -22,12 +25,9 @@ export type Layer = {
   sharedAsset?: string | null;
   sharedOrder?: number;
 };
-export type DocumentSnapshot = {
+export type DocumentSnapshot = CompositionCorrectionState & {
   layers: Layer[];
   activeId: number;
-  width: number;
-  height: number;
-  revision: symbol;
 };
 export type LocalSnapshot = {
   state: DocumentSnapshot;

@@ -5,6 +5,7 @@ import { copyPart, hasMechanicalSettings, partSignature } from './machine-part-s
 import { HISTORY_CAPABILITY } from './machine-history-command.ts';
 import { FRAGMENT_CAPABILITY } from './machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY } from './machine-group-command.ts';
+import { ARRANGE_CAPABILITY } from './machine-arrange-command.ts';
 
 export const TRANSLATE_PARTS = 'translate-parts';
 export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
@@ -12,6 +13,7 @@ export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
   HISTORY_CAPABILITY,
   FRAGMENT_CAPABILITY,
   GROUP_ACTIONS_CAPABILITY,
+  ARRANGE_CAPABILITY,
 ]);
 export type TranslateParts = { t: typeof TRANSLATE_PARTS; bases: Part[]; dx: number; dy: number };
 

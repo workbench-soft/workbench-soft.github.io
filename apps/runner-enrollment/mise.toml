@@ -1,0 +1,7 @@
+[tools]
+node = "24"
+pnpm = "11.22.0"
+
+[tasks.check]
+description = "Typecheck, exercise enrollment security, and bundle the Worker"
+run = "pnpm typecheck && pnpm test && pnpm build && pnpm test:runtime"

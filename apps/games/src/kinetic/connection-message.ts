@@ -1,0 +1,36 @@
+import type { EditorState } from './state.ts';
+import type { Incoming } from './protocol.ts';
+import { applyState } from './room-state.ts';
+import { acceptRoomSnapshot } from './room-revision-ui.ts';
+import { rememberRoom } from './room-resume.ts';
+import { syncOutbox, receiveEditResult } from './outbox-ui.ts';
+import { syncRunOutbox, receiveRunResult } from './run-outbox-ui.ts';
+import { applyRoomEvent } from './connection-events.ts';
+import { applyRunEvent } from './run-control-events.ts';
+import { runSnapshotFollows } from './run-control-state.ts';
+import { receiveInspection } from './inspection-events.ts';
+import { receiveReplay } from './replay-capture.ts';
+import { observeRunStream } from './run-stream-ui.ts';
+
+export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
+  if (receiveReplay(s, msg, socket)) return;
+  if (msg.t === 'inspection' || msg.t === 'inspection-error') {
+    receiveInspection(s, msg);
+    return;
+  }
+  if (msg.t === 'state') {
+    if (!runSnapshotFollows(s, msg)) return;
+    if (!acceptRoomSnapshot(s, msg)) return;
+    s.retry = 0;
+    if (!s.connected) rememberRoom(s.room);
+    applyState(s, msg);
+    syncOutbox(s, socket);
+    syncRunOutbox(s, socket);
+  } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);
+  else if (msg.t === 'run-ack' || msg.t === 'run-reject') receiveRunResult(s, msg);
+  else if (msg.t === 'run-state') {
+    if (!applyRunEvent(s, msg)) return;
+  } else applyRoomEvent(s, msg);
+  if (msg.t === 'state' || msg.t === 'run-state' || msg.t === 'frame') observeRunStream(s, socket);
+  s.invalidate();
+}

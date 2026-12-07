@@ -10,6 +10,13 @@ export function createSharedDocumentEdits<S extends SharedSourceState>(ports: Sh
   let held: HeldSharedDocumentEdit<S> | undefined,
     starting = false;
   const completed = new WeakSet<object>();
+  function cancel() {
+    if (!held || held.committing) return;
+    const current = held;
+    held = undefined;
+    current.commands.cancel(current.ticket);
+    ports.changed();
+  }
   return {
     get pending() {
       return !!held;
@@ -69,12 +76,14 @@ export function createSharedDocumentEdits<S extends SharedSourceState>(ports: Sh
     published(before: S) {
       return completed.has(before);
     },
-    cancel() {
-      if (!held || held.committing) return;
-      const current = held;
-      held = undefined;
-      current.commands.cancel(current.ticket);
-      ports.changed();
+    cancel,
+    captureCancellation() {
+      let captured = held;
+      return () => {
+        const current = captured;
+        captured = undefined;
+        if (current && held === current) cancel();
+      };
     },
   };
 }

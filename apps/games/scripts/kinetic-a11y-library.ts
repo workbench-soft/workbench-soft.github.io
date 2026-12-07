@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { nativeTabTo, accessibleTarget } from './kinetic-a11y-focus.ts';
+import { nativeTabTo, nativeOpenPanel, accessibleTarget } from './kinetic-a11y-focus.ts';
 import { accessibilityShot, saveAccessibilityEvidence } from './kinetic-a11y-evidence.ts';
 import { auditAccessibility } from './kinetic-a11y-axe.ts';
+import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
 
 export async function nativeLibraryChecks(page: Page, label: string, targets: Record<string, unknown>) {
   await nativeTabTo(page, '#parts-search');
@@ -11,9 +12,15 @@ export async function nativeLibraryChecks(page: Page, label: string, targets: Re
   assert.equal(await page.locator('#parts-search').inputValue(), 'Ball');
   await nativeTabTo(page, '[data-kind="ball"]');
   targets.ball = await accessibleTarget(page, '[data-kind="ball"]', 44);
+  if (await page.evaluate(() => matchMedia('(forced-colors: active)').matches)) {
+    await page.keyboard.press('Enter');
+    await nativeOpenPanel(page, 'library');
+    await nativeTabTo(page, '[data-kind="ball"]');
+    await saveAccessibilityEvidence(label + '-selected-part-palette', await selectedPartPalette(page));
+  }
   const library = await page.locator('#library-panel').ariaSnapshot();
   assert.match(library, /searchbox "Find parts"/);
-  assert.match(library, /button "Brass ball,/);
+  assert.match(library, /button "Brass ball[^\n"]+×[^\n"]+px"/);
   await saveAccessibilityEvidence(label + '-library-tree', { tree: library });
   await auditAccessibility(page, label + '-library');
   await accessibilityShot(page, label + '-library');

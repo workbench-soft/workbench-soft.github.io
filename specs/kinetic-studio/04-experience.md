@@ -42,6 +42,10 @@ Lobby и multiplayer UI: выбрать режим, приглашать, вид
 - В миссии сначала доступные детали, недоступные можно показать
   отдельной опцией. Остаток инвентаря всегда корректен. В sandbox
   все детали доступны до технического лимита.
+- С первого открытия библиотеки видны способ добавления и причина ограничения.
+  В миссии с ограниченным инвентарём есть прямой переход в Free workshop;
+  замена общей конструкции требует существующего подтверждения. При выборе
+  детали доступно явное размещение в центре без открытия инспектора.
 - Drag/drop и click-to-place, ghost preview с valid/invalid state,
   touch tap-to-place. Предпросмотр поворота/размеров, Esc отменяет.
   Клавиатура позволяет выбрать тип и поместить в центр видимой сцены.
@@ -301,3 +305,14 @@ WCAG 2.2 AA как целевой стандарт, ручная проверк�
   Preserve every revision, geometry, cancellation and peer-agreement assertion.
   Product code and persistence behavior remain unchanged. Verify the correction
   through CI and exact-source production before final release evidence is recorded.
+
+### 2026-12-06 W07/U01–U02: first-build discovery
+
+User report: a new player could not discover how to add a basic mechanism or
+understand unavailable pieces. The restricted first mission hides most types.
+Expose its restriction and a guarded Free workshop action before the filters;
+show the existing edit-readiness reason while placement is blocked. Emphasize
+the Parts entry and offer a visible centre-placement action outside Inspector.
+Retain authoritative inventory, existing confirmation and click/tap/drag/keyboard
+placement. Cover restricted-to-sandbox and compact placement with browser checks;
+physical novice acceptance and deployment remain open until verified.

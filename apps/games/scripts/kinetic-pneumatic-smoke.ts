@@ -14,7 +14,7 @@ import {
 import { pneumaticScreenshots } from './kinetic-smoke-screenshots.ts';
 export { clearWorkshop, connected, link, place } from './kinetic-smoke-helpers.ts';
 
-export async function pneumaticSmoke(a: Page, b: Page) {
+export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true) {
   const originals = [a.url(), b.url()];
   const { positions, stop } = watchPositions(b);
   try {
@@ -44,11 +44,15 @@ export async function pneumaticSmoke(a: Page, b: Page) {
     await selectPart(b, source);
     for (const id of ['part-setting', 'play', 'pause', 'reset', 'connect-selected', 'delete'])
       assert.equal(await b.locator('#' + id).isDisabled(), true, 'Viewer cannot use ' + id);
-    for (const page of [a, b]) {
-      if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') await page.locator('#orbit').click();
-      await page.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
-      await page.locator('#orbit').click();
-      assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'false');
+    if (checkAccelerated3D) {
+      for (const page of [a, b]) {
+        if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') {
+          await page.locator('#orbit').click();
+        }
+        await page.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
+        await page.locator('#orbit').click();
+        assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'false');
+      }
     }
     await selectPart(a, source);
     await selectPart(b, piston);

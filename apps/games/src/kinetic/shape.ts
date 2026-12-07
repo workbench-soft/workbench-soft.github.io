@@ -1,10 +1,10 @@
-import type { EditorState } from './state.ts';
+import type { PartRenderContext } from './render-context.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
 import { projection } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { isSelected } from './selection-state.ts';
 
-export function shape(s: EditorState, p: Part, alpha = 1) {
+export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = PARTS[p.kind];
   s.g.save();
   s.g.translate(p.x, p.y);

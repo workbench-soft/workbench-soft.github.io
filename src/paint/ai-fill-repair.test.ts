@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localInpaint } from '../../public/paint/modules/inpaint.js';
+import { localInpaint } from './engine/inpaint';
 
 describe('Paint AI fill', () => {
   it('repairs a flat opaque background and does not modify the known pixels', () => {

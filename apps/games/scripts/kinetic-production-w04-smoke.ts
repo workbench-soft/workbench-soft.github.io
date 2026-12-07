@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { verifyRelease } from './kinetic-release-http.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
 import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+
+const release = await verifyRelease(new URL('https://games.workbench-soft.com'), process.env.KINETIC_EXPECTED_COMMIT);
+console.log('W04 production release marker:', release);
 
 // Only newly created disposable rooms; never consume a user room or browser profile.
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });

@@ -468,6 +468,9 @@
             Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
             Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
           </p>
+          <p class="guide">
+            Clone stamp: <kbd>C</kbd> selects the tool; <kbd>Alt/Option</kbd> + click sets the anchor.
+          </p>
         </details>
         <div id="cloneState" hidden role="status"></div>
         <div class="eyebrow section-label">Properties</div>
@@ -565,7 +568,7 @@
         </div>
         <label id="contiguousOption" hidden><input id="contiguous" type="checkbox" checked />Contiguous</label>
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
-        <button id="sample" hidden>Set clone source</button>
+        <button id="sample" type="button" hidden>Set anchor</button>
         <div class="eyebrow section-label">Alignment</div>
         <label>Smart snapping <input id="snapEnabled" type="checkbox" checked /></label>
         <label>Rulers <input id="rulersEnabled" type="checkbox" checked /></label>
@@ -676,6 +679,38 @@
           results.
         </p>
         <p class="guide">Only selected pixels on the active layer will change.</p>
+        <div id="aiPreview" class="export-sizes" hidden>
+          <div>
+            <p id="aiPreviewBeforeLabel" class="guide" aria-hidden="true"></p>
+            <img
+              id="aiPreviewBefore"
+              alt=""
+              style="
+                width: 100%;
+                height: auto;
+                max-height: 24vh;
+                object-fit: contain;
+                background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px;
+                border-radius: 4px;
+              "
+            />
+          </div>
+          <div>
+            <p id="aiPreviewAfterLabel" class="guide" aria-hidden="true"></p>
+            <img
+              id="aiPreviewAfter"
+              alt=""
+              style="
+                width: 100%;
+                height: auto;
+                max-height: 24vh;
+                object-fit: contain;
+                background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px;
+                border-radius: 4px;
+              "
+            />
+          </div>
+        </div>
         <p id="aiStatus" role="status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="aiCancel" type="button">Cancel</button>

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   NDK_VERSION: 27.1.12297006
@@ -22,6 +23,10 @@ jobs:
         lib: [onnxruntime, opencv]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+        if: matrix.lib == 'onnxruntime'
       # Each build takes about 10 GB, and the image ships tools these builds don't use.
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk/2* /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL

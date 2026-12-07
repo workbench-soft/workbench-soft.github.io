@@ -24,6 +24,7 @@ export async function computedEditorTree(page: Page, label: string, running = fa
     tree.find((node) => node.role?.value === role && node.name?.value === name);
   assert.ok(find('combobox', 'Select a placed part'));
   assert.ok(find('combobox', 'Connections of selected part'));
+  assert.ok(find('combobox', 'Port on selected part'));
   for (const name of ['X (px)', 'Y (px)', 'Rotation (degrees)']) assert.ok(find('spinbutton', name), name);
   for (const name of ['Copy 1 part', 'Duplicate 1 part', 'Delete 1 part', 'Paste']) {
     const node = find('button', name);

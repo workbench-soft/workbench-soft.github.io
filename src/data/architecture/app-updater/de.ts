@@ -80,8 +80,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'Android Autocomplete durchsucht geladene App-Namen und Paket-IDs lokal. Die Activity filtert Karten vor der Gruppierung und behält die Eingabe beim Drehen. Die Update-Warteschlange nutzt die ganze Liste.',
-    'Update all':
-      'Der Update-Lauf reiht jede veraltete App ein und lädt sie in Stücken von 64 KB. Shizuku installiert jede als Shell-Nutzer, und Abbrechen stoppt vor dem nächsten Stück.',
+    'Update installed apps':
+      'Die geprüften Releases bleiben während der Shizuku-Einrichtung erhalten und werden vor dem Start gegen installierte Apps geprüft. Änderungen oder fehlende Apps erfordern eine neue Prüfung.',
     'Self update':
       'Der Updater erscheint in denselben Releases unter eigenem Tag und installiert sich zuletzt. Ein Shell-Befehl über Shizuku installiert ihn und öffnet die App nach dem Ende des alten Prozesses.',
     'Update one app':

@@ -8,6 +8,7 @@ import { supportsMembership } from './member-connect.ts';
 import { createPrivateRoom } from './private-room-api.ts';
 import { newRoomId } from './room-resume.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
 import { localRoom } from './local-route.ts';
 
@@ -20,7 +21,7 @@ async function share(s: EditorState) {
     const details = document.querySelector<HTMLDetailsElement>('#private-invitations');
     if (details) {
       revealPanel('inspector');
-      details.open = true;
+      openContainingDetails(details);
       details.scrollIntoView({ block: 'nearest' });
       details.querySelector('summary')?.focus();
     }

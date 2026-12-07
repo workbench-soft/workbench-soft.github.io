@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { InpaintPreviewImages } from './InpaintPreviewImages';
 import type { InpaintActions, InpaintFormState } from './inpaint-dialog-types';
 
 export function InpaintForm({ actions, formState }: { actions: InpaintActions; formState: InpaintFormState }) {
@@ -62,6 +63,7 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
         results.
       </p>
       <p className="guide">Only selected pixels on the active layer will change.</p>
+      {state.preview && <InpaintPreviewImages preview={state.preview} />}
       <p id="aiStatus" role="status" aria-live="polite">
         {state.status}
       </p>
@@ -70,7 +72,7 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
           Cancel
         </button>
         <button className="primary" id="aiGenerate" type="submit" disabled={state.generateDisabled}>
-          {state.mode === 'gemini' ? 'Generate' : 'Repair'}
+          {state.preview?.labels.apply ?? (state.mode === 'gemini' ? 'Generate' : 'Repair')}
         </button>
       </div>
     </form>

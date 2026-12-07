@@ -1,5 +1,4 @@
-// Estimate the foreground opacity of pixels between the recognized core and
-// the repaired background. Move a decontaminated edge, never its old matte.
+// Generated from src/paint/engine/smart-edge-matte.ts. Do not edit directly.
 function contrast(pixels, background, i) {
   return Math.max(
     Math.abs(pixels[i] - background[i]),
@@ -57,7 +56,6 @@ export function separateSmartEdges(pixels, repaired, nearest, w, h) {
     const seed = nearest[p];
     if (seed < 0) continue;
     const i = p * 4;
-    // Remove the complete support, including faint edge remnants, in one pass.
     for (let c = 0; c < 4; c++) background[i + c] = repaired[i + c];
     if (!pixels[i + 3]) continue;
     const core = seed === p;

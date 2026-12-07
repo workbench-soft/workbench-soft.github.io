@@ -11,5 +11,17 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": []
   },
-  "include": ["src/paint/editor/**/*.ts", "src/paint/engine/upscale-*.ts", "src/paint/engine/neural-upscale*.ts"]
+  "include": [
+    "src/paint/editor/**/*.ts",
+    "src/paint/engine/upscale-*.ts",
+    "src/paint/engine/neural-upscale*.ts",
+    "src/paint/engine/inpaint-*.ts",
+    "src/paint/engine/equal-gap.ts",
+    "src/paint/engine/smart-snap.ts",
+    "src/paint/engine/selection-move.ts",
+    "src/paint/engine/inpaint.ts",
+    "src/paint/engine/smart-edge-*.ts",
+    "src/paint/engine/smart-object-extraction.ts",
+    "src/paint/engine/raster-transform-storage.ts"
+  ]
 }

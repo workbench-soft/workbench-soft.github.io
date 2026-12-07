@@ -17,6 +17,12 @@ export function PaintPropertyContents({
       <p id="toolGuide" className="guide">
         {presentation?.guide ?? ''}
       </p>
+      <div className="eyebrow section-label">Properties</div>
+      <PaintToolProperties controls={controls} />
+      <PaintAlignmentSelection controls={controls} />
+      <div id="cloneState" hidden={presentation?.tool !== 'clone'} role="status">
+        {presentation?.cloneMessage}
+      </div>
       <div id="modifierHints" role="group" aria-label="Keyboard modifiers">
         {presentation?.hints.map(([modifier, key, label]) => (
           <span
@@ -39,13 +45,10 @@ export function PaintPropertyContents({
           Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
           Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
         </p>
+        <p className="guide">
+          Clone stamp: <kbd>C</kbd> selects the tool; <kbd>Alt/Option</kbd> + click sets the anchor.
+        </p>
       </details>
-      <div id="cloneState" hidden={presentation?.tool !== 'clone'} role="status">
-        {presentation?.cloneMessage}
-      </div>
-      <div className="eyebrow section-label">Properties</div>
-      <PaintToolProperties controls={controls} />
-      <PaintAlignmentSelection controls={controls} />
     </>
   );
 }
@@ -53,8 +56,8 @@ export function PaintPropertyContents({
 export function PaintProperties() {
   return (
     <aside className="options" aria-label="Tool options" data-paint-shell="properties">
-      <PaintLayers />
       <PaintPropertyContents />
+      <PaintLayers />
     </aside>
   );
 }

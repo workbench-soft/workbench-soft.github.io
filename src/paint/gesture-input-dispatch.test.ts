@@ -58,7 +58,9 @@ describe('Paint gesture input dispatch', () => {
     const f = gestureStartFixture();
     f.state.tool = 'clone';
     beginEditorGesture(f.event, f.ports);
-    expect(f.ports.say).toHaveBeenLastCalledWith('Press Set source and click the image first.');
+    expect(f.ports.say).toHaveBeenLastCalledWith(
+      'Alt/Option + click or use Set anchor to choose the clone source first.',
+    );
     f.state.hasSource = true;
     f.ports.canEdit.mockReturnValue(false);
     beginEditorGesture(f.event, f.ports);

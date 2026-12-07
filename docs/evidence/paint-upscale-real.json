@@ -1,0 +1,147 @@
+{
+  "revision": "78e92e778e024a2e26b6eb878e8da9b3a7341bb2",
+  "workflow": "https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47496309320",
+  "environment": "GitHub Actions Ubuntu 24.04, headless Chromium, pinned Playwright; external downloads denied on reload by browser routing",
+  "results": [
+    {
+      "model": "general",
+      "name": "photo-2x",
+      "durationMs": 1323.3437430000001,
+      "alpha": 0,
+      "neural": {
+        "mae": 13.79421657986111,
+        "rmse": 20.472160975334283,
+        "psnr": 21.907529852518422,
+        "range": 255
+      },
+      "interpolation": {
+        "mae": 10.77536349826389,
+        "rmse": 16.555654868241227,
+        "psnr": 23.75187632487139,
+        "range": 236
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 1"
+      ]
+    },
+    {
+      "model": "general",
+      "name": "transparent-offline-4x",
+      "durationMs": 1370.6038639999997,
+      "alpha": 0.5,
+      "neural": {
+        "mae": 6.946178055640648,
+        "rmse": 17.55589880307214,
+        "psnr": 23.242342232882756,
+        "range": 255
+      },
+      "interpolation": {
+        "mae": 5.1101052145034656,
+        "rmse": 15.470241707320957,
+        "psnr": 24.340861625143365,
+        "range": 218
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 1"
+      ]
+    },
+    {
+      "model": "video",
+      "name": "photo-2x",
+      "durationMs": 1354.183979,
+      "alpha": 0,
+      "neural": {
+        "mae": 10.96072048611111,
+        "rmse": 15.966670608254558,
+        "psnr": 24.066516290551867,
+        "range": 255
+      },
+      "interpolation": {
+        "mae": 10.77536349826389,
+        "rmse": 16.555654868241227,
+        "psnr": 23.75187632487139,
+        "range": 236
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 1"
+      ]
+    },
+    {
+      "model": "video",
+      "name": "transparent-offline-4x",
+      "durationMs": 875.3959539999996,
+      "alpha": 0.5,
+      "neural": {
+        "mae": 7.728195183780972,
+        "rmse": 17.907151988988712,
+        "psnr": 23.070273213663537,
+        "range": 255
+      },
+      "interpolation": {
+        "mae": 5.1101052145034656,
+        "rmse": 15.470241707320957,
+        "psnr": 24.340861625143365,
+        "range": 218
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 1"
+      ]
+    },
+    {
+      "model": "photo",
+      "name": "photo-2x",
+      "durationMs": 8103.55629,
+      "alpha": 0,
+      "neural": {
+        "mae": 12.317952473958334,
+        "rmse": 19.005089864433906,
+        "psnr": 22.553405059088448,
+        "range": 254
+      },
+      "interpolation": {
+        "mae": 10.77536349826389,
+        "rmse": 16.555654868241227,
+        "psnr": 23.75187632487139,
+        "range": 236
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 2",
+        "CPU · tile 2 / 2"
+      ]
+    },
+    {
+      "model": "photo",
+      "name": "transparent-offline-4x",
+      "durationMs": 7555.433401,
+      "alpha": 0.5,
+      "neural": {
+        "mae": 6.6810918670854,
+        "rmse": 16.85826601145073,
+        "psnr": 23.594545560420748,
+        "range": 255
+      },
+      "interpolation": {
+        "mae": 5.1101052145034656,
+        "rmse": 15.470241707320957,
+        "psnr": 24.340861625143365,
+        "range": 218
+      },
+      "provider": [
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "GPU inference failed. Trying a smaller tile or CPU…",
+        "CPU · tile 1 / 2",
+        "CPU · tile 2 / 2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+/* Keep every action inside the fixed-height rail, including a resized desktop canvas. */
+.panel-controls[data-narrow='true'] {
+  gap: 4px;
+}
+.panel-controls[data-narrow='true'] button {
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.panel-controls[data-narrow='true'] .history-buttons button {
+  width: 44px;
+  min-width: 44px;
+  padding-inline: 2px;
+}
+.panel-controls[data-narrow='true'] > :is(button, #quick-placement, #quick-connection) {
+  flex: 1 1 0;
+  min-width: 44px;
+  max-width: 88px;
+}
+.panel-controls[data-narrow='true'] :is(#quick-place, #quick-starter-part, #quick-connect) {
+  width: 100%;
+  max-width: none;
+  padding: 4px;
+  line-height: 1.2;
+}

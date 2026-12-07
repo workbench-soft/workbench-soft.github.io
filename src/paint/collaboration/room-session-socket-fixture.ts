@@ -9,7 +9,7 @@ export function deferred<T = void>() {
   return { promise, resolve, reject };
 }
 export class TestRoomSocket extends EventTarget {
-  readyState = 0;
+  readyState: 0 | 1 | 2 | 3 = 0;
   bufferedAmount = 0;
   protocol = 'paint.v1';
   sent: Record<string, unknown>[] = [];

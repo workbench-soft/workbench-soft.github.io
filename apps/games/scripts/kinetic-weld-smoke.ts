@@ -9,6 +9,7 @@ export async function weldSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="rigidMount"]').click();
   await a.locator('#place-center').click();
   await b.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const bracket = await a.locator('#part-picker').inputValue();
   assert.ok(bracket);
   if (!(await a.locator('.precise-panel').evaluate((node) => (node as HTMLDetailsElement).open)))

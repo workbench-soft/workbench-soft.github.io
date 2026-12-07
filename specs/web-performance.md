@@ -91,3 +91,11 @@ and the Jekyll `analytics.html` includes keep `site.cloudflare_analytics_token`.
   serves the `supportedEntryTypes` loader.
 - **Left** each Jekyll layout loads the beacon twice, once through
   `analytics.html` with its own token and once inline with the studio token.
+
+### 2026-12-05 local performance audit
+
+- Paint checkpoint verification should copy contiguous raster data in bulk and preserve the exact bytes for partial rectangles and masked operations.
+- Cold Paint room loads and retained-generation recovery should read bounded groups of keys and replay updates in revision order. Missing data must still fail closed.
+- Room maintenance should remove retired assets in a bounded R2 batch and retain its existing orphan scan.
+- A visit to the studio homepage should index project and feature text on demand when using search. Opening the search must preserve the first 40 results, their order, keyboard navigation and focus.
+- The hero clock should update once per second while visible, including after returning to the hero, without polling when hidden.

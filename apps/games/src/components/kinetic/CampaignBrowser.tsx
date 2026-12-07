@@ -2,26 +2,15 @@ import { useRef, useState } from 'preact/hooks';
 import { CampaignTabs, type CampaignTab } from './CampaignTabs.tsx';
 import { CuratedCampaign } from './CuratedCampaign.tsx';
 import { GeneratedCampaign } from './GeneratedCampaign.tsx';
+import { GuestProfilePanel } from './GuestProfilePanel.tsx';
+import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import { CustomCampaign } from './CustomCampaign.tsx';
-import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
-import type { RecentProject } from '../../kinetic/recent-project-record.ts';
+import type { CampaignBrowserProps } from './campaign-browser-props.ts';
 
-type Props = {
-  current: number;
-  room: string;
-  connected: boolean;
-  completed: number[];
-  records: CampaignRecord[];
-  projects: RecentProject[];
-  status: string;
-  onChoose: (id: number) => void;
-  onOpen: (room: string) => void;
-  onBackups: () => void;
-  onRefresh: () => void;
-};
-export function CampaignBrowser(props: Props) {
+export function CampaignBrowser(props: CampaignBrowserProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
+  const [profile, setProfile] = useState<GuestProfile>();
   const [tab, setTab] = useState<CampaignTab>('curated');
   const close = () => dialog.current?.close();
   const choose = (id: number) => {
@@ -37,6 +26,7 @@ export function CampaignBrowser(props: Props) {
         aria-label="Campaign map"
         title="Campaign map"
         onClick={() => {
+          setProfile(undefined);
           setOpened(true);
           props.onRefresh();
           dialog.current?.showModal();
@@ -58,6 +48,7 @@ export function CampaignBrowser(props: Props) {
         </div>
         <CampaignTabs selected={tab} onSelect={setTab} />
         <output class="campaign-status">{props.status}</output>
+        {opened && <GuestProfilePanel room={props.room} eligible={!!props.profileEligible} onProfile={setProfile} />}
         {(['curated', 'generated', 'custom'] as const).map((panel) => (
           <div
             key={panel}
@@ -71,6 +62,9 @@ export function CampaignBrowser(props: Props) {
                 current={props.current}
                 connected={props.connected}
                 completed={new Set(props.completed)}
+                roomHistory={props.roomHistory}
+                profile={profile}
+                roomConnected={props.roomConnected}
                 records={props.records}
                 onChoose={choose}
               />
@@ -85,6 +79,7 @@ export function CampaignBrowser(props: Props) {
                 connected={props.connected}
                 onChoose={choose}
                 onOpen={props.onOpen}
+                onSnapshot={props.onSnapshot}
                 onBackups={() => {
                   close();
                   props.onBackups();

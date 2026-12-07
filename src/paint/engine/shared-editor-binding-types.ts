@@ -1,4 +1,5 @@
 import type { SharedCanvasDocument, SharedEditorCommands, SharedProjection } from '../collaboration/editor-port';
+import type { CorrectionProjection } from '../collaboration/document-v3-projection';
 import type { SharedLayer } from '../collaboration/layer-metadata';
 
 export type SharedEditorBindingPorts<Local, Prepared> = {
@@ -7,6 +8,12 @@ export type SharedEditorBindingPorts<Local, Prepared> = {
   canAttach?: () => boolean;
   prepareLocal?: () => Promise<void>;
   prepare: (document: SharedCanvasDocument) => Prepared;
+  prepareV3?: (
+    projection: CorrectionProjection,
+    previous: CorrectionProjection | undefined,
+    assertCurrent: () => void,
+  ) => Promise<Prepared>;
+  loadV3Attachment?: () => Promise<typeof import('./shared-editor-attachment-v3.js').createV3EditorAttachment>;
   capture: () => Local;
   enter: (document: Prepared) => void;
   restore: (local: Local) => void;

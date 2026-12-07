@@ -1,10 +1,11 @@
+import { linkRoomProfile } from './machine-room-profile-runtime.ts';
 import { bootstrapFork } from './machine-private-fork.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { personalCreditResponse } from './machine-credit-http.ts';
 import { membershipResponse } from './machine-member-admission.ts';
 import { admitRoomSocket } from './machine-member-socket.ts';
 import { bootstrapPrivateRoom } from './machine-private-admission.ts';
-import { inviteResponse, joinPrivateRoom } from './machine-private-invite-http.ts';
+import { inviteResponse, joinPrivateRoom, revokeInvitationsResponse } from './machine-private-invite-http.ts';
 import { rosterResponse, revokeResponse } from './machine-private-management.ts';
 import { PrivateInvites } from './machine-private-invites.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
@@ -19,8 +20,11 @@ export async function fetchMachineRoom(
   storage: RoomStorage,
   sendState: (ws: WebSocket) => void,
   session: MachineRoomSession,
+  env?: Env,
 ): Promise<Response> {
   const path = new URL(request.url).pathname;
+  if (path.endsWith('/profile-link'))
+    return env ? linkRoomProfile(request, members, storage, env) : new Response('Not found', { status: 404 });
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
     if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
@@ -31,8 +35,9 @@ export async function fetchMachineRoom(
     if (route.action === '/revoke') return revokeResponse(request, members, (id) => peers.revoke(id));
     const invites = new PrivateInvites(storage, members);
     if (route.action === '/invite') return inviteResponse(request, members, invites);
-    if (route.action === '/membership') return joinPrivateRoom(request, members, invites);
+    if (route.action === '/revoke-invitations') return revokeInvitationsResponse(request, members, invites);
+    if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
-  if (path.endsWith('/membership')) return membershipResponse(request, members);
+  if (path.endsWith('/membership')) return membershipResponse(request, members, peers);
   return admitRoomSocket(request, members, peers, sendState);
 }

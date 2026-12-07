@@ -89,13 +89,15 @@ const arch: Arch = {
     'Rotate secrets':
       'Et PowerShell-skript leser hemmelighetslisten i hvert repo og lagrer hver ny verdi med gh. Personen kopierer verdien, så agenten ser den ikke.',
     'Workflow rules':
-      'En regelfil i Markdown lastes i hver tur i Claude Code, Codex og Kimi Code. Den nevner ferdigheten hver jobb laster.',
+      'Den private installatøren legger til regler for lokale agenter, også OpenCode. Katalogen hjelper dem å velge ferdigheter for oppgaven.',
     'MCP gateway':
       'mcpproxy kjører de 5 serverne bak én stdio-server, og hver økt får sin egen datamappe. Agenten søker etter et verktøy og kaller det så.',
     Releases:
       'En release-workflow starter når workflowen check består på main. To shell-skript velger datotaggen og skriver notatene.',
     'Feature queue':
       'Hver økt skriver en reservasjonsfil på en tavle i hjemmemappen på denne PC-en. En økt med overlappende filer venter og sjekker på nytt.',
+    'Continuous improvement':
+      'Hver oppgave gjenopptar uferdig arbeid, sjekker deretter pull requests uten eier og manglende krav i spesifikasjoner før den vurderer ferdige funksjoner. Den roterer repoer, oppdaterer main, sjekker endringer og verifiserer tester og utgivelser. Uverifisert arbeid forblir åpent.',
   },
 };
 

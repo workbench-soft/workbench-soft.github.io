@@ -34,6 +34,8 @@ Choisissez AI upscale, le modèle Real-ESRGAN adapté aux photos, à l’animati
 
 Save project conserve le document modifiable et marque sa révision enregistrée. Un export ne fait pas de même. Ouvrir, remplacer, créer ou quitter peut afficher un avertissement de modifications non enregistrées.
 
+Générez d’abord un aperçu avant/après de la zone sélectionnée. Appliquez la retouche ou annulez avec Échap pour conserver l’original et son historique.
+
 ## Gemini privé (lancement local uniquement)
 
 Dans l’éditeur local, sélectionnez une zone modifiable, décrivez le remplacement dans AI fill et lancez. Le service reçoit le contexte recadré et le masque ; le résultat se fond uniquement dans la sélection et s’annule en une étape. Annulez si nécessaire ; une réponse obsolète ne peut écraser un document modifié. Un exécuteur local authentifié avec quota est requis, inaccessible à l’éditeur public. N’envoyez pas d’images confidentielles sans autorisation.

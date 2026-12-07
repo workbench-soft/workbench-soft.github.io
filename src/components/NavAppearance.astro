@@ -1,0 +1,89 @@
+<style is:global>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: 64px;
+    background: rgb(var(--bg-rgb) / 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
+  .nav .kbtn[data-palette] { white-space: nowrap; }
+  .nav .kbtn[data-palette] kbd { white-space: nowrap; flex-shrink: 0; }
+  .nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav .mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(from 210deg, var(--cyan), var(--violet), var(--lime), var(--cyan));
+    color: var(--bg);
+    font: 700 12px var(--mono);
+    box-shadow: 0 0 24px rgb(92 242 255 / 0.35);
+  }
+  .nav .links { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  .nav .links a { text-decoration: none; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0.04em; transition: color 0.2s; white-space: nowrap; }
+  .nav .links a:hover, .nav .links a.on { color: var(--text); }
+  .nav .menu { position: relative; }
+  .nav .menu summary { list-style: none; cursor: pointer; }
+  .nav .menu summary::-webkit-details-marker { display: none; }
+  .nav .lang { margin-left: -16px; }
+  .nav .lang summary { gap: 8px; }
+  .nav .lang[open] summary { color: var(--text); border-color: var(--cyan); }
+  .nav .games { margin-left: -6px; }
+  .nav .games summary { display: flex; align-items: center; gap: 6px; padding: 12px 2px; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0.04em; white-space: nowrap; transition: color 0.2s; }
+  .nav .games summary:hover, .nav .games[open] summary { color: var(--text); }
+  .nav .games[open] svg { rotate: 180deg; }
+  .nav .games ul { left: 0; right: auto; min-width: 220px; }
+  .nav .games a { white-space: nowrap; }
+  .nav .menu ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 180px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: rgb(var(--menu));
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px -10px rgb(0 0 0 / 0.8);
+  }
+  .nav .menu a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--soft); font-size: 14px; }
+  .nav .menu a:hover { background: rgb(var(--tint) / 0.05); color: var(--text); }
+  .nav .lang a[aria-current] { color: var(--cyan); }
+  .nav .sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .nav .head { padding: 12px 12px 4px; font: 500 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .nav .games ul { max-height: calc(100svh - 80px); overflow-y: auto; }
+  /* Below 980 px the section links fold into the menu button, the first item on the right. */
+  .nav .sections { display: none; }
+  @media (max-width: 1180px) {
+    .nav .links { display: none; }
+    .nav .sections { display: block; margin-left: auto; }
+    .nav .sections ul { left: 0; right: auto; }
+    .nav .games ul { left: auto; right: 0; }
+  }
+  @media (max-width: 640px) {
+    .nav .label, .nav .kbtn[data-palette] kbd { display: none; }
+    /* A list hung from its button ran off the left edge, so on a phone it spans the screen under the header. */
+    .nav .games ul, .nav .sections ul { position: fixed; top: 72px; left: var(--gutter); right: var(--gutter); min-width: 0; }
+  }
+  /* Phones from 320 px: the mark stands for the name, so the language button stays on screen. */
+  @media (max-width: 480px) {
+    .nav .wrap { gap: 14px; }
+    .nav .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 360px) {
+    .nav .wrap { padding-inline: 8px; }
+  }
+  /* The menu button took 40 px, so the narrowest phones keep search in the Find chip of Projects, and the language button stays on screen. */
+  @media (max-width: 400px) {
+    .nav .wrap { gap: 6px; }
+    .nav .kbtn[data-palette] { display: none; }
+    .nav .lang { margin-left: 0; }
+    .nav .games { margin-left: 0; }
+    .nav .games summary { font-size: 12px; gap: 3px; }
+  }
+</style>

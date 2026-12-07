@@ -1,0 +1,324 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U02 library discovery",
+    "status": "verified"
+  },
+  "pullRequest": {
+    "number": 817,
+    "headSha": "a29d948dc0c8663b5d6d06436c0595222633ac30",
+    "mergeSha": "3ee6b27918284da9428d9bfef990a594327ee162",
+    "files": 34
+  },
+  "scope": [
+    "125 actual catalogue kinds: curated synonyms, material and implemented purpose",
+    "Available-first mission ordering and explicit unavailable reveal",
+    "Native About details, visible dimensions, 44px discovery targets",
+    "Retained keyed nodes, focus, scroll, kind, Favorites and Recent",
+    "No new simulation authority, catalogue items or remote asset dependency"
+  ],
+  "localValidation": {
+    "clientTestFiles": 164,
+    "clientTests": 624,
+    "clientTypes": true,
+    "strictLint": true,
+    "architecture": true,
+    "sourceModulesAtMost100Lines": true,
+    "productionBuild": true
+  },
+  "finalHeadChecks": {
+    "games": 47344986754,
+    "pages": 47344986728,
+    "browser": 47344986753,
+    "libraryProfile": 47344986737,
+    "all": "success"
+  },
+  "deployment": {
+    "sourceSha": "3ee6b27918284da9428d9bfef990a594327ee162",
+    "gamesRun": 47346484875,
+    "actualDeployJob": 145088584548,
+    "actualDeployStep": "Deploy the games",
+    "conclusion": "success",
+    "pagesRun": 47346484887
+  },
+  "productionChecks": {
+    "w07": 47346932265,
+    "w07Job": 145089038970,
+    "v2": 47346932665,
+    "w03": 47346932412,
+    "campaign": 47346932196,
+    "w04": 47346932303,
+    "w10": 47346932254,
+    "corpus": 47346932138,
+    "all": "success",
+    "sourceIdentity": "The live build commit marker was checked before and after the exact-source W07 runner."
+  },
+  "productionArtifact": {
+    "id": 15847574412,
+    "name": "kinetic-w07-production",
+    "files": 91,
+    "bytes": 25368545,
+    "sha256": "f1ae11402df07d105f573fa012c667dc33c814a7326bf7c2744949fb551dfe57",
+    "downloadDigestVerified": true,
+    "zipPathsChecked": true,
+    "parsedExport": {
+      "file": "w07-fragment-100.kinetic.json",
+      "parts": 100,
+      "links": 99
+    }
+  },
+  "visualReview": {
+    "method": "Actual PNGs opened with image inspection, not metadata only.",
+    "result": "No blocking library clipping, overlap, unreadable reason or unreachable native control. The short sheet and minimum-width panel retain usable disclosure and Favorite targets.",
+    "files": [
+      {
+        "name": "w07-library-controls-1280x800.png",
+        "sha256": "20d1ec494620a9bdae61a531595ecddc3ce52630312ffb2883a6446ba1a4c232"
+      },
+      {
+        "name": "w07-library-controls-1920x1080.png",
+        "sha256": "6c9c2666c58b8b6843a466c8f1d398a1bf995c6bae5d6576c7753f029e05f038"
+      },
+      {
+        "name": "w07-library-controls-320x640.png",
+        "sha256": "f4c430a0be7738b1e0f1c6a2de03a8688c588264134779c25795638038818f5d"
+      },
+      {
+        "name": "w07-library-controls-360x640.png",
+        "sha256": "643d8d295dc384524bd14fc8db587b90e178f78984ede431d3abced06acc3533"
+      },
+      {
+        "name": "w07-library-controls-390x360.png",
+        "sha256": "cce708797eb7cb4b0f205da7227a854b21b32cd64eff23dc793d845b807b8ec9"
+      },
+      {
+        "name": "w07-library-controls-390x844.png",
+        "sha256": "87f17a67f3fb162f226d07ddd2fb1372a6dee2048786dda6dca909c7a742ada8"
+      },
+      {
+        "name": "w07-library-controls-768x1024.png",
+        "sha256": "e9593e6ddd647a39c202cb9c746285f19c4f32057fda698f71a6263828de69b8"
+      },
+      {
+        "name": "w07-library-controls-844x390.png",
+        "sha256": "26b95a5674fa0daf649a5b9a60b037bd4ccf486835e68985ecdc3e9f78aa23b3"
+      },
+      {
+        "name": "w07-library-forced-colors.png",
+        "sha256": "5f5044f28b6b74566494c3df05209a7bec2c14d296d5e85533d05fedfcb782f4"
+      },
+      {
+        "name": "w07-library-minimum-panel-width.png",
+        "sha256": "38a1832e4335e02a432c829cedc897cd91839d6a26c498d8387586fa4b869b86"
+      },
+      {
+        "name": "w07-library-mission-exhausted.png",
+        "sha256": "1a5679a79e7eed6ae0ddeeb5597b2806217384f93f46ad0e1e7c064c1ad9f45c"
+      },
+      {
+        "name": "w07-library-mission-unavailable-details.png",
+        "sha256": "5e6ef3b4328d24a72cd2c1fa373338e0276e0067a10ec398f62545f942ef6b0b"
+      },
+      {
+        "name": "w07-library-mission-unavailable-touch.png",
+        "sha256": "5c376877285e0617b92a6d07180bec08f73962dd195639bc3abfe545423193f3"
+      },
+      {
+        "name": "w07-library-saved-collections.png",
+        "sha256": "adc7e965c2b640ca1c8e16f5440f8bf1851794ba663fcac42c7668e839c3ec84"
+      }
+    ]
+  },
+  "profileComparison": {
+    "sourceHead": "0c14e8b96a9440f0daad31c29a8cb057b5f2bf4b",
+    "sourceNote": "Final a29 application and browser code is byte-identical; only published release-evidence docs changed.",
+    "browser": "Chromium159.0.8154.6",
+    "baselineSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+    "actualRows": 125,
+    "baseline": {
+      "domElements": 1042,
+      "medianMs": 21,
+      "p95Ms": 23.3,
+      "maximumMs": 23.8,
+      "inventoryWithTransportMs": 131.09,
+      "synthetic256Elements": 2096,
+      "syntheticMountLayoutMs": 23
+    },
+    "candidate": {
+      "domElements": 1794,
+      "medianMs": 20.8,
+      "p95Ms": 22.3,
+      "maximumMs": 22.4,
+      "inventoryWithTransportMs": 92.44,
+      "synthetic256Elements": 3632,
+      "syntheticMountLayoutMs": 37.1
+    },
+    "artifactId": 15845062861,
+    "artifactSha256": "a82a9dd7355a6752d1f60d706e05a0cb877e6e0752312b13f4764138c0689bbb",
+    "decision": "Retain keyed nonvirtualized native DOM. Actual p95 remains below100ms and synthetic mount/layout below50ms review thresholds. Synthetic256 is cloned DOM, not a production catalogue or Preact-commit measurement."
+  },
+  "productionProfile": {
+    "actual": {
+      "fixture": "actual mounted catalogue",
+      "catalogueRows": 125,
+      "domElements": 1794,
+      "medianInputToPaintMs": 18.400000000023283,
+      "p95InputToPaintMs": 31.400000000023283,
+      "maximumInputToPaintMs": 32,
+      "samples": [
+        {
+          "query": "m",
+          "inputToPaintMs": 25.800000000046566,
+          "visible": 105
+        },
+        {
+          "query": "mo",
+          "inputToPaintMs": 27.900000000023283,
+          "visible": 42
+        },
+        {
+          "query": "motor",
+          "inputToPaintMs": 16.699999999953434,
+          "visible": 20
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 32,
+          "visible": 125
+        },
+        {
+          "query": "wood",
+          "inputToPaintMs": 15.599999999976717,
+          "visible": 2
+        },
+        {
+          "query": "lift",
+          "inputToPaintMs": 16.5,
+          "visible": 9
+        },
+        {
+          "query": "no-such-part",
+          "inputToPaintMs": 17.899999999965075,
+          "visible": 0
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 24.20000000001164,
+          "visible": 125
+        },
+        {
+          "query": "m",
+          "inputToPaintMs": 23.599999999976717,
+          "visible": 105
+        },
+        {
+          "query": "mo",
+          "inputToPaintMs": 17.5,
+          "visible": 42
+        },
+        {
+          "query": "motor",
+          "inputToPaintMs": 16.899999999965075,
+          "visible": 20
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 18.400000000023283,
+          "visible": 125
+        },
+        {
+          "query": "wood",
+          "inputToPaintMs": 16.300000000046566,
+          "visible": 2
+        },
+        {
+          "query": "lift",
+          "inputToPaintMs": 17.70000000001164,
+          "visible": 9
+        },
+        {
+          "query": "no-such-part",
+          "inputToPaintMs": 31.400000000023283,
+          "visible": 0
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 18.599999999976717,
+          "visible": 125
+        },
+        {
+          "query": "m",
+          "inputToPaintMs": 29.5,
+          "visible": 105
+        },
+        {
+          "query": "mo",
+          "inputToPaintMs": 18.20000000001164,
+          "visible": 42
+        },
+        {
+          "query": "motor",
+          "inputToPaintMs": 18,
+          "visible": 20
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 18.899999999965075,
+          "visible": 125
+        },
+        {
+          "query": "wood",
+          "inputToPaintMs": 30.900000000023283,
+          "visible": 2
+        },
+        {
+          "query": "lift",
+          "inputToPaintMs": 17.399999999965075,
+          "visible": 9
+        },
+        {
+          "query": "no-such-part",
+          "inputToPaintMs": 17.100000000034925,
+          "visible": 0
+        },
+        {
+          "query": "",
+          "inputToPaintMs": 19.800000000046566,
+          "visible": 125
+        }
+      ]
+    },
+    "inventory": {
+      "kind": "hamster",
+      "before": "1 left",
+      "after": "0 left",
+      "placementToInventoryPaintMs": 136.93385000000126,
+      "includesTransport": true
+    },
+    "synthetic": {
+      "fixture": "synthetic cloned DOM; no Preact commit or room",
+      "rows": 256,
+      "elements": 3632,
+      "height": 25887,
+      "mountDomLayoutMs": 41.899999999965075,
+      "inputToPaintMs": [18.900000000023283, 26.900000000023283, 25, 28.100000000034925, 28.400000000023283]
+    }
+  },
+  "localEntryBundle": {
+    "sourceSha": "3ee6b27918284da9428d9bfef990a594327ee162",
+    "tree": "491510c9dfe7474458e66ac9adacdc899bb54987",
+    "file": "kinetic.astro_astro_type_script_index_0_lang.BAMa9HQO.js",
+    "bytes": 564540,
+    "gzipBytes": 152072,
+    "gzipMethod": "Python gzip.compress with mtime=0"
+  },
+  "limits": [
+    "Desktop browser and mobile browser emulation, not physical-device acceptance.",
+    "Automated axe/native focus/forced-colors checks do not establish every manual WCAG2.2AA criterion.",
+    "W07 remains partial; placement preview and other editing/simulation/project gates are separate slices."
+  ]
+}

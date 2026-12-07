@@ -1,10 +1,17 @@
 // Generated from src/paint/engine/project-opening.ts. Do not edit directly.
 export async function openLayeredProject(file, draftId, ports) {
   if (ports.busy()) return;
+  const generation = ports.generation();
+  const currentGeneration = () => {
+    if (generation === ports.generation()) return true;
+    ports.say('Project opening cancelled because the document changed.');
+    return false;
+  };
   ports.setLoading(true);
   try {
     const { record, current, baseline, past, next } = await ports.load(file, draftId);
-    if (!(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+    if (!currentGeneration() || !(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
+    if (!currentGeneration()) return;
     ports.reset(current.width, current.height);
     ports.restore(current);
     ports.setBaseline(baseline);
@@ -21,7 +28,11 @@ export async function openLayeredProject(file, draftId, ports) {
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
-    await ports.refreshRecent();
+    try {
+      await ports.refreshRecent();
+    } catch {
+      ports.status('Project opened, but Recent could not refresh. Open Recent to retry.');
+    }
     ports.say(
       draftId
         ? record?.baseline

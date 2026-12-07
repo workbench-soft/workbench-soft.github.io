@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/paint-fill.ts. Do not edit directly.
 import { flood } from './flood-fill.js';
 
 export function sampledColor(pixel) {
@@ -5,11 +6,6 @@ export function sampledColor(pixel) {
   return '#' + Array.from(pixel.slice(0, 3), (value) => value.toString(16).padStart(2, '0')).join('');
 }
 
-// Limit the temporary fill raster to matching pixels inside the selection bounds.
-/**
- * @param {{ x: number, y: number, w: number, h: number } | null} [selection]
- * @param {Uint8ClampedArray | null} [coverage]
- */
 export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, selection = null, coverage = null) {
   const limit = selection ?? { x: 0, y: 0, w, h };
   const allowed = selection

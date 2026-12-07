@@ -1,0 +1,30 @@
+#quick-connection:empty {
+  display: none;
+}
+#quick-connection {
+  flex: 0 1 auto;
+  min-width: 44px;
+}
+.panel-controls #quick-connect {
+  min-width: 44px;
+  max-width: 76px;
+  padding: 4px 6px;
+  border-color: #70879c;
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#quick-connect[data-connecting='true'] {
+  background: #314a40;
+  border-color: #a9f3ba;
+  color: #c6fbd1;
+}
+#quick-connect[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  #quick-connect[data-connecting='true'] {
+    border-color: Highlight;
+  }
+}

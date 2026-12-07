@@ -108,8 +108,12 @@ become explicit recoverable drafts, not silently replayed. Old socket messages
 cannot affect a reconnected session. Bound retries, queues, history, snapshots
 and payloads. Separate local previews from canonical state.
 If two tabs reconnect, use stable identity and per-tab connection identity;
-no duplicate membership or turn. Enforce twelve-player cap by participants
-and bound sockets separately. Document multi-tab edit conflicts.
+no duplicate membership or turn. Enforce twelve distinct active participants,
+at most two concurrent sockets per authenticated participant, and a conservative
+twelve-socket room ceiling until W01 capacity evidence supports expansion.
+Repeat the policy at membership preflight and WebSocket upgrade. Anonymous/native
+sockets count individually until secure platform identity exists. Document
+multi-tab edit conflicts.
 
 ## 4. PRG03 — Resume physics safely (P0)
 

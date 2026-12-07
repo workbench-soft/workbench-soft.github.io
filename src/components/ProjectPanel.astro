@@ -1,156 +1,37 @@
 ---
-import { Image } from "astro:assets";
-import { featureCount, type Project } from "../data/projects";
-import { iconOf, shotsOf, videosOf } from "../data/media";
+import type { Project } from "../data/projects";
 import { archOf } from "../data/architecture";
-import Architecture from "./Architecture.astro";
 import { langOf } from "../i18n/locales";
 import { ui } from "../i18n";
-import { guideLinkFor } from "../data/guide-links";
+import Architecture from "./Architecture.astro";
+import ProjectMeta from "./project-panel/ProjectMeta.astro";
+import ProjectMedia from "./project-panel/ProjectMedia.astro";
+import ProjectFeatures from "./project-panel/ProjectFeatures.astro";
 
 interface Props {
   project: Project;
   number: number;
 }
-
 const { project: p, number } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const t = ui(lang).projects;
-const guide = guideLinkFor(p.id, lang);
 const arch = archOf(p.id, lang);
-const no = String(number).padStart(2, "0");
-const icon = iconOf(p.id);
-const shots = shotsOf(p.id);
-const videos = videosOf(p.id);
-// The first features show, the rest wait behind the Show all button.
-const shown = 6;
-const count = featureCount(p);
-let n = 0;
 ---
 
 <article class="proj" id={p.id} data-kind={p.kind} style={`--hue: ${p.hue}`}>
-  <div class="meta">
-    <div class="code">{no} / {p.code}{p.source && <span class="oss">{t.openSource}</span>}</div>
-    <div class="head">
-      {icon ? <Image class="icon" src={icon} alt="" width={64} height={64} densities={[1, 2]} /> : <span class="icon mono" aria-hidden="true">{p.code}</span>}
-      <h3>{p.name}</h3>
-    </div>
-    <p class="tag">{p.tagline}</p>
-    <dl>
-      <div><dt>{t.platforms}</dt><dd>{p.platforms.map((x) => <span>{x}</span>)}</dd></div>
-      <div><dt>{t.stack}</dt><dd>{p.stack.map((x) => <span>{x}</span>)}</dd></div>
-    </dl>
-    {
-      (p.links.length > 0 || p.source || guide) && (
-        <div class="links">
-          {p.links.map((l) => {
-            const apple = l.href.startsWith("https://apps.apple.com/");
-            const play = l.href.startsWith("https://play.google.com/store/apps/details?");
-            const tuner = play && l.href.endsWith("=com.workbenchsoft.guitartuner");
-            return apple || play ? (
-              <a class:list={["store-link", { "tuner-link": tuner }]} href={l.href} aria-label={`${p.name} — ${l.label}`} title={l.label}>
-                {apple ? (
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-                    <path d="M17.05 12.54c.03 3.07 2.69 4.09 2.72 4.1-.02.07-.42 1.45-1.39 2.87-.84 1.23-1.71 2.45-3.08 2.48-1.35.02-1.79-.8-3.33-.8s-2.03.78-3.31.83c-1.33.05-2.34-1.33-3.19-2.55-1.73-2.5-3.05-7.06-1.27-10.15a4.94 4.94 0 0 1 4.2-2.55c1.3-.02 2.52.87 3.32.87.8 0 2.29-1.07 3.86-.91.66.03 2.5.27 3.69 2-.1.06-2.25 1.31-2.22 3.81ZM14.55 5.07c.7-.85 1.18-2.03 1.05-3.2-1.01.04-2.23.67-2.96 1.52-.65.75-1.23 1.95-1.07 3.1 1.13.09 2.28-.57 2.98-1.42Z"/>
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                    <path fill="#4285F4" d="M3 2.5v19L13 12Z"/>
-                    <path fill="#34A853" d="m3 2.5 14 7.8L13 12Z"/>
-                    <path fill="#FBBC04" d="m17 10.3 4 2-4 2.2-4-2.5Z"/>
-                    <path fill="#EA4335" d="m3 21.5 14-7L13 12Z"/>
-                  </svg>
-                )}
-                {tuner && <span>GuitarUp Tuner</span>}
-              </a>
-            ) : <a href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>;
-          })}
-          {p.source && <a href={p.source}>{t.source} <span aria-hidden="true">↗</span></a>}
-          {guide && <a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a>}
-        </div>
-      )
-    }
-  </div>
+  <ProjectMeta project={p} number={number} lang={lang} t={t} />
   <div>
     <p class="lede">{p.lede}</p>
-    {
-      shots.length + videos.length > 0 && (
-        <ul class="shots">
-          {shots.map((s, i) => (
-            <li>
-              <a href={s.src} target="_blank" rel="noopener">
-                <Image src={s} alt={t.shot.replace("{n}", String(i + 1)).replace("{name}", p.name)} height={300} densities={[1, 2]} loading="lazy" />
-              </a>
-            </li>
-          ))}
-          {videos.map((v) => (
-            <li>
-              <video src={v} controls muted playsinline preload="none" aria-label={p.name} />
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <ul class="feats" data-clip={count > shown ? "" : undefined}>
-      {
-        p.groups.map((g) => (
-          <>
-            {g.title && <li class:list={["sub", { extra: n >= shown }]}>{g.title}</li>}
-            {g.features.map((f) => (
-              <li class:list={["feat spot", { extra: n++ >= shown }]}>
-                {arch?.features[f.key ?? f.name] ? (
-                  <details>
-                    <summary><b>{f.name}</b> <span>{f.text}</span></summary>
-                    <p class="how">{arch.features[f.key ?? f.name]}</p>
-                  </details>
-                ) : (
-                  <><b>{f.name}</b> <span>{f.text}</span></>
-                )}
-              </li>
-            ))}
-          </>
-        ))
-      }
-    </ul>
-    {
-      count > shown && (
-        <button class="more" type="button" aria-expanded="false" data-less={t.less}>
-          {t.more.replace("{n}", String(count))}
-        </button>
-      )
-    }
+    {p.id === "local-ci" && <p lang="en"><a class="runner-setup-link" href="/runners/">Set up a CI runner with one command <span aria-hidden="true">↗</span></a></p>}
+    <ProjectMedia project={p} t={t} />
+    <ProjectFeatures project={p} arch={arch} t={t} />
     {arch && <Architecture arch={arch} t={t.arch} />}
   </div>
 </article>
 
-<script>
-  // The videos of a project wait until its screenshot row nears the screen, so the page load skips
-  // megabytes of video no one sees yet. The row is watched, as a video off to its side counts as hidden.
-  const near = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        for (const v of e.target.querySelectorAll("video")) v.preload = "metadata";
-        near.unobserve(e.target);
-      }
-    },
-    { rootMargin: "600px 0px" },
-  );
-  // No :has() here, since an older browser throws on it and the buttons below would get no handlers.
-  for (const row of document.querySelectorAll(".proj .shots")) if (row.querySelector("video")) near.observe(row);
-
-  for (const b of document.querySelectorAll<HTMLButtonElement>(".proj .more")) {
-    const more = b.textContent!.trim();
-    b.addEventListener("click", () => {
-      const open = b.getAttribute("aria-expanded") !== "true";
-      b.previousElementSibling!.toggleAttribute("data-clip", !open);
-      b.setAttribute("aria-expanded", String(open));
-      b.textContent = open ? b.dataset.less! : more;
-    });
-  }
-</script>
-
 <style>
+  .runner-setup-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--acc); font-weight: 600; text-underline-offset: 4px; }
+  .runner-setup-link:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
   .proj {
     --acc: oklch(var(--acc-l) 0.14 var(--hue));
     --acc-a: oklch(var(--acc-l) 0.14 var(--hue) / 0.14);
@@ -164,81 +45,8 @@ let n = 0;
   .proj[hidden] { display: none; }
   @container projects (min-width: 900px) {
     .proj { grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
-    .meta { position: sticky; top: 92px; align-self: start; }
   }
-  .code { display: flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: 0.12em; color: var(--acc); }
-  .code::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 16px var(--acc); }
-  .oss { margin-left: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--acc); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .head { display: flex; align-items: center; gap: 14px; margin: 16px 0 12px; }
-  .icon { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--glow); }
-  .mono { display: grid; place-items: center; font: 600 13px var(--mono); letter-spacing: 0.06em; color: var(--acc); background: var(--acc-a); }
-  h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1; margin: 0; }
-  .shots { list-style: none; margin: 0 0 24px; padding: 0 0 10px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .shots li { flex: none; scroll-snap-align: start; }
-  .shots img, .shots video { display: block; height: 300px; width: auto; border-radius: 12px; border: 1px solid var(--line); transition: border-color 0.2s; }
-  .shots video { background: #000; }
-  .shots a:hover img { border-color: var(--acc); }
-  @media (max-width: 640px) { .shots img, .shots video { height: 240px; } }
-  .tag { color: var(--soft); margin: 0 0 22px; font-size: 1.05rem; }
-  dl { margin: 0 0 22px; display: grid; gap: 12px; }
-  dt { font: 500 10.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
-  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-  dd span { font: 500 11.5px var(--mono); color: var(--soft); padding: 3px 8px; border-radius: 6px; background: rgb(var(--tint) / 0.04); border: 1px solid var(--line); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a {
-    font: 600 13px var(--sans);
-    text-decoration: none;
-    padding: 9px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--acc);
-    color: var(--acc);
-    background: var(--acc-a);
-    transition: background 0.2s, color 0.2s;
-  }
-  .links a:hover { background: var(--acc); color: var(--bg); }
-  .links .store-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--text); }
-  .links .tuner-link { width: auto; padding: 0 10px; gap: 6px; }
-  .links .store-link:hover { background: var(--acc-a); color: var(--text); }
-  .links .store-link:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
   .lede { font-size: 1.12rem; color: var(--soft); margin: 0 0 24px; max-width: 46rem; }
-  .feats {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    column-gap: 24px;
-  }
-  .feats[data-clip] .extra { display: none; }
-  .feat { padding: 9px 10px; border-top: 1px solid var(--line); border-radius: 8px; font-size: 14px; line-height: 1.5; color: var(--soft); }
-  .feat b { font-weight: 600; color: var(--acc); }
-  .feat summary { cursor: pointer; list-style: none; }
-  .feat summary::-webkit-details-marker { display: none; }
-  .feat summary::after { content: "+"; margin-left: 6px; font-family: var(--mono); color: var(--dim); }
-  .feat details[open] summary::after { content: "−"; color: var(--acc); }
-  .how { margin: 6px 0 2px; padding-left: 10px; border-left: 2px solid var(--acc-a); font-size: 13.5px; color: var(--muted); }
-  .sub {
-    grid-column: 1 / -1;
-    padding: 18px 10px 6px;
-    font: 500 11px var(--mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .sub:first-child { padding-top: 0; }
-  .more {
-    margin-top: 12px;
-    cursor: pointer;
-    font: 500 12px var(--mono);
-    letter-spacing: 0.06em;
-    color: var(--acc);
-    background: transparent;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    padding: 8px 14px;
-    transition: border-color 0.2s;
-  }
-  .more:hover { border-color: var(--acc); }
   :global(.flash) { animation: flash 1.8s ease-out; }
   @keyframes flash {
     0%, 30% { box-shadow: inset 0 0 0 2px var(--acc, var(--cyan)); background: var(--acc-a, rgb(92 242 255 / 0.14)); }

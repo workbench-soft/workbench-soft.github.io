@@ -1,0 +1,42 @@
+import { PARTS, WORLD, isPart, type Part } from '../shared/machine.ts';
+import { canAddPart } from '../shared/machine-inventory.ts';
+import type { EditorState } from './state.ts';
+import type { SaveStatus } from './save-status.ts';
+import { placementDraft, angleText } from './placement-draft.ts';
+import { placementEditReason } from './placement-readiness.ts';
+import { placementSnap } from './placement-snap.ts';
+
+export type PlacementPoint = { x: number; y: number };
+
+export function placementBaseReason(s: EditorState, status?: SaveStatus) {
+  const readiness = placementEditReason(s, status);
+  if (readiness) return readiness;
+  if (!s.placement) return 'Choose a part from the library to preview placement.';
+  const draft = placementDraft(s);
+  return (
+    draft.error ||
+    (!canAddPart(s.design.parts, s.level, s.placement) ? 'No stock or scene capacity remains for this part.' : '')
+  );
+}
+
+export function placementPreview(s: EditorState, point: PlacementPoint, status?: SaveStatus) {
+  const draft = placementDraft(s);
+  const baseReason = placementBaseReason(s, status);
+  if (!draft.kind) return { reason: baseReason, valid: false };
+  const finite = Number.isFinite(point.x) && Number.isFinite(point.y);
+  const inside = finite && Math.abs(point.x) <= WORLD && Math.abs(point.y) <= WORLD;
+  const raw: Part = { id: 'placement-preview', kind: draft.kind, ...point, a: draft.angle };
+  const snap = inside ? placementSnap(s, raw) : point;
+  const part = { ...raw, x: snap.x, y: snap.y };
+  const reason =
+    baseReason || (!inside || !isPart(part) ? 'Move the preview inside the workshop bounds before placing.' : '');
+  return { part, snap, reason, valid: !reason, finite };
+}
+
+export function placementDescription(s: Pick<EditorState, 'placement'>) {
+  const draft = placementDraft(s);
+  const definition = draft.kind && PARTS[draft.kind];
+  return definition
+    ? { name: definition.name, size: `${definition.w} × ${definition.h} px`, angle: angleText(draft.angle) + '°' }
+    : { name: '', size: '', angle: '' };
+}

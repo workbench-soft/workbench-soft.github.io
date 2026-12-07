@@ -39,7 +39,7 @@ export function SharedRecoveryRows({ items, port, busy, open, forget, discard }:
             <SharedRecoveryDraft item={item} port={port} busy={busy} open={open} discard={discard} />
           )}
           <div className="shared-project-actions">
-            {port.recover && (
+            {port.recover && item.canRecover !== false && (
               <button type="button" disabled={busy} onClick={() => void open(item.id, true)}>
                 {item.generationDraft ? 'Open original copy for export' : 'Open cached copy for export'}
               </button>

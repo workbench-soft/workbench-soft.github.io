@@ -1,0 +1,115 @@
+{
+  "workstream": {
+    "id": "W07",
+    "issue": 385,
+    "status": "partial"
+  },
+  "slice": {
+    "id": "U03/P03 clipboard and complete project workflows",
+    "status": "verified"
+  },
+  "pullRequest": {
+    "number": 811,
+    "headSha": "d55782330683f5f432a77229dc4ca7d547537925",
+    "mergeSha": "881da56d3f39ead568f0b4f9a8b598a532807bc2"
+  },
+  "validation": {
+    "testFiles": 411,
+    "tests": 2385,
+    "clientAndWorkerTypes": true,
+    "strictLint": true,
+    "repositoryFormatting": true,
+    "architecture": true,
+    "productionBuild": true
+  },
+  "featureChecks": {
+    "games": 47343417028,
+    "pages": 47343417094,
+    "browser": 47343416906,
+    "browserJob": 145076812825
+  },
+  "production": {
+    "sha": "881da56d3f39ead568f0b4f9a8b598a532807bc2",
+    "deploymentRun": 47344622182,
+    "deploymentJob": 145082106419,
+    "w07Run": 47345054718,
+    "artifact": 15847444551,
+    "artifactSha256": "185950b0d3d98313fb2485a283f4e6c02f441d2d9c1da292dfbebb883a2480e3",
+    "files": 77,
+    "exportParts": 100,
+    "exportLinks": 99,
+    "related": {
+      "w10": 47345054756,
+      "w04": 47345054820,
+      "v2": 47345054841,
+      "campaign": 47345054813,
+      "w03": 47345055146,
+      "corpus": 47345054858
+    },
+    "reviewed": [
+      "w07-fragment-native-clipboard-paste.png",
+      "w07-fragment-100-restored-copy-undo.png",
+      "w07-fragment-controls-844x390.png"
+    ],
+    "timings": {
+      "deleteMedianMs": 149,
+      "deleteP95Ms": 172,
+      "insertMedianMs": 170,
+      "insertP95Ms": 193,
+      "keyboard30Ms": 21234,
+      "touchMedianMs": 41056,
+      "projectWorkflowMs": 1763
+    }
+  },
+  "bundle": {
+    "baselineSha": "07bd79fdcd7a8c6dfd68d74e381e0a182bb1e08e",
+    "beforeBytes": 539850,
+    "afterBytes": 556752,
+    "beforeGzipBytes": 143876,
+    "afterGzipBytes": 149247,
+    "gzipDeltaBytes": 5371,
+    "gzipDeltaPercent": 3.733,
+    "newDependencies": false
+  },
+  "domainProfile": {
+    "method": "200 warm samples per phase, local Node; excludes storage/network/rendering",
+    "parts100P95Ms": {
+      "extract": 0.7177,
+      "parse": 0.2455,
+      "remap": 0.3605,
+      "admit": 0.4419
+    },
+    "parts240P95Ms": {
+      "extract": 0.3698,
+      "parse": 0.5097,
+      "remap": 0.6035,
+      "admit": 0.9065
+    },
+    "parts100ExtractMaxMs": 12.5922
+  },
+  "featureArtifact": {
+    "id": 15847356369,
+    "sha256": "aa7bacddd4aba35109138172f690e49f9719ee02b6ce783e71065eef6c3ec84b",
+    "files": 78,
+    "reviewed": [
+      "w07-fragment-native-clipboard-paste.png",
+      "w07-fragment-controls-844x390.png",
+      "w07-fragment-100-restored-copy-undo.png"
+    ]
+  },
+  "acceptance": [
+    "Real native clipboard and denied-access labelled text fallback; native input shortcuts remain isolated.",
+    "Async clipboard read cancels after room/project/mission/revision/phase/selection/camera changes.",
+    "Atomic selected parts and internal links, preserved settings, fresh identities, one revision and author history; exact stored constraints.",
+    "Lost acknowledgement plus capability loss and reload replays identical command IDs and original entity IDs once.",
+    "Two authors preserve unrelated edits while exact group history restores topology; local IDB save, export and recovery.",
+    "Equivalent connected 30-part mechanisms built with keyboard and touch controls.",
+    "Actual connected 100-part export bytes parsed with 100 parts and 99 links; import, restore, reload, copy and Undo through public controls."
+  ],
+  "limits": [
+    "Hosted browser timings include transport and runner overhead; they are not physical-device input-latency measurements.",
+    "Chromium touch emulation and automatic accessibility checks do not replace physical devices or independent assistive-technology acceptance.",
+    "The original W07 issue remains open for remaining placement, endpoint, rotation/alignment, library rollout, simulation tools and manual device gates."
+  ],
+  "verifiedOnSydney": "2026-12-05"
+}

@@ -105,3 +105,12 @@ The complete installed 0.1.7 codemod preview for `src` and `scripts` reaches its
 180-second bound. No successful apply, idempotence result or source acceptance
 is claimed. Both complete roots remain required in CI, without per-file
 exceptions. Actual browser execution and Android/iOS acceptance remain pending.
+
+## Integration checkpoint
+
+Reconciled with main `dd2346a280c95a09fe838c57b93dd1c301d0a8d0`. Keep the verified 0.2.1
+archive, dependency versions, lockfile, current Preact setup, new campaign map,
+trace/audio controls and release inputs. The older archive is superseded.
+The 52-case matrix and complete source discovery remain required; branch
+validation is temporarily enabled specifically for this trusted draft.
+No current-head or native acceptance is asserted until the checks pass.

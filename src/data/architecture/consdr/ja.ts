@@ -74,7 +74,7 @@ const arch: Arch = {
   },
   features: {
     'Compare a lease, a loan and cash':
-      '素の TypeScript の関数が入力を受け取り、方式ごとに総額を返します。入力のたびにブラウザで動き、数字を見るサーバーはありません。',
+      '金額、利率、日付の生入力を即時値と遅延値の両方で検証します。無効な場合は結果表示を停止し、通知から対象欄を展開してフォーカスします。',
     'Where the money goes':
       '比較は各総額の内訳を総額と一緒に返します。注記のモジュールが、各数字の横に行と式を書きます。',
     'Lease and loan settings':
@@ -112,7 +112,7 @@ const arch: Arch = {
     'Remove ads on the iPhone':
       'StoreKit 2 が Google Play と同じ商品 id を売ります。購入の復元は App Store に過去の購入を尋ねます。',
     'Share the result':
-      'ページがリンク付きで結論の 1 行を作ります。iPhone アプリは iOS の共有シートを開き、スマホのブラウザは Web Share を使います。',
+      '共有テキストは結果と同じ計算済み入力スナップショットを使用します。条件の追加は任意で、コピーと手動選択、対応環境でのネイティブ共有や Web Share を利用できます。',
   },
 };
 

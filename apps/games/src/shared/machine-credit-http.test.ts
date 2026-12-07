@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { personalCreditResponse } from '../../worker/machine-credit-http.ts';
+import { CAMPAIGN_KEY } from '../../worker/machine-room-campaign.ts';
 import { creditKey } from '../../worker/machine-personal-credit.ts';
 import { RoomMembers } from '../../worker/machine-room-members.ts';
 import type { RoomStorage } from '../../worker/machine-room-storage.ts';
@@ -25,7 +26,10 @@ describe('Kinetic credit retrieval', () => {
     const members = new RoomMembers(storage);
     const editor = await members.issue('editor');
     const viewer = await members.issue('viewer');
-    await storage.put({ [creditKey(editor.member.participantId)]: { schemaVersion: 1, completed: [-19, 3] } });
+    await storage.put({
+      [creditKey(editor.member.participantId)]: { schemaVersion: 1, completed: [-19, 3] },
+      [CAMPAIGN_KEY]: { schemaVersion: 1, catalogVersion: 1, completed: [-19, 3, 4] },
+    });
     const restored = new RoomMembers(storage);
     const response = await personalCreditResponse(request(editor.token), restored, storage);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
@@ -34,10 +38,15 @@ describe('Kinetic credit retrieval', () => {
       catalogVersion: 1,
       participantId: editor.member.participantId,
       completed: [-19, 3],
+      sharedCompleted: [-19, 3, 4],
     });
     const forged = request(viewer.token, { participantId: editor.member.participantId });
     const own = await personalCreditResponse(forged, restored, storage);
-    expect(await own.json()).toMatchObject({ participantId: viewer.member.participantId, completed: [] });
+    expect(await own.json()).toMatchObject({
+      participantId: viewer.member.participantId,
+      completed: [],
+      sharedCompleted: [-19, 3, 4],
+    });
     const crossOrigin = request(editor.token, {}, 'https://other.example.test');
     expect((await personalCreditResponse(crossOrigin, restored, storage)).status).toBe(403);
     expect((await personalCreditResponse(request('invalid'), restored, storage)).status).toBe(403);

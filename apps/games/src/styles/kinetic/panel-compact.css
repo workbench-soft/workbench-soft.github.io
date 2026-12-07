@@ -14,9 +14,9 @@
   position: absolute;
   left: 8px;
   right: 8px;
-  bottom: calc(var(--panel-rail) + 72px + var(--panel-notice-band));
+  bottom: calc(var(--panel-rail) + var(--transport-clearance, 72px) + var(--panel-notice-band));
   height: min(56%, 420px);
-  max-height: calc(100% - var(--panel-rail) - 84px - var(--panel-notice-band));
+  max-height: calc(100% - var(--panel-rail) - var(--transport-clearance, 72px) - 12px - var(--panel-notice-band));
   border: 1px solid #61768a;
   border-radius: 14px 14px 8px 8px;
   box-shadow: 0 -8px 30px #0005;
@@ -52,7 +52,7 @@
   transition: none;
 }
 .studio-layout[data-layout='compact'] #notice {
-  bottom: 72px;
+  bottom: var(--transport-clearance, 72px);
   max-height: calc(var(--panel-notice-band) - 8px);
   overscroll-behavior: contain;
   z-index: 6;

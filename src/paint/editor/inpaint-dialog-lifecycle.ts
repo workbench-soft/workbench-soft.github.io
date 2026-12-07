@@ -6,8 +6,11 @@ export function cancelAi() {
   inpaint.aiStatusRequest = null;
   if (inpaint.aiRequest) inpaint.aiRequest.abort();
   inpaint.aiRequest = null;
-  inpaint.aiFormState.update({ busy: false });
+  const release = inpaint.aiRelease;
+  inpaint.aiRelease = null;
+  inpaint.aiFormState.update({ busy: false, preview: null });
   inpaint.aiDialog.close();
+  release?.();
 }
 
 export function initializeInpaintDialog() {
