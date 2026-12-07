@@ -276,3 +276,21 @@ state and report count: withdrawal, a concurrent decision or a new report
 invalidates the old review. Approval revalidates the stored snapshot on the
 server. Errors require refreshing the queue before another decision. The
 moderator ID remains configured server-side and all release gates remain off.
+
+### Report admission and burst limits
+
+Community report writes are serialized with the catalog and persist a bounded
+rolling admission ledger in the same atomic storage write as quarantine. A
+profile can submit at most three new reports across listings in ten minutes;
+the catalog admits at most 16 new reports in that window across all profiles.
+Duplicate reports, unavailable listings and per-listing capacity denials do
+not consume this quota. The ledger stores at most 16 domain-separated hashed
+profile pseudonyms and timestamps, never raw profile IDs, session tokens, IP
+addresses or free-text reports. Expired events are ignored and removed on the
+next accepted report; physical idle-time deletion is not yet implemented.
+Storage failure leaves both the listing and admission ledger unchanged, and a
+corrupt ledger or backwards clock fails closed. These limits constrain rapid
+quarantine abuse, including across object restarts and concurrent requests.
+They do not establish distinct human identities or eliminate distributed
+profile-creation abuse. Retention, upstream admission, operational moderation
+and real release acceptance remain required; keep the release flags disabled.
