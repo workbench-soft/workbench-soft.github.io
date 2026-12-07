@@ -57,6 +57,7 @@ export class MachineRoomSession {
     this.sim.stop();
     await this.commit(next, receipt, command, runReceipt, actor);
     this.sim.reset(next.design);
+    if (command?.t === 'play' && runReceipt?.runId) this.sim.clock.restore(runReceipt.runId, 0, 0);
   }
   edit(msg: Command, receipt?: EditReceipt, actor?: string) {
     return sessionEdit(this, msg, receipt, actor);
