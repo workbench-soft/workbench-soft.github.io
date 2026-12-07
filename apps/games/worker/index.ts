@@ -16,8 +16,11 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    if (url.pathname.startsWith(PROFILE_PATH + '/'))
-      return routeProfile(request, (env as Env & { PROFILES: DurableObjectNamespace }).PROFILES);
+    if (url.pathname.startsWith(PROFILE_PATH + '/')) {
+      const profileEnv = env as Env & { PROFILES: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+      if (profileEnv.PROFILE_API_ENABLED !== '1') return new Response('Not found', { status: 404 });
+      return routeProfile(request, profileEnv.PROFILES);
+    }
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
