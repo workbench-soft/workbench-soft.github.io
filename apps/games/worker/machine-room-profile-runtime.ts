@@ -29,7 +29,7 @@ export function linkRoomProfile(request: Request, members: RoomMembers, storage:
       ...(unlink ? {} : { body: JSON.stringify({ roomName }) }),
       signal: AbortSignal.timeout(10000),
     });
-    return response.status === 204;
+    return response.status === 429 ? 'full' : response.status === 204;
   };
   const respond = unlink ? profileUnlinkResponse : profileLinkResponse;
   return respond(request, members, storage, authorize);
