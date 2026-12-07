@@ -16,7 +16,8 @@ const port: ColorCorrectionEditorPort = {
     if (reason) return { ok: false, reason };
     try {
       settleOpacity();
-      if (options?.target === 'composition') return { ok: true, session: await openCompositionSession(locale, options) };
+      if (options?.target === 'composition')
+        return { ok: true, session: await openCompositionSession(locale, options) };
       const target = await captureCorrectionTarget(options);
       let closed = false;
       let applying = false;
