@@ -4,12 +4,13 @@ import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts'
 import { validProfileId } from './machine-profile-credential.ts';
 
 export const COMMUNITY_INDEX = 'community-mission-review-v1';
-export const COMMUNITY_LIMIT = 64;
+import { COMMUNITY_LIMIT, isReportReason, type ReportReason } from '../src/shared/machine-community-rules.ts';
+export { COMMUNITY_LIMIT, isReportReason };
+export type { ReportReason };
 export const COMMUNITY_OWNER_LIMIT = 8;
 export const COMMUNITY_REPORT_LIMIT = 16;
 export const communityRevisionKey = (id: string) => 'community-mission:' + id;
 export type CommunityState = 'pending' | 'approved' | 'flagged' | 'rejected' | 'withdrawn';
-export type ReportReason = 'unsafe-text' | 'personal-information' | 'inappropriate-content' | 'other';
 export type CommunityReport = { reporterHash: string; reason: ReportReason };
 export type CommunityRecord = {
   ownerId: string;
@@ -17,10 +18,6 @@ export type CommunityRecord = {
   state: CommunityState;
   reports: CommunityReport[];
 };
-
-export function isReportReason(value: unknown): value is ReportReason {
-  return value === 'unsafe-text' || value === 'personal-information' || value === 'inappropriate-content' || value === 'other';
-}
 
 function isState(value: unknown): value is CommunityState {
   return value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn';
