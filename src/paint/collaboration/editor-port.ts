@@ -1,6 +1,8 @@
 import type { LayerProperties, SharedLayer } from './layer-metadata';
 import type { DirtyRegion } from '../engine/dirty-region';
 import type { LayerObject } from './document-v2-types';
+import type { CorrectionProjection } from './document-v3-projection';
+import type { V3CorrectionInput } from './room-v3-session-types';
 import type { DocumentV2EditorCommands } from './document-v2-editor-types';
 
 export type SharedRole = 'owner' | 'editor' | 'viewer';
@@ -30,6 +32,16 @@ export type SharedEditorCommands = {
   flush: () => void;
   layers?: SharedLayerCommands;
   document?: DocumentV2EditorCommands;
+  correction?: SharedCorrectionCommands;
+};
+export type SharedCorrectionCommands = {
+  capture: () => Pick<V3CorrectionInput, 'epoch' | 'revision'> | null;
+  edit: (input: V3CorrectionInput) => Promise<boolean>;
+};
+export type SharedEditorV3Lease = {
+  replace: (projection: CorrectionProjection, assertCurrent: () => void) => Promise<void>;
+  refresh: () => void;
+  detach: () => void;
 };
 export type SharedEditorLease = {
   apply: (updates: readonly SharedProjection[]) => void;
@@ -43,6 +55,7 @@ export type SharedEditorLease = {
 export type SharedEditorPort = {
   layerMetadata?: true;
   documentV2?: true;
+  attachV3?: (projection: CorrectionProjection, commands: SharedEditorCommands, assertCurrent: () => void) => Promise<SharedEditorV3Lease>;
   busy: () => boolean;
   prepare?: () => Promise<void>;
   exportProject: () => void;
