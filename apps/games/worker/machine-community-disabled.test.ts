@@ -22,8 +22,8 @@ describe('Disabled community availability', () => {
     'keeps storage and other actions closed when %s is disabled',
     async (gate) => {
       const env = { ...enabled, [gate]: '0' };
-      const get = vi.fn();
-      const binding = { get, idFromName: vi.fn() } as unknown as DurableObjectNamespace;
+      const get = vi.fn<DurableObjectNamespace['get']>();
+      const binding = { get, idFromName: vi.fn<DurableObjectNamespace['idFromName']>() } as unknown as DurableObjectNamespace;
       const call = (req: Request) => routeCommunity(req, binding, env);
       const probe = await call(request('list'));
       expect(probe.status).toBe(200);
