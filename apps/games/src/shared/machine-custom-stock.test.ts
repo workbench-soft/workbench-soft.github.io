@@ -59,7 +59,7 @@ describe('Independent custom mission stock and part budget', () => {
 
   it('rejects invalid counts, excessive stock, capacity overflow and reference exclusions', () => {
     const legacy = createCustomDraft(design, options);
-    for (const stock of [
+    for (const invalidStock of [
       { budget: 0, inventory: { beam: 1 } },
       { budget: 2, inventory: { beam: 1 } },
       { budget: 1, inventory: { beam: 2 } },
@@ -68,7 +68,7 @@ describe('Independent custom mission stock and part budget', () => {
       { budget: 1, inventory: { beam: 1, ramp: 0 } },
       { budget: 240, inventory: { beam: 240 } },
     ]) {
-      const level = { ...legacy.level, ...stock };
+      const level = { ...legacy.level, ...invalidStock };
       expect(() => reopenPrivateMission({ ...legacy, level })).toThrow('Invalid or unsupported private');
     }
     expect(() => createCustomDraft(design, { ...options, stock: { budget: 1, inventory: { ramp: 1 } } })).toThrow(
