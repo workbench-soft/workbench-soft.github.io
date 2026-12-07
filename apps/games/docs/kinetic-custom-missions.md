@@ -313,3 +313,23 @@ alarm failures leave writes unaccepted or retryable; the service does not
 claim that backups or downloaded copies are erased. Full profile deletion,
 upstream identity admission, operational moderation and production acceptance
 remain separate release gates.
+
+### Guest profile creation admission
+
+Before allocating a new profile Durable Object, the Worker reserves a slot
+in a separate fixed-name admission object. Creation requires the trusted
+Cloudflare ingress address and a configured 32-byte random hexadecimal
+`PROFILE_CREATION_ADMISSION_SECRET` Worker secret; missing configuration fails
+closed. The Worker HMACs the normalized address (IPv6 /64) with that secret.
+Only the keyed pseudonym reaches admission storage. At most four creations
+per source and 32 total are reserved in a rolling hour; a denied reservation
+never allocates a profile object. Reservations persist across restarts, and
+an alarm removes expired pseudonyms even without new traffic. A failed later
+profile creation still spends its reservation, preventing retry abuse.
+Existing profile read, transfer, redemption and sign-out are unaffected.
+The global cap is a conservative initial deployment ceiling, not proof of
+human identity; distributed traffic can exhaust it and shared networks may
+share a quota. The secret must be provisioned securely before enabling the
+profile service. No secret is checked into source control. Production flags
+remain disabled pending acceptance, upstream traffic protection, and privacy
+review. This admission only bounds new profiles, not all profile requests.

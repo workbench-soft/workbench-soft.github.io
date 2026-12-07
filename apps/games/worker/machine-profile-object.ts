@@ -10,6 +10,7 @@ import { customOwnerEnabled, isCustomOwnerAction, ownerError } from './machine-c
 import { internalProfileResponse, PROFILE_INTERNAL_ORIGIN } from './machine-profile-internal.ts';
 import { CommunityHttp } from './machine-community-http.ts';
 import { COMMUNITY_OBJECT_NAME, COMMUNITY_ORIGIN, type CommunityEnv } from './machine-community-path.ts';
+import { CREATION_OBJECT_NAME, CREATION_ORIGIN, ProfileCreationHttp } from './machine-profile-creation-http.ts';
 
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
@@ -17,21 +18,24 @@ export class MachineProfile extends DurableObject<Env> {
   private readonly queue = new RoomQueue();
   private readonly custom = new CustomOwnerHttp(this.ctx.storage);
   private readonly community = new CommunityHttp(this.ctx.storage);
+  private readonly creation = new ProfileCreationHttp(this.ctx.storage);
 
-  private isCommunityCatalog() {
+  private isReservedObject(name: string) {
     const binding = (this.env as Env & { PROFILES: DurableObjectNamespace }).PROFILES;
-    return this.ctx.id.toString() === binding.idFromName(COMMUNITY_OBJECT_NAME).toString();
+    return this.ctx.id.toString() === binding.idFromName(name).toString();
   }
 
   alarm() {
-    if (this.isCommunityCatalog()) return this.community.alarm();
+    if (this.isReservedObject(COMMUNITY_OBJECT_NAME)) return this.community.alarm();
+    if (this.isReservedObject(CREATION_OBJECT_NAME)) return this.creation.alarm();
   }
 
   fetch(request: Request) {
     const url = new URL(request.url);
     const env = this.env as Env & CommunityEnv & { PROFILES: DurableObjectNamespace };
-    if (this.isCommunityCatalog()) return this.community.respond(request, env);
-    if (url.origin === COMMUNITY_ORIGIN) return ownerError(404, 'Not found');
+    if (this.isReservedObject(COMMUNITY_OBJECT_NAME)) return this.community.respond(request, env);
+    if (this.isReservedObject(CREATION_OBJECT_NAME)) return this.creation.respond(request, env.PROFILE_API_ENABLED === '1');
+    if (url.origin === COMMUNITY_ORIGIN || url.origin === CREATION_ORIGIN) return ownerError(404, 'Not found');
     if (url.origin === PROFILE_INTERNAL_ORIGIN) {
       if (url.pathname === CUSTOM_SHARE_INTERNAL_PATH)
         return customOwnerEnabled(env) ? this.custom.shared(request, this.queue) : ownerError(404, 'Not found');
