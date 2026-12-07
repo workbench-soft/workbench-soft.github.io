@@ -14,8 +14,18 @@ function stack(): CorrectionStack {
   return {
     version: 3,
     records: [
-      { id: '1'.repeat(32), recipe, enabled: true, mask: encodeCorrectionMask({ x: 0, y: 0, width: 2, height: 2 }, alpha) },
-      { id: '2'.repeat(32), recipe, enabled: false, mask: encodeCorrectionMask({ x: 2, y: 1, width: 2, height: 2 }, alpha) },
+      {
+        id: '1'.repeat(32),
+        recipe,
+        enabled: true,
+        mask: encodeCorrectionMask({ x: 0, y: 0, width: 2, height: 2 }, alpha),
+      },
+      {
+        id: '2'.repeat(32),
+        recipe,
+        enabled: false,
+        mask: encodeCorrectionMask({ x: 2, y: 1, width: 2, height: 2 }, alpha),
+      },
     ],
   };
 }
