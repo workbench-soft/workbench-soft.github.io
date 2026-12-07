@@ -3,6 +3,7 @@ import { simulationContext, deferred } from './local-simulation-test-fixture.ts'
 import { advanceLocalSimulation, persistLocalSimulation } from './local-simulation-driver.ts';
 import { captureLocalRun } from './local-run-recovery.ts';
 import type { ControlledLocalRun } from './local-run-record.ts';
+import { RUN_FRAME_CALLBACKS } from '../shared/machine-run-timebase.ts';
 import { LocalRun } from './local-run.ts';
 import { recoveryFixtures } from './local-draft-test-fixtures.ts';
 import { runClient } from './run-control-state.ts';
@@ -30,6 +31,21 @@ describe('local simulation scheduling and terminal durability', () => {
     context.run!.advance(0.001);
     expect(context.run!.tick).toBe(1);
   });
+  it('keeps up at double speed without doubling editor publication work', async () => {
+    const context = await simulationContext();
+    const run = context.run!;
+    run.setSpeed(2);
+    run.play();
+    context.saved = context.previous;
+    for (let i = 1; i <= 30; i++)
+      advanceLocalSimulation(context, context.previous + 40, i % RUN_FRAME_CALLBACKS === 0);
+    expect(run.elapsedMs).toBe(1200);
+    expect(run.tick).toBe(144);
+    expect(run.pendingSteps).toBe(0);
+    expect(run.phase).toBe('running');
+    expect(context.show).toHaveBeenCalledTimes(15);
+  });
+
   it('pauses a suspended tab without charging hidden wall time or advancing a catch-up burst', async () => {
     const context = await simulationContext();
     context.run!.play();

@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import type { LocalDraft } from './local-draft-record.ts';
+import { RUN_CALLBACK_MS, RUN_FRAME_CALLBACKS } from '../shared/machine-run-timebase.ts';
 import { LocalRun } from './local-run.ts';
 import { LocalRunPersistence } from './local-run-persistence.ts';
 import { captureLocalRun } from './local-run-recovery.ts';
@@ -13,6 +14,7 @@ import { registerLocalInspection, refreshLocalInspection } from './inspection-lo
 
 export function createLocalSimulation(s: EditorState) {
   let disposed = false;
+  let frameCallbacks = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
   const context: LocalSimulationContext = {
     state: s,
@@ -32,8 +34,13 @@ export function createLocalSimulation(s: EditorState) {
     }
     if (context.run) showLocalRun(s, context.run, committed);
     refreshLocalInspection(s, committed);
-    if (context.run?.phase === 'running') timer ??= setInterval(() => advanceLocalSimulation(context), 1000 / 15);
-    else {
+    if (context.run?.phase === 'running') {
+      timer ??= setInterval(
+        () => advanceLocalSimulation(context, performance.now(), ++frameCallbacks % RUN_FRAME_CALLBACKS === 0),
+        RUN_CALLBACK_MS,
+      );
+    } else {
+      frameCallbacks = 0;
       clearInterval(timer);
       timer = undefined;
     }

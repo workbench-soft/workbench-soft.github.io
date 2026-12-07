@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: use identical bounded physics scheduling in shared and local
+  practice, preserving the 15 Hz editor refresh and exact timeout parity.
+
 - Kinetic: add server scheduling headroom for 2× simulation speed while keeping
   the fixed physics step, bounded catch-up and 15 Hz publication cadence.
 

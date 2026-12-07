@@ -1,4 +1,2 @@
-// A faster physics scheduler leaves catch-up headroom at double speed.
-// Publish once every two callbacks to preserve the 15 Hz network baseline.
-export const RUN_CALLBACK_MS = 1000 / 30;
-export const RUN_FRAME_CALLBACKS = 2;
+// Server and local practice use identical scheduling and catch-up bounds.
+export { RUN_CALLBACK_MS, RUN_FRAME_CALLBACKS } from '../src/shared/machine-run-timebase.ts';

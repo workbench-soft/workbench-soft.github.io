@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OVERLOAD_CALLBACKS, OVERLOAD_PENDING_TICKS } from '../src/shared/machine-run-timebase.ts';
+import { OVERLOAD_CALLBACKS, OVERLOAD_PENDING_TICKS, RUN_CALLBACK_MS } from '../src/shared/machine-run-timebase.ts';
 import { RunClock, MAX_STEPS_PER_FRAME } from './machine-run-clock.ts';
 import { RUN_ACTOR, restartRun, runDesign } from './machine-run-control-fixture.ts';
 import { publicationRoom } from './machine-run-publication-fixture.ts';
@@ -37,7 +37,7 @@ describe('Kinetic sustained overload policy', () => {
     await session.transport({ t: 'play' }, hooks, RUN_ACTOR);
     expect(sim.running).toBe(true);
     vi.setSystemTime(10_000);
-    for (let i = 0; i < OVERLOAD_CALLBACKS; i++) vi.advanceTimersByTime(67);
+    for (let i = 0; i < OVERLOAD_CALLBACKS; i++) vi.advanceTimersByTime(RUN_CALLBACK_MS);
     await queue.run(() => undefined);
     expect(sim.phase).toBe('paused');
     expect(sim.clock.tick).toBe(MAX_STEPS_PER_FRAME * (OVERLOAD_CALLBACKS - 1));

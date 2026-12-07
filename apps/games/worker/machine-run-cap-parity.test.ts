@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { RUN_CALLBACK_MS } from '../src/shared/machine-run-timebase.ts';
 import { MAX_RUN_TICKS } from '../src/shared/machine-checkpoint.ts';
 import { LocalRun } from '../src/kinetic/local-run.ts';
 import { localRunProject } from '../src/kinetic/local-run-test-fixture.ts';
@@ -23,9 +24,9 @@ it('stops and checkpoints the exact final 2× tick in the same callback as the l
   local.play();
   await session.runCommand(runEnvelope(session, { t: 'speed', speed: 2 }), RUN_ACTOR, hooks);
   await session.transport({ t: 'play' }, hooks, RUN_ACTOR);
-  for (let frame = 0; frame < 1000 && local.phase === 'running'; frame++) {
-    vi.advanceTimersByTime(66);
-    local.advance(66);
+  for (let frame = 0; frame < 4000 && local.phase === 'running'; frame++) {
+    vi.advanceTimersByTime(RUN_CALLBACK_MS);
+    local.advance(RUN_CALLBACK_MS);
   }
   expect(local.phase).toBe('timeout');
   expect(session.sim.phase).toBe('timeout');
