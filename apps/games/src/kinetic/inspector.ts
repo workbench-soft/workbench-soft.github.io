@@ -1,5 +1,5 @@
 import type { EditorState } from './state.ts';
-import type { Kind } from '../shared/machine.ts';
+import { PARTS, type Kind } from '../shared/machine.ts';
 import { updatePartBudget } from './part-budget-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
@@ -80,7 +80,7 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
     'notice',
     (discarded ? 'Unfinished preview angle discarded. ' : '') +
       (kind
-        ? 'Click the workbench to place a ' + kind + '.'
+        ? 'Place ' + PARTS[kind].name + ': click or tap the board, or press Place.'
         : next === 'link'
           ? 'Select two parts to connect.'
           : next === 'pan'

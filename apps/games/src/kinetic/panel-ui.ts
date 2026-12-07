@@ -12,6 +12,7 @@ import { simpleInspectorFor } from './inspector-startup.ts';
 let current: PanelController | undefined;
 let cancelGesture = () => {};
 const focus = (id: string) => document.getElementById(id)?.focus({ preventScroll: true });
+export const focusWorkbench = () => focus('board');
 
 export function revealPanel(id: PanelId) {
   cancelGesture();

@@ -30,7 +30,7 @@
   flex: 0 1 auto;
   min-width: 44px;
 }
-.panel-controls #quick-place {
+.panel-controls :is(#quick-place, #quick-starter-part) {
   min-width: 44px;
   max-width: 88px;
   padding: 4px 6px;
@@ -84,4 +84,9 @@
   .repeat-placement input:focus-visible {
     outline-color: Highlight;
   }
+}
+
+#quick-starter-part {
+  border-color: #a9f3ba;
+  font-weight: 700;
 }
