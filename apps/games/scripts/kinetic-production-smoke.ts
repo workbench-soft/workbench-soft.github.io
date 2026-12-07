@@ -56,7 +56,15 @@ try {
   if (expected) assert.equal(await verifyRelease(origin, expected), release);
   console.info(
     'KINETIC_RELEASE_SMOKE',
-    JSON.stringify({ origin: origin.origin, release, http: true, asset: true, sockets: 2, resume: true, recoveryCounts }),
+    JSON.stringify({
+      origin: origin.origin,
+      release,
+      http: true,
+      asset: true,
+      sockets: 2,
+      resume: true,
+      recoveryCounts,
+    }),
   );
 } finally {
   for (const peer of all) peer.socket.close();
