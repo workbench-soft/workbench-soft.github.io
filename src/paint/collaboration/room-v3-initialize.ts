@@ -50,9 +50,9 @@ export async function initializeV3Membership(context: V3MembershipContext, recor
       ack.epoch !== bound.epoch || ack.revision !== 1 || ack.durable !== true)
     throw new SharedRoomFailure('operation');
   // Keep the identity even if opening the editor subsequently fails.
-  const { initialization: _initialization, ...rest } = bound;
-  const ready = { ...rest, initialized: true, revision: Math.max(1, bound.revision), updatedAt: Date.now() };
-  await membershipStorage(() => context.storage.complete(ready));
+  // Retain the source and staged assets until the editor has saved a canonical checkpoint.
+  const ready = { ...bound, initialized: true, revision: Math.max(1, bound.revision), updatedAt: Date.now() };
+  await membershipStorage(() => context.storage.save(ready));
   context.assertActive();
   return ready;
 }
