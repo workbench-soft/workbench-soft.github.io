@@ -5,7 +5,7 @@ import { authoredId } from './machine-authored.ts';
 import { currentMissionProgressIdentity } from './machine-mission-progress.ts';
 
 describe('W02 versioned personal credit', () => {
-  it('preserves old credits and records identities for newly credited participants', async () => {
+  it('records a newly verified identity for both legacy and new participants without duplicating credit', async () => {
     const id = authoredId(0);
     const oldKey = creditKey('existing');
     const newKey = creditKey('new');
@@ -17,14 +17,15 @@ describe('W02 versioned personal credit', () => {
       },
     };
     const writes = await creditWrites(storage, id, ['existing', 'new']);
-    expect(writes[oldKey]).toBeUndefined();
     const identity = await currentMissionProgressIdentity(id);
     expect(identity).toBeDefined();
+    expect(decodeCredit(values.get(oldKey))).toEqual({ schemaVersion: 1, completed: [id] });
+    expect(writes[oldKey]).toEqual({ schemaVersion: 1, completed: [id], identities: [identity] });
     expect(writes[newKey]).toEqual({ schemaVersion: 1, completed: [id], identities: [identity] });
     await storage.put(writes);
     expect(decodeCredit(values.get(newKey))).toEqual(writes[newKey]);
+    expect(decodeCredit(values.get(oldKey))).toEqual(writes[oldKey]);
     expect(await creditWrites(storage, id, ['existing', 'new'])).toEqual({});
-    expect(decodeCredit(values.get(oldKey))).toEqual({ schemaVersion: 1, completed: [id] });
   });
 
   it('rejects unattached revision claims', async () => {

@@ -3,9 +3,12 @@ import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
+import { PROFILE_PATH } from './machine-profile-credential.ts';
+import { routeProfile } from './machine-profile-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
+export { MachineProfile } from './machine-profile-object.ts';
 
 const ROOM_PATH = new RegExp(`^${BASE}/(ws|r)/([A-Za-z0-9]+)/?$`);
 
@@ -13,6 +16,11 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
+    if (url.pathname.startsWith(PROFILE_PATH + '/')) {
+      const profileEnv = env as Env & { PROFILES: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+      if (profileEnv.PROFILE_API_ENABLED !== '1') return new Response('Not found', { status: 404 });
+      return routeProfile(request, profileEnv.PROFILES);
+    }
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 

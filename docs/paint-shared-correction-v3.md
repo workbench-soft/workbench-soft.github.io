@@ -46,3 +46,18 @@ passed all 26 focused tests in nine suites, Astro type checking and the
 changed-file lint and formatting checks. The temporary verification workflow
 was removed before merge. This does not close P25.9 or verify live v3 room
 negotiation, service persistence or production deployment.
+
+## Isolated Worker dependency verification
+
+The first main service check exposed an import boundary problem: the
+Worker installation does not install the website's Yjs dependency. The
+browser and Worker now own their respective raster adapters, and share
+only the dependency-free correction schema and structural base types.
+The strict v2 reader still rejects additional roots. A service-package
+regression bundles and executes v3 admission using only Worker dependencies.
+
+[Branch CI 47774007376](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47774007376)
+passed isolated service lint, type checking, tests, build, Wrangler dry-run,
+26 focused client tests, Astro type checking and changed-file formatting.
+The temporary workflow was removed before merging. No room version is
+negotiated or activated by this change.

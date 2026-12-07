@@ -2,11 +2,16 @@ import { correctionFields } from '../engine/color-correction-schema';
 import { validateLayerId } from './layer-metadata';
 import { validateDocumentV2Header } from './document-v2-schema';
 import { sharedCorrectionAssets } from './shared-correction-codec';
-import { documentV2Limits, type DocumentV2AssetRef } from './document-v2-types';
-import type { DocumentV2Snapshot } from './document-v2-read';
+import { documentV2Limits } from './document-v2-types';
+import type { DocumentV2AssetRef, DocumentV2Header, DocumentV2Layer } from './document-v2-types';
 import type { SharedCorrectionStack } from './shared-correction-stack';
 
-export type SharedCorrectionBase = Pick<DocumentV2Snapshot, 'epoch' | 'header' | 'layers' | 'assets'>;
+export type SharedCorrectionBase = {
+  epoch: number;
+  header: DocumentV2Header;
+  layers: readonly DocumentV2Layer[];
+  assets: Map<string, DocumentV2AssetRef>;
+};
 export type SharedCorrectionDocument = {
   version: 1;
   composition: SharedCorrectionStack | null;
