@@ -81,7 +81,7 @@ export function ReplayStudio({
       {view.status === 'preparing' && <p aria-live="off">{copy.prepared(view.tick)}</p>}
       {view.document && view.index && (
         <>
-          <ReplayPlayer key={view.generation} document={view.document} index={view.index} />
+          <ReplayPlayer key={view.generation} document={view.document} index={view.index} locale={copy.lang} />
           <p>{copy.result(view.document.blueprint.design.parts.length, view.document.checkpoint.phase)}</p>
           <ReplaySave document={view.document} busy={library.busy} onSave={library.save} />
         </>
