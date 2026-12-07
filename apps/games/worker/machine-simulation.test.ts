@@ -48,6 +48,32 @@ describe('Machine simulation time budget', () => {
     sim.stop();
   });
 
+  it('catches up at 2x despite delayed callbacks without doubling network frames', () => {
+    vi.useFakeTimers();
+    let now = 0;
+    const wall = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    const sim = new MachineSimulation();
+    const events = hooks();
+    try {
+      sim.reset(empty);
+      sim.clock.speed = 2;
+      sim.play(empty, -1, events);
+      for (let i = 0; i < 30; i++) {
+        now += 40;
+        vi.advanceTimersByTime(34);
+      }
+      expect(sim.clock.elapsedMs).toBe(1200);
+      expect(sim.clock.tick).toBe(144);
+      expect(sim.clock.pendingSteps).toBe(0);
+      expect(sim.phase).toBe('running');
+      const frames = events.broadcast.mock.calls.filter(([value]) => (value as { t: string }).t === 'frame');
+      expect(frames).toHaveLength(15);
+    } finally {
+      sim.stop();
+      wall.mockRestore();
+    }
+  });
+
   it('stopping twice does not count paused time or extend the cap', () => {
     vi.useFakeTimers();
     const sim = new MachineSimulation();

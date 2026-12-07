@@ -12,6 +12,7 @@ import { TIMEOUT_NOTICE } from './machine-run-notices.ts';
 import { simulationSteps } from './machine-simulation-steps.ts';
 import { stopFinishedRun } from './machine-run-stop.ts';
 import { CheckpointCadence } from './machine-checkpoint-cadence.ts';
+import { RUN_CALLBACK_MS, RUN_FRAME_CALLBACKS } from './machine-run-cadence.ts';
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
@@ -20,6 +21,7 @@ export class MachineSimulation {
   recoveryNotice?: string;
   readonly clock = new RunClock();
   private timer: ReturnType<typeof setInterval> | null = null;
+  private frameCallbacks = 0;
   private readonly frames = new RunFrames();
   private readonly metrics = new RunMetrics();
   private readonly checkpoints = new CheckpointCadence();
@@ -65,12 +67,13 @@ export class MachineSimulation {
     this.clock.start();
     this.metrics.start();
     this.checkpoints.begin(this.clock);
-    this.timer = setInterval(() => this.advance(design, level, hooks), 1000 / 15);
+    this.frameCallbacks = 0;
+    this.timer = setInterval(() => this.advance(design, level, hooks), RUN_CALLBACK_MS);
   }
 
   private advance(design: Blueprint, level: number, hooks: RunHooks) {
     if (stopFinishedRun(this, hooks)) return;
-    const pending = this.clock.pendingSteps;
+    this.metrics.debt(this.clock.pendingSteps);
     if (simulationSteps(this.live, design, level, this.clock, this.metrics)) {
       this.won = true;
       this.stop();
@@ -78,10 +81,12 @@ export class MachineSimulation {
       return;
     }
     if (this.clock.expired && stopFinishedRun(this, hooks)) return;
-    const identity = runFrameIdentity(this.clock, this.controlRev);
-    this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
-    hooks.observed?.();
-    this.metrics.frame(pending, this.frames.lastPayloadBytes);
+    if (++this.frameCallbacks % RUN_FRAME_CALLBACKS === 0) {
+      const identity = runFrameIdentity(this.clock, this.controlRev);
+      this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
+      hooks.observed?.();
+      this.metrics.frame(this.clock.pendingSteps, this.frames.lastPayloadBytes);
+    }
     this.checkpoints.request(this.clock, hooks.checkpoint);
   }
   stop() {

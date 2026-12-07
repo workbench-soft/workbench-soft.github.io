@@ -108,7 +108,10 @@ mid-range Android, iPhone; конкретные модели указать по
 
 ## E04 — Надёжная симуляция в production (P0)
 
-Текущий setInterval на 15 Hz выполняет четыре fixed ticks за callback.
+Серверный setInterval на 30 Hz отделяет планирование fixed ticks от
+публикации кадров на 15 Hz. При 2× это оставляет запас для задержек
+таймера без увеличения лимита восьми шагов за callback. Порог длительной
+перегрузки сохраняет номинальное время около одной секунды.
 Проверить drift, CPU budget и поведение under load; bounded catch-up
 с диагностикой, а не произвольное изменение timestep. Pause/resume
 не сбрасывает elapsed time молча. При 120-second cap показать timeout.
