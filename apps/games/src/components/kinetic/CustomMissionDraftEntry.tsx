@@ -16,7 +16,11 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot: () => Blueprin
   }
   return (
     <>
-      {!design && <button type="button" onClick={capture}>Create private delivery mission</button>}
+      {!design && (
+        <button type="button" onClick={capture}>
+          Create private delivery mission
+        </button>
+      )}
       {message && <output aria-live="polite">{message}</output>}
       {design && <CustomMissionDraftPanel design={design} onClose={() => setDesign(undefined)} />}
     </>

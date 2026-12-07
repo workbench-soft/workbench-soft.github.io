@@ -18,7 +18,11 @@ export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'pr
 
 function textField(value: string, limit: number, required = true) {
   const text = value.trim();
-  if ((required && !text) || text.length > limit || /[\u0000-\u001f\u007f]/.test(text))
+  const hasControl = Array.from(text).some((character) => {
+    const code = character.charCodeAt(0);
+    return code < 32 || code === 127;
+  });
+  if ((required && !text) || text.length > limit || hasControl)
     throw Error('Enter valid mission text.');
   return text;
 }

@@ -32,11 +32,17 @@ describe('W12 private custom mission draft', () => {
   });
 
   it('rejects invalid or all-locked input before simulation', () => {
-    expect(() => createCustomDraft(design(), { ...options, x: NaN })).toThrow();
-    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow();
-    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['missing'] })).toThrow();
-    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['platform'] })).toThrow();
-    expect(() => createCustomDraft(design(), { ...options, title: '' })).toThrow();
+    expect(() => createCustomDraft(design(), { ...options, x: NaN })).toThrow(
+      'Enter a destination within the workshop bounds.',
+    );
+    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow('Choose a loose payload as the delivery target.');
+    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['missing'] })).toThrow(
+      'A starting part is missing from the captured workshop.',
+    );
+    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['platform'] })).toThrow(
+      'Leave at least one part for the player to place.',
+    );
+    expect(() => createCustomDraft(design(), { ...options, title: '' })).toThrow('Enter valid mission text.');
   });
 
   it('distinguishes trivial and unsolved puzzles, and supports cancellation', async () => {
@@ -48,6 +54,8 @@ describe('W12 private custom mission draft', () => {
     });
     const controller = new AbortController();
     controller.abort();
-    await expect(verifyCustomDraft(createCustomDraft(design(), options), controller.signal)).rejects.toThrow();
+    await expect(verifyCustomDraft(createCustomDraft(design(), options), controller.signal)).rejects.toThrow(
+      'This operation was aborted',
+    );
   });
 });
