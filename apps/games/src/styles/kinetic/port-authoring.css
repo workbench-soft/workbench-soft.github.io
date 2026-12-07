@@ -41,3 +41,29 @@
 #connection-reason {
   color: #ffdc9b;
 }
+
+.canvas-connection {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+.canvas-connection[hidden] {
+  display: none;
+}
+#connection-on-board {
+  min-height: 44px;
+  width: 100%;
+  border-color: #83b5a0;
+  color: #c6fbd1;
+  font-weight: 700;
+  white-space: normal;
+}
+.canvas-connection p {
+  margin: 0;
+  line-height: 1.45;
+}
+@media (forced-colors: active) {
+  #connection-on-board {
+    border-color: ButtonText;
+  }
+}

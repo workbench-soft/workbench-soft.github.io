@@ -80,3 +80,17 @@ existing inspector sections. Navigation opens and focuses the existing
 control, never edits the blueprint, and does not open sections merely because
 the selection changes. Idle placement controls no longer take up space;
 choosing a new part restores its full preview and confirmation controls.
+
+## Connect directly on the mechanism
+
+In Connections, select the first part and, if necessary, its exact port.
+**Connect on mechanism** arms that first endpoint and frames the whole
+workshop; on a compact screen the inspector closes so the mechanism is
+visible. If a first endpoint was already armed, **Choose destination on
+mechanism** preserves the original source and port. Ready destinations have
+a green check mark. A diamond means an exact port must be selected through
+the compatible destination picker. The native picker remains available for
+keyboard and precise connections. The connection rail's Cancel action
+returns to ordinary selection. Switching to the mechanism does not submit
+an edit; only choosing a valid destination does, using the existing
+authoritative connection checks.
