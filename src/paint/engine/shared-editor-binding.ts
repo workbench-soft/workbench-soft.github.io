@@ -11,6 +11,7 @@ export function createSharedEditorBinding<Local, Prepared>(ports: SharedEditorBi
     ...(ports.replaceDocument ? { documentV2: true as const } : {}),
     ...(ports.prepareV3 && ports.replaceDocument && ports.loadV3Attachment
       ? {
+          rasterV3: true as const,
           attachV3: async (...args: Parameters<NonNullable<SharedEditorPort['attachV3']>>) =>
             (await ports.loadV3Attachment!())(ports, state)(...args),
         }
