@@ -2,9 +2,21 @@ import type { PrivateMissionDraft } from '../shared/machine-custom-draft.ts';
 import type { PlayerAttempt } from '../shared/machine-custom-attempt-record.ts';
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
 
-export type CustomMissionJob = { kind: 'draft'; draft: PrivateMissionDraft } | { kind: 'attempt'; attempt: PlayerAttempt };
+import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
+import { CUSTOM_SEARCH_LIMIT } from '../shared/machine-custom-search-candidates.ts';
+
+export type CustomMissionVerificationJob =
+  | { kind: 'draft'; draft: PrivateMissionDraft }
+  | { kind: 'attempt'; attempt: PlayerAttempt };
+export type CustomMissionSearchJob = { kind: 'search'; attempt: PlayerAttempt };
+export type CustomMissionJob = CustomMissionVerificationJob | CustomMissionSearchJob;
 export type CustomMissionVerdict = { kind: 'trivial' } | { kind: 'unsolved' } | { kind: 'solved'; ticks: number };
-export type CustomMissionReply = { type: 'result'; result: CustomMissionVerdict } | { type: 'error'; message: string };
+export type CustomMissionOutcome = CustomMissionVerdict | CustomMissionSearchVerdict;
+export type CustomMissionReply = { type: 'result'; result: CustomMissionOutcome } | { type: 'error'; message: string };
+
+function validTicks(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 900;
+}
 
 export function decodeCustomMissionReply(value: unknown): CustomMissionReply {
   if (!isMissionRecord(value)) throw Error('Invalid mission worker response.');
@@ -14,16 +26,19 @@ export function decodeCustomMissionReply(value: unknown): CustomMissionReply {
   }
   if (value.type === 'result' && isMissionRecord(value.result)) {
     const result = value.result;
-    let verdict: CustomMissionVerdict | undefined;
+    let verdict: CustomMissionOutcome | undefined;
     if (result.kind === 'trivial' || result.kind === 'unsolved') verdict = { kind: result.kind };
+    if (result.kind === 'no-alternative' || result.kind === 'search-trivial') verdict = { kind: result.kind };
+    if (result.kind === 'solved' && validTicks(result.ticks)) verdict = { kind: 'solved', ticks: result.ticks };
     if (
-      result.kind === 'solved' &&
-      typeof result.ticks === 'number' &&
-      Number.isInteger(result.ticks) &&
-      result.ticks >= 1 &&
-      result.ticks <= 900
+      result.kind === 'alternative' &&
+      validTicks(result.ticks) &&
+      typeof result.candidateIndex === 'number' &&
+      Number.isInteger(result.candidateIndex) &&
+      result.candidateIndex >= 0 &&
+      result.candidateIndex < CUSTOM_SEARCH_LIMIT
     )
-      verdict = { kind: 'solved', ticks: result.ticks };
+      verdict = { kind: 'alternative', candidateIndex: result.candidateIndex, ticks: result.ticks };
     if (verdict) {
       const reply = { type: 'result' as const, result: verdict };
       if (matchesMissionValue(value, reply)) return reply;

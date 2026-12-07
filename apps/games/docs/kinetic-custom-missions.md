@@ -401,3 +401,18 @@ remove a replacement link. A nonpending room link still requires explicit
 cross-room cleanup. This primitive is deliberately not exposed to a browser:
 community erasure, distributed link cleanup and a resumable authenticated
 orchestration must be implemented first. All feature gates remain disabled.
+
+### Bounded nearby solution search (C04)
+
+For small delivery scenes (at most 12 starting parts) with one placed
+platform, ramp or supported track, the player can explicitly choose
+**Search nearby support positions**. The module worker tests at most eight
+positions on a 24-unit neighborhood, at the same angle and with the same
+part, skipping out-of-world or mechanically invalid candidates. It checks
+the starting scene once and uses the same authoritative 900-tick solver
+for each candidate; no reference solution, private hint or additional stock
+is read. The first solved alternative is reported as coordinates and ticks.
+The original construction and checkpoints are not changed. Use Edit to
+try the suggested position. No match is not proof of unsolvability. The
+existing cancellation and 30-second job deadline also apply. This is a
+limited geometric search, not a general planner or publication receipt.

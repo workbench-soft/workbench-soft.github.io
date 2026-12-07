@@ -8,6 +8,7 @@ import { CustomPlayerStartingParts } from './CustomPlayerStartingParts.tsx';
 import { CustomPlayerPartList } from './CustomPlayerPartList.tsx';
 import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
+import { CustomPlayerSearch } from './CustomPlayerSearch.tsx';
 
 type Props = {
   challenge: PlayerChallenge;
@@ -66,6 +67,7 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
         <button type="button" disabled={busy} onClick={() => void run()}>
           Test construction
         </button>
+        <CustomPlayerSearch challenge={challenge} placed={placed} busy={busy} onSearch={() => void run(true)} />
         {busy && (
           <button type="button" onClick={cancel}>
             Cancel test
