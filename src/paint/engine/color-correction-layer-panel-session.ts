@@ -1,6 +1,7 @@
 import type { ColorCorrectionPanelSession } from '../ui/color-correction-panel-types';
 import type { AdvancedCorrectionSettings } from './color-correction-advanced-types';
 import type { captureCorrectionTarget } from '../editor/color-correction-capture';
+import { attachLayerFullScopeSession } from './color-correction-scope-sessions.js';
 
 type Target = Awaited<ReturnType<typeof captureCorrectionTarget>>;
 type Actions = {
@@ -31,7 +32,7 @@ export function createLayerCorrectionPanelSession(
       applying = false;
     }
   }
-  return {
+  const session: ColorCorrectionPanelSession = {
     target: target.layer.name,
     targetKind: target.targetKind,
     index: target.index,
@@ -50,4 +51,5 @@ export function createLayerCorrectionPanelSession(
       closed = true;
     },
   };
+  return attachLayerFullScopeSession(session, target);
 }
