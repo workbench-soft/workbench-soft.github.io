@@ -4,7 +4,7 @@ const origin = 'http://127.0.0.1:8787';
 const profileRoot = '/games/profile/kinetic/';
 const roomRoot = '/games/ws/machine-private/';
 
-export async function post(path: string, body?: object, cookie?: string, site = origin) {
+export async function post(path: string, body?: object, credential?: string, site = origin) {
   // Never use production or another configurable host for destructive tests.
   assert.ok(path.startsWith(profileRoot) || path.startsWith(roomRoot), 'Expected isolated Kinetic route');
   return fetch(origin + path, {
@@ -13,7 +13,7 @@ export async function post(path: string, body?: object, cookie?: string, site = 
       Origin: site,
       'Content-Type': 'application/json',
       'CF-Connecting-IP': '192.0.2.1',
-      ...(cookie ? { Cookie: cookie } : {}),
+      ...(credential ? { Cookie: credential } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
     redirect: 'error',
