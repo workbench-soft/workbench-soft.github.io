@@ -40,7 +40,12 @@ export async function commitSession(
     : command?.t === 'play' && runReceipt?.runId
       ? await serializeControlledRun(
           next,
-          { runId: runReceipt.runId, tick: 0, elapsedMs: 0, timing: () => ({ speed: 1, elapsedUs: 0, demandUnits: 0 }) },
+          {
+            runId: runReceipt.runId,
+            tick: 0,
+            elapsedMs: 0,
+            timing: () => ({ speed: 1, elapsedUs: 0, demandUnits: 0 }),
+          },
           controls.controlRev,
         )
       : undefined;
