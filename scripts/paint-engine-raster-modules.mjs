@@ -34,6 +34,7 @@ export const rasterModules = [
   'drawing-movement',
   'point-tool',
   'image-import',
+  'text-metadata',
   'text-lifecycle',
   'text-placement',
   'text-bounds',
