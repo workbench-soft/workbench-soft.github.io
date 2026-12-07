@@ -497,3 +497,17 @@ not expose this route. Distributed room discovery, migration of historical
 links, and resumable profile-driven orchestration are still required before
 exposing deletion; orchestration must not hold the profile mutation queue
 while waiting for a room. Existing release flags remain disabled.
+
+### Durable workshop discovery for profile erasure
+
+Before a new workshop link is committed, the room's authenticated link
+request records its canonical Durable Object name in the profile's
+serialized mutation queue. The profile stores one durable key per room;
+repeat registrations are idempotent, and public/private room names cannot
+collide. A failed registration denies the link rather than creating an
+untracked association. Registration is conservative: failed links and
+subsequent unlinks can leave a discovery key until profile erasure.
+Revoked profiles cannot register new rooms. This is a forward-only
+discovery boundary, not the deletion feature: historical inactive links
+still need migration and the profile cleanup must consume the registry
+outside the profile mutation queue before exposing public deletion.
