@@ -8,7 +8,8 @@ type Marker = { partId: string; x: number; y: number; direct: boolean };
 
 function classify(s: PortContext) {
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
-  const direct = new Set<string>(), precise = new Set<string>();
+  const direct = new Set<string>();
+  const precise = new Set<string>();
   const markers: Marker[] = [];
   const positions = new Set<string>();
   const source = sourcePort(s);
@@ -47,10 +48,6 @@ export function connectionTargetGuidance(s: PortContext) {
 export function connectionTargetNotice(s: PortContext) {
   const { direct, precise } = connectionTargetGuidance(s);
   if (!direct && !precise) return ' No compatible parts yet. Add a matching part or adjust its spacing.';
-  return (
-    ' ✓ Ready to connect: ' +
-    direct +
-    (precise ? '. ◇ Choose a port in Inspector → Connections: ' + precise : '') +
-    '.'
-  );
+  const hint = precise ? '. ◇ Choose a port in Inspector → Connections: ' + precise : '';
+  return ' ✓ Ready to connect: ' + direct + hint + '.';
 }

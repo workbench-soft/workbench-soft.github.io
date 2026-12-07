@@ -7,6 +7,8 @@ import { accessibleTarget } from './kinetic-a11y-focus.ts';
 import { paint, closePanels } from './kinetic-panel-smoke-support.ts';
 import type { PortFixture } from './kinetic-port-fixture.ts';
 import { portActivate, portDestination, portSelect } from './kinetic-port-support.ts';
+import { portCandidate } from '../src/kinetic/port-authoring-candidate.ts';
+import { markerPixels } from './kinetic-connection-marker-check.ts';
 
 export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], ids: PortFixture, touch = false) {
   await page.bringToFront();
@@ -29,10 +31,15 @@ export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], 
   assert.equal(await control.getAttribute('data-connecting'), 'true');
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   const count = watches[0].commands.length;
+  const beforeMarker = await markerPixels(page, second);
   await point(first);
   const notice = page.locator('#notice');
   await notice.filter({ hasText: 'Choose the second part' }).waitFor();
-  await notice.filter({ hasText: 'Ready to connect: 2' }).waitFor();
+  const compatible = baseline.parts.filter((part) => portCandidate(baseline, -1, first.id, part.id)).length;
+  assert.ok(compatible >= 2);
+  await notice.filter({ hasText: 'Ready to connect: ' + compatible }).waitFor();
+  await paint(page);
+  assert.ok((await markerPixels(page, second)) > beforeMarker, 'Canvas draws the green check at a compatible part');
   assert.equal(await page.locator('#part-picker').inputValue(), ids.source, 'The clicked source is selected');
   assert.equal(watches[0].commands.length, count, 'Choosing the first part sends no edit');
   const link = await historyCommit(page, watches, () => point(second), undefined, 'link');

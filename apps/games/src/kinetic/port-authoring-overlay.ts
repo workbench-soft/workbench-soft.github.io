@@ -14,7 +14,11 @@ export function paintPortPreview(s: EditorState) {
   g.lineWidth = 2 * unit;
   g.setLineDash([]);
   paintConnectionTargets(s);
+  g.strokeStyle = '#101820';
+  g.lineWidth = 5 * unit;
+  g.strokeRect(preview.source.x - 7 * unit, preview.source.y - 7 * unit, 14 * unit, 14 * unit);
   g.strokeStyle = '#ffdc9b';
+  g.lineWidth = 2 * unit;
   g.strokeRect(preview.source.x - 7 * unit, preview.source.y - 7 * unit, 14 * unit, 14 * unit);
   if (preview.line) {
     const { from, to, valid, directed, fromLabel, toLabel } = preview.line;
