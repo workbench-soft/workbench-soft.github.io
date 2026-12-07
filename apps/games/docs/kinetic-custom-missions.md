@@ -581,3 +581,18 @@ deployments APIs and logs aggregate counts, not version IDs, authors,
 binding values or credentials. Cloudflare version retention and any
 untracked external storage resets limit this evidence; no feature flag
 is changed automatically. Release and acceptance checks still apply.
+
+### Isolated Worker deletion acceptance
+
+The dedicated Kinetic profile erasure acceptance workflow builds and
+starts a local Worker with temporary Durable Object storage and a
+synthetic creation-admission fixture. Only this loopback process has
+profile and deletion flags enabled. The test creates two profiles,
+a second device, a pending transfer and two private workshops.
+Both old workshop links must have acknowledged credit before deletion.
+The test checks consent and origin failures, durable acceptance,
+revocation of both devices and transfer, and then waits for the real
+cleanup alarm. Both workshops must accept a replacement profile without
+an explicit unlink, and the local/shared credit responses must remain
+unchanged. The unrelated profile stays active. Temporary storage is
+discarded; no production user or credential is used.
