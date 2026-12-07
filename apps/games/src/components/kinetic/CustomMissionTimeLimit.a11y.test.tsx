@@ -30,7 +30,13 @@ describe('Accessible mission duration authoring', () => {
       <CustomMissionDraftPanel
         design={{ parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] }}
         initial={{
-          title: 'Catch', description: 'Catch the ball.', hint: '', targetId: 'ball', lockedIds: [], x: 480, y: 270,
+          title: 'Catch',
+          description: 'Catch the ball.',
+          hint: '',
+          targetId: 'ball',
+          lockedIds: [],
+          x: 480,
+          y: 270,
         }}
         onClose={() => undefined}
       />,
@@ -47,9 +53,13 @@ describe('Accessible mission duration authoring', () => {
     );
     validate?.click();
     await vi.waitFor(() => expect(workers).toHaveLength(1));
-    expect(workers[0].postMessage).toHaveBeenCalledWith(expect.objectContaining({
-      kind: 'draft', draft: expect.objectContaining({ maxTicks: 60 }),
-    }), []);
+    expect(workers[0].postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: 'draft',
+        draft: expect.objectContaining({ maxTicks: 60 }),
+      }),
+      [],
+    );
     workers[0].reply();
     await vi.waitFor(() => expect(document.body.textContent).toContain('within 60 ticks'));
     expect(select.value).toBe('60');
