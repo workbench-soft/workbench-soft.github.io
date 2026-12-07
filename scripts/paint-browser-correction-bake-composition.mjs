@@ -4,10 +4,11 @@ import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
 export async function verifyCompositionBake(browser, url, axe) {
   const f = await openStackFixture(browser, url, axe);
   try {
-    const project = { ...f.project, active: 1, layers: [
-      f.project.layers[0],
-      { ...f.project.layers[0], name: 'Overlay', opacity: 0.35 },
-    ] };
+    const project = {
+      ...f.project,
+      active: 1,
+      layers: [f.project.layers[0], { ...f.project.layers[0], name: 'Overlay', opacity: 0.35 }],
+    };
     await f.load(project);
     await f.page.locator('#colorCorrectionTarget').selectOption('composition');
     await f.open();
@@ -18,7 +19,10 @@ export async function verifyCompositionBake(browser, url, axe) {
       await f.load({ ...before, layers: [before.layers[0], { ...before.layers[1], ...patch }] });
       await f.open();
       assert.equal(await f.dialog().getByRole('button', { name: 'Bake adjustments', exact: true }).isDisabled(), true);
-      assert.equal(await f.dialog().getByText('Show and unlock every layer to bake the composition.').isVisible(), true);
+      assert.equal(
+        await f.dialog().getByText('Show and unlock every layer to bake the composition.').isVisible(),
+        true,
+      );
       await f.dialog().getByRole('button', { name: 'Cancel', exact: true }).click();
       await f.dialog().waitFor({ state: 'hidden' });
     }

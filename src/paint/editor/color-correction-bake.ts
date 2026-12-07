@@ -6,7 +6,12 @@ import type { DocumentSnapshot } from './types.js';
 import type { CorrectionTarget } from '../ui/color-correction-panel-types.js';
 
 export async function bakeCorrection(before: DocumentSnapshot, target: CorrectionTarget, assertCurrent: () => void) {
-  const { next, display } = await currentCorrectionRenderer().prepareCorrectionBake(before, target, makeCanvas, assertCurrent);
+  const { next, display } = await currentCorrectionRenderer().prepareCorrectionBake(
+    before,
+    target,
+    makeCanvas,
+    assertCurrent,
+  );
   assertCurrent();
   try {
     restore(next, display);

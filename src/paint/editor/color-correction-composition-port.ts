@@ -52,7 +52,9 @@ export async function openCompositionSession(
     async reorder(direction) {
       await session.apply(renderer.reorderCorrectionRecord(before.compositionCorrection, target.index, direction));
     },
-    ...(renderer.canBakeCorrection(before, 'composition') ? { bake: () => session.bake((guard) => bakeCorrection(before, 'composition', guard)) } : {}),
+    ...(renderer.canBakeCorrection(before, 'composition')
+      ? { bake: () => session.bake((guard) => bakeCorrection(before, 'composition', guard)) }
+      : {}),
     cancel: session.cancel,
   };
 }

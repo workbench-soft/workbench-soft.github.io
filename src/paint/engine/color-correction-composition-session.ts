@@ -39,25 +39,25 @@ export function createCompositionCorrectionSession<S extends CompositionCorrecti
   }
 
   async function transact(action: () => Promise<boolean>) {
-      if (applying) throw new Error('Correction session busy.');
-      assertCurrent();
-      applying = true;
-      try {
-        const result = await action();
-        closed = true;
-        return result;
-      } finally {
-        applying = false;
-      }
+    if (applying) throw new Error('Correction session busy.');
+    assertCurrent();
+    applying = true;
+    try {
+      const result = await action();
+      closed = true;
+      return result;
+    } finally {
+      applying = false;
+    }
   }
 
   return {
     apply(correction?: CorrectionStack) {
       return transact(async () => {
-      const next = withCompositionCorrection(before, correction);
-      if (JSON.stringify(next.compositionCorrection) === JSON.stringify(before.compositionCorrection)) {
-        return false;
-      }
+        const next = withCompositionCorrection(before, correction);
+        if (JSON.stringify(next.compositionCorrection) === JSON.stringify(before.compositionCorrection)) {
+          return false;
+        }
         const prepared = await ports.prepare(next, assertCurrent);
         assertCurrent();
         ports.commit(before, next, prepared);

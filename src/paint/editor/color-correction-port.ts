@@ -53,7 +53,9 @@ const port: ColorCorrectionEditorPort = {
           apply: (settings, enabled) => commit((current) => applyLayerColorCorrection(current, settings, enabled)),
           remove: () => commit(removeLayerColorCorrection),
           reorder: (direction) => commit((current) => reorderLayerColorCorrection(current, direction)),
-          ...(target.count ? { bake: () => commit((current) => bakeCorrection(documentState(), 'layer', current.assertCurrent)) } : {}),
+          ...(target.count
+            ? { bake: () => commit((current) => bakeCorrection(documentState(), 'layer', current.assertCurrent)) }
+            : {}),
           cancel() {
             closed = true;
           },
