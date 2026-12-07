@@ -4,6 +4,11 @@ Feature release: `d9264afe154ac3ac30bfbb2c3c902b21105a8c7b`, including
 [PR #773](https://github.com/workbench-soft/workbench-soft.github.io/pull/773).
 [Deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280166453) and
 [production browser smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47280388509) passed.
+Additional hosted [Firefox and WebKit W04 checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47741562828)
+and the [follow-up browser rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47742010146)
+passed on December 7, 2026. These use local HTTPS and cover real
+browser engines, but they do not replace physical Safari, Chrome,
+TalkBack, VoiceOver, keyboard, touch or performance acceptance.
 Automated tests and browser emulation do not establish performance,
 accessibility or usability on physical devices. Manual results below
 remain unverified until a person performs and records the checks.
