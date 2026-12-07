@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { ToolbarModel } from '../../kinetic/toolbar-model.ts';
+import type { ToolbarModel, ViewAction } from '../../kinetic/toolbar-model.ts';
 import { WorkbenchTools } from './WorkbenchTools.tsx';
 
 const model: ToolbarModel = {
@@ -18,7 +18,7 @@ afterEach(() => render(null, document.body));
 
 describe('Localized workbench view controls', () => {
   it.each(['en-US', 'fr-FR'])('keeps the English controls for %s', async (locale) => {
-    render(<WorkbenchTools model={model} onAction={vi.fn()} locale={locale} />, document.body);
+    render(<WorkbenchTools model={model} onAction={vi.fn<(action: ViewAction) => void>()} locale={locale} />, document.body);
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     expect(fit.textContent).toBe('Fit all');
     expect(fit.getAttribute('aria-label')).toBe('Fit all — show entire mechanism');
@@ -27,7 +27,7 @@ describe('Localized workbench view controls', () => {
   });
 
   it('localizes Russian view controls without changing camera actions or focus', async () => {
-    const action = vi.fn();
+    const action = vi.fn<(action: ViewAction) => void>();
     render(<WorkbenchTools model={model} onAction={action} locale="ru-RU" />, document.body);
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     const menu = document.querySelector<HTMLSelectElement>('#view-options')!;
