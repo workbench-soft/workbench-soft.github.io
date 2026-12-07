@@ -2,7 +2,11 @@ import type { AdvancedCorrectionSettings, CorrectionRecipe } from '../engine/col
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
 
 export type CorrectionTarget = 'layer' | 'composition';
-export type CorrectionOpenOptions = { index?: number; mode?: 'edit' | 'append' | 'duplicate'; target?: CorrectionTarget };
+export type CorrectionOpenOptions = {
+  index?: number;
+  mode?: 'edit' | 'append' | 'duplicate';
+  target?: CorrectionTarget;
+};
 
 // The editor owns the original, full-resolution rendering, history and revision check.
 export type ColorCorrectionPanelSession = {
