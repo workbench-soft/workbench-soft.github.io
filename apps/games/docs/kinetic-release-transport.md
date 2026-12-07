@@ -27,3 +27,18 @@ paired diagnostic also sends an anonymous GET to the same disposable room's
 shows that the room could respond to an HTTP request on that attempt; a 500
 or timeout on both probes points toward shared routing or initialization.
 Neither result proves the original cause or bypasses the mandatory socket gate.
+
+## Independent live diagnostic
+
+Job [146989749160](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47922241887)
+verified release `76b3a26c`, including recovery at 2, 4 and 12 peers.
+The first subsequently reported 1006 failures at `47ee05fa` followed
+format-only changes; this is not evidence of a new room runtime regression.
+
+The **Kinetic live transport diagnostic** workflow can run independently of
+Games deploy and browser cancellations, without deploy credentials or a new
+deployment. It opens one disposable anonymous room, checks the initial
+authoritative snapshot, and closes the peer without editing. On failure it
+runs the bounded paired probes above. The before/after release markers must
+match; a changed release makes the observation inconclusive. It is not a
+substitute for the exact-source 2/4/12-peer production release gate.
