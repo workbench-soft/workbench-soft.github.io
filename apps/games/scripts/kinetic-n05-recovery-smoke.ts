@@ -42,7 +42,11 @@ export async function multiPeerRecovery(origin: URL) {
       const returned = await join();
       assert.equal(returned.state?.runId, runId);
       assert.equal(returned.state?.phase, 'running');
-      await until(active, () => active.every((peer) => peer.count === count) && returned.frames >= 4, 'rejoined fanout');
+      await until(
+        active,
+        () => active.every((peer) => peer.count === count) && returned.frames >= 4,
+        'rejoined fanout',
+      );
       counts.push(count);
     }
 
