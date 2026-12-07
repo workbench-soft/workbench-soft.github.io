@@ -8,17 +8,23 @@ export async function verifyV3Editor(browser, url, axe) {
     const local = await f.pixel(120, 30);
     const result = await build({
       entryPoints: ['scripts/paint-browser-v3-harness.ts'],
-      bundle: true, write: false, format: 'iife', globalName: 'PaintV3Harness', platform: 'browser', target: 'es2022',
+      bundle: true,
+      write: false,
+      format: 'iife',
+      globalName: 'PaintV3Harness',
+      platform: 'browser',
+      target: 'es2022',
     });
     await f.page.addScriptTag({ content: result.outputFiles[0].text });
     await f.page.evaluate(async () => {
       Reflect.set(window, 'paintV3Fixture', await Reflect.get(window, 'PaintV3Harness').attach());
     });
     const snapshot = () => f.page.evaluate(() => Reflect.get(window, 'paintV3Fixture').snapshot());
-    const waitRevision = (revision) => f.page.waitForFunction((expected) => {
-      const state = Reflect.get(window, 'paintV3Fixture').snapshot().status;
-      return state.revision === expected && state.phase === 'ready' && !state.busy && !state.pending;
-    }, revision);
+    const waitRevision = (revision) =>
+      f.page.waitForFunction((expected) => {
+        const state = Reflect.get(window, 'paintV3Fixture').snapshot().status;
+        return state.revision === expected && state.phase === 'ready' && !state.busy && !state.pending;
+      }, revision);
     const original = await f.pixel(8, 4);
     await f.open();
     await f.audit('Shared colour correction dialog');
