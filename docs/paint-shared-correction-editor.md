@@ -41,8 +41,8 @@ Generated bundle equality and the optional module boundary are tested.
 
 ## Remaining release gates
 
-Integrate negotiated v3 creation, join and recovery UX, raster writes
-and combined history, reconnection/offline conflict presentation,
+Expose corrected local artwork through the sharing-source UI, integrate
+raster writes and combined history, reconnection/offline conflict presentation,
 presence and generation transitions. Verify real independent browsers
 and physical-device acceptance against the live Worker before enabling
 production v3 reservations. The service flag remains disabled.
