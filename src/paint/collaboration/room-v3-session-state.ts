@@ -61,6 +61,7 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
       if (!accepted || accepted.state.member.role === 'viewer') return { canUndo: false, canRedo: false };
       const { snapshot } = accepted.projection;
       const history = readCorrectionHistory(await journal.history(), snapshot);
+      if (history.revision > accepted.state.revision) return { canUndo: false, canRedo: false };
       return {
         canUndo: !!planCorrectionHistory(history, snapshot, identity.memberId, 'undo'),
         canRedo: !!planCorrectionHistory(history, snapshot, identity.memberId, 'redo'),
