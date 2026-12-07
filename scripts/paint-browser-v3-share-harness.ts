@@ -15,11 +15,19 @@ export async function capture() {
   try {
     Y.applyUpdate(doc, staged.document);
     const restored = await prepareDocumentV3Projection(
-      readDocumentV3(doc), async (digest) => staged.assets.get(digest)!.bytes, new AbortController().signal,
+      readDocumentV3(doc),
+      async (digest) => staged.assets.get(digest)!.bytes,
+      new AbortController().signal,
     );
     const layer = restored.document.layers[0]!;
-    return { legacy, preview, assets: staged.assets.size, pixel: Array.from(layer.pixels.slice(480, 484)),
-      layer: layer.colorCorrection, composition: restored.document.compositionCorrection };
+    return {
+      legacy,
+      preview,
+      assets: staged.assets.size,
+      pixel: Array.from(layer.pixels.slice(480, 484)),
+      layer: layer.colorCorrection,
+      composition: restored.document.compositionCorrection,
+    };
   } finally {
     doc.destroy();
   }
