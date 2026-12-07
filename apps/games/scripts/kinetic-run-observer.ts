@@ -12,6 +12,7 @@ import {
 export type RunSnapshot = HistorySnapshot & {
   runProtocol: number;
   runCapabilities: string[];
+  transportCapabilities?: string[];
   runControl: RunControlView;
   roomCompleted: number;
 };

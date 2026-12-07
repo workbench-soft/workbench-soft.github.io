@@ -53,6 +53,7 @@ export async function privateUiSmoke(page: Page) {
     await page.locator('#reset').click();
     await guest.reload();
     await connected(guest);
+    await page.getByRole('button', { name: 'Manage invitations' }).click();
     await page.getByRole('button', { name: 'Refresh participants' }).click();
     const revoke = page.getByRole('button', { name: /^Revoke access for / });
     await revoke.click();

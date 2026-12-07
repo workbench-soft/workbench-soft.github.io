@@ -24,6 +24,7 @@ import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { runControlSmoke } from './kinetic-run-smoke.ts';
+import { transportRecoverySmoke } from './kinetic-transport-recovery-smoke.ts';
 import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
 import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
 import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
@@ -59,6 +60,7 @@ try {
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
   await traceReplaySmoke(a);
   await runControlSmoke(a);
+  await transportRecoverySmoke(browser, origin);
   await placementPreviewSmoke(a);
   assert.equal(await a.locator('#objective-title').textContent(), 'Hamster express');
   const partId = await initialPlacementSmoke(a, b);

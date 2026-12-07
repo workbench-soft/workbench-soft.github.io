@@ -88,6 +88,7 @@ function mount(s: EditorState) {
   return show;
 }
 const panels = new WeakMap<EditorState, () => void>();
+export const refreshMountedCampaignBrowser = (s: EditorState) => panels.get(s)?.();
 export function updateCampaignBrowser(s: EditorState) {
   let show = panels.get(s);
   if (!show) {
