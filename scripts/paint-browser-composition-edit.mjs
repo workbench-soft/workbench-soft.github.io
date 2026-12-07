@@ -33,10 +33,16 @@ export async function verifyCompositionEditing(browser, url, axe) {
     await preview.waitFor();
     await f.page.waitForFunction((expected) => {
       const canvas = document.querySelector('[aria-label="Composition preview: Before / After"]');
-      return canvas?.getAttribute('aria-busy') === 'false' && canvas.width === 256 &&
-        [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data].every((value, index) => value === expected[index]);
+      return (
+        canvas?.getAttribute('aria-busy') === 'false' &&
+        canvas.width === 256 &&
+        [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data].every((value, index) => value === expected[index])
+      );
     }, original);
-    assert.deepEqual(await preview.evaluate((canvas) => [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data]), original);
+    assert.deepEqual(
+      await preview.evaluate((canvas) => [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data]),
+      original,
+    );
     await f.editExposure(0.5);
     const corrected = await f.pixel(120, 30);
     assert.ok(corrected[0] > original[0]);
