@@ -5,11 +5,12 @@ import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { missionIssue } from './machine-mission-validation.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
-import type { Inventory } from './machine-level-types.ts';
+import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 
 export type CustomDraftOptions = {
   buildArea?: CustomBuildArea;
+  stock?: CustomStock;
   sourceRevisionId?: string;
   maxTicks?: number;
   title: string;
@@ -58,7 +59,6 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     throw Error('Enter a destination within the workshop bounds.');
   const initial = [];
   const solution = [];
-  const inventory: Inventory = {};
   let targetId = '';
   for (const [index, part] of design.parts.entries()) {
     const fixed = locked.has(part.id);
@@ -66,13 +66,11 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     const next = { ...copyPart(part), id };
     if (part.id === target.id) targetId = id;
     if (fixed) initial.push(next);
-    else {
-      solution.push(next);
-      inventory[part.kind] = (inventory[part.kind] ?? 0) + 1;
-    }
+    else solution.push(next);
   }
   if (!solution.length) throw Error('Leave at least one part for the player to place.');
   requireCustomBuildPositions(buildArea, solution);
+  const stock = customDraftStock(solution, initial.length, options.stock);
   const draft: PrivateMissionDraft = {
     schemaVersion: 1,
     visibility: 'private',
@@ -85,8 +83,8 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
       hint: customMissionText(options.hint, 200, false),
       parts: initial,
       goals: [{ id: targetId, kind: 'deliver', x: options.x, y: options.y, maxSpeed: 35 }],
-      inventory,
-      budget: solution.length,
+      inventory: stock.inventory,
+      budget: stock.budget,
     },
     solution,
   };

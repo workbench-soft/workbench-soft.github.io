@@ -463,3 +463,19 @@ The unrestricted default is omitted from both draft and player files, so
 legacy revision IDs are unchanged. Restricted areas are included in the
 immutable revision and preserved through private import, recovery and remix.
 Connection budgets and additional objectives remain separate work.
+
+### Independent part stock and placement budget (P04/C04)
+
+The private draft editor can now offer alternative part types and set a
+total number of added parts independently of the available inventory.
+By default the stock and budget still match the captured reference.
+Each available type has a positive whole count, no greater than the
+total placement budget; aggregate stock can exceed the budget but cannot
+exceed the 240-part resource ceiling. Locked parts do not consume the
+placement budget, and locked parts plus that budget cannot exceed the
+workshop limit. Both limits apply to the author reference, player edits,
+file imports and server replay. The add control is unavailable once
+the overall budget is exhausted, even if other types remain. Imported
+drafts and private remixes preserve the selected rules; unchanged default
+rules retain their original canonical shape and revision digest. Connection
+stock and additional objectives remain separate work.
