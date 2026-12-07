@@ -1,4 +1,6 @@
 export const sharingModules = [
+  'collaboration-raster',
+  'collaboration-region',
   'share-source',
   'shared-source-capture',
   'shared-document-diff',

@@ -1,6 +1,5 @@
+// Generated from src/paint/engine/collaboration-region.ts. Do not edit directly.
 import { createRasterPatch } from './collaboration-raster.js';
-
-// Inputs are cropped ImageData buffers, not full-layer copies.
 export function createRegionPatch(before, after, width, height, region) {
   const { x, y, w, h } = region;
   if (
@@ -23,7 +22,6 @@ export function createRegionPatch(before, after, width, height, region) {
     after.length !== before.length
   )
     throw new RangeError('Dirty region buffers do not match.');
-
   const runs = [];
   for (let row = 0; row < h; row++) {
     const start = row * w * 4;

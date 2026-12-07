@@ -1,6 +1,6 @@
-import { validateRasterPatch } from '../../../public/paint/modules/collaboration-raster.js';
+import { validateRasterPatch, type RasterPatch } from '../../../public/paint/modules/collaboration-raster.js';
 
-export type RasterPatch = { pixelCount: number; runs: { start: number; rgba: Uint8Array }[] };
+export type { RasterPatch } from '../engine/collaboration-raster';
 export type Operation = { layerId: string; patch: RasterPatch };
 
 export const maxPixels = 8_000_000;

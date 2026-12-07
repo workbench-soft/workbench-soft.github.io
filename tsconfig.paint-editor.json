@@ -34,6 +34,8 @@
     "src/paint/engine/project-decode.ts",
     "src/paint/engine/project-decoding.ts",
     "src/paint/engine/export-job.ts",
-    "src/paint/engine/download-blob.ts"
+    "src/paint/engine/download-blob.ts",
+    "src/paint/engine/collaboration-raster.ts",
+    "src/paint/engine/collaboration-region.ts"
   ]
 }
