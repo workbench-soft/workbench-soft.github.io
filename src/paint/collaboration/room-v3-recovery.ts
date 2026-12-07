@@ -24,6 +24,7 @@ export async function recoverV3Projection(
   const doc = new Y.Doc();
   let cache: Awaited<ReturnType<typeof openRoomStorage>> | undefined;
   let cacheId: string | undefined;
+  let rejectedId: string | undefined;
   let revision = record.revision,
     pending = false,
     loaded = false;
@@ -41,9 +42,11 @@ export async function recoverV3Projection(
           Y.applyUpdate(doc, decodeRoomBytes(draft.draft.commit.update, limits.updateBytes));
           revision = draft.draft.commit.expectedRevision;
           pending = loaded = true;
+          if (draft.rejected && !draft.receipt) rejectedId = draft.draft.commit.id;
         } else if (checkpoint) {
           Y.applyUpdate(doc, decodeRoomBytes(checkpoint.update, limits.documentBytes));
           revision = checkpoint.revision;
+          pending = !!draft;
           loaded = true;
         }
       } finally {
@@ -74,7 +77,7 @@ export async function recoverV3Projection(
       },
       signal,
     );
-    return { projection, revision, pending };
+    return { projection, revision, pending, rejectedId };
   } finally {
     cache?.close();
     doc.destroy();

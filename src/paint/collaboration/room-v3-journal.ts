@@ -6,6 +6,7 @@ import { admitRoomV3Command } from './room-v3-command-draft';
 import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
 import { createCorrectionCheckpoints } from './room-v3-checkpoints';
+import { createRejectedDraftActions } from './room-v3-rejected-draft';
 
 // Separate database: legacy room enumeration and recovery cannot accidentally
 // open a new-format correction draft. A single pending request per identity
@@ -28,6 +29,7 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
     },
     ...createCorrectionJournalActions(database, key, identity),
     ...createCorrectionCheckpoints(database, key, identity),
+    ...createRejectedDraftActions(database, key, identity),
     async acknowledge(receipt: NonNullable<JournalEntry['receipt']>) {
       const tx = database.transaction('pending', 'readwrite');
       const entry = await tx.store.get(key);
@@ -40,19 +42,21 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
         await tx.done;
         throw new SharedRoomFailure('operation');
       }
-      await tx.store.put({ ...entry, receipt: structuredClone(receipt) });
+      const { rejected: _rejected, ...accepted } = entry;
+      await tx.store.put({ ...accepted, receipt: structuredClone(receipt) });
       await tx.done;
     },
     async recoverySummary() {
       const tx = database.transaction(['pending', 'checkpoint'], 'readonly');
-      const pending = await tx.objectStore('pending').count(key);
+      const entry = await tx.objectStore('pending').get(key);
+      const pending = Number(!!entry);
       const checkpoint = await tx.objectStore('checkpoint').count(key);
       await tx.done;
-      return { pending, checkpoint: checkpoint === 1 };
+      return { pending, checkpoint: checkpoint === 1, rejected: entry?.rejected === true && !entry.receipt };
     },
     async forget() {
       const tx = database.transaction(['pending', 'history', 'rasterHistory', 'checkpoint'], 'readwrite');
-      for (const name of ['pending', 'history', 'checkpoint'] as const) await tx.objectStore(name).delete(key);
+      for (const name of ['pending', 'history', 'rasterHistory', 'checkpoint'] as const) await tx.objectStore(name).delete(key);
       await tx.done;
     },
     close: () => database.close(),

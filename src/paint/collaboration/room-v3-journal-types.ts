@@ -9,6 +9,7 @@ export type JournalEntry = {
   draft: RoomV3CommandDraft;
   mode?: CorrectionHistoryMode;
   rasterBefore?: RasterHistoryPatch;
+  rejected?: true;
   receipt?: { id: string; epoch: number; revision: number };
 };
 export interface CorrectionJournalSchema extends DBSchema {

@@ -23,11 +23,16 @@ export async function sendRoomV3Correction(options: {
   if (identity.origin !== api.origin || identity.room !== credential.room) throw new SharedRoomFailure('access');
   const pending = await journal.read();
   if (!pending) return null;
+  if (pending.rejected && !pending.receipt) throw new SharedRoomFailure('conflict', 409);
   const { draft, assets } = admitRoomV3Command(pending.draft, identity).value;
   signal?.throwIfAborted();
   await options.uploadAssets({ assets }, signal);
   signal?.throwIfAborted();
-  const value = roomObject(await api.room(credential, '/commits', 'POST', draft.commit));
+  const raw = await api.room(credential, '/commits', 'POST', draft.commit).catch((error: unknown) => {
+    if (error instanceof SharedRoomFailure && error.status === 409) throw new SharedRoomFailure('conflict', 409);
+    throw error;
+  });
+  const value = roomObject(raw);
   roomKeys(value, ['v', 'type', 'id', 'epoch', 'revision', 'durable']);
   if (
     value.v !== 1 ||

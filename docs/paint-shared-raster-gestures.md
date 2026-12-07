@@ -31,6 +31,6 @@ correction preservation and Undo/Redo. The browser uses a controlled
 service fixture rather than production credentials.
 
 The conservative same-layer peer conflict rule remains. Real device
-verification, conflict recovery/export UX, stroke presence, generation
+verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance, stroke presence, generation
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
