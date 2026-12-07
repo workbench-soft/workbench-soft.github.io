@@ -17,14 +17,16 @@ async function installStripedProject(page, target) {
       width: canvas.width,
       height: canvas.height,
       active: 0,
-      layers: [{
-        name: 'Full-resolution stripes',
-        visible: true,
-        locked: false,
-        opacity: 1,
-        blend: 'source-over',
-        png: canvas.toDataURL(),
-      }],
+      layers: [
+        {
+          name: 'Full-resolution stripes',
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blend: 'source-over',
+          png: canvas.toDataURL(),
+        },
+      ],
     };
   });
   await page.locator('#projectFile').setInputFiles({
@@ -34,8 +36,11 @@ async function installStripedProject(page, target) {
   });
   await page.waitForFunction(() => {
     const canvas = document.querySelector('#image');
-    return canvas.width === 1024 && canvas.height === 130 &&
-      document.querySelector('#status').textContent === 'Layered project opened.';
+    return (
+      canvas.width === 1024 &&
+      canvas.height === 130 &&
+      document.querySelector('#status').textContent === 'Layered project opened.'
+    );
   });
   await page.locator('#colorCorrectionTarget').selectOption(target);
 }
@@ -43,7 +48,12 @@ async function installStripedProject(page, target) {
 export async function verifyRealFullScopeUI(browser, url, axe) {
   for (const target of ['layer', 'composition']) {
     const { page, dialog, audit } = await openCorrectionAnalysisFixture(
-      browser, url, axe, false, undefined, (page) => installStripedProject(page, target),
+      browser,
+      url,
+      axe,
+      false,
+      undefined,
+      (page) => installStripedProject(page, target),
     );
     try {
       await dialog.locator('summary').filter({ hasText: /^Scopes$/ }).click();
@@ -58,6 +68,7 @@ export async function verifyRealFullScopeUI(browser, url, axe) {
       await dialog.getByText(/^Full-resolution sRGB measurements/).waitFor();
       await audit('Real full-size ' + target + ' scope measurement');
       await dialog.getByRole('button', { name: 'Return to live preview', exact: true }).click();
+      await dialog.getByText(/^Measurements of the sRGB preview/).waitFor();
       await red.getByText(/^P05 \/ P50 \/ P95:/).waitFor();
       assert.notEqual(await red.getByText(reference, { exact: true }).count(), 1);
       await page.keyboard.press('Escape');
