@@ -12,7 +12,6 @@ it('ships the exact optional v3 editor module outside local editor startup', asy
     'src/paint/engine/shared-v3-editor-entry.ts',
     'src/paint/engine/shared-source-versioned.ts',
     'src/paint/engine/shared-source-v3.ts',
-    'src/paint/engine/shared-source-capture.ts',
     'src/paint/engine/share-source.ts',
     'src/paint/engine/shared-editor-attachment-v3.ts',
     'src/paint/engine/shared-v3-correction-metadata.ts',
