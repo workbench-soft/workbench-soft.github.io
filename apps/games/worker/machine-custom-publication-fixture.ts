@@ -17,10 +17,22 @@ export class PublicationMemory implements RoomStorage {
   readonly entries = new Map<string, unknown>();
   writes = 0;
   fail = false;
+  failDelete = false;
+  alarmAt: number | null = null;
   async get(keys: string[]) {
     const values = new Map<string, unknown>();
     for (const key of keys) if (this.entries.has(key)) values.set(key, structuredClone(this.entries.get(key)));
     return values;
+  }
+  async delete(keys: string[]) {
+    if (this.failDelete) throw Error('Storage delete failed');
+    return keys.filter((key) => this.entries.delete(key)).length;
+  }
+  async getAlarm() {
+    return this.alarmAt;
+  }
+  async setAlarm(when: number) {
+    this.alarmAt = when;
   }
   async put(entries: Record<string, unknown>) {
     if (this.fail) throw Error('Storage write failed');

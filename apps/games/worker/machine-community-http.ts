@@ -8,7 +8,7 @@ import { validProfileId } from './machine-profile-credential.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
 import { decodeCustomRevision } from './machine-custom-publication-record.ts';
 import { COMMUNITY_REPORT_LIMIT, isReportReason, isReviewState } from '../src/shared/machine-community-rules.ts';
-import type { RoomStorage } from './machine-room-storage.ts';
+import type { CommunityBackend } from './machine-community-retention.ts';
 
 function json(value: unknown, status = 200) {
   return Response.json(value, { status, headers: CUSTOM_OWNER_HEADERS });
@@ -19,10 +19,16 @@ export class CommunityHttp {
   private readonly catalog: CommunityCatalog;
   private active = 0;
 
-  constructor(storage: RoomStorage) {
-    const community = new CommunityStorage(storage);
-    this.review = new CommunityReview(community);
-    this.catalog = new CommunityCatalog(community);
+  private readonly storage: CommunityStorage;
+
+  constructor(storage: CommunityBackend) {
+    this.storage = new CommunityStorage(storage);
+    this.review = new CommunityReview(this.storage);
+    this.catalog = new CommunityCatalog(this.storage);
+  }
+
+  alarm() {
+    return this.storage.alarm();
   }
 
   async respond(request: Request, env: CommunityEnv) {

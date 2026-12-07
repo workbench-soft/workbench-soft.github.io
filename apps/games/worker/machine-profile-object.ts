@@ -18,11 +18,19 @@ export class MachineProfile extends DurableObject<Env> {
   private readonly custom = new CustomOwnerHttp(this.ctx.storage);
   private readonly community = new CommunityHttp(this.ctx.storage);
 
+  private isCommunityCatalog() {
+    const binding = (this.env as Env & { PROFILES: DurableObjectNamespace }).PROFILES;
+    return this.ctx.id.toString() === binding.idFromName(COMMUNITY_OBJECT_NAME).toString();
+  }
+
+  alarm() {
+    if (this.isCommunityCatalog()) return this.community.alarm();
+  }
+
   fetch(request: Request) {
     const url = new URL(request.url);
     const env = this.env as Env & CommunityEnv & { PROFILES: DurableObjectNamespace };
-    const catalogId = env.PROFILES.idFromName(COMMUNITY_OBJECT_NAME).toString();
-    if (this.ctx.id.toString() === catalogId) return this.community.respond(request, env);
+    if (this.isCommunityCatalog()) return this.community.respond(request, env);
     if (url.origin === COMMUNITY_ORIGIN) return ownerError(404, 'Not found');
     if (url.origin === PROFILE_INTERNAL_ORIGIN) {
       if (url.pathname === CUSTOM_SHARE_INTERNAL_PATH)
