@@ -20,6 +20,8 @@ jobs:
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
+      - name: Run focused accessibility tests
+        run: timeout 120s mise x -- pnpm exec vitest run src/kinetic/part-library.a11y.test.tsx src/kinetic/library-controls.test.ts
       - name: Preview DOM tests
         run: |
           timeout 240s mise x -- pnpm exec wbs-a11y preview dom src/kinetic || test "$?" -eq 1
