@@ -142,3 +142,12 @@ preserves the existing camera if all parts and goals are already visible.
 The desktop and touch browser scenarios start with a wide mechanism that
 extends beyond the reset view, then use the expected fitted camera to
 click its source and destination and inspect the green marker pixels.
+
+### Primary editing layout
+
+The selected-part card uses a compact action grid. Move and Rotate come
+before multiselection and physical properties, so frequently used edits
+are not buried under reference information. Position and rotation readouts
+share one compact row where space permits. Copy, Paste, Duplicate and
+Delete remain directly available; their longer explanations are in Action
+details, with current blocking reasons shown without opening it.

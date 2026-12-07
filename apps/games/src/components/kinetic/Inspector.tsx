@@ -23,6 +23,7 @@ export class Inspector extends Component<Props> {
           <div id="selection-panel"></div>
           <div id="move-panel"></div>
           <div id="edit-panel"></div>
+          <div id="selection-details-panel"></div>
           <div id="selection-actions-panel"></div>
           <div id="history-panel"></div>
         </InspectorGroup>
