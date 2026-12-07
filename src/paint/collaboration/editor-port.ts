@@ -55,7 +55,11 @@ export type SharedEditorLease = {
 export type SharedEditorPort = {
   layerMetadata?: true;
   documentV2?: true;
-  attachV3?: (projection: CorrectionProjection, commands: SharedEditorCommands, assertCurrent: () => void) => Promise<SharedEditorV3Lease>;
+  attachV3?: (
+    projection: CorrectionProjection,
+    commands: SharedEditorCommands,
+    assertCurrent: () => void,
+  ) => Promise<SharedEditorV3Lease>;
   busy: () => boolean;
   prepare?: () => Promise<void>;
   exportProject: () => void;
