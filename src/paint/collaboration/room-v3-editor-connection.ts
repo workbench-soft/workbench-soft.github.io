@@ -11,6 +11,7 @@ export async function connectRoomV3Editor(
   options: Omit<V3SessionOptions, 'publish'> & {
     target: EventTarget;
     onError: (error: unknown) => void;
+    onLeave?: () => void | Promise<void>;
   },
 ) {
   if (options.consent !== true) throw new Error('Shared editing requires consent.');
@@ -25,16 +26,22 @@ export async function connectRoomV3Editor(
     if (stopped) throw new Error('Shared editor attachment has ended.');
     options.assertActive();
   };
-  async function leave() {
-    if (stopped) return;
-    stopped = true;
-    const closing = session?.close();
-    try {
-      lease?.detach();
-    } finally {
-      presentation?.dispose();
-      await closing;
-    }
+  let closing: Promise<void> | undefined;
+  function leave() {
+    return (closing ??= Promise.resolve().then(async () => {
+      stopped = true;
+      const cleanup = session?.close();
+      try {
+        lease?.detach();
+      } finally {
+        presentation?.dispose();
+        try {
+          await cleanup;
+        } finally {
+          await options.onLeave?.();
+        }
+      }
+    }));
   }
   const commands = createV3EditorCommands({
     session: () => session,
@@ -73,7 +80,7 @@ export async function connectRoomV3Editor(
   try {
     await session.connect();
     guard();
-    return { session, leave };
+    return { session, leave, member: () => state?.member };
   } catch (error) {
     await leave();
     throw error;
