@@ -6,10 +6,27 @@ import { parseRoomInvitation } from './room-invitation';
 import type { SharedRoomCoordinator } from './room-coordinator';
 import type { createV3RoomCoordinator } from './room-v3-coordinator';
 
-const local = new Set(['preview', 'create', 'join', 'resume', 'recover', 'forget', 'openCurrent',
-  'retryGeneration', 'recoverGenerationDraft', 'discardGenerationDraft']);
-const saved = new Set(['resume', 'recover', 'forget', 'openCurrent',
-  'retryGeneration', 'recoverGenerationDraft', 'discardGenerationDraft']);
+const local = new Set([
+  'preview',
+  'create',
+  'join',
+  'resume',
+  'recover',
+  'forget',
+  'openCurrent',
+  'retryGeneration',
+  'recoverGenerationDraft',
+  'discardGenerationDraft',
+]);
+const saved = new Set([
+  'resume',
+  'recover',
+  'forget',
+  'openCurrent',
+  'retryGeneration',
+  'recoverGenerationDraft',
+  'discardGenerationDraft',
+]);
 
 export function createMixedRoomCoordinator(
   legacy: SharedRoomCoordinator,
@@ -17,9 +34,15 @@ export function createMixedRoomCoordinator(
   createV3: boolean,
 ): SharedRoomCoordinator {
   const state = createRoomControlsState();
-  let selected = legacy.port, routing = false, disposed = false;
-  const current = () => v3.port.getSnapshot()?.mode !== 'local' ? v3.port :
-    legacy.port.getSnapshot()?.mode !== 'local' ? legacy.port : selected;
+  let selected = legacy.port,
+    routing = false,
+    disposed = false;
+  const current = () =>
+    v3.port.getSnapshot()?.mode !== 'local'
+      ? v3.port
+      : legacy.port.getSnapshot()?.mode !== 'local'
+        ? legacy.port
+        : selected;
   function sync() {
     if (disposed) return;
     const snapshot = current().getSnapshot();
@@ -33,16 +56,21 @@ export function createMixedRoomCoordinator(
       const [old, next] = await Promise.all([legacy.port.recoveries!(), v3.port.recoveries!()]);
       return [...next, ...old];
     }
-    if (local.has(name) && [legacy.port, v3.port].some((port) => {
-      const snapshot = port.getSnapshot();
-      return snapshot?.busy || snapshot?.mode !== 'local';
-    })) throw new SharedRoomFailure('operation');
+    if (
+      local.has(name) &&
+      [legacy.port, v3.port].some((port) => {
+        const snapshot = port.getSnapshot();
+        return snapshot?.busy || snapshot?.mode !== 'local';
+      })
+    )
+      throw new SharedRoomFailure('operation');
     routing = true;
     sync();
     try {
       if (name === 'create' || name === 'preview') selected = createV3 ? v3.port : legacy.port;
-      else if (name === 'join') selected = parseRoomInvitation(String(args[0])).documentVersion === 3 ? v3.port : legacy.port;
-      else if (saved.has(name)) selected = await v3.has(String(args[0])) ? v3.port : legacy.port;
+      else if (name === 'join')
+        selected = parseRoomInvitation(String(args[0])).documentVersion === 3 ? v3.port : legacy.port;
+      else if (saved.has(name)) selected = (await v3.has(String(args[0]))) ? v3.port : legacy.port;
       else selected = current();
       if (disposed) throw new SharedRoomFailure('operation');
       const action = selected[name] as ((...values: unknown[]) => Promise<unknown>) | undefined;
