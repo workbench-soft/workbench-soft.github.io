@@ -18,27 +18,49 @@ function boundedNumber(value: unknown, max: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max;
 }
 
-function density(value: unknown, length: number, max: number) {
-  return value instanceof Float64Array && value.length === length && value.every((count) => boundedNumber(count, max));
+function density(value: unknown, length: number, covered: number, tolerance: number) {
+  if (!(value instanceof Float64Array) || value.length !== length) return false;
+  let total = 0;
+  for (const count of value) {
+    if (!boundedNumber(count, covered + tolerance)) return false;
+    total += count;
+  }
+  return Math.abs(total - covered) <= tolerance;
+}
+
+function admitClipping(value: unknown, covered: number, tolerance: number) {
+  if (!plainCorrectionObject(value)) return false;
+  const { black, white, channelLow, channelHigh } = value;
+  return (
+    boundedNumber(black, covered) &&
+    boundedNumber(white, covered) &&
+    boundedNumber(channelLow, covered) &&
+    boundedNumber(channelHigh, covered) &&
+    black <= channelLow &&
+    white <= channelHigh &&
+    black + white <= covered + tolerance
+  );
 }
 
 export function admitScopeResult(source: ColorScopeInput, _view: ScopeView, value: unknown): value is ScopeResult {
+  const max = source.width * source.height;
   if (
     !plainCorrectionObject(value) ||
     !plainCorrectionObject(value.histograms) ||
     !plainCorrectionObject(value.parade) ||
-    !plainCorrectionObject(value.clipping) ||
-    !boundedNumber(value.coveredPixels, source.width * source.height)
+    !boundedNumber(value.coveredPixels, max)
   )
     return false;
-  const max = source.width * source.height;
+  const covered = value.coveredPixels;
+  // Positive weights are summed in pixel order and in bin order. Allow their accumulated rounding error.
+  const tolerance = 4 * Number.EPSILON * max * covered;
   const columns = scopeColumns * scopeBins;
   const { histograms, parade, clipping } = value;
   return (
-    ['red', 'green', 'blue', 'luma'].every((key) => density(histograms[key], scopeBins, max)) &&
-    ['red', 'green', 'blue'].every((key) => density(parade[key], columns, max)) &&
-    density(value.waveform, columns, max) &&
-    density(value.vectorscope, vectorBins * vectorBins, max) &&
-    ['black', 'white', 'channelLow', 'channelHigh'].every((key) => boundedNumber(clipping[key], max))
+    admitClipping(clipping, covered, tolerance) &&
+    ['red', 'green', 'blue', 'luma'].every((key) => density(histograms[key], scopeBins, covered, tolerance)) &&
+    ['red', 'green', 'blue'].every((key) => density(parade[key], columns, covered, tolerance)) &&
+    density(value.waveform, columns, covered, tolerance) &&
+    density(value.vectorscope, vectorBins * vectorBins, covered, tolerance)
   );
 }
