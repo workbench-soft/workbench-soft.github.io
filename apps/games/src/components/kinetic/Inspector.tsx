@@ -34,7 +34,7 @@ export class Inspector extends Component<Props> {
         </InspectorGroup>
         <InspectorGroup id="inspector-precision" title={copy.precision} {...group}>
           <div id="arrange-panel"></div>
-          <div id="part-settings-panel"></div>
+          <div id="part-settings-panel" tabIndex={-1}></div>
           <div id="precise-panel"></div>
           <div id="grid-snap-panel"></div>
         </InspectorGroup>

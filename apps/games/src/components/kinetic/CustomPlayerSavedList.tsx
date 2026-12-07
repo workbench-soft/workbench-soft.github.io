@@ -9,11 +9,11 @@ export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
   const [message, setMessage] = useState('Loading saved attempts…');
   const [busy, setBusy] = useState(true);
   const active = useRef(false);
-  async function refresh(remove?: string) {
+  async function refresh(removeId?: string) {
     setBusy(true);
     try {
       const library = await withCustomAttempts(async (store) => {
-        if (remove !== undefined) await store.remove(remove);
+        if (removeId !== undefined) await store.remove(removeId);
         return store.list();
       });
       if (!active.current) return;

@@ -52,7 +52,7 @@ export class CustomAttemptStorage {
     try {
       await done;
     } catch (error) {
-      if (full) throw Error('Saved attempt limit reached. Remove an older checkpoint first.');
+      if (full) throw Error('Saved attempt limit reached. Remove an older checkpoint first.', { cause: error });
       throw error;
     }
     return attempt;
