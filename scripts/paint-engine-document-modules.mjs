@@ -38,4 +38,8 @@ export const documentModules = [
   'tool-presentation',
   'modifier-hints',
   'property-presentation',
+  'tool-settings',
+  'tool-settings-port',
+  'recent-rows-port',
+  'upscale-feedback',
 ];

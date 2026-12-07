@@ -1,19 +1,16 @@
+// Generated from src/paint/engine/tool-settings-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { colorSetting, initialToolState, normalizeRange, rangeSettings, toggleSettings } from './tool-settings.js';
-
 export function bindToolSettings(target, refreshSize, storage) {
   const inputs = [...rangeSettings, colorSetting, ...toggleSettings];
   const state = initialToolState();
   try {
     const setting = rangeSettings.find((item) => item.id === 'brushFeather');
     state.brushFeather = String(normalizeRange(setting, storage().getItem('paint-brush-feather')));
-  } catch {
-    // Private browsing can disable storage.
-  }
+  } catch {}
   const listeners = new Set();
   const nativeStops = [];
   let reactOwned = false;
-
   function apply(id, inputValue) {
     if (!Object.hasOwn(state, id)) return;
     const setting = rangeSettings.find((item) => item.id === id);
@@ -33,13 +30,10 @@ export function bindToolSettings(target, refreshSize, storage) {
     if (id === 'brushFeather') {
       try {
         storage().setItem('paint-brush-feather', next);
-      } catch {
-        // Storage is optional.
-      }
+      } catch {}
     }
     for (const listener of listeners) listener(id, next);
   }
-
   for (const { id } of inputs) {
     const setting = rangeSettings.find((item) => item.id === id);
     const input = target.getElementById(id);
@@ -51,7 +45,6 @@ export function bindToolSettings(target, refreshSize, storage) {
     input.addEventListener('input', onInput);
     nativeStops.push(() => input.removeEventListener('input', onInput));
   }
-
   const port = {
     claimReact() {
       reactOwned = true;

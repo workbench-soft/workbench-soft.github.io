@@ -12,6 +12,10 @@ const modules = [
   'tool-presentation',
   'modifier-hints',
   'property-presentation',
+  'tool-settings',
+  'tool-settings-port',
+  'recent-rows-port',
+  'upscale-feedback',
 ];
 
 it.each(modules)('ships the canonical %s port at its standalone path', (name) => {

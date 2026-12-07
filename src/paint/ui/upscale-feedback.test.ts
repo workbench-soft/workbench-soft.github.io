@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createUpscaleFeedback } from '../../../public/paint/modules/upscale-feedback.js';
+import { createUpscaleFeedback } from '../engine/upscale-feedback.js';
 
 describe('Upscale feedback', () => {
   it('preserves stable snapshots, normalizes progress and releases subscribers', () => {

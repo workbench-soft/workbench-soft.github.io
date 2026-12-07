@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindToolSettings } from '../../../public/paint/modules/tool-settings-port.js';
-import { colorSetting, rangeSettings, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
+import { bindToolSettings } from '../engine/tool-settings-port.js';
+import { colorSetting, rangeSettings, toggleSettings } from '../engine/tool-settings.js';
 
 class Field extends EventTarget {
   value = '';
