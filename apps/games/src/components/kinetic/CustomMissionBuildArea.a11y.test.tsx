@@ -1,0 +1,63 @@
+// @vitest-environment jsdom
+import { render } from 'preact';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
+import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
+import { part } from '../../shared/machine-puzzle-builder.ts';
+
+afterEach(() => render(null, document.body));
+
+describe('Accessible construction boundaries', () => {
+  it('enables labelled author fields and reports an out-of-area reference', async () => {
+    render(
+      <CustomMissionDraftPanel
+        design={{ parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] }}
+        initial={{
+          title: 'Catch',
+          description: 'Catch the ball.',
+          hint: '',
+          targetId: 'ball',
+          lockedIds: [],
+          x: 480,
+          y: 270,
+        }}
+        onClose={() => undefined}
+      />,
+      document.body,
+    );
+    const fieldset = [...document.querySelectorAll('fieldset')].find(
+      (item) => item.querySelector('legend')?.textContent === 'Construction area',
+    );
+    fieldset?.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
+    await vi.waitFor(() => expect(document.querySelector('input[name="build-minX"]')).not.toBeNull());
+    await expect(document.body).toBeAccessible();
+    const min = document.querySelector<HTMLInputElement>('input[name="build-minX"]')!;
+    min.value = '481';
+    min.dispatchEvent(new Event('input', { bubbles: true }));
+    await vi.waitFor(() => expect(min.value).toBe('481'));
+    const validate = [...document.querySelectorAll('button')].find((item) =>
+      item.textContent?.includes('Validate reference locally'),
+    );
+    validate?.click();
+    await vi.waitFor(() => expect(document.body.textContent).toContain('inside the construction area'));
+    await expect(document.body).toBeAccessible();
+  });
+
+  it('shows the rectangle and clamps initial player placement to its inclusive limits', async () => {
+    const challenge = {
+      ...customAttemptFixture(),
+      buildArea: { minX: 480, minY: 300, maxX: 500, maxY: 320 },
+    };
+    render(<CustomPlayerPanel challenge={challenge} onClose={() => undefined} />, document.body);
+    const inputs = [...document.querySelectorAll<HTMLInputElement>('input[type="number"]')];
+    expect(inputs[0].min).toBe('480');
+    expect(inputs[0].max).toBe('500');
+    expect(inputs[1].min).toBe('300');
+    expect(inputs[1].max).toBe('320');
+    expect(inputs[1].value).toBe('300');
+    expect(document.body.textContent).toContain('Construction area for part centres');
+    expect(document.querySelector('svg rect[width="20"][height="20"]')).not.toBeNull();
+    await expect(document.body).toBeAccessible();
+  });
+});

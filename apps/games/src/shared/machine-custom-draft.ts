@@ -4,10 +4,12 @@ import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { missionIssue } from './machine-mission-validation.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
+import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
 import type { Inventory } from './machine-level-types.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 
 export type CustomDraftOptions = {
+  buildArea?: CustomBuildArea;
   sourceRevisionId?: string;
   maxTicks?: number;
   title: string;
@@ -21,6 +23,7 @@ export type CustomDraftOptions = {
 export type PrivateMissionDraft = Authored & {
   schemaVersion: 1;
   visibility: 'private';
+  buildArea?: CustomBuildArea;
   sourceRevisionId?: string;
   maxTicks?: number;
 };
@@ -39,6 +42,7 @@ export function customMissionText(value: string, limit: number, required = true)
 // Never mutate a live room or infer a published mission identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
   const maxTicks = customTickLimit(options.maxTicks);
+  const buildArea = customBuildArea(options.buildArea);
   if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
     throw Error('Invalid source revision attribution.');
   if (!isBlueprint(design) || design.links.length)
@@ -68,9 +72,11 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     }
   }
   if (!solution.length) throw Error('Leave at least one part for the player to place.');
+  requireCustomBuildPositions(buildArea, solution);
   const draft: PrivateMissionDraft = {
     schemaVersion: 1,
     visibility: 'private',
+    ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks } : {}),
     ...(options.sourceRevisionId ? { sourceRevisionId: options.sourceRevisionId } : {}),
     level: {

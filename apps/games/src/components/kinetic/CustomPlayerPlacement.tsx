@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
-import { PARTS, WORLD, type Kind, type Part } from '../../shared/machine.ts';
+import { FULL_BUILD_AREA } from '../../shared/machine-custom-build-area.ts';
+import { PARTS, type Kind, type Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 
 type Props = {
@@ -20,8 +21,9 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
     editing?.kind ?? available.find((item) => item.remaining > 0)?.kind ?? '',
   );
   const goal = challenge.level.goals[0];
-  const [x, setX] = useState(editing?.x ?? goal.x);
-  const [y, setY] = useState(editing?.y ?? goal.y);
+  const { minX, minY, maxX, maxY } = challenge.buildArea ?? FULL_BUILD_AREA;
+  const [x, setX] = useState(editing?.x ?? Math.min(maxX, Math.max(minX, goal.x)));
+  const [y, setY] = useState(editing?.y ?? Math.min(maxY, Math.max(minY, goal.y)));
   const [angle, setAngle] = useState(((editing?.a ?? 0) * 180) / Math.PI);
   const permitted = available.some((item) => item.kind === kind && item.remaining > 0);
   return (
@@ -49,8 +51,8 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
         <input
           type="number"
           required
-          min={-WORLD}
-          max={WORLD}
+          min={minX}
+          max={maxX}
           step="any"
           value={Number.isFinite(x) ? x : ''}
           onInput={(event) => setX(event.currentTarget.valueAsNumber)}
@@ -61,8 +63,8 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
         <input
           type="number"
           required
-          min={-WORLD}
-          max={WORLD}
+          min={minY}
+          max={maxY}
           step="any"
           value={Number.isFinite(y) ? y : ''}
           onInput={(event) => setY(event.currentTarget.valueAsNumber)}
