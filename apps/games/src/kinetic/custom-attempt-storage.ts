@@ -17,7 +17,10 @@ export async function openCustomAttempts(factory: IDBFactory = indexedDB, kind: 
 }
 
 export class CustomAttemptStorage {
-  constructor(private readonly db: IDBDatabase, private readonly kind: AttemptStoreKind = 'checkpoint') {}
+  constructor(
+    private readonly db: IDBDatabase,
+    private readonly kind: AttemptStoreKind = 'checkpoint',
+  ) {}
 
   async list() {
     const values: unknown[] = await result(this.db.transaction(STORE).objectStore(STORE).getAll());
