@@ -26,8 +26,8 @@ describe('Paint canonical local repair helpers', () => {
     const before = known.slice();
     fillHarmonic(w, h, known, values);
     expect(known).toEqual(before);
-    expect([...values.slice(0, 4)]).toEqual([10, 20, 30, 255]);
-    expect([...values.slice(-4)]).toEqual([90, 100, 110, 255]);
+    expect(values.slice(0, 4)).toEqual(new Float32Array([10, 20, 30, 255]));
+    expect(values.slice(-4)).toEqual(new Float32Array([90, 100, 110, 255]));
     for (let i = 0; i < values.length; i += 4) {
       expect(values[i]).toBeGreaterThanOrEqual(10);
       expect(values[i]).toBeLessThanOrEqual(90);
