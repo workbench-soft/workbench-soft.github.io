@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render } from 'preact';
+import { h, render } from 'preact';
 import { PartTile } from '../components/kinetic/PartTile.tsx';
 import { PartLibraryInfo } from '../components/kinetic/PartLibraryInfo.tsx';
 import { beginPartDrag } from './library-drop.ts';
@@ -77,15 +77,10 @@ describe('Part library accessible native controls', () => {
 
   it('is accessible', async () => {
     document.body.append(root);
-    render(<PartTile
-      row={row}
-      canEdit={true}
-      visible={true}
-      selected={false}
-      favorite={false}
-      onSelect={() => {}}
-      onFavorite={() => {}}
-    />, root);
+    render(h(PartTile, {
+      row, canEdit: true, visible: true, selected: false, favorite: false,
+      onSelect: () => {}, onFavorite: () => {},
+    }), root);
     await expect(document.body).toBeAccessible();
   });
 });
