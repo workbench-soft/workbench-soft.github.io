@@ -1,0 +1,25 @@
+name: Paint v3 branch verification
+on:
+  push:
+    branches: [paint/p25-versioned-room-corrections]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - name: Focused collaboration tests
+        run: mise x -- pnpm exec vitest run src/paint/collaboration/document-v3 src/paint/collaboration/document-v2-read src/paint/collaboration/shared-correction
+      - name: Strict types
+        run: mise x -- pnpm exec astro check
+      - name: Check changed files
+        if: always()
+        run: |
+          mise x -- pnpm exec oxlint --deny-warnings src/paint/collaboration/document-v3* src/paint/collaboration/document-v2-read.ts
+          mise x -- pnpm exec oxfmt src/paint/collaboration/document-v3* src/paint/collaboration/document-v2-read.ts apps/paint/worker/schema-v3.ts
+          git diff --exit-code
