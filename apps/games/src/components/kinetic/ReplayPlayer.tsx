@@ -10,7 +10,7 @@ export function ReplayPlayer({ document: replay, index }: { document: ReplayDocu
   const { canvas, player, view, error } = useReplayPlayer(replay, index);
   const [selected, setSelected] = useState(0);
   return (
-    <section class="replay-player" aria-label="Read-only replay preview">
+    <section lang="en" class="replay-player" aria-label="Read-only replay preview">
       {error && <p role="alert">{error}</p>}
       <canvas
         id="replay-canvas"
