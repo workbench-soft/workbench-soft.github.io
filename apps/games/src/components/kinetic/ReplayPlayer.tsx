@@ -42,7 +42,13 @@ export function ReplayPlayer({
         </button>
       </div>
       <p id="replay-canvas-help">{copy.help}</p>
-      <ReplayControls player={player} tick={view.tick} playing={view.playing} end={replay.checkpoint.tick} locale={copy.lang} />
+      <ReplayControls
+        player={player}
+        tick={view.tick}
+        playing={view.playing}
+        end={replay.checkpoint.tick}
+        locale={copy.lang}
+      />
       <ReplayPartReadout
         document={replay}
         index={index}
