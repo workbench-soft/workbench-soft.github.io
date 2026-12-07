@@ -42,7 +42,10 @@ options are available only in 3D and are translated into English and Russian.
 They work through the native menu with keyboard, touch or mouse, even when
 canvas shortcuts are disabled. Each step stops camera inertia, keeps the
 current zoom and never edits the mechanism. The camera preference is saved
-locally, including changes made through the menu.
+locally, including changes made through the menu. Older saved angles outside
+normal orbit limits are safely brought back within the same limits used by
+pointer gestures and menu actions. Zoom and the view centre are retained;
+clicking and dragging still map to the editable plane.
 
 ### Keyboard camera movement
 

@@ -1,3 +1,4 @@
+import { clampPitch, clampYaw } from './camera.ts';
 import { MAX_VIEW_SCALE, MIN_VIEW_SCALE } from './viewport-fit.ts';
 
 export type SavedView = {
@@ -37,7 +38,8 @@ export function decodeView(raw: string | null): SavedView | undefined {
       Math.abs(value.pitch) > Math.PI / 2
     )
       return;
-    return value;
+    // Earlier clients accepted angles that could make pointer unprojection singular.
+    return { ...value, yaw: clampYaw(value.yaw), pitch: clampPitch(value.pitch) };
   } catch {
     return;
   }
@@ -49,8 +51,8 @@ export function captureView(view: View): SavedView {
     x: (view.width / 2 - view.ox) / view.scale,
     y: (view.height / 2 - view.oy) / view.scale,
     scale: view.scale,
-    yaw: view.yaw % (Math.PI * 2),
-    pitch: view.pitch,
+    yaw: clampYaw(view.yaw),
+    pitch: clampPitch(view.pitch),
     orbit: view.orbit,
   };
 }
@@ -60,8 +62,8 @@ export function applyView(view: View, saved: SavedView) {
     ox: view.width / 2 - saved.x * saved.scale,
     oy: view.height / 2 - saved.y * saved.scale,
     scale: saved.scale,
-    yaw: saved.yaw,
-    pitch: saved.pitch,
+    yaw: clampYaw(saved.yaw),
+    pitch: clampPitch(saved.pitch),
     orbit: saved.orbit,
   });
 }

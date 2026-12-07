@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: keep restored 3D camera angles within the interactive orbit limits
+  so older preferences cannot break pointer hit testing.
+
 - Kinetic: show the restored simulation phase for read-only observers instead
   of a stale saving indicator, without granting any run controls.
 
