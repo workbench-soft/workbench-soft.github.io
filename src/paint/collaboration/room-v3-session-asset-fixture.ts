@@ -1,11 +1,7 @@
 import { roomAssetIdentity } from './room-asset-identity';
 import type { roomV3Fixture } from './room-v3-fixture';
 
-export async function v3FixtureAsset(
-  f: Awaited<ReturnType<typeof roomV3Fixture>>,
-  path: string,
-  init?: RequestInit,
-) {
+export async function v3FixtureAsset(f: Awaited<ReturnType<typeof roomV3Fixture>>, path: string, init?: RequestInit) {
   const digest = path.split('/').at(-1)!;
   const width = digest === f.digest ? 4 : 2,
     height = 2;
