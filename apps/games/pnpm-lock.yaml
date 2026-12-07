@@ -67,8 +67,8 @@ importers:
         specifier: 0.187.0
         version: 0.187.0
       '@workbench-soft/accessibility-checks':
-        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz
-        version: file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz(supports-color@10.2.2)
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz(supports-color@10.2.2)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1753,9 +1753,9 @@ packages:
       '@ionic/core':
         optional: true
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz':
-    resolution: {integrity: sha512-kv2YZ9n8HJoUeS6s19HtlUhwv6tqorMEcMskeJOcO6lCy5hruCeLnBCtKJ6RrZU5g7ydJ9v5GTrbrC7J6P2cAw==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz}
-    version: 0.2.0
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz':
+    resolution: {integrity: sha512-oA+b8yAp6ad6/1LMk9mnIy9SfDjzTARHLOS0EsdS7qQ0HIhmwRxTO4Ckn/HSGRwH8zMpe8PY1Ka9lxh11T3kxA==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz}
+    version: 0.2.1
     hasBin: true
 
   '@xmldom/xmldom@0.9.12':
@@ -4930,7 +4930,7 @@ snapshots:
     optionalDependencies:
       '@capacitor/core': 8.6.3
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz(supports-color@10.2.2)':
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.16.0(supports-color@10.2.2)

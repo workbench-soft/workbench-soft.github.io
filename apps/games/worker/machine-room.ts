@@ -12,6 +12,7 @@ import { roomCommand } from './machine-room-command.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
+import { reconcileRecoveredPeers } from './machine-room-rehydrate.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   private readonly session: MachineRoomSession;
@@ -29,6 +30,7 @@ export class MachineRoom extends DurableObject<Env> {
     void ctx.blockConcurrencyWhile(async () => {
       await this.session.load();
       this.peers.prune(await this.members.roster());
+      reconcileRecoveredPeers(this.session, this.peers);
       this.inspection.restore(this.peers);
     });
   }

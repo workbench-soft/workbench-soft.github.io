@@ -39,7 +39,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz",
     "astro": "^7.4.13",
     "axe-core": "4.13.0",
     "fake-indexeddb": "6.2.8",
