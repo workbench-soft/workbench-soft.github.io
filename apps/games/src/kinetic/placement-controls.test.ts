@@ -7,7 +7,10 @@ import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
 
 const root = document.createElement('div');
-afterEach(() => { render(null, root); root.remove(); });
+afterEach(() => {
+  render(null, root);
+  root.remove();
+});
 
 describe('Native placement controls and error descriptions', () => {
   it('keeps a distinct connection restriction visible alongside an unfinished angle', () => {
@@ -69,11 +72,16 @@ describe('Native placement controls and error descriptions', () => {
     state.ghost = { x: 100, y: 200 };
     setPlacementAngle(state, '-');
     document.body.append(root);
-    render(h(PlacementPanel, {
-      model: placementModel(state),
-      onAngle: () => {}, onRotate: () => {},
-      onPlace: () => {}, onCancel: () => {},
-    }), root);
+    render(
+      h(PlacementPanel, {
+        model: placementModel(state),
+        onAngle: () => {},
+        onRotate: () => {},
+        onPlace: () => {},
+        onCancel: () => {},
+      }),
+      root,
+    );
     await expect(document.body).toBeAccessible();
   });
 });

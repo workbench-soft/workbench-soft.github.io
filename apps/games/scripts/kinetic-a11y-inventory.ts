@@ -14,7 +14,9 @@ function normalize(file: string) {
   return trimmed.startsWith('/') ? relative(process.cwd(), resolve(trimmed)).replace(/\\/g, '/') : trimmed;
 }
 function paths(input: string) {
-  return new Set([...input.matchAll(authored)].map((match) => normalize(match[0])).filter((path) => path.startsWith(prefix)));
+  return new Set(
+    [...input.matchAll(authored)].map((match) => normalize(match[0])).filter((path) => path.startsWith(prefix)),
+  );
 }
 const expected = paths(runner);
 const found = paths(codemod);

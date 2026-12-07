@@ -13,7 +13,10 @@ vi.mock('./library-drop.ts', () => ({ beginPartDrag: vi.fn<typeof beginPartDrag>
 vi.mock('./panel-ui.ts', () => ({ closeCompactPanels: vi.fn<typeof closeCompactPanels>() }));
 const row = libraryRows([], -1).find((item) => item.kind === 'ball')!;
 const root = document.createElement('div');
-afterEach(() => { render(null, root); root.remove(); });
+afterEach(() => {
+  render(null, root);
+  root.remove();
+});
 
 describe('Part library accessible native controls', () => {
   it('keeps disabled or hidden parts inspectable without allowing stale click or drag callbacks to place them', () => {
@@ -77,10 +80,18 @@ describe('Part library accessible native controls', () => {
 
   it('is accessible', async () => {
     document.body.append(root);
-    render(h(PartTile, {
-      row, canEdit: true, visible: true, selected: false, favorite: false,
-      onSelect: () => {}, onFavorite: () => {},
-    }), root);
+    render(
+      h(PartTile, {
+        row,
+        canEdit: true,
+        visible: true,
+        selected: false,
+        favorite: false,
+        onSelect: () => {},
+        onFavorite: () => {},
+      }),
+      root,
+    );
     await expect(document.body).toBeAccessible();
   });
 });
