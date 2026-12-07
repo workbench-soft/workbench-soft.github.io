@@ -1,0 +1,31 @@
+name: Kinetic interaction sample inspection
+on:
+  push:
+    branches: ['kinetic/a11y-v020-samples-20261207']
+permissions:
+  contents: read
+concurrency:
+  group: kinetic-a11y-samples
+  cancel-in-progress: true
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v2
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Evaluate interaction-contract diagnostics
+        shell: bash
+        run: |
+          for suite in src/kinetic/part-library.a11y.test.tsx src/kinetic/library-filters.a11y.test.tsx src/kinetic/placement-controls.test.ts src/kinetic/library-controls.test.ts; do
+            echo "CHECKING:$suite"
+            timeout 100s mise x -- pnpm exec wbs-a11y check dom "$suite" || test "$?" -eq 1
+          done
