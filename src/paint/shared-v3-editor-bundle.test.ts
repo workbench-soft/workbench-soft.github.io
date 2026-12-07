@@ -13,7 +13,7 @@ it('ships the exact optional v3 editor module outside local editor startup', asy
     'src/paint/engine/shared-editor-attachment-v3.ts',
     'src/paint/engine/shared-v3-correction-metadata.ts',
     'src/paint/engine/shared-editor-surface-v3.ts',
-    'src/paint/editor/color-correction-shared-composition.ts',
+    'src/paint/engine/color-correction-shared-composition.ts',
   ]) {
     expect(v3.inputs).toContain(path);
     expect(editor.inputs).not.toContain(path);
