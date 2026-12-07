@@ -11,19 +11,27 @@ interface Release {
   assets: { name: string; url: string }[];
 }
 
-const api = (path: string, token: string, accept = 'application/vnd.github+json') =>
+const RELEASE_TIMEOUT_MS = 15_000;
+
+const api = (path: string, token: string, options: { accept?: string; signal?: AbortSignal } = {}) =>
   fetch(`https://api.github.com${path}`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: accept, 'User-Agent': 'workbench-private' },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: options.accept ?? 'application/vnd.github+json',
+      'User-Agent': 'workbench-private',
+    },
     redirect: 'manual',
+    signal: options.signal,
   });
 
 /** The newest release of the app, or the newest whose tag starts with its prefix. */
 async function newest(app: PrivateApp, token: string): Promise<Release | null> {
+  const options = { signal: AbortSignal.timeout(RELEASE_TIMEOUT_MS) };
   if (!app.tagPrefix) {
-    const response = await api(`/repos/${app.repo}/releases/latest`, token);
+    const response = await api(`/repos/${app.repo}/releases/latest`, token, options);
     return response.ok ? ((await response.json()) as Release) : null;
   }
-  const response = await api(`/repos/${app.repo}/releases?per_page=50`, token);
+  const response = await api(`/repos/${app.repo}/releases?per_page=50`, token, options);
   if (!response.ok) return null;
   const all = (await response.json()) as Release[];
   return all.find((r) => !r.draft && r.tag_name.startsWith(app.tagPrefix!)) ?? null;
@@ -64,7 +72,7 @@ async function stream(app: PrivateApp, token: string): Promise<Response | Downlo
   if (!release) return 'unavailable';
   const file = pick(app, release);
   if (!file) return 'missing-asset';
-  let response = await api(file.path, token, file.accept);
+  let response = await api(file.path, token, { accept: file.accept });
   const location = response.headers.get('Location');
   if (location) response = await fetch(location);
   if (!response.ok || !response.body) return 'unavailable';
