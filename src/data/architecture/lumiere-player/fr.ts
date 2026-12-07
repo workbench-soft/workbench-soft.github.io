@@ -156,6 +156,10 @@ const arch: Arch = {
       'CrumbTrail.kt sur Android et crumbs.ts sur webOS choisissent les éléments du fil à montrer : chacun jusqu’à 4, sinon le premier, des points de suspension et les deux derniers. Chaque écran garde la ligne à mettre au focus quand il remonte d’un niveau.',
     'Lumiere as the default player':
       'Sur Android, OpenActivity reçoit chaque fichier vidéo ou audio et passe le droit de lecture au lecteur. Sur ordinateur, l’installateur enregistre les types, puis la page prend le fichier une fois via /luna/opened et le lit depuis son dossier.',
+    'Four home destinations and a content filter':
+      'La destination et le filtre de média sont des états indépendants. Le parcours des dossiers conserve les fichiers correspondants et leurs parents ; le filtre limite aussi Tout lire et la lecture aléatoire.',
+    'Headset seeking':
+      'La règle de déplacement transforme les commandes reçues en pas courts ou accélérés, arrête la répétition au relâchement et enregistre le pas fixe.',
   },
 };
 

@@ -835,6 +835,18 @@ const nb: Catalog = {
             ['Reklame', 'Spillene er gratis, med et banner på sidene, i lobbyen og på resultatene.'],
             ['Apper for Android og iOS', 'De samme spillene som en installert app.'],
             ['Festpreg', 'Festglød om kvelden, eller godtepastell i lys modus, med en farge for hvert spill.'],
+            [
+              'Valg ved første oppstart i Kinetic',
+              'Start med veiledet øving, kampanje, et tomt verksted eller et redigerbart eksempel. Hjelp åpner valget igjen; prosjekt- og invitasjonslenker åpnes direkte.',
+            ],
+            [
+              'Lydmikser i Kinetic',
+              'Juster hovedvolum, effekter og musikk separat, med en stille forhåndsvisning og nytt lydforsøk. Lyden starter dempet, venter på en handling og er lokal for hver spiller.',
+            ],
+            [
+              'Friksjonskoblinger i Kinetic',
+              'Lette og tunge passive koblinger begrenser dreiemomentet for hver rem. Ved overbelastning slurer de; ved frakobling fortsetter den drevne delen av treghet. Grensen kan justeres i frie verksteder.',
+            ],
           ],
         },
       ],
@@ -1874,6 +1886,14 @@ const nb: Catalog = {
             [
               'Lumiere som standardspiller',
               'Velg Lumiere én gang under «Åpne med», så spilles en film eller en sang fra en filbehandler, Nedlastinger, en chat eller Utforsker med en gang i Lumiere, uten at biblioteket skannes. På telefonen, Google TV, Windows og Mac. LG-TV-en gir ingen app filtyper.',
+            ],
+            [
+              'Fire hovedvisninger og innholdsfilter',
+              'Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig.',
+            ],
+            [
+              'Spoling med hodesett',
+              'Neste og Forrige via Bluetooth spoler gjeldende medium. Auto bruker fem sekunder per trykk og øker holdte kommandoer til trinn på opptil 120 sekunder; faste trinn kan velges. Utstyret må levere kommandoen.',
             ],
           ],
         },

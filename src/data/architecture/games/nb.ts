@@ -93,6 +93,12 @@ const arch: Arch = {
       'Capacitor pakker de bygde sidene inn i native apper som laster dem fra lokale filer. Appene åpner forbindelsene sine mot spillenes Worker.',
     'Party look':
       'Felles CSS setter nattlig glød, lyse pasteller og en farge per spill. Bevegelsen stopper med innstillingen for redusert bevegelse.',
+    'Kinetic first-run choices':
+      'Oppstartsvalget åpner øving, kampanje eller et privat redigerbart verksted. Direkte lenker hopper over valget; mislykket opprettelse bevarer forrige design.',
+    'Kinetic sound mixer':
+      'Den lokale lydtilstanden skiller hovedvolum, effekter og musikk. Pause, tilbakestilling, frakobling og overgang til bakgrunnen frigjør aktive lyder.',
+    'Kinetic friction clutches':
+      'Fysikkmotoren begrenser overført dreiemoment per rem ved koblingsakselen. Overbelastning tillater sluring, og frakobling fjerner koblingen.',
   },
 };
 
