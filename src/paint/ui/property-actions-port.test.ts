@@ -1,6 +1,6 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { createPropertyActions, propertyActionIds } from '../../../public/paint/modules/property-actions-port.js';
+import { createPropertyActions, propertyActionIds } from '../engine/property-actions-port.js';
 
 describe('Paint property actions', () => {
   it('updates only the affected button and keeps native command fallback', () => {
@@ -11,6 +11,7 @@ describe('Paint property actions', () => {
           textContent: id,
           disabled: false,
           hidden: false,
+          title: '',
           onclick: vi.fn(),
           getAttribute: () => null,
           hasAttribute: () => false,

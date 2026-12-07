@@ -48,4 +48,9 @@ export const documentModules = [
   'layer-controls-port',
   'viewport-command-port',
   'tool-palette-port',
+  'advanced-field-schema',
+  'advanced-settings-port',
+  'property-button-schema',
+  'property-actions-port',
+  'native-property-presentation',
 ];

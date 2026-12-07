@@ -1,4 +1,4 @@
-// Native rendering is isolated from the drawing engine until the full React panel owns this view.
+// Generated from src/paint/engine/native-property-presentation.ts. Do not edit directly.
 export function renderNativePropertyPresentation(target, state, previous) {
   const $ = (id) => target.getElementById(id);
   if (state.name !== previous.name) $('toolName').textContent = state.name;
