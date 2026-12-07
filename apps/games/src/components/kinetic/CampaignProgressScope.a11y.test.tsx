@@ -33,3 +33,30 @@ describe('Workshop progress view', () => {
     expect(select().value).toBe('device');
   });
 });
+
+it('keeps the verified profile scope separate from local and workshop completions', async () => {
+  const onProfile = vi.fn<() => void>();
+  const onChange = vi.fn<(shared: boolean) => void>();
+  const profile = {
+    profileId: 'a'.repeat(32),
+    credits: { schemaVersion: 1 as const, catalogVersion: 1 as const, completed: [3] },
+  };
+  render(
+    <CampaignProgressScope
+      shared={false}
+      history={{ completed: [4], stale: false }}
+      connected
+      profile={profile}
+      profileSelected
+      onProfile={onProfile}
+      onChange={onChange}
+    />,
+    document.body,
+  );
+  expect(select().value).toBe('profile');
+  expect(document.querySelector('output')?.textContent).toContain('Verified profile completions only');
+  select().dispatchEvent(new Event('change', { bubbles: true }));
+  expect(onProfile).toHaveBeenCalledOnce();
+  expect(onChange).not.toHaveBeenCalled();
+  await expect(document.body).toBeAccessible();
+});

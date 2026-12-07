@@ -159,7 +159,7 @@ unrecoverable. Codes belong in request bodies, not links or backups.
 
 These are backend guest-profile identity endpoints, not signed-in accounts.
 The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
-abuse controls and the recovery interface are ready.
+abuse controls and recovery acceptance are ready.
 An explicit room-to-profile link requires both same-origin authenticated
 sessions. A room participant can link to only one profile; a conflicting
 link is refused. The room commits the earned-credit ledger and its delivery
@@ -170,7 +170,14 @@ idempotently, including delivery for disconnected players. Acknowledging an
 older snapshot cannot discard credit earned during the request. The room
 does not wait for remote delivery before committing a victory.
 
-Account-provider integration, accessible transfer UI, abuse limits,
+The campaign map includes a guest profile panel and a separate verified-profile
+progress filter. Create or transfer a guest profile, explicitly link the current
+workshop, refresh delivered achievements, revoke other devices, and confirm
+sign-out. Codes stay in memory and request bodies, never in local backups.
+Profile results are not copied into the device ledger or shared workshop history.
+An unavailable profile clears its displayed results until refreshed.
+
+Account-provider integration, abuse limits,
 unlink/deletion controls and cross-device acceptance remain open. Offline data
 and arbitrary browser credit writes are never trusted as
 verified results. The storage tests do not establish signed-in synchronization.

@@ -10,6 +10,7 @@ export type CampaignBrowserProps = {
   completed: number[];
   roomHistory?: RoomCampaignHistory;
   roomConnected?: boolean;
+  profileEligible?: boolean;
   records: CampaignRecord[];
   projects: RecentProject[];
   status: string;

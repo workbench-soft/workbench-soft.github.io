@@ -1,5 +1,11 @@
 import { membershipOrigin } from './machine-member-cookie.ts';
-import { newProfileId, parseProfileCredential, profileCookie, PROFILE_COOKIE, PROFILE_PATH } from './machine-profile-credential.ts';
+import {
+  newProfileId,
+  parseProfileCredential,
+  profileCookie,
+  PROFILE_COOKIE,
+  PROFILE_PATH,
+} from './machine-profile-credential.ts';
 import { readPrivateBody } from './machine-private-body.ts';
 import { signedOut } from './machine-profile-http.ts';
 
@@ -25,6 +31,12 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
       profileId = code.profileId;
       body = JSON.stringify({ secret: code.token });
     }
+  }
+  if (action === 'read' && cookie === undefined) return Response.json({ profileId: null }, { headers });
+  if (action === 'transfer' || action === 'sign-out' || action === 'revoke-others') {
+    const { expectedProfileId } = await readPrivateBody(request);
+    if (expectedProfileId !== undefined && expectedProfileId !== cookie?.profileId)
+      return new Response('Profile session changed; refresh before continuing', { status: 409, headers });
   }
   if (!profileId)
     return action === 'sign-out' ? signedOut() : new Response('Profile access denied', { status: 403, headers });
