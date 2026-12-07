@@ -55,3 +55,17 @@ operations or treat a connection as a durable ACK.
 - **Docs** record the new browser acceptance coverage in the Paint feature guide.
 - **Limits** local browser service tests MUST not be described as a physical
   device or public production acceptance run.
+
+### 2026-12-08 Derive the exact concurrent-stroke expectation before reconnect
+
+- **Why** a locally saved owner can still be waiting for the editor's remote
+  raster update. Capturing the owner's first post-reconnect digest can pin
+  a stale expected image and report a false timeout after real convergence.
+- **Changes** capture baseline and both independently edited rasters before
+  reconnect, require nonempty disjoint pixel changes, construct their exact
+  combined RGBA image, and require both durable clients to match its SHA-256.
+  Missing or overlapping edits MUST fail, not be accepted merely because the
+  two peers eventually show the same image. Preserve the outbox assertion
+  and the existing timeout.
+- **Limits** this fixes the test's expectation race, not proof that the
+  underlying synchronization is correct. The real service run remains required.
