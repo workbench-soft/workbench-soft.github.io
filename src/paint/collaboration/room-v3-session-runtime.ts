@@ -64,10 +64,10 @@ export function createV3SessionRuntime(
       fail(cause);
       throw cause;
     } finally {
-      busy = false;
       if (!owner.signal.aborted) {
         try { await queue(flags); } catch (cause) { fail(cause); }
       }
+      busy = false;
       emit();
     }
   }
