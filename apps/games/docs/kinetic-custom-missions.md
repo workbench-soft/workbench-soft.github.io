@@ -149,4 +149,17 @@ fragment, is removed from the address bar, and is sent only in a same-origin
 POST without profile cookies. The page has no index or referrer metadata
 exposing the capability. Keep the original link for later visits. Production
 sharing remains disabled until release gates pass. Viewer and editor share
-modes, revision discovery, remix attribution and moderation remain pending.
+modes, remix attribution and moderation remain pending.
+
+### Your verified private missions
+
+When private publication is enabled, open **Your verified private missions** in
+Campaign → Custom and choose **Load saved revisions**. The library shows up to
+32 authenticated-owner revisions, newest first, by title and a short immutable
+revision ID, with description and part budget. Select one to download its
+solution-free challenge or manage its player link without entering an ID. Refresh
+to discover newly saved revisions. Listing uses a bounded same-origin
+`custom-list` POST containing only the expected profile ID, and the server
+revalidates the stored revision digest before returning summaries. The list
+contains no reference solution, hint, access code or token hash. It remains
+private and inaccessible when the release gates are disabled.

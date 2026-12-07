@@ -5,6 +5,11 @@ import { validCustomRevisionId, validCustomShareCode } from './custom-share-addr
 
 const ROOT = '/games/profile/kinetic/';
 
+function ownerBody(profileId: string, revisionId: string) {
+  if (!validCustomRevisionId(revisionId)) throw Error('Enter a verified mission revision ID.');
+  return { expectedProfileId: profileId, revisionId };
+}
+
 export function customShareClient(request = fetch) {
   async function post(action: string, body: object, signal: AbortSignal, guest = false) {
     const response = await request(ROOT + action, {
@@ -22,10 +27,6 @@ export function customShareClient(request = fetch) {
     if (response.status === 429) throw Error('Mission service busy. Try again shortly.');
     if (!response.ok) throw Error('Mission service unavailable. Try again.');
     return response;
-  }
-  function ownerBody(profileId: string, revisionId: string) {
-    if (!validCustomRevisionId(revisionId)) throw Error('Enter a verified mission revision ID.');
-    return { expectedProfileId: profileId, revisionId };
   }
   return {
     async issue(profileId: string, revisionId: string, signal: AbortSignal) {
