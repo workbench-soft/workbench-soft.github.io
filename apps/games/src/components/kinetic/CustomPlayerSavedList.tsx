@@ -41,6 +41,9 @@ export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
   return (
     <section aria-label="Saved custom attempts">
       <h4>Saved attempts on this device</h4>
+      <button type="button" disabled={busy || disabled} onClick={() => void refresh()}>
+        Refresh saved attempts
+      </button>
       <output aria-live="polite">{message}</output>
       {attempts.length > 0 && (
         <ul>
