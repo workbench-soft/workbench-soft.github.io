@@ -28,9 +28,10 @@ A V3 generation event identifies its document version. Existing V2
 sessions reject cross-version messages. An old V3 client stops editing
 instead of applying newer-epoch updates over the old Yjs document or
 clearing its saved history and drafts. The old local checkpoint remains
-available for recovery. New-epoch membership handoff, client checkpoint
-creation, durable replacement requests, retained-copy UI and resize/
-restore admission are subsequent integration requirements. Do not enable
+available for recovery. The [durable client checkpoint](paint-shared-generation-client.md) implements
+checkpoint preparation, exact receipt replay and guarded epoch handoff.
+Public controls, retained-copy UI and resize/restore admission remain
+subsequent integration requirements. Do not enable
 the generation binding in production until those paths pass acceptance.
 
 Real Worker tests cover author/recipe/mask/pixel changes, stale revision,

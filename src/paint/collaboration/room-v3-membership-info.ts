@@ -14,7 +14,10 @@ export function readV3MembershipInfo(value: unknown, record: V3Membership) {
   )
     throw new SharedRoomFailure('access');
   if (
-    input.epoch !== record.epoch ||
+    !Number.isSafeInteger(input.epoch) ||
+    (input.epoch as number) < record.epoch ||
+    (!!record.initialization && input.epoch !== record.epoch) ||
+    (input.epoch !== record.epoch && record.initialized && (input.revision as number) <= record.revision) ||
     !Number.isSafeInteger(input.revision) ||
     (input.revision as number) < record.revision ||
     typeof input.initialized !== 'boolean' ||
@@ -26,6 +29,7 @@ export function readV3MembershipInfo(value: unknown, record: V3Membership) {
     ...record,
     member,
     name: serverName(input.name),
+    epoch: input.epoch as number,
     revision: input.revision as number,
     initialized: input.initialized,
     updatedAt: Date.now(),
@@ -38,7 +42,9 @@ export function requireV3Membership(record: V3Membership, origin: string) {
     !roomUuid.test(record.id) ||
     !/^[a-f0-9]{32}$/.test(record.room) ||
     !/^[a-f0-9]{64}$/.test(record.token) ||
-    record.epoch !== 1 ||
+    !Number.isSafeInteger(record.epoch) ||
+    record.epoch < 1 ||
+    (!!record.initialization && record.epoch !== 1) ||
     !Number.isSafeInteger(record.revision) ||
     record.revision < 0 ||
     typeof record.initialized !== 'boolean' ||
