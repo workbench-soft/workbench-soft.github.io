@@ -21,7 +21,11 @@ export function ReplayPlayer({
   const [selected, setSelected] = useState(0);
   return (
     <section lang={copy.lang} class="replay-player" aria-label={copy.preview}>
-      {error && <p role="alert" lang="en">{error}</p>}
+      {error && (
+        <p role="alert" lang="en">
+          {error}
+        </p>
+      )}
       <canvas
         id="replay-canvas"
         ref={canvas}
