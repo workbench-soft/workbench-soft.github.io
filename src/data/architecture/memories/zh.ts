@@ -137,8 +137,7 @@ const arch: Arch = {
       '针对 iOS 的文件把 Android 模块换成照片图库、URLSession 和 App Store 的版本。文件夹规则以 Rust XCFramework 的形式经 Swift 运行。',
     'Keep selected phone copies during cleanup':
       '已验证路径的选中状态与 NAS 预览独立。确认后仅将选中的路径传递给现有最终验证与安全删除流程。',
-    'Recover public album media':
-      '浏览器追踪当前媒体请求并在关闭时恢复焦点。忽略过期响应，重试与下载均为明确操作。',
+    'Recover public album media': '浏览器追踪当前媒体请求并在关闭时恢复焦点。忽略过期响应，重试与下载均为明确操作。',
   },
 };
 

@@ -15,8 +15,7 @@ export function planCompositionRecord(
   const stack = source === undefined ? undefined : validateCompositionStack(source, size);
   const records = stack?.records ?? [];
   const mode = options.mode ?? 'edit';
-  if (mode !== 'edit' && mode !== 'append' && mode !== 'duplicate')
-    throw new RangeError('Unknown correction mode.');
+  if (mode !== 'edit' && mode !== 'append' && mode !== 'duplicate') throw new RangeError('Unknown correction mode.');
   const index = mode === 'edit' ? (options.index ?? Math.max(0, records.length - 1)) : records.length;
   const originalIndex = options.index ?? records.length - 1;
   if (
