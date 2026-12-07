@@ -52,7 +52,7 @@ function starterButton(s: EditorState, next: NonNullable<ReturnType<typeof start
       id: 'quick-starter-part',
       type: 'button',
       lang: copy.lang,
-      'data-kind': next.kind,
+      'data-starter-kind': next.kind,
       'aria-label': name,
       title: next.reason || name,
       disabled: !!next.reason,

@@ -10,7 +10,9 @@ export const rememberBlankWorkshop = (s: EditorState) => workshops.add(s);
 export const isBlankWorkshop = (s: EditorState) => workshops.has(s);
 export const enableStarterBuild = (s: EditorState) => enabled.add(s);
 
-export function starterBuildNext(s: EditorState, status?: SaveStatus) {
+type StarterPart = { kind: 'ball' | 'ramp'; reason: string };
+
+export function starterBuildNext(s: EditorState, status?: SaveStatus): StarterPart | undefined {
   if (
     !isBlankWorkshop(s) ||
     !enabled.has(s) ||

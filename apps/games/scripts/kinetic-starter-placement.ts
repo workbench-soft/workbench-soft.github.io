@@ -9,7 +9,7 @@ export async function starterSinglePlacement(page: Page, watch: HistoryWatch) {
   const repeat = page.locator('#repeat-placement');
   assert.equal(await repeat.isChecked(), false, 'A new blank workshop adds one part at a time');
   const shortcut = page.locator('#quick-starter-part');
-  assert.equal(await shortcut.getAttribute('data-kind'), 'ball');
+  assert.equal(await shortcut.getAttribute('data-starter-kind'), 'ball');
   const initial = watch.commands.length;
   await shortcut.press('Enter');
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
@@ -41,8 +41,9 @@ export async function starterSinglePlacement(page: Page, watch: HistoryWatch) {
   assert.ok(moved && moved.y < ball.y - 10, 'Dragging the placed ball actually moves the same object');
   assert.equal(move.after.design.parts.length, 1, 'Dragging must not add a second ball');
   await shortcut.waitFor();
-  assert.equal(await shortcut.getAttribute('data-kind'), 'ramp');
-  await shortcut.click();
+  assert.equal(await shortcut.getAttribute('data-starter-kind'), 'ramp');
+  await shortcut.tap();
+  assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   await historyCommit(page, [watch], () => page.locator('#quick-place').click(), undefined, 'put');
   await page.locator('#quick-place').waitFor({ state: 'detached' });
   assert.equal(historyState(watch).design.parts.length, 2);

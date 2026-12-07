@@ -8,6 +8,7 @@ import { placementEditReason } from './placement-readiness.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { starterUsesBasics } from './starter-hint.ts';
 import { repeatPlacement, setRepeatPlacement } from './placement-mode.ts';
+import { updatePlacement } from './placement-ui.ts';
 import type { EditorState } from './state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -37,6 +38,7 @@ export function refreshInventory(s: EditorState) {
         if (s.level !== -1) return;
         setRepeatPlacement(s, value);
         refreshInventory(s);
+        updatePlacement(s);
       },
       rows,
       canEdit: !reason,
