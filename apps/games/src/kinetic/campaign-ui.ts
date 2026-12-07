@@ -1,12 +1,10 @@
 import { h, render } from 'preact';
 import { CampaignProgress } from '../components/kinetic/ProgressMetrics.tsx';
-import { recordCompletion } from './campaign-progress.ts';
-import { browserStorage } from './library-preferences.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
-import { openPersonalProgress } from './personal-progress-storage.ts';
 import { fetchPersonalCredit } from './personal-credit-client.ts';
-import { isCampaignMission } from '../shared/machine-campaign-ledger.ts';
+import { CreditSync, type CreditSyncStatus } from './campaign-credit-sync.ts';
+import { refreshDeviceProgress, readDeviceProgress } from './campaign-progress-device.ts';
 
 type Progress = {
   completed: number | null;
@@ -15,14 +13,19 @@ type Progress = {
   last?: string;
   rendered?: string;
   queue: Promise<void>;
+  sync?: CreditSync;
+  status?: CreditSyncStatus;
 };
 const states = new WeakMap<EditorState, Progress>();
 
 function show(progress: Progress) {
-  const { completed, shared, verified } = progress;
-  const key = JSON.stringify([completed, shared, verified]);
+  const { completed, shared, verified, status, sync } = progress;
+  const key = JSON.stringify([completed, shared, verified, status, !!sync]);
   if (progress.rendered === key) return;
-  render(h(CampaignProgress, { completed, shared, verified }), el('campaign-progress-panel'));
+  render(
+    h(CampaignProgress, { completed, shared, verified, status, onRefresh: sync && (() => sync.request()) }),
+    el('campaign-progress-panel'),
+  );
   progress.rendered = key;
 }
 
@@ -33,30 +36,30 @@ async function refresh(progress: Progress, level: number, won: boolean, room: st
       credits = await fetchPersonalCredit(room, actor);
       progress.verified = credits.completed.length;
     } catch {
-      progress.verified = undefined;
-      progress.last = undefined;
+      // Retain the last confirmed count; the sync status explains it may be stale.
     }
   }
+  let saved = false;
   try {
-    const legacy = browserStorage();
-    const raw = legacy?.getItem('kinetic-completed') ?? null;
-    const db = await openPersonalProgress();
-    try {
-      await db.migrate(raw);
-      if (credits) await db.importCredits(credits);
-      else if (!actor && won && isCampaignMission(level)) await db.record(level);
-      progress.completed = await db.count();
-      // Keep the old bounded mirror for rollback builds, not as the source of truth.
-      if (credits?.completed.includes(level) || (!actor && won)) recordCompletion(legacy, level, true);
-    } finally {
-      db.close();
-    }
+    progress.completed = await refreshDeviceProgress(level, won, actor, credits);
+    saved = true;
   } catch {
-    progress.completed = null;
-    progress.last = undefined;
+    if (!actor) progress.last = undefined;
   }
   show(progress);
-  window.dispatchEvent(new Event('kinetic-campaign-updated'));
+  if (saved) window.dispatchEvent(new Event('kinetic-campaign-updated'));
+  return saved && (!actor || credits !== undefined);
+}
+
+function creditSync(s: EditorState, progress: Progress) {
+  return new CreditSync(
+    () => refresh(progress, s.level, false, s.room, s.member?.participantId),
+    () => s.connected && !!s.member && !s.membershipDenied && navigator.onLine !== false,
+    (status) => {
+      progress.status = status;
+      show(progress);
+    },
+  );
 }
 
 export function updateCampaign(s: EditorState, roomCompleted?: number, reconnected = false) {
@@ -66,27 +69,28 @@ export function updateCampaign(s: EditorState, roomCompleted?: number, reconnect
     states.set(s, progress);
   }
   progress.shared = Number.isSafeInteger(roomCompleted) && roomCompleted! >= 0 ? roomCompleted : undefined;
-  show(progress);
   const level = s.level;
   const won = s.won && s.member?.role !== 'viewer';
   const actor = s.member?.participantId;
-  const key = JSON.stringify([level, won, actor]);
+  if (actor) progress.sync ??= creditSync(s, progress);
+  show(progress);
+  const key = JSON.stringify([level, won, actor, progress.shared]);
   if (!reconnected && progress.last === key) return;
   progress.last = key;
-  const target = progress;
-  target.queue = target.queue.then(() => refresh(target, level, won, s.room, actor));
+  if (progress.sync) progress.sync.request();
+  else {
+    const target = progress;
+    target.queue = target.queue.then(async () => {
+      await refresh(target, level, won, s.room);
+    });
+  }
 }
 
 export async function refreshDeviceCampaign(s: EditorState) {
   const progress = states.get(s);
   if (!progress) return;
   try {
-    const db = await openPersonalProgress();
-    try {
-      progress.completed = await db.count();
-    } finally {
-      db.close();
-    }
+    progress.completed = await readDeviceProgress();
   } catch {
     progress.completed = null;
   }
