@@ -36,7 +36,7 @@ jobs:
             chunks.forEach((part, i) => console.log('PAINT_CHUNK ' + path + ' ' + i + ' ' + part));
           }
           NODE
-      - name: Check editor types, lint, regression tests and module boundaries
+      - name: Check lazy preview bundle, editor types, lint, regression tests and module boundaries
         run: |
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
           mise x -- pnpm exec oxlint --deny-warnings
