@@ -161,3 +161,8 @@ whole document. A short acceptance scenario checks all six desktop group
 headings, independent expansion, first-screen mobile task stock, and a
 real belt connection from the mobile inspector. It runs before the broader
 browser suite and again against the exact W07 production release.
+
+For focused verification, the Kinetic inspector acceptance workflow runs
+on the relevant main changes or manual dispatch, with per-commit
+concurrency. It does not replace the full Games, browser or production
+gates. Its screenshot artifact records the exact checked source.

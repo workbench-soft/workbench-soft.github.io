@@ -13,10 +13,8 @@ async function desktopGroups(page: Page) {
   await openPanel(page, 'inspector', false);
   const groups = page.locator('.inspector-group');
   assert.equal(await groups.count(), 6);
-  assert.deepEqual(
-    await groups.evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open)),
-    [true, false, false, false, false, false],
-  );
+  const expanded = await groups.evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open));
+  assert.deepEqual(expanded, [true, false, false, false, false, false]);
   const ids = await groups.evaluateAll((nodes) => nodes.map((node) => node.id));
   for (const id of ids) await accessibleTarget(page, '#' + id + ' > summary', 44);
   await page.locator('#inspector-connections > summary').press('Enter');
@@ -72,7 +70,9 @@ export async function inspectorExperienceSmoke(browser: Browser, origin: string)
     await phoneStock(b);
     await mobileBeltExperience(b, watch);
     assert.deepEqual(errors, []);
-    console.log('Kinetic inspector experience passed: desktop groups, first-screen phone stock and native belt authoring.');
+    console.log(
+      'Kinetic inspector experience passed: desktop groups, first-screen phone stock and native belt authoring.',
+    );
   } catch (error) {
     await Promise.allSettled([libraryShot(a, 'inspector-failure-desktop'), libraryShot(b, 'inspector-failure-mobile')]);
     throw error;
