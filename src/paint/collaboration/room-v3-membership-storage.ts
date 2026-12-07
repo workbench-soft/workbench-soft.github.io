@@ -54,6 +54,16 @@ export async function openV3MembershipStorage(name = 'paint:authorized-membershi
       }
       await tx.done;
     },
+    async remove(id) {
+      const tx = db.transaction(['memberships', 'assets'], 'readwrite');
+      await tx.objectStore('memberships').delete(id);
+      let cursor = await tx.objectStore('assets').index('room').openCursor(id);
+      while (cursor) {
+        await cursor.delete();
+        cursor = await cursor.continue();
+      }
+      await tx.done;
+    },
     close: () => db.close(),
   };
 }
