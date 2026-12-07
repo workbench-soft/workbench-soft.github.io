@@ -37,6 +37,9 @@ export function useCorrectionSessionActions(session: ColorCorrectionPanelSession
     apply() {
       return perform(() => session.apply(model.settings, model.enabled));
     },
+    bake() {
+      if (session.bake && !model.dirty) return perform(session.bake);
+    },
     remove() {
       return perform(session.remove);
     },

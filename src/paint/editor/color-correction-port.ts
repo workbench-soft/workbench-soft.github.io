@@ -8,6 +8,8 @@ import {
   removeLayerColorCorrection,
   reorderLayerColorCorrection,
 } from './color-correction-apply.js';
+import { bakeCorrection } from './color-correction-bake.js';
+import { documentState } from './document-capture.js';
 import { settleOpacity } from './document-raster.js';
 
 const port: ColorCorrectionEditorPort = {
@@ -51,6 +53,7 @@ const port: ColorCorrectionEditorPort = {
           apply: (settings, enabled) => commit((current) => applyLayerColorCorrection(current, settings, enabled)),
           remove: () => commit(removeLayerColorCorrection),
           reorder: (direction) => commit((current) => reorderLayerColorCorrection(current, direction)),
+          ...(target.count ? { bake: () => commit((current) => bakeCorrection(documentState(), 'layer', current.assertCurrent)) } : {}),
           cancel() {
             closed = true;
           },
