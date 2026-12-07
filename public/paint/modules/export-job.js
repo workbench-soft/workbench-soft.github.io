@@ -1,5 +1,5 @@
+// Generated from src/paint/engine/export-job.ts. Do not edit directly.
 import { validExportSize, exportFilename, encodeExport } from './export-image.js';
-
 export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }) {
   let active = null;
   return {

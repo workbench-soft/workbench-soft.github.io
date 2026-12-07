@@ -32,6 +32,8 @@
     "src/paint/engine/project-format.ts",
     "src/paint/engine/project-encoding.ts",
     "src/paint/engine/project-decode.ts",
-    "src/paint/engine/project-decoding.ts"
+    "src/paint/engine/project-decoding.ts",
+    "src/paint/engine/export-job.ts",
+    "src/paint/engine/download-blob.ts"
   ]
 }

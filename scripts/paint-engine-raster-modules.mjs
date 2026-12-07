@@ -22,6 +22,8 @@ export const rasterModules = [
   'pixel-bounds',
   'import-geometry',
   'export-image',
+  'export-job',
+  'download-blob',
   'clone-stamp',
   'drawing-paths',
   'layer-compositor',
