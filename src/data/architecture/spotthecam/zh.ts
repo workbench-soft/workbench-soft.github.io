@@ -126,6 +126,8 @@ const arch: Arch = {
       '页面里的一张表设定免费额度，手机上的计数器保存使用次数，不需要服务器。Kotlin 代码统计每次自动开始的驾驶，所以应用关闭时额度同样有效。Pro 通过 Google Play Billing 出售。',
     'Same app on the iPhone':
       'Capacitor 把同一个网站封装给 iOS。从 Kotlin 移植到 Swift 的驾驶和路线代码负责原生部分，StoreKit 2 销售 Pro。',
+    'Recoverable map actions':
+      '地址结果与当前地图点位绑定。收藏操作保留请求数据供失败后重试；地点建议具备无障碍选择状态。',
   },
 };
 

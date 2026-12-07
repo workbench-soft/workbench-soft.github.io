@@ -74,8 +74,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'Android-autofullføring søker lokalt i innlastede appnavn og pakke-ID-er. Aktiviteten filtrerer kort før gruppering og beholder søket ved skjermrotasjon. Oppdateringskøen bruker hele listen.',
-    'Update all':
-      'Oppdateringsrunden setter hver app som henger etter i kø og laster den ned i biter på 64 KB. Shizuku installerer hver som shell-brukeren, og Avbryt stopper før neste bit.',
+    'Update installed apps':
+      'Gjennomgåtte utgivelser beholdes under Shizuku-oppsettet og valideres mot installerte apper før køen starter. Endret utgivelse eller manglende app krever ny gjennomgang.',
     'Self update':
       'Oppdatereren kommer i de samme utgivelsene under sin egen tagg og installerer seg selv sist. Én shell-kommando gjennom Shizuku installerer den og åpner appen når den gamle prosessen er ferdig.',
     'Update one app':

@@ -145,6 +145,8 @@ const arch: Arch = {
       'One table on the page sets the free limits, and a counter on the phone keeps the uses with no server. The Kotlin code counts each drive that starts by itself, so the limit holds with the app closed. Google Play Billing sells Pro.',
     'Same app on the iPhone':
       'Capacitor wraps the same site for iOS. Swift ports of the Kotlin drive and route code do the native work, and StoreKit 2 sells Pro.',
+    'Recoverable map actions':
+      'Map lookup results are tied to the active point. Favourite operations retain their attempted payload and expose retry after failure; suburb options maintain accessible selection state.',
   },
 };
 

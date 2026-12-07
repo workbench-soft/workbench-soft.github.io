@@ -177,6 +177,10 @@ const arch: Arch = {
       'Los filtros de Konva aplican los deslizadores de color y luego un desenfoque alrededor de una elipse o una franja. Cada texto guarda su familia de fuente.',
     'On the iPhone':
       'Unos archivos para iOS cambian los módulos de Android por versiones para la fototeca, URLSession y la App Store. Las reglas de carpetas corren como XCFramework de Rust mediante Swift.',
+    'Keep selected phone copies during cleanup':
+      'La selección de rutas verificadas se mantiene separada de la vista previa del NAS. Solo las rutas confirmadas pasan a la comprobación final y a las protecciones de eliminación existentes.',
+    'Recover public album media':
+      'El navegador sigue la solicitud multimedia activa y restaura el foco al cerrar. Ignora respuestas obsoletas; reintentar y descargar son acciones explícitas.',
   },
 };
 

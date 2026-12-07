@@ -151,6 +151,8 @@ const arch: Arch = {
       'ページの 1 つの表が無料の上限を決め、スマホのカウンターがサーバーなしで使用回数を保存します。Kotlin のコードが自動で始まった運転を数えるので、アプリを閉じていても上限が働きます。Pro は Google Play Billing が販売します。',
     'Same app on the iPhone':
       'Capacitor が同じサイトを iOS 向けに包みます。Kotlin の運転とルートのコードを Swift に移したものがネイティブの仕事をし、StoreKit 2 が Pro を販売します。',
+    'Recoverable map actions':
+      '住所結果は現在の地図上の地点に紐付きます。お気に入り操作は失敗時の再試行用にデータを保持し、地点候補にはアクセシブルな選択状態があります。',
   },
 };
 

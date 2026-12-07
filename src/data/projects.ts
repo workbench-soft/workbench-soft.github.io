@@ -232,6 +232,14 @@ export const projects: Project[] = [
             name: 'On the iPhone',
             text: 'The same app on the iPhone: the NAS, this day in past years, the editor saving to Photos and App Store purchases. The camera folder sort stays on Android.',
           },
+          {
+            name: 'Keep selected phone copies during cleanup',
+            text: 'Review verified phone copies before removal, uncheck files to keep and see the selected count and size. Only the selected copies enter the final NAS recheck.',
+          },
+          {
+            name: 'Recover public album media',
+            text: 'Public album viewers can retry unavailable full-size media or download the item. Close returns focus to its preview; late responses cannot replace the selected item.',
+          },
         ],
       },
     ],
@@ -278,6 +286,10 @@ export const projects: Project[] = [
           {
             name: 'Site pages and ads',
             text: 'About, How, Types, Sources and Terms pages, a page per camera, a banner under the map.',
+          },
+          {
+            name: 'Recoverable map actions',
+            text: 'Retry failed address lookups without losing the map point. Saved-place changes retain the chosen name and location for retry; suburb suggestions work with keyboard and touch.',
           },
         ],
       },
@@ -1602,6 +1614,10 @@ export const projects: Project[] = [
             text: 'A home page per language with the ask form, its own title, preview picture and data for search engines, listed in the sitemap.',
           },
           { name: 'Dark mode', text: 'The app and the website follow the phone or browser theme.' },
+          {
+            name: 'Search and saved-trip recovery',
+            text: 'Failed searches spend no daily use; retry the same request or leave to release its reservation. Confirm saved-trip removal; a storage failure keeps the trip.',
+          },
         ],
       },
     ],
@@ -2123,8 +2139,8 @@ export const projects: Project[] = [
     hue: 290,
     code: 'UPD',
     name: 'WBS Updater',
-    tagline: 'Updates every Workbench Soft app on the phone in one tap.',
-    lede: 'An Android app that lists each Workbench Soft app with its installed and newest version, then installs each new release through Shizuku with no prompts.',
+    tagline: 'Review and update installed Workbench Soft apps.',
+    lede: 'An Android app that lists installed and latest versions, reviews the maintenance batch, then installs confirmed updates through Shizuku.',
     platforms: ['Android'],
     stack: ['Kotlin', 'Shizuku', 'GitHub Releases'],
     links: [],
@@ -2133,11 +2149,11 @@ export const projects: Project[] = [
         features: [
           {
             name: 'App filter',
-            text: 'Filter by name or package ID and pick an autocomplete suggestion. Clear restores the list. Update all includes hidden apps.',
+            text: 'Filter by name or package ID and pick an autocomplete suggestion. Clear restores the list. The installed-app update batch also includes hidden installed apps.',
           },
           {
-            name: 'Update all',
-            text: 'One tap updates each installed Workbench Soft app in silence through Shizuku, with a bar per app. Cancel stops it.',
+            name: 'Update installed apps',
+            text: 'Review installed apps that need updates, target versions and download sizes before starting through Shizuku. Missing apps stay out; a changed release requires another review.',
           },
           {
             name: 'Self update',

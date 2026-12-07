@@ -71,8 +71,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'Android 自动补全在已加载的应用名称和软件包 ID 中本地搜索。Activity 在分组前筛选卡片，并在屏幕旋转时保留查询。更新队列仍使用完整列表。',
-    'Update all':
-      '更新队列把每个落后的应用排队，按 64 KB 分块下载。Shizuku 以 shell 用户身份逐个安装，取消会在下一块之前停止。',
+    'Update installed apps':
+      'Shizuku 设置期间保留已确认的版本，运行队列前与已安装列表核对。版本变化或应用缺失时停止批次并要求重新确认。',
     'Self update':
       '更新器以自己的标签发布在同一个发布列表里，并在最后安装自己。一条经 Shizuku 运行的 shell 命令完成安装，并在旧进程结束后重新打开应用。',
     'Update one app': '卡片上的更新按钮为单个 APK 执行同样的下载和 Shizuku 安装。安装失败后按钮保留，方便重试。',

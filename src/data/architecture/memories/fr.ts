@@ -174,6 +174,10 @@ const arch: Arch = {
       'Les filtres Konva appliquent les curseurs de couleur, puis un flou autour d’une ellipse ou d’une bande. Chaque légende garde sa famille de police.',
     'On the iPhone':
       'Des fichiers iOS remplacent les modules Android par des versions pour la photothèque, URLSession et l’App Store. Les règles de dossiers tournent en XCFramework Rust via Swift.',
+    'Keep selected phone copies during cleanup':
+      'La sélection des chemins vérifiés reste distincte de l’aperçu NAS. La confirmation transmet uniquement ces chemins au contrôle final et aux protections de suppression existantes.',
+    'Recover public album media':
+      'Le navigateur suit la requête média active et restaure le focus à la fermeture. Les réponses obsolètes sont ignorées ; réessayer et télécharger restent des actions explicites.',
   },
 };
 

@@ -84,6 +84,8 @@ const arch: Arch = {
       'Expo skriver en HTML-side per rute og språk når appen bygges. Et skript setter så sidespråket, skriver 404-siden og lager sitemapen.',
     'Dark mode':
       'Hver farge er et token med en lys og en mørk verdi. Telefonen velger settet etter systemtemaet, og nettsiden bruker CSS-variabler med prefers-color-scheme.',
+    'Search and saved-trip recovery':
+      'Åpne søk reserverer kvote frem til et gyldig flyresultat. Nytt forsøk gjenbruker reservasjonen, avslutning frigir den; sletting venter på bekreftelse og vellykket lagring.',
   },
 };
 

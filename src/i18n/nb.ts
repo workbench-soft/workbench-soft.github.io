@@ -320,6 +320,14 @@ const nb: Catalog = {
               'På iPhone',
               'Den samme appen på iPhone: NAS, denne dagen i tidligere år, redigering som lagrer i Bilder, og kjøp i App Store. Sortering av kameramappen blir på Android.',
             ],
+            [
+              'Behold valgte telefonkopier under opprydding',
+              'Se gjennom verifiserte telefonkopier før fjerning, fjern merket fra filer du vil beholde, og se antall og størrelse. Bare valgte kopier går til den siste NAS-kontrollen.',
+            ],
+            [
+              'Last inn medier i offentlige album på nytt',
+              'Besøkende i offentlige album kan prøve å laste inn utilgjengelige medier på nytt eller laste dem ned. Lukking gir fokus tilbake til forhåndsvisningen; sene svar endrer ikke utvalget.',
+            ],
           ],
         },
       ],
@@ -349,6 +357,10 @@ const nb: Catalog = {
             [
               'Sider og reklame',
               'Sidene Om, Hvordan, Typer, Kilder og Vilkår, en side per kamera, et banner under kartet.',
+            ],
+            [
+              'Prøv karthandlinger på nytt',
+              'Prøv et mislykket adressesøk på nytt uten å miste kartpunktet. Navn og sted beholdes når favorittendringer må gjentas; stedsforslag støtter tastatur og berøring.',
             ],
           ],
         },
@@ -1158,19 +1170,19 @@ const nb: Catalog = {
       ],
     },
     'app-updater': {
-      tagline: 'Oppdaterer hver Workbench Soft-app på telefonen med ett trykk.',
-      lede: 'En Android-app som viser hver Workbench Soft-app med installert og nyeste versjon, og installerer hver nye utgivelse via Shizuku uten spørsmål.',
+      tagline: 'Se gjennom og oppdater installerte Workbench Soft-apper.',
+      lede: 'En Android-app viser installerte og nyeste versjoner, lar deg gjennomgå oppdateringene og installerer bekreftede oppdateringer via Shizuku.',
       links: [],
       groups: [
         {
           features: [
             [
               'Appfilter',
-              'Filtrer etter navn eller pakke-ID og velg et foreslått navn. Tøm viser hele listen igjen. Oppdater alle tar med skjulte apper.',
+              'Filtrer etter navn eller pakke-ID og velg et forslag. Tøm viser hele listen. Oppdateringsgruppen omfatter også skjulte installerte apper.',
             ],
             [
-              'Oppdater alle',
-              'Ett trykk oppdaterer hver installerte Workbench Soft-app stille via Shizuku, med en linje per app. Avbryt stopper det.',
+              'Oppdater installerte apper',
+              'Se gjennom installerte apper som trenger oppdatering, målversjoner og nedlastingsstørrelser før Shizuku starter. Manglende apper utelates; en endret utgivelse krever ny gjennomgang.',
             ],
             [
               'Egen oppdatering',
@@ -1998,6 +2010,10 @@ const nb: Catalog = {
               'En forside per språk med skjemaet, egen tittel, forhåndsbilde og data for søkemotorer, hver i nettstedskartet.',
             ],
             ['Mørk modus', 'Appen og nettsiden følger temaet på telefonen eller i nettleseren.'],
+            [
+              'Gjenoppretting av søk og lagrede reiser',
+              'Mislykkede søk bruker ikke dagskvoten. Prøv på nytt eller forlat søket for å frigi reservasjonen. Sletting av en lagret reise krever bekreftelse; ved lagringsfeil beholdes reisen.',
+            ],
           ],
         },
       ],

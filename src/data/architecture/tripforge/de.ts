@@ -94,6 +94,8 @@ const arch: Arch = {
       'Expo schreibt beim Build eine HTML-Seite pro Route und Sprache. Ein Skript setzt dann die Seitensprache, schreibt die 404-Seite und baut die Sitemap.',
     'Dark mode':
       'Jede Farbe ist ein Token mit hellem und dunklem Wert. Das Telefon wählt den Satz nach dem Systemdesign, die Website nutzt CSS-Variablen mit prefers-color-scheme.',
+    'Search and saved-trip recovery':
+      'Offene Suchen reservieren Kontingent bis zu einem gültigen Flugresultat. Wiederholen nutzt die Reservierung, Verlassen gibt sie frei. Reisen werden erst nach Bestätigung und erfolgreicher Speicherung entfernt.',
   },
 };
 

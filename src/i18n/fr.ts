@@ -339,6 +339,14 @@ const fr: Catalog = {
               'Sur l’iPhone',
               'La même app sur l’iPhone : le NAS, ce jour les années passées, l’éditeur qui enregistre dans Photos et les achats sur l’App Store. Le tri du dossier de l’appareil photo reste sur Android.',
             ],
+            [
+              'Conserver des copies choisies lors du nettoyage',
+              'Vérifiez les copies confirmées avant suppression, décochez les fichiers à conserver et consultez le nombre et la taille de la sélection. Seules les copies choisies passent la vérification finale du NAS.',
+            ],
+            [
+              'Récupérer les médias des albums publics',
+              'Les visiteurs des albums publics peuvent réessayer le chargement du média indisponible ou le télécharger. Fermer rend le focus à la vignette ; une réponse tardive ne change pas la sélection.',
+            ],
           ],
         },
       ],
@@ -371,6 +379,10 @@ const fr: Catalog = {
             [
               'Pages du site et pub',
               'Pages À propos, Comment, Types, Sources et Conditions, une page par caméra, une bannière sous la carte.',
+            ],
+            [
+              'Réessayer les actions sur la carte',
+              'Réessayez une recherche d’adresse sans perdre le point sur la carte. Le nom et le lieu restent disponibles pour réessayer les modifications des favoris ; les suggestions fonctionnent au clavier et au toucher.',
             ],
           ],
         },
@@ -1266,19 +1278,19 @@ const fr: Catalog = {
       ],
     },
     'app-updater': {
-      tagline: 'Met à jour chaque app Workbench Soft du téléphone en un geste.',
-      lede: 'Une app Android liste chaque app Workbench Soft avec sa version installée et la plus récente, puis installe chaque nouvelle version via Shizuku sans confirmation.',
+      tagline: 'Vérifiez et mettez à jour les apps Workbench Soft installées.',
+      lede: 'Une app Android affiche les versions installées et récentes, permet de vérifier le lot et installe les mises à jour confirmées via Shizuku.',
       links: [],
       groups: [
         {
           features: [
             [
               'Filtre des apps',
-              'Filtrez par nom ou identifiant de paquet et choisissez un nom suggéré. Effacer rétablit la liste. Tout mettre à jour inclut les apps masquées.',
+              'Filtrez par nom ou identifiant et choisissez une suggestion. Effacer rétablit la liste. Le lot inclut aussi les apps installées masquées.',
             ],
             [
-              'Tout mettre à jour',
-              'Un appui met à jour en silence chaque app Workbench Soft installée via Shizuku, avec une barre par app. Annuler l’arrête.',
+              'Mettre à jour les apps installées',
+              'Vérifiez les apps installées à mettre à jour, leurs versions cibles et la taille des téléchargements avant Shizuku. Les apps absentes restent exclues ; une version modifiée impose une nouvelle vérification.',
             ],
             [
               'Se met à jour lui-même',
@@ -2181,6 +2193,10 @@ const fr: Catalog = {
               'Une page d’accueil par langue avec le formulaire, son titre, son aperçu et des données pour les moteurs, chacune dans le plan du site.',
             ],
             ['Mode sombre', 'L’app et le site suivent le thème du téléphone ou du navigateur.'],
+            [
+              'Récupération des recherches et voyages enregistrés',
+              'Une recherche en échec ne consomme pas le quota quotidien. Réessayez ou quittez pour libérer la réservation. La suppression d’un voyage demande confirmation ; un échec de stockage le conserve.',
+            ],
           ],
         },
       ],

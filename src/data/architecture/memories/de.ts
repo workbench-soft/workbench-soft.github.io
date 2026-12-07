@@ -177,6 +177,10 @@ const arch: Arch = {
       'Konva-Filter wenden die Farbregler an und danach eine Unschärfe um eine Ellipse oder einen Streifen. Jede Beschriftung behält ihre Schriftfamilie.',
     'On the iPhone':
       'Dateien für iOS tauschen die Android-Module gegen Versionen für die Fotomediathek, URLSession und den App Store. Die Ordnerregeln laufen als Rust-XCFramework über Swift.',
+    'Keep selected phone copies during cleanup':
+      'Die Auswahl geprüfter Pfade ist vom NAS-Vorschaustatus getrennt. Nur bestätigte Pfade gelangen zur abschließenden Prüfung und zu den bestehenden Löschschutzmaßnahmen.',
+    'Recover public album media':
+      'Der Browser verfolgt die aktive Medienanfrage und stellt beim Schließen den Fokus wieder her. Veraltete Antworten werden ignoriert; Wiederholen und Download sind explizite Aktionen.',
   },
 };
 
