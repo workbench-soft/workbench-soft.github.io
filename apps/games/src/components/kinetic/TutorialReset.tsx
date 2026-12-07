@@ -30,7 +30,7 @@ export function TutorialReset({ session, busy }: { session: TutorialSession; bus
     setStatus(queueTutorialWelcome() ? 'success' : 'sessionOnly');
   };
   return (
-    <div lang={session.language}>
+    <div class="tutorial-reset" lang={session.language}>
       <button id="tutorial-reset" type="button" disabled={busy} onClick={reset}>
         {copy.reset}
       </button>
