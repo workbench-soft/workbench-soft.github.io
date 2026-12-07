@@ -11,7 +11,9 @@ function button(label: string) {
   return [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === label);
 }
 
-beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()));
+beforeEach(() => {
+  vi.stubGlobal('indexedDB', new IDBFactory());
+});
 afterEach(() => {
   render(null, document.body);
   vi.unstubAllGlobals();
