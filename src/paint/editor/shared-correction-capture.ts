@@ -9,8 +9,12 @@ export function captureSharedCorrection(target: CorrectionTarget) {
   if (!commands || !captured) throw new Error('Shared correction editing is unavailable.');
   function assertCurrent() {
     const current = commands!.capture();
-    if (shared.sharedEditor.commands?.correction !== commands ||
-      !current || current.epoch !== captured!.epoch || current.revision !== captured!.revision)
+    if (
+      shared.sharedEditor.commands?.correction !== commands ||
+      !current ||
+      current.epoch !== captured!.epoch ||
+      current.revision !== captured!.revision
+    )
       throw new Error('Shared correction target changed.');
   }
   return {
