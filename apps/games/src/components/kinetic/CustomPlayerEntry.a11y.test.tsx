@@ -44,7 +44,7 @@ describe('Player challenge entry', () => {
     expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
     await expect(document.body).toBeAccessible();
     const close = [...document.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Close and discard'),
+      button.textContent?.includes('Close player attempt'),
     );
     close?.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));

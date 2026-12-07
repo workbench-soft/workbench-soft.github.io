@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
 import { playerDesign, runPlayerAttempt } from '../../shared/machine-custom-player-attempt.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import { useCustomRecovery } from './use-custom-recovery.ts';
 
 export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []) {
   const [placed, setPlaced] = useState<Part[]>(initial);
+  const recovery = useCustomRecovery(challenge);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
@@ -14,6 +16,7 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     try {
       playerDesign(challenge, next);
       setPlaced(next);
+      recovery.save(next);
       setMessage('');
       return true;
     } catch (error) {
@@ -60,5 +63,5 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     setBusy(false);
     setMessage('Simulation cancelled. Your construction is unchanged.');
   }
-  return { placed, message, busy, place, change, run, cancel };
+  return { placed, message, busy, place, change, run, cancel, recovery };
 }

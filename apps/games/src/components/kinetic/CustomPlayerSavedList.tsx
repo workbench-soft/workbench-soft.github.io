@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
+import { withCustomAttempts, type AttemptStoreKind } from '../../kinetic/custom-attempt-storage.ts';
 import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
 
-type Props = { onOpen: (value: SavedCustomAttempt) => void; disabled: boolean };
-export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
+type Props = { onOpen: (value: SavedCustomAttempt) => void; disabled: boolean; kind?: AttemptStoreKind };
+export function CustomPlayerSavedList({ onOpen, disabled, kind = 'checkpoint' }: Props) {
+  const recovery = kind === 'recovery';
   const [attempts, setAttempts] = useState<SavedCustomAttempt[]>([]);
   const [issues, setIssues] = useState<string[]>([]);
   const [message, setMessage] = useState('Loading saved attempts…');
@@ -15,11 +16,11 @@ export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
       const library = await withCustomAttempts(async (store) => {
         if (remove !== undefined) await store.remove(remove);
         return store.list();
-      });
+      }, kind);
       if (!active.current) return;
       setAttempts(library.attempts);
       setIssues(library.issues);
-      setMessage(library.attempts.length || library.issues.length ? '' : 'No saved attempts yet.');
+      setMessage(library.attempts.length || library.issues.length ? '' : recovery ? 'No automatic recoveries yet.' : 'No saved attempts yet.');
     } catch {
       if (active.current) setMessage('Saved attempts are unavailable on this device. You can still play a file.');
     } finally {
@@ -35,14 +36,14 @@ export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
   }, []);
 
   function remove(id: string) {
-    if (busy || disabled || !confirm('Remove this saved checkpoint from this device?')) return;
+    if (busy || disabled || !confirm(recovery ? 'Remove this automatic recovery?' : 'Remove this saved checkpoint from this device?')) return;
     void refresh(id);
   }
   return (
-    <section aria-label="Saved custom attempts">
-      <h4>Saved attempts on this device</h4>
+    <section aria-label={recovery ? 'Automatic custom recoveries' : 'Saved custom attempts'}>
+      <h4>{recovery ? 'Automatic recoveries on this device' : 'Saved attempts on this device'}</h4>
       <button type="button" disabled={busy || disabled} onClick={() => void refresh()}>
-        Refresh saved attempts
+        {recovery ? 'Refresh recoveries' : 'Refresh saved attempts'}
       </button>
       <output aria-live="polite">{message}</output>
       {attempts.length > 0 && (
@@ -52,10 +53,10 @@ export function CustomPlayerSavedList({ onOpen, disabled }: Props) {
               {attempt.challenge.level.title} · {attempt.placed.length} added parts ·{' '}
               {new Date(attempt.savedAt).toLocaleString()}
               <button type="button" disabled={busy || disabled} onClick={() => onOpen(attempt)}>
-                Resume {attempt.challenge.level.title}
+                {recovery ? 'Recover ' : 'Resume '}{attempt.challenge.level.title}
               </button>
               <button type="button" disabled={busy || disabled} onClick={() => remove(attempt.id)}>
-                Remove checkpoint
+                {recovery ? 'Remove recovery' : 'Remove checkpoint'}
               </button>
             </li>
           ))}

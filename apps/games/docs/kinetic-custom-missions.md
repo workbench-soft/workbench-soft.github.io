@@ -60,11 +60,16 @@ device** list in Custom opens a checkpoint even without the original file.
 Restore validates the engine, mission schema, locked scene and inventory again.
 A damaged or incompatible checkpoint can be removed without affecting others.
 
-Saving is explicit, not automatic. Storage failures are reported without
-discarding the current construction. Close and discard unsaved changes leaves
-saved checkpoints intact. Local test outcomes are not persisted as victory
-receipts: run the restored construction again. Browser data deletion removes
-these checkpoints. Device sync is not included.
+Manual checkpoints are independent of automatic recovery. Every accepted
+construction edit queues an automatic local save. The status reports when the
+write is committed; failed writes can be retried without losing the editable
+construction. Open **Automatic recoveries on this device** to recover after
+closing or reloading. A resumed attempt starts a new recovery on its first edit,
+so independent tabs never overwrite each other. The separate recovery library
+holds up to 32 sessions; remove older recoveries when full. Neither library
+silently evicts data. Local test outcomes are not persisted as victory receipts:
+run the restored construction again. Browser data deletion removes local
+checkpoints and recoveries. Device sync is not included.
 
 **Export attempt file** saves the same challenge and construction in a separate
 versioned JSON. Open it using the player file picker on this or another device.

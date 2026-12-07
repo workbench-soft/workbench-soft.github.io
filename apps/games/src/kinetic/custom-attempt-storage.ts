@@ -1,22 +1,23 @@
 import { completed, result } from './outbox-idb.ts';
+import { commitCustomAttempt, CUSTOM_ATTEMPT_STORE as STORE } from './custom-attempt-write.ts';
+export { CUSTOM_ATTEMPT_LIMIT } from './custom-attempt-write.ts';
 import { decodeCustomAttempt, newCustomAttempt, type SavedCustomAttempt } from './custom-attempt-record.ts';
 import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
 import type { Part } from '../shared/machine.ts';
 
-const DATABASE = 'kinetic-custom-attempts-v1';
-const STORE = 'attempts';
-export const CUSTOM_ATTEMPT_LIMIT = 32;
+export type AttemptStoreKind = 'checkpoint' | 'recovery';
+const DATABASES = { checkpoint: 'kinetic-custom-attempts-v1', recovery: 'kinetic-custom-recovery-v1' };
 
-export async function openCustomAttempts(factory: IDBFactory = indexedDB) {
-  const request = factory.open(DATABASE, 1);
+export async function openCustomAttempts(factory: IDBFactory = indexedDB, kind: AttemptStoreKind = 'checkpoint') {
+  const request = factory.open(DATABASES[kind], 1);
   request.addEventListener('upgradeneeded', () => request.result.createObjectStore(STORE, { keyPath: 'id' }));
   const db = await result(request);
   db.addEventListener('versionchange', () => db.close());
-  return new CustomAttemptStorage(db);
+  return new CustomAttemptStorage(db, kind);
 }
 
 export class CustomAttemptStorage {
-  constructor(private readonly db: IDBDatabase) {}
+  constructor(private readonly db: IDBDatabase, private readonly kind: AttemptStoreKind = 'checkpoint') {}
 
   async list() {
     const values: unknown[] = await result(this.db.transaction(STORE).objectStore(STORE).getAll());
@@ -33,29 +34,13 @@ export class CustomAttemptStorage {
   }
 
   async save(challenge: PlayerChallenge, placed: readonly Part[]) {
-    const attempt = newCustomAttempt(challenge, placed);
-    const tx = this.db.transaction(STORE, 'readwrite');
-    const done = completed(tx);
-    const store = tx.objectStore(STORE);
-    const count = store.count();
-    let full = false;
-    count.addEventListener('success', () => {
-      try {
-        if (count.result >= CUSTOM_ATTEMPT_LIMIT) {
-          full = true;
-          tx.abort();
-        } else store.add(attempt);
-      } catch {
-        tx.abort();
-      }
-    });
-    try {
-      await done;
-    } catch (error) {
-      if (full) throw Error('Saved attempt limit reached. Remove an older checkpoint first.');
-      throw error;
-    }
-    return attempt;
+    if (this.kind !== 'checkpoint') throw Error('Use the recovery writer for automatic saves.');
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed), false);
+  }
+
+  async writeRecovery(id: string, challenge: PlayerChallenge, placed: readonly Part[]) {
+    if (this.kind !== 'recovery') throw Error('Recovery cannot overwrite manual checkpoints.');
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id), true);
   }
 
   async remove(id: string) {
@@ -70,8 +55,11 @@ export class CustomAttemptStorage {
   }
 }
 
-export async function withCustomAttempts<T>(action: (store: CustomAttemptStorage) => Promise<T>) {
-  const store = await openCustomAttempts();
+export async function withCustomAttempts<T>(
+  action: (store: CustomAttemptStorage) => Promise<T>,
+  kind: AttemptStoreKind = 'checkpoint',
+) {
+  const store = await openCustomAttempts(indexedDB, kind);
   try {
     return await action(store);
   } finally {
