@@ -34,9 +34,10 @@ export function createV3SessionRuntime(
   }
   async function flags() {
     const entry = await ports.journal.read();
+    const generation = await ports.journal.readGeneration();
     status.flags(
-      !!entry,
-      entry ? { canUndo: false, canRedo: false } : await state.availability(),
+      !!entry || !!generation,
+      entry || generation ? { canUndo: false, canRedo: false } : await state.availability(),
       entry?.rejected === true,
     );
   }

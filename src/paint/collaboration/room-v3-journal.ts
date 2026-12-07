@@ -6,6 +6,7 @@ import { admitRoomV3Command } from './room-v3-command-draft';
 import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
 import { createCorrectionCheckpoints } from './room-v3-checkpoints';
+import { createGenerationJournal } from './room-v3-generation-journal';
 import { createRejectedDraftActions } from './room-v3-rejected-draft';
 
 // Separate database: legacy room enumeration and recovery cannot accidentally
@@ -13,12 +14,13 @@ import { createRejectedDraftActions } from './room-v3-rejected-draft';
 // blocks competing writers across tabs until reconciliation.
 export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
   const key = roomV3DraftKey(identity);
-  const database = await openDB<CorrectionJournalSchema>(name, 4, {
+  const database = await openDB<CorrectionJournalSchema>(name, 5, {
     upgrade(db, previous) {
       if (previous < 1) db.createObjectStore('pending', { keyPath: 'key' });
       if (previous < 2) db.createObjectStore('history');
       if (previous < 3) db.createObjectStore('checkpoint');
       if (previous < 4) db.createObjectStore('rasterHistory');
+      if (previous < 5) db.createObjectStore('generation');
     },
   });
   return {
@@ -27,6 +29,7 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       if (entry) admitRoomV3Command(entry.draft, identity);
       return entry;
     },
+    ...createGenerationJournal(database, key, identity),
     ...createCorrectionJournalActions(database, key, identity),
     ...createCorrectionCheckpoints(database, key, identity),
     ...createRejectedDraftActions(database, key, identity),
@@ -47,16 +50,16 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       await tx.done;
     },
     async recoverySummary() {
-      const tx = database.transaction(['pending', 'checkpoint'], 'readonly');
+      const tx = database.transaction(['pending', 'checkpoint', 'generation'], 'readonly');
       const entry = await tx.objectStore('pending').get(key);
-      const pending = Number(!!entry);
+      const pending = Number(!!entry) + Number(!!(await tx.objectStore('generation').get(key)));
       const checkpoint = await tx.objectStore('checkpoint').count(key);
       await tx.done;
       return { pending, checkpoint: checkpoint === 1, rejected: entry?.rejected === true && !entry.receipt };
     },
     async forget() {
-      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'checkpoint'], 'readwrite');
-      for (const name of ['pending', 'history', 'rasterHistory', 'checkpoint'] as const)
+      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'checkpoint', 'generation'], 'readwrite');
+      for (const name of ['pending', 'history', 'rasterHistory', 'checkpoint', 'generation'] as const)
         await tx.objectStore(name).delete(key);
       await tx.done;
     },

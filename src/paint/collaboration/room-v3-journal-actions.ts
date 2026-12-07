@@ -25,10 +25,13 @@ export function createCorrectionJournalActions(
     },
     async enqueue(raw: RoomV3CommandDraft, mode?: CorrectionHistoryMode, rasterBefore?: RasterHistoryPatch) {
       const admission = admitRoomV3Command(raw, identity);
-      const tx = database.transaction(['pending', 'history', 'rasterHistory'], 'readwrite');
+      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'generation', 'checkpoint'], 'readwrite');
       const pending = tx.objectStore('pending');
       try {
-        if (await pending.get(key)) throw new SharedRoomFailure('conflict');
+        const checkpoint = await tx.objectStore('checkpoint').get(key);
+        if ((await pending.get(key)) || (await tx.objectStore('generation').get(key)) ||
+            (checkpoint && checkpoint.epoch !== admission.value.draft.commit.epoch))
+          throw new SharedRoomFailure('conflict');
         const history = {
           correction: await tx.objectStore('history').get(key),
           raster: await tx.objectStore('rasterHistory').get(key),

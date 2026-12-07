@@ -35,7 +35,8 @@ export async function recoverV3Projection(
       const journal = await openRoomV3Journal(identity, options.journalName);
       try {
         const draft = await journal.read();
-        const checkpoint = await journal.cachedCheckpoint(record.epoch);
+        const checkpoint = await journal.latestCheckpoint();
+        if (checkpoint && checkpoint.epoch < record.epoch) throw new SharedRoomFailure('generation');
         if (draft && (!draft.receipt || !checkpoint || checkpoint.revision < draft.receipt.revision)) {
           // Recover the exact original draft, never rebase onto a later peer state.
           Y.applyUpdate(doc, decodeRoomBytes(draft.draft.base, limits.documentBytes));
@@ -62,7 +63,7 @@ export async function recoverV3Projection(
     if (!loaded) throw new SharedRoomFailure('storage');
     signal.throwIfAborted();
     const snapshot = readDocumentV3(doc);
-    if (snapshot.raster.epoch !== record.epoch) throw new SharedRoomFailure('generation');
+    if (snapshot.raster.epoch < record.epoch) throw new SharedRoomFailure('generation');
     const projection = await prepareDocumentV3Projection(
       snapshot,
       async (digest) => {
