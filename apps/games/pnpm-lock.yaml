@@ -51,6 +51,9 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.6
         version: 3.7.6
+      '@workbench-soft/accessibility-checks':
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz
       '@axe-core/playwright':
         specifier: 4.13.0
         version: 4.13.0(playwright-core@1.65.1)
@@ -66,6 +69,9 @@ importers:
       '@types/three':
         specifier: 0.187.0
         version: 0.187.0
+      axe-core:
+        specifier: 4.13.0
+        version: 4.13.0
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
@@ -3205,6 +3211,16 @@ packages:
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz':
+    resolution: {integrity: sha512-eDyJ5UCPVR9f5ZjehRHDQQKDPpMjaiX0CZXq0HJeAcGaWfCJAXhEqjasiu8zyYK8iceQrEm88yYgx5ZDwVqJMg==, tarball: file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz}
+    version: 0.1.8
+    hasBin: true
+
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
 snapshots:
 
   '@astrojs/compiler-binding-android-arm64@0.5.3':
@@ -6043,3 +6059,9 @@ snapshots:
   zod@4.6.7: {}
 
   zwitch@2.0.4: {}
+
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz':
+    dependencies:
+      typescript: 6.0.3
+
+  typescript@6.0.3: {}
