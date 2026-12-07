@@ -2014,6 +2014,14 @@
           {
             "name": "App icon and store listing",
             "text": "A soft smiling brain on a peach tile. The Android app goes to Google Play once its review passes, and the iPhone app follows."
+          },
+          {
+            "name": "Recoverable authoring",
+            "text": "The editor keeps a local draft and offers Restore or confirmed Discard. Retry storage failures or export a backup; newer edits survive a slow save."
+          },
+          {
+            "name": "Free browsing and price recovery",
+            "text": "Browse free games, including the weekly free game, with a shareable filter. Retry unavailable store prices without signing out."
           }
         ]
       }
@@ -2179,6 +2187,10 @@
           {
             "name": "Welcome on the first start",
             "text": "A dialog names the keys and shows where the icon hides."
+          },
+          {
+            "name": "Exceptions window",
+            "text": "Edit the words to leave as typed and the words to always fix. Save both lists, paste several words at once, or cancel without changing settings."
           }
         ]
       }
@@ -2829,6 +2841,14 @@
           {
             "name": "Languages and updates",
             "text": "The app follows the phone language, with 9 to pick in Settings. At each start it looks for a newer APK and offers to install it."
+          },
+          {
+            "name": "Search recovery",
+            "text": "If a provider fails, keep successful offers, retry only failed sources and retain the search and manufacturer. Invalid quantities keep the last valid total."
+          },
+          {
+            "name": "Manufacturer search",
+            "text": "Select a manufacturer from the catalog, search with or without a product name, or filter directly from an offer or map card. Manufacturer and seller are shown separately."
           }
         ]
       }
