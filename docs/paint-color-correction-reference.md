@@ -15,14 +15,14 @@ color-difference standard or an aesthetic score.
 
 ## Initial results (2026-12-07)
 
-| Synthetic input | Source metric | Previous Auto | Updated Auto |
-| --- | ---: | ---: | ---: |
-| Underexposed ramp, byte error | 22.500 | 9.441 | 9.441 |
-| Overexposed ramp, byte error | 37.500 | 14.695 | 14.695 |
-| Warm cast, relative chroma | 0.087307 | 0.083601 | 0.081729 |
-| Cool cast, relative chroma | 0.087307 | 0.083536 | 0.081729 |
-| Green cast, relative chroma | 0.074099 | 0.074099 | 0.074099 |
-| Magenta cast, relative chroma | 0.075514 | 0.075547 | 0.073794 |
+| Synthetic input               | Source metric | Previous Auto | Updated Auto |
+| ----------------------------- | ------------: | ------------: | -----------: |
+| Underexposed ramp, byte error |        22.500 |         9.441 |        9.441 |
+| Overexposed ramp, byte error  |        37.500 |        14.695 |       14.695 |
+| Warm cast, relative chroma    |      0.087307 |      0.083601 |     0.081729 |
+| Cool cast, relative chroma    |      0.087307 |      0.083536 |     0.081729 |
+| Green cast, relative chroma   |      0.074099 |      0.074099 |     0.074099 |
+| Magenta cast, relative chroma |      0.075514 |      0.075547 |     0.073794 |
 
 Both exposure ramps retain neutral RGB and introduce no black/white clipping.
 Green is unchanged at byte precision, not claimed to improve. The mixed
