@@ -8,7 +8,11 @@ export type SharedEditorBindingPorts<Local, Prepared> = {
   canAttach?: () => boolean;
   prepareLocal?: () => Promise<void>;
   prepare: (document: SharedCanvasDocument) => Prepared;
-  prepareV3?: (projection: CorrectionProjection, previous: CorrectionProjection | undefined, assertCurrent: () => void) => Promise<Prepared>;
+  prepareV3?: (
+    projection: CorrectionProjection,
+    previous: CorrectionProjection | undefined,
+    assertCurrent: () => void,
+  ) => Promise<Prepared>;
   capture: () => Local;
   enter: (document: Prepared) => void;
   restore: (local: Local) => void;
