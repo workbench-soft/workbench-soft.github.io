@@ -61,7 +61,8 @@ export type Incoming =
   | { t: 'peers'; count: number }
   | { t: 'notice'; message: string }
   | { t: 'leave'; id: string }
-  | { t: 'welcome'; id: string; member?: Participant; frameAck?: boolean }
+  | { t: 'welcome'; id: string; member?: Participant; frameAck?: boolean; heartbeat?: number }
+  | { t: 'pong'; v: number }
   | EditAck
   | EditReject
   | RunAck
