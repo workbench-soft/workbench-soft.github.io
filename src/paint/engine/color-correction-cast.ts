@@ -8,13 +8,7 @@ export type CastEvidence = {
 const deadband = 0.008;
 const requiredAgreement = 0.75;
 
-export function recordCastEvidence(
-  evidence: CastEvidence,
-  red: number,
-  green: number,
-  blue: number,
-  weight: number,
-) {
+export function recordCastEvidence(evidence: CastEvidence, red: number, green: number, blue: number, weight: number) {
   const temperature = red - blue;
   const tint = green - (red + blue) / 2;
   if (temperature > deadband) evidence.warm += weight;
