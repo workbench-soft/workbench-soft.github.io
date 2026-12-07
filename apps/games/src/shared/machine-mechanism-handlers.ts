@@ -55,7 +55,7 @@ const pivot: MechanismHandler = {
     const limit = spec.pivotLimit ?? 1.25;
     const joint = world.createJoint(
       new RevoluteJoint(
-        { enableLimit: true, lowerAngle: spec.releaseLatch ? 0 : -limit, upperAngle: spec.releaseLatch ? 0 : limit },
+        { enableLimit: true, lowerAngle: -limit, upperAngle: limit },
         axle,
         body,
         anchor,

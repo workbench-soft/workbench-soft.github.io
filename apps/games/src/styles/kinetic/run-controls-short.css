@@ -35,3 +35,11 @@
 .workbench-overlays:has(.run-options[open]) {
   z-index: 7;
 }
+
+@container workbench (max-height: 400px) {
+  .run-options-panel {
+    bottom: calc(100% + 4px);
+    max-height: max(88px, calc(100cqh - 112px));
+    overscroll-behavior: contain;
+  }
+}
