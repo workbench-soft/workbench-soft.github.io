@@ -4,6 +4,7 @@ import { input } from './editor/state-input';
 import { model } from './editor/state-model';
 import { shared } from './editor/state-shared';
 import type { DocumentSnapshot } from './editor/types';
+import type { EditorElementLookup } from './editor/dom-elements.js';
 import type { InpaintFormSnapshot } from './ui/inpaint-dialog-types';
 import { createSharedDocumentEdits } from './engine/shared-document-edits';
 import { createTouchTracker } from './engine/pointer-input';
@@ -36,9 +37,8 @@ export function aiFillDialogFixture(hostname = '127.0.0.1') {
     },
     publish() {},
   };
-  inpaint.aiFormState = createInpaintFormState((state: InpaintFormSnapshot) =>
-    renderNativeInpaintForm((key: keyof typeof fields) => fields[key], state),
-  );
+  const lookup = ((key: keyof typeof fields) => fields[key]) as unknown as EditorElementLookup;
+  inpaint.aiFormState = createInpaintFormState((state: InpaintFormSnapshot) => renderNativeInpaintForm(lookup, state));
   inpaint.aiRequest = inpaint.aiStatusRequest = null;
   inpaint.aiFloating = false;
   input.gesture = null;
