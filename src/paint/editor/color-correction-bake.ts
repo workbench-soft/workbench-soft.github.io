@@ -10,6 +10,7 @@ export async function bakeCorrection(before: DocumentSnapshot, target: Correctio
   assertCurrent();
   try {
     restore(next, display);
+    if (!next.layers.some((layer) => layer.canvas === display)) display.width = display.height = 0;
   } catch (error) {
     restore(before);
     throw error;

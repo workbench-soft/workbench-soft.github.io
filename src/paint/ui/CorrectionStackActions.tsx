@@ -60,7 +60,7 @@ export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen,
         <button type="button" disabled={inactive || !existing} onClick={onRemove}>
           {copy.removeAdjustment}
         </button>
-        <CorrectionBakeAction session={session} copy={copy} disabled={inactive} onBake={onBake} />
+        <CorrectionBakeAction session={session} copy={copy} disabled={inactive} busy={disabled} onBake={onBake} />
       </div>
       {dirty && (
         <p role="status" className="guide">

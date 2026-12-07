@@ -125,3 +125,27 @@ layer preservation, apply/cancel, history, project roundtrip, record
 duplication/reorder/removal and switching back to layer correction. Shared
 composition corrections remain unsupported until authorized collaboration
 metadata and rendering are integrated.
+
+## Explicit raster baking
+
+Baking is a deliberate, confirmed local command available for a clean draft
+with saved adjustments. It processes the entire committed target stack,
+including stored selection masks and disabled records (disabled recipes do
+not affect pixels). Layer baking preserves the layer's identity, visibility,
+opacity and blend mode; editable text and retained transform sources become
+raster pixels. Other layers and any composition stack remain unchanged.
+
+Composition baking flattens all visible layers and composition adjustments
+into one raster layer. It is disabled if any layer is hidden or locked,
+rather than discarding protected artwork. The new raster is staged by the
+same bounded rendering pipeline used for Apply, then published through the
+existing document restoration and history path. Undo restores the original
+layers, pixels and adjustment metadata; Redo restores the baked raster.
+Cancel does not change the document. A stale or failed staging operation
+does not publish an edit. All confirmation and restriction messages are
+localized in the nine editor languages.
+
+Portable project save/reopen retains baked pixels without the baked
+metadata; if no separate adjustments remain, the project is version 1.
+History and recovery retain the pre-bake checkpoint within the ordinary
+document history budget. Shared-room baking remains unsupported.

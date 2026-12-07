@@ -38,6 +38,12 @@ and Redo restore both the artwork and its settings. Save a layered project
 to retain the settings and original pixels. Image export includes the visible
 corrections.
 
+To deliberately turn saved adjustments into raster pixels, choose **Bake
+adjustments** and confirm **Bake now**. Layer baking preserves the layer's
+opacity and blend but rasterizes editable text. Composition baking combines
+all layers into one raster layer and requires every layer to be visible and
+unlocked. Undo restores the original editable layers and recipes.
+
 Open White balance eyedropper to sample a neutral gray area on the original
 preview, or enter its X and Y pixel coordinates and choose Sample neutral
 gray. Open Scopes to compare preview-resolution histograms, waveform, RGB
