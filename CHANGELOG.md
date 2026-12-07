@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: add server scheduling headroom for 2× simulation speed while keeping
+  the fixed physics step, bounded catch-up and 15 Hz publication cadence.
+
 - Kinetic: keep restored 3D camera angles within the interactive orbit limits
   so older preferences cannot break pointer hit testing.
 

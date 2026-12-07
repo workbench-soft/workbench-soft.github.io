@@ -62,9 +62,9 @@ export class RunTimebase {
     this.demandUnits = Math.min(MAX_RUN_TICKS * TICK_DEMAND, this.demandUnits + TICK_DEMAND);
     return true;
   }
-  isOverloaded() {
+  isOverloaded(callbackLimit = OVERLOAD_CALLBACKS) {
     this.overloadFrames = this.pendingSteps >= OVERLOAD_PENDING_TICKS ? this.overloadFrames + 1 : 0;
-    return this.overloadFrames >= OVERLOAD_CALLBACKS;
+    return this.overloadFrames >= callbackLimit;
   }
   resumed() {
     this.overloadFrames = 0;

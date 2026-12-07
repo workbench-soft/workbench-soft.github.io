@@ -19,8 +19,12 @@ export class RunMetrics {
     if (this.samples.length < SAMPLE_LIMIT && Number.isFinite(elapsedMs)) this.samples.push(Math.max(0, elapsedMs));
   }
 
-  frame(pending: number, bytes: number, now = Date.now()) {
+  debt(pending: number) {
     this.pendingMax = Math.max(this.pendingMax, pending);
+  }
+
+  frame(pending: number, bytes: number, now = Date.now()) {
+    this.debt(pending);
     if (bytes > 0) {
       this.frames++;
       this.bytes += bytes;
