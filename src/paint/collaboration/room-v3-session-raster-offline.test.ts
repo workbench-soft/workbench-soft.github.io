@@ -36,6 +36,8 @@ it('journals a completed raster gesture even when the first network request cann
     const pending = await journal.read();
     expect(pending?.draft.commit).toEqual(JSON.parse(failed[0]!.body));
     expect(pending?.receipt).toBeUndefined();
+    expect(pending?.rejected).toBeUndefined();
+    await expect(journal.discardRejected(pending!.draft.commit.id)).rejects.toMatchObject({ code: 'conflict' });
     expect(session.status()).toMatchObject({ phase: 'offline', pending: true, revision: 1 });
     expect(f.requests).toHaveLength(0);
     await session.close();

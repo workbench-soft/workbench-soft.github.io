@@ -22,9 +22,9 @@ export function createV3SessionCommands(
   async function retry() {
     const pending = await journal.read();
     if (!pending) return false;
-    if (pending.rejected && !pending.receipt) throw new SharedRoomFailure('conflict', 409);
     const current = state.current().state;
     if (pending.draft.commit.epoch !== current.epoch) throw new SharedRoomFailure('generation');
+    if (pending.rejected && !pending.receipt) throw new SharedRoomFailure('conflict', 409);
     if (!pending.receipt && current.member.role === 'viewer') throw new SharedRoomFailure('access');
     const receipt =
       pending.receipt ??
@@ -58,7 +58,14 @@ export function createV3SessionCommands(
       try {
         await retry();
       } catch (error) {
-        if (!(error instanceof SharedRoomFailure && error.code === 'conflict' && error.status === 409 && (await journal.read())?.rejected))
+        if (
+          !(
+            error instanceof SharedRoomFailure &&
+            error.code === 'conflict' &&
+            error.status === 409 &&
+            (await journal.read())?.rejected
+          )
+        )
           throw error;
       }
     },

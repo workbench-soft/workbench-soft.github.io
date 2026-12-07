@@ -14,9 +14,9 @@ export function v3EditorStatus(status: V3SessionStatus, state: RoomV3State): Par
             ? 'rejected-draft'
             : status.error === 'network'
               ? 'connection'
-            : status.error === 'conflict' || status.error === 'generation'
-              ? 'conflict'
-              : 'commit';
+              : status.error === 'conflict' || status.error === 'generation'
+                ? 'conflict'
+                : 'commit';
   return {
     projectName: state.name,
     role: state.member.role,

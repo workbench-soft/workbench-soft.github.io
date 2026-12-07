@@ -46,6 +46,7 @@ export async function recoverV3Projection(
         } else if (checkpoint) {
           Y.applyUpdate(doc, decodeRoomBytes(checkpoint.update, limits.documentBytes));
           revision = checkpoint.revision;
+          pending = !!draft;
           loaded = true;
         }
       } finally {

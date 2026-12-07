@@ -34,7 +34,11 @@ export function createV3SessionRuntime(
   }
   async function flags() {
     const entry = await ports.journal.read();
-    status.flags(!!entry, entry ? { canUndo: false, canRedo: false } : await state.availability(), entry?.rejected === true);
+    status.flags(
+      !!entry,
+      entry ? { canUndo: false, canRedo: false } : await state.availability(),
+      entry?.rejected === true,
+    );
   }
   function queue<T>(task: () => Promise<T>) {
     const next = tail.then(async () => {

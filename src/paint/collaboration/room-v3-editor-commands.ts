@@ -37,6 +37,8 @@ export function createV3EditorCommands(options: {
     access(tool) {
       if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
       const status = options.session().status();
+      if (status.rejected && sharedRasterTools.has(tool))
+        return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
       if (raster && sharedRasterTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready')
         return { allowed: true, reason: null };
       if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)

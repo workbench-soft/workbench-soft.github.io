@@ -23,6 +23,7 @@ export async function sendRoomV3Correction(options: {
   if (identity.origin !== api.origin || identity.room !== credential.room) throw new SharedRoomFailure('access');
   const pending = await journal.read();
   if (!pending) return null;
+  if (pending.rejected && !pending.receipt) throw new SharedRoomFailure('conflict', 409);
   const { draft, assets } = admitRoomV3Command(pending.draft, identity).value;
   signal?.throwIfAborted();
   await options.uploadAssets({ assets }, signal);
