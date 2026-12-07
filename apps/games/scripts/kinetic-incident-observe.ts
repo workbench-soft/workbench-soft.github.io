@@ -9,7 +9,8 @@ if (!Number.isFinite(at) || rays.length < 1 || rays.length > 2 || rays.some((ray
   throw Error('A timestamp and one or two synthetic diagnostic Ray IDs are required');
 
 async function query(ray: string) {
-  const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + account + '/workers/observability/telemetry/query';
+  const endpoint =
+    'https://api.cloudflare.com/client/v4/accounts/' + account + '/workers/observability/telemetry/query';
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },

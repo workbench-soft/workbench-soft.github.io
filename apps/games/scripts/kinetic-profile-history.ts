@@ -43,7 +43,8 @@ export async function auditProfileHistory(api: InventoryApi) {
   }
   let deploymentCount = 0;
   for (const deployment of deployments) {
-    if (!Array.isArray(deployment.versions) || !deployment.versions.length) throw Error('Deployment versions unavailable');
+    if (!Array.isArray(deployment.versions) || !deployment.versions.length)
+      throw Error('Deployment versions unavailable');
     let percentage = 0;
     for (const entry of deployment.versions.map(record)) {
       if (!uuid(entry.version_id) || typeof entry.percentage !== 'number' || !(entry.percentage > 0))

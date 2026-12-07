@@ -24,13 +24,15 @@ export function dispatchUpscaleAction(
     (type === 'input' && ['seedvr2Resolution', 'seedvr2Maximum'].includes(id)) ||
     (type === 'change' && ['seedvr2Half', 'upscaleModel', 'upscaleFactor'].includes(id))
   ) {
-    const key = ({
-      seedvr2Resolution: 'resolution',
-      seedvr2Maximum: 'maximum',
-      seedvr2Half: 'half',
-      upscaleModel: 'model',
-      upscaleFactor: 'factor',
-    } as Record<string, UpscaleOption>)[id];
+    const key = (
+      {
+        seedvr2Resolution: 'resolution',
+        seedvr2Maximum: 'maximum',
+        seedvr2Half: 'half',
+        upscaleModel: 'model',
+        upscaleFactor: 'factor',
+      } as Record<string, UpscaleOption>
+    )[id];
     actions.setOption(key, value!);
   }
 }

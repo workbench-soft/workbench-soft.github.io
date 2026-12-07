@@ -33,11 +33,10 @@ describe('Paint floating Inpaint dialog', () => {
     const viewport = Object.assign(new EventTarget(), { innerWidth: 800, innerHeight: 600 });
     vi.stubGlobal('window', viewport);
     const { dialog, handle } = nativeNodes();
-    const dispose = attachInpaintDrag(
-      dialog as unknown as HTMLElement,
-      handle as unknown as HTMLElement,
-      { x: 900, y: -100 },
-    );
+    const dispose = attachInpaintDrag(dialog as unknown as HTMLElement, handle as unknown as HTMLElement, {
+      x: 900,
+      y: -100,
+    });
     expect(dialog.style).toMatchObject({ left: '592px', top: '8px' });
     const down = pointer('pointerdown', { button: 0, pointerId: 7, clientX: 600, clientY: 20 });
     handle.dispatchEvent(down);
