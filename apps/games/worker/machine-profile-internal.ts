@@ -5,6 +5,9 @@ import type { ProfileProgress } from './machine-profile-progress.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
 
+import { readPrivateBody } from './machine-private-body.ts';
+import { PROFILE_REGISTER_ROOM_PATH, registerProfileRoom, validProfileRoomName } from './machine-profile-room-registry.ts';
+
 export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
 
 // These routes are never forwarded by the public Worker router.
@@ -19,6 +22,19 @@ export async function internalProfileResponse(
   if (url.pathname === '/authorize') {
     const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
     return new Response(null, { status: (await sessions.authenticate(token)) ? 204 : 403 });
+  }
+  if (url.pathname === PROFILE_REGISTER_ROOM_PATH) {
+    const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
+    if (!(await sessions.authenticate(token))) return new Response(null, { status: 403 });
+    const body = await readPrivateBody(request);
+    if (!validProfileRoomName(body.roomName) || Object.keys(body).length !== 1)
+      return new Response(null, { status: 400 });
+    try {
+      await registerProfileRoom(storage, body.roomName);
+      return new Response(null, { status: 204 });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
   }
   if (url.pathname !== '/credit') return new Response(null, { status: 404 });
   const entries = await storage.get([PROFILE_ACCESS_KEY, PROFILE_ERASURE_KEY]);
