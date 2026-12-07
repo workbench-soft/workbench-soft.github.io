@@ -4,7 +4,7 @@ import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { type Incoming } from './protocol.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
-import { reconnect, denyMembership } from './connection-retry.ts';
+import { reconnect, denyMembership, cancelReconnect } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
 import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
@@ -13,6 +13,11 @@ import { disconnectReplay } from './replay-capture.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
+  cancelReconnect(s);
+  if (navigator.onLine === false) {
+    reconnect(s, () => connect(s));
+    return;
+  }
   s.connecting = true;
   try {
     const member = await enrollMember(s.room, new URL(location.href));
