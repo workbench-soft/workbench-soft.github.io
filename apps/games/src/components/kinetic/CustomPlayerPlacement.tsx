@@ -25,7 +25,9 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
   const [x, setX] = useState(editing?.x ?? Math.min(maxX, Math.max(minX, goal.x)));
   const [y, setY] = useState(editing?.y ?? Math.min(maxY, Math.max(minY, goal.y)));
   const [angle, setAngle] = useState(((editing?.a ?? 0) * 180) / Math.PI);
-  const permitted = available.some((item) => item.kind === kind && item.remaining > 0);
+  const permitted =
+    (editing !== undefined || placed.length < challenge.level.budget) &&
+    available.some((item) => item.kind === kind && item.remaining > 0);
   return (
     <form
       onSubmit={(event) => {
