@@ -1,4 +1,4 @@
-import { defaultAdvancedCorrection } from './color-correction-recipe.js';
+import { defaultAdvancedCorrection, upgradeCorrection } from './color-correction-recipe.js';
 import { validateCompositionStack } from './color-correction-composition-stack.js';
 import { createCorrectionRecord, maxCorrectionRecords, type CorrectionStack } from './color-correction-stack.js';
 import { upsertCorrectionRecord } from './color-correction-stack-ops.js';
@@ -39,7 +39,7 @@ export function planCompositionRecord(
     count: records.length,
     mode,
     forceDirty: mode === 'duplicate',
-    initial: current?.recipe ?? defaultAdvancedCorrection(),
+    initial: current ? upgradeCorrection(current.recipe) : defaultAdvancedCorrection(),
     enabled: current?.enabled ?? true,
   };
 }
