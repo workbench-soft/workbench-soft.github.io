@@ -4,14 +4,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import { guestProfileFixture, profileId, room } from './guest-profile-test-fixture.ts';
 
+const summary = () =>
+  [...document.querySelectorAll('summary')].find((item) => item.textContent === 'Unlink this workshop');
+
 afterEach(() => render(null, document.body));
 
 describe('Workshop unlink confirmation', () => {
   it('requires explicit confirmation and announces successful unlink', async () => {
     const { api, onProfile } = guestProfileFixture();
     render(<GuestProfilePanel room={room} eligible client={api} onProfile={onProfile} />, document.body);
-    const summary = () =>
-      [...document.querySelectorAll('summary')].find((item) => item.textContent === 'Unlink this workshop');
     await vi.waitFor(() => expect(summary()).toBeDefined());
     document.querySelector('details')!.open = true;
     summary()?.click();

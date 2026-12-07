@@ -22,8 +22,12 @@ describe('Bounded custom request body', () => {
       },
     });
     expect(await readCustomOwnerBody(request(body), bytes.length)).toEqual({ title: '橋' });
-    await expect(readCustomOwnerBody(new Request(origin, { method: 'POST', body: '{}' }), 1)).rejects.toThrow('too large');
-    await expect(readCustomOwnerBody(new Request(origin, { method: 'POST', body: '[]' }))).rejects.toThrow('Invalid JSON');
+    await expect(readCustomOwnerBody(new Request(origin, { method: 'POST', body: '{}' }), 1)).rejects.toThrow(
+      'too large',
+    );
+    await expect(readCustomOwnerBody(new Request(origin, { method: 'POST', body: '[]' }))).rejects.toThrow(
+      'Invalid JSON',
+    );
   });
 
   it('releases a stalled stream by the total deadline even when cancellation never settles', async () => {

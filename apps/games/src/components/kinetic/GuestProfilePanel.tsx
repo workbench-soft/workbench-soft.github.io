@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { GuestProfileLinkConfirmation } from './GuestProfileLinkConfirmation.tsx';
 import { GuestProfileUnlink } from './GuestProfileUnlink.tsx';
 import { GuestProfileDevices } from './GuestProfileDevices.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
@@ -30,30 +31,28 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
           </button>
           {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
           {confirmLink === profile.profileId && (
-            <section aria-label="Confirm workshop link">
-              <p>This participant’s past and future earned credits go to this profile. You can unlink this workshop later.</p>
-              <button
-                type="button"
-                disabled={busy || !eligible}
-                onClick={() => {
-                  setConfirmLink(undefined);
-                  void run(async () => {
-                    const link = await api.link(room, profile.profileId);
-                    return link.pending
-                      ? 'Workshop linked. Credit delivery pending; check again to confirm.'
-                      : 'Workshop credits delivered.';
-                  });
-                }}
-              >
-                Confirm link workshop
-              </button>
-              <button type="button" disabled={busy} onClick={() => setConfirmLink(undefined)}>
-                Cancel link
-              </button>
-            </section>
+            <GuestProfileLinkConfirmation
+              busy={busy}
+              eligible={eligible}
+              onConfirm={() => {
+                setConfirmLink(undefined);
+                void run(async () => {
+                  const link = await api.link(room, profile.profileId);
+                  return link.pending
+                    ? 'Workshop linked. Credit delivery pending; check again to confirm.'
+                    : 'Workshop credits delivered.';
+                });
+              }}
+              onCancel={() => setConfirmLink(undefined)}
+            />
           )}
           {eligible && (
-            <GuestProfileUnlink key={room + ':' + profile.profileId} room={room} profileId={profile.profileId} state={state} />
+            <GuestProfileUnlink
+              key={room + ':' + profile.profileId}
+              room={room}
+              profileId={profile.profileId}
+              state={state}
+            />
           )}
           <GuestProfileDevices
             key={profile.profileId}
