@@ -13,7 +13,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
     const material = checkedMaterial(model.kind, part);
     const proxy = collisionProxy(part);
     const body = world.createBody({
-      type: part.releaseLatch ? 'static' : bodyType(part),
+      type: bodyType(part),
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },

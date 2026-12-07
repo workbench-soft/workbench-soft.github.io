@@ -20,7 +20,10 @@ beforeEach(() => {
   online = true;
   vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online);
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
-  state = { retry: 0, sound: { sync: vi.fn<(running: boolean, connected: boolean) => void>() } } as unknown as EditorState;
+  state = {
+    retry: 0,
+    sound: { sync: vi.fn<(running: boolean, connected: boolean) => void>() },
+  } as unknown as EditorState;
   dispose = bindReconnectLifecycle(state, connect);
 });
 
