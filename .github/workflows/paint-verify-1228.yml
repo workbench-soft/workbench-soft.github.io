@@ -1,0 +1,26 @@
+name: Verify merged V3 client checkpoint
+on:
+  push:
+    branches: [paint/verify-1228-merged-checkpoint]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Verify merged Paint client and checkpoint regression suite
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec vitest run src/paint
+          mise x -- pnpm paint:build
+      - name: Verify V3 source style and module limits
+        run: |
+          git ls-files 'src/paint/collaboration/room-v3-*.ts' -z | xargs -0 mise x -- pnpm exec oxlint --deny-warnings
+          git ls-files 'src/paint/collaboration/room-v3-*.ts' -z | xargs -0 mise x -- pnpm exec oxfmt --check
+          git ls-files 'src/paint/collaboration/room-v3-*.ts' | xargs wc -l | awk '$2 != "total" && $1 > 100 {print; failed=1} END {exit failed}'
