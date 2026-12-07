@@ -360,6 +360,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P25 — Professional automatic and manual color correction (P1; partial)
 
+- P25.4/P25.5/P04.3 (2026-12-07): use one explicit bounded basic-control proposal contract for deterministic Auto and admission of asynchronous Auto results. Reject unlocked values outside the Auto ranges or quantization, including nonzero manual-only values; retain arbitrary valid locked manual values. Do not describe shadow, highlight or vibrance adjustments suppressed by locks. Preserve CPU fallback and existing advanced controls; test the actual producer and Worker admission.
+
 - P25.4/P25.7/P25.10 (2026-12-07): bound positive automatic exposure by both the weighted peak percentile and the brightest not-yet-clipped channel found in the deterministic sample, including remaining channel detail in partially clipped pixels. Protect small bright regions below the percentile threshold; preserve locked exposure, negative exposure and existing alpha/mask sampling. This deliberately conservative sampled guard is not a full-resolution or combined-renderer clipping guarantee.
 
 - P25.4/P25.5 (2026-12-07): require coherent coverage-weighted near-neutral cast evidence before proposing global Auto temperature or tint. Neutral or conflicting samples reduce confidence independently on each axis; preserve locked controls and do not report a white-balance adjustment when no unlocked white-balance parameter is proposed. Keep deterministic sampling, manual rendering and existing bounds; validate mixed illumination and masked coverage, with photographic acceptance still separate.
