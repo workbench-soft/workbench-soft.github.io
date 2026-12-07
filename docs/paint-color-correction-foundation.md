@@ -48,7 +48,15 @@ percentile of the brightest RGB channel, not luminance alone. The gain is
 rounded down to the displayed 0.1 EV step with a 3% linear-light headroom
 reserve. This protects bright colored detail from unnecessary exposure lift;
 it is a sampled heuristic, not a guarantee against all clipping or subsequent
-manual adjustments. Explicitly locked exposure is preserved.
+manual adjustments. Explicitly locked exposure is preserved. In addition, the
+brightest sampled channel below 255 limits positive exposure using the same
+reserve and EV step. This protects rare highlights and remaining color detail
+in partly clipped pixels, even when the weighted percentile misses them. A
+single sampled bright channel can therefore suppress an otherwise useful lift;
+manual exposure remains available. Samples excluded by alpha or the selection
+mask do not constrain this guard. It does not promise clipping-free output from
+all combined controls or unsampled pixels.
+
 Global white balance now requires agreement among near-neutral samples on each
 axis separately: a linear-light cast outside the ±0.008 deadband must have
 at least 75% of the neutral coverage weight in the mean cast's direction.
