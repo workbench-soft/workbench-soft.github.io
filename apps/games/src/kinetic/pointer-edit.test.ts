@@ -16,6 +16,7 @@ function dragged(sent = true) {
   return {
     connected: true,
     running: false,
+    selected: base.id,
     design: { parts: [base], links: [] },
     drag: { id: base.id, x: 10, y: 20, startX: 10, startY: 20, base: { ...base } },
     current: new Map([[base.id, { ...base, x: 80, y: 90 }]]),
