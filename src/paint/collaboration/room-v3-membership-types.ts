@@ -31,5 +31,6 @@ export type V3MembershipStorage = {
   list: () => Promise<V3Membership[]>;
   asset: (id: string, digest: string) => Promise<StoredRoomAsset | undefined>;
   complete: (record: V3Membership) => Promise<void>;
+  remove: (id: string) => Promise<void>;
   close: () => void;
 };
