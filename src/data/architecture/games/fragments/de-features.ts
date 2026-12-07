@@ -1,0 +1,31 @@
+import type { Arch } from '../../types';
+
+const features: Arch['features'] = {
+  'Rooms by link':
+    'Der Worker ordnet jedem Raumcode ein eigenes Durable Object zu. Ein zufälliges Token im Browser steht für den Spieler, und der Raum speichert nur seinen Hash.',
+  'Kids mode':
+    'Die Sprachausgabe des Browsers liest jedes Wort vor. Die Kinderwortliste verbindet 80 Wörter mit einem Bild in jeder der 9 Sprachen.',
+  'Guess the drawing':
+    'Das Raumobjekt wählt das Wort und prüft jeden Rateversuch auf dem Server. Alarme beenden jede Runde, und die Punkte folgen der Geschwindigkeit.',
+  'Drawing telephone':
+    'Der Raum gibt jeden Satz und jede Zeichnung nach Zeitplan an den nächsten Spieler. Jede Geschichte landet für das Album im Speicher des Raums.',
+  'Clue duel':
+    'Der Raum verteilt ein gemeinsames Brett aus 12 Wörtern und 2 geheime Wörter pro Team. Der Server zählt eigene und gestohlene Wörter getrennt.',
+  'Drawing tools':
+    'Der Canvas-Maler macht aus jedem Strich Aktionen auf einem festen Raster. Der Raum schickt sie in Abständen von 80 ms an die anderen Spieler, und Rückgängig entfernt die letzte Aktion.',
+  Languages:
+    'Die Raum-App hält ihre Texte in 9 Sprachdateien, und die Wortlisten gibt es in 9 Sprachen. Astro baut die Seiten auf Englisch und Russisch.',
+  Ads: 'AdSense setzt das Banner auf die Seiten der Website. In den Apps zeigt es das AdMob-Plugin für Capacitor nach dem Einwilligungsformular, wo das Gesetz es verlangt.',
+  'Android and iOS apps':
+    'Capacitor packt die gebauten Seiten in native Apps, die sie aus lokalen Dateien laden. Die Apps öffnen ihre Sockets beim Worker der Spiele.',
+  'Party look':
+    'Gemeinsames CSS setzt das nächtliche Leuchten, die hellen Pastelltöne und eine Farbe pro Spiel. Die Bewegung stoppt bei der Einstellung für reduzierte Bewegung.',
+  'Kinetic first-run choices':
+    'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf.',
+  'Kinetic sound mixer':
+    'Der lokale Tonzustand trennt Gesamtlautstärke, Effekte und Musik. Pause, Reset, Trennung und Hintergrundwechsel beenden aktive Töne.',
+  'Kinetic friction clutches':
+    'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
+};
+
+export default features;
