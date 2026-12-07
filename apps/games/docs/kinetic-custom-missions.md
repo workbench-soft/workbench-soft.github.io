@@ -563,3 +563,21 @@ and deployment history for the period before room registration, including
 any out-of-band deployments or storage resets. If this cannot be verified,
 migrate existing room associations before enabling deletion. Keep the
 profile and deletion flags disabled until the release gates pass.
+
+### Historical production gate audit
+
+The same inventory workflow now inspects Cloudflare Worker versions and
+deployments back through a baseline before 2026-12-07 00:00 UTC, earlier
+than the first profile API commit. It checks contiguous version numbers,
+each deployed version (including rollbacks and traffic splits), and the
+profile binding configuration. Versions without the profile binding and
+flag predate the feature; versions with either must explicitly disable
+the profile API. A changed latest version or deployment, missing baseline,
+unexpected binding, incomplete history or failed request prevents a pass.
+Storage counts are rechecked after the history audit.
+
+The workflow uses only the documented read-only Worker versions and
+deployments APIs and logs aggregate counts, not version IDs, authors,
+binding values or credentials. Cloudflare version retention and any
+untracked external storage resets limit this evidence; no feature flag
+is changed automatically. Release and acceptance checks still apply.
