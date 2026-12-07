@@ -39,4 +39,5 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Why** browser acceptance alone does not enforce dedicated checks for new rendered Vitest suites.
 - **Changes** pin the verified shared package, discover real frontend suites, generate accessible rendered cases, and require complete directory coverage.
 - **Steps** record the dependency provenance and lockfile, preview codemod changes, apply supported transformations, review uncertain cases, and verify idempotence.
-- **CI** keep runner and codemod path-set comparison plus executed audits as gates, without changing the existing production release checks.
+- **CI** run the verified rendered audits while the shared codemod reviews are classified; keep the full coverage command failing until all reviewed suites are resolved.
+- **Evidence** the 258-file inventory comparison passed, but the generator still reports unclassified suites. Full generated coverage is pending, not certified.
