@@ -8,6 +8,7 @@ import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
 import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
+import { inspectorExperienceSmoke } from './kinetic-inspector-experience-smoke.ts';
 
 // Only fresh browser contexts and disposable rooms, never a user's workshop.
 const origin = 'https://games.workbench-soft.com';
@@ -17,6 +18,7 @@ if (process.env.KINETIC_RELEASE_SHA) assert.equal(sourceSha, process.env.KINETIC
 await verifyProductionRelease(sourceSha);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await inspectorExperienceSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const a = await desktop.newPage();

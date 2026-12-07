@@ -151,3 +151,13 @@ are not buried under reference information. Position and rotation readouts
 share one compact row where space permits. Copy, Paste, Duplicate and
 Delete remain directly available; their longer explanations are in Action
 details, with current blocking reasons shown without opening it.
+
+### Focused inspector acceptance
+
+The contextual Connections button focuses Connect on mechanism when
+available, leaving the exact port selector immediately below. The panel
+focus helper accounts for sticky group headings rather than scrolling the
+whole document. A short acceptance scenario checks all six desktop group
+headings, independent expansion, first-screen mobile task stock, and a
+real belt connection from the mobile inspector. It runs before the broader
+browser suite and again against the exact W07 production release.
