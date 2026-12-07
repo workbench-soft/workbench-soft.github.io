@@ -12,12 +12,15 @@ import type { RenderQuality } from './scene-quality.ts';
 import { fit, resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
+import { isOrbitStep, stepOrbit } from './orbit-step.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 function viewAction(s: EditorState, action: ViewAction) {
+  if (isOrbitStep(action) && !s.orbit) return;
   cancelPointers(s, 'Move cancelled before changing the view.');
   if (action === 'select' || action === 'pan') setTool(s, action);
+  else if (isOrbitStep(action)) stepOrbit(s, action);
   else if (action === 'zoom-in') zoom(s, 1.25);
   else if (action === 'zoom-out') zoom(s, 0.8);
   else if (action === 'zoom-reset' || action === 'fit-selection') {

@@ -52,4 +52,29 @@ describe('Localized workbench view controls', () => {
     expect(menu.querySelector('[value="quality-high"]')?.textContent).toContain('Текущее:');
     await expect(document.body).toBeAccessible();
   });
+  it.each([
+    ['en-US', 'Rotate left'],
+    ['ru-RU', 'Повернуть влево'],
+  ])('offers localized non-drag orbit actions only in 3D (%s)', async (locale, label) => {
+    const action = vi.fn<(action: ViewAction) => void>();
+    render(<WorkbenchTools model={model} onAction={action} locale={locale} />, document.body);
+    const menu = document.querySelector<HTMLSelectElement>('#view-options')!;
+    expect(menu.querySelector('[value="orbit-left"]')).toBeNull();
+    menu.focus();
+    render(<WorkbenchTools model={{ ...model, orbit: true }} onAction={action} locale={locale} />, document.body);
+    expect(menu.querySelector('[value="orbit-left"]')?.textContent).toBe(label);
+    for (const direction of ['left', 'right', 'up', 'down']) {
+      const value = 'orbit-' + direction;
+      expect(menu.querySelector(`[value="${value}"]`)).not.toBeNull();
+      menu.value = value;
+      menu.dispatchEvent(new Event('change', { bubbles: true }));
+      expect(action).toHaveBeenLastCalledWith(value);
+      expect(menu.value).toBe('');
+    }
+    expect(document.activeElement).toBe(menu);
+    await expect(document.body).toBeAccessible();
+    render(<WorkbenchTools model={model} onAction={action} locale={locale} />, document.body);
+    expect(menu.querySelector('[value="orbit-left"]')).toBeNull();
+    expect(document.activeElement).toBe(menu);
+  });
 });

@@ -34,6 +34,16 @@ selection fitting, reset and all four graphics-quality presets. Keyboard focus
 and camera actions remain the same in either language. Other languages fall
 back to English for these controls.
 
+### Rotate the 3D view without dragging
+
+Enable 3D, then open the existing More view controls menu (⋯). Choose Rotate
+left/right or Tilt up/down to change the local camera by a small step. The four
+options are available only in 3D and are translated into English and Russian.
+They work through the native menu with keyboard, touch or mouse, even when
+canvas shortcuts are disabled. Each step stops camera inertia, keeps the
+current zoom and never edits the mechanism. The camera preference is saved
+locally, including changes made through the menu.
+
 ### Keyboard camera movement
 
 Focus the canvas and press **H** to activate Pan. Arrow keys move the view by

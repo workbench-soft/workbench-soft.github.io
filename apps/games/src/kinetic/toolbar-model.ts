@@ -1,6 +1,7 @@
 import { canConnect } from '../shared/machine-wires.ts';
 import type { EditorState } from './state.ts';
 import type { RenderQuality } from './scene-quality.ts';
+import type { OrbitStep } from './orbit-step.ts';
 
 export function toolbarModel(
   s: Pick<
@@ -24,6 +25,7 @@ export type ViewAction =
   | 'select'
   | 'pan'
   | 'orbit'
+  | OrbitStep
   | 'zoom-in'
   | 'zoom-out'
   | 'zoom-reset'
