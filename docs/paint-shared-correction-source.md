@@ -27,3 +27,14 @@ Production v3 flags remain off. This increment prepares corrected
 artwork for an explicitly opted-in room; it does not enable synchronized
 raster edits, combined history or generation transitions. Live service
 and independent device acceptance remain release gates.
+
+## Verification
+
+[CI 47804122057](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47804122057)
+passed 1,722 tests in 401 suites, strict TypeScript, Astro, lint,
+formatting, generated bundle parity and the React build. The Chromium
+scenario captured the actual local editor, checked the legacy refusal,
+restored the original pixels, disabled adjustments and exact feather
+mask, and confirmed no local artwork mutation. Startup measures 89,674
+compressed bytes; the optional runtime measures 4,846 bytes.
+The largest changed source module is 94 lines.
