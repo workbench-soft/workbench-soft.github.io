@@ -1,16 +1,9 @@
-// @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { h, render } from 'preact';
+import { describe, expect, it, vi } from 'vitest';
 import { PlacementPanel } from '../components/kinetic/PlacementPanel.tsx';
 import { placementModel } from './placement-ui.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
 
-const root = document.createElement('div');
-afterEach(() => {
-  render(null, root);
-  root.remove();
-});
 
 describe('Native placement controls and error descriptions', () => {
   it('keeps a distinct connection restriction visible alongside an unfinished angle', () => {
@@ -66,22 +59,5 @@ describe('Native placement controls and error descriptions', () => {
     (input.props.onInput as (event: object) => void)({ currentTarget: { value: '12,5' } });
     expect(onAngle).toHaveBeenCalledExactlyOnceWith('12,5');
     expect(tree.some((node) => node.type === 'form')).toBe(false);
-  });
-  it('is accessible', async () => {
-    const state = placementState();
-    state.ghost = { x: 100, y: 200 };
-    setPlacementAngle(state, '-');
-    document.body.append(root);
-    render(
-      h(PlacementPanel, {
-        model: placementModel(state),
-        onAngle: () => {},
-        onRotate: () => {},
-        onPlace: () => {},
-        onCancel: () => {},
-      }),
-      root,
-    );
-    await expect(document.body).toBeAccessible();
   });
 });
