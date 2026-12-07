@@ -1,13 +1,10 @@
 import { useState } from 'preact/hooks';
 import {
-  DIFFICULTIES,
   DRAW_TIME_OPTIONS,
   LANG_NAMES,
   LANGS,
-  LEVEL_LANGS,
   ROUND_OPTIONS,
   TEAMS,
-  type Difficulty,
   type Mode,
   type Settings,
   type Speed,
@@ -15,11 +12,10 @@ import {
 import { Chat } from './Chat.tsx';
 import { GAME_EMOJI } from '../site/routes.ts';
 import { AdSlot, Avatar, DevAdsSwitch, PlayerList, RemoveAdsChip, useCopyLink } from './common.tsx';
+import { Field, LevelField } from './fields.tsx';
 import { HowTo } from './kids.tsx';
 import { t } from './i18n.ts';
 import { room, send } from './store.ts';
-
-const LEVEL_KEY = { easy: 'easyWords', medium: 'mediumWords', hard: 'hardWords' } as const;
 
 const MODES: Mode[] = ['guess', 'telephone', 'duel'];
 const NEED: Record<Mode, number> = { guess: 2, telephone: 2, duel: 4 };
@@ -52,15 +48,6 @@ function Invite({ code }: { code: string }) {
         )}
       </div>
     </section>
-  );
-}
-
-function Field({ label, children }: { label: string; children: preact.ComponentChildren }) {
-  return (
-    <label class="field">
-      <span>{label}</span>
-      {children}
-    </label>
   );
 }
 
@@ -108,18 +95,7 @@ function SettingsForm({ s, host }: { s: Settings; host: boolean }) {
             ))}
           </select>
         </Field>
-        {s.mode === 'guess' && !s.kids && (
-          <Field label={t('difficulty')}>
-            <select value={s.difficulty} onChange={(e) => set({ difficulty: e.currentTarget.value as Difficulty })}>
-              {DIFFICULTIES.map((level) => (
-                <option key={level} value={level}>
-                  {t(LEVEL_KEY[level])}
-                </option>
-              ))}
-            </select>
-            {s.difficulty !== 'easy' && !LEVEL_LANGS.includes(s.wordLang) && <small>{t('levelLangs')}</small>}
-          </Field>
-        )}
+        {s.mode === 'guess' && !s.kids && <LevelField s={s} set={set} />}
         {s.mode === 'guess' && !s.kids && (
           <label class="check">
             <input type="checkbox" checked={s.hints} onChange={(e) => set({ hints: e.currentTarget.checked })} />

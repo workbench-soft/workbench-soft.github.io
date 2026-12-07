@@ -1,4 +1,4 @@
-import type { Key } from '../i18n.ts';
+import type { OwnKey } from './levels.ts';
 
 export default {
   appName: 'Workbench Games',
@@ -56,11 +56,6 @@ export default {
   seconds: '{n} 秒',
   wordLang: '言葉の言語',
   hints: '文字のヒント',
-  difficulty: '単語の難しさ',
-  easyWords: 'かんたん',
-  mediumWords: 'ふつう',
-  hardWords: 'むずかしい (C2)',
-  levelLangs: 'ふつうとむずかしい単語は英語とロシア語だけです。',
   customWords: '自分の言葉',
   customWordsHint: 'カンマで区切ってね。元のリストに追加されます。',
   customOnly: '自分の言葉だけ（12個以上）',
@@ -95,7 +90,6 @@ export default {
   fill: '塗りつぶし',
   line: '直線',
   rect: '四角',
-  arrow: '矢印',
   circle: '丸',
   undo: '元に戻す',
   clear: '全部消す',
@@ -155,4 +149,4 @@ export default {
   sys_host: '{name} さんがホストになりました',
   sys_skipped: '{name} さんはスキップしました',
   sys_needMore: 'このゲームは {word} 人以上で遊べます',
-} satisfies Record<Key, string>;
+} satisfies Record<OwnKey, string>;
