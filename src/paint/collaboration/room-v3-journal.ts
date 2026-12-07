@@ -1,29 +1,19 @@
-import { openDB, type DBSchema } from 'idb';
+import { openDB } from 'idb';
 import { SharedRoomFailure } from './room-api';
-import {
-  admitRoomV3Draft,
-  roomV3DraftKey,
-  type RoomV3CorrectionDraft,
-  type RoomV3DraftIdentity,
-} from './room-v3-draft';
+import { admitRoomV3Draft, roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 
-type JournalEntry = {
-  key: string;
-  draft: RoomV3CorrectionDraft;
-  receipt?: { id: string; epoch: number; revision: number };
-};
-interface Schema extends DBSchema {
-  pending: { key: string; value: JournalEntry };
-}
+import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
+import { createCorrectionJournalActions } from './room-v3-journal-actions';
 
 // Separate database: legacy room enumeration and recovery cannot accidentally
 // open a new-format correction draft. A single pending request per identity
 // blocks competing writers across tabs until reconciliation.
 export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
   const key = roomV3DraftKey(identity);
-  const database = await openDB<Schema>(name, 1, {
-    upgrade(db) {
-      db.createObjectStore('pending', { keyPath: 'key' });
+  const database = await openDB<CorrectionJournalSchema>(name, 2, {
+    upgrade(db, previous) {
+      if (previous < 1) db.createObjectStore('pending', { keyPath: 'key' });
+      if (previous < 2) db.createObjectStore('history');
     },
   });
   return {
@@ -32,16 +22,7 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       if (entry) admitRoomV3Draft(entry.draft, identity);
       return entry;
     },
-    async enqueue(raw: RoomV3CorrectionDraft) {
-      const { draft } = admitRoomV3Draft(raw, identity);
-      const tx = database.transaction('pending', 'readwrite');
-      if (await tx.store.get(key)) {
-        await tx.done;
-        throw new SharedRoomFailure('conflict');
-      }
-      await tx.store.add({ key, draft });
-      await tx.done;
-    },
+    ...createCorrectionJournalActions(database, key, identity),
     async acknowledge(receipt: NonNullable<JournalEntry['receipt']>) {
       const tx = database.transaction('pending', 'readwrite');
       const entry = await tx.store.get(key);
@@ -55,23 +36,6 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
         throw new SharedRoomFailure('operation');
       }
       await tx.store.put({ ...entry, receipt: structuredClone(receipt) });
-      await tx.done;
-    },
-    // Only call after the confirmed room checkpoint was durably persisted.
-    async complete(id: string, confirmed: { epoch: number; revision: number }) {
-      const tx = database.transaction('pending', 'readwrite');
-      const entry = await tx.store.get(key);
-      if (
-        !entry?.receipt ||
-        entry.receipt.id !== id ||
-        confirmed.epoch !== entry.receipt.epoch ||
-        confirmed.revision < entry.receipt.revision ||
-        !Number.isSafeInteger(confirmed.revision)
-      ) {
-        await tx.done;
-        throw new SharedRoomFailure('operation');
-      }
-      await tx.store.delete(key);
       await tx.done;
     },
     close: () => database.close(),

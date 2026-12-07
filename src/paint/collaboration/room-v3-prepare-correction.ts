@@ -1,14 +1,14 @@
 import * as Y from 'yjs';
 import { limits } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
-import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
+import { decodeRoomBytes } from './room-bytes';
 import { readDocumentV3, type CorrectionTarget } from './document-v3-read';
-import { transactDocumentV3Correction } from './document-v3-correction-command';
+import { buildRoomV3CorrectionDraft } from './room-v3-build-correction';
 import { prepareSharedCorrectionEdit } from './shared-correction-edit';
 import { stageSharedCorrections } from './shared-correction-codec';
 import type { LayerColorCorrection } from '../engine/color-correction-layer';
 import type { RoomAssetInput } from './room-project-types';
-import { admitRoomV3Draft, type RoomV3DraftIdentity } from './room-v3-draft';
+import type { RoomV3DraftIdentity } from './room-v3-draft';
 import { readRoomV3State, type RoomV3State } from './room-v3-state';
 
 export async function prepareRoomV3Correction(options: {
@@ -50,27 +50,7 @@ export async function prepareRoomV3Correction(options: {
             assertCurrent,
           );
     assertCurrent();
-    const vector = Y.encodeStateVector(doc);
-    const edit = transactDocumentV3Correction(doc, authority, { ...request, stack }, options.id, 'correction-draft');
-    if (!edit.changed) return null;
-    const update = Y.encodeStateAsUpdate(doc, vector);
-    if (update.length > limits.updateBytes) throw new SharedRoomFailure('limit');
-    const result = admitRoomV3Draft(
-      {
-        ...identity,
-        version: 1,
-        base: state.update,
-        commit: {
-          v: 1,
-          type: 'commit',
-          id: options.id,
-          epoch: state.epoch,
-          expectedRevision: state.revision,
-          update: encodeRoomBytes(update),
-        },
-      },
-      identity,
-    );
+    const result = buildRoomV3CorrectionDraft(doc, state, identity, target, stack, options.id);
     assertCurrent();
     return result;
   } finally {
