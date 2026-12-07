@@ -23,7 +23,15 @@ lesson currently supports English and Russian.
 
 ## Starting and returning
 
-Help remains available from the editor. An optional first-visit welcome must
+Help remains available from the editor. **Help → Reset tutorial** is visible above
+all starter choices, without expanding guide options. It clears saved lesson
+progress for this tab and browser, stops the active guide and makes guided
+practice available from step one. Existing workshops, campaign progress and
+preferences remain intact. The welcome is also offered on the next visit to the
+bare Kinetic address; explicit room and draft links continue to skip it. If
+browser storage prevents resetting, the control reports the failure.
+
+An optional first-visit welcome must
 respect explicit room, local-project and invitation addresses. Starting or
 restarting guided practice creates a new private sandbox containing an
 unconnected Manual switch and Switched motor wheel. The learner's previous
