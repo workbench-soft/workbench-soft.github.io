@@ -1,6 +1,7 @@
 import { correctionKeys, defaultCorrection, validateCorrection } from './color-correction-schema.js';
 import type { CorrectionKey, CorrectionSettings } from './color-correction-schema.js';
 import { measureColorCorrection } from './color-correction-measure.js';
+import { agreedCast } from './color-correction-cast.js';
 import { clamp } from './color-correction-space.js';
 
 export type AutoReason =
@@ -50,8 +51,15 @@ export function proposeAutoCorrection(
     if (metrics.neutralCount > Math.max(24, metrics.count * 0.12)) {
       const difference = metrics.neutralRed - metrics.neutralBlue;
       const tint = metrics.neutralGreen - (metrics.neutralRed + metrics.neutralBlue) / 2;
-      proposed.values.temperature = Math.round(clamp(-difference * 130, -14, 14));
-      proposed.values.tint = Math.round(clamp(-tint * 110, -12, 12));
+      const { warm, cool, green, magenta } = metrics.castEvidence;
+      if (!locked.has('temperature')) {
+        const agreed = agreedCast(difference, warm, cool, metrics.neutralCount);
+        proposed.values.temperature = Math.round(clamp(-agreed * 130, -14, 14));
+      }
+      if (!locked.has('tint')) {
+        const agreed = agreedCast(tint, green, magenta, metrics.neutralCount);
+        proposed.values.tint = Math.round(clamp(-agreed * 110, -12, 12));
+      }
       if (Math.abs(proposed.values.temperature) >= 2 || Math.abs(proposed.values.tint) >= 2)
         reasons.push('white-balance');
       else proposed.values.temperature = proposed.values.tint = 0;
