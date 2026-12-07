@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/text-metadata.ts. Do not edit directly.
 export function validText(t) {
   return (
     t &&
