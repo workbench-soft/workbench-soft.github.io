@@ -164,6 +164,10 @@ const arch: Arch = {
       'Konva-filtre bruker fargeglidebryterne og deretter en uskarphet rundt en ellipse eller en stripe. Hver bildetekst beholder sin skriftfamilie.',
     'On the iPhone':
       'Filer for iOS bytter Android-modulene mot versjoner for bildebiblioteket, URLSession og App Store. Mappereglene kjører som et Rust-XCFramework gjennom Swift.',
+    'Keep selected phone copies during cleanup':
+      'Valg av verifiserte filbaner holdes adskilt fra NAS-forhåndsvisningen. Bekreftelse sender bare valgte baner til den eksisterende sluttkontrollen og sikker fjerning.',
+    'Recover public album media':
+      'Nettleseren følger den aktive medieforespørselen og gjenoppretter fokus ved lukking. Utdaterte svar ignoreres; nytt forsøk og nedlasting er eksplisitte handlinger.',
   },
 };
 

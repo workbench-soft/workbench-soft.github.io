@@ -161,6 +161,10 @@ const arch: Arch = {
       'Konva filters run the colour sliders, then a box blur blended around an ellipse or a strip. Each caption keeps its font family.',
     'On the iPhone':
       'Files for iOS swap the Android modules for Photos library, URLSession and App Store versions. The folder rules run as a Rust XCFramework through Swift.',
+    'Keep selected phone copies during cleanup':
+      'The review holds selected verified paths separately from the NAS preview. Confirmation forwards only those paths to the existing final verification and removal safeguards.',
+    'Recover public album media':
+      'The browser viewer tracks the active media request and restores opener focus on close. A stale response is ignored; retry and download remain explicit actions.',
   },
 };
 

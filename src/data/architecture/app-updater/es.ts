@@ -83,8 +83,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'El autocompletado de Android busca localmente en los nombres e ID de paquetes cargados. La actividad filtra las tarjetas antes de agruparlas y conserva la consulta al girar la pantalla. La cola de actualizaciones usa la lista completa.',
-    'Update all':
-      'La ronda pone en cola cada app atrasada y la descarga en partes de 64 KB. Shizuku instala cada una como el usuario shell, y Cancelar para antes de la parte siguiente.',
+    'Update installed apps':
+      'Las versiones revisadas se conservan durante la configuración de Shizuku y se validan frente a las apps instaladas antes de ejecutar la cola. Un cambio de versión o una app ausente exige otra revisión.',
     'Self update':
       'WBS Updater publica en las mismas versiones con su propia etiqueta y se instala el último. Un comando shell con Shizuku lo instala y reabre la app al terminar el proceso viejo.',
     'Update one app':

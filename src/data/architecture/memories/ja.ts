@@ -165,6 +165,10 @@ const arch: Arch = {
       'Konva のフィルターが色のスライダーを当て、次に楕円か帯の周りをぼかします。各キャプションは自分のフォントの種類を保ちます。',
     'On the iPhone':
       'iOS 用のファイルが Android のモジュールを写真ライブラリ、URLSession、App Store の版に差し替えます。フォルダ規則は Swift 経由で Rust の XCFramework として動きます。',
+    'Keep selected phone copies during cleanup':
+      '確認済みパスの選択状態を NAS プレビューと分離します。確定時は選択されたパスのみ既存の最終検証と安全な削除処理に渡します。',
+    'Recover public album media':
+      'ブラウザーは現在のメディア要求を追跡し、閉じる際に元のフォーカスを復元します。古い応答は無視し、再試行とダウンロードは明示的な操作です。',
   },
 };
 

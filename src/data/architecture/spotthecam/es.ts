@@ -164,6 +164,8 @@ const arch: Arch = {
       'Una tabla en la página fija los límites gratis, y un contador en el teléfono guarda los usos sin servidor. El código Kotlin cuenta cada viaje que empieza solo, así que el límite vale con la app cerrada. Google Play Billing vende Pro.',
     'Same app on the iPhone':
       'Capacitor envuelve el mismo sitio para iOS. Versiones en Swift del código Kotlin de conducción y rutas hacen el trabajo nativo, y StoreKit 2 vende Pro.',
+    'Recoverable map actions':
+      'Los resultados de dirección están ligados al punto activo. Las operaciones de favoritos conservan sus datos para reintentar; las sugerencias tienen un estado de selección accesible.',
   },
 };
 

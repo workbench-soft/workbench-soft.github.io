@@ -150,6 +150,8 @@ const arch: Arch = {
       '페이지의 표 하나가 무료 한도를 정하고, 휴대폰의 카운터가 서버 없이 사용 횟수를 저장합니다. Kotlin 코드가 저절로 시작된 주행을 세므로 앱을 닫아도 한도가 적용됩니다. Pro는 Google Play Billing이 판매합니다.',
     'Same app on the iPhone':
       'Capacitor가 같은 사이트를 iOS용으로 감쌉니다. Kotlin 주행과 경로 코드를 Swift로 옮긴 코드가 네이티브 일을 하고, StoreKit 2가 Pro를 판매합니다.',
+    'Recoverable map actions':
+      '주소 결과는 현재 지도 위치에 연결됩니다. 즐겨찾기 작업은 실패 시 재시도할 데이터를 보존하며 지역 제안은 접근 가능한 선택 상태를 제공합니다.',
   },
 };
 

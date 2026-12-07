@@ -147,6 +147,8 @@ const arch: Arch = {
       'Én tabell på siden setter gratisgrensene, og en teller på telefonen lagrer bruken uten server. Kotlin-koden teller hver kjøretur som starter av seg selv, så grensen gjelder også med appen lukket. Google Play Billing selger Pro.',
     'Same app on the iPhone':
       'Capacitor pakker den samme siden for iOS. Swift-versjoner av Kotlin-koden for kjøring og ruter gjør det native arbeidet, og StoreKit 2 selger Pro.',
+    'Recoverable map actions':
+      'Adresseresultater knyttes til det aktive kartpunktet. Favoritthandlinger beholder data for nytt forsøk; stedsforslag har tilgjengelig valgstatus.',
   },
 };
 

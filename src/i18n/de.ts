@@ -338,6 +338,14 @@ const de: Catalog = {
               'Auf dem iPhone',
               'Dieselbe App auf dem iPhone: NAS, dieser Tag in früheren Jahren, der Editor mit Sichern in Fotos und Käufe im App Store. Das Sortieren des Kameraordners bleibt auf Android.',
             ],
+            [
+              'Ausgewählte Telefonkopien beim Aufräumen behalten',
+              'Prüfen Sie bestätigte Telefonkopien vor dem Löschen, wählen Sie zu behaltende Dateien ab und sehen Sie Anzahl und Größe der Auswahl. Nur ausgewählte Kopien werden am NAS nochmals geprüft.',
+            ],
+            [
+              'Medien öffentlicher Alben erneut laden',
+              'Betrachter öffentlicher Alben können nicht verfügbare Medien erneut laden oder herunterladen. Schließen stellt den Fokus wieder her; verspätete Antworten ändern die Auswahl nicht.',
+            ],
           ],
         },
       ],
@@ -373,6 +381,10 @@ const de: Catalog = {
             [
               'Seiten und Werbung',
               'Seiten Über, Wie, Typen, Quellen und Bedingungen, eine Seite pro Kamera, ein Banner unter der Karte.',
+            ],
+            [
+              'Kartenaktionen erneut versuchen',
+              'Fehlgeschlagene Adresssuchen lassen sich ohne Verlust des Kartenpunkts wiederholen. Name und Ort bleiben für erneute Änderungen an Favoriten erhalten; Ortsvorschläge funktionieren per Tastatur und Berührung.',
             ],
           ],
         },
@@ -1250,19 +1262,19 @@ const de: Catalog = {
       ],
     },
     'app-updater': {
-      tagline: 'Aktualisiert jede Workbench Soft App auf dem Handy mit einem Tipp.',
-      lede: 'Eine Android-App listet jede Workbench Soft App mit installierter und neuester Version und installiert jedes neue Release über Shizuku ohne Rückfragen.',
+      tagline: 'Installierte Workbench Soft Apps prüfen und aktualisieren.',
+      lede: 'Eine Android-App zeigt installierte und neueste Versionen, lässt den Aktualisierungssatz prüfen und installiert bestätigte Updates über Shizuku.',
       links: [],
       groups: [
         {
           features: [
             [
               'App-Filter',
-              'Nach Namen oder Paket-ID filtern und einen Namen aus den Vorschlägen wählen. Leeren zeigt die ganze Liste. Alle aktualisieren schließt ausgeblendete Apps ein.',
+              'Nach Namen oder Paket-ID filtern und einen Vorschlag wählen. Leeren zeigt die ganze Liste. Der Aktualisierungssatz umfasst auch ausgeblendete installierte Apps.',
             ],
             [
-              'Alle aktualisieren',
-              'Ein Tippen aktualisiert jede installierte Workbench-Soft-App still über Shizuku, mit einem Balken pro App. Abbrechen stoppt es.',
+              'Installierte Apps aktualisieren',
+              'Prüfen Sie installierte Apps, Zielversionen und Downloadgrößen vor dem Start über Shizuku. Fehlende Apps bleiben außen vor; geänderte Releases erfordern eine erneute Prüfung.',
             ],
             [
               'Selbst aktualisieren',
@@ -2141,6 +2153,10 @@ const de: Catalog = {
               'Eine Startseite pro Sprache mit Suchformular, eigenem Titel, Vorschaubild und Daten für Suchmaschinen, jede in der Sitemap.',
             ],
             ['Dunkelmodus', 'App und Website folgen dem Design von Telefon oder Browser.'],
+            [
+              'Suche und gespeicherte Reisen wiederherstellen',
+              'Fehlgeschlagene Suchen verbrauchen kein Tageskontingent. Wiederholen Sie die Anfrage oder verlassen Sie sie, um die Reservierung freizugeben. Das Löschen einer Reise erfordert Bestätigung; bei Speicherfehler bleibt sie erhalten.',
+            ],
           ],
         },
       ],
