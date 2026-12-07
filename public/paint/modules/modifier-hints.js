@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/modifier-hints.ts. Do not edit directly.
 export function modifierHints(t, altKey, commandKey, selection) {
   const hints = [];
   if (t !== 'hand') hints.push(['shift', 'Shift', 'Lock cursor to 45°']);

@@ -40,6 +40,9 @@
     "src/paint/engine/paint-port-registry.ts",
     "src/paint/engine/editor-status.ts",
     "src/paint/engine/editor-forms.ts",
-    "src/paint/engine/recovery-view.ts"
+    "src/paint/engine/recovery-view.ts",
+    "src/paint/engine/tool-presentation.ts",
+    "src/paint/engine/modifier-hints.ts",
+    "src/paint/engine/property-presentation.ts"
   ]
 }

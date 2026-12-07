@@ -35,4 +35,7 @@ export const documentModules = [
   'editor-status',
   'editor-forms',
   'recovery-view',
+  'tool-presentation',
+  'modifier-hints',
+  'property-presentation',
 ];
