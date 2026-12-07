@@ -6,6 +6,7 @@ export type CorrectionMetrics = {
   median: number;
   high: number;
   nearWhite: number;
+  peak99: number;
   neutralCount: number;
   neutralRed: number;
   neutralGreen: number;
@@ -30,6 +31,7 @@ export function measureColorCorrection(
   if (source.length % 4 || source.length / 4 > 8_000_000) throw new RangeError('Invalid image dimensions.');
   if (mask && mask.length !== source.length / 4) throw new RangeError('Invalid analysis mask.');
   const histogram = new Float64Array(256);
+  const peakHistogram = new Float64Array(256);
   const pixels = source.length / 4;
   const sampleCount = Math.min(pixels, 16384);
   let random = 0x9e3779b9;
@@ -58,6 +60,7 @@ export function measureColorCorrection(
       blue = srgbToLinear[source[i + 2]];
     const luma = luminance(red, green, blue);
     histogram[Math.max(0, Math.min(255, Math.round(luma * 255)))] += weight;
+    peakHistogram[Math.max(source[i], source[i + 1], source[i + 2])] += weight;
     count += weight;
     const range = Math.max(red, green, blue) - Math.min(red, green, blue);
     chroma += range * weight;
@@ -75,6 +78,7 @@ export function measureColorCorrection(
     median: percentile(histogram, count, 0.5),
     high: percentile(histogram, count, 0.9),
     nearWhite: percentile(histogram, count, 0.99),
+    peak99: srgbToLinear[Math.round(percentile(peakHistogram, count, 0.99) * 255)],
     neutralCount,
     neutralRed: neutralRed / divisor,
     neutralGreen: neutralGreen / divisor,
