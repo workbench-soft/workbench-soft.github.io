@@ -23,6 +23,7 @@ const groups: [Kind[], string][] = [
   [['pressureSwitch'], 'weight mass pressure plate touch trigger'],
   [['limitSwitch'], 'end stop touch collision limit trigger'],
   [['setResetLatch'], 'sr latch memory set reset hold'],
+  [['releaseLatch'], 'mechanical latch release gate hinge trapdoor lock trigger gravity'],
   [['tickRegister'], 'memory delay feedback previous sample'],
   [['clock'], 'oscillator periodic square wave clock pulse'],
   [['edgeDetector'], 'transition rising edge trigger'],

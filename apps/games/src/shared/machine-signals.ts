@@ -60,6 +60,11 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         active.add(id);
         history.add(id);
       } else active.delete(id);
+      if (on && axle && PARTS[model.kind].releaseLatch) {
+        const limit = PARTS[model.kind].pivotLimit ?? 1.25;
+        axle.setLimits(-limit, limit);
+        body.setAwake(true);
+      }
       if (axle && PARTS[model.kind].drive !== undefined) {
         axle.enableMotor(on);
         body.setAwake(true);

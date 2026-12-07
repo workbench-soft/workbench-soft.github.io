@@ -12,6 +12,7 @@ import { BASE_PIVOTS } from './machine-base-pivot-catalog.ts';
 import { WOOD_PAYLOADS } from './machine-wood-payload-catalog.ts';
 import { GUIDE_VARIANTS } from './machine-guide-variants.ts';
 import { BRAKING_SURFACES } from './machine-braking-catalog.ts';
+import { RELEASE_LATCHES } from './machine-release-latch-catalog.ts';
 import { motor, payload, structure, type PartSpec } from './machine-materials.ts';
 
 export const PARTS = {
@@ -93,4 +94,5 @@ export const PARTS = {
   ...WOOD_PAYLOADS,
   ...GUIDE_VARIANTS,
   ...BRAKING_SURFACES,
+  ...RELEASE_LATCHES,
 } as const;

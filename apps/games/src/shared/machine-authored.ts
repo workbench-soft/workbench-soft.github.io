@@ -30,6 +30,7 @@ import { FRICTION_CLUTCH_MISSIONS } from './machine-authored-friction-clutch.ts'
 import { EXACT_MECHANICAL_EXAMPLES } from './machine-authored-exact-mechanical-examples.ts';
 
 import { VARIANT_MISSIONS } from './machine-authored-variant-missions.ts';
+import { releaseLatchMission } from './machine-authored-release-latch.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
@@ -64,6 +65,7 @@ export const AUTHORED = [
   ...FRICTION_CLUTCH_MISSIONS,
   ...EXACT_MECHANICAL_EXAMPLES,
   ...VARIANT_MISSIONS,
+  releaseLatchMission(),
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;
