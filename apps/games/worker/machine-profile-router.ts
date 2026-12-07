@@ -8,9 +8,10 @@ import {
 } from './machine-profile-credential.ts';
 import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 import { signedOut } from './machine-profile-http.ts';
+import { erasureConfirmationStatus } from './machine-profile-erasure-http.ts';
 import { admitProfileCreation } from './machine-profile-creation-router.ts';
 
-const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others']);
+const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others', 'delete']);
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
 
 // Availability probing must not activate the disabled profile service.
@@ -21,11 +22,17 @@ export function disabledProfileResponse(request: Request) {
   return new Response('Not found', { status: 404, headers });
 }
 
-export async function routeProfile(request: Request, binding: DurableObjectNamespace, admissionSecret?: string) {
+export async function routeProfile(
+  request: Request,
+  binding: DurableObjectNamespace,
+  admissionSecret?: string,
+  erasureEnabled = false,
+) {
   const url = new URL(request.url);
   const action = url.pathname.slice(PROFILE_PATH.length + 1);
   if (!url.pathname.startsWith(PROFILE_PATH + '/') || !actions.has(action))
     return new Response('Not found', { status: 404, headers });
+  if (action === 'delete' && !erasureEnabled) return new Response('Not found', { status: 404, headers });
   if (request.method !== 'POST' || !membershipOrigin(request))
     return new Response('Forbidden', { status: 403, headers });
   const cookie = profileCookie(request);
@@ -61,6 +68,13 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
       return new Response('Expected profile ID required', { status: 400, headers });
     if (expectedProfileId !== undefined && expectedProfileId !== cookie?.profileId)
       return new Response('Profile session changed; refresh before continuing', { status: 409, headers });
+  }
+  if (action === 'delete') {
+    if (!cookie) return new Response('Profile access denied', { status: 403, headers });
+    const input = await readCustomOwnerBody(request, 1024).catch(() => undefined);
+    const status = erasureConfirmationStatus(input, cookie.profileId);
+    if (status !== 204) return new Response('Invalid or stale deletion confirmation', { status, headers });
+    body = JSON.stringify({ expectedProfileId: cookie.profileId, confirm: true });
   }
   if (!profileId)
     return action === 'sign-out' ? signedOut() : new Response('Profile access denied', { status: 403, headers });
