@@ -21,6 +21,7 @@ unchanged.
 Tests exercise real Yjs patch preparation and correction preservation,
 stale and viewer rejection, protected layers, and actual Worker
 commit admission, exact retries and rejection of structural changes.
-The durable raster outbox, combined history, Canvas gesture
-integration and generation transitions are subsequent requirements.
-The production V3 flags remain disabled.
+The [durable raster outbox](paint-shared-raster-outbox.md) shares the
+existing receipt and checkpoint pipeline. Combined history, Canvas
+gesture integration and generation transitions remain subsequent
+requirements. The production V3 flags remain disabled.

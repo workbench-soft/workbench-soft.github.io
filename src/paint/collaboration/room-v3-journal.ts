@@ -1,6 +1,7 @@
 import { openDB } from 'idb';
 import { SharedRoomFailure } from './room-api';
-import { admitRoomV3Draft, roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
+import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
+import { admitRoomV3Command } from './room-v3-command-draft';
 
 import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
@@ -21,7 +22,7 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
   return {
     async read() {
       const entry = await database.get('pending', key);
-      if (entry) admitRoomV3Draft(entry.draft, identity);
+      if (entry) admitRoomV3Command(entry.draft, identity);
       return entry;
     },
     ...createCorrectionJournalActions(database, key, identity),

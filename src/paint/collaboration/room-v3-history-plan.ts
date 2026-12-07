@@ -10,6 +10,9 @@ export function planCorrectionHistory(
   direction: 'undo' | 'redo',
 ) {
   if (history.epoch !== snapshot.raster.epoch) return null;
+  // Until combined history is implemented, never skip an author's raster edit.
+  if (snapshot.raster.operations.some((operation) => operation.author === memberId && operation.kind === 'patch'))
+    return null;
   let selected: { chain: CorrectionHistory['chains'][number]; index: number; priority: number } | undefined;
   for (const chain of history.chains) {
     const current = snapshot.entries.get(chain.key);

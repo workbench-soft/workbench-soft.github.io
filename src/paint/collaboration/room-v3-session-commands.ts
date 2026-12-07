@@ -5,6 +5,7 @@ import { sendRoomV3Correction } from './room-v3-send-correction';
 import type { V3SessionState } from './room-v3-session-state';
 import type { V3SessionResources } from './room-v3-session-resources';
 import type { V3CorrectionInput } from './room-v3-session-types';
+import { prepareRoomV3Raster, type V3RasterInput } from './room-v3-prepare-raster';
 
 export function createV3SessionCommands(
   ports: V3SessionResources,
@@ -63,6 +64,19 @@ export function createV3SessionCommands(
       });
       if (!prepared) return false;
       await journal.enqueue(prepared.draft);
+      return retry();
+    },
+    async raster(input: V3RasterInput) {
+      const current = await writable();
+      guard(input.epoch, input.revision);
+      const draft = prepareRoomV3Raster({
+        identity,
+        state: current,
+        input,
+        id: uuid(),
+        assertCurrent: () => guard(input.epoch, input.revision),
+      });
+      await journal.enqueue(draft);
       return retry();
     },
     async inverse(direction: 'undo' | 'redo') {
