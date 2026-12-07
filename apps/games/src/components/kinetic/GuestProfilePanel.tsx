@@ -12,7 +12,8 @@ type Props = {
 };
 
 export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) {
-  const { api, profile, status, busy, message, transfer, setTransfer, refresh, run } = useGuestProfile(onProfile, client);
+  const state = useGuestProfile(onProfile, client);
+  const { api, profile, status, busy, message, transfer, setTransfer, refresh, run } = state;
   const [confirmLink, setConfirmLink] = useState<string>();
   if (status?.kind === 'disabled') return null;
   return (
@@ -29,9 +30,7 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
           {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
           {confirmLink === profile.profileId && (
             <section aria-label="Confirm workshop link">
-              <p>
-                This participant’s past and future earned credits go to this profile. Links cannot yet be changed.
-              </p>
+              <p>This participant’s past and future earned credits go to this profile. Links cannot yet be changed.</p>
               <button
                 type="button"
                 disabled={busy || !eligible}

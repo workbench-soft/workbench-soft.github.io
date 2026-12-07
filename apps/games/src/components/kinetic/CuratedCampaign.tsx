@@ -72,7 +72,12 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
-      <CampaignCards {...props} completed={completed} records={shared || personal ? [] : props.records} missions={missions} />
+      <CampaignCards
+        {...props}
+        completed={completed}
+        records={shared || personal ? [] : props.records}
+        missions={missions}
+      />
     </>
   );
 }

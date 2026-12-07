@@ -64,7 +64,8 @@ export function guestProfileClient(request = fetch) {
     },
     link: async (room: string, expectedProfileId: string) => {
       const response = await post(roomEndpoint(room) + '/profile-link', { expectedProfileId });
-      if (response.status === 409) throw Error('Workshop already linked or profile session changed. Refresh and retry.');
+      if (response.status === 409)
+        throw Error('Workshop already linked or profile session changed. Refresh and retry.');
       if (!response.ok) throw Error('Workshop link unavailable (' + response.status + ').');
       const data = await response.json();
       if (data?.profileId !== expectedProfileId || data.status !== 'linked' || typeof data.pending !== 'boolean')
