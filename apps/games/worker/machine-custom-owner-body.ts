@@ -5,7 +5,7 @@ import { PRIVATE_MISSION_BYTES } from '../src/shared/machine-custom-draft-import
 export async function readCustomOwnerBody(request: Request, maxBytes = PRIVATE_MISSION_BYTES) {
   if (!request.body || request.body.locked) throw Error('Missing JSON body');
   const reader = request.body.getReader();
-  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: false });
   let length = 0;
   let raw = '';
   try {
