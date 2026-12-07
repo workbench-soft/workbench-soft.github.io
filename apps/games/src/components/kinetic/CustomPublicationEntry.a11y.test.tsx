@@ -34,9 +34,7 @@ describe('Private mission verification form', () => {
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(Response.json({ enabled: true, profileId }));
     render(<CustomPublicationEntry profileId={profileId} client={customPublicationClient(request)} />, document.body);
-    await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toContain('temporarily unavailable'),
-    );
+    await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('temporarily unavailable'));
     expect(document.querySelector('form')).toBeNull();
     await expect(document.body).toBeAccessible();
     document.querySelector('button')?.click();
