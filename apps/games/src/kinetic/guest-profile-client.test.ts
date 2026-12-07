@@ -36,6 +36,13 @@ describe('Guest profile client', () => {
     await expect(api.erase(id)).rejects.toThrow('Invalid profile deletion acknowledgement');
   });
 
+  it('explains exhausted workshop or profile link capacity', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(null, { status: 429 }));
+    await expect(guestProfileClient(request).link('b'.repeat(24), id)).rejects.toThrow(
+      'Workshop or profile link limit reached. Existing links remain available.',
+    );
+  });
+
   it('sends transfer secrets only in same-origin POST bodies and rejects mismatched identities', async () => {
     const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ profileId: id }));
     const api = guestProfileClient(request);

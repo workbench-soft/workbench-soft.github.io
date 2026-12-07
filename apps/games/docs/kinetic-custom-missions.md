@@ -612,3 +612,20 @@ evidence. The dedicated workflow also runs strict Games types, lint and
 focused profile regression tests without cancelling for unrelated pushes.
 Production activation remains gated on cumulative checks and exact-source
 release acceptance; the separate live transport incident is still open.
+
+### Bounded workshop associations (S02)
+
+An ordinary profile can record up to 256 distinct workshop identities.
+The registry checks the existing key first, then performs a bounded prefix
+scan before admitting a new identity. Existing registrations continue
+to work at capacity; a new registration returns HTTP 429 and cannot create
+an untracked room link. No previous association is evicted. Public and
+private room namespaces count separately.
+
+The cap includes conservative reservations made before a failed room write
+and identities that were later unlinked. Keeping those identities until
+erasure avoids losing the ability to clean up after an interrupted link.
+This is a lifetime discovery bound, not a limit of 256 simultaneous rooms.
+The client explains capacity failures without claiming an existing link
+was removed. Cleanup still confirms each stored room, including any older
+registry exceeding the new cap, before physical profile deletion.
