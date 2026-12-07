@@ -61,7 +61,13 @@ export async function openV3CoordinatorRoom(
         ? value.role
         : 'viewer';
     };
-    return { record: ready, documentVersion: 3, session: { role }, transport: connection.session, leave: connection.leave };
+    return {
+      record: ready,
+      documentVersion: 3,
+      session: { role },
+      transport: connection.session,
+      leave: connection.leave,
+    };
   } catch (error) {
     await connection.leave();
     throw error;
