@@ -134,6 +134,22 @@ These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress
 and the complete multiplayer recovery acceptance matrix are separate work.
 
+## Versioned verified credits (profile foundation)
+
+Room credits preserve the first known mission identity for old clients and
+additional verified versions without duplicating the completion count.
+Compatible browsers merge all earned versions into IndexedDB. Imported guest
+data remains unverified. Limits are 2,000 missions, 4,000 total version
+identities and 100 versions per mission; older credits are not evicted.
+A room victory is not rolled back at credit capacity; profile merges reject
+overflow explicitly rather than acknowledging lost credits.
+
+The internal profile storage adapter unions trusted room ledgers atomically,
+retains independent completions and handles idempotent retries. It is not a
+public credit-writing endpoint. Authenticated account namespaces, secure guest
+transfer, durable room-to-profile delivery and cross-device UI remain open.
+The storage tests do not establish signed-in cross-device synchronization.
+
 ## Content and compatibility contract
 
 The authored registry contains 193 entries. The curated selection excludes

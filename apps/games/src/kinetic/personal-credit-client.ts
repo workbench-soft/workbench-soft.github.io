@@ -1,7 +1,8 @@
-import { decodeCampaign, type CampaignLedger } from '../shared/machine-campaign-ledger.ts';
+import { decodeCampaign } from '../shared/machine-campaign-ledger.ts';
+import { decodeVerifiedCredits, type VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
 import { roomEndpoint } from './room-address.ts';
 
-type RoomCredits = CampaignLedger & { sharedCompleted?: number[] };
+type RoomCredits = VerifiedCredits & { sharedCompleted?: number[] };
 
 export function decodePersonalCredit(value: unknown, actor: string): RoomCredits {
   if (!value || typeof value !== 'object') throw new Error('Invalid personal credit response');
@@ -10,7 +11,7 @@ export function decodePersonalCredit(value: unknown, actor: string): RoomCredits
     throw new Error('Invalid personal credit response');
   }
   try {
-    const personal = decodeCampaign(value);
+    const personal = decodeVerifiedCredits(value);
     if (data.sharedCompleted === undefined) return personal;
     const shared = decodeCampaign({ schemaVersion: 1, catalogVersion: 1, completed: data.sharedCompleted });
     return { ...personal, sharedCompleted: shared.completed };
