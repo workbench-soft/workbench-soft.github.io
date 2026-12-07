@@ -1,14 +1,17 @@
 import type { ColorCorrectionPanelSession } from '../ui/color-correction-panel-types';
 import type { captureCompositionTarget } from './color-correction-composition-capture';
-import { currentCorrectionRenderer } from './color-correction-renderer.js';
+import type * as Renderer from '../engine/color-correction-renderer-entry.js';
 import type { CorrectionStack } from '../engine/color-correction-stack';
 
 type Target = Awaited<ReturnType<typeof captureCompositionTarget>>;
 
-export function createSharedCompositionSession(target: Target, locale: string): ColorCorrectionPanelSession {
+export function createSharedCompositionSession(
+  target: Target,
+  locale: string,
+  renderer: typeof Renderer,
+): ColorCorrectionPanelSession {
   const shared = target.sharedCorrection;
   if (!shared) throw new Error('Shared correction editing is unavailable.');
-  const renderer = currentCorrectionRenderer();
   const before = target.before;
   let closed = false,
     busy = false;
