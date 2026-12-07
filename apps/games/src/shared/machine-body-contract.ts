@@ -7,6 +7,11 @@ export function bodyType(spec: PartSpec): BodyType {
   return spec.transmission ? 'dynamic' : spec.motor !== undefined ? 'kinematic' : spec.fixed ? 'static' : 'dynamic';
 }
 
+/** A latched mechanism starts immobile; its release handler changes it to dynamic. */
+export function initialBodyType(spec: PartSpec): BodyType {
+  return spec.releaseLatch ? 'static' : bodyType(spec);
+}
+
 export function collisionProxy(spec: PartSpec) {
   return spec.round
     ? ({ shape: 'circle', radius: spec.w / 2, unit: 'px' } as const)
