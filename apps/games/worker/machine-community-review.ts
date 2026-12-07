@@ -3,19 +3,18 @@ import { isReviewState, type ReviewState } from '../src/shared/machine-community
 import {
   COMMUNITY_LIMIT,
   COMMUNITY_OWNER_LIMIT,
-  COMMUNITY_REPORT_LIMIT,
   communityRevisionKey,
-  isReportReason,
   type CommunityRecord,
   type ReportReason,
 } from './machine-community-record.ts';
 import { communitySummary } from '../src/shared/machine-community-summary.ts';
 import { communitySnapshot } from './machine-community-snapshot.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
-import { hashMemberToken, newMemberToken } from './machine-member-capability.ts';
+import { newMemberToken } from './machine-member-capability.ts';
 import { validProfileId } from './machine-profile-credential.ts';
 import { decodeCustomRevision } from './machine-custom-publication-record.ts';
 import type { CustomPublicationStore } from './machine-custom-publication-store.ts';
+import { reportCommunityMission } from './machine-community-report.ts';
 
 export class CommunityReview {
   constructor(private readonly storage: CommunityStorage) {}
@@ -70,22 +69,7 @@ export class CommunityReview {
     });
   }
 
-  report(reporterId: string, listingId: string, reason: ReportReason) {
-    if (!validProfileId(reporterId) || !isCustomRevisionId(listingId) || !isReportReason(reason))
-      throw Error('Invalid report.');
-    return this.storage.run(async (records) => {
-      const record = records.find((r) => r.summary.listingId === listingId);
-      if (!record || (record.state !== 'approved' && record.state !== 'flagged')) return 'unavailable';
-      const reporterHash = await hashMemberToken(listingId + ':' + reporterId);
-      if (record.reports.some((r) => r.reporterHash === reporterHash)) return 'duplicate';
-      if (record.reports.length >= COMMUNITY_REPORT_LIMIT) return 'capacity';
-      const next: CommunityRecord = {
-        ...record,
-        state: 'flagged',
-        reports: [...record.reports, { reporterHash, reason }],
-      };
-      await this.storage.save(records.map((r) => (r === record ? next : r)));
-      return 'recorded';
-    });
+  report(reporterId: string, listingId: string, reason: ReportReason, now = Date.now()) {
+    return reportCommunityMission(this.storage, reporterId, listingId, reason, now);
   }
 }
