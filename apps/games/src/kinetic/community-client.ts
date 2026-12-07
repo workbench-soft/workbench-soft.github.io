@@ -49,7 +49,10 @@ export function communityClient(request = fetch) {
   return {
     async list(signal: AbortSignal) {
       const response = await post('list', {}, signal);
-      return response ? decodeCatalog(await response.json()) : undefined;
+      if (!response) return;
+      const value: unknown = await response.json();
+      if (matchesMissionValue(value, { disabled: true })) return;
+      return decodeCatalog(value);
     },
     async read(summary: CommunitySummary, signal: AbortSignal) {
       const response = await post('read', { listingId: summary.listingId }, signal);

@@ -62,9 +62,9 @@ describe('Gated community router', () => {
     const submit = { expectedProfileId: owner, revisionId };
     const call = (action: string, body: object, profile?: string) =>
       routeCommunity(request(action, body, profile), binding, env);
-    expect((await routeCommunity(request('list', {}), binding, { ...env, COMMUNITY_API_ENABLED: '0' })).status).toBe(
-      404,
-    );
+    const probe = await routeCommunity(request('list', {}), binding, { ...env, COMMUNITY_API_ENABLED: '0' });
+    expect(probe.status).toBe(200);
+    expect(await probe.json()).toEqual({ disabled: true });
     expect((await routeCommunity(request('list', {}, undefined, 'https://foreign.test'), binding, env)).status).toBe(
       403,
     );

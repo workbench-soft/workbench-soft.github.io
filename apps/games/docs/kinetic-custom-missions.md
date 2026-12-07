@@ -479,3 +479,7 @@ the overall budget is exhausted, even if other types remain. Imported
 drafts and private remixes preserve the selected rules; unchanged default
 rules retain their original canonical shape and revision digest. Connection
 stock and additional objectives remain separate work.
+
+When community gates are disabled, the same-origin catalog availability probe
+returns only a non-cacheable disabled marker, without contacting the catalog.
+The browser hides community controls; all other disabled actions remain closed.
