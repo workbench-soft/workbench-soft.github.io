@@ -49,7 +49,7 @@ describe('Paint P25 Auto exposure headroom', () => {
     const locked = proposeAutoCorrection(image(254), previous, new Set(['exposure']));
     expect(locked.proposed.values.exposure).toBe(0.7);
     expect(locked.reasons).not.toContain('highlight-headroom');
-    const bright = Uint8ClampedArray.from(image(254), (value) => (value === 255 ? 255 : Math.max(value, 170)));
+    const bright = image(254);
     for (let pixel = 0; pixel < 380; pixel++) {
       const value = 170 + (pixel % 76);
       bright.set([value, value, value, 255], pixel * 4);
