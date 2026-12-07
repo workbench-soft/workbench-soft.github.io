@@ -86,6 +86,12 @@ export class TutorialSession {
     this.refresh(next);
   }
 
+  resetProgress() {
+    this.record = undefined;
+    this.saved = true;
+    this.refresh(undefined, true);
+  }
+
   setActive(active: boolean) {
     if (!this.record || this.record.room !== this.editor.room || this.record.active === active) return;
     this.invitation = undefined;
