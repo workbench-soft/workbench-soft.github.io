@@ -19,8 +19,8 @@ describe('Workshop progress view', () => {
       document.body,
     );
     expect(select().value).toBe('workshop');
-    expect(document.querySelector('[role="status"]')?.textContent).toContain('Last synchronized workshop history');
-    expect(document.querySelector('[role="status"]')?.textContent).toContain('not personal achievements');
+    expect(document.querySelector('output')?.textContent).toContain('Last synchronized workshop history');
+    expect(document.querySelector('output')?.textContent).toContain('not personal achievements');
     select().value = 'device';
     select().dispatchEvent(new Event('change', { bubbles: true }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith(false);

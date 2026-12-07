@@ -23,10 +23,10 @@ export function CampaignProgressScope({ shared, history, connected, onChange }: 
         </select>
       </label>
       {shared && (
-        <p role="status">
+        <output>
           {history?.stale || !connected ? 'Last synchronized workshop history. ' : 'Shared workshop history. '}
           Workshop completions are not personal achievements.
-        </p>
+        </output>
       )}
       {!history && <p>Shared workshop history is not available.</p>}
     </div>
