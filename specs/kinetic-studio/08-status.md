@@ -6,6 +6,49 @@
 evidence и незакрытыми критериями. Статусы PARTIAL, OPEN, VERIFIED;
 VERIFIED относится только к указанному vertical slice.
 
+## W01 / E04, W07 / U04 — timing и recovery (2026-12-07 UTC)
+
+- [#1164](https://github.com/workbench-soft/workbench-soft.github.io/pull/1164):
+  first paused snapshot у viewer больше не скрывается индикатором SAVING.
+  Права viewer на Run/Pause/Reset/Step/speed не расширены.
+- [#1170](https://github.com/workbench-soft/workbench-soft.github.io/pull/1170),
+  [#1177](https://github.com/workbench-soft/workbench-soft.github.io/pull/1177):
+  общий physics callback 33 ms, максимум 8 fixed ticks за callback, публикация
+  примерно 15 Hz, sustained overload 30 callbacks. Локальный и серверный
+  режимы используют одинаковый fixed timestep; cap parity и восстановление
+  сохраняют точные tick, timing, live state и checkpoint.
+
+Evidence для main SHA `488b46026fbf10752606e1c0533844f050a6f3b5`:
+
+- [Games 47825103235, check (games) 146649491645](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103235/job/146649491645):
+  670 test files, 3583 tests passed, lint 0 errors. Edge check и deploy прошли.
+  Весь workflow не green: отдельный site-lint завершился ошибкой форматирования.
+- [W04 browser engines 47825103210](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103210):
+  Firefox и WebKit success.
+- [Browser quality 47825103120, job 146649325116](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103120/job/146649325116):
+  `kinetic-run-controls` passed. Измерения (speed, elapsedMs, ticks):
+  (0.25, 963, 14), (0.5, 960, 28), (1, 964, 57), (2, 958, 115),
+  (0.5, 960, 28). При 2× ожидается 114.96 ticks; исходный допуск сохранён.
+  Recovery suite passed: lost ACK, immutable reload replay, stale control/run,
+  winning replay, local IndexedDB failure. Transport recovery passed.
+  Полный browser workflow failed позже на скрытом idle placement status;
+  [#1184](https://github.com/workbench-soft/workbench-soft.github.io/pull/1184)
+  обновляет browser acceptance компактного инспектора, повторный полный
+  результат ещё не подтверждён.
+- [Games deploy 146650610104](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103235/job/146650610104):
+  Cloudflare version `6b5fb4be-c564-4194-9dd1-d25daae4f4ec`.
+  Live release smoke на games.workbench-soft.com подтвердил точный SHA,
+  HTTP, assets, два WebSocket, resume, recovery с 2/4/12 подключениями.
+  Это production smoke, не независимый стресс-тест реальных устройств.
+- [Pages 47825103134](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103134):
+  build success, checks failed, deploy skipped. Не считать Pages релизом.
+
+W01, W04, W07 остаются PARTIAL. Не закрыты sustained capacity/CPU budget
+в production, весь browser quality, independent real-device acceptance
+и остальные критерии соответствующих пакетов. Дальнейший release gate
+repair: #1183, #1184, #1191 (merged; результаты их CI не заменять
+доказательствами от #1177).
+
 ## Подтверждённые изменения
 
 | PR   | Задачи  | Проверенный результат                                                           |
