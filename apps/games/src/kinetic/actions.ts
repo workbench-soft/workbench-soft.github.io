@@ -31,16 +31,18 @@ export function nudge(s: EditorState, x: number, y: number) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || (!x && !y)) return;
   if (selectionCount(s) > 1) return void translateSelection(s, x, y);
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && canEditScene(s))
+  if (p && !locked(p.id) && canEditScene(s)) {
     sendPoseStep(s, p, { ...p, x: bound(p.x + x), y: bound(p.y + y) });
+  }
 }
 
 export function rotate(s: EditorState, direction: number) {
   if (!Number.isFinite(direction) || !direction) return;
   if (selectionCount(s) > 1) return void performArrangement(s, { t: 'rotate', angle: direction * ROTATION_STEP });
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && canEditScene(s))
+  if (p && !locked(p.id) && canEditScene(s)) {
     sendPoseStep(s, p, { ...p, a: p.a + direction * ROTATION_STEP });
+  }
 }
 export function remove(s: EditorState) {
   if (selectionCount(s) > 1) return void performGroupAction(s, 'delete');
