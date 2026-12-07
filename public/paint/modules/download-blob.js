@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/download-blob.ts. Do not edit directly.
 export function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
