@@ -1,4 +1,4 @@
-// Label connected ink regions; retain exact pixels, including holes between strokes.
+// Generated from src/paint/engine/smart-ink-components.ts. Do not edit directly.
 export function inkComponents(bits, w, h, x, y) {
   const labels = new Int32Array(bits.length);
   const queue = new Int32Array(bits.length);
@@ -39,13 +39,11 @@ export function inkComponents(bits, w, h, x, y) {
   }
   return { labels, parts };
 }
-
 export function groupInk(parts, radius, w, h, x, y) {
   const candidates = parts.filter((p) => p.area >= 3);
   const seed = candidates.reduce((best, p) => (!best || p.near < best.near ? p : best), null);
   if (!seed || seed.near > radius ** 2 || seed.area > w * h * 0.45) return null;
   const ids = new Set([seed.id]);
-  // Prefer a nearby tall component if the clicked stroke is a short part of a glyph.
   const anchor = candidates.reduce((best, p) => {
     const horizontalGap = Math.max(0, p.left - x, x - p.right);
     const aligned = y >= p.top - 2 && y <= p.bottom + 2;
@@ -74,6 +72,5 @@ export function groupInk(parts, radius, w, h, x, y) {
       changed = true;
     }
   }
-  // Do not join arbitrary neighboring compact objects without a line-like arrangement.
   return right - left + 1 >= bandHeight * 1.35 ? ids : new Set([seed.id]);
 }

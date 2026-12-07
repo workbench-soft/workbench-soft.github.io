@@ -1,5 +1,4 @@
-// Extend only color-coherent strokes within the selected illustration's bounds.
-// Scalar coefficients avoid temporary arrays and repeated thresholds in the hot loop.
+// Generated from src/paint/engine/smart-illustration-ink.ts. Do not edit directly.
 export function extendIllustration(bits, rgba, w, h, band, sample) {
   const { ink, bg } = sample;
   const vr = ink[0] - bg[0];

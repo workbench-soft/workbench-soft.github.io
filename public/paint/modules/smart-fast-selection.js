@@ -1,9 +1,9 @@
+// Generated from src/paint/engine/smart-fast-selection.ts. Do not edit directly.
 import { flood } from './flood-fill.js';
 import { findInk, inkMask } from './smart-ink.js';
 import { inkComponents, groupInk } from './smart-ink-components.js';
 import { illustrationBand } from './smart-illustration.js';
 import { extendIllustration } from './smart-illustration-ink.js';
-
 export function fastObjectMask(rgba, w, h, x, y) {
   if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || rgba?.length !== w * h * 4) return null;
   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= w || y >= h) return null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fastObjectMask } from '../../public/paint/modules/smart-fast-selection.js';
+import { fastObjectMask } from '../paint/engine/smart-fast-selection';
 import { layerAtPoint, rotationDelta, transformText } from '../../public/paint/modules/layer-transform.js';
 
 describe('Fast smart selection', () => {
