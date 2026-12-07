@@ -1,7 +1,7 @@
 import * as Y from 'yjs';
 import { SharedRoomFailure } from './room-api';
 import { readDocumentV3 } from './document-v3-read';
-import { bindInitialV3Author } from './room-v3-initial-document';
+import { bindInitialV3Author } from './room-v3-initial-author';
 import { roomKeys, roomObject } from './room-load-values';
 import { encodeRoomBytes } from './room-bytes';
 import { roomAssetIdentity } from './room-asset-identity';
