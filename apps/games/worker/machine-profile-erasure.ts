@@ -5,11 +5,11 @@ import { PROFILE_ERASURE_KEY, profileErased } from './machine-profile-erasure-ma
 import { RoomQueue } from './machine-room-queue.ts';
 
 const RETRY_MS = 60_000;
-const DELETE_BATCH = 128;
+export const PROFILE_DELETE_BATCH = 128;
 export const COMMUNITY_ERASURE_PENDING = 'profile-community-erasure-pending-v1';
 export const ROOM_ERASURE_PENDING = 'profile-room-erasure-pending-v1';
 type ErasureStorage = RoomStorage & {
-  list(): Promise<Map<string, unknown>>;
+  list(options: { limit: number }): Promise<Map<string, unknown>>;
   delete(keys: string[]): Promise<number>;
   setAlarm(when: number): Promise<void>;
 };
@@ -70,11 +70,12 @@ export class ProfileErasure {
     }
     // Enumerate only this isolated ordinary profile namespace. This also
     // removes unindexed references and old schema keys, not just known keys.
-    const keys = [...(await this.storage.list()).keys()].filter((key) => key !== PROFILE_ERASURE_KEY);
+    // Reserve one extra result for the permanent revocation marker. Each
+    // alarm performs at most one bounded scan and one bounded deletion.
+    const page = await this.storage.list({ limit: PROFILE_DELETE_BATCH + 1 });
+    const keys = [...page.keys()].filter((key) => key !== PROFILE_ERASURE_KEY).slice(0, PROFILE_DELETE_BATCH);
     if (!keys.length) return;
     await this.storage.setAlarm(this.now() + RETRY_MS);
-    for (let i = 0; i < keys.length; i += DELETE_BATCH) {
-      await this.storage.delete(keys.slice(i, i + DELETE_BATCH));
-    }
+    await this.storage.delete(keys);
   }
 }
