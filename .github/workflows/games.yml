@@ -19,9 +19,9 @@ concurrency:
 
 jobs:
   # Says whether a file of the games or the edge changed since the commit of the last green run on main.
-  # Only a push asks, so a pull request and a run by hand check everything.
+  # Other checks still enforce source size; their empty affected output runs the full build.
   affected:
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'push')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -34,7 +34,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+        if: github.event_name != 'push'
       - id: affected
+        if: github.event_name == 'push'
         uses: workbench-soft/ci/actions/affected@main
         with:
           since: checks
@@ -44,7 +47,7 @@ jobs:
   # and the Markdown of apps/ too. So the same lint runs here first.
   site-lint:
     needs: affected
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.outputs.run != 'false')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,7 +59,7 @@ jobs:
 
   check:
     needs: affected
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.outputs.run != 'false')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
