@@ -27,14 +27,24 @@ export async function roomV3Fixture() {
   recipe.values.exposure = 1;
   const local: CorrectionStack = {
     version: 3,
-    records: [{
-      id: '3'.repeat(32), enabled: true, recipe,
-      mask: encodeCorrectionMask({ x: 0, y: 0, width: 2, height: 2 }, Uint8Array.of(0, 64, 128, 255)),
-    }],
+    records: [
+      {
+        id: '3'.repeat(32),
+        enabled: true,
+        recipe,
+        mask: encodeCorrectionMask({ x: 0, y: 0, width: 2, height: 2 }, Uint8Array.of(0, 64, 128, 255)),
+      },
+    ],
   };
-  const stack = await stageSharedCorrections(local, size, 'layer', async ({ ref, bytes }) => {
-    assets.set(ref.asset, bytes);
-  }, () => {});
+  const stack = await stageSharedCorrections(
+    local,
+    size,
+    'layer',
+    async ({ ref, bytes }) => {
+      assets.set(ref.asset, bytes);
+    },
+    () => {},
+  );
   const read = vi.fn(async (id: string) => {
     const bytes = assets.get(id);
     if (!bytes) throw new Error('Asset missing');
@@ -42,18 +52,42 @@ export async function roomV3Fixture() {
   });
   function state(revision: number): RoomV3State {
     return {
-      v: 1, type: 'state', room, name: 'Shared artwork', member,
-      documentVersion: 3, epoch: 1, revision, durable: true, participants: [],
+      v: 1,
+      type: 'state',
+      room,
+      name: 'Shared artwork',
+      member,
+      documentVersion: 3,
+      epoch: 1,
+      revision,
+      durable: true,
+      participants: [],
       update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
     };
   }
   function edit(revision: number, value: typeof stack | null = stack) {
     const before = Y.encodeStateVector(doc);
-    transactDocumentV3Correction(doc, { memberId: v2Member, role: 'editor', revision }, {
-      epoch: 1, expectedRevision: revision, target: { kind: 'layer', layerId: v2Layer }, stack: value,
-    }, v2Id(20 + revision), 'local');
-    return { v: 1 as const, type: 'update' as const, id: v2Id(30 + revision), epoch: 1,
-      revision: revision + 1, durable: true as const, update: encodeRoomBytes(Y.encodeStateAsUpdate(doc, before)) };
+    transactDocumentV3Correction(
+      doc,
+      { memberId: v2Member, role: 'editor', revision },
+      {
+        epoch: 1,
+        expectedRevision: revision,
+        target: { kind: 'layer', layerId: v2Layer },
+        stack: value,
+      },
+      v2Id(20 + revision),
+      'local',
+    );
+    return {
+      v: 1 as const,
+      type: 'update' as const,
+      id: v2Id(30 + revision),
+      epoch: 1,
+      revision: revision + 1,
+      durable: true as const,
+      update: encodeRoomBytes(Y.encodeStateAsUpdate(doc, before)),
+    };
   }
   return { doc, state, edit, stack, local, read, assets, pixels, digest };
 }
