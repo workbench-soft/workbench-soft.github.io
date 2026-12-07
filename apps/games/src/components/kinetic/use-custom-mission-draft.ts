@@ -54,7 +54,9 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
           ? 'Local reference solved in ' + result.ticks + ' ticks. Not published.'
           : result.kind === 'trivial'
             ? 'The starting scene already wins. Change the destination or locked parts.'
-            : 'Reference did not solve within ' + customTickLimit(draft.maxTicks) + ' ticks. Edit the mission and try again.',
+            : 'Reference did not solve within ' +
+              customTickLimit(draft.maxTicks) +
+              ' ticks. Edit the mission and try again.',
       );
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Validation failed.');

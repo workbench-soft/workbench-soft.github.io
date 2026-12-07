@@ -63,7 +63,8 @@ export async function runCustomMissionWorker(
             result.kind === 'alternative' || result.kind === 'no-alternative' || result.kind === 'search-trivial';
           if (search !== (job.kind === 'search')) throw Error('Unexpected mission worker outcome.');
           const limit = job.kind === 'draft' ? customTickLimit(job.draft.maxTicks) : job.attempt.challenge.maxTicks;
-          if ('ticks' in result && result.ticks > limit) throw Error('Mission worker exceeded the selected time limit.');
+          if ('ticks' in result && result.ticks > limit)
+            throw Error('Mission worker exceeded the selected time limit.');
           if (
             job.kind === 'search' &&
             result.kind === 'alternative' &&
