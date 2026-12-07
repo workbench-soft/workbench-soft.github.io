@@ -1,4 +1,5 @@
 import type { CustomPublicationClient } from '../../kinetic/custom-publication-client.ts';
+import { CustomShareControls } from './CustomShareControls.tsx';
 import { useCustomPublication } from './use-custom-publication.ts';
 
 type Props = { profileId: string; client: CustomPublicationClient };
@@ -54,7 +55,8 @@ export function CustomPublicationForm({ profileId, client }: Props) {
           <input type="text" readOnly value={revision} />
         </label>
       )}
-      <p>This saves a private, immutable revision. It does not publish a public link or award campaign credit.</p>
+      <p>This saves a private, immutable revision. It does not automatically share it or award campaign credit.</p>
+      <CustomShareControls key={revision ?? 'manual'} profileId={profileId} initialRevision={revision} disabled={busy} />
     </details>
   );
 }
