@@ -72,6 +72,8 @@ export async function libraryLayoutSmoke(page: Page) {
     );
   }
   await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#repeat-placement').evaluate((node) => node === document.activeElement), true);
+  await page.keyboard.press('Tab');
   assert.equal(await ball.evaluate((node) => node === document.activeElement), true);
   await page.keyboard.press('Tab');
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
