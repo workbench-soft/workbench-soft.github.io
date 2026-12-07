@@ -10,6 +10,9 @@ const THIRD = 'dddddddd-dddd-4ddd-addd-dddddddddddd';
 const request = (profileId = PROFILE, url = ROOM_PROFILE_ERASE, method = 'POST') =>
   new Request(url, { method, body: method === 'POST' ? JSON.stringify({ profileId }) : undefined });
 const erased = async () => 'erased' as const;
+const unavailable = async () => {
+  throw Error('Unavailable');
+};
 
 describe('Internal room profile erasure', () => {
   it('removes pending and settled links for all matching members, preserving earned credits and other links', async () => {
@@ -40,8 +43,12 @@ describe('Internal room profile erasure', () => {
     const storage = new DeliveryStorage();
     await linkProfile(storage, ACTOR, PROFILE);
     const entries = await readProfileDeliveries(storage);
-    expect((await roomProfileErasure(request(PROFILE, 'https://example.test/erase-profile'), storage, erased)).status).toBe(404);
-    expect((await roomProfileErasure(request(PROFILE, ROOM_PROFILE_ERASE, 'GET'), storage, erased)).status).toBe(404);
+    expect(
+      (await roomProfileErasure(request(PROFILE, 'https://example.test/erase-profile'), storage, erased)).status,
+    ).toBe(404);
+    expect((await roomProfileErasure(request(PROFILE, ROOM_PROFILE_ERASE, 'GET'), storage, erased)).status).toBe(
+      404,
+    );
     expect((await roomProfileErasure(request('bad'), storage, erased)).status).toBe(400);
     expect((await roomProfileErasure(request(), storage, async () => 'active')).status).toBe(403);
     expect((await roomProfileErasure(request(), storage, async () => 'missing')).status).toBe(403);
@@ -51,7 +58,6 @@ describe('Internal room profile erasure', () => {
   it('fails closed and permits a durable retry after unavailable status or storage', async () => {
     const storage = new DeliveryStorage();
     await linkProfile(storage, ACTOR, PROFILE);
-    const unavailable = async () => { throw Error('Unavailable'); };
     expect((await roomProfileErasure(request(), storage, unavailable)).status).toBe(503);
     storage.fail = true;
     expect((await roomProfileErasure(request(), storage, erased)).status).toBe(503);
