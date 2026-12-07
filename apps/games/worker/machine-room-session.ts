@@ -55,13 +55,13 @@ export class MachineRoomSession {
     this.receipts = await commitSession(this, this.storage, next, this.receipts, receipt, command, runReceipt, actor);
     this.current = next;
   }
-  async resetTo(next: RoomRecord, receipt?: EditReceipt, command?: Command) {
+  async resetTo(next: RoomRecord, receipt?: EditReceipt, command?: Command, actor?: string) {
     this.sim.stop();
-    await this.commit(next, receipt, command);
+    await this.commit(next, receipt, command, undefined, actor);
     this.sim.reset(next.design);
   }
-  edit(msg: Command, receipt?: EditReceipt) {
-    return sessionEdit(this, msg, receipt);
+  edit(msg: Command, receipt?: EditReceipt, actor?: string) {
+    return sessionEdit(this, msg, receipt, actor);
   }
   versionedEdit(envelope: EditEnvelope, actorId?: string) {
     return versionedRoomEdit(this, this.receipts, envelope, actorId);

@@ -8,7 +8,7 @@ import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
 import type { EditReceipt } from './machine-edit-receipts.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 
-export async function sessionEdit(session: MachineRoomSession, msg: Command, receipt?: EditReceipt) {
+export async function sessionEdit(session: MachineRoomSession, msg: Command, receipt?: EditReceipt, actor?: string) {
   const { sim, record, history } = session;
   const special =
     msg.t === ARRANGE_PARTS ||
@@ -20,6 +20,6 @@ export async function sessionEdit(session: MachineRoomSession, msg: Command, rec
   const inverse = isHistoryEdit(msg);
   const design = inverse ? history.apply(record, msg, receipt!.actorId!) : structuredClone(record.design);
   if (!design || (!inverse && !applyEdit(design, record.level, msg))) return false;
-  await session.resetTo({ ...record, design, rev: record.rev + 1, won: false }, receipt, msg);
+  await session.resetTo({ ...record, design, rev: record.rev + 1, won: false }, receipt, msg, actor);
   return true;
 }
