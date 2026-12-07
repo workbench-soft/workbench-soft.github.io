@@ -7,7 +7,10 @@ import type { V3SessionResources } from './room-v3-session-resources';
 import type { V3CorrectionInput } from './room-v3-session-types';
 
 export function createV3SessionCommands(
-  ports: V3SessionResources, state: V3SessionState, signal: AbortSignal, uuid: () => string,
+  ports: V3SessionResources,
+  state: V3SessionState,
+  signal: AbortSignal,
+  uuid: () => string,
 ) {
   const { journal, writer, cache, identity } = ports;
   const guard = (epoch: number, revision: number) => {
@@ -22,12 +25,16 @@ export function createV3SessionCommands(
     const current = state.current().state;
     if (pending.draft.commit.epoch !== current.epoch) throw new SharedRoomFailure('generation');
     if (!pending.receipt && current.member.role === 'viewer') throw new SharedRoomFailure('access');
-    const receipt = pending.receipt ?? await sendRoomV3Correction({
-      ...ports, signal, uploadAssets: writer.upload,
-    }).catch((error: unknown) => {
-      if (error instanceof SharedRoomFailure && error.status === 409) throw new SharedRoomFailure('conflict', 409);
-      throw error;
-    });
+    const receipt =
+      pending.receipt ??
+      (await sendRoomV3Correction({
+        ...ports,
+        signal,
+        uploadAssets: writer.upload,
+      }).catch((error: unknown) => {
+        if (error instanceof SharedRoomFailure && error.status === 409) throw new SharedRoomFailure('conflict', 409);
+        throw error;
+      }));
     if (!receipt) throw new SharedRoomFailure('operation');
     await state.refresh(receipt.revision);
     signal.throwIfAborted();
@@ -46,7 +53,11 @@ export function createV3SessionCommands(
       const current = await writable();
       guard(input.epoch, input.revision);
       const prepared = await prepareRoomV3Correction({
-        identity, state: current, target: input.target, correction: input.correction, id: uuid(),
+        identity,
+        state: current,
+        target: input.target,
+        correction: input.correction,
+        id: uuid(),
         stage: (asset) => writer.stage(asset, signal),
         assertCurrent: () => guard(current.epoch, current.revision),
       });
@@ -57,7 +68,11 @@ export function createV3SessionCommands(
     async inverse(direction: 'undo' | 'redo') {
       const current = await writable();
       const prepared = await prepareRoomV3HistoryCorrection({
-        identity, state: current, history: await journal.history(), direction, id: uuid(),
+        identity,
+        state: current,
+        history: await journal.history(),
+        direction,
+        id: uuid(),
         ensureAssets: (manifest) => cache.ensure(manifest, signal),
         assertCurrent: () => guard(current.epoch, current.revision),
       });
