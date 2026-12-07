@@ -37,6 +37,9 @@ export function createCorrectionJournalActions(
         if (
           !entry?.receipt ||
           entry.receipt.id !== id ||
+          entry.receipt.id !== entry.draft.commit.id ||
+          entry.receipt.epoch !== entry.draft.commit.epoch ||
+          entry.receipt.revision !== entry.draft.commit.expectedRevision + 1 ||
           confirmed.epoch !== entry.receipt.epoch ||
           confirmed.revision < entry.receipt.revision ||
           !Number.isSafeInteger(confirmed.revision)
