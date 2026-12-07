@@ -7,7 +7,7 @@ import { getLevel } from './machine-levels.ts';
 import { hashMissionRules } from './machine-mission-rule-digest.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v33-w03-friction-clutch';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v34-w03-release-latch';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 

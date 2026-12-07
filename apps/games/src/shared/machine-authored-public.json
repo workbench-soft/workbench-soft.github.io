@@ -10708,5 +10708,58 @@
         "kind": "feltBrake"
       }
     ]
+  },
+  {
+    "title": "Release under load",
+    "description": "Use the falling iron weight to trigger a hinged gate. The gate must swing freely after receiving the release signal.",
+    "hint": "Place a pressure plate beneath the iron weight and wire it to the gate.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 180,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-gate",
+        "kind": "releaseLatch",
+        "x": 520,
+        "y": 240,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-gate",
+        "kind": "spin",
+        "x": 520,
+        "y": 240,
+        "spin": 0.5,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-trigger",
+              "targetId": "challenge-gate",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "pressureSwitch": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-trigger",
+        "kind": "pressureSwitch"
+      }
+    ],
+    "wires": 1
   }
 ]

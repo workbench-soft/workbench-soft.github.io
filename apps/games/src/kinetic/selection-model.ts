@@ -55,6 +55,7 @@ function movement(part: Part, links: readonly Link[]): string {
     const travel = part.slideTravel ?? p.slide.travel;
     return (p.slide.speed ? 'Powered slide' : 'Free slide') + ` (${travel} px travel)`;
   }
+  if (p.releaseLatch) return 'Gravity latch · held until HIGH release · rearm on Reset';
   if (p.pivotOffset !== undefined)
     return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
   if (p.clutchTorque !== undefined)
