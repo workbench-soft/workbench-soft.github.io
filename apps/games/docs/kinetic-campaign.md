@@ -114,7 +114,10 @@ receipt and authoritative replacement snapshot. Reconnect or reload to recover
 an interrupted request; stale operations are rejected rather than rebased.
 Older servers retain legacy transport for new actions, never as a fallback for
 an already pending durable operation. Local projects retain their local storage
-flow. Play/Pause remain separate protocol work.
+flow. Compatible shared rooms also save Play, Resume and Pause commands.
+A repeated Play receipt never starts a recovered paused run automatically;
+Run again after victory commits the new run identity and its first checkpoint
+atomically, without awarding duplicate campaign progress.
 
 These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress

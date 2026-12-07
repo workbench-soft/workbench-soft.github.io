@@ -8,7 +8,7 @@ import { runClient } from './run-control-state.ts';
 import { parseRunResult } from './run-control-parse.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
 import { updateFeedback } from './feedback-ui.ts';
-import { isLevel } from '../shared/machine-levels.ts';
+import { transportOperation } from './run-outbox-command.ts';
 
 const controllers = new WeakMap<EditorState, RunOutboxController>();
 export async function prepareRunOutbox(s: EditorState) {
@@ -79,16 +79,10 @@ export const submitRunControl = (s: EditorState, op: RunOperation) =>
 // An older server may accept a new legacy action, but a pending outbox never
 // falls back to raw transport (the common edit guard blocks it first).
 export function sendReplacement(s: EditorState, value: object): boolean | undefined {
-  if (!('t' in value) || (value.t !== 'reset' && value.t !== 'level')) return;
   const state = runClient(s);
-  if (!state.capabilities.includes(value.t)) return;
-  const op =
-    value.t === 'reset'
-      ? { t: 'reset' as const }
-      : 'level' in value && isLevel(value.level)
-        ? { t: 'level' as const, level: value.level }
-        : undefined;
-  if (op && controllers.get(s)?.submit(op)) return true;
-  updateFeedback('notice', 'Wait for the saved simulation action or reconnect before changing the mission.');
+  const op = transportOperation(value, state.view);
+  if (!op || !state.capabilities.includes(op.t)) return;
+  if (controllers.get(s)?.submit(op)) return true;
+  updateFeedback('notice', 'Wait for the saved simulation action or reconnect before controlling the simulation.');
   return false;
 }

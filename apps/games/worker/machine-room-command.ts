@@ -21,9 +21,9 @@ export async function roomCommand(
   if (msg.t === TRANSPORT_COMMAND) {
     const command = parseTransportCommand(msg);
     if (!command) return;
-    const before = session.record.rev;
-    peers.send(await replaceRoom(session, command, actor), ws);
-    sendState(session.record.rev === before ? ws : undefined);
+    const before = session.controls.revision;
+    peers.send(await replaceRoom(session, command, actor, undefined, hooks), ws);
+    sendState(session.controls.revision === before ? ws : undefined);
     return;
   }
   if (msg.t === RUN_COMMAND) {

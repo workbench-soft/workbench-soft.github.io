@@ -14,6 +14,8 @@ describe('Versioned room transport wire validation', () => {
   it('bounds payloads, canonicalizes operations and validates the mission identifier', async () => {
     expect(parseTransportCommand(reset)).toEqual(reset);
     expect(parsePeerMessage(JSON.stringify(reset))).toEqual(reset);
+    for (const op of [{ t: 'play', restart: false }, { t: 'play', restart: true }, { t: 'pause' }])
+      expect(parseTransportCommand({ ...reset, op })).toEqual({ ...reset, op });
     for (const patch of [
       { v: 2 },
       { runId: 'invalid' },

@@ -37,7 +37,13 @@ export async function commitSession(
         runSwitchEvents(session.sim.live),
         true,
       )
-    : undefined;
+    : command?.t === 'play' && runReceipt?.runId
+      ? await serializeControlledRun(
+          next,
+          { runId: runReceipt.runId, tick: 0, elapsedMs: 0, timing: () => ({ speed: 1, elapsedUs: 0, demandUnits: 0 }) },
+          controls.controlRev,
+        )
+      : undefined;
   await saveRoom(storage, next, receipts, progress.campaign, {
     ...progress.writes,
     [HISTORY_KEY]: history,
