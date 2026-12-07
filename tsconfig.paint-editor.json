@@ -30,6 +30,8 @@
     "src/paint/engine/smart-object-layers.ts",
     "src/paint/engine/text-metadata.ts",
     "src/paint/engine/project-format.ts",
-    "src/paint/engine/project-encoding.ts"
+    "src/paint/engine/project-encoding.ts",
+    "src/paint/engine/project-decode.ts",
+    "src/paint/engine/project-decoding.ts"
   ]
 }

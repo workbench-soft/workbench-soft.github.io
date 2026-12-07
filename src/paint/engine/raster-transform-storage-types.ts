@@ -24,7 +24,7 @@ export type Stored = {
   pixelId?: number;
 };
 export type Restore = {
-  cache?: Cache<HTMLCanvasElement> | null;
+  cache?: Pick<Cache<HTMLCanvasElement>, 'restore'> | null;
   pixels: Map<number, HTMLCanvasElement>;
   recovery: boolean;
   newLayer(name: string, width: number, height: number): { canvas: HTMLCanvasElement };
