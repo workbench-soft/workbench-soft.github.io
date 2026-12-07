@@ -64,12 +64,31 @@ export async function verifyRecoveryIdentity(browser, url) {
       const data = JSON.parse((await readFile(await (await downloading).path())).toString());
       return { keys: data.layers.map((layer) => layer.layerKey), active: data.active };
     };
+    const draftIdentity = () => page.evaluate(() => sessionStorage.getItem('paint-recent-project'));
+    const reloadCheckpoint = async () => {
+      await page.waitForFunction(() =>
+        document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: Identity history.'),
+      );
+      await page.reload();
+      await page.waitForFunction(
+        () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
+      );
+      assert.equal(await draftIdentity(), 'identity-history');
+    };
+    assert.equal(await draftIdentity(), 'identity-history');
     assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
     await page.locator('#undo').click();
     assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    await reloadCheckpoint();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    assert.equal(await page.locator('#redo').isEnabled(), true);
     await page.locator('#redo').click();
     assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
-    console.log('Persistent layer identities and active layer survive recovered undo/redo');
+    await reloadCheckpoint();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey, copyKey], active: 1 });
+    await page.locator('#undo').click();
+    assert.deepEqual(await savedKeys(), { keys: [baseKey], active: 0 });
+    console.log('Persistent project and layer identities survive recovered undo/redo and durable reload');
   } finally {
     await page.close();
   }
