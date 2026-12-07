@@ -31,6 +31,7 @@ export async function openV3CoordinatorRoom(
   const connection = await connectRoomV3Editor({
     ...context.settings,
     target: context.target,
+    identity: record.identity,
     credential: { room: record.room, token: record.token },
     memberId: record.member.id,
     epoch: record.epoch,

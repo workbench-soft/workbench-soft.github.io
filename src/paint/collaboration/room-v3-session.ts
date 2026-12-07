@@ -19,11 +19,11 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const transport = createV3SessionTransport(
     options,
     ports,
+    state,
     assertActive,
     (message, guard) =>
       runtime.queue(async () => {
         guard();
-        if (message.type === 'presence' || message.type === 'leave') return;
         if (message.type === 'state') await state.state(message);
         else if (message.type === 'update') await state.update(message);
         else throw new SharedRoomFailure('operation');
@@ -65,6 +65,8 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   return {
     connect,
     status: runtime.snapshot,
+    awareness: transport.awareness,
+    presenceSize: state.presenceSize,
     edit(input: V3CorrectionInput) {
       const captured = structuredClone(input);
       return runtime.action(() => commands.edit(captured));
@@ -81,6 +83,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       owner.abort();
       runtime.setPhase('closed');
       transport.disconnect();
+      transport.dispose();
       state.dispose();
       closing = Promise.allSettled([connecting, runtime.drain()]).then(() => ports.close());
       return closing;

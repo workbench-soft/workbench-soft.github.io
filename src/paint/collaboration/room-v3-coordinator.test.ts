@@ -4,6 +4,7 @@ import { createSharedRoomCoordinator } from './room-coordinator';
 import { coordinatorFixture } from './room-coordinator-fixture';
 import { v3MembershipFixture } from './room-v3-membership-fixture';
 import { getEditorStatus } from './editor-status';
+import { getPresenceParticipants } from './presence-participants';
 import type { SharedEditorPort, SharedEditorCommands } from './editor-port';
 
 describe('mixed room coordinator with explicitly enabled v3', () => {
@@ -44,6 +45,7 @@ describe('mixed room coordinator with explicitly enabled v3', () => {
     });
     const { port } = coordinator;
     const status = getEditorStatus(target);
+    const participants = getPresenceParticipants(target);
     try {
       const preview = await port.preview();
       await port.create({ previewId: preview.id, name: 'Shared art', identity: f.identity, consent: true });
@@ -54,11 +56,13 @@ describe('mixed room coordinator with explicitly enabled v3', () => {
         canCheckpoint: false,
       });
       expect(commands?.correction?.capture()).toEqual({ epoch: 1, revision: 1 });
+      expect(participants.getSnapshot()).toMatchObject([{ ...f.identity, self: true }]);
       const [record] = await f.storage.list();
       expect(record?.initialization).toBeUndefined();
       expect(legacy.request).not.toHaveBeenCalled();
       await status.leave();
       expect(port.getSnapshot()?.mode).toBe('local');
+      expect(participants.getSnapshot()).toBeNull();
       const items = await port.recoveries!();
       expect(items?.map((item) => item.id)).toEqual([record!.id, legacy.record.id]);
       const before = f.requests.length;
@@ -66,6 +70,7 @@ describe('mixed room coordinator with explicitly enabled v3', () => {
       expect(f.requests).toHaveLength(before);
       expect(port.getSnapshot()).toMatchObject({ mode: 'shared', documentVersion: 3, role: 'viewer' });
       expect(commands?.correction).toBeUndefined();
+      expect(participants.getSnapshot()).toBeNull();
       expect(commands?.canUndo()).toBe(false);
       await status.leave();
       await port.resume!(record!.id);

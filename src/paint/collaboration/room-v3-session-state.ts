@@ -45,6 +45,8 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
   return {
     current,
     revision: () => accepted?.state.revision ?? null,
+    member: () => accepted?.state.member ?? null,
+    presenceSize: () => accepted?.projection.snapshot.raster.header ?? { width: 0, height: 0 },
     refresh,
     async state(raw: unknown) {
       assertActive();
