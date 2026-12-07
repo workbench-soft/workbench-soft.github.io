@@ -23,19 +23,25 @@ export async function prepareSharedV3EditorSurface(
   if (previous?.raster === projection.raster) {
     const layers = new Map(model.layers.map((layer) => [layer.layerKey, layer]));
     return {
-      width: document.width, height: document.height, revision: Symbol(),
+      width: document.width,
+      height: document.height,
+      revision: Symbol(),
       activeId: model.activeId,
       compositionCorrection: document.compositionCorrection
-        ? validateCompositionStack(document.compositionCorrection, document) : undefined,
+        ? validateCompositionStack(document.compositionCorrection, document)
+        : undefined,
       layers: document.layers.map((layer) => {
         const current = layers.get(layer.id);
         if (!current) throw new Error('The shared raster surface changed.');
-        return { ...current, colorCorrection: layer.colorCorrection
-          ? validateCorrectionStack(layer.colorCorrection, document) : undefined };
+        return {
+          ...current,
+          colorCorrection: layer.colorCorrection ? validateCorrectionStack(layer.colorCorrection, document) : undefined,
+        };
       }),
     };
   }
   return prepareSharedV3Surface(document, newLayer, recovery.blendModes, {
-    makeCanvas, rasterTransforms: surfaces.rasterTransforms,
+    makeCanvas,
+    rasterTransforms: surfaces.rasterTransforms,
   });
 }
