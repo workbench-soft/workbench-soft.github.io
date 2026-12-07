@@ -1,14 +1,7 @@
+// Generated from src/paint/engine/layer-command-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
-// Stable row snapshots let React skip unaffected layer rows and thumbnails.
-/**
- * @typedef {{id: number, name: string, visible: boolean, locked: boolean, canvas: object, active: boolean, version: number, editable: boolean}} LayerRow
- * @typedef {{rows: LayerRow[], activeId: number | null}} LayerState
- */
 export function createLayerPresentation() {
-  /** @type {LayerState} */
   let state = { rows: [], activeId: null };
-  /** @type {Map<number, LayerRow>} */
   let previous = new Map();
   return {
     getState: () => state,
@@ -51,7 +44,6 @@ export function createLayerPresentation() {
     },
   };
 }
-
 export function publishLayerPort(target, actions, releaseNative = () => {}) {
   const presentation = createLayerPresentation();
   const listeners = new Set();

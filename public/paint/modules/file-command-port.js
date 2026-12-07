@@ -1,13 +1,5 @@
+// Generated from src/paint/engine/file-command-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
-/**
- * The framework-independent editor exposes commands and a small immutable snapshot.
- * The port carries no canvas data and only publishes when history availability changes.
- * @param {EventTarget} target
- * @param {{newImage: () => unknown, openPicker: () => unknown, openFile: (file: File) => unknown, toggleRecent: () => void, isRecentOpen: () => boolean, subscribeRecentOpen: (listener: () => void) => () => void, download: () => unknown, undo: () => unknown, redo: () => unknown}} commands
- * @param {{canUndo: boolean, canRedo: boolean}} initial
- * @param {() => void} [releaseNative]
- */
 export function publishFileCommandPort(target, commands, initial, releaseNative = () => {}) {
   let history = initial;
   let reactOwned = false;

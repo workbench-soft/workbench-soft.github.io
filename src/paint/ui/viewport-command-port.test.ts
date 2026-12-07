@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
-import { publishViewportPort, viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
+import { publishViewportPort, viewportPresentation } from '../engine/viewport-command-port.js';
 
 describe('Paint viewport UI boundary', () => {
   it('publishes only visible changes in zoom and wheel mode', () => {

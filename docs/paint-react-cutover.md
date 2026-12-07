@@ -36,6 +36,10 @@ Tool settings and their commands, recent-project rows, and upscale feedback use 
 
 Inpaint form state, upscale settings, model inventory snapshots and bounded result previews now have canonical strict TypeScript implementations and generated standalone modules. The existing DOM element map also exposes a typed lookup contract for native adapters. React and native consumers continue to share state, validation and rendering semantics. Direct behavior and runtime parity regressions cover this slice. The native fallback remains until P19 is verified.
 
+## Typed command publication checkpoint (2026-12-08)
+
+File/history commands and native bindings, layer rows and controls, tool palette and viewport publication now use strict canonical TypeScript and shared React-facing contracts. Generated standalone paths preserve native event ownership, subscription lifecycles, and stable row/thumbnail identities. Direct-import regressions and runtime parity cover the six modules. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
