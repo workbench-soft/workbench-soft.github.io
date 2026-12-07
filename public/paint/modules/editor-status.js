@@ -1,12 +1,10 @@
+// Generated from src/paint/engine/editor-status.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
 export const initialEditorStatus = {
   status: 'Images stay on your device unless you use private Gemini.',
   dimensions: '',
   recoveryStatus: 'Checking browser storage…',
 };
-
-// Each indicator has its own subscription; pointer updates do not render the sidebar.
 export function createEditorStatus(renderNative) {
   const values = { ...initialEditorStatus };
   const listeners = new Map();

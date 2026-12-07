@@ -1,7 +1,7 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import type { EditorFormRequest } from './editor-form-types';
 import { describe, expect, it, vi } from 'vitest';
-import { canvasForm, requestEditorForm, textForm } from '../../../public/paint/modules/editor-forms.js';
+import { canvasForm, requestEditorForm, textForm } from '../engine/editor-forms.js';
 
 describe('Paint editor forms', () => {
   it('validates canvas and text limits', () => {
