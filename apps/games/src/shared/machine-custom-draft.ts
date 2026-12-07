@@ -1,0 +1,73 @@
+import { PARTS, WORLD, type Blueprint } from './machine.ts';
+import { isBlueprint } from './machine-blueprint-schema.ts';
+import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
+import { missionIssue } from './machine-mission-validation.ts';
+import type { Inventory } from './machine-level-types.ts';
+import type { Authored } from './machine-puzzle-builder.ts';
+
+export type CustomDraftOptions = {
+  title: string;
+  description: string;
+  hint: string;
+  targetId: string;
+  lockedIds: readonly string[];
+  x: number;
+  y: number;
+};
+export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private' };
+
+function textField(value: string, limit: number, required = true) {
+  const text = value.trim();
+  if ((required && !text) || text.length > limit || /[\u0000-\u001f\u007f]/.test(text))
+    throw Error('Enter valid mission text.');
+  return text;
+}
+
+// First draft format supports connection-free delivery puzzles.
+// Never mutate a live room or infer a published mission identity.
+export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
+  if (!isBlueprint(design) || design.links.length)
+    throw Error('Use a valid workshop without connections for this draft format.');
+  if (design.parts.some(hasMechanicalSettings)) throw Error('Use default mechanical settings for this mission.');
+  const target = design.parts.find((part) => part.id === options.targetId);
+  if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload')
+    throw Error('Choose a loose payload as the delivery target.');
+  const locked = new Set([...options.lockedIds, target.id]);
+  if ([...locked].some((id) => !design.parts.some((part) => part.id === id)))
+    throw Error('A starting part is missing from the captured workshop.');
+  if (![options.x, options.y].every((value) => Number.isFinite(value) && Math.abs(value) <= WORLD))
+    throw Error('Enter a destination within the workshop bounds.');
+  const initial = [];
+  const solution = [];
+  const inventory: Inventory = {};
+  let targetId = '';
+  for (const [index, part] of design.parts.entries()) {
+    const fixed = locked.has(part.id);
+    const id = (fixed ? 'challenge-' : 'solution-') + index;
+    const next = { ...copyPart(part), id };
+    if (part.id === target.id) targetId = id;
+    if (fixed) initial.push(next);
+    else {
+      solution.push(next);
+      inventory[part.kind] = (inventory[part.kind] ?? 0) + 1;
+    }
+  }
+  if (!solution.length) throw Error('Leave at least one part for the player to place.');
+  const draft: PrivateMissionDraft = {
+    schemaVersion: 1,
+    visibility: 'private',
+    level: {
+      title: textField(options.title, 80),
+      description: textField(options.description, 400),
+      hint: textField(options.hint, 200, false),
+      parts: initial,
+      goals: [{ id: targetId, kind: 'deliver', x: options.x, y: options.y, maxSpeed: 35 }],
+      inventory,
+      budget: solution.length,
+    },
+    solution,
+  };
+  const issue = missionIssue(draft);
+  if (issue) throw Error(issue);
+  return draft;
+}
