@@ -179,3 +179,8 @@ studio itself and server error messages still need a separate localization pass.
 The visual acceptance also checks that the complete short connection
 instruction fits above the transport controls and that Cancel stays on
 one readable line with a native touch target.
+
+The Replay Studio title, capture/import controls, preparation progress and
+known opening errors follow the same English/Russian locale. Unknown server
+errors retain their original text. Playback and saved-replay controls remain
+separate localization slices.
