@@ -2,7 +2,7 @@ import type { RoomRecord } from './record';
 import type { V2Schema } from './schema-v2';
 import { documentV2Limits } from '../../../src/paint/collaboration/document-v2-types';
 import { fail } from './errors';
-export function commitV2Record(record: RoomRecord, schema: V2Schema, addedOperations: number) {
+export function commitV2Record(record: RoomRecord, schema: Pick<V2Schema, 'assets'>, addedOperations: number) {
   const next = structuredClone(record);
   next.initialized = true;
   next.revision++;
