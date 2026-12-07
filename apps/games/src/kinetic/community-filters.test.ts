@@ -31,4 +31,11 @@ describe('Community filters', () => {
     expect(communityCategories(items)).toContain('Power');
     expect(items).toEqual([first, second]);
   });
+
+  it('filters and sorts by the authored simulation duration', () => {
+    const short = { ...second, maxTicks: 300 };
+    const items = [first, short];
+    expect(filterCommunity(items, { ...defaults, seconds: 5 })).toEqual([short]);
+    expect(filterCommunity(items, { ...defaults, sort: 'duration' })).toEqual([short, first]);
+  });
 });

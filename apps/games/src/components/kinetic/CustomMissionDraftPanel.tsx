@@ -4,6 +4,7 @@ import type { Blueprint } from '../../shared/machine.ts';
 import { useCustomMissionDraft } from './use-custom-mission-draft.ts';
 import { CustomMissionDraftFields } from './CustomMissionDraftFields.tsx';
 import { CustomMissionStartingParts } from './CustomMissionStartingParts.tsx';
+import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
 
 type Props = { design: Blueprint; initial?: CustomDraftOptions; onClose: () => void };
 
@@ -29,6 +30,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           onTarget={(targetId) => update({ ...options, targetId })}
           onLocked={(lockedIds) => update({ ...options, lockedIds })}
         />
+        <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
       </fieldset>
       <div class="campaign-actions">
         <button type="button" disabled={busy} onClick={() => void verify()}>

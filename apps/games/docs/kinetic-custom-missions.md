@@ -435,3 +435,16 @@ are switched off. The profile-local erasure primitive records the pending
 community identity in the same write as revocation and clears it only after
 catalog cleanup is confirmed. This remains internal, not a public deletion
 control. Cross-room nonpending links and end-to-end deletion acceptance remain.
+
+### Configurable simulation duration (P04/C04)
+
+Custom mission authors can select a duration from one to fifteen whole
+simulation seconds. All reference, player, nearby-search and server
+publication checks enforce the chosen fixed-tick deadline; community filters
+and mission descriptions show the same duration. Worker replies outside the
+selected deadline are rejected. This is simulation time, not wall-clock or
+editing time. Existing drafts omit the optional maxTicks field for the default
+900 ticks, preserving their canonical representation and published revision
+hashes. Shorter durations are included in the immutable revision and survive
+private import, export, remix and checkpoints. The existing resource ceiling
+remains 900 ticks, and no publication gate has been changed.

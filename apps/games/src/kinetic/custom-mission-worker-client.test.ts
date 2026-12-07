@@ -41,6 +41,15 @@ describe('Mission worker lifecycle', () => {
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
 
+  it('rejects a solved verdict outside the authored limit even when it is below the hard cap', async () => {
+    const { worker, controller } = fixture();
+    const attempt = createPlayerAttempt({ ...customAttemptFixture(), maxTicks: 60 }, []);
+    const result = runCustomMissionWorker({ kind: 'attempt', attempt }, controller.signal, () => worker as unknown as Worker);
+    worker.reply({ type: 'result', result: { kind: 'solved', ticks: 61 } });
+    await expect(result).rejects.toThrow('exceeded the selected time limit');
+    expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
   it('terminates immediately on cancellation and ignores late completion', async () => {
     const { worker, controller, run } = fixture();
     const result = run();
