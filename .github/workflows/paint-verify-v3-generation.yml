@@ -39,6 +39,7 @@ jobs:
         run: |
           git ls-files 'src/paint/collaboration/room-v3-*.ts' 'src/paint/collaboration/room-session-messages.ts' 'src/paint/collaboration/room-session-transport-receive.ts' 'apps/paint/worker/generation*.ts' 'apps/paint/worker/env.ts' 'apps/paint/src/protocol.ts' 'apps/paint/test/runtime.mjs' 'apps/paint/test/*v3-generation*.mjs' -z | xargs -0 mise x -- pnpm exec oxfmt
           git diff --exit-code
+          git ls-files 'src/paint/collaboration/room-v3-*.ts' 'src/paint/collaboration/room-session-messages.ts' 'src/paint/collaboration/room-session-transport-receive.ts' 'apps/paint/worker/generation*.ts' 'apps/paint/worker/env.ts' 'apps/paint/src/protocol.ts' 'apps/paint/test/runtime.mjs' 'apps/paint/test/*v3-generation*.mjs' | xargs wc -l | awk '$2 != "total" && $1 > 100 { print; failed=1 } END { exit failed }'
       - name: Build client and run full Paint unit suite
         run: |
           mise x -- pnpm paint:build
