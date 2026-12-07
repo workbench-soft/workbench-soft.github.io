@@ -36,6 +36,7 @@ function mount(s: EditorState) {
         completed,
         roomHistory: history,
         roomConnected: s.connected,
+        profileEligible: s.connected && !!s.member && s.member.role !== 'viewer' && !s.membershipDenied,
         records,
         projects,
         status,

@@ -82,7 +82,11 @@ it('routes only explicit actions, forwards no unrelated cookies and denies cross
     );
   expect((await route(id + '/create', { Origin: origin })).status).toBe(404);
   expect((await route('create', { Origin: 'https://foreign.test' })).status).toBe(403);
-  expect((await route('read', { Origin: origin }, { profileId: id })).status).toBe(403);
+  const signedOut = await route('read', { Origin: origin }, { profileId: id });
+  expect(signedOut.status).toBe(200);
+  expect(await signedOut.json()).toEqual({ profileId: null });
+  const stale = await route('revoke-others', { Origin: origin, Cookie: cookie }, { expectedProfileId: 'c'.repeat(32) });
+  expect(stale.status).toBe(409);
   expect((await route('create', { Origin: origin, Cookie: cookie })).status).toBe(409);
   expect(requests).toHaveLength(0);
   await route('read', { Origin: origin, Cookie: 'other=private; ' + cookie });
