@@ -45,7 +45,12 @@ export const roomKey = 'room-v1';
 export function publicMember({ id, role, expiresAt }: MemberRecord): Member {
   return { id, role, expiresAt };
 }
-export function freshRecord(room: string, name: string, owner: MemberRecord, documentVersion: 1 | 2 | 3 = 1): RoomRecord {
+export function freshRecord(
+  room: string,
+  name: string,
+  owner: MemberRecord,
+  documentVersion: 1 | 2 | 3 = 1,
+): RoomRecord {
   const now = Date.now();
   return {
     version: 1,
