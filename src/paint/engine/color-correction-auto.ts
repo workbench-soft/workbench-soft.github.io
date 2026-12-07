@@ -46,7 +46,9 @@ export function proposeAutoCorrection(
         if (proposed.values.shadows) reasons.push('shadow-detail');
       }
       if (!locked.has('highlights') && metrics.nearWhite > 0.975 && metrics.high > 0.8) {
-        proposed.values.highlights = -Math.round(clamp((metrics.nearWhite - 0.975) * 450 + 6, 0, -autoLimits.highlights[0]));
+        proposed.values.highlights = -Math.round(
+          clamp((metrics.nearWhite - 0.975) * 450 + 6, 0, -autoLimits.highlights[0]),
+        );
         if (!reasons.includes('highlight-headroom')) reasons.push('highlight-headroom');
       }
     }
