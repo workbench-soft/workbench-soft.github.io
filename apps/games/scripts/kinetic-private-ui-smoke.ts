@@ -1,4 +1,4 @@
-import { selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { watchRun } from './kinetic-run-observer.ts';
@@ -10,6 +10,7 @@ const connected = (page: Page) =>
 export async function privateUiSmoke(page: Page) {
   const original = page.url();
   const ownerWatch = watchRun(page);
+  await openPanel(page, 'inspector');
   await page.getByRole('button', { name: 'New private workshop' }).click();
   await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await connected(page);
@@ -18,6 +19,7 @@ export async function privateUiSmoke(page: Page) {
   await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const part = await page.locator('#part-picker').inputValue();
+  await openPanel(page, 'inspector');
   await page.getByRole('button', { name: 'Manage invitations' }).click();
   await page.getByLabel('Invitation permission').selectOption('viewer');
   await page.getByRole('button', { name: 'Create invitation' }).click();
@@ -31,6 +33,7 @@ export async function privateUiSmoke(page: Page) {
     const guestWatch = watchRun(guest);
     await guest.goto(link);
     await connected(guest);
+    await openPanel(guest, 'inspector');
     assert.equal(new URL(guest.url()).hash, '');
     assert.equal(await guest.getByRole('button', { name: 'Manage invitations' }).isDisabled(), true);
     await selectPart(guest, part);
@@ -53,6 +56,7 @@ export async function privateUiSmoke(page: Page) {
     await page.locator('#reset').click();
     await guest.reload();
     await connected(guest);
+    await openPanel(page, 'inspector');
     await page.getByRole('button', { name: 'Manage invitations' }).click();
     await page.getByRole('button', { name: 'Refresh participants' }).click();
     const revoke = page.getByRole('button', { name: /^Revoke access for / });
