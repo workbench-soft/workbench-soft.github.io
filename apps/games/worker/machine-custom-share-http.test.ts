@@ -8,6 +8,12 @@ import { PublicationMemory, publicationFixture } from './machine-custom-publicat
 
 const origin = 'https://games.example.test';
 const owner = 'a'.repeat(32);
+const request = (body: object, site = origin) =>
+  new Request(origin + CUSTOM_SHARE_PATH + '?ignored=1', {
+    method: 'POST',
+    headers: { Origin: site, 'Content-Type': 'application/json', Cookie: 'private=secret' },
+    body: JSON.stringify(body),
+  });
 
 describe('Shared revision transport', () => {
   it('requires the explicit gate and forwards only a bounded bearer capability', async () => {
@@ -29,15 +35,11 @@ describe('Shared revision transport', () => {
         },
       }),
     } as unknown as DurableObjectNamespace;
-    const request = (body: object, site = origin) =>
-      new Request(origin + CUSTOM_SHARE_PATH + '?ignored=1', {
-        method: 'POST',
-        headers: { Origin: site, 'Content-Type': 'application/json', Cookie: 'private=secret' },
-        body: JSON.stringify(body),
-      });
     expect((await routeCustomShare(request({ code }), binding, false)).status).toBe(404);
     expect((await routeCustomShare(request({ code }, 'https://foreign.test'), binding, true)).status).toBe(403);
-    expect((await routeCustomShare(request({ code, revisionId: result.revision.revisionId }), binding, true)).status).toBe(404);
+    expect(
+      (await routeCustomShare(request({ code, revisionId: result.revision.revisionId }), binding, true)).status,
+    ).toBe(404);
     expect((await routeCustomShare(request({ code: 'a'.repeat(2000) }), binding, true)).status).toBe(404);
     expect(requests).toHaveLength(0);
     const response = await routeCustomShare(request({ code }), binding, true);

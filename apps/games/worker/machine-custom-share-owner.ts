@@ -9,8 +9,7 @@ export async function respondToShareOwner(
   shares: CustomShareStore,
   now: number,
 ) {
-  if (Object.keys(body).length !== 2 || !isRevisionId(body.revisionId))
-    return ownerError(400, 'Invalid revision ID');
+  if (Object.keys(body).length !== 2 || !isRevisionId(body.revisionId)) return ownerError(400, 'Invalid revision ID');
   if (action === 'custom-revoke-share') {
     const revoked = await shares.revoke(body.revisionId, now);
     return revoked
