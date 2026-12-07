@@ -6,23 +6,33 @@ class FixtureSocket extends EventTarget {
   readyState: 0 | 1 | 2 | 3 = 0;
   bufferedAmount = 0;
   protocol = 'paint.v3';
-  close() { this.readyState = 3; }
-  send() { throw new Error('Unexpected socket write'); }
+  close() {
+    this.readyState = 3;
+  }
+  send() {
+    throw new Error('Unexpected socket write');
+  }
   receive(value: unknown) {
-    if (this.readyState === 1)
-      this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(value) }));
+    if (this.readyState === 1) this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(value) }));
   }
 }
 export async function attach() {
   let socket: FixtureSocket | undefined;
   const service = await browserV3Service((message) => socket?.receive(message));
   const connection = await connectRoomV3Editor({
-    target: document, credential: service.credential, memberId: service.member.id,
-    epoch: 1, consent: true, assertActive: () => {},
-    fetch: service.fetch, onError: (error) => { console.error(error); },
+    target: document,
+    credential: service.credential,
+    memberId: service.member.id,
+    epoch: 1,
+    consent: true,
+    assertActive: () => {},
+    fetch: service.fetch,
+    onError: (error) => {
+      console.error(error);
+    },
     websocket(_url, protocols) {
       if (protocols[0] !== 'paint.v3') throw new Error('Wrong protocol');
-      const current = socket = new FixtureSocket();
+      const current = (socket = new FixtureSocket());
       queueMicrotask(() => {
         current.readyState = 1;
         current.dispatchEvent(new Event('open'));
