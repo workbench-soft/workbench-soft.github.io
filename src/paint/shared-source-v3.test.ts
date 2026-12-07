@@ -17,12 +17,25 @@ describe('version-aware corrected source consent', () => {
     f.doc.destroy();
     const canvas = sharedCanvas(4, 2, new Uint8ClampedArray(f.pixels));
     const stack = structuredClone(f.local);
-    const composition = { version: 3 as const, records: stack.records.map(({ mask: _mask, ...record }) => ({ ...structuredClone(record), enabled: false })) };
-    const state = { width: 4, height: 2, layers: [{ ...sharedCanvasLayer(), canvas: canvas.canvas, colorCorrection: stack }], compositionCorrection: composition };
+    const composition = {
+      version: 3 as const,
+      records: stack.records.map(({ mask: _mask, ...record }) => ({ ...structuredClone(record), enabled: false })),
+    };
+    const state = {
+      width: 4,
+      height: 2,
+      layers: [{ ...sharedCanvasLayer(), canvas: canvas.canvas, colorCorrection: stack }],
+      compositionCorrection: composition,
+    };
     let revision = Symbol();
     const port = createVersionedShareSource({
-      busy: () => false, local: () => true, revision: () => revision, settle: () => {},
-      id: () => crypto.randomUUID(), name: () => 'Corrected artwork', state: () => state,
+      busy: () => false,
+      local: () => true,
+      revision: () => revision,
+      settle: () => {},
+      id: () => crypto.randomUUID(),
+      name: () => 'Corrected artwork',
+      state: () => state,
       cache: createRasterTransformCache<HTMLCanvasElement>(),
     });
     expect(port.preview().reason).toBe('unsupported');
@@ -51,7 +64,9 @@ describe('version-aware corrected source consent', () => {
     try {
       Y.applyUpdate(doc, staged.document);
       const restored = await prepareDocumentV3Projection(
-        readDocumentV3(doc), async (digest) => staged.assets.get(digest)!.bytes, new AbortController().signal,
+        readDocumentV3(doc),
+        async (digest) => staged.assets.get(digest)!.bytes,
+        new AbortController().signal,
       );
       expect(staged.assets.size).toBe(2);
       expect(restored.document.layers[0]!.pixels).toEqual(new Uint8ClampedArray(f.pixels));
