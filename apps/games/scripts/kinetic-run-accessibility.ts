@@ -12,6 +12,14 @@ export async function runAccessibility(a: Page, b: Page) {
     [b, { width: 844, height: 390 }],
   ] as const) {
     await page.setViewportSize(viewport);
+    // The visual viewport and ResizeObserver update asynchronously on touch rotation.
+    // Keep the existing open menu and verify the real layout before hit testing.
+    await page.waitForFunction(({ width, height }) => {
+      const studio = document.querySelector('.studio-layout');
+      if (!studio || innerWidth !== width || innerHeight !== height) return false;
+      const box = studio.getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= height + 1 && box.width <= width + 1;
+    }, viewport);
     await runOptions(page);
     for (const id of ['step', 'run-speed', 'play', 'pause', 'reset']) {
       const control = page.locator('#' + id);

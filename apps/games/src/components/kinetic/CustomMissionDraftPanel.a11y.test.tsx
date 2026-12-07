@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { part } from '../../shared/machine-puzzle-builder.ts';
 
-const onClose = vi.fn();
+const onClose = vi.fn<() => void>();
 const design = { parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] };
 const button = (label: string) =>
   [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === label)!;
