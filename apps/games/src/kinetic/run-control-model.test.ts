@@ -34,6 +34,23 @@ describe('simulation control availability', () => {
       stepReason: 'Repair the rope.',
     });
   });
+  it.each(['loading', 'saving', 'pending'] as const)('never masks viewer or disconnected phases as %s', (status) => {
+    const viewer = { ...editor, phase: 'paused' as const, member: { ...editor.member!, role: 'viewer' as const } };
+    const pending = { ...run, status };
+    expect(runControlModel(viewer, pending, 'viewer')).toMatchObject({
+      pending: false,
+      step: false,
+      speed: false,
+      reason: 'An editor role is required to control the simulation.',
+    });
+    expect(runControlModel({ ...editor, connected: false }, pending, 'saved').pending).toBe(false);
+    expect(runControlModel(editor, pending, 'saved').pending).toBe(true);
+    expect(runControlModel({ ...editor, member: undefined }, pending, 'legacy').pending).toBe(false);
+    expect(runControlModel({ ...editor, member: undefined, localSend: () => true }, pending, 'local-saved').pending).toBe(
+      true,
+    );
+  });
+
   it('enables local practice with committed storage without requiring a room identity', () => {
     expect(runControlModel({ ...editor, member: undefined, localSend: () => true }, run, 'local-saved')).toMatchObject({
       step: true,

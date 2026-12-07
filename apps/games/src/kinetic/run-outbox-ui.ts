@@ -12,8 +12,12 @@ import { transportOperation } from './run-outbox-command.ts';
 
 const controllers = new WeakMap<EditorState, RunOutboxController>();
 export async function prepareRunOutbox(s: EditorState) {
-  if (!s.member || s.member.role === 'viewer' || controllers.has(s)) return;
   const state = runClient(s);
+  if (!s.member || s.member.role === 'viewer') {
+    state.status = 'unsupported';
+    return;
+  }
+  if (controllers.has(s)) return;
   try {
     const storage = await openRunOutbox();
     const controller = new RunOutboxController(
@@ -40,7 +44,10 @@ export function syncRunOutbox(s: EditorState, socket = s.socket) {
   if (!socket || s.socket !== socket) return;
   const state = runClient(s);
   if (!s.member || s.member.role === 'viewer') {
-    state.status = 'unsupported';
+    if (state.status !== 'unsupported') {
+      state.status = 'unsupported';
+      updateRunAvailability(s);
+    }
     return;
   }
   controllers.get(s)?.snapshot(

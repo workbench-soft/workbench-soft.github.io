@@ -13,13 +13,14 @@ type Props = {
 };
 
 export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onTiming }: Props) {
+  const label = model.blockedReason ? `${model.label}. ${model.blockedReason}` : model.label;
   return (
     <>
       <output
         id="mode"
         class="transport-mode"
         title={model.blockedReason}
-        aria-label={run.pending ? 'Saving simulation action' : model.blockedReason}
+        aria-label={run.pending ? 'Saving simulation action' : label}
       >
         {run.pending ? 'SAVING…' : model.label}
       </output>

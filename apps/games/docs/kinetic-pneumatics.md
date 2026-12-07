@@ -67,6 +67,11 @@ phase and extended piston, then waits for both clients to confirm Run and
 authoritative piston returning before Reset. This sequence does not replace
 physical-device or independent W04 acceptance.
 
+A read-only viewer has no simulation command outbox. Its transport always
+shows the authoritative room phase on reconnect, even if no additional frame
+arrives while paused. Run, Pause, Reset, Step and speed remain disabled;
+only an authorized editor can display a pending simulation save.
+
 ## Краткое руководство
 
 Соедините компрессор → клапан → поршень шлангами, а выключатель → клапан
