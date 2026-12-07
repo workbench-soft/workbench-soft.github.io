@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: include mission targets in automatic mechanism framing when entering
+  connection mode, while preserving the camera if everything is already visible.
+
 - Kinetic: rotate or tilt the 3D view in bounded steps from the existing
   camera menu without dragging or editing the shared mechanism.
 

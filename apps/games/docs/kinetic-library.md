@@ -69,7 +69,10 @@ directly; a diamond marks a destination requiring a precise port choice.
 The notice explains these symbols and counts the distinct compatible parts.
 The Fit all control closes an overlapping compact sheet and frames the scene
 after the canvas settles. Entering canvas connection mode also reframes an
-offscreen mechanism or a scene previously covered by a compact sheet.
+offscreen mechanism, including mission goal markers and labels, or a scene
+previously covered by a compact sheet. When everything is already visible,
+Connect preserves the existing camera. Fit selection only frames selected
+parts; it does not include unrelated targets.
 The clicked source also becomes the inspector selection. Connection validation
 and existing library and inspector controls are unchanged.
 Header invitations, saved-blueprint shortcuts and tutorial Show automatically
