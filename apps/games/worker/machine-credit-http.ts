@@ -16,5 +16,8 @@ export async function personalCreditResponse(request: Request, members: RoomMemb
   const stored = await storage.get([key, CAMPAIGN_KEY]);
   const ledger = decodeCredit(stored.get(key));
   const sharedCompleted = decodeCampaign(stored.get(CAMPAIGN_KEY)).completed;
-  return Response.json({ ...ledger, catalogVersion: 1, participantId: member.participantId, sharedCompleted }, { headers });
+  return Response.json(
+    { ...ledger, catalogVersion: 1, participantId: member.participantId, sharedCompleted },
+    { headers },
+  );
 }
