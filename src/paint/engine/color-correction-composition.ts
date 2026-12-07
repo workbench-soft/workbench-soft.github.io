@@ -1,7 +1,8 @@
 import { createCorrectionDisplayPreparer } from './color-correction-display-prep.js';
 import { correctionTilePixels, renderCorrectionLayers } from './color-correction-layer-render.js';
 import { renderCorrectionRecordTile } from './color-correction-stack-render.js';
-import { validateCorrectionStack, type CorrectionStack } from './color-correction-stack.js';
+import { validateCompositionStack } from './color-correction-composition-stack.js';
+import type { CorrectionStack } from './color-correction-stack.js';
 
 type Layer = Parameters<typeof renderCorrectionLayers>[2][number];
 type Size = { width: number; height: number };
@@ -32,7 +33,7 @@ export async function prepareCompositionCorrection(
   assertCurrent: () => void,
 ) {
   const dimensions = checkedSize(size);
-  const records = correction === undefined ? [] : validateCorrectionStack(correction, dimensions).records;
+  const records = correction === undefined ? [] : validateCompositionStack(correction, dimensions).records;
   const enabled = records.filter((record) => record.enabled);
   const snapshot = layers.slice();
   const prepare = createCorrectionDisplayPreparer<Layer>((display, image, captured, factory, region) => {

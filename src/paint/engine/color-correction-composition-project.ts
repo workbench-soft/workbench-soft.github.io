@@ -1,6 +1,7 @@
 import { plainCorrectionObject } from './color-correction-schema.js';
 import { prepareCorrectionProject } from './color-correction-project.js';
-import { validateCorrectionStack, maxCorrectionRecords, type CorrectionStack } from './color-correction-stack.js';
+import { validateCompositionStack } from './color-correction-composition-stack.js';
+import type { CorrectionStack } from './color-correction-stack.js';
 
 type Project = { format: string; version: number; width: number; height: number; layers: readonly unknown[] };
 
@@ -23,17 +24,6 @@ function compositionSize(project: Record<string, unknown>) {
   )
     throw new RangeError('Invalid composition project dimensions or layer count.');
   return { width, height };
-}
-
-function validateCompositionStack(value: unknown, size: { width: number; height: number }): CorrectionStack {
-  // Whole-composition records are unmasked. Selection masks remain layer-owned.
-  if (plainCorrectionObject(value) && Array.isArray(value.records) && value.records.length <= maxCorrectionRecords) {
-    for (const record of value.records as unknown[]) {
-      if (!plainCorrectionObject(record)) throw new TypeError('Invalid composition correction record.');
-      if (Object.hasOwn(record, 'mask')) throw new TypeError('Composition corrections cannot contain selection masks.');
-    }
-  }
-  return validateCorrectionStack(value, size);
 }
 
 // Both portable and recovery encoders pass their existing encoded project here.
