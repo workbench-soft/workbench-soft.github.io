@@ -44,3 +44,14 @@ operations or treat a connection as a durable ACK.
   raster merge, persisted outbox and idempotent ACK regression tests.
 - **Docs** retain the Paint delivery acceptance register and update feature docs
   with verified behavior only.
+
+### 2026-12-07 Verify parallel offline and online brush edits in a real browser
+
+- **Why** the browser suite proves offline reload and replay, but a live peer's
+  concurrent stroke was not independently verified during an outage.
+- **Changes** add a two-context Chromium integration scenario: disconnect only
+  the editor, draw locally, draw distinct pixels on the online owner, reconnect,
+  require both strokes to converge, and check the persisted outbox empties.
+- **Docs** record the new browser acceptance coverage in the Paint feature guide.
+- **Limits** local browser service tests MUST not be described as a physical
+  device or public production acceptance run.
