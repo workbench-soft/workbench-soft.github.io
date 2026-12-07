@@ -31,7 +31,21 @@ export async function mobileBeltExperience(page: Page, watch: HistoryWatch) {
   assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'false');
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   assert.equal(watch.commands.length, commands, 'Starting a connection does not submit a blueprint edit');
-  await page.locator('#notice').filter({ hasText: 'Ready to connect: 1' }).waitFor();
+  const notice = page.locator('#notice').filter({ hasText: 'Ready to connect: 1' });
+  await notice.waitFor();
+  assert.ok(
+    await notice.evaluate((node) => node.scrollHeight <= node.clientHeight + 1),
+    'The complete short connection instruction fits without scrolling',
+  );
+  await accessibleTarget(page, '#quick-connect', 44);
+  assert.ok(
+    await page.locator('#quick-connect').evaluate((node) => {
+      const text = document.createRange();
+      text.selectNodeContents(node);
+      return text.getClientRects().length === 1 && node.scrollWidth <= node.clientWidth + 1;
+    }),
+    'Cancel is a single readable line',
+  );
   await libraryShot(page, 'belt-destination-phone');
   const target = before.parts.find((part) => part.id === to);
   assert.ok(target);

@@ -24,3 +24,13 @@
   padding: 4px;
   line-height: 1.2;
 }
+
+.panel-controls[data-narrow='true'] > #quick-connection {
+  flex: 0 0 auto;
+  max-width: none;
+}
+.panel-controls[data-narrow='true'] #quick-connect {
+  width: auto;
+  padding-inline: 6px;
+  overflow-wrap: normal;
+}

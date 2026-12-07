@@ -23,3 +23,11 @@ export function MissionPartsSummary({ rows, filter, scope, onReset }: Props) {
     </section>
   );
 }
+
+export function MissionEditReason({ reason }: { reason: string }) {
+  return (
+    <output id="library-edit-reason" class="mission-parts-reason" lang="en" hidden={!reason}>
+      {reason}
+    </output>
+  );
+}

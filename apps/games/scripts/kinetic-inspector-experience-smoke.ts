@@ -15,6 +15,12 @@ async function desktopGroups(page: Page) {
   assert.equal(await groups.count(), 6);
   const expanded = await groups.evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open));
   assert.deepEqual(expanded, [true, false, false, false, false, false]);
+  const stock = page.locator('.mission-parts .part:visible:not(:disabled)');
+  assert.equal(await stock.count(), 1);
+  const singleTile = await stock.boundingBox();
+  const grid = await page.locator('.mission-parts').boundingBox();
+  assert.ok(singleTile && grid && singleTile.width >= grid.width - 1, 'A single supplied part uses the full panel');
+  assert.equal(await page.locator('.library-entry p').count(), 0, 'Task stock does not repeat placement instructions');
   const ids = await groups.evaluateAll((nodes) => nodes.map((node) => node.id));
   for (const id of ids) await accessibleTarget(page, '#' + id + ' > summary', 44);
   await page.locator('#inspector-connections > summary').press('Enter');

@@ -175,3 +175,7 @@ opening state, and all five capture restrictions use the same language and
 carry language metadata for assistive technology. Capture stays disabled
 when unavailable, while the library remains accessible. The read-only replay
 studio itself and server error messages still need a separate localization pass.
+
+The visual acceptance also checks that the complete short connection
+instruction fits above the transport controls and that Cancel stays on
+one readable line with a native touch target.

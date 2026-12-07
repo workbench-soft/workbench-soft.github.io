@@ -24,7 +24,7 @@ export function LibraryTiles({
   onFavorite,
 }: Props) {
   return (
-    <div class={compact ? 'parts mission-parts' : 'parts'}>
+    <div class={compact ? 'parts mission-parts' + (visibleKinds.size === 1 ? ' mission-parts-single' : '') : 'parts'}>
       {rows.map((row) => (
         <PartTile
           key={row.kind}
