@@ -23,6 +23,7 @@ export async function transportRecoverySmoke(browser: Browser, origin: string) {
     await runReady(a, owner);
     await b.goto(a.url());
     await runReady(b, peer);
+    assert.notEqual(owner.actors.at(-1), peer.actors.at(-1));
     await emptyFragmentWorkshop(a, [owner, peer]);
     await fragmentPlace(a, [owner, peer], 'ball', 480, 100);
     for (const action of ['play', 'pause', 'reset', 'level'] as const)
@@ -38,7 +39,10 @@ export async function transportRecoverySmoke(browser: Browser, origin: string) {
     const revision = peer.current!.rev;
     await runIdle(b);
     await transportGesture(b, 'reset');
-    await until(() => owner.current?.rev === revision + 1, 'Other editor commits a replacement first');
+    await until(
+      () => [owner, peer].every((watch) => watch.current?.rev === revision + 1),
+      'Other editor commits a replacement first',
+    );
     const authoritative = runView(peer);
     const design = runState(peer).design;
     faults.hold = false;
