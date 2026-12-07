@@ -35,7 +35,9 @@ describe('W12 private custom mission draft', () => {
     expect(() => createCustomDraft(design(), { ...options, x: NaN })).toThrow(
       'Enter a destination within the workshop bounds.',
     );
-    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow('Choose a loose payload as the delivery target.');
+    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow(
+      'Choose a loose payload as the delivery target.',
+    );
     expect(() => createCustomDraft(design(), { ...options, lockedIds: ['missing'] })).toThrow(
       'A starting part is missing from the captured workshop.',
     );
