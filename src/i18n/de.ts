@@ -536,6 +536,10 @@ const de: Catalog = {
             ['Android-Updates', 'Die APK von GitHub installiert ihr neueres Release. Play aktualisiert seinen Build.'],
             ['Werbung', 'Werbung, bis Remove ads gekauft ist. Das Telefon des Entwicklers bleibt ohne.'],
             ['Sprachen', 'Die Bildschirme folgen Telefon oder Browser, die Lernseiten gibt es in 10 Sprachen.'],
+            [
+              'Sound-Downloads wiederherstellen',
+              'Laden Sie fehlende Sounds erneut, ohne die Seite neu zu laden. Das Schließen der Meldung unterbricht den Download nicht; Hilfetext und Links verhalten sich wie gewohnt im Browser.',
+            ],
           ],
         },
       ],
@@ -588,6 +592,10 @@ const de: Catalog = {
             [
               'Lange Listen',
               'Auf Android zieht ein grüner Regler am rechten Rand eine Liste mit 80 Einträgen an jede Stelle. Er blendet 1,5 Sekunden nach dem Stopp aus.',
+            ],
+            [
+              'Änderungen speichern und Rückgängig wiederholen',
+              'Eingegebene Werte bleiben bis zum erfolgreichen Speichern erhalten. Fertig und Zurück warten auf die letzten Änderungen; fehlgeschlagene Speicher- und Rückgängig-Aktionen lassen sich wiederholen.',
             ],
           ],
         },
@@ -894,6 +902,18 @@ const de: Catalog = {
             [
               'Party-Look',
               'Partyglühen bei Nacht oder Bonbonpastell im hellen Modus, mit einer Farbe für jedes Spiel.',
+            ],
+            [
+              'Kinetic: Auswahl beim ersten Start',
+              'Starten Sie mit Übungen, Kampagne, einer leeren Werkstatt oder einem bearbeitbaren Beispiel. Hilfe öffnet die Auswahl erneut; Projekt- und Einladungslinks öffnen direkt.',
+            ],
+            [
+              'Kinetic: Tonmischer',
+              'Stellen Sie Gesamtlautstärke, Effekte und Musik separat ein, mit leiser Vorschau und erneutem Versuch bei Fehlern. Der Ton beginnt stumm, wartet auf eine Geste und bleibt lokal.',
+            ],
+            [
+              'Kinetic: Reibkupplungen',
+              'Leichte und schwere passive Kupplungen begrenzen das Drehmoment eines Riemens. Bei Überlast rutschen sie; nach dem Auskuppeln läuft die Abtriebsseite aus. In freien Werkstätten ist das Limit einstellbar.',
             ],
           ],
         },
@@ -1790,6 +1810,10 @@ const de: Catalog = {
               'Reaktionen und gehobene Hände',
               'Ein Herz, Applaus, Lachen, Party oder Feuerwerk steigt von deiner Kachel und über der Tafel auf. Eine gehobene Hand bleibt, bis du sie senkst.',
             ],
+            [
+              'Einladung wiederherstellen',
+              'Brechen Sie die Suche nach einem Raumcode ab oder ändern Sie ihn während der Suche. Schlägt das Kopieren oder Teilen fehl, können Sie die ganze Einladung auswählen und manuell senden.',
+            ],
           ],
         },
       ],
@@ -1999,6 +2023,14 @@ const de: Catalog = {
             [
               'Lumiere als Standardplayer',
               'Wähle Lumiere einmal unter „Öffnen mit“, und ein Film oder Song aus einem Dateimanager, den Downloads, einem Chat oder dem Explorer spielt sofort in Lumiere, ohne Scan der Mediathek. Auf dem Handy, dem Google TV, Windows und dem Mac. Der LG-Fernseher gibt Apps keine Dateitypen.',
+            ],
+            [
+              'Vier Startbereiche und Inhaltsfilter',
+              'Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt.',
+            ],
+            [
+              'Spulen mit dem Headset',
+              'Bluetooth Weiter und Zurück spulen die aktuelle Datei. Automatik nutzt fünf Sekunden pro Tipp und beschleunigt gehaltene Befehle auf Schritte bis 120 Sekunden; feste Schritte sind wählbar. Das Gerät muss den Befehl liefern.',
             ],
           ],
         },

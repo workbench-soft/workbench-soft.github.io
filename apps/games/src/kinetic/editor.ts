@@ -1,6 +1,7 @@
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
 import { connect } from './connection.ts';
+import { bindReconnectLifecycle } from './connection-retry.ts';
 import { inspector } from './inspector.ts';
 import { bindViewport } from './viewport.ts';
 import { bindPointers } from './pointer-input.ts';
@@ -53,6 +54,7 @@ export function start() {
   else {
     updateRecentProjects(state, false);
     updateAutosave(state);
+    bindReconnectLifecycle(state, () => connect(state));
     void connect(state);
   }
   state.invalidate();

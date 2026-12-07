@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/inpaint-harmonic.ts. Do not edit directly.
 export function fillHarmonic(w, h, known, values) {
   const levels = [{ w, h, known, values }];
   while (levels.at(-1).w > 1 || levels.at(-1).h > 1) {

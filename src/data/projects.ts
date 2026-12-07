@@ -587,6 +587,10 @@ export const projects: Project[] = [
             name: 'Languages',
             text: 'The screens follow the phone or browser, and the lesson pages read in 10 languages.',
           },
+          {
+            name: 'Recovering sound downloads',
+            text: 'Retry failed sound samples without reloading the page. Close dismisses the message without interrupting a download; help text and links retain normal browser actions.',
+          },
         ],
       },
     ],
@@ -656,6 +660,10 @@ export const projects: Project[] = [
           {
             name: 'Long lists',
             text: 'On Android a green thumb at the right edge drags an 80 item list to any point. It fades 1.5 seconds after the list stops.',
+          },
+          {
+            name: 'Saving edits and recovering Undo',
+            text: 'Edited values stay until saving succeeds. Done and Back wait for the latest edits; retry a failed save or Undo without losing the recovery action.',
           },
         ],
       },
@@ -903,6 +911,10 @@ export const projects: Project[] = [
           {
             name: 'Reactions and raised hands',
             text: 'A heart, clap, laugh, party or fireworks rises from your tile and over the board. A raised hand stays until you lower it.',
+          },
+          {
+            name: 'Recovering an invitation',
+            text: 'Cancel or edit a room-code lookup while it searches. If copying or sharing fails, select the full invitation text and send it manually.',
           },
         ],
       },
@@ -1152,6 +1164,14 @@ export const projects: Project[] = [
           {
             name: 'Lumiere as the default player',
             text: 'Pick Lumiere once in Open with, and a film or a song from a file manager, Downloads, a chat or Explorer plays in Lumiere at once, with no library scan. On the phone, the Google TV, Windows and the Mac. The LG TV gives no app a file type.',
+          },
+          {
+            name: 'Four home destinations and a content filter',
+            text: 'Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent.',
+          },
+          {
+            name: 'Headset seeking',
+            text: 'Bluetooth Next and Previous seek the current media. Auto uses five seconds per tap and accelerates held commands up to 120-second steps; fixed steps are optional. Hardware must deliver the command.',
           },
         ],
       },
@@ -1475,6 +1495,18 @@ export const projects: Project[] = [
           {
             name: 'Party look',
             text: 'A night party glow, or candy pastels in light mode, with a colour for each game.',
+          },
+          {
+            name: 'Kinetic first-run choices',
+            text: 'Start with guided practice, campaign, an empty workshop or an editable sample. Help reopens the chooser; an explicit project or invitation link opens directly.',
+          },
+          {
+            name: 'Kinetic sound mixer',
+            text: 'Adjust master, effects and music levels independently, with a quiet preview and audio retry. Sound starts muted, waits for a gesture and remains local to each player.',
+          },
+          {
+            name: 'Kinetic friction clutches',
+            text: 'Use light and heavy passive clutches to limit belt torque. Overload causes slip; disengagement lets the receiver coast. Free workshops can tune the torque limit.',
           },
         ],
       },

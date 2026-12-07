@@ -93,6 +93,12 @@ const arch: Arch = {
       'Capacitor wraps the built pages into native apps that load them from local files. The apps open their sockets on the games Worker.',
     'Party look':
       'Shared CSS sets the night glow, the light pastels and a colour per game. The motion stops under the reduced motion setting.',
+    'Kinetic first-run choices':
+      'The starter opens guided practice, campaign or a private editable workshop; explicit project links bypass it. Failed workshop creation preserves the previous design.',
+    'Kinetic sound mixer':
+      'The local audio state separates master, effects and music gain, and releases active sounds on pause, reset, disconnect and background transitions.',
+    'Kinetic friction clutches':
+      'The physics engine caps the transmitted torque per belt at the clutch shaft; overload permits slip and disengagement removes the coupling.',
   },
 };
 

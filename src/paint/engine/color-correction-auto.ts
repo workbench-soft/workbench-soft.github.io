@@ -29,16 +29,22 @@ export function proposeAutoCorrection(
     const preserveLowKey = metrics.median < 0.085 && metrics.high < 0.3;
     if (preserveLowKey) reasons.push('preserve-low-key');
     else {
-      const desired = clamp(0.3 * Math.log2(0.22 / Math.max(0.03, metrics.median)), -0.8, 0.8);
-      proposed.values.exposure = Math.round(desired * 10) / 10;
-      if (Math.abs(proposed.values.exposure) >= 0.1) reasons.push('exposure');
+      if (!locked.has('exposure')) {
+        const desired = clamp(0.3 * Math.log2(0.22 / Math.max(0.03, metrics.median)), -0.8, 0.8);
+        const exposure = Math.round(desired * 10) / 10;
+        // Round the gain down to the displayed EV step and leave room for other tonal/color controls.
+        const headroom = Math.max(0, Math.floor(10 * Math.log2(0.97 / Math.max(0.001, metrics.peak99))) / 10);
+        proposed.values.exposure = Math.min(exposure, headroom);
+        if (exposure > headroom) reasons.push('highlight-headroom');
+        if (Math.abs(proposed.values.exposure) >= 0.1) reasons.push('exposure');
+      }
       if (metrics.low < 0.055 && metrics.median > 0.1) {
         proposed.values.shadows = Math.round(clamp((0.055 - metrics.low) * 210, 0, 12));
         if (proposed.values.shadows) reasons.push('shadow-detail');
       }
       if (metrics.nearWhite > 0.975 && metrics.high > 0.8) {
         proposed.values.highlights = -Math.round(clamp((metrics.nearWhite - 0.975) * 450 + 6, 0, 18));
-        reasons.push('highlight-headroom');
+        if (!reasons.includes('highlight-headroom')) reasons.push('highlight-headroom');
       }
     }
     if (metrics.neutralCount > Math.max(24, metrics.count * 0.12)) {

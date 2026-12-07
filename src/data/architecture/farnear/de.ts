@@ -163,6 +163,8 @@ const arch: Arch = {
       'Ein gemeinsames Modul zeigt die Blase nach einem Hover oder langem Drücken. Langes Drücken zeigt den Namen und löst die Taste nicht aus.',
     'Close Farnear and take back its permissions':
       'Die Seite beendet Anruf und Klingeln und bittet dann die Android-Hülle, ihre Rechte abzugeben und sich zu schließen. Ein Browser bekommt die Schritte zum Zurücksetzen von Hand.',
+    'Recovering an invitation':
+      'Die Raumcode-Suche hält den Abbruchstatus fest und ignoriert verspätete Antworten. Scheitert die Zwischenablage oder das Teilen, bleibt die gesamte Einladung als auswählbarer Text erhalten.',
   },
 };
 

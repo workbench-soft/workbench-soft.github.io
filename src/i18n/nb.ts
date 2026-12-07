@@ -498,6 +498,10 @@ const nb: Catalog = {
             ['Android-oppdateringer', 'APK-en fra GitHub installerer den nyere utgivelsen. Play oppdaterer sitt bygg.'],
             ['Reklame', 'Reklame til Remove ads er kjøpt. Utviklerens telefon åpner uten.'],
             ['Språk', 'Skjermene følger telefonen eller nettleseren, og leksjonene finnes på 10 språk.'],
+            [
+              'Gjenopprette lydnedlastinger',
+              'Prøv mislykkede lydnedlastinger på nytt uten å laste inn siden på nytt. Å lukke meldingen avbryter ikke nedlastingen; hjelpetekst og lenker beholder vanlig nettleseroppførsel.',
+            ],
           ],
         },
       ],
@@ -547,6 +551,10 @@ const nb: Catalog = {
             [
               'Lange lister',
               'På Android drar en grønn knott i høyre kant en liste med 80 ting til hvilket som helst punkt. Den blekner 1,5 sekunder etter at listen stopper.',
+            ],
+            [
+              'Lagre endringer og prøve angre på nytt',
+              'Redigerte verdier beholdes til lagringen lykkes. Ferdig og Tilbake venter på de siste endringene. Mislykket lagring eller angring kan prøves på nytt uten å miste gjenopprettingshandlingen.',
             ],
           ],
         },
@@ -827,6 +835,18 @@ const nb: Catalog = {
             ['Reklame', 'Spillene er gratis, med et banner på sidene, i lobbyen og på resultatene.'],
             ['Apper for Android og iOS', 'De samme spillene som en installert app.'],
             ['Festpreg', 'Festglød om kvelden, eller godtepastell i lys modus, med en farge for hvert spill.'],
+            [
+              'Valg ved første oppstart i Kinetic',
+              'Start med veiledet øving, kampanje, et tomt verksted eller et redigerbart eksempel. Hjelp åpner valget igjen; prosjekt- og invitasjonslenker åpnes direkte.',
+            ],
+            [
+              'Lydmikser i Kinetic',
+              'Juster hovedvolum, effekter og musikk separat, med en stille forhåndsvisning og nytt lydforsøk. Lyden starter dempet, venter på en handling og er lokal for hver spiller.',
+            ],
+            [
+              'Friksjonskoblinger i Kinetic',
+              'Lette og tunge passive koblinger begrenser dreiemomentet for hver rem. Ved overbelastning slurer de; ved frakobling fortsetter den drevne delen av treghet. Grensen kan justeres i frie verksteder.',
+            ],
           ],
         },
       ],
@@ -1653,6 +1673,10 @@ const nb: Catalog = {
               'Reaksjoner og hender i været',
               'Et hjerte, klapp, latter, fest eller fyrverkeri stiger fra flisen din og over tavlen. En hånd i været blir til du senker den.',
             ],
+            [
+              'Gjenopprette en invitasjon',
+              'Avbryt eller endre søket etter en romkode mens det pågår. Hvis kopiering eller deling mislykkes, kan du velge hele invitasjonsteksten og sende den manuelt.',
+            ],
           ],
         },
       ],
@@ -1862,6 +1886,14 @@ const nb: Catalog = {
             [
               'Lumiere som standardspiller',
               'Velg Lumiere én gang under «Åpne med», så spilles en film eller en sang fra en filbehandler, Nedlastinger, en chat eller Utforsker med en gang i Lumiere, uten at biblioteket skannes. På telefonen, Google TV, Windows og Mac. LG-TV-en gir ingen app filtyper.',
+            ],
+            [
+              'Fire hovedvisninger og innholdsfilter',
+              'Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig.',
+            ],
+            [
+              'Spoling med hodesett',
+              'Neste og Forrige via Bluetooth spoler gjeldende medium. Auto bruker fem sekunder per trykk og øker holdte kommandoer til trinn på opptil 120 sekunder; faste trinn kan velges. Utstyret må levere kommandoen.',
             ],
           ],
         },

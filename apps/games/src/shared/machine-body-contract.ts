@@ -4,12 +4,8 @@ export const BODY_GEOMETRY_VERSION = 1;
 export type BodyType = 'static' | 'dynamic' | 'kinematic';
 
 export function bodyType(spec: PartSpec): BodyType {
+  if (spec.releaseLatch) return 'static';
   return spec.transmission ? 'dynamic' : spec.motor !== undefined ? 'kinematic' : spec.fixed ? 'static' : 'dynamic';
-}
-
-/** A latched mechanism starts immobile; its release handler changes it to dynamic. */
-export function initialBodyType(spec: PartSpec): BodyType {
-  return spec.releaseLatch ? 'static' : bodyType(spec);
 }
 
 export function collisionProxy(spec: PartSpec) {

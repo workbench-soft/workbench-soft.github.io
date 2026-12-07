@@ -7,6 +7,7 @@ import { settleOpacity } from './document-raster.js';
 import { markSaved } from './document-capture.js';
 import { say } from './tool-settings.js';
 import { saveLayeredProject } from '../engine/project-commands.js';
+import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
 import { encodeProject } from '../../../public/paint/modules/project-format.js';
 import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
@@ -18,15 +19,18 @@ export function saveProject() {
     busy: () => Boolean(input.gesture || model.loadingProject),
     settleOpacity,
     encode: () =>
-      versionCorrectionProject(
-        encodeProject(
-          surfaces.image.width,
-          surfaces.image.height,
+      encodeCompositionProject(
+        versionCorrectionProject(
+          encodeProject(
+            surfaces.image.width,
+            surfaces.image.height,
+            model.layers,
+            model.activeId,
+            surfaces.rasterTransforms,
+          ),
           model.layers,
-          model.activeId,
-          surfaces.rasterTransforms,
         ),
-        model.layers,
+        model.compositionCorrection,
       ),
     download: (contents) => downloadBlob(new Blob([contents], { type: 'application/json' }), 'artwork.paint.json'),
     markSaved,

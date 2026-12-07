@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { edgeSupport } from '../../public/paint/modules/smart-edge-support.js';
+import { edgeSupport } from '../paint/engine/smart-edge-support';
 import { translationRegion } from '../../public/paint/modules/transform-region.js';
 
 describe('Bounded smart edge traversal', () => {

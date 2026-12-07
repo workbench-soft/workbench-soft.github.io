@@ -1,4 +1,4 @@
-// A flat background needs no iterative solver. Return null for textured/gradient regions.
+// Generated from src/paint/engine/inpaint-uniform.ts. Do not edit directly.
 export function uniformRepair(rgba, coverage) {
   let first = -1;
   let holes = false;
@@ -17,7 +17,6 @@ export function uniformRepair(rgba, coverage) {
       return null;
   }
   if (first < 0) return null;
-  // Preserve the existing solver's treatment of noncanonical transparent RGB.
   if (!rgba[first + 3] && (rgba[first] || rgba[first + 1] || rgba[first + 2])) return null;
   const result = new Uint8ClampedArray(rgba);
   if (!holes) return result;

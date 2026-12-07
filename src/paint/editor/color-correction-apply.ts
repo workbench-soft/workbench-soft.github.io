@@ -22,12 +22,16 @@ async function commitCorrection(target: Target, correction: LayerColorCorrection
   const layers = model.layers.map((layer) =>
     layer.id === target.layer.id ? { ...layer, colorCorrection: correction } : layer,
   );
-  const prepared = await currentCorrectionRenderer().prepareCorrectionDisplay(
-    layers,
-    surfaces.image,
-    makeCanvas,
-    target.assertCurrent,
-  );
+  const renderer = currentCorrectionRenderer();
+  const prepared = before.compositionCorrection
+    ? await renderer.prepareCompositionCorrection(
+        layers,
+        surfaces.image,
+        before.compositionCorrection,
+        makeCanvas,
+        target.assertCurrent,
+      )
+    : await renderer.prepareCorrectionDisplay(layers, surfaces.image, makeCanvas, target.assertCurrent);
   target.assertCurrent();
   model.layers = layers;
   try {

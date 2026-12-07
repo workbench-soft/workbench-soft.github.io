@@ -124,6 +124,10 @@ const arch: Arch = {
       'Android 上的 CrumbTrail.kt 和 webOS 上的 crumbs.ts 决定显示哪些面包屑：不超过 4 个时全部显示，否则显示第一个、省略号和最后两个。每个界面都会记住上移一级时要聚焦的行。',
     'Lumiere as the default player':
       'Android 上的 OpenActivity 接收每个视频和音乐文件，并把读取权限交给播放器。在桌面上，安装程序注册这些类型，页面通过 /luna/opened 取一次文件，并从它所在的文件夹播放。',
+    'Four home destinations and a content filter':
+      '首页入口与媒体类型筛选是独立状态。设备目录遍历保留匹配文件及其上级文件夹，筛选也限制全部播放及随机播放。',
+    'Headset seeking':
+      '共享快进快退策略将收到的方向指令映射为短步长或加速步长，松开时停止重复，并保存固定步长设置。',
   },
 };
 

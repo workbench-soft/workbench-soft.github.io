@@ -1,5 +1,5 @@
 import { PARTS, type Kind } from './machine.ts';
-import { initialBodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
+import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
 import { checkedMaterial, PHYSICAL_PARAMETERS } from './machine-physical-parameters.ts';
 import { partPorts } from './machine-ports.ts';
 import { defaultOrientation, mechanismActions, ROTATION_STEP } from './machine-mechanism-actions.ts';
@@ -19,7 +19,7 @@ export function mechanismContract(kind: Kind) {
     category: spec.category,
     description: spec.detail ?? spec.name,
     geometry: collisionProxy(spec),
-    bodyType: initialBodyType(spec),
+    bodyType: bodyType(spec),
     sensor: sensorFixture(spec),
     material: checkedMaterial(kind, spec),
     physicalBounds: PHYSICAL_PARAMETERS,

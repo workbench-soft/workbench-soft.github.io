@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { solveInpaint } from './engine/inpaint-solve';
 import { localInpaint } from '../../public/paint/modules/inpaint.js';
-import { fillHarmonic } from '../../public/paint/modules/inpaint-harmonic.js';
-import { uniformRepair } from '../../public/paint/modules/inpaint-uniform.js';
+import { fillHarmonic } from './engine/inpaint-harmonic';
+import { uniformRepair } from './engine/inpaint-uniform';
 
 describe('Paint shared smooth repair', () => {
   const w = 9;

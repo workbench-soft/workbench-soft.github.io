@@ -16,7 +16,7 @@ import { clearLayer, composite } from './drawing-composite.js';
 import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
 import { runPointTool } from '../engine/point-tool.js';
-import { sampledColor, fillPatch } from '../../../public/paint/modules/paint-fill.js';
+import { sampledColor, fillPatch } from '../engine/paint-fill.js';
 import { clearEditableText } from '../engine/text-lifecycle.js';
 
 export function applyPointTool(p: Point) {

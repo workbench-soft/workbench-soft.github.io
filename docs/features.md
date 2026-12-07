@@ -27,6 +27,33 @@ Browser storage removal can erase local data, so the interface offers export.
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
 
+## Kinetic first-run choices
+
+Choose guided practice, campaign, an empty workshop or an editable mechanism
+sample. Help reopens the chooser; explicit project and invitation links bypass
+it. A failed new workshop leaves the previous design intact.
+
+Guide: [guided practice](../apps/games/docs/kinetic-tutorial.md).
+Spec: [first-run experience](../specs/kinetic-studio/first-run-experience.md).
+
+## Kinetic sound mixer
+
+The Sound inspector provides local master, effects and music levels, a quiet
+preview and Retry. Audio starts muted and requires a gesture after reload;
+pause, reset, disconnect and background transitions release active sounds.
+
+Guide: [sound](../apps/games/docs/kinetic-audio.md).
+Spec: [Kinetic experience](../specs/kinetic-studio/04-experience.md).
+
+## Kinetic friction clutches
+
+Light and heavy passive clutches limit torque per belt and slip when overloaded.
+Free workshops expose the torque setting; authored missions keep fixed settings.
+Disengagement lets the receiver coast. Temperature and wear are not simulated.
+
+Guide: [friction clutches](../apps/games/docs/kinetic-friction-clutches.md).
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
+
 ## Continuous improvement
 
 The Agent Skills project panel explains eight hourly ChatGPT audit directions, from design and accessibility to security and quality. The tasks prioritize unfinished pull requests and specification requirements, then audit completed features. Each delivery refreshes main, reviews the updated change and verifies checks and release. Limits and unverified work remain visible.

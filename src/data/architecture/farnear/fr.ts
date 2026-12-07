@@ -166,6 +166,8 @@ const arch: Arch = {
       'Un module partagé affiche la bulle après un survol ou un appui long. Un appui long montre le nom et retient le tap.',
     'Close Farnear and take back its permissions':
       'La page termine l’appel et la sonnerie, puis demande à l’enveloppe Android de rendre ses autorisations et de se fermer. Un navigateur reçoit les étapes pour les réinitialiser à la main.',
+    'Recovering an invitation':
+      'La recherche du code de salle conserve l’état d’annulation et ignore les réponses tardives. Après un échec de copie ou de partage, le texte complet de l’invitation reste sélectionnable.',
   },
 };
 

@@ -35,11 +35,20 @@ managed-color output remain outstanding.
 
 ## Conservative offline Auto contract
 
-Analysis samples at most approximately 16,384 source pixels, weighted by alpha
-and selection coverage; a 256-bin linear-luminance histogram estimates 10/50/90/99
-percentiles and near-neutral channel balance. Flat/empty and intentional low-key
+Analysis visits at most 16,384 source pixels, weighted by alpha and selection
+coverage. Small inputs are examined exhaustively; larger inputs use one sample
+from each disjoint stratum with a fixed-seed deterministic jitter. This avoids
+the periodic blind spots of a fixed stride while preserving repeatability. A
+256-bin linear-luminance histogram estimates 10/50/90/99 percentiles and
+near-neutral channel balance. Flat/empty and intentional low-key
 samples produce no speculative exposure lift. Adjustments are conservative and
 bounded (Auto exposure within +/-0.8 EV, white balance and tonal deltas smaller).
+Positive Auto exposure is further limited by the coverage-weighted 99th
+percentile of the brightest RGB channel, not luminance alone. The gain is
+rounded down to the displayed 0.1 EV step with a 3% linear-light headroom
+reserve. This protects bright colored detail from unnecessary exposure lift;
+it is a sampled heuristic, not a guarantee against all clipping or subsequent
+manual adjustments. Explicitly locked exposure is preserved.
 The returned proposal contains only ordinary, editable basic parameters and
 machine-readable rationale codes. Recompute from the underlying original, while
 preserving explicitly locked parameters and prior strength. The same renderer

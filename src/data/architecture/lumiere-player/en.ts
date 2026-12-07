@@ -144,6 +144,10 @@ const arch: Arch = {
       'CrumbTrail.kt on Android and crumbs.ts on webOS pick the crumbs to show: each one up to 4, else the first, an ellipsis and the last two. Each screen keeps the row to focus when it goes one level up.',
     'Lumiere as the default player':
       'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder.',
+    'Four home destinations and a content filter':
+      'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all.',
+    'Headset seeking':
+      'The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings.',
   },
 };
 

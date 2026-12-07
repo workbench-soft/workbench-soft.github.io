@@ -1,14 +1,32 @@
-type CampaignProps = { completed: number | null; shared?: number; verified?: number };
+import type { CreditSyncStatus } from '../../kinetic/campaign-credit-sync.ts';
 
-export function CampaignProgress({ completed, shared, verified }: CampaignProps) {
+type CampaignProps = {
+  completed: number | null;
+  shared?: number;
+  verified?: number;
+  status?: CreditSyncStatus;
+  onRefresh?: () => void;
+};
+
+export function CampaignProgress({ completed, shared, verified, status, onRefresh }: CampaignProps) {
   return (
-    <output id="campaign-progress">
-      {completed === null
-        ? 'Current mission progress is stored in your room.'
-        : completed + ' missions completed on this device'}
-      {verified !== undefined && <span> · {verified} personal completions verified in this room</span>}
-      {shared !== undefined && <span> · {shared} missions completed in this room</span>}
-    </output>
+    <>
+      <output id="campaign-progress">
+        {completed === null
+          ? 'Current mission progress is stored in your room.'
+          : completed + ' missions completed on this device'}
+        {verified !== undefined && <span> · {verified} personal completions verified in this room</span>}
+        {shared !== undefined && <span> · {shared} missions completed in this room</span>}
+        {status === 'syncing' && <span> · Synchronizing personal progress…</span>}
+        {status === 'retrying' && <span> · Personal progress sync delayed; retrying automatically.</span>}
+        {status === 'unavailable' && <span> · Personal progress sync unavailable. Room progress is retained.</span>}
+      </output>
+      {onRefresh && (
+        <button type="button" disabled={status === 'syncing'} onClick={onRefresh}>
+          Refresh personal progress
+        </button>
+      )}
+    </>
   );
 }
 

@@ -1,7 +1,7 @@
 import { type Body as PhysicsBody, Box, Circle, type RevoluteJoint, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import { prepareMechanism } from './machine-mechanism-handlers.ts';
-import { initialBodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
+import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
 import { checkedMaterial } from './machine-physical-parameters.ts';
 
 export const PPM = 40;
@@ -13,7 +13,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
     const material = checkedMaterial(model.kind, part);
     const proxy = collisionProxy(part);
     const body = world.createBody({
-      type: initialBodyType(part),
+      type: bodyType(part),
       position: { x: model.x / PPM, y: model.y / PPM },
       angle: model.a,
       linearVelocity: { x: model.vx / PPM, y: model.vy / PPM },

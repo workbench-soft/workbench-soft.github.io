@@ -46,6 +46,10 @@ export class PrivateInvites {
     return { token, role, expiresAt: invite.expiresAt };
   }
 
+  async revokeAll(): Promise<void> {
+    await this.storage.put({ [INVITES_KEY]: [] });
+  }
+
   async redeem(token: unknown, now = Date.now()) {
     if (!validToken(token)) return;
     const entries = await this.active(now);

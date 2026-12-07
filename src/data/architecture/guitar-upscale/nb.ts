@@ -140,6 +140,8 @@ const arch: Arch = {
     Ads: 'AdMob viser banneret og fullskjermannonsen i appene. Et kjøp av Remove ads i Google Play eller utviklernøkkelen på telefonen slår dem av.',
     Languages:
       'i18next holder apptekstene i 10 kataloger og følger språket på telefonen eller i nettleseren. Leksjonssidene bygges per språk under sin egen sti.',
+    'Recovering sound downloads':
+      'Lydens klargjøringstilstand beholder nedlastingsfeilen og laster lydprøvene på nytt. Å lukke meldingen endrer visningen uten å avbryte en aktiv nedlasting.',
   },
 };
 

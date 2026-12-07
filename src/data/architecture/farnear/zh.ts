@@ -133,6 +133,8 @@ const arch: Arch = {
     'Button hints': '一个共享模块在鼠标悬停或长按后显示气泡。长按只显示名字，不会触发按钮。',
     'Close Farnear and take back its permissions':
       '页面结束通话和来电，然后请 Android 外壳收回权限并关闭。浏览器会显示手动重置权限的步骤。',
+    'Recovering an invitation':
+      '房间代码查找保留取消状态并忽略迟到的响应。剪贴板或分享操作失败时，完整的邀请仍显示在可选中文字的输入区域内，供用户手动处理。',
   },
 };
 

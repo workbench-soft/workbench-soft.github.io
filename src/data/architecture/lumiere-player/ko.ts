@@ -137,6 +137,10 @@ const arch: Arch = {
       'Android의 CrumbTrail.kt와 webOS의 crumbs.ts가 보여 줄 경로 항목을 고릅니다. 4개까지는 모두, 그보다 많으면 첫 항목, 줄임표, 마지막 두 항목입니다. 각 화면은 한 단계 위로 갈 때 포커스할 행을 기억합니다.',
     'Lumiere as the default player':
       'Android의 OpenActivity가 동영상과 음악 파일을 받아 읽기 권한을 플레이어에 넘깁니다. 데스크톱에서는 설치 프로그램이 형식을 등록하고, 페이지가 /luna/opened에서 파일을 한 번 받아 그 폴더에서 재생합니다.',
+    'Four home destinations and a content filter':
+      '홈 메뉴와 미디어 유형 필터는 별개의 상태입니다. 기기 폴더 탐색은 일치하는 파일과 상위 폴더를 유지하고 모두 재생 및 셔플에도 필터를 적용합니다.',
+    'Headset seeking':
+      '공통 탐색 정책은 수신한 방향 명령을 짧거나 가속된 간격으로 변환하고 버튼을 놓으면 반복을 중지하며 고정 간격을 설정에 저장합니다.',
   },
 };
 
