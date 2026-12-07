@@ -248,3 +248,17 @@ Disabled transport renders no community controls. No private reference or
 profile credentials are returned in public responses. Owner opt-in UI,
 moderator review UI, retention/abuse acceptance and production verification
 remain required before release.
+
+### Owner publication controls
+
+In **Your verified private missions**, load and select a revision, then open
+**Publish to community**. Check its current status before any write. If it has
+not been submitted, review the exact public title and description and explicitly
+confirm consent. Submission requests review of only that immutable verified
+revision, not a draft or reference. The panel shows pending, approved, flagged,
+rejected and withdrawn states; refresh to discover moderator changes. A
+separate confirmation is required to withdraw the listing. Withdrawal never
+deletes the private revision and cannot recall downloaded challenges. A failed
+or uncertain write requires a fresh status check before another write. The
+community service remains disabled by default, and unavailable or signed-out
+sessions cannot publish through these controls.
