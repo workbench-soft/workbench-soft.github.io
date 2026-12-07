@@ -46,7 +46,9 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
       assert.equal(await b.locator('#' + id).isDisabled(), true, 'Viewer cannot use ' + id);
     if (checkAccelerated3D) {
       for (const page of [a, b]) {
-        if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') await page.locator('#orbit').click();
+        if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') {
+          await page.locator('#orbit').click();
+        }
         await page.locator('canvas.kinetic-3d').waitFor({ state: 'visible' });
         await page.locator('#orbit').click();
         assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'false');
