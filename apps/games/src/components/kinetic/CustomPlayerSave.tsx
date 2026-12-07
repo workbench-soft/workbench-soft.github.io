@@ -22,7 +22,7 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
     setMessage('Saving checkpoint…');
     try {
       await withCustomAttempts((store) => store.save(challenge, placed));
-      if (pending.current === request) setMessage('Checkpoint saved on this device.');
+      if (pending.current === request) setMessage('Checkpoint saved on this device. Later edits need a new save.');
     } catch (error) {
       if (pending.current === request)
         setMessage(error instanceof Error ? error.message : 'Storage unavailable. Your current construction is unchanged.');
