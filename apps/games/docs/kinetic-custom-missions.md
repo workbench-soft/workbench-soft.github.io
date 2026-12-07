@@ -629,3 +629,14 @@ This is a lifetime discovery bound, not a limit of 256 simultaneous rooms.
 The client explains capacity failures without claiming an existing link
 was removed. Cleanup still confirms each stored room, including any older
 registry exceeding the new cap, before physical profile deletion.
+
+### Bounded final profile purge (S02)
+
+Once community and workshop cleanup are confirmed, each erasure alarm
+reads at most 129 profile storage entries and deletes at most 128.
+One extra entry allows for the permanent revocation marker, which is
+never deleted. A durable retry alarm is scheduled before each physical
+deletion. Old unindexed data is removed in successive batches, including
+after interrupted writes or object restarts. All sessions and transfer
+credentials remain revoked throughout; the deletion acknowledgement does
+not promise an immediate physical purge.

@@ -12,8 +12,8 @@ const ROOM = 'b'.repeat(24);
 const PRIVATE_ROOM = 'private-v1:' + ROOM;
 
 class RegistryMemory extends PublicationMemory {
-  async list(options?: { prefix: string; limit: number }) {
-    const entries = [...this.entries].filter(([key]) => !options || key.startsWith(options.prefix));
+  async list(options?: { prefix?: string; limit: number }) {
+    const entries = [...this.entries].filter(([key]) => !options?.prefix || key.startsWith(options.prefix));
     return new Map(entries.slice(0, options?.limit));
   }
 }
