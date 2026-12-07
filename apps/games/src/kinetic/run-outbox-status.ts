@@ -1,6 +1,6 @@
 import type { RunStatus } from './run-control-state.ts';
 import type { RunFlight, RunReceipt } from './run-outbox-flight.ts';
-import type { RunOperation } from '../shared/machine-run-control-command.ts';
+import type { DurableOperation } from './run-outbox-command.ts';
 import { runSuccessMessage } from './run-control-feedback.ts';
 
 export function runOutboxStatus(
@@ -17,7 +17,7 @@ export function runOutboxStatus(
   if (flight.pending) return 'pending';
   return flight.snapshot?.capabilities.length ? 'idle' : 'unsupported';
 }
-export function runResultMessage(receipt: RunReceipt, operation: RunOperation) {
+export function runResultMessage(receipt: RunReceipt, operation: DurableOperation) {
   if (receipt.t !== 'run-reject') return runSuccessMessage(operation, receipt.tick);
   return receipt.reason === 'conflict'
     ? 'The simulation changed before your action. Review its current state and try again.'

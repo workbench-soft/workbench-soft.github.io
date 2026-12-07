@@ -108,8 +108,13 @@ through the normal room recovery flow.
 The server now also supports versioned Reset and mission replacement commands
 with actor-scoped receipts and design/run-control revision checks. Repeating
 an already committed command returns its original receipt rather than resetting
-a newer run. The browser transport buttons continue using the legacy protocol
-until durable client-outbox integration is completed.
+a newer run. Compatible browsers save Reset and mission changes in the same local durable
+outbox as Step and Speed before sending them. The controls wait for a matching
+receipt and authoritative replacement snapshot. Reconnect or reload to recover
+an interrupted request; stale operations are rejected rather than rebased.
+Older servers retain legacy transport for new actions, never as a fallback for
+an already pending durable operation. Local projects retain their local storage
+flow. Play/Pause remain separate protocol work.
 
 These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress
