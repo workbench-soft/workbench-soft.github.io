@@ -83,10 +83,7 @@ export async function v3SessionServiceFixture() {
     options,
     requests,
     receipts,
-    sockets,
     protocols,
-    current,
-    publish,
     loseResponse: () => {
       loseResponse = true;
     },
