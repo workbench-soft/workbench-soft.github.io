@@ -1,20 +1,16 @@
 # Accessibility checks provenance
 
-Development dependency: `@workbench-soft/accessibility-checks` 0.1.8.
+Development dependency: `@workbench-soft/accessibility-checks` 0.2.0.
 
-- Immutable release: `accessibility-checks-v0.1.8`.
-- Source commit: `9e464b5d4608ebd2dd950eab4e7b221b014ba3bf`.
-- Package tree: `a8cbba995cd1febaf014078798db6155ba50bb98`.
-- Archive: `workbench-soft-accessibility-checks-0.1.8.tgz`, 350,993 bytes.
-- SHA-256: `b2840fc2504ce254c7fcb52b8fb7bd8856edd64d6169280663b33626c8f98dc1`.
-- All 90 packed paths and modes match the released source. The only normalized
-  file is `package.json`, where pnpm formats JSON and omits `packageManager`.
+- Immutable release: `accessibility-checks-v0.2.0`.
+- Source commit: `52d66d8654489f3c2bac610213fb88c3c3a02c0d`.
+- Package tree: `fa845d9f78f2b5217d911cf40e9c51c1f404a11a`.
+- Archive: `workbench-soft-accessibility-checks-0.2.0.tgz`, 375,708 bytes.
+- SHA-256: `bf8b611997d5eefa9a8a04117e4ce2dd6174836f0eb251a88d3b1d0c1c3979d8`.
+- All 125 packed paths are listed in the adjacent source manifest.
+- The archive was downloaded from the tagged workspace release, verified with its
+  published checksum, and transferred unchanged into this repository.
 
-`mise run vendor` reproduces identical tar contents. Its gzip OS byte differs
-between Linux and the Windows release runner, so this directory retains the
-unchanged published archive, source manifest and checksum instead of repacking.
-The release recognizes pure Web Storage calls, Intl data and React Native
-Platform metadata; mutations, opaque helpers and actual rendering remain in the
-coverage gate. The matcher keeps the released scanner and all existing rules.
-Behavioral assertions, source directories and browser states are preserved.
-Package integrity alone does not certify the UI or complete native acceptance.
+The 0.2.0 interaction contract requires a dedicated rendered accessibility audit
+per interaction. Proven logic-only tests remain outside that audit requirement.
+Native accessibility and browser contrast still require separate verification.

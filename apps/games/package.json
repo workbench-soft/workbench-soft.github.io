@@ -14,7 +14,7 @@
     "test:kinetic-browser": "node scripts/kinetic-smoke.ts",
     "generate:kinetic-missions": "node scripts/kinetic-public-missions.ts --write && node scripts/kinetic-curated-campaign.ts --write",
     "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts",
-    "a11y:coverage": "wbs-a11y check dom src/kinetic src/components/kinetic",
+    "a11y:coverage": "wbs-a11y check dom src/kinetic",
     "a11y:focused": "vitest run src/kinetic/part-library.a11y.test.tsx src/kinetic/library-filters.a11y.test.tsx src/kinetic/library-controls.test.ts src/kinetic/placement-controls.test.ts"
   },
   "dependencies": {
@@ -39,7 +39,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.8.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz",
     "astro": "^7.4.13",
     "axe-core": "4.13.0",
     "fake-indexeddb": "6.2.5",

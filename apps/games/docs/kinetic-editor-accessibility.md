@@ -150,7 +150,7 @@ The game now registers the verified shared Vitest matcher and tests real Preact
 library details, library filters, part tiles and placement validation with axe.
 Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
 
-The full `mise x -- pnpm a11y:coverage` codemod gate remains under review.
+The pinned 0.2.0 interaction checker audits each authored Kinetic suite; the full `mise x -- pnpm a11y:coverage` gate still fails on review cases.
 The codemod's file discovery matches all 258 Vitest Kinetic files, but some
 logic-only suites require classifier fixes and rendered suites need independent
 fixtures before that full command can pass. Focused audits do not certify all
