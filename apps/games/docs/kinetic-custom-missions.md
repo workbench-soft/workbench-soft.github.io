@@ -640,3 +640,15 @@ deletion. Old unindexed data is removed in successive batches, including
 after interrupted writes or object restarts. All sessions and transfer
 credentials remain revoked throughout; the deletion acknowledgement does
 not promise an immediate physical purge.
+
+### Privacy notice (S02)
+
+The Games privacy policy now distinguishes persistent Kinetic workshops
+from the short-lived party-game rooms. English and Russian sections
+explain local projects, server workshop records, optional guest profiles,
+device transfer, deletion scope, retained shared history, community
+visibility and anonymous safety evidence. The native privacy link is
+available in Help and before guest-profile creation; it opens a separate
+tab without sending the workshop URL as a referrer. Feature-dependent
+behavior is described conditionally. This documents implemented behavior,
+not a legal or store-compliance certification.
