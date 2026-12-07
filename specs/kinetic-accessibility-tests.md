@@ -47,4 +47,5 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Why** the 0.1.8 codemod reports pure logic suites as uncertain and does not enforce each interaction's own audit.
 - **Changes** upgrade to the immutable 0.2.0 package, preserve its source manifest, and migrate rendered interactions with owned real-UI fixtures.
 - **Steps** vendor the tagged release, preview and apply the current codemod, compare runner inventories, classify unresolved cases, and verify repeat application is a no-op.
-- **CI** require the interaction coverage/lint gates and actual audit execution before claiming complete rollout. Browser and native evidence remain independent.
+- **CI** retain independent rendered audits while the strict interaction coverage/lint gate is prepared; do not claim the full rollout complete while review cases remain. Browser and native evidence remain independent.
+- **Inventory evidence** the first full 0.2.0 preview reported 199 authored test files needing review. Preserve this failing result while verifying each real UI path and the shared classifier.
