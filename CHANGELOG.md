@@ -34,6 +34,9 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** malformed preview or scope worker replies fall
+  back to the bounded CPU calculation without displaying invalid or stale data.
+
 - **Paint recovery:** confirm an opened project even if refreshing Recent fails; keep the recovered identity and edit history and show how to retry the list.
 
 - Kinetic: organize the inspector around building and editing, with native

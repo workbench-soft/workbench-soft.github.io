@@ -46,3 +46,8 @@ parent dialog still owns Apply/Cancel; no sampling commits original pixels.
 Full-resolution scopes, physical-device latency, all target modes,
 professional reference-photo review and shared editing remain separate
 acceptance gates. See the actual CI evidence for UI/browser verification.
+
+Scope replies are checked before publication for exact typed-array geometry,
+finite nonnegative densities and bounded coverage/clipping counts. An invalid
+current reply retires the worker and retries the bounded local calculation.
+Old request IDs cannot displace a new scope measurement.

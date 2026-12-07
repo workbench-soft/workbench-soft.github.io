@@ -1,11 +1,13 @@
+import { plainCorrectionObject } from '../engine/color-correction-schema';
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
-import { createLatestColorQueue, type ColorReply, type ColorWork } from './color-correction-worker-queue';
+import { createLatestColorQueue, type ColorWork } from './color-correction-worker-queue';
 
 export function createColorWorkerRunner<V, R>(
   source: ColorScopeInput,
   calculate: (source: ColorScopeInput, view: V) => R,
   deliver: (view: V, result: R | null) => void,
   makeWorker: () => Worker,
+  admit: (source: ColorScopeInput, view: V, value: unknown) => value is R,
 ) {
   let worker: Worker | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -32,8 +34,8 @@ export function createColorWorkerRunner<V, R>(
   function dispatch(work: ColorWork<V>) {
     if (worker) {
       try {
-        worker.postMessage({ kind: 'calculate', work });
         timer = setTimeout(fallback, 5000);
+        worker.postMessage({ kind: 'calculate', work });
         return;
       } catch {
         fallback();
@@ -52,20 +54,32 @@ export function createColorWorkerRunner<V, R>(
   }
 
   try {
-    worker = makeWorker();
-    worker.onmessage = (event: MessageEvent<ColorReply<R>>) => {
-      if (disposed || !worker || queue.current()?.id !== event.data.id) return;
-      clearTimeout(timer);
-      queue.receive(event.data);
-    };
-    worker.onerror = (event) => {
-      event.preventDefault();
+    const current = makeWorker();
+    worker = current;
+    current.onmessage = (event: MessageEvent<unknown>) => {
+      const active = queue.current();
+      if (disposed || worker !== current || !active) return;
+      const reply = event.data;
+      if (plainCorrectionObject(reply) && typeof reply.id === 'number' && Number.isSafeInteger(reply.id)) {
+        if (reply.id > 0 && reply.id < active.id) return;
+        if (reply.id === active.id && admit(source, active.view, reply.result)) {
+          clearTimeout(timer);
+          queue.receive({ id: active.id, result: reply.result });
+          return;
+        }
+      }
       fallback();
     };
-    worker.onmessageerror = fallback;
-    worker.postMessage({ kind: 'source', source });
+    current.onerror = (event) => {
+      event.preventDefault();
+      if (worker === current) fallback();
+    };
+    current.onmessageerror = () => {
+      if (worker === current) fallback();
+    };
+    current.postMessage({ kind: 'source', source });
   } catch {
-    releaseWorker();
+    fallback();
   }
 
   return {

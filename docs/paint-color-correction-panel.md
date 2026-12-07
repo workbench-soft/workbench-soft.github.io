@@ -71,3 +71,11 @@ from retired workers cannot interrupt that fallback. Cancellation suppresses
 both paths. Direct regression tests cover these boundaries. This hardens
 P04.3/P25.5/P25.8; professional reference-image and device acceptance are
 still separate.
+
+## Preview and scope worker response admission
+
+The shared runner checks the active request identity before accepting a reply.
+Preview frames must match the requested sides, typed pixel buffers and exact
+captured size. Invalid current replies retire the worker and retry the bounded
+CPU calculation. Old request IDs and queued callbacks from retired workers
+cannot replace a newer preview; disposal cancels the fallback as well.
