@@ -56,6 +56,12 @@ mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
 Press **V** to return to Select. Canvas shortcuts can be disabled in the
 Shortcuts section.
 
+Single-part nudges stop at the workspace coordinate limits; a further
+outward nudge reports the limit without creating a shared edit or Undo
+entry. Rotation steps outside the supported angle range are refused with
+an explanation. Moving or rotating back into the allowed range still
+works. Nonfinite or zero increments never send a command.
+
 ## Dragging a single part
 
 A drag keeps the original authoritative part as its edit precondition.
