@@ -37,7 +37,10 @@ export async function portNetworkSmoke(source: Page, peers: HistoryWatch[], ids:
     assert.equal(watch.commands.length, 0);
     faults.unsupported = false;
     await portReload(page, watch);
+    assert.equal(await page.locator('#inspector-connections').getAttribute('open'), null);
     await portStart(page, ids.third, 'signal-out');
+    assert.equal(await page.locator('#inspector-connections').getAttribute('open'), '');
+    assert.equal(watch.commands.length, 0, 'Native navigation after reload does not mutate the design');
     faults.offline = true;
     await faults.disconnect!();
     await page.waitForFunction(() => document.getElementById('status')?.textContent !== 'Connected');

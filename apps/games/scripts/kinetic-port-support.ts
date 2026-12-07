@@ -57,7 +57,12 @@ export async function portStart(page: Page, part: string, port: PortId | '', inp
   await page.keyboard.press('Escape');
   await portActivate(page, '#toggle-inspector', input);
   await portSelect(page, '#part-picker', part, input);
+  const group = page.locator('#inspector-connections');
+  if (input === 'touch' && (await group.getAttribute('open')) === null)
+    await portActivate(page, '#inspector-connections > summary', input);
   await portSelect(page, '#connection-port', port, input);
+  assert.equal(await group.getAttribute('open'), '');
+  await accessibleTarget(page, '#connection-port', 44);
   await portActivate(page, '#connect-selected', input);
   assert.equal(await page.locator('#connection-target').isVisible(), true);
 }
