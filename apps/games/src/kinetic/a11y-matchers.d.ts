@@ -1,7 +1,7 @@
-export {};
+import type { Assertion as VitestAssertion } from 'vitest';
 
 declare module 'vitest' {
   interface Assertion<T = any> {
-    toBeAccessible(): Promise<void>;
+    toBeAccessible(this: VitestAssertion<T>): Promise<void>;
   }
 }
