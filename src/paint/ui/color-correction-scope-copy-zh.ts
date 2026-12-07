@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const zh = {
   scopes: '示波器',
   scopeSource: '测量 sRGB 预览而非全分辨率图像。密度采用对数显示。',
+  fullMeasure: '测量完整分辨率',
+  fullBack: '返回实时预览',
+  fullSource: '完整分辨率的 sRGB 测量结果。密度以对数刻度显示。',
+  fullGuide: '按需测量。修改设置或返回实时预览会取消测量。',
+  fullMeasuring: '正在测量完整分辨率…',
+  fullUnavailable: '无法测量完整分辨率。请返回实时预览后重试。',
+  fullClippingDetected: '检测到完整分辨率图像中存在剪切。',
   scopeView: '示波器对比',
   histogram: '直方图',
   waveform: '波形图',
