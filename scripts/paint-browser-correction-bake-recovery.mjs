@@ -31,7 +31,10 @@ async function reloadBakedCheckpoint(page, version) {
 }
 
 export async function verifyBakeRecovery(browser, url, axe) {
-  for (const [target, version] of [['layer', 2], ['composition', 3]]) {
+  for (const [target, version] of [
+    ['layer', 2],
+    ['composition', 3],
+  ]) {
     const f = await openStackFixture(browser, url, axe);
     try {
       await f.page.locator('#colorCorrectionTarget').selectOption(target);
