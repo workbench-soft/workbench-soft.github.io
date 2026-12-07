@@ -8,14 +8,29 @@ describe('3D quality preference', () => {
     for (const raw of [null, '', 'ultra', 'true', '{"quality":"low"}'])
       expect(readQuality({ getItem: () => raw })).toBe('auto');
     expect(readQuality()).toBe('auto');
-    expect(readQuality({ getItem: () => { throw Error('denied'); } })).toBe('auto');
+    expect(
+      readQuality({
+        getItem: () => {
+          throw Error('denied');
+        },
+      }),
+    ).toBe('auto');
   });
 
   it('persists locally and reports denied writes rather than claiming saved', () => {
-    const setItem = vi.fn();
+    const setItem = vi.fn<Storage['setItem']>();
     expect(writeQuality({ setItem }, 'medium')).toBe(true);
     expect(setItem).toHaveBeenCalledWith(QUALITY_KEY, 'medium');
     expect(writeQuality(undefined, 'low')).toBe(false);
-    expect(writeQuality({ setItem: () => { throw Error('quota'); } }, 'high')).toBe(false);
+    expect(
+      writeQuality(
+        {
+          setItem: () => {
+            throw Error('quota');
+          },
+        },
+        'high',
+      ),
+    ).toBe(false);
   });
 });
