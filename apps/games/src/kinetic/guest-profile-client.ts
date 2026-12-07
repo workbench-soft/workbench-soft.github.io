@@ -1,5 +1,6 @@
 import { decodeVerifiedCredits, type VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
 import { roomEndpoint } from './room-address.ts';
+import { assertWorkshopLinkResponse } from './guest-profile-link-errors.ts';
 
 const ROOT = '/games/profile/kinetic/';
 const ID = /^[a-f0-9]{32}$/;
@@ -87,9 +88,7 @@ export function guestProfileClient(request = fetch) {
     },
     link: async (room: string, expectedProfileId: string) => {
       const response = await post(roomEndpoint(room) + '/profile-link', { expectedProfileId });
-      if (response.status === 409)
-        throw Error('Workshop already linked or profile session changed. Refresh and retry.');
-      if (!response.ok) throw Error('Workshop link unavailable (' + response.status + ').');
+      assertWorkshopLinkResponse(response);
       const data = await response.json();
       if (data?.profileId !== expectedProfileId || data.status !== 'linked' || typeof data.pending !== 'boolean')
         throw Error('Invalid workshop link response.');

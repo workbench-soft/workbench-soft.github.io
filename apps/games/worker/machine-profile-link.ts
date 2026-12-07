@@ -5,7 +5,7 @@ import { readPrivateBody } from './machine-private-body.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
-export type ProfileAuthorizer = (credential: ProfileCredential) => Promise<boolean>;
+export type ProfileAuthorizer = (credential: ProfileCredential) => Promise<boolean | 'full'>;
 const headers = { 'Cache-Control': 'no-store' };
 const denied = () => new Response('Profile link denied', { status: 403, headers });
 
@@ -20,7 +20,10 @@ export async function profileLinkResponse(
   if (request.method !== 'POST') return denied();
   const member = await privateMember(request, members);
   const credential = profileCookie(request);
-  if (!member || member.role === 'viewer' || !credential || !(await authorize(credential))) return denied();
+  if (!member || member.role === 'viewer' || !credential) return denied();
+  const authorized = await authorize(credential);
+  if (authorized === 'full') return new Response('Profile workshop limit reached', { status: 429, headers });
+  if (!authorized) return denied();
   const body = await readPrivateBody(request);
   if (body.expectedProfileId !== undefined && body.expectedProfileId !== credential.profileId)
     return new Response('Profile session changed; refresh before linking', { status: 409, headers });

@@ -34,8 +34,8 @@ export async function internalProfileResponse(
     if (!validProfileRoomName(body.roomName) || Object.keys(body).length !== 1)
       return new Response(null, { status: 400 });
     try {
-      await registerProfileRoom(storage, body.roomName);
-      return new Response(null, { status: 204 });
+      const result = await registerProfileRoom(storage, body.roomName);
+      return new Response(null, { status: result === 'full' ? 429 : 204 });
     } catch {
       return new Response(null, { status: 503 });
     }
