@@ -23,7 +23,10 @@ export async function verifyCompositionRecords(browser, url, axe) {
     await f.open();
     await f.dialog().getByRole('button', { name: 'Move adjustment up' }).click();
     await f.dialog().waitFor({ state: 'hidden' });
-    assert.deepEqual((await f.save()).compositionCorrection.records.map((record) => record.id), ids.slice().reverse());
+    assert.deepEqual(
+      (await f.save()).compositionCorrection.records.map((record) => record.id),
+      ids.slice().reverse(),
+    );
     await f.open();
     await f.dialog().getByRole('button', { name: 'Remove adjustment' }).click();
     await f.dialog().waitFor({ state: 'hidden' });
