@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { auditProfileInventory, type InventoryApi } from './kinetic-profile-inventory.ts';
 
 const NS = 'a'.repeat(32);
-const SETTINGS = { success: true, result: { bindings: [{ name: 'PROFILE_API_ENABLED', type: 'plain_text', text: '0' }] } };
+const SETTINGS = {
+  success: true,
+  result: { bindings: [{ name: 'PROFILE_API_ENABLED', type: 'plain_text', text: '0' }] },
+};
 const NAMESPACE = { success: true, result: [{ class: 'MachineProfile', script: 'workbench-games', id: NS }] };
 const OBJECT = { id: 'b'.repeat(64), hasStoredData: false };
 const EMPTY = { success: true, result: [] };
