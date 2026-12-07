@@ -3,8 +3,11 @@ import type { admitRoomV3Draft } from './room-v3-draft';
 import { readCorrectionHistory } from './room-v3-history-read';
 import { requireHistoryPlan } from './room-v3-history-plan';
 import {
-  maxCorrectionHistoryBytes, maxCorrectionHistorySteps, sameCorrectionStack,
-  type CorrectionHistory, type CorrectionHistoryMode,
+  maxCorrectionHistoryBytes,
+  maxCorrectionHistorySteps,
+  sameCorrectionStack,
+  type CorrectionHistory,
+  type CorrectionHistoryMode,
 } from './room-v3-history-types';
 
 type Admission = ReturnType<typeof admitRoomV3Draft>;
@@ -14,7 +17,7 @@ function trim(history: CorrectionHistory) {
   while (count() > maxCorrectionHistorySteps || JSON.stringify(history).length > maxCorrectionHistoryBytes) {
     // Preserve only contiguous chains. Evict their oldest edge, never an
     // intermediate inverse whose removal would bridge another author's edit.
-    const oldest = history.chains.reduce((a, b) => a.steps[0]!.revision < b.steps[0]!.revision ? a : b);
+    const oldest = history.chains.reduce((a, b) => (a.steps[0]!.revision < b.steps[0]!.revision ? a : b));
     if (oldest.cursor > 0) {
       oldest.steps.shift();
       oldest.cursor--;
@@ -37,8 +40,12 @@ export function advanceCorrectionHistory(raw: unknown, admission: Admission, mod
     // to an old local chain if a peer replaced that target in between.
     for (const value of history.chains) value.steps.length = value.cursor;
     history.chains = history.chains.filter((value) => value.steps.length);
-    if (!chain?.steps.length || previous?.id !== chain.head || previous.author !== draft.memberId ||
-      !sameCorrectionStack(chain.steps[chain.cursor - 1]!.after, edit.previous)) {
+    if (
+      !chain?.steps.length ||
+      previous?.id !== chain.head ||
+      previous.author !== draft.memberId ||
+      !sameCorrectionStack(chain.steps[chain.cursor - 1]!.after, edit.previous)
+    ) {
       history.chains = history.chains.filter((value) => value.key !== edit.key);
       chain = { key: edit.key, head: edit.entry.id, cursor: 0, steps: [] };
       history.chains.push(chain);
