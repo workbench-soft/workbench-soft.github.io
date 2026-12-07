@@ -23,7 +23,8 @@ export function remixCustomMission(
   const stock = customStockOverride(placed, { budget: level.budget, inventory: level.inventory });
   const options = {
     sourceRevisionId,
-    ...(stock ? { stock } : {}),    ...(challenge.buildArea ? { buildArea: challenge.buildArea } : {}),
+    ...(stock ? { stock } : {}),
+    ...(challenge.buildArea ? { buildArea: challenge.buildArea } : {}),
     ...(challenge.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks: challenge.maxTicks } : {}),
     title: ('Remix: ' + level.title).slice(0, 80),
     description: level.description,

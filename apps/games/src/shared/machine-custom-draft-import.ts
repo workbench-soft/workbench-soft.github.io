@@ -53,7 +53,10 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   try {
     stock = customStockOverride(
       reference,
-      customDraftStock(reference, parts.length - reference.length, { budget: level.budget, inventory: level.inventory }),
+      customDraftStock(reference, parts.length - reference.length, {
+        budget: level.budget,
+        inventory: level.inventory,
+      }),
     );
   } catch {
     invalid();
