@@ -774,7 +774,10 @@ const nb: Catalog = {
       groups: [
         {
           features: [
-            ['Tre måter side om side', 'Leasing, lån og kontant, hver som én sum for hele perioden.'],
+            [
+              'Tre måter side om side',
+              'Sammenlign totalkostnaden for hvert alternativ over samme periode. Ugyldige felt pauser resultatene; velg et navngitt felt for å åpne og rette det.',
+            ],
             ['Hvor pengene går', 'Hver sum deles i bil, finansiering, driftskostnader, skatt og tapte renter.'],
             [
               'Innstillinger for leasing og lån',
@@ -818,7 +821,7 @@ const nb: Catalog = {
             ],
             [
               'Del resultatet',
-              'Del-knappen under svaret sender det billigste valget, kostnaden og lenken til Meldinger, Mail eller Notater.',
+              'Se gjennom resultatet og lenken før kopiering eller deling. Ta med beregningsforutsetningene hvis du ønsker det; private beløp holdes utenfor URL-en. Du kan velge teksten manuelt hvis kopiering mislykkes.',
             ],
           ],
         },

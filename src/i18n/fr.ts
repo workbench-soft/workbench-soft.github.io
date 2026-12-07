@@ -837,7 +837,10 @@ const fr: Catalog = {
       groups: [
         {
           features: [
-            ['Trois options côte à côte', 'Leasing, crédit et comptant, chacun en un total pour toute la durée.'],
+            [
+              'Trois options côte à côte',
+              'Comparez le coût total de chaque option sur la même durée. Les champs invalides suspendent les résultats ; sélectionnez un champ signalé pour le révéler et le corriger.',
+            ],
             [
               'Où va l’argent',
               'Chaque total se répartit entre la voiture, le financement, l’usage, les impôts et les intérêts perdus.',
@@ -896,7 +899,7 @@ const fr: Catalog = {
             ],
             [
               'Partager le résultat',
-              'Le bouton Partager sous le verdict envoie l’option la moins chère, son coût et le lien vers Messages, Mail ou Notes.',
+              'Vérifiez le verdict et le lien avant de copier ou de partager. Ajoutez les hypothèses du calcul si vous le souhaitez ; les montants privés restent hors de l’URL. La sélection manuelle reste disponible si la copie échoue.',
             ],
           ],
         },

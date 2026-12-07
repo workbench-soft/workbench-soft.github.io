@@ -74,7 +74,7 @@ const arch: Arch = {
   },
   features: {
     'Compare a lease, a loan and cash':
-      '一个纯 TypeScript 函数读取字段，为每个方案算出一个总额。每次修改都在浏览器里运行，没有服务器看到这些数字。',
+      '原始金额、利率和日期校验涵盖即时及延迟值。无效时暂停结果视图，恢复提示展开并聚焦对应字段。',
     'Where the money goes': '比较结果在总额旁边给出它的各个组成。注释模块在每个数字旁写出明细和公式。',
     'Lease and loan settings':
       '表单模块把输入的文字变成数字，并把每次修改存进 localStorage。输了一半的值会留在屏幕上。',
@@ -101,7 +101,8 @@ const arch: Arch = {
     'iPhone app':
       'Capacitor 从应用内部提供构建好的网站，所以离线也能打开。Swift 代码响应与 Android 应用相同的页面桥接。',
     'Remove ads on the iPhone': 'StoreKit 2 出售与 Google Play 相同 id 的商品。恢复购买会向 App Store 查询以往的购买。',
-    'Share the result': '页面拼出带链接的结论。iPhone 应用打开 iOS 分享面板，手机浏览器使用 Web Share。',
+    'Share the result':
+      '分享预览使用与结果相同的计算输入快照。假设数据仅在主动选择后加入；支持复制、手动选择及受支持的原生或 Web Share 分享。',
   },
 };
 

@@ -80,7 +80,7 @@ const arch: Arch = {
   },
   features: {
     'Compare a lease, a loan and cash':
-      'En enkel TypeScript-funksjon tar feltene og gir én sum per valg. Den kjører i nettleseren ved hver endring, og ingen server ser tallene.',
+      'Validering av rå beløp, renter og datoer omfatter både umiddelbare og utsatte verdier. Ugyldige verdier pauser resultatvisningene; varselet åpner og fokuserer berørte felt.',
     'Where the money goes':
       'Sammenligningen gir delene av hver sum ved siden av summen selv. En notatmodul skriver linjen og formelen ved hvert tall.',
     'Lease and loan settings':
@@ -120,7 +120,7 @@ const arch: Arch = {
     'Remove ads on the iPhone':
       'StoreKit 2 selger den samme produkt-id-en som Google Play. Gjenopprett kjøp spør App Store om tidligere kjøp.',
     'Share the result':
-      'Siden lager konklusjonslinjen med lenken. iPhone-appen åpner delingsarket i iOS, og en mobilnettleser bruker Web Share.',
+      'Den gjennomgåtte teksten bruker samme øyeblikksbilde av inndata som resultatet. Forutsetninger er valgfrie; kopiering, manuelt tekstvalg og innebygd deling eller Web Share er tilgjengelig der det støttes.',
   },
 };
 
