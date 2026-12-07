@@ -12,6 +12,8 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 
 ## Kinetic private mission drafts
 
+- **Private verification:** a gated profile-only panel submits matching draft and player attempt files for server replay. Public sharing remains unavailable.
+
 - **Portability:** export a player attempt and reopen it on another device without restoring victory.
 
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
