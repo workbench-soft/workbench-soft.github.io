@@ -1,0 +1,76 @@
+name: Kinetic inspector acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/components/kinetic/Inspector*.tsx'
+      - 'apps/games/src/components/kinetic/SelectedPartCard.tsx'
+      - 'apps/games/src/components/kinetic/Selection*Panel.tsx'
+      - 'apps/games/src/components/kinetic/SelectionAction*.tsx'
+      - 'apps/games/src/components/kinetic/PartsGrid.tsx'
+      - 'apps/games/src/components/kinetic/MissionPartsSummary.tsx'
+      - 'apps/games/src/components/kinetic/CanvasConnectionAction.tsx'
+      - 'apps/games/src/kinetic/selection-context-*.ts'
+      - 'apps/games/src/kinetic/canvas-connection-*.ts'
+      - 'apps/games/src/styles/kinetic/inspector-groups.css'
+      - 'apps/games/src/styles/kinetic/primary-editing.css'
+      - 'apps/games/src/styles/kinetic/task-parts*.css'
+      - 'apps/games/src/styles/kinetic/selected-part-card.css'
+      - 'apps/games/scripts/kinetic-inspector-*.ts'
+      - '.github/workflows/kinetic-inspector-acceptance.yml'
+  workflow_dispatch:
+
+permissions: { contents: read }
+# Pin each run to its own source. Unrelated main pushes must not cancel evidence.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  inspector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run: { working-directory: apps/games }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - name: Validate workflow
+        run: mise x -- actionlint ../../.github/workflows/kinetic-inspector-acceptance.yml
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Focused inspector and inventory component tests
+        run: >-
+          mise x -- pnpm exec vitest run
+          src/components/kinetic/Inspector.mounted.test.tsx
+          src/components/kinetic/SelectedPartCard.test.tsx
+          src/components/kinetic/MissionPartsSummary.test.tsx
+          src/components/kinetic/SelectionActionNotes.a11y.test.tsx
+          src/components/kinetic/CanvasConnectionAction.a11y.test.tsx
+          src/kinetic/selection-context-model.test.ts
+          src/kinetic/selection-ui.test.ts
+          src/kinetic/canvas-connection-model.test.ts
+          src/kinetic/task-parts-filter.test.ts
+      - run: mise run build
+      - name: Native desktop and phone inspector acceptance
+        env:
+          KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-inspector
+        run: |
+          mkdir -p "$KINETIC_SCREENSHOT_DIR"
+          mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-inspector-worker.log 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-inspector-worker.log' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-inspector-acceptance.ts
+      - name: Preserve inspector screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-inspector-acceptance
+          path: ${{ runner.temp }}/kinetic-inspector
+          if-no-files-found: ignore
+          retention-days: 14
