@@ -14,6 +14,10 @@ export function createCorrectionCheckpoints(
       const raw = await database.get('checkpoint', key);
       return raw === undefined ? undefined : readRoomV3State(raw, { ...identity, epoch, revision: 0 });
     },
+    async cachedCheckpoint(epoch: number) {
+      const raw = await database.get('checkpoint', key);
+      return raw === undefined ? undefined : readRoomV3State(raw, { ...identity, epoch, revision: 0 }, undefined, true);
+    },
     async saveCheckpoint(raw: RoomV3State) {
       const state = readRoomV3State(raw, { ...identity, epoch: raw.epoch, revision: 0 });
       // Presence is ephemeral and does not belong in the recovery checkpoint.

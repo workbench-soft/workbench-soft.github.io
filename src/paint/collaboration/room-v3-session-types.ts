@@ -21,6 +21,7 @@ export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion
   credential: RoomCredential;
   memberId: string;
   epoch: number;
+  minimumRevision?: number;
   consent: true;
   assertActive: () => void;
   publish: (projection: CorrectionProjection, state: RoomV3State) => void | Promise<void>;
