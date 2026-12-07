@@ -36,6 +36,8 @@ describe('Workshop unlink authorization', () => {
     expect(await readProfileDeliveries(storage)).toHaveLength(2);
     expect(await (await unlink(request(editor.token))).json()).toEqual({ profileId: PROFILE, status: 'unlinked' });
     expect((await unlink(request(editor.token))).status).toBe(200);
-    expect(await readProfileDeliveries(storage)).toMatchObject([{ actor: other.member.participantId, profileId: PROFILE }]);
+    expect(await readProfileDeliveries(storage)).toMatchObject([
+      { actor: other.member.participantId, profileId: PROFILE },
+    ]);
   });
 });
