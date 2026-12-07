@@ -18,7 +18,9 @@ describe('Paint P25 version-three private asset admission', () => {
     const asset = { width: 2, height: 2, bytes: 16, createdAt: 1, pinned: false, kind: 'rgba' as const };
     expect(() => validateV3(doc, {}, 1)).toThrow('missing-or-mismatched-asset');
     expect(() => validateV3(doc, { [maskAsset]: { ...asset, bytes: 4 } }, 1)).toThrow('missing-or-mismatched-asset');
-    expect(() => validateV3(doc, { [maskAsset]: { ...asset, kind: 'mask' } }, 1)).toThrow('missing-or-mismatched-asset');
+    expect(() => validateV3(doc, { [maskAsset]: { ...asset, kind: 'mask' } }, 1)).toThrow(
+      'missing-or-mismatched-asset',
+    );
     expect(() => validateV3(doc, { [maskAsset]: asset }, 2)).toThrow('epoch-changed');
     const schema = validateV3(doc, { [maskAsset]: asset }, 1);
     expect(schema.assets).toEqual(new Set([maskAsset]));
