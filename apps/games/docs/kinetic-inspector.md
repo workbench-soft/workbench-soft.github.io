@@ -184,3 +184,9 @@ The Replay Studio title, capture/import controls, preparation progress and
 known opening errors follow the same English/Russian locale. Unknown server
 errors retain their original text. Playback and saved-replay controls remain
 separate localization slices.
+
+Replay playback now uses the browser language for the timeline, transport,
+speed labels, camera controls and preview instructions. Russian numeric
+readouts use a decimal comma without changing range values, speed values,
+fixed ticks or camera behavior. The part inspector and saved-replay library
+still retain their English labels until their separate localization pass.
