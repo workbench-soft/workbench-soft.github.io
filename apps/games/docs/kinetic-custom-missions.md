@@ -136,3 +136,17 @@ revocation cannot erase a previously downloaded challenge. No code is placed
 in a query string. Both flags remain disabled. Link-generation and guest
 launch UI, viewer/editor modes, remix attribution and community moderation
 are still required before full P04 acceptance.
+
+### Share-link UI
+
+In the gated author panel, open **Manage player sharing**, select the verified
+revision (or enter a previously saved revision ID), and generate or replace a
+player link. Copy the read-only link; revocation invalidates its server access.
+The recipient opens the dedicated Kinetic shared-mission page, explicitly
+chooses **Open player mission**, then uses the regular local construction and
+checkpoint tools. No account is required. The capability travels in the link
+fragment, is removed from the address bar, and is sent only in a same-origin
+POST without profile cookies. The page has no index or referrer metadata
+exposing the capability. Keep the original link for later visits. Production
+sharing remains disabled until release gates pass. Viewer and editor share
+modes, revision discovery, remix attribution and moderation remain pending.

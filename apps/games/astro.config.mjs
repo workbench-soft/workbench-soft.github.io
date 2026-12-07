@@ -29,7 +29,7 @@ export default defineConfig({
   integrations: [
     preact(),
     sitemap({
-      filter: (page) => !page.includes('/room/'),
+      filter: (page) => !page.includes('/room/') && !page.includes('/kinetic-shared/'),
       // The game pages have their own slug in each language, so the alternates come from ROUTES.
       serialize: (item) => {
         const path = new URL(item.url).pathname;
