@@ -36,6 +36,7 @@ jobs:
           git diff --name-only --diff-filter=ACMR dffed2f12c3678667b7698314b01dcf9924a8030 HEAD -- src/paint apps/paint/worker apps/paint/test > /tmp/paint-files
           xargs -r mise x -- pnpm exec oxfmt < /tmp/paint-files
           git diff --
+          git diff --exit-code -- src/paint apps/paint/worker apps/paint/test
           while IFS= read -r path; do wc -l "$path"; done < /tmp/paint-files
       - name: Type checks
         run: |
@@ -43,7 +44,11 @@ jobs:
           mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
       - name: Client regression tests
         if: always()
-        run: mise x -- pnpm exec vitest run src/paint/collaboration src/paint/module-boundaries.test.ts src/paint/module-engine-architecture.test.ts
+        run: mise x -- pnpm exec vitest run src/paint
       - name: Lint changed files
         if: always()
         run: xargs -r mise x -- pnpm exec oxlint --deny-warnings < /tmp/paint-files
+      - name: Opted-in client production build
+        env:
+          PUBLIC_PAINT_ENABLE_V3: 'true'
+        run: mise x -- pnpm paint:build
