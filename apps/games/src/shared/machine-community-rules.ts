@@ -25,3 +25,9 @@ export function isCommunityState(value: unknown): value is CommunityState {
     value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn'
   );
 }
+
+export const COMMUNITY_REPORT_LIMIT = 16;
+export type ReviewState = Extract<CommunityState, 'pending' | 'flagged'>;
+export function isReviewState(value: unknown): value is ReviewState {
+  return value === 'pending' || value === 'flagged';
+}

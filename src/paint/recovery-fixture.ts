@@ -18,7 +18,7 @@ export function recoveryFixture(defer = false) {
       signalEncoding();
     } else callback(blob);
   });
-  const canvas = { toBlob: encode };
+  const canvas = { toBlob: encode } as unknown as HTMLCanvasElement;
   let layers = [{ id: 7, canvas, name: 'Ink', opacity: 0.5, visible: true, locked: false, blend: 'source-over' }];
   let revision = Symbol();
   const activeId = 7;
@@ -80,7 +80,7 @@ export function recoveryFixture(defer = false) {
     },
     pixels() {
       edit();
-      layers = [{ ...layers[0], canvas: { toBlob: canvas.toBlob } }];
+      layers = [{ ...layers[0], canvas: { toBlob: canvas.toBlob } as HTMLCanvasElement }];
     },
     switchDocument() {
       context.generation = Symbol();

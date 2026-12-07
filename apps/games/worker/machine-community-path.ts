@@ -11,7 +11,17 @@ export type CommunityEnv = {
   COMMUNITY_API_ENABLED?: string;
   COMMUNITY_MODERATOR_PROFILE_ID?: string;
 };
-const actions = ['list', 'read', 'owner-list', 'submit', 'withdraw', 'report', 'review', 'decide'] as const;
+const actions = [
+  'list',
+  'read',
+  'owner-list',
+  'submit',
+  'withdraw',
+  'report',
+  'review',
+  'review-read',
+  'decide',
+] as const;
 export type CommunityAction = (typeof actions)[number];
 
 export function communityAction(path: string): CommunityAction | undefined {

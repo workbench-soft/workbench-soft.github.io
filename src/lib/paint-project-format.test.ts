@@ -12,10 +12,11 @@ import { createRecoveryEncoder } from '../../public/paint/modules/recovery-encod
 const limits = { maxPixels: 1000, maxLayers: 4, maxLayerPixels: 4000 };
 const png = 'data:image/png;base64,AA==';
 const metadata = { name: 'Object', visible: true, locked: false, opacity: 1, blend: 'source-over' };
+const portableCanvas = { width: 10, height: 10, toDataURL: () => png };
 
 describe('Paint project format', () => {
   it('keeps the existing version and active layer index', () => {
-    const layers = [{ ...metadata, id: 3, canvas: { toDataURL: () => png } }];
+    const layers = [{ ...metadata, id: 3, canvas: portableCanvas }];
     const project = encodeProject(10, 10, layers, 3);
     expect(project).toEqual({ ...projectHeader(10, 10, layers, 3), layers: [{ ...metadata, png }] });
     expect(project.version).toBe(1);
@@ -26,7 +27,7 @@ describe('Paint project format', () => {
 
   it('preserves optional persistent layer keys and rejects invalid or duplicate keys', () => {
     const layerKey = '0123456789abcdef0123456789abcdef';
-    const layers = [{ ...metadata, id: 3, layerKey, canvas: { toDataURL: () => png } }];
+    const layers = [{ ...metadata, id: 3, layerKey, canvas: portableCanvas }];
     const project = encodeProject(10, 10, layers, 3);
     expect(project.layers[0].layerKey).toBe(layerKey);
     expect(layerMetadata(project.layers[0])).toMatchObject({ layerKey });

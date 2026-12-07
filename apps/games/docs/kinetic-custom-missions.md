@@ -262,3 +262,17 @@ deletes the private revision and cannot recall downloaded challenges. A failed
 or uncertain write requires a fresh status check before another write. The
 community service remains disabled by default, and unavailable or signed-out
 sessions cannot publish through these controls.
+
+### Community moderator review
+
+An authenticated, configured moderator can open **Community moderation** under
+Campaign → Custom. Unauthorized or disabled review access does not display the
+panel. The bounded queue shows pending and reported revisions. Inspect a
+listing to load its exact digest-checked mission, starting scene, objective,
+stock, public text and report categories (never reporter identities or private
+reference solutions). Confirm that the content has been reviewed before
+approving or rejecting it. The conditional decision includes the reviewed
+state and report count: withdrawal, a concurrent decision or a new report
+invalidates the old review. Approval revalidates the stored snapshot on the
+server. Errors require refreshing the queue before another decision. The
+moderator ID remains configured server-side and all release gates remain off.

@@ -7,7 +7,7 @@ import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 import { validProfileId } from './machine-profile-credential.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
 import { decodeCustomRevision } from './machine-custom-publication-record.ts';
-import { isReportReason } from './machine-community-record.ts';
+import { COMMUNITY_REPORT_LIMIT, isReportReason, isReviewState } from '../src/shared/machine-community-rules.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 function json(value: unknown, status = 200) {
@@ -45,11 +45,15 @@ export class CommunityHttp {
         const revision = await decodeCustomRevision(body.revision, body.revisionId);
         return json(await this.review.submit(body.profileId, body.revisionId, { read: async () => revision }), 201);
       }
-      if (action === 'review' || action === 'decide') {
+      if (action === 'review' || action === 'review-read' || action === 'decide') {
         if (body.profileId !== env.COMMUNITY_MODERATOR_PROFILE_ID) return ownerError(403, 'Moderator access denied');
         if (action === 'review') return json({ listings: await this.catalog.reviewQueue() });
       }
       if (!isCustomRevisionId(body.listingId)) return ownerError(400, 'Invalid listing ID');
+      if (action === 'review-read') {
+        const review = await this.catalog.reviewRead(body.listingId);
+        return review ? json(review) : ownerError(404, 'Review unavailable');
+      }
       if (action === 'withdraw')
         return (await this.review.withdraw(body.profileId, body.listingId))
           ? json({ withdrawn: true })
@@ -58,12 +62,14 @@ export class CommunityHttp {
         return json({ result: await this.review.report(body.profileId, body.listingId, body.reason) });
       if (
         action === 'decide' &&
+        isReviewState(body.expectedState) &&
         (body.decision === 'approved' || body.decision === 'rejected') &&
         typeof body.expectedReports === 'number' &&
         Number.isInteger(body.expectedReports) &&
-        body.expectedReports >= 0
+        body.expectedReports >= 0 &&
+        body.expectedReports <= COMMUNITY_REPORT_LIMIT
       )
-        return (await this.review.decide(body.listingId, body.decision, body.expectedReports))
+        return (await this.review.decide(body.listingId, body.decision, body.expectedReports, body.expectedState))
           ? json({ decided: true })
           : ownerError(409, 'Review changed; reload before deciding');
       return ownerError(400, 'Invalid request');

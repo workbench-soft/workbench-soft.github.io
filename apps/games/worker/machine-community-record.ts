@@ -7,6 +7,7 @@ export const COMMUNITY_INDEX = 'community-mission-review-v1';
 import {
   COMMUNITY_LIMIT,
   COMMUNITY_OWNER_LIMIT,
+  COMMUNITY_REPORT_LIMIT,
   isReportReason,
   isCommunityState,
   type ReportReason,
@@ -14,7 +15,7 @@ import {
 } from '../src/shared/machine-community-rules.ts';
 export { COMMUNITY_LIMIT, COMMUNITY_OWNER_LIMIT, isReportReason };
 export type { ReportReason, CommunityState };
-export const COMMUNITY_REPORT_LIMIT = 16;
+export { COMMUNITY_REPORT_LIMIT };
 export const communityRevisionKey = (id: string) => 'community-mission:' + id;
 export type CommunityReport = { reporterHash: string; reason: ReportReason };
 export type CommunityRecord = {

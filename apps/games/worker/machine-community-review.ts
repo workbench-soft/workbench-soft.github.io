@@ -1,4 +1,5 @@
 import { CommunityStorage } from './machine-community-storage.ts';
+import { isReviewState, type ReviewState } from '../src/shared/machine-community-rules.ts';
 import {
   COMMUNITY_LIMIT,
   COMMUNITY_OWNER_LIMIT,
@@ -9,6 +10,7 @@ import {
   type ReportReason,
 } from './machine-community-record.ts';
 import { communitySummary } from '../src/shared/machine-community-summary.ts';
+import { communitySnapshot } from './machine-community-snapshot.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
 import { hashMemberToken, newMemberToken } from './machine-member-capability.ts';
 import { validProfileId } from './machine-profile-credential.ts';
@@ -44,13 +46,16 @@ export class CommunityReview {
   }
 
   // Only a trusted moderator boundary may call this method. There is no public route.
-  decide(listingId: string, decision: 'approved' | 'rejected', expectedReports?: number) {
+  decide(listingId: string, decision: 'approved' | 'rejected', expectedReports?: number, expectedState?: ReviewState) {
     if (!isCustomRevisionId(listingId) || (decision !== 'approved' && decision !== 'rejected'))
       throw Error('Invalid moderation decision.');
     return this.storage.run(async (records) => {
       const record = records.find((r) => r.summary.listingId === listingId);
-      if (!record || record.state === 'withdrawn') return false;
+      if (!record || !isReviewState(record.state)) return false;
+      if (expectedState !== undefined && record.state !== expectedState) return false;
       if (expectedReports !== undefined && record.reports.length !== expectedReports) return false;
+      // Approval always revalidates the exact immutable snapshot, even if a client skips inspection.
+      if (decision === 'approved') await communitySnapshot(this.storage, record);
       await this.storage.save(records.map((r) => (r === record ? { ...r, state: decision } : r)));
       return true;
     });

@@ -13,6 +13,8 @@ export const documentModules = [
   'raster-transform-storage',
   'project-raster-envelope',
   'project-snapshot',
+  'project-format',
+  'project-encoding',
   'recovery-encoder',
   'recovery-pixel-budget',
   'recovery-drafts',
