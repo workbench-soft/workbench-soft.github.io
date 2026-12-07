@@ -1,0 +1,72 @@
+name: Paint bake branch verification
+on:
+  push:
+    branches: ['paint/p25-bake-adjustments']
+    paths: ['.github/workflows/paint-bake-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - name: Format authored files and build the exact tracked bundles
+        run: |
+          mapfile -t paths < <(git diff --name-only 10c624d230497a781a3157acae5ca303c88940eb HEAD -- src/paint scripts docs/paint-composition-correction.md src/pages/docs/paint.md)
+          mise x -- pnpm exec oxfmt "${paths[@]}"
+          mise x -- pnpm paint:engine
+      - name: Record exact changed source and generated assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const authored = new Set(execFileSync('git', ['diff', '--name-only', '10c624d230497a781a3157acae5ca303c88940eb', 'HEAD'], { encoding: 'utf8' }).trim().split('\n'));
+          const paths = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n');
+          for (const path of paths) {
+            if (!((authored.has(path) && /^(src\/paint\/|scripts\/|docs\/paint-composition-correction\.md$|src\/pages\/docs\/paint\.md$)/.test(path)) || /^public\/paint\/(?:editor-engine|color-correction-renderer)\.js$/.test(path))) continue;
+            const data = readFileSync(path);
+            const sha = execFileSync('git', ['hash-object', path], { encoding: 'utf8' }).trim();
+            const chunks = data.toString('base64').match(/.{1,3000}/g) || [];
+            console.log('PAINT_FILE ' + path + ' ' + sha + ' ' + chunks.length);
+            chunks.forEach((part, i) => console.log('PAINT_CHUNK ' + path + ' ' + i + ' ' + part));
+          }
+          NODE
+      - name: Check bake types, lint, regression tests and module boundaries
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec oxlint --deny-warnings
+          mise x -- pnpm exec vitest run src/paint/color-correction src/paint/engine-bundle.test.ts src/paint/module-boundaries.test.ts src/paint/module-engine-architecture.test.ts
+      - uses: ./.github/actions/astro-assets
+      - name: Build standalone React editor
+        run: mise x -- pnpm paint:build
+      - name: Install pinned browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Test correction in the actual browser
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: |
+          node --input-type=module <<'NODE'
+          import { createRequire } from 'node:module';
+          import { join } from 'node:path';
+          import { startPaintServer } from './scripts/paint-browser-server.mjs';
+          import { verifyCorrectionChecks } from './scripts/paint-browser-correction-checks.mjs';
+          const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
+          const { chromium } = require('playwright');
+          const { server, url } = await startPaintServer();
+          const browser = await chromium.launch({ headless: true });
+          try {
+            await verifyCorrectionChecks(browser, url, require.resolve('axe-core/axe.min.js'));
+          } finally {
+            await browser.close();
+            server.close();
+          }
+          NODE
