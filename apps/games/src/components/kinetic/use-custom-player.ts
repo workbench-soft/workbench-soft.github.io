@@ -3,6 +3,7 @@ import type { Part } from '../../shared/machine.ts';
 import { playerDesign } from '../../shared/machine-custom-player-attempt.ts';
 import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
+import { nearbySearchMessage } from '../../kinetic/custom-mission-search-message.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomRecovery } from './use-custom-recovery.ts';
 
@@ -34,14 +35,19 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     const next = id ? placed.map((p) => (p.id === id ? value : p)) : [...placed, value];
     return change(next);
   }
-  async function run() {
+  async function run(search = false) {
     if (pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
-    setMessage('Simulating your construction…');
+    setMessage(search ? 'Checking nearby support positions…' : 'Simulating your construction…');
     try {
       const attempt = createPlayerAttempt(challenge, placed);
+      if (search) {
+        const result = await nearbySearchMessage(attempt, controller.signal);
+        if (!controller.signal.aborted) setMessage(result);
+        return;
+      }
       const result = await runCustomMissionWorker({ kind: 'attempt', attempt }, controller.signal);
       if (!controller.signal.aborted)
         setMessage(
