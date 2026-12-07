@@ -25,7 +25,7 @@ export function CustomCampaign({ room, projects, connected, onChoose, onOpen, on
           Open saved blueprints
         </button>
       </div>
-      {onSnapshot && <CustomMissionDraftEntry snapshot={onSnapshot} />}
+      <CustomMissionDraftEntry snapshot={onSnapshot} />
       <ul class="campaign-workshops">
         {projects.map((project) => (
           <li key={project.room}>

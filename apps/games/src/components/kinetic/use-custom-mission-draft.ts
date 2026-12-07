@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { downloadPrivateMission } from '../../kinetic/custom-mission-draft-file.ts';
-export function useCustomMissionDraft(design: Blueprint) {
-  const [options, setOptions] = useState<CustomDraftOptions>({
+export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
+  const [options, setOptions] = useState<CustomDraftOptions>(initial ?? {
     title: 'My delivery mission',
     description: '',
     hint: '',
@@ -12,7 +12,7 @@ export function useCustomMissionDraft(design: Blueprint) {
     x: 480,
     y: 320,
   });
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(initial ? 'Private draft reopened. Validate again after editing.' : '');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => pending.current?.abort(), []);
