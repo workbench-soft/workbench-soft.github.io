@@ -3,12 +3,11 @@ import type { Part } from '../../shared/machine.ts';
 import { playerDesign, runPlayerAttempt } from '../../shared/machine-custom-player-attempt.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 
-export function useCustomPlayer(challenge: PlayerChallenge) {
-  const [placed, setPlaced] = useState<Part[]>([]);
+export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []) {
+  const [placed, setPlaced] = useState<Part[]>(initial);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
-  const serial = useRef(0);
   useEffect(() => () => pending.current?.abort(), []);
   function change(next: Part[]) {
     if (pending.current) return false;
@@ -23,11 +22,12 @@ export function useCustomPlayer(challenge: PlayerChallenge) {
     }
   }
   function place(part: Omit<Part, 'id'>, id?: string) {
-    const value = { ...part, id: id ?? 'player-' + serial.current };
+    const used = new Set(placed.map((p) => p.id));
+    let serial = 0;
+    while (used.has('player-' + serial)) serial++;
+    const value = { ...part, id: id ?? 'player-' + serial };
     const next = id ? placed.map((p) => (p.id === id ? value : p)) : [...placed, value];
-    const accepted = change(next);
-    if (accepted && !id) serial.current++;
-    return accepted;
+    return change(next);
   }
   async function run() {
     if (pending.current) return;

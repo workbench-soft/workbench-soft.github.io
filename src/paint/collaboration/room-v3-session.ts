@@ -5,6 +5,7 @@ import { createV3SessionCommands } from './room-v3-session-commands';
 import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
 import type { V3SessionOptions, V3CorrectionInput } from './room-v3-session-types';
+import type { V3RasterInput } from './room-v3-prepare-raster';
 
 export async function openRoomV3Session(options: V3SessionOptions) {
   const owner = new AbortController();
@@ -70,6 +71,10 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     edit(input: V3CorrectionInput) {
       const captured = structuredClone(input);
       return runtime.action(() => commands.edit(captured));
+    },
+    raster(input: V3RasterInput) {
+      const captured = structuredClone(input);
+      return runtime.action(() => commands.raster(captured));
     },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),

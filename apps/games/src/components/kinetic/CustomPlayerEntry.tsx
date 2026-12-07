@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import type { Part } from '../../shared/machine.ts';
+import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 
 export function CustomPlayerEntry() {
-  const [challenge, setChallenge] = useState<PlayerChallenge>();
+  const [session, setSession] = useState<{ challenge: PlayerChallenge; initial?: Part[] }>();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<object | undefined>(undefined);
@@ -16,11 +18,11 @@ export function CustomPlayerEntry() {
     [],
   );
   useEffect(() => {
-    if (!challenge && restore.current) {
+    if (!session && restore.current) {
       restore.current = false;
       input.current?.focus();
     }
-  }, [challenge]);
+  }, [session]);
 
   async function open(file: File) {
     if (pending.current) return;
@@ -32,7 +34,7 @@ export function CustomPlayerEntry() {
       const { readPlayerChallenge } = await import('../../kinetic/custom-player-file.ts');
       const value = await readPlayerChallenge(file);
       if (pending.current !== request) return;
-      setChallenge(value);
+      setSession({ challenge: value });
       setMessage('');
       restore.current = true;
     } catch (error) {
@@ -48,7 +50,7 @@ export function CustomPlayerEntry() {
 
   return (
     <section aria-label="Play a custom mission">
-      {!challenge && (
+      {!session && (
         <label>
           Open player challenge file
           <input
@@ -65,7 +67,18 @@ export function CustomPlayerEntry() {
         </label>
       )}
       {message && <output aria-live="polite">{message}</output>}
-      {challenge && <CustomPlayerPanel challenge={challenge} onClose={() => setChallenge(undefined)} />}
+      {!session && (
+        <CustomPlayerSavedList
+          disabled={busy}
+          onOpen={(attempt) => {
+            if (pending.current) return;
+            restore.current = true;
+            setMessage('');
+            setSession({ challenge: attempt.challenge, initial: attempt.placed });
+          }}
+        />
+      )}
+      {session && <CustomPlayerPanel {...session} onClose={() => setSession(undefined)} />}
     </section>
   );
 }

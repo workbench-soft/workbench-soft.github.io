@@ -3,10 +3,14 @@ import { PARTS, type Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomPlayer } from './use-custom-player.ts';
 import { CustomPlayerPlacement } from './CustomPlayerPlacement.tsx';
+import { CustomPlayerSave } from './CustomPlayerSave.tsx';
+import { CustomPlayerStartingParts } from './CustomPlayerStartingParts.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
 
-export function CustomPlayerPanel({ challenge, onClose }: { challenge: PlayerChallenge; onClose: () => void }) {
-  const { placed, message, busy, place, change, run, cancel } = useCustomPlayer(challenge);
+type Props = { challenge: PlayerChallenge; initial?: Part[]; onClose: () => void };
+
+export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
+  const { placed, message, busy, place, change, run, cancel } = useCustomPlayer(challenge, initial);
   const [editing, setEditing] = useState<Part>();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
@@ -22,16 +26,7 @@ export function CustomPlayerPanel({ challenge, onClose }: { challenge: PlayerCha
         {challenge.maxTicks / 60} seconds. Parts used: {placed.length} / {challenge.level.budget}.
       </p>
       <CustomPlayerPreview challenge={challenge} placed={placed} />
-      <details>
-        <summary>Locked starting parts</summary>
-        <ul>
-          {challenge.level.parts.map((part) => (
-            <li key={part.id}>
-              {PARTS[part.kind].name} at ({part.x}, {part.y})
-            </li>
-          ))}
-        </ul>
-      </details>
+      <CustomPlayerStartingParts parts={challenge.level.parts} />
       <fieldset disabled={busy}>
         <legend>Build your attempt</legend>
         <ul>
@@ -84,13 +79,14 @@ export function CustomPlayerPanel({ challenge, onClose }: { challenge: PlayerCha
             Cancel test
           </button>
         )}
+        <CustomPlayerSave challenge={challenge} placed={placed} disabled={busy} />
         <button type="button" onClick={onClose}>
-          Close and discard attempt
+          Close and discard unsaved changes
         </button>
       </div>
       <output aria-live="polite">{message}</output>
       <p>
-        Local coordinate-based preview. Leaving this panel discards the attempt. Results do not award campaign credit.
+        Save a checkpoint before leaving to resume later. Unsaved changes are discarded. No campaign credit is awarded.
       </p>
     </>
   );
