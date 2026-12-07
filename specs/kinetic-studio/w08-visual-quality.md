@@ -1,6 +1,6 @@
 # W08 / V01: adaptive 3D rendering quality
 
-Status: implementation planned. Parent issue #386 remains open for V01/V02 and physical acceptance.
+Status: implementation committed in PR #1001; full CI/build/browser/production gates BLOCKED by repository branch-check policy. Parent issue #386 remains open.
 
 ## Baseline (2026-12-07)
 
@@ -27,3 +27,12 @@ Do not import large third-party models, add application dependencies, or claim 2
 ## Coordination
 
 A scoped branch and draft PR claim W08/V01 quality; W03/W04 part geometry contracts and W07 editing logic are untouched. Release status must distinguish this verified slice from the incomplete parent issue.
+
+## Verification checkpoint (2026-12-07)
+
+- Code head `0958201877500ca76daa3cb2ea5301f0c3c58b93`: 22 scoped files including this plan. The exact quality policy/persistence source blobs `aad061b52d25` and `834ecb63eb36` passed local strict TypeScript checking and 25 Node assertions (tier choice, all viewport pixel ceilings, valid/invalid settings, denied storage).
+- Deterministic geometry budgets: low sphere 10×8 versus high 20×12 segments; low round body 12 versus high 28 radial segments; low/medium/high grid divisions 128/256/512. Both modes retain detail meshes, tool hit-testing and the accessible 2D canvas. These are geometry budgets, **not** measured physical frame rates.
+- Every changed source/test module is at most 100 lines. Dedicated Vitest and real Chromium quality smoke tests are present **but have not run** on this branch.
+- GitHub Actions Games, Pages, Kinetic browser, native editor accessibility and audio workflows all reported **skipped** on this PR because their job conditions require `vars.CHECKS_ON_BRANCHES == 'true'` for pull requests. A manually rerun skipped Games check still skipped. Treat all these as unverified, not green.
+- The connector has no Actions workflow-dispatch or repository-variable-write operation. Keep PR #1001 labelled `untested`, unmerged and undeployed until the branch checks are enabled or equivalent manual workflows are run against the exact head.
+- After checks run, resolve any failures, run the integrated production build and browser quality smoke, merge only if green, deploy and verify the source/version. Then update the package register and W08 status without closing the wider V01/V02 workstream.
