@@ -14,8 +14,8 @@
     "test:kinetic-browser": "node scripts/kinetic-smoke.ts",
     "generate:kinetic-missions": "node scripts/kinetic-public-missions.ts --write && node scripts/kinetic-curated-campaign.ts --write",
     "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts",
-    "a11y:coverage": "wbs-a11y check dom src/kinetic",
-    "a11y:focused": "vitest run src/kinetic/part-library.a11y.test.tsx src/kinetic/library-filters.a11y.test.tsx src/kinetic/library-controls.test.ts src/kinetic/placement-controls.test.ts"
+    "a11y:coverage": "wbs-a11y check dom src/components/kinetic",
+    "a11y:focused": "vitest run src/components/kinetic"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.4.2",
