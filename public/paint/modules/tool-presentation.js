@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/tool-presentation.ts. Do not edit directly.
 export const toolNames = {
   brush: 'Brush',
   inpaint: 'Inpaint',
@@ -19,7 +20,6 @@ export const toolNames = {
   smart: 'Smart selection',
   transform: 'Move, resize and rotate',
 };
-
 export const toolShortcuts = {
   b: 'brush',
   i: 'inpaint',
@@ -36,7 +36,6 @@ export const toolShortcuts = {
   q: 'smart',
   v: 'transform',
 };
-
 const guides = {
   fill: 'Click to fill matching pixels on the active layer. Adjust tolerance, contiguous mode and opacity.',
   eyedropper: 'Click a visible color to sample it from the composited image.',
@@ -53,7 +52,6 @@ const guides = {
   eraser: 'Drag to erase pixels to transparency. Hold Shift to lock direction.',
   brush: 'Drag to paint. Feather softens the edges. Shift locks direction; Space pans.',
 };
-
 export function toolGuide(tool, selection, shape) {
   if (guides[tool]) return guides[tool];
   if (selection)
@@ -61,7 +59,6 @@ export function toolGuide(tool, selection, shape) {
   if (shape) return 'Drag to draw. Shift locks to 45° or equal sides; Ctrl draws from the center.';
   return 'Drag on the canvas to draw. Hold Shift to lock direction or Space to pan.';
 }
-
 export function toolStatus(tool, selection, shape) {
   if (tool === 'fill' || tool === 'eyedropper') return guides[tool];
   if (tool === 'inpaint') return 'Paint the area to regenerate. Adjust mask mode and feather in the properties.';
@@ -72,7 +69,6 @@ export function toolStatus(tool, selection, shape) {
   if (selection) return 'Drag to select. Shift constrains; Ctrl centers. Gold corners resize.';
   return 'Drag to ' + (shape ? 'draw a shape.' : 'paint.');
 }
-
 export function canvasLabel(tool) {
   if (tool === 'inpaint') return 'Image editing area. Paint a mask; use the properties to erase, move or clear it.';
   if (tool === 'smart')

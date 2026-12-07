@@ -24,6 +24,10 @@ These are PR checks, not a claim that every subsequent main deployment passed. V
 
 The port registry, editor status, editor forms and recovery view now use canonical strict TypeScript with generated JavaScript at the existing standalone paths. React subscriptions, request results, native event ownership and the shared symbol registry retain their behavior. Source/runtime parity and direct cross-bundle tests guard this slice; full hosted and physical-device acceptance remain required. Do not remove the native fallback before P19 passes.
 
+## Typed tool presentation checkpoint (2026-12-08)
+
+Tool guidance, keyboard hints and property-panel snapshots now have canonical strict TypeScript implementations. The React types re-export the engine presentation contract; the generated standalone modules preserve behavior. Isolated strict compilation, exact transpilation parity and 2,000 seeded state transitions passed. The permanent direct-import and runtime parity tests cover this slice. Do not remove native compatibility until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
