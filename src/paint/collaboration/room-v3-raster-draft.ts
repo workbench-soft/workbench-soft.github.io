@@ -26,7 +26,10 @@ export function admitRoomV3RasterDraft(raw: unknown, identity: RoomV3DraftIdenti
     Y.applyUpdate(after, decodeRoomBytes(update, limits.updateBytes));
     const basis = readDocumentV3(before);
     const next = readDocumentV3(after);
-    if (basis.raster.epoch !== epoch || validateDocumentV3CorrectionTransition(before, after, authority, expectedRevision))
+    if (
+      basis.raster.epoch !== epoch ||
+      validateDocumentV3CorrectionTransition(before, after, authority, expectedRevision)
+    )
       throw new SharedRoomFailure('operation');
     const operation = admitV3RasterAppend(basis.raster, next.raster, authority, expectedRevision, id);
     const assets = newCorrectionAssets(next.assets, basis.assets);

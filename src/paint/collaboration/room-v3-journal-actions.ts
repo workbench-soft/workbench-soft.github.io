@@ -78,6 +78,9 @@ export function createCorrectionJournalActions(
         }
         await tx.done;
       } catch (error) {
+        try {
+          tx.abort();
+        } catch {}
         await tx.done.catch(() => {});
         throw error;
       }

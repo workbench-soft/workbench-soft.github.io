@@ -58,7 +58,9 @@ export function prepareRoomV3Raster(options: {
     if (update.length > limits.updateBytes) throw new SharedRoomFailure('limit');
     assertCurrent();
     return {
-      ...identity,
+      origin: identity.origin,
+      room: identity.room,
+      memberId: identity.memberId,
       version: 2,
       base: state.update,
       commit: {
