@@ -1,6 +1,6 @@
 import { createHash, webcrypto } from 'node:crypto';
 import { vi } from 'vitest';
-import { createModelStore } from '../../public/paint/modules/model-store.js';
+import { createModelStore } from './engine/model-store';
 
 export const payload = Uint8Array.of(5, 9, 20, 1);
 export const otherPayload = Uint8Array.of(7, 8, 9);
