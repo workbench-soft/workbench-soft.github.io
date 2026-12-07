@@ -39,9 +39,10 @@ export async function prepareDocumentV3Projection(
 ): Promise<CorrectionProjection> {
   const guard = () => signal.throwIfAborted();
   guard();
-  const raster = previous && sameRaster(previous.snapshot, snapshot)
-    ? previous.raster
-    : await replayDocumentV2(snapshot.raster, read, signal);
+  const raster =
+    previous && sameRaster(previous.snapshot, snapshot)
+      ? previous.raster
+      : await replayDocumentV2(snapshot.raster, read, signal);
   guard();
   const size = snapshot.raster.header;
   const oldLayers = new Map(previous?.document.layers.map((layer) => [layer.id, layer]));
@@ -63,7 +64,8 @@ export async function prepareDocumentV3Projection(
   }
   guard();
   return {
-    snapshot, raster,
+    snapshot,
+    raster,
     document: { ...raster, documentVersion: 3, layers, ...(compositionCorrection ? { compositionCorrection } : {}) },
   };
 }
