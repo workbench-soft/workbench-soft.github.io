@@ -1,4 +1,5 @@
 import { type Blueprint, type Kind, type Part } from './machine.ts';
+import { requireCustomBuildPositions } from './machine-custom-build-area.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { matchesMissionValue } from './machine-custom-canonical.ts';
@@ -13,6 +14,7 @@ export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[]
   if (placed.length > challenge.level.budget) throw Error('The part budget is exhausted.');
   const design = { parts: [...challenge.level.parts, ...placed], links: [] };
   if (!isBlueprint(design)) throw Error('Invalid or duplicate player part.');
+  requireCustomBuildPositions(challenge.buildArea, placed);
   const used = new Map<Kind, number>();
   for (const part of placed) {
     if (

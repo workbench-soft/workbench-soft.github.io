@@ -21,6 +21,7 @@ export function remixCustomMission(
   const goal = level.goals[0];
   const options = {
     sourceRevisionId,
+    ...(challenge.buildArea ? { buildArea: challenge.buildArea } : {}),
     ...(challenge.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks: challenge.maxTicks } : {}),
     title: ('Remix: ' + level.title).slice(0, 80),
     description: level.description,
