@@ -48,19 +48,34 @@
   ],
   "design": {
     "scale": ["家长和专业人士，多为俄语使用者，每次阅读几个游戏。", "数百个游戏的目录放得进一个索引文件，由设备筛选。"],
-    "data": ["每个游戏是一个 JSON 文件，含年龄、脑功能区、目标和各部分。列表在 index.json 中。", "高级游戏位于 R2 的 premium/ 下，不在公开路径中。"],
+    "data": [
+      "每个游戏是一个 JSON 文件，含年龄、脑功能区、目标和各部分。列表在 index.json 中。",
+      "高级游戏位于 R2 的 premium/ 下，不在公开路径中。"
+    ],
     "interfaces": [
       "GET /content/* 提供 R2 文件。/api/premium/<id> 接收 Google ID 令牌。",
       "/api/admin/* 接收由管理密码换来的令牌，写入游戏、图片和列表。"
     ],
-    "reliability": ["应用保留索引和每个打开过的游戏的副本，离线时也能显示。", "等待超过 15 秒的请求算作失败，屏幕显示错误而不是加载提示。"],
-    "security": ["管理密码和会话密钥是 Worker 机密，保存在 Bitwarden 中。", "只有 account.workbench-soft.com 确认方案后，Worker 才读取高级游戏。"],
-    "performance": ["index.json 在浏览器缓存 60 秒，在边缘缓存 300 秒。图片缓存一年。", "图片为 WebP，文件名带哈希，所以新图片无需清除缓存。"],
+    "reliability": [
+      "应用保留索引和每个打开过的游戏的副本，离线时也能显示。",
+      "等待超过 15 秒的请求算作失败，屏幕显示错误而不是加载提示。"
+    ],
+    "security": [
+      "管理密码和会话密钥是 Worker 机密，保存在 Bitwarden 中。",
+      "只有 account.workbench-soft.com 确认方案后，Worker 才读取高级游戏。"
+    ],
+    "performance": [
+      "index.json 在浏览器缓存 60 秒，在边缘缓存 300 秒。图片缓存一年。",
+      "图片为 WebP，文件名带哈希，所以新图片无需清除缓存。"
+    ],
     "operations": [
       "每次推送到 main 时，Checks 在 PC 运行器上运行 lint 和测试。",
       "Release 构建已签名的 APK，在模拟器上打开，并以 neurohop-v<version> 发布。Deploy 上线 Worker。"
     ],
-    "tradeoffs": ["网站和手机共用一个 Expo 应用而不是原生应用，这样每个功能只需发布一次。", "在设备上筛选而不是用搜索 API，因为整个目录放得进一个小文件。"]
+    "tradeoffs": [
+      "网站和手机共用一个 Expo 应用而不是原生应用，这样每个功能只需发布一次。",
+      "在设备上筛选而不是用搜索 API，因为整个目录放得进一个小文件。"
+    ]
   },
   "features": {
     "Catalog with filters and search": "catalog/ 在设备上筛选 index.json：同组勾选扩大列表，不同组之间缩小列表。没有图片的卡片使用其第一个脑功能区的颜色。",

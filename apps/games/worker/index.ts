@@ -32,7 +32,9 @@ export default {
       return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
     }
 
-    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/)?$/);
+    const machine = url.pathname.match(
+      /^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/)?$/,
+    );
     if (machine) {
       const http = ['/membership', '/credits', '/profile-link'].includes(machine[2]);
       if (!http && request.headers.get('Upgrade') !== 'websocket') {
