@@ -2,6 +2,7 @@ import type { ColorCorrectionEditorPort } from '../ui/color-correction-panel-typ
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { openCompositionSession } from './color-correction-composition-port.js';
+import { currentCorrectionRenderer } from './color-correction-renderer.js';
 import { captureCorrectionTarget } from './color-correction-capture.js';
 import {
   applyLayerColorCorrection,
@@ -21,45 +22,14 @@ const port: ColorCorrectionEditorPort = {
       if (options?.target === 'composition')
         return { ok: true, session: await openCompositionSession(locale, options) };
       const target = await captureCorrectionTarget(options);
-      let closed = false;
-      let applying = false;
-      const assertOpen = () => {
-        if (closed) throw new Error('Correction session closed.');
-        target.assertCurrent();
-      };
-      async function commit(action: (current: Awaited<ReturnType<typeof captureCorrectionTarget>>) => Promise<void>) {
-        if (closed || applying) throw new Error('Correction session closed.');
-        applying = true;
-        try {
-          await action({ ...target, assertCurrent: assertOpen });
-          closed = true;
-        } finally {
-          applying = false;
-        }
-      }
       return {
         ok: true,
-        session: {
-          target: target.layer.name,
-          targetKind: target.targetKind,
-          index: target.index,
-          count: target.count,
-          mode: target.mode,
-          forceDirty: target.forceDirty,
-          preview: target.preview,
-          initial: target.initial,
-          enabled: target.enabled,
-          locale,
-          apply: (settings, enabled) => commit((current) => applyLayerColorCorrection(current, settings, enabled)),
-          remove: () => commit(removeLayerColorCorrection),
-          reorder: (direction) => commit((current) => reorderLayerColorCorrection(current, direction)),
-          ...(target.count && !target.sharedCorrection
-            ? { bake: () => commit((current) => bakeCorrection(documentState(), 'layer', current.assertCurrent)) }
-            : {}),
-          cancel() {
-            closed = true;
-          },
-        },
+        session: currentCorrectionRenderer().createLayerCorrectionPanelSession(target, locale, {
+          apply: applyLayerColorCorrection,
+          remove: removeLayerColorCorrection,
+          reorder: reorderLayerColorCorrection,
+          bake: (current) => bakeCorrection(documentState(), 'layer', current.assertCurrent),
+        }),
       };
     } catch {
       return { ok: false, reason: 'previewError' };
