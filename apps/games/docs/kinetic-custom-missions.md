@@ -47,6 +47,21 @@ construction**. The same physics solver checks the real delivery goal within
 900 ticks; the test is cancellable and leaves the construction editable.
 Starting parts cannot be moved or removed and inventory limits are enforced by
 the shared rules, not just by disabled buttons. A trivial starting scene is
-rejected. The player never needs the author's reference. Closing or leaving the
-panel discards the attempt; this is a numeric, local preview, not the full
-canvas editor, durable progress, server-authoritative publication or shared room.
+rejected. The player never needs the author's reference. This is a numeric,
+local preview, not the full canvas editor, server-authoritative publication
+or shared room.
+
+## Save and resume player attempts
+
+Select **Save attempt checkpoint** to store the challenge and added parts on
+this device. Each save creates an independent snapshot (up to 32, with no silent
+eviction), so another tab cannot overwrite it. The **Saved attempts on this
+device** list in Custom opens a checkpoint even without the original file.
+Restore validates the engine, mission schema, locked scene and inventory again.
+A damaged or incompatible checkpoint can be removed without affecting others.
+
+Saving is explicit, not automatic. Storage failures are reported without
+discarding the current construction. Close and discard unsaved changes leaves
+saved checkpoints intact. Local test outcomes are not persisted as victory
+receipts: run the restored construction again. Browser data deletion removes
+these checkpoints; device sync and portable attempt exports are not included.

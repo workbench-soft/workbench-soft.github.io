@@ -13,7 +13,7 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 ## Kinetic private mission drafts
 
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
-- **Behavior:** author or import a private draft, export a solution-free challenge, and open it for local player attempts.
+- **Behavior:** author or import a private draft, export a solution-free challenge, play locally and save independent device checkpoints.
 - **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.
 - **Limits:** connection-free delivery missions and a local coordinate-based player preview; server publication and canvas integration are not yet available.
 
