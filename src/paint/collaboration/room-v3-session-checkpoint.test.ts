@@ -6,8 +6,8 @@ import { createRoomV3Api } from './room-v3-api';
 import { openV3MembershipStorage } from './room-v3-membership-storage';
 import { resumeV3Membership } from './room-v3-membership-resume';
 import { recoverV3Projection } from './room-v3-recovery';
-import { v2Layer, v2Id } from './document-v2-fixture';
-import type { V3Membership } from './room-v3-membership-types';
+import { v2Layer } from './document-v2-fixture';
+import { checkpointMembership, rasterInput } from './room-v3-checkpoint-test-values';
 
 it('recovers an exact lost checkpoint receipt, adopts the next epoch and clears only obsolete history', async () => {
   const f = await v3CheckpointServiceFixture();
@@ -18,20 +18,13 @@ it('recovers an exact lost checkpoint receipt, adopts the next epoch and clears 
   const pixels = () => vi.mocked(f.options.publish).mock.calls.at(-1)![0].raster.layers[0]!.pixels.slice(0, 4);
   try {
     await session.connect();
-    await session.raster({
-      epoch: 1, revision: 1, layerId: v2Layer,
-      patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(20, 21, 22, 255) }] },
-    });
+    await session.raster(rasterInput(1, 1, 20));
     await session.edit({ epoch: 1, revision: 2, target: { kind: 'layer', layerId: v2Layer }, correction: f.local });
     const original = await journal.cachedCheckpoint(1);
     const history = await journal.histories();
     expect(history.raster).toBeDefined();
     expect(history.correction).toBeDefined();
-    const record: V3Membership = {
-      ...f.options.credential, id: v2Id(81), origin: identity.origin, name: 'Shared artwork',
-      identity: { name: 'Painter', color: '#3260cc' }, member: f.owner, epoch: 1, revision: 3,
-      initialized: true, updatedAt: Date.now(),
-    };
+    const record = checkpointMembership(f);
     await storage.save(record);
     f.loseResponse();
     await expect(session.checkpoint()).rejects.toMatchObject({ code: 'network' });
@@ -64,10 +57,7 @@ it('recovers an exact lost checkpoint receipt, adopts the next epoch and clears 
     const recovered = await recoverV3Projection(record, storage, f.options, new AbortController().signal);
     expect(recovered.projection.snapshot.raster.epoch).toBe(2);
     expect(recovered.projection.document.layers[0]!.colorCorrection).toEqual(f.local);
-    expect(await session.raster({
-      epoch: 2, revision: 4, layerId: v2Layer,
-      patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(30, 31, 32, 255) }] },
-    })).toBe(true);
+    expect(await session.raster(rasterInput(2, 4, 30))).toBe(true);
     expect(session.status().canUndo).toBe(true);
     expect(await session.undo()).toBe(true);
     expect(pixels()).toEqual(Uint8ClampedArray.of(20, 21, 22, 255));

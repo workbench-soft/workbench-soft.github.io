@@ -11,7 +11,10 @@ import type { V3CheckpointReceipt } from './room-v3-checkpoint-draft';
 
 export async function v3CheckpointServiceFixture() {
   const f = await roomV3Fixture();
-  let doc = f.doc, epoch = 1, revision = 1, lost = false;
+  let doc = f.doc,
+    epoch = 1,
+    revision = 1,
+    lost = false;
   const owner = { ...member, role: 'owner' as const };
   const requests: string[] = [];
   let receipt: V3CheckpointReceipt | undefined;
@@ -58,8 +61,17 @@ export async function v3CheckpointServiceFixture() {
   };
   const key = 'paint:v3:checkpoint:test:' + crypto.randomUUID();
   const options: V3SessionOptions = {
-    origin: serviceOrigin, fetch, credential, memberId: owner.id, epoch: 1, consent: true,
-    assertActive: () => {}, publish: vi.fn(), journalName: key, assetDatabase: key + ':assets', enableCheckpoints: true,
+    origin: serviceOrigin,
+    fetch,
+    credential,
+    memberId: owner.id,
+    epoch: 1,
+    consent: true,
+    assertActive: () => {},
+    publish: vi.fn(),
+    journalName: key,
+    assetDatabase: key + ':assets',
+    enableCheckpoints: true,
     websocket() {
       const socket = new TestRoomSocket();
       socket.protocol = 'paint.v3';
@@ -71,8 +83,15 @@ export async function v3CheckpointServiceFixture() {
     },
   };
   return {
-    ...f, owner, options, state, requests, uploads,
-    loseResponse: () => { lost = true; },
+    ...f,
+    owner,
+    options,
+    state,
+    requests,
+    uploads,
+    loseResponse: () => {
+      lost = true;
+    },
     close() {
       if (doc !== f.doc) doc.destroy();
       f.doc.destroy();
