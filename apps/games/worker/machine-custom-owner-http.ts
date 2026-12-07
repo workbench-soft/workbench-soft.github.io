@@ -54,8 +54,10 @@ export class CustomOwnerHttp {
           return ownerError(400, 'Invalid or oversized submission');
         }
         if (body.expectedProfileId !== profileId) return ownerError(409, 'Profile session changed');
-        if (action === 'custom-availability') {
-          if (Object.keys(body).length !== 1) return ownerError(400, 'Invalid availability envelope');
+        if (action === 'custom-availability' || action === 'custom-list') {
+          if (Object.keys(body).length !== 1) return ownerError(400, 'Invalid library or availability envelope');
+          if (action === 'custom-list')
+            return Response.json({ revisions: await this.publications.list() }, { headers: CUSTOM_OWNER_HEADERS });
           return Response.json({ enabled: true, profileId }, { headers: CUSTOM_OWNER_HEADERS });
         }
         if (action === 'custom-share' || action === 'custom-revoke-share')

@@ -20,7 +20,7 @@ export function customShareCode(input: string, origin: string) {
     if (url.origin !== origin || url.pathname !== CUSTOM_SHARED_PAGE || url.search) return;
     const params = new URLSearchParams(url.hash.slice(1));
     const codes = params.getAll('mission');
-    if (codes.length === 1 && [...params.keys()].length === 1 && validCustomShareCode(codes[0])) return codes[0];
+    if (codes.length === 1 && params.size === 1 && validCustomShareCode(codes[0])) return codes[0];
   } catch {
     return undefined;
   }

@@ -3,11 +3,14 @@ import { isMissionRecord, matchesMissionValue } from '../src/shared/machine-cust
 import { digest } from '../src/shared/machine-mission-rule-digest.ts';
 import type { CustomRevision } from './machine-custom-publication-verify.ts';
 
-export const CUSTOM_REVISION_LIMIT = 32;
+import { CUSTOM_REVISION_LIMIT, isCustomRevisionId } from '../src/shared/machine-custom-revision-summary.ts';
+
+export { CUSTOM_REVISION_LIMIT };
+
 export const CUSTOM_REVISION_INDEX = 'custom-revision-index-v1';
 export const revisionKey = (id: string) => 'custom-revision-v1:' + id;
 export const referenceKey = (id: string) => 'custom-reference-v1:' + id;
-export const isRevisionId = (id: unknown): id is string => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id);
+export const isRevisionId = isCustomRevisionId;
 
 export function decodeRevisionIndex(value: unknown): string[] {
   if (value === undefined) return [];

@@ -31,6 +31,21 @@ export class CustomPublicationStore {
     });
   }
 
+  list() {
+    return this.queue.run(async () => {
+      const ids = decodeRevisionIndex((await this.storage.get([CUSTOM_REVISION_INDEX])).get(CUSTOM_REVISION_INDEX));
+      if (!ids.length) return [];
+      const records = await this.storage.get(ids.map(revisionKey));
+      return Promise.all(
+        ids.toReversed().map(async (revisionId) => {
+          const { challenge } = await decodeCustomRevision(records.get(revisionKey(revisionId)), revisionId);
+          const { title, description, budget } = challenge.level;
+          return { revisionId, title, description, budget };
+        }),
+      );
+    });
+  }
+
   async submit(input: unknown, signal?: AbortSignal) {
     if (this.verifying) throw Error('Custom mission verification is busy.');
     this.verifying = true;

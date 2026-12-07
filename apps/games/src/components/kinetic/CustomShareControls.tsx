@@ -1,8 +1,14 @@
 import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import { useCustomShare } from './use-custom-share.ts';
 
-type Props = { profileId: string; initialRevision?: string; disabled?: boolean; client?: CustomShareClient };
-export function CustomShareControls({ profileId, initialRevision, disabled, client }: Props) {
+type Props = {
+  profileId: string;
+  initialRevision?: string;
+  fixedRevision?: boolean;
+  disabled?: boolean;
+  client?: CustomShareClient;
+};
+export function CustomShareControls({ profileId, initialRevision, fixedRevision, disabled, client }: Props) {
   const { revision, link, busy, message, ready, select, run } = useCustomShare(profileId, initialRevision, client);
   return (
     <details>
@@ -12,7 +18,13 @@ export function CustomShareControls({ profileId, initialRevision, disabled, clie
         <legend>Share a verified revision</legend>
         <label>
           Revision to share
-          <input type="text" value={revision} onInput={(event) => select(event.currentTarget.value)} maxLength={64} />
+          <input
+            type="text"
+            value={revision}
+            readOnly={fixedRevision}
+            onInput={(event) => select(event.currentTarget.value)}
+            maxLength={64}
+          />
         </label>
         <div class="campaign-actions">
           <button type="button" disabled={!ready} onClick={() => void run()}>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { customPublicationClient, type CustomPublicationClient } from '../../kinetic/custom-publication-client.ts';
 import { CustomPublicationForm } from './CustomPublicationForm.tsx';
+import { CustomRevisionLibrary } from './CustomRevisionLibrary.tsx';
 
 type Props = { profileId: string; client?: CustomPublicationClient };
 export function CustomPublicationEntry({ profileId, client }: Props) {
@@ -35,5 +36,10 @@ export function CustomPublicationEntry({ profileId, client }: Props) {
       </div>
     );
   if (status !== 'ready') return null;
-  return <CustomPublicationForm profileId={profileId} client={api} />;
+  return (
+    <>
+      <CustomPublicationForm profileId={profileId} client={api} />
+      <CustomRevisionLibrary key={profileId} profileId={profileId} />
+    </>
+  );
 }
