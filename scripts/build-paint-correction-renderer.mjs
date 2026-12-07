@@ -7,7 +7,7 @@ export const correctionRendererOutput = new URL('../public/paint/color-correctio
 export async function buildPaintCorrectionRenderer() {
   const result = await build({
     absWorkingDir: fileURLToPath(new URL('../', import.meta.url)),
-    entryPoints: ['src/paint/engine/color-correction-layer-render.ts'],
+    entryPoints: ['src/paint/engine/color-correction-renderer-entry.ts'],
     bundle: true,
     format: 'esm',
     platform: 'browser',
@@ -17,7 +17,7 @@ export async function buildPaintCorrectionRenderer() {
     metafile: true,
   });
   const code =
-    '// Generated from src/paint/engine/color-correction-layer-render.ts. Run pnpm paint:engine.\n' +
+    '// Generated from src/paint/engine/color-correction-renderer-entry.ts. Run pnpm paint:engine.\n' +
     result.outputFiles[0].text;
   const imports = Object.values(result.metafile.outputs).flatMap((output) => output.imports);
   return { code, inputs: Object.keys(result.metafile.inputs), imports };
