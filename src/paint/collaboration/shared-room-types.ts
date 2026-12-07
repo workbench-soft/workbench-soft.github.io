@@ -22,7 +22,7 @@ export type SharedRoomState = Readonly<{
   projectName?: string;
   error?: SharedRoomError | null;
   canReconnect?: boolean;
-  documentVersion?: 1 | 2;
+  documentVersion?: 1 | 2 | 3;
   epoch?: number;
   canCheckpoint?: boolean;
   canReplaceGeneration?: boolean;
@@ -46,6 +46,8 @@ export type SharedRecovery = Readonly<{
   id: string;
   projectName: string;
   pendingOperations: number;
+  documentVersion?: 3;
+  canRecover?: boolean;
   reason?: 'access' | 'network' | 'storage' | 'commit' | 'generation';
   epoch?: number;
   latestEpoch?: number;
