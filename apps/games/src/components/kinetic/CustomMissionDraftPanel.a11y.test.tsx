@@ -21,6 +21,9 @@ describe('Private mission draft controls', () => {
       /^\s*Export private draft\s*$/,
     );
     expect(document.querySelectorAll('input[type="number"]')).toHaveLength(2);
+    expect(document.querySelector('.campaign-actions > button:nth-of-type(3)')?.textContent).toMatch(
+      /^\s*Export player challenge file\s*$/,
+    );
   });
 
   it('is accessible', async () => {

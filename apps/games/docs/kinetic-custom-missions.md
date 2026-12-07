@@ -26,3 +26,12 @@ validation is not server verification, and a valid private draft may still be
 unsolved. Connections, additional objective types, a full player editor,
 server-side publication validation, immutable revisions, share permissions and
 community moderation remain future W12 work.
+
+**Export player challenge file** reruns local validation and, only if the reference
+solves a nontrivial starting scene, saves a separate versioned player-preview
+file. It contains the starting scene, delivery target, inventory, budget, title,
+description, engine version and tick limit. The private solution and optional
+hint are excluded by default. Review the title and description before sharing.
+Cancellation, invalid drafts and unsuccessful validation never export a player
+file. This preview format does not yet have a player import screen or server
+publication receipt; it is not a share link and does not award progress.
