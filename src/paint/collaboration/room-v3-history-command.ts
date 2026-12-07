@@ -22,7 +22,9 @@ export async function prepareRoomV3HistoryCorrection(options: {
   const { identity, assertCurrent, direction } = options;
   assertCurrent();
   const state = readRoomV3State(options.state, {
-    ...identity, epoch: options.state.epoch, revision: options.state.revision,
+    ...identity,
+    epoch: options.state.epoch,
+    revision: options.state.revision,
   });
   if (state.member.role === 'viewer') throw new SharedRoomFailure('access');
   const doc = new Y.Doc();
