@@ -23,9 +23,22 @@ function ScopeContent({ source, current, comparison, copy, labels, locale, fullS
     () => ({ settings: selected.settings, enabled: selected.enabled }),
     [selected.settings, selected.enabled],
   );
-  const [requested, setRequested] = useState<{ source: FullScopeSource; view: ScopeView }>();
+  const [requested, setRequested] = useState<{
+    source: FullScopeSource;
+    view: ScopeView;
+    draft: ScopeView;
+  }>();
   const available = fullScopeAvailable(fullScope);
-  const request = available && requested?.source === fullScope && requested.view === view ? requested : undefined;
+  const request =
+    available &&
+    requested?.source === fullScope &&
+    requested.view === view &&
+    requested.draft.settings === current.settings &&
+    requested.draft.enabled === current.enabled
+      ? requested
+      : undefined;
+  // Retire the intent as well as the result; restoring a capability cannot restart old work.
+  if (requested && !request) setRequested(undefined);
   return (
     <div style={{ display: 'grid', gap: 8, paddingTop: 8 }}>
       <p className="guide">{request ? labels.fullSource : labels.scopeSource}</p>
@@ -43,7 +56,7 @@ function ScopeContent({ source, current, comparison, copy, labels, locale, fullS
       {available && (
         <>
           <p className="guide">{labels.fullGuide}</p>
-          <button type="button" onClick={() => setRequested(request ? undefined : { source: fullScope, view })}>
+          <button type="button" onClick={() => setRequested(request ? undefined : { source: fullScope, view, draft: current })}>
             {request ? labels.fullBack : labels.fullMeasure}
           </button>
         </>
