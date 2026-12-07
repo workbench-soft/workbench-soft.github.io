@@ -15,7 +15,10 @@ export type Peer = {
   frameWindow?: FrameWindow;
 };
 
+const closedPeers = new WeakSet<WebSocket>();
+
 export function activePeer(ws: WebSocket): boolean {
+  if (closedPeers.has(ws)) return false;
   const peer = ws.deserializeAttachment() as Peer | null;
   return ws.readyState === 1 && !!peer && !peer.revoked;
 }
@@ -41,9 +44,12 @@ export function removeInactiveMembers(sockets: WebSocket[], members: Participant
 
 // Complete the reciprocal close on runtimes without automatic replies.
 export function finishPeerClose(ws: WebSocket) {
+  if (closedPeers.has(ws)) return false;
+  closedPeers.add(ws);
   try {
     ws.close();
   } catch {
     // Already closed or failed sockets still need room cleanup.
   }
+  return true;
 }

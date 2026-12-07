@@ -2,6 +2,7 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
+import { hasActivePlayers } from './machine-player-presence.ts';
 import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
 
 export function checkpointHooks(
@@ -36,7 +37,7 @@ export function checkpointHooks(
   }
 
   return {
-    hasPeers: () => peers.sockets().length > 0,
+    hasPeers: () => hasActivePlayers(peers),
     broadcast: (value) => peers.broadcast(value),
     changed: () => save(false),
     checkpoint: () => save(true),
