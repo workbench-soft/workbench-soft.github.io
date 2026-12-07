@@ -9,11 +9,7 @@ const reply = (status: number) => new Response(null, { status, headers: { 'Cache
 
 // Called under the room queue. The marker check must never enter the profile
 // mutation queue. A caller must not hold that queue while waiting on this room.
-export async function roomProfileErasure(
-  request: Request,
-  storage: RoomStorage,
-  status: CommunityProfileGuard,
-) {
+export async function roomProfileErasure(request: Request, storage: RoomStorage, status: CommunityProfileGuard) {
   if (request.url !== ROOM_PROFILE_ERASE || request.method !== 'POST') return reply(404);
   const body = await readPrivateBody(request);
   const { profileId } = body;
