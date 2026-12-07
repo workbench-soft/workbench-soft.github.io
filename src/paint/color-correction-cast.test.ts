@@ -7,8 +7,8 @@ type Cast = readonly [red: number, green: number, blue: number];
 const warm: Cast = [7, 0, -7];
 const cool: Cast = [-7, 0, 7];
 const neutral: Cast = [0, 0, 0];
-const green: Cast = [0, 9, 0];
-const magenta: Cast = [0, -9, 0];
+const green: Cast = [0, 12, 0];
+const magenta: Cast = [0, -12, 0];
 
 function scene(casts: readonly Cast[]) {
   const pixels = new Uint8ClampedArray(casts.length * 256 * 4);
