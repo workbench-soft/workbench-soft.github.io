@@ -1,6 +1,6 @@
+// Generated from src/paint/engine/inpaint-dialog-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { showInpaintPopover } from './inpaint-popover.js';
-
 export function createInpaintDialogPort(native, title) {
   let document = native?.ownerDocument;
   let view = null;

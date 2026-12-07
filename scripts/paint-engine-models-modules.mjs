@@ -57,4 +57,8 @@ export const modelsModules = [
   'upscale-settings',
   'upscale-model-view',
   'upscale-result-view',
+  'inpaint-dialog-port',
+  'inpaint-popover',
+  'upscale-dialog-port',
+  'upscale-actions',
 ];

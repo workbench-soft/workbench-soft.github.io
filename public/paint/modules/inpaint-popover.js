@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/inpaint-popover.ts. Do not edit directly.
 export function attachInpaintDrag(dialog, handle, anchor) {
   const place = (x, y) => {
     const box = dialog.getBoundingClientRect();
@@ -36,7 +37,6 @@ export function attachInpaintDrag(dialog, handle, anchor) {
     dialog.style.removeProperty('top');
   };
 }
-
 export function showInpaintPopover(dialog, handle, anchor) {
   dialog.classList.add('inpaint-floating');
   dialog.show();
