@@ -12,9 +12,10 @@ import type { V3CoordinatorSettings } from './room-v3-coordinator-types';
 export async function createV3RoomCoordinator(target: Document, settings: V3CoordinatorSettings, locks?: LockManager) {
   const abort = new AbortController();
   const api = createRoomV3Api({ origin: settings.origin, fetch: settings.fetch, signal: abort.signal });
-  const storage = settings.storage ?? await membershipStorage(() => openV3MembershipStorage());
+  const storage = settings.storage ?? (await membershipStorage(() => openV3MembershipStorage()));
   const state = createRoomControlsState();
-  let disposed = false, work: Promise<unknown> | null = null;
+  let disposed = false,
+    work: Promise<unknown> | null = null;
   const assertActive = () => {
     if (disposed) throw new SharedRoomFailure('operation');
   };
@@ -34,17 +35,21 @@ export async function createV3RoomCoordinator(target: Document, settings: V3Coor
     assertActive();
     if (work) return Promise.reject(new SharedRoomFailure('operation'));
     state.update({ busy: true, error: null, ...(mode ? { mode } : {}) });
-    const current = Promise.resolve().then(action).then((value) => {
-      if (!disposed) state.update(active.state());
-      return value;
-    }).catch((error) => {
-      if (!disposed) state.update({ ...active.state(), error: sharedRoomErrorCode(error) });
-      throw error;
-    }).finally(async () => {
-      await leases.releaseExcept(active.get()?.record.id);
-      work = null;
-      if (!disposed) state.update({ busy: false, mode: active.get() ? 'shared' : 'local' });
-    });
+    const current = Promise.resolve()
+      .then(action)
+      .then((value) => {
+        if (!disposed) state.update(active.state());
+        return value;
+      })
+      .catch((error) => {
+        if (!disposed) state.update({ ...active.state(), error: sharedRoomErrorCode(error) });
+        throw error;
+      })
+      .finally(async () => {
+        await leases.releaseExcept(active.get()?.record.id);
+        work = null;
+        if (!disposed) state.update({ busy: false, mode: active.get() ? 'shared' : 'local' });
+      });
     work = current;
     return current;
   }
