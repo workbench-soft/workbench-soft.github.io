@@ -15,10 +15,15 @@ export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[]
   if (!isBlueprint(design)) throw Error('Invalid or duplicate player part.');
   const used = new Map<Kind, number>();
   for (const part of placed) {
-    if (!/^player-[0-9]{1,12}$/.test(part.id) || hasMechanicalSettings(part) || !matchesMissionValue(part, copyPart(part)))
+    if (
+      !/^player-[0-9]{1,12}$/.test(part.id) ||
+      hasMechanicalSettings(part) ||
+      !matchesMissionValue(part, copyPart(part))
+    )
       throw Error('Invalid player part or locked part edit.');
     const count = (used.get(part.kind) ?? 0) + 1;
-    if (count > (challenge.level.inventory[part.kind] ?? 0)) throw Error('That part is not available in the inventory.');
+    if (count > (challenge.level.inventory[part.kind] ?? 0))
+      throw Error('That part is not available in the inventory.');
     used.set(part.kind, count);
   }
   return { parts: design.parts.map(copyPart), links: [] };

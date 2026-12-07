@@ -51,13 +51,17 @@ describe('Private mission draft import', () => {
     }),
     (draft: ReturnType<typeof fixture>) => ({ ...draft, solution: [{ ...draft.solution[0], id: 'solution-99' }] }),
   ])('rejects tampering or unsupported formats', (change) => {
-    expect(() => parsePrivateMission(JSON.stringify(change(fixture())))).toThrow('Invalid or unsupported private delivery mission.');
+    expect(() => parsePrivateMission(JSON.stringify(change(fixture())))).toThrow(
+      'Invalid or unsupported private delivery mission.',
+    );
   });
 
   it('rejects malformed JSON and excessive bytes before decoding', () => {
     expect(() => parsePrivateMission('{')).toThrow('Invalid private mission JSON.');
     expect(() => parsePrivateMission('é'.repeat(PRIVATE_MISSION_BYTES / 2 + 1))).toThrow('too large');
     expect(() => parsePrivateMission('null')).toThrow('Invalid or unsupported private delivery mission.');
-    expect(() => parsePrivateMission(JSON.stringify({ ...fixture(), level: null }))).toThrow('Invalid or unsupported private delivery mission.');
+    expect(() => parsePrivateMission(JSON.stringify({ ...fixture(), level: null }))).toThrow(
+      'Invalid or unsupported private delivery mission.',
+    );
   });
 });

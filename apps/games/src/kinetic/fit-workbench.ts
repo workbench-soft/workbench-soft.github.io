@@ -20,8 +20,7 @@ export function fitWorkbench(s: EditorState, selection = false, onlyIfNeeded = f
       const parts = [...s.current.values()];
       if (!parts.length || !sceneOutsideView(sceneBounds(parts, [], s.orbit ? s : undefined), s)) return;
     }
-    if (fit(s, selection))
-      updateFeedback('notice', 'Scene centered at minimum zoom. Pan to inspect distant parts.');
+    if (fit(s, selection)) updateFeedback('notice', 'Scene centered at minimum zoom. Pan to inspect distant parts.');
   };
   // A short landscape sheet changes the actual canvas width when it closes.
   if (closed) requestAnimationFrame(() => requestAnimationFrame(reframe));

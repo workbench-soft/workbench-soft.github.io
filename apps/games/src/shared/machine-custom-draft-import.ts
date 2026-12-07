@@ -33,7 +33,9 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     typeof level.hint !== 'string'
   )
     invalid();
-  const parts = captured.parts.map(copyPart).toSorted((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
+  const parts = captured.parts
+    .map(copyPart)
+    .toSorted((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
   if (parts.some((part, i) => part.id !== 'challenge-' + i && part.id !== 'solution-' + i)) invalid();
   const design: Blueprint = { parts, links: [] };
   const options: CustomDraftOptions = {

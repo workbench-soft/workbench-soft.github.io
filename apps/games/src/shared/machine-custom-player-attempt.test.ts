@@ -46,9 +46,13 @@ describe('Local custom mission player', () => {
     const input = fixture();
     const beam = part('player-0', 'beam', 480, 300);
     expect(playerDesign(input, [beam]).parts).toEqual([...input.level.parts, beam]);
-    expect(() => playerDesign(input, [beam, part('player-1', 'beam', 480, 300)])).toThrow('The part budget is exhausted.');
+    expect(() => playerDesign(input, [beam, part('player-1', 'beam', 480, 300)])).toThrow(
+      'The part budget is exhausted.',
+    );
     expect(() => playerDesign(input, [part('player-0', 'ball', 480, 300)])).toThrow('That part is not available');
-    expect(() => playerDesign(input, [part('challenge-0', 'beam', 480, 300)])).toThrow('Invalid or duplicate player part.');
+    expect(() => playerDesign(input, [part('challenge-0', 'beam', 480, 300)])).toThrow(
+      'Invalid or duplicate player part.',
+    );
     expect(() => playerDesign(input, [part('challenge-1', 'beam', 480, 300)])).toThrow('Invalid player part');
     expect(input.level.parts).toEqual([part('challenge-0', 'ball', 480, 100)]);
   });

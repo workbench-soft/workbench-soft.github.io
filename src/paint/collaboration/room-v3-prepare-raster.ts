@@ -33,7 +33,8 @@ export function prepareRoomV3Raster(options: {
   if (state.revision !== input.revision) throw new SharedRoomFailure('conflict');
   const authority = { memberId: state.member.id, role: state.member.role, revision: state.revision };
   const base = decodeRoomBytes(state.update, limits.documentBytes);
-  const before = new Y.Doc(), candidate = new Y.Doc();
+  const before = new Y.Doc(),
+    candidate = new Y.Doc();
   try {
     Y.applyUpdate(before, base);
     Y.applyUpdate(candidate, base);

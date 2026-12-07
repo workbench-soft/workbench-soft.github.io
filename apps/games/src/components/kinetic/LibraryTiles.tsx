@@ -13,7 +13,16 @@ type Props = {
   onFavorite: (kind: Kind) => void;
 };
 
-export function LibraryTiles({ rows, visibleKinds, compact, selected, favorites, canEdit, onSelect, onFavorite }: Props) {
+export function LibraryTiles({
+  rows,
+  visibleKinds,
+  compact,
+  selected,
+  favorites,
+  canEdit,
+  onSelect,
+  onFavorite,
+}: Props) {
   return (
     <div class={compact ? 'parts mission-parts' : 'parts'}>
       {rows.map((row) => (

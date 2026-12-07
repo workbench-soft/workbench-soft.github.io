@@ -32,6 +32,5 @@ export function requireV3RasterAppend(
   }
   const prior = orderedItems(before.getArray(documentV2Roots.raster));
   const incoming = orderedItems(candidate.getArray(documentV2Roots.raster));
-  if ([...prior].some(([id, op]) => incoming.get(id)?.identity !== op.identity))
-    fail(409, 'raster-history-replaced');
+  if ([...prior].some(([id, op]) => incoming.get(id)?.identity !== op.identity)) fail(409, 'raster-history-replaced');
 }
