@@ -26,6 +26,8 @@ export function requireV3Membership(record: V3Membership, origin: string) {
       record.epoch !== 1 || !Number.isSafeInteger(record.revision) || record.revision < 0 ||
       typeof record.initialized !== 'boolean' || (record.initialized && !record.member) ||
       (record.invitation && !/^[a-f0-9]{64}$/.test(record.invitation)) ||
+      (record.invitationKey !== undefined && !/^[a-f0-9]{64}$/.test(record.invitationKey)) ||
+      (record.invitation && !record.invitationKey) ||
       (record.invitation && record.initialization) ||
       (record.initialization && (!roomUuid.test(record.initialization.id) ||
         !roomUuid.test(record.initialization.author) ||
