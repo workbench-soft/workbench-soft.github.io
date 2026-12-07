@@ -84,3 +84,10 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - **Why** Header invitations, campaign backups, and tutorial Show actions must remain reachable when a parent inspector disclosure is closed.
 - **Changes** Open containing native disclosures before scrolling to and focusing the requested inspector control. Open only its ancestor chain, not unrelated groups.
 - **Checks** Start with Project & recovery closed and verify the header and campaign shortcuts open the group and the intended nested disclosure, with focus on its summary. Preserve lesson target navigation.
+
+### 2026-12-07 Make connections discoverable on the workbench
+
+- **Why** The canvas connection tool lives beneath the entire parts catalogue; new builders cannot discover it while working on the scene.
+- **Changes** Offer a direct Connect action beside Parts and Inspector whenever two or more parts exist. It shares the placement action's rail space, so placing a part never competes with starting a connection. Use the existing two-endpoint canvas tool, with a clear Cancel action and visible instruction to select two parts or use the precise inspector controls. Cancel works even if editing becomes unavailable. Preserve the existing library and inspector entry points and connection validation.
+- **Safety** Use the current port edit guard, save state and connector allowances before starting. No extra per-frame work or shared state mutations when toggling the tool. Existing connection commands remain authoritative.
+- **Checks** Verify disabled, placement, active and cancelled states; native mouse and touch connection between real parts, exact authoritative link and undo; 320-pixel rail fit and accessible controls.
