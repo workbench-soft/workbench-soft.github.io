@@ -4,13 +4,18 @@ import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts'
 import { validProfileId } from './machine-profile-credential.ts';
 
 export const COMMUNITY_INDEX = 'community-mission-review-v1';
-import { COMMUNITY_LIMIT, isReportReason, type ReportReason } from '../src/shared/machine-community-rules.ts';
-export { COMMUNITY_LIMIT, isReportReason };
-export type { ReportReason };
-export const COMMUNITY_OWNER_LIMIT = 8;
+import {
+  COMMUNITY_LIMIT,
+  COMMUNITY_OWNER_LIMIT,
+  isReportReason,
+  isCommunityState,
+  type ReportReason,
+  type CommunityState,
+} from '../src/shared/machine-community-rules.ts';
+export { COMMUNITY_LIMIT, COMMUNITY_OWNER_LIMIT, isReportReason };
+export type { ReportReason, CommunityState };
 export const COMMUNITY_REPORT_LIMIT = 16;
 export const communityRevisionKey = (id: string) => 'community-mission:' + id;
-export type CommunityState = 'pending' | 'approved' | 'flagged' | 'rejected' | 'withdrawn';
 export type CommunityReport = { reporterHash: string; reason: ReportReason };
 export type CommunityRecord = {
   ownerId: string;
@@ -18,10 +23,6 @@ export type CommunityRecord = {
   state: CommunityState;
   reports: CommunityReport[];
 };
-
-function isState(value: unknown): value is CommunityState {
-  return value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn';
-}
 
 function decodeReport(value: unknown): CommunityReport {
   if (!isMissionRecord(value) || !isCustomRevisionId(value.reporterHash) || !isReportReason(value.reason))
@@ -36,7 +37,7 @@ function decodeRecord(value: unknown): CommunityRecord {
     !isMissionRecord(value) ||
     typeof value.ownerId !== 'string' ||
     !validProfileId(value.ownerId) ||
-    !isState(value.state) ||
+    !isCommunityState(value.state) ||
     !Array.isArray(value.reports) ||
     value.reports.length > COMMUNITY_REPORT_LIMIT
   )

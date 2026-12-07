@@ -19,7 +19,12 @@ distinguish it from full-resolution measurement.
 The gray picker samples an editable target around an explicit coordinate
 (default radius two pixels), rejects clipped or transparent centers, refuses
 strong chroma, and solves the existing relative temperature/tint gain equations
-on the mean linear RGB after basic tonal correction. It returns ordinary
+on the mean linear RGB after basic tonal correction. The selected center must
+itself pass coverage, raw-channel, corrected luminance/clipping and chroma
+admission; valid surrounding pixels cannot hide an invalid click. Neighbors
+use the same admission and contribute only if individually usable and
+near-neutral (maximum/minimum linear RGB ratio at most 1.8). This keeps
+colorful adjacent objects from biasing a gray sample. It returns ordinary
 bounded slider values without mutating the recipe. The picker intentionally
 does not infer camera Kelvin or undo advanced color-grading intent.
 

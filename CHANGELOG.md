@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: use identical bounded physics scheduling in shared and local
+  practice, preserving the 15 Hz editor refresh and exact timeout parity.
+
 - Kinetic: add server scheduling headroom for 2× simulation speed while keeping
   the fixed physics step, bounded catch-up and 15 Hz publication cadence.
 
@@ -51,6 +54,9 @@
   two-part guidance and cancellation on desktop and touch.
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
+
+- **Paint color correction:** reject invalid white-balance picker centers
+  even beside neutral pixels, and exclude colorful or clipped neighbors.
 
 - **Paint color correction:** enforce Auto-specific ranges and quantization
   in Worker replies and report only corrections consistent with unlocked controls.

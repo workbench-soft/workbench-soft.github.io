@@ -25,7 +25,7 @@ export async function persistLocalSimulation(context: LocalSimulationContext) {
   }
 }
 
-export function advanceLocalSimulation(context: LocalSimulationContext, now = performance.now()) {
+export function advanceLocalSimulation(context: LocalSimulationContext, now = performance.now(), publish = true) {
   const run = context.run;
   if (!run || context.busy || context.unavailable || run.phase !== 'running') return;
   const elapsed = now - context.previous;
@@ -37,7 +37,7 @@ export function advanceLocalSimulation(context: LocalSimulationContext, now = pe
   if (run.overloaded) updateFeedback('notice', SLOW_RUN_NOTICE);
   if (run.phase !== 'running') void persistLocalSimulation(context);
   else {
-    context.show();
+    if (publish) context.show();
     if (now - context.saved >= 4000) void persistLocalSimulation(context);
   }
 }

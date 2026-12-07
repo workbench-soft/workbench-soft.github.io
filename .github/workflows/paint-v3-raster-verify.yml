@@ -1,0 +1,75 @@
+name: Paint V3 gesture artifact preparation
+on:
+  push:
+    branches: [paint/v3-raster-editor-gestures]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Format changed sources and regenerate pinned editor
+        run: |
+          git diff --name-only --diff-filter=ACM 54cc085248aead841b96c5c4b2dfdfbf241c798d HEAD -- src/paint scripts docs | while read -r file; do
+            case "$file" in
+              *.ts|*.mjs|*.md) mise x -- pnpm exec oxfmt "$file" ;;
+            esac
+          done
+          mise x -- pnpm paint:engine
+      - name: Export exact generated and formatted blob bytes
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { gzipSync } from 'node:zlib';
+          const names = execFileSync('git', ['diff', '--name-only', '-z']).toString().split('\0').filter(Boolean);
+          for (const path of names) {
+            if (!/^(src\/paint\/|scripts\/paint-|docs\/paint-|public\/paint\/)/.test(path)) continue;
+            const data = readFileSync(path);
+            const sha = createHash('sha1').update('blob ' + data.length + '\0').update(data).digest('hex');
+            const encoded = data.toString('base64');
+            const chunks = encoded.match(/.{1,12000}/g) ?? [''];
+            console.log('WBSBLOB ' + JSON.stringify({path, sha, chunks: chunks.length, bytes: data.length, gzip: gzipSync(data).length}));
+            chunks.forEach((chunk, index) => console.log('WBSCHUNK ' + index + ' ' + chunk));
+            console.log('WBSEND');
+          }
+          NODE
+      - name: Verify exact editor bundle budget and strict contracts
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts src/paint/shared-v3-editor-bundle.test.ts src/paint/module-boundaries.test.ts src/paint/collaboration/room-v3-editor-raster.test.ts src/paint/collaboration/room-v3-session-raster-offline.test.ts src/paint/collaboration/room-v3-session-raster.test.ts src/paint/collaboration/room-v3-session-combined-history.test.ts
+      - name: Check changed code lint
+        run: |
+          git diff --name-only --diff-filter=ACM 54cc085248aead841b96c5c4b2dfdfbf241c798d HEAD -- src/paint scripts | grep -E '\.(ts|mjs)$' | xargs mise x -- pnpm exec oxlint --deny-warnings
+      - uses: ./.github/actions/astro-assets
+      - name: Install pinned browser tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Verify real Chromium V3 raster gestures
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+        run: |
+          node --input-type=module <<'NODE'
+          import { createRequire } from 'node:module';
+          import { join } from 'node:path';
+          import { startPaintServer } from './scripts/paint-browser-server.mjs';
+          import { verifyV3Editor } from './scripts/paint-browser-v3-editor.mjs';
+          const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
+          const { chromium } = require('playwright');
+          const { server, url } = await startPaintServer();
+          const browser = await chromium.launch({headless: true});
+          try {
+            await verifyV3Editor(browser, url, require.resolve('axe-core/axe.min.js'));
+          } finally {
+            await browser.close();
+            await new Promise(resolve => server.close(resolve));
+          }
+          NODE

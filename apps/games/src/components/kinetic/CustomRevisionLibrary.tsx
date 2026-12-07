@@ -1,5 +1,6 @@
 import type { CustomRevisionClient } from '../../kinetic/custom-revision-client.ts';
 import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
+import { CommunityPublicationControls } from './CommunityPublicationControls.tsx';
 import { CustomShareControls } from './CustomShareControls.tsx';
 import { useCustomRevisionLibrary } from './use-custom-revision-library.ts';
 
@@ -45,6 +46,12 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
             fixedRevision
             disabled={busy}
             client={shareClient}
+          />
+          <CommunityPublicationControls
+            key={'community-' + current.revisionId}
+            profileId={profileId}
+            revision={current}
+            disabled={busy}
           />
         </section>
       )}
