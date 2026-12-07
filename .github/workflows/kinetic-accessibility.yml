@@ -96,4 +96,4 @@ jobs:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Check Kinetic DOM suite inventory and run tests
-        run: mise x -- pnpm a11y:test
+        run: mise x -- pnpm a11y:focused
