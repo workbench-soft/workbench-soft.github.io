@@ -45,7 +45,7 @@ export function createV3CoordinatorActive(context: V3MembershipContext & {
       const connection = await connectRoomV3Editor({
         ...context.settings, target: context.target,
         credential: { room: record.room, token: record.token }, memberId: record.member.id,
-        epoch: record.epoch, consent: true, assertActive: context.assertActive,
+        epoch: record.epoch, minimumRevision: record.revision, consent: true, assertActive: context.assertActive,
         changed: context.changed, onError: context.changed, onLeave,
       });
       try {
