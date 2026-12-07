@@ -21,7 +21,11 @@ export function createRejectedDraftActions(
         throw new SharedRoomFailure('conflict');
       const { draft } = admitRoomV3Command(entry.draft, identity).value;
       const checkpoint = await tx.objectStore('checkpoint').get(key);
-      if (!checkpoint || checkpoint.epoch !== draft.commit.epoch || checkpoint.revision <= draft.commit.expectedRevision)
+      if (
+        !checkpoint ||
+        checkpoint.epoch !== draft.commit.epoch ||
+        checkpoint.revision <= draft.commit.expectedRevision
+      )
         throw new SharedRoomFailure('conflict');
       readRoomV3State(
         checkpoint,

@@ -1,6 +1,14 @@
 import type { SharedRole } from './editor-port';
 
-export type EditorStatusError = 'connection' | 'storage' | 'access' | 'conflict' | 'projection' | 'commit' | 'rejected-draft' | 'rejected-copy';
+export type EditorStatusError =
+  | 'connection'
+  | 'storage'
+  | 'access'
+  | 'conflict'
+  | 'projection'
+  | 'commit'
+  | 'rejected-draft'
+  | 'rejected-copy';
 export type EditorStatusSnapshot = Readonly<{
   projectName: string;
   role: SharedRole;
