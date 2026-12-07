@@ -4,17 +4,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import { guestProfileFixture, profile, room } from './guest-profile-test-fixture.ts';
 
-const { api, onProfile } = guestProfileFixture();
+const { api, onProfile, state } = guestProfileFixture();
 afterEach(() => render(null, document.body));
 
 describe('Viewer profile sign-out confirmation', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
-    api.read.mockResolvedValue({ kind: 'active', profile });
+    state.current = { kind: 'active', profile };
     render(<GuestProfilePanel room={room} eligible={false} client={api} onProfile={onProfile} />, document.body);
     document.querySelector('details')!.open = true;
     await vi.waitFor(() => {
-      if (document.querySelector('details > button:first-of-type')?.textContent?.trim() !== 'Link or check this workshop') {
+      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Link or check this workshop') {
         throw new Error('Profile controls have not loaded');
       }
     });
@@ -27,7 +27,7 @@ describe('Viewer profile sign-out confirmation', () => {
 
   it('prevents viewer linking and requires confirmation before signing out', () => {
     expect(document.querySelector<HTMLButtonElement>('details > button:first-of-type')?.disabled).toBe(true);
-    expect(document.querySelector('[aria-label="Confirm profile access change"] button')?.textContent?.trim()).toBe(
+    expect(document.querySelector('[aria-label="Confirm profile access change"] button')?.textContent).toBe(
       'Confirm sign out',
     );
     expect(document.body.textContent).toContain('last authorized device');
@@ -43,11 +43,11 @@ describe('Viewer profile sign-out confirmation', () => {
 describe('Viewer profile sign-out cancellation', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
-    api.read.mockResolvedValue({ kind: 'active', profile });
+    state.current = { kind: 'active', profile };
     render(<GuestProfilePanel room={room} eligible={false} client={api} onProfile={onProfile} />, document.body);
     document.querySelector('details')!.open = true;
     await vi.waitFor(() => {
-      if (document.querySelector('details > button:first-of-type')?.textContent?.trim() !== 'Link or check this workshop') {
+      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Link or check this workshop') {
         throw new Error('Profile controls have not loaded');
       }
     });
