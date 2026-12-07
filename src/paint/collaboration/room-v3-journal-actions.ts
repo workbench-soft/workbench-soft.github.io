@@ -12,41 +12,45 @@ export function createCorrectionJournalActions(
   identity: RoomV3DraftIdentity,
 ) {
   async function complete(id: string, supplied?: { epoch: number; revision: number }) {
-      const tx = database.transaction(['pending', 'history', 'checkpoint'], 'readwrite');
-      const pending = tx.objectStore('pending');
-      const store = tx.objectStore('history');
-      try {
-        const entry = await pending.get(key);
-        const saved = supplied ?? await tx.objectStore('checkpoint').get(key);
-        if (!saved || !entry) throw new SharedRoomFailure('storage');
-        const confirmed = supplied ?? readRoomV3State(saved, {
-          ...identity, epoch: entry.draft.commit.epoch, revision: 0,
+    const tx = database.transaction(['pending', 'history', 'checkpoint'], 'readwrite');
+    const pending = tx.objectStore('pending');
+    const store = tx.objectStore('history');
+    try {
+      const entry = await pending.get(key);
+      const saved = supplied ?? (await tx.objectStore('checkpoint').get(key));
+      if (!saved || !entry) throw new SharedRoomFailure('storage');
+      const confirmed =
+        supplied ??
+        readRoomV3State(saved, {
+          ...identity,
+          epoch: entry.draft.commit.epoch,
+          revision: 0,
         });
-        if (
-          !entry?.receipt ||
-          entry.receipt.id !== id ||
-          entry.receipt.id !== entry.draft.commit.id ||
-          entry.receipt.epoch !== entry.draft.commit.epoch ||
-          entry.receipt.revision !== entry.draft.commit.expectedRevision + 1 ||
-          confirmed.epoch !== entry.receipt.epoch ||
-          confirmed.revision < entry.receipt.revision ||
-          !Number.isSafeInteger(confirmed.revision)
-        )
-          throw new SharedRoomFailure('operation');
-        const admission = admitRoomV3Draft(entry.draft, identity);
-        const history = advanceCorrectionHistory(await store.get(key), admission, entry.mode ?? 'edit');
-        await store.put(history, key);
-        await pending.delete(key);
-        await tx.done;
-      } catch (error) {
-        // Abort both writes if either fails. A receipt can be retried without
-        // advancing the same local history step twice.
-        try {
-          tx.abort();
-        } catch {}
-        await tx.done.catch(() => {});
-        throw error;
-      }
+      if (
+        !entry?.receipt ||
+        entry.receipt.id !== id ||
+        entry.receipt.id !== entry.draft.commit.id ||
+        entry.receipt.epoch !== entry.draft.commit.epoch ||
+        entry.receipt.revision !== entry.draft.commit.expectedRevision + 1 ||
+        confirmed.epoch !== entry.receipt.epoch ||
+        confirmed.revision < entry.receipt.revision ||
+        !Number.isSafeInteger(confirmed.revision)
+      )
+        throw new SharedRoomFailure('operation');
+      const admission = admitRoomV3Draft(entry.draft, identity);
+      const history = advanceCorrectionHistory(await store.get(key), admission, entry.mode ?? 'edit');
+      await store.put(history, key);
+      await pending.delete(key);
+      await tx.done;
+    } catch (error) {
+      // Abort both writes if either fails. A receipt can be retried without
+      // advancing the same local history step twice.
+      try {
+        tx.abort();
+      } catch {}
+      await tx.done.catch(() => {});
+      throw error;
+    }
   }
   return {
     history: () => database.get('history', key),
