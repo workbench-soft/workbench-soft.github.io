@@ -22,12 +22,12 @@ export function createCorrectionCheckpoints(
       try {
         const previous = await tx.store.get(key);
         if (
-          previous && (
-            previous.epoch !== snapshot.epoch ||
+          previous &&
+          (previous.epoch !== snapshot.epoch ||
             previous.revision > snapshot.revision ||
-            (previous.revision === snapshot.revision && previous.update !== snapshot.update)
-          )
-        ) throw new SharedRoomFailure('conflict');
+            (previous.revision === snapshot.revision && previous.update !== snapshot.update))
+        )
+          throw new SharedRoomFailure('conflict');
         await tx.store.put(snapshot, key);
         await tx.done;
       } catch (error) {
