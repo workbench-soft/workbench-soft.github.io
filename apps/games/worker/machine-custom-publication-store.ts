@@ -1,5 +1,6 @@
 import { RoomQueue } from './machine-room-queue.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import { PROFILE_ERASURE_KEY, profileErased } from './machine-profile-erasure-marker.ts';
 import { verifyCustomPublication } from './machine-custom-publication-verify.ts';
 import {
   CUSTOM_REVISION_INDEX,
@@ -24,7 +25,8 @@ export class CustomPublicationStore {
     return this.queue.run(async () => {
       if (!isRevisionId(id)) throw Error('Invalid custom revision ID.');
       const key = revisionKey(id);
-      const records = await this.storage.get([CUSTOM_REVISION_INDEX, key]);
+      const records = await this.storage.get([CUSTOM_REVISION_INDEX, key, PROFILE_ERASURE_KEY]);
+      if (records.has(PROFILE_ERASURE_KEY)) return;
       const ids = decodeRevisionIndex(records.get(CUSTOM_REVISION_INDEX));
       if (!ids.includes(id)) return undefined;
       return decodeCustomRevision(records.get(key), id);
@@ -33,12 +35,14 @@ export class CustomPublicationStore {
 
   list() {
     return this.queue.run(async () => {
-      const ids = decodeRevisionIndex((await this.storage.get([CUSTOM_REVISION_INDEX])).get(CUSTOM_REVISION_INDEX));
+      const records = await this.storage.get([CUSTOM_REVISION_INDEX, PROFILE_ERASURE_KEY]);
+      if (records.has(PROFILE_ERASURE_KEY)) return [];
+      const ids = decodeRevisionIndex(records.get(CUSTOM_REVISION_INDEX));
       if (!ids.length) return [];
-      const records = await this.storage.get(ids.map(revisionKey));
+      const revisions = await this.storage.get(ids.map(revisionKey));
       return Promise.all(
         ids.toReversed().map(async (revisionId) => {
-          const { challenge } = await decodeCustomRevision(records.get(revisionKey(revisionId)), revisionId);
+          const { challenge } = await decodeCustomRevision(revisions.get(revisionKey(revisionId)), revisionId);
           const { title, description, budget } = challenge.level;
           return { revisionId, title, description, budget };
         }),
@@ -50,6 +54,7 @@ export class CustomPublicationStore {
     if (this.verifying) throw Error('Custom mission verification is busy.');
     this.verifying = true;
     try {
+      if (await profileErased(this.storage)) throw Error('Profile erased.');
       const verified = await verifyCustomPublication(input, signal);
       if (verified.kind !== 'verified') return verified;
       return await this.queue.run(async () => {
@@ -58,7 +63,8 @@ export class CustomPublicationStore {
         const id = revision.revisionId;
         const key = revisionKey(id);
         const privateKey = referenceKey(id);
-        const records = await this.storage.get([CUSTOM_REVISION_INDEX, key, privateKey]);
+        const records = await this.storage.get([CUSTOM_REVISION_INDEX, key, privateKey, PROFILE_ERASURE_KEY]);
+        if (records.has(PROFILE_ERASURE_KEY)) throw Error('Profile erased.');
         const ids = decodeRevisionIndex(records.get(CUSTOM_REVISION_INDEX));
         if (ids.includes(id)) {
           const existing = await decodeCustomRevision(records.get(key), id);
