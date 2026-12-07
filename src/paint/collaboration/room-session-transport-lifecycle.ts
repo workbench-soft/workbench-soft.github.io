@@ -15,6 +15,7 @@ export function createRoomTransportLifecycle(
   const disconnect = () => {
     runtime.epoch++;
     runtime.synced = false;
+    runtime.connecting = undefined;
     runtime.flight = null;
     runtime.preparation?.abort();
     runtime.preparation = undefined;
