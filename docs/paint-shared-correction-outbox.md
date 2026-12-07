@@ -36,3 +36,10 @@ receipt behavior were separately verified in the v3 service suite. These
 are not live editor or multi-device acceptance tests. Production v3
 reservations remain disabled until those integration and generation gates,
 including author-local history, are completed.
+
+## Verification checkpoint
+
+[Branch CI 47784319105](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47784319105)
+passed 48 tests across 15 suites, Astro type checking, changed-file lint
+and formatting, and the 100-line source limit. All changed source and test
+modules are at most 79 lines. The temporary workflow was removed before merge.
