@@ -40,8 +40,7 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
         setMessage('Player link ready. Any previous link for this revision is now invalid.');
       }
     } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? error.message : 'Unable to update access.');
+      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Unable to update access.');
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

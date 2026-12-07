@@ -45,24 +45,37 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
       }
     }
   }
-  if (session)
-    return <CustomPlayerPanel challenge={session} onClose={() => setSession(undefined)} />;
+  if (session) return <CustomPlayerPanel challenge={session} onClose={() => setSession(undefined)} />;
   return (
     <section aria-label="Open shared player mission">
       <p>Open a verified custom mission without an account. Your attempt remains local to this device.</p>
-      <form onSubmit={(event) => {
-        event.preventDefault();
-        void open();
-      }}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void open();
+        }}
+      >
         <label>
           Player access link or code
-          <input ref={field} type="password" autoComplete="off" value={input} disabled={busy}
-            onInput={(event) => setInput(event.currentTarget.value)} required />
+          <input
+            ref={field}
+            type="password"
+            autoComplete="off"
+            value={input}
+            disabled={busy}
+            onInput={(event) => setInput(event.currentTarget.value)}
+            required
+          />
         </label>
-        <button type="submit" disabled={busy || !input.trim()}>Open player mission</button>
+        <button type="submit" disabled={busy || !input.trim()}>
+          Open player mission
+        </button>
       </form>
       <output aria-live="polite">{message}</output>
-      <p>If a link was opened here, its secret has been removed from the address bar. Keep the original link to reopen it.</p>
+      <p>
+        If a link was opened here, its secret has been removed from the address bar. Keep the original link to reopen
+        it.
+      </p>
     </section>
   );
 }
