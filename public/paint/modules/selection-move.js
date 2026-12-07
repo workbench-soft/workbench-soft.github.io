@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/selection-move.ts. Do not edit directly.
 import { solveInpaint } from './inpaint-solve.js';
 import { fillHarmonic } from './inpaint-harmonic.js';
 import { uniformRepair } from './inpaint-uniform.js';
@@ -5,7 +6,6 @@ import { blendMaskedPixel } from './pixel-blending.js';
 
 const smooth = { uniformRepair, fillHarmonic };
 
-// A bounded repair is fast even on large documents. Only masked source pixels change.
 export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, y: 0 }) {
   const pad = 16;
   const x = Math.max(0, bounds.x - pad);
@@ -41,8 +41,6 @@ export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, 
   return pc.getImageData(0, 0, bounds.w, bounds.h);
 }
 
-// Preserve holes in the mask and discard near-identical opaque background pixels
-// inside a smart mask, using the estimated surrounding background as evidence.
 export function separateObjectPixels(original, coverage, repaired, refine = false) {
   const object = new Uint8ClampedArray(original.length);
   const background = new Uint8ClampedArray(original);

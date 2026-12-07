@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/inpaint.ts. Do not edit directly.
 import { textureRepair } from './inpaint-donor.js';
 import { fillHarmonic } from './inpaint-harmonic.js';
 import { uniformRepair } from './inpaint-uniform.js';

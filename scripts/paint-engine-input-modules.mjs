@@ -6,6 +6,7 @@ export const inputModules = [
   'transform-geometry',
   'transform-snap',
   'equal-gap',
+  'smart-snap',
   'selection-mask',
   'transform-region',
   'selection-resize',
