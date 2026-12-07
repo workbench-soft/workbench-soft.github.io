@@ -39,7 +39,10 @@
     "interfaces": ["图片和 2 段已批准的视频通过 CDN 从 Cloudflare R2 加载。", "GitHub 托管已签名的 Android APK。"],
     "reliability": ["AsyncStorage 在设备上保存步骤勾选记录。", "其余 33 个场景使用图片，视频等待批准。"],
     "security": ["指南无需账号，进度保存在设备上。", "GitHub 托管已签名的 Android APK。"],
-    "performance": ["图片和 2 段已批准的视频通过 CDN 从 Cloudflare R2 加载。", "只有当前步骤通过 expo-video 播放视频。"],
+    "performance": [
+      "图片和 2 段已批准的视频通过 CDN 从 Cloudflare R2 加载。",
+      "只有当前步骤通过 expo-video 播放视频。"
+    ],
     "operations": ["GitHub 托管已签名的 Android APK。", "APK 发布前须通过检查和模拟器启动验证。"],
     "tradeoffs": ["Expo 在 Android、iOS 和网页端共享界面。", "其余 33 个场景使用图片，视频等待批准。"]
   },

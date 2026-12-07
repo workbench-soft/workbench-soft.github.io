@@ -42,10 +42,13 @@ export class RunFlight {
       s = this.snapshot;
     if (!r || !s || s.rev < r.rev || s.view.controlRev < r.controlRev) return false;
     if (r.t === 'run-reject' || s.view.controlRev > r.controlRev) return true;
-    if (this.pending?.command.t === 'transport-command')
-      return (
-        s.view.phase === 'edit' && !!s.pose && s.pose.controlRev === r.controlRev && !s.pose.runId && s.pose.tick === 0
-      );
+    if (this.pending?.command.t === 'transport-command') {
+      const op = this.pending.command.op.t;
+      const pose = s.pose;
+      if (!pose || pose.controlRev !== r.controlRev || pose.runId !== r.runId || pose.tick < r.tick) return false;
+      if (op === 'reset' || op === 'level') return s.view.phase === 'edit' && pose.tick === 0;
+      return op === 'play' ? s.view.phase !== 'edit' : s.view.phase === 'paused' || s.view.phase === 'timeout';
+    }
     if (this.pending?.command.op.t !== 'step') return true;
     return !!s.pose && s.pose.runId === r.runId && s.pose.controlRev === r.controlRev && s.pose.tick >= r.tick;
   }

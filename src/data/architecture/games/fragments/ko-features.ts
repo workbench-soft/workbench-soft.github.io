@@ -18,8 +18,7 @@ const features: Arch['features'] = {
   Ads: 'AdSense가 사이트 페이지에 배너를 둡니다. 앱에서는 Capacitor용 AdMob 플러그인이 법이 요구하는 곳에서 동의 양식 뒤에 배너를 보여 줍니다.',
   'Android and iOS apps':
     'Capacitor가 빌드한 페이지를 네이티브 앱에 담고 앱은 로컬 파일에서 페이지를 불러옵니다. 앱은 게임 Worker로 연결을 엽니다.',
-  'Party look':
-    '공유 CSS가 밤의 빛과 밝은 파스텔과 게임마다 색을 정합니다. 동작 줄이기 설정에서는 움직임이 멈춥니다.',
+  'Party look': '공유 CSS가 밤의 빛과 밝은 파스텔과 게임마다 색을 정합니다. 동작 줄이기 설정에서는 움직임이 멈춥니다.',
   'Kinetic first-run choices':
     '시작 선택은 연습, 캠페인 또는 비공개 편집 작업실을 엽니다. 직접 링크는 선택을 건너뛰며 새 작업실 생성 실패 시 이전 설계를 유지합니다.',
   'Kinetic sound mixer':

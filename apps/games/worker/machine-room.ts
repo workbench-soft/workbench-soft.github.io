@@ -77,7 +77,14 @@ export class MachineRoom extends DurableObject<Env> {
 
   async webSocketClose(ws: WebSocket): Promise<void> {
     this.inspection.remove(ws);
-    await closeRoomPeer(this.session, this.peers, this.queue, ws, () => this.sendState(), () => this.saveFailed());
+    await closeRoomPeer(
+      this.session,
+      this.peers,
+      this.queue,
+      ws,
+      () => this.sendState(),
+      () => this.saveFailed(),
+    );
   }
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);

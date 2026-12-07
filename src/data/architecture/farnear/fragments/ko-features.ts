@@ -46,8 +46,7 @@ const features: Arch['features'] = {
     '연결마다 처음부터 빈 영상 자리를 두어서 화면 공유에 새 제안이 필요 없습니다. 보드는 그 위에 그립니다.',
   'Take a photo':
     'modern-screenshot이 보이는 통화를 영상과 보드까지 PNG로 담습니다. Android 앱은 다운로드에 저장하고, 서버로는 보내지 않습니다.',
-  'Your name':
-    '이름은 브라우저에 남고 봉인된 인사 메시지로 다른 사람에게 갑니다. 바꾼 이름은 다음 통화부터 보입니다.',
+  'Your name': '이름은 브라우저에 남고 봉인된 인사 메시지로 다른 사람에게 갑니다. 바꾼 이름은 다음 통화부터 보입니다.',
   'Video background':
     'MediaPipe가 기기에서 사람을 찾고, 캔버스가 흐림이나 그림 위에 그립니다. 그 캔버스 트랙이 나가기 전에 카메라를 대신합니다.',
   'Call transcript and summary':

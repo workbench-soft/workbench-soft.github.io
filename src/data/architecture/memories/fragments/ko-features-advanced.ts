@@ -8,8 +8,7 @@ const advanced: Arch['features'] = {
   Archive: '월 목록은 트리거가 유지하는 날짜별 사진 수를 읽습니다. 누르면 그 달의 파일을 촬영 시각으로 조회합니다.',
   'Trip list and places map':
     '여행 목록은 날짜별 집계에서 해외여행과 국내 자동차 여행을 모읍니다. WebView의 Leaflet이 작은 칸별 사진 수로 지도를 그립니다.',
-  People:
-    'NAS의 Rust 엔진이 YuNet과 SFace로 얼굴을 묶습니다. 휴대폰이 결과를 받아 이름과 합치기를 NAS에 다시 씁니다.',
+  People: 'NAS의 Rust 엔진이 YuNet과 SFace로 얼굴을 묶습니다. 휴대폰이 결과를 받아 이름과 합치기를 NAS에 다시 씁니다.',
   'Journal about a person':
     '사람마다 NAS에 JSON 파일이 있고, If-Match로 써서 두 앱이 기록을 추가할 수 있습니다. 고른 사진과 동영상은 그 옆에 올라가고, 그날의 사진은 얼굴 그룹에서 고릅니다. Cloudflare Worker가 Google 문서의 기록을 다듬고 앱의 수정을 되돌려 보냅니다.',
   'Search by what a photo shows':

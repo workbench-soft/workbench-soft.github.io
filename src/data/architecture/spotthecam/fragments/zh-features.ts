@@ -15,8 +15,7 @@ const features: Arch['features'] = {
   'Camera warnings': 'Kotlin 服务查找航向前方的摄像头，约提前 20 秒播报。摄像头附近的道路形状说明它在哪一侧。',
   'Camera alerts stay ready':
     'Android 的活动报告和上次停车点周围 300 米的围栏会启动驾驶服务。重启或更新后，一个透明界面再次启动它。',
-  'Over the limit':
-    '道路限速经 Overpass 来自 OpenStreetMap，在手机上保留 60 天。超速 5 秒后，Kotlin 检查会发出语音。',
+  'Over the limit': '道路限速经 Overpass 来自 OpenStreetMap，在手机上保留 60 天。超速 5 秒后，Kotlin 检查会发出语音。',
   'School zones': 'OpenStreetMap 的分时限速给出区域时段。应用内一份已公布的 NSW 学期表给出上学日。',
   'Loud warnings': '每个声音都以闹钟方式从内置扬声器播放，应用在语音结束前调高音量。设置里的开关把输出交还手机。',
   'Quiet over music':

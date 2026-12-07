@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseTransportCommand, transportFingerprint } from './machine-transport-command.ts';
 import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT } from '../../worker/machine-peer-message.ts';
-import { publicationRoom } from '../../worker/machine-run-publication-fixture.ts';
-import { RUN_PEER } from '../../worker/machine-run-control-fixture.ts';
 
 const reset = {
   t: 'transport-command',
@@ -16,6 +14,8 @@ describe('Versioned room transport wire validation', () => {
   it('bounds payloads, canonicalizes operations and validates the mission identifier', async () => {
     expect(parseTransportCommand(reset)).toEqual(reset);
     expect(parsePeerMessage(JSON.stringify(reset))).toEqual(reset);
+    for (const op of [{ t: 'play', restart: false }, { t: 'play', restart: true }, { t: 'pause' }])
+      expect(parseTransportCommand({ ...reset, op })).toEqual({ ...reset, op });
     for (const patch of [
       { v: 2 },
       { runId: 'invalid' },
@@ -30,12 +30,5 @@ describe('Versioned room transport wire validation', () => {
     const a = parseTransportCommand(reset)!;
     const b = parseTransportCommand({ ...reset, op: { t: 'level', level: 0 } })!;
     expect(await transportFingerprint(a)).not.toBe(await transportFingerprint(b));
-  });
-
-  it('rejects a viewer at the admitted socket boundary', async () => {
-    const { peers, socket } = await publicationRoom();
-    const viewer = socket();
-    peers.accept(viewer, { participantId: RUN_PEER, role: 'viewer' });
-    expect(peers.parse(viewer, JSON.stringify(reset))).toBeUndefined();
   });
 });

@@ -16,8 +16,7 @@ const features: Arch['features'] = {
     '播放器读取文件里的 SponsorBlock 章节，或用视频 ID 的哈希查询 SponsorBlock API。随后 libVLC 跳过每个片段。',
   'Phone speaker': '一条指定内置扬声器的静音音轨把 libVLC 的声音一起带过去。每秒一次的检查把没声音的蓝牙切回扬声器。',
   Look: '用代码搭建的普通 Android Views 共用一套颜色、字体和焦点胶囊。文字标志使用 Instrument Serif。',
-  'Music library':
-    'WorkManager 任务逐个遍历文件夹，用 libVLC 读取标签。歌曲存进设备上的 SQLite，不进入 Android 备份。',
+  'Music library': 'WorkManager 任务逐个遍历文件夹，用 libVLC 读取标签。歌曲存进设备上的 SQLite，不进入 Android 备份。',
   'Music player': 'Media3 会话通过 libVLC 只播放音频。它绘制通知和锁屏控制，播放栏在每个界面跟随它。',
   'MusicBrainz and YouTube':
     'MusicBrainz 提供歌曲、歌手和专辑的名称。yt-dlp 通过 Chaquopy 在 Python 中运行，从 YouTube 取声音，仅限 GitHub APK。',

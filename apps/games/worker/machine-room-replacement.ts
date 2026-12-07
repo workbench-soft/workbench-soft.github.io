@@ -7,12 +7,15 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 import { generatedAdmissionIssue } from './machine-generated-admission.ts';
 import { uncommittedVictory } from './machine-run-control-view.ts';
 import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
+import { changeRunPhase } from './machine-room-phase-transport.ts';
+import type { RunHooks } from './machine-run-hooks.ts';
 
 export async function replaceRoom(
   session: MachineRoomSession,
   command: TransportCommand,
   actor: string | undefined,
   admit = generatedAdmissionIssue,
+  hooks?: RunHooks,
 ): Promise<RunAck | RunReject> {
   const { controls, sim } = session;
   const reject = (reason: RunReject['reason']): RunReject => ({
@@ -27,8 +30,8 @@ export async function replaceRoom(
   const prior = controls.match(actor, command.commandId);
   if (prior) {
     if (prior.fingerprint !== fingerprint) return reject('id-reused');
-    const { commandId, rev, controlRev, tick } = prior;
-    return { t: 'run-ack', commandId, rev, controlRev, tick };
+    const { commandId, rev, controlRev, runId, tick } = prior;
+    return { t: 'run-ack', commandId, rev, controlRev, ...(runId ? { runId } : {}), tick };
   }
   if (!controls.available) return reject('unavailable');
   const record = session.record;
@@ -39,6 +42,8 @@ export async function replaceRoom(
   )
     return reject('conflict');
   const op = command.op;
+  if (uncommittedVictory(session)) return reject('conflict');
+  if (op.t === 'play' || op.t === 'pause') return changeRunPhase(session, command, actor, fingerprint, reject, hooks);
   if (op.t === 'level' && (!isLevel(op.level) || (await admit(op.level)))) return reject('invalid');
   // Physics may finish while asynchronous verification is pending. Let its
   // already queued victory commit settle rather than overwrite that result.

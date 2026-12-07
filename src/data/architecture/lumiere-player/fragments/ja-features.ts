@@ -12,8 +12,7 @@ const features: Arch['features'] = {
   Updates:
     '起動時に APK が GitHub の最新リリースを読み、新しい APK をダウンロードします。その後 Android のインストーラーが確認を求めます。',
   Ads: 'AdMob は Google の同意フォームのあと、スマホにバナーを出します。広告削除か Pro の購入で 1 つのチェックがバナーを隠し、TV には広告が出ません。',
-  Languages:
-    'Android の文字列リソースが 9 言語を持ちます。AppCompat の言語 API が設定での選択か端末の言語を使います。',
+  Languages: 'Android の文字列リソースが 9 言語を持ちます。AppCompat の言語 API が設定での選択か端末の言語を使います。',
   'Touch on a phone':
     '動画の上のジェスチャー層が、タップとドラッグをスキップ、シーク、明るさ、音量に変えます。TV のリモコンはこの層を通りません。',
   'Panel buttons':

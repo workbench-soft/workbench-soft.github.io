@@ -4,8 +4,9 @@ import { runInteger } from './machine-run-control-envelope.ts';
 
 export const TRANSPORT_COMMAND = 'transport-command';
 export const TRANSPORT_PROTOCOL = 1;
-export const TRANSPORT_CAPABILITIES = ['reset', 'level'] as const;
+export const TRANSPORT_CAPABILITIES = ['reset', 'level', 'play', 'pause'] as const;
 export type Replacement = { t: 'reset' } | { t: 'level'; level: number };
+export type TransportOperation = Replacement | { t: 'play'; restart: boolean } | { t: 'pause' };
 export type TransportCommand = {
   t: typeof TRANSPORT_COMMAND;
   v: typeof TRANSPORT_PROTOCOL;
@@ -13,7 +14,7 @@ export type TransportCommand = {
   expectedRev: number;
   expectedControlRev: number;
   runId?: string;
-  op: Replacement;
+  op: TransportOperation;
 };
 
 export function parseTransportCommand(value: unknown): TransportCommand | undefined {
@@ -31,12 +32,14 @@ export function parseTransportCommand(value: unknown): TransportCommand | undefi
     Array.isArray(c.op)
   )
     return;
-  const op: Replacement | undefined =
-    c.op.t === 'reset'
-      ? { t: 'reset' }
+  const op: TransportOperation | undefined =
+    c.op.t === 'reset' || c.op.t === 'pause'
+      ? { t: c.op.t }
       : c.op.t === 'level' && isLevel(c.op.level)
         ? { t: 'level', level: c.op.level }
-        : undefined;
+        : c.op.t === 'play' && typeof c.op.restart === 'boolean'
+          ? { t: 'play', restart: c.op.restart }
+          : undefined;
   if (!op) return;
   return {
     t: TRANSPORT_COMMAND,

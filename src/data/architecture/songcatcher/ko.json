@@ -59,8 +59,14 @@
     }
   ],
   "design": {
-    "scale": ["주인 한 명의 휴대폰, 하루 몇 번의 잡기.", "Shazam이 2분에 약 15번 묻자 429로 답했으므로, 한 번의 잡기는 최대 4번 보냅니다."],
-    "data": ["최근 50곡과 Spotify 상태는 shared preferences에 있습니다.", "오프라인에서 만든 지문은 그 옆에서 최대 1주일 기다립니다. 소리 자체는 남기지 않습니다."],
+    "scale": [
+      "주인 한 명의 휴대폰, 하루 몇 번의 잡기.",
+      "Shazam이 2분에 약 15번 묻자 429로 답했으므로, 한 번의 잡기는 최대 4번 보냅니다."
+    ],
+    "data": [
+      "최근 50곡과 Spotify 상태는 shared preferences에 있습니다.",
+      "오프라인에서 만든 지문은 그 옆에서 최대 1주일 기다립니다. 소리 자체는 남기지 않습니다."
+    ],
     "interfaces": [
       "amp.shazam.com으로 지문을 보내는 HTTPS POST와 bearer 토큰을 쓰는 Spotify Web API.",
       "com.workbenchsoft.lumiere로 가는 명시적 broadcast와 다른 호출어 앱을 위한 wakeshare 바인드 서비스."
