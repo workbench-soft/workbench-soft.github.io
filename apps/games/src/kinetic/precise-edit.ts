@@ -13,8 +13,7 @@ const rendered = new WeakMap<EditorState, string>();
 function apply(s: EditorState, key: string, values: PoseValues, changes: PoseChanges): string {
   const copy = preciseCopy();
   const part = s.design.parts.find((p) => p.id === s.selected);
-  if (!part || selectionCount(s) > 1 || locked(part.id) || !canEditScene(s))
-    return copy.blocked;
+  if (!part || selectionCount(s) > 1 || locked(part.id) || !canEditScene(s)) return copy.blocked;
   if (poseSnapshot(part).key !== key) return copy.stale;
   const next = parsePose(part, values, changes);
   if (!next) return copy.invalid;

@@ -62,6 +62,14 @@ describe('Accessible decimal coordinate input', () => {
     expect(input().getAttribute('aria-invalid')).toBe('false');
     expect(document.activeElement).toBe(input());
     expect(apply).not.toHaveBeenCalled();
+    apply.mockReturnValue('Изменение положения отправлено.');
+    fill('15,5');
+    await vi.waitFor(() => expect(input().value).toBe('15,5'));
+    submit();
+    expect(apply).toHaveBeenCalledExactlyOnceWith(moved.key, ['15,5', '20', '0'], [true, false, false]);
+    await vi.waitFor(() =>
+      expect(document.querySelector('#precise-status')?.textContent).toBe('Изменение положения отправлено.'),
+    );
     await expect(document.body).toBeAccessible();
   });
 });
