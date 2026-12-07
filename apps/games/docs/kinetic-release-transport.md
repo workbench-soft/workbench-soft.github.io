@@ -52,3 +52,10 @@ and at most 20 events per ray. It prints fixed exception categories only,
 not raw messages, request URLs, identifiers or headers. The job needs the
 existing token to have the Observability query permission; HTTP rejection
 or absent matching events is incomplete evidence, not a successful recovery.
+
+The incident query in [47934687550](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47934687550)
+matched five events for each synthetic request, including exceptions in
+both stateless and Durable Object execution. The initial metadata-only
+classifier did not identify the exception. The expanded classifier examines
+bounded structured exception/message fields as well, still emitting only
+fixed categories. The original failure remains unresolved.
