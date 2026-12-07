@@ -1,5 +1,6 @@
 import { verifyCorrectionScopes, verifyCorrectionScopeFallback } from './paint-browser-correction-scopes.mjs';
 import { verifyFullScopeTargets } from './paint-browser-full-scopes.mjs';
+import { verifyFullScopeUI } from './paint-browser-full-scope-ui.mjs';
 import { verifyCorrectionPicker } from './paint-browser-correction-picker.mjs';
 import { verifyLazyCorrectionRenderer } from './paint-browser-correction-lazy.mjs';
 import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
@@ -25,6 +26,7 @@ export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyCorrectionScopes(browser, url, axe);
   await verifyCorrectionScopeFallback(browser, url, axe);
   await verifyFullScopeTargets(browser);
+  await verifyFullScopeUI(browser, url, axe);
   await verifyCorrectionPicker(browser, url, axe);
   await verifyCorrectionPreview(browser, url, axe);
   await verifySelectionColorCorrection(browser, url, axe);
