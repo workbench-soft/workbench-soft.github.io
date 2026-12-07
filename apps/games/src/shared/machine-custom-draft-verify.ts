@@ -4,14 +4,14 @@ import { evaluateLevelGoals } from './machine-objectives.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { PrivateMissionDraft } from './machine-custom-draft.ts';
 
-const tickLimit = 900;
+export const CUSTOM_DRAFT_TICK_LIMIT = 900;
 
 async function solve(draft: PrivateMissionDraft, design: Blueprint, signal?: AbortSignal) {
   const live = bodies(design);
-  for (let tick = 0; tick <= tickLimit; tick++) {
+  for (let tick = 0; tick <= CUSTOM_DRAFT_TICK_LIMIT; tick++) {
     signal?.throwIfAborted();
     if (evaluateLevelGoals(draft.level, live)) return tick;
-    if (tick === tickLimit) break;
+    if (tick === CUSTOM_DRAFT_TICK_LIMIT) break;
     step(live, design.links);
     if ((tick + 1) % 60 === 0) await new Promise<void>((resolve) => setTimeout(resolve, 0));
   }

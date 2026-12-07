@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
-import { downloadPrivateMission } from '../../kinetic/custom-mission-draft-file.ts';
+import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
   const [options, setOptions] = useState<CustomDraftOptions>(initial ?? {
     title: 'My delivery mission',
@@ -28,7 +28,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
       setMessage(error instanceof Error ? error.message : 'Unable to export draft.');
     }
   }
-  async function verify() {
+  async function verify(exportPlayer = false) {
     if (pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
@@ -36,16 +36,21 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
     setMessage('Checking starting scene and reference solution…');
     try {
       const draft = createCustomDraft(design, options);
-      const { verifyCustomDraft } = await import('../../shared/machine-custom-draft-verify.ts');
-      const result = await verifyCustomDraft(draft, controller.signal);
-      if (!controller.signal.aborted)
-        setMessage(
-          result.kind === 'solved'
-            ? 'Local reference solved in ' + result.ticks + ' ticks. Not published.'
-            : result.kind === 'trivial'
-              ? 'The starting scene already wins. Change the destination or locked parts.'
-              : 'Reference did not solve within 900 ticks. Edit the workshop or destination and try again.',
-        );
+      const { preparePlayerChallenge } = await import('../../shared/machine-custom-player.ts');
+      const result = await preparePlayerChallenge(draft, controller.signal);
+      if (controller.signal.aborted) return;
+      if (result.kind === 'solved' && exportPlayer) {
+        downloadPlayerMission(result.challenge);
+        setMessage('Player challenge exported without the reference or hint. Not published.');
+        return;
+      }
+      setMessage(
+        result.kind === 'solved'
+          ? 'Local reference solved in ' + result.ticks + ' ticks. Not published.'
+          : result.kind === 'trivial'
+            ? 'The starting scene already wins. Change the destination or locked parts.'
+            : 'Reference did not solve within 900 ticks. Edit the workshop or destination and try again.',
+      );
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Validation failed.');
     } finally {

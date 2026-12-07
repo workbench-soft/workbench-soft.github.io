@@ -13,9 +13,9 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 ## Kinetic private mission drafts
 
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
-- **Behavior:** edit delivery rules, locally validate the reference, and export a private file.
+- **Behavior:** edit delivery rules, locally validate the reference, and export a private file or a separate solution-free player preview.
 - **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.
-- **Limits:** connection-free delivery missions only; local validation is not a publication receipt.
+- **Limits:** connection-free delivery missions only; player import and publication are not yet available.
 
 Guide: [private mission drafts](kinetic-custom-missions.md).
 Spec: [P04](../../../specs/kinetic-studio/01-product.md).

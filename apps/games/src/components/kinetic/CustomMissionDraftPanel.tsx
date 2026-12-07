@@ -36,6 +36,9 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
         <button type="button" disabled={busy} onClick={save}>
           Export private draft
         </button>
+        <button type="button" disabled={busy} onClick={() => void verify(true)}>
+          Export player challenge file
+        </button>
         {busy && (
           <button type="button" onClick={cancel}>
             Cancel validation
@@ -45,6 +48,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           Close draft
         </button>
       </div>
+      <p>The player file is a local preview format without the reference or hint. Player import is not available yet.</p>
       <output aria-live="polite">{message}</output>
     </section>
   );
