@@ -35,15 +35,17 @@ export async function routeCustomShare(request: Request, binding: DurableObjectN
 
 export async function sharedRevisionResponse(request: Request, shares: CustomShareStore) {
   const url = new URL(request.url);
-  if (url.origin !== PROFILE_INTERNAL_ORIGIN || url.pathname !== CUSTOM_SHARE_INTERNAL_PATH || request.method !== 'POST')
+  if (
+    url.origin !== PROFILE_INTERNAL_ORIGIN ||
+    url.pathname !== CUSTOM_SHARE_INTERNAL_PATH ||
+    request.method !== 'POST'
+  )
     return unavailable();
   try {
     const body = await readCustomOwnerBody(request, 1024);
     if (Object.keys(body).length !== 1 || !validToken(body.token)) return unavailable();
     const revision = await shares.read(body.token);
-    return revision
-      ? Response.json({ mode: 'player', revision }, { headers: CUSTOM_OWNER_HEADERS })
-      : unavailable();
+    return revision ? Response.json({ mode: 'player', revision }, { headers: CUSTOM_OWNER_HEADERS }) : unavailable();
   } catch {
     return unavailable();
   }
