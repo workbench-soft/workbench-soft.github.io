@@ -54,11 +54,11 @@ export function proposeAutoCorrection(
       const { warm, cool, green, magenta } = metrics.castEvidence;
       if (!locked.has('temperature')) {
         const agreed = agreedCast(difference, warm, cool, metrics.neutralCount);
-        proposed.values.temperature = Math.round(clamp(-agreed * 130, -14, 14));
+        proposed.values.temperature = Math.round(clamp(-agreed * 130, -14, 14)) || 0;
       }
       if (!locked.has('tint')) {
         const agreed = agreedCast(tint, green, magenta, metrics.neutralCount);
-        proposed.values.tint = Math.round(clamp(-agreed * 110, -12, 12));
+        proposed.values.tint = Math.round(clamp(-agreed * 110, -12, 12)) || 0;
       }
       if (Math.abs(proposed.values.temperature) >= 2 || Math.abs(proposed.values.tint) >= 2)
         reasons.push('white-balance');
