@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
+import { webcrypto } from 'node:crypto';
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { customPublicationClient } from '../../kinetic/custom-publication-client.ts';
 import { customPublicationFixture, publicationFile } from '../../kinetic/custom-publication-test-fixture.ts';
 import { digest } from '../../shared/machine-mission-rule-digest.ts';
@@ -13,7 +14,11 @@ function choose(index: number, file: File) {
   Object.defineProperty(input, 'files', { value: [file], configurable: true });
   input.dispatchEvent(new Event('change', { bubbles: true }));
 }
-afterEach(() => render(null, document.body));
+beforeEach(() => vi.stubGlobal('crypto', webcrypto));
+afterEach(() => {
+  render(null, document.body);
+  vi.unstubAllGlobals();
+});
 
 describe('Private mission verification form', () => {
   it('does not expose upload controls when the release gate is disabled', async () => {
