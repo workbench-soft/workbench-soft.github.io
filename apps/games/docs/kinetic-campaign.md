@@ -105,6 +105,12 @@ when connectivity returns. Compatible servers support heartbeat checks while
 the editor is visible. An unresponsive connection is closed and re-established
 through the normal room recovery flow.
 
+The server now also supports versioned Reset and mission replacement commands
+with actor-scoped receipts and design/run-control revision checks. Repeating
+an already committed command returns its original receipt rather than resetting
+a newer run. The browser transport buttons continue using the legacy protocol
+until durable client-outbox integration is completed.
+
 These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
 production acceptance remains pending. Account-backed cross-device progress
 and the complete multiplayer recovery acceptance matrix are separate work.

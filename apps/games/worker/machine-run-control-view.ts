@@ -1,5 +1,6 @@
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { RUN_CAPABILITIES, RUN_PROTOCOL, type RunControlView } from '../src/shared/machine-run-control-command.ts';
+import { TRANSPORT_PROTOCOL, TRANSPORT_CAPABILITIES } from '../src/shared/machine-transport-command.ts';
 import { runSwitchEvents } from './machine-switch-journal.ts';
 
 export const uncommittedVictory = (session: MachineRoomSession) => session.sim.won && !session.record.won;
@@ -19,6 +20,8 @@ export function runControlCapabilities(session: MachineRoomSession) {
   return {
     runProtocol: RUN_PROTOCOL,
     runCapabilities: session.controls.available ? RUN_CAPABILITIES : [],
+    transportProtocol: TRANSPORT_PROTOCOL,
+    transportCapabilities: session.controls.available ? TRANSPORT_CAPABILITIES : [],
     runControl: runControlView(session),
     inspectionProtocol: session.controls.available ? 1 : undefined,
   };

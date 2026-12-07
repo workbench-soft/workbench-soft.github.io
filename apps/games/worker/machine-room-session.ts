@@ -53,9 +53,9 @@ export class MachineRoomSession {
     this.receipts = await commitSession(this, this.storage, next, this.receipts, receipt, command, runReceipt, actor);
     this.current = next;
   }
-  async resetTo(next: RoomRecord, receipt?: EditReceipt, command?: Command, actor?: string) {
+  async resetTo(next: RoomRecord, receipt?: EditReceipt, command?: Command, actor?: string, runReceipt?: RunReceipt) {
     this.sim.stop();
-    await this.commit(next, receipt, command, undefined, actor);
+    await this.commit(next, receipt, command, runReceipt, actor);
     this.sim.reset(next.design);
   }
   edit(msg: Command, receipt?: EditReceipt, actor?: string) {
