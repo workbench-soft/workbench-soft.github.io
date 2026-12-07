@@ -2,7 +2,9 @@ import { correctionRecords } from '../engine/color-correction-stack-ops';
 import { validateLayerCorrection } from '../engine/color-correction-layer';
 import { validateCompositionStack } from '../engine/color-correction-composition-stack';
 import type { LayerColorCorrection } from '../engine/color-correction-layer';
+import { validateCorrectionRecord } from '../engine/color-correction-stack';
 import type { CorrectionStack } from '../engine/color-correction-stack';
+import { validateDocumentV2Header } from './document-v2-schema';
 import type { DocumentV2AssetRef } from './document-v2-types';
 import { restoreCorrectionMaskAsset, stageCorrectionMaskAsset } from './shared-correction-mask';
 import { validateSharedCorrectionStack } from './shared-correction-stack';
@@ -20,23 +22,30 @@ export async function stageSharedCorrections(
   size: Size,
   target: CorrectionTarget,
   stage: Stage,
+  assertCurrent: () => void,
 ) {
+  assertCurrent();
+  validateDocumentV2Header({ version: 1, ...size });
   if (target !== 'layer' && target !== 'composition') throw new TypeError('Invalid correction target.');
   const local = target === 'composition' ? validateCompositionStack(value, size) : validateLayerCorrection(value, size);
+  const originals = Array.from(correctionRecords(local), (record) => validateCorrectionRecord(record, size));
   const records: SharedCorrectionRecord[] = [];
   const staged = new Set<string>();
-  for (const record of correctionRecords(local)) {
+  for (const record of originals) {
     const { mask, ...base } = record;
     if (!mask) records.push(base);
     else {
       const asset = await stageCorrectionMaskAsset(mask, size);
+      assertCurrent();
       if (!staged.has(asset.ref.asset)) {
         await stage(asset);
+        assertCurrent();
         staged.add(asset.ref.asset);
       }
       records.push({ ...base, mask: asset.ref });
     }
   }
+  assertCurrent();
   return validateSharedCorrectionStack({ version: 3, records }, size, target);
 }
 
@@ -60,7 +69,9 @@ export async function restoreSharedCorrections(
   size: Size,
   target: CorrectionTarget,
   read: Read,
+  assertCurrent: () => void,
 ): Promise<CorrectionStack> {
+  assertCurrent();
   const { stack, assets } = sharedCorrectionAssets(value, size, target);
   const records: CorrectionStack['records'] = [];
   for (const record of stack.records) {
@@ -68,8 +79,11 @@ export async function restoreSharedCorrections(
     if (!mask) records.push(base);
     else {
       const bytes = await read(mask.asset, assets.get(mask.asset)!);
+      assertCurrent();
       records.push({ ...base, mask: await restoreCorrectionMaskAsset(mask, size, bytes) });
+      assertCurrent();
     }
   }
+  assertCurrent();
   return { version: 3, records };
 }
