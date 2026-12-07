@@ -1,6 +1,9 @@
 import { RoomQueue } from './machine-room-queue.ts';
 import { COMMUNITY_INDEX, decodeCommunityIndex, type CommunityRecord } from './machine-community-record.ts';
-import { COMMUNITY_REPORT_ADMISSION_KEY, expireCommunityReportAdmission } from './machine-community-report-admission.ts';
+import {
+  COMMUNITY_REPORT_ADMISSION_KEY,
+  expireCommunityReportAdmission,
+} from './machine-community-report-admission.ts';
 import {
   cleanReportAdmissions,
   cleanRetired,

@@ -36,10 +36,13 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
     if (action === 'create') {
       const admitted = await admitProfileCreation(request, binding, admissionSecret);
       if (admitted !== 204)
-        return new Response(admitted === 429 ? 'Profile creation limit reached. Try again later.' : 'Profile creation unavailable.', {
-          status: admitted,
-          headers: { ...headers, ...(admitted === 429 ? { 'Retry-After': '3600' } : {}) },
-        });
+        return new Response(
+          admitted === 429 ? 'Profile creation limit reached. Try again later.' : 'Profile creation unavailable.',
+          {
+            status: admitted,
+            headers: { ...headers, ...(admitted === 429 ? { 'Retry-After': '3600' } : {}) },
+          },
+        );
       profileId = newProfileId();
     } else {
       const code = parseProfileCredential((await readPrivateBody(request)).code);

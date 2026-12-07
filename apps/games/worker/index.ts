@@ -22,7 +22,8 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    const profileEnv = env as Env & CommunityEnv & { PROFILES: DurableObjectNamespace; PROFILE_CREATION_ADMISSION_SECRET?: string };
+    const profileEnv = env as Env &
+      CommunityEnv & { PROFILES: DurableObjectNamespace; PROFILE_CREATION_ADMISSION_SECRET?: string };
     if (communityAction(url.pathname)) return routeCommunity(request, profileEnv.PROFILES, profileEnv);
     if (url.pathname === CUSTOM_SHARE_PATH)
       return routeCustomShare(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
@@ -34,7 +35,8 @@ export default {
         (url.pathname.startsWith('/games/ws/machine') && url.pathname.endsWith('/profile-link')))
     )
       return disabledProfileResponse(request);
-    if (url.pathname.startsWith(PROFILE_PATH + '/')) return routeProfile(request, profileEnv.PROFILES, profileEnv.PROFILE_CREATION_ADMISSION_SECRET);
+    if (url.pathname.startsWith(PROFILE_PATH + '/'))
+      return routeProfile(request, profileEnv.PROFILES, profileEnv.PROFILE_CREATION_ADMISSION_SECRET);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 

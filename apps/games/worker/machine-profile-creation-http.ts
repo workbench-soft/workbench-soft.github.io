@@ -2,7 +2,12 @@ import { RoomQueue } from './machine-room-queue.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { validToken } from './machine-member-capability.ts';
 import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
-import { activeCreations, CREATION_LEDGER, CREATION_WINDOW, reserveCreation } from './machine-profile-creation-ledger.ts';
+import {
+  activeCreations,
+  CREATION_LEDGER,
+  CREATION_WINDOW,
+  reserveCreation,
+} from './machine-profile-creation-ledger.ts';
 
 export const CREATION_OBJECT_NAME = 'kinetic-profile-creation-v1';
 export const CREATION_ORIGIN = 'https://kinetic-profile-creation.internal';
@@ -17,7 +22,10 @@ export class ProfileCreationHttp {
   private readonly queue = new RoomQueue();
   private active = 0;
 
-  constructor(private readonly storage: Storage, private readonly now = Date.now) {}
+  constructor(
+    private readonly storage: Storage,
+    private readonly now = Date.now,
+  ) {}
 
   private async schedule(deadline: number) {
     const alarm = await this.storage.getAlarm();

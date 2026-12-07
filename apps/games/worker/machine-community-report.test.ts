@@ -69,7 +69,9 @@ describe('Durable community report admission', () => {
     expect(await catalog.list()).toEqual([records[0].summary]);
     memory.fail = false;
     memory.entries.set(COMMUNITY_REPORT_ADMISSION_KEY, [{ actor: 'invalid', at: now }]);
-    await expect(review.report(reporter, id, 'other', now)).rejects.toThrow('Invalid community report admission record');
+    await expect(review.report(reporter, id, 'other', now)).rejects.toThrow(
+      'Invalid community report admission record',
+    );
     expect(await catalog.list()).toEqual([records[0].summary]);
     memory.entries.delete(COMMUNITY_REPORT_ADMISSION_KEY);
     expect(await review.report(reporter, id, 'other', now)).toBe('recorded');

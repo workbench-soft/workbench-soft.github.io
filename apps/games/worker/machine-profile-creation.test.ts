@@ -23,7 +23,9 @@ describe('Guest profile creation admission', () => {
     expect(await creationSource(request('2001:db8:1:2::1'), secret)).toBe(
       await creationSource(request('2001:0db8:0001:0002::9'), secret),
     );
-    expect(await creationSource(request('192.0.2.1'), secret)).not.toBe(await creationSource(request('192.0.2.2'), secret));
+    expect(await creationSource(request('192.0.2.1'), secret)).not.toBe(
+      await creationSource(request('192.0.2.2'), secret),
+    );
     await expect(creationSource(request(), undefined)).rejects.toThrow('admission not configured');
     await expect(creationSource(request('not-an-ip'), secret)).rejects.toThrow('Invalid source address');
   });
@@ -33,12 +35,13 @@ describe('Guest profile creation admission', () => {
     let now = 1000;
     let admission = new ProfileCreationHttp(storage, () => now);
     const allocations: string[] = [];
+    const forwardedAddresses: (string | null)[] = [];
     const binding = {
       idFromName: (name: string) => name,
       get: (name: string) => ({
         fetch: async (req: Request) => {
           if (name === CREATION_OBJECT_NAME) {
-            expect(req.headers.get('CF-Connecting-IP')).toBeNull();
+            forwardedAddresses.push(req.headers.get('CF-Connecting-IP'));
             return admission.respond(req, true);
           }
           allocations.push(name);
@@ -60,6 +63,7 @@ describe('Guest profile creation admission', () => {
     await admission.alarm();
     expect(storage.entries.has(CREATION_LEDGER)).toBe(false);
     expect((await routeProfile(request(), binding, secret)).status).toBe(201);
+    expect(forwardedAddresses).toEqual([null, null, null, null, null, null]);
   });
 
   it('caps global reservations and never allocates quota on failed persistence', async () => {

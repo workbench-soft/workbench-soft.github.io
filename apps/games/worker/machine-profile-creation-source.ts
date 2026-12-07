@@ -14,8 +14,16 @@ function sourceNetwork(raw: string) {
   const [left, right] = host.split('::');
   const prefix = left ? left.split(':') : [];
   const suffix = right ? right.split(':') : [];
-  const words = right === undefined ? prefix : [...prefix, ...Array<string>(8 - prefix.length - suffix.length).fill('0'), ...suffix];
-  return words.slice(0, 4).map((word) => word.padStart(4, '0')).join(':') + '::/64';
+  const words =
+    right === undefined
+      ? prefix
+      : [...prefix, ...Array<string>(8 - prefix.length - suffix.length).fill('0'), ...suffix];
+  return (
+    words
+      .slice(0, 4)
+      .map((word) => word.padStart(4, '0'))
+      .join(':') + '::/64'
+  );
 }
 
 export async function creationSource(request: Request, secret: unknown) {
@@ -23,7 +31,13 @@ export async function creationSource(request: Request, secret: unknown) {
   const raw = request.headers.get('CF-Connecting-IP');
   if (!raw) throw Error('Profile creation source unavailable.');
   const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode('kinetic-profile-creation-v1:' + sourceNetwork(raw)));
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, [
+    'sign',
+  ]);
+  const signature = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    encoder.encode('kinetic-profile-creation-v1:' + sourceNetwork(raw)),
+  );
   return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
