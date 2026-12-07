@@ -39,10 +39,11 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
           }
           onSelect(kind);
         }}
-        onClick={() => {
+        onClick={(event) => {
           if (!canEdit || !allowed || !available || !visible) return;
           onSelect(kind);
           closeCompactPanels(true);
+          if (event.detail === 0) document.getElementById('board')?.focus({ preventScroll: true });
         }}
       >
         <PartIcon kind={kind} />

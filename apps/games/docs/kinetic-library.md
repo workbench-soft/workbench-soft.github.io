@@ -28,6 +28,11 @@ collections keep their existing restrictions and behavior. A newly chosen
 blank workshop places one part at a time, then selects it for moving.
 Use Keep adding the same type for repeated placement; existing workshops
 and lessons default to repeat. This preference is local to the editor session.
+The first blank workshop also suggests Ball and then Ramp in the placement
+rail. These shortcuts choose a part for normal placement; they do not add
+anything automatically. They disappear after the initial two-part build.
+Keyboard activation of a library tile moves focus to the canvas so Enter
+can place the selected type without traversing the full catalogue.
 
 Filters are local to the current editor and do not change the shared
 blueprint, selected placement tool or the inventory. The server continues

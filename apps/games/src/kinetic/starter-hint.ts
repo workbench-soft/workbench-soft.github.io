@@ -9,10 +9,12 @@ import { readSaveStatus } from './save-status-state.ts';
 import { starterHintModel, type StarterChoice } from './starter-hint-model.ts';
 import type { transportModel } from './transport-model.ts';
 import { setRepeatPlacement } from './placement-mode.ts';
+import { rememberBlankWorkshop, isBlankWorkshop, enableStarterBuild } from './starter-build.ts';
+import { updatePlacement } from './placement-ui.ts';
 
 const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
 
-export const starterUsesBasics = (s: EditorState) => active.get(s)?.example === 'blank';
+export const starterUsesBasics = isBlankWorkshop;
 
 export function sampleFromHash(hash: string): StarterChoice | undefined {
   const match = /^#sample-(gravity|chain|circuit|blank)$/.exec(hash);
@@ -24,7 +26,10 @@ export function bindStarterHint(s: EditorState) {
   if (!example || !privateRoom(s.room)) return;
   history.replaceState(null, '', location.pathname + location.search);
   active.set(s, { example, key: '' });
-  if (example === 'blank') setRepeatPlacement(s, false);
+  if (example === 'blank') {
+    rememberBlankWorkshop(s);
+    setRepeatPlacement(s, false);
+  }
 }
 
 export function updateStarterHint(s: EditorState, transport: ReturnType<typeof transportModel>, run: () => void) {
@@ -36,6 +41,10 @@ export function updateStarterHint(s: EditorState, transport: ReturnType<typeof t
     const restore = mount.contains(document.activeElement);
     active.delete(s);
     render(null, mount);
+    if (entry.example === 'blank') {
+      enableStarterBuild(s);
+      updatePlacement(s);
+    }
     if (restore) s.board.focus({ preventScroll: true });
   };
   const editReason = () => placementEditReason(s, readSaveStatus(s));

@@ -44,11 +44,13 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.locator('#starter-action').click();
     await page.locator('#starter-hint-title').waitFor({ state: 'detached' });
     await basicCollectionSmoke(page, true);
+    const started = performance.now();
     const ball = await starterSinglePlacement(page, history);
     await page.locator('#play').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
     const builtBallMoved = () => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5;
     await until(builtBallMoved, 'Built ball rolls down the ramp');
+    console.log('KINETIC_FIRST_BUILD ' + JSON.stringify({ elapsedMs: performance.now() - started, parts: 2 }));
     await page.waitForFunction(canPause);
     await page.locator('#reset').click();
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');

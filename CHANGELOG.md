@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: first-build Ball and Ramp shortcuts and direct keyboard focus on the
+  canvas after choosing a library part.
+
 - Kinetic: recognizable starter part previews and a compact Basic parts palette
   with progressive filter and placement options.
 
