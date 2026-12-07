@@ -8,17 +8,8 @@
     "name": "Baristep",
     "tagline": "Make café-quality coffee, one guided pour at a time.",
     "lede": "Master espresso drinks and latte art with illustrated steps, timers, cup angles, jug heights and looping pour videos. Follow recipes for one or two cups without guessing what comes next.",
-    "platforms": [
-      "Android",
-      "iOS",
-      "Web"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "TypeScript",
-      "Cloudflare R2"
-    ],
+    "platforms": ["Android", "iOS", "Web"],
+    "stack": ["Expo", "React Native", "TypeScript", "Cloudflare R2"],
     "links": [
       {
         "href": "https://github.com/workbench-soft/workbench-soft.github.io/releases?q=baristep-v",
@@ -57,22 +48,8 @@
     "name": "Memories",
     "tagline": "Rediscover your life in photos without giving up your privacy.",
     "lede": "Get daily photo flashbacks from your own NAS, explore trips on a map, find people and search by what a photo shows. Organize, edit and share albums while keeping your original library on your own hardware.",
-    "platforms": [
-      "Android",
-      "Web",
-      "Windows",
-      "macOS",
-      "NAS",
-      "iOS"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Rust",
-      "Tauri",
-      "WebDAV",
-      "Tailscale"
-    ],
+    "platforms": ["Android", "Web", "Windows", "macOS", "NAS", "iOS"],
+    "stack": ["Expo", "React Native", "Rust", "Tauri", "WebDAV", "Tailscale"],
     "links": [
       {
         "href": "/memories-mobile/",
@@ -275,17 +252,8 @@
     "name": "SpotTheCam",
     "tagline": "Hear speed camera warnings without taking your phone out of your pocket.",
     "lede": "On Android, once background alerts are enabled, spoken speed camera and speed-limit warnings stay ready even with the screen locked, without opening the app for each drive. Explore official camera locations across Australia and New Zealand, get voice-guided routes and review your recorded trips.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iOS"
-    ],
-    "stack": [
-      "Next.js",
-      "Capacitor",
-      "MapLibre",
-      "Cloudflare Workers"
-    ],
+    "platforms": ["Web", "Android", "iOS"],
+    "stack": ["Next.js", "Capacitor", "MapLibre", "Cloudflare Workers"],
     "links": [
       {
         "href": "https://spotthecam.com",
@@ -451,16 +419,8 @@
     "name": "Shuttrix",
     "tagline": "Turn your phone into a creative camera with real manual controls.",
     "lede": "Shoot the stars, the Moon, silky long exposures, portraits and macro shots. Switch between intuitive sliders and DSLR-style controls for focus, ISO, shutter and white balance; capture RAW and fine-tune your photos in the built-in editor.",
-    "platforms": [
-      "Android",
-      "iOS"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Kotlin",
-      "CameraX"
-    ],
+    "platforms": ["Android", "iOS"],
+    "stack": ["Expo", "React Native", "Kotlin", "CameraX"],
     "links": [
       {
         "href": "https://apps.apple.com/app/shuttrix-pro-camera/id6839152414",
@@ -635,19 +595,8 @@
     "name": "Guitar Upscale",
     "tagline": "Say a song name. Get the tabs, chords and lyrics. Play along.",
     "lede": "Ask by voice to find a song and automatically load available tabs, chords and synchronized lyrics for playback. Play a live virtual instrument, explore scales and chord fingerings, tune your guitar, build multitrack loops, edit notes and export MIDI.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iOS"
-    ],
-    "stack": [
-      "Next.js",
-      "React",
-      "Web Audio",
-      "MIDI",
-      "Capacitor",
-      "Cloudflare"
-    ],
+    "platforms": ["Web", "Android", "iOS"],
+    "stack": ["Next.js", "React", "Web Audio", "MIDI", "Capacitor", "Cloudflare"],
     "links": [
       {
         "href": "https://guitar-upscale.com",
@@ -802,18 +751,8 @@
     "name": "Tick-a-Lot",
     "tagline": "Shop, pack and plan together in real time, without an account.",
     "lede": "Share a list by link and watch every tick sync instantly. Dictate groceries, compare Coles and Woolworths prices, follow your store's aisle order and reuse packing lists or build sightseeing plans.",
-    "platforms": [
-      "Android",
-      "Web",
-      "iOS"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Firebase",
-      "OpenStreetMap",
-      "Wikipedia"
-    ],
+    "platforms": ["Android", "Web", "iOS"],
+    "stack": ["Expo", "React Native", "Firebase", "OpenStreetMap", "Wikipedia"],
     "links": [
       {
         "href": "https://tickalot.web.app",
@@ -928,18 +867,8 @@
     "name": "KeepPad",
     "tagline": "Capture a thought without unlocking your phone.",
     "lede": "On Android, say “Hey Keep” to dictate a note even with the screen off. Keep recording through pauses, resume by voice, automatically organize notes and share them by link or send personal memories to Memories.",
-    "platforms": [
-      "Android",
-      "iPhone",
-      "Web"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Firebase",
-      "On-device speech",
-      "Gemini Nano"
-    ],
+    "platforms": ["Android", "iPhone", "Web"],
+    "stack": ["Expo", "React Native", "Firebase", "On-device speech", "Gemini Nano"],
     "links": [
       {
         "href": "https://keeppad.com",
@@ -1050,20 +979,8 @@
     "name": "Farnear",
     "tagline": "More than a video call: spend time together, wherever you are.",
     "lede": "Invite family and friends with a link, no account required. Draw on a shared board, watch videos together, share photos and documents, play games or teach a lesson while staying face to face.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iOS"
-    ],
-    "stack": [
-      "React",
-      "Vite",
-      "WebRTC",
-      "Cloudflare Workers",
-      "Kotlin",
-      "Swift",
-      "Capacitor"
-    ],
+    "platforms": ["Web", "Android", "iOS"],
+    "stack": ["React", "Vite", "WebRTC", "Cloudflare Workers", "Kotlin", "Swift", "Capacitor"],
     "links": [
       {
         "href": "https://farnear.workbench-soft.com",
@@ -1258,16 +1175,8 @@
     "name": "Memoire",
     "tagline": "Learn words that stick, in minutes a day.",
     "lede": "Learn English or Russian with spaced repetition that brings words back just before you forget them. Practice with pictures, sound and conversation, add your own vocabulary and sync progress across devices.",
-    "platforms": [
-      "Android",
-      "iOS",
-      "Web"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Firebase"
-    ],
+    "platforms": ["Android", "iOS", "Web"],
+    "stack": ["Expo", "React Native", "Firebase"],
     "links": [
       {
         "href": "https://apps.apple.com/app/memoire-english-russian/id6839150494",
@@ -1362,17 +1271,8 @@
     "name": "Sky Altar",
     "tagline": "Point your phone at the sky and discover the universe through ancient cultures.",
     "lede": "Identify stars, planets and constellations in a live sky view, explore constellation legends and find objects by name. Switch between beautifully illustrated cultural themes, from Greece and the Vikings to the Maya and Ancient China, with ambient music.",
-    "platforms": [
-      "Android",
-      "Web",
-      "iOS"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Skia",
-      "Astronomy Engine"
-    ],
+    "platforms": ["Android", "Web", "iOS"],
+    "stack": ["Expo", "React Native", "Skia", "Astronomy Engine"],
     "links": [
       {
         "href": "/skyaltar/astrology/",
@@ -1455,21 +1355,8 @@
     "name": "Lumiere Player",
     "tagline": "Your films, music and audiobooks, in one player built for your own files.",
     "lede": "Browse local folders, USB drives or network shares without setting up a library first. Find and play titles by voice on supported devices, resume films and audiobooks where you left off, and enjoy your collection on phones, TVs and computers.",
-    "platforms": [
-      "Android",
-      "Google TV",
-      "Android TV",
-      "LG webOS",
-      "Windows",
-      "macOS"
-    ],
-    "stack": [
-      "Kotlin",
-      "Android Views",
-      "libVLC",
-      "TypeScript",
-      "Electron"
-    ],
+    "platforms": ["Android", "Google TV", "Android TV", "LG webOS", "Windows", "macOS"],
+    "stack": ["Kotlin", "Android Views", "libVLC", "TypeScript", "Electron"],
     "links": [],
     "groups": [
       {
@@ -1627,17 +1514,8 @@
     "name": "ServoHop",
     "tagline": "Find cheaper fuel and nearby EV charging stations across Australia.",
     "lede": "Compare official fuel prices on a live map, check price history, set price alerts and find electric vehicle chargers nearby. Free to use without an account.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iPhone"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "MapLibre",
-      "Cloudflare Workers"
-    ],
+    "platforms": ["Web", "Android", "iPhone"],
+    "stack": ["Expo", "React Native", "MapLibre", "Cloudflare Workers"],
     "links": [
       {
         "href": "https://servohop.com",
@@ -1744,17 +1622,8 @@
     "name": "SongCatcher",
     "tagline": "Hear a song you love? Say “Shazam” without touching your phone.",
     "lede": "On Android, identify music even with your screen locked and automatically add recognized tracks to Spotify Liked Songs and Lumiere. Revisit your catches, find lyrics and open tabs in Guitar Upscale.",
-    "platforms": [
-      "Android"
-    ],
-    "stack": [
-      "Kotlin",
-      "Jetpack Compose",
-      "sherpa-onnx",
-      "Shazam",
-      "Spotify Web API",
-      "LRCLIB"
-    ],
+    "platforms": ["Android"],
+    "stack": ["Kotlin", "Jetpack Compose", "sherpa-onnx", "Shazam", "Spotify Web API", "LRCLIB"],
     "links": [],
     "groups": [
       {
@@ -1826,16 +1695,8 @@
     "name": "Consdr",
     "tagline": "Find out whether a novated lease, car loan or cash purchase costs you less.",
     "lede": "Compare the true cost of all three options in Australia, including tax, FBT, running costs and lost interest. Explore lease terms, see where every dollar goes and share a transparent, source-backed comparison.",
-    "platforms": [
-      "Web",
-      "Android"
-    ],
-    "stack": [
-      "React",
-      "Vite",
-      "Cloudflare Workers",
-      "Service worker"
-    ],
+    "platforms": ["Web", "Android"],
+    "stack": ["React", "Vite", "Cloudflare Workers", "Service worker"],
     "links": [
       {
         "href": "https://consdr.com",
@@ -1946,14 +1807,8 @@
     "name": "Property Trends",
     "tagline": "Find the suburbs you can afford and see how their prices have changed.",
     "lede": "Explore Australian property prices and rents on an interactive map, filter by budget and property type, and compare suburb price histories using open data. Jump straight to current listings when a suburb catches your eye.",
-    "platforms": [
-      "Web"
-    ],
-    "stack": [
-      "React",
-      "MapLibre",
-      "Open data"
-    ],
+    "platforms": ["Web"],
+    "stack": ["React", "MapLibre", "Open data"],
     "links": [
       {
         "href": "/property-trends/",
@@ -2021,15 +1876,8 @@
     "name": "Workbench Games",
     "tagline": "Instant party games for friends and family, no sign-up required.",
     "lede": "Share a room link and start drawing, guessing or giving clues together. Play drawing telephone, Guess the Drawing and Clue Duel on your phones or in the browser, with a kids mode for family games. Build chain reactions together in Kinetic Studio.",
-    "platforms": [
-      "Web"
-    ],
-    "stack": [
-      "Astro",
-      "Preact",
-      "Cloudflare Workers",
-      "Durable Objects"
-    ],
+    "platforms": ["Web"],
+    "stack": ["Astro", "Preact", "Cloudflare Workers", "Durable Objects"],
     "links": [
       {
         "href": "https://games.workbench-soft.com/games/",
@@ -2120,18 +1968,8 @@
     "name": "NeuroHop",
     "tagline": "Neuropsychological games for children 2 to 12, with step by step instructions.",
     "lede": "A library of games for parents and specialists. Pick the age, the brain block after Luria and the target, such as attention or self-control, and get games with the steps, the goal and ways to make them easier or harder.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iPhone"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Rust",
-      "Cloudflare Workers",
-      "Cloudflare R2"
-    ],
+    "platforms": ["Web", "Android", "iPhone"],
+    "stack": ["Expo", "React Native", "Rust", "Cloudflare Workers", "Cloudflare R2"],
     "links": [
       {
         "href": "https://neurohop.workbench-soft.com",
@@ -2190,16 +2028,8 @@
     "name": "Tripforge",
     "tagline": "Turn a few words into a priced travel plan.",
     "lede": "Describe where you want to go, when and with whom. Explore flights, routes, accommodation, car options and cheaper nearby dates in one plan, then send places to Tick-a-Lot for sightseeing.",
-    "platforms": [
-      "Web",
-      "Android",
-      "iOS"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "Cloudflare Workers"
-    ],
+    "platforms": ["Web", "Android", "iOS"],
+    "stack": ["Expo", "React Native", "Cloudflare Workers"],
     "links": [
       {
         "href": "https://tripforge.workbench-soft.com",
@@ -2267,15 +2097,8 @@
     "name": "Langflip",
     "tagline": "Never retype a word just because your keyboard was in the wrong language.",
     "lede": "Langflip automatically corrects English and Russian words typed in the wrong layout and switches the keyboard for you. Undo instantly, exclude sensitive apps and fields, and keep the processing offline.",
-    "platforms": [
-      "Windows",
-      "macOS"
-    ],
-    "stack": [
-      "Rust",
-      "Win32",
-      "Dictionaries"
-    ],
+    "platforms": ["Windows", "macOS"],
+    "stack": ["Rust", "Win32", "Dictionaries"],
     "links": [
       {
         "href": "/langflip/",
@@ -2370,18 +2193,8 @@
     "name": "Media Organizer",
     "tagline": "Turn years of scattered photos into an organized, searchable folder library.",
     "lede": "Automatically sort photos and videos by capture date and location, even offline. Preview the planned moves, undo or redo changes and use the same folder structure as Memories on your NAS.",
-    "platforms": [
-      "Windows",
-      "macOS",
-      "Android"
-    ],
-    "stack": [
-      "Tauri",
-      "Rust",
-      "React",
-      "ExifTool",
-      "Leaflet"
-    ],
+    "platforms": ["Windows", "macOS", "Android"],
+    "stack": ["Tauri", "Rust", "React", "ExifTool", "Leaflet"],
     "links": [
       {
         "href": "https://github.com/workbench-soft/workbench-soft.github.io#media-organizer",
@@ -2445,17 +2258,8 @@
     "name": "Agent Skills",
     "tagline": "Skills that make a coding agent work like a studio.",
     "lede": "A set of skills for coding agents: write like a person, plan in a spec, do a ticket, open a pull request and answer its review. Other skills audit a whole app, or take a site live with search, ads and Google Play.",
-    "platforms": [
-      "Claude Code",
-      "Codex",
-      "Copilot"
-    ],
-    "stack": [
-      "Markdown",
-      "Shell",
-      "PowerShell",
-      "Hooks"
-    ],
+    "platforms": ["Claude Code", "Codex", "Copilot"],
+    "stack": ["Markdown", "Shell", "PowerShell", "Hooks"],
     "links": [],
     "groups": [
       {
@@ -2638,16 +2442,8 @@
     "name": "local-ci",
     "tagline": "One script sets up a dev machine and makes it the CI runner.",
     "lede": "local-ci gives a Mac or a Windows PC the same dev tools, then registers it as a self-hosted GitHub Actions runner. CI for private repos then builds on that machine at no cost.",
-    "platforms": [
-      "Windows",
-      "macOS"
-    ],
-    "stack": [
-      "PowerShell",
-      "Shell",
-      "GitHub Actions",
-      "mise"
-    ],
+    "platforms": ["Windows", "macOS"],
+    "stack": ["PowerShell", "Shell", "GitHub Actions", "mise"],
     "links": [],
     "groups": [
       {
@@ -2710,16 +2506,8 @@
     "name": "git-aliases",
     "tagline": "Short git aliases, ready for any machine.",
     "lede": "Each alias is a small script in one repo, so the same commands work on each machine.",
-    "platforms": [
-      "Windows",
-      "macOS",
-      "Linux"
-    ],
-    "stack": [
-      "Shell",
-      "PowerShell",
-      "fzf"
-    ],
+    "platforms": ["Windows", "macOS", "Linux"],
+    "stack": ["Shell", "PowerShell", "fzf"],
     "links": [],
     "groups": [
       {
@@ -2766,14 +2554,8 @@
     "name": "gh-review-notify",
     "tagline": "A Mac notification for each review on your pull requests.",
     "lede": "GitHub sends reviews by email, so an approval can wait for hours. This tool checks every 3 minutes and pops a notification. A click opens the comment.",
-    "platforms": [
-      "macOS"
-    ],
-    "stack": [
-      "Shell",
-      "launchd",
-      "GitHub CLI"
-    ],
+    "platforms": ["macOS"],
+    "stack": ["Shell", "launchd", "GitHub CLI"],
     "links": [],
     "groups": [
       {
@@ -2819,14 +2601,8 @@
     "name": "Site Sources",
     "tagline": "A Chrome extension that saves the sources of any page as one zip.",
     "lede": "Press Download in its popup and watch the bar fill. The page, every file it loaded and the original code from its source maps land in one zip under Downloads.",
-    "platforms": [
-      "Chrome"
-    ],
-    "stack": [
-      "TypeScript",
-      "Chrome Extensions API",
-      "Vite"
-    ],
+    "platforms": ["Chrome"],
+    "stack": ["TypeScript", "Chrome Extensions API", "Vite"],
     "links": [],
     "groups": [
       {
@@ -2865,13 +2641,8 @@
     "name": "Open in Remote Repo",
     "tagline": "A VS Code extension that opens a file on GitHub, GitLab or Bitbucket.",
     "lede": "A fork of Open in GitHub by Stanislav Sysoev. It opens or copies the link to the file, its blame or its history, with the selected lines marked.",
-    "platforms": [
-      "VS Code"
-    ],
-    "stack": [
-      "TypeScript",
-      "VS Code API"
-    ],
+    "platforms": ["VS Code"],
+    "stack": ["TypeScript", "VS Code API"],
     "links": [
       {
         "href": "https://marketplace.visualstudio.com/items?itemName=workbench-soft.open-in-remote-repo",
@@ -2918,16 +2689,8 @@
     "name": "Alina Photography",
     "tagline": "Portfolio and booking site for a family photographer in Sydney.",
     "lede": "A site for Alina, a family and maternity photographer. Clients browse her galleries, book an on-location session at a free time and get their photos through a private link.",
-    "platforms": [
-      "Web"
-    ],
-    "stack": [
-      "Astro",
-      "Rust",
-      "Cloudflare Workers",
-      "D1",
-      "R2"
-    ],
+    "platforms": ["Web"],
+    "stack": ["Astro", "Rust", "Cloudflare Workers", "D1", "R2"],
     "links": [],
     "groups": [
       {
@@ -2981,15 +2744,8 @@
     "name": "Aspiration Style",
     "tagline": "Portfolio and order site for an interior designer.",
     "lede": "The site of Maria Shilova, an interior designer. Visitors browse her interiors and order a design, and Maria runs the galleries and draws interiors with AI in her own admin.",
-    "platforms": [
-      "Web"
-    ],
-    "stack": [
-      "Astro",
-      "Rust",
-      "Cloudflare Workers",
-      "Workers AI"
-    ],
+    "platforms": ["Web"],
+    "stack": ["Astro", "Rust", "Cloudflare Workers", "Workers AI"],
     "links": [
       {
         "href": "https://aspirationstyle.ru",
@@ -3036,16 +2792,8 @@
     "name": "МедПоиск",
     "tagline": "Prices of medical supplies across Moscow pharmacies and marketplaces.",
     "lede": "An Android app for a buyer at a licensed medical organisation in Moscow. One search checks pharmacies and marketplaces from the phone itself, with no server, and keeps the pharmacies in the okrugs the buyer picks.",
-    "platforms": [
-      "Android"
-    ],
-    "stack": [
-      "Expo",
-      "React Native",
-      "TypeScript",
-      "WebView",
-      "SQLite"
-    ],
+    "platforms": ["Android"],
+    "stack": ["Expo", "React Native", "TypeScript", "WebView", "SQLite"],
     "links": [],
     "groups": [
       {
@@ -3095,14 +2843,8 @@
     "name": "WBS Updater",
     "tagline": "Review and update installed Workbench Soft apps.",
     "lede": "An Android app that lists installed and latest versions, reviews the maintenance batch, then installs confirmed updates through Shizuku.",
-    "platforms": [
-      "Android"
-    ],
-    "stack": [
-      "Kotlin",
-      "Shizuku",
-      "GitHub Releases"
-    ],
+    "platforms": ["Android"],
+    "stack": ["Kotlin", "Shizuku", "GitHub Releases"],
     "links": [],
     "groups": [
       {
@@ -3156,15 +2898,8 @@
     "name": "ci",
     "tagline": "Shared GitHub Actions steps for each repo.",
     "lede": "One fix here reaches each repo on its next run.",
-    "platforms": [
-      "GitHub Actions"
-    ],
-    "stack": [
-      "YAML",
-      "mise",
-      "pnpm",
-      "Dependabot"
-    ],
+    "platforms": ["GitHub Actions"],
+    "stack": ["YAML", "mise", "pnpm", "Dependabot"],
     "links": [],
     "groups": [
       {
@@ -3206,14 +2941,8 @@
     "name": "disk-reorg",
     "tagline": "Sorts, dedupes and archives folders by rules.",
     "lede": "disk-reorg moves files to a quarantine folder and leaves each delete to the owner. The folders, rules and keep patterns stay in a local config, out of git.",
-    "platforms": [
-      "Windows"
-    ],
-    "stack": [
-      "TypeScript",
-      "Node",
-      "mise"
-    ],
+    "platforms": ["Windows"],
+    "stack": ["TypeScript", "Node", "mise"],
     "links": [],
     "groups": [
       {
@@ -3255,15 +2984,8 @@
     "name": "Reddit Desk",
     "tagline": "Drafts Reddit comments about a repo and types them into Chrome.",
     "lede": "A Windows app for the taskbar. Pick a repo, press Find, and Claude Code drafts a comment for each thread the repo can answer. Read the draft beside the thread, then press Post it for me and the app posts it, or open Chrome with the draft on the clipboard.",
-    "platforms": [
-      "Windows"
-    ],
-    "stack": [
-      "Tauri",
-      "Rust",
-      "React",
-      "Claude Code"
-    ],
+    "platforms": ["Windows"],
+    "stack": ["Tauri", "Rust", "React", "Claude Code"],
     "links": [],
     "groups": [
       {
@@ -3361,15 +3083,8 @@
     "name": "Songfactory",
     "tagline": "Turns a folder of songs into a long looping YouTube video and uploads it.",
     "lede": "Songfactory joins the songs of one theme over a looping background clip, writes the chapters and the thumbnail, and uploads the video on a schedule. Claude writes the text, and ComfyUI can draw the background.",
-    "platforms": [
-      "Windows"
-    ],
-    "stack": [
-      "ffmpeg",
-      "Python",
-      "ComfyUI",
-      "YouTube API"
-    ],
+    "platforms": ["Windows"],
+    "stack": ["ffmpeg", "Python", "ComfyUI", "YouTube API"],
     "links": [],
     "groups": [
       {
@@ -3451,16 +3166,8 @@
     "name": "Archon",
     "tagline": "The studio launcher that hands work to coding agents.",
     "lede": "Archon is one window for the whole workspace. It opens each app on the phone or the PC, gives tasks to Claude Code in a console per repo, and shows what runs right now.",
-    "platforms": [
-      "Windows",
-      "Web"
-    ],
-    "stack": [
-      "TypeScript",
-      "Node",
-      "adb",
-      "Claude Code"
-    ],
+    "platforms": ["Windows", "Web"],
+    "stack": ["TypeScript", "Node", "adb", "Claude Code"],
     "links": [],
     "groups": [
       {
@@ -3588,16 +3295,8 @@
     "name": "Agent Skills, private",
     "tagline": "The org rules and skills on top of Agent Skills.",
     "lede": "The skills tied to the workbench-soft org. They move repos, set up CI, rotate secrets, and make each agent session plan, ship and report the same way.",
-    "platforms": [
-      "Windows",
-      "macOS"
-    ],
-    "stack": [
-      "Markdown",
-      "Shell",
-      "Claude Code",
-      "Codex"
-    ],
+    "platforms": ["Windows", "macOS"],
+    "stack": ["Markdown", "Shell", "Claude Code", "Codex"],
     "links": [],
     "groups": [
       {
@@ -3647,15 +3346,8 @@
     "name": "Memories demo NAS",
     "tagline": "A sample photo NAS for the Google Play review.",
     "lede": "A WebDAV server with sample photos, so a Google Play reviewer can sign in to Memories without a NAS of their own. It runs as a Cloudflare Worker on the free plan.",
-    "platforms": [
-      "Cloudflare"
-    ],
-    "stack": [
-      "TypeScript",
-      "Cloudflare Workers",
-      "Durable Objects",
-      "WebDAV"
-    ],
+    "platforms": ["Cloudflare"],
+    "stack": ["TypeScript", "Cloudflare Workers", "Durable Objects", "WebDAV"],
     "links": [],
     "groups": [
       {
@@ -3685,16 +3377,8 @@
     "name": "Memories for Windows",
     "tagline": "The first Memories: a tray app with a sync service on the NAS.",
     "lede": "A service in Docker on the NAS read the date of each photo into a database per day. The Windows app sat in the tray and opened the photos taken on this day. The phone app replaced it.",
-    "platforms": [
-      "Windows",
-      "NAS"
-    ],
-    "stack": [
-      ".NET",
-      "WPF",
-      "Docker",
-      "LiteDB"
-    ],
+    "platforms": ["Windows", "NAS"],
+    "stack": [".NET", "WPF", "Docker", "LiteDB"],
     "links": [],
     "groups": [
       {

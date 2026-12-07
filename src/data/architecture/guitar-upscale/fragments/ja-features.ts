@@ -8,8 +8,7 @@ const features: Arch['features'] = {
   Tuner:
     'pitchy ライブラリがブラウザの中でマイクから音の高さを読みます。アプリは開放弦からチューニングを推測し、Konva がメーターを描きます。',
   Chords: '最大 4 つの Web Worker が指板とカポに合う押さえ方を探します。パネルはコードの種類ごとに埋まっていきます。',
-  Strumming:
-    '押さえたコードボタンが Worker のクロックで選んだパターンを弾きます。自作のパターンはブラウザに残ります。',
+  Strumming: '押さえたコードボタンが Worker のクロックで選んだパターンを弾きます。自作のパターンはブラウザに残ります。',
   'Song list':
     '内蔵曲は Cloudflare KV の Guitar Pro ファイルで、ビルド時に JSON になります。自分の曲はブラウザに残り、リストは曲ごとのスケールを示します。',
   'Voice search':

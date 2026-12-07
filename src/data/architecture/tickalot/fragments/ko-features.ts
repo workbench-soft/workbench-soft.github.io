@@ -15,8 +15,7 @@ const features: Arch['features'] = {
     '통로와 동선은 매장의 OpenStreetMap id 아래 Firestore에 있습니다. 그 매장을 고른 휴대폰이 읽고, 입력한 통로는 바로 올라갑니다.',
   'Prices at Coles and Woolworths':
     '휴대폰이 각 매장 사이트 검색을 읽고 첫 상품을 SQLite에 하루 보관합니다. 더 싼 단위 가격이 초록색으로 보입니다.',
-  'Packing for a trip':
-    '짐 목록은 SQLite에 있는 기본 짐 목록의 사본입니다. 공유는 다른 목록처럼 Firestore를 거칩니다.',
+  'Packing for a trip': '짐 목록은 SQLite에 있는 기본 짐 목록의 사본입니다. 공유는 다른 목록처럼 Firestore를 거칩니다.',
   'Things to see':
     '도시는 Wikipedia에서, 장소는 Tripforge Worker나 Wikidata에서 옵니다. 휴대폰의 k-means 단계가 날짜별로 나눕니다.',
   'Lists that are done':

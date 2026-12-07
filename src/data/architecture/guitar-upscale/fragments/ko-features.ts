@@ -50,8 +50,7 @@ const features: Arch['features'] = {
     '플레이어가 Worker 시계에 맞춰 음 타임라인을 따라가며 각 음을 버스로 보냅니다. 코드 패널은 운지 탐색 worker에게서 운지를 받습니다.',
   'Easy and Pro mode':
     'Easy가 켜져 있으면 플레이어의 필터가 코드 이벤트만 남깁니다. 코드가 없는 곡은 처음부터 끝까지 재생됩니다.',
-  'Song links':
-    '메뉴가 곡 이름으로 사이트마다 검색 주소를 만듭니다. 사이트는 새 탭이나 Android 브라우저에서 열립니다.',
+  'Song links': '메뉴가 곡 이름으로 사이트마다 검색 주소를 만듭니다. 사이트는 새 탭이나 Android 브라우저에서 열립니다.',
   'Built-in songs admin':
     '관리 페이지와 소유자의 휴대폰이 곡을 Cloudflare KV에 씁니다. 휴대폰용 경로는 개발자 키를 확인하고 GitHub Actions로 배포를 시작합니다.',
   Settings:

@@ -26,8 +26,7 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   if (msg.t === 'inspect-subscribe' || msg.t === 'replay-request')
     return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseInspectionCommand(msg) : undefined;
   if (msg.t === 'step' || msg.t === 'speed' || msg.t === 'run-step' || msg.t === 'run-speed') return;
-  if (msg.t === TRANSPORT_COMMAND)
-    return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseTransportCommand(msg) : undefined;
+  if (msg.t === TRANSPORT_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseTransportCommand(msg) : undefined;
   if (msg.t === RUN_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseRunCommand(msg) : undefined;
   // Bulk design edits and history are never legacy, unreceipted operations.
   if (

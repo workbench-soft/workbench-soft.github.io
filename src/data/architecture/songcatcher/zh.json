@@ -60,14 +60,26 @@
   ],
   "design": {
     "scale": ["一位主人的手机，每天抓几次歌。", "Shazam 在 2 分钟约 15 次询问后返回 429，所以一次抓歌最多发 4 次。"],
-    "data": ["最近 50 首歌及其 Spotify 状态存在 shared preferences 里。", "离线时生成的指纹在旁边最多等一周。声音本身不保存。"],
+    "data": [
+      "最近 50 首歌及其 Spotify 状态存在 shared preferences 里。",
+      "离线时生成的指纹在旁边最多等一周。声音本身不保存。"
+    ],
     "interfaces": [
       "指纹以 HTTPS POST 发往 amp.shazam.com，Spotify Web API 用 bearer 令牌。",
       "显式 broadcast 发往 com.workbenchsoft.lumiere，wakeshare 绑定服务连接其他唤醒词应用。"
     ],
-    "reliability": ["没有网络、429 或 5xx 时保留指纹，下次唤醒或启动时发出。", "只有 Spotify 资料库确认后歌曲才算已保存，其余的用按钮重试。"],
-    "security": ["登录用 PKCE，所以没有客户端密钥。刷新令牌用 Android Keystore 密钥加密保存。", "离开手机的只有指纹，几 KB 的峰值。抓歌结束后录音就被丢弃。"],
-    "performance": ["询问在第二个线程里运行，Shazam 用 0.3 到 0.6 秒回答时录音不停。", "第一次询问在音乐响起 3 秒后发出，大多数歌这时就能找到。"],
+    "reliability": [
+      "没有网络、429 或 5xx 时保留指纹，下次唤醒或启动时发出。",
+      "只有 Spotify 资料库确认后歌曲才算已保存，其余的用按钮重试。"
+    ],
+    "security": [
+      "登录用 PKCE，所以没有客户端密钥。刷新令牌用 Android Keystore 密钥加密保存。",
+      "离开手机的只有指纹，几 KB 的峰值。抓歌结束后录音就被丢弃。"
+    ],
+    "performance": [
+      "询问在第二个线程里运行，Shazam 用 0.3 到 0.6 秒回答时录音不停。",
+      "第一次询问在音乐响起 3 秒后发出，大多数歌这时就能找到。"
+    ],
     "operations": [
       "CI 运行单元测试，并把 APK 构建为 songcatcher 构件。",
       "SignatureTest 让指纹与 shazamio 的字节一致，CatalogTest 检查 9 个字符串目录。",

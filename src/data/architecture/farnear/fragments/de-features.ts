@@ -37,8 +37,7 @@ const features: Arch['features'] = {
     'Eine Kotlin-WebView-Hülle lädt die Live-Website und reicht Kamera und Mikrofon durch. CI signiert jede APK und legt sie in ein öffentliches GitHub-Release.',
   'iPhone app':
     'Capacitor lädt die Live-Website, und Swift-Gegenstücke der Kotlin-Teile bringen StoreKit, AdMob und das Teilen-Menü. Der Code wartet auf seinen ersten Build.',
-  Languages:
-    'i18next hält die 9 Kataloge, und eine Wahl stellt jeden Screen sofort um. Die Wahl bleibt auf dem Gerät.',
+  Languages: 'i18next hält die 9 Kataloge, und eine Wahl stellt jeden Screen sofort um. Die Wahl bleibt auf dem Gerät.',
   'App icon':
     'Ein SVG ist die Quelle für Favicon, Web-Symbole und die Launcher-Größen von Android. Android bekommt dazu ein adaptives und ein Themen-Symbol.',
   'Call stage':

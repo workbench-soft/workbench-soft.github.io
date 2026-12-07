@@ -433,9 +433,7 @@
         },
         {
           "title": "iPhone-app",
-          "features": [
-            ["Samme app på iPhone", "Kartet, turene, talevarslene, rutene og Pro, nå i App Store."]
-          ]
+          "features": [["Samme app på iPhone", "Kartet, turene, talevarslene, rutene og Pro, nå i App Store."]]
         }
       ]
     },

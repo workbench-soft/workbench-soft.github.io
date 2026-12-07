@@ -21,8 +21,7 @@ const features: Arch['features'] = {
     'The town comes from Wikipedia and its places from the Tripforge Worker or Wikidata. A k-means step on the phone spreads them over the days.',
   'Lists that are done':
     'A timer on the phone moves a list to the archive 3 hours after the last tick, or after 2 weeks with no change.',
-  'Light and dark':
-    'The theme follows the phone through React Native, or a pick in Settings that stays on the device.',
+  'Light and dark': 'The theme follows the phone through React Native, or a pick in Settings that stays on the device.',
   Updates:
     'The GitHub build asks GitHub releases for a newer APK and opens the Android installer. The Google Play build leaves this module out.',
   Ads: "AdMob shows the banners and the full screen ad after Google's consent form. Google Play Billing sells the Remove ads purchase.",

@@ -1325,10 +1325,7 @@
               "Configuration de Shizuku",
               "Ouvre Google Play ou Shizuku pour chaque étape manquante, puis lance la mise à jour."
             ],
-            [
-              "Notes de version",
-              "Chaque carte montre les notes de version, ou les commits depuis la dernière release."
-            ]
+            ["Notes de version", "Chaque carte montre les notes de version, ou les commits depuis la dernière release."]
           ]
         }
       ]

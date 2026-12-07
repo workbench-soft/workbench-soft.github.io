@@ -21,8 +21,7 @@ const features: Arch['features'] = {
     'Byen kommer fra Wikipedia og stedene fra Tripforge-Workeren eller Wikidata. Et k-means-steg på telefonen fordeler dem over dagene.',
   'Lists that are done':
     'En tidtaker på telefonen flytter en liste til arkivet 3 timer etter siste hake, eller etter 2 uker uten endring.',
-  'Light and dark':
-    'Temaet følger telefonen gjennom React Native, eller et valg i Innstillinger som blir på enheten.',
+  'Light and dark': 'Temaet følger telefonen gjennom React Native, eller et valg i Innstillinger som blir på enheten.',
   Updates:
     'GitHub-bygget spør GitHub-releases etter en nyere APK og åpner Android-installasjonen. Google Play-bygget har ikke denne modulen.',
   Ads: 'AdMob viser bannerne og fullskjermreklamen etter Googles samtykkeskjema. Google Play Billing selger kjøpet Fjern reklame.',
