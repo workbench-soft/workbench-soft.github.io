@@ -11,7 +11,9 @@ import {
   revisionKey,
 } from './machine-custom-publication-record.ts';
 
-// One instance per authorized owner storage namespace. No public route yet.
+export class CustomPublicationCapacityError extends Error {}
+
+// One instance per authorized owner storage namespace.
 // Store only server-replayed results, with an atomic and immutable reference.
 export class CustomPublicationStore {
   private readonly queue = new RoomQueue();
@@ -49,7 +51,8 @@ export class CustomPublicationStore {
           return { kind: 'existing', revision: existing } as const;
         }
         if (records.has(key) || records.has(privateKey)) throw Error('Inconsistent custom revision storage.');
-        if (ids.length >= CUSTOM_REVISION_LIMIT) throw Error('Custom revision limit reached.');
+        if (ids.length >= CUSTOM_REVISION_LIMIT)
+          throw new CustomPublicationCapacityError('Custom revision limit reached.');
         signal?.throwIfAborted();
         await this.storage.put({
           [CUSTOM_REVISION_INDEX]: [...ids, id],
