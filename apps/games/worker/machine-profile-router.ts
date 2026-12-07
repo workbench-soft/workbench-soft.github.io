@@ -1,5 +1,5 @@
 import { membershipOrigin } from './machine-member-cookie.ts';
-import { newProfileId, parseProfileCredential, profileCookie, PROFILE_PATH } from './machine-profile-credential.ts';
+import { newProfileId, parseProfileCredential, profileCookie, PROFILE_COOKIE, PROFILE_PATH } from './machine-profile-credential.ts';
 import { readPrivateBody } from './machine-private-body.ts';
 import { signedOut } from './machine-profile-http.ts';
 
@@ -31,7 +31,8 @@ export async function routeProfile(request: Request, binding: DurableObjectNames
   url.pathname = PROFILE_PATH + '/' + profileId + '/' + action;
   url.search = '';
   const forwarded = new Headers({ Origin: url.origin });
-  if (cookie) forwarded.set('Cookie', request.headers.get('Cookie')!);
+  if (cookie) forwarded.set('Cookie', PROFILE_COOKIE + '=' + cookie.profileId + '.' + cookie.token);
   if (body) forwarded.set('Content-Type', 'application/json');
-  return binding.get(binding.idFromName(profileId)).fetch(new Request(url, { method: 'POST', headers: forwarded, body }));
+  const target = binding.get(binding.idFromName(profileId));
+  return target.fetch(new Request(url, { method: 'POST', headers: forwarded, body }));
 }
