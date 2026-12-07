@@ -20,7 +20,9 @@ export async function measureLayerColorScopes(target: LayerScopeTarget, view: Sc
   const { source } = target;
   const size = checkedScopeTargetSize(source);
   const preceding = target.preceding.length
-    ? validateCorrectionStack({ version: 3, records: target.preceding }, size).records.filter((record) => record.enabled)
+    ? validateCorrectionStack({ version: 3, records: target.preceding }, size).records.filter(
+        (record) => record.enabled,
+      )
     : [];
   const mask = target.mask && validateCorrectionMask(target.mask, size);
   const ctx = source.getContext('2d');
@@ -30,8 +32,7 @@ export async function measureLayerColorScopes(target: LayerScopeTarget, view: Sc
     {
       assertCurrent() {
         target.assertCurrent();
-        if (source.width !== size.width || source.height !== size.height)
-          throw new Error('Correction target changed.');
+        if (source.width !== size.width || source.height !== size.height) throw new Error('Correction target changed.');
       },
       ...(target.yieldControl ? { yieldControl: target.yieldControl } : {}),
       readRows(firstRow, height) {

@@ -20,7 +20,10 @@ export async function verifyLayerScopeTarget() {
   const original = read(canvas);
   const { mask, full } = selection();
   const preceding = [record('1', 0.25, true, mask), record('2', -0.8, false), record('3', -0.2, true)];
-  const adjusted = renderColorCorrection(renderColorCorrection(original, preceding[0].recipe, full), preceding[2].recipe);
+  const adjusted = renderColorCorrection(
+    renderColorCorrection(original, preceding[0].recipe, full),
+    preceding[2].recipe,
+  );
   const draft = recipe(0.35);
   const target = { source: canvas, preceding, mask, assertCurrent: noop, yieldControl };
   for (const enabled of [true, false]) {

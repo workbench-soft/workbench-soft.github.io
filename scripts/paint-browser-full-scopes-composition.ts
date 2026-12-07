@@ -48,7 +48,10 @@ export async function verifyCompositionScopeTarget() {
     const before = read(staged);
     for (const enabled of [false, true]) {
       const settings = recipe(0.15);
-      const expected = calculateColorScopes({ ...size, pixels: enabled ? renderColorCorrection(before, settings) : before });
+      const expected = calculateColorScopes({
+        ...size,
+        pixels: enabled ? renderColorCorrection(before, settings) : before,
+      });
       const result = await measureCompositionColorScopes(
         { layers, size, preceding: stack, makeCanvas: factory, assertCurrent: noop, yieldControl },
         { settings, enabled },

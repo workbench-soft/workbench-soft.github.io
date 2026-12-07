@@ -14,10 +14,7 @@ export function source(seed: number) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   const pixels = ctx.createImageData(size.width, size.height);
   for (let p = 0; p < size.width * size.height; p++) {
-    pixels.data.set(
-      [(p * 7 + seed) % 256, (p * 13 + seed) % 256, (p * 19 + seed) % 256, (p * 3 + seed) % 256],
-      p * 4,
-    );
+    pixels.data.set([(p * 7 + seed) % 256, (p * 13 + seed) % 256, (p * 19 + seed) % 256, (p * 3 + seed) % 256], p * 4);
   }
   ctx.putImageData(pixels, 0, 0);
   return canvas;
@@ -56,7 +53,11 @@ export function equalBytes(a: ArrayLike<number>, b: ArrayLike<number>, label: st
 }
 
 export function equalScopes(a: ReturnType<typeof calculateColorScopes>, b: typeof a) {
-  equalBytes([a.coveredPixels, ...Object.values(a.clipping)], [b.coveredPixels, ...Object.values(b.clipping)], 'coverage');
+  equalBytes(
+    [a.coveredPixels, ...Object.values(a.clipping)],
+    [b.coveredPixels, ...Object.values(b.clipping)],
+    'coverage',
+  );
   const densities = (s: typeof a) => [
     ...Object.values(s.histograms),
     s.waveform,
