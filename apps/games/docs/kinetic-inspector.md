@@ -91,6 +91,17 @@ Russian labels, validation, remote-change notices and send outcomes all carry
 `lang="ru"`. The same decimal syntax and authoritative edit checks apply in
 both languages; other locales use English.
 
+## Physical parameter values
+
+Numeric settings in Precision (including motor speed, spring damping and
+adjustable timer ticks) accept a decimal point or comma. The displayed
+range comes from the existing parameter registry. Invalid, nonfinite or
+out-of-range values and fractional integer-only settings are announced
+without sending an edit; focus returns to the field. Equivalent decimal
+representations of the current value do not create a new revision or Undo
+entry, including parameters that still use their catalogue defaults.
+Live switch controls retain their separate run-command checks.
+
 ## Selected-part tools
 
 Build & edit shows an illustrated card for the selected part with its name,
