@@ -21,9 +21,11 @@ describe('Paint v3 correction history conflict guards', () => {
     let revision = f.revision();
     for (const stack of [a.edit.stack, b.edit.stack]) {
       transactDocumentV3Correction(
-        f.doc, { memberId: v2Peer, role: 'editor', revision },
+        f.doc,
+        { memberId: v2Peer, role: 'editor', revision },
         { epoch: 1, expectedRevision: revision, target: f.options.target, stack },
-        v2Id(200 + revision), 'peer',
+        v2Id(200 + revision),
+        'peer',
       );
       revision++;
     }
@@ -40,14 +42,27 @@ describe('Paint v3 correction history conflict guards', () => {
     await f.commit((await f.prepare(1))!.draft);
     const history = (await f.journalPort.history())!;
     const state = f.state(f.revision());
-    const options = { identity: f.identity, state, history, direction: 'undo' as const,
-      id: v2Id(301), ensureAssets: async () => {}, assertCurrent: () => {} };
-    await expect(prepareRoomV3HistoryCorrection({
-      ...options, state: { ...state, member: { ...state.member, role: 'viewer' } },
-    })).rejects.toMatchObject({ code: 'access' });
-    await expect(prepareRoomV3HistoryCorrection({
-      ...options, state: { ...state, revision: 1 },
-    })).rejects.toMatchObject({ code: 'conflict' });
+    const options = {
+      identity: f.identity,
+      state,
+      history,
+      direction: 'undo' as const,
+      id: v2Id(301),
+      ensureAssets: async () => {},
+      assertCurrent: () => {},
+    };
+    await expect(
+      prepareRoomV3HistoryCorrection({
+        ...options,
+        state: { ...state, member: { ...state.member, role: 'viewer' } },
+      }),
+    ).rejects.toMatchObject({ code: 'access' });
+    await expect(
+      prepareRoomV3HistoryCorrection({
+        ...options,
+        state: { ...state, revision: 1 },
+      }),
+    ).rejects.toMatchObject({ code: 'conflict' });
     f.doc.getMap<Y.Map<unknown>>(documentV2Roots.layers).get(v2Layer)!.set('locked', true);
     expect(await prepareRoomV3HistoryCorrection({ ...options, state: f.state(f.revision() + 1) })).toBeNull();
     f.close();
