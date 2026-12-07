@@ -58,3 +58,43 @@ export function saveTutorialProgress(record: TutorialRecord) {
   const matches = JSON.stringify(selected) === JSON.stringify(decodeTutorial(record));
   return { persistent, available: (persistent || tab) && matches };
 }
+export function clearTutorialProgress() {
+  const stores = [browserStorage(), tabStorage()].filter((store): store is Storage => !!store);
+  let cleared = stores.length > 0;
+  for (const store of stores) {
+    try {
+      if (store.getItem(TUTORIAL_STORAGE_KEY) !== null) store.removeItem(TUTORIAL_STORAGE_KEY);
+      if (store.getItem(TUTORIAL_STORAGE_KEY) !== null) cleared = false;
+    } catch {
+      cleared = false;
+    }
+  }
+  return cleared;
+}
+
+const REPLAY_KEY = 'kinetic-tutorial-replay-v1';
+export function queueTutorialWelcome() {
+  for (const store of [browserStorage(), tabStorage()]) {
+    try {
+      if (!store) continue;
+      store.setItem(REPLAY_KEY, '1');
+      return true;
+    } catch {
+      // Try the session fallback.
+    }
+  }
+  return false;
+}
+export function consumeTutorialWelcome() {
+  let replay = false;
+  for (const store of [browserStorage(), tabStorage()]) {
+    try {
+      if (store?.getItem(REPLAY_KEY) !== '1') continue;
+      store.removeItem(REPLAY_KEY);
+      replay = true;
+    } catch {
+      // Never block editor startup.
+    }
+  }
+  return replay;
+}
