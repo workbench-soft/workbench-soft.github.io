@@ -4,6 +4,7 @@ export const documentModules = [
   'autosave-record',
   'autosave-controller',
   'history',
+  'history-budget',
   'opacity-transaction',
   'document-model',
   'project-layer-decoder',

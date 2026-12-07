@@ -5,6 +5,7 @@ export const inputModules = [
   'gesture-modifiers',
   'transform-geometry',
   'transform-snap',
+  'equal-gap',
   'selection-mask',
   'transform-region',
   'selection-resize',
