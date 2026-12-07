@@ -14,7 +14,10 @@ export class CustomOwnerHttp {
   private readonly publications: CustomPublicationStore;
   private active = false;
 
-  constructor(private readonly storage: RoomStorage, private readonly now = Date.now) {
+  constructor(
+    private readonly storage: RoomStorage,
+    private readonly now = Date.now,
+  ) {
     this.publications = new CustomPublicationStore(storage);
   }
 

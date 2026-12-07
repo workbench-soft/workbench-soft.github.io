@@ -17,11 +17,13 @@ export async function routeCustomOwner(request: Request, binding: DurableObjectN
     return ownerError(413, 'Submission too large');
   url.pathname = PROFILE_PATH + '/' + credential.profileId + '/' + action;
   url.search = '';
-  const forwarded = new Request(url, request);
   // Forward the body stream for bounded reading after actual authentication.
-  for (const name of [...forwarded.headers.keys()]) forwarded.headers.delete(name);
-  forwarded.headers.set('Origin', url.origin);
-  forwarded.headers.set('Content-Type', 'application/json');
-  forwarded.headers.set('Cookie', PROFILE_COOKIE + '=' + credential.profileId + '.' + credential.token);
+  const forwarded = new Request(new Request(url, request), {
+    headers: {
+      Origin: url.origin,
+      'Content-Type': 'application/json',
+      Cookie: PROFILE_COOKIE + '=' + credential.profileId + '.' + credential.token,
+    },
+  });
   return binding.get(binding.idFromName(credential.profileId)).fetch(forwarded);
 }

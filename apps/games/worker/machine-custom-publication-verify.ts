@@ -52,7 +52,9 @@ export async function verifyCustomPublication(input: unknown, signal?: AbortSign
   try {
     submission = canonicalSubmission(input);
   } catch (error) {
-    throw new InvalidCustomSubmission(error instanceof Error ? error.message : 'Invalid custom publication submission.');
+    throw new InvalidCustomSubmission(
+      error instanceof Error ? error.message : 'Invalid custom publication submission.',
+    );
   }
   const { challenge, attempt } = submission;
   const result = await runPlayerAttempt(challenge, attempt.placed, signal);
