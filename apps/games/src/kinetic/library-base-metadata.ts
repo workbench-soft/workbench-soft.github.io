@@ -56,6 +56,12 @@ export const knownMaterials: Partial<Record<Kind, string>> = {
   ice: 'Ice',
   peg: 'Steel',
   post: 'Rubber',
+  woodBall: 'Wood',
+  hardwoodCube: 'Wood',
+  extendedRail: 'Steel',
+  thinGuide: 'Steel',
+  rubberBrake: 'Rubber',
+  feltBrake: 'Felt',
 };
 
 export const materialTerms: Record<string, string> = {

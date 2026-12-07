@@ -8,6 +8,10 @@ import { LINEAR_PARTS } from './machine-linear-catalog.ts';
 import { LEVERS } from './machine-lever-catalog.ts';
 import { TRANSMISSIONS } from './machine-transmission-catalog.ts';
 import { CIRCUIT_PARTS } from './machine-circuit-catalog.ts';
+import { BASE_PIVOTS } from './machine-base-pivot-catalog.ts';
+import { WOOD_PAYLOADS } from './machine-wood-payload-catalog.ts';
+import { GUIDE_VARIANTS } from './machine-guide-variants.ts';
+import { BRAKING_SURFACES } from './machine-braking-catalog.ts';
 import { motor, payload, structure, type PartSpec } from './machine-materials.ts';
 
 export const PARTS = {
@@ -75,18 +79,7 @@ export const PARTS = {
     category: 'Power',
     detail: 'Pushes nearby moving objects forward with air.',
   } as PartSpec,
-  lever: {
-    ...payload('Pivot lever', 170, 18, '#e5c486'),
-    pivot: true,
-    category: 'Structure',
-    detail: 'Turns around its fixed central axle under the weight of objects.',
-  } as PartSpec,
-  seesaw: {
-    ...payload('Long seesaw', 230, 20, '#b7cbe5'),
-    pivot: true,
-    category: 'Structure',
-    detail: 'A longer balanced lever with a central pivot.',
-  } as PartSpec,
+  ...BASE_PIVOTS,
   ...FIELD_PARTS,
   ...BALLOON_PARTS,
   ...PNEUMATIC_PARTS,
@@ -97,4 +90,7 @@ export const PARTS = {
   ...SPRING_PARTS,
   ...CIRCUIT_PARTS,
   ...TRANSMISSIONS,
+  ...WOOD_PAYLOADS,
+  ...GUIDE_VARIANTS,
+  ...BRAKING_SURFACES,
 } as const;

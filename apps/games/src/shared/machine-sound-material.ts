@@ -20,6 +20,10 @@ const materials: Partial<Record<Kind, MachineSoundImpact['material']>> = {
   block: 'soft',
   cork: 'soft',
   cushion: 'soft',
+  woodBall: 'wood',
+  hardwoodCube: 'wood',
+  rubberBrake: 'rubber',
+  feltBrake: 'soft',
 };
 
 export function soundMaterial(kind: Kind): MachineSoundImpact['material'] {
