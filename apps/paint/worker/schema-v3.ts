@@ -1,20 +1,26 @@
 import type * as Y from 'yjs';
-import { readDocumentV3 } from '../../../src/paint/collaboration/document-v3-read';
+import {
+  admitDocumentV3Corrections,
+  documentV3CorrectionRoot,
+} from '../../../src/paint/collaboration/document-v3-correction-schema';
+import { compareLayers } from '../../../src/paint/collaboration/layer-metadata';
+import { validateV3Raster } from './schema-v2';
 import type { Asset } from './record';
 import { fail } from './errors';
 
-// Explicit v3 admission for the future negotiated room handler. Asset
-// membership is checked here; R2 integrity and durable commit checks
-// must still run in the owning room transaction.
+// Explicit v3 admission using the service's own Yjs installation. The common
+// correction validator has no dependency on the browser package.
 export function validateV3(doc: Y.Doc, available: Record<string, Asset>, expectedEpoch: number) {
-  let schema: ReturnType<typeof readDocumentV3>;
+  const base = validateV3Raster(doc, available, expectedEpoch);
+  if (!doc.share.has(documentV3CorrectionRoot)) fail(400, 'malformed-document');
+  const raster = { ...base, version: 2 as const, assets: base.refs, layers: base.layers.sort(compareLayers) };
+  let schema;
   try {
-    schema = readDocumentV3(doc);
+    schema = admitDocumentV3Corrections(raster, doc.getMap<unknown>(documentV3CorrectionRoot));
   } catch (error) {
     if (error instanceof TypeError || error instanceof RangeError) fail(400, 'malformed-document');
     throw error;
   }
-  if (schema.raster.epoch !== expectedEpoch) fail(409, 'epoch-changed');
   for (const [digest, ref] of schema.assets) {
     const asset = available[digest];
     if (
