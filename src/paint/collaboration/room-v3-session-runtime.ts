@@ -1,5 +1,5 @@
 import { SharedRoomFailure } from './room-api';
-import type { V3SessionOptions, V3SessionPhase } from './room-v3-session-types';
+import type { V3SessionOptions } from './room-v3-session-types';
 import { createV3SessionStatus } from './room-v3-session-status';
 import type { V3SessionResources } from './room-v3-session-resources';
 import type { V3SessionState } from './room-v3-session-state';
@@ -23,12 +23,12 @@ export function createV3SessionRuntime(
     const error = cause instanceof SharedRoomFailure ? cause.code : 'operation';
     status.error(error);
     if (error === 'access') {
-      setPhase('blocked');
       owner.abort();
       disconnect();
+      setPhase('blocked');
     } else if (error !== 'conflict' && error !== 'changed') {
-      setPhase('offline');
       disconnect();
+      setPhase('offline');
     }
     emit();
   }
