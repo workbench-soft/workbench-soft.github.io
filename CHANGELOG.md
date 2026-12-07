@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: accept decimal commas in precise coordinates and rotation, explain
+  invalid values and focus the first invalid field before sending any edit.
+
 - Kinetic: include mission targets in automatic mechanism framing when entering
   connection mode, while preserving the camera if everything is already visible.
 

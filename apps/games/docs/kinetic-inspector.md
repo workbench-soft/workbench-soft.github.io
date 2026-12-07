@@ -53,6 +53,16 @@ mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
 Press **V** to return to Select. Canvas shortcuts can be disabled in the
 Shortcuts section.
 
+## Precise coordinates
+
+In Precision, enter X, Y and rotation with a decimal point or comma (for
+example, `420,25` or `420.25`). Do not use thousands separators. Apply position
+validates finite numbers and the existing coordinate and rotation limits;
+invalid input is announced and focus returns to the first invalid field.
+The shared blueprint is unchanged until a valid edit is sent. Changing the
+selection or receiving a remote pose refresh discards unfinished values with
+an explicit notice. Unchanged fields retain their exact stored precision.
+
 ## Selected-part tools
 
 Build & edit shows an illustrated card for the selected part with its name,
