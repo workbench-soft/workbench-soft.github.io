@@ -6,9 +6,6 @@ import { part } from '../../shared/machine-puzzle-builder.ts';
 
 const onClose = vi.fn<() => void>();
 const design = { parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] };
-const button = (label: string) =>
-  [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === label)!;
-const payload = () => document.querySelector<HTMLSelectElement>('select')!;
 
 afterEach(() => render(null, document.body));
 
@@ -18,27 +15,59 @@ describe('Private mission draft controls', () => {
     render(<CustomMissionDraftPanel design={design} onClose={onClose} />, document.body);
   });
 
-  it('exposes labeled fields and explicit private export', async () => {
-    expect(payload().options.length).toBe(2);
-    expect(button('Export private draft')).toBeDefined();
+  it('exposes labeled fields and explicit private export', () => {
+    expect(document.querySelector('select')?.options.length).toBe(2);
+    expect(document.querySelector('.campaign-actions > button:nth-of-type(2)')?.textContent).toMatch(
+      /^\s*Export private draft\s*$/,
+    );
     expect(document.querySelectorAll('input[type="number"]')).toHaveLength(2);
-    await expect(document.body).toBeAccessible();
   });
 
-  it('locks the selected payload and leaves the solution part editable', async () => {
-    payload().value = 'ball';
-    payload().dispatchEvent(new Event('change', { bubbles: true }));
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Private mission draft with a selected payload', () => {
+  beforeEach(async () => {
+    onClose.mockClear();
+    render(<CustomMissionDraftPanel design={design} onClose={onClose} />, document.body);
+    const payload = document.querySelector<HTMLSelectElement>('select')!;
+    payload.value = 'ball';
+    payload.dispatchEvent(new Event('change', { bubbles: true }));
     await vi.waitFor(() => {
-      const checks = [...document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
-      expect(checks[0]?.checked).toBe(true);
-      expect(checks[0]?.disabled).toBe(true);
-      expect(checks[1]?.checked).toBe(false);
+      if (!document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.disabled) {
+        throw new Error('Selected payload has not been locked');
+      }
     });
-    await expect(document.body).toBeAccessible();
   });
 
-  it('closes the private authoring panel without publishing', () => {
-    button('Close draft').click();
+  it('locks the selected payload and leaves the solution part editable', () => {
+    const checks = [...document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect(checks[0]?.checked).toBe(true);
+    expect(checks[0]?.disabled).toBe(true);
+    expect(checks[1]?.checked).toBe(false);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Private mission draft close request', () => {
+  beforeEach(() => {
+    onClose.mockClear();
+    render(<CustomMissionDraftPanel design={design} onClose={onClose} />, document.body);
+    const close = document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!;
+    close.click();
+  });
+
+  it('requests closure without publishing', () => {
+    expect(document.querySelector('.campaign-actions > button:last-of-type')?.textContent).toMatch(/^\s*Close draft\s*$/);
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

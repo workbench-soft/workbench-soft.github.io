@@ -21,9 +21,9 @@ export async function tracePlayback(page: Page, replay: ReplayDocument) {
   assert.equal(await timeline.inputValue(), String(replay.checkpoint.tick));
   assert.notEqual(await page.locator('#replay-part-state').textContent(), initial, 'The captured ball moves in replay');
   assert.match((await timeline.getAttribute('aria-valuetext')) ?? '', /seconds of .* seconds/);
-  await page.getByRole('button', { name: 'Previous preview sample', exact: true }).click();
+  await page.getByRole('button', { name: '−4 ticks, previous preview sample', exact: true }).click();
   assert.equal(await timeline.inputValue(), String(Math.max(0, replay.checkpoint.tick - 4)));
-  await page.getByRole('button', { name: 'Next preview sample', exact: true }).press('Enter');
+  await page.getByRole('button', { name: '+4 ticks, next preview sample', exact: true }).press('Enter');
   assert.equal(await timeline.inputValue(), String(replay.checkpoint.tick));
   await page.locator('#replay-speed').selectOption('0.5');
   await page.locator('#replay-play').press('Space');

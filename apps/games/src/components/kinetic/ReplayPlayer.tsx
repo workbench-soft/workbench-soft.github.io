@@ -24,10 +24,10 @@ export function ReplayPlayer({ document: replay, index }: { document: ReplayDocu
         <button type="button" onClick={() => player?.renderer.fit()}>
           Fit current frame
         </button>
-        <button type="button" aria-label="Zoom replay in" onClick={() => player?.renderer.zoom(1.25)}>
+        <button type="button" aria-label="Zoom in on replay" onClick={() => player?.renderer.zoom(1.25)}>
           Zoom in
         </button>
-        <button type="button" aria-label="Zoom replay out" onClick={() => player?.renderer.zoom(0.8)}>
+        <button type="button" aria-label="Zoom out on replay" onClick={() => player?.renderer.zoom(0.8)}>
           Zoom out
         </button>
       </div>
