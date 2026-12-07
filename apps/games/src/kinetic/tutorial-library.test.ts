@@ -2,7 +2,7 @@ import { afterEach, expect, it } from 'vitest';
 import { effect } from '@preact/signals';
 import { lessonParts, tutorialLibrary, updateTutorialLibrary } from './tutorial-library.ts';
 import { tutorialAt, tutorialRoom } from './tutorial-test-fixtures.ts';
-import { LibraryFilters } from '../components/kinetic/LibraryFilters.tsx';
+import { LibraryOptions } from '../components/kinetic/LibraryOptions.tsx';
 import { defaultLibraryFilter } from './library-model.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
 
@@ -39,7 +39,7 @@ it('notifies the parts grid only when its collection changes', () => {
 
 it('keeps All parts, Favorites and Recent available during guided practice', () => {
   const nodes = libraryElements(
-    LibraryFilters({
+    LibraryOptions({
       filter: defaultLibraryFilter,
       scope: 'lesson',
       hasUnavailable: false,
