@@ -34,8 +34,9 @@ async function fixture() {
 }
 
 describe('Community profile erasure', () => {
-  it('purges owned snapshots and pseudonyms, retains anonymous safety evidence and rejects delayed writes', async () => {
-    const { erased, guard, memory, storage, review, catalog, publications, revisionId, own, unrelated } = await fixture();
+  it('purges owned data, retains anonymous safety evidence and rejects delayed writes', async () => {
+    const { erased, guard, memory, storage, review, catalog, publications, revisionId, own, unrelated } =
+      await fixture();
     const reporterHash = await hashMemberToken(unrelated + ':' + owner);
     const actorHash = await hashMemberToken(COMMUNITY_REPORT_ADMISSION_KEY + ':' + owner);
     await expect(storage.eraseProfile(owner, guard)).rejects.toThrow('not authorized');
