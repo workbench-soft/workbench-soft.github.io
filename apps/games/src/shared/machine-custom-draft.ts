@@ -22,8 +22,7 @@ function textField(value: string, limit: number, required = true) {
     const code = character.charCodeAt(0);
     return code < 32 || code === 127;
   });
-  if ((required && !text) || text.length > limit || hasControl)
-    throw Error('Enter valid mission text.');
+  if ((required && !text) || text.length > limit || hasControl) throw Error('Enter valid mission text.');
   return text;
 }
 
