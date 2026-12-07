@@ -33,7 +33,7 @@ async function checkV2(a: Page, b: Page) {
   await openPanel(a, 'inspector', false);
   const project = a.locator('#inspector-project');
   if (!(await project.evaluate((node) => (node as HTMLDetailsElement).open)))
-    await project.locator('summary').click();
+    await project.locator(':scope > summary').click();
   await a.locator('#mission-number').waitFor({ state: 'visible' });
   await a.locator('#mission-number').fill('101');
   a.once('dialog', (dialog) => void dialog.accept());
