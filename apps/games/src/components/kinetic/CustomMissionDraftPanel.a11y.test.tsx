@@ -35,7 +35,11 @@ describe('Private mission draft with a selected payload', () => {
     const payload = document.querySelector<HTMLSelectElement>('select')!;
     payload.value = 'ball';
     payload.dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() => expect(document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.disabled).toBe(true));
+    await vi.waitFor(() => {
+      if (!document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.disabled) {
+        throw new Error('Selected payload has not been locked');
+      }
+    });
   });
 
   it('locks the selected payload and leaves the solution part editable', () => {
