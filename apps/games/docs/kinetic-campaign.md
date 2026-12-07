@@ -53,6 +53,32 @@ publishing custom mission definitions remains the separate W12 authoring flow.
 Changing a shared room's mission continues to warn that it replaces the
 blueprint for everyone.
 
+## Shared workshop progress and personal credit
+
+Shared completion counts and personal verified completions are distinct.
+Authenticated owners and editors earn room credit through accepted contributions
+to the current mission, including successful edits using older clients.
+Participation is stored with the design change, so disconnecting before victory
+does not remove an earned entitlement. Rejected edits and viewers do not
+earn credit. The server uses the authenticated participant, not an ID supplied
+in an edit message.
+
+The progress panel synchronizes the participant's saved room credits to this
+device. If the request or local save fails, synchronization retries after
+1, 2, 4 and 8 seconds, provided the room connection is available. After those
+attempts, use **Refresh personal progress** or reconnect to try again.
+A delayed sync does not undo a room victory or erase previously saved progress.
+The last confirmed counts remain visible while sync is delayed.
+
+For connection recovery, the editor retries with bounded backoff and resumes
+when connectivity returns. Compatible servers support heartbeat checks while
+the editor is visible. An unresponsive connection is closed and re-established
+through the normal room recovery flow.
+
+These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
+production acceptance remains pending. Account-backed cross-device progress
+and the complete multiplayer recovery acceptance matrix are separate work.
+
 ## Content and compatibility contract
 
 The authored registry contains 193 entries. The curated selection excludes

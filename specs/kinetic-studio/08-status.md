@@ -1725,3 +1725,24 @@ and platform work, physical-device and spoken-screen-reader acceptance remain
 open. Guide EN/RU copy and automated accessibility checks do not establish
 application-wide localization or full WCAG conformance. See the
 [tutorial guide](../../apps/games/docs/kinetic-tutorial.md).
+
+## 2026-12-07 — W09 / PRG-S04 / PRG-S07 / W14 recovery slices
+
+**Status: PARTIAL.** The following implementation slices are merged to main:
+
+- [#1028](https://github.com/workbench-soft/workbench-soft.github.io/pull/1028): owner cancellation of unused private invitations.
+- [#1029](https://github.com/workbench-soft/workbench-soft.github.io/pull/1029) and [#1032](https://github.com/workbench-soft/workbench-soft.github.io/pull/1032): bounded streaming request bodies and Worker decoder compatibility.
+- [#1035](https://github.com/workbench-soft/workbench-soft.github.io/pull/1035) and [#1037](https://github.com/workbench-soft/workbench-soft.github.io/pull/1037): coalesced jittered reconnect, visible/online recovery and negotiated heartbeat.
+- [#1039](https://github.com/workbench-soft/workbench-soft.github.io/pull/1039) and [#1041](https://github.com/workbench-soft/workbench-soft.github.io/pull/1041): initial latch body metadata parity and strict test lint/format fixes.
+- [#1043](https://github.com/workbench-soft/workbench-soft.github.io/pull/1043): single-flight personal credit import, bounded retries, explicit status and refresh.
+- [#1047](https://github.com/workbench-soft/workbench-soft.github.io/pull/1047): authenticated legacy edit participation committed atomically with the design; restart, failed-write and viewer/anonymous negative coverage.
+
+The [Games run for #1041](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755234868) passed the 3,343-test suite, lint, types and Edge checks, but its deploy was superseded.
+The [#1043 run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755565162) passed site lint and Edge; Games checks were cancelled, and the shared source-line gate reported unrelated website modules.
+The [#1047 cumulative Games run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47755856015) was not complete at the documentation cut.
+Do not infer exact-source deployment or completed recovery acceptance from merges.
+
+User behavior: [campaign guide](../../apps/games/docs/kinetic-campaign.md).
+The parent W09/W10/W14 and PRG-S03/S04/S07 requirements remain open, including
+account/profile credit delivery, secure cross-device identity, fault injection
+and full 2/4/12-client recovery acceptance.
