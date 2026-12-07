@@ -371,3 +371,16 @@ revocation require the expected profile ID; ordinary sign-out may still clear
 an expired session. Existing signed-in requests continue to authenticate at
 the destination object. This is an input-admission repair, not profile deletion
 or protection against distributed requests to guessed profile IDs.
+
+### Isolated local mission verification (C04)
+
+Local author reference checks, player-file export verification and player
+attempt simulation run in a dedicated module Web Worker rather than the UI
+thread. Each job uses the existing canonical mission decoders and the same
+bounded 900-tick solver as the server. Only a small outcome (solved with
+integer ticks, trivial, unsolved, or error) returns to the UI; export still
+projects the canonical draft without its private solution or hint. Cancel or
+close terminates the job, and a 30-second local deadline also terminates it.
+Worker startup or execution errors are shown without falling back to blocking
+UI-thread physics. No local result is a server publication receipt. This
+isolation does not yet implement the C04 bounded alternative-search planner.

@@ -4,8 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import { guestProfileFixture, profileId, room } from './guest-profile-test-fixture.ts';
 
-const summary = () =>
-  [...document.querySelectorAll('summary')].find((item) => item.textContent === 'Unlink this workshop');
+function summary() {
+  return [...document.querySelectorAll('summary')].find((item) => item.textContent === 'Unlink this workshop');
+}
 
 afterEach(() => render(null, document.body));
 

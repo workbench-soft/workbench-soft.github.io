@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
+import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
   const [options, setOptions] = useState<CustomDraftOptions>(
     initial ?? {
@@ -38,11 +39,12 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
     setMessage('Checking starting scene and reference solution…');
     try {
       const draft = createCustomDraft(design, options);
-      const { preparePlayerChallenge } = await import('../../shared/machine-custom-player.ts');
-      const result = await preparePlayerChallenge(draft, controller.signal);
+      const result = await runCustomMissionWorker({ kind: 'draft', draft }, controller.signal);
       if (controller.signal.aborted) return;
       if (result.kind === 'solved' && exportPlayer) {
-        downloadPlayerMission(result.challenge);
+        const { playerChallengeFromDraft } = await import('../../shared/machine-custom-player.ts');
+        if (controller.signal.aborted) return;
+        downloadPlayerMission(playerChallengeFromDraft(draft));
         setMessage('Player challenge exported without the reference or hint. Not published.');
         return;
       }
