@@ -16,16 +16,22 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const state = createV3SessionState(options, ports, assertActive);
   const commands = createV3SessionCommands(ports, state, owner.signal, options.uuid ?? (() => crypto.randomUUID()));
   const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
-  const transport = createV3SessionTransport(options, ports, assertActive, (message, guard) =>
-    runtime.queue(async () => {
-      guard();
-      if (message.type === 'presence' || message.type === 'leave') return;
-      if (message.type === 'state') await state.state(message);
-      else if (message.type === 'update') await state.update(message);
-      else throw new SharedRoomFailure('operation');
-      guard();
-      await runtime.flags();
-    }), runtime.fail);
+  const transport = createV3SessionTransport(
+    options,
+    ports,
+    assertActive,
+    (message, guard) =>
+      runtime.queue(async () => {
+        guard();
+        if (message.type === 'presence' || message.type === 'leave') return;
+        if (message.type === 'state') await state.state(message);
+        else if (message.type === 'update') await state.update(message);
+        else throw new SharedRoomFailure('operation');
+        guard();
+        await runtime.flags();
+      }),
+    runtime.fail,
+  );
   let connecting: Promise<void> | undefined;
   let closing: Promise<void> | undefined;
   function connect() {
@@ -45,11 +51,15 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       });
       assertActive();
       runtime.setPhase('ready');
-    })().catch((error) => {
-      runtime.fail(error);
-      if (runtime.snapshot().phase === 'connecting') runtime.setPhase('ready');
-      throw error;
-    }).finally(() => { connecting = undefined; });
+    })()
+      .catch((error) => {
+        runtime.fail(error);
+        if (runtime.snapshot().phase === 'connecting') runtime.setPhase('ready');
+        throw error;
+      })
+      .finally(() => {
+        connecting = undefined;
+      });
     return connecting;
   }
   return {
@@ -61,10 +71,11 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
-    retry: () => runtime.action(async () => {
-      await state.refresh();
-      return commands.retry();
-    }),
+    retry: () =>
+      runtime.action(async () => {
+        await state.refresh();
+        return commands.retry();
+      }),
     close() {
       if (closing) return closing;
       owner.abort();
