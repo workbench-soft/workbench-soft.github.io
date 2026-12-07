@@ -1,0 +1,47 @@
+# Paint P25: gated version-three service transactions
+
+This increment connects the [v3 correction contract](paint-shared-correction-v3.md)
+to the existing real room commit, authorization, receipt, asset and restart
+pipeline. It is intentionally **disabled for new production reservations**:
+the service only reserves v3 when its environment explicitly sets
+`PAINT_ENABLE_V3=true` and the request declares document version 3.
+Production deployment configuration has not been changed.
+
+V3 HTTP requests explicitly send `X-Paint-Document-Version: 3`.
+The socket negotiates `paint.v3` with the existing origin-bound one-use
+ticket. A legacy client cannot redeem an invitation to the new format or
+receive a v3 socket state. Existing v1/v2 reservations and routes retain
+their original behavior. Disabling new reservations does not destroy or
+prevent negotiated access to existing v3 rooms.
+
+The durable commit pipeline runs the existing raster/layer transition
+checks and the v3 correction transition against the authoritative document.
+Correction commands change exactly one target, require the captured
+revision, preserve actual raster and layer item identities, and bind the
+edit author to the current authenticated writer. A durable per-epoch
+edit identity entry is committed atomically with the new room document
+and the existing request receipt. New transport IDs cannot reuse an old
+correction edit ID, and exact request retries return their original receipt.
+The room's existing operation and asset-history budgets also cover
+correction edits. Clearing an adjustment retains its history marker.
+
+Feather masks use the existing geometry-bound immutable RGBA domain.
+Before publication, the Worker checks every newly referenced correction
+mask against its private R2 metadata/checksum and streams the bytes to
+verify zero RGB and exact coverage length. Assets remain pinned for the
+epoch's history even after an adjustment is cleared. Peers receive
+updates only after the same durable storage confirmation as raster edits.
+
+Service integration tests exercise default-off reservation, explicit
+version negotiation, access isolation, real private uploads, bad mask
+rejection, stale revisions, viewer and author restrictions, mixed edits,
+socket publication, durable retries, history asset pinning and restart.
+Client rendering and transport integration are still required; the
+current editor does not create or enter v3 rooms.
+
+Explicit resize, retained-generation recovery and epoch checkpoints
+remain disabled for v3 until correction-equivalence and history
+invalidation are integrated. Same-epoch log folding uses the existing
+durable commit implementation. Do not enable production reservations
+before those generation, client projection, author-local undo/redo,
+offline recovery and real multi-device acceptance paths pass.
