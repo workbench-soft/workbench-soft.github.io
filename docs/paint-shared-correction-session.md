@@ -51,9 +51,8 @@ not yet live multi-browser or physical-device acceptance tests.
 
 ## Remaining release gates
 
-Production v3 reservations remain disabled. Attach this controller to
-the editor's consent/lease, surface and correction controls, combine
-raster and correction command history, implement versioned creation
-and recovery UX, reconnect policy, offline conflict resolution and
+Production v3 reservations remain disabled. Combine raster and correction
+command history, expose corrected local artwork through sharing-source UI,
+complete reconnect policy, offline conflict resolution and
 generation checkpoint/resize/retention. Real browser and production
 acceptance must pass before enabling v3.
