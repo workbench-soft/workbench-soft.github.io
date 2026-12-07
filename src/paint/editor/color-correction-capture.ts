@@ -1,3 +1,4 @@
+import { captureSharedCorrection } from './shared-correction-capture.js';
 import { context2D } from './dom.js';
 import { makeCanvas } from './surfaces.js';
 import { model } from './state-model.js';
@@ -11,6 +12,7 @@ import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.j
 
 export async function captureCorrectionTarget(options: CorrectionOpenOptions = {}) {
   const layer = activeLayer();
+  const sharedCorrection = captureSharedCorrection({ kind: 'layer', layerId: layer.layerKey });
   const revision = model.documentRevisions.revision;
   const generation = model.documentRevisions.generation;
   const rasterVersion = input.smartImageVersion;
@@ -18,6 +20,7 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const selected = input.selected;
   const source = layer.canvas;
   function assertCurrent() {
+    sharedCorrection?.assertCurrent();
     if (
       correctionUnavailable() ||
       model.documentRevisions.generation !== generation ||
@@ -77,6 +80,7 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   assertCurrent();
   return {
     layer,
+    sharedCorrection,
     mask,
     index,
     count: records.length,
