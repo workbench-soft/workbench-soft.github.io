@@ -37,7 +37,9 @@ export function SharedUploadPreview({ preview, loading = false }: { preview: Sha
         {Boolean(preview.correctionMasks) && (
           <div>
             <dt>Selection masks</dt>
-            <dd>{preview.correctionMasks} ({sharedBytes(preview.correctionMaskBytes ?? 0)})</dd>
+            <dd>
+              {preview.correctionMasks} ({sharedBytes(preview.correctionMaskBytes ?? 0)})
+            </dd>
           </div>
         )}
         {Boolean(preview.textLayers) && (
