@@ -9,7 +9,12 @@ import type { PresenceSize } from './presence-types';
 export type RoomV3State = Omit<State, 'documentVersion' | 'epoch'> & { documentVersion: 3; epoch: number };
 export type RoomV3Identity = { room: string; memberId?: string; epoch: number; revision: number };
 
-export function readRoomV3State(value: unknown, expected: RoomV3Identity, size?: PresenceSize, cached = false): RoomV3State {
+export function readRoomV3State(
+  value: unknown,
+  expected: RoomV3Identity,
+  size?: PresenceSize,
+  cached = false,
+): RoomV3State {
   const input = roomObject(value);
   roomKeys(input, [
     'v',
@@ -41,7 +46,8 @@ export function readRoomV3State(value: unknown, expected: RoomV3Identity, size?:
     !Number.isSafeInteger(input.revision) ||
     (input.revision as number) < Math.max(1, expected.revision) ||
     !Array.isArray(input.participants) ||
-    input.participants.length > limits.peers || (cached && input.participants.length !== 0)
+    input.participants.length > limits.peers ||
+    (cached && input.participants.length !== 0)
   )
     throw new SharedRoomFailure('operation');
   decodeRoomBytes(input.update, limits.documentBytes);
