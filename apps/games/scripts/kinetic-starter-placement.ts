@@ -43,6 +43,7 @@ export async function starterSinglePlacement(page: Page, watch: HistoryWatch) {
 export async function starterRepeatPlacement(page: Page, watch: HistoryWatch) {
   await openPanel(page, 'library');
   const repeat = page.locator('#repeat-placement');
+  if (!(await repeat.isVisible())) await page.locator('#library-options summary').click();
   await repeat.check();
   await page.locator('[data-kind="domino"]').click();
   for (let i = 0; i < 2; i++) {

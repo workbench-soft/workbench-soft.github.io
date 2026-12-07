@@ -18,6 +18,11 @@ A newly chosen blank workshop starts with eight familiar Basic parts, with
 ball and ramp first. Select Show all parts to reveal the entire catalogue in
 one action. Typing a search in Basic parts automatically switches to All parts,
 so advanced parts are never silently excluded by the starter collection.
+The eight previews use recognizable silhouettes and material details matching
+actual part geometry. Basic parts keeps search visible and groups category,
+collection, availability and repeat placement in Filters and placement options,
+closed initially. Full collections keep their options visible. The same controls
+retain their identity when searching or changing scope.
 Basic parts can be selected in any free workshop. Mission and lesson
 collections keep their existing restrictions and behavior. A newly chosen
 blank workshop places one part at a time, then selects it for moving.

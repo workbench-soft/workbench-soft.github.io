@@ -19,7 +19,13 @@ export async function fragmentTab(page: Page, selector: string, backwards = fals
       foreground: document.hasFocus(),
     }));
     if (focus.reached) {
-      assert.equal(await target.evaluate((node) => node.matches(':focus-visible')), true);
+      if (!(await target.evaluate((node) => node.matches(':focus-visible')))) {
+        // Touch can leave the board focused without keyboard modality. Traverse away and back natively.
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
+      }
+      assert.equal(await target.evaluate((node) => node === document.activeElement), true, selector);
+      assert.equal(await target.evaluate((node) => node.matches(':focus-visible')), true, selector);
       return;
     }
     visited.push(focus.id + (focus.foreground ? '' : ' (background)'));

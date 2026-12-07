@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: recognizable starter part previews and a compact Basic parts palette
+  with progressive filter and placement options.
+
 - Kinetic: highlight valid connection targets with checkmarks and precise-port
   destinations with diamonds; synchronize the selected canvas part and inspector.
 
