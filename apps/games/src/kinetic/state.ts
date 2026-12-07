@@ -2,6 +2,7 @@ import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Blueprint, Kind, Part } from '../shared/machine.ts';
 import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
+import type { RenderQuality } from './scene-quality.ts';
 import { SoundEffects } from './sound.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { GridStep } from './grid-snap.ts';
@@ -12,7 +13,6 @@ import type { Participant } from '../shared/machine-participant.ts';
 
 export type Tool = 'select' | 'pan' | 'link';
 export type Cursor = { x: number; y: number; at: number };
-
 export class EditorState {
   connected = false;
   localSend?: (value: object) => boolean;
@@ -29,6 +29,7 @@ export class EditorState {
   signals = new Set<string>();
   readonly sound = new SoundEffects();
   orbit = false;
+  quality: RenderQuality = 'auto';
   yaw = 0.32;
   pitch = 0.38;
   samples: Sample[] = [];
@@ -72,7 +73,6 @@ export class EditorState {
   readonly targets = new Map<string, Part>();
   readonly cursors = new Map<string, Cursor>();
   requestFrame?: () => void;
-
   constructor(
     readonly board: HTMLCanvasElement,
     readonly g: CanvasRenderingContext2D,
