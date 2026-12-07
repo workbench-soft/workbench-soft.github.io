@@ -45,7 +45,13 @@ describe('Room credit delivery recovery', () => {
   it('coalesces a burst during an in-flight request and fetches again after it', async () => {
     const { sync, refresh, status } = fixture();
     let release!: (value: boolean) => void;
-    refresh.mockImplementationOnce(() => new Promise((resolve) => (release = resolve))).mockResolvedValue(true);
+    refresh.mockImplementationOnce(
+      () =>
+        new Promise<boolean>((resolve) => {
+          release = resolve;
+        }),
+    );
+    refresh.mockResolvedValue(true);
     sync.request();
     sync.request();
     sync.request();
