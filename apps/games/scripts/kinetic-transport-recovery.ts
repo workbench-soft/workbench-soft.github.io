@@ -44,7 +44,10 @@ export async function recoverTransport(
   const committed = runView(peer);
   const design = runState(peer).design;
   const sent = () => faults.commands.filter((command) => command.commandId === original.commandId);
-  assert.deepEqual((await runPending(a)).map((row) => row.command), [original]);
+  assert.deepEqual(
+    (await runPending(a)).map((row) => row.command),
+    [original],
+  );
   const count = sent().length;
 
   await a.reload();
@@ -55,7 +58,10 @@ export async function recoverTransport(
   );
   assert.equal(await a.locator('#reset').isDisabled(), true);
   assert.equal(sent().length, count, 'Unsupported transport does not fall back or replay');
-  assert.deepEqual((await runPending(a)).map((row) => row.command), [original]);
+  assert.deepEqual(
+    (await runPending(a)).map((row) => row.command),
+    [original],
+  );
   faults.hide = false;
   faults.drop = false;
   await a.reload();

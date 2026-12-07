@@ -36,7 +36,9 @@ describe('Kinetic final hint deployment route', () => {
     );
     expect(response.status).toBe(404);
     const link = await worker.fetch(
-      new Request('https://games.example.test/games/ws/machine/' + 'a'.repeat(24) + '/profile-link', { method: 'POST' }),
+      new Request('https://games.example.test/games/ws/machine/' + 'a'.repeat(24) + '/profile-link', {
+        method: 'POST',
+      }),
       { ASSETS: { fetch } },
     );
     expect(link.status).toBe(404);

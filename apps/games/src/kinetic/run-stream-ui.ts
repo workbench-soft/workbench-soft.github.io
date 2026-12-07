@@ -8,9 +8,7 @@ export function observeRunStream(s: EditorState, socket: WebSocket) {
   const state = runClient(s),
     view = state.view;
   const key =
-    s.connected && s.running && view?.runId
-      ? [view.runId, view.controlRev, state.frame ?? -1].join(':')
-      : undefined;
+    s.connected && s.running && view?.runId ? [view.runId, view.controlRev, state.frame ?? -1].join(':') : undefined;
   let watch = streams.get(socket);
   if (!watch && key !== undefined) {
     watch = new RunStreamLiveness(
