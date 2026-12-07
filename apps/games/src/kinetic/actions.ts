@@ -1,7 +1,9 @@
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { ROTATION_STEP } from '../shared/machine-mechanism-actions.ts';
-import { WORLD } from '../shared/machine.ts';
+import { isPart, WORLD, type Part } from '../shared/machine.ts';
+import { samePose } from '../shared/machine-edit-base.ts';
+import { updateFeedback } from './feedback-ui.ts';
 import { locked, isLevel } from '../shared/machine-levels.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { selectOnly, selectionCount } from './selection-state.ts';
@@ -12,19 +14,35 @@ import { localRoom } from './local-route.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
+function sendPoseStep(s: EditorState, base: Part, part: Part) {
+  if (!isPart(part)) {
+    updateFeedback('notice', 'Position or rotation is outside the supported range.');
+    return;
+  }
+  if (samePose(base, part)) {
+    updateFeedback('notice', 'The part cannot move farther in that direction.');
+    return;
+  }
+  s.send({ t: 'edit', base, part });
+}
+
 export { place } from './placement-action.ts';
 export function nudge(s: EditorState, x: number, y: number) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || (!x && !y)) return;
   if (selectionCount(s) > 1) return void translateSelection(s, x, y);
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && canEditScene(s))
-    s.send({ t: 'edit', base: p, part: { ...p, x: bound(p.x + x), y: bound(p.y + y) } });
+  if (p && !locked(p.id) && canEditScene(s)) {
+    sendPoseStep(s, p, { ...p, x: bound(p.x + x), y: bound(p.y + y) });
+  }
 }
 
 export function rotate(s: EditorState, direction: number) {
+  if (!Number.isFinite(direction) || !direction) return;
   if (selectionCount(s) > 1) return void performArrangement(s, { t: 'rotate', angle: direction * ROTATION_STEP });
   const p = s.design.parts.find((item) => item.id === s.selected);
-  if (p && !locked(p.id) && canEditScene(s))
-    s.send({ t: 'edit', base: p, part: { ...p, a: p.a + direction * ROTATION_STEP } });
+  if (p && !locked(p.id) && canEditScene(s)) {
+    sendPoseStep(s, p, { ...p, a: p.a + direction * ROTATION_STEP });
+  }
 }
 export function remove(s: EditorState) {
   if (selectionCount(s) > 1) return void performGroupAction(s, 'delete');
