@@ -448,3 +448,18 @@ editing time. Existing drafts omit the optional maxTicks field for the default
 hashes. Shorter durations are included in the immutable revision and survive
 private import, export, remix and checkpoints. The existing resource ceiling
 remains 900 ticks, and no publication gate has been changed.
+
+### Optional construction area (P04/C04)
+
+Authors can restrict added part centres to an inclusive rectangular region
+in workshop coordinates. Enable the restriction in the draft, then edit the
+four bounds. The initial suggestion encloses the captured workshop with a
+small margin. Locked starting parts and motion during simulation are not
+restricted; the rule concerns placement, not a physical wall. Reference
+validation, player edits, imported attempts, nearby search and authoritative
+publication share the same boundary check. Player and viewer previews show
+the region and its coordinates; player fields use the matching limits.
+The unrestricted default is omitted from both draft and player files, so
+legacy revision IDs are unchanged. Restricted areas are included in the
+immutable revision and preserved through private import, recovery and remix.
+Connection budgets and additional objectives remain separate work.

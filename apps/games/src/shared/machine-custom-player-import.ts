@@ -1,37 +1,18 @@
-import { LIMIT, PARTS, WORLD, type Kind } from './machine.ts';
+import { LIMIT, PARTS, WORLD } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { customMissionText } from './machine-custom-draft.ts';
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
+import { customBuildArea, isCustomBuildArea } from './machine-custom-build-area.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
 import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
-import type { Inventory } from './machine-level-types.ts';
+import { decodeCustomInventory } from './machine-custom-inventory.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 
 function invalid(): never {
   throw Error('Invalid or unsupported player challenge.');
-}
-
-function inventoryOf(value: unknown, budget: number): Inventory {
-  if (!isMissionRecord(value)) invalid();
-  const inventory: Inventory = {};
-  let total = 0;
-  for (const [kind, count] of Object.entries(value)) {
-    if (
-      !Object.hasOwn(PARTS, kind) ||
-      typeof count !== 'number' ||
-      !Number.isInteger(count) ||
-      count < 1 ||
-      count > budget
-    )
-      invalid();
-    inventory[kind as Kind] = count;
-    total += count;
-  }
-  if (total !== budget) invalid();
-  return inventory;
 }
 
 export function decodePlayerChallenge(value: unknown): PlayerChallenge {
@@ -43,6 +24,8 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     !isCustomTickLimit(value.maxTicks)
   )
     invalid();
+  if (value.buildArea !== undefined && !isCustomBuildArea(value.buildArea)) invalid();
+  const buildArea = customBuildArea(value.buildArea);
   const sourceRevisionId = value.sourceRevisionId;
   if (sourceRevisionId !== undefined && !isCustomRevisionId(sourceRevisionId)) invalid();
   const level = value.level;
@@ -72,13 +55,14 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     kind: 'kinetic-player-challenge',
     engine: REPLAY_ENGINE,
     maxTicks: value.maxTicks,
+    ...(buildArea ? { buildArea } : {}),
     level: {
       title: customMissionText(level.title, 80),
       description: customMissionText(level.description, 400),
       parts: initial.parts.map(copyPart),
       goals: [{ id: goal.id, kind: 'deliver', x, y, maxSpeed: 35 }],
       budget,
-      inventory: inventoryOf(level.inventory, budget),
+      inventory: decodeCustomInventory(level.inventory, budget),
     },
   };
   if (!matchesMissionValue(value, challenge)) invalid();

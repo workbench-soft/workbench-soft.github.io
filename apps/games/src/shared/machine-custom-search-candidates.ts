@@ -1,4 +1,5 @@
-import { WORLD, type Kind, type Part } from './machine.ts';
+import type { Kind, Part } from './machine.ts';
+import { withinCustomBuildArea } from './machine-custom-build-area.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 
 const supportKinds = new Set<Kind>(['beam', 'shortBeam', 'longBeam', 'ramp', 'rail', 'timber', 'grip', 'ice']);
@@ -29,5 +30,5 @@ export function customSearchCandidates(challenge: PlayerChallenge, placed: reado
   const part = placed[0];
   return offsets
     .map(([dx, dy]) => ({ ...part, x: part.x + dx, y: part.y + dy }))
-    .filter((candidate) => Math.abs(candidate.x) <= WORLD && Math.abs(candidate.y) <= WORLD);
+    .filter((candidate) => withinCustomBuildArea(challenge.buildArea, candidate));
 }
