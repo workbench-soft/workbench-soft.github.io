@@ -9,7 +9,7 @@ export function privatePath(room: string): string {
 }
 
 export function privateRoomRoute(path: string) {
-  const pattern = /^\/games\/ws\/machine-private\/([a-f0-9]{24})(\/membership|\/invite|\/roster|\/revoke|\/credits)?$/;
+  const pattern = /^\/games\/ws\/machine-private\/([a-f0-9]{24})(\/membership|\/invite|\/roster|\/revoke|\/revoke-invitations|\/credits)?$/;
   const match = pattern.exec(path);
   if (!match) return;
   return { room: match[1], action: match[2] ?? '' };
