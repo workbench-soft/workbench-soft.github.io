@@ -9,12 +9,20 @@ export function createV3MembershipTestService() {
   const assets = new Map<string, Uint8Array>();
   const requests: { path: string; body: unknown; token: string | null }[] = [];
   let reserved: { room: string; token: string; name: string } | undefined;
-  let initialized = false, joinedToken: string | undefined, lost = '';
+  let initialized = false,
+    joinedToken: string | undefined,
+    lost = '';
   const owner = { id: v2Member, role: 'owner' as const, expiresAt: Date.now() + 3_600_000 };
   const editor = { ...owner, id: v2Peer, role: 'editor' as const };
   const info = (member = owner as typeof owner | typeof editor) => ({
-    v: 1, room: reserved!.room, name: reserved!.name, member, documentVersion: 3, epoch: 1,
-    revision: Number(initialized), initialized,
+    v: 1,
+    room: reserved!.room,
+    name: reserved!.name,
+    member,
+    documentVersion: 3,
+    epoch: 1,
+    revision: Number(initialized),
+    initialized,
   });
   let firstInitialize: string | undefined;
   const fetch: typeof globalThis.fetch = async (input, init) => {
@@ -25,7 +33,10 @@ export function createV3MembershipTestService() {
     const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body;
     requests.push({ path, body, token });
     const reply = (value: unknown) => {
-      if (lost && path.endsWith(lost)) { lost = ''; throw new Error('Lost response'); }
+      if (lost && path.endsWith(lost)) {
+        lost = '';
+        throw new Error('Lost response');
+      }
       return Response.json(value);
     };
     if (path === '/v1/rooms') {
@@ -54,11 +65,24 @@ export function createV3MembershipTestService() {
   };
 
   return {
-    doc, assets, requests, fetch, owner, editor,
-    loseResponse: (suffix: string) => { lost = suffix; },
+    doc,
+    assets,
+    requests,
+    fetch,
+    owner,
+    editor,
+    loseResponse: (suffix: string) => {
+      lost = suffix;
+    },
     state() {
       const { initialized: _initialized, ...state } = info();
-      return { ...state, type: 'state', durable: true, participants: [], update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)) };
+      return {
+        ...state,
+        type: 'state',
+        durable: true,
+        participants: [],
+        update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
+      };
     },
   };
 }
