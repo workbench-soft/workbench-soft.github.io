@@ -19,6 +19,8 @@
     "src/paint/engine/equal-gap.ts",
     "src/paint/engine/smart-snap.ts",
     "src/paint/engine/selection-move.ts",
-    "src/paint/engine/inpaint.ts"
+    "src/paint/engine/inpaint.ts",
+    "src/paint/engine/smart-edge-*.ts",
+    "src/paint/engine/smart-object-extraction.ts"
   ]
 }
