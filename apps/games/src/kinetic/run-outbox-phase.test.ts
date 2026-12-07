@@ -32,9 +32,9 @@ describe('Durable Play and Pause receipts', () => {
     const flight = runFlight();
     flight.snapshot!.capabilities = ['pause'];
     flight.restore(flight.create({ t: 'pause' }, runCommandId));
-    expect(flight.accept({
-      t: 'run-ack', commandId: runCommandId, rev: 5, controlRev: 4, runId: runIdentity, tick: 13,
-    })).toBe(true);
+    expect(
+      flight.accept({ t: 'run-ack', commandId: runCommandId, rev: 5, controlRev: 4, runId: runIdentity, tick: 13 }),
+    ).toBe(true);
     flight.snapshot!.view = controlView({ controlRev: 4, tick: 13, phase: 'running' });
     flight.snapshot!.pose = flight.snapshot!.view;
     expect(flight.canSettle).toBe(false);
