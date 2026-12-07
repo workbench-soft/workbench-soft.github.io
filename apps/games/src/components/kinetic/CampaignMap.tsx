@@ -34,8 +34,8 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
               aria-label={`${number} ${chapter.title} ${progress} completed`}
               onClick={() => onSelect(String(chapter.id))}
             >
-              <span class="campaign-map-number">{number}</span>
-              <span>{chapter.title}</span>
+              <span class="campaign-map-number">{number}</span>{' '}
+              <span>{chapter.title}</span>{' '}
               <small>{progress}</small>
             </button>
           );
