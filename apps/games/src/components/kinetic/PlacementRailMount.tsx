@@ -6,6 +6,11 @@ export class PlacementRailMount extends Component {
     return false;
   }
   render() {
-    return <div id="quick-placement"></div>;
+    return (
+      <>
+        <div id="quick-placement"></div>
+        <div id="quick-connection"></div>
+      </>
+    );
   }
 }
