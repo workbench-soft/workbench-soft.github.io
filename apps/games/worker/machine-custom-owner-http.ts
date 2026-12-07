@@ -9,9 +9,13 @@ import { isRevisionId } from './machine-custom-publication-record.ts';
 import type { ProfileSessions } from './machine-profile-sessions.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import { CustomShareStore } from './machine-custom-share-store.ts';
+import { respondToShareOwner } from './machine-custom-share-owner.ts';
+import { sharedRevisionResponse } from './machine-custom-share-http.ts';
 
 export class CustomOwnerHttp {
   private readonly publications: CustomPublicationStore;
+  private readonly shares: CustomShareStore;
   private active = false;
 
   constructor(
@@ -19,6 +23,12 @@ export class CustomOwnerHttp {
     private readonly now = Date.now,
   ) {
     this.publications = new CustomPublicationStore(storage);
+    this.shares = new CustomShareStore(storage, this.publications);
+  }
+
+  shared(request: Request, queue: RoomQueue) {
+    if (this.active) return ownerError(429, 'Custom mission service is busy');
+    return queue.run(() => sharedRevisionResponse(request, this.shares));
   }
 
   async respond(
@@ -48,6 +58,8 @@ export class CustomOwnerHttp {
           if (Object.keys(body).length !== 1) return ownerError(400, 'Invalid availability envelope');
           return Response.json({ enabled: true, profileId }, { headers: CUSTOM_OWNER_HEADERS });
         }
+        if (action === 'custom-share' || action === 'custom-revoke-share')
+          return respondToShareOwner(action, profileId, body, this.shares, this.now());
         const field = action === 'custom-read' ? 'revisionId' : 'submission';
         if (Object.keys(body).length !== 2 || !Object.hasOwn(body, field))
           return ownerError(400, 'Invalid submission envelope');

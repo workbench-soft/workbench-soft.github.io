@@ -120,3 +120,19 @@ to a public route. Availability is probed with only the expected profile ID;
 when disabled, no upload controls appear. Files are not changed by a failed or
 cancelled submission. Stopping the wait cannot guarantee the server stopped,
 so retry after the cooldown. This workflow is not a public share link.
+
+### Player share capabilities (gated transport)
+
+When both existing release flags are enabled, an authenticated owner may call
+`custom-share` or `custom-revoke-share` with the expected profile ID and exact
+verified revision ID. Issuing a new code replaces the previous code for that
+revision; it expires after seven days. Only a hash of the random 256-bit secret
+is stored. At most one active player code per revision is retained. Revocation
+never modifies the immutable mission. A guest uses a bounded same-origin JSON
+POST to `custom-shared-read` with the code; the server returns only the verified
+player challenge, not the private reference, hint or profile data. Codes are
+bearer capabilities: anyone with a valid code can read that revision, and
+revocation cannot erase a previously downloaded challenge. No code is placed
+in a query string. Both flags remain disabled. Link-generation and guest
+launch UI, viewer/editor modes, remix attribution and community moderation
+are still required before full P04 acceptance.

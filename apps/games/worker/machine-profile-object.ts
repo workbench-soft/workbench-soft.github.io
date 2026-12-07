@@ -5,6 +5,7 @@ import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 import { CustomOwnerHttp } from './machine-custom-owner-http.ts';
+import { CUSTOM_SHARE_INTERNAL_PATH } from './machine-custom-share-code.ts';
 import { customOwnerEnabled, isCustomOwnerAction, ownerError } from './machine-custom-owner-path.ts';
 import { internalProfileResponse, PROFILE_INTERNAL_ORIGIN } from './machine-profile-internal.ts';
 
@@ -16,14 +17,17 @@ export class MachineProfile extends DurableObject<Env> {
 
   fetch(request: Request) {
     const url = new URL(request.url);
-    if (url.origin === PROFILE_INTERNAL_ORIGIN)
+    const env = this.env as Env & { PROFILE_API_ENABLED?: string; CUSTOM_PUBLICATION_ENABLED?: string };
+    if (url.origin === PROFILE_INTERNAL_ORIGIN) {
+      if (url.pathname === CUSTOM_SHARE_INTERNAL_PATH)
+        return customOwnerEnabled(env) ? this.custom.shared(request, this.queue) : ownerError(404, 'Not found');
       return this.queue.run(() => internalProfileResponse(request, this.ctx.storage, this.sessions, this.progress));
+    }
     const path = url.pathname;
     const [profileId, action, extra] = path.slice(PROFILE_PATH.length + 1).split('/');
     if (!path.startsWith(PROFILE_PATH + '/') || !validProfileId(profileId) || !action || extra !== undefined)
       return new Response('Not found', { status: 404 });
     if (isCustomOwnerAction(action)) {
-      const env = this.env as Env & { PROFILE_API_ENABLED?: string; CUSTOM_PUBLICATION_ENABLED?: string };
       if (!customOwnerEnabled(env)) return ownerError(404, 'Not found');
       return this.custom.respond(request, profileId, action, this.sessions, this.queue);
     }

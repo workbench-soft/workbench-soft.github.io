@@ -1,8 +1,19 @@
 import { PROFILE_PATH } from './machine-profile-credential.ts';
 
-export type CustomOwnerAction = 'custom-submit' | 'custom-read' | 'custom-availability';
+export type CustomOwnerAction =
+  | 'custom-submit'
+  | 'custom-read'
+  | 'custom-availability'
+  | 'custom-share'
+  | 'custom-revoke-share';
 export function isCustomOwnerAction(action: string): action is CustomOwnerAction {
-  return action === 'custom-submit' || action === 'custom-read' || action === 'custom-availability';
+  return (
+    action === 'custom-submit' ||
+    action === 'custom-read' ||
+    action === 'custom-availability' ||
+    action === 'custom-share' ||
+    action === 'custom-revoke-share'
+  );
 }
 
 export function customOwnerAction(path: string): CustomOwnerAction | undefined {
