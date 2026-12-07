@@ -1,0 +1,24 @@
+import { vi } from 'vitest';
+import type { GuestProfile, GuestProfileClient } from '../../kinetic/guest-profile-client.ts';
+
+export const profileId = 'a'.repeat(32);
+export const room = 'b'.repeat(24);
+export const profile: GuestProfile = {
+  profileId,
+  credits: { schemaVersion: 1, catalogVersion: 1, completed: [3] },
+};
+
+export function guestProfileFixture() {
+  return {
+    api: {
+      read: vi.fn<GuestProfileClient['read']>().mockResolvedValue({ kind: 'active', profile }),
+      create: vi.fn<GuestProfileClient['create']>(),
+      redeem: vi.fn<GuestProfileClient['redeem']>(),
+      signOut: vi.fn<GuestProfileClient['signOut']>(),
+      revokeOthers: vi.fn<GuestProfileClient['revokeOthers']>(),
+      transfer: vi.fn<GuestProfileClient['transfer']>(),
+      link: vi.fn<GuestProfileClient['link']>().mockResolvedValue({ profileId, pending: true }),
+    },
+    onProfile: vi.fn<(value?: GuestProfile) => void>(),
+  };
+}
