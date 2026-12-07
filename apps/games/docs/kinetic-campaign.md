@@ -56,6 +56,12 @@ blueprint for everyone.
 ## Shared workshop progress and personal credit
 
 Shared completion counts and personal verified completions are distinct.
+In the Campaign map, choose **Progress view → In this workshop** to see
+shared chapter progress, completed mission filters and recommendations.
+Switch back to **On this device** for personal progress and observed attempts.
+The workshop view is read-only history, not a grant of personal credit.
+It shows the last synchronized history during a network outage; older servers
+without shared history leave this view unavailable.
 Authenticated owners and editors earn room credit through accepted contributions
 to the current mission, including successful edits using older clients.
 Participation is stored with the design change, so disconnecting before victory
