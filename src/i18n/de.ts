@@ -824,7 +824,10 @@ const de: Catalog = {
       groups: [
         {
           features: [
-            ['Drei Wege nebeneinander', 'Leasing, Kredit und bar, jeweils als eine Summe für die ganze Laufzeit.'],
+            [
+              'Drei Wege nebeneinander',
+              'Vergleichen Sie die Gesamtkosten jeder Option über dieselbe Laufzeit. Ungültige Felder halten die Ergebnisse an; wählen Sie ein genanntes Feld, um es zu öffnen und zu korrigieren.',
+            ],
             [
               'Wohin das Geld geht',
               'Jede Summe teilt sich in Auto, Finanzierung, laufende Kosten, Steuer und entgangene Zinsen.',
@@ -877,7 +880,7 @@ const de: Catalog = {
             ],
             [
               'Ergebnis teilen',
-              'Der Teilen-Knopf unter dem Ergebnis schickt die günstigste Wahl, ihre Kosten und den Link an Nachrichten, Mail oder Notizen.',
+              'Prüfen Sie Ergebnis und Link vor dem Kopieren oder Teilen. Optional können die Berechnungsannahmen aufgenommen werden; private Beträge bleiben aus der URL. Bei Kopierfehlern lässt sich der Text manuell auswählen.',
             ],
           ],
         },

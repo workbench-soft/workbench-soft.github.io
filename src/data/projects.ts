@@ -1356,7 +1356,7 @@ export const projects: Project[] = [
         features: [
           {
             name: 'Compare a lease, a loan and cash',
-            text: 'Lease, loan and cash, each as one total for the whole term.',
+            text: 'Compare the total cost for each option over the same term. Invalid fields pause the results; choose a named field to reveal and correct it.',
           },
           {
             name: 'Where the money goes',
@@ -1413,7 +1413,7 @@ export const projects: Project[] = [
           },
           {
             name: 'Share the result',
-            text: 'A Share button under the verdict sends the cheapest option and its cost, with the link, to Messages, Mail or Notes.',
+            text: 'Review the verdict and link before copying or sharing. Optionally include the calculated input assumptions; private amounts stay out of the URL. Manual selection is available if copying fails.',
           },
         ],
       },

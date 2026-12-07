@@ -815,7 +815,10 @@ const es: Catalog = {
       groups: [
         {
           features: [
-            ['Tres opciones lado a lado', 'Leasing, préstamo y contado, cada uno como un total para todo el plazo.'],
+            [
+              'Tres opciones lado a lado',
+              'Compara el coste total de cada opción durante el mismo plazo. Los campos inválidos pausan los resultados; elige un campo indicado para abrirlo y corregirlo.',
+            ],
             [
               'Adónde va el dinero',
               'Cada total se divide en coche, financiación, gastos de uso, impuestos e intereses perdidos.',
@@ -871,7 +874,7 @@ const es: Catalog = {
             ],
             [
               'Compartir el resultado',
-              'El botón Compartir bajo el veredicto envía la opción más barata, su coste y el enlace a Mensajes, Mail o Notas.',
+              'Revisa el veredicto y el enlace antes de copiar o compartir. Incluye los supuestos del cálculo si lo deseas; los importes privados quedan fuera de la URL. Si falla la copia, selecciona el texto manualmente.',
             ],
           ],
         },
