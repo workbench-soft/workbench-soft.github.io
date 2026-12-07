@@ -37,6 +37,7 @@ export type Link = {
 export type Blueprint = { parts: Part[]; links: Link[] };
 export const LIMIT = 240;
 export const WORLD = 8192;
+export const MAX_PART_ANGLE = 10000;
 export const STEP = 1 / 60;
 
 export function isPart(value: unknown): value is Part {
@@ -52,7 +53,7 @@ export function isPart(value: unknown): value is Part {
     Number.isFinite(p.a) &&
     Math.abs(p.x) <= WORLD &&
     Math.abs(p.y) <= WORLD &&
-    Math.abs(p.a) <= 10000 &&
+    Math.abs(p.a) <= MAX_PART_ANGLE &&
     validPartSettings(p)
   );
 }

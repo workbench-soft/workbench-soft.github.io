@@ -21,9 +21,16 @@ export async function precisionSmoke(a: Page, b: Page) {
   await b.locator('#move-right').click();
   await a.waitForFunction(() => document.getElementById('precise-status')?.textContent?.includes('Unsubmitted'));
   assert.notEqual(await a.locator('#precise-x').inputValue(), '999');
-  await a.locator('#precise-x').fill('420.25');
+  const before = await b.locator('#precise-x').inputValue();
+  await a.locator('#precise-x').fill('1,2.3');
+  await a.locator('#apply-pose').click();
+  assert.equal(await a.locator('#precise-x').getAttribute('aria-invalid'), 'true');
+  assert.equal(await a.locator('#precise-x').evaluate((node) => node === document.activeElement), true);
+  assert.match((await a.locator('#precise-status').textContent()) ?? '', /finite number/);
+  assert.equal(await b.locator('#precise-x').inputValue(), before);
+  await a.locator('#precise-x').fill('420,25');
   await a.locator('#precise-y').fill('215.5');
-  await a.locator('#precise-angle').fill('22.5');
+  await a.locator('#precise-angle').fill('22,5');
   await a.locator('#apply-pose').click();
   await b.waitForFunction(() => (document.getElementById('precise-x') as HTMLInputElement).value === '420.25');
   assert.equal(await b.locator('#precise-y').inputValue(), '215.5');
