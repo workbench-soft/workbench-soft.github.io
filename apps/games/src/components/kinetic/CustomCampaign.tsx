@@ -4,6 +4,7 @@ import type { Blueprint } from '../../shared/machine.ts';
 import { CustomPlayerEntry } from './CustomPlayerEntry.tsx';
 import { CustomPublicationEntry } from './CustomPublicationEntry.tsx';
 import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
+import { CommunityMissionBrowser } from './CommunityMissionBrowser.tsx';
 
 type Props = {
   room: string;
@@ -39,6 +40,7 @@ export function CustomCampaign({
       </div>
       <CustomMissionDraftEntry snapshot={onSnapshot} />
       <CustomPlayerEntry />
+      <CommunityMissionBrowser key={profileId ?? 'guest'} profileId={profileId} />
       {profileId && <CustomPublicationEntry key={profileId} profileId={profileId} />}
       <ul class="campaign-workshops">
         {projects.map((project) => (

@@ -1,0 +1,45 @@
+.community-browser {
+  border-top: 1px solid #435c6d;
+  padding: 12px 0;
+}
+.community-browser > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.community-browser summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 4px;
+}
+.community-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: end;
+}
+.community-mission-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  padding: 0;
+}
+.community-mission-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #638477;
+  border-radius: 12px;
+  background: #1d2e3a;
+  overflow-wrap: anywhere;
+}
+.community-mission-card p {
+  margin: 0;
+}
+.community-mission-meta {
+  color: #c5d6e2;
+}
+.community-mission-card form {
+  display: grid;
+  gap: 10px;
+  margin-block: 10px;
+}

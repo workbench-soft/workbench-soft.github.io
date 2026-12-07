@@ -231,3 +231,20 @@ conditional on the reviewed report count, so a new report invalidates stale
 approval. The moderator receives only listing metadata and report categories.
 No credentials are forwarded to the catalog. This does not yet provide a
 moderator UI, production abuse admission or retention policy; keep gates off.
+
+### Community mission browser
+
+When the three community release gates are enabled, **Campaign → Custom →
+Community missions** loads the bounded approved catalog without sending profile
+cookies. Search by title, description or part name, filter by part category,
+part-budget complexity and duration, and sort by submission order, title,
+budget or tick limit. Current custom delivery missions all have a 15-second
+simulation limit; the budget is a complexity proxy, not a measured difficulty
+rating. Opening a listing checks the immutable revision digest and displayed
+summary again before launching the local player. Signed-in profiles can report
+using a fixed safety reason. A recorded report removes the listing from the
+local browser pending moderation; refresh retrieves the latest approved list.
+Disabled transport renders no community controls. No private reference or
+profile credentials are returned in public responses. Owner opt-in UI,
+moderator review UI, retention/abuse acceptance and production verification
+remain required before release.
