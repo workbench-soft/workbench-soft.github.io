@@ -41,7 +41,12 @@ export function markSaved() {
 }
 
 export function documentState(): DocumentSnapshot {
-  const state = model.documentRevisions.capture(model.layers, model.activeId, surfaces.image.width, surfaces.image.height);
+  const state = model.documentRevisions.capture(
+    model.layers,
+    model.activeId,
+    surfaces.image.width,
+    surfaces.image.height,
+  );
   return model.compositionCorrection ? { ...state, compositionCorrection: model.compositionCorrection } : state;
 }
 
