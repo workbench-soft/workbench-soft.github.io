@@ -41,7 +41,9 @@ export async function openCompositionSession(
     enabled: target.enabled,
     locale,
     async apply(settings, enabled) {
-      await session.apply(renderer.applyCompositionRecord(before.compositionCorrection, before, target.index, settings, enabled));
+      await session.apply(
+        renderer.applyCompositionRecord(before.compositionCorrection, before, target.index, settings, enabled),
+      );
     },
     async remove() {
       await session.apply(renderer.removeCorrectionRecord(before.compositionCorrection, target.index));
