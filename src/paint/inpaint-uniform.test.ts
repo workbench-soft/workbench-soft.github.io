@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localInpaint } from '../../public/paint/modules/inpaint.js';
-import { uniformRepair } from '../../public/paint/modules/inpaint-uniform.js';
+import { uniformRepair } from './engine/inpaint-uniform';
 
 function fixture(width: number, height: number, color: number[]) {
   const expected = new Uint8ClampedArray(width * height * 4);
