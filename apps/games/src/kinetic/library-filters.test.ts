@@ -4,6 +4,7 @@ import { LibraryFiltersView } from '../components/kinetic/LibraryFilters.tsx';
 import { LibraryOptions } from '../components/kinetic/LibraryOptions.tsx';
 import { defaultLibraryFilter, type LibraryFilter } from './library-model.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
+import type { LibraryScope } from './library-preferences.ts';
 
 describe('Native library discovery filters', () => {
   it('keeps Available only and Show unavailable parts mutually exclusive without discarding the query or category', () => {
@@ -65,16 +66,17 @@ describe('Native library discovery filters', () => {
       scope: 'basics' as const,
       hasUnavailable: false,
       onFilter: () => {},
-      onScope: vi.fn(),
+      onScope: vi.fn<(scope: LibraryScope) => void>(),
       expanded: false,
-      setExpanded: vi.fn(),
+      setExpanded: vi.fn<(expanded: boolean) => void>(),
     };
     const details = (expanded: boolean) =>
       libraryElements(LibraryFiltersView({ ...props, expanded })).find((node) => node.type === 'details');
     expect(details(false)?.props.open).toBe(false);
     expect(details(true)?.props.open).toBe(true);
     const options = libraryElements(LibraryFiltersView(props)).find((node) => node.type === LibraryOptions);
-    (options?.props.onScope as (scope: string) => void)('basics');
+    if (!options) throw new Error('Missing part collection control');
+    (options.props.onScope as (scope: LibraryScope) => void)('basics');
     expect(props.setExpanded).toHaveBeenCalledExactlyOnceWith(true);
     expect(props.onScope).toHaveBeenCalledExactlyOnceWith('basics');
   });
