@@ -1,0 +1,39 @@
+name: Kinetic accessibility shared release upgrade
+on:
+  push:
+    branches: ['kinetic/a11y-interactions-v020-20261207']
+    paths: ['.github/workflows/kinetic-a11y-vendor-upgrade.yml']
+permissions:
+  contents: write
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: true
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v2
+        with:
+          working_directory: apps/games
+      - name: Fetch and verify the immutable 0.2.0 release
+        run: |
+          set -eu
+          for name in workbench-soft-accessibility-checks-0.2.0.tgz workbench-soft-accessibility-checks-0.2.0.tgz.sha256 workbench-soft-accessibility-checks-0.2.0.tgz.manifest.json; do
+            curl --fail --location --silent --show-error --output "vendor/$name" "https://github.com/workbench-soft/workspace/releases/download/accessibility-checks-v0.2.0/$name"
+          done
+          (cd vendor && sha256sum -c workbench-soft-accessibility-checks-0.2.0.tgz.sha256)
+          rm vendor/workbench-soft-accessibility-checks-0.1.8.tgz*
+          mise x -- node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json')); p.devDependencies['@workbench-soft/accessibility-checks']='file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz'; fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\\n')"
+          mise x -- pnpm install --lockfile-only
+      - name: Commit verified dependency upgrade
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json pnpm-lock.yaml vendor
+          git commit -m "build(games): upgrade shared accessibility checks to 0.2.0"
+          git pull --rebase origin kinetic/a11y-interactions-v020-20261207
+          git push origin HEAD:kinetic/a11y-interactions-v020-20261207
