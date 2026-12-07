@@ -32,13 +32,16 @@ export function useCommunityMissions(api: CommunityClient, profileId?: string) {
     }
   }, []);
   const refresh = useCallback(() => {
-    void run(async (signal) => {
-      const data = await api.list(signal);
-      if (signal.aborted) return;
-      setListings(data ?? []);
-      setState(data ? 'ready' : 'disabled');
-      setMessage('');
-    }, () => setState('error'));
+    void run(
+      async (signal) => {
+        const data = await api.list(signal);
+        if (signal.aborted) return;
+        setListings(data ?? []);
+        setState(data ? 'ready' : 'disabled');
+        setMessage('');
+      },
+      () => setState('error'),
+    );
   }, [api, run]);
   useEffect(() => {
     refresh();
@@ -49,25 +52,36 @@ export function useCommunityMissions(api: CommunityClient, profileId?: string) {
   }, [refresh]);
   function open(summary: CommunitySummary) {
     setMessage('Opening verified mission…');
-    void run(async (signal) => {
-      const challenge = await api.read(summary, signal);
-      if (signal.aborted) return;
-      setSession(challenge);
-      setMessage('');
-    }, () => undefined);
+    void run(
+      async (signal) => {
+        const challenge = await api.read(summary, signal);
+        if (signal.aborted) return;
+        setSession(challenge);
+        setMessage('');
+      },
+      () => undefined,
+    );
   }
   function report(summary: CommunitySummary, reason: ReportReason) {
     if (!profileId || pending.current) return;
     setMessage('Submitting report…');
-    void run(async (signal) => {
-      const result = await api.report(profileId, summary.listingId, reason, signal);
-      if (signal.aborted) return;
-      if (result !== 'capacity') setListings((items) => items.filter((item) => item.listingId !== summary.listingId));
-      setMessage(result === 'recorded' ? 'Report recorded. Mission removed pending review.'
-        : result === 'duplicate' ? 'You have already reported this mission.'
-        : result === 'unavailable' ? 'This mission is no longer available.'
-        : 'Report capacity reached. Please try again later.');
-    }, () => undefined);
+    void run(
+      async (signal) => {
+        const result = await api.report(profileId, summary.listingId, reason, signal);
+        if (signal.aborted) return;
+        if (result !== 'capacity') setListings((items) => items.filter((item) => item.listingId !== summary.listingId));
+        setMessage(
+          result === 'recorded'
+            ? 'Report recorded. Mission removed pending review.'
+            : result === 'duplicate'
+              ? 'You have already reported this mission.'
+              : result === 'unavailable'
+                ? 'This mission is no longer available.'
+                : 'Report capacity reached. Please try again later.',
+        );
+      },
+      () => undefined,
+    );
   }
   return { state, listings, session, busy, message, refresh, open, report, close: () => setSession(undefined) };
 }

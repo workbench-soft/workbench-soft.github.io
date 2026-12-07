@@ -30,22 +30,31 @@ export function communityModerationClient(request = fetch) {
       return response ? decodeReviewQueue(await response.json()) : undefined;
     },
     async inspect(profileId: string, item: ReviewItem, signal: AbortSignal) {
-      const response = await post('review-read', {
-        expectedProfileId: profileId,
-        listingId: item.summary.listingId,
-      }, signal);
+      const response = await post(
+        'review-read',
+        {
+          expectedProfileId: profileId,
+          listingId: item.summary.listingId,
+        },
+        signal,
+      );
       if (!response) throw Error('Review unavailable.');
       return decodeReviewSnapshot(await response.json(), item);
     },
     async decide(profileId: string, item: ReviewItem, decision: ModerationDecision, signal: AbortSignal) {
-      const response = await post('decide', {
-        expectedProfileId: profileId,
-        listingId: item.summary.listingId,
-        expectedReports: item.reasons.length,
-        expectedState: item.state,
-        decision,
-      }, signal);
-      if (!matchesMissionValue(await response?.json(), { decided: true })) throw Error('Invalid review decision receipt.');
+      const response = await post(
+        'decide',
+        {
+          expectedProfileId: profileId,
+          listingId: item.summary.listingId,
+          expectedReports: item.reasons.length,
+          expectedState: item.state,
+          decision,
+        },
+        signal,
+      );
+      if (!matchesMissionValue(await response?.json(), { decided: true }))
+        throw Error('Invalid review decision receipt.');
     },
   };
 }

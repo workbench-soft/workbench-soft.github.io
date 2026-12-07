@@ -1,5 +1,9 @@
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
-import { communitySummary, decodeCommunitySummary, type CommunitySummary } from '../shared/machine-community-summary.ts';
+import {
+  communitySummary,
+  decodeCommunitySummary,
+  type CommunitySummary,
+} from '../shared/machine-community-summary.ts';
 import {
   COMMUNITY_LIMIT,
   COMMUNITY_REPORT_LIMIT,

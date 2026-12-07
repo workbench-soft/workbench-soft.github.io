@@ -65,7 +65,11 @@ export function useCommunityModeration(profileId: string, api: CommunityModerati
       if (signal.aborted) return;
       setQueue((items) => items.filter((entry) => entry.summary.listingId !== item.summary.listingId));
       setSelection(undefined);
-      setMessage(decision === 'approved' ? 'Mission approved for the community catalog.' : 'Mission rejected. It remains private.');
+      setMessage(
+        decision === 'approved'
+          ? 'Mission approved for the community catalog.'
+          : 'Mission rejected. It remains private.',
+      );
     }, 'Submitting review decision…');
   }
   return { status, queue, selection, busy, message, refresh, inspect, decide, close: () => setSelection(undefined) };

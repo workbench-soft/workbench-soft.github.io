@@ -21,7 +21,9 @@ export const COMMUNITY_OWNER_LIMIT = 8;
 export type CommunityState = 'pending' | 'approved' | 'flagged' | 'rejected' | 'withdrawn';
 
 export function isCommunityState(value: unknown): value is CommunityState {
-  return value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn';
+  return (
+    value === 'pending' || value === 'approved' || value === 'flagged' || value === 'rejected' || value === 'withdrawn'
+  );
 }
 
 export const COMMUNITY_REPORT_LIMIT = 16;

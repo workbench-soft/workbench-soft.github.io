@@ -63,8 +63,7 @@ export function communityOwnerClient(request = fetch) {
     async withdraw(profileId: string, listingId: string, signal: AbortSignal) {
       if (!isCustomRevisionId(listingId)) throw Error('Invalid listing ID.');
       const response = await post('withdraw', { expectedProfileId: profileId, listingId }, signal);
-      if (!matchesMissionValue(await response?.json(), { withdrawn: true }))
-        throw Error('Invalid withdrawal receipt.');
+      if (!matchesMissionValue(await response?.json(), { withdrawn: true })) throw Error('Invalid withdrawal receipt.');
     },
   };
 }

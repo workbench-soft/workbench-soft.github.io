@@ -9,7 +9,10 @@ import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 type Props = { profileId?: string; client?: CommunityClient };
 export function CommunityMissionBrowser({ profileId, client }: Props) {
   const api = useRef(client ?? communityClient()).current;
-  const { state, listings, session, busy, message, refresh, open, report, close } = useCommunityMissions(api, profileId);
+  const { state, listings, session, busy, message, refresh, open, report, close } = useCommunityMissions(
+    api,
+    profileId,
+  );
   const [filters, setFilters] = useState(DEFAULT_COMMUNITY_FILTERS);
   const summary = useRef<HTMLElement>(null);
   const restore = useRef(false);
@@ -25,21 +28,40 @@ export function CommunityMissionBrowser({ profileId, client }: Props) {
     <details class="community-browser">
       <summary ref={summary}>Community missions</summary>
       {session ? (
-        <CustomPlayerPanel challenge={session} onClose={() => {
-          restore.current = true;
-          close();
-        }} />
+        <CustomPlayerPanel
+          challenge={session}
+          onClose={() => {
+            restore.current = true;
+            close();
+          }}
+        />
       ) : (
         <>
           <p>Play reviewed, verified missions. Your construction and checkpoints stay on this device.</p>
-          <button type="button" disabled={busy} onClick={refresh}>Refresh community missions</button>
+          <button type="button" disabled={busy} onClick={refresh}>
+            Refresh community missions
+          </button>
           <output aria-live="polite">{message}</output>
           {state === 'ready' && (
             <>
-              <CommunityMissionFilters filters={filters} categories={communityCategories(listings)} onChange={setFilters} />
-              <p aria-live="polite">{shown.length} of {listings.length} missions</p>
-              {!shown.length && <p>{listings.length ? 'No missions match these filters.' : 'No approved community missions yet.'}</p>}
-              <CommunityMissionCards listings={shown} busy={busy} signedIn={!!profileId} onOpen={open} onReport={report} />
+              <CommunityMissionFilters
+                filters={filters}
+                categories={communityCategories(listings)}
+                onChange={setFilters}
+              />
+              <p aria-live="polite">
+                {shown.length} of {listings.length} missions
+              </p>
+              {!shown.length && (
+                <p>{listings.length ? 'No missions match these filters.' : 'No approved community missions yet.'}</p>
+              )}
+              <CommunityMissionCards
+                listings={shown}
+                busy={busy}
+                signedIn={!!profileId}
+                onOpen={open}
+                onReport={report}
+              />
             </>
           )}
         </>

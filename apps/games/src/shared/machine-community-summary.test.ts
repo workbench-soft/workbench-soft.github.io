@@ -29,6 +29,8 @@ describe('Public mission summary admission', () => {
       { ...summary, budget: 0 },
       { ...summary, listingId: 'not-valid' },
     ])
-      expect(() => decodeCommunitySummary(changed)).toThrow(/Invalid community mission summary|Enter valid mission text/);
+      expect(() => decodeCommunitySummary(changed)).toThrow(
+        /Invalid community mission summary|Enter valid mission text/,
+      );
   });
 });

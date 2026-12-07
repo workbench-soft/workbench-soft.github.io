@@ -26,7 +26,7 @@ it('recovers older edge-on views without losing their pan, zoom or orbit mode', 
   const view = { width: 400, height: 300, ox: -80, oy: 20, scale: 1.5, yaw: 0.3, pitch: 0.4, orbit: true };
   const saved = captureView(view);
   for (const sign of [-1, 1]) {
-    const legacy = { ...saved, yaw: sign * Math.PI / 2, pitch: sign * Math.PI / 2 };
+    const legacy = { ...saved, yaw: (sign * Math.PI) / 2, pitch: (sign * Math.PI) / 2 };
     const decoded = decodeView(JSON.stringify(legacy))!;
     expect(decoded).toEqual({ ...saved, yaw: sign * 1.15, pitch: sign * 1.05 });
     const restored = { ...view };
