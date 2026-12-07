@@ -64,11 +64,14 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
         disabled={!model.canPlace}
         onClick={onPlace}
       >
-        Place selected type at centre
+        {model.suggested ? 'Place ramp below ball' : 'Place selected type at centre'}
       </button>
       {model.name && (
         <>
-          <p>Click or tap the scene to choose a position. Enter places at the visible scene centre.</p>
+          <p>
+            Click or tap the scene to choose a position. Enter confirms{' '}
+            {model.suggested ? 'the suggested position.' : 'the visible scene centre.'}
+          </p>
           <button id="placement-cancel" type="button" onClick={onCancel}>
             Cancel placement
           </button>

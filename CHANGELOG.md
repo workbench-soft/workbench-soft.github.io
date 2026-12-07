@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: suggest a visible downhill ramp beneath the first ball, so a new
+  mechanism can run without moving the ball first.
+
 - Kinetic: first-build Ball and Ramp shortcuts and direct keyboard focus on the
   canvas after choosing a library part.
 

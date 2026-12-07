@@ -3,14 +3,15 @@ import { PARTS } from '../shared/machine.ts';
 import { shape } from './shape.ts';
 import { paintSnap } from './snap-overlay.ts';
 import { placementDescription, placementPreview } from './placement-preview.ts';
-import { visibleSceneCentre, visibleSceneRegion } from './visible-scene-centre.ts';
+import { visibleSceneRegion } from './visible-scene-centre.ts';
+import { defaultPlacement } from './starter-ramp-placement.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { sceneBounds } from './viewport-fit.ts';
 
 export function paintPlacementPreview(s: EditorState) {
   if (!s.placement || s.running || s.pan || s.turning || s.touch.consumed) return;
   const area = visibleSceneRegion(s);
-  const preview = placementPreview(s, s.ghost ?? visibleSceneCentre(s, area), readSaveStatus(s));
+  const preview = placementPreview(s, s.ghost ?? defaultPlacement(s, area).point, readSaveStatus(s));
   if (!preview.part || !preview.finite) return;
   const { part, valid } = preview;
   const definition = PARTS[part.kind];

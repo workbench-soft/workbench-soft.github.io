@@ -13,7 +13,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 import { updateQuickPlacement } from './quick-placement-ui.ts';
-import { visibleSceneCentre } from './visible-scene-centre.ts';
+import { defaultPlacement } from './starter-ramp-placement.ts';
 
 const bound = new WeakSet<EditorState>();
 const rendered = new WeakMap<EditorState, string>();
@@ -22,15 +22,21 @@ export function placementModel(s: EditorState) {
   const draft = placementDraft(s);
   const status = readSaveStatus(s);
   const base = placementBaseReason(s, status);
-  const point = draft.kind ? (s.ghost ?? visibleSceneCentre(s)) : undefined;
+  const target = draft.kind ? defaultPlacement(s) : undefined;
+  const point = target && (s.ghost ?? target.point);
   const reason = point ? placementPreview(s, point, status).reason : base;
   return {
     ...placementDescription(s),
     text: draft.text,
     error: draft.error,
-    canPlace: !base && (!!s.ghost || !reason),
+    canPlace: !base && !!target && placementPreview(s, target.point, status).valid,
+    suggested: target?.suggested ?? false,
     state: !draft.kind ? 'idle' : reason ? 'invalid' : 'valid',
-    status: reason || 'Ready to place. The outlined preview uses this angle and size.',
+    status:
+      reason ||
+      (target?.suggested
+        ? 'Suggested ramp below the ball. Confirm with Place or Enter, or choose your own position.'
+        : 'Ready to place. The outlined preview uses this angle and size.'),
   };
 }
 export type PlacementModel = ReturnType<typeof placementModel>;
@@ -69,7 +75,7 @@ export function updatePlacement(s: EditorState) {
       onRotate: (direction) => {
         if (current()) rotatePlacement(s, direction);
       },
-      onPlace: () => placeAtCentre(s, context),
+      onPlace: () => placeAtCentre(s, context, model.suggested),
       onCancel: () => {
         if (!current()) return;
         setTool(s, 'select');

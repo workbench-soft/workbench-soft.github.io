@@ -1,10 +1,10 @@
 import type { EditorState } from './state.ts';
-import { placementPreview, type PlacementPoint } from './placement-preview.ts';
+import { placementPreview } from './placement-preview.ts';
 import { placementUnchanged } from './placement-context.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { rememberPlacement, forgetPlacement } from './placement-confirmation.ts';
-import { visibleSceneCentre } from './visible-scene-centre.ts';
+import { defaultPlacement } from './starter-ramp-placement.ts';
 import { updatePlacement } from './placement-ui.ts';
 
 export function place(s: EditorState, x: number, y: number, expected?: string): boolean {
@@ -35,7 +35,13 @@ export function place(s: EditorState, x: number, y: number, expected?: string): 
   return true;
 }
 
-export function placeAtCentre(s: EditorState, expected?: string) {
-  const point: PlacementPoint = visibleSceneCentre(s);
+export function placeAtCentre(s: EditorState, expected?: string, expectedSuggested?: boolean) {
+  const { point, suggested } = defaultPlacement(s);
+  if (expectedSuggested !== undefined && expectedSuggested !== suggested) {
+    updatePlacement(s);
+    updateFeedback('notice', 'Placement preview changed. Review it before confirming.');
+    s.invalidate();
+    return false;
+  }
   return place(s, point.x, point.y, expected);
 }
