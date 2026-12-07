@@ -28,7 +28,8 @@ describe('Permanent profile deletion confirmation', () => {
     await vi.waitFor(() => expect(button('Delete guest profile')).toBeDefined());
     button('Delete guest profile')?.click();
     await vi.waitFor(() => expect(button('Request permanent deletion')?.disabled).toBe(true));
-    const checkbox = () => document.querySelector<HTMLInputElement>('fieldset input[type="checkbox"]');
+    const checkbox = () =>
+      button('Request permanent deletion')?.closest('fieldset')?.querySelector<HTMLInputElement>('input');
     await vi.waitFor(() => expect(document.activeElement).toBe(checkbox()));
     await expect(document.body).toBeAccessible();
     checkbox()?.click();
