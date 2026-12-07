@@ -38,7 +38,7 @@ export async function peerMessage(
       )
         fail(400, 'invalid-presence');
       const size = room.doc
-        .getMap(room.record?.documentVersion === 2 ? documentV2Roots.metadata : 'paint:metadata:v1')
+        .getMap((room.record?.documentVersion ?? 1) >= 2 ? documentV2Roots.metadata : 'paint:metadata:v1')
         .get('header') as SharedHeader;
       const presence = value.presence === null ? null : validatePaintPresence(value.presence, size);
       if (value.presence !== null && !presence) fail(400, 'invalid-presence');
@@ -74,7 +74,7 @@ export async function peerMessage(
           id,
           reason,
           revision: room.record?.revision ?? 0,
-          ...(room.record?.documentVersion === 2 ? { epoch: room.record.epoch } : {}),
+          ...((room.record?.documentVersion ?? 1) >= 2 ? { epoch: room.record?.epoch } : {}),
         }),
       );
     } catch {}
