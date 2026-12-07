@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { applyRasterPatch, createRasterPatch, replayRasterPatches, validateRasterPatch } from './engine/collaboration-raster';
+import {
+  applyRasterPatch,
+  createRasterPatch,
+  replayRasterPatches,
+  validateRasterPatch,
+} from './engine/collaboration-raster';
 import { createRegionPatch } from './engine/collaboration-region';
 
 const rgba = Uint8Array.of(1, 2, 3, 4);
@@ -47,11 +52,14 @@ describe('Paint canonical raster patch admission', () => {
     expect(base).toEqual(new Uint8Array(8));
   });
 
-  it.each(['collaboration-raster', 'collaboration-region'])('keeps %s synchronized with its standalone module', (name) => {
-    const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
-    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-    expect(compile(runtime)).toBe(compile(source));
-  });
+  it.each(['collaboration-raster', 'collaboration-region'])(
+    'keeps %s synchronized with its standalone module',
+    (name) => {
+      const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
+      const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
+      const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+      const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+      expect(compile(runtime)).toBe(compile(source));
+    },
+  );
 });
