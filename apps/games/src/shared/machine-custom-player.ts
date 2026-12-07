@@ -1,4 +1,4 @@
-import { createCustomDraft } from './machine-custom-draft.ts';
+import { createCustomDraft, type PrivateMissionDraft } from './machine-custom-draft.ts';
 import { reopenPrivateMission } from './machine-custom-draft-import.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, verifyCustomDraft } from './machine-custom-draft-verify.ts';
 import { copyPart } from './machine-part-settings.ts';
@@ -13,15 +13,8 @@ export type PlayerChallenge = {
   level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
 };
 
-// Local-only packaging, never a server receipt or proof supplied by the client.
-// Rebuild the draft at the boundary; never copy its reference or optional hint.
-export async function preparePlayerChallenge(input: unknown, signal?: AbortSignal) {
-  signal?.throwIfAborted();
-  const { design, options } = reopenPrivateMission(input);
-  const draft = createCustomDraft(design, options);
-  const result = await verifyCustomDraft(draft, signal);
-  signal?.throwIfAborted();
-  if (result.kind !== 'solved') return result;
+// Call only with a canonical draft. Keep the private solution and hint separate.
+export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChallenge {
   const { title, description, parts, goals, budget, inventory } = draft.level;
   const challenge: PlayerChallenge = {
     schemaVersion: 1,
@@ -37,5 +30,16 @@ export async function preparePlayerChallenge(input: unknown, signal?: AbortSigna
       inventory: { ...inventory },
     },
   };
-  return { ...result, challenge };
+  return challenge;
+}
+
+// Local-only packaging, never a server receipt or proof supplied by the client.
+export async function preparePlayerChallenge(input: unknown, signal?: AbortSignal) {
+  signal?.throwIfAborted();
+  const { design, options } = reopenPrivateMission(input);
+  const draft = createCustomDraft(design, options);
+  const result = await verifyCustomDraft(draft, signal);
+  signal?.throwIfAborted();
+  if (result.kind !== 'solved') return result;
+  return { ...result, challenge: playerChallengeFromDraft(draft) };
 }

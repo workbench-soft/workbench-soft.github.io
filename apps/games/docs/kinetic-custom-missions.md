@@ -76,3 +76,17 @@ versioned JSON. Open it using the player file picker on this or another device.
 Import validates the engine, schema, part budget, locked IDs and available types;
 no victory, credit or reference solution is stored. Test the restored construction
 again. This file also works when browser checkpoint storage is unavailable.
+
+## Server publication groundwork (not exposed)
+
+The internal Worker verifier accepts only a canonical private draft and a
+separate player attempt for the exact same mission. It reconstructs the public
+challenge from the draft, checks locked parts and inventory, and independently
+replays the submitted player construction. Trivial or unsolved submissions
+produce no stored revision. The content-addressed revision covers engine,
+starting scene, goal, stock and player-facing text. The server-generated
+reference and tick count are stored separately in one atomic write; existing
+revisions are immutable and exact retries cannot overwrite them. Internal
+storage is bounded to 32 revisions per owner namespace and one active
+verification per store instance. No HTTP route, owner authorization, public
+listing or publication UI is enabled yet; these remain release prerequisites.
