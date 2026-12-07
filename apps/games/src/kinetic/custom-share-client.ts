@@ -50,7 +50,9 @@ export function customShareClient(request = fetch) {
       return { code: value.code, expiresAt: value.expiresAt };
     },
     async revoke(profileId: string, revisionId: string, signal: AbortSignal, mode?: CustomShareMode) {
-      const value: unknown = await (await post('custom-revoke-share', ownerBody(profileId, revisionId, mode), signal)).json();
+      const value: unknown = await (
+        await post('custom-revoke-share', ownerBody(profileId, revisionId, mode), signal)
+      ).json();
       if (!matchesMissionValue(value, { revoked: true })) throw Error('Invalid revocation response.');
     },
     async read(code: string, signal: AbortSignal) {
