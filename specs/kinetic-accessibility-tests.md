@@ -23,7 +23,7 @@ The editor remains legible and keyboard accessible when the operating system req
 
 ## Limits
 
-The browser audit does not replace screen-reader checks on physical platforms. This change does not claim all authored Vitest suites satisfy the separate shared `wbs-a11y` codemod inventory.
+The browser audit does not replace screen-reader checks on physical platforms. The shared `wbs-a11y` codemod must compare actual runner discovery against authored frontend suites. Logic-only suites stay unchanged; each rendered suite needs an independent awaited accessibility audit.
 
 ## Changes
 
@@ -33,3 +33,11 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Changes** add a normal light preference to the existing real browser matrix and document its coverage.
 - **Steps** record the acceptance case, extend the matrix, run main CI and verify the existing release gates.
 - **Docs** update `apps/games/docs/kinetic-editor-accessibility.md`.
+
+### 2026-12-07 Add shared accessibility test generation
+
+- **Why** browser acceptance alone does not enforce dedicated checks for new rendered Vitest suites.
+- **Changes** pin the verified shared package, discover real frontend suites, generate accessible rendered cases, and require complete directory coverage.
+- **Steps** record the dependency provenance and lockfile, preview codemod changes, apply supported transformations, review uncertain cases, and verify idempotence.
+- **CI** run the verified rendered audits while the shared codemod reviews are classified; keep the full coverage command failing until all reviewed suites are resolved.
+- **Evidence** the 258-file inventory comparison passed, but the generator still reports unclassified suites. Full generated coverage is pending, not certified.

@@ -143,3 +143,15 @@ The native browser acceptance matrix also opens a populated editor at 100% zoom
 with the operating system's normal light colour preference. It runs the same
 keyboard, focus and axe assertions as the dark default. Forced-colours light
 remains a separate test and does not substitute for this case.
+
+## Shared rendered accessibility tests
+
+The game now registers the verified shared Vitest matcher and tests real Preact
+library details, library filters, part tiles and placement validation with axe.
+Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
+
+The full `mise x -- pnpm a11y:coverage` codemod gate remains under review.
+The codemod's file discovery matches all 258 Vitest Kinetic files, but some
+logic-only suites require classifier fixes and rendered suites need independent
+fixtures before that full command can pass. Focused audits do not certify all
+WCAG 2.2 AA criteria or replace native screen-reader verification.

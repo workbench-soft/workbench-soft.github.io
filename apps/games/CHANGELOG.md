@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic DOM accessibility:** add the verified shared accessibility matcher and real Preact audits for library, placement and filter controls; preserve incomplete codemod coverage for follow-up.
+
 - **Kinetic accessibility:** audit a populated editor at normal light colours in the native Chromium accessibility matrix.
 
 - **Kinetic campaign map:** choose a chapter directly and see verified

@@ -1,4 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { h, render } from 'preact';
 import { PartTile } from '../components/kinetic/PartTile.tsx';
 import { PartLibraryInfo } from '../components/kinetic/PartLibraryInfo.tsx';
 import { beginPartDrag } from './library-drop.ts';
@@ -10,6 +12,8 @@ import type { Kind } from '../shared/machine.ts';
 vi.mock('./library-drop.ts', () => ({ beginPartDrag: vi.fn<typeof beginPartDrag>(() => true) }));
 vi.mock('./panel-ui.ts', () => ({ closeCompactPanels: vi.fn<typeof closeCompactPanels>() }));
 const row = libraryRows([], -1).find((item) => item.kind === 'ball')!;
+const root = document.createElement('div');
+afterEach(() => { render(null, root); root.remove(); });
 
 describe('Part library accessible native controls', () => {
   it('keeps disabled or hidden parts inspectable without allowing stale click or drag callbacks to place them', () => {
@@ -69,5 +73,14 @@ describe('Part library accessible native controls', () => {
     expect(favorite.props).toMatchObject({ type: 'button', 'aria-label': 'Favorite Brass ball', 'aria-pressed': true });
     (favorite.props.onClick as () => void)();
     expect(onFavorite).toHaveBeenCalledExactlyOnceWith('ball');
+  });
+
+  it('is accessible', async () => {
+    document.body.append(root);
+    render(h(PartTile, {
+      row, canEdit: true, visible: true, selected: false, favorite: false,
+      onSelect: () => {}, onFavorite: () => {},
+    }), root);
+    await expect(document.body).toBeAccessible();
   });
 });
