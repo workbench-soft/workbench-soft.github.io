@@ -48,8 +48,13 @@ professional reference-photo review and shared editing remain separate
 acceptance gates. See the actual CI evidence for UI/browser verification.
 
 Scope replies are checked before publication for exact typed-array geometry,
-finite nonnegative densities and bounded coverage/clipping counts. An invalid
-current reply retires the worker and retries the bounded local calculation.
+finite nonnegative densities and bounded coverage/clipping counts. Every
+histogram, waveform, parade channel and vectorscope must sum to the reported
+coverage. The relative tolerance is four times machine epsilon times the input
+pixel count, allowing positive weights to accumulate in different orders;
+zero coverage requires zero density. Clipping cannot exceed coverage, and
+all-channel clipping cannot exceed its corresponding any-channel count. An
+invalid current reply retires the worker and retries the bounded local calculation.
 Old request IDs cannot displace a new scope measurement.
 
 The shared preview/scope runner also coalesces waiting views before the
