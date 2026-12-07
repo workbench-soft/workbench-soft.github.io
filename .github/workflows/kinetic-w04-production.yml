@@ -13,10 +13,6 @@ permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: kinetic-w04-production
-  cancel-in-progress: true
-
 jobs:
   lint:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
@@ -62,6 +58,9 @@ jobs:
   production:
     needs: deployed
     if: needs.deployed.outputs.ready == 'true'
+    concurrency:
+      group: kinetic-w04-production
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
