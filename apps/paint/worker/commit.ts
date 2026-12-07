@@ -14,7 +14,7 @@ import { readCommit } from './commit-input';
 import type { CommitKind } from './commit-input';
 
 export async function commit(room: PaintRoom, member: MemberRecord, input: unknown, kind: CommitKind): Promise<Ack> {
-  if (room.required().documentVersion === 2) return commitV2(room, member, input, kind);
+  if ((room.required().documentVersion ?? 1) >= 2) return commitV2(room, member, input, kind);
   const { body, id, record, checkpoint, update, fingerprint } = await readCommit(room, member, input, kind);
   const previous = await room.store.receipt(member.id, id);
   if (previous) {
