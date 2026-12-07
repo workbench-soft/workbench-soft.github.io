@@ -3,7 +3,7 @@ import { readRoomResponse } from './room-bytes';
 import { SharedRoomFailure } from './room-failure';
 
 export type RoomCredential = { room: string; token: string };
-export type RoomHttpOptions = { origin?: string; fetch?: typeof fetch; signal?: AbortSignal };
+export type RoomHttpOptions = { origin?: string; fetch?: typeof fetch; signal?: AbortSignal; documentVersion?: 3 };
 export function createRoomHttp(options: RoomHttpOptions = {}) {
   const origin = options.origin ?? serviceOrigin;
   const endpoint = new URL(origin);
@@ -14,6 +14,8 @@ export function createRoomHttp(options: RoomHttpOptions = {}) {
   )
     throw new SharedRoomFailure('access');
   const request = options.fetch ?? globalThis.fetch.bind(globalThis);
+  const versionHeaders: Record<string, string> =
+    options.documentVersion === 3 ? { 'X-Paint-Document-Version': '3' } : {};
   async function send<T>(
     route: string,
     method: string,
@@ -42,7 +44,11 @@ export function createRoomHttp(options: RoomHttpOptions = {}) {
           cache: 'no-store',
           redirect: 'error',
           referrerPolicy: 'no-referrer',
-          headers: { ...headers, ...(credential ? { Authorization: 'Bearer ' + credential.token } : {}) },
+          headers: {
+            ...headers,
+            ...versionHeaders,
+            ...(credential ? { Authorization: 'Bearer ' + credential.token } : {}),
+          },
         });
       } catch {
         requestSignal?.throwIfAborted();
