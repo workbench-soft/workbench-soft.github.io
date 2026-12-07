@@ -32,7 +32,8 @@ export function customPublicationClient(request = fetch) {
     async submit(profileId: string, submission: CustomSubmission, signal: AbortSignal) {
       const response = await post('custom-submit', { expectedProfileId: profileId, submission }, signal);
       if (response.status === 404) throw Error('Private mission verification is disabled.');
-      if (response.status === 403 || response.status === 409) throw Error('Profile session changed. Refresh and retry.');
+      if (response.status === 403 || response.status === 409)
+        throw Error('Profile session changed. Refresh and retry.');
       if (response.status === 429) throw Error('Verification limit reached. Wait at least 30 seconds before retrying.');
       if (response.status === 422) throw Error('The server could not verify a nontrivial solution to this mission.');
       if (!response.ok) throw Error('Verification unavailable. Your files are unchanged; retry later.');

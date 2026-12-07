@@ -9,11 +9,14 @@ export function useCustomPublication(profileId: string, client: CustomPublicatio
   const [message, setMessage] = useState('');
   const [revision, setRevision] = useState<string>();
   const pending = useRef<AbortController | undefined>(undefined);
-  useEffect(() => () => {
-    const active = pending.current;
-    pending.current = undefined;
-    active?.abort();
-  }, []);
+  useEffect(
+    () => () => {
+      const active = pending.current;
+      pending.current = undefined;
+      active?.abort();
+    },
+    [],
+  );
   function select(which: 'draft' | 'attempt', file?: File) {
     if (pending.current) return;
     (which === 'draft' ? setDraft : setAttempt)(file);
@@ -36,8 +39,7 @@ export function useCustomPublication(profileId: string, client: CustomPublicatio
       setRevision(result.revisionId);
       setMessage(result.kind === 'existing' ? 'Verified revision already exists.' : 'Verified private revision saved.');
     } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? error.message : 'Verification failed.');
+      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Verification failed.');
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

@@ -15,7 +15,16 @@ type Props = {
   onBackups: () => void;
   onSnapshot?: () => Blueprint | undefined;
 };
-export function CustomCampaign({ room, profileId, projects, connected, onChoose, onOpen, onBackups, onSnapshot }: Props) {
+export function CustomCampaign({
+  room,
+  profileId,
+  projects,
+  connected,
+  onChoose,
+  onOpen,
+  onBackups,
+  onSnapshot,
+}: Props) {
   return (
     <>
       <h3>Your workshops</h3>

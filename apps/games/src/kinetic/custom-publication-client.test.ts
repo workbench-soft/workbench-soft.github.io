@@ -23,7 +23,10 @@ describe('Custom mission publication client', () => {
     request.mockResolvedValueOnce(Response.json({ kind: 'stored', revision }, { status: 201 }));
     expect(await client.submit(profileId, submission, signal)).toEqual({ kind: 'stored', revisionId, title: 'Catch' });
     expect(request.mock.calls.at(-1)?.[1]).toMatchObject({
-      method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      redirect: 'error',
       body: JSON.stringify({ expectedProfileId: profileId, submission }),
     });
     request.mockResolvedValueOnce(Response.json({ kind: 'stored', revision: { ...revision, solution: [] } }));
@@ -36,13 +39,15 @@ describe('Custom mission publication client', () => {
     const { draft, attempt } = customPublicationFixture();
     const file = publicationFile(draft, 'draft.json');
     expect(await readCustomPublicationFiles(file, publicationFile(attempt, 'attempt.json'))).toEqual({
-      schemaVersion: 1, draft, attempt,
+      schemaVersion: 1,
+      draft,
+      attempt,
     });
     await expect(
       readCustomPublicationFiles(file, publicationFile(customPublicationFixture('Other').attempt, 'attempt.json')),
     ).rejects.toThrow('different mission revision');
-    await expect(readCustomPublicationFiles(file, publicationFile(attempt.challenge, 'challenge.json'))).rejects.toThrow(
-      'Invalid or unsupported player attempt.',
-    );
+    await expect(
+      readCustomPublicationFiles(file, publicationFile(attempt.challenge, 'challenge.json')),
+    ).rejects.toThrow('Invalid or unsupported player attempt.');
   });
 });

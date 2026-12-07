@@ -11,22 +11,41 @@ export function CustomPublicationForm({ profileId, client }: Props) {
         Export your private mission draft, solve its player challenge, then export your attempt. Submit both files to
         your current profile for server verification. The reference is stored privately, not shared with other players.
       </p>
-      <form onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void submit();
+        }}
+      >
         <fieldset disabled={busy}>
           <legend>Mission and completed construction</legend>
           <label>
             Private mission draft file
-            <input type="file" accept=".json,application/json" required
-              onChange={(event) => select('draft', event.currentTarget.files?.[0])} />
+            <input
+              type="file"
+              accept=".json,application/json"
+              required
+              onChange={(event) => select('draft', event.currentTarget.files?.[0])}
+            />
           </label>
           <label>
             Exported player attempt file
-            <input type="file" accept=".json,application/json" required
-              onChange={(event) => select('attempt', event.currentTarget.files?.[0])} />
+            <input
+              type="file"
+              accept=".json,application/json"
+              required
+              onChange={(event) => select('attempt', event.currentTarget.files?.[0])}
+            />
           </label>
-          <button type="submit" disabled={!ready}>Verify and save to my profile</button>
+          <button type="submit" disabled={!ready}>
+            Verify and save to my profile
+          </button>
         </fieldset>
-        {busy && <button type="button" onClick={cancel}>Stop waiting</button>}
+        {busy && (
+          <button type="button" onClick={cancel}>
+            Stop waiting
+          </button>
+        )}
       </form>
       <output aria-live="polite">{message}</output>
       {revision && (
