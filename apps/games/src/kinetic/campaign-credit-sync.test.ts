@@ -18,7 +18,8 @@ afterEach(() => {
 describe('Room credit delivery recovery', () => {
   it('retries a failed fetch or device import and stops on success', async () => {
     const { sync, refresh, status } = fixture();
-    refresh.mockRejectedValueOnce(Error('Profile unavailable')).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    refresh.mockRejectedValueOnce(Error('Profile unavailable'));
+    refresh.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
     sync.request();
     await vi.advanceTimersByTimeAsync(1000);
     expect(refresh).toHaveBeenCalledTimes(2);
