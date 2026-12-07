@@ -1,3 +1,4 @@
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { curatedMission } from '../src/shared/machine-curated-campaign.ts';
@@ -29,7 +30,15 @@ export async function campaignHintsSmoke(a: Page, b: Page, requests: string[]) {
   await a.locator('[data-kind="trampoline"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
-  if (!(await a.locator('#precise-x').isVisible())) await a.locator('.precise-panel summary').click();
+  await openPanel(a, 'inspector', false);
+  const precision = a.locator('#inspector-precision');
+  if (!(await precision.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await precision.locator(':scope > summary').click();
+  const precise = a.locator('.precise-panel');
+  await precise.waitFor({ state: 'visible' });
+  if (!(await precise.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await precise.locator('summary').click();
+  await a.locator('#precise-x').waitFor({ state: 'visible' });
   await a.locator('#precise-x').fill('480');
   await a.locator('#precise-y').fill('350');
   await a.locator('#precise-angle').fill('0');
