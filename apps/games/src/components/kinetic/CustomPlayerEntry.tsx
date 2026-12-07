@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { Part } from '../../shared/machine.ts';
+import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
 import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 
@@ -48,6 +49,13 @@ export function CustomPlayerEntry() {
     }
   }
 
+  function resume(attempt: SavedCustomAttempt) {
+    if (pending.current) return;
+    restore.current = true;
+    setMessage('');
+    setSession({ challenge: attempt.challenge, initial: attempt.placed });
+  }
+
   return (
     <section aria-label="Play a custom mission">
       {!session && (
@@ -68,15 +76,10 @@ export function CustomPlayerEntry() {
       )}
       {message && <output aria-live="polite">{message}</output>}
       {!session && (
-        <CustomPlayerSavedList
-          disabled={busy}
-          onOpen={(attempt) => {
-            if (pending.current) return;
-            restore.current = true;
-            setMessage('');
-            setSession({ challenge: attempt.challenge, initial: attempt.placed });
-          }}
-        />
+        <>
+          <CustomPlayerSavedList disabled={busy} onOpen={resume} />
+          <CustomPlayerSavedList kind="recovery" disabled={busy} onOpen={resume} />
+        </>
       )}
       {session && <CustomPlayerPanel {...session} onClose={() => setSession(undefined)} />}
     </section>

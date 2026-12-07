@@ -5,12 +5,14 @@ import { useCustomPlayer } from './use-custom-player.ts';
 import { CustomPlayerPlacement } from './CustomPlayerPlacement.tsx';
 import { CustomPlayerSave } from './CustomPlayerSave.tsx';
 import { CustomPlayerStartingParts } from './CustomPlayerStartingParts.tsx';
+import { CustomPlayerPartList } from './CustomPlayerPartList.tsx';
+import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
 
 type Props = { challenge: PlayerChallenge; initial?: Part[]; onClose: () => void };
 
 export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
-  const { placed, message, busy, place, change, run, cancel } = useCustomPlayer(challenge, initial);
+  const { placed, message, busy, place, change, run, cancel, recovery } = useCustomPlayer(challenge, initial);
   const [editing, setEditing] = useState<Part>();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
@@ -29,29 +31,13 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
       <CustomPlayerStartingParts parts={challenge.level.parts} />
       <fieldset disabled={busy}>
         <legend>Build your attempt</legend>
-        <ul>
-          {placed.map((part) => (
-            <li key={part.id}>
-              {PARTS[part.kind].name} at ({part.x}, {part.y})
-              <button
-                type="button"
-                aria-label={'Edit ' + PARTS[part.kind].name + ' ' + part.id}
-                onClick={() => setEditing(part)}
-              >
-                Edit
-              </button>
-              <button
-                type="button"
-                aria-label={'Remove ' + PARTS[part.kind].name + ' ' + part.id}
-                onClick={() => {
-                  if (change(placed.filter((p) => p.id !== part.id)) && editing?.id === part.id) setEditing(undefined);
-                }}
-              >
-                Remove
-              </button>
-            </li>
-          ))}
-        </ul>
+        <CustomPlayerPartList
+          placed={placed}
+          onEdit={setEditing}
+          onRemove={(part) => {
+            if (change(placed.filter((p) => p.id !== part.id)) && editing?.id === part.id) setEditing(undefined);
+          }}
+        />
         <CustomPlayerPlacement
           key={editing?.id ?? 'new'}
           challenge={challenge}
@@ -80,14 +66,13 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
           </button>
         )}
         <CustomPlayerSave challenge={challenge} placed={placed} disabled={busy} />
-        <button type="button" onClick={onClose}>
-          Close and discard unsaved changes
+        <button type="button" disabled={recovery.state.kind === 'saving'} onClick={onClose}>
+          {recovery.state.kind === 'failed' ? 'Close and discard unsaved changes' : 'Close player attempt'}
         </button>
       </div>
       <output aria-live="polite">{message}</output>
-      <p>
-        Save a checkpoint or export a file before leaving. Unsaved changes are discarded. No campaign credit is awarded.
-      </p>
+      <CustomPlayerRecoveryStatus recovery={recovery} placed={placed} />
+      <p>Use checkpoints or export for permanent copies. Recovery stays on this device. No campaign credit is awarded.</p>
     </>
   );
 }
