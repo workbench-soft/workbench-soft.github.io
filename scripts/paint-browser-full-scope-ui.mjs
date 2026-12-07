@@ -13,7 +13,9 @@ export async function verifyFullScopeUI(browser, url, axe) {
   );
   const start = dialog.getByRole('button', { name: 'Measure full resolution', exact: true });
   const back = dialog.getByRole('button', { name: 'Return to live preview', exact: true });
-  const full = dialog.getByText('Full-resolution sRGB measurements. Density is shown logarithmically.', { exact: true });
+  const full = dialog.getByText('Full-resolution sRGB measurements. Density is shown logarithmically.', {
+    exact: true,
+  });
   const preview = dialog.getByText(/^Measurements of the sRGB preview/);
   const requestCount = () => page.evaluate(() => window.paintFullScopeProbe.requests.length);
   const waitRequest = (count) =>
@@ -88,7 +90,9 @@ export async function verifyFullScopeUI(browser, url, axe) {
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     await waitAbort(6);
-    console.log('Full-size scope UI: explicit request, keyboard, labels, failure, stale replies and cancellation passed');
+    console.log(
+      'Full-size scope UI: explicit request, keyboard, labels, failure, stale replies and cancellation passed',
+    );
   } finally {
     await page.close();
   }
