@@ -10,6 +10,7 @@ export const documentModules = [
   'project-layer-decoder',
   'project-raster-admission',
   'project-raster-cache',
+  'raster-transform-storage',
   'project-raster-envelope',
   'project-snapshot',
   'recovery-encoder',
