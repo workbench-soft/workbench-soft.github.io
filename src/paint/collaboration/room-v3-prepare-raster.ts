@@ -9,6 +9,7 @@ import { admitV3RasterAppend, requireV3RasterTarget } from './document-v3-raster
 import { readRoomV3State, type RoomV3State } from './room-v3-state';
 import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 import { validateDocumentV3CorrectionTransition } from './document-v3-correction-transition';
+import type { RoomV3RasterDraft } from './room-v3-raster-draft';
 
 export type V3RasterInput = {
   epoch: number;
@@ -25,7 +26,7 @@ export function prepareRoomV3Raster(options: {
   input: V3RasterInput;
   id: string;
   assertCurrent: () => void;
-}) {
+}): RoomV3RasterDraft {
   const { identity, input, assertCurrent, id } = options;
   assertCurrent();
   roomV3DraftKey(identity);
@@ -57,6 +58,10 @@ export function prepareRoomV3Raster(options: {
     if (update.length > limits.updateBytes) throw new SharedRoomFailure('limit');
     assertCurrent();
     return {
+      origin: identity.origin,
+      room: identity.room,
+      memberId: identity.memberId,
+      version: 2,
       base: state.update,
       commit: {
         v: 1 as const,
