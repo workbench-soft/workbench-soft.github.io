@@ -19,7 +19,7 @@ export async function route(room: PaintRoom, request: Request) {
   const root = '/v1/rooms/' + record.room;
   if (!path.startsWith(root)) fail(404, 'not-found');
   const action = path.slice(root.length);
-  if (record.documentVersion === 3 && action !== '/socket' && request.headers.get('X-Paint-Document-Version') !== '3')
+  if (action !== '/socket' && (record.documentVersion === 3) !== (request.headers.get('X-Paint-Document-Version') === '3'))
     fail(409, 'document-version-conflict');
   if (action === '/join' && request.method === 'POST') return join(room, request);
   if (action === '/socket') return admitSocket(room, request);
