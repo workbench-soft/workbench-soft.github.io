@@ -1,16 +1,23 @@
+import { replayLauncherCopy } from '../../kinetic/replay-launcher-copy.ts';
+
 export function ReplayLauncher({
   reason,
   opening,
   onOpen,
+  locale,
 }: {
   reason: string;
   opening: boolean;
   onOpen: (capture: boolean) => void;
+  locale?: string;
 }) {
+  const copy = replayLauncherCopy(locale);
+  const feedback =
+    !opening && reason ? copy.reason(reason) : { text: opening ? copy.opening : copy.ready, lang: copy.lang };
   return (
-    <details class="replay-launcher" id="replay-details">
-      <summary>Run replays</summary>
-      <p>Capture a paused run, scrub its timeline, and save or export a replay.</p>
+    <details class="replay-launcher" id="replay-details" lang={copy.lang}>
+      <summary>{copy.title}</summary>
+      <p>{copy.description}</p>
       <button
         id="replay-capture"
         type="button"
@@ -33,8 +40,8 @@ export function ReplayLauncher({
       >
         Open replay library
       </button>
-      <output id="replay-launch-help">
-        {opening ? 'Opening replay studio…' : reason || 'Ready to capture the current run.'}
+      <output id="replay-launch-help" lang={feedback.lang}>
+        {feedback.text}
       </output>
     </details>
   );
