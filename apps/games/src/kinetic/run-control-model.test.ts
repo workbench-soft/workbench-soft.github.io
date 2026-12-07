@@ -46,9 +46,9 @@ describe('simulation control availability', () => {
     expect(runControlModel({ ...editor, connected: false }, pending, 'saved').pending).toBe(false);
     expect(runControlModel(editor, pending, 'saved').pending).toBe(true);
     expect(runControlModel({ ...editor, member: undefined }, pending, 'legacy').pending).toBe(false);
-    expect(runControlModel({ ...editor, member: undefined, localSend: () => true }, pending, 'local-saved').pending).toBe(
-      true,
-    );
+    expect(
+      runControlModel({ ...editor, member: undefined, localSend: () => true }, pending, 'local-saved').pending,
+    ).toBe(true);
   });
 
   it('enables local practice with committed storage without requiring a room identity', () => {

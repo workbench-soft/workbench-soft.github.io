@@ -26,7 +26,9 @@ export function communityText(value: string, limit: number) {
 
 export function communitySummary(listingId: string, revisionId: string, challenge: PlayerChallenge): CommunitySummary {
   const { level, maxTicks } = challenge;
-  const kinds = [...new Set([...level.parts.map((p) => p.kind), ...(Object.keys(level.inventory) as Kind[])])].toSorted();
+  const kinds = [
+    ...new Set([...level.parts.map((p) => p.kind), ...(Object.keys(level.inventory) as Kind[])]),
+  ].toSorted();
   return {
     listingId,
     revisionId,
