@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 
 export async function keyboardSmoke(page: Page) {
   const canvas = page.locator('#board');
@@ -21,6 +22,7 @@ export async function keyboardSmoke(page: Page) {
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
   await page.reload();
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await openPanel(page, 'inspector');
   assert.equal(await setting.isChecked(), false);
   await setting.focus();
   await setting.press('Space');

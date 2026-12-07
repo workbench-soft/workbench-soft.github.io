@@ -23,7 +23,9 @@ edit starts expanded; advanced groups start closed. The save state is outside
 the accordions. Multiple sections can be opened at once, and the native
 summary controls work with pointer, touch and keyboard. Tall desktop panels
 keep group headings visible while one or two open groups scroll internally.
-Use Fit all above the workbench to return to the mechanism, even after opening
+On compact screens both sheets have a Back to mechanism action in their
+header. It returns to the existing canvas without changing the camera or the
+shared design. Use Fit all above the workbench to return to the mechanism, even after opening
 an editing sheet or changing the camera. No blueprint data is affected.
 
 The camera toolbar uses the browser language for Russian and English labels.

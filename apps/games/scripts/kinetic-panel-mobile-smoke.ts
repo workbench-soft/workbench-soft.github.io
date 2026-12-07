@@ -23,7 +23,9 @@ export async function panelMobileSmoke(page: Page) {
     await openPanel(page, name);
     await panelExpanded(page, name === 'library' ? 'inspector' : 'library', false);
     await visibleControl(page, page.locator('#play'));
-    await page.locator('#close-' + name).click();
+    const back = page.locator('#close-' + name);
+    assert.equal(await back.textContent(), 'Back to mechanism');
+    await back.click();
     await panelExpanded(page, name, false);
     assert.equal(await page.locator('#toggle-' + name).evaluate((node) => node === document.activeElement), true);
     await openPanel(page, name);
