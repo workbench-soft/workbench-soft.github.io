@@ -14,7 +14,12 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
   const createButton = useRef<HTMLButtonElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<'create' | 'import' | undefined>(undefined);
-  useEffect(() => () => { pending.current = undefined; }, []);
+  useEffect(
+    () => () => {
+      pending.current = undefined;
+    },
+    [],
+  );
   useEffect(() => {
     if (editor || !returnFocus.current) return;
     (returnFocus.current === 'create' ? createButton.current : fileInput.current)?.focus();
