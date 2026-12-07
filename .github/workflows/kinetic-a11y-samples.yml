@@ -22,6 +22,8 @@ jobs:
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
+      - name: Locate exact interaction review lines
+        run: mise x -- node scripts/kinetic-a11y-issue-lines.ts src/kinetic/part-library.a11y.test.tsx src/kinetic/library-filters.a11y.test.tsx src/kinetic/placement-controls.test.ts src/kinetic/library-controls.test.ts
       - name: Evaluate interaction-contract diagnostics
         shell: bash
         run: |
