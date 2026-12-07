@@ -12,7 +12,8 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
     const records = (await context.storage.list()).filter((record) => record.origin === context.api.origin);
     const items: SharedRecovery[] = [];
     for (const record of records.sort((a, b) => b.updatedAt - a.updatedAt)) {
-      let pending = 0, checkpoint = false;
+      let pending = 0,
+        checkpoint = false;
       if (record.member) {
         const journal = await openRoomV3Journal(v3MembershipIdentity(record), options.journalName);
         try {
@@ -22,7 +23,10 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
         }
       }
       items.push({
-        id: record.id, projectName: record.name, documentVersion: 3, epoch: record.epoch,
+        id: record.id,
+        projectName: record.name,
+        documentVersion: 3,
+        epoch: record.epoch,
         pendingOperations: pending + Number(!record.initialized && !!record.initialization),
         canRecover: checkpoint || pending > 0 || !!record.initialization,
         ...(record.member && record.member.expiresAt <= Date.now() ? { reason: 'access' as const } : {}),
