@@ -9,6 +9,7 @@ import { readRoomV3State, type RoomV3Identity, type RoomV3State } from './room-v
 import { roomKeys, roomObject, roomUuid, serverMember } from './room-load-values';
 import type { ReadDocumentV2Asset } from './document-v2-replay';
 import type { DocumentV2AssetRef } from './document-v2-types';
+import { newCorrectionAssets } from './room-v3-asset-manifest';
 
 export function createRoomV3Receiver(options: {
   identity: RoomV3Identity;
@@ -42,15 +43,14 @@ export function createRoomV3Receiver(options: {
         if (encoded.length !== previous.length || encoded.some((byte, i) => byte !== previous[i]))
           throw new SharedRoomFailure('operation');
       }
-      const assets = new Map<string, DocumentV2AssetRef>();
-      for (const [digest, ref] of snapshot.assets) {
-        const previous = accepted?.projection.snapshot.assets.get(digest);
-        if (previous && (previous.kind !== ref.kind || previous.width !== ref.width || previous.height !== ref.height))
-          throw new SharedRoomFailure('operation');
-        if (!previous) assets.set(digest, ref);
-      }
+      const assets = newCorrectionAssets(snapshot.assets, accepted?.projection.snapshot.assets);
       await options.ensureAssets({ assets }, owner.signal);
-      const projection = await prepareDocumentV3Projection(snapshot, options.readAsset, owner.signal, accepted?.projection);
+      const projection = await prepareDocumentV3Projection(
+        snapshot,
+        options.readAsset,
+        owner.signal,
+        accepted?.projection,
+      );
       owner.signal.throwIfAborted();
       state = { ...state, update: encodeRoomBytes(encoded) };
       options.publish(projection, state);
@@ -64,21 +64,34 @@ export function createRoomV3Receiver(options: {
     }
   }
   return {
-    state: (raw: unknown) => queue(async () => {
-      const state = readRoomV3State(raw, identity);
-      await admit(state, decodeRoomBytes(state.update, limits.documentBytes), false);
-    }),
-    update: (raw: Update) => queue(async () => {
-      const message = roomObject(raw);
-      roomKeys(message, ['v', 'type', 'id', 'epoch', 'revision', 'update', 'durable']);
-      if (!accepted || message.v !== 1 || message.type !== 'update' || message.durable !== true ||
-        typeof message.id !== 'string' || !roomUuid.test(message.id) || message.epoch !== identity.epoch ||
-        message.revision !== accepted.state.revision + 1) throw new SharedRoomFailure('operation');
-      serverMember(accepted.state.member);
-      await admit({ ...accepted.state, revision: raw.revision, update: raw.update },
-        decodeRoomBytes(raw.update, limits.documentBytes), true);
-    }),
-    current: () => accepted ? { revision: accepted.state.revision, epoch: accepted.state.epoch } : null,
+    state: (raw: unknown) =>
+      queue(async () => {
+        const state = readRoomV3State(raw, identity);
+        await admit(state, decodeRoomBytes(state.update, limits.documentBytes), false);
+      }),
+    update: (raw: Update) =>
+      queue(async () => {
+        const message = roomObject(raw);
+        roomKeys(message, ['v', 'type', 'id', 'epoch', 'revision', 'update', 'durable']);
+        if (
+          !accepted ||
+          message.v !== 1 ||
+          message.type !== 'update' ||
+          message.durable !== true ||
+          typeof message.id !== 'string' ||
+          !roomUuid.test(message.id) ||
+          message.epoch !== identity.epoch ||
+          message.revision !== accepted.state.revision + 1
+        )
+          throw new SharedRoomFailure('operation');
+        serverMember(accepted.state.member);
+        await admit(
+          { ...accepted.state, revision: raw.revision, update: raw.update },
+          decodeRoomBytes(raw.update, limits.documentBytes),
+          true,
+        );
+      }),
+    current: () => (accepted ? { revision: accepted.state.revision, epoch: accepted.state.epoch } : null),
     dispose() {
       owner.abort();
       accepted?.doc.destroy();
