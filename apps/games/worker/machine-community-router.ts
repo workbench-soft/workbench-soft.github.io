@@ -17,7 +17,8 @@ export async function routeCommunity(request: Request, binding: DurableObjectNam
   try {
     const body = await readCustomOwnerBody(request, 1024);
     const count = Object.keys(body).length;
-    if (action === 'list') return count === 0 ? await forwardCommunity(binding, action, {}) : ownerError(400, 'Invalid request');
+    if (action === 'list')
+      return count === 0 ? await forwardCommunity(binding, action, {}) : ownerError(400, 'Invalid request');
     if (action === 'read')
       return count === 1 && isCustomRevisionId(body.listingId)
         ? await forwardCommunity(binding, action, { listingId: body.listingId })
@@ -39,7 +40,11 @@ export async function routeCommunity(request: Request, binding: DurableObjectNam
       if (!response.ok) return ownerError(response.status, 'Verified owner revision unavailable');
       const value: unknown = await response.json();
       if (!isMissionRecord(value)) return ownerError(503, 'Invalid owner revision');
-      return await forwardCommunity(binding, action, { profileId, revisionId: body.revisionId, revision: value.revision });
+      return await forwardCommunity(binding, action, {
+        profileId,
+        revisionId: body.revisionId,
+        revision: value.revision,
+      });
     }
     if (!isCustomRevisionId(body.listingId)) return ownerError(400, 'Invalid listing ID');
     const common = { profileId, listingId: body.listingId };
@@ -55,7 +60,11 @@ export async function routeCommunity(request: Request, binding: DurableObjectNam
       body.expectedReports >= 0 &&
       body.expectedReports <= 16
     )
-      return await forwardCommunity(binding, action, { ...common, decision: body.decision, expectedReports: body.expectedReports });
+      return await forwardCommunity(binding, action, {
+        ...common,
+        decision: body.decision,
+        expectedReports: body.expectedReports,
+      });
     return ownerError(400, 'Invalid request');
   } catch {
     return ownerError(503, 'Community service unavailable');

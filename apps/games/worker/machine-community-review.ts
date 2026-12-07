@@ -24,7 +24,10 @@ export class CommunityReview {
     return this.storage.run(async (records) => {
       const existing = records.find((r) => r.ownerId === ownerId && r.summary.revisionId === revisionId);
       if (existing) return { listingId: existing.summary.listingId, state: existing.state };
-      if (records.length >= COMMUNITY_LIMIT || records.filter((r) => r.ownerId === ownerId).length >= COMMUNITY_OWNER_LIMIT)
+      if (
+        records.length >= COMMUNITY_LIMIT ||
+        records.filter((r) => r.ownerId === ownerId).length >= COMMUNITY_OWNER_LIMIT
+      )
         throw Error('Community review capacity reached.');
       const revision = await decodeCustomRevision(await publications.read(revisionId), revisionId);
       const listingId = newMemberToken();
@@ -48,7 +51,7 @@ export class CommunityReview {
       const record = records.find((r) => r.summary.listingId === listingId);
       if (!record || record.state === 'withdrawn') return false;
       if (expectedReports !== undefined && record.reports.length !== expectedReports) return false;
-      await this.storage.save(records.map((r) => r === record ? { ...r, state: decision } : r));
+      await this.storage.save(records.map((r) => (r === record ? { ...r, state: decision } : r)));
       return true;
     });
   }
@@ -57,7 +60,7 @@ export class CommunityReview {
     return this.storage.run(async (records) => {
       const record = records.find((r) => r.ownerId === ownerId && r.summary.listingId === listingId);
       if (!record) return false;
-      await this.storage.save(records.map((r) => r === record ? { ...r, state: 'withdrawn' } : r));
+      await this.storage.save(records.map((r) => (r === record ? { ...r, state: 'withdrawn' } : r)));
       return true;
     });
   }
@@ -76,7 +79,7 @@ export class CommunityReview {
         state: 'flagged',
         reports: [...record.reports, { reporterHash, reason }],
       };
-      await this.storage.save(records.map((r) => r === record ? next : r));
+      await this.storage.save(records.map((r) => (r === record ? next : r)));
       return 'recorded';
     });
   }

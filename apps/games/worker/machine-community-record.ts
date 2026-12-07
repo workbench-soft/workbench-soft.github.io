@@ -45,7 +45,12 @@ function decodeRecord(value: unknown): CommunityRecord {
   const reports = value.reports.map(decodeReport);
   if (new Set(reports.map((report) => report.reporterHash)).size !== reports.length)
     throw Error('Duplicate community report.');
-  const record = { ownerId: value.ownerId, summary: decodeCommunitySummary(value.summary), state: value.state, reports };
+  const record = {
+    ownerId: value.ownerId,
+    summary: decodeCommunitySummary(value.summary),
+    state: value.state,
+    reports,
+  };
   if (!matchesMissionValue(value, record)) throw Error('Invalid community record.');
   return record;
 }
