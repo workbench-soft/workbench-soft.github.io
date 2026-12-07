@@ -28,6 +28,10 @@ The port registry, editor status, editor forms and recovery view now use canonic
 
 Tool guidance, keyboard hints and property-panel snapshots now have canonical strict TypeScript implementations. The React types re-export the engine presentation contract; the generated standalone modules preserve behavior. Isolated strict compilation, exact transpilation parity and 2,000 seeded state transitions passed. The permanent direct-import and runtime parity tests cover this slice. Do not remove native compatibility until P19 is verified.
 
+## Typed controls checkpoint (2026-12-08)
+
+Tool settings and their commands, recent-project rows, and upscale feedback use canonical TypeScript. The React and standalone entrypoints share the same runtime behavior, with declaration bridges and permanent parity coverage. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

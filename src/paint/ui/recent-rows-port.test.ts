@@ -1,11 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createRecentRows } from '../../../public/paint/modules/recent-rows-port.js';
+import { createRecentRows } from '../engine/recent-rows-port.js';
 
 describe('Paint recent rows UI boundary', () => {
   it('publishes visible entries and busy state independently, with unsubscribe', () => {
     const runAction = vi.fn(async () => {});
     const expand = vi.fn();
-    const recovery = { getSnapshot: vi.fn(), subscribe: vi.fn(), setEnabled: vi.fn(), reset: vi.fn() };
+    const recovery = {
+      claimReact: vi.fn(),
+      getSnapshot: vi.fn(() => ({ enabled: true, canReset: false })),
+      subscribe: vi.fn(() => () => {}),
+      setEnabled: vi.fn(),
+      reset: vi.fn(),
+    };
     const published = createRecentRows(runAction, expand, recovery);
     const port = published.view;
     expect(port.runAction).toBe(runAction);

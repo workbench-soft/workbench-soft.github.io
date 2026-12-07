@@ -1,11 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindToolSettings } from '../../../public/paint/modules/tool-settings-port.js';
-import {
-  colorSetting,
-  normalizeRange,
-  rangeSettings,
-  toggleSettings,
-} from '../../../public/paint/modules/tool-settings.js';
+import { bindToolSettings } from '../engine/tool-settings-port.js';
+import { colorSetting, normalizeRange, rangeSettings, toggleSettings } from '../engine/tool-settings.js';
 
 describe('Paint tool settings', () => {
   it('restores missing or corrupt saved settings and clamps valid numeric input', () => {

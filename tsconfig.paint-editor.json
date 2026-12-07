@@ -43,6 +43,10 @@
     "src/paint/engine/recovery-view.ts",
     "src/paint/engine/tool-presentation.ts",
     "src/paint/engine/modifier-hints.ts",
-    "src/paint/engine/property-presentation.ts"
+    "src/paint/engine/property-presentation.ts",
+    "src/paint/engine/tool-settings.ts",
+    "src/paint/engine/tool-settings-port.ts",
+    "src/paint/engine/recent-rows-port.ts",
+    "src/paint/engine/upscale-feedback.ts"
   ]
 }
