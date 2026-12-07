@@ -13,7 +13,7 @@ assert.ok(
 assert.equal(origin.href, origin.origin + '/');
 const expected = process.env.KINETIC_EXPECTED_COMMIT;
 const release = await verifyRelease(origin, expected);
-await verifyAssets(origin);
+await verifyAssets(origin, release);
 
 const endpoint = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), origin);
 endpoint.protocol = origin.protocol === 'https:' ? 'wss:' : 'ws:';
