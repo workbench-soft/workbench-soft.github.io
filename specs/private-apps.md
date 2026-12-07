@@ -74,6 +74,9 @@
 
 ## Limits
 
+- **Slow metadata** the release lookup has a 15-second deadline. On timeout,
+  the existing retry page appears. The file stream does not use this deadline.
+
 - **Host** the edge Worker isn't deployed, and the apex of
   `workbench-soft.com` stays on GitHub Pages, which Access can't guard. So
   the page runs on its own host, as the games do.
