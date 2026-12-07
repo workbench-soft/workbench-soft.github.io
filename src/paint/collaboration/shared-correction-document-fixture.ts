@@ -16,14 +16,19 @@ export function room(): SharedCorrectionBase {
     visible: true,
     locked: false,
     opacity: 1,
-    blend: 'source-over',
+    blend: 'source-over' as const,
     asset: null,
     order,
     deleted: id === removed,
     createdBy: author,
     object: null,
   }));
-  return { epoch: 2, header: { version: 1, width: 8, height: 6 }, layers, assets: new Map<string, DocumentV2AssetRef>() };
+  return {
+    epoch: 2,
+    header: { version: 1, width: 8, height: 6 },
+    layers,
+    assets: new Map<string, DocumentV2AssetRef>(),
+  };
 }
 
 export function correction(masked = false): SharedCorrectionStack {
