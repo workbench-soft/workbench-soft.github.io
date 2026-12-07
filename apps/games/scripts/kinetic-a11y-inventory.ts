@@ -6,8 +6,8 @@ const [runnerFile, codemodFile] = process.argv.slice(2);
 assert.ok(runnerFile && codemodFile, 'Provide runner and codemod inventory files');
 const runner = readFileSync(runnerFile, 'utf8');
 const codemod = readFileSync(codemodFile, 'utf8');
-const prefix = 'src/kinetic/';
-const authored = /src\/kinetic\/[\w./-]+\.test\.[cm]?[jt]sx?/g;
+const prefix = 'src/components/kinetic/';
+const authored = /src\/components\/kinetic\/[\w./-]+\.test\.[cm]?[jt]sx?/g;
 
 function normalize(file: string) {
   const trimmed = file.trim().replace(/\\/g, '/');
