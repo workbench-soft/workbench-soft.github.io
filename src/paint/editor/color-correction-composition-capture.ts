@@ -1,3 +1,4 @@
+import { captureSharedCorrection } from './shared-correction-capture.js';
 import { makeCanvas } from './surfaces.js';
 import { model } from './state-model.js';
 import { input } from './state-input.js';
@@ -8,9 +9,11 @@ import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.j
 
 export async function captureCompositionTarget(options: CorrectionOpenOptions = {}) {
   const before = documentState();
+  const sharedCorrection = captureSharedCorrection({ kind: 'composition' });
   const generation = model.documentRevisions.generation;
   const rasterVersion = input.smartImageVersion;
   function assertCurrent() {
+    sharedCorrection?.assertCurrent();
     if (
       correctionUnavailable('composition') ||
       model.documentRevisions.generation !== generation ||
@@ -30,5 +33,5 @@ export async function captureCompositionTarget(options: CorrectionOpenOptions = 
     assertCurrent,
     options,
   );
-  return { ...target, before };
+  return { ...target, before, sharedCorrection };
 }
