@@ -12,6 +12,8 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 
 ## Kinetic private mission drafts
 
+- **Portability:** export a player attempt and reopen it on another device without restoring victory.
+
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
 - **Behavior:** author or import a private draft, export a solution-free challenge, play locally and save independent device checkpoints.
 - **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.

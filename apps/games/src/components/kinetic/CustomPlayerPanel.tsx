@@ -86,7 +86,7 @@ export function CustomPlayerPanel({ challenge, initial, onClose }: Props) {
       </div>
       <output aria-live="polite">{message}</output>
       <p>
-        Save a checkpoint before leaving to resume later. Unsaved changes are discarded. No campaign credit is awarded.
+        Save a checkpoint or export a file before leaving. Unsaved changes are discarded. No campaign credit is awarded.
       </p>
     </>
   );
