@@ -1,12 +1,14 @@
 import { correctionRecords } from './color-correction-stack-ops.js';
 import { defaultAdvancedCorrection } from './color-correction-recipe.js';
-import { renderCorrectionRecordPreview } from './color-correction-record-preview.js';
+import { renderCorrectionRecordPreview } from './color-correction-stack-render.js';
 import { correctionMaskPreview } from './color-correction-mask-preview.js';
 import type { LayerColorCorrection } from './color-correction-layer';
 import type { CorrectionMask } from './color-correction-mask';
 import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types';
 
-export function captureLayerCorrectionPreview<L extends { canvas: HTMLCanvasElement; colorCorrection?: LayerColorCorrection }>(
+export function captureLayerCorrectionPreview<
+  L extends { canvas: HTMLCanvasElement; colorCorrection?: LayerColorCorrection },
+>(
   layer: L,
   options: CorrectionOpenOptions,
   makeCanvas: () => HTMLCanvasElement,
