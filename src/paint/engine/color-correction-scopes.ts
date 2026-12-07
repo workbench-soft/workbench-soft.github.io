@@ -16,19 +16,27 @@ function histogram() {
   return new Float64Array(scopeBins);
 }
 
-// All densities are coverage-weighted. Bins are display-referred sRGB values.
-export function calculateColorScopes(input: ColorScopeInput) {
-  validateScopeInput(input);
+export function createScopeDensities() {
+  return {
+    histograms: { red: histogram(), green: histogram(), blue: histogram(), luma: histogram() },
+    waveform: density(),
+    parade: { red: density(), green: density(), blue: density() },
+    vectorscope: new Float64Array(vectorBins * vectorBins),
+    coveredPixels: 0,
+    clipping: { black: 0, white: 0, channelLow: 0, channelHigh: 0 },
+  };
+}
+
+// Each admitted strip spans the complete image width and is read in row order.
+// All densities are coverage-weighted, display-referred sRGB values.
+export function accumulateScopeRows(result: ReturnType<typeof createScopeDensities>, input: ColorScopeInput) {
   const { pixels, width, height } = input;
-  const histograms = { red: histogram(), green: histogram(), blue: histogram(), luma: histogram() };
-  const waveform = density();
-  const parade = { red: density(), green: density(), blue: density() };
-  const vectorscope = new Float64Array(vectorBins * vectorBins);
-  let coveredPixels = 0;
-  let blackClipping = 0;
-  let whiteClipping = 0;
-  let channelLow = 0;
-  let channelHigh = 0;
+  const { histograms, waveform, parade, vectorscope, clipping } = result;
+  let coveredPixels = result.coveredPixels;
+  let blackClipping = clipping.black;
+  let whiteClipping = clipping.white;
+  let channelLow = clipping.channelLow;
+  let channelHigh = clipping.channelHigh;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const pixel = y * width + x;
@@ -61,12 +69,13 @@ export function calculateColorScopes(input: ColorScopeInput) {
       if (r === 255 || g === 255 || b === 255) channelHigh += weight;
     }
   }
-  return {
-    histograms,
-    waveform,
-    parade,
-    vectorscope,
-    coveredPixels,
-    clipping: { black: blackClipping, white: whiteClipping, channelLow, channelHigh },
-  };
+  result.coveredPixels = coveredPixels;
+  result.clipping = { black: blackClipping, white: whiteClipping, channelLow, channelHigh };
+}
+
+export function calculateColorScopes(input: ColorScopeInput) {
+  validateScopeInput(input);
+  const result = createScopeDensities();
+  accumulateScopeRows(result, input);
+  return result;
 }
