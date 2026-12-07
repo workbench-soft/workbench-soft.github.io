@@ -3,7 +3,6 @@ import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
 import { validPartSettings } from '../shared/machine-part-settings.ts';
 import {
-  instanceParameters,
   instanceParameterValue,
   type InstanceParameter,
 } from '../shared/machine-instance-parameters.ts';
@@ -14,6 +13,7 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { buttonPanel } from './button-controls-ui.ts';
 import { selectionCount } from './selection-state.ts';
+import { partSettingParameters } from './part-setting-parameters.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const editable = (s: EditorState, part: Part) => canEditScene(s) && selectionCount(s) <= 1 && !locked(part.id);
@@ -67,8 +67,7 @@ export function updatePartSettings(s: EditorState) {
     rendered.set(s, key);
     return;
   }
-  const all = part ? instanceParameters(part.kind) : [];
-  const parameters = all.filter((p) => p.kind !== 'number' || s.level === -1);
+  const parameters = part ? partSettingParameters(part.kind, s.level) : [];
   if (!part || !parameters.length) {
     if (rendered.has(s)) render(null, el('part-settings-panel'));
     rendered.delete(s);

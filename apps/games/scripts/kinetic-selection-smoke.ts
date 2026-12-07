@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
 export async function selectionSmoke(a: Page, b: Page, partId: string) {
+  const card = a.locator('#selected-part-card');
+  assert.equal(await card.locator('svg').isVisible(), true);
+  assert.equal(await a.locator('#context-settings').count(), 0);
+  await a.locator('#context-connections').click();
+  assert.equal(await a.locator('#connection-port').evaluate((node) => node === document.activeElement), true);
   const panel = a.locator('#part-properties');
   await panel.locator('summary').click();
   assert.match(await panel.innerText(), /Motor-driven/);
@@ -22,6 +27,7 @@ export async function selectionSmoke(a: Page, b: Page, partId: string) {
   assert.equal(await panel.getAttribute('open'), '');
   await panel.locator('summary').click();
   await picker.selectOption('');
+  assert.equal(await card.count(), 0);
   assert.equal(await move.isDisabled(), true);
   assert.equal(await a.locator('#delete').isDisabled(), true);
   await picker.selectOption(partId);
